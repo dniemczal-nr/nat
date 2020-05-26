@@ -13,10 +13,10 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     @FindBy(id = "EIM_SearchCustomer__EIM_SearchCustomerName_7")
     private WebElement customerNameField;
 
-    @FindBy(xpath = "//td[contains(@class,\"CUSTOMER_NAME\")][1]/a")
+    @FindBy(xpath = "//tr[1]/td[contains(@class,\"CUSTOMER_NAME\")]/a")
     private WebElement firstMatchingCustomerName;
 
-    @FindBy(xpath = "//td[contains(@class,\"ALERT_IDENTIFIER\")][1]/a")
+    @FindBy(xpath = "//tr[1]/td[contains(@class,\"ALERT_IDENTIFIER\")]/a")
     private WebElement firstMatchingAlertIdentifier;
 
     @FindBy(id = "Search_spanicon")

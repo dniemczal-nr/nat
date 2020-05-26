@@ -21,9 +21,14 @@ public class SimpleSupport {
     private CreateCase createCase;
     private EimSearchAlerts eimSearchAlerts;
     private EimSearchCases eimSearchCases;
+    private MyAlerts myAlerts;
     private UserRole userRole;
     private UserGroup userGroup;
     private StandardListRow standardListRow;
+    private EimSearchSubjects eimSearchSubjects;
+    private EimSearchTransactions eimSearchTransactions;
+    private EimSearchAccounts eimSearchAccounts;
+    private CreateDisclosure createDisclosure;
 
     public static String setUploadDir(String dir) {
         switch (dir) {
@@ -50,6 +55,19 @@ public class SimpleSupport {
             String field = aList.get("field");
             String value = aList.get("value");
             user.setValues(field, value);
+        }
+    }
+
+    public MyAlerts getMyAlerts() {
+        return myAlerts;
+    }
+
+    public void setMyAlerts(List<Map<String, String>> list) {
+        myAlerts = new MyAlerts();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            myAlerts.setValues(field, value);
         }
     }
 
@@ -167,6 +185,58 @@ public class SimpleSupport {
             String field = aList.get("field");
             String value = aList.get("value");
             eimSearchCases.setValues(field, value);
+        }
+    }
+
+    public EimSearchSubjects getEimSearchSubjects() {
+        return eimSearchSubjects;
+    }
+
+    public void setEimSearchSubjects(List<Map<String, String>> list) {
+        eimSearchSubjects = new EimSearchSubjects();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            eimSearchSubjects.setValues(field, value);
+        }
+    }
+
+    public EimSearchTransactions getEimSearchTransactions() {
+        return eimSearchTransactions;
+    }
+
+    public void setEimSearchTransactions(List<Map<String, String>> list) {
+        eimSearchTransactions = new EimSearchTransactions();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            eimSearchTransactions.setValues(field, value);
+        }
+    }
+
+    public EimSearchAccounts getEimSearchAccounts() {
+        return eimSearchAccounts;
+    }
+
+    public void setEimSearchAccounts(List<Map<String, String>> list) {
+        eimSearchAccounts = new EimSearchAccounts();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            eimSearchAccounts.setValues(field, value);
+        }
+    }
+
+    public CreateDisclosure getCreateDisclosure() {
+        return createDisclosure;
+    }
+
+    public void setCreateDisclosure(List<Map<String, String>> list) {
+        createDisclosure = new CreateDisclosure();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            createDisclosure.setValues(field, value);
         }
     }
 

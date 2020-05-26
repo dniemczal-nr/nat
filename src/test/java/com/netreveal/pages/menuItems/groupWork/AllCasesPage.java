@@ -23,31 +23,34 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     @FindBy(xpath = "//select[contains(@name, \"ORGUNIT_ID\")]")
     private WebElement organizationUnitDropDown;
 
-    @FindBy(xpath = "//a[contains(@id, \"EIM_SearchOtherAttributes\")]")
-    private WebElement supplementaryAttributesLabel;
-
     @FindBy(xpath = "//a[contains(@id, \"SearchOtherAttributes\") and img[contains(@src, \"plus\")]]")
     private WebElement revealSuppAttrButton;
 
     @FindBy(id = "EIM_SearchCase_1__EIM_SearchCreatedDate__FROM")
     private WebElement createdBetweenFromTextbox;
 
-    @FindBy(xpath = "//textarea[contains(@id, \"EIM_SearchCase_1__EIM_SearchCaseIdentifier\")]")
+    @FindBy(xpath = "//input[@name = \"CASE_IDENTIFIER\"]")
     private WebElement caseIdentifierTextbox;
 
-    @FindBy(xpath = "//select[contains(@id,\"EIM_SearchCase_1__STATUS_ID\")]")
+    @FindBy(xpath = "//input[contains(@id, \"CaseName\")][contains(@id,\"SearchCase\")]")
+    private WebElement caseNameTextbox;
+
+    @FindBy(xpath = "//tr[1]/td[contains(@class,\"SELECT_CASE\")]/a")
+    private WebElement firstMatchingCaseIdentifierToLinkAlert;
+
+    @FindBy(xpath = "//select[contains(@name,\"STATUS_ID\")]")
     private WebElement statusDropDown;
 
-    @FindBy(xpath = "//table[contains(@id,\"EIM_ListCaseSearchResults_1_interactiveListTable\")]/tbody")
+    @FindBy(xpath = "//table[contains(@id,\"interactiveListTable\")]/tbody")
     private WebElement casesTable;
 
-    @FindBy(xpath = "//a[contains(@id,\"EIM_ListCaseSearchResults_1_interactiveListTable_previous\")]")
+    @FindBy(xpath = "//a[contains(@id,\"interactiveListTable_previous\")]")
     private WebElement previousPage;
 
-    @FindBy(xpath = "//a[contains(@id,\"EIM_ListCaseSearchResults_1_interactiveListTable_next\")]")
+    @FindBy(xpath = "//a[contains(@id,\"interactiveListTable_next\")]")
     private WebElement nextPage;
 
-    @FindBy(id = "EIM_ListCaseSearchResults_1_interactiveListTable_processing")
+    @FindBy(xpath = "//div[contains(@id,\"interactiveListTable_processing\")]")
     private WebElement processingField;
 
     @FindBy(xpath = "//span[contains(@id,\"EIM_ListCaseSearchResults_1EIM__CasesList_AddNotes_Popoup\")]")
@@ -80,10 +83,10 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     @FindBy(xpath = "//span[contains(@id,\"EIM_buttonSection_14EIM_Toolbar_Item_1690_button80\")]")
     private WebElement myNotificationsButtonToolbar;
 
-    @FindBy(xpath = "//a[@class = \"fg-button ui-button ui-state-default next ui-state-disabled\"]")
+    @FindBy(xpath = "//a[contains(@id,\"interactiveListTable_next\")][contains(@class,\"disabled\")]")
     private WebElement nextPageDisabled;
 
-    @FindBy(xpath = "//a[@class = \"fg-button ui-button ui-state-default previous ui-state-disabled\"]")
+    @FindBy(xpath = "//a[contains(@id,\"interactiveListTable_previous\")][contains(@class,\"disabled\")]")
     private WebElement previousPageDisabled;
 
     @FindBy(xpath = "//input[contains(@class, \"ui-widget\") and contains(@title, \"Organization Unit\")]")
@@ -100,11 +103,16 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     }
 
     public void fillAllCasesFields(AllCases allCases) {
-        waits.waitForElementToBeClickableAndClick(supplementaryAttributesLabel);
-        waits.waitForElementVisibility(typeSubTypeDropDown);
+        waits.waitForElementVisibility(caseIdentifierTextbox);
+        if (utils.isElementPresent(revealSuppAttrButton)) {
+            revealSuppAttrButton.click();
+        }
+        utils.fillTextField(caseNameTextbox, allCases.getCaseName());
+        utils.fillTextField(caseIdentifierTextbox, allCases.getCaseIdentifier());
         utils.selectElementByVisibleText(typeSubTypeDropDown, allCases.getTypeSubType());
         utils.fillTextField(createdBetweenFromTextbox, allCases.getCreatedBetweenFrom());
         utils.selectElementByVisibleText(statusDropDown, allCases.getStatus());
+        utils.selectElementByVisibleText(organizationUnitDropDown, allCases.getOrgUnit());
     }
 
     private boolean isCaseUnlocked(WebElement row) {
@@ -151,6 +159,12 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
 
     public void goToCreateNewCase() {
         waits.waitForElementToBeClickableAndClick(createNewCaseButtonToolbar);
+    }
+
+    public boolean isAnyCaseDisplayed() {
+        waitForProcessingToFinish();
+        waits.waitForElementVisibility(casesTable);
+        return utils.isElementPresent(By.xpath("//tr[1]/td[contains(@class, \"CASE_NAME\")]/a"));
     }
 
     public void chooseElementFromOrgUnit(String value) {

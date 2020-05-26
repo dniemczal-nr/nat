@@ -70,16 +70,16 @@ Feature: 21 My Alerts Screen
     And I open menu item: "Group Work->All Alerts"
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value      |
-      | Created Between (From) | 01/01/2000 |
+      | Created Between (From) | 01/01/2018 |
       | Active/Inactive        | Active     |
       | Type/Sub-Type          | AML        |
-    Then I select Assign to me option for an unlocked alert
+    Then I select Assign to me option for an unlocked alert on All Alerts screen
     When I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     And I click on the first not locked alert from the search results list on the My Alerts screen
-    And I click on the Assign button on the My Alerts screen
-    And I search for "admin lastname" Name in Find User section
-    And I select "admin lastname" from search results list in Matching Users section
+    And I click on "Assign" mass action button on My Alerts screen
+    And I search for "admin lastname" Name in Find User section on EIM Search User screen
+    And I select "admin lastname" from search results list in Matching Users section on EIM Search User screen
     And I add comment in Action Comment Section and click Save button
     Then The success message is displayed on the My Alerts screen
     And I am on Main Menu
@@ -98,7 +98,7 @@ Feature: 21 My Alerts Screen
   @MyAlertsScreenGeneric
   @MyAlertsScreenWLM
   @EBE000320-625
-  Scenario Outline: 21-4 Verify that logged <User> can see TSS alerts in status <Status> on <View> View
+  Scenario Outline: 21-4 Verify that logged <User Role> can see TSS alerts in status <Status> on <View> View
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -111,25 +111,27 @@ Feature: 21 My Alerts Screen
       | Type/Sub-Type          | Filtering Transactions |
       | Alert Source           | Real Time              |
     Then I see "Assign" link in Matching Alerts section
-    When I select an unlocked alert without "<Name>" value in Assigned to column
-    And I click on "Assign" mass action link
-    And I search for "<Name>" Name in Find User section
-    And I select "<Name>" from search results list in Matching Users section
+    When I select an unlocked alert without "<Name>" value in Assigned to column on All Alerts screen
+    And I click on "Assign" mass action button on My Alerts screen
+    And I search for "<Name>" Name in Find User section on EIM Search User screen
+    And I select "<Name>" from search results list in Matching Users section on EIM Search User screen
     And I populate mandatory fields on Action Comment Section and click Save button
     When I am on Main Menu
     And I log out
     When I open NetReveal Environment
-    And I log into NetReveal as "<User>"
+    And I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     And I switch My Alerts screen view to "<View>"
-    And I set Created Between From date to "01/01/2018" on My Alerts screen
+    And I provide and submit a search criteria on My Alerts screen:
+      | field                  | value      |
+      | Created Between (From) | 01/01/2018 |
     Then I see alert in status "<Status>" on My Alerts screen
     And I am on Main Menu
     And I log out
 
     Examples:
-      | User                                          | Status           | View               | Name                                 |
+      | User Role                                     | Status           | View               | Name                                 |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | New              | Generic            | A L1_ON                              |
       | WLM Real-Time L1 Investigator (4-eyes OFF)    | New              | Generic            | A L1_OFF                             |
       | WLM Real-Time L1 Investigator 4-eyes Required | New              | Generic            | A wlm_l1_investigator_4eyes_required |
@@ -164,8 +166,8 @@ Feature: 21 My Alerts Screen
   @MyAlertsScreenGeneric
   @MyAlertsScreenWLM
   @EBE000320-622
-  Scenario Outline: 21-7 Verify that logged user with <User> role cannot perform <Action> mass action on alerts on <View> View
-    When I log into NetReveal as "<User>"
+  Scenario Outline: 21-7 Verify that logged user with <User Role> role cannot perform <Action> mass action on alerts on <View> View
+    When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     And I switch My Alerts screen view to "<View>"
@@ -174,7 +176,7 @@ Feature: 21 My Alerts Screen
     And I log out
 
     Examples:
-      | User                                          | Action      | View               |
+      | User Role                                     | Action      | View               |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | Key Actions | Generic            |
       | WLM Real-Time L1 Investigator (4-eyes OFF)    | Key Actions | Generic            |
       | WLM Real-Time L1 Investigator 4-eyes Required | Key Actions | Generic            |
@@ -198,8 +200,8 @@ Feature: 21 My Alerts Screen
   @MyAlertsScreenGeneric
   @EBE000320-623
   @EBE000320-625
-  Scenario Outline: 21-15 Verify that logged user with <User> role cannot perform <Actions> mass action on alerts on <View> View
-    When I log into NetReveal as "<User>"
+  Scenario Outline: 21-15 Verify that logged user with <User Role> role cannot perform <Actions> mass action on alerts on <View> View
+    When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     And I switch My Alerts screen view to "<View>"
@@ -208,7 +210,7 @@ Feature: 21 My Alerts Screen
     And I log out
 
     Examples:
-      | User                                          | Actions           | View               |
+      | User Role                                     | Actions           | View               |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | Add Note          | Generic            |
       | WLM Real-Time L1 Investigator (4-eyes OFF)    | Add Note          | Generic            |
       | WLM Real-Time L1 Investigator 4-eyes Required | Add Note          | Generic            |
@@ -246,8 +248,8 @@ Feature: 21 My Alerts Screen
   @MyCasesButton
   @CreateNewCaseButton
   @EBE000320-625
-  Scenario Outline: 21-16 Verify that logged user with <User> role can't see <Button> button in EIM: My Alerts screen toolbar
-    When I log into NetReveal as "<User>"
+  Scenario Outline: 21-16 Verify that logged user with <User Role> role can't see <Button> button in EIM: My Alerts screen toolbar
+    When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     Then I don't see "<Button>" button in Toolbar section on My Alerts screen
@@ -255,7 +257,7 @@ Feature: 21 My Alerts Screen
     And I log out
 
     Examples:
-      | User                                          | Button          |
+      | User Role                                     | Button          |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | My Cases        |
       | WLM Real-Time L1 Investigator (4-eyes OFF)    | My Cases        |
       | WLM Real-Time L1 Investigator 4-eyes Required | My Cases        |
@@ -341,13 +343,15 @@ Feature: 21 My Alerts Screen
   @NetReveal
   @P2
   @EBE000320-1520
-  Scenario Outline: 21-18 Verify that filtering by given Organization Unit works correctly in the My Alerts section on the My Active Alerts screen
+  Scenario Outline: 21-18 Verify that filtering by given Organization Unit works correctly in the My Alerts section on the My Alerts screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     And I switch My Alerts screen view to "<View>"
-    And I search alerts by creation date from: "01/01/2018" on the My Active Alerts screen
-    Then I filter the search results by given Organization Unit and I see corresponding alerts on the My Active Alerts screen:
+    And I provide and submit a search criteria on My Alerts screen:
+      | field                  | value      |
+      | Created Between (From) | 01/01/2018 |
+    Then I filter the search results by given Organization Unit and I see corresponding alerts on the My Alerts screen:
       | Nordea Bank Denmark                |
       | Nordea Bank Denmark - CBB          |
       | Nordea Bank Denmark - Employee     |

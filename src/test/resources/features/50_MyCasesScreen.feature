@@ -82,11 +82,11 @@ Feature: 50 My Cases Screen
   @NetReveal
   @P2
   @EBE000320-1520
-  Scenario: 50-2 Verify that filtering by given Organization Unit works correctly in the My Cases section on the My Active Cases screen
+  Scenario: 50-2 Verify that filtering by given Organization Unit works correctly in the My Cases section on the My Cases screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->My Active Cases"
-    Then I filter the search results by given Organization Unit and I see corresponding cases on the My Active Cases screen:
+    Then I filter the search results by given Organization Unit and I see corresponding cases on the My Cases screen:
       | Nordea Bank Denmark                |
       | Nordea Bank Denmark - CBB          |
       | Nordea Bank Denmark - Employee     |

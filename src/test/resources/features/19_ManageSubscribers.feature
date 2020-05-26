@@ -26,11 +26,11 @@ Feature: 19 Manage Subscribers
     When I log into NetReveal as "<User1>"
     And I am on Main Menu
     And I open menu item: "Administration->Queuing and Routing->Manage Subscribers"
-    And I search for "<User2>" Name and "WLM Investigation Group" in Search for Users section
-    And I select "<User2>" from search results list in Matching Users section
-    Then I make sure "<Queue>" is not already subscribed
-    When I choose "<Queue>" from Candidate Queues section and click Subscribe button
-    Then I see that "<Queue>" is now visible in Subscribed Queues section
+    And I search for "<User2>" Name and "WLM Investigation Group" in Search for Users section on Manage Subscribers screen
+    And I select "<User2>" from search results list in Matching Users section on EIM Search User screen
+    Then I make sure "<Queue>" is not already subscribed on Manage Subscribers screen
+    When I choose "<Queue>" from Candidate Queues section and click Subscribe button on Manage Subscribers screen
+    Then I see that "<Queue>" is now visible in Subscribed Queues section on Manage Subscribers screen
     And I am on Main Menu
     And I log out
 
@@ -53,11 +53,11 @@ Feature: 19 Manage Subscribers
     When I log into NetReveal as "<User1>"
     And I am on Main Menu
     And I open menu item: "Administration->Queuing and Routing->Manage Subscribers"
-    And I search for "<User2>" Name and "WLM Investigation Group" in Search for Users section
-    And I select "<User2>" from search results list in Matching Users section
-    Then I make sure "<Queue>" is not already unsubscribed
-    When I choose "<Queue>" from Subscribed Queues section and click Unsubscribe button
-    Then I see that "<Queue>" is now visible in Candidate Queues section
+    And I search for "<User2>" Name and "WLM Investigation Group" in Search for Users section on Manage Subscribers screen
+    And I select "<User2>" from search results list in Matching Users section on EIM Search User screen
+    Then I make sure "<Queue>" is not already unsubscribed on Manage Subscribers screen
+    When I choose "<Queue>" from Subscribed Queues section and click Unsubscribe button on Manage Subscribers screen
+    Then I see that "<Queue>" is now visible in Candidate Queues section on Manage Subscribers screen
     And I am on Main Menu
     And I log out
 

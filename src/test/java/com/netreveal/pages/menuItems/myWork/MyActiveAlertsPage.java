@@ -1,6 +1,7 @@
 package com.netreveal.pages.menuItems.myWork;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import com.netreveal.support.MyAlerts;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -28,65 +29,53 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
             + "Item_ContextSwitch_Alert\")]")
     private WebElement watchListManagerViewButton;
 
-    @FindBy(xpath = sGenericTableXpath)
-    private WebElement genericViewTable;
+    @FindBy(xpath = "//table[contains(@id,\"interactiveListTable\")]/tbody")
+    private WebElement alertsTable;
 
-    @FindBy(xpath = sWlmTableXpath)
-    private WebElement wlmViewTable;
+    @FindBy(xpath = "//div[contains(@id,\"interactiveListTable_processing\")]")
+    private WebElement processingField;
 
-    @FindBy(id = "EIM_MyAlertsSearchResults_interactiveListTable_processing")
-    private WebElement genericProcessingField;
+    @FindBy(xpath = "//input[@name=\"ALERT_IDENTIFIER\"]")
+    private WebElement alertIdTextBox;
 
-    @FindBy(id = "NORD_WLM_MyAlertsSearchResults_interactiveListTable_processing")
-    private WebElement wlmProcessingField;
+    @FindBy(xpath = "//select[@name=\"STATUS_ID\"]")
+    private WebElement statusDropDown;
 
-    @FindBy(id = "EIM_MyAlertsSearchResults_interactiveListTable_next")
-    private WebElement nextPageGeneric;
+    @FindBy(xpath = "//select[@name=\"AT_DATASOURCE_ID\"]")
+    private WebElement dataSourceDropDownWlm;
 
-    @FindBy(id = "NORDWLM_MyAlertsSearchResults_interactiveListTable_next")
-    private WebElement nextPageWlm;
+    @FindBy(xpath = "//select[contains(@id, \"AlertsSearch__DOMAIN_ID\")]")
+    private WebElement typeSubTypeDropDown;
 
-    @FindBy(xpath = "//span[contains(@id,\"EIM_MyAlertsSearchResultsEIM_Nutto_MyAlertCreateNewCaseLinkAlert\")]")
-    private WebElement linkToANewCaseButtonGeneric;
+    @FindBy(xpath = "//select[contains(@id, \"AlertsSearch__SOURCE_SYSTEM\")]")
+    private WebElement alertSourceDropDown;
 
-    @FindBy(xpath = "//span[contains(@id,\"EIM_MyAlertsSearchResultsEIM_MyAlert_LinkToExistingCase\")]")
-    private WebElement linkToAnExistingCaseButtonGeneric;
+    @FindBy(xpath = "//input[@name=\"SCENARIO\"]")
+    private WebElement scenarioTextboxGeneric;
 
-    @FindBy(xpath = "//span[contains(@id,\"EIM_MyAlertsSearchResultsEIM_LinkAlertToCurrentCase\")]")
-    private WebElement linkToTheCurrentCaseButtonGeneric;
+    @FindBy(xpath = "//input[@name=\"AT_MESSAGE_IDENTIFIER\"]")
+    private WebElement messageIdTextBoxWlm;
 
-    @FindBy(xpath = "//span[contains(@id,\"EIM_MyAlertsSearchResultsEIM__AlertsList_AddNote_Popup\")]")
-    private WebElement addNoteButtonGeneric;
+    @FindBy(xpath = "//span[contains(@id,\"CreateNewCaseLinkAlert\")]//img")
+    private WebElement linkToANewCaseButton;
 
-    @FindBy(xpath = "//span[contains(@id,\"EIM_AlertsSearchResultsEIM_MyAlert_Email\")]")
-    private WebElement sendEmailButtonGeneric;
+    @FindBy(xpath = "//span[contains(@id,\"LinkToExistingCase\")]")
+    private WebElement linkToAnExistingCaseButton;
 
-    @FindBy(xpath = "//span[contains(@id,\"EIM_AlertsSearchResultsEIM_AlertSearchNotify\")]")
-    private WebElement sendNotificationButtonGeneric;
+    @FindBy(xpath = "//span[contains(@id,\"LinkAlertToCurrentCase\")]")
+    private WebElement linkToTheCurrentCaseButton;
 
-    @FindBy(xpath = "//span[contains(@id,\"EIM_AlertsSearchResultsEIM_CreateNewTask\")]")
-    private WebElement createNewTaskButtonGeneric;
+    @FindBy(xpath = "//span[contains(@id,\"EIM__AlertsList_AddNote_Popup\")]")
+    private WebElement addNoteButton;
 
-    @FindBy(xpath = "//span[contains(@id,\"WLM_MyAlertsSearchResultsEIM_Nutto_MyAlertCreateNewCaseLinkAlert\")]")
-    private WebElement linkToANewCaseButtonWlm;
+    @FindBy(xpath = "//span[contains(@id,\"EIM_MyAlert_Email\")]")
+    private WebElement sendEmailButton;
 
-    @FindBy(xpath = "//span[contains(@id,\"WLM_MyAlertsSearchResultsEIM_MyAlert_LinkToExistingCase\")]")
-    private WebElement linkToAnExistingCaseButtonWlm;
+    @FindBy(xpath = "//span[contains(@id,\"SendNotification\")]")
+    private WebElement sendNotificationButton;
 
-    @FindBy(xpath = "//span[contains(@id,\"WLM_MyAlertsSearchResultsEIM_LinkAlertToCurrentCase\")]")
-    private WebElement linkToTheCurrentCaseButtonWlm;
-
-    @FindBy(xpath = "//span[contains(@id,\"NORD_WLM_MyAlertsSearchResultsEIM__AlertsList_AddNote_Popup\")]")
-    private WebElement addNoteButtonWlm;
-
-    @FindBy(xpath = "//span[contains(@id,\"EIM_AlertsSearchResultsEIM_MyAlert_Email\")]")
-    private WebElement sendEmailButtonWlm;
-
-    @FindBy(xpath = "//span[contains(@id,\"EIM_AlertsSearchResultsEIM_AlertSearchNotify\")]")
-    private WebElement sendNotificationButtonWlm;
-
-    @FindBy(xpath = "//span[contains(@id,\"EIM_AlertsSearchResultsEIM_CreateNewTask\")]")
-    private WebElement createNewTaskButtonWlm;
+    @FindBy(xpath = "//span[contains(@id,\"EIM_CreateNewTask\")]")
+    private WebElement createNewTaskButton;
 
     @FindBy(xpath = "//span[contains(@id,\"EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1683\")]")
     private WebElement myCasesButtonToolbar;
@@ -109,6 +98,9 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
     @FindBy(className = "minMaxButton")
     private WebElement minMaxButton;
 
+    @FindBy(xpath = "//input[contains(@id, \"MyAlertsSearch\")][contains(@id, \"CreatedBetween__FROM\")]")
+    private WebElement createdBetweenFrom;
+
     @FindBy(xpath = "//a[@class=\"minMaxButton\" and @title=\"Maximise\"]")
     private WebElement maximiseButton;
 
@@ -121,26 +113,39 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
     @FindBy(id = "Search_spanicon")
     private WebElement searchButton;
 
-    @FindBy(xpath = "//a[@class='fg-button ui-button ui-state-default next ui-state-disabled']")
+    @FindBy(xpath = "//span[contains(@class, \"SectionDivider \") and contains(text(), \"Core Attributes\")]")
+    private WebElement coreAttributesLabel;
+
+    @FindBy(xpath = "//a[contains(@id, \"FilterMyAlertsDetails\")]//img[contains(@src, \"plus\")]")
+    private WebElement revealCoreAttrButtonGeneric;
+
+    @FindBy(xpath = "//a[contains(@id, \"WLM_AlertsSearch_CoreAttr_Static\")]//img[contains(@src, \"plus\")]")
+    private WebElement revealCoreAttrButtonWlm;
+
+    @FindBy(xpath = "//a[contains(@id, 'Linked')]//img[contains(@src, 'plus')]")
+    private WebElement revealLinkedToButton;
+
+    @FindBy(xpath = "//a[contains(@id, \"SupplementaryAttr\")]//img[contains(@src, \"plus\")]")
+    private WebElement revealSuppAttrButton;
+
+    @FindBy(xpath = "//a[contains(@id,\"interactiveListTable_next\")]")
+    private WebElement nextPage;
+
+    @FindBy(xpath = "//a[contains(@id,\"interactiveListTable_next\")][contains(@class,\"disabled\")]")
     private WebElement nextPageDisabled;
 
-    @FindBy(xpath = "//span[contains(@id, \"AssignAlert\")]")
+    @FindBy(xpath = "//span[contains(@id,\"AssignAlert\")]")
     private WebElement assignButton;
 
     @FindBy(xpath = "//div[@class=\"success\" and contains(text(), \"Workflow action completed\")]")
     private WebElement workflowActionCompletedNotification;
 
-    @FindBy(xpath = "//table[contains(@id,\"interactiveListTable\")]/tbody")
-    private WebElement alertsTable;
-
-    @FindBy(xpath = "//a[contains(@id,\"interactiveListTable_next\")]")
-    private WebElement nextPage;
-
     @FindBy(xpath = "//select[@name=\"ORGUNIT_ID\" and contains(@id, \"ORGUNIT_ID\")]")
     private WebElement orgUnitDropdown;
 
-    @FindBy(xpath = "//a[contains(@id, \"SupplementaryAttr\") and img[contains(@src, \"plus\")]]")
-    private WebElement revealSuppAttrButton;
+    @FindBy(xpath = "//div[contains(@id, \"outerSection\") and contains(@id, \"MyAlertsSearch\")"
+            + " and not(contains(@id, \"Results\"))]")
+    private WebElement searchMyAlertsSection;
 
     @FindBy(xpath = "//input[contains(@class, \"ui-widget\") and contains(@title, \"Organization Unit\")]")
     private WebElement orgUnitTextField;
@@ -151,31 +156,20 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
     @FindBy(xpath = "//a[contains(@id, \"interactiveListTable\")]/span[text()=\"Organization Unit\"]")
     private WebElement orgUnitButtonOnShowHideColumnsList;
 
-    private static final String sNextPageDisabledXpath = "//a[@class='fg-button ui-button ui-state-default next "
-            + "ui-state-disabled']";
-
-    private static final String sGenericTableXpath = "//table[@id=\"EIM_MyAlertsSearchResults_interactiveListTable\"]"
-            + "//tbody";
-
-    private static final String sWlmTableXpath = "//table[@id=\"NORD_WLM_MyAlertsSearchResults_interactiveListTable\"]"
-            + "//tbody";
-
     public String getActualViewName() {
         return viewButton.getText();
     }
 
     public void changeView(String viewName) {
-        waits.waitForElementVisibility(viewButton);
-        if (!getActualViewName().contains(viewName)) {
+        waits.waitForElementVisibility(alertsTable);
+        if (utils.isElementPresent(viewButton) && !getActualViewName().contains(viewName)) {
             showPossibleViewsButton.click();
             switch (viewName) {
                 case "Generic":
-                    waits.waitForElementVisibility(genericViewButton);
-                    genericViewButton.click();
+                    waits.waitForElementToBeClickableAndClick(genericViewButton);
                     break;
                 case "Watch List Manager":
-                    waits.waitForElementVisibility(watchListManagerViewButton);
-                    watchListManagerViewButton.click();
+                    waits.waitForElementToBeClickableAndClick(watchListManagerViewButton);
                     break;
                 default:
                     System.out.println("Available views: Generic, Watch List Manager");
@@ -184,85 +178,49 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
         }
     }
 
-    public boolean checkIfElementIsPresent(String viewName, String element) {
-        boolean isPresent;
-        switch (viewName) {
-            case "Generic":
-                isPresent = checkIfElementIsPresentGenericView(element);
-                break;
-            case "Watch List Manager":
-                isPresent = checkIfElementIsPresentWlmView(element);
-                break;
-            default:
-                isPresent = checkIfElementIsPresentToolbar(element);
-                break;
-        }
-        return isPresent;
-    }
-
-    private boolean checkIfElementIsPresentGenericView(String element) {
+    /**
+     * Available actions:
+     * Link to a new Case, Link to an existing Case, Link to the current Case,
+     * Add Note, Send Email, Send Notification, Create new Task, Assign
+     */
+    public boolean checkIfElementIsPresent(String element) {
         boolean isPresent = false;
         switch (element) {
             case "Link to a new Case":
-                isPresent = utils.isElementPresent(linkToANewCaseButtonGeneric);
+                isPresent = utils.isElementPresent(linkToANewCaseButton);
                 break;
             case "Link to an existing Case":
-                isPresent = utils.isElementPresent(linkToAnExistingCaseButtonGeneric);
+                isPresent = utils.isElementPresent(linkToAnExistingCaseButton);
                 break;
             case "Link to the current Case":
-                isPresent = utils.isElementPresent(linkToTheCurrentCaseButtonGeneric);
+                isPresent = utils.isElementPresent(linkToTheCurrentCaseButton);
                 break;
             case "Add Note":
-                isPresent = utils.isElementPresent(addNoteButtonGeneric);
+                isPresent = utils.isElementPresent(addNoteButton);
                 break;
             case "Send Email":
-                isPresent = utils.isElementPresent(sendEmailButtonGeneric);
+                isPresent = utils.isElementPresent(sendEmailButton);
                 break;
             case "Send Notification":
-                isPresent = utils.isElementPresent(sendNotificationButtonGeneric);
+                isPresent = utils.isElementPresent(sendNotificationButton);
                 break;
             case "Create new Task":
-                isPresent = utils.isElementPresent(createNewTaskButtonGeneric);
+                isPresent = utils.isElementPresent(createNewTaskButton);
+                break;
+            case "Assign":
+                isPresent = utils.isElementPresent(assignButton);
                 break;
             default:
                 System.out.println("Available actions: Link to a new Case, Link to an existing Case, "
-                        + "Link to the current Case, Add Note, Send Email, Send Notification, Create new Task");
+                        + "Link to the current Case, Add Note, Send Email, Send Notification, Create new Task, Assign");
         }
         return isPresent;
     }
 
-    private boolean checkIfElementIsPresentWlmView(String element) {
-        boolean isPresent = false;
-        switch (element) {
-            case "Link to a new Case":
-                isPresent = utils.isElementPresent(linkToANewCaseButtonWlm);
-                break;
-            case "Link to an existing Case":
-                isPresent = utils.isElementPresent(linkToAnExistingCaseButtonWlm);
-                break;
-            case "Link to the current Case":
-                isPresent = utils.isElementPresent(linkToTheCurrentCaseButtonWlm);
-                break;
-            case "Add Note":
-                isPresent = utils.isElementPresent(addNoteButtonWlm);
-                break;
-            case "Send Email":
-                isPresent = utils.isElementPresent(sendEmailButtonWlm);
-                break;
-            case "Send Notification":
-                isPresent = utils.isElementPresent(sendNotificationButtonWlm);
-                break;
-            case "Create new Task":
-                isPresent = utils.isElementPresent(createNewTaskButtonWlm);
-                break;
-            default:
-                System.out.println("Available actions: Link to a new Case, Link to an existing Case, "
-                        + "Link to the current Case, Add Note, Send Email, Send Notification, Create new Task");
-        }
-        return isPresent;
-    }
-
-    private boolean checkIfElementIsPresentToolbar(String element) {
+    /**
+     *
+     */
+    public boolean checkIfElementIsPresentToolbar(String element) {
         boolean isPresent = false;
         switch (element) {
             case "My Cases":
@@ -290,20 +248,57 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
         return isPresent;
     }
 
+    /**
+     * Available actions:
+     * Link to a new Case, Link to an existing Case, Link to the current Case,
+     * Add Note, Send Email, Send Notification, Create new Task, Assign
+     */
+    public void performMassActionInMatchingAlertsSection(String element) {
+        switch (element) {
+            case "Link to a new Case":
+                waits.waitForElementToBeClickableAndClick(linkToANewCaseButton);
+                break;
+            case "Link to an existing Case":
+                waits.waitForElementToBeClickableAndClick(linkToAnExistingCaseButton);
+                break;
+            case "Link to the current Case":
+                waits.waitForElementToBeClickableAndClick(linkToTheCurrentCaseButton);
+                break;
+            case "Add Note":
+                waits.waitForElementToBeClickableAndClick(addNoteButton);
+                break;
+            case "Send Email":
+                waits.waitForElementToBeClickableAndClick(sendEmailButton);
+                break;
+            case "Send Notification":
+                waits.waitForElementToBeClickableAndClick(sendNotificationButton);
+                break;
+            case "Create new Task":
+                waits.waitForElementToBeClickableAndClick(createNewTaskButton);
+                break;
+            case "Assign":
+                waits.waitForElementToBeClickableAndClick(assignButton);
+                break;
+            default:
+                System.out.println("Available actions: Link to a new Case, Link to an existing Case, "
+                        + "Link to the current Case, Add Note, Send Email, Send Notification, Create new Task, Assign");
+        }
+    }
+
     private void waitForProcessingToFinish() {
-        String viewName = getActualViewName();
         try {
-            waits.waitForElementVisibility(getProcessingFieldByView(viewName));
-            waits.waitForElementInvisibility(getProcessingFieldByView(viewName));
+            waits.waitForElementVisibility(processingField);
+            waits.waitForElementInvisibility(processingField);
         } catch (Exception ignored) {
         }
     }
 
-    private boolean checkIfAnyAlertWithGivenStatusIsPresent(String status) {
+    public boolean isAnyAlertWithGivenStatusPresent(String status) {
+        waits.waitForElementVisibility(alertsTable);
         boolean isPresent = true;
         while (driver.findElements(By.xpath("//td[contains(text(),\"" + status + "\")]")).isEmpty()) {
-            if (!utils.isElementPresent(By.xpath(sNextPageDisabledXpath))) {
-                getNextPageButtonByView(getActualViewName()).click();
+            if (!utils.isElementPresent(nextPageDisabled)) {
+                nextPage.click();
                 waitForProcessingToFinish();
             } else {
                 isPresent = false;
@@ -313,99 +308,43 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
         return isPresent;
     }
 
-    public boolean isAnyAlertWithGivenStatusPresent(String status) {
-        waits.waitForElementVisibility(getAlertsTableByView(getActualViewName()));
-        return checkIfAnyAlertWithGivenStatusIsPresent(status);
-    }
-
-    public void enterSearchCriteria(String date) {
-        waits.waitForElementToBeClickableAndClick(minMaxButton);
-        switch (getActualViewName()) {
-            case "View: Generic":
-                waits.waitForElementVisibility(createdBetweenFromGeneric);
-                createdBetweenFromGeneric.clear();
-                createdBetweenFromGeneric.sendKeys(date);
-                break;
-            case "View: Watch List Manager":
-                waits.waitForElementVisibility(createdBetweenFromWlm);
-                createdBetweenFromWlm.clear();
-                createdBetweenFromWlm.sendKeys(date);
-                break;
-            default:
-                break;
+    public void fillSearchMyAlertsFields(MyAlerts myAlerts) {
+        utils.maximiseSection(searchMyAlertsSection);
+        openCoreAttributesSection();
+        openLinkedToSection();
+        openSupplementaryAttributesSection();
+        waits.waitForElementVisibility(typeSubTypeDropDown);
+        utils.selectElementByVisibleText(typeSubTypeDropDown, myAlerts.getTypeSubType());
+        utils.fillTextField(createdBetweenFrom, myAlerts.getCreatedBetweenFrom());
+        utils.selectElementByVisibleText(alertSourceDropDown, myAlerts.getAlertSource());
+        utils.fillTextField(alertIdTextBox, myAlerts.getAlertId());
+        if (utils.isElementPresent(dataSourceDropDownWlm)) {
+            utils.selectElementByVisibleText(dataSourceDropDownWlm, myAlerts.getDataSource());
+            utils.fillTextField(messageIdTextBoxWlm, myAlerts.getMessageId());
         }
         searchButton.click();
     }
 
-    private WebElement getNextPageButtonByView(String viewName) {
-        WebElement nextPageButton;
-        switch (viewName) {
-            case "View: Generic":
-                nextPageButton = nextPageGeneric;
-                break;
-            case "View: Watch List Manager":
-                nextPageButton = nextPageWlm;
-                break;
-            default:
-                System.out.println("Available views: Generic, Watch List Manager");
-                nextPageButton = nextPageGeneric;
-                break;
+    private void openCoreAttributesSection() {
+        waits.waitForElementVisibility(coreAttributesLabel);
+        if (utils.isElementPresent(revealCoreAttrButtonGeneric)) {
+            revealCoreAttrButtonGeneric.click();
         }
-        return nextPageButton;
+        if (utils.isElementPresent(revealCoreAttrButtonWlm)) {
+            revealCoreAttrButtonWlm.click();
+        }
     }
 
-    private String getTableXpathByView(String viewName) {
-        String xPath = "";
-        switch (viewName) {
-            case "View: Generic":
-                xPath = sGenericTableXpath;
-                break;
-            case "View: Watch List Manager":
-                xPath = sWlmTableXpath;
-                break;
-            default:
-                System.out.println("Available views: Generic, Watch List Manager");
-                break;
+    private void openLinkedToSection() {
+        if (utils.isElementPresent(revealLinkedToButton)) {
+            revealLinkedToButton.click();
         }
-        return xPath;
     }
 
-    private WebElement getAlertsTableByView(String viewName) {
-        WebElement alertsTable;
-        switch (viewName) {
-            case "View: Generic":
-                alertsTable = genericViewTable;
-                break;
-            case "View: Watch List Manager":
-                alertsTable = wlmViewTable;
-                break;
-            default:
-                System.out.println("Available views: Generic, Watch List Manager");
-                alertsTable = genericViewTable;
-                break;
+    private void openSupplementaryAttributesSection() {
+        if (utils.isElementPresent(revealSuppAttrButton)) {
+            revealSuppAttrButton.click();
         }
-        return alertsTable;
-    }
-
-    private WebElement getProcessingFieldByView(String viewName) {
-        WebElement processingField;
-        switch (viewName) {
-            case "View: Generic":
-                processingField = genericProcessingField;
-                break;
-            case "View: Watch List Manager":
-                processingField = wlmProcessingField;
-                break;
-            default:
-                System.out.println("Available views: Generic, Watch List Manager");
-                processingField = genericProcessingField;
-                break;
-        }
-        return processingField;
-    }
-
-    public void clickOnAssign() {
-        assignButton.click();
     }
 
     public void checkIfWorkflowActionWasSuccessfullyCompleted() {
