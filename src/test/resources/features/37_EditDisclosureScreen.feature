@@ -113,7 +113,6 @@ Feature: 37 Edit Disclosure Screen
   @P2
   @EBE000320-1218
   Scenario Outline: Verify that disclosure in status <Status> can not be deleted
-    Examples:
     Given I open NetReveal Environment
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -149,8 +148,8 @@ Feature: 37 Edit Disclosure Screen
     And I am on Main Menu
     And I open menu item: "Group Work->All Disclosures"
     And I provide and submit a search criteria on EIM Search Disclosures screen:
-      | field             | value            |
-      | Disclosure Status | <New Disclosure> |
+      | field             | value          |
+      | Disclosure Status | New Disclosure |
     And I open the first not locked case from matching disclosures on EIM Search Disclosures screen
     And I click on link with text: "Content"
     And I click on link with text: "Disclosures"
@@ -261,6 +260,7 @@ Feature: 37 Edit Disclosure Screen
   @NetReveal
   @P2
   @EBE000320-1218
+  Scenario: Verify that Approver is able to approve the disclosure by using the 'Approve' button on Edit Disclosure screen when Disclosure is in status 'Disclosure Pending Approval'
     Given I open NetReveal Environment
     When I log into NetReveal as "AML Supervisor"
     And I am on Main Menu
@@ -268,10 +268,10 @@ Feature: 37 Edit Disclosure Screen
     And I save first editable disclosure id on My Pending Disclosures screen
     And I start editing the first not locked disclosure My Pending Disclosures screen
     And I click "Approve Disclosure" on key action section on Edit Disclosure screen
-    And I fill decline form with following data on EIM Decline Disclosure screen:
-      | field   | value           |
-      | Reason  | Formatting      |
-      | Comment | Approve Comment |
+    And I fill approve form with following data on EIM Decline Disclosure screen:
+      | field   | value              |
+      | Reason  | Approve Disclosure |
+      | Comment | Approve Comment    |
     And I am on Main Menu
     And I log out
     And I log into NetReveal as "AML Investigator"
@@ -300,6 +300,7 @@ Feature: 37 Edit Disclosure Screen
   @NetReveal
   @P2
   @EBE000320-1218
+  Scenario: Verify that Edit Disclosure screen contains expected elements
     Given I open NetReveal Environment
     When I log into NetReveal as "AML Investigator"
     And I am on Main Menu

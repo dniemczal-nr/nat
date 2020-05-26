@@ -1,6 +1,5 @@
 package com.netreveal.pages;
 
-import com.netreveal.support.EimSearchCases;
 import com.netreveal.support.EimSearchSubjects;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;

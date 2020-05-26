@@ -12,6 +12,7 @@ public class EimSearchDisclosures {
                 break;
         }
     }
+
     public String getDisclosureStatus() {
         return disclosureStatus;
     }

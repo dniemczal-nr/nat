@@ -98,8 +98,11 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
     }
 
     public void clickKeyActionButton(String buttonText) {
-        waits.waitForElementVisibility(keyActionsSection);
-        keyActionsSection.findElement(By.xpath("//span[text()='" + buttonText + "']")).click();
+        waits.waitForElementToBeClickable(keyActionsSection);
+        utils.moveToElement(keyActionsSection);
+        utils.moveToElement(keyActionsSection.findElement(By.partialLinkText(buttonText)));
+        waits.waitForElementToBeClickableAndClick(keyActionsSection.findElement(By.xpath("//span[text()='"
+                + buttonText + "']")));
     }
 
     private void openCaseManagementSection() {
@@ -218,10 +221,12 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
     }
 
     public void editFirstDisclosure() {
+        waits.waitForElementVisibility(By.xpath("//div[contains(@class, 'screenCellContent') "
+                + "and @style ='opacity: 1;']"));
         waits.waitForElementVisibility(disclosuresTableBody);
         if (utils.isElementPresent(By.xpath("//tr[not(descendant::img) and contains(@id, 'row')]//a"))) {
             disclosuresTableBody.findElement(By.xpath("//tr[not(descendant::img) "
-                    + "and contains(@id, 'row')]//a")).click();
+                    + "and contains(@id, 'row')]//a[text()='Edit' or text()='File']")).click();
         } else {
             nextButton.click();
             utils.waitForTableProcessingToFinish();

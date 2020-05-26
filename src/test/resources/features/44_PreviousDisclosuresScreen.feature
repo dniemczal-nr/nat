@@ -50,7 +50,7 @@ Feature: 44 Previous Disclosures Screen
   @NetReveal
   @P2
   @EBE000320-1218
-  Scenario:
+  Scenario: Verify that Previous Disclosures is not available for a user with Investigator permissions
     When I log into NetReveal as "AML Investigator"
     And I am on Main Menu
     Then I cannot open menu item: "My Work->My Disclosures"

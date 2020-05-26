@@ -39,6 +39,8 @@ public class DisclosureNarrativePage extends CommonNetRevealPage<DisclosureNarra
     }
 
     public void createDisclosure(int numberOfCharacters) {
+        waits.waitForElementToBeClickable(editScript);
+        utils.selectElementByVisibleText(editScript, "Case Narrative");
         editExplanation.clear();
         editExplanation.sendKeys(RandomStringUtils.randomAlphabetic(numberOfCharacters));
         saveButton.click();

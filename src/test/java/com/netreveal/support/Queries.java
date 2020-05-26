@@ -386,8 +386,8 @@ public class Queries {
     }
 
     public String getDisclosureStatusById(String id) throws SQLException {
-        String strSelect = "SELECT STATUS FROM V_DFRM_CASES_DISCLOSURE_LIST \n" +
-                "WHERE DISCLOSURE_ID = '" + id + "'";
+        String strSelect = "SELECT STATUS FROM V_DFRM_CASES_DISCLOSURE_LIST \n"
+                + "WHERE DISCLOSURE_ID = '" + id + "'";
         String status = "";
         try (Connection connection = DatabaseConnection.getConnection()) {
             PreparedStatement stmt = connection.prepareStatement(strSelect);
@@ -400,9 +400,9 @@ public class Queries {
     }
 
     public boolean haveUserRole(String userName, String role) throws SQLException {
-        String strSelect = "SELECT COUNT(*) FROM V_USERS_LIST\n" +
-                "WHERE USER_NAME = '" + userName + " '\n" +
-                "AND ROLES = '" + role + "'";
+        String strSelect = "SELECT COUNT(*) FROM V_USERS_LIST\n"
+                + "WHERE USER_NAME = '" + userName + " '\n"
+                + "AND ROLES = '" + role + "'";
         int roles = 0;
         try (Connection connection = DatabaseConnection.getConnection()) {
             PreparedStatement stmt = connection.prepareStatement(strSelect);

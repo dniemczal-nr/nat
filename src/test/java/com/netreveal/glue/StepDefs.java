@@ -96,6 +96,10 @@ public class StepDefs {
     private EimMyDisclosuresPage eimMyDisclosuresPage;
     private EimSubmitDisclosureForApprovalPage eimSubmitDisclosureForApprovalPage;
     private InboxPage inboxPage;
+    private EimSubmitDisclosureForReworkPage eimSubmitDisclosureForReworkPage;
+    private EimApproveDisclosurePage eimApproveDisclosurePage;
+    private EimDeclineDisclosurePage eimDeclineDisclosurePage;
+    private EimFileDisclosurePage eimFileDisclosurePage;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -115,6 +119,14 @@ public class StepDefs {
             case "admin":
                 loginPage.loginToNetReveal(Config.getUserDataAdminUsername(),
                         Config.getUserDataAdminPassword(), 3);
+                break;
+            case "AML Investigator":
+                loginPage.loginToNetReveal(Config.getUserDataAmlInvestigatorUsername(),
+                        Config.getUserDataAmlInvestigatorPassword(), 3);
+                break;
+            case "MLRO":
+                loginPage.loginToNetReveal(Config.getUserDataMlroUsername(),
+                        Config.getUserDataMlroPassword(), 3);
                 break;
             case "WLM Real-Time L1 Investigator (4-eyes ON)":
                 loginPage.loginToNetReveal(Config.getUserDataWlmRtL1Investigator4EyesOnUsername(),
@@ -1915,7 +1927,8 @@ public class StepDefs {
         assertThat(disclosureNarrativePage.isKeyActionButtonVisible(buttonText)).isFalse();
     }
 
-    @Then("^I check that all users in the Approver dropdown have AML Supervisor role on EIM Submit Disclosure for Approval screen$")
+    @Then("^I check that all users in the Approver dropdown have AML Supervisor role on EIM Submit Disclosure "
+            + "for Approval screen$")
     public void iCheckThatAllUsersInTheApproverDropdownHaveAmlSupervisorRoleOnEIMSubmitDisclosureForApprovalScreen()
             throws SQLException {
         eimSubmitDisclosureForApprovalPage = EimSubmitDisclosureForApprovalPage.initPage();
@@ -1951,6 +1964,8 @@ public class StepDefs {
     public void iFillReworkFormWithFollowingDataOnEIMSubmitDisclosureForReworkScreen(DataTable dataTable) {
         simpleSupport = new SimpleSupport();
         simpleSupport.setEimSubmitDisclosure(dataTable.asMaps(String.class, String.class));
+        eimSubmitDisclosureForReworkPage = EimSubmitDisclosureForReworkPage.initPage();
+        eimSubmitDisclosureForReworkPage.fillActionCommentForm(simpleSupport.getEimSubmitDisclosure());
     }
 
     @When("^I open the case with saved disclosure id from matching disclosures on EIM Search Disclosures screen$")
@@ -1959,5 +1974,29 @@ public class StepDefs {
         eimSearchDisclosuresPage = EimSearchDisclosuresPage.initEimSearchDisclosuresPage();
         eimSearchDisclosuresPage.openCaseByDisclosureId(
                 eimSearchDisclosuresPage.scenarioDataContainer.getValue(disclosureId));
+    }
+
+    @When("^I fill decline form with following data on EIM Decline Disclosure screen:$")
+    public void iFillDeclineFormWithFollowingDataOnEIMDeclineDisclosureScreen(DataTable dataTable) {
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setEimSubmitDisclosure(dataTable.asMaps(String.class, String.class));
+        eimDeclineDisclosurePage = EimDeclineDisclosurePage.initPage();
+        eimDeclineDisclosurePage.fillActionCommentForm(simpleSupport.getEimSubmitDisclosure());
+    }
+
+    @When("^I fill approve form with following data on EIM Decline Disclosure screen:$")
+    public void iFillApproveFormWithFollowingDataOnEIMDeclineDisclosureScreen(DataTable dataTable) {
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setEimSubmitDisclosure(dataTable.asMaps(String.class, String.class));
+        eimApproveDisclosurePage = EimApproveDisclosurePage.initPage();
+        eimApproveDisclosurePage.fillActionCommentForm(simpleSupport.getEimSubmitDisclosure());
+    }
+
+    @When("^I fill file form with following data on EIM File Disclosure screen:$")
+    public void iFillFileFormWithFollowingDataOnEIMFileDisclosureScreen(DataTable dataTable) {
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setEimSubmitDisclosure(dataTable.asMaps(String.class, String.class));
+        eimFileDisclosurePage = EimFileDisclosurePage.initPage();
+        eimFileDisclosurePage.fillActionCommentForm(simpleSupport.getEimSubmitDisclosure());
     }
 }

@@ -46,6 +46,7 @@ Feature: 47 Decline Disclosures Screen
   @ignore
   @NetReveal
   @P2
+    Scenario: Verify that Decline Disclosure is not available for a user with Investigator permissions
     When I log into NetReveal as "AML Investigator"
     And I am on Main Menu
     And I open menu item: "Group Work->All Disclosures"

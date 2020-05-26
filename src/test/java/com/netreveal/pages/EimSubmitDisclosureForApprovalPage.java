@@ -19,6 +19,9 @@ public class EimSubmitDisclosureForApprovalPage extends CommonNetRevealPage<EimS
     @FindBy(xpath = "//textarea[contains(@id, 'Comment')]")
     private WebElement commentField;
 
+    @FindBy(xpath = "//span[contains(@id, 'Perform')]")
+    private WebElement performButton;
+
     public static EimSubmitDisclosureForApprovalPage initPage() {
         return new EimSubmitDisclosureForApprovalPage().get();
     }
@@ -36,5 +39,6 @@ public class EimSubmitDisclosureForApprovalPage extends CommonNetRevealPage<EimS
         utils.selectElementByVisibleText(approverDropDown, eimSubmitDisclosure.getApprover());
         utils.selectElementByVisibleText(reasonDropDown, eimSubmitDisclosure.getReason());
         utils.fillTextField(commentField, eimSubmitDisclosure.getComment());
+        waits.waitForElementToBeClickableAndClick(performButton);
     }
 }

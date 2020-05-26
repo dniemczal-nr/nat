@@ -24,7 +24,7 @@ public class EimSearchDisclosuresPage extends CommonNetRevealPage<EimSearchDiscl
     }
 
     public void fillSearchForm(EimSearchDisclosures eimSearchDisclosures) {
-        waits.waitForElementVisibility(matchingDisclosures);
+        waits.waitForElementToBeClickable(disclosureStatus);
         utils.selectElementByVisibleText(disclosureStatus, eimSearchDisclosures.getDisclosureStatus());
         searchButton.click();
     }

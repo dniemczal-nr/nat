@@ -107,6 +107,7 @@ Feature: 36 Create Disclosure
   @ignore
   @NetReveal
   @P2
+    Scenario: Verify that Create Disclosure screen contains expected elements
     And I open menu item: "My Work->My Cases->Create Case"
     When I create a new case with the following data:
       | field             | value               |
