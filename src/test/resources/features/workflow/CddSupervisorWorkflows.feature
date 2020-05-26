@@ -51,6 +51,7 @@ Feature: As a CDD Supervisor I should be able to perform actions on cases in the
     And I assert that status of the alert is "Under Investigation" on WLM Alert Details page
     And I log out
 
+  @ignore
   @AXAGC-ElementsCheck
   Scenario: As a CDD Supervisor I should be able to see key actions on case in the status Under Investigation
     When I log into NetReveal as "test_cdd_supervisor"
@@ -69,6 +70,7 @@ Feature: As a CDD Supervisor I should be able to perform actions on cases in the
     And I assert that "Create disclosure" button is on WLM Alert Details page
     And I log out
 
+  @ignore
   @AXAGC-Deep
   Scenario: As a CDD Supervisor I should be able to perform Rework needed on case in the status Under Investigation
     When I log into NetReveal as "test_cdd_supervisor"
