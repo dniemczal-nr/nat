@@ -5,8 +5,6 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
-import java.sql.Timestamp;
-
 public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> {
     public static AccountDetailsPage initAccountDetailsPage() {
         return new AccountDetailsPage().get();
@@ -66,10 +64,6 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
     @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
     private WebElement searchButton;
 
-    private Timestamp timestamp = new Timestamp(System.currentTimeMillis());
-
-    String sampleText = "BEAST text " + timestamp;
-
     String sampleDate = "31/12/2022";
 
     public void navigateToTab(String tab) {
@@ -81,8 +75,8 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
         newExpiryDateTextFieldExemptions.clear();
         newExpiryDateTextFieldExemptions.sendKeys(sampleDate);
         commentsTextFieldExemptions.clear();
-        commentsTextFieldExemptions.sendKeys(sampleText);
-        scenarioDataContainer.putValue("sampleText", sampleText);
+        commentsTextFieldExemptions.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
+        scenarioDataContainer.putValue("sampleText", utils.getTextWithUniqueTimestamp("BEAST text"));
     }
 
     public void addOrUpdateChanges() {
@@ -99,8 +93,8 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
         newExpiryDateTextFieldMonitors.clear();
         newExpiryDateTextFieldMonitors.sendKeys(sampleDate);
         commentsTextFieldMonitors.clear();
-        commentsTextFieldMonitors.sendKeys(sampleText);
-        scenarioDataContainer.putValue("sampleText", sampleText);
+        commentsTextFieldMonitors.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
+        scenarioDataContainer.putValue("sampleText", utils.getTextWithUniqueTimestamp("BEAST text"));
     }
 
     public boolean isUpdatedMonitorsDataPresent() {
@@ -122,8 +116,8 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
 
     public void fillRequiredToCreateNewAlertFields() {
         waits.waitForElementVisibility(descriptionField);
-        descriptionField.sendKeys(sampleText);
-        scenarioDataContainer.putValue("sampleText", sampleText);
+        descriptionField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
+        scenarioDataContainer.putValue("sampleText", utils.getTextWithUniqueTimestamp("BEAST text"));
         waits.waitForElementToBeClickableAndClick(continueButton);
         scoreField.sendKeys("5");
         waits.waitForElementToBeClickableAndClick(saveButton);
@@ -148,10 +142,10 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
 
     public void fillRequiredToCreateNewCaseFields() {
         waits.waitForElementVisibility(caseNameField);
-        caseNameField.sendKeys(sampleText);
-        scenarioDataContainer.putValue("caseName", sampleText);
+        caseNameField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
+        scenarioDataContainer.putValue("caseName", utils.getTextWithUniqueTimestamp("BEAST text"));
         waits.waitForElementVisibility(caseDescriptionField);
-        caseDescriptionField.sendKeys(sampleText);
+        caseDescriptionField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
     }
 
     public boolean isRememberedCaseNamePresent() {

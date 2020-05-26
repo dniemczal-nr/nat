@@ -5,8 +5,6 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
-import java.sql.Timestamp;
-
 public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPartyDetailsPage> {
 
     @FindBy(xpath = "//a[contains(@title,'Add New Associated Information Item')]/img")
@@ -93,10 +91,6 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
     private WebElement searchButton;
 
-    private Timestamp timestamp = new Timestamp(System.currentTimeMillis());
-
-    private String sampleText = "BEAST text " + timestamp;
-
     private String sampleDate = "30/04/2025";
 
     public static AssociatedPartyDetailsPage initAssociatedPartyDetailsPage() {
@@ -121,8 +115,8 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         waits.waitForElementVisibility(dateChargedField);
         dateChargedField.sendKeys(sampleDate);
         waits.waitForElementVisibility(chargedOffenceField);
-        chargedOffenceField.sendKeys(sampleText);
-        scenarioDataContainer.putValue("sampleText", sampleText);
+        chargedOffenceField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
+        scenarioDataContainer.putValue("sampleText", utils.getTextWithUniqueTimestamp("BEAST text"));
     }
 
     public void clickSaveInformationButton() {
@@ -140,8 +134,8 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         waits.waitForElementVisibility(editArrestDetailsHeader);
         waits.waitForElementVisibility(chargedOffenceField);
         chargedOffenceField.clear();
-        chargedOffenceField.sendKeys(sampleText);
-        scenarioDataContainer.putValue("sampleText", sampleText);
+        chargedOffenceField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
+        scenarioDataContainer.putValue("sampleText", utils.getTextWithUniqueTimestamp("BEAST text"));
     }
 
     public void getDataFromChargedOffenceField() {
@@ -176,8 +170,8 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
 
     public void editName() {
         nameField.clear();
-        nameField.sendKeys(sampleText);
-        scenarioDataContainer.putValue("sampleText", sampleText);
+        nameField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
+        scenarioDataContainer.putValue("sampleText", utils.getTextWithUniqueTimestamp("BEAST text"));
     }
 
     public void clickUpdate() {
@@ -195,8 +189,8 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     }
 
     public void fillRequiredToAddNoteField() {
-        addNoteTextArea.sendKeys(sampleText);
-        scenarioDataContainer.putValue("sampleText", sampleText);
+        addNoteTextArea.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
+        scenarioDataContainer.putValue("sampleText", utils.getTextWithUniqueTimestamp("BEAST text"));
     }
 
     public void clickAddNoteButton() {
@@ -217,7 +211,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
 
     public void fillRequiredToCreateNewAlertFields() {
         waits.waitForElementVisibility(descriptionField);
-        descriptionField.sendKeys(sampleText);
+        descriptionField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
         waits.waitForElementToBeClickableAndClick(continueButton);
         scoreField.sendKeys("5");
         waits.waitForElementToBeClickableAndClick(saveButton);
@@ -250,10 +244,10 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
 
     public void fillRequiredToCreateNewCaseFields() {
         waits.waitForElementVisibility(caseNameField);
-        caseNameField.sendKeys(sampleText);
-        scenarioDataContainer.putValue("caseName", sampleText);
+        caseNameField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
+        scenarioDataContainer.putValue("caseName", utils.getTextWithUniqueTimestamp("BEAST text"));
         waits.waitForElementVisibility(caseDescriptionField);
-        caseDescriptionField.sendKeys(sampleText);
+        caseDescriptionField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
     }
 
     public void clickContinue() {

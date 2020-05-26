@@ -5,8 +5,6 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
-import java.sql.Timestamp;
-
 public class DelegatedDailyViewPage extends CommonNetRevealPage<DelegatedDailyViewPage> {
 
     @FindBy(xpath = "//span[contains(@id,'CaseTaskNewTask')]")
@@ -27,18 +25,14 @@ public class DelegatedDailyViewPage extends CommonNetRevealPage<DelegatedDailyVi
     @FindBy(xpath = "(//td[contains(@class,'UserNameResults')]/a)[1]")
     private WebElement firstDelegationResult;
 
-    private Timestamp timestamp = new Timestamp(System.currentTimeMillis());
-
-    private String sampleText = "BEAST text " + timestamp;
-
     public static DelegatedDailyViewPage initMyDelegatedTasksDelegatedDailyViewPage() {
         return new DelegatedDailyViewPage().get();
     }
 
     public void createNewTask() {
         waits.waitForElementToBeClickableAndClick(newTaskButton);
-        descriptionField.sendKeys(sampleText);
-        scenarioDataContainer.putValue("sampleText", sampleText);
+        descriptionField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
+        scenarioDataContainer.putValue("sampleText", utils.getTextWithUniqueTimestamp("BEAST text"));
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
 

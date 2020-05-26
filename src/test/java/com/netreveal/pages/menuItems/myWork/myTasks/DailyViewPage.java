@@ -5,8 +5,6 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
-import java.sql.Timestamp;
-
 public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
 
     @FindBy(xpath = "//span[contains(@id,'CaseTaskNewTask')]")
@@ -54,18 +52,14 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
     @FindBy(xpath = "(//td[contains(@class,'UserNameResults')]/a)[1]")
     private WebElement userGroupResult;
 
-    private Timestamp timestamp = new Timestamp(System.currentTimeMillis());
-
-    private String sampleText = "BEAST text " + timestamp;
-
     public static DailyViewPage initMyTasksDailyViewPage() {
         return new DailyViewPage().get();
     }
 
     public void createNewTask() {
         waits.waitForElementToBeClickableAndClick(newTaskButton);
-        descriptionField.sendKeys(sampleText);
-        scenarioDataContainer.putValue("sampleText", sampleText);
+        descriptionField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
+        scenarioDataContainer.putValue("sampleText", utils.getTextWithUniqueTimestamp("BEAST text"));
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
 
@@ -117,8 +111,8 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
     public void updateTaskDescription() {
         waits.waitForElementVisibility(editableDescriptionField);
         editableDescriptionField.clear();
-        editableDescriptionField.sendKeys(sampleText);
-        scenarioDataContainer.putValue("sampleText", sampleText);
+        editableDescriptionField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
+        scenarioDataContainer.putValue("sampleText", utils.getTextWithUniqueTimestamp("BEAST text"));
         waits.waitForElementToBeClickableAndClick(saveWhileEditingButton);
     }
 

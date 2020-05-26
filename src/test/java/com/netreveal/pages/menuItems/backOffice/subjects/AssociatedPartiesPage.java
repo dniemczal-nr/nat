@@ -5,8 +5,6 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
-import java.sql.Timestamp;
-
 public class AssociatedPartiesPage extends CommonNetRevealPage<AssociatedPartiesPage> {
 
     @FindBy(xpath = "//input[contains(@name,'ASSOCIATED_PARTY_NAME')]")
@@ -87,10 +85,6 @@ public class AssociatedPartiesPage extends CommonNetRevealPage<AssociatedParties
     @FindBy(xpath = "(//td[contains(@class,'SELECT_CASE')]/a)[1]")
     private WebElement firstCaseName;
 
-    private Timestamp timestamp = new Timestamp(System.currentTimeMillis());
-
-    private String sampleText = "BEAST text " + timestamp;
-
     public static AssociatedPartiesPage initAssociatedPartiesPage() {
         return new AssociatedPartiesPage().get();
     }
@@ -118,8 +112,8 @@ public class AssociatedPartiesPage extends CommonNetRevealPage<AssociatedParties
 
     public void fillRequiredField() {
         waits.waitForElementVisibility(newAssociatedPartyHeader);
-        associatedPartyLastNameField.sendKeys(sampleText);
-        scenarioDataContainer.putValue("sampleText", sampleText);
+        associatedPartyLastNameField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
+        scenarioDataContainer.putValue("sampleText", utils.getTextWithUniqueTimestamp("BEAST text"));
     }
 
     public void clickCreateAssociatedPartyButton() {
@@ -170,8 +164,8 @@ public class AssociatedPartiesPage extends CommonNetRevealPage<AssociatedParties
 
     public void fillRequiredToCreateNewAlertFields() {
         waits.waitForElementVisibility(descriptionField);
-        descriptionField.sendKeys(sampleText);
-        scenarioDataContainer.putValue("sampleText", sampleText);
+        descriptionField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
+        scenarioDataContainer.putValue("sampleText", utils.getTextWithUniqueTimestamp("BEAST text"));
         waits.waitForElementToBeClickableAndClick(continueButton);
         scoreField.sendKeys("5");
         waits.waitForElementToBeClickableAndClick(saveButton);
@@ -183,10 +177,10 @@ public class AssociatedPartiesPage extends CommonNetRevealPage<AssociatedParties
 
     public void fillRequiredToCreateNewCaseFields() {
         waits.waitForElementVisibility(createCaseNameField);
-        createCaseNameField.sendKeys(sampleText);
-        scenarioDataContainer.putValue("caseName", sampleText);
+        createCaseNameField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
+        scenarioDataContainer.putValue("caseName", utils.getTextWithUniqueTimestamp("BEAST text"));
         waits.waitForElementVisibility(caseDescriptionField);
-        caseDescriptionField.sendKeys(sampleText);
+        caseDescriptionField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
     }
 
     public void clickContinue() {

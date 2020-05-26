@@ -9,7 +9,6 @@ import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
-import java.sql.Timestamp;
 import java.util.List;
 import java.util.Map;
 
@@ -163,10 +162,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     @FindBy(xpath = "//span[contains(@id,'Send')]")
     private WebElement sendButton;
-
-    private Timestamp timestamp = new Timestamp(System.currentTimeMillis());
-
-    private String sampleText = "BEAST text " + timestamp;
 
     public void clickSearch() {
         if (utils.isElementPresent(searchButton)) {
@@ -583,8 +578,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public void fillNotificationMessage() {
         waits.waitForElementVisibility(notificationMessageField);
-        notificationMessageField.sendKeys(sampleText);
-        scenarioDataContainer.putValue("sampleText", sampleText);
+        notificationMessageField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
+        scenarioDataContainer.putValue("sampleText", utils.getTextWithUniqueTimestamp("BEAST text"));
     }
 
     public void selectUserToWhomNotificationWillBeSent(String user) {

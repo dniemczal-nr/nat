@@ -5,8 +5,6 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
-import java.sql.Timestamp;
-
 public class MinorGroupDetailsPage extends CommonNetRevealPage<MinorGroupDetailsPage> {
     public static MinorGroupDetailsPage initMinorGroupDetailsPage() {
         return new MinorGroupDetailsPage().get();
@@ -81,10 +79,6 @@ public class MinorGroupDetailsPage extends CommonNetRevealPage<MinorGroupDetails
     @FindBy(xpath = "//input[contains(@id,'interactiveListTable_EIM_AssignedTo')]")
     private WebElement caseAssignToFieldInSubSearcher;
 
-    private Timestamp timestamp = new Timestamp(System.currentTimeMillis());
-
-    private String sampleText = "BEAST test " + timestamp;
-
     public void getMinorGroupName() {
         waits.waitForElementVisibility(getHeader());
         String minorGroupName = minorGroupNameFromHeader.getAttribute("value");
@@ -128,8 +122,8 @@ public class MinorGroupDetailsPage extends CommonNetRevealPage<MinorGroupDetails
     public void fillDescriptionField() {
         waits.waitForElementVisibility(descriptionField);
         descriptionField.clear();
-        descriptionField.sendKeys(sampleText);
-        scenarioDataContainer.putValue("sampleText", sampleText);
+        descriptionField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
+        scenarioDataContainer.putValue("sampleText", utils.getTextWithUniqueTimestamp("BEAST text"));
         waits.waitForElementToBeClickableAndClick(updateMinorGroupDetailsButton);
     }
 
@@ -149,8 +143,8 @@ public class MinorGroupDetailsPage extends CommonNetRevealPage<MinorGroupDetails
 
     public void writeNote() {
         waits.waitForElementVisibility(addNoteHeader);
-        addNoteTextarea.sendKeys(sampleText);
-        scenarioDataContainer.putValue("sampleText", sampleText);
+        addNoteTextarea.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
+        scenarioDataContainer.putValue("sampleText", utils.getTextWithUniqueTimestamp("BEAST text"));
     }
 
     public void saveNote() {

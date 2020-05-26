@@ -20,6 +20,7 @@ Feature: Permissions - 047 - Alert - Link Associated Party To New Alert
     And I am getting Alert ID from main content on Alert Details Page
     And I navigate to "Subjects" tab on Alert Details Page
     And I navigate to "Other Associated Parties" Tab in Subjects Tab on Alert Details Page
+    And I select first checkbox on Alert Details Page
     Then I assert that remembered Associated Party is present on Alert Details Page
     When I select remembered Associated Party on Alert Details Page
     And I navigate to "Alerts" tab on Associated Party Details Page

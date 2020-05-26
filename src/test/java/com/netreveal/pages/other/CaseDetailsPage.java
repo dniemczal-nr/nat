@@ -6,7 +6,6 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
 import java.io.File;
-import java.sql.Timestamp;
 
 public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     public static CaseDetailsPage initCaseDetailsPage() {
@@ -248,10 +247,6 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     private String successLabelCorrect = "CFG-20009 - Workflow action completed. ";
 
-    private Timestamp timestamp = new Timestamp(System.currentTimeMillis());
-
-    private String sampleText = "BEAST text " + timestamp;
-
     public boolean verifyCaseCreatedSuccessfully() {
         return successLabel.getText().matches(successLabelCorrect);
     }
@@ -308,8 +303,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void fillDescriptionField() {
-        descriptionField.sendKeys(sampleText);
-        scenarioDataContainer.putValue("sampleText", sampleText);
+        descriptionField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
+        scenarioDataContainer.putValue("sampleText", utils.getTextWithUniqueTimestamp("BEAST text"));
         waits.waitForElementToBeClickableAndClick(updateCaseDetailsButton);
     }
 
@@ -420,8 +415,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public void fillRequiredToLinkCaseToNewMinorGroupField() {
         waits.waitForElementVisibility(minorGroupNameField);
-        minorGroupNameField.sendKeys(sampleText);
-        scenarioDataContainer.putValue("sampleText", sampleText);
+        minorGroupNameField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
+        scenarioDataContainer.putValue("sampleText", utils.getTextWithUniqueTimestamp("BEAST text"));
     }
 
     public boolean isCardLinkedCase() {
@@ -498,8 +493,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public void fillRequiredToAttachFileFields() {
         waits.waitForElementVisibility(documentNameField);
-        documentNameField.sendKeys(sampleText);
-        scenarioDataContainer.putValue("documentName", sampleText);
+        documentNameField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
+        scenarioDataContainer.putValue("documentName", utils.getTextWithUniqueTimestamp("BEAST text"));
         File file = new File(".\\TestFiles\\attachments\\BEAST.png");
         String absolutePath = file.getAbsolutePath();
         chooseFileButton.sendKeys(absolutePath);
@@ -517,7 +512,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public void makeSureThatCaseHasDescription() {
         if (descriptionField.getText().equals("")) {
-            descriptionField.sendKeys(sampleText);
+            descriptionField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
         }
     }
 
@@ -534,8 +529,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public void fillRequiredToAddPersonalAssociatedPartyField() {
         waits.waitForElementVisibility(associatedPartyLastNameField);
-        associatedPartyLastNameField.sendKeys(sampleText);
-        scenarioDataContainer.putValue("associatedPartyName", sampleText);
+        associatedPartyLastNameField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
+        scenarioDataContainer.putValue("associatedPartyName", utils.getTextWithUniqueTimestamp("BEAST text"));
     }
 
     public void clickSubmit() {
@@ -718,10 +713,10 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public void fillRequiredToCreateNewCaseFields() {
         waits.waitForElementVisibility(createCaseNameField);
-        createCaseNameField.sendKeys(sampleText);
-        scenarioDataContainer.putValue("caseName", sampleText);
+        createCaseNameField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
+        scenarioDataContainer.putValue("caseName", utils.getTextWithUniqueTimestamp("BEAST text"));
         waits.waitForElementVisibility(caseDescriptionField);
-        caseDescriptionField.sendKeys(sampleText);
+        caseDescriptionField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
     }
 
     public void clickLinkEmployeeToNewCaseIcon() {

@@ -1164,4 +1164,10 @@ public class GroupWorkStepDefs {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.navigateToTabInCaseDetailsTab(tabName);
     }
+
+    @When("^I select first checkbox on Alert Details Page$")
+    public void iSelectFirstCheckboxOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectFirstCheckbox();
+    }
 }
