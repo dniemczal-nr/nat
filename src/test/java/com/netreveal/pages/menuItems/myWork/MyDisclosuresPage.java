@@ -1,5 +1,6 @@
-package com.netreveal.pages;
+package com.netreveal.pages.menuItems.myWork;
 
+import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.ScenarioDataContainer;
 import org.openqa.selenium.By;
 import org.openqa.selenium.InvalidArgumentException;
@@ -8,12 +9,13 @@ import org.openqa.selenium.support.FindBy;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import static com.netreveal.support.ScenarioDataContainer.Property.disclosureIds;
 
-public class EimMyDisclosuresPage extends CommonNetRevealPage<EimMyDisclosuresPage> {
-    public static EimMyDisclosuresPage initEimMyDisclosuresPage() {
-        return new EimMyDisclosuresPage().get();
+public class MyDisclosuresPage extends CommonNetRevealPage<MyDisclosuresPage> {
+    public static MyDisclosuresPage initEimMyDisclosuresPage() {
+        return new MyDisclosuresPage().get();
     }
 
     @FindBy(xpath = "//tr[contains(@id, 'HeaderRow')]")
@@ -121,5 +123,17 @@ public class EimMyDisclosuresPage extends CommonNetRevealPage<EimMyDisclosuresPa
                     + "/preceding-sibling::td//input[@type = 'checkbox']");
             driver.findElement(xpath).click();
         }
+    }
+
+    public void clickActionButton(String button) {
+        By xpath = By.xpath("//div[@id = 'topButtons-NORDEIM_MyPendingDisclosures']/a/span[text() = '" + button + "']");
+        waits.waitForElementToBeClickableAndClick(xpath);
+    }
+
+    public List<String> getDisclosuresIds() {
+        By xpath = By.xpath("//td[contains(@class, 'DisclosureID')]");
+        List<WebElement> listOfWebElements = driver.findElements(xpath);
+
+        return listOfWebElements.stream().map(Object::toString).collect(Collectors.toList());
     }
 }

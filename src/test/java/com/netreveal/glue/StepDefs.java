@@ -19,6 +19,7 @@ import com.netreveal.pages.menuItems.watchlistManager.StandardListsPage;
 import com.netreveal.pages.userPages.UserDetailsPage;
 import com.netreveal.pages.userPages.UserGroupDetailsPage;
 import com.netreveal.pages.userPages.UserRoleDetailsPage;
+import com.netreveal.pages.workflowsRelatedPages.EimSubmitDisclosureForReworkPage;
 import com.netreveal.support.*;
 import com.util.Config;
 import cucumber.api.DataTable;
@@ -68,13 +69,13 @@ public class StepDefs {
     private DowJonesPFAPage dowJonesPFAPage;
     private EimActionCommentPage eimActionCommentPage;
     private EimActionEscalatePage eimActionEscalatePage;
-    private EimMyDisclosuresPage eimMyDisclosuresPage;
     private EimSearchAccountsPage eimSearchAccountsPage;
     private EimSearchAlertsPage eimSearchAlertsPage;
     private EimSearchCasesPage eimSearchCasesPage;
     private EimSearchDisclosuresPage eimSearchDisclosuresPage;
     private EimSearchSubjectsPage eimSearchSubjectsPage;
     private EimSearchTransactionsPage eimSearchTransactionsPage;
+    private EimSubmitDisclosureForReworkPage eimSubmitDisclosureForReworkPage;
     private FreeTextSearchPage freeTextSearchPage;
     private LoginPage loginPage;
     private MainMenuPage mainMenuPage;
@@ -82,6 +83,7 @@ public class StepDefs {
     private MinorGroupDetailsPage minorGroupDetailsPage;
     private MyActiveAlertsPage myActiveAlertsPage;
     private MyActiveCasesPage myActiveCasesPage;
+    private MyDisclosuresPage myDisclosuresPage;
     private RolesPage rolesPage;
     private SearchEimUserPage searchEimUserPage;
     private SendTestMessagePage sendTestMessagePage;
@@ -2020,45 +2022,45 @@ public class StepDefs {
 
     @Then("^I assert that toolbar contains button with name \"(.*)\" on My Disclosures screen$")
     public void iAssertThatToolbarContainsButtonWithNameOnMyDisclosuresScreen(String button) {
-        eimMyDisclosuresPage = EimMyDisclosuresPage.initEimMyDisclosuresPage();
-        assertThat(eimMyDisclosuresPage.getListOfToolbarButtons()).contains(button);
+        myDisclosuresPage = MyDisclosuresPage.initEimMyDisclosuresPage();
+        assertThat(myDisclosuresPage.getListOfToolbarButtons()).contains(button);
     }
 
     @Then("^I assert that toolbar contains button with label \"(.*)\" on My Disclosures screen$")
     public void iAssertThatToolbarContainsButtonWithLabelOnMyDisclosuresScreen(String label) {
         commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
-        assertThat(eimMyDisclosuresPage.getListOfToolbarButtonsLabels()).contains(label);
+        assertThat(myDisclosuresPage.getListOfToolbarButtonsLabels()).contains(label);
     }
 
     @When("^I go to tab \"(.*)\" on My Disclosures screen$")
     public void iGoToTabOnMyDisclosuresScreen(String tabName) {
-        eimMyDisclosuresPage = EimMyDisclosuresPage.initEimMyDisclosuresPage();
-        eimMyDisclosuresPage.goToTab(tabName);
+        myDisclosuresPage = MyDisclosuresPage.initEimMyDisclosuresPage();
+        myDisclosuresPage.goToTab(tabName);
     }
 
     @Then("^I assert that Pending Disclosures List contains column with name \"(.*)\" on My Disclosures screen$")
     public void iAssertThatPendingDisclosuresListContainsColumnWithNameOnMyDisclosuresScreen(String columnName) {
-        eimMyDisclosuresPage = EimMyDisclosuresPage.initEimMyDisclosuresPage();
-        assertThat(eimMyDisclosuresPage.getListOfTableColumns()).contains(columnName);
+        myDisclosuresPage = MyDisclosuresPage.initEimMyDisclosuresPage();
+        assertThat(myDisclosuresPage.getListOfTableColumns()).contains(columnName);
     }
 
     @Then("^I assert that Pending Disclosures List contains two columns with name \"(.*)\" on My Disclosures screen$")
     public void iAssertThatPendingDisclosuresListContainsTwoColumnsWithNameOnMyDisclosuresScreen(String columnsName) {
-        eimMyDisclosuresPage = EimMyDisclosuresPage.initEimMyDisclosuresPage();
-        int occurrences = Collections.frequency(eimMyDisclosuresPage.getListOfTableColumns(), columnsName);
+        myDisclosuresPage = MyDisclosuresPage.initEimMyDisclosuresPage();
+        int occurrences = Collections.frequency(myDisclosuresPage.getListOfTableColumns(), columnsName);
         assertThat(occurrences).isEqualTo(2);
     }
 
     @Then("^I assert that table contains hyperlink in cell for \"(.*)\" column on My Disclosures screen$")
     public void iAssertThatTableContainsHyperlinkInCellForColumnOnMyDisclosuresScreen(String columnName) {
-        eimMyDisclosuresPage = EimMyDisclosuresPage.initEimMyDisclosuresPage();
-        assertThat(eimMyDisclosuresPage.isHyperlinkPresent(columnName)).isTrue();
+        myDisclosuresPage = MyDisclosuresPage.initEimMyDisclosuresPage();
+        assertThat(myDisclosuresPage.isHyperlinkPresent(columnName)).isTrue();
     }
 
     @When("^I click on hyperlink from \"(.*)\" column on My Disclosures screen$")
     public void iClickOnHyperlinkFromColumnOnMyDisclosuresScreen(String columnName) {
-        eimMyDisclosuresPage = EimMyDisclosuresPage.initEimMyDisclosuresPage();
-        eimMyDisclosuresPage.clickOnLinkFromColumn(columnName);
+        myDisclosuresPage = MyDisclosuresPage.initEimMyDisclosuresPage();
+        myDisclosuresPage.clickOnLinkFromColumn(columnName);
     }
 
     @When("^I click on Back button on Common NetReveal screen$")
@@ -2069,12 +2071,37 @@ public class StepDefs {
 
     @When("^I save Disclosure ID values for first \"(.*)\" not locked disclosures on My Disclosures screen$")
     public void iSaveDisclosureIdValuesForFirstNotLockedDisclosuresOnMyDisclosuresScreen(int number) {
-        eimMyDisclosuresPage = EimMyDisclosuresPage.initEimMyDisclosuresPage();
-        eimMyDisclosuresPage.saveFirstNotLockedDisclosureIds(number);
+        myDisclosuresPage = MyDisclosuresPage.initEimMyDisclosuresPage();
+        myDisclosuresPage.saveFirstNotLockedDisclosureIds(number);
     }
 
     @When("^I select check boxes for saved disclosures on My Pending Disclosures screen$")
     public void iSelectCheckBoxesForSavedDisclosuresOnMyPendingDisclosuresScreen() throws Exception {
-        eimMyDisclosuresPage.selectCheckBoxesForSavedDisclosures();
+        myDisclosuresPage.selectCheckBoxesForSavedDisclosures();
+    }
+
+    @When("^I click on \"(.*)\" action button on My Pending Disclosures screen$")
+    public void iClickOnActionButtonOnMyPendingDisclosuresScreen(String buttonName) {
+        myDisclosuresPage = MyDisclosuresPage.initEimMyDisclosuresPage();
+        myDisclosuresPage.clickActionButton(buttonName);
+    }
+
+
+    @When("^I select \"(.*)\" from Reason dropdown on Submit Disclosure For Rework screen$")
+    public void iSelectFromReasonDropdownOnSubmitDisclosureForReworkScreen(String option) {
+        eimSubmitDisclosureForReworkPage = EimSubmitDisclosureForReworkPage.initEimSubmitDisclosureForReworkPage();
+        eimSubmitDisclosureForReworkPage.selectReason(option);
+    }
+
+    @When("^I enter a comment \"(.*)\" and submit on Submit Disclosure For Rework screen$")
+    public void iEnterACommentAndSubmitOnSubmitDisclosureForReworkScreen(String text) {
+        eimSubmitDisclosureForReworkPage.enterCommentAndSubmit(text);
+    }
+
+    @Then("^I assert that saved Disclosure Ids are not present anymore on My Pending Disclosures screen$")
+    public void iAssertThatSavedDisclosureIdsAreNotPresentAnymoreOnMyPendingDisclosuresScreen() throws Exception {
+        for (Object disclosureId : ScenarioDataContainer.getInstance().getValues(disclosureIds)) {
+            assertThat(myDisclosuresPage.getDisclosuresIds()).doesNotContain(disclosureId);
+        }
     }
 }
