@@ -1,7 +1,7 @@
 package com.netreveal.pages.other;
 
 import com.netreveal.pages.CommonNetRevealPage;
-import com.netreveal.support.User;
+import com.netreveal.support.pages.User;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;

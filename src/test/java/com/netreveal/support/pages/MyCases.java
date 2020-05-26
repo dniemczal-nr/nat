@@ -1,13 +1,9 @@
-package com.netreveal.support;
+package com.netreveal.support.pages;
 
-public class MyAlerts {
+public class MyCases {
     private String createBetweenFrom;
 
-    public String getCreateBetweenFrom() {
-        return createBetweenFrom;
-    }
-
-    void setValues(String field, String value) {
+    public void setValues(String field, String value) {
         switch (field) {
             case "Create Between From":
                 createBetweenFrom = value;
@@ -15,5 +11,9 @@ public class MyAlerts {
             default:
                 break;
         }
+    }
+
+    public String getCreateBetweenFrom() {
+        return createBetweenFrom;
     }
 }

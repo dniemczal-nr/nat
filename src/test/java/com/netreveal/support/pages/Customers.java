@@ -1,12 +1,11 @@
-package com.netreveal.support;
+package com.netreveal.support.pages;
 
 public class Customers {
-
     private String customerId;
     private String customerName;
     private String customerType;
 
-    void setValues(String field, String value) {
+    public void setValues(String field, String value) {
         switch (field) {
             case "ID Client":
             case "Customer ID":

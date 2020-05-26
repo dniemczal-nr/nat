@@ -8,7 +8,6 @@ import java.io.InputStream;
 import static com.util.Constants.sQueriesPath;
 
 public class Queries {
-
     public static String getQuery(String name) {
         InputStream stream = null;
         try {

@@ -1,4 +1,4 @@
-package com.netreveal.support;
+package com.netreveal.support.pages;
 
 public class CreateCase {
     private String name;
@@ -8,6 +8,34 @@ public class CreateCase {
     private String risk;
     private String caseReason;
     private String dueDate;
+
+    public void setValues(String field, String value) {
+        switch (field) {
+            case "Name":
+                name = value;
+                break;
+            case "Description":
+                description = value;
+                break;
+            case "Type/Sub-Type":
+                domainType = value;
+                break;
+            case "Organization Unit":
+                orgUnit = value;
+                break;
+            case "Risk":
+                risk = value;
+                break;
+            case "Case Reason":
+                caseReason = value;
+                break;
+            case "Due Date":
+                dueDate = value;
+                break;
+            default:
+                break;
+        }
+    }
 
     public String getRisk() {
         return risk;
@@ -36,33 +64,4 @@ public class CreateCase {
     public String getOrgUnit() {
         return orgUnit;
     }
-
-    void setValues(String field, String value) {
-        switch (field) {
-            case "Name":
-                name = value;
-                break;
-            case "Description":
-                description = value;
-                break;
-            case "Type/Sub-Type":
-                domainType = value;
-                break;
-            case "Organization Unit":
-                orgUnit = value;
-                break;
-            case "Risk":
-                risk = value;
-                break;
-            case "Case Reason":
-                caseReason = value;
-                break;
-            case "Due Date":
-                dueDate = value;
-                break;
-            default:
-                break;
-        }
-    }
-
 }

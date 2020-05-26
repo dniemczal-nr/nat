@@ -1,4 +1,4 @@
-package com.netreveal.support;
+package com.netreveal.support.pages;
 
 public class AllCases {
     private String caseIdentifier;
@@ -21,6 +21,73 @@ public class AllCases {
     private String accountName;
     private String customerId;
     private String accountId;
+
+    public void setValues(String field, String value) {
+        switch (field) {
+            case "Type/Sub-Type":
+                typeSubType = value;
+                break;
+            case "Case Identifier":
+                caseIdentifier = value;
+                break;
+            case "Case Name":
+                caseName = value;
+                break;
+            case "Status":
+                status = value;
+                break;
+            case "Priority":
+                priority = value;
+                break;
+            case "Created Between From":
+                createdBetweenFrom = value;
+                break;
+            case "Created Between To":
+                createdBetweenTo = value;
+                break;
+            case "Closed Between From":
+                closedBetweenFrom = value;
+                break;
+            case "Closed Between To":
+                closedBetweenTo = value;
+                break;
+            case "Alternate Identifier":
+                alternateIdentifier = value;
+                break;
+            case "Description":
+                description = value;
+                break;
+            case "Assigned To":
+                assignedTo = value;
+                break;
+            case "Organization Unit":
+                orgUnit = value;
+                break;
+            case "Risk":
+                risk = value;
+                break;
+            case "Customer Name":
+                customerName = value;
+                break;
+            case "Account Name":
+                accountName = value;
+                break;
+            case "Customer ID":
+                customerId = value;
+                break;
+            case "Account ID":
+                accountId = value;
+                break;
+            case "Employee ID":
+                employeeId = value;
+                break;
+            case "Employee Name":
+                employeeName = value;
+                break;
+            default:
+                break;
+        }
+    }
 
     public String getCaseIdentifier() {
         return caseIdentifier;
@@ -102,70 +169,4 @@ public class AllCases {
         return employeeId;
     }
 
-    void setValues(String field, String value) {
-        switch (field) {
-            case "Type/Sub-Type":
-                typeSubType = value;
-                break;
-            case "Case Identifier":
-                caseIdentifier = value;
-                break;
-            case "Case Name":
-                caseName = value;
-                break;
-            case "Status":
-                status = value;
-                break;
-            case "Priority":
-                priority = value;
-                break;
-            case "Created Between From":
-                createdBetweenFrom = value;
-                break;
-            case "Created Between To":
-                createdBetweenTo = value;
-                break;
-            case "Closed Between From":
-                closedBetweenFrom = value;
-                break;
-            case "Closed Between To":
-                closedBetweenTo = value;
-                break;
-            case "Alternate Identifier":
-                alternateIdentifier = value;
-                break;
-            case "Description":
-                description = value;
-                break;
-            case "Assigned To":
-                assignedTo = value;
-                break;
-            case "Organization Unit":
-                orgUnit = value;
-                break;
-            case "Risk":
-                risk = value;
-                break;
-            case "Customer Name":
-                customerName = value;
-                break;
-            case "Account Name":
-                accountName = value;
-                break;
-            case "Customer ID":
-                customerId = value;
-                break;
-            case "Account ID":
-                accountId = value;
-                break;
-            case "Employee ID":
-                employeeId = value;
-                break;
-            case "Employee Name":
-                employeeName = value;
-                break;
-            default:
-                break;
-        }
-    }
 }

@@ -1,7 +1,7 @@
 package com.netreveal.pages.menuItems.groupWork;
 
 import com.netreveal.pages.CommonNetRevealPage;
-import com.netreveal.support.AllAlerts;
+import com.netreveal.support.pages.AllAlerts;
 import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.SimpleSupport;
 import org.apache.logging.log4j.LogManager;

@@ -11,7 +11,6 @@ import java.util.Map;
 import static com.util.Config.*;
 
 public class DatabaseOperations {
-
     private Connection connection = null;
 
     private void openConnection() {

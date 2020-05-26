@@ -1,7 +1,7 @@
 package com.netreveal.pages.menuItems.administration.queuingAndRouting;
 
 import com.netreveal.pages.CommonNetRevealPage;
-import com.netreveal.support.User;
+import com.netreveal.support.pages.User;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;

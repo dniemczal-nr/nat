@@ -1,4 +1,4 @@
-package com.netreveal.support;
+package com.netreveal.support.pages;
 
 public class AllAlerts {
     private String typeSubType;
@@ -11,7 +11,7 @@ public class AllAlerts {
     private String caseName;
     private String organizationUnit;
 
-    void setValues(String field, String value) {
+    public void setValues(String field, String value) {
         switch (field) {
             case "Type/Sub-Type":
                 typeSubType = value;
