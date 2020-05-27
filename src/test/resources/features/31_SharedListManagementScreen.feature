@@ -18,9 +18,9 @@ Feature: 31 Shared List Management Screen
     And I am on Main Menu
     And I open menu item: "Scenario Manager - AML Suspicious Activity->Shared List Management"
     And I open the first configuration on Shared Lists Management screen
-    Then Folder "Info Lists in AML - Suspicious Activity" is visible in Shared Lists section on Shared Lists Management screen
-    Then Folder "Monitoring Lists in AML - Suspicious Activity" is visible in Shared Lists section on Shared Lists Management screen
-    Then Folder "Customer Exempt Lists" is visible in Shared Lists section on Shared Lists Management screen
-    Then I assert that there are "3" not empty folders in Shared Lists section on Shared Lists Management screen
+    Then I assert that folder "Info Lists in AML - Suspicious Activity" is visible in Shared Lists section on Shared Lists Management screen
+    And I assert that folder "Monitoring Lists in AML - Suspicious Activity" is visible in Shared Lists section on Shared Lists Management screen
+    And I assert that folder "Customer Exempt Lists" is visible in Shared Lists section on Shared Lists Management screen
+    And I assert that there are "3" not empty folders in Shared Lists section on Shared Lists Management screen
     And I am on Main Menu
     And I log out

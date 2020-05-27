@@ -31,14 +31,11 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
     @FindBy(xpath = "//table[contains(@id,\"interactiveListTable\")]/tbody")
     private WebElement alertsTable;
 
-    @FindBy(xpath = "//div[contains(@id,\"interactiveListTable_processing\")]")
-    private WebElement processingField;
-
     @FindBy(xpath = "//input[@name=\"ALERT_IDENTIFIER\"]")
     private WebElement alertIdTextBox;
 
-    @FindBy(xpath = "//select[@name=\"STATUS_ID\"]")
-    private WebElement statusDropDown;
+    @FindBy(xpath = "//select[contains(@id, \"STATUS_ID\")]")
+    private WebElement statusDropDownGeneric;
 
     @FindBy(xpath = "//select[@name=\"AT_DATASOURCE_ID\"]")
     private WebElement dataSourceDropDownWlm;
@@ -115,9 +112,6 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
     @FindBy(id = "Search_spanicon")
     private WebElement searchButton;
 
-    @FindBy(xpath = "//a[contains(@id, \"FilterMyAlertsDetails\")]")
-    private WebElement coreAttributesLabel;
-
     @FindBy(xpath = "//a[contains(@id, \"LinkedTo\")]")
     private WebElement linkedToLabel;
 
@@ -136,12 +130,27 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
     @FindBy(xpath = "//select[@name=\"ORGUNIT_ID\" and contains(@id, \"ORGUNIT_ID\")]")
     private WebElement orgUnitDropdown;
 
-    @FindBy(xpath = "//a[contains(@id, \"SupplementaryAttr\") and img[contains(@src, \"plus\")]]")
-    private WebElement revealSuppAttrButton;
+    @FindBy(xpath = "//a[contains(@id, \"SupplementaryAttr\")]")
+    private WebElement supplementaryAttributesLabel;
 
-    @FindBy(xpath = "//div[contains(@id,\"outerSection\")][contains(@id,\"MyAlertsSearch\")][not "
-            + "(contains(@id,\"Results\"))]")
+    @FindBy(xpath = "//div[contains(@id, \"outerSection\") and contains(@id, \"MyAlertsSearch\") and "
+            + "not(contains(@id, \"Results\"))]")
     private WebElement searchMyAlertsSection;
+
+    @FindBy(xpath = "//span[contains(@class, \"SectionDivider \") and contains(text(), \"Core Attributes\")]")
+    private WebElement coreAttributesLabel;
+
+    @FindBy(xpath = "//a[contains(@id, \"FilterMyAlertsDetails\")]//img[contains(@src, \"plus\")]")
+    private WebElement revealCoreAttrButtonGeneric;
+
+    @FindBy(xpath = "//a[contains(@id, \"WLM_AlertsSearch_CoreAttr_Static\")]//img[contains(@src, \"plus\")]")
+    private WebElement revealCoreAttrButtonWlm;
+
+    @FindBy(xpath = "//a[contains(@id, 'Linked')]//img[contains(@src, 'plus')]")
+    private WebElement revealLinkedToButton;
+
+    @FindBy(xpath = "//a[contains(@id, \"SupplementaryAttr\")]//img[contains(@src, \"plus\")]")
+    private WebElement revealSuppAttrButton;
 
     public String getActualViewName() {
         return viewButton.getText();
@@ -272,21 +281,13 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
         }
     }
 
-    private void waitForProcessingToFinish() {
-        try {
-            waits.waitForElementVisibility(processingField);
-            waits.waitForElementInvisibility(processingField);
-        } catch (Exception ignored) {
-        }
-    }
-
     public boolean isAnyAlertWithGivenStatusPresent(String status) {
         waits.waitForElementVisibility(alertsTable);
         boolean isPresent = true;
         while (driver.findElements(By.xpath("//td[contains(text(),\"" + status + "\")]")).isEmpty()) {
             if (!utils.isElementPresent(nextPageDisabled)) {
                 nextPage.click();
-                waitForProcessingToFinish();
+                utils.waitForTableProcessingToFinish();
             } else {
                 isPresent = false;
                 break;
@@ -298,13 +299,16 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
     public void fillSearchMyAlertsFields(MyAlerts myAlerts) {
         utils.maximiseSection(searchMyAlertsSection);
         openCoreAttributesSection();
+        openSupplementaryAttributesSection();
         openLinkedToSection();
         waits.waitForElementVisibility(typeSubTypeDropDown);
         utils.selectElementByVisibleText(typeSubTypeDropDown, myAlerts.getTypeSubType());
         utils.fillTextField(createdBetweenFrom, myAlerts.getCreatedBetweenFrom());
-        utils.selectElementByVisibleText(statusDropDown, myAlerts.getStatus());
         utils.selectElementByVisibleText(alertSourceDropDown, myAlerts.getAlertSource());
         utils.fillTextField(alertIdTextBox, myAlerts.getAlertId());
+        if (utils.isElementPresent(statusDropDownGeneric)) {
+            utils.selectElementByVisibleText(statusDropDownGeneric, myAlerts.getStatus());
+        }
         if (utils.isElementPresent(dataSourceDropDownWlm)) {
             utils.selectElementByVisibleText(dataSourceDropDownWlm, myAlerts.getDataSource());
             utils.fillTextField(messageIdTextBoxWlm, myAlerts.getMessageId());
@@ -312,17 +316,25 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
         searchButton.click();
     }
 
-    private void openLinkedToSection() {
-        if (utils.isElementPresent(By.xpath("//a[contains(@id, 'Linked')]//img[contains(@src, 'plus')]"))) {
-            linkedToLabel.click();
+    private void openCoreAttributesSection() {
+        waits.waitForElementVisibility(coreAttributesLabel);
+        if (utils.isElementPresent(revealCoreAttrButtonGeneric)) {
+            revealCoreAttrButtonGeneric.click();
+        }
+        if (utils.isElementPresent(revealCoreAttrButtonWlm)) {
+            revealCoreAttrButtonWlm.click();
         }
     }
 
-    private void openCoreAttributesSection() {
-        waits.waitForElementVisibility(By.xpath("//a[contains(@id, 'FilterMyAlertsDetails')]//img"));
-        if (utils.isElementPresent(By.xpath("//a[contains(@id, 'FilterMyAlertsDetails')]//"
-                + "img[contains(@src, 'plus')]"))) {
-            coreAttributesLabel.click();
+    private void openLinkedToSection() {
+        if (utils.isElementPresent(revealLinkedToButton)) {
+            revealLinkedToButton.click();
+        }
+    }
+
+    private void openSupplementaryAttributesSection() {
+        if (utils.isElementPresent(revealSuppAttrButton)) {
+            revealSuppAttrButton.click();
         }
     }
 
@@ -340,7 +352,7 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
             }
             if (i == tableRows.size() - 1) {
                 nextPage.click();
-                waitForProcessingToFinish();
+                utils.waitForTableProcessingToFinish();
                 tableRows = alertsTable.findElements(By.xpath(".//tr"));
                 i = 0;
             }

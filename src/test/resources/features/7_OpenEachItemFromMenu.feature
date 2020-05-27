@@ -13,9 +13,9 @@ Feature: 7 Open each item from menu
   @OpenJDK
   @NetReveal
   @P1
-  Scenario Outline: 7-1 Open <Page> item from menu and verify that its title displayed correctly
+  Scenario Outline: 7-1 Open <Page> item from menu and verify that its title is displayed correctly
     When I log into NetReveal as "admin"
-    When I am on Main Menu
+    And I am on Main Menu
     And I open menu item: "<Page>"
     Then I assert that the title of the page contains: "<Title>"
     And I am on Main Menu
@@ -259,7 +259,6 @@ Feature: 7 Open each item from menu
       | User Administration                    | Administration->Authentication->Users                               | Users                                    |
       | User Administration                    | Administration->Authentication->Create User                         | Create User                              |
       | User Administration                    | Administration->Authentication->Groups                              | Groups                                   |
-#      | User Administration                    | Administration->User                                         |                                    |
       | User Administration                    | Administration->User Monitoring->User Trace Result                  | User Trace Result                        |
       | User Administration                    | Administration->Authorisation->Roles                                | Roles                                    |
       | User Administration                    | Administration->Authorisation->Permission Editor                    | Permission Editor                        |
@@ -299,10 +298,6 @@ Feature: 7 Open each item from menu
       | Scenario Manager Lists - Denmark       | Scenario Manager - AML Suspicious Activity->Shared Lists Management | AML - Suspicious Activity Configurations |
 
       | Nordea Local Administrator             | Change Password                                                     | Change Password                          |
-#      | Nordea Local Administrator             | Administration->User                                         |                                    |
-#      | Nordea Local Administrator             | Administration->User->Active Users                           |                                    |
-#      | Nordea Local Administrator             | Administration->User->Disabled Users                         |                                    |
-#      | Nordea Local Administrator             | Administration->User->Deleted Users                          |                                    |
       | Nordea Local Administrator             | Watchlist Manager->Lists->Standard Lists                            |                                          |
       | Nordea Local Administrator             | Watchlist Manager->Processing->Single Lookup                        | Single Lookup                            |
       | Nordea Local Administrator             | Watchlist Manager->Processing->Batch Processing                     | Batch Processing                         |
@@ -321,7 +316,6 @@ Feature: 7 Open each item from menu
       | Group CRO Role                         | Group Work->All Alerts                                              | EIM: Search Alerts                       |
       | Group CRO Role                         | Group Work->All Minor Groups                                        | EIM: Search Minor Groups                 |
       | Group CRO Role                         | Group Work->All Disclosures                                         | EIM: Search Disclosures                  |
-#      | Group CRO Role                         | Group Work->All Tasks                                        |                       |
       | Group CRO Role                         | Back Office->Accounts                                               | EIM: Search Accounts                     |
       | Group CRO Role                         | Back Office->Transactions                                           | EIM: Search Transactions                 |
 
@@ -338,7 +332,6 @@ Feature: 7 Open each item from menu
       | AML Investigator                       | Group Work->All Alerts                                              | EIM: Search Alerts                       |
       | AML Investigator                       | Group Work->All Minor Groups                                        | EIM: Search Minor Groups                 |
       | AML Investigator                       | Group Work->All Disclosures                                         | EIM: Search Disclosures                  |
-#      | AML Investigator                       | Group Work->All Tasks                                        |                          |
       | AML Investigator                       | Back Office->Accounts                                               | EIM: Search Accounts                     |
       | AML Investigator                       | Back Office->Transactions                                           | EIM: Search Transactions                 |
 
@@ -355,7 +348,6 @@ Feature: 7 Open each item from menu
       | AML Supervisor                         | Group Work->All Alerts                                              | EIM: Search Alerts                       |
       | AML Supervisor                         | Group Work->All Minor Groups                                        | EIM: Search Minor Groups                 |
       | AML Supervisor                         | Group Work->All Disclosures                                         | EIM: Search Disclosures                  |
-#      | AML Supervisor                         | Group Work->All Tasks                                        |                          |
       | AML Supervisor                         | Back Office->Accounts                                               | EIM: Search Accounts                     |
       | AML Supervisor                         | Back Office->Transactions                                           | EIM: Search Transactions                 |
 
@@ -372,7 +364,6 @@ Feature: 7 Open each item from menu
       | AML Read-Only                          | Group Work->All Alerts                                              | EIM: Search Alerts                       |
       | AML Read-Only                          | Group Work->All Minor Groups                                        | EIM: Search Minor Groups                 |
       | AML Read-Only                          | Group Work->All Disclosures                                         | EIM: Search Disclosures                  |
-#      | AML Read-Only                          | Group Work->All Tasks                                        |                          |
       | AML Read-Only                          | Back Office->Accounts                                               | EIM: Search Accounts                     |
       | AML Read-Only                          | Back Office->Transactions                                           | EIM: Search Transactions                 |
 
@@ -389,7 +380,6 @@ Feature: 7 Open each item from menu
       | AML Quality Assurance                  | Group Work->All Alerts                                              | EIM: Search Alerts                       |
       | AML Quality Assurance                  | Group Work->All Minor Groups                                        | EIM: Search Minor Groups                 |
       | AML Quality Assurance                  | Group Work->All Disclosures                                         | EIM: Search Disclosures                  |
-#      | AML Quality Assurance                  | Group Work->All Tasks                                        |                          |
       | AML Quality Assurance                  | Back Office->Accounts                                               | EIM: Search Accounts                     |
       | AML Quality Assurance                  | Back Office->Transactions                                           | EIM: Search Transactions                 |
 
@@ -400,7 +390,7 @@ Feature: 7 Open each item from menu
   @P2
   Scenario Outline: 7-3 Open <Page> item from menu and verify that its footer is displayed correctly
     When I log into NetReveal as "<User Role>"
-    When I am on Main Menu
+    And I am on Main Menu
     And I open menu item: "<Page>"
     Then I assert that the footer of the page contains: "<Footer>"
     And I am on Main Menu

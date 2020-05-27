@@ -108,6 +108,7 @@ Feature: 20 Alert Details Screen
       | Active/Inactive        | Active          |
       | Status                 | <Status Before> |
       | Type/Sub-Type          | AML             |
+      | Alert Source           | SM              |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I note down opened alertID on Alert Details screen
     And I go to EIM: screen by clicking on "Link to Existing Case" button on Alert Details screen
@@ -115,7 +116,7 @@ Feature: 20 Alert Details Screen
       | field           | value |
       | Case Identifier | c%    |
     And I select first case on Eim Search Cases screen
-    And I add comment in Action Comment Section and click Save button
+    And I add comment in Action Comment Section without changing Action on Save and click Save button
     Then I assert that I am back on the same Alert Details screen
     And I see alert in status "<Status After>" on Alert Details screen
     And I am on Main Menu
@@ -152,9 +153,10 @@ Feature: 20 Alert Details Screen
       | Active/Inactive        | Active          |
       | Status                 | <Status Before> |
       | Type/Sub-Type          | AML             |
+      | Alert Source           | SM              |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I go to EIM: screen by clicking on "Link to New Case" button on Alert Details screen
-    And I add comment in Action Comment Section and click Save button
+    And I add comment in Action Comment Section without changing Action on Save and click Save button
     And I create a new case with the following data:
       | field             | value                     |
       | Name              | <CaseName>                |
@@ -197,7 +199,7 @@ Feature: 20 Alert Details Screen
       | Name              | testCase            |
       | Description       | testCase            |
       | Type/Sub-Type     | AML                 |
-      | Organization Unit | Nordea Bank Finland |
+      | Organization Unit | Nordea Bank Denmark |
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I provide and submit a search criteria on All Alerts screen:
@@ -206,10 +208,11 @@ Feature: 20 Alert Details Screen
       | Active/Inactive        | Active          |
       | Status                 | <Status Before> |
       | Type/Sub-Type          | AML             |
+      | Alert Source           | SM              |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I note down opened alertID on Alert Details screen
     And I go to EIM: screen by clicking on "Link to Current Case" button on Alert Details screen
-    And I add comment in Action Comment Section and click Save button
+    And I add comment in Action Comment Section without changing Action on Save and click Save button
     Then I assert that I am back on the same Alert Details screen
     And I see alert in status "<Status After>" on Alert Details screen
     And I am on Main Menu
@@ -258,11 +261,11 @@ Feature: 20 Alert Details Screen
 
     Examples:
       | User Role        | Active/Inactive | Status Before         | Action                  | Status After          |
+      | AML Investigator | Active          | Linked                | Unlink                  | Triage                |
       | AML Investigator | Active          | New                   | Close as Suspicious     | Closed Suspicious     |
       | AML Investigator | Active          | New                   | Close as Non Suspicious | Closed Non Suspicious |
       | AML Investigator | Active          | Triage                | Close as Suspicious     | Closed Suspicious     |
       | AML Investigator | Active          | Triage                | Close as Non Suspicious | Closed Non Suspicious |
-      | AML Investigator | Active          | Linked                | Unlink                  | Triage                |
       | AML Investigator | Active          | Triage                | Escalate                | Escalated             |
       | AML Investigator | Active          | Escalated             | Revert to Triage        | Triage                |
       | AML Investigator | Inactive        | Closed Suspicious     | Reopen                  | Triage                |
@@ -294,6 +297,7 @@ Feature: 20 Alert Details Screen
       | Active/Inactive        | Active     |
       | Status                 | Triage     |
       | Type/Sub-Type          | AML        |
+      | Alert Source           | SM         |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I go to EIM: screen by clicking on "Link to New Case" button on Alert Details screen
     And I add comment in Action Comment Section and click Save button
@@ -334,12 +338,12 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value                     |
-      | Created Between (From) | 01/01/2000                |
-      | Alert Source           | MANUAL                    |
-      | Active/Inactive        | Active                    |
-      | Status                 | <Status>                  |
-      | Type/Sub-Type          | AML - Suspicious Activity |
+      | field                  | value      |
+      | Created Between (From) | 01/01/2000 |
+      | Alert Source           | MANUAL     |
+      | Active/Inactive        | Active     |
+      | Status                 | <Status>   |
+      | Type/Sub-Type          | AML        |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I edit alert by replacing "<Field>" field value with "<NewValue>" on Manual AML Alert Details screen
     Then I see alert in status "<Status>" on Alert Details screen
@@ -437,13 +441,13 @@ Feature: 20 Alert Details Screen
       | AML Read-Only         | Inactive        | Closed Non Suspicious |
       | AML Read-Only         | Inactive        | Linked Closed         |
 
-      | Group CRO        | Active          | New                   |
-      | Group CRO        | Active          | Triage                |
-      | Group CRO        | Active          | Escalated             |
-      | Group CRO        | Active          | Linked                |
-      | Group CRO        | Inactive        | Closed Suspicious     |
-      | Group CRO        | Inactive        | Closed Non Suspicious |
-      | Group CRO        | Inactive        | Linked Closed         |
+      | Group CRO             | Active          | New                   |
+      | Group CRO             | Active          | Triage                |
+      | Group CRO             | Active          | Escalated             |
+      | Group CRO             | Active          | Linked                |
+      | Group CRO             | Inactive        | Closed Suspicious     |
+      | Group CRO             | Inactive        | Closed Non Suspicious |
+      | Group CRO             | Inactive        | Linked Closed         |
 
   @ignore
   @P2
@@ -531,13 +535,13 @@ Feature: 20 Alert Details Screen
 #      | WLM Real-Time L1 Supervisor | admin lastname | New              | Filtering Transactions | Real Time    | New       |
 #      | WLM Real-Time L1 Supervisor | admin lastname | Review Requested | Filtering Transactions | Real Time    | New       |
 
-      | AML Investigator | admin lastname | New           | AML  |              | Triage       |
-      | AML Investigator | admin lastname | Triage        | AML  |              | Triage       |
-      | AML Investigator | admin lastname | Escalated     | AML  |              | Escalated    |
+      | AML Investigator | admin lastname | New           | AML  | SM           | Triage       |
+      | AML Investigator | admin lastname | Triage        | AML  | SM           | Triage       |
+      | AML Investigator | admin lastname | Escalated     | AML  | SM           | Escalated    |
 
-      | AML Supervisor   | admin lastname | New           | AML  |              | Triage       |
-      | AML Supervisor   | admin lastname | Triage        | AML  |              | Triage       |
-      | AML Supervisor   | admin lastname | Escalated     | AML  |              | Escalated    |
+      | AML Supervisor   | admin lastname | New           | AML  | SM           | Triage       |
+      | AML Supervisor   | admin lastname | Triage        | AML  | SM           | Triage       |
+      | AML Supervisor   | admin lastname | Escalated     | AML  | SM           | Escalated    |
 
   @ignore
   @P2
@@ -780,7 +784,7 @@ Feature: 20 Alert Details Screen
     And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value           |
-      | Created Between (From) | 01/01/2000      |
+      | Created Between (From) | 26/05/2020      |
       | Active/Inactive        | Active          |
       | Status                 | New             |
       | Type/Sub-Type          | Sanctions & PEP |
@@ -807,17 +811,28 @@ Feature: 20 Alert Details Screen
   @EBE000320-1242
   @EBE000320-1520
   Scenario: 20-19 Verify that AML alert can exist in status 'Closed by Risk Event Triage' and can't be moved back to any other status
-    Given I have "AML" "MANUAL" alert in status "Closed by Risk Event Triage" in DB
     When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Alerts->Create Alert"
+    And I provide and submit following values on Create Alert screen:
+      | field             | value                                  |
+      | Description       | [AutoTest]AmlSaClosedByRiskEventTriage |
+      | Type/Sub-Type     | AML - Suspicious Activity              |
+      | Organization Unit | Nordea Bank Denmark                    |
+      | Alert Reason      | Money Laundering                       |
+      | Score             | 10                                     |
+    And I note down opened alertID on Alert Details screen
+    And I update status of created alert to "Closed by Risk Event Triage" in DB
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Generic"
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value                       |
-      | Created Between (From) | 01/01/2000                  |
+      | Created Between (From) | 26/05/2020                  |
       | Active/Inactive        | Inactive                    |
       | Status                 | Closed by Risk Event Triage |
-      | Type/Sub-Type          | AML                         |
+      | Type/Sub-Type          | AML - Suspicious Activity   |
+      | Alert Source           | MANUAL                      |
     Then I see at least one alert in Matching Alerts section on All Alerts screen
     When I open the first not locked alert from the search results list on All Alerts screen
     Then Key Actions section is empty on Alert Details screen
@@ -874,15 +889,15 @@ Feature: 20 Alert Details Screen
   @EBE000320-1242
   @EBE000320-1520
   Scenario Outline: 20-21 Verify that it is impossible to move an AML alert into 'Closed by Risk Event Triage' status by any workflow available for the user
-    When I log into NetReveal as "<User Role>"
+    And I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value             |
-      | Created Between (From) | 01/01/2018        |
-      | Type/Sub-Type          | AML               |
-      | Active/Inactive        | <Active/Inactive> |
-      | Status                 | <Status>          |
+      | field                  | value                     |
+      | Created Between (From) | 01/01/2018                |
+      | Type/Sub-Type          | AML - Suspicious Activity |
+      | Active/Inactive        | <Active/Inactive>         |
+      | Status                 | <Status>                  |
     And I open the first not locked alert from the search results list on All Alerts screen
     Then I see "<NumberOfActions>" Key Actions which cannot move an alert into the 'Closed by Risk Event Triage' status
     And I am on Main Menu
@@ -1060,7 +1075,7 @@ Feature: 20 Alert Details Screen
       | field                  | value      |
       | Created Between (From) | 01/01/2018 |
     And I open the first not locked alert from the search results list on My Alerts screen
-    Then I do not see any error or warning message
+    Then I assert that I do not see any error or warning message
     And I am on Main Menu
     And I log out
 
@@ -1085,7 +1100,7 @@ Feature: 20 Alert Details Screen
       | Active/Inactive        | Active                    |
       | Status                 | Triage                    |
     And I open the first not locked alert from the search results list on All Alerts screen
-    Then I do not see any error or warning message
+    Then I assert that I do not see any error or warning message
     And I am on Main Menu
     And I log out
 

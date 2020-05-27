@@ -26,7 +26,7 @@ Feature: 30 Scenario Manager AML SA Screen
     And I am on Main Menu
     And I open menu item: "Scenario Manager - AML Suspicious Activity->Scenario Manager"
     And I open production configuration on Aml Scenario Manager screen
-    Then I see "In Production" status message on Aml Scenario Manager screen
+    Then I assert that I see "In Production" status message on Aml Scenario Manager screen
     When I open "Profiling" tab on Aml Scenario Manager screen
     And I open "For each Transaction record" panel on "Profiling" tab on Aml Scenario Manager screen
     And I select "<Profile Field>" from "For each Transaction record" panel on "Profiling" tab on Aml Scenario Manager screen
@@ -127,7 +127,7 @@ Feature: 30 Scenario Manager AML SA Screen
     And I am on Main Menu
     And I open menu item: "Scenario Manager - AML Suspicious Activity->Scenario Manager"
     And I open production configuration on Aml Scenario Manager screen
-    Then I see "In Production" status message on Aml Scenario Manager screen
+    Then I assert That I see "In Production" status message on Aml Scenario Manager screen
     When I open "Detection" tab on Aml Scenario Manager screen
     And I open "For each Transaction record" panel on "Detection" tab on Aml Scenario Manager screen
     And I select "<Scenario Field>" from "For each Transaction record" panel on "Detection" tab on Aml Scenario Manager screen
@@ -268,6 +268,8 @@ Feature: 30 Scenario Manager AML SA Screen
     And I open "For each Transaction record" panel on "Detection" tab on Aml Scenario Manager screen
     And I select "<Scenario Field>" from "For each Transaction record" panel on "Detection" tab on Aml Scenario Manager screen
     Then I can see "<Data Label Condition>" in scenario applies to data labels on Aml Sa Scenario Manager screen
+    And I am on Main Menu
+    And I log out
 
     Examples:
       | Scenario Field                                                                                       | Data Label Condition                                                                                                                                                                                             |

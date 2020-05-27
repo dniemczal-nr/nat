@@ -17,7 +17,7 @@ Feature: 4 Manually create an alert
   @AML
   @AMLSuspActivity
   Scenario: 4-1 Manually create an AML - Suspicious Activity alert
-    When I log into NetReveal as "amlinvestigator"
+    When I log into NetReveal as "AML Investiator"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Alert"
     Then I see multiple Organization Unit on Create Alert screen:
@@ -287,7 +287,7 @@ Feature: 4 Manually create an alert
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Alert"
-    Then I cannot create an alert because of missing permissions
+    Then I assert that I cannot create an alert because of missing permissions
     And I am on Main Menu
     And I log out
 

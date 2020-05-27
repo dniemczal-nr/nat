@@ -86,9 +86,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//a[contains(@id,\"interactiveListTable_next\")]")
     private WebElement nextPage;
 
-    @FindBy(xpath = "//div[contains(@id,\"interactiveListTable_processing\")]")
-    private WebElement processingField;
-
     @FindBy(xpath = "//span[contains(@id,\"CreateNewCaseLinkAlert\")]//img")
     private WebElement linkToANewCaseButton;
 
@@ -142,13 +139,13 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public List<WebElement> getListOfAlertsSearchResults() {
-        waitForProcessingToFinish();
+        utils.waitForTableProcessingToFinish();
         waits.waitForElementVisibility(alertsTable);
         return alertsTable.findElements(By.xpath(".//tr"));
     }
 
     public boolean isAnyAlertDisplayed() {
-        waitForProcessingToFinish();
+        utils.waitForTableProcessingToFinish();
         waits.waitForElementVisibility(alertsTable);
         return utils.isElementPresent(By.xpath("//tr[1]/td[contains(@class, \"ALERT_IDENTIFIER\")]/a"));
     }
@@ -313,20 +310,12 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         return isPresent;
     }
 
-    public void waitForProcessingToFinish() {
-        try {
-            waits.waitForElementVisibility(processingField, 15);
-            waits.waitForElementInvisibility(processingField);
-        } catch (Exception ignored) {
-        }
-    }
-
     private String getAlertStatus() {
         return ".//td[contains(@class,\"STATUS\")]";
     }
 
     public void openUnlockedAlertWithoutOutcome() {
-        waitForProcessingToFinish();
+        utils.waitForTableProcessingToFinish();
         boolean found = false;
         while (!found) {
             findUnlockedAlertWithoutOutcome(getActualViewName());
@@ -348,13 +337,13 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                     break;
                 } else {
                     driver.findElement(By.xpath("//img[contains(@src, \"back.png\")]")).click();
-                    waitForProcessingToFinish();
+                    utils.waitForTableProcessingToFinish();
                     tableRows = alertsTable.findElements(By.xpath(".//tr"));
                 }
             }
             if (i == tableRows.size() - 1) {
                 nextPage.click();
-                waitForProcessingToFinish();
+                utils.waitForTableProcessingToFinish();
                 tableRows = alertsTable.findElements(By.xpath(".//tr"));
                 i = 0;
             }
@@ -362,7 +351,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void openUnlockedAlertFromAllAlertsScreen() {
-        waitForProcessingToFinish();
+        utils.waitForTableProcessingToFinish();
         boolean found = false;
         while (!found) {
             findUnlockedAlert();
@@ -376,7 +365,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void clickOnTheFirstVisibleAlertIdentifierInMatchingAlertsSection() {
-        waitForProcessingToFinish();
+        utils.waitForTableProcessingToFinish();
         waits.waitForElementVisibility(alertsTable);
         alertsTable.findElement(By.xpath(".//td[3]/a")).click();
     }
@@ -390,7 +379,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             }
             if (i == tableRows.size() - 1) {
                 nextPage.click();
-                waitForProcessingToFinish();
+                utils.waitForTableProcessingToFinish();
                 tableRows = alertsTable.findElements(By.xpath(".//tr"));
                 i = 0;
             }
@@ -402,7 +391,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         while (driver.findElements(By.linkText("Assign to me")).isEmpty()) {
             if (!utils.isElementPresent(nextPageDisabled)) {
                 nextPage.click();
-                waitForProcessingToFinish();
+                utils.waitForTableProcessingToFinish();
             } else {
                 can = false;
                 break;
@@ -428,7 +417,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void checkAlertsUnlockedNotAssignedToGivenAssignee(String assigneeName, int numberOfAlerts) {
-        waitForProcessingToFinish();
+        utils.waitForTableProcessingToFinish();
         scenarioDataContainer.putValue(numberOfAlertsUsed, Integer.toString(numberOfAlerts));
         for (int i = 0; i < numberOfAlerts; i++) {
             checkAlertUnlockedNotAssignedToGivenAssignee(assigneeName);
@@ -446,7 +435,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             }
             if (i == tableRows.size() - 1) {
                 nextPage.click();
-                waitForProcessingToFinish();
+                utils.waitForTableProcessingToFinish();
                 tableRows = alertsTable.findElements(By.xpath(".//tr"));
                 i = 0;
             }
@@ -463,7 +452,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             }
             if (i == tableRows.size() - 1) {
                 nextPage.click();
-                waitForProcessingToFinish();
+                utils.waitForTableProcessingToFinish();
                 tableRows = alertsTable.findElements(By.xpath(".//tr"));
                 i = 0;
             }
@@ -471,7 +460,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void checkUnlockedAlerts(int numberOfAlerts) {
-        waitForProcessingToFinish();
+        utils.waitForTableProcessingToFinish();
         scenarioDataContainer.putValue(numberOfAlertsUsed, Integer.toString(numberOfAlerts));
         for (int i = 0; i < numberOfAlerts; i++) {
             checkUnlockedAlert();
@@ -490,7 +479,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             }
             if (alerts > 0) {
                 previousPage.click();
-                waitForProcessingToFinish();
+                utils.waitForTableProcessingToFinish();
                 checkedRows = listOfCheckedRows();
                 Collections.reverse(checkedRows);
             }
@@ -511,7 +500,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 break;
             } else if (i == tableRows.size() - 1) {
                 nextPage.click();
-                waitForProcessingToFinish();
+                utils.waitForTableProcessingToFinish();
                 tableRows = alertsTable.findElements(By.xpath(".//tr"));
                 i = 0;
             }
@@ -528,7 +517,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 break;
             } else if (i == tableRows.size() - 1) {
                 nextPage.click();
-                waitForProcessingToFinish();
+                utils.waitForTableProcessingToFinish();
                 tableRows = alertsTable.findElements(By.xpath(".//tr"));
                 i = 0;
             }
@@ -539,13 +528,13 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     private void findUnlockedAlertWithAssignToMe() {
         List<WebElement> tableRows = alertsTable.findElements(By.xpath(".//tr"));
         for (int i = 0; i < tableRows.size(); i++) {
-            if (isAlertUnlocked(tableRows.get(i)) & assignToMeActionIsVisible(i)) {
+            if (isAlertUnlocked(tableRows.get(i)) && assignToMeActionIsVisible(i)) {
                 alertsTable.findElement(By.xpath(".//tr[" + i + "]/td[7]/a")).click();
                 break;
             }
             if (i == tableRows.size() - 1) {
                 nextPage.click();
-                waitForProcessingToFinish();
+                utils.waitForTableProcessingToFinish();
                 tableRows = alertsTable.findElements(By.xpath(".//tr"));
                 i = 0;
             }
@@ -553,7 +542,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void assignAnAlertToMe() {
-        waitForProcessingToFinish();
+        utils.waitForTableProcessingToFinish();
         findUnlockedAlertWithAssignToMe();
     }
 
@@ -563,7 +552,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         while (driver.findElements(By.xpath("//td[contains(text(),\"" + status + "\")]")).isEmpty()) {
             if (!utils.isElementPresent(nextPageDisabled)) {
                 nextPage.click();
-                waitForProcessingToFinish();
+                utils.waitForTableProcessingToFinish();
             } else {
                 isPresent = false;
                 break;
@@ -582,7 +571,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public String getWarningMessageText() {
-        waitForProcessingToFinish();
+        utils.waitForTableProcessingToFinish();
         waits.waitForElementVisibility(getWarning(), 30);
         return getWarning().getText();
     }

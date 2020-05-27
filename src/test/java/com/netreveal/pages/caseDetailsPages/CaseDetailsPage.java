@@ -16,6 +16,7 @@ import static com.netreveal.support.Utils.getColumnNamesFromTable;
 public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends CommonNetRevealPage<T> {
 
     /**
+     *
      */
     public static CaseDetailsPage initCaseDetailsPage() {
         CommonNetRevealPage commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
@@ -96,6 +97,12 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
 
     @FindBy(xpath = "//div[contains(@class, 'nodata')]")
     private WebElement noRowsMessage;
+
+    @FindBy(xpath = "//table[contains(@id, 'Alerts_interactiveListTable')]//tbody")
+    private WebElement currentAlertsTable;
+
+    @FindBy(xpath = "//a[contains(@id, 'Alerts_interactiveListTable_next')]")
+    private WebElement nextPage;
 
     public String getCaseName() {
         return caseName.getText();
@@ -225,5 +232,26 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
     public String getNoRowsMessage() {
         waits.waitForElementVisibility(noRowsMessage);
         return noRowsMessage.getText();
+    }
+
+    private String getAlertStatus() {
+        return ".//td[contains(@class,\"STATUS\")]";
+    }
+
+    public String getAlertsStatusFromCurrentAlertsSection(String alertId) {
+        List<WebElement> tableRows = currentAlertsTable.findElements(By.xpath(".//tr"));
+        String status = "";
+        for (int i = 0; i < tableRows.size(); i++) {
+            if (tableRows.get(i).findElement(By.xpath(".//td[3]/a")).getText().contains(alertId)) {
+                status = tableRows.get(i).findElement(By.xpath(getAlertStatus())).getText();
+                break;
+            } else if (i == tableRows.size() - 1) {
+                nextPage.click();
+                utils.waitForTableProcessingToFinish();
+                tableRows = currentAlertsTable.findElements(By.xpath(".//tr"));
+                i = 0;
+            }
+        }
+        return status;
     }
 }

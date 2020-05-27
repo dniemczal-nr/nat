@@ -130,7 +130,7 @@ Feature: 51 Create Case Screen
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->Create Case"
-    Then I cannot create an alert because of missing permissions
+    Then I assert that I cannot create an alert because of missing permissions
     And I am on Main Menu
     And I log out
 
@@ -154,7 +154,7 @@ Feature: 51 Create Case Screen
       | Description       | AmlInvCreateCase          |
       | Type/Sub-Type     | AML - Suspicious Activity |
       | Organization Unit | Nordea Bank - Denmark     |
-    Then I do not see any error or warning message
+    Then I assert that I do not see any error or warning message
     And I am on Main Menu
     And I log out
 

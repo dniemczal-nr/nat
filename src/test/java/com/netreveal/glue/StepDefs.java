@@ -116,9 +116,61 @@ public class StepDefs {
                 loginPage.loginToNetReveal(Config.getUserDataAdminUsername(),
                         Config.getUserDataAdminPassword(), 3);
                 break;
-            case "amlinvestigator":
+            case "AML Investigator":
                 loginPage.loginToNetReveal(Config.getUserDataAmlInvestigatorUsername(),
                         Config.getUserDataAmlInvestigatorPassword(), 3);
+                break;
+            case "AML Supervisor":
+                loginPage.loginToNetReveal("aml_supervisor",
+                        "Password123!", 3);
+                break;
+            case "AML Read-Only":
+                loginPage.loginToNetReveal("aml_read_only",
+                        "Password123!", 3);
+                break;
+            case "AML Quality Assurance":
+                loginPage.loginToNetReveal("aml_quality_assurance",
+                        "Password123!", 3);
+                break;
+            case "System Administration":
+                loginPage.loginToNetReveal("system_administration",
+                        "Password123!", 3);
+                break;
+            case "User Administration":
+                loginPage.loginToNetReveal("administration_role",
+                        "Password123!", 3);
+                break;
+            case "Administration Role":
+                loginPage.loginToNetReveal("aml_supervisor",
+                        "Password123!", 3);
+                break;
+            case "Enterprise Investigation Administrator":
+                loginPage.loginToNetReveal("enterprise_investigation_administrator",
+                        "Password123!", 3);
+                break;
+            case "AML Scenario Manager":
+                loginPage.loginToNetReveal("aml_scenario_manager",
+                        "Password123!", 3);
+                break;
+            case "Nordea Local Administrator":
+                loginPage.loginToNetReveal("nordea_local_administrator",
+                        "Password123!", 3);
+                break;
+            case "Group CRO":
+                loginPage.loginToNetReveal("group_cro",
+                        "Password123!", 3);
+                break;
+            case "Command and Control Report Builder":
+                loginPage.loginToNetReveal("command_and_control_report_builder",
+                        "Password123!", 3);
+                break;
+            case "Command and Control Administrator":
+                loginPage.loginToNetReveal("command_and_control_administrator",
+                        "Password123!", 3);
+                break;
+            case "Scenario Manager Lists – Denmark":
+                loginPage.loginToNetReveal("scenario_manager_lists_denmark",
+                        "Password123!", 3);
                 break;
             case "WLM Real-Time L1 Investigator (4-eyes ON)":
                 loginPage.loginToNetReveal(Config.getUserDataWlmRtL1Investigator4EyesOnUsername(),
@@ -778,8 +830,9 @@ public class StepDefs {
 
     @When("^I select an unlocked alert without \"(.*)\" value in Assigned to column on All Alerts screen$")
     public void iSelectAnUnlockedAlertWithoutValueInAssignedToColumnOnAllAlertsScreen(String assigneeName) {
+        Utils utils = new Utils();
+        utils.waitForTableProcessingToFinish();
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.waitForProcessingToFinish();
         allAlertsPage.checkAlertUnlockedNotAssignedToGivenAssignee(assigneeName);
     }
 
@@ -812,8 +865,9 @@ public class StepDefs {
             + " on All Alerts screen$")
     public void previouslyAssignedAlertsAreAssignedToInAssignedToColumnAlertsAreInStatusOnAllAlertsScreen(
             String userName, String status) throws Exception {
+        Utils utils = new Utils();
+        utils.waitForTableProcessingToFinish();
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.waitForProcessingToFinish();
         for (Object alertId : allAlertsPage.scenarioDataContainer.getValues(alertsIds)) {
             assertThat(allAlertsPage.getUserAssignedToAlert(alertId.toString())).isEqualTo(userName);
             assertThat(allAlertsPage.getAssignedAlertStatus(alertId.toString())).isEqualTo(status);
@@ -822,8 +876,9 @@ public class StepDefs {
 
     @Then("^Previously selected alerts are in status \"(.*)\" on All Alerts screen$")
     public void previouslySelectedAlertsAreInStatusOnAllAlertsScreen(String status) throws Exception {
+        Utils utils = new Utils();
+        utils.waitForTableProcessingToFinish();
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.waitForProcessingToFinish();
         for (Object alertId : allAlertsPage.scenarioDataContainer.getValues(alertsIds)) {
             assertThat(allAlertsPage.getAssignedAlertStatus(alertId.toString())).isEqualTo(status);
         }
@@ -1128,6 +1183,12 @@ public class StepDefs {
         eimActionCommentPage.workflowAddComment("AutoTest");
     }
 
+    @When("^I add comment in Action Comment Section without changing Action on Save and click Save button$")
+    public void iAddCommentInActionCommentSectionWithoutChangingActionOnSaveAndClickSaveButton() {
+        eimActionCommentPage = EimActionCommentPage.initEimActionCommentPage();
+        eimActionCommentPage.workflowAddCommentDefaultOptions("AutoTest");
+    }
+
     @When("^I store alert identifier on Alert Details screen$")
     public void iStoreAlertIdentifierOnAlertDetailsScreen() {
         alertDetailsPage.saveAlertsId();
@@ -1135,6 +1196,7 @@ public class StepDefs {
 
     @When("^I search for an alert by previously stored alert identifier on All Alerts screen$")
     public void iSearchForAnAlertByPreviouslyStoredAlertIdentifierOnAllAlertsScreen() throws Exception {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.searchForAnAlertByAlreadyStoredId();
     }
 
@@ -1482,8 +1544,8 @@ public class StepDefs {
         amlScenarioManagerPage.openConfigurationInProduction();
     }
 
-    @Then("^I see \"(.*)\" status message on Aml Scenario Manager screen$")
-    public void iSeeStatusMessageOnAmlScenarioManagerScreen(String statusMessage) {
+    @Then("^I assert that I see \"(.*)\" status message on Aml Scenario Manager screen$")
+    public void iAssertThatISeeStatusMessageOnAmlScenarioManagerScreen(String statusMessage) {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         assertThat(amlScenarioManagerPage.getSmStatusMessage()).isEqualTo(statusMessage);
     }
@@ -1602,13 +1664,6 @@ public class StepDefs {
                 System.out.println("Choose field to get text from");
         }
         assertThat(getField).isEqualTo(fieldValue);
-    }
-
-    @Given("^I have \"(.*)\" \"(.*)\" alert in status \"(.*)\" in DB$")
-    public void iHaveAlertInStatusInDb(String domain, String source, String desiredStatus) throws SQLException {
-        Queries queries = new Queries();
-        queries.updateAlertsStatusIfThereAreNoAlertsInDesiredStatus(domain, source, "Triage", desiredStatus);
-        assertThat(queries.getNumberOfAlerts(domain, source, desiredStatus)).isAtLeast(1);
     }
 
     @Then("^I assert that I am back on the same Alert Details screen$")
@@ -1850,7 +1905,7 @@ public class StepDefs {
         assertThat(utils.getListOfUrlOfOpenedBrowserTabs(url)).isNotEmpty();
     }
 
-    @Then("^I switch to the NetReveal browser tab$")
+    @When("^I switch to the NetReveal browser tab$")
     public void iSwitchToTheNetRevealBrowserTab() {
         Utils utils = new Utils();
         utils.clickOnBrowserTabWithTitle("NORDEA");
@@ -1863,8 +1918,8 @@ public class StepDefs {
                 + "'EIM_CreateCase' due to lack of permissions.");
     }
 
-    @Then("^I cannot create an alert because of missing permissions$")
-    public void iCannotCreateAnAlertBecauseOfMissingPermissions() {
+    @Then("^I assert that I cannot create an alert because of missing permissions$")
+    public void iAssertThatICannotCreateAnAlertBecauseOfMissingPermissions() {
         createAlertPage = CreateAlertPage.initCreateAlertPage();
         assertThat(createAlertPage.getError()).isEqualTo("CFG-42002 - Could not process the workflow action "
                 + "'EIM_CreateAlert' due to lack of permissions.");
@@ -1882,8 +1937,8 @@ public class StepDefs {
         myActiveAlertsPage.openUnlockedAlertFromMyAlertsScreen();
     }
 
-    @Then("^I do not see any error or warning message$")
-    public void iDoNotSeeAnyErrorOrWarningMessage() {
+    @Then("^I assert that I do not see any error or warning message$")
+    public void iAssertThatIDoNotSeeAnyErrorOrWarningMessage() {
         commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
         assertThat(commonNetRevealPage.isWarningOrErrorMsgDisplayed()).isFalse();
     }
@@ -1930,8 +1985,8 @@ public class StepDefs {
         sharedListManagementPage.openTheFirstVisibleConfiguration();
     }
 
-    @Then("^Folder \"(.*)\" is visible in Shared Lists section on Shared Lists Management screen$")
-    public void folderIsVisibleInSharedListsSectionOnSharedListsManagementScreen(String folderName) {
+    @Then("^I assert that folder \"(.*)\" is visible in Shared Lists section on Shared Lists Management screen$")
+    public void iAssertThatFolderIsVisibleInSharedListsSectionOnSharedListsManagementScreen(String folderName) {
         sharedListManagementPage = SharedListManagementPage.initSharedListManagementPage();
         assertThat(sharedListManagementPage.isSharedListsFolderVisible(folderName)).isTrue();
     }
@@ -1964,7 +2019,6 @@ public class StepDefs {
         eimSearchSubjectsPage.fillSearchForSubject(simpleSupport.getEimSearchSubjects());
     }
 
-
     @When("^I provide and submit a search criteria on EIM Search Transactions screen:$")
     public void iProvideAndSubmitASearchCriteriaOnEIMSearchTransactionsScreen(DataTable dataTable) {
         simpleSupport = new SimpleSupport();
@@ -1972,7 +2026,6 @@ public class StepDefs {
         eimSearchTransactionsPage = EimSearchTransactionsPage.initEimSearchSubjectsPage();
         eimSearchTransactionsPage.fillSearchForTransactions(simpleSupport.getEimSearchTransactions());
     }
-
 
     @When("^I provide and submit a search criteria on EIM Search Accounts screen:$")
     public void iProvideAndSubmitASearchCriteriaOnEIMSearchAccountsScreen(DataTable dataTable) {
@@ -2151,6 +2204,7 @@ public class StepDefs {
 
     @Then("^I assert that the screen ID of the page contains: \"(.*)\"$")
     public void iAssertThatTheScreenIdOfThePageContains(String title) {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
         assertThat(commonNetRevealPage.getPageFooter()).contains(title);
     }
 
@@ -2158,5 +2212,26 @@ public class StepDefs {
     public void iAssertThatWorkflowActionIsCompletedSuccessfullyOnCommonNetRevealScreen() {
         commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
         assertThat(commonNetRevealPage.getStatusOfWorkflowAction()).contains("success");
+    }
+
+    @When("^I update status of created alert to \"(.*)\" in DB$")
+    public void iUpdateStatusOfCreatedAlertToInDB(String status) throws Exception {
+        Queries queries = new Queries();
+        ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
+        System.out.println(scenarioDataContainer.getValue(alertId));
+        queries.updateAlertStatusByAlertIdentifier(status, scenarioDataContainer.getValue(alertId));
+        assertThat(queries.getAlertsStatusByAlertIdentifier(scenarioDataContainer.getValue(alertId))).isEqualTo(status);
+    }
+
+    @Then("^Previously linked alerts are in status \"(.*)\" in current alerts section on Case Details screen$")
+    public void previouslyLinkedAlertsAreInStatusInCurrentAlertsSectionOnCaseDetailsScreen(String status)
+            throws Exception {
+        Utils utils = new Utils();
+        utils.waitForTableProcessingToFinish();
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        for (Object alertId : allAlertsPage.scenarioDataContainer.getValues(alertsIds)) {
+            assertThat(caseDetailsPage.getAlertsStatusFromCurrentAlertsSection(alertId.toString())).isEqualTo(status);
+        }
     }
 }

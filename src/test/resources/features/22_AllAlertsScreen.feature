@@ -77,7 +77,6 @@ Feature: 22 All Alerts Screen
       | Group CRO             | Link to an existing Case |      |
       | Group CRO             | Link to the current Case |      |
 
-
   @ignore
   @22-2
   @P2
@@ -93,7 +92,6 @@ Feature: 22 All Alerts Screen
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I switch All Alerts screen view to "Generic"
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value      |
       | Created Between (From) | 01/01/2000 |
@@ -203,6 +201,16 @@ Feature: 22 All Alerts Screen
     And I search for "admin lastname" Name in Find User section on EIM Search User screen
     And I select "admin lastname" from search results list in Matching Users section on EIM Search User screen
     And I populate mandatory fields on Action Comment Section and click Save button
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "<View>"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value           |
+      | Created Between (From) | 01/01/2018      |
+      | Active/Inactive        | Active          |
+      | Status                 | <Status After> |
+      | Type/Sub-Type          | <Type/Sub-Type> |
+      | Alert Source           | <Source>        |
     Then Previously assigned alerts are assigned to "admin lastname" in Assigned to column and they are in status "<Status After>" on All Alerts screen
     And I am on Main Menu
     And I log out
@@ -214,9 +222,9 @@ Feature: 22 All Alerts Screen
 #      | WLM Real-Time L1 Supervisor | New              | Watch List Manager | New     |Filtering Transactions|Real Time|
 #      | WLM Real-Time L1 Supervisor | Review Requested | Watch List Manager | New     |Filtering Transactions|Real Time|
 
-      | AML Investigator | New           |      | Triage       | AML           |        |
-      | AML Investigator | Triage        |      | Triage       | AML           |        |
-      | AML Investigator | Escalated     |      | Escalated    | AML           |        |
+      | AML Investigator | New           |      | Triage       | AML           | SM     |
+      | AML Investigator | Triage        |      | Triage       | AML           | SM     |
+      | AML Investigator | Escalated     |      | Escalated    | AML           | SM     |
 
   @ignore
   @22-8
@@ -285,10 +293,11 @@ Feature: 22 All Alerts Screen
       | Active/Inactive        | Active          |
       | Status                 | <Status Before> |
       | Type/Sub-Type          | AML             |
+      | Alert Source           | SM              |
     And I select "1" unlocked alerts on All Alerts screen
     And I note down selected Alerts IDs on All Alerts screen
     And I click on "Link to a new Case" mass action button on All Alerts screen
-    And I add comment in Action Comment Section and click Save button
+    And I add comment in Action Comment Section without changing Action on Save and click Save button
     And I create a new case with the following data:
       | field             | value                     |
       | Name              | <Case Name>               |
@@ -296,15 +305,7 @@ Feature: 22 All Alerts Screen
       | Type/Sub-Type     | AML - Suspicious Activity |
       | Organization Unit | Nordea Bank Finland       |
     Then I assert that the title of the page contains: "<Case Name>"
-    When I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value          |
-      | Created Between (From) | 01/01/2000     |
-      | Type/Sub-Type          | AML            |
-      | Active/Inactive        | Active         |
-      | Status                 | <Status After> |
-    Then Previously selected alerts are in status "<Status After>" on All Alerts screen
+    And Previously linked alerts are in status "<Status After>" in current alerts section on Case Details screen
     And I am on Main Menu
     And I log out
 
@@ -346,20 +347,13 @@ Feature: 22 All Alerts Screen
       | Active/Inactive        | Active          |
       | Status                 | <Status Before> |
       | Type/Sub-Type          | AML             |
+      | Alert Source           | SM              |
     And I select "1" unlocked alerts on All Alerts screen
     And I note down selected Alerts IDs on All Alerts screen
     And I click on "Link to the current Case" mass action button on All Alerts screen
-    And I add comment in Action Comment Section and click Save button
+    And I add comment in Action Comment Section without changing Action on Save and click Save button
     Then I assert that the title of the page contains: "<Case Name>"
-    When I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value          |
-      | Created Between (From) | 01/01/2000     |
-      | Type/Sub-Type          | AML            |
-      | Active/Inactive        | Active         |
-      | Status                 | <Status After> |
-    Then Previously selected alerts are in status "<Status After>" on All Alerts screen
+    And Previously linked alerts are in status "<Status After>" in current alerts section on Case Details screen
     And I am on Main Menu
     And I log out
 
@@ -393,6 +387,7 @@ Feature: 22 All Alerts Screen
       | Active/Inactive        | Active          |
       | Status                 | <Status Before> |
       | Type/Sub-Type          | AML             |
+      | Alert Source           | SM              |
     And I select "1" unlocked alerts on All Alerts screen
     And I note down selected Alerts IDs on All Alerts screen
     And I click on "Link to an existing Case" mass action button on All Alerts screen
@@ -400,17 +395,9 @@ Feature: 22 All Alerts Screen
       | field           | value |
       | Case Identifier | c%    |
     And I select first case on Eim Search Cases screen
-    And I add comment in Action Comment Section and click Save button
+    And I add comment in Action Comment Section without changing Action on Save and click Save button
     Then I assert that the title of the page contains: "Case"
-    When I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value          |
-      | Created Between (From) | 01/01/2000     |
-      | Type/Sub-Type          | AML            |
-      | Active/Inactive        | Active         |
-      | Status                 | <Status After> |
-    Then Previously selected alerts are in status "<Status After>" on All Alerts screen
+    And Previously linked alerts are in status "<Status After>" in current alerts section on Case Details screen
     And I am on Main Menu
     And I log out
 
@@ -531,7 +518,7 @@ Feature: 22 All Alerts Screen
       | Type/Sub-Type          | <Type/Sub-Type> |
       | Alert Source           | <Source>        |
     And I select Assign to me option for an unlocked alert on All Alerts screen
-    Then I can see logged user's "<User Name>" in Assigned To field on Alert Details tab on Alert Details screen
+    Then I see that "<User Name>" is displayed in Assigned To field on Alert Details screen
     And I see alert in status "<Status After>" on Alert Details screen
     And I am on Main Menu
     And I log out
@@ -545,13 +532,13 @@ Feature: 22 All Alerts Screen
 #      | WLM Real-Time L1 Investigator (4-eyes OFF)    | A L1_OFF                             | Watch List Manager | Filtering Transactions | New    | Real Time |
 #      | WLM Real-Time L1 Investigator 4-eyes Required | A wlm_l1_investigator_4eyes_required | Watch List Manager | Filtering Transactions | New    | Real Time |
 
-      | AML Investigator | aml_investigator lastname |      | AML           | New           |        | Triage       |
-      | AML Investigator | aml_investigator lastname |      | AML           | Triage        |        | Triage       |
-      | AML Investigator | aml_investigator lastname |      | AML           | Escalated     |        | Escalated    |
+      | AML Investigator | aml_investigator lastname |      | AML           | New           | SM     | Triage       |
+      | AML Investigator | aml_investigator lastname |      | AML           | Triage        | SM     | Triage       |
+      | AML Investigator | aml_investigator lastname |      | AML           | Escalated     | SM     | Escalated    |
 
-      | AML Supervisor   | aml_supervisor lastname   |      | AML           | New           |        | Triage       |
-      | AML Supervisor   | aml_supervisor lastname   |      | AML           | Triage        |        | Triage       |
-      | AML Supervisor   | aml_supervisor lastname   |      | AML           | Escalated     |        | Escalated    |
+      | AML Supervisor   | aml_supervisor lastname   |      | AML           | New           | SM     | Triage       |
+      | AML Supervisor   | aml_supervisor lastname   |      | AML           | Triage        | SM     | Triage       |
+      | AML Supervisor   | aml_supervisor lastname   |      | AML           | Escalated     | SM     | Escalated    |
 
   @ignore
   @22-19

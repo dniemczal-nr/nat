@@ -135,13 +135,13 @@ Feature: 26 Case Details Screen
     And I open menu item: "My Work->My Cases->Create Case"
     When I create a new case with the following data:
       | field             | value                     |
-      | Name              | AutoTestCase[2]           |
+      | Name              | AutoTestCase[AML]           |
       | Description       | testest                   |
       | Type/Sub-Type     | Filtering Transactions    |
       | Organization Unit | Nordea Bank Denmark - CBB |
       | Due Date          | 01/01/2022                |
     Then I see "CFG-20009 - Workflow action completed" success message
-    And I assert that the title of the page contains: "AutoTestCase[2]"
+    And I assert that the title of the page contains: "AutoTestCase[AML]"
     When I note case name on Case Details screen
     And In Key Actions section I click on "Assign" button on Case Details screen
     And I search for "admin lastname" Name in Find User section on EIM Search User screen
@@ -156,8 +156,10 @@ Feature: 26 Case Details Screen
       | field         | value                  |
       | Type/Sub-Type | Filtering Transactions |
     And I select first alert and save it's identifier on Eim Search Alerts screen
-    And I populate mandatory fields on Action Comment Section and click Save button
+    And I add comment in Action Comment Section without changing Action on Save and click Save button
     Then I can see selected alert in Current Alerts tab on Case Details screen
+    And I am on Main Menu
+    And I log out
 
   @ignore
   @26-5
@@ -238,7 +240,7 @@ Feature: 26 Case Details Screen
   @26-7
   @EBE000320-1218
   @Positive
-  @LinkCustomerToCaseo
+  @LinkCustomerToCase
   @Functional
   @ignore
   @NetReveal
@@ -515,12 +517,12 @@ Feature: 26 Case Details Screen
       | field                  | value      |
       | Created Between (From) | 01/01/2018 |
     And I open the first not locked case from the search results list on All Cases screen
-    Then I do not see any error or warning message
+    Then I assert that I do not see any error or warning message
     And I am on Main Menu
     And I log out
 
     Examples:
-      | User Role | User Name      |
+      | User Role             | User Name                      |
       | Group CRO Role        | Group CRO Role lastname        |
       | AML Supervisor        | AML Supervisor lastname        |
       | AML Read-Only         | AML Read-Only lastname         |
@@ -538,12 +540,12 @@ Feature: 26 Case Details Screen
       | Created Between (From) | 04/04/2020                |
       | Type/Sub-Type          | AML - Suspicious Activity |
     And I open the first not locked case from the search results list on All Cases screen
-    Then I do not see any error or warning message
+    Then I assert that I do not see any error or warning message
     And I am on Main Menu
     And I log out
 
     Examples:
-      | User Role |
+      | User Role             |
       | Group CRO Role        |
       | AML Supervisor        |
       | AML Read-Only         |
