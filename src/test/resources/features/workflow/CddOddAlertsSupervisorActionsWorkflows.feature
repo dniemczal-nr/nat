@@ -264,7 +264,7 @@ Feature: As a Local Entity Supervisor I want to perform actions for CDD/ODD aler
     Then I assert that the screen ID of the page contains: "EIM_SelectReasonAndComment_Edit"
     When I enter a comment "AT unlinking alert from case" and submit on Action Comment section
     Then I assert that the screen ID of the page contains: "CDD__iCDDAlertDetailsSM_v48"
-    And I assert that status of the alert is "Closed False" on CDD Alert Details page
+    And I assert that status of the alert is "Closed Accepted" on CDD Alert Details page
     When I click on Audit button on CDD Alert Details page
     Then I assert that the screen ID of the page contains: "EIM_Alert_AuditLog"
     When I provide and submit a search criteria on Alert Audit Log page:
@@ -275,7 +275,7 @@ Feature: As a Local Entity Supervisor I want to perform actions for CDD/ODD aler
       | Performed By | Cdd Supervisor_AT            |
       | Action       | Unlink from Case             |
       | From Status  | Linked/Confirmed             |
-      | To Status    | Closed False                 |
+      | To Status    | Closed Accepted              |
       | Reason       |                              |
     When I click on Alert Details button on Alert Audit Log page
     And I go to tab with label "Alert Management" on CDD Alert Details page
