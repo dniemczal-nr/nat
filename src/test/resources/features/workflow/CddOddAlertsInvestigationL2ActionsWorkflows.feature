@@ -63,10 +63,10 @@ Feature: As a CDD Supervisor L2 I want to perform Actions for CDD/ODD Cases as p
     When I open menu item: "Group Work->All Cases"
     Then I assert that the screen ID of the page contains: "EIM_Case_Search_1"
     When I provide and submit a search criteria on All Cases page:
-      | field              | value            |
-      | Created Between To | /Today/          |
-      | Type/Sub-Type      | CDD - ODD        |
-      | Status             | Ready for review |
+      | field                | value            |
+      | Created Between From | 01/01/2000       |
+      | Type/Sub-Type        | CDD - ODD        |
+      | Status               | Ready for review |
     And I click on first not locked case id link on All Cases page
     Then I assert that the screen ID of the page contains: "CDD__iCddTlCaseDetails"
     And I assert that status of the case is "Ready for review" on CDD Case Details page
