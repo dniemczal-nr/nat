@@ -1800,17 +1800,10 @@ public class StepDefs {
         }
     }
 
-    @When("^I switch All Disclosures screen view to \"(.*)\"$")
-    public void iSwitchAllDisclosuresScreenViewTo(String viewName) {
-        allDisclosuresPage = AllDisclosuresPage.initAllDisclosuresPage();
-        allDisclosuresPage.changeView(viewName);
-    }
-
     @Then("^I see the following values in the Organization Unit dropdown on the All Disclosures screen:$")
     public void iSeeTheFollowingValuesInTheOrganizationUnitDropdownOnTheAllDisclosuresScreen(DataTable dataTable) {
         List<String> organizationUnitList = dataTable.asList(String.class);
         allDisclosuresPage = AllDisclosuresPage.initAllDisclosuresPage();
-        allDisclosuresPage.locateOrgUnitDropdown();
         assertThat(allDisclosuresPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(organizationUnitList.size());
         for (String orgUnit : organizationUnitList) {
             allDisclosuresPage.chooseElementFromOrgUnit(orgUnit);

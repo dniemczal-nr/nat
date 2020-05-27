@@ -16,11 +16,10 @@ Feature: 48 All Disclosures Screen
   @NetReveal
   @P2
   @EBE000320-1520
-  Scenario Outline: 48-1 Verify that all required Organization Units are available in the Organization Unit dropdown on the All Disclosures screen
+  Scenario: 48-1 Verify that all required Organization Units are available in the Organization Unit dropdown on the All Disclosures screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Disclosures"
-    And I switch All Disclosures screen view to "<View>"
     Then I see the following values in the Organization Unit dropdown on the All Disclosures screen:
       | Nordea Bank Denmark                |
       | Nordea Bank Denmark - CBB          |
@@ -69,8 +68,3 @@ Feature: 48 All Disclosures Screen
       | Shared                             |
     And I am on Main Menu
     And I log out
-
-    Examples:
-      | View    |
-      | Generic |
-      | FinCEN  |
