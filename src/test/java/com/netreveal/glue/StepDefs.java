@@ -1539,6 +1539,6 @@ public class StepDefs {
     @When("^I run the query in order to generate CDD - ODD alerts on database$")
     public void iRunTheQueryInOrderToGenerateCddOddAlertsOnDatabase() throws SQLException {
         databaseOperations = new DatabaseOperations();
-        assertThat(databaseOperations.generateOddAlerts()).isGreaterThan(1);
+        assertThat(databaseOperations.generateOddAlerts()).isGreaterThan(0);
     }
 }
