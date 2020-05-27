@@ -44,10 +44,10 @@ public class AllScreeningBatchesPage extends CommonNetRevealPage<AllScreeningBat
             + "_tokenised_chosen")
     private WebElement dataSourceDropdownList;
 
-    @FindBy(xpath = "//a[contains(@id, \"WLM_ActiveWLMBatches_EimInt_interactiveListTable_next\")]")
+    @FindBy(xpath = "//a[contains(@id, \"interactiveListTable_next\")]")
     private WebElement nextPageButton;
 
-    @FindBy(xpath = "//a[contains(@class, \"fg-button ui-button ui-state-default next ui-state-disabled\")]")
+    @FindBy(xpath = "//a[contains(@class, \"next ui-state-disabled\")]")
     private WebElement nextPageButtonDisabled;
 
     @FindBy(xpath = "//input[contains(@class, \"ui-widget\") and contains(@title, \"Organization Unit\")]")

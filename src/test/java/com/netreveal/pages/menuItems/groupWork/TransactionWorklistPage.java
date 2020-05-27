@@ -58,17 +58,16 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     @FindBy(id = "Send_spanicon")
     private WebElement sendButton;
 
-    @FindBy(xpath = "//span[contains(@id, \"41928_spanicon\")]")
+    @FindBy(xpath = "//span[contains(@id, \"41928\")]")
     private WebElement transactionWorklistPreferencesButton;
 
-    @FindBy(xpath = "//div[@id=\"WLM_Work_OrgUnit_EimInt_v46_tokenised_dropdown_WLM_TransactionWorklist_Parameters\"]")
+    @FindBy(xpath = "//div[contains(@id, \"OrgUnit\") and contains(@class, \"controllerElement\")]")
     private WebElement orgUnitDropdown;
 
-    @FindBy(xpath = "//input[contains(@id, \"WLM_TransactionWorklist_Parameters__WLM_Work_AlertDateBetween_EimInt"
-            + "_v46__FROM\")]")
+    @FindBy(xpath = "//input[contains(@id, \"AlertDateBetween_EimInt_v46__FROM\")]")
     private WebElement alertDateFromField;
 
-    @FindBy(xpath = "//a[contains(@class, \"fg-button ui-button ui-state-default next ui-state-disabled\")]")
+    @FindBy(xpath = "//a[contains(@class, \"next ui-state-disabled\")]")
     private WebElement nextPageDisabled;
 
     @FindBy(xpath = "//input[contains(@class, \"ui-widget\") and contains(@title, \"Organization Unit\")]")

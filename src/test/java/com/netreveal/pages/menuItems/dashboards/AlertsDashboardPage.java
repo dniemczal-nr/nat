@@ -17,7 +17,7 @@ public class AlertsDashboardPage extends CommonNetRevealPage<AlertsDashboardPage
     @FindBy(xpath = "//a[contains(@id, \"AlertsDashboardAlertAttributes\") and img[contains(@src, \"plus\")]]")
     private WebElement revealAlertAttributesButton;
 
-    @FindBy(xpath = "//div[@id=\"EIM__AlertsDashboardOrganizationUnit_tokenised_dropdown_EIM_AlertsDashboardSearch\"]")
+    @FindBy(xpath = "//div[contains(@id, \"OrganizationUnit\") and contains(@class, \"controllerElement\")]")
     private WebElement orgUnitDropdown;
 
     public List<String> getListOfElementsFromOrgUnitDropdown() {

@@ -13,18 +13,16 @@ public class UserPage extends CommonNetRevealPage<UserPage> {
         return new UserPage().get();
     }
 
-    @FindBy(xpath = "//table[contains(@id, \"base_userSearchResults_interactiveListTable\")]")
+    @FindBy(xpath = "//table[contains(@id, \"interactiveListTable\")]")
     private WebElement interactiveListTable;
 
-    @FindBy(xpath = "//input[contains(@id, \"base_userSearchResults_interactiveListTable_base_Users_Login_RO"
-            + "_filterCell\")]")
+    @FindBy(xpath = "//input[contains(@id, \"Users_Login\")]")
     private WebElement searchUsersLoginTextbox;
 
-    @FindBy(id = "base_userSearchResults_interactiveListTable_processing")
+    @FindBy(xpath = "//div[contains(@id, \"interactiveListTable_processing\")]")
     private WebElement interactiveListTableProcessing;
 
-    @FindBy(xpath = "//table[@id=\"base_userSearchResults_interactiveListTable\"]/tbody/tr[1]/td[contains(@class,"
-            + "\"LOGIN\")]/a")
+    @FindBy(xpath = "//table[contains(@id, \"interactiveListTable\")]/tbody/tr[1]/td[contains(@class, \"LOGIN\")]/a")
     private WebElement firstLoginOnUsersList;
 
     private Waits waits = new Waits();

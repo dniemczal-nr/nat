@@ -11,13 +11,13 @@ public class GroupsPage extends CommonNetRevealPage<GroupsPage> {
         return new GroupsPage().get();
     }
 
-    @FindBy(xpath = "//table[contains(@id, \"base_GroupList_interactiveListTable\")]")
+    @FindBy(xpath = "//table[contains(@id, \"interactiveListTable\")]")
     private WebElement groupsTable;
 
-    @FindBy(xpath = "//input[contains(@id, \"base_GroupList_interactiveListTable_base_GroupName_filterCell\")]")
+    @FindBy(xpath = "//input[contains(@id, \"GroupName\")]")
     private WebElement groupNameTextbox;
 
-    @FindBy(xpath = "//table[@id=\"base_GroupList_interactiveListTable\"]/tbody/tr[1]/td[contains(@class, \"NAME\")]/a")
+    @FindBy(xpath = "//table[contains(@id, \"interactiveListTable\")]/tbody/tr[1]/td[contains(@class, \"NAME\")]/a")
     private WebElement firstGroupNameOnGroupsList;
 
     public void selectFirstGroupFromGroupsList() {

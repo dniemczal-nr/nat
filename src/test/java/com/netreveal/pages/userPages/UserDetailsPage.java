@@ -45,7 +45,7 @@ public class UserDetailsPage extends CommonNetRevealPage<UserDetailsPage> {
     @FindBy(xpath = "//input[@type='image' and contains(@src, 'right')]")
     private WebElement addGroupToUserArrow;
 
-    @FindBy(xpath = "//table[contains(@id, \"base_UserDetailRoles_interactiveListTable\")]")
+    @FindBy(xpath = "//table[contains(@id, \"interactiveListTable\")]")
     private WebElement rolesTable;
 
     @FindBy(xpath = "//input[contains(@class, \"ui-widget\") and contains(@title, \"Organization Unit\")]")

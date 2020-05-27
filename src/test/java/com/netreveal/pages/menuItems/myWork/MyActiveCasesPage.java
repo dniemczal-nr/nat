@@ -21,13 +21,13 @@ public class MyActiveCasesPage extends CommonNetRevealPage<MyActiveCasesPage> {
     @FindBy(xpath = "//select[@name=\"ORGUNIT_ID\" and contains(@id, \"ORGUNIT_ID\")]")
     private WebElement orgUnitDropdown;
 
-    @FindBy(xpath = "//table[contains(@id,\"EIM_MyCases_interactiveListTable\")]/tbody")
+    @FindBy(xpath = "//table[contains(@id, \"interactiveListTable\")]/tbody")
     private WebElement casesTable;
 
-    @FindBy(xpath = "//a[contains(@id,\"EIM_MyCases_interactiveListTable_next\")]")
+    @FindBy(xpath = "//a[contains(@id, \"interactiveListTable_next\")]")
     private WebElement nextPage;
 
-    @FindBy(xpath = "//a[@class = \"fg-button ui-button ui-state-default next ui-state-disabled\"]")
+    @FindBy(xpath = "//a[contains(@class, \"next ui-state-disabled\")]")
     private WebElement nextPageDisabled;
 
     @FindBy(xpath = "//input[contains(@class, \"ui-widget\") and contains(@title, \"Organization Unit\")]")

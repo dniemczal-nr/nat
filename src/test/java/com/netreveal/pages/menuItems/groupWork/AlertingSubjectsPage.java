@@ -14,13 +14,13 @@ public class AlertingSubjectsPage extends CommonNetRevealPage<AlertingSubjectsPa
         return new AlertingSubjectsPage().get();
     }
 
-    @FindBy(xpath = "//table[contains(@id, \"EIM_AlertingSubjects_interactiveListTable\")]")
+    @FindBy(xpath = "//table[contains(@id, \"interactiveListTable\")]")
     private WebElement alertingSubjectsTable;
 
-    @FindBy(xpath = "//a[contains(@id, \"EIM_AlertingSubjects_interactiveListTable_next\")]")
+    @FindBy(xpath = "//a[contains(@id, \"interactiveListTable_next\")]")
     private WebElement nextPageButton;
 
-    @FindBy(xpath = "//a[contains(@class, \"fg-button ui-button ui-state-default next ui-state-disabled\")]")
+    @FindBy(xpath = "//a[contains(@class, \"next ui-state-disabled\")]")
     private WebElement nextPageButtonDisabled;
 
     @FindBy(xpath = "//input[contains(@class, \"ui-widget\") and contains(@title, \"Organization Unit\")]")
