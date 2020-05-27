@@ -38,10 +38,111 @@ Feature: As a Local Entity Supervisor I want to perform actions for CDD/ODD aler
     When I select Stay on this alert on Select Reason and Comment page
     And I enter a comment "automated test" and submit on Action Comment section
     Then I assert that status of the alert is "Closed Accepted" on CDD Alert Details page
+    When I run the query in order to generate CDD - ODD alerts on Database
     And I log out
 
     Examples:
       | Status |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
       | New    |
       | New    |
       | New    |
