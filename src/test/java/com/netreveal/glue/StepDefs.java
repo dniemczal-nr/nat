@@ -121,56 +121,56 @@ public class StepDefs {
                         Config.getUserDataAmlInvestigatorPassword(), 3);
                 break;
             case "AML Supervisor":
-                loginPage.loginToNetReveal("aml_supervisor",
-                        "Password123!", 3);
+                loginPage.loginToNetReveal(Config.getUserDataAmlSupervisorUsername(),
+                        Config.getUserDataAmlSupervisorPassword(), 3);
                 break;
             case "AML Read-Only":
-                loginPage.loginToNetReveal("aml_read_only",
-                        "Password123!", 3);
+                loginPage.loginToNetReveal(Config.getUserDataAmlReadOnlyUsername(),
+                        Config.getUserDataAmlReadOnlyPassword(), 3);
                 break;
             case "AML Quality Assurance":
-                loginPage.loginToNetReveal("aml_quality_assurance",
-                        "Password123!", 3);
+                loginPage.loginToNetReveal(Config.getUserDataAmlQualityAssuranceUsername(),
+                        Config.getUserDataAmlQualityAssurancePassword(), 3);
                 break;
             case "System Administration":
-                loginPage.loginToNetReveal("system_administration",
-                        "Password123!", 3);
+                loginPage.loginToNetReveal(Config.getUserDataAmlSystemAdministrationUsername(),
+                        Config.getUserDataAmlSystemAdministrationPassword(), 3);
                 break;
             case "User Administration":
-                loginPage.loginToNetReveal("administration_role",
-                        "Password123!", 3);
+                loginPage.loginToNetReveal(Config.getUserDataAmlUserAdministrationUsername(),
+                        Config.getUserDataAmlUserAdministrationPassword(), 3);
                 break;
             case "Administration Role":
-                loginPage.loginToNetReveal("aml_supervisor",
-                        "Password123!", 3);
+                loginPage.loginToNetReveal(Config.getUserDataAmlAdministrationRoleUsername(),
+                        Config.getUserDataAmlAdministrationRolePassword(), 3);
                 break;
             case "Enterprise Investigation Administrator":
-                loginPage.loginToNetReveal("enterprise_investigation_administrator",
-                        "Password123!", 3);
+                loginPage.loginToNetReveal(Config.getUserDataAmlEnterpriseInvestigationAdministratorUsername(),
+                        Config.getUserDataAmlEnterpriseInvestigationAdministratorPassword(), 3);
                 break;
             case "AML Scenario Manager":
-                loginPage.loginToNetReveal("aml_scenario_manager",
-                        "Password123!", 3);
+                loginPage.loginToNetReveal(Config.getUserDataAmlScenarioManagerUsername(),
+                        Config.getUserDataAmlScenarioManagerPassword(), 3);
                 break;
             case "Nordea Local Administrator":
-                loginPage.loginToNetReveal("nordea_local_administrator",
-                        "Password123!", 3);
+                loginPage.loginToNetReveal(Config.getUserDataAmlGroupCroRoleUsername(),
+                        Config.getUserDataAmlGroupCroRolePassword(), 3);
                 break;
             case "Group CRO":
-                loginPage.loginToNetReveal("group_cro",
-                        "Password123!", 3);
+                loginPage.loginToNetReveal(Config.getUserDataAmlInvestigatorUsername(),
+                        Config.getUserDataAmlInvestigatorPassword(), 3);
                 break;
             case "Command and Control Report Builder":
-                loginPage.loginToNetReveal("command_and_control_report_builder",
-                        "Password123!", 3);
+                loginPage.loginToNetReveal(Config.getUserDataAmlCommandAndControlReportBuilderUsername(),
+                        Config.getUserDataAmlCommandAndControlReportBuilderPassword(), 3);
                 break;
             case "Command and Control Administrator":
-                loginPage.loginToNetReveal("command_and_control_administrator",
-                        "Password123!", 3);
+                loginPage.loginToNetReveal(Config.getUserDataAmlCommandAndControlAdministratorUsername(),
+                        Config.getUserDataAmlCommandAndControlAdministratorPassword(), 3);
                 break;
             case "Scenario Manager Lists – Denmark":
-                loginPage.loginToNetReveal("scenario_manager_lists_denmark",
-                        "Password123!", 3);
+                loginPage.loginToNetReveal(Config.getUserDataAmlScenarioManagerListsDenmarkUsername(),
+                        Config.getUserDataAmlScenarioManagerListsDenmarkPassword(), 3);
                 break;
             case "WLM Real-Time L1 Investigator (4-eyes ON)":
                 loginPage.loginToNetReveal(Config.getUserDataWlmRtL1Investigator4EyesOnUsername(),
