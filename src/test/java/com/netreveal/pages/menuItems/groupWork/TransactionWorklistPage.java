@@ -58,7 +58,7 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     @FindBy(id = "Send_spanicon")
     private WebElement sendButton;
 
-    @FindBy(xpath = "//span[contains(@id, \"41928\")]")
+    @FindBy(xpath = "//span[contains(@id, \"41935\")]")
     private WebElement transactionWorklistPreferencesButton;
 
     @FindBy(xpath = "//div[contains(@id, \"OrgUnit\") and contains(@class, \"controllerElement\")]")

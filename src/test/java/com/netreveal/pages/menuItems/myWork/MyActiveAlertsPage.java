@@ -38,8 +38,8 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
     @FindBy(xpath = "//input[@name=\"ALERT_IDENTIFIER\"]")
     private WebElement alertIdTextBox;
 
-    @FindBy(xpath = "//select[@name=\"STATUS_ID\"]")
-    private WebElement statusDropDown;
+    @FindBy(xpath = "//select[contains(@id, \"STATUS_ID\")]")
+    private WebElement statusDropDownGeneric;
 
     @FindBy(xpath = "//select[@name=\"AT_DATASOURCE_ID\"]")
     private WebElement dataSourceDropDownWlm;
@@ -311,11 +311,14 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
     public void fillSearchMyAlertsFields(MyAlerts myAlerts) {
         utils.maximiseSection(searchMyAlertsSection);
         openCoreAttributesSection();
-        openLinkedToSection();
         openSupplementaryAttributesSection();
+        openLinkedToSection();
         waits.waitForElementVisibility(typeSubTypeDropDown);
         utils.selectElementByVisibleText(typeSubTypeDropDown, myAlerts.getTypeSubType());
         utils.fillTextField(createdBetweenFrom, myAlerts.getCreatedBetweenFrom());
+        if (utils.isElementPresent(statusDropDownGeneric)) {
+            utils.selectElementByVisibleText(statusDropDownGeneric, myAlerts.getStatus());
+        }
         utils.selectElementByVisibleText(alertSourceDropDown, myAlerts.getAlertSource());
         utils.fillTextField(alertIdTextBox, myAlerts.getAlertId());
         if (utils.isElementPresent(dataSourceDropDownWlm)) {
