@@ -1535,4 +1535,10 @@ public class StepDefs {
         List<String> expectedActions = dataTable.asList(String.class);
         assertThat(alertDetailsPage.getListOfKeyActions()).containsExactlyElementsIn(expectedActions);
     }
+
+    @When("^I run the query in order to generate CDD - ODD alerts on database$")
+    public void iRunTheQueryInOrderToGenerateCddOddAlertsOnDatabase() throws SQLException {
+        databaseOperations = new DatabaseOperations();
+        assertThat(databaseOperations.generateOddAlerts()).isGreaterThan(1);
+    }
 }

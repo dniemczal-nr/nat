@@ -380,4 +380,24 @@ public class DatabaseOperations {
         closeConnection();
         return status;
     }
+
+    public int generateOddAlerts() throws SQLException {
+        openConnection();
+
+        String updateQuery = "";
+        String commitQuery = "commit";
+        String countOfCustomerInScope = "select count(customer_id) from V_CDD_CUSTOMER_INSCOPE";
+        int countOfProcessingCustomers;
+
+        Statement statement = connection.createStatement();
+        statement.executeQuery(updateQuery);
+        statement.executeQuery(commitQuery);
+
+        ResultSet resultSet = statement.executeQuery(countOfCustomerInScope);
+        countOfProcessingCustomers = Integer.parseInt(resultSet.getString(0));
+
+        closeConnection();
+
+        return countOfProcessingCustomers;
+    }
 }
