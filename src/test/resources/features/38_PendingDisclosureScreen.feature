@@ -38,6 +38,39 @@ Feature: 38 Pending Disclosures Screen
     And I am on Main Menu
     And I log out
 
+  @38-2
+  @Positive
+  @Disclosures
+  @DeclineActionOnDisclosures
+  @Functional
+  @ignore
+  @draft
+  @NetReveal
+  @P2
+  @EBE000320-1218
+  Scenario: Verify that user with role AML Supervisor is able to perform 'Decline' mass action on Pending Disclosures
+    When I log into NetReveal as "AML Supervisor"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Disclosures->Pending"
+    Then I assert that screen ID of the page contains: "MyDisclosuresList"
+    When I save Disclosure ID values for first "1" not locked disclosures on My Disclosures screen
+    And I select check boxes for saved disclosures on My Pending Disclosures screen
+    And I click on "Decline" action button on My Pending Disclosures screen
+    Then I assert that screen ID of the page contains: "DeclineDisclosure"
+    When I select "More investigation required" from Reason dropdown on Decline Disclosure screen
+    And I enter a comment "automated test for decline disclosure" and submit on Decline Disclosure screen
+    Then I assert that workflow action is completed successfully on Common NetReveal screen
+    When I click on Search Disclosures button on My Pending Disclosures screen
+    And I search for saved Disclosures IDs and I assert their disclosure status is "Disclosure Declined" on Search Disclosures screen
+    And I search for saved Disclosures IDs and I assert their cases statuses are "Under Investigation" on Case Details screen
+    When I search for saved Disclosures IDs and I save user credentials of creator on Search Disclosures screen
+    And I click on "My Notifications" button on Search Disclosures screen
+    And I click on Sent Items button on My Notifications screen
+    Then I assert that notification was sent to saved user credentials on Sent Notifications creen
+    And I assert that sent notifications contains "automated test for decline disclosure" text on Sent Notifications/Sent Notifications Details screen
+    When I am on Main Menu
+    And I log out
+
   @38-4
   @Positive
   @Disclosures

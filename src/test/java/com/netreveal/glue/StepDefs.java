@@ -19,10 +19,13 @@ import com.netreveal.pages.menuItems.watchlistManager.StandardListsPage;
 import com.netreveal.pages.userPages.UserDetailsPage;
 import com.netreveal.pages.userPages.UserGroupDetailsPage;
 import com.netreveal.pages.userPages.UserRoleDetailsPage;
+import com.netreveal.pages.workflowsRelatedPages.EimDeclineDisclosurePage;
 import com.netreveal.pages.workflowsRelatedPages.EimSubmitDisclosureForReworkPage;
 import com.netreveal.support.*;
 import com.util.Config;
 import cucumber.api.DataTable;
+import cucumber.api.PendingException;
+import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -69,6 +72,7 @@ public class StepDefs {
     private DowJonesPFAPage dowJonesPFAPage;
     private EimActionCommentPage eimActionCommentPage;
     private EimActionEscalatePage eimActionEscalatePage;
+    private EimDeclineDisclosurePage eimDeclineDisclosurePage;
     private EimSearchAccountsPage eimSearchAccountsPage;
     private EimSearchAlertsPage eimSearchAlertsPage;
     private EimSearchCasesPage eimSearchCasesPage;
@@ -2103,5 +2107,16 @@ public class StepDefs {
         for (Object disclosureId : ScenarioDataContainer.getInstance().getValues(disclosureIds)) {
             assertThat(myDisclosuresPage.getDisclosuresIds()).doesNotContain(disclosureId);
         }
+    }
+
+    @When("^I select \"(.*)\" from Reason dropdown on Decline Disclosure screen$")
+    public void iSelectFromReasonDropdownOnDeclineDisclosureScreen(String option) {
+        eimDeclineDisclosurePage = EimDeclineDisclosurePage.initEimDeclineDisclosurePage();
+        eimDeclineDisclosurePage.selectReason(option);
+    }
+
+    @When("^I enter a comment \"(.*)\" and submit on Decline Disclosure screen$")
+    public void iEnterACommentAndSubmitOnDeclineDisclosureScreen(String text) {
+        eimDeclineDisclosurePage.enterCommentAndSubmit(text);
     }
 }
