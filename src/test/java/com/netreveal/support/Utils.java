@@ -36,7 +36,6 @@ import javax.xml.xpath.XPathConstants;
 import javax.xml.xpath.XPathFactory;
 
 public class Utils extends BasePage<Utils> {
-
     private Waits waits = new Waits();
 
     private Hashtable<String, String> replacementContainer = new Hashtable<>();

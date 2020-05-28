@@ -1,7 +1,7 @@
 package com.netreveal.pages.workflows.createCase;
 
 import com.netreveal.pages.CommonNetRevealPage;
-import com.netreveal.support.CreateCase;
+import com.netreveal.support.pages.CreateCase;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;

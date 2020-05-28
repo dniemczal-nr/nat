@@ -1,7 +1,7 @@
 package com.netreveal.pages.menuItems.backOffice;
 
 import com.netreveal.pages.CommonNetRevealPage;
-import com.netreveal.support.Accounts;
+import com.netreveal.support.pages.Accounts;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;

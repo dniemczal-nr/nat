@@ -1,12 +1,11 @@
-package com.netreveal.support;
+package com.netreveal.support.pages;
 
 public class AlertDetails {
-
     private String assignedTo;
     private String updatedBy;
     private String assignedBy;
 
-    void setValues(String field, String value) {
+    public void setValues(String field, String value) {
         switch (field) {
             case "Assigné à":
                 assignedTo = value;

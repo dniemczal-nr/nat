@@ -1,4 +1,4 @@
-package com.netreveal.support;
+package com.netreveal.support.pages;
 
 public class CaseAuditLog {
     private String performedBy;
@@ -10,7 +10,7 @@ public class CaseAuditLog {
     private String toStatus;
     private String reason;
 
-    void setValues(String field, String value) {
+    public void setValues(String field, String value) {
         switch (field) {
             case "Performed By":
                 performedBy = value;
@@ -72,5 +72,4 @@ public class CaseAuditLog {
     public String getReason() {
         return reason;
     }
-
 }

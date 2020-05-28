@@ -37,8 +37,8 @@ Feature: As a CDD Supervisor I should be able to perform actions on cases in the
     And I log out
 
   @AXAGC-Smoke
-  Scenario: As a CDD Supervisor I should be able to see status Under Investigation
-    When I log into NetReveal as "test_cdd_supervisor"
+  Scenario: As a CoE Supervisor I should be able to see status Under Investigation
+    When I log into NetReveal as "test_coe_supervisor_l2"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     Then I assert that the screen ID of the page contains: "EIM_Case_Search_1"
@@ -52,8 +52,8 @@ Feature: As a CDD Supervisor I should be able to perform actions on cases in the
     And I log out
 
   @AXAGC-ElementsCheck
-  Scenario: As a CDD Supervisor I should be able to see key actions on case in the status Under Investigation
-    When I log into NetReveal as "test_cdd_supervisor"
+  Scenario: As a CoE Supervisor I should be able to see key actions on case in the status Under Investigation
+    When I log into NetReveal as "test_coe_supervisor_l2"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     Then I assert that the screen ID of the page contains: "EIM_Case_Search_1"
@@ -70,8 +70,8 @@ Feature: As a CDD Supervisor I should be able to perform actions on cases in the
     And I log out
 
   @AXAGC-Deep
-  Scenario: As a CDD Supervisor I should be able to perform Rework needed on case in the status Under Investigation
-    When I log into NetReveal as "test_cdd_supervisor"
+  Scenario: As a CoE Supervisor I should be able to perform Rework needed on case in the status Under Investigation
+    When I log into NetReveal as "test_coe_supervisor_l2"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     Then I assert that the screen ID of the page contains: "EIM_Case_Search_1"
@@ -89,7 +89,7 @@ Feature: As a CDD Supervisor I should be able to perform actions on cases in the
     And I log out
 
   @AXAGC-helper
-  Scenario: As a CDD investigator I create case to make sure that case with status Under Investigation exist for further tests
+  Scenario: As a CoE investigator I create case to make sure that case with status Under Investigation exist for further tests
     When I log into NetReveal as "test_coe_investigator"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
@@ -109,8 +109,8 @@ Feature: As a CDD Supervisor I should be able to perform actions on cases in the
     And I log out
 
   @AXAGC-Deep
-  Scenario: As a CDD Supervisor I should be able to perform Confirm on case in the status Under Investigation
-    When I log into NetReveal as "test_cdd_supervisor"
+  Scenario: As a CoE Supervisor I should be able to perform Confirm on case in the status Under Investigation
+    When I log into NetReveal as "test_coe_supervisor_l2"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     Then I assert that the screen ID of the page contains: "EIM_Case_Search_1"
@@ -151,8 +151,8 @@ Feature: As a CDD Supervisor I should be able to perform actions on cases in the
     And I log out
 
   @AXAGC-deep-Disclosure
-  Scenario: As a CDD Supervisor I should be able to perform Create disclosure on case in the status Under Investigation
-    When I log into NetReveal as "test_cdd_supervisor"
+  Scenario: As a CoE Supervisor I should be able to perform Create disclosure on case in the status Under Investigation
+    When I log into NetReveal as "test_coe_supervisor_l2"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     Then I assert that the screen ID of the page contains: "EIM_Case_Search_1"
