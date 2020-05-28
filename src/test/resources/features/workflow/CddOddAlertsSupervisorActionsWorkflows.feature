@@ -30,6 +30,21 @@ Feature: As a Local Entity Supervisor I want to perform actions for CDD/ODD aler
     And I assert that status of the alert is "Ready for review" on CDD Alert Details page
     And I log out
 
+  @helper
+  Scenario: As local CDD Investigator I set new ODD alert to be ready for review
+    When I log into NetReveal as "test_cdd_investigator_odd_queues"
+    And I am on Main Menu
+    And I open menu item: "My Work->Get Next Alert"
+    Then I assert that the screen ID of the page contains: "CDD__iCDDAlertDetailsSM_v48"
+    And I assert that status of the alert is "New" on CDD Alert Details page
+    When I click on "Assign to me" action button on CDD Alert Details page
+    Then I assert that workflow action is completed successfully on CDD Alert Details page
+    And I assert that status of the alert is "Under Investigation" on CDD Alert Details page
+    When I click on "Send for Review" action button on CDD Alert Details page
+    Then I assert that workflow action is completed successfully on CDD Alert Details page
+    And I assert that status of the alert is "Ready for review" on CDD Alert Details page
+    And I log out
+
   Scenario Outline: As a Local Entity Supervisor I want to Close Accept CDD - Customer Acceptance alerts
     When I log into NetReveal as "test_cdd_supervisor"
     And I am on Main Menu
@@ -60,6 +75,21 @@ Feature: As a Local Entity Supervisor I want to perform actions for CDD/ODD aler
   @helper
   Scenario: As local CDD Investigator I set new CDD alert to be ready for review
     When I log into NetReveal as "test_cdd_investigator"
+    And I am on Main Menu
+    And I open menu item: "My Work->Get Next Alert"
+    Then I assert that the screen ID of the page contains: "CDD__iCDDAlertDetailsSM_v48"
+    And I assert that status of the alert is "New" on CDD Alert Details page
+    When I click on "Assign to me" action button on CDD Alert Details page
+    Then I assert that workflow action is completed successfully on CDD Alert Details page
+    And I assert that status of the alert is "Under Investigation" on CDD Alert Details page
+    When I click on "Send for Review" action button on CDD Alert Details page
+    Then I assert that workflow action is completed successfully on CDD Alert Details page
+    And I assert that status of the alert is "Ready for review" on CDD Alert Details page
+    And I log out
+
+  @helper
+  Scenario: As local CDD Investigator I set new ODD alert to be ready for review
+    When I log into NetReveal as "test_cdd_investigator_odd_queues"
     And I am on Main Menu
     And I open menu item: "My Work->Get Next Alert"
     Then I assert that the screen ID of the page contains: "CDD__iCDDAlertDetailsSM_v48"
@@ -159,6 +189,22 @@ Feature: As a Local Entity Supervisor I want to perform actions for CDD/ODD aler
   @helper
   Scenario: As local CDD Investigator I set new CDD alert to be ready for review
     When I log into NetReveal as "test_cdd_investigator"
+    And I am on Main Menu
+    And I open menu item: "My Work->Get Next Alert"
+    Then I assert that the screen ID of the page contains: "CDD__iCDDAlertDetailsSM_v48"
+    And I assert that status of the alert is "New" on CDD Alert Details page
+    When I click on "Assign to me" action button on CDD Alert Details page
+    Then I assert that workflow action is completed successfully on CDD Alert Details page
+    And I assert that status of the alert is "Under Investigation" on CDD Alert Details page
+    When I click on "Send for Review" action button on CDD Alert Details page
+    Then I assert that workflow action is completed successfully on CDD Alert Details page
+    And I assert that status of the alert is "Ready for review" on CDD Alert Details page
+    And I log out
+
+
+  @helper
+  Scenario: As local CDD Investigator I set new ODD alert to be ready for review
+    When I log into NetReveal as "test_cdd_investigator_odd_queues"
     And I am on Main Menu
     And I open menu item: "My Work->Get Next Alert"
     Then I assert that the screen ID of the page contains: "CDD__iCDDAlertDetailsSM_v48"

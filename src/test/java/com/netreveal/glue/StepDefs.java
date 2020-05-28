@@ -1210,6 +1210,10 @@ public class StepDefs {
             map.replace("Comment", alertAuditLogPage.convertCommentToIncludeNewLinesCharacters(map.get("Comment")));
         }
 
+        if (map.get("Reason").isEmpty()) {
+            map.replace("Reason", " ");
+        }
+
         List<Map<String, String>> auditLogEntries = alertAuditLogPage.getAuditLogEntries();
 
         auditLogEntries.forEach(auditLogMap -> auditLogMap.replace("Comment", map.get("Comment").trim()));
