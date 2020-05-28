@@ -70,6 +70,24 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
     @FindBy(xpath = "//a[text()='Next']")
     private WebElement nextButton;
 
+    @FindBy(xpath = "//td[contains(@class, 'LINK_CODE')][1]//a")
+    private WebElement firstCustomerLinkedAsButton;
+
+    @FindBy(xpath = "//select[contains(@id, 'Association')]")
+    private WebElement customerLinkedAsDropdown;
+
+    @FindBy(xpath = "//div[contains(@id,'Popup')]//span[text()='Save']")
+    private WebElement popupSaveButton;
+
+    @FindBy(xpath = "//td[contains(@class,'MainSubject')]")
+    private List<WebElement> mainsubjectColumn;
+
+    @FindBy(xpath = "//table[contains(@id, 'Customer')]//tbody")
+    private WebElement customerTable;
+
+    @FindBy(xpath = "//a[contains(@id, 'CaseKey')]")
+    protected WebElement keyActionsLink;
+
     /**
      */
     public static CaseDetailsPage initCaseDetailsPage() {
@@ -121,18 +139,16 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
 
     /**
      * Case status is not visible for any AML case
+     * It is visible :) check implementation in AML case
      */
     public String getStatus() {
         openCaseManagementSection();
         waits.waitForElementVisibility(caseIdentifier);
-        String currentStatus;
+        String currentStatus = "";
         if (utils.isElementPresent(status)) {
             currentStatus = status.getText();
         } else if (!closedOn.getText().isEmpty()) {
             currentStatus = "Closed";
-        } else {
-            System.out.println("Can't find case status. Status is not visible for any AML case!");
-            throw new IllegalStateException();
         }
         return currentStatus;
     }
@@ -204,6 +220,7 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
     }
 
     public List<Map<String, String>> getCommonRowsInDisclosuresTable(List<Map<String, String>> expected) {
+        waitForTabContentToLoad();
         waits.waitForElementVisibility(disclosuresTableBody);
         List<Map<String, String>> matchesTable = Utils.getMapsFromTable(disclosuresTableBody,
                 disclosuresTableBody.findElement(By.xpath(".//tr[contains(@id, 'Header')]")));
@@ -221,8 +238,7 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
     }
 
     public void editFirstDisclosure() {
-        waits.waitForElementVisibility(By.xpath("//div[contains(@class, 'screenCellContent') "
-                + "and @style ='opacity: 1;']"));
+        waitForTabContentToLoad();
         waits.waitForElementVisibility(disclosuresTableBody);
         if (utils.isElementPresent(By.xpath("//tr[not(descendant::img) and contains(@id, 'row')]//a"))) {
             disclosuresTableBody.findElement(By.xpath("//tr[not(descendant::img) "
@@ -259,4 +275,35 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
             return false;
         }
     }
+
+    public boolean isLinkVisibleInDisclosureTableColumn(String columnName) {
+        columnName = columnName.replace(" ", "");
+        return utils.isElementPresent(By.xpath(String.format("//td[contains(@class, '%s')]//a", columnName)));
+    }
+
+    public void linkFirstCustomerAs(String linkedAs) {
+        waits.waitForElementToBeClickableAndClick(firstCustomerLinkedAsButton);
+        utils.selectElementByVisibleText(customerLinkedAsDropdown, linkedAs);
+        waits.waitForElementToBeClickableAndClick(popupSaveButton);
+    }
+
+    public List<String> getMainSubjectsOfDisclosures() {
+        waits.waitForElementVisibility(By.xpath("//td[contains(@class,'MainSubject')]"));
+        return mainsubjectColumn.stream().map(WebElement::getText).collect(Collectors.toList());
+    }
+
+    public void openFirstLinkedCustomer() {
+        waits.waitForElementVisibility(customerTable);
+        customerTable.findElement(By.xpath(".//tr[1]//td[contains(@class, 'NAME')]//a")).click();
+    }
+
+    public void waitForTabContentToLoad() {
+        String tableProcessing = "//div[contains(@class, 'screenCellContent') and @style ='opacity: 1;']";
+        try {
+            waits.waitForElementVisibility(By.xpath(tableProcessing), 5);
+            waits.waitForElementInvisibility(By.xpath(tableProcessing));
+        } catch (Exception ignored) {
+        }
+    }
+
 }

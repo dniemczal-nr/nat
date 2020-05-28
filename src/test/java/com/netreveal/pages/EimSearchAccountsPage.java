@@ -14,7 +14,7 @@ public class EimSearchAccountsPage extends CommonNetRevealPage<EimSearchAccounts
     @FindBy(xpath = "//select[contains(@id, 'ACCOUNT_TYPE')]")
     private WebElement accountTypeSelect;
 
-    @FindBy(xpath = "//table[contains(@id, 'AccountsSearch')]//tbody")
+    @FindBy(xpath = "//table[contains(@id, 'Account')]//tbody")
     private WebElement accountsSearchTableBody;
 
     public static EimSearchAccountsPage initEimSearchAccountsPage() {

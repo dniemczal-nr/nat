@@ -25,4 +25,8 @@ public class EimDeclineDisclosurePage extends CommonNetRevealPage<EimDeclineDisc
         utils.fillTextField(commentField, eimSubmitDisclosure.getComment());
         waits.waitForElementToBeClickableAndClick(declineButton);
     }
+
+    public boolean isCommentTextareaVisible() {
+        return utils.isElementPresent(commentField);
+    }
 }

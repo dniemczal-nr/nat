@@ -5,6 +5,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
+import static com.netreveal.support.ScenarioDataContainer.Property.customerId;
 import static com.netreveal.support.ScenarioDataContainer.Property.customerName;
 
 public class EimSearchSubjectsPage extends CommonNetRevealPage<EimSearchSubjectsPage> {
@@ -36,6 +37,8 @@ public class EimSearchSubjectsPage extends CommonNetRevealPage<EimSearchSubjects
 
     public void selectFirstMatchedCustomer() {
         waits.waitForElementVisibility(customerSearchTableBody.findElement(By.xpath(".//tr")));
+        scenarioDataContainer.putValue(customerId, customerSearchTableBody
+                .findElement(By.xpath("(//td[contains(@class, 'CUSTOMER_SOURCE')])[1]")).getText());
         customerSearchTableBody.findElement(By.xpath(".//tr[1]//a")).click();
     }
 }

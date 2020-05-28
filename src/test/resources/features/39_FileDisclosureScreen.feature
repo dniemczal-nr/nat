@@ -47,6 +47,7 @@ Feature: 39 File Disclosure Screen
   @NetReveal
   @P2
   @EBE000320-1218
+  @EBE000320-1877
   Scenario: Verify that File Disclosure screen contains expected elements
     Given I open NetReveal Environment
     And I log into NetReveal as "AML Investigator"

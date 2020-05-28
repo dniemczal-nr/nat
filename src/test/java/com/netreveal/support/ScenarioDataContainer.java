@@ -65,6 +65,7 @@ public class ScenarioDataContainer {
         caseId,
         userDetails,
         customerName,
+        customerId,
         transactionId,
         accountName,
         disclosureId

@@ -25,4 +25,8 @@ public class EimSubmitDisclosureForReworkPage extends CommonNetRevealPage<EimSub
         utils.fillTextField(commentField, eimSubmitDisclosure.getComment());
         waits.waitForElementToBeClickableAndClick(reworkButton);
     }
+
+    public boolean isCommentTextareaVisible() {
+        return utils.isElementPresent(commentField);
+    }
 }

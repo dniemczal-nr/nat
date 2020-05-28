@@ -71,6 +71,7 @@ Feature: 37 Edit Disclosure Screen
   @NetReveal
   @P2
   @EBE000320-1218
+  @EBE000320-1896
   Scenario Outline: Verify that logged user with <User Role> role can delete disclosure in status New
     Given I open NetReveal Environment
     When I log into NetReveal as "<User Role>"
@@ -95,7 +96,7 @@ Feature: 37 Edit Disclosure Screen
     And I click "Delete Disclosure" on key action section on Edit Disclosure screen
     Then I can't see disclosure with saved id on Case Details Screen
     And I can see that disclosure with saved id status changed in DB to "Disclosure Deleted"
-    And I can see that disclosure with saved id is suppressed from case in DB
+#    And I can see that disclosure with saved id is suppressed from case in DB
     And I am on Main Menu
     And I log out
     Examples:
@@ -125,6 +126,8 @@ Feature: 37 Edit Disclosure Screen
     And I click on link with text: "Disclosures"
     And I start to edit first disclosure in case on Case Details screen
     And I cannot see "Delete Disclosure" button in Key Actions section on Edit Disclosure screen
+    And I am on Main Menu
+    And I log out
     Examples:
       | Status                      |
       | Disclosure Pending Approval |
@@ -142,6 +145,7 @@ Feature: 37 Edit Disclosure Screen
   @NetReveal
   @P2
   @EBE000320-1218
+  @EBE000320-1874
   Scenario: Verify that it is possible to send the disclosure in status New for approval
     Given I open NetReveal Environment
     When I log into NetReveal as "admin"
@@ -163,7 +167,9 @@ Feature: 37 Edit Disclosure Screen
       | Approver | Disclosure Supervisor       |
       | Comment  | Comment to send to approver |
     Then I can see that disclosure with saved id is in status "Disclosure Pending Approval" on Case Details screen
-    And I can see that case is in status "Disclosure Review" on Case Details screen
+    And I don't see any link on "Action" column in Disclosure Table on Case Details Screen
+    When I click on link with text: "Case Details"
+    Then I can see that case is in status "Disclosure Review" on Case Details screen
     When I am on Main Menu
     And I log out
     When I log into NetReveal as "AML Supervisor"
@@ -175,6 +181,8 @@ Feature: 37 Edit Disclosure Screen
     Then I can see notification with following data on Notifications screen:
       | First Line of Notification Text | From           |
       | Comment to send to approver     | admin lastname |
+    And I am on Main Menu
+    And I log out
 
   @37-6
   @Positive

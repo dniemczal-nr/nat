@@ -71,4 +71,8 @@ public class DisclosureNarrativePage extends CommonNetRevealPage<DisclosureNarra
         waits.waitForElementVisibility(disclosureKeyActionsSection);
         return utils.isElementPresent(disclosureKeyActionsSection.findElement(By.linkText(buttonText)));
     }
+
+    public boolean isKeyActionSectionVisible() {
+        return utils.isElementPresent(disclosureKeyActionsSection);
+    }
 }

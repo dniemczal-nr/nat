@@ -30,6 +30,7 @@ public class SimpleSupport {
     private CreateOrEditDisclosure createOrEditDisclosure;
     private EimSearchDisclosures eimSearchDisclosures;
     private EimSubmitDisclosure eimSubmitDisclosure;
+    private EimAuditLogSearch eimAuditLogSearch;
 
     public static String setUploadDir(String dir) {
         switch (dir) {
@@ -212,6 +213,19 @@ public class SimpleSupport {
             String field = aList.get("field");
             String value = aList.get("value");
             eimSearchAccounts.setValues(field, value);
+        }
+    }
+
+    public EimAuditLogSearch getEimAuditLogSearch() {
+        return eimAuditLogSearch;
+    }
+
+    public void setEimAuditLogSearch(List<Map<String, String>> list) {
+        eimAuditLogSearch = new EimAuditLogSearch();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            eimAuditLogSearch.setValues(field, value);
         }
     }
 

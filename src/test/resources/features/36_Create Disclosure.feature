@@ -23,16 +23,16 @@ Feature: 36 Create Disclosure
   @ignore
   @NetReveal
   @P2
-  Scenario Outline: Verify that logged user with <User Role> role can cancel creation of 'NORDEA' type disclosure for an AML Case in status <Status>
+  Scenario: Verify that logged user can cancel creation of 'NORDEA' type disclosure for an AML Case in status <Status>
     And I open menu item: "My Work->My Cases->Create Case"
     When I create a new case with the following data:
-      | field             | value                          |
-      | Name              | AutoTestCase[36-1] <User Role> |
-      | Description       | desc                           |
-      | Type/Sub-Type     | AML                            |
-      | Organization Unit | Nordea Bank Finland            |
+      | field             | value               |
+      | Name              | AutoTestCase[36-1]  |
+      | Description       | desc                |
+      | Type/Sub-Type     | AML                 |
+      | Organization Unit | Nordea Bank Finland |
     Then I see "CFG-20009 - Workflow action completed" success message
-    And I can see that case is in status "<Status>" on Case Details screen
+    And I can see that case is in status "Under Investigation" on Case Details screen
     When In Key Actions section I click on "Create Disclosure" button on Case Details screen
     And I cancel creation of disclosure on Create Disclosure screen
     And I click on link with text: "Content"
@@ -40,10 +40,6 @@ Feature: 36 Create Disclosure
     Then I can see "no rows found" message in place of table on Case Details screen
     And I am on Main Menu
     And I log out
-    Examples:
-      | User Role        | Status              |
-      | AML Investigator | Under Investigation |
-      | AML Supervisor   | Under Investigation |
 
   @36-2
   @EBE000320-1218
@@ -107,7 +103,7 @@ Feature: 36 Create Disclosure
   @ignore
   @NetReveal
   @P2
-    Scenario: Verify that Create Disclosure screen contains expected elements
+  Scenario: Verify that Create Disclosure screen contains expected elements
     And I open menu item: "My Work->My Cases->Create Case"
     When I create a new case with the following data:
       | field             | value               |

@@ -15,6 +15,8 @@ Feature: 42 Customer Details Screen
   @P2
   @42-1
   @EBE000320-1218
+  @EBE000320-1872
+  @EBE000320-1878
   Scenario: Verify that Customer screens – Disclosures section contains expected elements
     Given I open NetReveal Environment
     When I log into NetReveal as "AML Investigator"
@@ -33,13 +35,15 @@ Feature: 42 Customer Details Screen
     And I provide and submit a search criteria on EIM Search Subjects screen:
       | field         | value    |
       | Customer Type | Personal |
-    And I select first matched customer on EIM Search Subjects screen
+    And I select first matched customer and save its id on EIM Search Subjects screen
     And I linked customer as "Main Subject" on Case Details Screen
     And In Key Actions section I click on "Create Disclosure" button on Case Details screen
     And I create disclosure with following data on Create Disclosure screen:
       | field                     | value              |
       | Script                    | Case Narrative     |
       | Explanation / Description | AutoTestDisc[42-1] |
+    Then I can see saved customer id in Main Subject column on Case Details screen
+    When I click on link with text: "Subjects"
     And I open the first customer on Case Details Screen
     And I click on link with text: "Disclosures"
     Then I can see following columns in disclosures table on Customer Details screen:

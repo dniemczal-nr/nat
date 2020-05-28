@@ -38,9 +38,38 @@ Feature: 40 Submit Disclosure For Approval Screen
     And I can see label with text "*Reason:"
     And I see Comment text area on Approve Disclosure screen
     And I can see label with text "*Comment:"
-    And I see button with label: "Perform"
+    And I see button with label: "Approve"
     And I see button with label: "Cancel"
-    And I can see Performed By input field on Audit Log screen
-    And I can see Performed Between From input field on Audit Log screen
-    And I can see Performed Between To input field on Audit Log screen
-    And I can see Action dropdown on Audit Log screen
+
+  @40-2
+  @Positive
+  @Disclosures
+  @DisclosureScreens
+  @Functional
+  @ignore
+  @NetReveal
+  @P2
+  @EBE000320-1218
+  @EBE000320-1897
+  Scenario: Verify that user cannot send disclosure for approval to himself
+    Given I open NetReveal Environment
+    When I log into NetReveal as "mlro"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Cases->Create Case"
+    When I create a new case with the following data:
+      | field             | value               |
+      | Name              | AutoTestCase[40-2]  |
+      | Description       | desc                |
+      | Type/Sub-Type     | AML                 |
+      | Organization Unit | Nordea Bank Finland |
+    Then I see "CFG-20009 - Workflow action completed" success message
+    When In Key Actions section I click on "Create Disclosure" button on Case Details screen
+    And I create disclosure with following data on Create Disclosure screen:
+      | field                     | value                    |
+      | Script                    | Case Narrative           |
+      | Explanation / Description | AutoTestDisclosure[40-2] |
+    And I click on link with text: "Content"
+    And I click on link with text: "Disclosures"
+    And I start to edit first disclosure in case on Case Details screen
+    And I click "Recommend for Approval" on key action section on Edit Disclosure screen
+    Then I don't see "MLRO MLRO" in the Approver dropdown on EIM Submit Disclosure for Approval screen

@@ -25,15 +25,59 @@ Feature: 41 Audit Log Screen
       | field             | value               |
       | Disclosure Status | Disclosure Approved |
     And I click on link with text: "Audit Log"
-    Then I assert that Audit Log List contains column with name "Date 1" on Audit Log screen
-    And I assert that Audit Log List contains column with name "Action" on Audit Log screen
-    And I assert that Audit Log List contains column with name "Performed By" on Audit Log screen
-    And I assert that Audit Log List contains column with name "From Status" on Audit Log screen
-    And I assert that Audit Log List contains column with name "To Status" on Audit Log screen
-    And I assert that Audit Log List contains column with name "Comment" on Audit Log screen
-    And I assert that Audit Log List contains column with name "Reason" on Audit Log screen
+    And I provide and submit a search criteria on EIM Audit Log Search screen:
+      | field                  | value      |
+      | Performed Between From | 01/05/2020 |
+    Then I can see following columns in Audit Log table on Audit Log screen:
+      | Date         |
+      | Action       |
+      | Performed By |
+      | From Status  |
+      | To Status    |
+      | Comment      |
+      | Reason       |
     And I see button with label: "Clear"
     And I see button with label: "Search"
     And I can see label with text "Performed By:"
     And I can see label with text "Action"
     And I can see label with text "Performed Between:"
+    And I can see Performed By input field on Audit Log screen
+    And I can see Performed Between From input field on Audit Log screen
+    And I can see Performed Between To input field on Audit Log screen
+    And I can see Action dropdown on Audit Log screen
+    And I can see following actions in action dropdown on Audit Log screen:
+      | Approve Disclosure     |
+      | Decline Disclosure     |
+      | Delete Disclosure      |
+      | File Disclosure        |
+      | Recommend for Approval |
+      | Rework Disclosure      |
+      | Update Narrative       |
+
+  @41-2
+  @Positive
+  @Disclosures
+  @DisclosureScreens
+  @Functional
+  @ignore
+  @NetReveal
+  @P2
+  @EBE000320-1218
+  @EBE000320-1871
+    Scenario: Verify that comments with technical strings are not visible on audit log for case
+    Given I open NetReveal Environment
+    And I log into NetReveal as "AML Investigator"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Disclosures"
+    And I provide and submit a search criteria on EIM Search Disclosures screen:
+      | field             | value     |
+      | Disclosure Status | Disclosed |
+    And I open the first not locked case from matching disclosures on EIM Search Disclosures screen
+    And I click on link with text: "Audit"
+    And I provide and submit a search criteria on EIM Audit Log Search screen:
+      | field                  | value      |
+      | Performed Between From | 01/05/2020 |
+    Then I don't see following comments on EIM Audit Log Search Screen:
+      | workflow-action-function.DISC_FileChangeCase.auditComment               |
+      | workflow-action-function.DISC_SubmitDisclosureForApproval4.auditComment |
+      | workflow-action-function.DISC_CreateDisclosure8.auditComment            |

@@ -81,4 +81,12 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     public boolean isButtonVisible(String label) {
         return utils.isElementPresent(By.xpath(String.format("//span[text()='%s']", label)));
     }
+
+    public boolean isLabelVisible(String label) {
+        return utils.isElementPresent(By.xpath(String.format("//label[text()='%1$s'] | //span[text()='%1$s']", label)));
+    }
+
+    public boolean isLinkVisible(String linkText) {
+        return utils.isElementPresent(By.partialLinkText(linkText));
+    }
 }
