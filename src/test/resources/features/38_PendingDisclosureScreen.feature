@@ -21,8 +21,8 @@ Feature: 38 Pending Disclosures Screen
   @NetReveal
   @P2
   @EBE000320-1218
-  Scenario: Verify that user with role AML Supervisor is able to perform 'Rework' mass action on Pending Disclosures
-    When I log into NetReveal as "amlinvestigator"
+  Scenario: Verify that user with role MLRO is able to perform 'Rework' mass action on Pending Disclosures
+    When I log into NetReveal as "mlro"
     And I am on Main Menu
     And I open menu item: "My Work->My Disclosures->Pending"
     Then I assert that screen ID of the page contains: "MyDisclosuresList"
@@ -43,44 +43,78 @@ Feature: 38 Pending Disclosures Screen
   @Disclosures
   @DeclineActionOnDisclosures
   @Functional
-  @ignore
-  @draft
   @NetReveal
   @P2
   @EBE000320-1218
-  Scenario: Verify that user with role AML Supervisor is able to perform 'Decline' mass action on Pending Disclosures
-    When I log into NetReveal as "AML Supervisor"
+  Scenario: Verify that user with role MLRO is able to perform 'Decline' mass action on Pending Disclosures
+    When I log into NetReveal as "mlro"
     And I am on Main Menu
     And I open menu item: "My Work->My Disclosures->Pending"
     Then I assert that screen ID of the page contains: "MyDisclosuresList"
     When I save Disclosure ID values for first "1" not locked disclosures on My Disclosures screen
+    And I save case name values for first "1" not locked disclosures on My Disclosures screen
     And I select check boxes for saved disclosures on My Pending Disclosures screen
     And I click on "Decline" action button on My Pending Disclosures screen
     Then I assert that screen ID of the page contains: "DeclineDisclosure"
     When I select "More investigation required" from Reason dropdown on Decline Disclosure screen
     And I enter a comment "automated test for decline disclosure" and submit on Decline Disclosure screen
     Then I assert that workflow action is completed successfully on Common NetReveal screen
-    When I click on Search Disclosures button on My Pending Disclosures screen
-    And I search for saved Disclosures IDs and I assert their disclosure status is "Disclosure Declined" on Search Disclosures screen
-    And I search for saved Disclosures IDs and I assert their cases statuses are "Under Investigation" on Case Details screen
-    When I search for saved Disclosures IDs and I save user credentials of creator on Search Disclosures screen
-    And I click on "My Notifications" button on Search Disclosures screen
-    And I click on Sent Items button on My Notifications screen
-    Then I assert that notification was sent to saved user credentials on Sent Notifications creen
-    And I assert that sent notifications contains "automated test for decline disclosure" text on Sent Notifications/Sent Notifications Details screen
     When I am on Main Menu
+    And I open menu item: "Group Work->All Disclosures"
+    Then I assert that screen ID of the page contains: "SearchDisclosures"
+    Then I search and assert that saved disclosures statuses are "Disclosure Declined" on Search Disclosures screen
+    And I search and assert that cases statuses of saved disclosures are "Under Investigation" on Search Disclosures screen
+    When I save user credentials for current disclosure on Search Disclosures screen
+    And I click on "My Notifications" button on Search Disclosures screen
+    And I click on "Sent Items" button on My Notifications screen
+    Then I assert that notification was sent to saved user on Sent Notifications screen
+    And I assert that sent notification contains "automated test for decline disclosure" text on Sent Notifications screen
+    And I am on Main Menu
+    And I log out
+
+  @38-3
+  @Positive
+  @Disclosures
+  @ApproveActionOnDisclosures
+  @Functional
+  @NetReveal
+  @P2
+  @EBE000320-1218
+  Scenario: Verify that user with role MLRO is able to perform 'Approve' mass action on Pending Disclosures
+    When I log into NetReveal as "mlro"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Disclosures->Pending"
+    Then I assert that screen ID of the page contains: "MyDisclosuresList"
+    When I save Disclosure ID values for first "1" not locked disclosures on My Disclosures screen
+    And I save case name values for first "1" not locked disclosures on My Disclosures screen
+    And I select check boxes for saved disclosures on My Pending Disclosures screen
+    And I click on "Approve" action button on My Pending Disclosures screen
+    Then I assert that screen ID of the page contains: "ApproveDisclosure"
+    When I select "Approve Disclosure" from Reason dropdown on Approve Disclosure screen
+    And I enter a comment "automated test for approve disclosure" and submit on Approve Disclosure screen
+    Then I assert that workflow action is completed successfully on Common NetReveal screen
+    When I am on Main Menu
+    And I open menu item: "Group Work->All Disclosures"
+    Then I assert that screen ID of the page contains: "SearchDisclosures"
+    Then I search and assert that saved disclosures statuses are "Disclosure Approved" on Search Disclosures screen
+    And I search and assert that cases statuses of saved disclosures are "Disclosure Review" on Search Disclosures screen
+    When I save user credentials for current disclosure on Search Disclosures screen
+    And I click on "My Notifications" button on Search Disclosures screen
+    And I click on "Sent Items" button on My Notifications screen
+    Then I assert that notification was sent to saved user on Sent Notifications screen
+    And I assert that sent notification contains "automated test for approve disclosure" text on Sent Notifications screen
+    And I am on Main Menu
     And I log out
 
   @38-4
   @Positive
   @Disclosures
   @Functional
-  @ignore
   @NetReveal
   @P2
   @EBE000320-1218
-  Scenario: Verify that user with role AML Supervisor is able to access Pending Disclosures screen and that screen contains expected elements
-    When I log into NetReveal as "amlinvestigator"
+  Scenario: Verify that user with role MLRO is able to access Pending Disclosures screen and that screen contains expected elements
+    When I log into NetReveal as "mlro"
     And I am on Main Menu
     And I open menu item: "My Work->My Disclosures->Pending"
     Then I assert that screen ID of the page contains: "MyDisclosuresList"
@@ -96,13 +130,14 @@ Feature: 38 Pending Disclosures Screen
     And I assert that Pending Disclosures List contains column with name "Last Updated" on My Disclosures screen
     And I assert that Pending Disclosures List contains column with name "Form" on My Disclosures screen
     And I assert that Pending Disclosures List contains two columns with name "Action" on My Disclosures screen
-    And I assert that table contains hyperlink in cell for "Main Subject" column on My Disclosures screen
+    #TODO: uncomment below line(s) when feature is ready to test (development is done)
+#    And I assert that table contains hyperlink in cell for "Main Subject" column on My Disclosures screen
     And I assert that table contains hyperlink in cell for "Case Name" column on My Disclosures screen
     And I assert that table contains hyperlink in cell for "Action: Edit" column on My Disclosures screen
     And I assert that table contains hyperlink in cell for "Action: View Audit Log" column on My Disclosures screen
     #TODO: uncomment below line(s) when feature is ready to test (development is done)
 #    When I click on hyperlink from "Main Subject" subject column on My Disclosures screen
-#    Then I assert that screen ID of the page contains: "TODO:enter screen ID here"
+#    Then I assert that screen ID of the page contains: "TODO:enter screen ID here when development is done"
 #    When I click on Back button on Common NetReveal screen
     When I click on hyperlink from "Case Name" column on My Disclosures screen
     Then I assert that screen ID of the page contains: "CaseDetails"
@@ -113,4 +148,17 @@ Feature: 38 Pending Disclosures Screen
     And I click on hyperlink from "Action: View Audit Log" column on My Disclosures screen
     Then I assert that screen ID of the page contains: "AuditLogs"
     And I am on Main Menu
+    And I log out
+
+  @38-5
+  @Negative
+  @Disclosures
+  @Functional
+  @NetReveal
+  @P2
+  @EBE000320-1218
+  Scenario: Verify that user with role AML Investigator is not able to access Pending Disclosures screen
+    When I log into NetReveal as "amlinvestigator"
+    And I am on Main Menu
+    Then I cannot open menu item: "My Work->My Disclosures"
     And I log out

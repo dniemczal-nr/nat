@@ -11,10 +11,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import static com.netreveal.support.ScenarioDataContainer.Property.casesNames;
 import static com.netreveal.support.ScenarioDataContainer.Property.disclosureIds;
 
 public class MyDisclosuresPage extends CommonNetRevealPage<MyDisclosuresPage> {
-    public static MyDisclosuresPage initEimMyDisclosuresPage() {
+    public static MyDisclosuresPage initMyDisclosuresPage() {
         return new MyDisclosuresPage().get();
     }
 
@@ -35,6 +36,9 @@ public class MyDisclosuresPage extends CommonNetRevealPage<MyDisclosuresPage> {
 
     @FindBy(xpath = "(//td[contains(@class, 'ViewAudit')]/a)[1]")
     private WebElement firstActionViewAuditHyperlink;
+
+    @FindBy(xpath = "//span[text() = 'Search Disclosures']")
+    private WebElement searchDisclosuresButton;
 
     public List<String> getListOfToolbarButtons() {
         By buttons = By.xpath("//div[@id = 'topButtons-NORDEIM_MyPendingDisclosures']/a/span");
@@ -134,5 +138,23 @@ public class MyDisclosuresPage extends CommonNetRevealPage<MyDisclosuresPage> {
         List<WebElement> listOfWebElements = driver.findElements(xpath);
 
         return listOfWebElements.stream().map(Object::toString).collect(Collectors.toList());
+    }
+
+    public void saveFirstNotLockedCasesNames(int number) {
+        List<String> casesNamesList = new ArrayList<>();
+        for (int i = 1; i <= number; i++) {
+            By xpath = By.xpath("(//td[@class = 'unlockedIcon']"
+                    + "/following-sibling::td[contains(@class, 'caseName')])[" + i + "]");
+            casesNamesList.add(driver.findElement(xpath).getText());
+        }
+        if (!casesNamesList.isEmpty()) {
+            ScenarioDataContainer.getInstance().putValue(casesNames, casesNamesList);
+        } else {
+            throw new IllegalStateException();
+        }
+    }
+
+    public void clickSearchDisclosuresButton() {
+        waits.waitForElementToBeClickableAndClick(searchDisclosuresButton);
     }
 }

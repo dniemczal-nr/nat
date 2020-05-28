@@ -25,6 +25,8 @@ public class ScenarioDataContainer {
         alertStatus,
         caseId,
         caseName,
+        casesNames,
+        disclosureCreator,
         disclosureIds,
         customerName,
         numberOfAlertsUsed,
