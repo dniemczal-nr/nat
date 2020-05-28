@@ -354,6 +354,7 @@ Feature: 15 Main Menu Negative
   @Negative
   @Functional
   @EBE000320-1520
+  @1520-Workflows
   Scenario Outline: 15-16 Verify that logged user with <User Role> role can't see <Menu item> menu items
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -383,5 +384,5 @@ Feature: 15 Main Menu Negative
       | Command and Control Administrator      | Group Work |
       | Command and Control Administrator      | My Work    |
 
-      | Scenario Manager Lists                 | Group Work |
-      | Scenario Manager Lists                 | My Work    |
+      | Scenario Manager Lists - Denmark       | Group Work |
+      | Scenario Manager Lists - Denmark       | My Work    |

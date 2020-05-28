@@ -135,7 +135,7 @@ Feature: 26 Case Details Screen
     And I open menu item: "My Work->My Cases->Create Case"
     When I create a new case with the following data:
       | field             | value                     |
-      | Name              | AutoTestCase[AML]           |
+      | Name              | AutoTestCase[AML]         |
       | Description       | testest                   |
       | Type/Sub-Type     | Filtering Transactions    |
       | Organization Unit | Nordea Bank Denmark - CBB |
@@ -168,6 +168,7 @@ Feature: 26 Case Details Screen
   @Positive
   @Workflows
   @EBE000320-1520
+  @1520-Workflows1
   Scenario Outline: 26-5 Verify that logged user with <User 2 Role> role is able to to see cases in status 'Case QA'
     When I log into NetReveal as "<User 1 Role>"
     And I am on Main Menu
@@ -208,6 +209,7 @@ Feature: 26 Case Details Screen
   @Workflows
   @KeyActionsSection
   @EBE000320-1520
+  @1520-Workflows1
   Scenario Outline: 26-6 Verify that user logged with <User 2 Role> role can't perform any workflow action on cases
     When I log into NetReveal as "<User 1 Role>"
     And I am on Main Menu
@@ -494,6 +496,7 @@ Feature: 26 Case Details Screen
 
   @ignore
   @26-14
+  @1520-Workflows1
   Scenario Outline: 26-7 Verify that user logged with <User Role> role can access Case Details screen from My Active Cases screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -523,14 +526,15 @@ Feature: 26 Case Details Screen
 
     Examples:
       | User Role             | User Name                      |
-      | Group CRO Role        | Group CRO Role lastname        |
-      | AML Supervisor        | AML Supervisor lastname        |
-      | AML Read-Only         | AML Read-Only lastname         |
-      | AML Quality Assurance | AML Quality Assurance lastname |
-      | AML Investigator      | AML Investigator lastname      |
+      | Group CRO Role        | group_cro_lastname             |
+      | AML Supervisor        | aml_supervisor_lastname        |
+      | AML Read-Only         | aml_read_only_lastname         |
+      | AML Quality Assurance | aml_quality_assurance_lastname |
+      | AML Investigator      | aml_investigator_lastname      |
 
   @ignore
   @26-15
+  @1520-Workflows1
   Scenario Outline: 26-8 Verify that user logged with <User Role> role can access Case Details screen from All Cases screen
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu

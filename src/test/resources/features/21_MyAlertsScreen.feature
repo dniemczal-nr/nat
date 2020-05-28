@@ -65,6 +65,7 @@ Feature: 21 My Alerts Screen
   @MyAlertsScreenGeneric
   @EBE000320-1244
   @EBE000320-1520
+  @1520-Workflows1
   Scenario: 21-3 Verify that logged user with AML Investigator role can perform Assign mass action on alert on My Alerts screen
     When I log into NetReveal as "AML Investigator"
     And I am on Main Menu

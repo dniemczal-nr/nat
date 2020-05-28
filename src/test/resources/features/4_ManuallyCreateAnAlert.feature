@@ -16,6 +16,8 @@ Feature: 4 Manually create an alert
   @P1
   @AML
   @AMLSuspActivity
+  @EBE000320-1520
+  @1520-Workflows1
   Scenario: 4-1 Manually create an AML - Suspicious Activity alert
     When I log into NetReveal as "AML Investiator"
     And I am on Main Menu
@@ -282,7 +284,8 @@ Feature: 4 Manually create an alert
 
   @4-5
   @negative
-  @EBE000320-1549
+  @EBE000320-1520
+  @1520-Workflows1
   Scenario Outline: Logged user with <User Role> cannot manually create alert
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu

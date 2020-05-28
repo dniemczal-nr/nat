@@ -153,12 +153,12 @@ public class StepDefs {
                         Config.getUserDataAmlScenarioManagerPassword(), 3);
                 break;
             case "Nordea Local Administrator":
+                loginPage.loginToNetReveal(Config.getUserDataAmlNordeaLocalAdministratorUsername(),
+                        Config.getUserDataAmlNordeaLocalAdministratorPassword(), 3);
+                break;
+            case "Group CRO Role":
                 loginPage.loginToNetReveal(Config.getUserDataAmlGroupCroRoleUsername(),
                         Config.getUserDataAmlGroupCroRolePassword(), 3);
-                break;
-            case "Group CRO":
-                loginPage.loginToNetReveal(Config.getUserDataAmlInvestigatorUsername(),
-                        Config.getUserDataAmlInvestigatorPassword(), 3);
                 break;
             case "Command and Control Report Builder":
                 loginPage.loginToNetReveal(Config.getUserDataAmlCommandAndControlReportBuilderUsername(),
@@ -168,7 +168,7 @@ public class StepDefs {
                 loginPage.loginToNetReveal(Config.getUserDataAmlCommandAndControlAdministratorUsername(),
                         Config.getUserDataAmlCommandAndControlAdministratorPassword(), 3);
                 break;
-            case "Scenario Manager Lists – Denmark":
+            case "Scenario Manager Lists - Denmark":
                 loginPage.loginToNetReveal(Config.getUserDataAmlScenarioManagerListsDenmarkUsername(),
                         Config.getUserDataAmlScenarioManagerListsDenmarkPassword(), 3);
                 break;
@@ -753,7 +753,6 @@ public class StepDefs {
     @When("^I open the first not locked alert from the search results list on All Alerts screen$")
     public void iOpenTheFirstNotLockedAlertFromTheSearchResultsListOnAllAlertsScreen() {
         allAlertsPage.openUnlockedAlertFromAllAlertsScreen();
-        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
     }
 
     @When("^I switch My Alerts screen view to \"(.*)\"$")
@@ -1898,7 +1897,7 @@ public class StepDefs {
     public void iAssertThatTheURLOfOpenedBrowserTabContains(String url) {
         Utils utils = new Utils();
         await()
-                .atMost(30, TimeUnit.SECONDS)
+                .atMost(120, TimeUnit.SECONDS)
                 .pollDelay(100, TimeUnit.MILLISECONDS)
                 .pollInterval(5, TimeUnit.SECONDS)
                 .until(() -> !utils.getListOfUrlOfOpenedBrowserTabs(url).isEmpty());
@@ -1911,8 +1910,8 @@ public class StepDefs {
         utils.clickOnBrowserTabWithTitle("NORDEA");
     }
 
-    @Then("^I cannot create a case because of missing permissions$")
-    public void iCannotCreateACaseBecauseOfMissingPermissions() {
+    @Then("^I assert that I cannot create a case because of missing permissions$")
+    public void iAssertThatICannotCreateACaseBecauseOfMissingPermissions() {
         createCasePage = CreateCasePage.initCreateCasePage();
         assertThat(createCasePage.getError()).isEqualTo("CFG-42002 - Could not process the workflow action "
                 + "'EIM_CreateCase' due to lack of permissions.");

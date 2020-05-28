@@ -125,25 +125,26 @@ Feature: 51 Create Case Screen
 
   @51-2
   @negative
-  @EBE000320-1549
+  @EBE000320-1520
+  @1520-Workflows1
   Scenario Outline: 51-2 User logged with <User Role> cannot manually create case
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->Create Case"
-    Then I assert that I cannot create an alert because of missing permissions
+    Then I assert that I cannot create a case because of missing permissions
     And I am on Main Menu
     And I log out
 
     Examples:
       | User Role             |
       | Group CRO Role        |
-      | AML Supervisor        |
       | AML Read-Only         |
       | AML Quality Assurance |
 
   @51-3
   @negative
-  @EBE000320-1549
+  @EBE000320-1520
+  @1520-Workflows1
   Scenario Outline: 51-3 User logged with <User Role> can manually create case
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -153,7 +154,7 @@ Feature: 51 Create Case Screen
       | Name              | AmlInvCreateCase          |
       | Description       | AmlInvCreateCase          |
       | Type/Sub-Type     | AML - Suspicious Activity |
-      | Organization Unit | Nordea Bank - Denmark     |
+      | Organization Unit | Nordea Bank Denmark       |
     Then I assert that I do not see any error or warning message
     And I am on Main Menu
     And I log out
@@ -161,3 +162,4 @@ Feature: 51 Create Case Screen
     Examples:
       | User Role        |
       | AML Investigator |
+      | AML Supervisor   |

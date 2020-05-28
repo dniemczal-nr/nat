@@ -29,6 +29,6 @@ public class SharedListManagementPage extends CommonNetRevealPage<SharedListMana
     public int getNumberOfNotEmptyFolders() {
         waits.waitForElementVisibility(sharedListsSection);
         return sharedListsSection.findElements(By.xpath(
-                ".//*[@id=\"treeDivId_2019\"]//div[@class=\"node\"][1]/img[contains(@src,\"page.gif\")]")).size();
+                ".//div[@class=\"node\"][1]/img[contains(@src,\"page.gif\")]")).size();
     }
 }

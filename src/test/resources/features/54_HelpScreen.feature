@@ -13,6 +13,7 @@ Feature: 54 Help menu item
   @OpenJDK
   @NetReveal
   @P1
+  @1520-MenuItemHelp
   Scenario Outline: 54-1 Logged user with <User Role> role can open <Page> item from menu and it is displayed correctly
     When I log into NetReveal as "<User Role>"
     When I am on Main Menu
@@ -25,5 +26,5 @@ Feature: 54 Help menu item
     Examples:
       | User Role                         | Page                                                | URL                                       |
       | AML Scenario Manager              | Help->Scenario Manager User Guide                   | /Scenario%20Manager%20UI%20Guide.pdf      |
-      | Command and Control Administrator | Help->Command and Control Report Builder User Guide | /Command%20And%20Control%20UI%20Guide.pdf |
+      | Command and Control Administrator | Help->Command And Control Report Builder User Guide | /Command%20And%20Control%20UI%20Guide.pdf |
       | Scenario Manager Lists - Denmark  | Help->Scenario Manager User Guide                   | /Scenario%20Manager%20UI%20Guide.pdf      |
