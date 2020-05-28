@@ -67,12 +67,12 @@ Feature: Checking reason dropdown content for linking alert to new and existing 
     And I assert that there is section Key Actions on WLM Alert Details page
     When I click Link to existing case button on WLM Alert Details page
     Then I assert that Reason dropdown contains only following options on Select Reason and Comment page:
-      | Regrouping of Alerts        |
       | Creation of a specific Case |
+      | Regrouping of Alerts        |
     When I select Stay on this alert on Select Reason and Comment page
     And I enter a comment "test" and submit on Action Comment section
     Then I assert that Reason dropdown contains only following options on Select Reason and Comment page:
-      | Regrouping of Alerts        |
       | Creation of a specific Case |
+      | Regrouping of Alerts        |
     When I click Cancel button on Select Reason and Comment page
     And I log out
