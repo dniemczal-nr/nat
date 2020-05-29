@@ -5,8 +5,6 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
-import java.sql.Timestamp;
-
 public class SentItemsPage extends CommonNetRevealPage<SentItemsPage> {
 
     @FindBy(xpath = "//span[contains(@id,'SendNewNotification')]/img")
@@ -26,10 +24,6 @@ public class SentItemsPage extends CommonNetRevealPage<SentItemsPage> {
 
     @FindBy(xpath = "//span[contains(@id,'Send')]")
     private WebElement sendButton;
-
-    private Timestamp timestamp = new Timestamp(System.currentTimeMillis());
-
-    private String sampleText = "BEAST text " + timestamp;
 
     public static SentItemsPage initSentItemsPage() {
         return new SentItemsPage().get();
@@ -71,8 +65,8 @@ public class SentItemsPage extends CommonNetRevealPage<SentItemsPage> {
 
     public void fillNotificationMessage() {
         waits.waitForElementVisibility(notificationMessageField);
-        notificationMessageField.sendKeys(sampleText);
-        scenarioDataContainer.putValue("sampleText", sampleText);
+        notificationMessageField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
+        scenarioDataContainer.putValue("sampleText", utils.getTextWithUniqueTimestamp("BEAST text"));
     }
 
     public void clickSend() {

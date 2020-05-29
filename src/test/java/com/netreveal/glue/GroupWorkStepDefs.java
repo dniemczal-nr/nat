@@ -832,7 +832,7 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.clickLinkTransactionToCurrentAlertIcon();
     }
 
-    @When("^I Link Employee To Alert in Employee Section on Alert Details Page$")
+    @When("^I link Employee to Alert in Employee Section on Alert Details Page$")
     public void iLinkEmployeeToAlertInEmployeeSectionOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.clickLinkEmployeeButton();
@@ -858,7 +858,7 @@ public class GroupWorkStepDefs {
     @When("^I get first available Employee Name on Alert Details Page$")
     public void iGetFirstAvailableEmployeeNameOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.getFirstAvailableEmployeeNam();
+        alertDetailsManualPage.getFirstAvailableEmployeeName();
     }
 
     @When("^I link Employee to new Alert on Alert Details Page \\(mass action\\)$")
@@ -1151,10 +1151,10 @@ public class GroupWorkStepDefs {
         assertThat(caseDetailsPage.isRememberedAssociatedPartyPresent()).isTrue();
     }
 
-    @When("^I add personal Associated Party by clicking people icon in Subjects tab on Case Details Page$")
-    public void iAddPersonalAssociatedPartyByClickingPeopleIconInSubjectsTabOnCaseDetailsPage() {
+    @When("^I add personal Associated Party by clicking person icon in Subjects tab on Case Details Page$")
+    public void iAddPersonalAssociatedPartyByClickingPersonIconInSubjectsTabOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        caseDetailsPage.clickPeopleIconToAddAssociatedParty("Personal");
+        caseDetailsPage.clickPersonIconToAddAssociatedParty("Personal");
         caseDetailsPage.fillRequiredToAddPersonalAssociatedPartyField();
         caseDetailsPage.clickSubmit();
     }
@@ -1163,5 +1163,11 @@ public class GroupWorkStepDefs {
     public void iNavigateToTabInCaseDetailsTabOnCaseDetailsPage(String tabName) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.navigateToTabInCaseDetailsTab(tabName);
+    }
+
+    @When("^I select first checkbox on Alert Details Page$")
+    public void iSelectFirstCheckboxOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectFirstCheckbox();
     }
 }

@@ -5,8 +5,6 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
-import java.sql.Timestamp;
-
 public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     public static CustomersPage initCustomersPage() {
         return new CustomersPage().get();
@@ -92,10 +90,6 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
 
     @FindBy(xpath = "(//td[contains(@class,'SELECT_CASE')]/a)[1]")
     private WebElement firstCaseName;
-
-    private Timestamp timestamp = new Timestamp(System.currentTimeMillis());
-
-    private String sampleText = "BEAST text " + timestamp;
 
     public void findCustomerById(String customerId) {
         waits.waitForElementVisibility(customerIdField);
@@ -195,8 +189,8 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
 
     public void fillRequiredToCreateNewAlertFields() {
         waits.waitForElementVisibility(descriptionField);
-        descriptionField.sendKeys(sampleText);
-        scenarioDataContainer.putValue("sampleText", sampleText);
+        descriptionField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
+        scenarioDataContainer.putValue("sampleText", utils.getTextWithUniqueTimestamp("BEAST text"));
         waits.waitForElementToBeClickableAndClick(continueButton);
         scoreField.sendKeys("5");
         waits.waitForElementToBeClickableAndClick(saveButton);
@@ -212,10 +206,10 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
 
     public void fillRequiredToCreateNewCaseFields() {
         waits.waitForElementVisibility(caseNameField);
-        caseNameField.sendKeys(sampleText);
-        scenarioDataContainer.putValue("caseName", sampleText);
+        caseNameField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
+        scenarioDataContainer.putValue("caseName", utils.getTextWithUniqueTimestamp("BEAST text"));
         waits.waitForElementVisibility(caseDescriptionField);
-        caseDescriptionField.sendKeys(sampleText);
+        caseDescriptionField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
     }
 
     public void clickSave() {

@@ -923,4 +923,265 @@ public class BackOfficeStepDefs {
         customersPage.getFirstCaseName();
         customersPage.selectFirstCase();
     }
+
+    @When("^I link Account To new Case in Summary tab on Account Details Page$")
+    public void iLinkAccountToNewCaseInSummaryTabOnAccountDetailsPage() {
+        accountDetailPage = AccountDetailsPage.initAccountDetailsPage();
+        accountDetailPage.clickLinkAccountToNewCaseButton();
+        accountDetailPage.fillRequiredToCreateNewCaseFields();
+        accountDetailPage.clickContinue();
+        accountDetailPage.clickSave();
+    }
+
+    @Then("^I assert that Case with remembered Name is present on Account Details Page$")
+    public void iAssertThatCaseWithRememberedNameIsPresentOnAccountDetailsPage() {
+        accountDetailPage = AccountDetailsPage.initAccountDetailsPage();
+        assertThat(accountDetailPage.isRememberedCaseNamePresent()).isTrue();
+    }
+
+    @When("^I link Account to new Case on Accounts Page \\(Mass Action\\)$")
+    public void iLinkAccountToNewCaseOnAccountsPageMassAction() {
+        accountsPage = AccountsPage.initAccountsPage();
+        accountsPage.clickLinkAccountToNewCaseIcon();
+        accountsPage.fillRequiredToCreateNewCaseFields();
+        accountsPage.clickContinue();
+        accountsPage.clickSave();
+    }
+
+    @When("^I link Account to new Case on Account Details Page$")
+    public void iLinkAccountToNewCaseOnAccountDetailsPage() {
+        accountDetailPage = AccountDetailsPage.initAccountDetailsPage();
+        accountDetailPage.clickMainActionButtonWithOption("Link to New Case");
+        accountDetailPage.fillRequiredToCreateNewCaseFields();
+        accountDetailPage.clickContinue();
+        accountDetailPage.clickSave();
+    }
+
+    @When("^I link Account to current Case on Accounts Page \\(Mass Action\\)$")
+    public void iLinkAccountToCurrentCaseOnAccountsPageMassAction() {
+        accountsPage = AccountsPage.initAccountsPage();
+        accountsPage.clickLinkAccountToCurrentCaseIcon();
+    }
+
+    @When("^I link Account to current Case on Account Details Page$")
+    public void iLinkAccountToCurrentCaseOnAccountDetailsPage() {
+        accountDetailPage = AccountDetailsPage.initAccountDetailsPage();
+        accountDetailPage.clickMainActionButtonWithOption("Link to Current Case");
+    }
+
+    @When("^I link Account to existing Case on Accounts Page \\(Mass Action\\)$")
+    public void iLinkAccountToExistingCaseOnAccountsPageMassAction() {
+        accountsPage = AccountsPage.initAccountsPage();
+        accountsPage.clickLinkAccountToExistingCaseIcon();
+        accountsPage.findCaseById("%C%");
+        accountsPage.getFirstCaseName();
+        accountsPage.selectFirstCase();
+    }
+
+    @When("^I link Account to existing Case on Account Details Page$")
+    public void iLinkAccountToExistingCaseOnAccountDetailsPage() {
+        accountDetailPage = AccountDetailsPage.initAccountDetailsPage();
+        accountDetailPage.clickMainActionButtonWithOption("Link to Existing Case");
+        accountDetailPage.findCaseById("%C%");
+        accountDetailPage.getFirstCaseName();
+        accountDetailPage.selectFirstCase();
+    }
+
+    @When("^I link Transaction To new Case in Cases tab on Transaction Details Page$")
+    public void iLinkTransactionToNewCaseInCasesTabOnTransactionDetailsPage() {
+        transactionDetailsPage = TransactionDetailsPage.initTransactionDetailsPage();
+        transactionDetailsPage.clickLinkTransactionToNewCaseButton();
+        transactionDetailsPage.fillRequiredToCreateNewCaseFields();
+        transactionDetailsPage.clickContinue();
+        transactionDetailsPage.clickSave();
+    }
+
+    @Then("^I assert that Case with remembered Name is present on Transaction Details Page$")
+    public void iAssertThatCaseWithRememberedNameIsPresentOnTransactionDetailsPage() {
+        transactionDetailsPage = TransactionDetailsPage.initTransactionDetailsPage();
+        assertThat(transactionDetailsPage.isRememberedCaseNamePresent()).isTrue();
+    }
+
+    @When("^I link Transaction to new Case on Transactions Page \\(Mass Action\\)$")
+    public void iLinkTransactionToNewCaseOnTransactionsPageMassAction() {
+        transactionsPage = TransactionsPage.initTransactionsPage();
+        transactionsPage.clickLinkTransactionToNewCaseIcon();
+        transactionsPage.fillRequiredToCreateNewCaseFields();
+        transactionsPage.clickContinue();
+        transactionsPage.clickSave();
+    }
+
+    @When("^I link Transaction to new Case on Transaction Details Page$")
+    public void iLinkTransactionToNewCaseOnTransactionDetailsPage() {
+        transactionDetailsPage = TransactionDetailsPage.initTransactionDetailsPage();
+        transactionDetailsPage.clickMainActionButtonWithOption("Link to New Case");
+        transactionDetailsPage.fillRequiredToCreateNewCaseFields();
+        transactionDetailsPage.clickContinue();
+        transactionDetailsPage.clickSave();
+    }
+
+    @When("^I link Transaction to current Case on Transactions Page \\(Mass Action\\)$")
+    public void iLinkTransactionToCurrentCaseOnTransactionsPageMassAction() {
+        transactionDetailsPage = TransactionDetailsPage.initTransactionDetailsPage();
+        transactionDetailsPage.clickLinkTransactionToCurrentCaseIcon();
+    }
+
+    @When("^I link Transaction to current Case on Transaction Details Page$")
+    public void iLinkTransactionToCurrentCaseOnTransactionDetailsPage() {
+        transactionDetailsPage = TransactionDetailsPage.initTransactionDetailsPage();
+        transactionDetailsPage.clickMainActionButtonWithOption("Link to Current Case");
+    }
+
+    @When("^I link Transaction to existing Case on Transactions Page \\(Mass Action\\)$")
+    public void iLinkTransactionToExistingCaseOnTransactionsPageMassAction() {
+        transactionsPage = TransactionsPage.initTransactionsPage();
+        transactionsPage.clickLinkTransactionToExistingCaseIcon();
+        transactionsPage.findCaseById("%C%");
+        transactionsPage.getFirstCaseName();
+        transactionsPage.selectFirstCase();
+    }
+
+    @When("^I link Transaction to existing Case on Transaction Details Page$")
+    public void iLinkTransactionToExistingCaseOnTransactionDetailsPage() {
+        transactionDetailsPage = TransactionDetailsPage.initTransactionDetailsPage();
+        transactionDetailsPage.clickMainActionButtonWithOption("Link to Existing Case");
+        transactionDetailsPage.findCaseById("%C%");
+        transactionDetailsPage.getFirstCaseName();
+        accountDetailPage.selectFirstCase();
+    }
+
+    @Then("^I assert that Case with remembered Name is present on Card Details Page$")
+    public void iAssertThatCaseWithRememberedNameIsPresentOnCardDetailsPage() {
+        cardDetailsPage = CardDetailsPage.initCardDetailsPage();
+        assertThat(cardDetailsPage.isRememberedCaseNamePresent()).isTrue();
+    }
+
+    @When("^I link Card to new Case in Summary tab on Card Details Page$")
+    public void iLinkCardToNewCaseInSummaryTabOnCardDetailsPage() {
+        cardDetailsPage = CardDetailsPage.initCardDetailsPage();
+        cardDetailsPage.clickLinkCardToCaseButton();
+        cardDetailsPage.fillRequiredToCreateNewCaseFields();
+        cardDetailsPage.clickContinue();
+        cardDetailsPage.clickSave();
+    }
+
+    @When("^I link Card to new Case on Cards Page \\(Mass Action\\)$")
+    public void iLinkCardToNewCaseOnCardsPageMassAction() {
+        cardsPage = CardsPage.initCardsPage();
+        cardsPage.clickLinkCardToNewCaseIcon();
+        cardsPage.fillRequiredToCreateNewCaseFields();
+        cardsPage.clickContinue();
+        cardsPage.clickSave();
+    }
+
+    @When("^I link Card to new Case on Card Details Page$")
+    public void iLinkCardToNewCaseOnCardDetailsPage() {
+        cardDetailsPage = CardDetailsPage.initCardDetailsPage();
+        cardDetailsPage.clickMainActionButtonWithOption("Link to New Case");
+        cardDetailsPage.fillRequiredToCreateNewCaseFields();
+        cardDetailsPage.clickContinue();
+        cardDetailsPage.clickSave();
+    }
+
+    @When("^I link Card to existing Case on Card Details Page$")
+    public void iLinkCardToExistingCaseOnCardDetailsPage() {
+        cardDetailsPage = CardDetailsPage.initCardDetailsPage();
+        cardDetailsPage.clickMainActionButtonWithOption("Link to Existing Case");
+        cardDetailsPage.findCaseById("%C%");
+        cardDetailsPage.getFirstCaseName();
+        cardDetailsPage.selectFirstCase();
+    }
+
+    @When("^I link Employee to new Case on Employee Details Page$")
+    public void iLinkEmployeeToNewCaseOnEmployeeDetailsPage() {
+        employeeDetailsPage = EmployeeDetailsPage.initEmployeeDetailsPage();
+        employeeDetailsPage.clickMainActionButtonWithOption("Link to New Case");
+        employeeDetailsPage.fillRequiredToCreateNewCaseFields();
+        employeeDetailsPage.clickContinue();
+        employeeDetailsPage.clickSave();
+    }
+
+    @When("^I link Employee to current Case on Employee Details Page$")
+    public void iLinkEmployeeToCurrentCaseOnEmployeeDetailsPage() {
+        employeeDetailsPage = EmployeeDetailsPage.initEmployeeDetailsPage();
+        employeeDetailsPage.clickMainActionButtonWithOption("Link to Current Case");
+    }
+
+    @When("^I link Employee to existing Case on Employee Details Page$")
+    public void iLinkEmployeeToExistingCaseOnEmployeeDetailsPage() {
+        employeeDetailsPage = EmployeeDetailsPage.initEmployeeDetailsPage();
+        employeeDetailsPage.clickMainActionButtonWithOption("Link to Existing Case");
+        employeeDetailsPage.findCaseById("%C%");
+        employeeDetailsPage.getFirstCaseName();
+        employeeDetailsPage.selectFirstCase();
+    }
+
+    @When("^I link Associated Party to new Case in Case tab on Associated Party Details Page$")
+    public void iLinkAssociatedPartyToNewCaseInCaseTabOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.clickLinkAssociatedPartyToNewCaseButton();
+        associatedPartyDetailsPage.fillRequiredToCreateNewCaseFields();
+        associatedPartyDetailsPage.clickContinue();
+        associatedPartyDetailsPage.clickSave();
+    }
+
+    @Then("^I assert that Case is linked to Associated Party in Case tab on Associated Party Details Page$")
+    public void iAssertThatCaseIsLinkedToAssociatedPartyInCaseTabOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        assertThat(associatedPartyDetailsPage.isRememberedCaseNamePresent()).isTrue();
+    }
+
+    @When("^I select remembered Case on Associated Party Details Page$")
+    public void iSelectRememberedCaseOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.selectRememberedCase();
+    }
+
+    @When("^I link Associated Party to new Case on Associated Parties Page \\(Mass Action\\)$")
+    public void iLinkAssociatedPartyToNewCaseOnAssociatedPartiesPageMassAction() {
+        associatedPartiesPage = AssociatedPartiesPage.initAssociatedPartiesPage();
+        associatedPartiesPage.clickLinkAssociatedPartyToNewCaseIcon();
+        associatedPartiesPage.fillRequiredToCreateNewCaseFields();
+        associatedPartiesPage.clickContinue();
+        associatedPartiesPage.clickSave();
+    }
+
+    @When("^I link Associated Party to new Case on Associated Party Details Page$")
+    public void iLinkAssociatedPartyToNewCaseOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.clickMainActionButtonWithOption("Link to New Case");
+        associatedPartyDetailsPage.fillRequiredToCreateNewCaseFields();
+        associatedPartyDetailsPage.clickContinue();
+        associatedPartyDetailsPage.clickSave();
+    }
+
+    @When("^I link Associated Party to current Case on Associated Parties Page \\(Mass Action\\)$")
+    public void iLinkAssociatedPartyToCurrentCaseOnAssociatedPartiesPageMassAction() {
+        associatedPartiesPage = AssociatedPartiesPage.initAssociatedPartiesPage();
+        associatedPartiesPage.clickLinkAssociatedPartyToCurrentCaseIcon();
+    }
+
+    @When("^I link Associated Party to current Case on Associated Party Details Page$")
+    public void iLinkAssociatedPartyToCurrentCaseOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.clickMainActionButtonWithOption("Link to Current Case");
+    }
+
+    @When("^I link Associated Party to existing Case on Associated Parties Page \\(Mass Action\\)$")
+    public void iLinkAssociatedPartyToExistingCaseOnAssociatedPartiesPageMassAction() {
+        associatedPartiesPage = AssociatedPartiesPage.initAssociatedPartiesPage();
+        associatedPartiesPage.clickLinkAssociatedPartyToExistingCaseIcon();
+        associatedPartiesPage.findCaseById("%C%");
+        associatedPartiesPage.getFirstCaseName();
+        associatedPartiesPage.selectFirstCase();
+    }
+
+    @When("^I link Associated Party to existing Case on Associated Party Details Page$")
+    public void iLinkAssociatedPartyToExistingCaseOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.clickMainActionButtonWithOption("Link to Existing Case");
+        associatedPartyDetailsPage.findCaseById("%C%");
+        associatedPartyDetailsPage.getFirstCaseName();
+        associatedPartyDetailsPage.selectFirstCase();
+    }
 }

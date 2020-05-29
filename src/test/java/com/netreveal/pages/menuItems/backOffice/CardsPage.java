@@ -4,8 +4,6 @@ import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
-import java.sql.Timestamp;
-
 public class CardsPage extends CommonNetRevealPage<CardsPage> {
     public static CardsPage initCardsPage() {
         return new CardsPage().get();
@@ -47,9 +45,14 @@ public class CardsPage extends CommonNetRevealPage<CardsPage> {
     @FindBy(xpath = "//span[contains(@id,'Save')]")
     private WebElement saveButton;
 
-    private Timestamp timestamp = new Timestamp(System.currentTimeMillis());
+    @FindBy(xpath = "//span[contains(@id,'CreateCaseAndLink')]/img")
+    private WebElement linkCardToNewCaseIcon;
 
-    private String sampleText = "BEAST text " + timestamp;
+    @FindBy(xpath = "//input[contains(@name,'CASE_NAME')]")
+    private WebElement caseNameField;
+
+    @FindBy(xpath = "//textarea[contains(@name,'CASE_DESCRIPTION')]")
+    private WebElement caseDescriptionField;
 
     public void fillSearchCardholderNameField(String name) {
         searchCardholderName.clear();
@@ -87,10 +90,30 @@ public class CardsPage extends CommonNetRevealPage<CardsPage> {
 
     public void fillRequiredToCreateNewAlertFields() {
         waits.waitForElementVisibility(descriptionField);
-        descriptionField.sendKeys(sampleText);
-        scenarioDataContainer.putValue("sampleText", sampleText);
+        descriptionField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
+        scenarioDataContainer.putValue("sampleText", utils.getTextWithUniqueTimestamp("BEAST text"));
         waits.waitForElementToBeClickableAndClick(continueButton);
         scoreField.sendKeys("5");
+        waits.waitForElementToBeClickableAndClick(saveButton);
+    }
+
+    public void clickLinkCardToNewCaseIcon() {
+        waits.waitForElementToBeClickableAndClick(linkCardToNewCaseIcon);
+    }
+
+    public void fillRequiredToCreateNewCaseFields() {
+        waits.waitForElementVisibility(caseNameField);
+        caseNameField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
+        scenarioDataContainer.putValue("caseName", utils.getTextWithUniqueTimestamp("BEAST text"));
+        waits.waitForElementVisibility(caseDescriptionField);
+        caseDescriptionField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
+    }
+
+    public void clickContinue() {
+        waits.waitForElementToBeClickableAndClick(continueButton);
+    }
+
+    public void clickSave() {
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
 }

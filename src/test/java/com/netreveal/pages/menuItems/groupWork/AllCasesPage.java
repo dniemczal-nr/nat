@@ -7,7 +7,6 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
-import java.sql.Timestamp;
 import java.util.List;
 import java.util.Map;
 
@@ -88,10 +87,6 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     @FindBy(xpath = "(//tr[contains(@role,'row')][contains(@class,'odd')])[1]")
     private WebElement firstCaseRow;
 
-    private Timestamp timestamp = new Timestamp(System.currentTimeMillis());
-
-    private String sampleText = "BEAST text " + timestamp;
-
     public void openSupplementaryAttributesSection() {
         supplementaryAttributesLabel.click();
     }
@@ -164,8 +159,8 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
 
     public void fillRequiredToLinkCaseToNewMinorGroupField() {
         waits.waitForElementVisibility(minorGroupNameField);
-        minorGroupNameField.sendKeys(sampleText);
-        scenarioDataContainer.putValue("sampleText", sampleText);
+        minorGroupNameField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
+        scenarioDataContainer.putValue("sampleText", utils.getTextWithUniqueTimestamp("BEAST text"));
     }
 
     public void clickSave() {

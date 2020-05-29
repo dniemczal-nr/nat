@@ -5,8 +5,6 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
-import java.sql.Timestamp;
-
 public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPartyDetailsPage> {
 
     @FindBy(xpath = "//a[contains(@title,'Add New Associated Information Item')]/img")
@@ -75,9 +73,23 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     @FindBy(xpath = "(//tr[contains(@role,'row')][contains(@class,'odd')])[1]")
     private WebElement firstAlertRow;
 
-    private Timestamp timestamp = new Timestamp(System.currentTimeMillis());
+    @FindBy(xpath = "//span[contains(@id,'CreateCaseLink')]/img")
+    private WebElement linkAssociatedPartyToNewCaseButton;
 
-    private String sampleText = "BEAST text " + timestamp;
+    @FindBy(xpath = "//input[contains(@name,'CASE_NAME')]")
+    private WebElement caseNameField;
+
+    @FindBy(xpath = "//textarea[contains(@name,'CASE_DESCRIPTION')]")
+    private WebElement caseDescriptionField;
+
+    @FindBy(xpath = "//input[contains(@name,'CASE_IDENTIFIER')]")
+    private WebElement caseIdField;
+
+    @FindBy(xpath = "(//td[contains(@class,'SELECT_CASE')]/a)[1]")
+    private WebElement firstCaseName;
+
+    @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
+    private WebElement searchButton;
 
     private String sampleDate = "30/04/2025";
 
@@ -103,8 +115,8 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         waits.waitForElementVisibility(dateChargedField);
         dateChargedField.sendKeys(sampleDate);
         waits.waitForElementVisibility(chargedOffenceField);
-        chargedOffenceField.sendKeys(sampleText);
-        scenarioDataContainer.putValue("sampleText", sampleText);
+        chargedOffenceField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
+        scenarioDataContainer.putValue("sampleText", utils.getTextWithUniqueTimestamp("BEAST text"));
     }
 
     public void clickSaveInformationButton() {
@@ -122,8 +134,8 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         waits.waitForElementVisibility(editArrestDetailsHeader);
         waits.waitForElementVisibility(chargedOffenceField);
         chargedOffenceField.clear();
-        chargedOffenceField.sendKeys(sampleText);
-        scenarioDataContainer.putValue("sampleText", sampleText);
+        chargedOffenceField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
+        scenarioDataContainer.putValue("sampleText", utils.getTextWithUniqueTimestamp("BEAST text"));
     }
 
     public void getDataFromChargedOffenceField() {
@@ -158,8 +170,8 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
 
     public void editName() {
         nameField.clear();
-        nameField.sendKeys(sampleText);
-        scenarioDataContainer.putValue("sampleText", sampleText);
+        nameField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
+        scenarioDataContainer.putValue("sampleText", utils.getTextWithUniqueTimestamp("BEAST text"));
     }
 
     public void clickUpdate() {
@@ -177,8 +189,8 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     }
 
     public void fillRequiredToAddNoteField() {
-        addNoteTextArea.sendKeys(sampleText);
-        scenarioDataContainer.putValue("sampleText", sampleText);
+        addNoteTextArea.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
+        scenarioDataContainer.putValue("sampleText", utils.getTextWithUniqueTimestamp("BEAST text"));
     }
 
     public void clickAddNoteButton() {
@@ -199,7 +211,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
 
     public void fillRequiredToCreateNewAlertFields() {
         waits.waitForElementVisibility(descriptionField);
-        descriptionField.sendKeys(sampleText);
+        descriptionField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
         waits.waitForElementToBeClickableAndClick(continueButton);
         scoreField.sendKeys("5");
         waits.waitForElementToBeClickableAndClick(saveButton);
@@ -224,5 +236,66 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
                 + scenarioDataContainer.getValue("alertId") + "')]";
         waits.waitForElementVisibility(firstAlertRow);
         return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void clickLinkAssociatedPartyToNewCaseButton() {
+        waits.waitForElementToBeClickableAndClick(linkAssociatedPartyToNewCaseButton);
+    }
+
+    public void fillRequiredToCreateNewCaseFields() {
+        waits.waitForElementVisibility(caseNameField);
+        caseNameField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
+        scenarioDataContainer.putValue("caseName", utils.getTextWithUniqueTimestamp("BEAST text"));
+        waits.waitForElementVisibility(caseDescriptionField);
+        caseDescriptionField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
+    }
+
+    public void clickContinue() {
+        waits.waitForElementToBeClickableAndClick(continueButton);
+    }
+
+    public void clickSave() {
+        waits.waitForElementToBeClickableAndClick(saveButton);
+    }
+
+    public boolean isRememberedCaseNamePresent() {
+        String caseName = scenarioDataContainer.getValue("caseName");
+        if (caseName.length() > 25) {
+            String displayedCaseName = caseName.substring(0, 25);
+            String path = "//td[contains(@class,'CaseName')]/a[contains(text(),'" + displayedCaseName + "')]";
+            return utils.isElementPresent(By.xpath(path));
+        } else {
+            String path = "//td[contains(@class,'CaseName')]/a[contains(text(),'" + caseName + "')]";
+            return utils.isElementPresent(By.xpath(path));
+        }
+    }
+
+    public void selectRememberedCase() {
+        String caseName = scenarioDataContainer.getValue("caseName");
+        if (caseName.length() > 25) {
+            String displayedCaseName = caseName.substring(0, 25);
+            String path = "//td[contains(@class,'CaseName')]/a[contains(text(),'" + displayedCaseName + "')]";
+            waits.waitForElementToBeClickableAndClick(By.xpath(path));
+        } else {
+            String path = "//td[contains(@class,'CaseName')]/a[contains(text(),'" + caseName + "')]";
+            waits.waitForElementToBeClickableAndClick(By.xpath(path));
+        }
+    }
+
+    public void findCaseById(String caseId) {
+        waits.waitForElementVisibility(caseIdField);
+        caseIdField.clear();
+        caseIdField.sendKeys(caseId);
+        searchButton.click();
+    }
+
+    public void getFirstCaseName() {
+        String caseName = firstCaseName.getText();
+        String selectedCaseName = caseName.substring(7);
+        scenarioDataContainer.putValue("caseName", selectedCaseName);
+    }
+
+    public void selectFirstCase() {
+        waits.waitForElementToBeClickableAndClick(firstCaseName);
     }
 }

@@ -17,7 +17,7 @@ Feature: Permissions - 039 - Alert - Link Employee To Alert
     And I select the first not locked alert on All Alerts Page
     And I navigate to "Subjects" tab on Alert Details Page
     And I navigate to "Employees" Tab in Subjects Tab on Alert Details Page
-    And I Link Employee To Alert in Employee Section on Alert Details Page
+    And I link Employee to Alert in Employee Section on Alert Details Page
     Then I assert that remembered Employee is present on Alert Details Page
 
     Examples:

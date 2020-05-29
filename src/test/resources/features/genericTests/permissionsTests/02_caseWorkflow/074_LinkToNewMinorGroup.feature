@@ -1,10 +1,10 @@
-#mvn clean verify -Dtags="@GEN_LinkCaseToNewMinorGroupSingleAction" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@GEN_074_LinkCaseToNewMinorGroup" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
-@GEN_LinkCaseToNewMinorGroupSingleAction
+@GEN_074_LinkCaseToNewMinorGroup
 @ignore
 
-Feature:  Permissions - 074 - Case - Link to a New Minor Group Single Action
+Feature:  Permissions - 074 - Case - Link to a New Minor Group
 
   Background:
     Given I open NetReveal Environment

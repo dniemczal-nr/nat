@@ -6,7 +6,6 @@ import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 
 import java.io.File;
-import java.sql.Timestamp;
 
 public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManualPage> {
 
@@ -309,11 +308,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//input[contains(@id,'AlertFileURL')]")
     private WebElement chooseFileButton;
 
+    @FindBy(xpath = "//span[contains(@id,'LinkToCurrentCase')]/img")
+    private WebElement linkEmployeeToCurrentCaseIcon;
+
     private String succesLabelCorrect = "CFG-20009 - Workflow action completed.";
-
-    private Timestamp timestamp = new Timestamp(System.currentTimeMillis());
-
-    private String sampleText = "BEAST text " + timestamp;
 
     private String sampleDate = "30/04/2025 00:00:00";
 
@@ -483,9 +481,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void fillDescriptionField() {
-        descriptionField.sendKeys(sampleText);
+        descriptionField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
+        scenarioDataContainer.putValue("sampleText", utils.getTextWithUniqueTimestamp("BEAST text"));
         waits.waitForElementToBeClickableAndClick(updateAlertDetailsButton);
-        scenarioDataContainer.putValue("sampleText", sampleText);
     }
 
     public boolean isTextEnteredDuringEditionPresent() {
@@ -524,8 +522,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void fillRequiredToCreateNewTaskFields() {
         waits.waitForElementVisibility(taskDescriptionField);
-        taskDescriptionField.sendKeys(sampleText);
-        scenarioDataContainer.putValue("sampleText", sampleText);
+        taskDescriptionField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
+        scenarioDataContainer.putValue("sampleText", utils.getTextWithUniqueTimestamp("BEAST text"));
         waits.waitForElementVisibility(taskDueDateTime);
         taskDueDateTime.sendKeys(sampleDate);
     }
@@ -598,8 +596,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void fillRequiredToAddNoteFields() {
-        commentNoteField.sendKeys(sampleText);
-        scenarioDataContainer.putValue("sampleText", sampleText);
+        commentNoteField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
+        scenarioDataContainer.putValue("sampleText", utils.getTextWithUniqueTimestamp("BEAST text"));
     }
 
     public void clickUniversalSaveButton() {
@@ -628,8 +626,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void fillRequiredToCreateAssociatedPartyField() {
         waits.waitForElementVisibility(newAssociatedPartyHeader);
-        associatedPartyLastNameField.sendKeys(sampleText);
-        scenarioDataContainer.putValue("sampleText", sampleText);
+        associatedPartyLastNameField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
+        scenarioDataContainer.putValue("sampleText", utils.getTextWithUniqueTimestamp("BEAST text"));
     }
 
     public void clickSubmit() {
@@ -738,8 +736,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void fillNotificationMessage() {
         waits.waitForElementVisibility(notificationMessageField);
-        notificationMessageField.sendKeys(sampleText);
-        scenarioDataContainer.putValue("sampleText", sampleText);
+        notificationMessageField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
+        scenarioDataContainer.putValue("sampleText", utils.getTextWithUniqueTimestamp("BEAST text"));
     }
 
     public void clickSend() {
@@ -920,7 +918,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(firstAvailableCheckbox);
     }
 
-    public void getFirstAvailableEmployeeNam() {
+    public void getFirstAvailableEmployeeName() {
         scenarioDataContainer.putValue("employeeName", firstAvailableEmployeeName.getText());
     }
 
@@ -930,8 +928,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void fillRequiredToCreateNewAlertFields() {
         waits.waitForElementVisibility(descriptionField);
-        descriptionField.sendKeys(sampleText);
-        scenarioDataContainer.putValue("sampleText", sampleText);
+        descriptionField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
+        scenarioDataContainer.putValue("sampleText", utils.getTextWithUniqueTimestamp("BEAST text"));
         waits.waitForElementToBeClickableAndClick(continueButton);
         scoreField.sendKeys("5");
         waits.waitForElementToBeClickableAndClick(saveButton);
@@ -1098,10 +1096,14 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void fillRequiredToAttachFileFields() {
         waits.waitForElementVisibility(documentNameField);
-        documentNameField.sendKeys(sampleText);
-        scenarioDataContainer.putValue("documentName", sampleText);
+        documentNameField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
+        scenarioDataContainer.putValue("documentName", utils.getTextWithUniqueTimestamp("BEAST text"));
         File file = new File(".\\TestFiles\\attachments\\BEAST.png");
         String absolutePath = file.getAbsolutePath();
         chooseFileButton.sendKeys(absolutePath);
+    }
+
+    public void clickLinkEmployeeToCurrentCaseIcon() {
+        waits.waitForElementToBeClickableAndClick(linkEmployeeToCurrentCaseIcon);
     }
 }
