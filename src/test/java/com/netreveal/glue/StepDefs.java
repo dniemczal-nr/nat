@@ -59,6 +59,7 @@ public class StepDefs {
     private MainMenuPage mainMenuPage;
     private OperationCaseDetailsPage operationCaseDetailsPage;
     private SearchCasePage searchCasePage;
+    private SearchSubjectsPage searchSubjectsPage;
     private SelectReasonAndCommentPage selectReasonAndCommentPage;
     private SimpleSupport simpleSupport;
     private StandardLists standardLists;
@@ -698,6 +699,16 @@ public class StepDefs {
         allCasesPage.clickSearch();
     }
 
+    @When("^I provide and submit a search criteria on Search Subject page:$")
+    public void iProvideAndSubmitASearchCriteriaOnSearchSubjectPage(DataTable dataTable) throws Exception {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setAssociatedParty(list);
+        searchSubjectsPage = SearchSubjectsPage.initSearchSubjectsPage();
+        searchSubjectsPage.fillSearchAssociatedPartiesFields(simpleSupport.getAssociatedParty(), list);
+        searchSubjectsPage.clickSearch();
+    }
+
     @When("^I select first case link on All Cases page$")
     public void iClickOnFirstAlertLinkOnAllCasesPage() {
         allCasesPage = AllCasesPage.initAllCasesPage();
@@ -905,8 +916,8 @@ public class StepDefs {
         selectReasonAndCommentPage.selectStayOnThisAlertOption();
     }
 
-    @Then("^Success prompt is visible on Any Page$")
-    public void successPromptIsVisibleOnAnyPage() {
+    @Then("^Success prompt is visible on Any NetReveal page$")
+    public void successPromptIsVisibleOnNetRevealPage() {
         commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
         assertThat(commonNetRevealPage.checkIsSuccessPromptVisible()).isTrue();
     }
@@ -918,8 +929,8 @@ public class StepDefs {
                 .matches(alertAuditLogPage.getValueFromResultAuditLog("To Status"));
     }
 
-    @Then("^Subject Alert Audit Log Table shows values as follows in Audit Log:$")
-    public void subjectAlertAuditLogTableShowsValuesAsFollowsInAuditLog(DataTable dataTable) {
+    @Then("^Subject Alert Audit Log Table shows values as follows on Alert Audit Log page:$")
+    public void subjectAlertAuditLogTableShowsValuesAsFollowsOnAlertAuditLogPage(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
         alertAuditLogPage.returnAuditLogResultList(list);
@@ -927,8 +938,8 @@ public class StepDefs {
                 .containsExactlyElementsIn(alertAuditLogPage.getUserExpectedValuesList(list));
     }
 
-    @Then("^Subject Case Audit Log Table shows values as follows in Audit Log:$")
-    public void subjectCaseAuditLogTableShowsValuesAsFollowsInAuditLog(DataTable dataTable) {
+    @Then("^Subject Case Audit Log Table shows values as follows on Case Audit Log page:$")
+    public void subjectCaseAuditLogTableShowsValuesAsFollowsOnCaseAuditLogPage(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         caseAuditLogPage = CaseAuditLogPage.initCaseAuditLogPage();
         assertThat(caseAuditLogPage.returnAuditLogResultList(list))
@@ -942,8 +953,8 @@ public class StepDefs {
         assertThat(selectReasonAndCommentPage.getAvailableReasons()).containsAtLeastElementsIn(listOfExpectedReasons);
     }
 
-    @Then("^I assert that fields \"(.*)\" are displayed in Audit Log$")
-    public void iAssertThatFieldsAreDisplayedInAuditLog(String fields) {
+    @Then("^I assert that fields \"(.*)\" are displayed on Alert Audit Log page$")
+    public void iAssertThatFieldsAreDisplayedOnAlertAuditLogPage(String fields) {
         alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
         List<String> listOfAuditLogColumns = new ArrayList<>();
         for (String value : fields.split(",")) {
@@ -954,8 +965,8 @@ public class StepDefs {
                 .containsExactlyElementsIn(listOfAuditLogColumns);
     }
 
-    @Then("^I check is export button is displayed on Alert Log$")
-    public void iCheckIsExportButtonIsDisplayedOnAlertLog() {
+    @Then("^I check is export button is displayed on Alert Audit Log page$")
+    public void iCheckIsExportButtonIsDisplayedOnAlertAuditLogPage() {
         alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
         assertThat(alertAuditLogPage.isExportToCSVButton()).isTrue();
     }
@@ -967,19 +978,19 @@ public class StepDefs {
         assertThat(selectReasonAndCommentPage.getAvailablePepType().size()).isAtLeast(list.size());
     }
 
-    @Then("^I select \"([^\"]*)\" PEP Type from dropdown on Select Reason and Comment page$")
+    @Then("^I select \"(.*)\" Pep Type from dropdown on Select Reason and Comment page$")
     public void iSelectPEPTypeFromDropdownOnSelectReasonAndCommentPage(String option) {
         selectReasonAndCommentPage = SelectReasonAndCommentPage.initSelectReasonAndCommentPage();
         selectReasonAndCommentPage.selectPepType(option);
     }
 
-    @When("^I select the following Sanctions & PEP flags in the Action Comment Section:$")
+    @When("^I select the following Sanctions & Pep flags in the Action Comment Section:$")
     public void iSelectTheFollowingSanctionsPEPFlagsInTheActionCommentSection(List<String> list) {
         selectReasonAndCommentPage = SelectReasonAndCommentPage.initSelectReasonAndCommentPage();
         selectReasonAndCommentPage.selectCheckboxByLabelList(list);
     }
 
-    @When("^I provide data and execute Create New Case workflow next Page:$")
+    @When("^I provide data and execute Create New Case Workflow Next page:$")
     public void iProvideDataAndExecuteCreateNewCaseWorkflowNextPage(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
@@ -989,8 +1000,8 @@ public class StepDefs {
         createCasePage.clickSaveButton();
     }
 
-    @Then("^I take note of the Exclusion List for verification$")
-    public void iTakeNoteOfTheExclusionListForVerification() {
+    @Then("^I take note of the Exclusion List for verification on Select Reason and Comment page$")
+    public void iTakeNoteOfTheExclusionListForVerificationOnSelectReasonAndCommentPage() {
         selectReasonAndCommentPage = SelectReasonAndCommentPage.initSelectReasonAndCommentPage();
         selectReasonAndCommentPage.saveExclusionListName();
     }
@@ -1003,7 +1014,7 @@ public class StepDefs {
                 .doesNotContain("false");
     }
 
-    @When("^I fill and submit all the fields for new file on Attach File Page:$")
+    @When("^I fill and submit all the fields for new file on Attach File page:$")
     public void iFillAndSubmitAllTheFieldsForNewFileOnAttachFilePage(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
@@ -1012,38 +1023,38 @@ public class StepDefs {
         attachFilePage.fillAllFieldsForAttachingNewFile(simpleSupport.getAttachFile(), list);
     }
 
-    @When("^I pass default path to \"(.*)\" file on Attach File$")
-    public void iPassDefaultPathToFileOnAttachFile(String fileType) {
+    @When("^I pass default path to \"(.*)\" file on Attach File page$")
+    public void iPassDefaultPathToFileOnAttachFilePage(String fileType) {
         attachFilePage = AttachFilePage.initAttachFilePage();
         attachFilePage.addPathToFile(fileType);
     }
 
-    @Then("^Error prompt is visible at Attach file page$")
+    @Then("^Error prompt is visible at Attach File page$")
     public void errorPromptIsVisibleAtAttachFilePage() {
         attachFilePage = AttachFilePage.initAttachFilePage();
         attachFilePage.isEmptyFilePromptDisplayed();
     }
 
-    @When("^I click on delete attachment on Attach File$")
-    public void iClickOnDeleteAttachmentOnAttachFile() {
+    @When("^I click on delete attachment on Attach File page$")
+    public void iClickOnDeleteAttachmentOnAttachFilePage() {
         attachFilePage = AttachFilePage.initAttachFilePage();
         attachFilePage.removeAttachment();
     }
 
-    @When("^I finalize attaching file after verification$")
-    public void iFinalizeAttachingFileAfterVerification() {
+    @When("^I finalize attaching file after verification on Attach File page$")
+    public void iFinalizeAttachingFileAfterVerificationOnAttachFilePage() {
         attachFilePage = AttachFilePage.initAttachFilePage();
         attachFilePage.attachFile();
     }
 
-    @When("^I click on attach new file on Attach File Page$")
+    @When("^I click on attach new file on Attach File page$")
     public void iClickOnAttachNewFileOnAttachFilePage() {
         attachFilePage = AttachFilePage.initAttachFilePage();
         attachFilePage.clickOnAttachNewFile();
     }
 
-    @Then("^I assert \"(.*)\" with record of last attached file is in Attached Files List$")
-    public void iAssertWithRecordOfLastAttachedFileIsInAttachedFilesList(String listOfRecords) {
+    @Then("^I assert \"(.*)\" with record of last attached file is in Attached Files List on Attach File page$")
+    public void iAssertWithRecordOfLastAttachedFileIsInAttachedFilesListOnAttachFilePage(String listOfRecords) {
         attachFilePage = AttachFilePage.initAttachFilePage();
         List<String> valuesForLastRecord = Stream.of(listOfRecords.split(",")).collect(Collectors.toList());
         assertWithMessage("Record is missing of the expected values")
@@ -1051,20 +1062,20 @@ public class StepDefs {
                 .containsAtLeastElementsIn(valuesForLastRecord);
     }
 
-    @When("^I enter note less then max chars to alert$")
-    public void iEnterNoteLessThenMaxCharsToAlert() {
+    @When("^I enter note less then max chars to alert on Add Note page$")
+    public void iEnterNoteLessThenMaxCharsToAlertOnAddNotePage() {
         addNotePage = AddNotePage.initAddNotePage();
         addNotePage.enterLessThen4kLengthNoteIntoDialogBoxOnAllAlertPage();
     }
 
-    @When("^I add note more then max chars to alert$")
-    public void iAddNoteMoreThenMaxCharsToAlert() {
+    @When("^I add note more then max chars to alert on Add Note page$")
+    public void iAddNoteMoreThenMaxCharsToAlertOnAddNotePage() {
         addNotePage = AddNotePage.initAddNotePage();
         addNotePage.enterOver4kLengthNoteIntoDialogBoxOnAllAlertPage();
     }
 
-    @Then("^I assert does comment field on Alert Audit Log contains text \"(.*)\"$")
-    public void iAssertDoesCommentFieldOnAlertAuditLogContainsText(String requiredText) {
+    @Then("^I assert that comment field contains text \"(.*)\" on Alert Audit Log$")
+    public void iAssertThatCommentFieldContainsTextOnAlertAuditLog(String requiredText) {
         alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
         assertWithMessage("Comment field on Audit log Page does not contains text"
         + requiredText)
@@ -1072,9 +1083,28 @@ public class StepDefs {
                 .contains(requiredText);
     }
 
-    @When("^I click button with role button and text \"(.*)\"$")
-    public void iClickButtonWithRoleButtonAndText(String text) {
-        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
-        commonNetRevealPage.clickOnButtonWithText(text);
+    @When("^I click \"(.*)\" tab on WLM Case Details Page$")
+    public void iClickTabOnWlmCaseDetailsPage(String tabName)  {
+        wlmCaseDetailsPage = WlmCaseDetailsPage.initCaseDetailsPage();
+        wlmCaseDetailsPage.clickOnTab(tabName);
+    }
+
+    @When("^I click \"(.*)\" button on WLM Case Details Page$")
+    public void iClickButtonOnWlmCaseDetailsPage(String buttonAltName)  {
+        wlmCaseDetailsPage = WlmCaseDetailsPage.initCaseDetailsPage();
+        wlmCaseDetailsPage.clickOnButton(buttonAltName);
+    }
+
+    @When("^I add first matched associated party to current case on Search Subject page$")
+    public void iAddFirstMatchedAssociatedPartyToCurrentCaseOnSearchSubjectPage() {
+        searchSubjectsPage = SearchSubjectsPage.initSearchSubjectsPage();
+        searchSubjectsPage.linkFirstMatchedAssociatedPartyToCurrentCase();
+    }
+
+    @When("^I edit case details on WLM Case Details Page$")
+    public void iEditDetailsOnWlmCaseDetailsPage() {
+        wlmCaseDetailsPage = WlmCaseDetailsPage.initCaseDetailsPage();
+        wlmCaseDetailsPage.editDescription();
+        wlmCaseDetailsPage.editCaseRisk("Low");
     }
 }

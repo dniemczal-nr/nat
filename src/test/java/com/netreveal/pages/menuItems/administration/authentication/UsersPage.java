@@ -10,15 +10,13 @@ public class UsersPage extends CommonNetRevealPage<UsersPage> {
         return new UsersPage().get();
     }
 
-    @FindBy(xpath = "//input[contains(@id,\'base_userSearchResults_interactiveListTable_base"
-            + "_Users_Login_RO_filterCell_0\')]")
+    @FindBy(xpath = "//input[contains(@id,'Users_Login')]")
     private WebElement searchUsersLoginTextbox;
 
-    @FindBy(xpath = "//div[contains(@id,\'base_userSearchResults_interactiveListTable_processing\')]")
+    @FindBy(xpath = "//div[contains(@id,'processing')]")
     private WebElement interactiveListTableProcessing;
 
-    @FindBy(xpath = "//div[contains(@id,\'base_userSearchResults_interactiveListTable\')]"
-            + "//tbody//td[contains(@class,\'LOGIN\')]//a")
+    @FindBy(xpath = "//td[contains(@class,'LOGIN')]//a")
     private WebElement existedUserByLogin;
 
     private void searchUserByLogin(String login) {

@@ -69,6 +69,9 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     @FindBy(id = "EIM_SearchCase_1__STATUS_ID")
     private WebElement statusDropdown;
 
+    @FindBy(xpath = "//input[@title='Status']")
+    private WebElement statusInput;
+
     @FindBy(id = "EIM_SearchCase_1__RISK")
     private WebElement riskDropdown;
 
@@ -104,6 +107,8 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     private WebElement assignmentAttributesLabel;
 
     public void fillAllCasesFields(AllCases allCases, List<Map<String, String>> mapList) throws Exception {
+        expandAllCollapsedElementsOnPage();
+        Thread.sleep(500);
         expandAllCollapsedElementsOnPage();
         for (Map<String, String> aList : mapList) {
             String field = aList.get("field");

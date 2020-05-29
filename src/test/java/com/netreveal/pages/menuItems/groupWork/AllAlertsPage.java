@@ -34,7 +34,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "Search")
     private WebElement searchButton;
 
-    @FindBy(xpath = "//table[contains(@id, \'AlertsSearchResults_interactiveListTable\')]")
+    @FindBy(xpath = "//table[contains(@id, \'ListTable\')]")
     private WebElement alertsSearchResultsTable;
 
     @FindBy(xpath = "//select[contains(@name, \'DOMAIN_ID\')]")
@@ -43,7 +43,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//select[contains(@name, \'SOURCE_SYSTEM\')]")
     private WebElement alertSourceDropDown;
 
-    @FindBy(xpath = "//select[contains(@id, \'WLM_AlertsSearch__AT_DATASOURCE_ID\')]")
+    @FindBy(xpath = "//select[contains(@id, \'DATASOURCE_ID\')]")
     private WebElement dataSourceDropDown;
 
     @FindBy(id = "EIM_AlertsSearch__ORGUNIT_ID")
@@ -55,7 +55,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//input[contains(@name, \'CREATION_TIMESTAMP_FROM\')]")
     private WebElement dateFrom;
 
-    @FindBy(id = "WLM_AlertsSearch__WLM_AlertsSearch_CreatedBetween__FROM")
+    @FindBy(xpath= "//input[contains(@name, \'CREATION_TIMESTAMP_FROM\')]")
     private WebElement createdBetween;
 
     @FindBy(xpath = "//input[contains(@name,\'ALERT_IDENTIFIER\')]")
@@ -63,6 +63,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     @FindBy(id = "WLM_AlertsSearch__WLM_AlertsSearch_AlertID")
     private WebElement searchAlertIdWlm;
+    //todo xpath
 
     @FindBy(xpath = "//th[contains(concat(\" \",normalize-space(@class),\" \"),\"AGE_IN_DAYS\")]"
             + "/div[@class=\"DataTables_sort_wrapper\"]")
@@ -90,10 +91,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//div[contains(@id, 'AlertsSearchResults_interactiveListTable_processing')]")
     private WebElement processingField;
 
-    @FindBy(xpath = "//div[contains(@id, \'WLM_AlertsSearchResults_interactiveListTable_processing\')]")
+    @FindBy(xpath = "//div[contains(@id, 'processing')]")
     private WebElement processingTable;
 
-    @FindBy(id = "Rechercher_spanicon")
+    @FindBy(id = "//a[@id='Search']")
     private WebElement rechercherButton;
 
     @FindBy(xpath = "//div[text()=\"Description\"]")
