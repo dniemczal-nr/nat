@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@AXAGC-1071" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.227.7.226
+#mvn clean verify -Dtags="@AXAGC-1071" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.227.7.159
 #mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@AXAGC-1071" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.227.7.226
 
 @GroupWork
@@ -128,7 +128,7 @@ Feature: As a Local Entity Supervisor I want to perform actions for CDD/ODD aler
     And I assert that section with name "Create Case(Step2)" is visible on Create CDD Case page
     When I enter "01/01/2025" as a Due Date on Create CDD Case page
     And I click on Save button on Create CDD Case page
-    Then I assert that the screen ID of the page contains: "CDD__iCddCaseDetails_v41"
+    Then I assert that the screen ID of the page contains: "<Screen ID2>"
     And I assert that status of the case is "Under Investigation" on CDD Case Details page
     When I click on Audit button on CDD Case Details page
     Then I assert that the screen ID of the page contains: "EIM_Case_AuditLog"
@@ -182,9 +182,9 @@ Feature: As a Local Entity Supervisor I want to perform actions for CDD/ODD aler
     And I log out
 
     Examples:
-      | Type/Sub-Type             | Action                     | Screen ID            |
-      | CDD - Customer Acceptance | Link alert to new CDD Case | CDD_Case_CreateCDDCA |
-      | CDD - ODD                 | Link alert to a new case   | EIM__CreateCaseStep1 |
+      | Type/Sub-Type             | Action                     | Screen ID            | Screen ID2               |
+      | CDD - Customer Acceptance | Link alert to new CDD Case | CDD_Case_CreateCDDCA | CDD__iCddCaseDetails_v41 |
+      | CDD - ODD                 | Link alert to a new case   | EIM__CreateCaseStep1 | CDD__iCddTlCaseDetails   |
 
   @helper
   Scenario: As local CDD Investigator I set new CDD alert to be ready for review
@@ -325,7 +325,7 @@ Feature: As a Local Entity Supervisor I want to perform actions for CDD/ODD aler
       | Reason       |                              |
     When I click on Alert Details button on Alert Audit Log page
     And I go to tab with label "Alert Management" on CDD Alert Details page
-    Then I assert that alert is assigned to "" on CDD Alert Details page
+    Then I assert that alert is assigned to " " on CDD Alert Details page
     And I log out
 
     Examples:
