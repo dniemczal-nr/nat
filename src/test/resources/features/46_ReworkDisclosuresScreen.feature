@@ -21,7 +21,7 @@ Feature: 46 Rework Disclosures Screen
   @P2
   @EBE000320-1218
   Scenario: Verify that Approve Disclosure screen contains expected elements
-    When I log into NetReveal as "AML Supervisor"
+    When I log into NetReveal as "MLRO"
     And I am on Main Menu
     And I open menu item: "My Work->My Disclosures->Pending"
     And I start editing the first not locked disclosure My Pending Disclosures screen
@@ -39,6 +39,9 @@ Feature: 46 Rework Disclosures Screen
     And I can see label with text "*Comment:"
     And I see Comment text area on Rework Disclosure screen
     And I see button with label: "Cancel"
+    And I am on Main Menu
+    And I log out
+
 
   @46-2
   @Negative
@@ -48,6 +51,7 @@ Feature: 46 Rework Disclosures Screen
   @Functional
   @ignore
   @NetReveal
+  @EBE000320-1218
   @P2
     Scenario: Verify that Rework Disclosure is not available for a user with Investigator permissions
     When I log into NetReveal as "AML Investigator"
@@ -60,3 +64,5 @@ Feature: 46 Rework Disclosures Screen
     And I click on link with text: "Content"
     And I click on link with text: "Disclosures"
     And I don't see any link on "Action" column in Disclosure Table on Case Details Screen
+    And I am on Main Menu
+    And I log out

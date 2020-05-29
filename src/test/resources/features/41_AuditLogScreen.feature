@@ -10,6 +10,7 @@ Feature: 41 Audit Log Screen
   @41-1
   @Positive
   @Disclosures
+  @AuditLogScreen
   @DisclosureScreens
   @Functional
   @ignore
@@ -53,6 +54,8 @@ Feature: 41 Audit Log Screen
       | Recommend for Approval |
       | Rework Disclosure      |
       | Update Narrative       |
+    And I am on Main Menu
+    And I log out
 
   @41-2
   @Positive
@@ -64,7 +67,7 @@ Feature: 41 Audit Log Screen
   @P2
   @EBE000320-1218
   @EBE000320-1871
-    Scenario: Verify that comments with technical strings are not visible on audit log for case
+  Scenario: Verify that comments with technical strings are not visible on audit log for case
     Given I open NetReveal Environment
     And I log into NetReveal as "AML Investigator"
     And I am on Main Menu
@@ -81,3 +84,6 @@ Feature: 41 Audit Log Screen
       | workflow-action-function.DISC_FileChangeCase.auditComment               |
       | workflow-action-function.DISC_SubmitDisclosureForApproval4.auditComment |
       | workflow-action-function.DISC_CreateDisclosure8.auditComment            |
+      | workflow-action-function.DISC_ReworkChangeCase.auditComment             |
+    And I am on Main Menu
+    And I log out

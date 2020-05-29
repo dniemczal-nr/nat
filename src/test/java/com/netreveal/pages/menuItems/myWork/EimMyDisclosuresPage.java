@@ -9,6 +9,7 @@ import org.openqa.selenium.support.FindBy;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import static com.netreveal.support.ScenarioDataContainer.Property.caseName;
 import static com.netreveal.support.ScenarioDataContainer.Property.disclosureId;
 
 public class EimMyDisclosuresPage extends CommonNetRevealPage<EimMyDisclosuresPage> {
@@ -22,12 +23,35 @@ public class EimMyDisclosuresPage extends CommonNetRevealPage<EimMyDisclosuresPa
 
     public void startEditingFirstNotLockedDisclosure() {
         waits.waitForElementVisibility(disclosureTable);
-        waits.waitForElementToBeClickableAndClick(disclosureTable.findElement(By.xpath(".//a[text()='Edit'][1]")));
+        saveNameOfFirstEditableCase();
+        waits.waitForElementToBeClickableAndClick(disclosureTable.findElement(By.xpath("//tr[not(descendant::img)]"
+                + "[1]//a[text() ='Edit']")));
+    }
+
+    public void startEditingFirstNotLockedDisclosureOf(String username) {
+        waits.waitForElementVisibility(disclosureTable);
+        saveIdOfFirstEditableDisclosureOf(username);
+        waits.waitForElementToBeClickableAndClick(disclosureTable.findElement(By.xpath("//tr[not(descendant::img) "
+                + "and descendant::td[text()='" + username + "']][1]//a[text() ='Edit']")));
     }
 
     public void saveIdOfFirstEditableDisclosure() {
         waits.waitForElementVisibility(disclosureTable);
-        scenarioDataContainer.putValue(disclosureId, disclosureTable.findElement(By.xpath(".//")));
+        scenarioDataContainer.putValue(disclosureId, disclosureTable.findElement(By.xpath("//tr[not(descendant::img)]"
+                + "[1]//td[contains(@class, 'DisclosureID')]")).getText());
+    }
+
+    public void saveIdOfFirstEditableDisclosureOf(String username) {
+        waits.waitForElementVisibility(disclosureTable);
+        scenarioDataContainer.putValue(disclosureId, disclosureTable.findElement(By.xpath("//tr[not(descendant::img) "
+                + "and descendant::td[text()='" + username + "']][1]//td[contains(@class, 'DisclosureID')]"))
+                .getText());
+    }
+
+    public void saveNameOfFirstEditableCase() {
+        waits.waitForElementVisibility(disclosureTable);
+        scenarioDataContainer.putValue(caseName, disclosureTable.findElement(By.xpath("//tr[not(descendant::img)]"
+                + "[1]//td[contains(@class, 'caseName')]")).getText());
     }
 
     public List<String> getDisclosuresIds() {
@@ -39,5 +63,13 @@ public class EimMyDisclosuresPage extends CommonNetRevealPage<EimMyDisclosuresPa
 
     public List<String> getDisclosureTableColumns() {
         return Utils.getColumnNamesFromTable(disclosureTable);
+    }
+
+    public void openCaseBySavedName() throws Exception {
+        waits.waitForElementVisibility(disclosureTable);
+        System.out.println("CASE NAME");
+        System.out.println(scenarioDataContainer.getValue(caseName));
+        disclosureTable.findElement(By.xpath("//td[contains(@class, 'caseName')]//a[text()='"
+                + scenarioDataContainer.getValue(caseName) + "']")).click();
     }
 }

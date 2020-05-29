@@ -8,7 +8,7 @@ Feature: Disclosure Helper
   Scenario: Create case and disclosure in New status
     Given I open NetReveal Environment
     When I log into NetReveal as "AML Investigator"
-    Then I create "2" cases with disclosure in status new disclosure:
+    Then I create "5" cases with disclosure in status new disclosure:
       | field             | value               |
       | Name              | AutoTestCase        |
       | Description       | desc                |
@@ -19,7 +19,7 @@ Feature: Disclosure Helper
   Scenario: Create case and disclosure in New status
     Given I open NetReveal Environment
     When I log into NetReveal as "AML Investigator"
-    Then I create "20" cases with disclosure in status disclosure pending approval:
+    Then I create "5" cases with disclosure in status disclosure pending approval:
       | field                     | value                        |
       | Name                      | AutoTestCase                 |
       | Description               | desc                         |

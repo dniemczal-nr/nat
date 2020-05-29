@@ -19,16 +19,18 @@ Feature: 39 File Disclosure Screen
   @EBE000320-1218
   Scenario: Verify that it is possible to File Disclousure in status 'Disclosure Approved'
     Given I open NetReveal Environment
-    And I log into NetReveal as "AML Investigator"
+    And I log into NetReveal as "admin"
+    When I am on Main Menu
     And I open menu item: "Group Work->All Disclosures"
     And I provide and submit a search criteria on EIM Search Disclosures screen:
       | field             | value               |
       | Disclosure Status | Disclosure Approved |
+      | Created By        | AML Investigator    |
     And I open the first not locked case from matching disclosures on EIM Search Disclosures screen
     And I click on link with text: "Content"
     And I click on link with text: "Disclosures"
     And I save first editable disclosure id on Case Details screen
-    And I click on link with text: "File"
+    And I start to edit first disclosure in case on Case Details screen
     And I click "File Disclosure" on key action section on Edit Disclosure screen
     And I fill file form with following data on EIM File Disclosure screen:
       | field   | value                   |
@@ -37,6 +39,8 @@ Feature: 39 File Disclosure Screen
     Then I can see that disclosure with saved id is in status "Disclosed" on Case Details screen
     And I click on link with text: "Case Details"
     Then I can see that case is in status "Reported" on Case Details screen
+    And I am on Main Menu
+    And I log out
 
   @39-2
   @Positive
@@ -50,15 +54,17 @@ Feature: 39 File Disclosure Screen
   @EBE000320-1877
   Scenario: Verify that File Disclosure screen contains expected elements
     Given I open NetReveal Environment
-    And I log into NetReveal as "AML Investigator"
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
     And I open menu item: "Group Work->All Disclosures"
     And I provide and submit a search criteria on EIM Search Disclosures screen:
       | field             | value               |
       | Disclosure Status | Disclosure Approved |
+      | Created By        | AML Investigator    |
     And I open the first not locked case from matching disclosures on EIM Search Disclosures screen
     And I click on link with text: "Content"
     And I click on link with text: "Disclosures"
-    And I click on link with text: "File"
+    And I start to edit first disclosure in case on Case Details screen
     And I click "File Disclosure" on key action section on Edit Disclosure screen
     Then I assert that reason dropdown have following options on File Disclosure screen:
       | File Disclosure |
@@ -69,3 +75,5 @@ Feature: 39 File Disclosure Screen
     And I can see label with text "*Comment:"
     And I see button with label: "Perform"
     And I see button with label: "Cancel"
+    And I am on Main Menu
+    And I log out

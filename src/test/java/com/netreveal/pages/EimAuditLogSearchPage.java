@@ -67,9 +67,11 @@ public class EimAuditLogSearchPage extends CommonNetRevealPage<EimAuditLogSearch
     }
 
     public List<String> getComments() {
-        return auditLogTable.findElements(By.xpath("./td[contains(@class, 'Comment')]"))
+        List<String> l = auditLogTable.findElements(By.xpath(".//td[contains(@class, 'Comment')]"))
                 .stream()
                 .map(WebElement::getText)
                 .collect(Collectors.toList());
+        System.out.println(l);
+        return l;
     }
 }

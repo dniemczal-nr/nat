@@ -16,77 +16,54 @@ import static com.netreveal.support.Utils.getColumnNamesFromTable;
 
 public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends CommonNetRevealPage<T> {
 
-    @FindBy(xpath = "//div[contains(@id, \"outerSection\")][contains(@id, \"_CaseDetails\")]")
-    private WebElement caseDetailsSection;
-
-    @FindBy(xpath = "//a[contains(@id,\"AML__CaseDetails_CaseManagement\")]")
-    private WebElement caseManagementSection;
-
-    @FindBy(xpath = "//span[contains(@class, \"fieldspan\")][contains(@class, \"Identifier\")]")
-    private WebElement caseIdentifier;
-
-    @FindBy(xpath = "//span[contains(@class, \"fieldspan\")][contains(@class, \"AssignedTo\")]")
-    private WebElement assignedTo;
-
-    @FindBy(xpath = "//span[contains(@class, \"fieldspan\")][contains(@class, \"Status\")]")
-    private WebElement status;
-
-    @FindBy(xpath = "//span[contains(@class,\"fieldspan\")][contains(@class,\"CaseClosedOn\")]")
-    private WebElement closedOn;
-
-    @FindBy(id = "load")
-    private WebElement processingField;
-
-    @FindBy(xpath = "//div[contains(@id,\"outerSection\")][contains(@id,\"CaseKeyAction\")]")
-    private WebElement keyActionsSection;
-
-    @FindBy(xpath = "//input[contains(@id, 'CaseSummary_Name') or contains(@id, 'CaseName')]")
-    private WebElement caseName;
-
-    @FindBy(xpath = "//span[contains(@id, \"LinkToCase\")]//img")
-    private WebElement linkAlertToCaseIcon;
-
-    @FindBy(xpath = "//span[contains(@id, 'LinkTransactionToCase')]//img")
-    private WebElement linkTransactionToCaseIcon;
-
-    @FindBy(xpath = "//span[contains(@id, 'LinkCustomer')]//img")
-    private WebElement linkCustomerToCaseIcon;
-
-    @FindBy(xpath = "//img[contains(@alt, 'Link an account')]")
-    private WebElement linkAccountToCaseIcon;
-
-    @FindBy(xpath = "//table[contains(@id, 'Table')]/tbody")
-    private WebElement tableBody;
-
-    @FindBy(xpath = "//textarea[contains(@id, 'Description')]")
-    private WebElement description;
-
-    @FindBy(xpath = "//table[contains(@id, 'Disc')]//tbody")
-    private WebElement disclosuresTableBody;
-
-    @FindBy(xpath = "//div[contains(@class, 'nodata')]")
-    private WebElement noRowsMessage;
-
-    @FindBy(xpath = "//a[text()='Next']")
-    private WebElement nextButton;
-
-    @FindBy(xpath = "//td[contains(@class, 'LINK_CODE')][1]//a")
-    private WebElement firstCustomerLinkedAsButton;
-
-    @FindBy(xpath = "//select[contains(@id, 'Association')]")
-    private WebElement customerLinkedAsDropdown;
-
-    @FindBy(xpath = "//div[contains(@id,'Popup')]//span[text()='Save']")
-    private WebElement popupSaveButton;
-
-    @FindBy(xpath = "//td[contains(@class,'MainSubject')]")
-    private List<WebElement> mainsubjectColumn;
-
-    @FindBy(xpath = "//table[contains(@id, 'Customer')]//tbody")
-    private WebElement customerTable;
-
     @FindBy(xpath = "//a[contains(@id, 'CaseKey')]")
     protected WebElement keyActionsLink;
+    @FindBy(xpath = "//div[contains(@id, \"outerSection\")][contains(@id, \"_CaseDetails\")]")
+    private WebElement caseDetailsSection;
+    @FindBy(xpath = "//a[contains(@id,\"AML__CaseDetails_CaseManagement\")]")
+    private WebElement caseManagementSection;
+    @FindBy(xpath = "//span[contains(@class, \"fieldspan\")][contains(@class, \"Identifier\")]")
+    private WebElement caseIdentifier;
+    @FindBy(xpath = "//span[contains(@class, \"fieldspan\")][contains(@class, \"AssignedTo\")]")
+    private WebElement assignedTo;
+    @FindBy(xpath = "//span[contains(@class, \"fieldspan\")][contains(@class, \"Status\")]")
+    private WebElement status;
+    @FindBy(xpath = "//span[contains(@class,\"fieldspan\")][contains(@class,\"CaseClosedOn\")]")
+    private WebElement closedOn;
+    @FindBy(id = "load")
+    private WebElement processingField;
+    @FindBy(xpath = "//div[contains(@id,\"outerSection\")][contains(@id,\"CaseKeyAction\")]")
+    private WebElement keyActionsSection;
+    @FindBy(xpath = "//input[contains(@id, 'CaseSummary_Name') or contains(@id, 'CaseName')]")
+    private WebElement caseName;
+    @FindBy(xpath = "//span[contains(@id, \"LinkToCase\")]//img")
+    private WebElement linkAlertToCaseIcon;
+    @FindBy(xpath = "//span[contains(@id, 'LinkTransactionToCase')]//img")
+    private WebElement linkTransactionToCaseIcon;
+    @FindBy(xpath = "//span[contains(@id, 'LinkCustomer')]//img")
+    private WebElement linkCustomerToCaseIcon;
+    @FindBy(xpath = "//img[contains(@alt, 'Link an account')]")
+    private WebElement linkAccountToCaseIcon;
+    @FindBy(xpath = "//table[contains(@id, 'Table')]/tbody")
+    private WebElement tableBody;
+    @FindBy(xpath = "//textarea[contains(@id, 'Description')]")
+    private WebElement description;
+    @FindBy(xpath = "//table[contains(@id, 'Disc')]//tbody")
+    private WebElement disclosuresTableBody;
+    @FindBy(xpath = "//div[contains(@class, 'nodata')]")
+    private WebElement noRowsMessage;
+    @FindBy(xpath = "//a[text()='Next']")
+    private WebElement nextButton;
+    @FindBy(xpath = "//td[contains(@class, 'LINK_CODE')][1]//a")
+    private WebElement firstCustomerLinkedAsButton;
+    @FindBy(xpath = "//select[contains(@id, 'Association')]")
+    private WebElement customerLinkedAsDropdown;
+    @FindBy(xpath = "//div[contains(@id,'Popup')]//span[text()='Save']")
+    private WebElement popupSaveButton;
+    @FindBy(xpath = "//td[contains(@class,'MainSubject')]")
+    private List<WebElement> mainsubjectColumn;
+    @FindBy(xpath = "//table[contains(@id, 'Customer')]//tbody")
+    private WebElement customerTable;
 
     /**
      */
@@ -229,6 +206,7 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
 
     public List<String> getDisclosuresTableColumns() {
         waits.waitForElementToBeClickable(disclosuresTableBody);
+        waitForTabContentToLoad();
         return getColumnNamesFromTable(disclosuresTableBody.findElement(By.xpath(".//tr[contains(@id, 'Header')]")));
     }
 
@@ -242,7 +220,8 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
         waits.waitForElementVisibility(disclosuresTableBody);
         if (utils.isElementPresent(By.xpath("//tr[not(descendant::img) and contains(@id, 'row')]//a"))) {
             disclosuresTableBody.findElement(By.xpath("//tr[not(descendant::img) "
-                    + "and contains(@id, 'row')]//a[text()='Edit' or text()='File']")).click();
+                    + "and contains(@id, 'row')]//a[text()='Edit' or text()='File' "
+                    + "or text()='Update' or text()='Rework']")).click();
         } else {
             nextButton.click();
             utils.waitForTableProcessingToFinish();
@@ -252,17 +231,19 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
 
     public void saveFirstEditableDisclosureId() {
         waits.waitForElementVisibility(disclosuresTableBody);
-        waits.waitForElementVisibility(By.xpath("//tr//a[text()='Edit']/../../td[contains(@class, 'Id')]"));
+        waits.waitForElementVisibility(By.xpath("//tr//a[text()='Edit' or text()='File' or text()='Rework']/../../"
+                + "td[contains(@class, 'Id')]"));
         scenarioDataContainer.putValue(disclosureId, disclosuresTableBody.findElement(By.xpath(".//tr//a[text()"
                 + "='Edit' or text()='File']/../../td[contains(@class, 'Id')]")).getText());
     }
 
     public String getDisclosureStatusById(String id) {
         waits.waitForElementVisibility(disclosuresTableBody);
+        waitForTabContentToLoad();
         return Utils.getMapsFromTable(disclosuresTableBody, disclosuresTableBody.findElement(
                 By.xpath(".//tr[contains(@id, 'Header')]"))).stream()
                 .filter(disclosure -> disclosure.get("Disclosure ID").equals(id))
-                .map(disclosure -> disclosure.get("Disclosure Status"))
+                .map(disclosure -> disclosure.get("Status"))
                 .findFirst()
                 .orElseThrow(() -> new IllegalArgumentException("Disclosure not found"));
     }
@@ -301,7 +282,6 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
         String tableProcessing = "//div[contains(@class, 'screenCellContent') and @style ='opacity: 1;']";
         try {
             waits.waitForElementVisibility(By.xpath(tableProcessing), 5);
-            waits.waitForElementInvisibility(By.xpath(tableProcessing));
         } catch (Exception ignored) {
         }
     }

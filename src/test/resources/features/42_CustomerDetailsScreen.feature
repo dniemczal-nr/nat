@@ -6,6 +6,7 @@
 @42
 Feature: 42 Customer Details Screen
 
+  @42-1
   @Positive
   @Disclosures
   @DisclosureScreens
@@ -13,7 +14,6 @@ Feature: 42 Customer Details Screen
   @ignore
   @NetReveal
   @P2
-  @42-1
   @EBE000320-1218
   @EBE000320-1872
   @EBE000320-1878
@@ -55,3 +55,5 @@ Feature: 42 Customer Details Screen
     And I can see following data in disclosures section on Customer Details screen:
       | Main Subject | Status         |
       | Yes          | Disclosure New |
+    And I am on Main Menu
+    And I log out

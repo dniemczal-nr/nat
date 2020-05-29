@@ -21,7 +21,7 @@ Feature: 44 Previous Disclosures Screen
   @P2
   @EBE000320-1218
   Scenario: Verify that Previous Disclosures screen contains expected elements
-    When I log into NetReveal as "AML Supervisor"
+    When I log into NetReveal as "MLRO"
     And I am on Main Menu
     And I open menu item: "My Work->My Disclosures->Previous"
     Then I can see following columns in disclosures table on EIM My Disclosures screen:
@@ -34,7 +34,7 @@ Feature: 44 Previous Disclosures Screen
       | Decision Date |
       | Status        |
       | Created By    |
-      | Last Update   |
+      | Last Updated  |
       | Form          |
       | View          |
     And I can see link with text "Search Disclosures"

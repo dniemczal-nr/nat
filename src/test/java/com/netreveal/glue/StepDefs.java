@@ -1928,15 +1928,15 @@ public class StepDefs {
         assertThat(disclosureNarrativePage.isKeyActionButtonVisible(buttonText)).isFalse();
     }
 
-    @Then("^I check that all users in the Approver dropdown have AML Supervisor role on EIM Submit Disclosure "
+    @Then("^I check that all users in the Approver dropdown have MLRO group on EIM Submit Disclosure "
             + "for Approval screen$")
-    public void iCheckThatAllUsersInTheApproverDropdownHaveAmlSupervisorRoleOnEIMSubmitDisclosureForApprovalScreen()
+    public void iCheckThatAllUsersInTheApproverDropdownHaveMLROGroupOnEIMSubmitDisclosureForApprovalScreen()
             throws SQLException {
         eimSubmitDisclosureForApprovalPage = EimSubmitDisclosureForApprovalPage.initPage();
         List<String> usernames = eimSubmitDisclosureForApprovalPage.getUsersFromApproverDropdown();
         Queries queries = new Queries();
         for (String username : usernames) {
-            assertThat(queries.haveUserRole(username, "AML Supervisor")).isTrue();
+            assertThat(queries.isUserInGroup(username, "MLRO")).isTrue();
         }
     }
 
@@ -2004,7 +2004,7 @@ public class StepDefs {
     @Then("^I assert that script dropdown have following options on Edit Disclosure screen:$")
     public void iAssertThatScriptDropdownHaveFollowingOptionsOnEditDisclosureScreen(DataTable dataTable) {
         disclosureNarrativePage = DisclosureNarrativePage.initCreateDisclosurePage();
-        assertThat(disclosureNarrativePage.getScriptDropdownOptions()).contains(dataTable.asList(String.class));
+        assertThat(disclosureNarrativePage.getScriptDropdownOptions()).containsAllIn(dataTable.asList(String.class));
     }
 
     @Then("^I can see Key Actions section on Edit Disclosure screen$")
@@ -2171,6 +2171,36 @@ public class StepDefs {
     @Then("^I don't see following comments on EIM Audit Log Search Screen:$")
     public void iDonTSeeFollowingCommentsOnEIMAuditLogSearchScreen(DataTable dataTable) {
         eimAuditLogSearchPage = EimAuditLogSearchPage.initPage();
-        assertThat(eimAuditLogSearchPage.getComments()).doesNotContain(dataTable.asList(String.class));
+        assertThat(eimAuditLogSearchPage.getComments()).containsNoneIn(dataTable.asList(String.class));
+    }
+
+    @When("^I save the first not locked case name on My Pending Disclosure screen$")
+    public void iSaveTheFirstNotLockedCaseNameOnMyPendingDisclosureScreen() {
+        eimMyDisclosuresPage = EimMyDisclosuresPage.initEimMyDisclosuresPage();
+        eimMyDisclosuresPage.saveNameOfFirstEditableCase();
+    }
+
+    @When("^I open case with saved case name on My Pending Disclosure screen$")
+    public void iOpenCaseWithSavedCaseNameOnMyPendingDisclosureScreen() throws Exception {
+        eimMyDisclosuresPage = EimMyDisclosuresPage.initEimMyDisclosuresPage();
+        eimMyDisclosuresPage.openCaseBySavedName();
+    }
+
+    @When("^I save first editable disclosure id of \"(.*)\" on My Pending Disclosures screen$")
+    public void iSaveFirstEditableDisclosureIdOfOnMyPendingDisclosuresScreen(String username) {
+        eimMyDisclosuresPage = EimMyDisclosuresPage.initEimMyDisclosuresPage();
+        eimMyDisclosuresPage.saveIdOfFirstEditableDisclosureOf(username);
+    }
+
+    @When("^I start editing the first not locked disclosure of \"(.*)\" on My Pending Disclosures screen$")
+    public void iStartEditingTheFirstNotLockedDisclosureOfOnMyPendingDisclosuresScreen(String username) {
+        eimMyDisclosuresPage = EimMyDisclosuresPage.initEimMyDisclosuresPage();
+        eimMyDisclosuresPage.startEditingFirstNotLockedDisclosureOf(username);
+    }
+
+    @When("^I click on back button$")
+    public void iClickOnBackButton() {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        commonNetRevealPage.clickBackButton();
     }
 }

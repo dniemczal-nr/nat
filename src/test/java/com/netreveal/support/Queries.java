@@ -399,10 +399,11 @@ public class Queries {
         return status;
     }
 
-    public boolean haveUserRole(String userName, String role) throws SQLException {
+    public boolean isUserInGroup(String userName, String role) throws SQLException {
         String strSelect = "SELECT COUNT(*) FROM V_USERS_LIST\n"
-                + "WHERE USER_NAME = '" + userName + " '\n"
-                + "AND ROLES = '" + role + "'";
+                + "WHERE USER_NAME like '%" + userName.trim() + "%'\n"
+                + "AND GROUPS like '%" + role + "%'";
+        System.out.println(strSelect);
         int roles = 0;
         try (Connection connection = DatabaseConnection.getConnection()) {
             PreparedStatement stmt = connection.prepareStatement(strSelect);

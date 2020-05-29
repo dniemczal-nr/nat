@@ -89,4 +89,8 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     public boolean isLinkVisible(String linkText) {
         return utils.isElementPresent(By.partialLinkText(linkText));
     }
+
+    public void clickBackButton() {
+        waits.waitForElementToBeClickableAndClick(By.xpath("//img[contains(@src, \"back.png\")]"));
+    }
 }

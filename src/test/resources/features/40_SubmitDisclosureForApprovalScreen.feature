@@ -28,23 +28,27 @@ Feature: 40 Submit Disclosure For Approval Screen
     And I open the first not locked case from matching disclosures on EIM Search Disclosures screen
     And I click on link with text: "Content"
     And I click on link with text: "Disclosures"
-    And I save first editable disclosure id on Case Details screen
     And I start to edit first disclosure in case on Case Details screen
     And I click "Recommend for Approval" on key action section on Edit Disclosure screen
     Then I assert that reason dropdown have following options on Approve Disclosure screen:
-      | Approve Disclosure |
+      | Approval to Disclose        |
+      | See audit log comment       |
+      | Urgent Approval to Disclose |
     And I can see label with text "Action:"
     And I can see label with text "Approve Disclosure"
     And I can see label with text "*Reason:"
     And I see Comment text area on Approve Disclosure screen
     And I can see label with text "*Comment:"
-    And I see button with label: "Approve"
+    And I see button with label: "Perform"
     And I see button with label: "Cancel"
+    And I am on Main Menu
+    And I log out
+
 
   @40-2
   @Positive
   @Disclosures
-  @DisclosureScreens
+  @Workflows
   @Functional
   @ignore
   @NetReveal
@@ -53,7 +57,7 @@ Feature: 40 Submit Disclosure For Approval Screen
   @EBE000320-1897
   Scenario: Verify that user cannot send disclosure for approval to himself
     Given I open NetReveal Environment
-    When I log into NetReveal as "mlro"
+    When I log into NetReveal as "MLRO"
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->Create Case"
     When I create a new case with the following data:
@@ -73,3 +77,5 @@ Feature: 40 Submit Disclosure For Approval Screen
     And I start to edit first disclosure in case on Case Details screen
     And I click "Recommend for Approval" on key action section on Edit Disclosure screen
     Then I don't see "MLRO MLRO" in the Approver dropdown on EIM Submit Disclosure for Approval screen
+    And I am on Main Menu
+    And I log out

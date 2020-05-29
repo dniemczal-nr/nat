@@ -55,6 +55,7 @@ public class DisclosureNarrativePage extends CommonNetRevealPage<DisclosureNarra
         return new Select(editScript).getOptions()
                 .stream()
                 .map(WebElement::getText)
+                .filter(element -> !element.isEmpty())
                 .collect(Collectors.toList());
     }
 
@@ -69,7 +70,7 @@ public class DisclosureNarrativePage extends CommonNetRevealPage<DisclosureNarra
 
     public boolean isKeyActionButtonVisible(String buttonText) {
         waits.waitForElementVisibility(disclosureKeyActionsSection);
-        return utils.isElementPresent(disclosureKeyActionsSection.findElement(By.linkText(buttonText)));
+        return utils.isElementPresent(By.linkText(buttonText));
     }
 
     public boolean isKeyActionSectionVisible() {
