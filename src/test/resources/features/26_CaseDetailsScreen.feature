@@ -169,37 +169,22 @@ Feature: 26 Case Details Screen
   @Workflows
   @EBE000320-1520
   @1520-Workflows1
-  Scenario Outline: 26-5 Verify that logged user with <User 2 Role> role is able to to see cases in status 'Case QA'
-    When I log into NetReveal as "<User 1 Role>"
-    And I am on Main Menu
-    And I open menu item: "My Work->My Cases->Create Case"
-    And I create a new case with the following data:
-      | field             | value               |
-      | Name              | <Case Name>         |
-      | Description       | <Case Name>         |
-      | Type/Sub-Type     | <Type/Sub-Type>     |
-      | Organization Unit | <Organization Unit> |
-      | Risk              | High                |
-    And In Key Actions section I click on "Close" button on Case Details screen
-    And I populate mandatory fields on Action Comment Section and click Save button
-    And I am on Main Menu
-    And I log out
-    And I log into NetReveal as "<User 2 Role>"
+  Scenario Outline: 26-5 Verify that logged user with <User Role> role is able to to see cases in status 'Case QA'
+    And I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I provide and submit a search criteria on All Cases screen:
-      | field             | value               |
-      | Case Name         | <Case Name>         |
-      | Status            | Case QA             |
-      | Type/Sub-Type     | <Type/Sub-Type>     |
-      | Organization Unit | <Organization Unit> |
+      | field                  | value           |
+      | Created Between (From) | 11/05/2011      |
+      | Status                 | Case QA         |
+      | Type/Sub-Type          | <Type/Sub-Type> |
     Then I see at least one case in Matching Cases section on All Cases screen
     And I am on Main Menu
     And I log out
 
     Examples:
-      | User 1 Role | User 2 Role           | Case Name       | Type/Sub-Type             | Organization Unit   |
-      | admin       | AML Quality Assurance | testAmlSaCaseQa | AML - Suspicious Activity | Nordea Bank Finland |
+      | User Role             | Type/Sub-Type             |
+      | AML Quality Assurance | AML - Suspicious Activity |
 
   @ignore
   @26-6
@@ -497,7 +482,7 @@ Feature: 26 Case Details Screen
   @ignore
   @26-14
   @1520-Workflows1
-  Scenario Outline: 26-7 Verify that user logged with <User Role> role can access Case Details screen from My Active Cases screen
+  Scenario Outline: 26-14 Verify that user logged with <User Role> role can access Case Details screen from My Active Cases screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
@@ -507,8 +492,8 @@ Feature: 26 Case Details Screen
       | Type/Sub-Type          | AML - Suspicious Activity |
     And I open the first not locked case from the search results list on All Cases screen
     And In Key Actions section I click on "Assign" button on Case Details screen
-    And I search for "<User Name>" Name in Find User section on EIM Search User screen
-    And I click on link with text: "<User Name>"
+    And I search for "<User Name>%" Name in Find User section on EIM Search User screen
+    And I choose first matched user on EIM Search User screen
     And I populate mandatory fields on Action Comment Section and click Save button
     Then I assert that Case is assigned to "<User Name>" on Case Details screen
     When I am on Main Menu
@@ -526,16 +511,16 @@ Feature: 26 Case Details Screen
 
     Examples:
       | User Role             | User Name                      |
-      | Group CRO Role        | group_cro_lastname             |
-      | AML Supervisor        | aml_supervisor_lastname        |
-      | AML Read-Only         | aml_read_only_lastname         |
-      | AML Quality Assurance | aml_quality_assurance_lastname |
-      | AML Investigator      | aml_investigator_lastname      |
+      | Group CRO Role        | group_cro lastname             |
+      | AML Supervisor        | aml_supervisor lastname        |
+      | AML Read-Only         | aml_read_only lastname         |
+      | AML Quality Assurance | aml_quality_assurance lastname |
+      | AML Investigator      | aml_investigator lastname      |
 
   @ignore
   @26-15
   @1520-Workflows1
-  Scenario Outline: 26-8 Verify that user logged with <User Role> role can access Case Details screen from All Cases screen
+  Scenario Outline: 26-15 Verify that user logged with <User Role> role can access Case Details screen from All Cases screen
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
@@ -553,5 +538,5 @@ Feature: 26 Case Details Screen
       | Group CRO Role        |
       | AML Supervisor        |
       | AML Read-Only         |
-      | AML Quality Assurance |
-      | AML Investigator      |
+#      | AML Quality Assurance |
+#      | AML Investigator      |

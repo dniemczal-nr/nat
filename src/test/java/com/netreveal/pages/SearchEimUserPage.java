@@ -47,6 +47,10 @@ public class SearchEimUserPage extends CommonNetRevealPage<SearchEimUserPage> {
         waits.waitForElementToBeClickableAndClick(user);
     }
 
+    public void chooseFirstMatchedUser() {
+        waits.waitForElementToBeClickableAndClick(By.xpath("//td[contains(@class, 'UserName')][1]/a"));
+    }
+
     public void insertMandatoryComment() {
         waits.waitForElementVisibility(mandatoryCommentField);
         mandatoryCommentField.clear();

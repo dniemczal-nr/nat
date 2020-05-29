@@ -53,7 +53,7 @@ public class AlertDetailsAmlManualPage extends AlertDetailsPage<AlertDetailsAmlM
     @FindBy(xpath = "//select[@name=\"ORGUNIT_ID\")]")
     private WebElement organizationUnit;
 
-    @FindBy(xpath = "//span[contains(@id,\"Save_spanicon\")]")
+    @FindBy(xpath = "//span[text()='Save']")
     private WebElement saveButton;
 
     @FindBy(xpath = "//span[contains(@class, 'CaseName')]//b")

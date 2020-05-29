@@ -312,7 +312,6 @@ Feature: 20 Alert Details Screen
       | Description       | testCase                  |
       | Type/Sub-Type     | AML - Suspicious Activity |
       | Organization Unit | Nordea Bank Finland       |
-    And I open case related to the alert on Alert Details screen
     And In Key Actions section I click on "Close" button on Case Details screen
     And I add comment in Action Comment Section and click Save button
     And I go to the previous screen by clicking Back button

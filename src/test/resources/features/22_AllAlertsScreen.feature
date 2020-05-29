@@ -106,14 +106,12 @@ Feature: 22 All Alerts Screen
 
     Examples:
       | User Role             | Status    |
-      | AML Read-Only         | New       |
-      | AML Read-Only         | Triage    |
-      | AML Read-Only         | Escalated |
-
-      | AML Quality Assurance | New       |
-      | AML Quality Assurance | Triage    |
-      | AML Quality Assurance | Escalated |
-
+#      | AML Read-Only         | New       |
+#      | AML Read-Only         | Triage    |
+#      | AML Read-Only         | Escalated |
+#      | AML Quality Assurance | New       |
+#      | AML Quality Assurance | Triage    |
+#      | AML Quality Assurance | Escalated |
       | Group CRO Role        | New       |
       | Group CRO Role        | Triage    |
       | Group CRO Role        | Escalated |
@@ -269,8 +267,8 @@ Feature: 22 All Alerts Screen
 #      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Key Actions | Watch List Manager |
 #      | WLM Real-Time L1 Investigator 4-eyes Required | Key Actions | Watch List Manager |
       | AML Supervisor        | Assign  |      |
-      | AML Read-Only         | Assign  |      |
-      | AML Quality Assurance | Assign  |      |
+#      | AML Read-Only         | Assign  |      |
+#      | AML Quality Assurance | Assign  |      |
       | Group CRO Role        | Assign  |      |
 
   @ignore

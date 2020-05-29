@@ -1225,7 +1225,7 @@ public class StepDefs {
     @Then("^I assert that Case is assigned to \"(.*)\" on Case Details screen$")
     public void iAssertThatCaseIsAssignedToOnCaseDetailsScreen(String userName) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        assertThat(caseDetailsPage.getAssignedToValue()).isEqualTo(userName);
+        assertThat(caseDetailsPage.getAssignedToValue()).contains(userName);
     }
 
     @When("^I create a new Minor Group with following data:$")
@@ -1913,15 +1913,15 @@ public class StepDefs {
     @Then("^I assert that I cannot create a case because of missing permissions$")
     public void iAssertThatICannotCreateACaseBecauseOfMissingPermissions() {
         createCasePage = CreateCasePage.initCreateCasePage();
-        assertThat(createCasePage.getError()).isEqualTo("CFG-42002 - Could not process the workflow action "
-                + "'EIM_CreateCase' due to lack of permissions.");
+        assertThat(createCasePage.getWarning().getText()).contains(
+                "CFG-10040 - Your privileges do not allow you to process information on this screen.");
     }
 
     @Then("^I assert that I cannot create an alert because of missing permissions$")
     public void iAssertThatICannotCreateAnAlertBecauseOfMissingPermissions() {
         createAlertPage = CreateAlertPage.initCreateAlertPage();
-        assertThat(createAlertPage.getError()).isEqualTo("CFG-42002 - Could not process the workflow action "
-                + "'EIM_CreateAlert' due to lack of permissions.");
+        assertThat(createAlertPage.getWarning().getText()).contains("CFG-10040 - Your privileges do not allow you "
+                + "to process information on this screen.");
     }
 
     @When("^I open the first not locked case from the search results list on My Cases screen$")
@@ -2232,5 +2232,11 @@ public class StepDefs {
         for (Object alertId : allAlertsPage.scenarioDataContainer.getValues(alertsIds)) {
             assertThat(caseDetailsPage.getAlertsStatusFromCurrentAlertsSection(alertId.toString())).isEqualTo(status);
         }
+    }
+
+    @When("^I choose first matched user on EIM Search User screen$")
+    public void iChooseFirstMatchedUserOnEIMSearchUserScreen() {
+        searchEimUserPage = SearchEimUserPage.initSearchEimUser();
+        searchEimUserPage.chooseFirstMatchedUser();
     }
 }
