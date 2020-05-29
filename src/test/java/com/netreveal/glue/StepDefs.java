@@ -17,7 +17,6 @@ import com.netreveal.support.stepDefsHelpers.LoginHelper;
 import cucumber.api.DataTable;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
-import cucumber.api.java.en.And;
 import cucumber.api.java.en.When;
 
 import java.io.IOException;
@@ -1084,13 +1083,13 @@ public class StepDefs {
                 .contains(requiredText);
     }
 
-    @When("^I click \"(.*)\" tab on Wlm Case Details Page$")
+    @When("^I click \"(.*)\" tab on WLM Case Details Page$")
     public void iClickTabOnWlmCaseDetailsPage(String tabName)  {
         wlmCaseDetailsPage = WlmCaseDetailsPage.initCaseDetailsPage();
         wlmCaseDetailsPage.clickOnTab(tabName);
     }
 
-    @When("^I click \"(.*)\" button on Wlm Case Details Page$")
+    @When("^I click \"(.*)\" button on WLM Case Details Page$")
     public void iClickButtonOnWlmCaseDetailsPage(String buttonAltName)  {
         wlmCaseDetailsPage = WlmCaseDetailsPage.initCaseDetailsPage();
         wlmCaseDetailsPage.clickOnButton(buttonAltName);
@@ -1102,7 +1101,7 @@ public class StepDefs {
         searchSubjectsPage.linkFirstMatchedAssociatedPartyToCurrentCase();
     }
 
-    @When("^I edit case details on Wlm Case Details Page$")
+    @When("^I edit case details on WLM Case Details Page$")
     public void iEditDetailsOnWlmCaseDetailsPage() {
         wlmCaseDetailsPage = WlmCaseDetailsPage.initCaseDetailsPage();
         wlmCaseDetailsPage.editDescription();
