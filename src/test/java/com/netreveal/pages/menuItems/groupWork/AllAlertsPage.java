@@ -34,9 +34,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "Search")
     private WebElement searchButton;
 
-    @FindBy(xpath = "//table[contains(@id, \'AlertsSearchResults_interactiveListTable\')]")
+    @FindBy(xpath = "//table[contains(@id, \'ListTable\')]")
     private WebElement alertsSearchResultsTable;
-    //todo simplify
 
     @FindBy(xpath = "//select[contains(@name, \'DOMAIN_ID\')]")
     private WebElement typeSubTypeDropdown;
@@ -44,7 +43,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//select[contains(@name, \'SOURCE_SYSTEM\')]")
     private WebElement alertSourceDropDown;
 
-    @FindBy(xpath = "//select[contains(@id, \'WLM_AlertsSearch__AT_DATASOURCE_ID\')]")
+    @FindBy(xpath = "//select[contains(@id, \'DATASOURCE_ID\')]")
     private WebElement dataSourceDropDown;
 
     @FindBy(id = "EIM_AlertsSearch__ORGUNIT_ID")
@@ -56,9 +55,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//input[contains(@name, \'CREATION_TIMESTAMP_FROM\')]")
     private WebElement dateFrom;
 
-    @FindBy(id = "WLM_AlertsSearch__WLM_AlertsSearch_CreatedBetween__FROM")
+    @FindBy(xpath= "//input[contains(@name, \'CREATION_TIMESTAMP_FROM\')]")
     private WebElement createdBetween;
-    // todo xpath
 
     @FindBy(xpath = "//input[contains(@name,\'ALERT_IDENTIFIER\')]")
     private WebElement searchAlertId;
@@ -93,13 +91,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//div[contains(@id, 'AlertsSearchResults_interactiveListTable_processing')]")
     private WebElement processingField;
 
-    @FindBy(xpath = "//div[contains(@id, \'WLM_AlertsSearchResults_interactiveListTable_processing\')]")
+    @FindBy(xpath = "//div[contains(@id, 'processing')]")
     private WebElement processingTable;
-  // todo shorter xpath
 
-    @FindBy(id = "Rechercher_spanicon")
+    @FindBy(id = "//a[@id='Search']")
     private WebElement rechercherButton;
-    //todo by xpath
 
     @FindBy(xpath = "//div[text()=\"Description\"]")
     private WebElement description;
