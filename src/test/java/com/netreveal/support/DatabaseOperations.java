@@ -383,7 +383,9 @@ public class DatabaseOperations {
     public int generateOddAlerts() throws SQLException {
         openConnection();
 
-        String updateQuery = "";
+        String updateQuery = "update customer_dynamic set need_rescore_flag = 'Y' where customer_ID in "
+                + "(select customer_id from alert_header where ww_domain_id = '11' and ww_orgunit_code = "
+                + "'ES' and ww_status_code = 'S_CDDODD_AL_02')";
         String commitQuery = "commit";
         String countOfCustomerInScope = "select count(customer_id) from V_CDD_CUSTOMER_INSCOPE";
         int countOfProcessingCustomers;

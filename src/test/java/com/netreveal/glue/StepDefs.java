@@ -1210,6 +1210,10 @@ public class StepDefs {
             map.replace("Comment", alertAuditLogPage.convertCommentToIncludeNewLinesCharacters(map.get("Comment")));
         }
 
+        if (map.get("Reason").isEmpty()) {
+            map.replace("Reason", " ");
+        }
+
         List<Map<String, String>> auditLogEntries = alertAuditLogPage.getAuditLogEntries();
 
         auditLogEntries.forEach(auditLogMap -> auditLogMap.replace("Comment", map.get("Comment").trim()));
@@ -1388,5 +1392,11 @@ public class StepDefs {
     public void iRunTheQueryInOrderToGenerateCddOddAlertsOnDatabase() throws SQLException {
         databaseOperations = new DatabaseOperations();
         assertThat(databaseOperations.generateOddAlerts()).isGreaterThan(0);
+    }
+
+    @Then("^I assert that there is no error message on WLM Alert Details page$")
+    public void iAssertThatThereIsNoErrorMessageOnWlmAlertDetailsPage() {
+        wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
+        assertThat(wlmAlertDetailsPage.isErrorMessagePresent()).isFalse();
     }
 }
