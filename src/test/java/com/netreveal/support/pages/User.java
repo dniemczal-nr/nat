@@ -108,6 +108,12 @@ public class User {
             case "test_aml_entity_alert_supervisor_AT":
                 userGroups.add("AMM Entity Alert Supervisors");
                 break;
+            case "test_aml_alert_supervisor_AT":
+                userGroups.add("AMM CoE Alert Supervisors");
+                break;
+            case "test_it_admin_AT":
+                userGroups.add("IT Admin Group");
+                break;
             default:
                 throw new InvalidArgumentException("Passed user is not supported.");
         }

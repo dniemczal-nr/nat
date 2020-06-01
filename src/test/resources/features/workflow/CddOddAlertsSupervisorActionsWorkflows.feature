@@ -331,4 +331,4 @@ Feature: As a Local Entity Supervisor I want to perform actions for CDD/ODD aler
     Examples:
       | Type/Sub-Type             | Action           |
       | CDD - Customer Acceptance | Unlink from Case |
-      | CDD - ODD                 | Unlink           |
+      | CDD - ODD                 | Unlink from Case |
