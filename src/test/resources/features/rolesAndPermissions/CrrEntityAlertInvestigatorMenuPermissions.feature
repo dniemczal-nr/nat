@@ -42,6 +42,10 @@ Feature: NetReveal User Roles Access test - CRR Entity Alert Investigator
       | Back Office->Subjects->Associated Parties  | visible |
       | Back Office->Operations                    | visible |
       | Back Office->Policies                      | visible |
+      | Dashboards->Customer Risk Dashboard        | visible |
+      | Dashboards->Alerts Dashboard               | visible |
+      | Dashboards->Cases Dashboard                | visible |
+      | Dashboards->Sanction PEP MIS Alerts        | visible |
       | Watchlist Manager->Ad hoc Lookup           | visible |
       | Performance procedures->Session info (XML) | visible |
     And I log out
