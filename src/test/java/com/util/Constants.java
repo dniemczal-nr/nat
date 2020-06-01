@@ -129,6 +129,6 @@ public class Constants {
     public static final String sUserDataTestAmlEntityAlertSupervisorUsername = "userDataTestAmlEntityAlertSupervisor";
     public static final String sUserDataTestAmlEntityAlertSupervisorUserPassword = "userDataTestPassword";
 
-    public static final String sUserDataTestItAdminUsername = "+userDataTestItAdmin";
+    public static final String sUserDataTestItAdminUsername = "userDataTestItAdmin";
     public static final String sUserDataTestItAdminUserPassword = "userDataTestPassword";
 }
