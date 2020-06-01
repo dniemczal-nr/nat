@@ -4,7 +4,10 @@ import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
 import com.netreveal.pages.menuItems.groupWork.AllCasesPage;
 import com.netreveal.pages.menuItems.groupWork.AllMinorGroupsPage;
 import com.netreveal.pages.menuItems.groupWork.WlmCasesPage;
-import com.netreveal.pages.other.*;
+import com.netreveal.pages.other.AlertDetailsPage;
+import com.netreveal.pages.other.AlertEntitiesPage;
+import com.netreveal.pages.other.AlertsComparisonPage;
+import com.netreveal.pages.other.OperationAlertDetailsPage;
 import com.netreveal.support.DatabaseOperations;
 import com.netreveal.support.SimpleSupport;
 import cucumber.api.DataTable;
@@ -502,7 +505,7 @@ public class GroupWorkStepDefs {
         allAlertsPage.fillDateFromField("01/05/2009");
         allAlertsPage.clickSearch();
         assertThat(allAlertsPage.getActualStatusOfAlertFromFirstRow())
-                .isEqualTo(allAlertsPage.getFirstSavedAlertStatus());
+                .isEqualTo(allAlertsPage.getSavedAlertStatus());
     }
 
     @Then("^I assert that first alert is assigned to user \"(.*)\" on All Alerts page$")
@@ -659,5 +662,11 @@ public class GroupWorkStepDefs {
     public void iClickOnFirstNotLockedAlertIdLinkOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.openFirstNotLockedAlert();
+    }
+
+    @When("^I save alert identifier value for first match on All Alerts page$")
+    public void iSaveAlertIdentifierValueForFirstMatchOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.saveAlertIdOfFirstMatch();
     }
 }

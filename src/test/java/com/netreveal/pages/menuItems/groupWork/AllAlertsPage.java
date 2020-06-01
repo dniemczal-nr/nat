@@ -1,9 +1,9 @@
 package com.netreveal.pages.menuItems.groupWork;
 
 import com.netreveal.pages.CommonNetRevealPage;
-import com.netreveal.support.pages.AllAlerts;
 import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.SimpleSupport;
+import com.netreveal.support.pages.AllAlerts;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.By;
@@ -16,7 +16,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.NoSuchElementException;
-import java.util.stream.Collectors;
 
 import static com.netreveal.support.ScenarioDataContainer.Property.alertId;
 
@@ -727,8 +726,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         return scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId);
     }
 
-    public String getFirstSavedAlertStatus() throws Exception {
-        return scenarioDataContainer.getValues(ScenarioDataContainer.Property.alertStatus).get(0).toString();
+    public String getSavedAlertStatus() throws Exception {
+        return scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertStatus);
     }
 
     public void provideCommentAndClickPassFailButton(String comment, String button) {
@@ -749,5 +748,12 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         WebElement element = driver.findElement(xpath);
         Actions action = new Actions(driver);
         action.moveToElement(element).perform();
+    }
+
+    public void saveAlertIdOfFirstMatch() {
+        By xpath = By.xpath("(//td[contains(@class, 'ALERT_IDENTIFIER')])[1]");
+        waits.waitForElementVisibility(xpath);
+        WebElement alertIdOfFirstMatch = driver.findElement(xpath);
+        scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId, alertIdOfFirstMatch.getText());
     }
 }
