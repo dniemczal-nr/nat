@@ -1393,4 +1393,10 @@ public class StepDefs {
         databaseOperations = new DatabaseOperations();
         assertThat(databaseOperations.generateOddAlerts()).isGreaterThan(0);
     }
+
+    @Then("^I assert that there is no error message on WLM Alert Details page$")
+    public void iAssertThatThereIsNoErrorMessageOnWlmAlertDetailsPage() {
+        wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
+        assertThat(wlmAlertDetailsPage.isErrorMessagePresent()).isFalse();
+    }
 }
