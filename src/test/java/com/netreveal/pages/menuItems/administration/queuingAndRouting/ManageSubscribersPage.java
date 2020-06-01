@@ -123,28 +123,16 @@ public class ManageSubscribersPage extends CommonNetRevealPage<ManageSubscribers
                 for (String subscription : subscriptions) {
                     switch (subscription) {
                         case "AXA GC CDD Investigators France":
+                        case "AXA GC CDD Investigators Italy":
+                        case "AXA GC CDD Investigators Indonesia":
+                        case "AXA GC CDD Investigators Spain":
                             queuesAndPriorities.put(subscription, 1);
                             break;
-                        case "AXA GC CDD Investigators Indonesia":
-                            queuesAndPriorities.put(subscription, 2);
-                            break;
-                        case "AXA GC CDD Investigators Italy":
-                            queuesAndPriorities.put(subscription, 3);
-                            break;
-                        case "AXA GC CDD Investigators Spain":
-                            queuesAndPriorities.put(subscription, 4);
-                            break;
                         case "AXA GC ODD Investigators France":
-                            queuesAndPriorities.put(subscription, 5);
-                            break;
                         case "AXA GC ODD Investigators Indonesia":
-                            queuesAndPriorities.put(subscription, 6);
-                            break;
                         case "AXA GC ODD Investigators Italy":
-                            queuesAndPriorities.put(subscription, 7);
-                            break;
                         case "AXA GC ODD Investigators Spain":
-                            queuesAndPriorities.put(subscription, 8);
+                            queuesAndPriorities.put(subscription, 2);
                             break;
                         default:
                             break;
