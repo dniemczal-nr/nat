@@ -246,6 +246,7 @@ public class GroupWorkStepDefs {
 
     @When("^I save alert identifier values for first \"(.*)\" alerts in Matching Alerts section on All Alerts page$")
     public void iSaveAlertIdentifierValuesForFirstAlertsInMatchingAlertsSectionOnAllAlertsPage(int numberOfAlerts) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.saveAlertIdentifierValuesForAlerts(numberOfAlerts);
     }
 
@@ -500,7 +501,8 @@ public class GroupWorkStepDefs {
         allAlertsPage.fillSearchAlertIdField("saved");
         allAlertsPage.fillDateFromField("01/05/2009");
         allAlertsPage.clickSearch();
-        assertThat(allAlertsPage.getActualStatusOfAlertFromFirstRow()).isEqualTo(allAlertsPage.getSavedAlertStatus());
+        assertThat(allAlertsPage.getActualStatusOfAlertFromFirstRow())
+                .isEqualTo(allAlertsPage.getFirstSavedAlertStatus());
     }
 
     @Then("^I assert that first alert is assigned to user \"(.*)\" on All Alerts page$")

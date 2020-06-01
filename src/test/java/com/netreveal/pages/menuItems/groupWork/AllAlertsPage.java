@@ -16,6 +16,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.NoSuchElementException;
+import java.util.stream.Collectors;
 
 import static com.netreveal.support.ScenarioDataContainer.Property.alertId;
 
@@ -196,7 +197,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     /**
-     * @param mapList - mapping list
+     * @param mapList   - mapping list
      * @param allAlerts - separate object for All Alerts
      */
     public void fillAllAlertsFields(AllAlerts allAlerts, List<Map<String, String>> mapList) throws Exception {
@@ -378,7 +379,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 + "'ALERT_IDENTIFIER')]/a)[1]");
         By firstNotLockedAlertWithStatus = By.xpath(
                 "//tr[not(child::td/child::img)]/td[contains(text(),'" + status + "')]/preceding-sibling::td[contains("
-                + "concat(' ',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]");
+                        + "concat(' ',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]");
 
         waits.waitForElementToBeClickable(firstAlert);
         while (!utils.isElementPresent(firstNotLockedAlertWithStatus)) {
@@ -726,8 +727,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         return scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId);
     }
 
-    public String getSavedAlertStatus() throws Exception {
-        return scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertStatus);
+    public String getFirstSavedAlertStatus() throws Exception {
+        return scenarioDataContainer.getValues(ScenarioDataContainer.Property.alertStatus).get(0).toString();
     }
 
     public void provideCommentAndClickPassFailButton(String comment, String button) {
