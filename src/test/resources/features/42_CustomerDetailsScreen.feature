@@ -17,7 +17,7 @@ Feature: 42 Customer Details Screen
   @EBE000320-1218
   @EBE000320-1872
   @EBE000320-1878
-  Scenario: Verify that Customer screens – Disclosures section contains expected elements
+  Scenario: 42-1 Verify that Customer screens – Disclosures section contains expected elements
     Given I open NetReveal Environment
     When I log into NetReveal as "AML Investigator"
     And I am on Main Menu

@@ -124,7 +124,7 @@ Feature: 26 Case Details Screen
   @Functional
   @NetReveal
   @P2
-  Scenario: Verify possibility of manually creating a case in EIM from My Cases menu item
+  Scenario: 26-4 Verify possibility of manually creating a case in EIM from My Cases menu item
     Given I open NetReveal Environment
     And I log into NetReveal as "admin"
     And I am on Main Menu
@@ -162,7 +162,7 @@ Feature: 26 Case Details Screen
   @ignore
   @NetReveal
   @P2
-  Scenario: Verify that logged user can Link Customer to AML Case
+  Scenario: 26-7 Verify that logged user can Link Customer to AML Case
     Given I open NetReveal Environment
     And I log into NetReveal as "admin"
     And I am on Main Menu
@@ -194,7 +194,7 @@ Feature: 26 Case Details Screen
   @ignore
   @NetReveal
   @P2
-  Scenario: Verify that logged can Link Transaction to AML Case
+  Scenario: 26-8 Verify that logged can Link Transaction to AML Case
     Given I open NetReveal Environment
     And I log into NetReveal as "admin"
     And I am on Main Menu
@@ -229,7 +229,7 @@ Feature: 26 Case Details Screen
   @ignore
   @NetReveal
   @P2
-  Scenario: Verify that logged user can perform Link Transaction to AML Case
+  Scenario: 26-9 Verify that logged user can perform Link Transaction to AML Case
     Given I open NetReveal Environment
     And I log into NetReveal as "admin"
     And I am on Main Menu
@@ -262,7 +262,7 @@ Feature: 26 Case Details Screen
   @ignore
   @NetReveal
   @P2
-  Scenario: Verify that logged can Create 'NORDEA' type disclousure action on AML case (Under Investigation -> Disclosure Determined)
+  Scenario: 26-10 Verify that logged can Create 'NORDEA' type disclousure action on AML case (Under Investigation -> Disclosure Determined)
     Given I open NetReveal Environment
     And I log into NetReveal as "admin"
     And I am on Main Menu
@@ -300,7 +300,7 @@ Feature: 26 Case Details Screen
   @ignore
   @NetReveal
   @P2
-  Scenario Outline: (OUTLINE) Verify that logged user can't perform Create 'NORDEA' type disclousure action on AML case with <Status> status
+  Scenario Outline: 26-11 Verify that logged user can't perform Create 'NORDEA' type disclousure action on AML case with <Status> status
     Given I open NetReveal Environment
     And I log into NetReveal as "admin"
     And I am on Main Menu
@@ -334,7 +334,7 @@ Feature: 26 Case Details Screen
   @ignore
   @NetReveal
   @P2
-  Scenario Outline: (OUTLINE) Verify that logged user can't perform Create 'FINCEN' type disclousure action on AML case with <Status> status
+  Scenario Outline: 26-12 Verify that logged user can't perform Create 'FINCEN' type disclousure action on AML case with <Status> status
     Given I open NetReveal Environment
     And I log into NetReveal as "admin"
     And I am on Main Menu

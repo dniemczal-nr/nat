@@ -17,7 +17,7 @@ Feature: 39 File Disclosure Screen
   @NetReveal
   @P2
   @EBE000320-1218
-  Scenario: Verify that it is possible to File Disclousure in status 'Disclosure Approved'
+  Scenario: 39-1 Verify that it is possible to File Disclousure in status 'Disclosure Approved'
     Given I open NetReveal Environment
     And I log into NetReveal as "admin"
     When I am on Main Menu
@@ -52,7 +52,7 @@ Feature: 39 File Disclosure Screen
   @P2
   @EBE000320-1218
   @EBE000320-1877
-  Scenario: Verify that File Disclosure screen contains expected elements
+  Scenario: 39-2 Verify that File Disclosure screen contains expected elements
     Given I open NetReveal Environment
     When I log into NetReveal as "admin"
     And I am on Main Menu

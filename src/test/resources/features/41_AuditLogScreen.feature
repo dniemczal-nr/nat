@@ -17,7 +17,7 @@ Feature: 41 Audit Log Screen
   @NetReveal
   @P2
   @EBE000320-1218
-  Scenario: Verify that Audit Log screen contains expected elements
+  Scenario: 41-1 Verify that Audit Log screen contains expected elements
     Given I open NetReveal Environment
     And I log into NetReveal as "AML Investigator"
     And I am on Main Menu
@@ -67,7 +67,7 @@ Feature: 41 Audit Log Screen
   @P2
   @EBE000320-1218
   @EBE000320-1871
-  Scenario: Verify that comments with technical strings are not visible on audit log for case
+  Scenario: 41-2 Verify that comments with technical strings are not visible on audit log for case
     Given I open NetReveal Environment
     And I log into NetReveal as "AML Investigator"
     And I am on Main Menu

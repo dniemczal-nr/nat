@@ -15,53 +15,75 @@ import static com.netreveal.support.ScenarioDataContainer.Property.disclosureId;
 import static com.netreveal.support.Utils.getColumnNamesFromTable;
 
 public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends CommonNetRevealPage<T> {
-
     @FindBy(xpath = "//a[contains(@id, 'CaseKey')]")
     protected WebElement keyActionsLink;
+
     @FindBy(xpath = "//div[contains(@id, \"outerSection\")][contains(@id, \"_CaseDetails\")]")
     private WebElement caseDetailsSection;
+
     @FindBy(xpath = "//a[contains(@id,\"AML__CaseDetails_CaseManagement\")]")
     private WebElement caseManagementSection;
+
     @FindBy(xpath = "//span[contains(@class, \"fieldspan\")][contains(@class, \"Identifier\")]")
     private WebElement caseIdentifier;
+
     @FindBy(xpath = "//span[contains(@class, \"fieldspan\")][contains(@class, \"AssignedTo\")]")
     private WebElement assignedTo;
+
     @FindBy(xpath = "//span[contains(@class, \"fieldspan\")][contains(@class, \"Status\")]")
     private WebElement status;
+
     @FindBy(xpath = "//span[contains(@class,\"fieldspan\")][contains(@class,\"CaseClosedOn\")]")
     private WebElement closedOn;
+
     @FindBy(id = "load")
     private WebElement processingField;
+
     @FindBy(xpath = "//div[contains(@id,\"outerSection\")][contains(@id,\"CaseKeyAction\")]")
     private WebElement keyActionsSection;
+
     @FindBy(xpath = "//input[contains(@id, 'CaseSummary_Name') or contains(@id, 'CaseName')]")
     private WebElement caseName;
+
     @FindBy(xpath = "//span[contains(@id, \"LinkToCase\")]//img")
     private WebElement linkAlertToCaseIcon;
+
     @FindBy(xpath = "//span[contains(@id, 'LinkTransactionToCase')]//img")
     private WebElement linkTransactionToCaseIcon;
+
     @FindBy(xpath = "//span[contains(@id, 'LinkCustomer')]//img")
     private WebElement linkCustomerToCaseIcon;
+
     @FindBy(xpath = "//img[contains(@alt, 'Link an account')]")
     private WebElement linkAccountToCaseIcon;
+
     @FindBy(xpath = "//table[contains(@id, 'Table')]/tbody")
     private WebElement tableBody;
+
     @FindBy(xpath = "//textarea[contains(@id, 'Description')]")
     private WebElement description;
+
     @FindBy(xpath = "//table[contains(@id, 'Disc')]//tbody")
     private WebElement disclosuresTableBody;
+
     @FindBy(xpath = "//div[contains(@class, 'nodata')]")
     private WebElement noRowsMessage;
+
     @FindBy(xpath = "//a[text()='Next']")
     private WebElement nextButton;
+
     @FindBy(xpath = "//td[contains(@class, 'LINK_CODE')][1]//a")
     private WebElement firstCustomerLinkedAsButton;
+
     @FindBy(xpath = "//select[contains(@id, 'Association')]")
     private WebElement customerLinkedAsDropdown;
+
     @FindBy(xpath = "//div[contains(@id,'Popup')]//span[text()='Save']")
     private WebElement popupSaveButton;
+
     @FindBy(xpath = "//td[contains(@class,'MainSubject')]")
     private List<WebElement> mainsubjectColumn;
+
     @FindBy(xpath = "//table[contains(@id, 'Customer')]//tbody")
     private WebElement customerTable;
 

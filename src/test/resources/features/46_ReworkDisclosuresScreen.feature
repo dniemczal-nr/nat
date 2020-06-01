@@ -20,7 +20,7 @@ Feature: 46 Rework Disclosures Screen
   @NetReveal
   @P2
   @EBE000320-1218
-  Scenario: Verify that Approve Disclosure screen contains expected elements
+  Scenario: 46-1 Verify that Approve Disclosure screen contains expected elements
     When I log into NetReveal as "MLRO"
     And I am on Main Menu
     And I open menu item: "My Work->My Disclosures->Pending"
@@ -53,7 +53,7 @@ Feature: 46 Rework Disclosures Screen
   @NetReveal
   @EBE000320-1218
   @P2
-    Scenario: Verify that Rework Disclosure is not available for a user with Investigator permissions
+    Scenario: 46-2 Verify that Rework Disclosure is not available for a user with Investigator permissions
     When I log into NetReveal as "AML Investigator"
     And I am on Main Menu
     And I open menu item: "Group Work->All Disclosures"

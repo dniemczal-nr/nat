@@ -17,7 +17,7 @@ Feature: 37 Edit Disclosure Screen
   @NetReveal
   @P2
   @EBE000320-1218
-  Scenario: Verify that logged can edit disclosure in status "New Disclosure"
+  Scenario: 37-1 Verify that logged can edit disclosure in status "New Disclosure"
     Given I open NetReveal Environment
     When I log into NetReveal as "AML Investigator"
     And I am on Main Menu
@@ -48,7 +48,7 @@ Feature: 37 Edit Disclosure Screen
   @NetReveal
   @P2
   @EBE000320-1218
-  Scenario: Verify that logged user in MLRO group can edit disclosure in status <Disclosure Pending Approval> from Pending Disclosures screen
+  Scenario: 37-2 Verify that logged user in MLRO group can edit disclosure in status <Disclosure Pending Approval> from Pending Disclosures screen
     Given I open NetReveal Environment
     When I log into NetReveal as "MLRO"
     And I am on Main Menu
@@ -75,7 +75,7 @@ Feature: 37 Edit Disclosure Screen
   @P2
   @EBE000320-1218
   @EBE000320-1896
-  Scenario: Verify that logged role can delete disclosure in status New
+  Scenario: 37-3 Verify that logged role can delete disclosure in status New
     Given I open NetReveal Environment
     When I log into NetReveal as "AML Investigator"
     And I am on Main Menu
@@ -111,7 +111,7 @@ Feature: 37 Edit Disclosure Screen
   @NetReveal
   @P2
   @EBE000320-1218
-  Scenario Outline: Verify that disclosure in status <Status> can not be deleted
+  Scenario Outline: 37-4 Verify that disclosure in status <Status> can not be deleted
     Given I open NetReveal Environment
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -140,7 +140,7 @@ Feature: 37 Edit Disclosure Screen
   @NetReveal
   @P2
   @EBE000320-1218
-  Scenario Outline: Verify that disclosure in status <Status> can not be deleted
+  Scenario Outline: 37-4 Verify that disclosure in status <Status> can not be deleted
     Given I open NetReveal Environment
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -171,7 +171,7 @@ Feature: 37 Edit Disclosure Screen
   @P2
   @EBE000320-1218
   @EBE000320-1874
-  Scenario: Verify that it is possible to send the disclosure in status New for approval
+  Scenario: 37-5 Verify that it is possible to send the disclosure in status New for approval
     Given I open NetReveal Environment
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -218,7 +218,7 @@ Feature: 37 Edit Disclosure Screen
   @NetReveal
   @P2
   @EBE000320-1218
-  Scenario: Verify that Approver is able to ask to rework the disclosure by using the 'Rework' button on Edit Disclosure screen when Disclosure is in status 'Disclosure Pending Approval'
+  Scenario: 37-6 Verify that Approver is able to ask to rework the disclosure by using the 'Rework' button on Edit Disclosure screen when Disclosure is in status 'Disclosure Pending Approval'
     Given I open NetReveal Environment
     When I log into NetReveal as "MLRO"
     And I am on Main Menu
@@ -257,7 +257,7 @@ Feature: 37 Edit Disclosure Screen
   @NetReveal
   @P2
   @EBE000320-1218
-  Scenario: Verify that Approver is able to decline the disclosure by using the 'Decline' button on Edit Disclosure screen when Disclosure is in status 'Disclosure Pending Approval'
+  Scenario: 37-7 Verify that Approver is able to decline the disclosure by using the 'Decline' button on Edit Disclosure screen when Disclosure is in status 'Disclosure Pending Approval'
     Given I open NetReveal Environment
     When I log into NetReveal as "MLRO"
     And I am on Main Menu
@@ -297,7 +297,7 @@ Feature: 37 Edit Disclosure Screen
   @NetReveal
   @P2
   @EBE000320-1218
-  Scenario: Verify that Approver is able to approve the disclosure by using the 'Approve' button on Edit Disclosure screen when Disclosure is in status 'Disclosure Pending Approval'
+  Scenario: 37-8 Verify that Approver is able to approve the disclosure by using the 'Approve' button on Edit Disclosure screen when Disclosure is in status 'Disclosure Pending Approval'
     Given I open NetReveal Environment
     When I log into NetReveal as "MLRO"
     And I am on Main Menu
@@ -338,7 +338,7 @@ Feature: 37 Edit Disclosure Screen
   @NetReveal
   @P2
   @EBE000320-1218
-  Scenario: Verify that Edit Disclosure screen contains expected elements
+  Scenario: 37-9 Verify that Edit Disclosure screen contains expected elements
     Given I open NetReveal Environment
     When I log into NetReveal as "AML Investigator"
     And I am on Main Menu
