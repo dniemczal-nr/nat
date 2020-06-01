@@ -36,6 +36,8 @@ Feature: NetReveal User Roles Access test - AMM Entity Alert Supervisor
       | My Work->My Delegated Tasks->Overdue                    | visible |
       | My Work->My Notifications->Inbox                        | visible |
       | My Work->My Notifications->Sent Items                   | visible |
+      | Group Work->All Alerts                                  | visible |
+      | Group Work->Alerting Subjects                           | visible |
       | Group Work->All Cases                                   | visible |
       | Group Work->All Minor Groups                            | visible |
       | Back Office->Subjects->Customers                        | visible |
@@ -45,7 +47,5 @@ Feature: NetReveal User Roles Access test - AMM Entity Alert Supervisor
       | Dashboards->Customer Risk Dashboard                     | visible |
       | Dashboards->Alerts Dashboard                            | visible |
       | Dashboards->Cases Dashboard                             | visible |
-      | Administration->Queuing and Routing->Manage Queues      | visible |
-      | Administration->Queuing and Routing->Manage Subscribers | visible |
       | Performance procedures->Session info (XML)              | visible |
     And I log out

@@ -46,7 +46,7 @@ Feature: NetReveal User Roles Access test - WLM Entity Alert Supervisor
       | Dashboards->Customer Risk Dashboard                     | visible |
       | Dashboards->Alerts Dashboard                            | visible |
       | Dashboards->Cases Dashboard                             | visible |
-      | Dashboards->Sanction & PEP MIS Alerts                   | visible |
+      | Dashboards->Sanction PEP MIS Alerts                     | visible |
       | Administration->Queuing and Routing->Manage Queues      | visible |
       | Administration->Queuing and Routing->Manage Subscribers | visible |
       | Performance procedures->Session info (XML)              | visible |

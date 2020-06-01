@@ -155,6 +155,10 @@ public class LoginHelper {
                 loginPage.loginToNetReveal(Config.getUserDataTestAmlEntityAlertSupervisorUserName(),
                         Config.getUserDataTestAmlEntityAlertSupervisorUserPassword(), 3);
                 break;
+            case "test_it_admin":
+                loginPage.loginToNetReveal(Config.getUserDataTestItAdminUserName(),
+                        Config.getUserDataTestItAdminUserPassword(), 3);
+                break;
             default:
                 System.out.println("Enter the correct user type: [admin, investigator] " + userName);
                 break;

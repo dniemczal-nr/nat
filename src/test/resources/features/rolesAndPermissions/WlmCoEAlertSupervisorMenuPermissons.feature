@@ -25,6 +25,7 @@ Feature: NetReveal User Roles Access test - WLM CoE Alert Supervisor
       | My Work->My Alerts->My Active Alerts                    | visible |
       | My Work->Get Next Alert                                 | visible |
       | My Work->My Cases->My Active Cases                      | visible |
+      | My Work->My Cases->Create Case                          | visible |
       | My Work->My Minor Groups->My Minor Groups               | visible |
       | My Work->My Minor Groups->Create Minor Group            | visible |
       | My Work->My Tasks->Daily View                           | visible |
@@ -35,7 +36,6 @@ Feature: NetReveal User Roles Access test - WLM CoE Alert Supervisor
       | My Work->My Delegated Tasks->Overdue                    | visible |
       | My Work->My Notifications->Inbox                        | visible |
       | My Work->My Notifications->Sent Items                   | visible |
-      | My Work->My Notifications->Deleted Items                | visible |
       | Group Work->All Alerts                                  | visible |
       | Group Work->Alerting Subjects                           | visible |
       | Group Work->All Cases                                   | visible |
@@ -47,8 +47,9 @@ Feature: NetReveal User Roles Access test - WLM CoE Alert Supervisor
       | Dashboards->Customer Risk Dashboard                     | visible |
       | Dashboards->Alerts Dashboard                            | visible |
       | Dashboards->Cases Dashboard                             | visible |
-      | Dashboards->Sanction & PEP MIS Alerts                   | visible |
+      | Dashboards->Sanction PEP MIS Alerts                     | visible |
       | Administration->Queuing and Routing->Manage Queues      | visible |
       | Administration->Queuing and Routing->Manage Subscribers | visible |
+      | Watchlist Manager->Ad hoc Lookup                        | visible |
       | Performance procedures->Session info (XML)              | visible |
     And I log out

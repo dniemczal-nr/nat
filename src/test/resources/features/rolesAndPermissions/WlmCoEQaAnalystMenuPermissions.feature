@@ -45,6 +45,6 @@ Feature: NetReveal User Roles Access test - WLM CoE QA Analyst
       | Dashboards->Customer Risk Dashboard        | visible |
       | Dashboards->Alerts Dashboard               | visible |
       | Dashboards->Cases Dashboard                | visible |
-      | Dashboards->Sanction & PEP MIS Alerts      | visible |
+      | Dashboards->Sanction PEP MIS Alerts        | visible |
       | Performance procedures->Session info (XML) | visible |
     And I log out
