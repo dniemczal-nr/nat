@@ -1,428 +1,428 @@
-##mvn clean verify -Dtags="@26" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
-#
-#@26
-#@CaseDetailsScreen
-#@NetReveal
-#@NetRevealSanity
-#@P1
-#@Workflows
-#@Screens
-#
-#Feature: 26 Case Details Screen
-##
-##  @26-1
-##  @Sanctions&PEP
-##  @ActionClose
-##  @ActionReOpen
-##  @Positive
-##  Scenario: 26-1 Close and re-open Sanctions & PEP case
-##    Given I open NetReveal Environment
-##    And I log into NetReveal as "admin"
-##    And I am on Main Menu
-##    And I open menu item: "My Work->My Cases->Create Case"
-##    When I create a new case with the following data:
-##      | field             | value               |
-##      | Name              | testCasePep         |
-##      | Description       | testCasePep         |
-##      | Type/Sub-Type     | Sanctions & PEP     |
-##      | Organization Unit | Nordea Bank Finland |
-##      | Due Date          | 01/01/2022          |
-##    And In Key Actions section I click on "Assign" button on Case Details screen
-##    And I search for "admin lastname" Name in Find User section
-##    And I click on link with text: "admin lastname"
-##    And I populate mandatory fields on Action Comment Section and click Save button
-##    Then I assert that Case is assigned to "admin lastname"
-##    When In Key Actions section I click on "Close" button on Case Details screen
-##    And I populate mandatory fields on Action Comment Section and click Save button
-##    Then I am on Case Details screen and I see case is in status "Closed"
-##    When In Key Actions section I click on "Re-Open" button on Case Details screen
-##    And I populate mandatory fields on Action Comment Section and click Save button
-##    Then I am on Case Details screen and I see case is in status "Under Investigation"
-##    When I am on Main Menu
-##    Then I log out
-##
-##  @26-2
-##  @FilteringTransactions
-##  @ActionRequestInfo
-##  @ActionInfoReceived
-##  @ActionCreateFinCenDisclosure
-##  @Positive
-##  Scenario: 26-2 Filtering Transactions case workflow
-##    Given I open NetReveal Environment
-##    And I log into NetReveal as "admin"
-##    And I am on Main Menu
-##    And I open menu item: "My Work->My Cases->Create Case"
-##    When I create a new case with the following data:
-##      | field             | value               |
-##      | Name              | testCasePep         |
-##      | Description       | testCasePep         |
-##      | Type/Sub-Type     | Sanctions & PEP     |
-##      | Organization Unit | Nordea Bank Finland |
-##      | Due Date          | 01/01/2022          |
-##    And In Key Actions section I click on "Assign" button on Case Details screen
-##    And I search for "admin lastname" Name in Find User section
-##    And I click on link with text: "admin lastname"
-##    And I populate mandatory fields on Action Comment Section and click Save button
-##    Then I assert that Case is assigned to "admin lastname"
-##    When In Key Actions section I click on "Request Info" button on Case Details screen
-##    And I populate mandatory fields on Action Comment Section and click Save button
-##    Then I am on Case Details screen and I see case is in status "Awaiting Information"
-##    When In Key Actions section I click on "Info Received" button on Case Details screen
-##    And I populate mandatory fields on Action Comment Section and click Save button
-##    Then I am on Case Details screen and I see case is in status "Under Investigation"
-##    When In Key Actions section I click on "Create FinCEN Disclosure" button on Case Details screen
-##    Then I assert that the title of the page contains: "Disclosure"
-##    When I am on Main Menu
-##    Then I log out
-##
-##  @26-3
-##  @Aml
-##  @ActionLinkToANewMinorGroup
-##  @Positive
-##  Scenario: 26-3 Link an AML - Suspicious Activity case to a New Minor Group
-##    Given I open NetReveal Environment
-##    And I log into NetReveal as "admin"
-##    And I am on Main Menu
-##    And I open menu item: "My Work->My Cases->Create Case"
-##    When I create a new case with the following data:
-##      | field             | value                     |
-##      | Name              | testCaseAmlSa             |
-##      | Description       | testCaseAmlSa             |
-##      | Type/Sub-Type     | AML - Suspicious Activity |
-##      | Organization Unit | Nordea Bank Finland       |
-##    And In Key Actions section I click on "Assign" button on Case Details screen
-##    And I search for "admin lastname" Name in Find User section
-##    And I click on link with text: "admin lastname"
-##    And I populate mandatory fields on Action Comment Section and click Save button
-##    Then I assert that Case is assigned to "admin lastname"
-##    When In Key Actions section I click on "Link to a New Minor Group" button on Case Details screen
-##    And I create a new Minor Group with following data:
-##      | field             | value                     |
-##      | Name              | testMinorGroupAmlSa       |
-##      | Type/Sub-Type     | AML - Suspicious Activity |
-##      | Organization Unit | Nordea Bank Finland       |
-##    And I am on Main Menu
-##    And I open menu item: "Group Work->All Minor Groups"
-##    And I provide and submit a search criteria on All Minor Groups screen:
-##      | field | value               |
-##      | Name  | testMinorGroupAmlSa |
-##    Then I see "testMinorGroupAmlSa" link in Matching Matching Minor Groups section
-##    When I am on Main Menu
-##    Then I log out
-##
-##
-##  @26-4
-##  @ignore
-##  @EIM
-##  @ManualCase
-##  @NetRevealSanity
-##  @Positive
-##  @OpenJDK
-##  @CreateCase
-##  @ActionLinkAnAlertToTheCase
-##  @MyCases
-##  @Functional
-##  @NetReveal
-##  @P2
-##  Scenario: Verify possibility of manually creating a case in EIM from My Cases menu item
-##    Given I open NetReveal Environment
-##    And I log into NetReveal as "admin"
-##    And I am on Main Menu
-##    And I open menu item: "My Work->My Cases->Create Case"
-##    When I create a new case with the following data:
-##      | field             | value                     |
-##      | Name              | AutoTestCase[26-2]        |
-##      | Description       | testest                   |
-##      | Type/Sub-Type     | Filtering Transactions    |
-##      | Organization Unit | Nordea Bank Denmark - CBB |
-##      | Due Date          | 01/01/2022                |
-##    Then I see "CFG-20009 - Workflow action completed" success message
-##    When I note case name on Case Details screen
-##    And In Key Actions section I click on "Assign" button on Case Details screen
-##    And I search for "admin lastname" Name in Find User section
-##    And I click on link with text: "admin lastname"
-##    And I populate mandatory fields on Action Comment Section and click Save button
-##    Then I assert that Case is assigned to "admin lastname"
-##    When I am on Main Menu
-##    And I open menu item: "My Work->My Cases->My Active Cases"
-##    And I open case with saved case name on My Active Cases screen
-##    And I click link alert to case icon on Case Details screen
-##    And I search for alerts with following data on Eim Search Alerts screen:
-##      | field         | value                  |
-##      | Type/Sub-Type | Filtering Transactions |
-##    And I select first alert and save it's identifier on Eim Search Alerts screen
-##    And I populate mandatory fields on Action Comment Section and click Save button
-##    Then I can see selected alert in Current Alerts tab on Case Details screen
-#
-#  @26-7
-#  @EBE000320-1218
-#  @Positive
-#  @LinkCustomerToCase
-#  @Functional
-#  @ignore
-#  @NetReveal
-#  @P2
-#  Scenario: Verify that logged user can Link Customer to AML Case
-#    Given I open NetReveal Environment
-#    And I log into NetReveal as "admin"
-#    And I am on Main Menu
-#    And I open menu item: "My Work->My Cases->Create Case"
-#    When I create a new case with the following data:
-#      | field             | value               |
-#      | Name              | AutoTestCase[26-7]  |
-#      | Description       | desc                |
-#      | Type/Sub-Type     | AML                 |
-#      | Organization Unit | Nordea Bank Finland |
-#    Then I see "CFG-20009 - Workflow action completed" success message
-#    When I click on link with text: "Subjects"
-#    And I click on link with text: "Customers"
-#    And I click on link customer to case icon on Case Details screen
-#    And I provide and submit a search criteria on EIM Search Subjects screen:
-#      | field         | value    |
-#      | Customer Type | Personal |
-#    And I save first matched customer name on EIM Search Subjects screen
-#    And I select first matched customer and save its id on EIM Search Subjects screen
-#    Then I can see that customer with saved name is linked to case
-#    And I am on Main Menu
-#    And I log out
-#
-#  @26-8
-#  @EBE000320-1218
-#  @Positive
-#  @LinkTransactionToCase
-#  @Functional
-#  @ignore
-#  @NetReveal
-#  @P2
-#  Scenario: Verify that logged can Link Transaction to AML Case
-#    Given I open NetReveal Environment
-#    And I log into NetReveal as "admin"
-#    And I am on Main Menu
-#    And I open menu item: "My Work->My Cases->Create Case"
-#    When I create a new case with the following data:
-#      | field             | value               |
-#      | Name              | AutoTestCase[26-8]  |
-#      | Description       | desc                |
-#      | Type/Sub-Type     | AML                 |
-#      | Organization Unit | Nordea Bank Finland |
-#    Then I see "CFG-20009 - Workflow action completed" success message
-#    When I click on link with text: "Entities"
-#    And I click on link with text: "Transactions"
-#    And I click on link another transaction to the case on Case Details screen
-#    And I provide and submit a search criteria on EIM Search Transactions screen:
-#      | field      | value   |
-#      | Value From | 0       |
-#      | Value To   | 1000000 |
-#    And I save first matched transaction id on EIM Search Transactions screen
-#    And I select first matched transaction on EIM Search Transactions screen
-#    And I click on link with text: "Entities"
-#    And I click on link with text: "Transactions"
-#    Then I can see that transaction with saved id is linked to case
-#    And I am on Main Menu
-#    And I log out
-#
-#  @26-9
-#  @EBE000320-1218
-#  @Positive
-#  @LinkAccountToCase
-#  @Functional
-#  @ignore
-#  @NetReveal
-#  @P2
-#  Scenario: Verify that logged user can perform Link Transaction to AML Case
-#    Given I open NetReveal Environment
-#    And I log into NetReveal as "admin"
-#    And I am on Main Menu
-#    And I open menu item: "My Work->My Cases->Create Case"
-#    When I create a new case with the following data:
-#      | field             | value               |
-#      | Name              | AutoTestCase[26-9]  |
-#      | Description       | desc                |
-#      | Type/Sub-Type     | AML                 |
-#      | Organization Unit | Nordea Bank Finland |
-#    Then I see "CFG-20009 - Workflow action completed" success message
-#    When I click on link with text: "Entities"
-#    And I click on link with text: "Accounts"
-#    And I click on link an account to the case on Case Details screen
-#    And I provide and submit a search criteria on EIM Search Accounts screen:
-#      | field        | value    |
-#      | Account Type | Currency |
-#    And I save first matched account name on EIM Search Accounts screen
-#    And I select first matched account on EIM Search Accounts screen
-#    Then I can see that account with saved name is linked to case
-#    And I am on Main Menu
-#    And I log out
-#
-#  @26-10
-#  @EBE000320-1218
-#  @Positive
-#  @Disclosures
-#  @CreateDisclosure
-#  @Functional
-#  @ignore
-#  @NetReveal
-#  @P2
-#  Scenario: Verify that logged can Create 'NORDEA' type disclousure action on AML case (Under Investigation -> Disclosure Determined)
-#    Given I open NetReveal Environment
-#    And I log into NetReveal as "admin"
-#    And I am on Main Menu
-#    And I open menu item: "My Work->My Cases->Create Case"
-#    When I create a new case with the following data:
-#      | field             | value               |
-#      | Name              | AutoTestCase[26-10] |
-#      | Description       | desc                |
-#      | Type/Sub-Type     | AML                 |
-#      | Organization Unit | Nordea Bank Finland |
-#    Then I see "CFG-20009 - Workflow action completed" success message
-#    And I can see that case is in status "Under Investigation" on Case Details screen
-#    When In Key Actions section I click on "Create Disclosure" button on Case Details screen
-#    And I create disclosure with following data on Create Disclosure screen:
-#      | field                     | value               |
-#      | Script                    | Case Narrative      |
-#      | Explanation / Description | AutoTestDisc[26-10] |
-#    Then I can see that case is in status "Disclosure Determined" on Case Details screen
-#    When I click on link with text: "Case Details"
-#    Then I can see that case description is equal to "AutoTestDisc[26-10]" on Case Details screen
-#    When I click on link with text: "Content"
-#    And I click on link with text: "Disclosures"
-#    Then I can see following data in disclosures tab on Case Details screen
-#      | Created By     | Status         |
-#      | admin lastname | New Disclosure |
-#    And I am on Main Menu
-#    And I log out
-#
-#  @26-11
-#  @EBE000320-1218
-#  @Negative
-#  @Disclosures
-#  @CreateDisclosure
-#  @Functional
-#  @ignore
-#  @NetReveal
-#  @P2
-#  Scenario Outline: (OUTLINE) Verify that logged user can't perform Create 'NORDEA' type disclousure action on AML case with <Status> status
-#    Given I open NetReveal Environment
-#    And I log into NetReveal as "admin"
-#    And I am on Main Menu
-#    When I open menu item: "Group Work->All Cases"
-#    And I provide and submit a search criteria on All Cases screen:
-#      | field                  | value      |
-#      | Type/Sub-Type          | AML        |
-#      | Status                 | <Status>   |
-#      | Created Between (From) | 01/05/2020 |
-#    And I open the first not locked case from the search results list
-#    Then I can see that case is in status "<Status>" on Case Details screen
-#    And I cannot see "Create Disclosure" button in Key Actions sections on Case Details screen
-#    And I am on Main Menu
-#    And I log out
-#    Examples:
-#      | Status                |
-#      | Awaiting Information  |
-#      | Closed                |
-#      | Case QA               |
-#      | Disclosure Determined |
-#      | Disclosure Review     |
-#      | Reported              |
-#      | Reported/Closed       |
-#
-#  @26-12
-#  @EBE000320-1218
-#  @Negative
-#  @Disclosures
-#  @CreateDisclosure
-#  @Functional
-#  @ignore
-#  @NetReveal
-#  @P2
-#  Scenario Outline: (OUTLINE) Verify that logged user can't perform Create 'FINCEN' type disclousure action on AML case with <Status> status
-#    Given I open NetReveal Environment
-#    And I log into NetReveal as "admin"
-#    And I am on Main Menu
-#    When I open menu item: "Group Work->All Cases"
-#    And I provide and submit a search criteria on All Cases screen:
-#      | field                  | value      |
-#      | Status                 | <Status>   |
-#      | Created Between (From) | 01/05/2020 |
-#    And I open the first not locked case from the search results list
-#    Then I can see that case is in status "<Status>" on Case Details screen
-#    And I cannot see "<Create FinCEN Disclosure>" button in Key Actions sections on Case Details screen
-#    And I am on Main Menu
-#    And I log out
-#
-#    Examples:
-#      | Status                |
-#      | Under Investigation   |
-#      | Awaiting Information  |
-#      | Closed                |
-#      | Case QA               |
-#      | Disclosure Determined |
-#      | Disclosure Review     |
-#      | Reported              |
-#      | Reported/Closed       |
-#
-#  @26-13
-#  @EBE000320-1218
-#  @Positive
-#  @Disclosures
-#  @DisclosureScreens
-#  @Functional
-#  @ignore
-#  @NetReveal
-#  @P2
-#  Scenario: Verify that Case Details screen – Disclosures section contains expected elements
-#    Given I open NetReveal Environment
-#    And I log into NetReveal as "admin"
-#    And I am on Main Menu
-#    And I open menu item: "Group Work->All Disclosures"
-#    And I provide and submit a search criteria on EIM Search Disclosures screen:
-#      | field             | value          |
-#      | Disclosure Status | New Disclosure |
-#    And I open the first not locked case from matching disclosures on EIM Search Disclosures screen
-#    When I click on link with text: "Content"
-#    And I click on link with text: "Disclosures"
-#    Then I can see following columns in disclosures table on Case Details screen
-#      | Disclosure ID |
-#      | Date Created  |
-#      | Date Filed    |
-#      | Created By    |
-#      | Status        |
-#      | Last Updated  |
-#      | Form          |
-#    And I am on Main Menu
-#    And I log out
-#
-#  @26-16
-#  @EBE000320-1218
-#  @EBE000320-1892
-#  @Positive
-#  @Disclosures
-#  @DisclosureScreens
-#  @Functional
-#  @ignore
-#  @NetReveal
-#  @P2
-#  Scenario: Verify that update action on Disclosed disclosure is possible on case in status Under Investigation
-#    Given I open NetReveal Environment
-#    When I log into NetReveal as "admin"
-#    And I am on Main Menu
-#    And I open menu item: "Group Work->All Disclosures"
-#    And I provide and submit a search criteria on EIM Search Disclosures screen:
-#      | field             | value     |
-#      | Disclosure Status | Disclosed |
-#    And I open the first not locked case from matching disclosures on EIM Search Disclosures screen
-#    Then I cannot see "Create Disclosure" button in Key Actions sections on Case Details screen
-#    When In Key Actions section I click on "Reopen" button on Case Details screen
-#    And I populate mandatory fields on Action Comment Section and click Save button
-#    And I click on link with text: "Content"
-#    And I click on link with text: "Disclosures"
-#    Then I can see link with text "Update"
-#    When I start to edit first disclosure in case on Case Details screen
-#    And I edit disclosure with following values on Disclosure Narrative screen
-#      | field                     | value          |
-#      | Script                    | Case Narrative |
-#      | Explanation / Description | 26-14 Test     |
-#    And I click on link with text: "Cancel"
-#    And I click on link with text: "Case Details"
-#    Then I can see that case description is equal to "26-14 Test" on Case Details screen
-#    And I am on Main Menu
-#    And I log out
+#mvn clean verify -Dtags="@26" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@26
+@CaseDetailsScreen
+@NetReveal
+@NetRevealSanity
+@P1
+@Workflows
+@Screens
+
+Feature: 26 Case Details Screen
+
+  @26-1
+  @Sanctions&PEP
+  @ActionClose
+  @ActionReOpen
+  @Positive
+  Scenario: 26-1 Close and re-open Sanctions & PEP case
+    Given I open NetReveal Environment
+    And I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Cases->Create Case"
+    When I create a new case with the following data:
+      | field             | value               |
+      | Name              | testCasePep         |
+      | Description       | testCasePep         |
+      | Type/Sub-Type     | Sanctions & PEP     |
+      | Organization Unit | Nordea Bank Finland |
+      | Due Date          | 01/01/2022          |
+    And In Key Actions section I click on "Assign" button on Case Details screen
+    And I search for "admin lastname" Name in Find User section
+    And I click on link with text: "admin lastname"
+    And I populate mandatory fields on Action Comment Section and click Save button
+    Then I assert that Case is assigned to "admin lastname"
+    When In Key Actions section I click on "Close" button on Case Details screen
+    And I populate mandatory fields on Action Comment Section and click Save button
+    Then I am on Case Details screen and I see case is in status "Closed"
+    When In Key Actions section I click on "Re-Open" button on Case Details screen
+    And I populate mandatory fields on Action Comment Section and click Save button
+    Then I am on Case Details screen and I see case is in status "Under Investigation"
+    When I am on Main Menu
+    Then I log out
+
+  @26-2
+  @FilteringTransactions
+  @ActionRequestInfo
+  @ActionInfoReceived
+  @ActionCreateFinCenDisclosure
+  @Positive
+  Scenario: 26-2 Filtering Transactions case workflow
+    Given I open NetReveal Environment
+    And I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Cases->Create Case"
+    When I create a new case with the following data:
+      | field             | value               |
+      | Name              | testCasePep         |
+      | Description       | testCasePep         |
+      | Type/Sub-Type     | Sanctions & PEP     |
+      | Organization Unit | Nordea Bank Finland |
+      | Due Date          | 01/01/2022          |
+    And In Key Actions section I click on "Assign" button on Case Details screen
+    And I search for "admin lastname" Name in Find User section
+    And I click on link with text: "admin lastname"
+    And I populate mandatory fields on Action Comment Section and click Save button
+    Then I assert that Case is assigned to "admin lastname"
+    When In Key Actions section I click on "Request Info" button on Case Details screen
+    And I populate mandatory fields on Action Comment Section and click Save button
+    Then I am on Case Details screen and I see case is in status "Awaiting Information"
+    When In Key Actions section I click on "Info Received" button on Case Details screen
+    And I populate mandatory fields on Action Comment Section and click Save button
+    Then I am on Case Details screen and I see case is in status "Under Investigation"
+    When In Key Actions section I click on "Create FinCEN Disclosure" button on Case Details screen
+    Then I assert that the title of the page contains: "Disclosure"
+    When I am on Main Menu
+    Then I log out
+
+  @26-3
+  @Aml
+  @ActionLinkToANewMinorGroup
+  @Positive
+  Scenario: 26-3 Link an AML - Suspicious Activity case to a New Minor Group
+    Given I open NetReveal Environment
+    And I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Cases->Create Case"
+    When I create a new case with the following data:
+      | field             | value                     |
+      | Name              | testCaseAmlSa             |
+      | Description       | testCaseAmlSa             |
+      | Type/Sub-Type     | AML - Suspicious Activity |
+      | Organization Unit | Nordea Bank Finland       |
+    And In Key Actions section I click on "Assign" button on Case Details screen
+    And I search for "admin lastname" Name in Find User section
+    And I click on link with text: "admin lastname"
+    And I populate mandatory fields on Action Comment Section and click Save button
+    Then I assert that Case is assigned to "admin lastname"
+    When In Key Actions section I click on "Link to a New Minor Group" button on Case Details screen
+    And I create a new Minor Group with following data:
+      | field             | value                     |
+      | Name              | testMinorGroupAmlSa       |
+      | Type/Sub-Type     | AML - Suspicious Activity |
+      | Organization Unit | Nordea Bank Finland       |
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Minor Groups"
+    And I provide and submit a search criteria on All Minor Groups screen:
+      | field | value               |
+      | Name  | testMinorGroupAmlSa |
+    Then I see "testMinorGroupAmlSa" link in Matching Matching Minor Groups section
+    When I am on Main Menu
+    Then I log out
+
+
+  @26-4
+  @ignore
+  @EIM
+  @ManualCase
+  @NetRevealSanity
+  @Positive
+  @OpenJDK
+  @CreateCase
+  @ActionLinkAnAlertToTheCase
+  @MyCases
+  @Functional
+  @NetReveal
+  @P2
+  Scenario: Verify possibility of manually creating a case in EIM from My Cases menu item
+    Given I open NetReveal Environment
+    And I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Cases->Create Case"
+    When I create a new case with the following data:
+      | field             | value                     |
+      | Name              | AutoTestCase[26-2]        |
+      | Description       | testest                   |
+      | Type/Sub-Type     | Filtering Transactions    |
+      | Organization Unit | Nordea Bank Denmark - CBB |
+      | Due Date          | 01/01/2022                |
+    Then I see "CFG-20009 - Workflow action completed" success message
+    When I note case name on Case Details screen
+    And In Key Actions section I click on "Assign" button on Case Details screen
+    And I search for "admin lastname" Name in Find User section
+    And I click on link with text: "admin lastname"
+    And I populate mandatory fields on Action Comment Section and click Save button
+    Then I assert that Case is assigned to "admin lastname"
+    When I am on Main Menu
+    And I open menu item: "My Work->My Cases->My Active Cases"
+    And I open case with saved case name on My Active Cases screen
+    And I click link alert to case icon on Case Details screen
+    And I search for alerts with following data on Eim Search Alerts screen:
+      | field         | value                  |
+      | Type/Sub-Type | Filtering Transactions |
+    And I select first alert and save it's identifier on Eim Search Alerts screen
+    And I populate mandatory fields on Action Comment Section and click Save button
+    Then I can see selected alert in Current Alerts tab on Case Details screen
+
+  @26-7
+  @EBE000320-1218
+  @Positive
+  @LinkCustomerToCase
+  @Functional
+  @ignore
+  @NetReveal
+  @P2
+  Scenario: Verify that logged user can Link Customer to AML Case
+    Given I open NetReveal Environment
+    And I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Cases->Create Case"
+    When I create a new case with the following data:
+      | field             | value               |
+      | Name              | AutoTestCase[26-7]  |
+      | Description       | desc                |
+      | Type/Sub-Type     | AML                 |
+      | Organization Unit | Nordea Bank Finland |
+    Then I see "CFG-20009 - Workflow action completed" success message
+    When I click on link with text: "Subjects"
+    And I click on link with text: "Customers"
+    And I click on link customer to case icon on Case Details screen
+    And I provide and submit a search criteria on EIM Search Subjects screen:
+      | field         | value    |
+      | Customer Type | Personal |
+    And I save first matched customer name on EIM Search Subjects screen
+    And I select first matched customer and save its id on EIM Search Subjects screen
+    Then I can see that customer with saved name is linked to case
+    And I am on Main Menu
+    And I log out
+
+  @26-8
+  @EBE000320-1218
+  @Positive
+  @LinkTransactionToCase
+  @Functional
+  @ignore
+  @NetReveal
+  @P2
+  Scenario: Verify that logged can Link Transaction to AML Case
+    Given I open NetReveal Environment
+    And I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Cases->Create Case"
+    When I create a new case with the following data:
+      | field             | value               |
+      | Name              | AutoTestCase[26-8]  |
+      | Description       | desc                |
+      | Type/Sub-Type     | AML                 |
+      | Organization Unit | Nordea Bank Finland |
+    Then I see "CFG-20009 - Workflow action completed" success message
+    When I click on link with text: "Entities"
+    And I click on link with text: "Transactions"
+    And I click on link another transaction to the case on Case Details screen
+    And I provide and submit a search criteria on EIM Search Transactions screen:
+      | field      | value   |
+      | Value From | 0       |
+      | Value To   | 1000000 |
+    And I save first matched transaction id on EIM Search Transactions screen
+    And I select first matched transaction on EIM Search Transactions screen
+    And I click on link with text: "Entities"
+    And I click on link with text: "Transactions"
+    Then I can see that transaction with saved id is linked to case
+    And I am on Main Menu
+    And I log out
+
+  @26-9
+  @EBE000320-1218
+  @Positive
+  @LinkAccountToCase
+  @Functional
+  @ignore
+  @NetReveal
+  @P2
+  Scenario: Verify that logged user can perform Link Transaction to AML Case
+    Given I open NetReveal Environment
+    And I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Cases->Create Case"
+    When I create a new case with the following data:
+      | field             | value               |
+      | Name              | AutoTestCase[26-9]  |
+      | Description       | desc                |
+      | Type/Sub-Type     | AML                 |
+      | Organization Unit | Nordea Bank Finland |
+    Then I see "CFG-20009 - Workflow action completed" success message
+    When I click on link with text: "Entities"
+    And I click on link with text: "Accounts"
+    And I click on link an account to the case on Case Details screen
+    And I provide and submit a search criteria on EIM Search Accounts screen:
+      | field        | value    |
+      | Account Type | Currency |
+    And I save first matched account name on EIM Search Accounts screen
+    And I select first matched account on EIM Search Accounts screen
+    Then I can see that account with saved name is linked to case
+    And I am on Main Menu
+    And I log out
+
+  @26-10
+  @EBE000320-1218
+  @Positive
+  @Disclosures
+  @CreateDisclosure
+  @Functional
+  @ignore
+  @NetReveal
+  @P2
+  Scenario: Verify that logged can Create 'NORDEA' type disclousure action on AML case (Under Investigation -> Disclosure Determined)
+    Given I open NetReveal Environment
+    And I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Cases->Create Case"
+    When I create a new case with the following data:
+      | field             | value               |
+      | Name              | AutoTestCase[26-10] |
+      | Description       | desc                |
+      | Type/Sub-Type     | AML                 |
+      | Organization Unit | Nordea Bank Finland |
+    Then I see "CFG-20009 - Workflow action completed" success message
+    And I can see that case is in status "Under Investigation" on Case Details screen
+    When In Key Actions section I click on "Create Disclosure" button on Case Details screen
+    And I create disclosure with following data on Create Disclosure screen:
+      | field                     | value               |
+      | Script                    | Case Narrative      |
+      | Explanation / Description | AutoTestDisc[26-10] |
+    Then I can see that case is in status "Disclosure Determined" on Case Details screen
+    When I click on link with text: "Case Details"
+    Then I can see that case description is equal to "AutoTestDisc[26-10]" on Case Details screen
+    When I click on link with text: "Content"
+    And I click on link with text: "Disclosures"
+    Then I can see following data in disclosures tab on Case Details screen
+      | Created By     | Status         |
+      | admin lastname | New Disclosure |
+    And I am on Main Menu
+    And I log out
+
+  @26-11
+  @EBE000320-1218
+  @Negative
+  @Disclosures
+  @CreateDisclosure
+  @Functional
+  @ignore
+  @NetReveal
+  @P2
+  Scenario Outline: (OUTLINE) Verify that logged user can't perform Create 'NORDEA' type disclousure action on AML case with <Status> status
+    Given I open NetReveal Environment
+    And I log into NetReveal as "admin"
+    And I am on Main Menu
+    When I open menu item: "Group Work->All Cases"
+    And I provide and submit a search criteria on All Cases screen:
+      | field                  | value      |
+      | Type/Sub-Type          | AML        |
+      | Status                 | <Status>   |
+      | Created Between (From) | 01/05/2020 |
+    And I open the first not locked case from the search results list
+    Then I can see that case is in status "<Status>" on Case Details screen
+    And I cannot see "Create Disclosure" button in Key Actions sections on Case Details screen
+    And I am on Main Menu
+    And I log out
+    Examples:
+      | Status                |
+      | Awaiting Information  |
+      | Closed                |
+      | Case QA               |
+      | Disclosure Determined |
+      | Disclosure Review     |
+      | Reported              |
+      | Reported/Closed       |
+
+  @26-12
+  @EBE000320-1218
+  @Negative
+  @Disclosures
+  @CreateDisclosure
+  @Functional
+  @ignore
+  @NetReveal
+  @P2
+  Scenario Outline: (OUTLINE) Verify that logged user can't perform Create 'FINCEN' type disclousure action on AML case with <Status> status
+    Given I open NetReveal Environment
+    And I log into NetReveal as "admin"
+    And I am on Main Menu
+    When I open menu item: "Group Work->All Cases"
+    And I provide and submit a search criteria on All Cases screen:
+      | field                  | value      |
+      | Status                 | <Status>   |
+      | Created Between (From) | 01/05/2020 |
+    And I open the first not locked case from the search results list
+    Then I can see that case is in status "<Status>" on Case Details screen
+    And I cannot see "<Create FinCEN Disclosure>" button in Key Actions sections on Case Details screen
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | Status                |
+      | Under Investigation   |
+      | Awaiting Information  |
+      | Closed                |
+      | Case QA               |
+      | Disclosure Determined |
+      | Disclosure Review     |
+      | Reported              |
+      | Reported/Closed       |
+
+  @26-13
+  @EBE000320-1218
+  @Positive
+  @Disclosures
+  @DisclosureScreens
+  @Functional
+  @ignore
+  @NetReveal
+  @P2
+  Scenario: Verify that Case Details screen – Disclosures section contains expected elements
+    Given I open NetReveal Environment
+    And I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Disclosures"
+    And I provide and submit a search criteria on EIM Search Disclosures screen:
+      | field             | value          |
+      | Disclosure Status | New Disclosure |
+    And I open the first not locked case from matching disclosures on EIM Search Disclosures screen
+    When I click on link with text: "Content"
+    And I click on link with text: "Disclosures"
+    Then I can see following columns in disclosures table on Case Details screen
+      | Disclosure ID |
+      | Date Created  |
+      | Date Filed    |
+      | Created By    |
+      | Status        |
+      | Last Updated  |
+      | Form          |
+    And I am on Main Menu
+    And I log out
+
+  @26-16
+  @EBE000320-1218
+  @EBE000320-1892
+  @Positive
+  @Disclosures
+  @DisclosureScreens
+  @Functional
+  @ignore
+  @NetReveal
+  @P2
+  Scenario: Verify that update action on Disclosed disclosure is possible on case in status Under Investigation
+    Given I open NetReveal Environment
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Disclosures"
+    And I provide and submit a search criteria on EIM Search Disclosures screen:
+      | field             | value     |
+      | Disclosure Status | Disclosed |
+    And I open the first not locked case from matching disclosures on EIM Search Disclosures screen
+    Then I cannot see "Create Disclosure" button in Key Actions sections on Case Details screen
+    When In Key Actions section I click on "Reopen" button on Case Details screen
+    And I populate mandatory fields on Action Comment Section and click Save button
+    And I click on link with text: "Content"
+    And I click on link with text: "Disclosures"
+    Then I can see link with text "Update"
+    When I start to edit first disclosure in case on Case Details screen
+    And I edit disclosure with following values on Disclosure Narrative screen
+      | field                     | value          |
+      | Script                    | Case Narrative |
+      | Explanation / Description | 26-14 Test     |
+    And I click on link with text: "Cancel"
+    And I click on link with text: "Case Details"
+    Then I can see that case description is equal to "26-14 Test" on Case Details screen
+    And I am on Main Menu
+    And I log out

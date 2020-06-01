@@ -218,10 +218,9 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
     public void editFirstDisclosure() {
         waitForTabContentToLoad();
         waits.waitForElementVisibility(disclosuresTableBody);
-        if (utils.isElementPresent(By.xpath("//tr[not(descendant::img) and contains(@id, 'row')]//a"))) {
-            disclosuresTableBody.findElement(By.xpath("//tr[not(descendant::img) "
-                    + "and contains(@id, 'row')]//a[text()='Edit' or text()='File' "
-                    + "or text()='Update' or text()='Rework']")).click();
+        if (utils.isElementPresent(By.xpath("//tr[not(descendant::img)]/td[contains(@class, 'Action')]/a"))) {
+            disclosuresTableBody.findElement(By.xpath("//tr[not(descendant::img)]"
+                    + "/td[contains(@class, 'Action')]/a")).click();
         } else {
             nextButton.click();
             utils.waitForTableProcessingToFinish();
