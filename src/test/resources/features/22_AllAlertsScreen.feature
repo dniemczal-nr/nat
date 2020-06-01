@@ -30,7 +30,7 @@ Feature: 22 All Alerts Screen
   @EBE000320-625
   @EBE000320-1520
   @1520-Workflows1
-  Scenario Outline: 22-1 Verify that logged user with <User Role> role cannot perform <Action> mass action on alerts on <View>
+  Scenario Outline: 22-1 Verify that logged user with <User Role> role cannot perform <Actions> mass action on alerts on <View>
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"

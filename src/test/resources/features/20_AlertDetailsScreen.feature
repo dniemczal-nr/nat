@@ -447,13 +447,13 @@ Feature: 20 Alert Details Screen
       | AML Read-Only         | Inactive        | Closed Non Suspicious |
       | AML Read-Only         | Inactive        | Linked Closed         |
 
-      | Group CRO             | Active          | New                   |
-      | Group CRO             | Active          | Triage                |
-      | Group CRO             | Active          | Escalated             |
-      | Group CRO             | Active          | Linked                |
-      | Group CRO             | Inactive        | Closed Suspicious     |
-      | Group CRO             | Inactive        | Closed Non Suspicious |
-      | Group CRO             | Inactive        | Linked Closed         |
+      | Group CRO Role        | Active          | New                   |
+      | Group CRO Role        | Active          | Triage                |
+      | Group CRO Role        | Active          | Escalated             |
+      | Group CRO Role        | Active          | Linked                |
+      | Group CRO Role        | Inactive        | Closed Suspicious     |
+      | Group CRO Role        | Inactive        | Closed Non Suspicious |
+      | Group CRO Role        | Inactive        | Linked Closed         |
 
   @ignore
   @P2
@@ -1060,7 +1060,7 @@ Feature: 20 Alert Details Screen
   @ignore
   @20-25
   @1520-Workflows1
-  Scenario Outline: 20-24 Verify that user logged with <User Role> role can access Alert Details screen from My Active Alerts screen
+  Scenario Outline: 20-25 Verify that user logged with <User Role> role can access Alert Details screen from My Active Alerts screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -1069,7 +1069,7 @@ Feature: 20 Alert Details Screen
       | Type/Sub-Type          | AML - Suspicious Activity |
       | Created Between (From) | 01/01/2018                |
       | Active/Inactive        | Active                    |
-      | Status                 | Triage                    |
+      | Status                 | New                       |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I go to EIM: screen by clicking on "Assign" button on Alert Details screen
     And I populate mandatory fields on Action Comment Section and click Save button
@@ -1091,11 +1091,11 @@ Feature: 20 Alert Details Screen
 
     Examples:
       | User Role             | User Name                      |
-      | Group CRO Role        | Group CRO Role lastname        |
-      | AML Supervisor        | AML Supervisor lastname        |
-      | AML Read-Only         | AML Read-Only lastname         |
-      | AML Quality Assurance | AML Quality Assurance lastname |
-      | AML Investigator      | AML Investigator lastname      |
+      | Group CRO Role        | group_cro lastname             |
+      | AML Supervisor        | aml_supervisor lastname        |
+      | AML Read-Only         | aml_read_only lastname         |
+      | AML Quality Assurance | aml_quality_assurance lastname |
+      | AML Investigator      | aml_investigator lastname      |
 
   @ignore
   @20-26
