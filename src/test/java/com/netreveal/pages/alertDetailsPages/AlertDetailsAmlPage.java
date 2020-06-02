@@ -97,7 +97,7 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
     @FindBy(xpath = "//input[@name=\"DUE_DATE\")]")
     private WebElement dueDate;
 
-    @FindBy(xpath = "//span[contains(@class, \"fieldspan_AML__OrgUnit\")]")
+    @FindBy(xpath = "//span[contains(@class, 'OrgUnit') and not(label)]")
     private WebElement orgUnitValue;
 
     public String getFirstMatchingTimePeriod() {

@@ -8,15 +8,14 @@ Feature: 60 Group Details Screen
   Background:
     Given I open NetReveal Environment
 
-#  60-1 TEMPORARILY NOT FOR TESTING DUE TO A KNOWN ISSUE
-#  @ignore
-#  @60-1
-#  @OrganizationUnit
-#  @Positive
-#  @Functional
-#  @NetReveal
-#  @P2
-#  @EBE000320-1520
+  @ignore
+  @60-1
+  @OrganizationUnit
+  @Positive
+  @Functional
+  @NetReveal
+  @P2
+  @EBE000320-1520
   Scenario: 60-1 Verify that all required Organization Units are available in the Organization Unit dropdown in the Add New Role form on the Group Details screen
     When I log into NetReveal as "admin"
     And I am on Main Menu

@@ -58,7 +58,7 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     @FindBy(id = "Send_spanicon")
     private WebElement sendButton;
 
-    @FindBy(xpath = "//span[contains(@id, \"41935\")]")
+    @FindBy(xpath = "//span[text()='Transaction Worklist Preferences']")
     private WebElement transactionWorklistPreferencesButton;
 
     @FindBy(xpath = "//div[contains(@id, \"OrgUnit\") and contains(@class, \"controllerElement\")]")
@@ -138,9 +138,8 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     public List<String> getListOfElementsFromOrgUnitDropdown() {
         maximiseTransactionWorklistParametersSection();
         waits.waitForElementToBeClickableAndClick(orgUnitDropdown);
-        return driver.findElements(By.xpath("//div[contains(@id, \"WLM_Work_OrgUnit_EimInt_v46_tokenised_dropdown"
-                + "_WLM_TransactionWorklist_Parameters\")]/div/div/ul/li")).stream().map(element -> element.getText())
-                .collect(Collectors.toList());
+        return driver.findElements(By.xpath("//div[contains(@id, 'OrgUnit')]/div/div/ul/li")).stream()
+                .map(WebElement::getText).collect(Collectors.toList());
     }
 
     public void searchTransactionsByAlertDateFrom(String date) {
@@ -163,30 +162,24 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
         utils.filterSearchResults(orgUnitTextField, orgUnit);
     }
 
-    /**
-     * Checks if all transactions in the search results table contain an org unit that matches given value
-     */
     public boolean doAllTransactionsContainGivenOrgUnit(String orgUnit) {
         waits.waitForElementVisibility(alertsSearchResultsTable);
-        boolean orgUnitsMatch = false;
-        outerLoop:
         while (utils.isElementPresent(alertsSearchResultsTable.findElement(By.xpath("//tr[1]/td[contains(@class,"
-                + " \"NO_OF_ALERTS\")]/a")))) {
+                + " 'NO_OF_ALERTS')]/a")))) {
             List<String> orgUnitslist = alertsSearchResultsTable.findElements(By.xpath("//td[contains(@class,"
-                    + " \"ORG_UNIT_ID\")]")).stream().map(element -> element.getText()).collect(Collectors.toList());
+                    + " 'ORG_UNIT_ID')]")).stream().map(WebElement::getText).collect(Collectors.toList());
             for (String element : orgUnitslist) {
                 if (!element.contains(orgUnit)) {
-                    break outerLoop;
+                    return false;
                 }
             }
             if (!utils.isElementPresent(nextPageDisabled)) {
                 nextPage.click();
                 utils.waitForTableProcessingToFinish();
             } else {
-                orgUnitsMatch = true;
-                break;
+                return true;
             }
         }
-        return orgUnitsMatch;
+        return false;
     }
 }

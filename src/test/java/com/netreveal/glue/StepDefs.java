@@ -2332,7 +2332,7 @@ public class StepDefs {
     }
 
     @Then("^I assert that the Organization Unit value is: \"(.*)\" on the SM Alert Details screen$")
-    public void iAssertThatTheOrganizationUnitValueIsOnTheSMAlertDetailsScreen(String orgUnit) {
+    public void iAssertThatTheOrganizationUnitValueIsOnTheSmAlertDetailsScreen(String orgUnit) {
         alertDetailsAmlPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
         assertThat(alertDetailsAmlPage.getOrgUnitValue()).isEqualTo(orgUnit);
     }
@@ -2352,8 +2352,10 @@ public class StepDefs {
         groupDetailsPage.goToRolesTab();
         Utils utils = new Utils();
         utils.waitForTableProcessingToFinish();
-        assertThat(groupDetailsPage.getListOfRolesFromRolesTable()).isEqualTo(rolesList);
-        assertThat(groupDetailsPage.getListOfDomainsFromRolesTable()).isEqualTo(domainsList);
-        assertThat(groupDetailsPage.getListOfOrgUnitsFromRolesTable()).isEqualTo(orgUnitsList);
+        assertThat(rolesList.size()).isEqualTo(groupDetailsPage.getNumberOfRolesFromRolesTable());
+        for (int i = 0; i < rolesList.size(); i++) {
+            assertThat(groupDetailsPage.isRolePresent(rolesList.get(i), domainsList.get(i), orgUnitsList.get(i)))
+                    .isTrue();
+        }
     }
 }

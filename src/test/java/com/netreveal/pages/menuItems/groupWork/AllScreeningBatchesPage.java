@@ -146,30 +146,24 @@ public class AllScreeningBatchesPage extends CommonNetRevealPage<AllScreeningBat
         utils.filterSearchResults(orgUnitTextField, orgUnit);
     }
 
-    /**
-     * Checks if all batches in the search results table contain an org unit that matches given value
-     */
     public boolean doAllBatchesContainGivenOrgUnit(String orgUnit) {
         waits.waitForElementVisibility(directBatchesResultTable);
-        boolean orgUnitsMatch = false;
-        outerLoop:
         while (utils.isElementPresent(directBatchesResultTable.findElement(By.xpath("//tr[1]/td[contains(@class,"
-                + " \"BATCH_NAME\")]/a")))) {
+                + " 'BATCH_NAME')]/a")))) {
             List<String> orgUnitslist = directBatchesResultTable.findElements(By.xpath("//td[contains(@class,"
-                    + " \"ORG_UNIT\")]")).stream().map(element -> element.getText()).collect(Collectors.toList());
+                    + " 'ORG_UNIT')]")).stream().map(WebElement::getText).collect(Collectors.toList());
             for (String element : orgUnitslist) {
                 if (!element.contains(orgUnit)) {
-                    break outerLoop;
+                    return false;
                 }
             }
             if (!utils.isElementPresent(nextPageButtonDisabled)) {
                 nextPageButton.click();
                 utils.waitForTableProcessingToFinish();
             } else {
-                orgUnitsMatch = true;
-                break;
+                return true;
             }
         }
-        return orgUnitsMatch;
+        return false;
     }
 }

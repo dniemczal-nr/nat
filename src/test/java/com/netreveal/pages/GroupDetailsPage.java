@@ -4,6 +4,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -13,25 +14,25 @@ public class GroupDetailsPage extends CommonNetRevealPage<GroupDetailsPage> {
         return new GroupDetailsPage().get();
     }
 
-    @FindBy(xpath = "//a[contains(@id, \"base_GroupRolestab\")]")
+    @FindBy(xpath = "//a[contains(@id, 'GroupRolestab')]")
     private WebElement rolesTab;
 
-    @FindBy(xpath = "//span[contains(@id, \"base_GroupRolesbase_GroupGrantRole\")]")
+    @FindBy(xpath = "//span[contains(@id, 'GroupGrantRole')]")
     private WebElement addNewRoleButton;
 
-    @FindBy(xpath = "//select[contains(@id, \"ORGANIZATION_ID\")]")
+    @FindBy(xpath = "//select[contains(@id, 'ORGANIZATION_ID')]")
     private WebElement orgUnitDropdown;
 
-    @FindBy(xpath = "//table[contains(@id, \"base_GroupRoles_interactiveListTable\")]")
+    @FindBy(xpath = "//table[contains(@id, 'interactiveListTable')]")
     private WebElement rolesTable;
 
-    @FindBy(xpath = "//input[contains(@class, \"ui-widget\") and contains(@title, \"Organization Unit\")]")
+    @FindBy(xpath = "//input[contains(@class, 'ui-widget') and contains(@title, 'Organization Unit')]")
     private WebElement orgUnitTextField;
 
-    @FindBy(xpath = "//a[contains(@id, \"interactiveListTable\")]/span[text()=\"+/- Columns\"]")
+    @FindBy(xpath = "//a[contains(@id, 'interactiveListTable')]/span[text()='+/- Columns']")
     private WebElement showHideColumnsButton;
 
-    @FindBy(xpath = "//a[contains(@id, \"interactiveListTable\")]/span[text()=\"Organization Unit\"]")
+    @FindBy(xpath = "//a[contains(@id, 'interactiveListTable')]/span[text()='Organization Unit']")
     private WebElement orgUnitButtonOnShowHideColumnsList;
 
     public void goToRolesTab() {
@@ -66,33 +67,44 @@ public class GroupDetailsPage extends CommonNetRevealPage<GroupDetailsPage> {
 
     public boolean doAllRolesContainGivenOrgUnit(String orgUnit) {
         waits.waitForElementVisibility(rolesTable);
-        boolean orgUnitsMatch = false;
-        outerIf:
-        if (utils.isElementPresent(rolesTable.findElement(By.xpath("//tr[1]/td[contains(@class, \"ROLE_NAME\")]")))) {
-            List<String> orgUnitslist = rolesTable.findElements(By.xpath("//td[contains(@class, \"ORG_NAME\")]"))
-                    .stream().map(element -> element.getText()).collect(Collectors.toList());
+        if (utils.isElementPresent(rolesTable.findElement(By.xpath("//tr[1]/td[contains(@class, 'ROLE_NAME')]")))) {
+            List<String> orgUnitslist = rolesTable.findElements(By.xpath("//td[contains(@class, 'ORG_NAME')]"))
+                    .stream().map(WebElement::getText).collect(Collectors.toList());
             for (String element : orgUnitslist) {
                 if (!element.contains(orgUnit)) {
-                    break outerIf;
+                    return false;
                 }
             }
-            orgUnitsMatch = true;
+            return true;
         }
-        return orgUnitsMatch;
+        return false;
     }
 
-    public List<String> getListOfRolesFromRolesTable() {
-        return rolesTable.findElements(By.xpath("//td[contains(@class, \"ROLE_NAME\")]")).stream()
-                .map(element -> element.getText()).collect(Collectors.toList());
+    public int getNumberOfRolesFromRolesTable() {
+        return rolesTable.findElements(By.xpath("//td[contains(@class, 'ROLE_NAME')]")).size();
     }
 
-    public List<String> getListOfDomainsFromRolesTable() {
-        return rolesTable.findElements(By.xpath("//td[contains(@class, \"DOMAIN_NAME\")]")).stream()
-                .map(element -> element.getText()).collect(Collectors.toList());
+    public boolean isRolePresent(String roleName, String domain, String orgUnit) {
+        List<String> roleAttributes = new ArrayList<>();
+        roleAttributes.add(roleName);
+        roleAttributes.add(domain);
+        roleAttributes.add(orgUnit);
+        for (int i = 1; i <= getNumberOfRolesFromRolesTable(); i++) {
+            if (roleAttributes.equals(getValuesFromRow(i))) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    public List<String> getListOfOrgUnitsFromRolesTable() {
-        return rolesTable.findElements(By.xpath("//td[contains(@class, \"ORG_NAME\")]")).stream()
-                .map(element -> element.getText()).collect(Collectors.toList());
+    private List<String> getValuesFromRow(int rowNumber) {
+        List<String> rowValues = new ArrayList<>();
+        rowValues.add(rolesTable.findElement(By.xpath("//tr[" + rowNumber + "]/td[contains(@class, 'ROLE_NAME')]"))
+                .getText());
+        rowValues.add(rolesTable.findElement(By.xpath("//tr[" + rowNumber + "]/td[contains(@class, 'DOMAIN_NAME')]"))
+                .getText());
+        rowValues.add(rolesTable.findElement(By.xpath("//tr[" + rowNumber + "]/td[contains(@class, 'ORG_NAME')]"))
+                .getText());
+        return rowValues;
     }
 }

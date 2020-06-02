@@ -633,12 +633,6 @@ Feature: 22 All Alerts Screen
       | Nordea Bank Denmark - Wholesale    |
       | Nordea Bank Estonia                |
       | Nordea Bank Estonia - Employee     |
-      | Nordea Bank Finland                |
-      | Nordea Bank Finland - CBB          |
-      | Nordea Bank Finland - Employee     |
-      | Nordea Bank Finland - PeB          |
-      | Nordea Bank Finland - Wealth       |
-      | Nordea Bank Finland - Wholesale    |
       | Nordea Bank Frankfurt              |
       | Nordea Bank Frankfurt - Employee   |
       | Nordea Bank Frankfurt - Wholesale  |
@@ -670,6 +664,12 @@ Feature: 22 All Alerts Screen
       | Nordea Bank Sweden - Wholesale     |
       | Nordea Group                       |
       | Shared                             |
+      | Nordea Bank Finland - CBB          |
+      | Nordea Bank Finland - Employee     |
+      | Nordea Bank Finland - PeB          |
+      | Nordea Bank Finland - Wealth       |
+      | Nordea Bank Finland - Wholesale    |
+      | Nordea Bank Finland                |
     And I am on Main Menu
     And I log out
 

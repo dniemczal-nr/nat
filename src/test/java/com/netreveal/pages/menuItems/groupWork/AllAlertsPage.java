@@ -624,30 +624,24 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         utils.filterSearchResults(orgUnitTextField, orgUnit);
     }
 
-    /**
-     * Checks if all alerts in the search results table contain an org unit that matches given value
-     */
     public boolean doAllAlertsContainGivenOrgUnit(String orgUnit) {
         waits.waitForElementVisibility(alertsTable);
-        boolean orgUnitsMatch = false;
-        outerLoop:
         while (utils.isElementPresent(alertsTable.findElement(By.xpath("//tr[1]/td[contains(@class,"
-                + " \"ALERT_IDENTIFIER\")]/a")))) {
-            List<String> orgUnitslist = alertsTable.findElements(By.xpath("//td[contains(@class, \"ORGUNIT\")]"))
-                    .stream().map(element -> element.getText()).collect(Collectors.toList());
+                + " 'ALERT_IDENTIFIER')]/a")))) {
+            List<String> orgUnitslist = alertsTable.findElements(By.xpath("//td[contains(@class, 'ORGUNIT')]"))
+                    .stream().map(WebElement::getText).collect(Collectors.toList());
             for (String element : orgUnitslist) {
                 if (!element.contains(orgUnit)) {
-                    break outerLoop;
+                    return false;
                 }
             }
             if (!utils.isElementPresent(nextPageDisabled)) {
                 nextPage.click();
                 utils.waitForTableProcessingToFinish();
             } else {
-                orgUnitsMatch = true;
-                break;
+                return true;
             }
         }
-        return orgUnitsMatch;
+        return false;
     }
 }

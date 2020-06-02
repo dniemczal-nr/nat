@@ -14,10 +14,10 @@ public class AlertsDashboardPage extends CommonNetRevealPage<AlertsDashboardPage
         return new AlertsDashboardPage().get();
     }
 
-    @FindBy(xpath = "//a[contains(@id, \"AlertsDashboardAlertAttributes\") and img[contains(@src, \"plus\")]]")
+    @FindBy(xpath = "//a[contains(@id, 'AlertsDashboardAlertAttributes') and img[contains(@src, 'plus')]]")
     private WebElement revealAlertAttributesButton;
 
-    @FindBy(xpath = "//div[contains(@id, \"OrganizationUnit\") and contains(@class, \"controllerElement\")]")
+    @FindBy(xpath = "//div[contains(@id, 'OrganizationUnit') and contains(@class, 'controllerElement')]")
     private WebElement orgUnitDropdown;
 
     public List<String> getListOfElementsFromOrgUnitDropdown() {
@@ -25,8 +25,7 @@ public class AlertsDashboardPage extends CommonNetRevealPage<AlertsDashboardPage
             revealAlertAttributesButton.click();
         }
         waits.waitForElementToBeClickableAndClick(orgUnitDropdown);
-        return driver.findElements(By.xpath("//div[contains(@id, \"EIM__AlertsDashboardOrganizationUnit_tokenised"
-                + "_dropdown_EIM_AlertsDashboardSearch\")]/div/div/ul/li")).stream().map(element -> element.getText())
-                .collect(Collectors.toList());
+        return driver.findElements(By.xpath("//div[contains(@id, 'OrganizationUnit')]/div/div/ul/li")).stream()
+                .map(WebElement::getText).collect(Collectors.toList());
     }
 }

@@ -11,13 +11,13 @@ public class GroupsPage extends CommonNetRevealPage<GroupsPage> {
         return new GroupsPage().get();
     }
 
-    @FindBy(xpath = "//table[contains(@id, \"interactiveListTable\")]")
+    @FindBy(xpath = "//table[contains(@id, 'interactiveListTable')]")
     private WebElement groupsTable;
 
-    @FindBy(xpath = "//input[contains(@id, \"GroupName\")]")
+    @FindBy(xpath = "//input[contains(@id, 'GroupName')]")
     private WebElement groupNameTextbox;
 
-    @FindBy(xpath = "//table[contains(@id, \"interactiveListTable\")]/tbody/tr[1]/td[contains(@class, \"NAME\")]/a")
+    @FindBy(xpath = "//table[contains(@id, 'interactiveListTable')]/tbody/tr[1]/td[contains(@class, 'NAME')]/a")
     private WebElement firstGroupNameOnGroupsList;
 
     public void selectFirstGroupFromGroupsList() {
@@ -30,6 +30,6 @@ public class GroupsPage extends CommonNetRevealPage<GroupsPage> {
         waits.waitForElementToBeClickable(groupNameTextbox);
         utils.fillTextField(groupNameTextbox, groupName);
         utils.waitForTableProcessingToFinish();
-        groupsTable.findElement(By.xpath("//td[contains(@class, \"NAME\")]/a[text()=\"" + groupName + "\"]")).click();
+        groupsTable.findElement(By.xpath("//td[contains(@class, 'NAME')]/a[text()='" + groupName + "']")).click();
     }
 }

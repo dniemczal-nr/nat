@@ -44,31 +44,24 @@ public class AlertingSubjectsPage extends CommonNetRevealPage<AlertingSubjectsPa
         utils.filterSearchResults(orgUnitTextField, orgUnit);
     }
 
-    /**
-     * Checks if all alerting subjects in the search results table contain an org unit that matches given value
-     */
     public boolean doAllAlertingSubjectsContainGivenOrgUnit(String orgUnit) {
         waits.waitForElementVisibility(alertingSubjectsTable);
-        boolean orgUnitsMatch = false;
-        outerLoop:
         while (utils.isElementPresent(alertingSubjectsTable.findElement(By.xpath("//tr[1]/td[contains(@class,"
-                + " \"SUBJECT_NAME\")]/a")))) {
+                + " 'SUBJECT_NAME')]/a")))) {
             List<String> orgUnitslist = alertingSubjectsTable.findElements(By.xpath("//td[contains(@class,"
-                    + " \"ORGANIZATION_UNIT\")]")).stream().map(element -> element.getText())
-                    .collect(Collectors.toList());
+                    + " 'ORGANIZATION_UNIT')]")).stream().map(WebElement::getText).collect(Collectors.toList());
             for (String element : orgUnitslist) {
                 if (!element.contains(orgUnit)) {
-                    break outerLoop;
+                    return false;
                 }
             }
             if (!utils.isElementPresent(nextPageButtonDisabled)) {
                 nextPageButton.click();
                 utils.waitForTableProcessingToFinish();
             } else {
-                orgUnitsMatch = true;
-                break;
+                return true;
             }
         }
-        return orgUnitsMatch;
+        return false;
     }
 }
