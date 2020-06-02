@@ -90,7 +90,7 @@ Feature: As a AMLO/Delegate (L3) I want to perform actions for CDD/ODD alerts
     When I enter a comment "automated test" and submit on Action Comment section
     Then I assert that the screen ID of the page contains: "AXAGC__iCDDAlertDetailsSM"
     And I assert that status of the alert is "Under Investigation" on CDD Alert Details page
-    When I click Audit button on WLM Alert Details Page
+    When I click on Audit button on CDD Alert Details page
     Then I assert that the screen ID of the page contains: "EIM_Alert_AuditLog"
     When I provide and submit a search criteria on Alert Audit Log page:
       | field                  | value      |
