@@ -2102,6 +2102,7 @@ public class StepDefs {
 
     @When("^I enter a comment \"(.*)\" and submit on Submit Disclosure For Rework screen$")
     public void iEnterACommentAndSubmitOnSubmitDisclosureForReworkScreen(String text) {
+        eimSubmitDisclosureForReworkPage = EimSubmitDisclosureForReworkPage.initEimSubmitDisclosureForReworkPage();
         eimSubmitDisclosureForReworkPage.enterCommentAndSubmit(text);
     }
 
@@ -2212,5 +2213,26 @@ public class StepDefs {
     public void iEnterACommentAndSubmitOnApproveDisclosureScreen(String text) {
         eimApproveDisclosurePage = EimApproveDisclosurePage.initEimApproveDisclosurePage();
         eimApproveDisclosurePage.enterCommentAndSubmit(text);
+    }
+
+    @Then("^I assert that disclosures table contains columns with following names on My Disclosures screen:$")
+    public void iAssertThatDisclosuresTableContainsColumnsWithFollowingNamesOnMyDisclosuresScreen(DataTable dataTable) {
+        myDisclosuresPage = MyDisclosuresPage.initMyDisclosuresPage();
+        List<String> columns = dataTable.asList(String.class);
+        columns.forEach(column -> assertThat(myDisclosuresPage.getListOfTableColumns()).contains(column));
+    }
+
+    @Then("^I assert that toolbar contains buttons with following names on My Disclosures screen:$")
+    public void iAssertThatToolbarContainsButtonsWithFollowingNamesOnMyDisclosuresScreen(DataTable dataTable) {
+        myDisclosuresPage = MyDisclosuresPage.initMyDisclosuresPage();
+        List<String> buttons = dataTable.asList(String.class);
+        buttons.forEach(button -> assertThat(myDisclosuresPage.getListOfToolbarButtons()).contains(button));
+    }
+
+    @Then("^I assert that table contains hyperlinks in cells for following columns on My Disclosures screen:$")
+    public void iAssertThatTableContainsHyperlinksInCellsForFollowingColumnsOnMyDisclosuresScreen(DataTable dataTable) {
+        myDisclosuresPage = MyDisclosuresPage.initMyDisclosuresPage();
+        List<String> columnNames = dataTable.asList(String.class);
+        columnNames.forEach(column -> assertThat(myDisclosuresPage.isHyperlinkPresent(column)).isTrue());
     }
 }

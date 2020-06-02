@@ -118,23 +118,25 @@ Feature: 38 Pending Disclosures Screen
     And I am on Main Menu
     And I open menu item: "My Work->My Disclosures->Pending"
     Then I assert that screen ID of the page contains: "MyDisclosuresList"
-    And I assert that toolbar contains button with name "Approve" on My Disclosures screen
-    And I assert that toolbar contains button with name "Decline" on My Disclosures screen
-    And I assert that toolbar contains button with name "Rework" on My Disclosures screen
+    And I assert that toolbar contains buttons with following names on My Disclosures screen:
+      | Approve |
+      | Decline |
+      | Rework  |
     And I assert that toolbar contains button with label "Export to CSV" on My Disclosures screen
-    And I assert that Pending Disclosures List contains column with name "Disclosure ID" on My Disclosures screen
-    And I assert that Pending Disclosures List contains column with name "Date Created" on My Disclosures screen
-    And I assert that Pending Disclosures List contains column with name "Main Subject" on My Disclosures screen
-    And I assert that Pending Disclosures List contains column with name "Case Name" on My Disclosures screen
-    And I assert that Pending Disclosures List contains column with name "Created By" on My Disclosures screen
-    And I assert that Pending Disclosures List contains column with name "Last Updated" on My Disclosures screen
-    And I assert that Pending Disclosures List contains column with name "Form" on My Disclosures screen
+    And I assert that disclosures table contains columns with following names on My Disclosures screen:
+      | Disclosure ID |
+      | Date Created  |
+      | Main Subject  |
+      | Case Name     |
+      | Created By    |
+      | Last Updated  |
+      | Form          |
     And I assert that Pending Disclosures List contains two columns with name "Action" on My Disclosures screen
-    #TODO: uncomment below line(s) when feature is ready to test (development is done)
-#    And I assert that table contains hyperlink in cell for "Main Subject" column on My Disclosures screen
-    And I assert that table contains hyperlink in cell for "Case Name" column on My Disclosures screen
-    And I assert that table contains hyperlink in cell for "Action: Edit" column on My Disclosures screen
-    And I assert that table contains hyperlink in cell for "Action: View Audit Log" column on My Disclosures screen
+    And I assert that table contains hyperlinks in cells for following columns on My Disclosures screen:
+      | Case Name              |
+      | Action: Edit           |
+      | Action: View Audit Log |
+#      | Main Subject           |
     #TODO: uncomment below line(s) when feature is ready to test (development is done)
 #    When I click on hyperlink from "Main Subject" subject column on My Disclosures screen
 #    Then I assert that screen ID of the page contains: "TODO:enter screen ID here when development is done"

@@ -2,6 +2,7 @@ package com.netreveal.pages.menuItems.myWork;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.ScenarioDataContainer;
+import com.netreveal.support.Utils;
 import org.openqa.selenium.By;
 import org.openqa.selenium.InvalidArgumentException;
 import org.openqa.selenium.WebElement;
@@ -40,6 +41,9 @@ public class MyDisclosuresPage extends CommonNetRevealPage<MyDisclosuresPage> {
     @FindBy(xpath = "//span[text() = 'Search Disclosures']")
     private WebElement searchDisclosuresButton;
 
+    @FindBy(xpath = "//table[contains(@id, 'Disclosures')]")
+    private WebElement disclosuresTable;
+
     public List<String> getListOfToolbarButtons() {
         By buttons = By.xpath("//div[@id = 'topButtons-NORDEIM_MyPendingDisclosures']/a/span");
         List<WebElement> list = driver.findElements(buttons);
@@ -62,13 +66,8 @@ public class MyDisclosuresPage extends CommonNetRevealPage<MyDisclosuresPage> {
     }
 
     public List<String> getListOfTableColumns() {
-        waits.waitForElementVisibility(tableHeaderRow);
-        By columns = By.xpath("//table[contains(@id, 'Disclosures')]//th/a/img[not(contains(@alt,  'Edit'))]/parent::a"
-                + " | //table[contains(@id, 'Disclosures')]//th/a[not(img)]");
-        List<WebElement> list = driver.findElements(columns);
-        List<String> columnsList = new ArrayList<>();
-        list.forEach(webElement -> columnsList.add(webElement.getText()));
-        return columnsList;
+        waits.waitForElementVisibility(disclosuresTable);
+        return Utils.getColumnNamesFromTable(disclosuresTable);
     }
 
     public boolean isHyperlinkPresent(String columnName) {
@@ -121,7 +120,7 @@ public class MyDisclosuresPage extends CommonNetRevealPage<MyDisclosuresPage> {
     }
 
     public void selectCheckBoxesForSavedDisclosures() throws Exception {
-        for (Object disclosureId : ScenarioDataContainer.getInstance().getValues(disclosureIds)) {
+        for (Object disclosureId : scenarioDataContainer.getValues(disclosureIds)) {
             By xpath = By.xpath("//td[contains(@class, 'DisclosureID') and text() = '" + disclosureId + "']"
                     + "/preceding-sibling::td//input[@type = 'checkbox']");
             driver.findElement(xpath).click();
@@ -135,9 +134,7 @@ public class MyDisclosuresPage extends CommonNetRevealPage<MyDisclosuresPage> {
 
     public List<String> getDisclosuresIds() {
         By xpath = By.xpath("//td[contains(@class, 'DisclosureID')]");
-        List<WebElement> listOfWebElements = driver.findElements(xpath);
-
-        return listOfWebElements.stream().map(Object::toString).collect(Collectors.toList());
+        return driver.findElements(xpath).stream().map(WebElement::getText).collect(Collectors.toList());
     }
 
     public void saveFirstNotLockedCasesNames(int number) {
