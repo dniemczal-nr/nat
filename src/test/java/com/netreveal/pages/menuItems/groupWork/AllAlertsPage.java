@@ -55,7 +55,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//input[contains(@name, \'CREATION_TIMESTAMP_FROM\')]")
     private WebElement dateFrom;
 
-    @FindBy(xpath= "//input[contains(@name, \'CREATION_TIMESTAMP_FROM\')]")
+    @FindBy(xpath = "//input[contains(@name, \'CREATION_TIMESTAMP_FROM\')]")
     private WebElement createdBetween;
 
     @FindBy(xpath = "//input[contains(@name,\'ALERT_IDENTIFIER\')]")

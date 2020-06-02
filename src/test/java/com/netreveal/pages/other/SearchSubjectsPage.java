@@ -17,7 +17,7 @@ public class SearchSubjectsPage extends CommonNetRevealPage<SearchSubjectsPage> 
     @FindBy(xpath = "//a[contains(@id,'SearchAssociatedPartiestab')]")
     private WebElement searchAssociatedPartyTab;
 
-    @FindBy(xpath= "//a[contains(@id,'SearchCustomertab')]")
+    @FindBy(xpath = "//a[contains(@id,'SearchCustomertab')]")
     private WebElement searchCustomerTab;
 
     @FindBy(xpath = "//a[contains(@role,'button')][contains(.,\'Search\')]")
