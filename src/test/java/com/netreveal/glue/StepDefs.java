@@ -2109,7 +2109,7 @@ public class StepDefs {
     @Then("^I assert that saved Disclosure Ids are not present anymore on My Pending Disclosures screen$")
     public void iAssertThatSavedDisclosureIdsAreNotPresentAnymoreOnMyPendingDisclosuresScreen() throws Exception {
         for (Object disclosureId : ScenarioDataContainer.getInstance().getValues(disclosureIds)) {
-            assertThat(myDisclosuresPage.getDisclosuresIds()).doesNotContain(disclosureId);
+            assertThat(myDisclosuresPage.getDisclosuresIds()).doesNotContain(disclosureId.toString());
         }
     }
 
@@ -2121,6 +2121,7 @@ public class StepDefs {
 
     @When("^I enter a comment \"(.*)\" and submit on Decline Disclosure screen$")
     public void iEnterACommentAndSubmitOnDeclineDisclosureScreen(String text) {
+        eimDeclineDisclosurePage = EimDeclineDisclosurePage.initEimDeclineDisclosurePage();
         eimDeclineDisclosurePage.enterCommentAndSubmit(text);
     }
 
@@ -2154,7 +2155,6 @@ public class StepDefs {
     public void iSearchAndAssertThatSavedDisclosuresIDsCasesStatusesAreOnSearchDisclosuresScreen(String status)
             throws Exception {
         eimSearchDisclosuresPage = EimSearchDisclosuresPage.initEimSearchDisclosuresPage();
-        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
 
         for (Object caseName : ScenarioDataContainer.getInstance().getValues(casesNames)) {
             eimSearchDisclosuresPage.searchForSavedCase(caseName.toString());
@@ -2162,8 +2162,7 @@ public class StepDefs {
                 assertThat(eimSearchDisclosuresPage.getDisclosuresIds()).contains(disclosureId.toString());
                 eimSearchDisclosuresPage.openCase(disclosureId.toString());
 
-                commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
-                assertThat(commonNetRevealPage.getPageFooter()).contains("CaseDetails");
+                assertThat(eimSearchDisclosuresPage.getPageFooter()).contains("CaseDetails");
 
                 caseDetailsAmlPage = CaseDetailsAmlPage.initCaseDetailsAmlPage();
                 assertThat(caseDetailsAmlPage.getStatusOfCase()).isEqualTo(status);
@@ -2193,14 +2192,14 @@ public class StepDefs {
     @Then("^I assert that notification was sent to saved user on Sent Notifications screen$")
     public void iAssertThatNotificationWasSentToSavedUserOnSentNotificationsScreen() throws Exception {
         sentNotificationsPage = SentNotificationsPage.initSentNotificationsPage();
-        assertThat(sentNotificationsPage.getSentToUserValueFromFirstRow())
-                .isEqualTo(ScenarioDataContainer.getInstance().getValue(disclosureCreator));
+        assertThat(sentNotificationsPage.getValuesFromToUserColumn())
+                .contains(ScenarioDataContainer.getInstance().getValue(disclosureCreator));
     }
 
     @Then("^I assert that sent notification contains \"(.*)\" text on Sent Notifications screen$")
     public void iAssertThatSentNotificationContainsTextOnSentNotificationsScreen(String text) {
         sentNotificationsPage = SentNotificationsPage.initSentNotificationsPage();
-        assertThat(sentNotificationsPage.getFirstLineOfNotificationValueFromFirstRow()).isEqualTo(text);
+        assertThat(sentNotificationsPage.getValuesFromFirstLineOfNotificationTextColumn()).contains(text);
     }
 
     @When("^I select \"(.*)\" from Reason dropdown on Approve Disclosure screen$")
