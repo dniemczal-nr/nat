@@ -368,6 +368,14 @@ public class Config {
         return getProperty(sUserDataTestItAdminUserPassword, false);
     }
 
+    public static String getUserDataTestAmlAlertSupervisorUserName() {
+        return getProperty(sUserDataTestAmlAlertSupervisorUsername, false);
+    }
+
+    public static String getUserDataTestAmlAlertSupervisorUserPassword() {
+        return getProperty(sUserDataTestAmlAlertSupervisorUserPassword, false);
+    }
+
     public static String getUserDataTestPassword() {
         return getProperty(sUserDataTestPassword, false);
     }

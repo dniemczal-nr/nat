@@ -131,4 +131,7 @@ public class Constants {
 
     public static final String sUserDataTestItAdminUsername = "userDataTestItAdmin";
     public static final String sUserDataTestItAdminUserPassword = "userDataTestPassword";
+
+    public static final String sUserDataTestAmlAlertSupervisorUsername = "userDataTestAmlAlertSupervisor";
+    public static final String sUserDataTestAmlAlertSupervisorUserPassword = "userDataTestPassword";
 }
