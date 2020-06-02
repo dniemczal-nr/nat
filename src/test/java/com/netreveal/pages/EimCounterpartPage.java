@@ -1,7 +1,7 @@
 package com.netreveal.pages;
 
-import com.netreveal.support.pages.AllAlerts;
 import com.netreveal.support.SimpleSupport;
+import com.netreveal.support.pages.AllAlerts;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;

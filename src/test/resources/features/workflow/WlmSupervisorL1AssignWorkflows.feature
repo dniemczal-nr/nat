@@ -27,7 +27,7 @@ Feature: As a CoE Alert Supervisor L1 I want to assign/reassign the alert to CoE
       | field         | value      |
       | Date From     | 01/10/2009 |
       | Type/Sub-Type | WLM        |
-    And I save alert identifier values for first "1" alerts in Matching Alerts section on All Alerts page
+    And I save alert identifier value for first match on All Alerts page
     And I save alert status value for first alert in Matching Alerts section on All Alerts page
     And I select check box for first "1" alerts in Matching Alerts section on All Alerts page
     And I click on Assign button on All Alerts page

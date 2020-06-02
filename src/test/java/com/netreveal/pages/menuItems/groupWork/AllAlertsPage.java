@@ -1,9 +1,9 @@
 package com.netreveal.pages.menuItems.groupWork;
 
 import com.netreveal.pages.CommonNetRevealPage;
-import com.netreveal.support.pages.AllAlerts;
 import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.SimpleSupport;
+import com.netreveal.support.pages.AllAlerts;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.By;
@@ -196,7 +196,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     /**
-     * @param mapList - mapping list
+     * @param mapList   - mapping list
      * @param allAlerts - separate object for All Alerts
      */
     public void fillAllAlertsFields(AllAlerts allAlerts, List<Map<String, String>> mapList) throws Exception {
@@ -378,7 +378,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 + "'ALERT_IDENTIFIER')]/a)[1]");
         By firstNotLockedAlertWithStatus = By.xpath(
                 "//tr[not(child::td/child::img)]/td[contains(text(),'" + status + "')]/preceding-sibling::td[contains("
-                + "concat(' ',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]");
+                        + "concat(' ',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]");
 
         waits.waitForElementToBeClickable(firstAlert);
         while (!utils.isElementPresent(firstNotLockedAlertWithStatus)) {
@@ -748,5 +748,12 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         WebElement element = driver.findElement(xpath);
         Actions action = new Actions(driver);
         action.moveToElement(element).perform();
+    }
+
+    public void saveAlertIdOfFirstMatch() {
+        By xpath = By.xpath("(//td[contains(@class, 'ALERT_IDENTIFIER')])[1]");
+        waits.waitForElementVisibility(xpath);
+        WebElement alertIdOfFirstMatch = driver.findElement(xpath);
+        scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId, alertIdOfFirstMatch.getText());
     }
 }
