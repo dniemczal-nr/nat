@@ -9,10 +9,15 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
 public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BasePage<T> {
-
     public ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     public Utils utils = new Utils();
     public Waits waits = new Waits();
+
+    @FindBy(xpath = "//a[@id=\"back\"]")
+    protected WebElement backButton;
+
+    @FindBy(xpath = "//div[@class=\"warning\"]")
+    protected WebElement warning;
 
     @FindBy(xpath = "//h1[contains(@id, \"content\")]")
     private WebElement header;
@@ -35,24 +40,18 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     @FindBy(xpath = "//div[contains(@class,\"processing\")]")
     private WebElement processing;
 
-    @FindBy(xpath = "//div[@class=\"warning\"]")
-    private WebElement warning;
-
-    @FindBy(xpath = "//a[@id=\"back\"]")
-    private WebElement backButton;
-
     @FindBy(xpath = "//a[contains(@title,\"Refresh\")]")
     private WebElement refreshButton;
 
     @FindBy(xpath = "//div[contains(text(), 'Workflow')]")
     private WebElement statusOfWorkflowAction;
 
-    public WebElement getBackButton() {
-        return backButton;
-    }
-
     public static CommonNetRevealPage initCommonNetRevealPage() {
         return (CommonNetRevealPage) new CommonNetRevealPage().get();
+    }
+
+    public WebElement getBackButton() {
+        return backButton;
     }
 
     public WebElement getHeader() {

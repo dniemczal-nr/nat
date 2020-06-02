@@ -5,6 +5,8 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
+import java.util.List;
+
 public class EimSearchDisclosuresPage extends CommonNetRevealPage<EimSearchDisclosuresPage> {
 
     @FindBy(xpath = "//table[contains(@id, 'Disclosures')]//tbody")
@@ -37,18 +39,17 @@ public class EimSearchDisclosuresPage extends CommonNetRevealPage<EimSearchDiscl
     public void openFirstNotLockedCase() {
         waits.waitForElementVisibility(matchingDisclosures);
         boolean found = false;
-        for (int i = 1; i < 21; i++) {
-            if (utils.isElementPresent(matchingDisclosures.findElement(By.xpath("//tr[not(descendant::img) "
-                    + "and contains(@id, 'row')][" + i + "]")))) {
-                matchingDisclosures.findElement(By.xpath("//tr[not(descendant::img) and contains(@id, 'row')]"
-                        + "[" + i + "]//td[contains(@class, 'caseName')]//a")).click();
-                waits.waitForElementVisibility(By.xpath("//h1[contains(text(), \"Case\")]"));
-                if (utils.isElementPresent(By.xpath("//div[@class='warning']"))) {
-                    driver.findElement(By.xpath("//img[contains(@src, \"back.png\")]")).click();
-                } else {
-                    found = true;
-                    break;
-                }
+        List<WebElement> rows = matchingDisclosures.findElements(By.xpath("//tr[not(descendant::img)"
+                + "and contains(@id, 'row')]"));
+        for (int i = 0; i < rows.size(); i++) {
+            rows.get(i).findElement(By.xpath("./td[contains(@class, 'caseName')]//a")).click();
+            if (utils.isElementPresent(warning)) {
+                backButton.click();
+                waits.waitForElementVisibility(matchingDisclosures);
+                rows = matchingDisclosures.findElements(By.xpath("//tr[not(descendant::img)and contains(@id, 'row')]"));
+            } else {
+                found = true;
+                break;
             }
         }
         if (!found) {

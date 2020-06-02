@@ -94,7 +94,6 @@ public class StepDefs {
     private EimSearchAccountsPage eimSearchAccountsPage;
     private DisclosureNarrativePage disclosureNarrativePage;
     private AllDisclosuresPage allDisclosuresPage;
-    private EimSearchDisclosuresPage eimSearchDisclosuresPage;
     private EimMyDisclosuresPage eimMyDisclosuresPage;
     private EimSubmitDisclosureForApprovalPage eimSubmitDisclosureForApprovalPage;
     private InboxPage inboxPage;
@@ -2347,17 +2346,6 @@ public class StepDefs {
     public void iClickOnBackButton() {
         commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
         commonNetRevealPage.clickBackButton();
-    }
-
-    @When("^I select \"(.*)\" from Disclosure Status dropdown on Search Disclosures screen$")
-    public void iSelectFromDisclosureStatusDropdownOnSearchDisclosuresScreen(String option) {
-        eimSearchDisclosuresPage = EimSearchDisclosuresPage.initEimSearchDisclosuresPage();
-        eimSearchDisclosuresPage.selectOptionFromDisclosureStatusDropdown(option);
-    }
-
-    @When("^I click Search button on Search Disclosures screen$")
-    public void iClickSearchButtonOnSearchDisclosuresScreen() {
-        eimSearchDisclosuresPage.clickSearchButton();
     }
 
     @When("^I open the first not locked case from the search results list on Search Disclosures screen$")

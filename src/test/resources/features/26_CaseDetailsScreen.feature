@@ -261,7 +261,7 @@ Feature: 26 Case Details Screen
       | Customer Type | Personal |
     And I save first matched customer name on EIM Search Subjects screen
     And I select first matched customer and save its id on EIM Search Subjects screen
-    Then I can see that customer with saved name is linked to case
+    Then I can see that customer with saved name is linked to case on Case Details screen
     And I am on Main Menu
     And I log out
 
@@ -296,7 +296,7 @@ Feature: 26 Case Details Screen
     And I select first matched transaction on EIM Search Transactions screen
     And I click on link with text: "Entities"
     And I click on link with text: "Transactions"
-    Then I can see that transaction with saved id is linked to case
+    Then I can see that transaction with saved id is linked to case on Case Details screen
     And I am on Main Menu
     And I log out
 
@@ -389,7 +389,7 @@ Feature: 26 Case Details Screen
       | Type/Sub-Type          | AML        |
       | Status                 | <Status>   |
       | Created Between (From) | 01/05/2020 |
-    And I open the first not locked case from the search results list
+    And I open the first not locked case from the search results list on All Cases screen
     Then I can see that case is in status "<Status>" on Case Details screen
     And I cannot see "Create Disclosure" button in Key Actions sections on Case Details screen
     And I am on Main Menu
@@ -422,7 +422,7 @@ Feature: 26 Case Details Screen
       | field                  | value      |
       | Status                 | <Status>   |
       | Created Between (From) | 01/05/2020 |
-    And I open the first not locked case from the search results list
+    And I open the first not locked case from the search results list on All Cases screen
     Then I can see that case is in status "<Status>" on Case Details screen
     And I cannot see "<Create FinCEN Disclosure>" button in Key Actions sections on Case Details screen
     And I am on Main Menu
