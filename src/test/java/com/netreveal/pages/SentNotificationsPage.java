@@ -2,6 +2,7 @@ package com.netreveal.pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -11,14 +12,18 @@ public class SentNotificationsPage extends CommonNetRevealPage<SentNotifications
         return new SentNotificationsPage().get();
     }
 
+    @FindBy(xpath = "(//td[contains(@class, 'ToUser')])[1]")
+    private WebElement sentToUserValueFromFirstRow;
+
+    @FindBy(xpath = "(//td[contains(@class, 'FirstLineOfNotification')])[1]")
+    private WebElement firstLineOfNotificationValueFromFirstRow;
+
     public String getSentToUserValueFromFirstRow() {
-        By xpath = By.xpath("(//td[contains(@class, 'ToUser')])[1]");
-        return driver.findElement(xpath).getText();
+        return sentToUserValueFromFirstRow.getText();
     }
 
     public String getFirstLineOfNotificationValueFromFirstRow() {
-        By xpath = By.xpath("(//td[contains(@class, 'FirstLineOfNotification')])[1]");
-        return driver.findElement(xpath).getText();
+        return firstLineOfNotificationValueFromFirstRow.getText();
     }
 
     public List<String> getValuesFromToUserColumn() {
