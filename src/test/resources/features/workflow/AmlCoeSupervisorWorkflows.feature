@@ -14,7 +14,7 @@ Feature: To check if AML alerts for Coe Alert Supervisor has correct AML workflo
 
   Background:
     Given I open NetReveal Environment
-    When I log into NetReveal as "test_aml_entity_alert_supervisor"
+    When I log into NetReveal as "test_aml_alert_supervisor"
     And I am on Main Menu
 
   Scenario: To check if AML alerts for Coe Alert Supervisor has correct AML workflow
