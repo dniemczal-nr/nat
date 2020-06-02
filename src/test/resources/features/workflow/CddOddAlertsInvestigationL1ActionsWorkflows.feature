@@ -17,7 +17,7 @@ Feature: As a CDD Investigator I want to perform Ready for Review for CDD/ODD Ca
     When I log into NetReveal as "test_cdd_investigator"
     And I am on Main Menu
     And I open menu item: "My Work->Get Next Alert"
-    Then I assert that the screen ID of the page contains: "CDD__iCDDAlertDetailsSM_v48"
+    Then I assert that the screen ID of the page contains: "AXAGC__iCDDAlertDetailsSM"
     And I assert that status of the alert is "New" on CDD Alert Details page
     When I click on "Assign to me" action button on CDD Alert Details page
     Then I assert that workflow action is completed successfully on CDD Alert Details page
@@ -37,7 +37,7 @@ Feature: As a CDD Investigator I want to perform Ready for Review for CDD/ODD Ca
       | Active/Inactive | Active                    |
       | Status          | Ready for review          |
     And I click on first not locked alert id link on All Alerts page
-    Then I assert that the screen ID of the page contains: "CDD__iCDDAlertDetailsSM_v48"
+    Then I assert that the screen ID of the page contains: "AXAGC__iCDDAlertDetailsSM"
     And I assert that status of the alert is "Ready for review" on CDD Alert Details page
     When I click on "Link alert to new CDD Case" action button on CDD Alert Details page
     Then I assert that the screen ID of the page contains: "EIM_SelectReasonAndComment_GetNextAlert_LinkAlToCase"

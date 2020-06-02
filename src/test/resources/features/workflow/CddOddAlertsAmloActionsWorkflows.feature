@@ -17,7 +17,7 @@ Feature: As a AMLO/Delegate (L3) I want to perform actions for CDD/ODD alerts
     When I log into NetReveal as "test_cdd_investigator"
     And I am on Main Menu
     And I open menu item: "My Work->Get Next Alert"
-    Then I assert that the screen ID of the page contains: "CDD__iCDDAlertDetailsSM_v48"
+    Then I assert that the screen ID of the page contains: "AXAGC__iCDDAlertDetailsSM"
     And I assert that status of the alert is "New" on CDD Alert Details page
     When I click on "Assign to me" action button on CDD Alert Details page
     Then I assert that workflow action is completed successfully on CDD Alert Details page
@@ -37,7 +37,7 @@ Feature: As a AMLO/Delegate (L3) I want to perform actions for CDD/ODD alerts
       | Active/Inactive | Active            |
       | Status          | Ready for review  |
     And I click on first not locked alert id link on All Alerts page
-    Then I assert that the screen ID of the page contains: "CDD__iCDDAlertDetailsSM_v48"
+    Then I assert that the screen ID of the page contains: "AXAGC__iCDDAlertDetailsSM"
     And I assert that status of the alert is "Ready for review" on CDD Alert Details page
     When I click on "Approve to L2" action button on CDD Alert Details page
     Then I assert that the screen ID of the page contains: "EIM_Alert_Assign"
@@ -83,12 +83,12 @@ Feature: As a AMLO/Delegate (L3) I want to perform actions for CDD/ODD alerts
       | Active/Inactive | Active           |
       | Status          | Ready for review |
     And I click on first not locked alert id link on All Alerts page
-    Then I assert that the screen ID of the page contains: "CDD__iCDDAlertDetailsSM_v48"
+    Then I assert that the screen ID of the page contains: "AXAGC__iCDDAlertDetailsSM"
     And I assert that status of the alert is "Ready for review" on CDD Alert Details page
     When I click on "Re-work required" action button on CDD Alert Details page
     Then I assert that the screen ID of the page contains: "EIM_SelectReasonAndComment_Edit"
     When I enter a comment "automated test" and submit on Action Comment section
-    Then I assert that the screen ID of the page contains: "CDD__iCDDAlertDetailsSM_v48"
+    Then I assert that the screen ID of the page contains: "AXAGC__iCDDAlertDetailsSM"
     And I assert that status of the alert is "Under Investigation" on CDD Alert Details page
     When I click Audit button on WLM Alert Details Page
     Then I assert that the screen ID of the page contains: "EIM_Alert_AuditLog"
