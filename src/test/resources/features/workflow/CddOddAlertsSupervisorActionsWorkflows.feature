@@ -20,7 +20,7 @@ Feature: As a Local Entity Supervisor I want to perform actions for CDD/ODD aler
     When I log into NetReveal as "test_cdd_investigator"
     And I am on Main Menu
     And I open menu item: "My Work->Get Next Alert"
-    Then I assert that the screen ID of the page contains: "CDD__iCDDAlertDetailsSM_v48"
+    Then I assert that the screen ID of the page contains: "AXAGC__iCDDAlertDetailsSM"
     And I assert that status of the alert is "New" on CDD Alert Details page
     When I click on "Assign to me" action button on CDD Alert Details page
     Then I assert that workflow action is completed successfully on CDD Alert Details page
@@ -35,7 +35,7 @@ Feature: As a Local Entity Supervisor I want to perform actions for CDD/ODD aler
     When I log into NetReveal as "test_cdd_investigator_odd_queues"
     And I am on Main Menu
     And I open menu item: "My Work->Get Next Alert"
-    Then I assert that the screen ID of the page contains: "CDD__iCDDAlertDetailsSM_v48"
+    Then I assert that the screen ID of the page contains: "AXAGC__iCDDAlertDetailsSM"
     And I assert that status of the alert is "New" on CDD Alert Details page
     When I click on "Assign to me" action button on CDD Alert Details page
     Then I assert that workflow action is completed successfully on CDD Alert Details page
@@ -57,14 +57,14 @@ Feature: As a Local Entity Supervisor I want to perform actions for CDD/ODD aler
       | Active/Inactive | Active           |
       | Status          | Ready for review |
     And I click on first not locked alert id link on All Alerts page
-    Then I assert that the screen ID of the page contains: "CDD__iCDDAlertDetailsSM_v48"
+    Then I assert that the screen ID of the page contains: "AXAGC__iCDDAlertDetailsSM"
     And I assert that status of the alert is "Ready for review" on CDD Alert Details page
     When I click on "Close Accept" action button on CDD Alert Details page
     Then I assert that the screen ID of the page contains: "EIM_SelectReasonAndComment_GetNextAlert"
     When I select Stay on this alert on Select Reason and Comment page
     And I enter a comment "automated test" and submit on Action Comment section
     Then I assert that status of the alert is "Closed Accepted" on CDD Alert Details page
-    And I assert that the screen ID of the page contains: "CDD__iCDDAlertDetailsSM_v48"
+    And I assert that the screen ID of the page contains: "AXAGC__iCDDAlertDetailsSM"
     And I log out
 
     Examples:
@@ -77,7 +77,7 @@ Feature: As a Local Entity Supervisor I want to perform actions for CDD/ODD aler
     When I log into NetReveal as "test_cdd_investigator"
     And I am on Main Menu
     And I open menu item: "My Work->Get Next Alert"
-    Then I assert that the screen ID of the page contains: "CDD__iCDDAlertDetailsSM_v48"
+    Then I assert that the screen ID of the page contains: "AXAGC__iCDDAlertDetailsSM"
     And I assert that status of the alert is "New" on CDD Alert Details page
     When I click on "Assign to me" action button on CDD Alert Details page
     Then I assert that workflow action is completed successfully on CDD Alert Details page
@@ -92,7 +92,7 @@ Feature: As a Local Entity Supervisor I want to perform actions for CDD/ODD aler
     When I log into NetReveal as "test_cdd_investigator_odd_queues"
     And I am on Main Menu
     And I open menu item: "My Work->Get Next Alert"
-    Then I assert that the screen ID of the page contains: "CDD__iCDDAlertDetailsSM_v48"
+    Then I assert that the screen ID of the page contains: "AXAGC__iCDDAlertDetailsSM"
     And I assert that status of the alert is "New" on CDD Alert Details page
     When I click on "Assign to me" action button on CDD Alert Details page
     Then I assert that workflow action is completed successfully on CDD Alert Details page
@@ -114,7 +114,7 @@ Feature: As a Local Entity Supervisor I want to perform actions for CDD/ODD aler
       | Active/Inactive | Active           |
       | Status          | Ready for review |
     And I click on first not locked alert id link on All Alerts page
-    Then I assert that the screen ID of the page contains: "CDD__iCDDAlertDetailsSM_v48"
+    Then I assert that the screen ID of the page contains: "AXAGC__iCDDAlertDetailsSM"
     And I assert that status of the alert is "Ready for review" on CDD Alert Details page
     When I click on "<Action>" action button on CDD Alert Details page
     Then I assert that the screen ID of the page contains: "EIM_SelectReasonAndComment_GetNextAlert_LinkAlToCase"
@@ -158,7 +158,7 @@ Feature: As a Local Entity Supervisor I want to perform actions for CDD/ODD aler
       | Reason       | Further Investigation on Case |
     When I click Case Details button on Case Audit Log page
     And I open first alert from the list of current alerts on CDD Case Details page
-    Then I assert that the screen ID of the page contains: "CDD__iCDDAlertDetailsSM_v48"
+    Then I assert that the screen ID of the page contains: "AXAGC__iCDDAlertDetailsSM"
     And I assert that status of the alert is "Linked/Confirmed" on CDD Alert Details page
     When I click on Audit button on CDD Alert Details page
     Then I assert that the screen ID of the page contains: "EIM_Alert_AuditLog"
@@ -191,7 +191,7 @@ Feature: As a Local Entity Supervisor I want to perform actions for CDD/ODD aler
     When I log into NetReveal as "test_cdd_investigator"
     And I am on Main Menu
     And I open menu item: "My Work->Get Next Alert"
-    Then I assert that the screen ID of the page contains: "CDD__iCDDAlertDetailsSM_v48"
+    Then I assert that the screen ID of the page contains: "AXAGC__iCDDAlertDetailsSM"
     And I assert that status of the alert is "New" on CDD Alert Details page
     When I click on "Assign to me" action button on CDD Alert Details page
     Then I assert that workflow action is completed successfully on CDD Alert Details page
@@ -207,7 +207,7 @@ Feature: As a Local Entity Supervisor I want to perform actions for CDD/ODD aler
     When I log into NetReveal as "test_cdd_investigator_odd_queues"
     And I am on Main Menu
     And I open menu item: "My Work->Get Next Alert"
-    Then I assert that the screen ID of the page contains: "CDD__iCDDAlertDetailsSM_v48"
+    Then I assert that the screen ID of the page contains: "AXAGC__iCDDAlertDetailsSM"
     And I assert that status of the alert is "New" on CDD Alert Details page
     When I click on "Assign to me" action button on CDD Alert Details page
     Then I assert that workflow action is completed successfully on CDD Alert Details page
@@ -229,7 +229,7 @@ Feature: As a Local Entity Supervisor I want to perform actions for CDD/ODD aler
       | Active/Inactive | Active           |
       | Status          | Ready for review |
     And I click on first not locked alert id link on All Alerts page
-    Then I assert that the screen ID of the page contains: "CDD__iCDDAlertDetailsSM_v48"
+    Then I assert that the screen ID of the page contains: "AXAGC__iCDDAlertDetailsSM"
     And I assert that status of the alert is "Ready for review" on CDD Alert Details page
     When I click on "<Action>" action button on CDD Alert Details page
     Then I assert that the screen ID of the page contains: "EIM_SelectReasonAndComment_GetNextAlert_LinkAlToCase"
@@ -264,7 +264,7 @@ Feature: As a Local Entity Supervisor I want to perform actions for CDD/ODD aler
       | Reason       | Alert must be Reported                                           |
     When I click Case Details button on Case Audit Log page
     And I open first alert from the list of current alerts on CDD Case Details page
-    Then I assert that the screen ID of the page contains: "CDD__iCDDAlertDetailsSM_v48"
+    Then I assert that the screen ID of the page contains: "AXAGC__iCDDAlertDetailsSM"
     And I assert that status of the alert is "Linked/Confirmed" on CDD Alert Details page
     When I click on Audit button on CDD Alert Details page
     Then I assert that the screen ID of the page contains: "EIM_Alert_AuditLog"
@@ -304,12 +304,12 @@ Feature: As a Local Entity Supervisor I want to perform actions for CDD/ODD aler
       | Active/Inactive | Active           |
       | Status          | Linked/Confirmed |
     And I click on first not locked alert id link on All Alerts page
-    Then I assert that the screen ID of the page contains: "CDD__iCDDAlertDetailsSM_v48"
+    Then I assert that the screen ID of the page contains: "AXAGC__iCDDAlertDetailsSM"
     And I assert that status of the alert is "Linked/Confirmed" on CDD Alert Details page
     When I click on "<Action>" action button on CDD Alert Details page
     Then I assert that the screen ID of the page contains: "EIM_SelectReasonAndComment_Edit"
     When I enter a comment "AT unlinking alert from case" and submit on Action Comment section
-    Then I assert that the screen ID of the page contains: "CDD__iCDDAlertDetailsSM_v48"
+    Then I assert that the screen ID of the page contains: "AXAGC__iCDDAlertDetailsSM"
     And I assert that status of the alert is "Closed Accepted" on CDD Alert Details page
     When I click on Audit button on CDD Alert Details page
     Then I assert that the screen ID of the page contains: "EIM_Alert_AuditLog"
