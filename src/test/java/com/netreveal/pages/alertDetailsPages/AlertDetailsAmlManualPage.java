@@ -23,9 +23,6 @@ public class AlertDetailsAmlManualPage extends AlertDetailsPage<AlertDetailsAmlM
     @FindBy(xpath = "//a[contains(@id,\"PeopleAndDates\")]")
     private WebElement peopleAndDatesDivider;
 
-    @FindBy(id = "outerSectionEIM_AlertKeyAction")
-    private WebElement keyActionSection;
-
     @FindBy(xpath = "//a[contains(@id, \"Notes\")][contains(@id, \"tab\")]")
     private WebElement notesTab;
 
@@ -46,6 +43,18 @@ public class AlertDetailsAmlManualPage extends AlertDetailsPage<AlertDetailsAmlM
 
     @FindBy(id = "EIM_buttonSection_14_AlertsEIM_Toolbar_Item_1683_button50_spanicon")
     private WebElement toolbarMyCases;
+
+    @FindBy(xpath = "//textarea[@name=\"ALERT_TEXT\"]")
+    private WebElement description;
+
+    @FindBy(xpath = "//input[@name=\"DUE_DATE\")]")
+    private WebElement dueDate;
+
+    @FindBy(xpath = "//select[@name=\"ORGUNIT_ID\")]")
+    private WebElement organizationUnit;
+
+    @FindBy(xpath = "//span[contains(@id,\"Save_spanicon\")]")
+    private WebElement saveButton;
 
     @FindBy(xpath = "//span[contains(@class, 'CaseName')]//b")
     private WebElement caseName;
@@ -113,11 +122,6 @@ public class AlertDetailsAmlManualPage extends AlertDetailsPage<AlertDetailsAmlM
     }
 
     @Override
-    public boolean isKeyActionButtonDisplayed(String buttonText) {
-        return false;
-    }
-
-    @Override
     public boolean isTabPresent(String tabName) {
         return false;
     }
@@ -165,9 +169,12 @@ public class AlertDetailsAmlManualPage extends AlertDetailsPage<AlertDetailsAmlM
     }
 
     @Override
-    public void clickKeyActionButton(String buttonText) {
-        waits.waitForElementVisibility(keyActionSection);
-        keyActionSection.findElement(By.linkText(buttonText)).click();
+    public void openAlertsCase() {
+        openTab("Alert Details");
+        waits.waitForElementVisibility(alertsId);
+        if (utils.isElementPresent(caseName)) {
+            caseName.click();
+        }
     }
 
     @Override
@@ -176,5 +183,45 @@ public class AlertDetailsAmlManualPage extends AlertDetailsPage<AlertDetailsAmlM
 
     @Override
     public void maximizeSection(String section) {
+    }
+
+    public void editAlert(String field, String newFieldValue) {
+        openManualAlertDetailsSection();
+        waits.waitForElementVisibility(alertsId);
+        switch (field) {
+            case "Description":
+                description.clear();
+                description.sendKeys(newFieldValue);
+                break;
+            case "Due Date":
+                dueDate.clear();
+                dueDate.sendKeys(newFieldValue);
+                break;
+            case "Organization Unit":
+                utils.selectElementByVisibleText(organizationUnit, newFieldValue);
+                break;
+            default:
+                System.out.println("Choose field to edit");
+        }
+        saveButton.click();
+        waitForProcessingToFinish();
+    }
+
+    public String getAlertsDescription() {
+        openManualAlertDetailsSection();
+        waits.waitForElementVisibility(description);
+        return description.getText();
+    }
+
+    public String getAlertsOrgUnit() {
+        openManualAlertDetailsSection();
+        waits.waitForElementVisibility(organizationUnit);
+        return organizationUnit.getText();
+    }
+
+    public String getAlertsDueDate() {
+        openManualAlertDetailsSection();
+        waits.waitForElementVisibility(dueDate);
+        return dueDate.getText();
     }
 }

@@ -49,6 +49,6 @@ public class CreateCase {
     }
 
     public String getName() {
-        return name;
+        return Optional.ofNullable(name).orElse("");
     }
 }

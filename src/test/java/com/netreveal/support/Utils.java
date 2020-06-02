@@ -24,6 +24,13 @@ import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
+import java.io.*;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.time.LocalDate;
+import java.util.*;
+import java.util.stream.Collectors;
 import javax.jms.*;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
@@ -35,13 +42,6 @@ import javax.xml.transform.stream.StreamResult;
 import javax.xml.xpath.XPath;
 import javax.xml.xpath.XPathConstants;
 import javax.xml.xpath.XPathFactory;
-import java.io.*;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.time.LocalDate;
-import java.util.*;
-import java.util.stream.Collectors;
 
 import static com.util.Config.getNordeaQaPassword;
 import static com.util.Config.getNordeaQaUsername;
@@ -147,7 +147,7 @@ public class Utils extends BasePage<Utils> {
     }
 
     public void callScreen(String menuOption) {
-        List<String> menuPath = new ArrayList<String>(Arrays.asList(menuOption.split("->")));
+        List<String> menuPath = new ArrayList<>(Arrays.asList(menuOption.split("->")));
         for (int i = 0; i <= menuPath.size() - 1; i++) {
             if (i == 0) {
                 waits.waitForElementToBeClickable(By.linkText(menuPath.get(i)));

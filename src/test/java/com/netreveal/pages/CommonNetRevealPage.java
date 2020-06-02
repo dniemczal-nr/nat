@@ -13,20 +13,43 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     public ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     public Utils utils = new Utils();
     public Waits waits = new Waits();
+
     @FindBy(xpath = "//h1[contains(@id, \"content\")]")
     private WebElement header;
+
     @FindBy(id = "screenId")
     private WebElement footer;
+
     @FindBy(xpath = "//button[@title=\"Search\"]")
     private WebElement ftsSearchButton;
+
     @FindBy(name = "FTS_SEARCH_TEXT")
     private WebElement ftsSearchTextBox;
+
     @FindBy(xpath = "//div[contains(@class,\"error\")]")
     private WebElement error;
+
     @FindBy(xpath = "//div[contains(@class,\"success\")]")
     private WebElement success;
+
     @FindBy(xpath = "//div[contains(@class,\"processing\")]")
     private WebElement processing;
+
+    @FindBy(xpath = "//div[@class=\"warning\"]")
+    private WebElement warning;
+
+    @FindBy(xpath = "//a[@id=\"back\"]")
+    private WebElement backButton;
+
+    @FindBy(xpath = "//a[contains(@title,\"Refresh\")]")
+    private WebElement refreshButton;
+
+    @FindBy(xpath = "//div[contains(text(), 'Workflow')]")
+    private WebElement statusOfWorkflowAction;
+
+    public WebElement getBackButton() {
+        return backButton;
+    }
 
     public static CommonNetRevealPage initCommonNetRevealPage() {
         return (CommonNetRevealPage) new CommonNetRevealPage().get();
@@ -71,6 +94,14 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
         return processing;
     }
 
+    public WebElement getWarning() {
+        return warning;
+    }
+
+    public void refreshPage() {
+        waits.waitForElementToBeClickableAndClick(refreshButton);
+    }
+
     public void searchUsingFreeTextSearch(String name) {
         getFtsSearchButton().click();
         getFtsSearchTextBox().clear();
@@ -92,5 +123,18 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
 
     public void clickBackButton() {
         waits.waitForElementToBeClickableAndClick(By.xpath("//img[contains(@src, \"back.png\")]"));
+    }
+
+    public String getPageFooter() {
+        return getFooter().getText();
+    }
+
+    public String getStatusOfWorkflowAction() {
+        utils.isElementPresent(statusOfWorkflowAction);
+        return statusOfWorkflowAction.getAttribute("class");
+    }
+
+    public void goToThePreviousPage() {
+        waits.waitForElementToBeClickableAndClick(backButton);
     }
 }

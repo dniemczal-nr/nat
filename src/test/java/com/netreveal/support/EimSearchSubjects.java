@@ -1,7 +1,7 @@
 package com.netreveal.support;
 
 public class EimSearchSubjects {
-    String customerType = "";
+    private String customerType = "";
 
     public void setValues(String field, String value) {
         switch (field) {

@@ -15,12 +15,6 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
         return new AlertDetailsWlmSwiftPage().get();
     }
 
-    @FindBy(id = "outerSectionWLM_RTAlertDetails_KeyActions_EimInt")
-    private WebElement topKeyActionSection;
-
-    @FindBy(id = "outerSectionWLM_RTAlertDetails_KeyActions_EimInt_1")
-    private WebElement bottomKeyActionSection;
-
     @FindBy(xpath = "//div[contains(@id,\"outerSection\")][contains(@id,\"MessageDetails\")]")
     private WebElement alertDetailsSection;
 
@@ -87,6 +81,9 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
     @FindBy(xpath = "//span[contains(@id,\"AllMatches\")][text()=\"Exclude\"]")
     private WebElement excludeButton;
 
+    @FindBy(xpath = "//span[contains(@class,\"fieldspan\")][contains(@class,\"CaseName\")]")
+    private WebElement caseName;
+
     @FindBy(xpath = "//a[contains(@id,\"RelatedAlerts\")][contains(@id,\"tab\")]")
     private WebElement relatedAlertsTab;
 
@@ -96,37 +93,23 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
     @FindBy(id = "WLM_AlertDetails_Toolbar_1EIM_Toolbar_Item_1683_button_150")
     private WebElement toolbarMyCases;
 
+    @Override
     public String getAlertsId() {
         waits.waitForElementVisibility(alertsId);
         return alertsId.getText();
     }
 
+    @Override
     public String getAlertsStatus() {
         waits.waitForElementVisibility(alertsStatus);
         return alertsStatus.getText();
     }
 
     @Override
-    public boolean isKeyActionButtonDisplayed(String buttonText) {
-        return isKeyActionButtonDisplayedOnTopSection(buttonText)
-                | isKeyActionButtonDisplayedOnBottomSection(buttonText);
-    }
-
-    public boolean isKeyActionButtonDisplayedOnTopSection(String buttonText) {
-        try {
-            waits.waitForElementVisibility(topKeyActionSection, 5);
-            return utils.isElementPresent(topKeyActionSection.findElement(By.linkText(buttonText)));
-        } catch (Exception e) {
-            return false;
-        }
-    }
-
-    public boolean isKeyActionButtonDisplayedOnBottomSection(String buttonText) {
-        try {
-            waits.waitForElementVisibility(bottomKeyActionSection, 5);
-            return utils.isElementPresent(bottomKeyActionSection.findElement(By.linkText(buttonText)));
-        } catch (Exception e) {
-            return false;
+    public void openAlertsCase() {
+        waits.waitForElementVisibility(alertsId);
+        if (utils.isElementPresent(caseName)) {
+            caseName.click();
         }
     }
 
@@ -153,6 +136,15 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
             }
         }
         return found;
+    }
+
+    public boolean isKeyActionButtonDisplayedOnTopSection(String buttonText) {
+        waits.waitForElementVisibility(topKeyActionsSection);
+        try {
+            return utils.isElementPresent(topKeyActionsSection.findElement(By.linkText(buttonText)));
+        } catch (Exception e) {
+            return false;
+        }
     }
 
     @Override
@@ -197,12 +189,6 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
     }
 
     @Override
-    public void clickKeyActionButton(String buttonText) {
-        waits.waitForElementVisibility(bottomKeyActionSection);
-        bottomKeyActionSection.findElement(By.linkText(buttonText)).click();
-    }
-
-    @Override
     public boolean isElementPresent(String element) {
         boolean isPresent = false;
         element = element.toLowerCase();
@@ -223,7 +209,7 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
                 isPresent = utils.isElementPresent(outcomeSection);
                 break;
             case "bottom key action section":
-                isPresent = utils.isElementPresent(bottomKeyActionSection);
+                isPresent = utils.isElementPresent(bottomKeyActionsSection);
                 break;
             default:
                 System.out.println("Available buttons: Outcome, Exclude, Add Note");
@@ -268,7 +254,7 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
                 utils.maximiseSection(allMatchesSection);
                 break;
             case "top key section":
-                utils.maximiseSection(topKeyActionSection);
+                utils.maximiseSection(topKeyActionsSection);
                 break;
             case "alert details section":
                 utils.maximiseSection(alertDetailsSection);

@@ -12,22 +12,31 @@ import java.util.Map;
 public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     @FindBy(id = "EIM_SearchCustomer__EIM_SearchCustomerName_7")
     private WebElement customerNameField;
+
     @FindBy(xpath = "//td[contains(@class,\"CUSTOMER_NAME\")][1]/a")
     private WebElement firstMatchingCustomerName;
+
     @FindBy(xpath = "//td[contains(@class,\"ALERT_IDENTIFIER\")][1]/a")
     private WebElement firstMatchingAlertIdentifier;
+
     @FindBy(id = "Search_spanicon")
     private WebElement searchButton;
+
     @FindBy(id = "EIM_SearchCustomer__EIM_SearchCustomerSourceRefId")
     private WebElement customerIdField;
+
     @FindBy(id = "EIM_SubjectDetAlertsHeadAlertstab")
     private WebElement alertsTab;
+
     @FindBy(id = "EIM_CustomerAlerts_AllAlerts_interactiveListTable_EIM_AlertShortDescription_filterCell_0")
     private WebElement descriptionFilter;
+
     @FindBy(id = "EIM_CustomerAlerts_AllAlerts_interactiveListTable_processing")
     private WebElement allAlertsTableProcessing;
+
     @FindBy(xpath = "//table[contains(@id, 'Disclosure')]//tbody")
     private WebElement disclosuresTableBody;
+
     @FindBy(xpath = "//table[contains(@id, 'Disclosure')]//thead")
     private WebElement disclosuresTableHead;
 

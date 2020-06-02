@@ -33,9 +33,7 @@ public class EimSearchDisclosuresPage extends CommonNetRevealPage<EimSearchDiscl
         searchButton.click();
     }
 
-    /**
-     * In progress
-     */
+
     public void openFirstNotLockedCase() {
         waits.waitForElementVisibility(matchingDisclosures);
         boolean found = false;

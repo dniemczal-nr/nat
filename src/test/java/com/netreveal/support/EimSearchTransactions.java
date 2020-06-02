@@ -1,9 +1,8 @@
 package com.netreveal.support;
 
 public class EimSearchTransactions {
-    String valueFrom = "";
-    String valueTo = "";
-
+    private String valueFrom = "";
+    private String valueTo = "";
 
     public void setValues(String field, String value) {
         switch (field) {

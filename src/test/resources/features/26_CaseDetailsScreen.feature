@@ -3,24 +3,26 @@
 @26
 @CaseDetailsScreen
 @NetReveal
-@NetRevealSanity
-@P1
-@Workflows
-@Screens
+@Cases
 
 Feature: 26 Case Details Screen
 
+  Background:
+    Given I open NetReveal Environment
+
   @26-1
+  @P1
+  @Workflows
+  @NetRevealSanity
   @Sanctions&PEP
   @ActionClose
   @ActionReOpen
   @Positive
   Scenario: 26-1 Close and re-open Sanctions & PEP case
-    Given I open NetReveal Environment
-    And I log into NetReveal as "admin"
+    When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->Create Case"
-    When I create a new case with the following data:
+    And I create a new case with the following data:
       | field             | value               |
       | Name              | testCasePep         |
       | Description       | testCasePep         |
@@ -28,7 +30,7 @@ Feature: 26 Case Details Screen
       | Organization Unit | Nordea Bank Finland |
       | Due Date          | 01/01/2022          |
     And In Key Actions section I click on "Assign" button on Case Details screen
-    And I search for "admin lastname" Name in Find User section
+    And I search for "admin lastname" Name in Find User section on EIM Search User screen
     And I click on link with text: "admin lastname"
     And I populate mandatory fields on Action Comment Section and click Save button
     Then I assert that Case is assigned to "admin lastname"
@@ -48,11 +50,10 @@ Feature: 26 Case Details Screen
   @ActionCreateFinCenDisclosure
   @Positive
   Scenario: 26-2 Filtering Transactions case workflow
-    Given I open NetReveal Environment
-    And I log into NetReveal as "admin"
+    When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->Create Case"
-    When I create a new case with the following data:
+    And I create a new case with the following data:
       | field             | value               |
       | Name              | testCasePep         |
       | Description       | testCasePep         |
@@ -60,7 +61,7 @@ Feature: 26 Case Details Screen
       | Organization Unit | Nordea Bank Finland |
       | Due Date          | 01/01/2022          |
     And In Key Actions section I click on "Assign" button on Case Details screen
-    And I search for "admin lastname" Name in Find User section
+    And I search for "admin lastname" Name in Find User section on EIM Search User screen
     And I click on link with text: "admin lastname"
     And I populate mandatory fields on Action Comment Section and click Save button
     Then I assert that Case is assigned to "admin lastname"
@@ -76,22 +77,24 @@ Feature: 26 Case Details Screen
     Then I log out
 
   @26-3
+  @P1
+  @Workflows
+  @NetRevealSanity
   @Aml
   @ActionLinkToANewMinorGroup
   @Positive
   Scenario: 26-3 Link an AML - Suspicious Activity case to a New Minor Group
-    Given I open NetReveal Environment
-    And I log into NetReveal as "admin"
+    When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->Create Case"
-    When I create a new case with the following data:
+    And I create a new case with the following data:
       | field             | value                     |
       | Name              | testCaseAmlSa             |
       | Description       | testCaseAmlSa             |
       | Type/Sub-Type     | AML - Suspicious Activity |
       | Organization Unit | Nordea Bank Finland       |
     And In Key Actions section I click on "Assign" button on Case Details screen
-    And I search for "admin lastname" Name in Find User section
+    And I search for "admin lastname" Name in Find User section on EIM Search User screen
     And I click on link with text: "admin lastname"
     And I populate mandatory fields on Action Comment Section and click Save button
     Then I assert that Case is assigned to "admin lastname"
@@ -110,9 +113,9 @@ Feature: 26 Case Details Screen
     When I am on Main Menu
     Then I log out
 
-
-  @26-4
   @ignore
+  @26-4
+  @P2
   @EIM
   @ManualCase
   @NetRevealSanity
@@ -123,23 +126,24 @@ Feature: 26 Case Details Screen
   @MyCases
   @Functional
   @NetReveal
-  @P2
-  Scenario: 26-4 Verify possibility of manually creating a case in EIM from My Cases menu item
-    Given I open NetReveal Environment
-    And I log into NetReveal as "admin"
+  @ActionOnSave
+  @EBE000320-1428
+  Scenario: Verify possibility of manually creating a case in EIM from My Cases menu item
+    When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->Create Case"
     When I create a new case with the following data:
       | field             | value                     |
-      | Name              | AutoTestCase[26-2]        |
+      | Name              | AutoTestCase[26-4]        |
       | Description       | testest                   |
       | Type/Sub-Type     | Filtering Transactions    |
       | Organization Unit | Nordea Bank Denmark - CBB |
       | Due Date          | 01/01/2022                |
     Then I see "CFG-20009 - Workflow action completed" success message
+    And I assert that the title of the page contains: "AutoTestCase[2]"
     When I note case name on Case Details screen
     And In Key Actions section I click on "Assign" button on Case Details screen
-    And I search for "admin lastname" Name in Find User section
+    And I search for "admin lastname" Name in Find User section on EIM Search User screen
     And I click on link with text: "admin lastname"
     And I populate mandatory fields on Action Comment Section and click Save button
     Then I assert that Case is assigned to "admin lastname"
@@ -154,6 +158,82 @@ Feature: 26 Case Details Screen
     And I populate mandatory fields on Action Comment Section and click Save button
     Then I can see selected alert in Current Alerts tab on Case Details screen
 
+  @ignore
+  @26-5
+  @P2
+  @Aml
+  @Positive
+  @Workflows
+  @EBE000320-1520
+  Scenario Outline: 26-5 Verify that logged user with <User 2 Role> role is able to to see cases in status 'Case QA'
+    When I log into NetReveal as "<User 1 Role>"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Cases->Create Case"
+    And I create a new case with the following data:
+      | field             | value               |
+      | Name              | <Case Name>         |
+      | Description       | <Case Name>         |
+      | Type/Sub-Type     | <Type/Sub-Type>     |
+      | Organization Unit | <Organization Unit> |
+      | Risk              | High                |
+    And In Key Actions section I click on "Close" button on Case Details screen
+    And I populate mandatory fields on Action Comment Section and click Save button
+    And I am on Main Menu
+    And I log out
+    And I log into NetReveal as "<User 2 Role>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Cases"
+    And I provide and submit a search criteria on All Cases screen:
+      | field             | value               |
+      | Case Name         | <Case Name>         |
+      | Status            | Case QA             |
+      | Type/Sub-Type     | <Type/Sub-Type>     |
+      | Organization Unit | <Organization Unit> |
+    Then I see at least one case in Matching Cases section on All Cases screen
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | User 1 Role | User 2 Role           | Case Name       | Type/Sub-Type             | Organization Unit   |
+      | admin       | AML Quality Assurance | testAmlSaCaseQa | AML - Suspicious Activity | Nordea Bank Finland |
+
+  @ignore
+  @26-6
+  @P2
+  @Aml
+  @Negative
+  @Workflows
+  @KeyActionsSection
+  @EBE000320-1520
+  Scenario Outline: 26-6 Verify that user logged with <User 2 Role> role can't perform any workflow action on cases
+    When I log into NetReveal as "<User 1 Role>"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Cases->Create Case"
+    And I create a new case with the following data:
+      | field             | value               |
+      | Name              | <Case Name>         |
+      | Description       | <Case Name>         |
+      | Type/Sub-Type     | <Type/Sub-Type>     |
+      | Organization Unit | <Organization Unit> |
+    And I am on Main Menu
+    And I log out
+    And I log into NetReveal as "<User 2 Role>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Cases"
+    And I provide and submit a search criteria on All Cases screen:
+      | field             | value               |
+      | Case Name         | <Case Name>         |
+      | Type/Sub-Type     | <Type/Sub-Type>     |
+      | Organization Unit | <Organization Unit> |
+    And I open the first not locked case from the search results list on All Cases screen
+    Then Key Actions section is empty on Case Details screen
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | User 1 Role | User 2 Role   | Case Name             | Type/Sub-Type             | Organization Unit   |
+      | admin       | AML Read-Only | testAmlSaCaseReadOnly | AML - Suspicious Activity | Nordea Bank Finland |
+
   @26-7
   @EBE000320-1218
   @Positive
@@ -163,7 +243,6 @@ Feature: 26 Case Details Screen
   @NetReveal
   @P2
   Scenario: 26-7 Verify that logged user can Link Customer to AML Case
-    Given I open NetReveal Environment
     And I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->Create Case"

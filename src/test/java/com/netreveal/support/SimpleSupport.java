@@ -21,6 +21,7 @@ public class SimpleSupport {
     private CreateCase createCase;
     private EimSearchAlerts eimSearchAlerts;
     private EimSearchCases eimSearchCases;
+    private MyAlerts myAlerts;
     private UserRole userRole;
     private UserGroup userGroup;
     private StandardListRow standardListRow;
@@ -57,6 +58,19 @@ public class SimpleSupport {
             String field = aList.get("field");
             String value = aList.get("value");
             user.setValues(field, value);
+        }
+    }
+
+    public MyAlerts getMyAlerts() {
+        return myAlerts;
+    }
+
+    public void setMyAlerts(List<Map<String, String>> list) {
+        myAlerts = new MyAlerts();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            allAlerts.setValues(field, value);
         }
     }
 
