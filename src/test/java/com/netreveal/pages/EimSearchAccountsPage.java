@@ -1,6 +1,6 @@
 package com.netreveal.pages;
 
-import com.netreveal.support.EimSearchAccounts;
+import com.netreveal.support.pages.EimSearchAccounts;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;

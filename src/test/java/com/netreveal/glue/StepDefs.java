@@ -20,7 +20,7 @@ import com.netreveal.pages.userPages.UserDetailsPage;
 import com.netreveal.pages.userPages.UserGroupDetailsPage;
 import com.netreveal.pages.userPages.UserRoleDetailsPage;
 import com.netreveal.support.*;
-import com.util.Config;
+import com.netreveal.support.pages.User;
 import cucumber.api.DataTable;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
@@ -111,48 +111,13 @@ public class StepDefs {
 
     @Then("^I am on the NetReveal LoginPage$")
     public void iAmOnTheNetRevealLoginPage() {
-        assertThat(loginPage.getLoginFormTitle())
-                .contains("Login");
+        assertThat(loginPage.getLoginFormTitle()).contains("Login");
     }
 
     @When("^I log into NetReveal as \"(.*)\"$")
-    public void iLogIntoNetRevealAs(String userType) {
-        switch (userType) {
-            case "admin":
-                loginPage.loginToNetReveal(Config.getUserDataAdminUsername(),
-                        Config.getUserDataAdminPassword(), 3);
-                break;
-            case "amlinvestigator":
-                loginPage.loginToNetReveal(Config.getUserDataAmlInvestigatorUsername(),
-                        Config.getUserDataAmlInvestigatorPassword(), 3);
-                break;
-            case "AML Investigator":
-                loginPage.loginToNetReveal(Config.getUserDataAmlInvestigatorUsername(),
-                        Config.getUserDataAmlInvestigatorPassword(), 3);
-                break;
-            case "MLRO":
-                loginPage.loginToNetReveal(Config.getUserDataMlroUsername(),
-                        Config.getUserDataMlroPassword(), 3);
-                break;
-            case "WLM Real-Time L1 Investigator (4-eyes ON)":
-                loginPage.loginToNetReveal(Config.getUserDataWlmRtL1Investigator4EyesOnUsername(),
-                        Config.getUserDataWlmRtL1Investigator4EyesOnPassword(), 3);
-                break;
-            case "WLM Real-Time L1 Investigator (4-eyes OFF)":
-                loginPage.loginToNetReveal(Config.getUserDataWlmRtL1Investigator4EyesOffUsername(),
-                        Config.getUserDataWlmRtL1Investigator4EyesOffPassword(), 3);
-                break;
-            case "WLM Real-Time L1 Investigator 4-eyes Required":
-                loginPage.loginToNetReveal(Config.getUserDataWlmRtL1Investigator4EyesRequiredUsername(),
-                        Config.getUserDataWlmRtL1Investigator4EyesRequiredPassword(), 3);
-                break;
-            case "WLM Real-Time L1 Supervisor":
-                loginPage.loginToNetReveal(Config.getUserDataWlmRtL1SupervisorUsername(),
-                        Config.getUserDataWlmRtL1SupervisorPassword(), 3);
-                break;
-            default:
-                throw new IllegalArgumentException("Enter the correct user type: [admin, amlinvestigator]");
-        }
+    public void iLogIntoNetRevealAs(String userName) {
+        simpleSupport = new SimpleSupport();
+        simpleSupport.getLoginHelper().loginAsUser(userName, loginPage);
     }
 
     @When("^I am on Main Menu")

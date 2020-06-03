@@ -1,6 +1,6 @@
 package com.netreveal.pages;
 
-import com.netreveal.support.EimAuditLogSearch;
+import com.netreveal.support.pages.EimAuditLogSearch;
 import com.netreveal.support.Utils;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;

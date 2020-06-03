@@ -1,5 +1,8 @@
 package com.netreveal.support;
 
+import com.netreveal.support.glue.LoginHelper;
+import com.netreveal.support.pages.*;
+
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
@@ -70,7 +73,7 @@ public class SimpleSupport {
         for (Map<String, String> aList : list) {
             String field = aList.get("field");
             String value = aList.get("value");
-            allAlerts.setValues(field, value);
+            myAlerts.setValues(field, value);
         }
     }
 
@@ -349,5 +352,9 @@ public class SimpleSupport {
                 break;
             }
         }
+    }
+
+    public LoginHelper getLoginHelper() {
+        return new LoginHelper();
     }
 }

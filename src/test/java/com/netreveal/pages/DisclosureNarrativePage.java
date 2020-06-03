@@ -1,6 +1,6 @@
 package com.netreveal.pages;
 
-import com.netreveal.support.CreateOrEditDisclosure;
+import com.netreveal.support.pages.CreateOrEditDisclosure;
 import org.apache.commons.lang3.RandomStringUtils;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;

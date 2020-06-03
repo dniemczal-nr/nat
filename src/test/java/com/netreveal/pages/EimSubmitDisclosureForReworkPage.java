@@ -1,6 +1,6 @@
 package com.netreveal.pages;
 
-import com.netreveal.support.EimSubmitDisclosure;
+import com.netreveal.support.pages.EimSubmitDisclosure;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 

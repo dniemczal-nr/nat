@@ -1,7 +1,7 @@
 package com.netreveal.pages.menuItems.myWork;
 
 import com.netreveal.pages.CommonNetRevealPage;
-import com.netreveal.support.CreateMinorGroup;
+import com.netreveal.support.pages.CreateMinorGroup;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 

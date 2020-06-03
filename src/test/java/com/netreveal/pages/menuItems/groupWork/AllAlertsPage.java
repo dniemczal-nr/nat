@@ -2,7 +2,7 @@ package com.netreveal.pages.menuItems.groupWork;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.pages.alertDetailsPages.AlertDetailsWlmSwiftPage;
-import com.netreveal.support.AllAlerts;
+import com.netreveal.support.pages.AllAlerts;
 import com.netreveal.support.ScenarioDataContainer;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
