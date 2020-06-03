@@ -21,11 +21,11 @@ Feature: Tests alert comparison button visibility on Home page
     And I log out
 
     Examples:
-      | USER                             |
-      | test_coe_investigator            |
-      | test_coe_supervisor_l2           |
-      | test_coe_analyst                 |
-      | test_coe_qa_analyst              |
+      | USER                   |
+      | test_coe_investigator  |
+      | test_coe_supervisor_l2 |
+      | test_coe_analyst       |
+      | test_coe_qa_analyst    |
 
   @AXAGC-Smoke
   Scenario Outline: Check if compare button is not visible for user
@@ -36,7 +36,7 @@ Feature: Tests alert comparison button visibility on Home page
     Examples:
       | USER                             |
       | test_cdd_investigator            |
-      | test_cdd_supervisor              |
+      | test_cdd_entity_alert_supervisor |
       | test_aml_entity_alert_supervisor |
       | test_aml_entity_investigator     |
       | test_aml_alert_analyst           |

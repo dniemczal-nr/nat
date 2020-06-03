@@ -33,8 +33,9 @@ Feature: Creates users and assign to them groups and queues
       | test_coe_investigator2_AT           | Test1234% | Test1234%        | Coe        | Investigator2_AT    | 02        |
       | test_coe_supervisor_l2_AT           | Test1234% | Test1234%        | Coe        | Supervisor_l2_AT    | 02        |
       | test_coe_qa_analyst_AT              | Test1234% | Test1234%        | Coe        | QA_Analyst_AT       | 02        |
+#      | test_entity_alert_supervisor_AT     | Test1234% | Test1234%        | WLM        | Entity Supervisor_AT | 02        |
       | test_cdd_supervisor_WP_AT           | Test1234% | Test1234%        | Cdd        | Supervisor_WP_AT    | 02        |
-      | test_cdd_supervisor_AT              | Test1234% | Test1234%        | Cdd        | Supervisor_AT       | 02        |
+      | test_cdd_entity_alert_supervisor_AT | Test1234% | Test1234%        | Cdd        | Supervisor_AT       | 02        |
       | test_cdd_investigator_AT            | Test1234% | Test1234%        | Cdd        | Investigator_AT     | 02        |
       | test_cdd_amlo_AT                    | Test1234% | Test1234%        | Cdd        | Amlo_AT             | 02        |
       | test_cdd_investigator_cdd_queues_AT | Test1234% | Test1234%        | Cdd Queues | Investigator_AT     | 02        |
