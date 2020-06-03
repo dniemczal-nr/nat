@@ -88,7 +88,8 @@ public class User {
                 userGroups.add("CDD Investigation Group");
                 userGroups.add("CDD Supervision Group");
                 break;
-            case "test_cdd_supervisor_AT":
+            case "test_cdd_entity_alert_supervisor_AT":
+            case "test_entity_alert_supervisor_AT":
                 userGroups.add("Entity Alert Supervisor Group");
                 break;
             case "test_cdd_investigator_AT":

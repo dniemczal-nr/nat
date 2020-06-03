@@ -17,7 +17,7 @@ Feature: NetReveal User Roles Access test - CRR Entity Alert Supervisor
     Given I open NetReveal Environment
 
   Scenario: Test to check if all of the menu items are displayed correctly - CRR Entity Alert Supervisor
-    When I log into NetReveal as "test_cdd_supervisor"
+    When I log into NetReveal as "test_cdd_entity_alert_supervisor"
     And I am on Main Menu
     And I assert that menu items are:
       | menuItem                                   | status  |

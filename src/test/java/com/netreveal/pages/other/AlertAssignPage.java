@@ -35,7 +35,7 @@ public class AlertAssignPage extends CommonNetRevealPage<AlertAssignPage> {
                 nameField.clear();
                 nameField.sendKeys("Coe Investigator_AT");
                 break;
-            case "test_cdd_supervisor":
+            case "test_cdd_entity_alert_supervisor":
                 waits.waitForElementToBeClickable(nameField);
                 nameField.clear();
                 nameField.sendKeys("Cdd Supervisor_AT");

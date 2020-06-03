@@ -46,7 +46,7 @@ Feature: As a Local Entity Supervisor I want to perform actions for CDD/ODD aler
     And I log out
 
   Scenario Outline: As a Local Entity Supervisor I want to Close Accept CDD - Customer Acceptance alerts
-    When I log into NetReveal as "test_cdd_supervisor"
+    When I log into NetReveal as "test_cdd_entity_alert_supervisor"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
@@ -103,7 +103,7 @@ Feature: As a Local Entity Supervisor I want to perform actions for CDD/ODD aler
     And I log out
 
   Scenario Outline: As a Local Entity Supervisor I want to link CDD/ODD alerts to new cases
-    When I log into NetReveal as "test_cdd_supervisor"
+    When I log into NetReveal as "test_cdd_entity_alert_supervisor"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
@@ -218,7 +218,7 @@ Feature: As a Local Entity Supervisor I want to perform actions for CDD/ODD aler
     And I log out
 
   Scenario Outline: As a Local Entity Supervisor I want to link CDD/ODD alerts to existing CDD/ODD cases
-    When I log into NetReveal as "test_cdd_supervisor"
+    When I log into NetReveal as "test_cdd_entity_alert_supervisor"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
@@ -293,7 +293,7 @@ Feature: As a Local Entity Supervisor I want to perform actions for CDD/ODD aler
       | CDD - Customer Acceptance | Link alert to existing CDD Case |
 
   Scenario Outline: As a Local Entity Supervisor I want to unlink CDD/ODD alerts to from CDD/ODD cases
-    When I log into NetReveal as "test_cdd_supervisor"
+    When I log into NetReveal as "test_cdd_entity_alert_supervisor"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"

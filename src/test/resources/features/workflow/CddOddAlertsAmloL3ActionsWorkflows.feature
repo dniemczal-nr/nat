@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@TestCaseId:TESTAUTOAI-434" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.227.7.247
+#mvn clean verify -Dtags="@helper-1114" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.227.7.159
 #mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@AXAGC-1064" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.227.7.226
 
 @GroupWork
@@ -14,19 +14,23 @@ Feature: As a AMLO/Delegate (L3) I want to perform actions for CDD/ODD alerts
 
   Background:
     Given I open NetReveal Environment
-    When I log into NetReveal as "test_cdd_investigator"
-    And I am on Main Menu
-    And I open menu item: "My Work->Get Next Alert"
-    Then I assert that the screen ID of the page contains: "AXAGC__iCDDAlertDetailsSM"
-    And I assert that status of the alert is "New" on CDD Alert Details page
-    When I click on "Assign to me" action button on CDD Alert Details page
-    Then I assert that workflow action is completed successfully on CDD Alert Details page
-    And I assert that status of the alert is "Under Investigation" on CDD Alert Details page
-    When I click on "Send for Review" action button on CDD Alert Details page
-    Then I assert that workflow action is completed successfully on CDD Alert Details page
-    And I assert that status of the alert is "Ready for review" on CDD Alert Details page
-    And I log out
-    When I log into NetReveal as "test_cdd_supervisor"
+
+  @helper-1114
+  Scenario: helper
+#    When I log into NetReveal as "test_cdd_investigator"
+#    And I am on Main Menu
+#    And I open menu item: "My Work->Get Next Alert"
+#    Then I assert that the screen ID of the page contains: "AXAGC__iCDDAlertDetailsSM"
+#    And I assert that status of the alert is "New" on CDD Alert Details page
+#    When I click on "Assign to me" action button on CDD Alert Details page
+#    Then I assert that workflow action is completed successfully on CDD Alert Details page
+#    And I assert that status of the alert is "Under Investigation" on CDD Alert Details page
+#    When I click on "Send for Review" action button on CDD Alert Details page
+#    Then I assert that workflow action is completed successfully on CDD Alert Details page
+#    And I assert that status of the alert is "Ready for review" on CDD Alert Details page
+#    And I log out
+
+    When I log into NetReveal as "test_cdd_entity_alert_supervisor"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
@@ -56,7 +60,7 @@ Feature: As a AMLO/Delegate (L3) I want to perform actions for CDD/ODD alerts
     When I click on "Send for Review" action button on CDD Case Details page
     Then I assert that status of the case is "Ready for review" on CDD Case Details page
     When I log out
-    And I log into NetReveal as "test_cdd_supervisor"
+    And I log into NetReveal as "test_cdd_entity_alert_supervisor"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     Then I assert that the screen ID of the page contains: "EIM_Case_Search_1"
