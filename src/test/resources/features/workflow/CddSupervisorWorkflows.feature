@@ -45,6 +45,7 @@ Feature: As a CDD Supervisor I should be able to perform actions on cases in the
     When I provide and submit a search criteria on All Cases page:
       | field                | value               |
       | Created Between From | 01/02/2010          |
+      | Type/Sub-Type        | WLM                 |
       | Status               | Under Investigation |
     And I click on first not locked case id link on All Cases page
     Then I assert that there is section Key Actions on WLM Alert Details page
@@ -53,13 +54,14 @@ Feature: As a CDD Supervisor I should be able to perform actions on cases in the
 
   @AXAGC-ElementsCheck
   Scenario: As a CoE Supervisor I should be able to see key actions on case in the status Under Investigation
-    When I log into NetReveal as "test_coe_supervisor_l2"
+    When I log into NetReveal as "test_entity_alert_supervisor"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     Then I assert that the screen ID of the page contains: "EIM_Case_Search_1"
     When I provide and submit a search criteria on All Cases page:
       | field                | value               |
       | Created Between From | 01/02/2010          |
+      | Type/Sub-Type        | WLM                 |
       | Status               | Under Investigation |
     And I click on first not locked case id link on All Cases page
     Then I assert that there is section Key Actions on WLM Alert Details page
@@ -78,6 +80,7 @@ Feature: As a CDD Supervisor I should be able to perform actions on cases in the
     When I provide and submit a search criteria on All Cases page:
       | field                | value               |
       | Created Between From | 01/02/2010          |
+      | Type/Sub-Type        | WLM                 |
       | Status               | Under Investigation |
     And I click on first not locked case id link on All Cases page
     Then I assert that there is section Key Actions on WLM Alert Details page
@@ -117,6 +120,7 @@ Feature: As a CDD Supervisor I should be able to perform actions on cases in the
     When I provide and submit a search criteria on All Cases page:
       | field                | value               |
       | Created Between From | 01/02/2010          |
+      | Type/Sub-Type        | WLM                 |
       | Status               | Under Investigation |
     And I click on first not locked case id link on All Cases page
     Then I assert that there is section Key Actions on WLM Alert Details page
@@ -159,6 +163,7 @@ Feature: As a CDD Supervisor I should be able to perform actions on cases in the
     When I provide and submit a search criteria on All Cases page:
       | field                | value               |
       | Created Between From | 01/02/2010          |
+      | Type/Sub-Type        | WLM                 |
       | Status               | Under Investigation |
     And I click on first not locked case id link on All Cases page
     Then I assert that status of the alert is "Under Investigation" on WLM Alert Details page
