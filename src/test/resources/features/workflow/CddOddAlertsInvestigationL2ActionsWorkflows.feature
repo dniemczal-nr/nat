@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@AXAGC-1109" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.227.7.159
+#mvn clean verify -Dtags="@AXAGC-1109" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.227.7.159 -Dheadless=true -Dthreads=2
 #mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@AXAGC-1109" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.227.7.159
 
 @GroupWork
@@ -25,8 +25,6 @@ Feature: As a CDD Supervisor L2 I want to perform Actions for CDD/ODD Cases as p
     When I click on "Send for Review" action button on CDD Alert Details page
     Then I assert that workflow action is completed successfully on CDD Alert Details page
     And I assert that status of the alert is "Ready for review" on CDD Alert Details page
-    And I log out
-    When I log into NetReveal as "test_cdd_entity_alert_supervisor"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
