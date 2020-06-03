@@ -32,6 +32,9 @@ public class AlertingSubjectsPage extends CommonNetRevealPage<AlertingSubjectsPa
     @FindBy(xpath = "//a[contains(@id, \"interactiveListTable\")]/span[text()=\"Organization Unit\"]")
     private WebElement orgUnitButtonOnShowHideColumnsList;
 
+    @FindBy(xpath = "//tr[1]/td[contains(@class,'SUBJECT_NAME')]/a")
+    private WebElement firstSubjectNameInAlertingSubjectsTable;
+
     public void showOrgUnitColumn() {
         if (!utils.isElementPresent(orgUnitTextField)) {
             waits.waitForElementToBeClickableAndClick(showHideColumnsButton);
@@ -44,24 +47,33 @@ public class AlertingSubjectsPage extends CommonNetRevealPage<AlertingSubjectsPa
         utils.filterSearchResults(orgUnitTextField, orgUnit);
     }
 
+    private boolean doAlertingSubjectsOnCurrentPageContainGivenOrgUnit(String orgUnit) {
+        List<String> orgUnitsList = alertingSubjectsTable.findElements(By.xpath("//td[contains(@class,"
+                + "'ORGANIZATION_UNIT')]")).stream().map(WebElement::getText).collect(Collectors.toList());
+        for (String element : orgUnitsList) {
+            if (!element.contains(orgUnit)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     public boolean doAllAlertingSubjectsContainGivenOrgUnit(String orgUnit) {
+        boolean orgUnitsMatch = false;
         waits.waitForElementVisibility(alertingSubjectsTable);
-        while (utils.isElementPresent(alertingSubjectsTable.findElement(By.xpath("//tr[1]/td[contains(@class,"
-                + " 'SUBJECT_NAME')]/a")))) {
-            List<String> orgUnitslist = alertingSubjectsTable.findElements(By.xpath("//td[contains(@class,"
-                    + " 'ORGANIZATION_UNIT')]")).stream().map(WebElement::getText).collect(Collectors.toList());
-            for (String element : orgUnitslist) {
-                if (!element.contains(orgUnit)) {
-                    return false;
-                }
+        utils.waitForTableProcessingToFinish();
+        while (utils.isElementPresent(firstSubjectNameInAlertingSubjectsTable)) {
+            if (!doAlertingSubjectsOnCurrentPageContainGivenOrgUnit(orgUnit)) {
+                break;
             }
             if (!utils.isElementPresent(nextPageButtonDisabled)) {
                 nextPageButton.click();
                 utils.waitForTableProcessingToFinish();
             } else {
-                return true;
+                orgUnitsMatch = true;
+                break;
             }
         }
-        return false;
+        return orgUnitsMatch;
     }
 }

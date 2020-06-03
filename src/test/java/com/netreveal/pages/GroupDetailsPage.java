@@ -35,6 +35,9 @@ public class GroupDetailsPage extends CommonNetRevealPage<GroupDetailsPage> {
     @FindBy(xpath = "//a[contains(@id, 'interactiveListTable')]/span[text()='Organization Unit']")
     private WebElement orgUnitButtonOnShowHideColumnsList;
 
+    @FindBy(xpath = "//tr[1]/td[contains(@class,'ROLE_NAME')]")
+    private WebElement firstRoleNameInRolesTable;
+
     public void goToRolesTab() {
         waits.waitForElementToBeClickableAndClick(rolesTab);
     }
@@ -65,23 +68,29 @@ public class GroupDetailsPage extends CommonNetRevealPage<GroupDetailsPage> {
         utils.filterSearchResults(orgUnitTextField, orgUnit);
     }
 
-    public boolean doAllRolesContainGivenOrgUnit(String orgUnit) {
-        waits.waitForElementVisibility(rolesTable);
-        if (utils.isElementPresent(rolesTable.findElement(By.xpath("//tr[1]/td[contains(@class, 'ROLE_NAME')]")))) {
-            List<String> orgUnitslist = rolesTable.findElements(By.xpath("//td[contains(@class, 'ORG_NAME')]"))
-                    .stream().map(WebElement::getText).collect(Collectors.toList());
-            for (String element : orgUnitslist) {
-                if (!element.contains(orgUnit)) {
-                    return false;
-                }
+    private boolean doOrgUnitsContainGivenValue(String value) {
+        List<String> orgUnitsList = rolesTable.findElements(By.xpath("//td[contains(@class,'ORG_NAME')]")).stream()
+                .map(WebElement::getText).collect(Collectors.toList());
+        for (String element : orgUnitsList) {
+            if (!element.contains(value)) {
+                return false;
             }
-            return true;
         }
-        return false;
+        return true;
+    }
+
+    public boolean doAllRolesContainGivenOrgUnit(String orgUnit) {
+        boolean orgUnitsMatch = false;
+        waits.waitForElementVisibility(rolesTable);
+        utils.waitForTableProcessingToFinish();
+        if (utils.isElementPresent(firstRoleNameInRolesTable)) {
+            orgUnitsMatch = doOrgUnitsContainGivenValue(orgUnit);
+        }
+        return orgUnitsMatch;
     }
 
     public int getNumberOfRolesFromRolesTable() {
-        return rolesTable.findElements(By.xpath("//td[contains(@class, 'ROLE_NAME')]")).size();
+        return rolesTable.findElements(By.xpath("//td[contains(@class,'ROLE_NAME')]")).size();
     }
 
     public boolean isRolePresent(String roleName, String domain, String orgUnit) {
@@ -99,11 +108,11 @@ public class GroupDetailsPage extends CommonNetRevealPage<GroupDetailsPage> {
 
     private List<String> getValuesFromRow(int rowNumber) {
         List<String> rowValues = new ArrayList<>();
-        rowValues.add(rolesTable.findElement(By.xpath("//tr[" + rowNumber + "]/td[contains(@class, 'ROLE_NAME')]"))
+        rowValues.add(rolesTable.findElement(By.xpath("//tr[" + rowNumber + "]/td[contains(@class,'ROLE_NAME')]"))
                 .getText());
-        rowValues.add(rolesTable.findElement(By.xpath("//tr[" + rowNumber + "]/td[contains(@class, 'DOMAIN_NAME')]"))
+        rowValues.add(rolesTable.findElement(By.xpath("//tr[" + rowNumber + "]/td[contains(@class,'DOMAIN_NAME')]"))
                 .getText());
-        rowValues.add(rolesTable.findElement(By.xpath("//tr[" + rowNumber + "]/td[contains(@class, 'ORG_NAME')]"))
+        rowValues.add(rolesTable.findElement(By.xpath("//tr[" + rowNumber + "]/td[contains(@class,'ORG_NAME')]"))
                 .getText());
         return rowValues;
     }

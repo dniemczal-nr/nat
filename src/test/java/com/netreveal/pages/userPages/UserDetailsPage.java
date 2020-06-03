@@ -57,6 +57,9 @@ public class UserDetailsPage extends CommonNetRevealPage<UserDetailsPage> {
     @FindBy(xpath = "//a[contains(@id, \"interactiveListTable\")]/span[text()=\"Organization Unit\"]")
     private WebElement orgUnitButtonOnShowHideColumnsList;
 
+    @FindBy(xpath = "//tr[1]/td[contains(@class,'ROLE_NAME')]")
+    private WebElement firstRoleNameInRolesTable;
+
     private Waits waits = new Waits();
 
     private void selectElementByVisibleText(WebElement elementDropdown, String value) {
@@ -112,18 +115,24 @@ public class UserDetailsPage extends CommonNetRevealPage<UserDetailsPage> {
         utils.filterSearchResults(orgUnitTextField, orgUnit);
     }
 
-    public boolean doAllRolesContainGivenOrgUnit(String orgUnit) {
-        waits.waitForElementVisibility(rolesTable);
-        if (utils.isElementPresent(rolesTable.findElement(By.xpath("//tr[1]/td[contains(@class, 'ROLE_NAME')]")))) {
-            List<String> orgUnitslist = rolesTable.findElements(By.xpath("//td[contains(@class, 'ORG_NAME')]"))
-                    .stream().map(WebElement::getText).collect(Collectors.toList());
-            for (String element : orgUnitslist) {
-                if (!element.contains(orgUnit)) {
-                    return false;
-                }
+    private boolean doOrgUnitsContainGivenValue(String value) {
+        List<String> orgUnitsList = rolesTable.findElements(By.xpath("//td[contains(@class,'ORG_NAME')]")).stream()
+                .map(WebElement::getText).collect(Collectors.toList());
+        for (String element : orgUnitsList) {
+            if (!element.contains(value)) {
+                return false;
             }
-            return true;
         }
-        return false;
+        return true;
+    }
+
+    public boolean doAllRolesContainGivenOrgUnit(String orgUnit) {
+        boolean orgUnitsMatch = false;
+        waits.waitForElementVisibility(rolesTable);
+        utils.waitForTableProcessingToFinish();
+        if (utils.isElementPresent(firstRoleNameInRolesTable)) {
+            orgUnitsMatch = doOrgUnitsContainGivenValue(orgUnit);
+        }
+        return orgUnitsMatch;
     }
 }

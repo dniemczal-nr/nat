@@ -147,6 +147,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//a[contains(@id, \"interactiveListTable\")]/span[text()=\"Organization Unit\"]")
     private WebElement orgUnitButtonOnShowHideColumnsList;
 
+    @FindBy(xpath = "//tr[1]/td[contains(@class,'ALERT_IDENTIFIER')]/a")
+    private WebElement firstAlertIdentifierInAlertsTable;
+
     public void clickSearch() {
         searchButton.click();
     }
@@ -624,24 +627,33 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         utils.filterSearchResults(orgUnitTextField, orgUnit);
     }
 
+    private boolean doAlertsOnCurrentPageContainGivenOrgUnit(String orgUnit) {
+        List<String> orgUnitsList = alertsTable.findElements(By.xpath("//td[contains(@class,'ORGUNIT')]")).stream()
+                .map(WebElement::getText).collect(Collectors.toList());
+        for (String element : orgUnitsList) {
+            if (!element.contains(orgUnit)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     public boolean doAllAlertsContainGivenOrgUnit(String orgUnit) {
+        boolean orgUnitsMatch = false;
         waits.waitForElementVisibility(alertsTable);
-        while (utils.isElementPresent(alertsTable.findElement(By.xpath("//tr[1]/td[contains(@class,"
-                + " 'ALERT_IDENTIFIER')]/a")))) {
-            List<String> orgUnitslist = alertsTable.findElements(By.xpath("//td[contains(@class, 'ORGUNIT')]"))
-                    .stream().map(WebElement::getText).collect(Collectors.toList());
-            for (String element : orgUnitslist) {
-                if (!element.contains(orgUnit)) {
-                    return false;
-                }
+        utils.waitForTableProcessingToFinish();
+        while (utils.isElementPresent(firstAlertIdentifierInAlertsTable)) {
+            if (!doAlertsOnCurrentPageContainGivenOrgUnit(orgUnit)) {
+                break;
             }
             if (!utils.isElementPresent(nextPageDisabled)) {
                 nextPage.click();
                 utils.waitForTableProcessingToFinish();
             } else {
-                return true;
+                orgUnitsMatch = true;
+                break;
             }
         }
-        return false;
+        return orgUnitsMatch;
     }
 }

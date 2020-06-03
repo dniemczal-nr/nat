@@ -59,6 +59,9 @@ public class AllScreeningBatchesPage extends CommonNetRevealPage<AllScreeningBat
     @FindBy(xpath = "//a[contains(@id, \"interactiveListTable\")]/span[text()=\"Organization Unit\"]")
     private WebElement orgUnitButtonOnShowHideColumnsList;
 
+    @FindBy(xpath = "//tr[1]/td[contains(@class,'BATCH_NAME')]/a")
+    private WebElement firstBatchNameInBatchesTable;
+
     /**
      * @param source (Generic Transaction, SWIFT, SWIFT_MX_SEPA_IN, Subject)
      */
@@ -146,24 +149,33 @@ public class AllScreeningBatchesPage extends CommonNetRevealPage<AllScreeningBat
         utils.filterSearchResults(orgUnitTextField, orgUnit);
     }
 
+    private boolean doBatchesOnCurrentPageContainGivenOrgUnit(String orgUnit) {
+        List<String> orgUnitsList = directBatchesResultTable.findElements(By.xpath("//td[contains(@class,'ORG_UNIT')]"))
+                .stream().map(WebElement::getText).collect(Collectors.toList());
+        for (String element : orgUnitsList) {
+            if (!element.contains(orgUnit)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     public boolean doAllBatchesContainGivenOrgUnit(String orgUnit) {
+        boolean orgUnitsMatch = false;
         waits.waitForElementVisibility(directBatchesResultTable);
-        while (utils.isElementPresent(directBatchesResultTable.findElement(By.xpath("//tr[1]/td[contains(@class,"
-                + " 'BATCH_NAME')]/a")))) {
-            List<String> orgUnitslist = directBatchesResultTable.findElements(By.xpath("//td[contains(@class,"
-                    + " 'ORG_UNIT')]")).stream().map(WebElement::getText).collect(Collectors.toList());
-            for (String element : orgUnitslist) {
-                if (!element.contains(orgUnit)) {
-                    return false;
-                }
+        utils.waitForTableProcessingToFinish();
+        while (utils.isElementPresent(firstBatchNameInBatchesTable)) {
+            if (!doBatchesOnCurrentPageContainGivenOrgUnit(orgUnit)) {
+                break;
             }
             if (!utils.isElementPresent(nextPageButtonDisabled)) {
                 nextPageButton.click();
                 utils.waitForTableProcessingToFinish();
             } else {
-                return true;
+                orgUnitsMatch = true;
+                break;
             }
         }
-        return false;
+        return orgUnitsMatch;
     }
 }

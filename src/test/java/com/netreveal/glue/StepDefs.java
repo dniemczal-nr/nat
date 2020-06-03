@@ -2182,10 +2182,9 @@ public class StepDefs {
             + " screen:$")
     public void iFilterTheSearchResultsByGivenOrganizationUnitAndISeeCorrespondingAlertsOnTheAllAlertsScreen(
             DataTable dataTable) {
-        List<String> organizationUnitList = dataTable.asList(String.class);
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.showOrgUnitColumn();
-        for (String orgUnit : organizationUnitList) {
+        for (String orgUnit : dataTable.asList(String.class)) {
             allAlertsPage.filterAlertsByOrgUnit(orgUnit);
             assertThat(allAlertsPage.doAllAlertsContainGivenOrgUnit(orgUnit)).isTrue();
         }
@@ -2195,10 +2194,9 @@ public class StepDefs {
             + " screen:$")
     public void iFilterTheSearchResultsByGivenOrganizationUnitAndISeeCorrespondingAlertsOnTheMyAlertsScreen(
             DataTable dataTable) {
-        List<String> organizationUnitList = dataTable.asList(String.class);
         myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
         myActiveAlertsPage.showOrgUnitColumn();
-        for (String orgUnit : organizationUnitList) {
+        for (String orgUnit : dataTable.asList(String.class)) {
             myActiveAlertsPage.filterAlertsByOrgUnit(orgUnit);
             assertThat(myActiveAlertsPage.doAllAlertsContainGivenOrgUnit(orgUnit)).isTrue();
         }
@@ -2208,10 +2206,9 @@ public class StepDefs {
             + " screen:$")
     public void iFilterTheSearchResultsByGivenOrganizationUnitAndISeeCorrespondingCasesOnTheAllCasesScreen(
             DataTable dataTable) {
-        List<String> organizationUnitList = dataTable.asList(String.class);
         allCasesPage = AllCasesPage.initAllCasesPage();
         allCasesPage.showOrgUnitColumn();
-        for (String orgUnit : organizationUnitList) {
+        for (String orgUnit : dataTable.asList(String.class)) {
             allCasesPage.filterCasesByOrgUnit(orgUnit);
             assertThat(allCasesPage.doAllCasesContainGivenOrgUnit(orgUnit)).isTrue();
         }
@@ -2221,10 +2218,9 @@ public class StepDefs {
             + " screen:$")
     public void iFilterTheSearchResultsByGivenOrganizationUnitAndISeeCorrespondingCasesOnTheMyCasesScreen(
             DataTable dataTable) {
-        List<String> organizationUnitList = dataTable.asList(String.class);
         myActiveCasesPage = MyActiveCasesPage.initMyActiveCasesPage();
         myActiveCasesPage.showOrgUnitColumn();
-        for (String orgUnit : organizationUnitList) {
+        for (String orgUnit : dataTable.asList(String.class)) {
             myActiveCasesPage.filterCasesByOrgUnit(orgUnit);
             assertThat(myActiveCasesPage.doAllCasesContainGivenOrgUnit(orgUnit)).isTrue();
         }
@@ -2240,10 +2236,9 @@ public class StepDefs {
             + " Transaction Worklist screen:$")
     public void iFilterTheSearchResultsByGivenOrganizationUnitAndISeeCorrespondingEntriesOnTheTransactionWorklistScreen(
             DataTable dataTable) {
-        List<String> organizationUnitList = dataTable.asList(String.class);
         transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
         transactionWorklistPage.showOrgUnitColumn();
-        for (String orgUnit : organizationUnitList) {
+        for (String orgUnit : dataTable.asList(String.class)) {
             transactionWorklistPage.filterTransactionsByOrgUnit(orgUnit);
             assertThat(transactionWorklistPage.doAllTransactionsContainGivenOrgUnit(orgUnit)).isTrue();
         }
@@ -2253,10 +2248,9 @@ public class StepDefs {
             + " Subjects screen:$")
     public void iFilterTheSearchResultsByGivenOrganizationUnitAndISeeCorrespondingSubjectsOnTheAlertingSubjectsScreen(
             DataTable dataTable) {
-        List<String> organizationUnitList = dataTable.asList(String.class);
         alertingSubjectsPage = AlertingSubjectsPage.initAlertingSubjectsPage();
         alertingSubjectsPage.showOrgUnitColumn();
-        for (String orgUnit : organizationUnitList) {
+        for (String orgUnit : dataTable.asList(String.class)) {
             alertingSubjectsPage.filterAlertingSubjectsByOrgUnit(orgUnit);
             assertThat(alertingSubjectsPage.doAllAlertingSubjectsContainGivenOrgUnit(orgUnit)).isTrue();
         }
@@ -2275,10 +2269,9 @@ public class StepDefs {
             + " Batches screen:$")
     public void iFilterTheSearchResultsByGivenOrganizationUnitAndISeeCorrespondingBatchesOnTheAllScreeningBatchesScreen(
             DataTable dataTable) {
-        List<String> organizationUnitList = dataTable.asList(String.class);
         allScreeningBatchesPage = AllScreeningBatchesPage.initAllScreeningBatchesPage();
         allScreeningBatchesPage.showOrgUnitColumn();
-        for (String orgUnit : organizationUnitList) {
+        for (String orgUnit : dataTable.asList(String.class)) {
             allScreeningBatchesPage.filterBatchesByOrgUnit(orgUnit);
             assertThat(allScreeningBatchesPage.doAllBatchesContainGivenOrgUnit(orgUnit)).isTrue();
         }
@@ -2297,8 +2290,7 @@ public class StepDefs {
         userDetailsPage = UserDetailsPage.initUserDetailPage();
         userDetailsPage.goToRolesTab();
         userDetailsPage.showOrgUnitColumn();
-        List<String> organizationUnitList = dataTable.asList(String.class);
-        for (String orgUnit : organizationUnitList) {
+        for (String orgUnit : dataTable.asList(String.class)) {
             userDetailsPage.filterRolesByOrgUnit(orgUnit);
             assertThat(userDetailsPage.doAllRolesContainGivenOrgUnit(orgUnit)).isTrue();
         }
@@ -2317,8 +2309,7 @@ public class StepDefs {
         groupDetailsPage = GroupDetailsPage.initGroupDetailsPage();
         groupDetailsPage.goToRolesTab();
         groupDetailsPage.showOrgUnitColumn();
-        List<String> organizationUnitList = dataTable.asList(String.class);
-        for (String orgUnit : organizationUnitList) {
+        for (String orgUnit : dataTable.asList(String.class)) {
             groupDetailsPage.filterRolesByOrgUnit(orgUnit);
             assertThat(groupDetailsPage.doAllRolesContainGivenOrgUnit(orgUnit)).isTrue();
         }
