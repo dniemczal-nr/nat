@@ -18,34 +18,6 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
     @FindBy(xpath = "//a[contains(@id, 'CaseKey')]")
     protected WebElement keyActionsLink;
 
-    /**
-     */
-    public static CaseDetailsPage initCaseDetailsPage() {
-        CommonNetRevealPage commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
-        CaseDetailsPage caseDetailsPage;
-        String header = commonNetRevealPage.getHeader().getText();
-        if (header.contains("EIM: AML Case")) {
-            caseDetailsPage = CaseDetailsAmlPage.initCaseDetailsAmlPage();
-        } else if (header.contains("EIM: AML - Suspicious Activity Case")) {
-            caseDetailsPage = CaseDetailsAmlSaPage.initCaseDetailsAmlSaPage();
-        } else if (header.contains("EIM: AML-Correspondent Banking Case")) {
-            caseDetailsPage = CaseDetailsCbPage.initCaseDetailsCbPage();
-        } else if (header.contains("EIM: CDD - ODD Case")) {
-            caseDetailsPage = CaseDetailsCddPage.initCaseDetailsCddPage();
-        } else if (header.contains("EIM: Sanction & PEP screening Case")) {
-            caseDetailsPage = CaseDetailsSAPepPage.initCaseDetailsSAPepPage();
-        } else if (header.contains("EIM: Transaction Filtering Case")) {
-            caseDetailsPage = CaseDetailsTfPage.initCaseDetailsTfPage();
-        } else if (header.contains("EIM: WLM Case")) {
-            caseDetailsPage = CaseDetailsWlmPage.initCaseDetailsWlmPage();
-        } else {
-            System.out.println("Can't find case details page implementation. Implementation found: "
-                    + header);
-            throw new IllegalStateException();
-        }
-        return caseDetailsPage;
-    }
-
     @FindBy(xpath = "//div[contains(@id, \"outerSection\")][contains(@id, \"_CaseDetails\")]")
     private WebElement caseDetailsSection;
 
@@ -118,6 +90,33 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
     @FindBy(xpath = "//table[contains(@id, 'Customer')]//tbody")
     private WebElement customerTable;
 
+    /**
+     */
+    public static CaseDetailsPage initCaseDetailsPage() {
+        CommonNetRevealPage commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        CaseDetailsPage caseDetailsPage;
+        String header = commonNetRevealPage.getHeader().getText();
+        if (header.contains("EIM: AML Case")) {
+            caseDetailsPage = CaseDetailsAmlPage.initCaseDetailsAmlPage();
+        } else if (header.contains("EIM: AML - Suspicious Activity Case")) {
+            caseDetailsPage = CaseDetailsAmlSaPage.initCaseDetailsAmlSaPage();
+        } else if (header.contains("EIM: AML-Correspondent Banking Case")) {
+            caseDetailsPage = CaseDetailsCbPage.initCaseDetailsCbPage();
+        } else if (header.contains("EIM: CDD - ODD Case")) {
+            caseDetailsPage = CaseDetailsCddPage.initCaseDetailsCddPage();
+        } else if (header.contains("EIM: Sanction & PEP screening Case")) {
+            caseDetailsPage = CaseDetailsSAPepPage.initCaseDetailsSAPepPage();
+        } else if (header.contains("EIM: Transaction Filtering Case")) {
+            caseDetailsPage = CaseDetailsTfPage.initCaseDetailsTfPage();
+        } else if (header.contains("EIM: WLM Case")) {
+            caseDetailsPage = CaseDetailsWlmPage.initCaseDetailsWlmPage();
+        } else {
+            System.out.println("Can't find case details page implementation. Implementation found: "
+                    + header);
+            throw new IllegalStateException();
+        }
+        return caseDetailsPage;
+    }
 
     public String getCaseName() {
         return caseName.getText();

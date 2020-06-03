@@ -4,7 +4,6 @@ import com.frameworkium.core.ui.pages.BasePage;
 import com.netreveal.pages.DisclosureNarrativePage;
 import com.netreveal.pages.EimApproveDisclosurePage;
 import com.netreveal.pages.EimDeclineDisclosurePage;
-import com.netreveal.pages.EimSearchDisclosuresPage;
 import com.netreveal.pages.caseDetailsPages.CaseDetailsPage;
 import com.netreveal.pages.menuItems.myWork.CreateCasePage;
 import com.netreveal.support.SimpleSupport;
@@ -14,6 +13,8 @@ import cucumber.api.java.en.Then;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 
+import java.util.List;
+
 public class HelpersStepDefs extends BasePage<HelpersStepDefs> {
     StepDefs stepDefs = new StepDefs();
     GenericStepDefs genericStepDefs = new GenericStepDefs();
@@ -22,7 +23,6 @@ public class HelpersStepDefs extends BasePage<HelpersStepDefs> {
     private CreateCasePage createCasePage;
     private CaseDetailsPage caseDetailsPage;
     private DisclosureNarrativePage disclosureNarrativePage;
-    private EimSearchDisclosuresPage eimSearchDisclosuresPage;
     private EimApproveDisclosurePage eimApproveDisclosurePage;
     private EimDeclineDisclosurePage eimDeclineDisclosurePage;
 
@@ -36,7 +36,6 @@ public class HelpersStepDefs extends BasePage<HelpersStepDefs> {
             simpleSupport.setCreateCase(dataTable.asMaps(String.class, String.class));
             createCasePage = CreateCasePage.initCreateCasePage();
             createCasePage.fillCreateNewCaseFields(simpleSupport.getCreateCase());
-
             // Create Disclosure
             caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
             caseDetailsPage.clickKeyActionButton("Create Disclosure");
@@ -67,13 +66,9 @@ public class HelpersStepDefs extends BasePage<HelpersStepDefs> {
         stepDefs.iAmOnMainMenu();
         stepDefs.iOpenMenuItem("My Work->My Disclosures->Pending");
         waits.waitForElementVisibility(By.xpath("//td/input[@type='checkbox']"));
-        int counter = 0;
-        for (WebElement checkbox : driver.findElements(By.xpath("//td/input[@type='checkbox']"))) {
-            checkbox.click();
-            counter++;
-            if (counter >= disclosuresCount) {
-                break;
-            }
+        List<WebElement> checkboxes = driver.findElements(By.xpath("//td/input[@type='checkbox']"));
+        for (int i = 0; i < disclosuresCount; i++) {
+            checkboxes.get(i).click();
         }
         genericStepDefs.iClickOnLinkWithText("Approve");
         SimpleSupport simpleSupport = new SimpleSupport();
@@ -87,13 +82,9 @@ public class HelpersStepDefs extends BasePage<HelpersStepDefs> {
         stepDefs.iAmOnMainMenu();
         stepDefs.iOpenMenuItem("My Work->My Disclosures->Pending");
         waits.waitForElementVisibility(By.xpath("//td/input[@type='checkbox']"));
-        int counter = 0;
-        for (WebElement checkbox : driver.findElements(By.xpath("//td/input[@type='checkbox']"))) {
-            checkbox.click();
-            counter++;
-            if (counter >= disclosuresCount) {
-                break;
-            }
+        List<WebElement> checkboxes = driver.findElements(By.xpath("//td/input[@type='checkbox']"));
+        for (int i = 0; i < disclosuresCount; i++) {
+            checkboxes.get(i).click();
         }
         genericStepDefs.iClickOnLinkWithText("Decline");
         SimpleSupport simpleSupport = new SimpleSupport();
