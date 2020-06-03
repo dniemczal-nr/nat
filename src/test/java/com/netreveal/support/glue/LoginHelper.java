@@ -115,7 +115,7 @@ public class LoginHelper {
                 loginPage.loginToNetReveal(Config.getUserDataTestCoeSupervisorL2UserName(),
                         Config.getUserDataTestCoeSupervisorL2UserPassword(), 3);
                 break;
-            case "test_cdd_supervisor":
+            case "test_cdd_entity_alert_supervisor":
                 loginPage.loginToNetReveal(Config.getUserDataTestCddAlertSupervisorUserName(),
                         Config.getUserDataTestCddAlertSupervisorPassword(), 3);
                 break;
