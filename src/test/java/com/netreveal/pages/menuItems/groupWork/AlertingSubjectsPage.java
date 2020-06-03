@@ -48,14 +48,8 @@ public class AlertingSubjectsPage extends CommonNetRevealPage<AlertingSubjectsPa
     }
 
     private boolean doAlertingSubjectsOnCurrentPageContainGivenOrgUnit(String orgUnit) {
-        List<String> orgUnitsList = alertingSubjectsTable.findElements(By.xpath("//td[contains(@class,"
-                + "'ORGANIZATION_UNIT')]")).stream().map(WebElement::getText).collect(Collectors.toList());
-        for (String element : orgUnitsList) {
-            if (!element.contains(orgUnit)) {
-                return false;
-            }
-        }
-        return true;
+        return alertingSubjectsTable.findElements(By.xpath("//td[contains(@class,'ORGANIZATION_UNIT')]")).stream()
+                .map(WebElement::getText).allMatch(currentOrgUnit -> currentOrgUnit.contains(orgUnit));
     }
 
     public boolean doAllAlertingSubjectsContainGivenOrgUnit(String orgUnit) {

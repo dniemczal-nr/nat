@@ -628,14 +628,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     private boolean doAlertsOnCurrentPageContainGivenOrgUnit(String orgUnit) {
-        List<String> orgUnitsList = alertsTable.findElements(By.xpath("//td[contains(@class,'ORGUNIT')]")).stream()
-                .map(WebElement::getText).collect(Collectors.toList());
-        for (String element : orgUnitsList) {
-            if (!element.contains(orgUnit)) {
-                return false;
-            }
-        }
-        return true;
+        return alertsTable.findElements(By.xpath("//td[contains(@class,'ORGUNIT')]")).stream().map(WebElement::getText)
+                .allMatch(currentOrgUnit -> currentOrgUnit.contains(orgUnit));
     }
 
     public boolean doAllAlertsContainGivenOrgUnit(String orgUnit) {

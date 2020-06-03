@@ -150,14 +150,8 @@ public class AllScreeningBatchesPage extends CommonNetRevealPage<AllScreeningBat
     }
 
     private boolean doBatchesOnCurrentPageContainGivenOrgUnit(String orgUnit) {
-        List<String> orgUnitsList = directBatchesResultTable.findElements(By.xpath("//td[contains(@class,'ORG_UNIT')]"))
-                .stream().map(WebElement::getText).collect(Collectors.toList());
-        for (String element : orgUnitsList) {
-            if (!element.contains(orgUnit)) {
-                return false;
-            }
-        }
-        return true;
+        return directBatchesResultTable.findElements(By.xpath("//td[contains(@class,'ORG_UNIT')]")).stream()
+                .map(WebElement::getText).allMatch(currentOrgUnit -> currentOrgUnit.contains(orgUnit));
     }
 
     public boolean doAllBatchesContainGivenOrgUnit(String orgUnit) {

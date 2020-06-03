@@ -7,7 +7,6 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> {
     public static MyActiveAlertsPage initMyActiveAlertsPage() {
@@ -413,14 +412,8 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
     }
 
     private boolean doAlertsOnCurrentPageContainGivenOrgUnit(String orgUnit) {
-        List<String> orgUnitsList = alertsTable.findElements(By.xpath("//td[contains(@class,'ORGUNIT')]")).stream()
-                .map(WebElement::getText).collect(Collectors.toList());
-        for (String element : orgUnitsList) {
-            if (!element.contains(orgUnit)) {
-                return false;
-            }
-        }
-        return true;
+        return alertsTable.findElements(By.xpath("//td[contains(@class,'ORGUNIT')]")).stream().map(WebElement::getText)
+                .allMatch(currentOrgUnit -> currentOrgUnit.contains(orgUnit));
     }
 
     public boolean doAllAlertsContainGivenOrgUnit(String orgUnit) {

@@ -116,14 +116,8 @@ public class UserDetailsPage extends CommonNetRevealPage<UserDetailsPage> {
     }
 
     private boolean doOrgUnitsContainGivenValue(String value) {
-        List<String> orgUnitsList = rolesTable.findElements(By.xpath("//td[contains(@class,'ORG_NAME')]")).stream()
-                .map(WebElement::getText).collect(Collectors.toList());
-        for (String element : orgUnitsList) {
-            if (!element.contains(value)) {
-                return false;
-            }
-        }
-        return true;
+        return rolesTable.findElements(By.xpath("//td[contains(@class,'ORG_NAME')]")).stream().map(WebElement::getText)
+                .allMatch(currentOrgUnit -> currentOrgUnit.contains(value));
     }
 
     public boolean doAllRolesContainGivenOrgUnit(String orgUnit) {

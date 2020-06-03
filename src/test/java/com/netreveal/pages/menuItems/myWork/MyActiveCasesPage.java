@@ -83,14 +83,8 @@ public class MyActiveCasesPage extends CommonNetRevealPage<MyActiveCasesPage> {
     }
 
     private boolean doCasesOnCurrentPageContainGivenOrgUnit(String orgUnit) {
-        List<String> orgUnitsList = casesTable.findElements(By.xpath("//td[contains(@class,'ORG_UNIT')]")).stream()
-                .map(WebElement::getText).collect(Collectors.toList());
-        for (String element : orgUnitsList) {
-            if (!element.contains(orgUnit)) {
-                return false;
-            }
-        }
-        return true;
+        return casesTable.findElements(By.xpath("//td[contains(@class,'ORG_UNIT')]")).stream().map(WebElement::getText)
+                .allMatch(currentOrgUnit -> currentOrgUnit.contains(orgUnit));
     }
 
     public boolean doAllCasesContainGivenOrgUnit(String orgUnit) {
