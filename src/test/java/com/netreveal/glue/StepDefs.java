@@ -1289,7 +1289,6 @@ public class StepDefs {
 
     @Then("^I assert that alert is assigned to \"(.*)\" on Alert Details page$")
     public void iAssertThatAlertIsAssignedToOnAlertDetailsPage(String username) {
-        alertDetailsPage.expandPeopleAndDatesSection();
         assertThat(alertDetailsPage.getAssignedUsername()).isEqualTo(username);
     }
 
@@ -1398,5 +1397,11 @@ public class StepDefs {
     public void iAssertThatThereIsNoErrorMessageOnWlmAlertDetailsPage() {
         wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
         assertThat(wlmAlertDetailsPage.isErrorMessagePresent()).isFalse();
+    }
+
+    @When("^I expand People And Dates section on Alert Details page$")
+    public void iExpandPeopleAndDatesSectionOnAlertDetailsPage() {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        alertDetailsPage.expandPeopleAndDatesSection();
     }
 }

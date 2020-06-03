@@ -523,7 +523,6 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
 
     public void clickOnAlertManagementTab() {
         waits.waitForElementToBeClickableAndClick(alertManagementTab);
-        expandPeopleAndDatesSection();
     }
 
     public void expandPeopleAndDatesSection() {
