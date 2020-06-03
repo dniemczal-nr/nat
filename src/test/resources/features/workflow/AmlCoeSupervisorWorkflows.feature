@@ -33,7 +33,7 @@ Feature: To check if AML alerts for Coe Alert Supervisor has correct AML workflo
     Then I assert that the screen ID of the page contains: "EIM_SelectReasonAndComment_Edit"
     When I enter a comment "automated test" and submit on Action Comment section
     Then I assert that the screen ID of the page contains: "EIM_Alert_Assign"
-    When I search for "%Alert Analyst%" on Alert Assign page
+    When I search for "test_aml_alert_analyst" on Alert Assign page
     And I click on matching user credentials from first row on Alert Assign page
     And I enter a comment "automated test" and submit on Action Comment section
     Then I assert that workflow action is completed successfully on WLM Alert Details page

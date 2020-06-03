@@ -40,6 +40,11 @@ public class AlertAssignPage extends CommonNetRevealPage<AlertAssignPage> {
                 nameField.clear();
                 nameField.sendKeys("Cdd Supervisor_AT");
                 break;
+            case "test_aml_alert_analyst":
+                waits.waitForElementToBeClickable(nameField);
+                nameField.clear();
+                nameField.sendKeys("AML Analyst_AT");
+                break;
             default:
                 logger.info("Incorrect user entered or user is not supported yet.");
                 break;
