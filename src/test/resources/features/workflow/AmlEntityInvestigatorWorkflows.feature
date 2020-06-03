@@ -74,7 +74,8 @@ Feature: To check if workflow actions are working correctly for AML Entity Inves
     And I assert that status of the alert is "New" on Alert Details page
     When I click on Alert Details button on Alert Details page
     And I click on Alert Management tab on Alert Details page
-    Then I assert that alert is assigned to "" on Alert Details page
+    And I expand People And Dates section on Alert Details page
+    Then I assert that alert is assigned to " " on Alert Details page
     When I click on Audit button on Alert Details page
     Then I assert that the screen ID of the page contains: "EIM_Alert_AuditLog"
     When I provide and submit a search criteria on Alert Audit Log page:
