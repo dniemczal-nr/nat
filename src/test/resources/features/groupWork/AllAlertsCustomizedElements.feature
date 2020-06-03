@@ -11,14 +11,14 @@ Feature: Tests changes on All Alerts screen
 
   Background:
     Given I open NetReveal Environment
-    When I log into NetReveal as "admin"
-    And I am on Main Menu
 
   @FromAXAWithLove
   @TestCaseId:TESTAUTOAI-300
   @AXAGC-187
   Scenario: Check if drop downs items are added correctly on All Alerts screen
-    When I open menu item: "Group Work->All Alerts"
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
     Then I assert that the title of the page contains: "INS: Search Alerts"
     And I assert that the screen ID of the page contains: "INS__iAlertsSearch"
     And I assert that dropdown contains option with text on All Alerts page
@@ -40,8 +40,11 @@ Feature: Tests changes on All Alerts screen
   @FromAXAWithLove
   @TestCaseId:TESTAUTOAI-316
   @AXAGC-187
-  Scenario: Check if customer details page entered from Alert Details page has implemented changes
-    When I open menu item: "Back Office->Subjects->Customers"
+  @AXAGC-1448
+  Scenario Outline: Check if customer details page entered from Alert Details page has implemented changes
+    When I log into NetReveal as "<USER>"
+    And I am on Main Menu
+    And I open menu item: "Back Office->Subjects->Customers"
     Then I assert that the screen ID of the page contains: "EIM_Customer_Search"
     And I search for customer that has highest number of operations on Customer Search page
     And I click on first customer name link on Customer Search page
@@ -91,3 +94,8 @@ Feature: Tests changes on All Alerts screen
     And I assert that listed operations have hyperlinks on Customer Operations Personal page
     And I assert that button to export to CSV is present on Customer Operations Personal page
     And I log out
+
+    Examples:
+      | USER                  |
+      | admin                 |
+      | test_cdd_investigator |
