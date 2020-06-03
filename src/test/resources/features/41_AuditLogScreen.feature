@@ -80,7 +80,7 @@ Feature: 41 Audit Log Screen
     And I provide and submit a search criteria on EIM Audit Log Search screen:
       | field                  | value      |
       | Performed Between From | 01/05/2020 |
-    Then I don't see following comments on EIM Audit Log Search Screen:
+    Then I don't see following comments on EIM Audit Log Search screen:
       | workflow-action-function.DISC_FileChangeCase.auditComment               |
       | workflow-action-function.DISC_SubmitDisclosureForApproval4.auditComment |
       | workflow-action-function.DISC_CreateDisclosure8.auditComment            |

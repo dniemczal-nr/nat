@@ -2025,7 +2025,7 @@ public class StepDefs {
                 .isEqualTo(status);
     }
 
-    @Then("^I can't see disclosure with saved id on Case Details Screen$")
+    @Then("^I can't see disclosure with saved id on Case Details screen$")
     public void iCanTSeeDisclosureWithSavedIdOnCaseDetailsScreen() throws Exception {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.isDisclosureVisibleById(caseDetailsPage.scenarioDataContainer.getValue(disclosureId));
@@ -2213,7 +2213,7 @@ public class StepDefs {
         assertThat(eimDeclineDisclosurePage.isCommentTextareaVisible()).isTrue();
     }
 
-    @Then("^I don't see any link on \"(.*)\" column in Disclosure Table on Case Details Screen$")
+    @Then("^I don't see any link on \"(.*)\" column in Disclosure Table on Case Details screen$")
     public void iDonTSeeAnyLinkOnColumnInDisclosureTableOnCaseDetailsScreen(String columnName) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.isLinkVisibleInDisclosureTableColumn(columnName);
@@ -2239,7 +2239,7 @@ public class StepDefs {
         eimAuditLogSearchPage.fillSearchForm(simpleSupport.getEimAuditLogSearch());
     }
 
-    @When("^I linked customer as \"(.*)\" on Case Details Screen$")
+    @When("^I linked customer as \"(.*)\" on Case Details screen$")
     public void iLinkedCustomerAsOnCaseDetailsScreen(String linkedAs) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.linkFirstCustomerAs(linkedAs);
@@ -2252,7 +2252,7 @@ public class StepDefs {
                 .contains(caseDetailsPage.scenarioDataContainer.getValue(customerId));
     }
 
-    @When("^I open the first customer on Case Details Screen$")
+    @When("^I open the first customer on Case Details screen$")
     public void iOpenTheFirstCustomerOnCaseDetailsScreen() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.openFirstLinkedCustomer();
@@ -2277,7 +2277,7 @@ public class StepDefs {
         assertThat(eimSubmitDisclosureForApprovalPage.getUsersFromApproverDropdown()).doesNotContain(username);
     }
 
-    @Then("^I don't see following comments on EIM Audit Log Search Screen:$")
+    @Then("^I don't see following comments on EIM Audit Log Search screen:$")
     public void iDonTSeeFollowingCommentsOnEIMAuditLogSearchScreen(DataTable dataTable) {
         eimAuditLogSearchPage = EimAuditLogSearchPage.initPage();
         assertThat(eimAuditLogSearchPage.getComments()).containsNoneIn(dataTable.asList(String.class));

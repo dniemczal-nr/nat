@@ -59,6 +59,6 @@ Feature: 47 Decline Disclosures Screen
     And I open the first not locked case from matching disclosures on EIM Search Disclosures screen
     And I click on link with text: "Content"
     And I click on link with text: "Disclosures"
-    And I don't see any link on "Action" column in Disclosure Table on Case Details Screen
+    And I don't see any link on "Action" column in Disclosure Table on Case Details screen
     And I am on Main Menu
     And I log out
