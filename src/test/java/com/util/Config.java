@@ -376,6 +376,14 @@ public class Config {
         return getProperty(sUserDataTestAmlAlertSupervisorUserPassword, false);
     }
 
+    public static String getUserDataTestEntityAlertSupervisorUserName() {
+        return getProperty(sUserDataTestEntityAlertSupervisorUsername, false);
+    }
+
+    public static String getUserDataTestEntityAlertSupervisorUserPassword() {
+        return getProperty(sUserDataTestEntityAlertSupervisorUserPassword, false);
+    }
+    
     public static String getUserDataTestPassword() {
         return getProperty(sUserDataTestPassword, false);
     }
