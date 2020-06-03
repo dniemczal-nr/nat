@@ -3,7 +3,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>com.baesystems</groupId>
     <artifactId>beast</artifactId>
-    <version>1.38.0-Version</version>
+    <version>1.67.0-Version</version>
     <name>BEAST</name>
     <description>NetReveal BEAST</description>
     <scm>
