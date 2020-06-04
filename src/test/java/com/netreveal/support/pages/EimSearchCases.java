@@ -1,4 +1,4 @@
-package com.netreveal.support;
+package com.netreveal.support.pages;
 
 import java.util.Optional;
 
@@ -9,7 +9,7 @@ public class EimSearchCases {
     private String caseIdentifier;
     private String orgUnit;
 
-    void setValues(String field, String value) {
+    public void setValues(String field, String value) {
         switch (field) {
             case "Type/Sub-Type":
                 typeSubType = value;

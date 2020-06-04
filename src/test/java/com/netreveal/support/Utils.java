@@ -57,7 +57,7 @@ public class Utils extends BasePage<Utils> {
         for (WebElement tableRow : table.findElements(By.tagName("tr"))) {
             HashMap<String, String> row = getRow(columnNames, tableRow);
             if (!row.isEmpty()) {
-                rows.add(getRow(columnNames, tableRow));
+                rows.add(row);
             }
         }
         return rows;

@@ -1,4 +1,4 @@
-package com.netreveal.support;
+package com.netreveal.support.pages;
 
 import java.nio.file.Paths;
 
@@ -7,7 +7,7 @@ public class BatchProcessing {
     private String dataSourceTransfromer;
     private String entireFilePath;
 
-    void setValues(String field, String value) {
+    public void setValues(String field, String value) {
         switch (field.toLowerCase()) {
             case "data sources":
                 dataSources = value;

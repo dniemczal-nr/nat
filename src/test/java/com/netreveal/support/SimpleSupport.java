@@ -1,5 +1,8 @@
 package com.netreveal.support;
 
+import com.netreveal.support.glue.LoginHelper;
+import com.netreveal.support.pages.*;
+
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
@@ -28,7 +31,10 @@ public class SimpleSupport {
     private EimSearchSubjects eimSearchSubjects;
     private EimSearchTransactions eimSearchTransactions;
     private EimSearchAccounts eimSearchAccounts;
-    private CreateDisclosure createDisclosure;
+    private CreateOrEditDisclosure createOrEditDisclosure;
+    private EimSearchDisclosures eimSearchDisclosures;
+    private EimSubmitDisclosure eimSubmitDisclosure;
+    private EimAuditLogSearch eimAuditLogSearch;
 
     public static String setUploadDir(String dir) {
         switch (dir) {
@@ -227,16 +233,29 @@ public class SimpleSupport {
         }
     }
 
-    public CreateDisclosure getCreateDisclosure() {
-        return createDisclosure;
+    public EimAuditLogSearch getEimAuditLogSearch() {
+        return eimAuditLogSearch;
     }
 
-    public void setCreateDisclosure(List<Map<String, String>> list) {
-        createDisclosure = new CreateDisclosure();
+    public void setEimAuditLogSearch(List<Map<String, String>> list) {
+        eimAuditLogSearch = new EimAuditLogSearch();
         for (Map<String, String> aList : list) {
             String field = aList.get("field");
             String value = aList.get("value");
-            createDisclosure.setValues(field, value);
+            eimAuditLogSearch.setValues(field, value);
+        }
+    }
+
+    public CreateOrEditDisclosure getCreateOrEditDisclosure() {
+        return createOrEditDisclosure;
+    }
+
+    public void setCreateOrEditDisclosure(List<Map<String, String>> list) {
+        createOrEditDisclosure = new CreateOrEditDisclosure();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            createOrEditDisclosure.setValues(field, value);
         }
     }
 
@@ -279,6 +298,32 @@ public class SimpleSupport {
         }
     }
 
+    public EimSearchDisclosures getEimSearchDisclosures() {
+        return eimSearchDisclosures;
+    }
+
+    public void setEimSearchDisclosures(List<Map<String, String>> list) {
+        eimSearchDisclosures = new EimSearchDisclosures();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            eimSearchDisclosures.setValues(field, value);
+        }
+    }
+
+    public EimSubmitDisclosure getEimSubmitDisclosure() {
+        return eimSubmitDisclosure;
+    }
+
+    public void setEimSubmitDisclosure(List<Map<String, String>> list) {
+        eimSubmitDisclosure = new EimSubmitDisclosure();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            eimSubmitDisclosure.setValues(field, value);
+        }
+    }
+
     public Date dateYesterday() {
         Calendar calendar = Calendar.getInstance();
         calendar.add(Calendar.DATE, -1);
@@ -307,5 +352,9 @@ public class SimpleSupport {
                 break;
             }
         }
+    }
+
+    public LoginHelper getLoginHelper() {
+        return new LoginHelper();
     }
 }

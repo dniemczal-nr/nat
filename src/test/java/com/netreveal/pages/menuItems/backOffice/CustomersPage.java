@@ -1,22 +1,23 @@
 package com.netreveal.pages.menuItems.backOffice;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import com.netreveal.support.Utils;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
+import java.util.List;
+import java.util.Map;
+
 public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
-    public static CustomersPage initCustomersPage() {
-        return new CustomersPage().get();
-    }
 
     @FindBy(id = "EIM_SearchCustomer__EIM_SearchCustomerName_7")
     private WebElement customerNameField;
 
-    @FindBy(xpath = "//tr[1]/td[contains(@class,\"CUSTOMER_NAME\")]/a")
+    @FindBy(xpath = "//td[contains(@class,\"CUSTOMER_NAME\")][1]/a")
     private WebElement firstMatchingCustomerName;
 
-    @FindBy(xpath = "//tr[1]/td[contains(@class,\"ALERT_IDENTIFIER\")]/a")
+    @FindBy(xpath = "//td[contains(@class,\"ALERT_IDENTIFIER\")][1]/a")
     private WebElement firstMatchingAlertIdentifier;
 
     @FindBy(id = "Search_spanicon")
@@ -39,6 +40,16 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
 
     @FindBy(xpath = "//a[contains(@id, \"OtherCustAttributes\") and img[contains(@src, \"plus\")]]")
     private WebElement revealSuppAttrButton;
+
+    @FindBy(xpath = "//table[contains(@id, 'Disclosure')]//tbody")
+    private WebElement disclosuresTableBody;
+
+    @FindBy(xpath = "//table[contains(@id, 'Disclosure')]//thead")
+    private WebElement disclosuresTableHead;
+
+    public static CustomersPage initCustomersPage() {
+        return new CustomersPage().get();
+    }
 
     public boolean verifyCustomerExists(String customerName) {
         waits.waitForElementToBeClickable(customerNameField);
@@ -86,5 +97,16 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
             revealSuppAttrButton.click();
         }
         waits.waitForElementToBeClickable(orgUnitDropdown);
+    }
+
+    public List<String> getDisclosuresTableColumns() {
+        waits.waitForElementVisibility(disclosuresTableHead);
+        return Utils.getColumnNamesFromTable(disclosuresTableHead);
+    }
+
+    public List<Map<String, String>> getCommonRowsFromDisclosureTable(List<Map<String, String>> expected) {
+        waits.waitForElementVisibility(disclosuresTableBody);
+        List<Map<String, String>> tableAsMaps = Utils.getMapsFromTable(disclosuresTableBody, disclosuresTableHead);
+        return utils.getCommonRowsFromTwoMapLists(tableAsMaps, expected);
     }
 }
