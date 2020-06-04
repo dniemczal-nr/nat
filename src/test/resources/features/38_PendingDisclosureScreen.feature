@@ -13,6 +13,7 @@ Feature: 38 Pending Disclosures Screen
   Background:
     Given I open NetReveal Environment
 
+  @ignore
   @38-1
   @Positive
   @Disclosures
@@ -38,6 +39,7 @@ Feature: 38 Pending Disclosures Screen
     And I am on Main Menu
     And I log out
 
+  @ignore
   @38-2
   @Positive
   @Disclosures
@@ -72,6 +74,7 @@ Feature: 38 Pending Disclosures Screen
     And I am on Main Menu
     And I log out
 
+  @ignore
   @38-3
   @Positive
   @Disclosures
@@ -106,6 +109,7 @@ Feature: 38 Pending Disclosures Screen
     And I am on Main Menu
     And I log out
 
+  @ignore
   @38-4
   @Positive
   @Disclosures
@@ -152,6 +156,7 @@ Feature: 38 Pending Disclosures Screen
     And I am on Main Menu
     And I log out
 
+  @ignore
   @38-5
   @Negative
   @Disclosures
