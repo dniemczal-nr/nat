@@ -74,3 +74,49 @@ Feature: 48 All Disclosures Screen
       | View    |
       | Generic |
       | FinCEN  |
+
+
+  @48-2
+  @Positive
+  @Disclosures
+  @DisclosureScreens
+  @EBE000320-1893
+  @Functional
+  @ignore
+  @NetReveal
+  @P2
+  Scenario Outline: Verify that Filled By input field filters data in matching disclosures section on All Disclosures screen
+    When I log into NetReveal as "<login>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Disclosures"
+    And I provide and submit a search criteria on EIM Search Disclosures screen:
+      | field    | value            |
+      | Filed by | <User Full Name> |
+    Then I can see all disclosures in matching disclosures are filled by "<User Full Name>" on Eim Search Disclosures screen
+    Examples:
+      | User Full Name | login |
+      | admin lastname | admin |
+
+
+  @48-2
+  @Positive
+  @Disclosures
+  @DisclosureScreens
+  @EBE000320-1893
+  @Functional
+  @ignore
+  @NetReveal
+  @P2
+  Scenario Outline: Verify that Filled By input field with wildcards filters data in matching disclosures section on All Disclosures screen
+    When I log into NetReveal as "<login>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Disclosures"
+    And I provide and submit a search criteria on EIM Search Disclosures screen:
+      | field    | value                   |
+      | Filed by | <User Wildcard Search > |
+    Then I can see all disclosures in matching disclosures are filled by "<User Wildcard Search>" on Eim Search Disclosures screen
+    Examples:
+      | User Wildcard Search | login |
+      | admin%               | admin |
+
+
