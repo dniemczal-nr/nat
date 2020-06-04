@@ -1,4 +1,4 @@
-package com.netreveal.support;
+package com.netreveal.support.pages;
 
 import java.util.Optional;
 
@@ -11,7 +11,7 @@ public class AllAlerts {
     private String dataSource;
     private String messageId;
 
-    void setValues(String field, String value) {
+    public void setValues(String field, String value) {
         switch (field) {
             case "Type/Sub-Type":
                 typeSubType = value;

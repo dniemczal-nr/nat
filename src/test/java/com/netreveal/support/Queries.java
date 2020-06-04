@@ -462,4 +462,34 @@ public class Queries {
         }
         return caseName;
     }
+
+    public String getDisclosureStatusById(String id) throws SQLException {
+        String strSelect = "SELECT STATUS FROM V_DFRM_CASES_DISCLOSURE_LIST \n"
+                + "WHERE DISCLOSURE_ID = '" + id + "'";
+        String status = "";
+        try (Connection connection = DatabaseConnection.getConnection()) {
+            PreparedStatement stmt = connection.prepareStatement(strSelect);
+            ResultSet resultSet = stmt.executeQuery();
+            while (resultSet.next()) {
+                status = resultSet.getString("STATUS");
+            }
+        }
+        return status;
+    }
+
+    public boolean isUserInGroup(String userName, String role) throws SQLException {
+        String strSelect = "SELECT COUNT(*) FROM V_USERS_LIST\n"
+                + "WHERE USER_NAME like '%" + userName.trim() + "%'\n"
+                + "AND GROUPS like '%" + role + "%'";
+        System.out.println(strSelect);
+        int roles = 0;
+        try (Connection connection = DatabaseConnection.getConnection()) {
+            PreparedStatement stmt = connection.prepareStatement(strSelect);
+            ResultSet resultSet = stmt.executeQuery();
+            while (resultSet.next()) {
+                roles = resultSet.getInt("COUNT(*)");
+            }
+        }
+        return roles > 0;
+    }
 }

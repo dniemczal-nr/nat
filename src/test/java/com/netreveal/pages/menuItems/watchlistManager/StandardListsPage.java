@@ -1,7 +1,7 @@
 package com.netreveal.pages.menuItems.watchlistManager;
 
 import com.netreveal.pages.CommonNetRevealPage;
-import com.netreveal.support.StandardListRow;
+import com.netreveal.support.pages.StandardListRow;
 import com.netreveal.support.Utils;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;

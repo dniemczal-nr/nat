@@ -1,7 +1,7 @@
 package com.netreveal.pages.menuItems.watchlistManager;
 
 import com.netreveal.pages.CommonNetRevealPage;
-import com.netreveal.support.BatchProcessing;
+import com.netreveal.support.pages.BatchProcessing;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 

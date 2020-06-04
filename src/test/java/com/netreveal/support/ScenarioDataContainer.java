@@ -5,6 +5,7 @@ import java.util.List;
 
 public class ScenarioDataContainer {
     private static ScenarioDataContainer instance;
+    private HashMap<Property, Object> container = new HashMap<>();
 
     public static ScenarioDataContainer getInstance() {
         if (instance == null) {
@@ -15,8 +16,6 @@ public class ScenarioDataContainer {
 
     private ScenarioDataContainer() {
     }
-
-    private HashMap<Property, Object> container = new HashMap<>();
 
     public enum Property {
         accountName,
@@ -31,7 +30,9 @@ public class ScenarioDataContainer {
         customerName,
         numberOfAlertsUsed,
         transactionId,
-        userDetails
+        userDetails,
+        customerId,
+        disclosureId
     }
 
     public void putValue(Property property, String value) {

@@ -1,4 +1,4 @@
-package com.netreveal.support;
+package com.netreveal.support.pages;
 
 public class EimSearchAccounts {
     private String accountType = "";

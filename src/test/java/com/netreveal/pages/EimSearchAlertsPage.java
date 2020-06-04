@@ -1,6 +1,6 @@
 package com.netreveal.pages;
 
-import com.netreveal.support.EimSearchAlerts;
+import com.netreveal.support.pages.EimSearchAlerts;
 import com.netreveal.support.ScenarioDataContainer;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;

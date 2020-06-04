@@ -14,6 +14,9 @@ public class Config {
     private static final String properties = System.getProperty(propertyFileKey, sDefaultPropertyFilePath);
     private static final String appHostName = System.getProperty(appHostnameKey, sDefaultAppHostname);
     private static final String appPort = System.getProperty(appPortKey, sDefaultAppPort);
+    private static final String gridUrl = System.getProperty(gridUrlKey);
+    private static final String headlessMode = System.getProperty(headlessKey);
+
     private static ResourceBundle bundle;
 
     private static ResourceBundle getResourceBundle() {
@@ -156,6 +159,14 @@ public class Config {
         return getProperty(sUserDataAmlInvestigatorPassword, false);
     }
 
+    public static String getUserDataMlroUsername() {
+        return getProperty(sUserDataMlroUsername, false);
+    }
+
+    public static String getUserDataMlroPassword() {
+        return getProperty(sUserDataMlroPassword, false);
+    }
+
     public static String getUserDataWlmRtL1Investigator4EyesOnUsername() {
         return getProperty(sUserDataWlmRtL1Investigator4EyesOnUsername, false);
     }
@@ -218,5 +229,13 @@ public class Config {
 
     public static String getNordeaSmbdPassword() {
         return getProperty(sNordeaSmbdPassword, false);
+    }
+
+    public static String getGridUrl() {
+        return gridUrl;
+    }
+
+    public static String getHeadlessMode() {
+        return headlessMode;
     }
 }

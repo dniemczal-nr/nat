@@ -1,6 +1,7 @@
 package com.netreveal.pages;
 
 import com.netreveal.support.ScenarioDataContainer;
+import com.netreveal.support.pages.EimSearchDisclosures;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -11,15 +12,23 @@ import java.util.stream.Collectors;
 import static com.netreveal.support.ScenarioDataContainer.Property.disclosureCreator;
 
 public class EimSearchDisclosuresPage extends CommonNetRevealPage<EimSearchDisclosuresPage> {
-    public static EimSearchDisclosuresPage initEimSearchDisclosuresPage() {
-        return new EimSearchDisclosuresPage().get();
-    }
+    @FindBy(xpath = "//table[contains(@id, 'Disclosures')]//tbody")
+    private WebElement matchingDisclosures;
+
+    @FindBy(xpath = "//select[contains(@id, 'STATUS')]")
+    private WebElement disclosureStatus;
+
+    @FindBy(xpath = "//span[text()='Search']")
+    private WebElement searchButton;
+
+    @FindBy(xpath = "//a[text()='Next']")
+    private WebElement nextPageButton;
+
+    @FindBy(xpath = " //input[contains(@id, 'CreatedBy')]")
+    private WebElement createdBy;
 
     @FindBy(xpath = "//select[@name = 'STATUS_ID']")
     private WebElement disclosureStatusDropdown;
-
-    @FindBy(id = "Search_spanicon")
-    private WebElement searchButton;
 
     @FindBy(xpath = "//table[contains(@id, 'SearchDisclosuresResults')]/tbody")
     private WebElement matchingDisclosuresTable;
@@ -31,41 +40,37 @@ public class EimSearchDisclosuresPage extends CommonNetRevealPage<EimSearchDiscl
     @FindBy(xpath = "//input[contains(@id, 'CaseName')]")
     private WebElement caseNameField;
 
-    public void selectOptionFromDisclosureStatusDropdown(String option) {
-        waits.waitForElementToBeClickable(disclosureStatusDropdown);
-        utils.selectElementByVisibleText(disclosureStatusDropdown, option);
+    public static EimSearchDisclosuresPage initEimSearchDisclosuresPage() {
+        return new EimSearchDisclosuresPage().get();
     }
 
-    public void clickSearchButton() {
-        waits.waitForElementToBeClickableAndClick(searchButton);
+    public void fillSearchForm(EimSearchDisclosures eimSearchDisclosures) {
+        waits.waitForElementToBeClickable(disclosureStatus);
+        utils.selectElementByVisibleText(disclosureStatus, eimSearchDisclosures.getDisclosureStatus());
+        utils.fillTextField(createdBy, eimSearchDisclosures.getCreatedBy());
+        searchButton.click();
     }
 
     public void openFirstNotLockedCase() {
-        waits.waitForElementVisibility(searchResultsContent);
-        List<WebElement> tableRows = matchingDisclosuresTable.findElements(
-                By.xpath("./tr[not(contains(@id, 'sort'))]"));
-
-        WebElement caseNameLink;
+        waits.waitForElementVisibility(matchingDisclosures);
         boolean found = false;
-        int i = 1;
-
-        while (!found &&  i <= tableRows.size()) {
-            By caseName = By.xpath("(//table[contains(@id, 'SearchDisclosuresResults')]"
-                    + "/tbody/tr[not(contains(@id, 'sort'))])[" + i + "]/td[contains(@class, 'caseName')]/a");
-            caseNameLink = driver.findElement(caseName);
-            caseNameLink.click();
-            found = isCaseUnlocked();
-            i++;
+        List<WebElement> rows = matchingDisclosures.findElements(By.xpath("//tr[not(descendant::img)"
+                + "and contains(@id, 'row')]"));
+        for (int i = 0; i < rows.size(); i++) {
+            rows.get(i).findElement(By.xpath("./td[contains(@class, 'caseName')]//a")).click();
+            if (utils.isElementPresent(getWarning())) {
+                getBackButton().click();
+                waits.waitForElementVisibility(matchingDisclosures);
+                rows = matchingDisclosures.findElements(By.xpath("//tr[not(descendant::img)and contains(@id, 'row')]"));
+            } else {
+                found = true;
+                break;
+            }
         }
-    }
-
-    private boolean isCaseUnlocked() {
-        waits.waitForElementVisibility(By.xpath("//h1[contains(text(), 'EIM:')]"));
-        if (utils.isElementPresent(By.xpath("//div[@class='warning']"))) {
-            waits.waitForElementToBeClickableAndClick(getBackButton());
-            return false;
-        } else {
-            return true;
+        if (!found) {
+            waits.waitForElementToBeClickableAndClick(nextPageButton);
+            utils.waitForTableProcessingToFinish();
+            openFirstNotLockedCase();
         }
     }
 
@@ -103,5 +108,11 @@ public class EimSearchDisclosuresPage extends CommonNetRevealPage<EimSearchDiscl
     public void clickButton(String buttonName) {
         By xpath = By.xpath("//span[contains(text(), '" + buttonName + "')]");
         waits.waitForElementToBeClickableAndClick(xpath);
+    }
+
+    public void openCaseByDisclosureId(String disclosureId) {
+        waits.waitForElementVisibility(matchingDisclosures);
+        matchingDisclosures.findElement(By.xpath("//td[contains(@class, 'DisclosureID') and text()='" + disclosureId
+                + "']/../td[contains(@class, 'case')]//a")).click();
     }
 }
