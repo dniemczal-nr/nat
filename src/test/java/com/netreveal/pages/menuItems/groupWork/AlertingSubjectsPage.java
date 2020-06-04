@@ -1,12 +1,11 @@
 package com.netreveal.pages.menuItems.groupWork;
 
 import com.netreveal.pages.CommonNetRevealPage;
-import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.FindBys;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 public class AlertingSubjectsPage extends CommonNetRevealPage<AlertingSubjectsPage> {
 
@@ -35,6 +34,9 @@ public class AlertingSubjectsPage extends CommonNetRevealPage<AlertingSubjectsPa
     @FindBy(xpath = "//tr[1]/td[contains(@class,'SUBJECT_NAME')]/a")
     private WebElement firstSubjectNameInAlertingSubjectsTable;
 
+    @FindBys(@FindBy(xpath = "//td[contains(@class,'ORGANIZATION_UNIT')]"))
+    private List<WebElement> orgUnitValuesInAlertingSubjectsTable;
+
     public void showOrgUnitColumn() {
         if (!utils.isElementPresent(orgUnitTextField)) {
             waits.waitForElementToBeClickableAndClick(showHideColumnsButton);
@@ -48,8 +50,8 @@ public class AlertingSubjectsPage extends CommonNetRevealPage<AlertingSubjectsPa
     }
 
     private boolean doAlertingSubjectsOnCurrentPageContainGivenOrgUnit(String orgUnit) {
-        return alertingSubjectsTable.findElements(By.xpath("//td[contains(@class,'ORGANIZATION_UNIT')]")).stream()
-                .map(WebElement::getText).allMatch(currentOrgUnit -> currentOrgUnit.contains(orgUnit));
+        return orgUnitValuesInAlertingSubjectsTable.stream().map(WebElement::getText)
+                .allMatch(currentOrgUnit -> currentOrgUnit.contains(orgUnit));
     }
 
     public boolean doAllAlertingSubjectsContainGivenOrgUnit(String orgUnit) {

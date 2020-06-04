@@ -4,9 +4,9 @@ import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.FindBys;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 public class MyActiveCasesPage extends CommonNetRevealPage<MyActiveCasesPage> {
     @FindBy(xpath = "//input[contains(@id, 'MyCases_NAME')]")
@@ -41,6 +41,9 @@ public class MyActiveCasesPage extends CommonNetRevealPage<MyActiveCasesPage> {
 
     @FindBy(xpath = "//tr[1]/td[contains(@class,'CASE_NAME')]/a")
     private WebElement firstCaseNameInCasesTable;
+
+    @FindBys(@FindBy(xpath = "//td[contains(@class,'ORG_UNIT')]"))
+    private List<WebElement> orgUnitValuesInCasesTable;
 
     public static MyActiveCasesPage initMyActiveCasesPage() {
         return new MyActiveCasesPage().get();
@@ -83,7 +86,7 @@ public class MyActiveCasesPage extends CommonNetRevealPage<MyActiveCasesPage> {
     }
 
     private boolean doCasesOnCurrentPageContainGivenOrgUnit(String orgUnit) {
-        return casesTable.findElements(By.xpath("//td[contains(@class,'ORG_UNIT')]")).stream().map(WebElement::getText)
+        return orgUnitValuesInCasesTable.stream().map(WebElement::getText)
                 .allMatch(currentOrgUnit -> currentOrgUnit.contains(orgUnit));
     }
 

@@ -20,7 +20,7 @@ Feature: 58 Manage Workflow Rules Screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Administration->Queuing and Routing->Manage Workflow Rules"
-    Then I see the following values in the Organization Unit dropdown on the Manage Workflow Rules screen:
+    Then I assert that the following values are present in the Organization Unit dropdown on the Manage Workflow Rules screen:
       | Nordea Bank Denmark                |
       | Nordea Bank Denmark - CBB          |
       | Nordea Bank Denmark - Employee     |

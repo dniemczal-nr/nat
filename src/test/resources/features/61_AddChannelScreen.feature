@@ -21,7 +21,7 @@ Feature: 61 Add Channel Screen
     And I am on Main Menu
     And I open menu item: "Command And Control->Configuration"
     And I go to the Add Channel screen
-    Then I see the following values in the Organization Unit dropdown on the Add Channel screen:
+    Then I assert that the following values are present in the Organization Unit dropdown on the Add Channel screen:
       | Nordea Bank Denmark                |
       | Nordea Bank Denmark - CBB          |
       | Nordea Bank Denmark - Employee     |

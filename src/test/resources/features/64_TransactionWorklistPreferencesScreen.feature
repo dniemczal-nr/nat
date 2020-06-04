@@ -21,7 +21,7 @@ Feature: 64 Transaction Worklist Preferences Screen
     And I am on Main Menu
     And I open menu item: "Group Work->Transaction Worklist"
     And I go to the Transaction Worklist Preferences screen
-    Then I see the following values in the Organization Unit dropdown on the Transaction Worklist Preferences screen:
+    Then I assert that the following values are present in the Org Unit dropdown on the Transaction Worklist Preferences screen:
       | Nordea Bank Denmark                |
       | Nordea Bank Denmark - CBB          |
       | Nordea Bank Denmark - Employee     |

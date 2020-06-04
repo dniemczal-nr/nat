@@ -5,6 +5,7 @@ import com.netreveal.support.Queries;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.FindBys;
 
 import java.sql.SQLException;
 import java.util.List;
@@ -64,6 +65,9 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     @FindBy(xpath = "//div[contains(@id, \"OrgUnit\") and contains(@class, \"controllerElement\")]")
     private WebElement orgUnitDropdown;
 
+    @FindBys(@FindBy(xpath = "//div[contains(@id,'OrgUnit')]/div/div/ul/li"))
+    private List<WebElement> orgUnitDropdownValues;
+
     @FindBy(xpath = "//input[contains(@id, \"AlertDateBetween_EimInt_v46__FROM\")]")
     private WebElement alertDateFromField;
 
@@ -81,6 +85,9 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
 
     @FindBy(xpath = "//tr[1]/td[contains(@class,'NO_OF_ALERTS')]/a")
     private WebElement firstAlertsNumberInTransactionsTable;
+
+    @FindBys(@FindBy(xpath = "//td[contains(@class,'ORG_UNIT_ID')]"))
+    private List<WebElement> orgUnitValuesInTransactionsTable;
 
     private void maximiseTransactionWorklistParametersSection() {
         waits.waitForElementToBeClickableAndClick(maximiseAndMinimiseButton);
@@ -141,8 +148,7 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     public List<String> getListOfElementsFromOrgUnitDropdown() {
         maximiseTransactionWorklistParametersSection();
         waits.waitForElementToBeClickableAndClick(orgUnitDropdown);
-        return driver.findElements(By.xpath("//div[contains(@id, 'OrgUnit')]/div/div/ul/li")).stream()
-                .map(WebElement::getText).collect(Collectors.toList());
+        return orgUnitDropdownValues.stream().map(WebElement::getText).collect(Collectors.toList());
     }
 
     public void searchTransactionsByAlertDateFrom(String date) {
@@ -166,8 +172,8 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     }
 
     private boolean doTransactionsOnCurrentPageContainGivenOrgUnit(String orgUnit) {
-        return transactionsTable.findElements(By.xpath("//td[contains(@class,'ORG_UNIT_ID')]")).stream()
-                .map(WebElement::getText).allMatch(currentOrgUnit -> currentOrgUnit.contains(orgUnit));
+        return orgUnitValuesInTransactionsTable.stream().map(WebElement::getText)
+                .allMatch(currentOrgUnit -> currentOrgUnit.contains(orgUnit));
     }
 
     public boolean doAllTransactionsContainGivenOrgUnit(String orgUnit) {

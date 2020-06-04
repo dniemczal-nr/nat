@@ -7,11 +7,11 @@ import com.netreveal.support.ScenarioDataContainer;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.FindBys;
 
 import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
-import java.util.stream.Collectors;
 
 import static com.netreveal.support.ScenarioDataContainer.Property.*;
 
@@ -149,6 +149,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     @FindBy(xpath = "//tr[1]/td[contains(@class,'ALERT_IDENTIFIER')]/a")
     private WebElement firstAlertIdentifierInAlertsTable;
+
+    @FindBys(@FindBy(xpath = "//td[contains(@class,'ORGUNIT')]"))
+    private List<WebElement> orgUnitValuesInAlertsTable;
 
     public void clickSearch() {
         searchButton.click();
@@ -628,7 +631,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     private boolean doAlertsOnCurrentPageContainGivenOrgUnit(String orgUnit) {
-        return alertsTable.findElements(By.xpath("//td[contains(@class,'ORGUNIT')]")).stream().map(WebElement::getText)
+        return orgUnitValuesInAlertsTable.stream().map(WebElement::getText)
                 .allMatch(currentOrgUnit -> currentOrgUnit.contains(orgUnit));
     }
 

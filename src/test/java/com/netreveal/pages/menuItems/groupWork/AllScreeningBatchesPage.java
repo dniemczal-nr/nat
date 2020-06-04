@@ -6,11 +6,11 @@ import com.netreveal.support.SimpleSupport;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.FindBys;
 import org.openqa.selenium.support.ui.Select;
 
 import java.sql.SQLException;
 import java.util.List;
-import java.util.stream.Collectors;
 
 public class AllScreeningBatchesPage extends CommonNetRevealPage<AllScreeningBatchesPage> {
 
@@ -61,6 +61,9 @@ public class AllScreeningBatchesPage extends CommonNetRevealPage<AllScreeningBat
 
     @FindBy(xpath = "//tr[1]/td[contains(@class,'BATCH_NAME')]/a")
     private WebElement firstBatchNameInBatchesTable;
+
+    @FindBys(@FindBy(xpath = "//td[contains(@class,'ORG_UNIT')]"))
+    private List<WebElement> orgUnitValuesInBatchesTable;
 
     /**
      * @param source (Generic Transaction, SWIFT, SWIFT_MX_SEPA_IN, Subject)
@@ -150,8 +153,8 @@ public class AllScreeningBatchesPage extends CommonNetRevealPage<AllScreeningBat
     }
 
     private boolean doBatchesOnCurrentPageContainGivenOrgUnit(String orgUnit) {
-        return directBatchesResultTable.findElements(By.xpath("//td[contains(@class,'ORG_UNIT')]")).stream()
-                .map(WebElement::getText).allMatch(currentOrgUnit -> currentOrgUnit.contains(orgUnit));
+        return orgUnitValuesInBatchesTable.stream().map(WebElement::getText)
+                .allMatch(currentOrgUnit -> currentOrgUnit.contains(orgUnit));
     }
 
     public boolean doAllBatchesContainGivenOrgUnit(String orgUnit) {

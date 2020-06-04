@@ -551,7 +551,7 @@ Feature: 22 All Alerts Screen
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "<View>"
-    Then I see the following values in the Organization Unit dropdown on the All Alerts screen:
+    Then I assert that the following values are present in the Organization Unit dropdown on the All Alerts screen:
       | Nordea Bank Denmark                |
       | Nordea Bank Denmark - CBB          |
       | Nordea Bank Denmark - Employee     |

@@ -5,10 +5,10 @@ import com.netreveal.support.Waits;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.FindBys;
 import org.openqa.selenium.support.ui.Select;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 public class UserDetailsPage extends CommonNetRevealPage<UserDetailsPage> {
 
@@ -59,6 +59,9 @@ public class UserDetailsPage extends CommonNetRevealPage<UserDetailsPage> {
 
     @FindBy(xpath = "//tr[1]/td[contains(@class,'ROLE_NAME')]")
     private WebElement firstRoleNameInRolesTable;
+
+    @FindBys(@FindBy(xpath = "//td[contains(@class,'ORG_NAME')]"))
+    private List<WebElement> orgUnitValuesInRolesTable;
 
     private Waits waits = new Waits();
 
@@ -116,7 +119,7 @@ public class UserDetailsPage extends CommonNetRevealPage<UserDetailsPage> {
     }
 
     private boolean doOrgUnitsContainGivenValue(String value) {
-        return rolesTable.findElements(By.xpath("//td[contains(@class,'ORG_NAME')]")).stream().map(WebElement::getText)
+        return orgUnitValuesInRolesTable.stream().map(WebElement::getText)
                 .allMatch(currentOrgUnit -> currentOrgUnit.contains(value));
     }
 

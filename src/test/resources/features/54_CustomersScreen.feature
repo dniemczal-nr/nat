@@ -20,7 +20,7 @@ Feature: 54 Customers Screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
-    Then I see the following values in the Organization Unit dropdown on the Customers screen:
+    Then I assert that the following values are present in the Organization Unit dropdown on the Customers screen:
       | Nordea Bank Denmark                |
       | Nordea Bank Denmark - CBB          |
       | Nordea Bank Denmark - Employee     |

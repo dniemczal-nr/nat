@@ -22,7 +22,7 @@ Feature: 49 All Cases Screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
-    Then I see the following values in the Organization Unit dropdown on the All Cases screen:
+    Then I assert that the following values are present in the Organization Unit dropdown on the All Cases screen:
       | Nordea Bank Denmark                |
       | Nordea Bank Denmark - CBB          |
       | Nordea Bank Denmark - Employee     |

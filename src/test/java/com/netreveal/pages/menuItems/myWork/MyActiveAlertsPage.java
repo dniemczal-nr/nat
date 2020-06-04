@@ -5,6 +5,7 @@ import com.netreveal.support.MyAlerts;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.FindBys;
 
 import java.util.List;
 
@@ -157,6 +158,9 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
 
     @FindBy(xpath = "//tr[1]/td[contains(@class,'ALERT_IDENTIFIER')]/a")
     private WebElement firstAlertIdentifierInAlertsTable;
+
+    @FindBys(@FindBy(xpath = "//td[contains(@class,'ORGUNIT')]"))
+    private List<WebElement> orgUnitValuesInAlertsTable;
 
     public String getActualViewName() {
         return viewButton.getText();
@@ -412,7 +416,7 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
     }
 
     private boolean doAlertsOnCurrentPageContainGivenOrgUnit(String orgUnit) {
-        return alertsTable.findElements(By.xpath("//td[contains(@class,'ORGUNIT')]")).stream().map(WebElement::getText)
+        return orgUnitValuesInAlertsTable.stream().map(WebElement::getText)
                 .allMatch(currentOrgUnit -> currentOrgUnit.contains(orgUnit));
     }
 

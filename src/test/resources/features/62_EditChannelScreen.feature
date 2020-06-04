@@ -21,7 +21,7 @@ Feature: 62 Edit Channel Screen
     And I am on Main Menu
     And I open menu item: "Command And Control->Configuration"
     And I select the first Channel from the Channels list on the Configuration screen
-    Then I see the following values in the Organization Unit dropdown on the Edit Channel screen:
+    Then I assert that the following values are present in the Organization Unit dropdown on the Edit Channel screen:
       | Nordea Bank Denmark                |
       | Nordea Bank Denmark - CBB          |
       | Nordea Bank Denmark - Employee     |

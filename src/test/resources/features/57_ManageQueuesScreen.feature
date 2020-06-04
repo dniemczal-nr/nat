@@ -20,7 +20,7 @@ Feature: 57 Manage Queues Screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Administration->Queuing and Routing->Manage Queues"
-    Then I see the following values in the Organization Unit dropdown on the Manage Queues screen:
+    Then I assert that the following values are present in the Organization Unit dropdown on the Manage Queues screen:
       | Nordea Bank Denmark                |
       | Nordea Bank Denmark - CBB          |
       | Nordea Bank Denmark - Employee     |

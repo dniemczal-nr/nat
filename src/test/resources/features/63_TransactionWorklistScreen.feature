@@ -20,7 +20,7 @@ Feature: 63 Transaction Worklist Screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->Transaction Worklist"
-    Then I see the following values in the Organization Unit dropdown on the Transaction Worklist screen:
+    Then I assert that the following values are present in the Organization Unit dropdown on the Transaction Worklist screen:
       | Nordea Bank Denmark                |
       | Nordea Bank Denmark - CBB          |
       | Nordea Bank Denmark - Employee     |
@@ -70,17 +70,17 @@ Feature: 63 Transaction Worklist Screen
     And I log out
 
 #  63-2 TEMPORARILY NOT FOR TESTING DUE TO LACK OF TEST DATA
-#  @ignore
-#  @63-2
-#  @BasePlat
-#  @Screens
-#  @Visibility
-#  @OrganizationUnit
-#  @Positive
-#  @Functional
-#  @NetReveal
-#  @P2
-#  @EBE000320-1520
+  @ignore
+  @63-2
+  @BasePlat
+  @Screens
+  @Visibility
+  @OrganizationUnit
+  @Positive
+  @Functional
+  @NetReveal
+  @P2
+  @EBE000320-1520
   Scenario: 63-2 Verify that filtering by given Organization Unit works correctly in the Selected Transactions section on the Transaction Worklist screen
     When I log into NetReveal as "admin"
     And I am on Main Menu

@@ -21,7 +21,7 @@ Feature: 60 Group Details Screen
     And I am on Main Menu
     And I open menu item: "Administration->Authentication->Groups"
     And I select the first Group from the Groups list on the Groups screen
-    Then I see the following values in the Organization Unit dropdown in the Add New Role form on the Group Details screen:
+    Then I assert that the following values are present in the Org Unit dropdown in the Add New Role form on the Group Details screen:
       | Nordea Bank Denmark                |
       | Nordea Bank Denmark - CBB          |
       | Nordea Bank Denmark - Employee     |
@@ -71,17 +71,17 @@ Feature: 60 Group Details Screen
     And I log out
 
 #  60-2 TEMPORARILY NOT FOR TESTING DUE TO LACK OF TEST DATA
-#  @ignore
-#  @60-2
-#  @BasePlat
-#  @Screens
-#  @Visibility
-#  @OrganizationUnit
-#  @Positive
-#  @Functional
-#  @NetReveal
-#  @P2
-#  @EBE000320-1520
+  @ignore
+  @60-2
+  @BasePlat
+  @Screens
+  @Visibility
+  @OrganizationUnit
+  @Positive
+  @Functional
+  @NetReveal
+  @P2
+  @EBE000320-1520
   Scenario: 60-2 Verify that filtering by given Organization Unit works correctly in the Roles tab on the Group Details screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -151,7 +151,7 @@ Feature: 60 Group Details Screen
     And I am on Main Menu
     And I open menu item: "Administration->Authentication->Groups"
     And I select a group with name: "Administrator - Nordea Group Level" on the Groups screen
-    Then I see the following roles in the Roles tab on the Group Details screen:
+    Then I assert that the following roles are present in the Roles tab on the Group Details screen:
       | Role                                   | Domain    | Organization Unit |
       | AML Scenario Manager                   | AML       | Nordea Group      |
       | Command And Control Administrator      | Top Level | Nordea Group      |
@@ -178,7 +178,7 @@ Feature: 60 Group Details Screen
     And I am on Main Menu
     And I open menu item: "Administration->Authentication->Groups"
     And I select a group with name: "AML Investigator - Nordea Bank <CountryCode>" on the Groups screen
-    Then I see the following roles in the Roles tab on the Group Details screen:
+    Then I assert that the following roles are present in the Roles tab on the Group Details screen:
       | Role                                   | Domain | Organization Unit          |
       | AML Investigator                       | AML    | Nordea Bank <Country/City> |
       | AML Manual Alert/Case                  | AML    | Nordea Bank <Country/City> |
@@ -220,7 +220,7 @@ Feature: 60 Group Details Screen
     And I am on Main Menu
     And I open menu item: "Administration->Authentication->Groups"
     And I select a group with name: "MLRO - Nordea Bank <CountryCode>" on the Groups screen
-    Then I see the following roles in the Roles tab on the Group Details screen:
+    Then I assert that the following roles are present in the Roles tab on the Group Details screen:
       | Role                                    | Domain | Organization Unit          |
       | AML Supervisor                          | AML    | Nordea Bank <Country/City> |
       | EIM Case QA                             | AML    | Nordea Bank <Country/City> |
@@ -262,7 +262,7 @@ Feature: 60 Group Details Screen
     And I am on Main Menu
     And I open menu item: "Administration->Authentication->Groups"
     And I select a group with name: "Local Administrator - Nordea Bank <CountryCode>" on the Groups screen
-    Then I see the following roles in the Roles tab on the Group Details screen:
+    Then I assert that the following roles are present in the Roles tab on the Group Details screen:
       | Role                                    | Domain | Organization Unit          |
       | Nordea Local Administrator              | AML    | Nordea Bank <Country/City> |
       | Nordea Local Administrator              | WLM    | Nordea Bank <Country/City> |
@@ -299,7 +299,7 @@ Feature: 60 Group Details Screen
     And I am on Main Menu
     And I open menu item: "Administration->Authentication->Groups"
     And I select a group with name: "AML Read-Only - Nordea Bank <CountryCode>" on the Groups screen
-    Then I see the following roles in the Roles tab on the Group Details screen:
+    Then I assert that the following roles are present in the Roles tab on the Group Details screen:
       | Role          | Domain | Organization Unit          |
       | AML Read-Only | AML    | Nordea Bank <Country/City> |
     And I am on Main Menu
@@ -334,7 +334,7 @@ Feature: 60 Group Details Screen
     And I am on Main Menu
     And I open menu item: "Administration->Authentication->Groups"
     And I select a group with name: "Command & Control Administration - Nordea Group" on the Groups screen
-    Then I see the following roles in the Roles tab on the Group Details screen:
+    Then I assert that the following roles are present in the Roles tab on the Group Details screen:
       | Role                              | Domain | Organization Unit |
       | Command And Control Administrator | AML    | Nordea Group      |
       | Command And Control Administrator | WLM    | Nordea Group      |
@@ -356,7 +356,7 @@ Feature: 60 Group Details Screen
     And I am on Main Menu
     And I open menu item: "Administration->Authentication->Groups"
     And I select a group with name: "Command & Control Reports - Nordea Group" on the Groups screen
-    Then I see the following roles in the Roles tab on the Group Details screen:
+    Then I assert that the following roles are present in the Roles tab on the Group Details screen:
       | Role                               | Domain | Organization Unit |
       | Command And Control Report Builder | AML    | Nordea Group      |
       | Command And Control Report Builder | WLM    | Nordea Group      |
@@ -378,7 +378,7 @@ Feature: 60 Group Details Screen
     And I am on Main Menu
     And I open menu item: "Administration->Authentication->Groups"
     And I select a group with name: "Command & Control Administration - Nordic Group" on the Groups screen
-    Then I see the following roles in the Roles tab on the Group Details screen:
+    Then I assert that the following roles are present in the Roles tab on the Group Details screen:
       | Role                              | Domain | Organization Unit   |
       | Command And Control Administrator | AML    | Nordea Bank Denmark |
       | Command And Control Administrator | WLM    | Nordea Bank Denmark |
@@ -406,7 +406,7 @@ Feature: 60 Group Details Screen
     And I am on Main Menu
     And I open menu item: "Administration->Authentication->Groups"
     And I select a group with name: "Command & Control Reports - Nordic Group" on the Groups screen
-    Then I see the following roles in the Roles tab on the Group Details screen:
+    Then I assert that the following roles are present in the Roles tab on the Group Details screen:
       | Role                               | Domain | Organization Unit   |
       | Command And Control Report Builder | AML    | Nordea Bank Denmark |
       | Command And Control Report Builder | WLM    | Nordea Bank Denmark |
@@ -434,7 +434,7 @@ Feature: 60 Group Details Screen
     And I am on Main Menu
     And I open menu item: "Administration->Authentication->Groups"
     And I select a group with name: "FACP Admin and Support" on the Groups screen
-    Then I see the following roles in the Roles tab on the Group Details screen:
+    Then I assert that the following roles are present in the Roles tab on the Group Details screen:
       | Role                                   | Domain    | Organization Unit      |
       | AML Investigator                       | AML       | Nordea Group           |
       | AML Manual Alert/Case                  | AML       | Nordea Group           |

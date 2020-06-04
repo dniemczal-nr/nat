@@ -21,7 +21,7 @@ Feature: 59 User Details Screen
     And I am on Main Menu
     And I open menu item: "Administration->Authentication->Users"
     And I select the first User from the Users list on the Users screen
-    Then I see the following values in the Organization Unit dropdown in the Add New Role form on the User Details screen:
+    Then I assert that the following values are present in the Org Unit dropdown in the Add New Role form on the User Details screen:
       | Nordea Bank Denmark                |
       | Nordea Bank Denmark - CBB          |
       | Nordea Bank Denmark - Employee     |
@@ -71,17 +71,17 @@ Feature: 59 User Details Screen
     And I log out
 
 #  59-2 TEMPORARILY NOT FOR TESTING DUE TO LACK OF TEST DATA
-#  @ignore
-#  @59-2
-#  @BasePlat
-#  @Screens
-#  @Visibility
-#  @OrganizationUnit
-#  @Positive
-#  @Functional
-#  @NetReveal
-#  @P2
-#  @EBE000320-1520
+  @ignore
+  @59-2
+  @BasePlat
+  @Screens
+  @Visibility
+  @OrganizationUnit
+  @Positive
+  @Functional
+  @NetReveal
+  @P2
+  @EBE000320-1520
   Scenario: 59-2 Verify that filtering by given Organization Unit works correctly in the Roles tab on the User Details screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
