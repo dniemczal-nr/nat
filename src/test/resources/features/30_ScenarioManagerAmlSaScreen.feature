@@ -27,7 +27,7 @@ Feature: 30 Scenario Manager AML SA Screen
   Scenario Outline: Verify that in the <Profile Field> profile, data label condition value field is not truncated.
     When I open production configuration on Aml Scenario Manager page
     Then I see "In Production" status message on Aml Scenario Manager page
-    When I open "Profiling" tab on Aml Scenario Manager page
+    When I go to "Profiling" tab on Aml Scenario Manager page
     And I open "For each Transaction record" panel on "Profiling" tab on Aml Scenario Manager page
     And I select "<Profile Field>" from "For each Transaction record" panel on "Profiling" tab on Aml Scenario Manager page
     And I hover over For the data labels on Aml Scenario Manager page
@@ -125,7 +125,7 @@ Feature: 30 Scenario Manager AML SA Screen
   Scenario Outline: Verify that in the <Scenario Field> scenario, data label condition value field is not truncated.
     When I open production configuration on Aml Scenario Manager page
     Then I see "In Production" status message on Aml Scenario Manager page
-    When I open "Detection" tab on Aml Scenario Manager page
+    When I go to "Detection" tab on Aml Scenario Manager page
     And I open "For each Transaction record" panel on "Detection" tab on Aml Scenario Manager page
     And I select "<Scenario Field>" from "For each Transaction record" panel on "Detection" tab on Aml Scenario Manager page
     Then I can see "<Data Label Condition>" in scenario applies to data labels on Aml Sa Scenario Manager screen
@@ -154,10 +154,10 @@ Feature: 30 Scenario Manager AML SA Screen
   @NetReveal
   @P2
   Scenario Outline: Verify that in the <Profile Field> profile, data label condition value field is not truncated in edit mode.
-    When I open "Development" tab on Aml Scenario Manager page
+    When I go to "Development" tab on Aml Scenario Manager page
     And I open latest configuration on Aml Scenario Manager page
     And I start editing configuration on Aml Scenario Manager page
-    When I open "Profiling" tab on Aml Scenario Manager page
+    When I go to "Profiling" tab on Aml Scenario Manager page
     And I open "For each Transaction record" panel on "Profiling" tab on Aml Scenario Manager page
     And I select "<Profile Field>" from "For each Transaction record" panel on "Profiling" tab on Aml Scenario Manager page
     Then I can see "<Data Label Condition>" in for the data labels on Aml Sa Scenario Manager screen
@@ -253,10 +253,10 @@ Feature: 30 Scenario Manager AML SA Screen
   @NetReveal
   @P2
   Scenario Outline: Verify that in the <Profile Field> profile, data label condition value field is not truncated in edit mode.
-    When I open "Development" tab on Aml Scenario Manager page
+    When I go to "Development" tab on Aml Scenario Manager page
     And I open latest configuration on Aml Scenario Manager page
     And I start editing configuration on Aml Scenario Manager page
-    When I open "Detection" tab on Aml Scenario Manager page
+    When I go to "Detection" tab on Aml Scenario Manager page
     And I open "For each Transaction record" panel on "Detection" tab on Aml Scenario Manager page
     And I select "<Scenario Field>" from "For each Transaction record" panel on "Detection" tab on Aml Scenario Manager page
     Then I can see "<Data Label Condition>" in scenario applies to data labels on Aml Sa Scenario Manager screen

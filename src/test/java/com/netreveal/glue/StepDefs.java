@@ -1444,8 +1444,8 @@ public class StepDefs {
         assertThat(amlScenarioManagerPage.getSmStatusMessage()).isEqualTo(statusMessage);
     }
 
-    @When("^I open \"([^\"]*)\" tab on Aml Scenario Manager page$")
-    public void iOpenTabOnAmlScenarioManagerPage(String tab) {
+    @When("^I go to \"(.*)\" tab on Aml Scenario Manager page$")
+    public void iGoToTabOnAmlScenarioManagerPage(String tab) {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         amlScenarioManagerPage.openTab(tab);
     }
