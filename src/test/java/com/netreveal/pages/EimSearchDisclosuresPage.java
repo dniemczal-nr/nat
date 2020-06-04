@@ -24,6 +24,9 @@ public class EimSearchDisclosuresPage extends CommonNetRevealPage<EimSearchDiscl
     @FindBy(xpath = " //input[contains(@id, 'CreatedBy')]")
     private WebElement createdBy;
 
+    @FindBy(xpath = "//input[contains(@id, 'FiledBy')]")
+    private WebElement filedBy;
+
     public static EimSearchDisclosuresPage initEimSearchDisclosuresPage() {
         return new EimSearchDisclosuresPage().get();
     }
