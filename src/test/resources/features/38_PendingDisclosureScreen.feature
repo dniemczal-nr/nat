@@ -64,7 +64,7 @@ Feature: 38 Pending Disclosures Screen
     When I am on Main Menu
     And I open menu item: "Group Work->All Disclosures"
     Then I assert that screen ID of the page contains: "SearchDisclosures"
-    Then I search and assert that saved disclosures statuses are "Disclosure Declined" on Search Disclosures screen
+    And I search and assert that saved disclosures statuses are "Disclosure Declined" on Search Disclosures screen
     And I search and assert that cases statuses of saved disclosures are "Under Investigation" on Search Disclosures screen
     When I save user credentials for current disclosure on Search Disclosures screen
     And I click on "My Notifications" button on Search Disclosures screen
@@ -99,7 +99,7 @@ Feature: 38 Pending Disclosures Screen
     When I am on Main Menu
     And I open menu item: "Group Work->All Disclosures"
     Then I assert that screen ID of the page contains: "SearchDisclosures"
-    Then I search and assert that saved disclosures statuses are "Disclosure Approved" on Search Disclosures screen
+    And I search and assert that saved disclosures statuses are "Disclosure Approved" on Search Disclosures screen
     And I search and assert that cases statuses of saved disclosures are "Disclosure Review" on Search Disclosures screen
     When I save user credentials for current disclosure on Search Disclosures screen
     And I click on "My Notifications" button on Search Disclosures screen
