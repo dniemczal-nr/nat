@@ -21,7 +21,6 @@ Feature: Permissions - 210 - Associated Party - Update Associated Information
     And I update Associated Information about Arrest Details on Associated Party Details Page
     Then I assert that correct Associated Information about Arrest Details is present on Associated Party Details Page
 
-
     Examples:
       | user  |
       | admin |
