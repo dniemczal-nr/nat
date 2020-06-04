@@ -85,7 +85,7 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
     private WebElement popupSaveButton;
 
     @FindBy(xpath = "//td[contains(@class,'MainSubject')]")
-    private List<WebElement> mainsubjectColumn;
+    private List<WebElement> mainSubjectsColumn;
 
     @FindBy(xpath = "//table[contains(@id, 'Customer')]//tbody")
     private WebElement customerTable;
@@ -301,7 +301,7 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
 
     public List<String> getMainSubjectsOfDisclosures() {
         waits.waitForElementVisibility(By.xpath("//td[contains(@class,'MainSubject')]"));
-        return mainsubjectColumn.stream().map(WebElement::getText).collect(Collectors.toList());
+        return mainSubjectsColumn.stream().map(WebElement::getText).collect(Collectors.toList());
     }
 
     public void openFirstLinkedCustomer() {

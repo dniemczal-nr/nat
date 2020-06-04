@@ -13,7 +13,6 @@ Feature: 36 Create Disclosure
     When I log into NetReveal as "admin"
     And I am on Main Menu
 
-
   @36-1
   @EBE000320-1218
   @Positive
@@ -24,8 +23,8 @@ Feature: 36 Create Disclosure
   @NetReveal
   @P2
   Scenario: Verify that logged user can cancel creation of 'NORDEA' type disclosure for an AML Case in status <Status>
-    And I open menu item: "My Work->My Cases->Create Case"
-    When I create a new case with the following data:
+    When I open menu item: "My Work->My Cases->Create Case"
+    And I create a new case with the following data:
       | field             | value               |
       | Name              | AutoTestCase[36-1]  |
       | Description       | desc                |
@@ -51,8 +50,8 @@ Feature: 36 Create Disclosure
   @NetReveal
   @P2
   Scenario: Verify that it is NOT possible to Save an empty disclosure
-    And I open menu item: "My Work->My Cases->Create Case"
-    When I create a new case with the following data:
+    When I open menu item: "My Work->My Cases->Create Case"
+    And I create a new case with the following data:
       | field             | value               |
       | Name              | AutoTestCase[36-2]  |
       | Description       | desc                |
@@ -79,8 +78,8 @@ Feature: 36 Create Disclosure
   @NetReveal
   @P2
   Scenario: Verify that it is NOT possible to Save a disclosure exceeding the maximum character limit for the 'Description' text field
-    And I open menu item: "My Work->My Cases->Create Case"
-    When I create a new case with the following data:
+    When I open menu item: "My Work->My Cases->Create Case"
+    And I create a new case with the following data:
       | field             | value               |
       | Name              | AutoTestCase[36-3]  |
       | Description       | desc                |
@@ -104,8 +103,8 @@ Feature: 36 Create Disclosure
   @NetReveal
   @P2
   Scenario: Verify that Create Disclosure screen contains expected elements
-    And I open menu item: "My Work->My Cases->Create Case"
-    When I create a new case with the following data:
+    When I open menu item: "My Work->My Cases->Create Case"
+    And I create a new case with the following data:
       | field             | value               |
       | Name              | AutoTestCase[36-4]  |
       | Description       | desc                |
@@ -119,3 +118,5 @@ Feature: 36 Create Disclosure
     And I see Explanation / Description text area on Create Disclosure screen
     And I see button with label: "Cancel"
     And I see button with label: "Save"
+    And I am on Main Menu
+    And I log out

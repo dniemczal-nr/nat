@@ -39,7 +39,7 @@ public class HelpersStepDefs extends BasePage<HelpersStepDefs> {
             // Create Disclosure
             caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
             caseDetailsPage.clickKeyActionButton("Create Disclosure");
-            disclosureNarrativePage = DisclosureNarrativePage.initCreateDisclosurePage();
+            disclosureNarrativePage = DisclosureNarrativePage.initDisclosureNarrativePage();
             disclosureNarrativePage.createDisclosure(20);
         }
     }
@@ -57,7 +57,7 @@ public class HelpersStepDefs extends BasePage<HelpersStepDefs> {
             SimpleSupport simpleSupport = new SimpleSupport();
             simpleSupport.setCreateOrEditDisclosure(dataTable.asMaps(String.class, String.class));
             stepDefs.iClickOnKeyActionSectionOnEditDisclosureScreen("Recommend for Approval");
-            stepDefs.iFillApprovalFormWithFollowingDataOnEIMSubmitDisclosureForApprovalScreen(dataTable);
+            stepDefs.iFillApprovalFormWithFollowingDataOnEimSubmitDisclosureForApprovalScreen(dataTable);
         }
     }
 
@@ -89,7 +89,7 @@ public class HelpersStepDefs extends BasePage<HelpersStepDefs> {
         genericStepDefs.iClickOnLinkWithText("Decline");
         SimpleSupport simpleSupport = new SimpleSupport();
         simpleSupport.setEimSubmitDisclosure(dataTable.asMaps(String.class, String.class));
-        eimDeclineDisclosurePage = EimDeclineDisclosurePage.initPage();
+        eimDeclineDisclosurePage = EimDeclineDisclosurePage.initEimDeclineDisclosurePage();
         eimDeclineDisclosurePage.fillActionCommentForm(simpleSupport.getEimSubmitDisclosure());
     }
 
@@ -98,13 +98,13 @@ public class HelpersStepDefs extends BasePage<HelpersStepDefs> {
         for (int i = 0; i < disclosureCount; i++) {
             stepDefs.iAmOnMainMenu();
             stepDefs.iOpenMenuItem("Group Work->All Disclosures");
-            stepDefs.iProvideAndSubmitASearchCriteriaOnEIMSearchDisclosuresScreen(dataTable);
-            stepDefs.iOpenTheFirstNotLockedCaseFromMatchingDisclosuresOnEIMSearchDisclosuresScreen();
+            stepDefs.iProvideAndSubmitASearchCriteriaOnEimSearchDisclosuresScreen(dataTable);
+            stepDefs.iOpenTheFirstNotLockedCaseFromMatchingDisclosuresOnEimSearchDisclosuresScreen();
             genericStepDefs.iClickOnLinkWithText("Content");
             genericStepDefs.iClickOnLinkWithText("Disclosures");
             stepDefs.iStartToEditFirstDisclosureInCaseOnCaseDetailsScreen();
             stepDefs.iClickOnKeyActionSectionOnEditDisclosureScreen("File Disclosure");
-            stepDefs.iFillFileFormWithFollowingDataOnEIMFileDisclosureScreen(dataTable);
+            stepDefs.iFillFileFormWithFollowingDataOnEimFileDisclosureScreen(dataTable);
         }
     }
 }

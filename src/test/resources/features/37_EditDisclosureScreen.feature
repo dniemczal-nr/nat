@@ -8,6 +8,9 @@
 @37
 Feature: 37 Edit Disclosure Screen
 
+  Background:
+    Given I open NetReveal Environment
+
   @37-1
   @Positive
   @Disclosures
@@ -18,7 +21,6 @@ Feature: 37 Edit Disclosure Screen
   @P2
   @EBE000320-1218
   Scenario: 37-1 Verify that logged can edit disclosure in status "New Disclosure"
-    Given I open NetReveal Environment
     When I log into NetReveal as "AML Investigator"
     And I am on Main Menu
     And I open menu item: "Group Work->All Disclosures"
@@ -49,7 +51,6 @@ Feature: 37 Edit Disclosure Screen
   @P2
   @EBE000320-1218
   Scenario: 37-2 Verify that logged user in MLRO group can edit disclosure in status <Disclosure Pending Approval> from Pending Disclosures screen
-    Given I open NetReveal Environment
     When I log into NetReveal as "MLRO"
     And I am on Main Menu
     And I open menu item: "My Work->My Disclosures->Pending"
@@ -76,7 +77,6 @@ Feature: 37 Edit Disclosure Screen
   @EBE000320-1218
   @EBE000320-1896
   Scenario: 37-3 Verify that logged role can delete disclosure in status New
-    Given I open NetReveal Environment
     When I log into NetReveal as "AML Investigator"
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->Create Case"
@@ -94,7 +94,7 @@ Feature: 37 Edit Disclosure Screen
       | Explanation / Description | AutoTestDisclosure[37-3] |
     And I click on link with text: "Content"
     And I click on link with text: "Disclosures"
-    And I save first editable disclosure id on Case Details screen
+    And I save first editable disclosure ID on Case Details screen
     And I start to edit first disclosure in case on Case Details screen
     And I click "Delete Disclosure" on key action section on Edit Disclosure screen
     Then I can't see disclosure with saved id on Case Details screen
@@ -112,7 +112,6 @@ Feature: 37 Edit Disclosure Screen
   @P2
   @EBE000320-1218
   Scenario Outline: 37-4 Verify that disclosure in status <Status> can not be deleted
-    Given I open NetReveal Environment
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Disclosures"
@@ -141,7 +140,6 @@ Feature: 37 Edit Disclosure Screen
   @P2
   @EBE000320-1218
   Scenario Outline: 37-4 Verify that disclosure in status <Status> can not be deleted
-    Given I open NetReveal Environment
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Disclosures"
@@ -172,7 +170,6 @@ Feature: 37 Edit Disclosure Screen
   @EBE000320-1218
   @EBE000320-1874
   Scenario: 37-5 Verify that it is possible to send the disclosure in status New for approval
-    Given I open NetReveal Environment
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Disclosures"
@@ -182,7 +179,7 @@ Feature: 37 Edit Disclosure Screen
     And I open the first not locked case from matching disclosures on EIM Search Disclosures screen
     And I click on link with text: "Content"
     And I click on link with text: "Disclosures"
-    And I save first editable disclosure id on Case Details screen
+    And I save first editable disclosure ID on Case Details screen
     And I start to edit first disclosure in case on Case Details screen
     And I click "Recommend for Approval" on key action section on Edit Disclosure screen
     Then I check that all users in the Approver dropdown have MLRO group on EIM Submit Disclosure for Approval screen
@@ -192,7 +189,7 @@ Feature: 37 Edit Disclosure Screen
       | Approver | MLRO MLRO                   |
       | Comment  | Comment to send to approver |
     Then I can see that disclosure with saved id is in status "Disclosure Pending Approval" on Case Details screen
-    And I don't see any link on "Action" column in Disclosure Table on Case Details screen
+    But I don't see any link on "Action" column in Disclosure Table on Case Details screen
     When I click on link with text: "Case Details"
     Then I can see that case is in status "Disclosure Review" on Case Details screen
     When I am on Main Menu
@@ -219,11 +216,10 @@ Feature: 37 Edit Disclosure Screen
   @P2
   @EBE000320-1218
   Scenario: 37-6 Verify that Approver is able to ask to rework the disclosure by using the 'Rework' button on Edit Disclosure screen when Disclosure is in status 'Disclosure Pending Approval'
-    Given I open NetReveal Environment
     When I log into NetReveal as "MLRO"
     And I am on Main Menu
     And I open menu item: "My Work->My Disclosures->Pending"
-    And I save first editable disclosure id of "AML Investigator" on My Pending Disclosures screen
+    And I save first editable disclosure ID of "AML Investigator" on My Pending Disclosures screen
     And I start editing the first not locked disclosure of "AML Investigator" on My Pending Disclosures screen
     And I click "Rework Disclosure" on key action section on Edit Disclosure screen
     And I fill rework form with following data on EIM Submit Disclosure for Rework screen:
@@ -258,11 +254,10 @@ Feature: 37 Edit Disclosure Screen
   @P2
   @EBE000320-1218
   Scenario: 37-7 Verify that Approver is able to decline the disclosure by using the 'Decline' button on Edit Disclosure screen when Disclosure is in status 'Disclosure Pending Approval'
-    Given I open NetReveal Environment
     When I log into NetReveal as "MLRO"
     And I am on Main Menu
     And I open menu item: "My Work->My Disclosures->Pending"
-    And I save first editable disclosure id of "AML Investigator" on My Pending Disclosures screen
+    And I save first editable disclosure ID of "AML Investigator" on My Pending Disclosures screen
     And I start editing the first not locked disclosure of "AML Investigator" on My Pending Disclosures screen
     And I click "Decline Disclosure" on key action section on Edit Disclosure screen
     And I fill decline form with following data on EIM Decline Disclosure screen:
@@ -287,6 +282,8 @@ Feature: 37 Edit Disclosure Screen
     Then I can see notification with following data on Notifications screen:
       | First Line Of Notification Text | From      |
       | Decline Comment                 | MLRO MLRO |
+    And I am on Main Menu
+    And I log out
 
   @37-8
   @Positive
@@ -298,11 +295,10 @@ Feature: 37 Edit Disclosure Screen
   @P2
   @EBE000320-1218
   Scenario: 37-8 Verify that Approver is able to approve the disclosure by using the 'Approve' button on Edit Disclosure screen when Disclosure is in status 'Disclosure Pending Approval'
-    Given I open NetReveal Environment
     When I log into NetReveal as "MLRO"
     And I am on Main Menu
     And I open menu item: "My Work->My Disclosures->Pending"
-    And I save first editable disclosure id of "AML Investigator" on My Pending Disclosures screen
+    And I save first editable disclosure ID of "AML Investigator" on My Pending Disclosures screen
     And I start editing the first not locked disclosure of "AML Investigator" on My Pending Disclosures screen
     And I click "Approve Disclosure" on key action section on Edit Disclosure screen
     And I fill approve form with following data on EIM Decline Disclosure screen:
@@ -327,7 +323,8 @@ Feature: 37 Edit Disclosure Screen
     Then I can see notification with following data on Notifications screen:
       | First Line Of Notification Text | From      |
       | Approve Comment                 | MLRO MLRO |
-
+    And I am on Main Menu
+    And I log out
 
   @37-9
   @Positive
@@ -339,7 +336,6 @@ Feature: 37 Edit Disclosure Screen
   @P2
   @EBE000320-1218
   Scenario: 37-9 Verify that Edit Disclosure screen contains expected elements
-    Given I open NetReveal Environment
     When I log into NetReveal as "AML Investigator"
     And I am on Main Menu
     And I open menu item: "Group Work->All Disclosures"
@@ -357,3 +353,5 @@ Feature: 37 Edit Disclosure Screen
     And I see Explanation / Description text area on Edit Disclosure screen
     And I see button with label: "Cancel"
     And I see button with label: "Save"
+    And I am on Main Menu
+    And I log out

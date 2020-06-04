@@ -1,5 +1,6 @@
 package com.netreveal.pages;
 
+import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.pages.EimSearchDisclosures;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
@@ -11,7 +12,6 @@ import java.util.stream.Collectors;
 import static com.netreveal.support.ScenarioDataContainer.Property.disclosureCreator;
 
 public class EimSearchDisclosuresPage extends CommonNetRevealPage<EimSearchDisclosuresPage> {
-
     @FindBy(xpath = "//table[contains(@id, 'Disclosures')]//tbody")
     private WebElement matchingDisclosures;
 
@@ -27,15 +27,8 @@ public class EimSearchDisclosuresPage extends CommonNetRevealPage<EimSearchDiscl
     @FindBy(xpath = " //input[contains(@id, 'CreatedBy')]")
     private WebElement createdBy;
 
-    public static EimSearchDisclosuresPage initEimSearchDisclosuresPage() {
-        return new EimSearchDisclosuresPage().get();
-    }
-
     @FindBy(xpath = "//select[@name = 'STATUS_ID']")
     private WebElement disclosureStatusDropdown;
-
-    @FindBy(id = "Search_spanicon")
-    private WebElement searchButton;
 
     @FindBy(xpath = "//table[contains(@id, 'SearchDisclosuresResults')]/tbody")
     private WebElement matchingDisclosuresTable;
@@ -47,9 +40,8 @@ public class EimSearchDisclosuresPage extends CommonNetRevealPage<EimSearchDiscl
     @FindBy(xpath = "//input[contains(@id, 'CaseName')]")
     private WebElement caseNameField;
 
-    public void selectOptionFromDisclosureStatusDropdown(String option) {
-        waits.waitForElementToBeClickable(disclosureStatusDropdown);
-        utils.selectElementByVisibleText(disclosureStatusDropdown, option);
+    public static EimSearchDisclosuresPage initEimSearchDisclosuresPage() {
+        return new EimSearchDisclosuresPage().get();
     }
 
     public void fillSearchForm(EimSearchDisclosures eimSearchDisclosures) {
@@ -66,8 +58,8 @@ public class EimSearchDisclosuresPage extends CommonNetRevealPage<EimSearchDiscl
                 + "and contains(@id, 'row')]"));
         for (int i = 0; i < rows.size(); i++) {
             rows.get(i).findElement(By.xpath("./td[contains(@class, 'caseName')]//a")).click();
-            if (utils.isElementPresent(warning)) {
-                backButton.click();
+            if (utils.isElementPresent(getWarning())) {
+                getBackButton().click();
                 waits.waitForElementVisibility(matchingDisclosures);
                 rows = matchingDisclosures.findElements(By.xpath("//tr[not(descendant::img)and contains(@id, 'row')]"));
             } else {
@@ -80,7 +72,6 @@ public class EimSearchDisclosuresPage extends CommonNetRevealPage<EimSearchDiscl
             utils.waitForTableProcessingToFinish();
             openFirstNotLockedCase();
         }
-    }
     }
 
     public void searchForSavedCase(String caseName) {
@@ -118,7 +109,6 @@ public class EimSearchDisclosuresPage extends CommonNetRevealPage<EimSearchDiscl
         By xpath = By.xpath("//span[contains(text(), '" + buttonName + "')]");
         waits.waitForElementToBeClickableAndClick(xpath);
     }
-}
 
     public void openCaseByDisclosureId(String disclosureId) {
         waits.waitForElementVisibility(matchingDisclosures);

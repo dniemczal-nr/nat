@@ -17,8 +17,6 @@ public class ScenarioDataContainer {
     private ScenarioDataContainer() {
     }
 
-    private HashMap<Property, Object> container = new HashMap<>();
-
     public enum Property {
         accountName,
         alertId,

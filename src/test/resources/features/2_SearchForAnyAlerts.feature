@@ -8,7 +8,7 @@ Feature: 2 Search for any alerts
 
   Background:
     Given I open NetReveal Environment
-    And I log into NetReveal as "amlinvestigator"
+    And I log into NetReveal as "AML Investigator"
     And I am on Main Menu
 
   @2-1
