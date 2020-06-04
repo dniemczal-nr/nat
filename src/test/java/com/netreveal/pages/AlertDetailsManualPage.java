@@ -111,7 +111,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     private WebElement taskTableArea;
 
     @FindBy(xpath = "(//tr[contains(@id,'EIM_AlertTasksrow')])[1]")
-    private WebElement firstResultRow;
+    private WebElement firstTaskResultRow;
 
     @FindBy(xpath = "//td[contains(@class,'nextLast')]/a[contains(text(),'1')]")
     private WebElement firstResultPage;
@@ -223,6 +223,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     @FindBy(xpath = "//td[contains(text(),'No records found')]")
     private WebElement noRecordsFoundLabel;
+
+    @FindBy(xpath = "//div[contains(text(),'no rows found')]")
+    private WebElement noRowsFoundLabel;
 
     @FindBy(xpath = "//span[contains(@id,'LinkEmployeeToAlert')]/img")
     private WebElement linkEmployeeButton;
@@ -481,8 +484,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void fillDescriptionField() {
-        descriptionField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
-        scenarioDataContainer.putValue("sampleText", utils.getTextWithUniqueTimestamp("BEAST text"));
+        waits.waitForElementVisibility(descriptionField);
+        descriptionField.clear();
+        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        descriptionField.sendKeys(uniqueText);
+        scenarioDataContainer.putValue("sampleText", uniqueText);
         waits.waitForElementToBeClickableAndClick(updateAlertDetailsButton);
     }
 
@@ -522,33 +528,33 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void fillRequiredToCreateNewTaskFields() {
         waits.waitForElementVisibility(taskDescriptionField);
-        taskDescriptionField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
-        scenarioDataContainer.putValue("sampleText", utils.getTextWithUniqueTimestamp("BEAST text"));
+        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        taskDescriptionField.sendKeys(uniqueText);
+        scenarioDataContainer.putValue("sampleText", uniqueText);
         waits.waitForElementVisibility(taskDueDateTime);
         taskDueDateTime.sendKeys(sampleDate);
     }
 
     public boolean isCorrectTaskPresent() {
         boolean found = false;
-        int row = 0;
+        if (utils.isElementPresent(noRowsFoundLabel)) {
+            return false;
+        }
         while (!found) {
-            while (row <= 4) {
+            waits.waitForElementVisibility(firstTaskResultRow);
+            for (int row = 0; row < 5 ; row++) {
                 String path = "//tr[contains(@id,'EIM_AlertTasksrow" + row + "')]"
                         + "/td[contains(@class,'AlertTasks_Description')]"
                         + "/a[contains(text(),'" + scenarioDataContainer.getValue("sampleText") + "')]";
                 found = utils.isElementPresent(By.xpath(path));
                 if (found) {
-                    break;
-                } else {
-                    row++;
-                }
-            }
-            if (!found) {
-                if (!utils.isElementPresent(nextResultPage)) {
                     return found;
                 }
+            }
+            if (utils.isElementPresent(nextResultPage)) {
                 nextResultPage.click();
-                row = 0;
+            } else {
+                return found;
             }
         }
         return found;
@@ -626,8 +632,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void fillRequiredToCreateAssociatedPartyField() {
         waits.waitForElementVisibility(newAssociatedPartyHeader);
-        associatedPartyLastNameField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
-        scenarioDataContainer.putValue("sampleText", utils.getTextWithUniqueTimestamp("BEAST text"));
+        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        associatedPartyLastNameField.sendKeys(uniqueText);
+        scenarioDataContainer.putValue("sampleText", uniqueText);
     }
 
     public void clickSubmit() {
@@ -682,7 +689,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 if (found) {
                     String pathCheckbox = "//tr[contains(@id,'EIM_AlertTasksrow" + row + "')]"
                             + "/td/input[contains(@type,'checkbox')]";
-                    waits.waitForElementVisibility(firstResultRow);
+                    waits.waitForElementVisibility(firstTaskResultRow);
                     waits.waitForElementToBeClickableAndClick(By.xpath(pathCheckbox));
                     break;
                 } else {

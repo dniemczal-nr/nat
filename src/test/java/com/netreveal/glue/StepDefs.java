@@ -3,7 +3,6 @@ package com.netreveal.glue;
 import com.netreveal.pages.*;
 import com.netreveal.pages.other.*;
 import com.netreveal.support.SimpleSupport;
-import com.util.Config;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;

@@ -112,8 +112,9 @@ public class AssociatedPartiesPage extends CommonNetRevealPage<AssociatedParties
 
     public void fillRequiredField() {
         waits.waitForElementVisibility(newAssociatedPartyHeader);
-        associatedPartyLastNameField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
-        scenarioDataContainer.putValue("sampleText", utils.getTextWithUniqueTimestamp("BEAST text"));
+        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        associatedPartyLastNameField.sendKeys(uniqueText);
+        scenarioDataContainer.putValue("sampleText", uniqueText);
     }
 
     public void clickCreateAssociatedPartyButton() {

@@ -19,6 +19,7 @@ Feature: Permissions - 190 - Customer - Delete Associated Information
     And I am searching for all customers
     And I select the first available Customer on Customers Page
     And I access Associated Information tab on Customer Details Page
+    And I add Associated Information about Arrest Details if there is no added on Customer Details Page
     And I navigate to Arrest Details editing section on Customer Details Page
     And I get data from Charged Offence Field on Customer Details Page
     And I delete Associated Information about Arrest Details on Customer Details Page

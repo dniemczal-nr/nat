@@ -15,7 +15,7 @@ Feature:  Permissions - 073 - Case - Link to a New Minor Group
     And I open menu item: "Group Work->All Cases"
     And I select first available Case checkbox on all Cases Page
     And I link Case to new Minor Group (mass action) on all Cases Page
-    And I select the first not locked Case on All Cases Page
+    And I select the first available case on All Cases Page
     And I navigate to "Entities" tab on Case Details Page
     And I navigate to "Minor Group" Tab in Entities Tab on Case Details Page
     Then I assert that new Minor Group is linked to Case in Entities Tab on Case Details Page

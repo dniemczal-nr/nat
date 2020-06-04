@@ -159,8 +159,9 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
 
     public void fillRequiredToLinkCaseToNewMinorGroupField() {
         waits.waitForElementVisibility(minorGroupNameField);
-        minorGroupNameField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
-        scenarioDataContainer.putValue("sampleText", utils.getTextWithUniqueTimestamp("BEAST text"));
+        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        minorGroupNameField.sendKeys(uniqueText);
+        scenarioDataContainer.putValue("sampleText", uniqueText);
     }
 
     public void clickSave() {

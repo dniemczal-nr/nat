@@ -16,10 +16,10 @@ Feature: Permissions - 210 - Associated Party - Update Associated Information
     And I search any Associated Party on Associated Parties Page
     And I select the first available Associated Party on Associated Parties Page
     And I navigate to "Associated Information" tab on Associated Party Details Page
+    And I add Associated Information about Arrest Details if there is no added on Associated Party Details Page
     And I navigate to "1" Arrest Details editing section on Associated Party Details Page
     And I update Associated Information about Arrest Details on Associated Party Details Page
     Then I assert that correct Associated Information about Arrest Details is present on Associated Party Details Page
-
 
     Examples:
       | user  |
