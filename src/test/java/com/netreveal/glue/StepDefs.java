@@ -5,6 +5,7 @@ import com.netreveal.pages.alertDetailsPages.AlertDetailsAmlManualPage;
 import com.netreveal.pages.alertDetailsPages.AlertDetailsAmlPage;
 import com.netreveal.pages.alertDetailsPages.AlertDetailsPage;
 import com.netreveal.pages.alertDetailsPages.AlertDetailsWlmSwiftPage;
+import com.netreveal.pages.caseDetailsPages.CaseDetailsAmlPage;
 import com.netreveal.pages.caseDetailsPages.CaseDetailsPage;
 import com.netreveal.pages.menuItems.administration.*;
 import com.netreveal.pages.menuItems.backOffice.AccountsPage;
@@ -19,6 +20,9 @@ import com.netreveal.pages.menuItems.watchlistManager.StandardListsPage;
 import com.netreveal.pages.userPages.UserDetailsPage;
 import com.netreveal.pages.userPages.UserGroupDetailsPage;
 import com.netreveal.pages.userPages.UserRoleDetailsPage;
+import com.netreveal.pages.workflowsRelatedPages.EimApproveDisclosurePage;
+import com.netreveal.pages.workflowsRelatedPages.EimDeclineDisclosurePage;
+import com.netreveal.pages.workflowsRelatedPages.EimSubmitDisclosureForReworkPage;
 import com.netreveal.support.*;
 import com.netreveal.support.pages.User;
 import cucumber.api.DataTable;
@@ -34,10 +38,7 @@ import java.nio.file.StandardOpenOption;
 import java.sql.SQLException;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.concurrent.TimeUnit;
 
 import static com.google.common.truth.Truth.assertThat;
@@ -47,61 +48,65 @@ import static org.awaitility.Awaitility.await;
 
 public class StepDefs {
     private AccountsPage accountsPage;
-    private AlertDetailsAmlPage alertDetailsAmlPage;
     private AlertDetailsAmlManualPage alertDetailsAmlManualPage;
-    private AmlScenarioManagerPage amlScenarioManagerPage;
+    private AlertDetailsAmlPage alertDetailsAmlPage;
+    private AlertDetailsPage alertDetailsPage;
+    private AlertDetailsWlmSwiftPage alertDetailsWlmSwiftPage;
     private AllAlertsPage allAlertsPage;
+    private AllCasesPage allCasesPage;
+    private AllDisclosuresPage allDisclosuresPage;
+    private AllMinorGroupsPage allMinorGroupsPage;
+    private AllScreeningBatchesPage allScreeningBatchesPage;
+    private AmlScenarioManagerPage amlScenarioManagerPage;
     private BatchProcessingPage batchProcessingPage;
+    private CaseDetailsAmlPage caseDetailsAmlPage;
+    private CaseDetailsPage caseDetailsPage;
+    private ChangePasswordPage changePasswordPage;
     private CommonNetRevealPage commonNetRevealPage;
     private CreateAlertPage createAlertPage;
+    private CreateCasePage createCasePage;
+    private CreateGroupsPage createGroupsPage;
+    private CreateMyMinorGroupsPage createMyMinorGroupsPage;
     private CreateUserPage createUserPage;
     private CustomersPage customersPage;
+    private DisclosureNarrativePage disclosureNarrativePage;
     private DowJonesPFAPage dowJonesPFAPage;
-    private FreeTextSearchPage freeTextSearchPage;
-    private LoginPage loginPage;
-    private MainMenuPage mainMenuPage;
-    private SendTestMessagePage sendTestMessagePage;
-    private SimpleSupport simpleSupport;
-    private UserDetailsPage userDetailsPage;
-    private UserPage userPage;
-    private TransactionWorklistPage transactionWorklistPage;
-    private AllScreeningBatchesPage allScreeningBatchesPage;
-    private AlertDetailsWlmSwiftPage alertDetailsWlmSwiftPage;
-    private EimActionEscalatePage eimActionEscalatePage;
     private EimActionCommentPage eimActionCommentPage;
-    private SearchEimUserPage searchEimUserPage;
-    private MyActiveAlertsPage myActiveAlertsPage;
-    private AlertDetailsPage alertDetailsPage;
-    private ManageSubscribersPage manageSubscribersPage;
-    private AllCasesPage allCasesPage;
-    private CreateMyMinorGroupsPage createMyMinorGroupsPage;
-    private AllMinorGroupsPage allMinorGroupsPage;
-    private CaseDetailsPage caseDetailsPage;
-    private CreateCasePage createCasePage;
-    private MyActiveCasesPage myActiveCasesPage;
+    private EimActionEscalatePage eimActionEscalatePage;
+    private EimApproveDisclosurePage eimApproveDisclosurePage;
+    private EimAuditLogSearchPage eimAuditLogSearchPage;
+    private EimDeclineDisclosurePage eimDeclineDisclosurePage;
+    private EimFileDisclosurePage eimFileDisclosurePage;
+    private EimMyDisclosuresPage eimMyDisclosuresPage;
+    private EimSearchAccountsPage eimSearchAccountsPage;
     private EimSearchAlertsPage eimSearchAlertsPage;
     private EimSearchCasesPage eimSearchCasesPage;
-    private MinorGroupDetailsPage minorGroupDetailsPage;
-    private RolesPage rolesPage;
-    private UserRoleDetailsPage userRoleDetailsPage;
-    private ChangePasswordPage changePasswordPage;
-    private CreateGroupsPage createGroupsPage;
-    private UserGroupDetailsPage userGroupDetailsPage;
-    private StandardListsPage standardListsPage;
     private EimSearchDisclosuresPage eimSearchDisclosuresPage;
     private EimSearchSubjectsPage eimSearchSubjectsPage;
     private EimSearchTransactionsPage eimSearchTransactionsPage;
-    private EimSearchAccountsPage eimSearchAccountsPage;
-    private DisclosureNarrativePage disclosureNarrativePage;
-    private AllDisclosuresPage allDisclosuresPage;
-    private EimMyDisclosuresPage eimMyDisclosuresPage;
     private EimSubmitDisclosureForApprovalPage eimSubmitDisclosureForApprovalPage;
-    private InboxPage inboxPage;
     private EimSubmitDisclosureForReworkPage eimSubmitDisclosureForReworkPage;
-    private EimApproveDisclosurePage eimApproveDisclosurePage;
-    private EimDeclineDisclosurePage eimDeclineDisclosurePage;
-    private EimFileDisclosurePage eimFileDisclosurePage;
-    private EimAuditLogSearchPage eimAuditLogSearchPage;
+    private FreeTextSearchPage freeTextSearchPage;
+    private InboxPage inboxPage;
+    private LoginPage loginPage;
+    private MainMenuPage mainMenuPage;
+    private ManageSubscribersPage manageSubscribersPage;
+    private MinorGroupDetailsPage minorGroupDetailsPage;
+    private MyActiveAlertsPage myActiveAlertsPage;
+    private MyActiveCasesPage myActiveCasesPage;
+    private MyDisclosuresPage myDisclosuresPage;
+    private MyNotificationsPage myNotificationsPage;
+    private RolesPage rolesPage;
+    private SearchEimUserPage searchEimUserPage;
+    private SendTestMessagePage sendTestMessagePage;
+    private SentNotificationsPage sentNotificationsPage;
+    private SimpleSupport simpleSupport;
+    private StandardListsPage standardListsPage;
+    private TransactionWorklistPage transactionWorklistPage;
+    private UserDetailsPage userDetailsPage;
+    private UserGroupDetailsPage userGroupDetailsPage;
+    private UserPage userPage;
+    private UserRoleDetailsPage userRoleDetailsPage;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -489,7 +494,7 @@ public class StepDefs {
     }
 
     @Then("^In DB I find matches triggered by \"(.*)\" batch file against following checks using \"(.*)\" index:$")
-    public void inDBIFindMatchesTriggeredByBatchFileAgainstFollowingChecksUsingIndex(
+    public void inDbIFindMatchesTriggeredByBatchFileAgainstFollowingChecksUsingIndex(
             String filename, String index, DataTable table) throws SQLException {
         Queries queries = new Queries();
         List<String> expectedChecks = table.asList(String.class);
@@ -540,7 +545,7 @@ public class StepDefs {
     }
 
     @When("^I search for the customer: \"(.*)\" and I click on the value in Name column to go to EIM: Customer screen$")
-    public void iSearchForTheCustomerAndIClickOnTheValueInNameColumnToGoToEIMCustomerScreen(String customerID) {
+    public void iSearchForTheCustomerAndIClickOnTheValueInNameColumnToGoToEimCustomerScreen(String customerID) {
         customersPage = CustomersPage.initCustomersPage();
         customersPage.findCustomerById(customerID);
     }
@@ -688,7 +693,7 @@ public class StepDefs {
     }
 
     @When("^I go to EIM: screen by clicking on \"(.*)\" button on Alert Details screen$")
-    public void iGoToEIMScreenByClickingOnButtonOnAlertDetailsScreen(String button) {
+    public void iGoToEimScreenByClickingOnButtonOnAlertDetailsScreen(String button) {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         alertDetailsPage.clickKeyActionButton(button);
     }
@@ -1439,8 +1444,8 @@ public class StepDefs {
         assertThat(amlScenarioManagerPage.getSmStatusMessage()).isEqualTo(statusMessage);
     }
 
-    @When("^I open \"(.*)\" tab on Aml Scenario Manager page$")
-    public void iOpenTabOnAmlScenarioManagerPage(String tab) {
+    @When("^I go to \"(.*)\" tab on Aml Scenario Manager page$")
+    public void iGoToTabOnAmlScenarioManagerPage(String tab) {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         amlScenarioManagerPage.openTab(tab);
     }
@@ -1463,8 +1468,8 @@ public class StepDefs {
         amlScenarioManagerPage.selectFieldFromPanel(field, panel, tab);
     }
 
-    @When("^I open \"(.*)\" panel on \"(.*)\" tab on Aml Scenraio Manager page$")
-    public void iOpenPanelOnTabOnAmlScenraioManagerPage(String panel, String tab) {
+    @When("^I open \"(.*)\" panel on \"(.*)\" tab on Aml Scenario Manager page$")
+    public void iOpenPanelOnTabOnAmlScenarioManagerPage(String panel, String tab) {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         amlScenarioManagerPage.openPanelOnTab(panel, tab);
     }
@@ -1791,7 +1796,7 @@ public class StepDefs {
     }
 
     @When("^I provide and submit a search criteria on EIM Search Subjects screen:$")
-    public void iProvideAndSubmitASearchCriteriaOnEIMSearchSubjectsScreen(DataTable dataTable) {
+    public void iProvideAndSubmitASearchCriteriaOnEimSearchSubjectsScreen(DataTable dataTable) {
         simpleSupport = new SimpleSupport();
         simpleSupport.setEimSearchSubjects(dataTable.asMaps(String.class, String.class));
         eimSearchSubjectsPage = EimSearchSubjectsPage.initEimSearchSubjectsPage();
@@ -1800,7 +1805,7 @@ public class StepDefs {
 
 
     @When("^I provide and submit a search criteria on EIM Search Transactions screen:$")
-    public void iProvideAndSubmitASearchCriteriaOnEIMSearchTransactionsScreen(DataTable dataTable) {
+    public void iProvideAndSubmitASearchCriteriaOnEimSearchTransactionsScreen(DataTable dataTable) {
         simpleSupport = new SimpleSupport();
         simpleSupport.setEimSearchTransactions(dataTable.asMaps(String.class, String.class));
         eimSearchTransactionsPage = EimSearchTransactionsPage.initEimSearchSubjectsPage();
@@ -1809,7 +1814,7 @@ public class StepDefs {
 
 
     @When("^I provide and submit a search criteria on EIM Search Accounts screen:$")
-    public void iProvideAndSubmitASearchCriteriaOnEIMSearchAccountsScreen(DataTable dataTable) {
+    public void iProvideAndSubmitASearchCriteriaOnEimSearchAccountsScreen(DataTable dataTable) {
         simpleSupport = new SimpleSupport();
         simpleSupport.setEimSearchAccounts(dataTable.asMaps(String.class, String.class));
         eimSearchAccountsPage = EimSearchAccountsPage.initEimSearchAccountsPage();
@@ -1817,13 +1822,13 @@ public class StepDefs {
     }
 
     @When("^I save first matched customer name on EIM Search Subjects screen$")
-    public void iSaveFirstMatchedCustomerNameOnEIMSearchSubjectsScreen() {
+    public void iSaveFirstMatchedCustomerNameOnEimSearchSubjectsScreen() {
         eimSearchSubjectsPage = EimSearchSubjectsPage.initEimSearchSubjectsPage();
         eimSearchSubjectsPage.saveFirstMatchedCustomerName();
     }
 
     @When("^I select first matched customer and save its id on EIM Search Subjects screen$")
-    public void iSelectFirstMatchedCustomerAndSaveItsIdOnEIMSearchSubjectsScreen() {
+    public void iSelectFirstMatchedCustomerAndSaveItsIdOnEimSearchSubjectsScreen() {
         eimSearchSubjectsPage = EimSearchSubjectsPage.initEimSearchSubjectsPage();
         eimSearchSubjectsPage.selectFirstMatchedCustomer();
     }
@@ -1842,13 +1847,13 @@ public class StepDefs {
     }
 
     @When("^I save first matched transaction id on EIM Search Transactions screen$")
-    public void iSaveFirstMatchedTransactionIdOnEIMSearchTransactionsScreen() {
+    public void iSaveFirstMatchedTransactionIdOnEimSearchTransactionsScreen() {
         eimSearchTransactionsPage = EimSearchTransactionsPage.initEimSearchSubjectsPage();
         eimSearchTransactionsPage.saveFirstMatchedTransactionId();
     }
 
     @When("^I select first matched transaction on EIM Search Transactions screen$")
-    public void iSelectFirstMatchedTransactionOnEIMSearchTransactionsScreen() {
+    public void iSelectFirstMatchedTransactionOnEimSearchTransactionsScreen() {
         eimSearchTransactionsPage = EimSearchTransactionsPage.initEimSearchSubjectsPage();
         eimSearchTransactionsPage.linkFirstMatchedTransactionToCurrentCase();
     }
@@ -1867,13 +1872,13 @@ public class StepDefs {
     }
 
     @When("^I save first matched account name on EIM Search Accounts screen$")
-    public void iSaveFirstMatchedAccountNameOnEIMSearchAccountsScreen() {
+    public void iSaveFirstMatchedAccountNameOnEimSearchAccountsScreen() {
         eimSearchAccountsPage = EimSearchAccountsPage.initEimSearchAccountsPage();
         eimSearchAccountsPage.saveFirstMatchedAccountName();
     }
 
     @When("^I select first matched account on EIM Search Accounts screen$")
-    public void iSelectFirstMatchedAccountOnEIMSearchAccountsScreen() {
+    public void iSelectFirstMatchedAccountOnEimSearchAccountsScreen() {
         eimSearchAccountsPage = EimSearchAccountsPage.initEimSearchAccountsPage();
         eimSearchAccountsPage.linkFirstMatchedAccountToCurrentCase();
     }
@@ -1901,7 +1906,7 @@ public class StepDefs {
     public void iCreateDisclosureWithFollowingDataOnCreateDisclosureScreen(DataTable dataTable) {
         simpleSupport = new SimpleSupport();
         simpleSupport.setCreateOrEditDisclosure(dataTable.asMaps(String.class, String.class));
-        disclosureNarrativePage = DisclosureNarrativePage.initCreateDisclosurePage();
+        disclosureNarrativePage = DisclosureNarrativePage.initDisclosureNarrativePage();
         disclosureNarrativePage.createOrEditDisclosure(simpleSupport.getCreateOrEditDisclosure());
     }
 
@@ -1926,7 +1931,7 @@ public class StepDefs {
 
     @When("^I cancel creation of disclosure on Create Disclosure screen$")
     public void iCancelCreationOfDisclosureOnCreateDisclosureScreen() {
-        disclosureNarrativePage = DisclosureNarrativePage.initCreateDisclosurePage();
+        disclosureNarrativePage = DisclosureNarrativePage.initDisclosureNarrativePage();
         disclosureNarrativePage.cancelCreation();
     }
 
@@ -1938,7 +1943,7 @@ public class StepDefs {
 
     @When("^I create disclosure with \"(.*)\" characters on Create Disclosure screen$")
     public void iCreateDisclosureWithCharactersOnCreateDisclosureScreen(int numberOfCharacters) {
-        disclosureNarrativePage = DisclosureNarrativePage.initCreateDisclosurePage();
+        disclosureNarrativePage = DisclosureNarrativePage.initDisclosureNarrativePage();
         disclosureNarrativePage.createDisclosure(numberOfCharacters);
     }
 
@@ -1950,13 +1955,13 @@ public class StepDefs {
 
     @Then("^I see the following values in the Script dropdown on Create Disclosure screen:$")
     public void iSeeTheFollowingValuesInTheScriptDropdownOnCreateDisclosureScreen(DataTable dataTable) {
-        disclosureNarrativePage = DisclosureNarrativePage.initCreateDisclosurePage();
+        disclosureNarrativePage = DisclosureNarrativePage.initDisclosureNarrativePage();
         assertThat(disclosureNarrativePage.getScriptDropdownOptions()).containsAllIn(dataTable.asList(String.class));
     }
 
     @Then("^I see Explanation / Description text area on Create Disclosure screen$")
     public void iSeeExplanationDescriptionTextAreaOnCreateDisclosureScreen() {
-        disclosureNarrativePage = DisclosureNarrativePage.initCreateDisclosurePage();
+        disclosureNarrativePage = DisclosureNarrativePage.initDisclosureNarrativePage();
         disclosureNarrativePage.isExplanationTextAreaVisible();
     }
 
@@ -1967,7 +1972,7 @@ public class StepDefs {
     }
 
     @When("^I provide and submit a search criteria on EIM Search Disclosures screen:$")
-    public void iProvideAndSubmitASearchCriteriaOnEIMSearchDisclosuresScreen(DataTable dataTable) {
+    public void iProvideAndSubmitASearchCriteriaOnEimSearchDisclosuresScreen(DataTable dataTable) {
         simpleSupport = new SimpleSupport();
         simpleSupport.setEimSearchDisclosures(dataTable.asMaps(String.class, String.class));
         eimSearchDisclosuresPage = EimSearchDisclosuresPage.initEimSearchDisclosuresPage();
@@ -1975,7 +1980,7 @@ public class StepDefs {
     }
 
     @When("^I open the first not locked case from matching disclosures on EIM Search Disclosures screen$")
-    public void iOpenTheFirstNotLockedCaseFromMatchingDisclosuresOnEIMSearchDisclosuresScreen() {
+    public void iOpenTheFirstNotLockedCaseFromMatchingDisclosuresOnEimSearchDisclosuresScreen() {
         eimSearchDisclosuresPage = EimSearchDisclosuresPage.initEimSearchDisclosuresPage();
         eimSearchDisclosuresPage.openFirstNotLockedCase();
     }
@@ -1990,7 +1995,7 @@ public class StepDefs {
     public void iEditDisclosureWithFollowingValuesOnDisclosureNarrativeScreen(DataTable dataTable) {
         simpleSupport = new SimpleSupport();
         simpleSupport.setCreateOrEditDisclosure(dataTable.asMaps(String.class, String.class));
-        disclosureNarrativePage = DisclosureNarrativePage.initCreateDisclosurePage();
+        disclosureNarrativePage = DisclosureNarrativePage.initDisclosureNarrativePage();
         disclosureNarrativePage.createOrEditDisclosure(simpleSupport.getCreateOrEditDisclosure());
     }
 
@@ -2000,7 +2005,7 @@ public class StepDefs {
         eimMyDisclosuresPage.startEditingFirstNotLockedDisclosure();
     }
 
-    @When("^I save first editable disclosure id on Case Details screen$")
+    @When("^I save first editable disclosure ID on Case Details screen$")
     public void iSaveFirstEditableDisclosureIdOnCaseDetailsScreen() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.saveFirstEditableDisclosureId();
@@ -2008,7 +2013,7 @@ public class StepDefs {
 
     @When("^I click \"(.*)\" on key action section on Edit Disclosure screen$")
     public void iClickOnKeyActionSectionOnEditDisclosureScreen(String actionText) {
-        disclosureNarrativePage = DisclosureNarrativePage.initCreateDisclosurePage();
+        disclosureNarrativePage = DisclosureNarrativePage.initDisclosureNarrativePage();
         disclosureNarrativePage.clickKeyActionButton(actionText);
     }
 
@@ -2020,7 +2025,7 @@ public class StepDefs {
     }
 
     @Then("^I can see that disclosure with saved id status changed in DB to \"(.*)\"$")
-    public void iCanSeeThatDisclosureWithSavedIdStatusChangedInDBTo(String status) throws Exception {
+    public void iCanSeeThatDisclosureWithSavedIdStatusChangedInDbTo(String status) throws Exception {
         assertThat(new Queries().getDisclosureStatusById(ScenarioDataContainer.getInstance().getValue(disclosureId)))
                 .isEqualTo(status);
     }
@@ -2033,13 +2038,13 @@ public class StepDefs {
 
     @Then("^I cannot see \"(.*)\" button in Key Actions section on Edit Disclosure screen$")
     public void iCannotSeeButtonInKeyActionsSectionOnEditDisclosureScreen(String buttonText) {
-        disclosureNarrativePage = DisclosureNarrativePage.initCreateDisclosurePage();
+        disclosureNarrativePage = DisclosureNarrativePage.initDisclosureNarrativePage();
         assertThat(disclosureNarrativePage.isKeyActionButtonVisible(buttonText)).isFalse();
     }
 
     @Then("^I check that all users in the Approver dropdown have MLRO group on EIM Submit Disclosure "
             + "for Approval screen$")
-    public void iCheckThatAllUsersInTheApproverDropdownHaveMLROGroupOnEIMSubmitDisclosureForApprovalScreen()
+    public void iCheckThatAllUsersInTheApproverDropdownHaveMLROGroupOnEimSubmitDisclosureForApprovalScreen()
             throws SQLException {
         eimSubmitDisclosureForApprovalPage = EimSubmitDisclosureForApprovalPage.initPage();
         List<String> usernames = eimSubmitDisclosureForApprovalPage.getUsersFromApproverDropdown();
@@ -2050,7 +2055,7 @@ public class StepDefs {
     }
 
     @When("^I fill approval form with following data on EIM Submit Disclosure for Approval screen:$")
-    public void iFillApprovalFormWithFollowingDataOnEIMSubmitDisclosureForApprovalScreen(DataTable dataTable) {
+    public void iFillApprovalFormWithFollowingDataOnEimSubmitDisclosureForApprovalScreen(DataTable dataTable) {
         simpleSupport = new SimpleSupport();
         simpleSupport.setEimSubmitDisclosure(dataTable.asMaps(String.class, String.class));
         eimSubmitDisclosureForApprovalPage = EimSubmitDisclosureForApprovalPage.initPage();
@@ -2064,22 +2069,22 @@ public class StepDefs {
         assertThat(inboxPage.getCommonRowsInInbox(expected)).containsAllIn(expected);
     }
 
-    @When("^I save first editable disclosure id on My Pending Disclosures screen$")
+    @When("^I save first editable disclosure ID on My Pending Disclosures screen$")
     public void iSaveFirstEditableDisclosureIdOnMyPendingDisclosuresScreen() {
         eimMyDisclosuresPage = EimMyDisclosuresPage.initEimMyDisclosuresPage();
         eimMyDisclosuresPage.saveIdOfFirstEditableDisclosure();
     }
 
     @When("^I fill rework form with following data on EIM Submit Disclosure for Rework screen:$")
-    public void iFillReworkFormWithFollowingDataOnEIMSubmitDisclosureForReworkScreen(DataTable dataTable) {
+    public void iFillReworkFormWithFollowingDataOnEimSubmitDisclosureForReworkScreen(DataTable dataTable) {
         simpleSupport = new SimpleSupport();
         simpleSupport.setEimSubmitDisclosure(dataTable.asMaps(String.class, String.class));
-        eimSubmitDisclosureForReworkPage = EimSubmitDisclosureForReworkPage.initPage();
+        eimSubmitDisclosureForReworkPage = EimSubmitDisclosureForReworkPage.initEimSubmitDisclosureForReworkPage();
         eimSubmitDisclosureForReworkPage.fillActionCommentForm(simpleSupport.getEimSubmitDisclosure());
     }
 
     @When("^I open the case with saved disclosure id from matching disclosures on EIM Search Disclosures screen$")
-    public void iOpenTheCaseWithSavedDisclosureIdFromMatchingDisclosuresOnEIMSearchDisclosuresScreen()
+    public void iOpenTheCaseWithSavedDisclosureIdFromMatchingDisclosuresOnEimSearchDisclosuresScreen()
             throws Exception {
         eimSearchDisclosuresPage = EimSearchDisclosuresPage.initEimSearchDisclosuresPage();
         eimSearchDisclosuresPage.openCaseByDisclosureId(
@@ -2087,23 +2092,23 @@ public class StepDefs {
     }
 
     @When("^I fill decline form with following data on EIM Decline Disclosure screen:$")
-    public void iFillDeclineFormWithFollowingDataOnEIMDeclineDisclosureScreen(DataTable dataTable) {
+    public void iFillDeclineFormWithFollowingDataOnEimDeclineDisclosureScreen(DataTable dataTable) {
         simpleSupport = new SimpleSupport();
         simpleSupport.setEimSubmitDisclosure(dataTable.asMaps(String.class, String.class));
-        eimDeclineDisclosurePage = EimDeclineDisclosurePage.initPage();
+        eimDeclineDisclosurePage = EimDeclineDisclosurePage.initEimDeclineDisclosurePage();
         eimDeclineDisclosurePage.fillActionCommentForm(simpleSupport.getEimSubmitDisclosure());
     }
 
     @When("^I fill approve form with following data on EIM Decline Disclosure screen:$")
-    public void iFillApproveFormWithFollowingDataOnEIMDeclineDisclosureScreen(DataTable dataTable) {
+    public void iFillApproveFormWithFollowingDataOnEimDeclineDisclosureScreen(DataTable dataTable) {
         simpleSupport = new SimpleSupport();
         simpleSupport.setEimSubmitDisclosure(dataTable.asMaps(String.class, String.class));
-        eimApproveDisclosurePage = EimApproveDisclosurePage.initPage();
+        eimApproveDisclosurePage = EimApproveDisclosurePage.initEimApproveDisclosurePage();
         eimApproveDisclosurePage.fillActionCommentForm(simpleSupport.getEimSubmitDisclosure());
     }
 
     @When("^I fill file form with following data on EIM File Disclosure screen:$")
-    public void iFillFileFormWithFollowingDataOnEIMFileDisclosureScreen(DataTable dataTable) {
+    public void iFillFileFormWithFollowingDataOnEimFileDisclosureScreen(DataTable dataTable) {
         simpleSupport = new SimpleSupport();
         simpleSupport.setEimSubmitDisclosure(dataTable.asMaps(String.class, String.class));
         eimFileDisclosurePage = EimFileDisclosurePage.initPage();
@@ -2112,19 +2117,19 @@ public class StepDefs {
 
     @Then("^I assert that script dropdown have following options on Edit Disclosure screen:$")
     public void iAssertThatScriptDropdownHaveFollowingOptionsOnEditDisclosureScreen(DataTable dataTable) {
-        disclosureNarrativePage = DisclosureNarrativePage.initCreateDisclosurePage();
+        disclosureNarrativePage = DisclosureNarrativePage.initDisclosureNarrativePage();
         assertThat(disclosureNarrativePage.getScriptDropdownOptions()).containsAllIn(dataTable.asList(String.class));
     }
 
     @Then("^I can see Key Actions section on Edit Disclosure screen$")
     public void iCanSeeKeyActionsSectionOnEditDisclosureScreen() {
-        disclosureNarrativePage = DisclosureNarrativePage.initCreateDisclosurePage();
+        disclosureNarrativePage = DisclosureNarrativePage.initDisclosureNarrativePage();
         assertThat(disclosureNarrativePage.isKeyActionSectionVisible()).isTrue();
     }
 
     @Then("^I see Explanation / Description text area on Edit Disclosure screen$")
     public void iSeeExplanationDescriptionTextAreaOnEditDisclosureScreen() {
-        disclosureNarrativePage = DisclosureNarrativePage.initCreateDisclosurePage();
+        disclosureNarrativePage = DisclosureNarrativePage.initDisclosureNarrativePage();
         assertThat(disclosureNarrativePage.isExplanationTextAreaVisible()).isTrue();
     }
 
@@ -2155,13 +2160,13 @@ public class StepDefs {
 
     @Then("^I assert that reason dropdown have following options on Approve Disclosure screen:$")
     public void iAssertThatReasonDropdownHaveFollowingOptionsOnApproveDisclosureScreen(DataTable dataTable) {
-        eimApproveDisclosurePage = EimApproveDisclosurePage.initPage();
+        eimApproveDisclosurePage = EimApproveDisclosurePage.initEimApproveDisclosurePage();
         assertThat(eimApproveDisclosurePage.getReasonDropdownOptions()).containsAllIn(dataTable.asList(String.class));
     }
 
     @Then("^I see Comment text area on Approve Disclosure screen$")
     public void iSeeCommentTextAreaOnApproveDisclosureScreen() {
-        eimApproveDisclosurePage = EimApproveDisclosurePage.initPage();
+        eimApproveDisclosurePage = EimApproveDisclosurePage.initEimApproveDisclosurePage();
         assertThat(eimApproveDisclosurePage.isCommentTextareaVisible()).isTrue();
     }
 
@@ -2209,7 +2214,7 @@ public class StepDefs {
 
     @Then("^I see Comment text area on Decline Disclosure screen$")
     public void iSeeCommentTextAreaOnDeclineDisclosureScreen() {
-        eimDeclineDisclosurePage = EimDeclineDisclosurePage.initPage();
+        eimDeclineDisclosurePage = EimDeclineDisclosurePage.initEimDeclineDisclosurePage();
         assertThat(eimDeclineDisclosurePage.isCommentTextareaVisible()).isTrue();
     }
 
@@ -2221,18 +2226,18 @@ public class StepDefs {
 
     @Then("^I see Comment text area on Rework Disclosure screen$")
     public void iSeeCommentTextAreaOnReworkDisclosureScreen() {
-        eimSubmitDisclosureForReworkPage = EimSubmitDisclosureForReworkPage.initPage();
+        eimSubmitDisclosureForReworkPage = EimSubmitDisclosureForReworkPage.initEimSubmitDisclosureForReworkPage();
         assertThat(eimSubmitDisclosureForReworkPage.isCommentTextareaVisible()).isTrue();
     }
 
     @Then("^I can see following columns in disclosures table on EIM My Disclosures screen:$")
-    public void iCanSeeFollowingColumnsInDisclosuresTableOnEIMMyDisclosuresScreen(DataTable dataTable) {
+    public void iCanSeeFollowingColumnsInDisclosuresTableOnEimMyDisclosuresScreen(DataTable dataTable) {
         eimMyDisclosuresPage = EimMyDisclosuresPage.initEimMyDisclosuresPage();
         assertThat(eimMyDisclosuresPage.getDisclosureTableColumns()).containsAllIn(dataTable.asList(String.class));
     }
 
     @When("^I provide and submit a search criteria on EIM Audit Log Search screen:$")
-    public void iProvideAndSubmitASearchCriteriaOnEIMAuditLogSearchScreen(DataTable dataTable) {
+    public void iProvideAndSubmitASearchCriteriaOnEimAuditLogSearchScreen(DataTable dataTable) {
         SimpleSupport simpleSupport = new SimpleSupport();
         simpleSupport.setEimAuditLogSearch(dataTable.asMaps(String.class, String.class));
         eimAuditLogSearchPage = EimAuditLogSearchPage.initPage();
@@ -2272,13 +2277,13 @@ public class StepDefs {
     }
 
     @Then("^I don't see \"(.*)\" in the Approver dropdown on EIM Submit Disclosure for Approval screen$")
-    public void iDonTSeeInTheApproverDropdownOnEIMSubmitDisclosureForApprovalScreen(String username) {
+    public void iDonTSeeInTheApproverDropdownOnEimSubmitDisclosureForApprovalScreen(String username) {
         eimSubmitDisclosureForApprovalPage = EimSubmitDisclosureForApprovalPage.initPage();
         assertThat(eimSubmitDisclosureForApprovalPage.getUsersFromApproverDropdown()).doesNotContain(username);
     }
 
     @Then("^I don't see following comments on EIM Audit Log Search screen:$")
-    public void iDonTSeeFollowingCommentsOnEIMAuditLogSearchScreen(DataTable dataTable) {
+    public void iDonTSeeFollowingCommentsOnEimAuditLogSearchScreen(DataTable dataTable) {
         eimAuditLogSearchPage = EimAuditLogSearchPage.initPage();
         assertThat(eimAuditLogSearchPage.getComments()).containsNoneIn(dataTable.asList(String.class));
     }
@@ -2295,7 +2300,7 @@ public class StepDefs {
         eimMyDisclosuresPage.openCaseBySavedName();
     }
 
-    @When("^I save first editable disclosure id of \"(.*)\" on My Pending Disclosures screen$")
+    @When("^I save first editable disclosure ID of \"(.*)\" on My Pending Disclosures screen$")
     public void iSaveFirstEditableDisclosureIdOfOnMyPendingDisclosuresScreen(String username) {
         eimMyDisclosuresPage = EimMyDisclosuresPage.initEimMyDisclosuresPage();
         eimMyDisclosuresPage.saveIdOfFirstEditableDisclosureOf(username);
@@ -2319,14 +2324,228 @@ public class StepDefs {
         eimSearchDisclosuresPage.openFirstNotLockedCase();
     }
 
-    @Then("^I assert that the screen ID of the page contains: \"(.*)\"$")
-    public void iAssertThatTheScreenIdOfThePageContains(String title) {
+    @Then("^I assert that screen ID of the page contains: \"(.*)\"$")
+    public void iAssertThatScreenIdOfThePageContains(String title) {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
         assertThat(commonNetRevealPage.getPageFooter()).contains(title);
+    }
+
+    @Then("^I assert that screen ID of the page does not contain: \"(.*)\"$")
+    public void iAssertThatScreenIDOfThePageDoesNotContain(String title) {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        assertThat(commonNetRevealPage.getPageFooter()).doesNotContain(title);
     }
 
     @Then("^I assert that workflow action is completed successfully on Common NetReveal screen$")
     public void iAssertThatWorkflowActionIsCompletedSuccessfullyOnCommonNetRevealScreen() {
         commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
         assertThat(commonNetRevealPage.getStatusOfWorkflowAction()).contains("success");
+    }
+
+    @Then("^I assert that toolbar contains button with name \"(.*)\" on My Disclosures screen$")
+    public void iAssertThatToolbarContainsButtonWithNameOnMyDisclosuresScreen(String button) {
+        myDisclosuresPage = MyDisclosuresPage.initMyDisclosuresPage();
+        assertThat(myDisclosuresPage.getListOfToolbarButtons()).contains(button);
+    }
+
+    @Then("^I assert that toolbar contains button with label \"(.*)\" on My Disclosures screen$")
+    public void iAssertThatToolbarContainsButtonWithLabelOnMyDisclosuresScreen(String label) {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        assertThat(myDisclosuresPage.getListOfToolbarButtonsLabels()).contains(label);
+    }
+
+    @When("^I go to tab \"(.*)\" on My Disclosures screen$")
+    public void iGoToTabOnMyDisclosuresScreen(String tabName) {
+        myDisclosuresPage = MyDisclosuresPage.initMyDisclosuresPage();
+        myDisclosuresPage.goToTab(tabName);
+    }
+
+    @Then("^I assert that Pending Disclosures List contains column with name \"(.*)\" on My Disclosures screen$")
+    public void iAssertThatPendingDisclosuresListContainsColumnWithNameOnMyDisclosuresScreen(String columnName) {
+        myDisclosuresPage = MyDisclosuresPage.initMyDisclosuresPage();
+        assertThat(myDisclosuresPage.getListOfTableColumns()).contains(columnName);
+    }
+
+    @Then("^I assert that Pending Disclosures List contains two columns with name \"(.*)\" on My Disclosures screen$")
+    public void iAssertThatPendingDisclosuresListContainsTwoColumnsWithNameOnMyDisclosuresScreen(String columnsName) {
+        myDisclosuresPage = MyDisclosuresPage.initMyDisclosuresPage();
+        int occurrences = Collections.frequency(myDisclosuresPage.getListOfTableColumns(), columnsName);
+        assertThat(occurrences).isEqualTo(2);
+    }
+
+    @Then("^I assert that table contains hyperlink in cell for \"(.*)\" column on My Disclosures screen$")
+    public void iAssertThatTableContainsHyperlinkInCellForColumnOnMyDisclosuresScreen(String columnName) {
+        myDisclosuresPage = MyDisclosuresPage.initMyDisclosuresPage();
+        assertThat(myDisclosuresPage.isHyperlinkPresent(columnName)).isTrue();
+    }
+
+    @When("^I click on hyperlink from \"(.*)\" column on My Disclosures screen$")
+    public void iClickOnHyperlinkFromColumnOnMyDisclosuresScreen(String columnName) {
+        myDisclosuresPage = MyDisclosuresPage.initMyDisclosuresPage();
+        myDisclosuresPage.clickOnLinkFromColumn(columnName);
+    }
+
+    @When("^I click on Back button on Common NetReveal screen$")
+    public void iClickOnBackButtonOnCommonNetRevealScreen() {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        commonNetRevealPage.getBackButton().click();
+    }
+
+    @When("^I save Disclosure ID values for first \"(.*)\" not locked disclosures on My Disclosures screen$")
+    public void iSaveDisclosureIdValuesForFirstNotLockedDisclosuresOnMyDisclosuresScreen(int number) {
+        myDisclosuresPage = MyDisclosuresPage.initMyDisclosuresPage();
+        myDisclosuresPage.saveFirstNotLockedDisclosureIds(number);
+    }
+
+    @When("^I select check boxes for saved disclosures on My Pending Disclosures screen$")
+    public void iSelectCheckBoxesForSavedDisclosuresOnMyPendingDisclosuresScreen() throws Exception {
+        myDisclosuresPage.selectCheckBoxesForSavedDisclosures();
+    }
+
+    @When("^I click on \"(.*)\" action button on My Pending Disclosures screen$")
+    public void iClickOnActionButtonOnMyPendingDisclosuresScreen(String buttonName) {
+        myDisclosuresPage = MyDisclosuresPage.initMyDisclosuresPage();
+        myDisclosuresPage.clickActionButton(buttonName);
+    }
+
+    @When("^I select \"(.*)\" from Reason dropdown on Submit Disclosure For Rework screen$")
+    public void iSelectFromReasonDropdownOnSubmitDisclosureForReworkScreen(String option) {
+        eimSubmitDisclosureForReworkPage = EimSubmitDisclosureForReworkPage.initEimSubmitDisclosureForReworkPage();
+        eimSubmitDisclosureForReworkPage.selectReason(option);
+    }
+
+    @When("^I enter a comment \"(.*)\" and submit on Submit Disclosure For Rework screen$")
+    public void iEnterACommentAndSubmitOnSubmitDisclosureForReworkScreen(String text) {
+        eimSubmitDisclosureForReworkPage = EimSubmitDisclosureForReworkPage.initEimSubmitDisclosureForReworkPage();
+        eimSubmitDisclosureForReworkPage.enterCommentAndSubmit(text);
+    }
+
+    @Then("^I assert that saved Disclosure Ids are not present anymore on My Pending Disclosures screen$")
+    public void iAssertThatSavedDisclosureIdsAreNotPresentAnymoreOnMyPendingDisclosuresScreen() throws Exception {
+        for (Object disclosureId : ScenarioDataContainer.getInstance().getValues(disclosureIds)) {
+            assertThat(myDisclosuresPage.getDisclosuresIds()).doesNotContain(disclosureId.toString());
+        }
+    }
+
+    @When("^I select \"(.*)\" from Reason dropdown on Decline Disclosure screen$")
+    public void iSelectFromReasonDropdownOnDeclineDisclosureScreen(String option) {
+        eimDeclineDisclosurePage = EimDeclineDisclosurePage.initEimDeclineDisclosurePage();
+        eimDeclineDisclosurePage.selectReason(option);
+    }
+
+    @When("^I enter a comment \"(.*)\" and submit on Decline Disclosure screen$")
+    public void iEnterACommentAndSubmitOnDeclineDisclosureScreen(String text) {
+        eimDeclineDisclosurePage = EimDeclineDisclosurePage.initEimDeclineDisclosurePage();
+        eimDeclineDisclosurePage.enterCommentAndSubmit(text);
+    }
+
+    @When("^I save case name values for first \"(.*)\" not locked disclosures on My Disclosures screen$")
+    public void iSaveCaseNameValuesForFirstNotLockedDisclosuresOnMyDisclosuresScreen(int number) {
+        myDisclosuresPage = MyDisclosuresPage.initMyDisclosuresPage();
+        myDisclosuresPage.saveFirstNotLockedCasesNames(number);
+    }
+
+    @When("^I click on Search Disclosures button on My Pending Disclosures screen$")
+    public void iClickOnSearchDisclosuresButtonOnMyPendingDisclosuresScreen() {
+        myDisclosuresPage = MyDisclosuresPage.initMyDisclosuresPage();
+        myDisclosuresPage.clickSearchDisclosuresButton();
+    }
+
+    @Then("^I search and assert that saved disclosures statuses are \"(.*)\" on Search Disclosures screen$")
+    public void iSearchAndAssertThatSavedDisclosuresIDsStatusesAreOnSearchDisclosuresScreen(
+            String status) throws Exception {
+        eimSearchDisclosuresPage = EimSearchDisclosuresPage.initEimSearchDisclosuresPage();
+
+        for (Object caseName : ScenarioDataContainer.getInstance().getValues(casesNames)) {
+            eimSearchDisclosuresPage.searchForSavedCase(caseName.toString());
+            for (Object disclosureId : ScenarioDataContainer.getInstance().getValues(disclosureIds)) {
+                assertThat(eimSearchDisclosuresPage.getDisclosuresIds()).contains(disclosureId.toString());
+                assertThat(eimSearchDisclosuresPage.getStatusOfDisclosure(disclosureId.toString())).isEqualTo(status);
+            }
+        }
+    }
+
+    @Then("^I search and assert that cases statuses of saved disclosures are \"(.*)\" on Search Disclosures screen$")
+    public void iSearchAndAssertThatSavedDisclosuresIDsCasesStatusesAreOnSearchDisclosuresScreen(String status)
+            throws Exception {
+        eimSearchDisclosuresPage = EimSearchDisclosuresPage.initEimSearchDisclosuresPage();
+
+        for (Object caseName : ScenarioDataContainer.getInstance().getValues(casesNames)) {
+            eimSearchDisclosuresPage.searchForSavedCase(caseName.toString());
+            for (Object disclosureId : ScenarioDataContainer.getInstance().getValues(disclosureIds)) {
+                assertThat(eimSearchDisclosuresPage.getDisclosuresIds()).contains(disclosureId.toString());
+                eimSearchDisclosuresPage.openCase(disclosureId.toString());
+
+                assertThat(eimSearchDisclosuresPage.getPageFooter()).contains("CaseDetails");
+
+                caseDetailsAmlPage = CaseDetailsAmlPage.initCaseDetailsAmlPage();
+                assertThat(caseDetailsAmlPage.getStatus()).isEqualTo(status);
+                commonNetRevealPage.getBackButton().click();
+            }
+        }
+    }
+
+    @When("^I save user credentials for current disclosure on Search Disclosures screen$")
+    public void iSaveUserCredentialsForCurrentDisclosureOnSearchDisclosuresScreen() {
+        eimSearchDisclosuresPage = EimSearchDisclosuresPage.initEimSearchDisclosuresPage();
+        eimSearchDisclosuresPage.saveCreatedByValue();
+    }
+
+    @When("^I click on \"(.*)\" button on Search Disclosures screen$")
+    public void iClickOnButtonOnSearchDisclosuresScreen(String buttonName) {
+        eimSearchDisclosuresPage = EimSearchDisclosuresPage.initEimSearchDisclosuresPage();
+        eimSearchDisclosuresPage.clickButton(buttonName);
+    }
+
+    @When("^I click on \"(.*)\" button on My Notifications screen$")
+    public void iClickOnSentItemsButtonOnMyNotificationsScreen(String buttonName) {
+        myNotificationsPage = MyNotificationsPage.initMyNotificationsPage();
+        myNotificationsPage.clickButton(buttonName);
+    }
+
+    @Then("^I assert that notification was sent to saved user on Sent Notifications screen$")
+    public void iAssertThatNotificationWasSentToSavedUserOnSentNotificationsScreen() throws Exception {
+        sentNotificationsPage = SentNotificationsPage.initSentNotificationsPage();
+        assertThat(sentNotificationsPage.getValuesFromToUserColumn())
+                .contains(ScenarioDataContainer.getInstance().getValue(disclosureCreator));
+    }
+
+    @Then("^I assert that sent notification contains \"(.*)\" text on Sent Notifications screen$")
+    public void iAssertThatSentNotificationContainsTextOnSentNotificationsScreen(String text) {
+        sentNotificationsPage = SentNotificationsPage.initSentNotificationsPage();
+        assertThat(sentNotificationsPage.getValuesFromFirstLineOfNotificationTextColumn()).contains(text);
+    }
+
+    @When("^I select \"(.*)\" from Reason dropdown on Approve Disclosure screen$")
+    public void iSelectFromReasonDropdownOnApproveDisclosureScreen(String option) {
+        eimApproveDisclosurePage = EimApproveDisclosurePage.initEimApproveDisclosurePage();
+        eimApproveDisclosurePage.selectReason(option);
+    }
+
+    @When("^I enter a comment \"(.*)\" and submit on Approve Disclosure screen$")
+    public void iEnterACommentAndSubmitOnApproveDisclosureScreen(String text) {
+        eimApproveDisclosurePage = EimApproveDisclosurePage.initEimApproveDisclosurePage();
+        eimApproveDisclosurePage.enterCommentAndSubmit(text);
+    }
+
+    @Then("^I assert that disclosures table contains columns with following names on My Disclosures screen:$")
+    public void iAssertThatDisclosuresTableContainsColumnsWithFollowingNamesOnMyDisclosuresScreen(DataTable dataTable) {
+        myDisclosuresPage = MyDisclosuresPage.initMyDisclosuresPage();
+        List<String> columns = dataTable.asList(String.class);
+        columns.forEach(column -> assertThat(myDisclosuresPage.getListOfTableColumns()).contains(column));
+    }
+
+    @Then("^I assert that toolbar contains buttons with following names on My Disclosures screen:$")
+    public void iAssertThatToolbarContainsButtonsWithFollowingNamesOnMyDisclosuresScreen(DataTable dataTable) {
+        myDisclosuresPage = MyDisclosuresPage.initMyDisclosuresPage();
+        List<String> buttons = dataTable.asList(String.class);
+        buttons.forEach(button -> assertThat(myDisclosuresPage.getListOfToolbarButtons()).contains(button));
+    }
+
+    @Then("^I assert that table contains hyperlinks in cells for following columns on My Disclosures screen:$")
+    public void iAssertThatTableContainsHyperlinksInCellsForFollowingColumnsOnMyDisclosuresScreen(DataTable dataTable) {
+        myDisclosuresPage = MyDisclosuresPage.initMyDisclosuresPage();
+        List<String> columnNames = dataTable.asList(String.class);
+        columnNames.forEach(column -> assertThat(myDisclosuresPage.isHyperlinkPresent(column)).isTrue());
     }
 }

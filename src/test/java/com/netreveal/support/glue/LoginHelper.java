@@ -17,11 +17,7 @@ public class LoginHelper {
                 loginPage.loginToNetReveal(Config.getUserDataAdminUsername(),
                         Config.getUserDataAdminPassword(), 3);
                 break;
-            case "amlinvestigator":
-                loginPage.loginToNetReveal(Config.getUserDataAmlInvestigatorUsername(),
-                        Config.getUserDataAmlInvestigatorPassword(), 3);
-                break;
-            case "aml Investigator":
+            case "aml investigator":
                 loginPage.loginToNetReveal(Config.getUserDataAmlInvestigatorUsername(),
                         Config.getUserDataAmlInvestigatorPassword(), 3);
                 break;
@@ -29,7 +25,7 @@ public class LoginHelper {
                 loginPage.loginToNetReveal(Config.getUserDataMlroUsername(),
                         Config.getUserDataMlroPassword(), 3);
                 break;
-            case "wlm real-Time l1 investigator (4-eyes on)":
+            case "wlm real-time l1 investigator (4-eyes on)":
                 loginPage.loginToNetReveal(Config.getUserDataWlmRtL1Investigator4EyesOnUsername(),
                         Config.getUserDataWlmRtL1Investigator4EyesOnPassword(), 3);
                 break;
@@ -37,7 +33,7 @@ public class LoginHelper {
                 loginPage.loginToNetReveal(Config.getUserDataWlmRtL1Investigator4EyesOffUsername(),
                         Config.getUserDataWlmRtL1Investigator4EyesOffPassword(), 3);
                 break;
-            case "WLM Real-Time L1 Investigator 4-eyes Required":
+            case "wlm real-time l1 investigator 4-eyes required":
                 loginPage.loginToNetReveal(Config.getUserDataWlmRtL1Investigator4EyesRequiredUsername(),
                         Config.getUserDataWlmRtL1Investigator4EyesRequiredPassword(), 3);
                 break;

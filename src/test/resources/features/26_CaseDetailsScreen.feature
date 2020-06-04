@@ -274,11 +274,10 @@ Feature: 26 Case Details Screen
   @NetReveal
   @P2
   Scenario: 26-8 Verify that logged can Link Transaction to AML Case
-    Given I open NetReveal Environment
-    And I log into NetReveal as "admin"
+    When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->Create Case"
-    When I create a new case with the following data:
+    And I create a new case with the following data:
       | field             | value               |
       | Name              | AutoTestCase[26-8]  |
       | Description       | desc                |
@@ -309,11 +308,10 @@ Feature: 26 Case Details Screen
   @NetReveal
   @P2
   Scenario: 26-9 Verify that logged user can perform Link Transaction to AML Case
-    Given I open NetReveal Environment
-    And I log into NetReveal as "admin"
+    When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->Create Case"
-    When I create a new case with the following data:
+    And I create a new case with the following data:
       | field             | value               |
       | Name              | AutoTestCase[26-9]  |
       | Description       | desc                |
@@ -342,11 +340,10 @@ Feature: 26 Case Details Screen
   @NetReveal
   @P2
   Scenario: 26-10 Verify that logged can Create 'NORDEA' type disclousure action on AML case (Under Investigation -> Disclosure Determined)
-    Given I open NetReveal Environment
-    And I log into NetReveal as "admin"
+    When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->Create Case"
-    When I create a new case with the following data:
+    And I create a new case with the following data:
       | field             | value               |
       | Name              | AutoTestCase[26-10] |
       | Description       | desc                |
@@ -380,10 +377,9 @@ Feature: 26 Case Details Screen
   @NetReveal
   @P2
   Scenario Outline: 26-11 Verify that logged user can't perform Create 'NORDEA' type disclousure action on AML case with <Status> status
-    Given I open NetReveal Environment
-    And I log into NetReveal as "admin"
+    When I log into NetReveal as "admin"
     And I am on Main Menu
-    When I open menu item: "Group Work->All Cases"
+    And I open menu item: "Group Work->All Cases"
     And I provide and submit a search criteria on All Cases screen:
       | field                  | value      |
       | Type/Sub-Type          | AML        |
@@ -414,10 +410,9 @@ Feature: 26 Case Details Screen
   @NetReveal
   @P2
   Scenario Outline: 26-12 Verify that logged user can't perform Create 'FINCEN' type disclousure action on AML case with <Status> status
-    Given I open NetReveal Environment
-    And I log into NetReveal as "admin"
+    When I log into NetReveal as "admin"
     And I am on Main Menu
-    When I open menu item: "Group Work->All Cases"
+    And I open menu item: "Group Work->All Cases"
     And I provide and submit a search criteria on All Cases screen:
       | field                  | value      |
       | Status                 | <Status>   |
@@ -449,8 +444,7 @@ Feature: 26 Case Details Screen
   @NetReveal
   @P2
   Scenario: Verify that Case Details screen – Disclosures section contains expected elements
-    Given I open NetReveal Environment
-    And I log into NetReveal as "admin"
+    When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Disclosures"
     And I provide and submit a search criteria on EIM Search Disclosures screen:
@@ -481,7 +475,6 @@ Feature: 26 Case Details Screen
   @NetReveal
   @P2
   Scenario: Verify that update action on Disclosed disclosure is possible on case in status Under Investigation
-    Given I open NetReveal Environment
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Disclosures"

@@ -9,15 +9,12 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public class EimFileDisclosurePage extends CommonNetRevealPage<EimFileDisclosurePage> {
-
-    @FindBy(xpath = "//select[contains(@id, 'REASON')]")
-    private WebElement reasonDropdown;
-
     @FindBy(xpath = "//textarea[contains(@id, 'Comment')]")
     private WebElement commentField;
-
     @FindBy(xpath = "//span[text()= 'Perform']")
     private WebElement performButton;
+    @FindBy(xpath = "//select[contains(@id, 'REASON')]")
+    private WebElement reasonDropdown;
 
     public static EimFileDisclosurePage initPage() {
         return new EimFileDisclosurePage().get();
@@ -41,5 +38,4 @@ public class EimFileDisclosurePage extends CommonNetRevealPage<EimFileDisclosure
     public boolean isCommentTextareaVisible() {
         return utils.isElementPresent(commentField);
     }
-
 }

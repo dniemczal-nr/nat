@@ -14,10 +14,10 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     public Waits waits = new Waits();
 
     @FindBy(xpath = "//a[@id=\"back\"]")
-    protected WebElement backButton;
+    private WebElement backButton;
 
     @FindBy(xpath = "//div[@class=\"warning\"]")
-    protected WebElement warning;
+    private WebElement warning;
 
     @FindBy(xpath = "//h1[contains(@id, \"content\")]")
     private WebElement header;

@@ -7,14 +7,32 @@ public class ScenarioDataContainer {
     private static ScenarioDataContainer instance;
     private HashMap<Property, Object> container = new HashMap<>();
 
-    private ScenarioDataContainer() {
-    }
-
     public static ScenarioDataContainer getInstance() {
         if (instance == null) {
             instance = new ScenarioDataContainer();
         }
         return instance;
+    }
+
+    private ScenarioDataContainer() {
+    }
+
+    public enum Property {
+        accountName,
+        alertId,
+        alertsIds,
+        alertStatus,
+        caseId,
+        caseName,
+        casesNames,
+        disclosureCreator,
+        disclosureIds,
+        customerName,
+        numberOfAlertsUsed,
+        transactionId,
+        userDetails,
+        customerId,
+        disclosureId
     }
 
     public void putValue(Property property, String value) {
@@ -54,20 +72,5 @@ public class ScenarioDataContainer {
 
     public void removeValue(Property property) {
         container.remove(property);
-    }
-
-    public enum Property {
-        numberOfAlertsUsed,
-        alertId,
-        alertsIds,
-        alertStatus,
-        caseName,
-        caseId,
-        userDetails,
-        customerName,
-        customerId,
-        transactionId,
-        accountName,
-        disclosureId
     }
 }

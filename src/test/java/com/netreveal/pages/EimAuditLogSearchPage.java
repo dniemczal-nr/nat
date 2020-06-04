@@ -1,7 +1,7 @@
 package com.netreveal.pages;
 
-import com.netreveal.support.pages.EimAuditLogSearch;
 import com.netreveal.support.Utils;
+import com.netreveal.support.pages.EimAuditLogSearch;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -12,14 +12,11 @@ import java.util.stream.Collectors;
 
 public class EimAuditLogSearchPage extends CommonNetRevealPage<EimAuditLogSearchPage> {
 
-    @FindBy(xpath = "//span[text()= 'Search']")
-    private WebElement searchButton;
-
-    @FindBy(xpath = "//input[contains(@id, 'PerformedBy')]")
-    private WebElement performedBy;
-
     @FindBy(xpath = "//select[contains(@id, 'ACTION')]")
     private WebElement action;
+
+    @FindBy(xpath = "//table[contains(@id, 'AuditLog')]//tbody")
+    private WebElement auditLogTable;
 
     @FindBy(xpath = "//input[contains(@id, 'FROM')]")
     private WebElement performedBetweenFrom;
@@ -27,8 +24,11 @@ public class EimAuditLogSearchPage extends CommonNetRevealPage<EimAuditLogSearch
     @FindBy(xpath = "//input[contains(@id, 'TO')]")
     private WebElement performedBetweenTo;
 
-    @FindBy(xpath = "//table[contains(@id, 'AuditLog')]//tbody")
-    private WebElement auditLogTable;
+    @FindBy(xpath = "//input[contains(@id, 'PerformedBy')]")
+    private WebElement performedBy;
+
+    @FindBy(xpath = "//span[text()= 'Search']")
+    private WebElement searchButton;
 
     public static EimAuditLogSearchPage initPage() {
         return new EimAuditLogSearchPage().get();

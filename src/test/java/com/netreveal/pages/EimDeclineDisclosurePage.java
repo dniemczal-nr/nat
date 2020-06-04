@@ -15,7 +15,7 @@ public class EimDeclineDisclosurePage extends CommonNetRevealPage<EimDeclineDisc
     @FindBy(xpath = "//span[contains(@id, 'Decline')]")
     private WebElement declineButton;
 
-    public static EimDeclineDisclosurePage initPage() {
+    public static EimDeclineDisclosurePage initEimDeclineDisclosurePage() {
         return new EimDeclineDisclosurePage().get();
     }
 

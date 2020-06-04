@@ -7,6 +7,9 @@
 @41
 Feature: 41 Audit Log Screen
 
+  Background:
+    Given I open NetReveal Environment
+
   @41-1
   @Positive
   @Disclosures
@@ -18,8 +21,7 @@ Feature: 41 Audit Log Screen
   @P2
   @EBE000320-1218
   Scenario: 41-1 Verify that Audit Log screen contains expected elements
-    Given I open NetReveal Environment
-    And I log into NetReveal as "AML Investigator"
+    When I log into NetReveal as "AML Investigator"
     And I am on Main Menu
     And I open menu item: "Group Work->All Disclosures"
     And I provide and submit a search criteria on EIM Search Disclosures screen:
@@ -68,8 +70,7 @@ Feature: 41 Audit Log Screen
   @EBE000320-1218
   @EBE000320-1871
   Scenario: 41-2 Verify that comments with technical strings are not visible on audit log for case
-    Given I open NetReveal Environment
-    And I log into NetReveal as "AML Investigator"
+    When I log into NetReveal as "AML Investigator"
     And I am on Main Menu
     And I open menu item: "Group Work->All Disclosures"
     And I provide and submit a search criteria on EIM Search Disclosures screen:

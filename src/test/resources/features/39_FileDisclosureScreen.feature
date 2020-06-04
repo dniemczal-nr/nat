@@ -8,6 +8,9 @@
 @39
 Feature: 39 File Disclosure Screen
 
+  Background:
+    Given I open NetReveal Environment
+
   @39-1
   @Positive
   @Disclosures
@@ -18,9 +21,8 @@ Feature: 39 File Disclosure Screen
   @P2
   @EBE000320-1218
   Scenario: 39-1 Verify that it is possible to File Disclousure in status 'Disclosure Approved'
-    Given I open NetReveal Environment
-    And I log into NetReveal as "admin"
-    When I am on Main Menu
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
     And I open menu item: "Group Work->All Disclosures"
     And I provide and submit a search criteria on EIM Search Disclosures screen:
       | field             | value               |
@@ -53,7 +55,6 @@ Feature: 39 File Disclosure Screen
   @EBE000320-1218
   @EBE000320-1877
   Scenario: 39-2 Verify that File Disclosure screen contains expected elements
-    Given I open NetReveal Environment
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Disclosures"

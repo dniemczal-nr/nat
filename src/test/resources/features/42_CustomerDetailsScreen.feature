@@ -6,6 +6,9 @@
 @42
 Feature: 42 Customer Details Screen
 
+  Background:
+    Given I open NetReveal Environment
+
   @42-1
   @Positive
   @Disclosures
@@ -18,7 +21,6 @@ Feature: 42 Customer Details Screen
   @EBE000320-1872
   @EBE000320-1878
   Scenario: 42-1 Verify that Customer screens – Disclosures section contains expected elements
-    Given I open NetReveal Environment
     When I log into NetReveal as "AML Investigator"
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->Create Case"

@@ -8,6 +8,9 @@
 @40
 Feature: 40 Submit Disclosure For Approval Screen
 
+  Background:
+    Given I open NetReveal Environment
+
   @40-1
   @Positive
   @Disclosures
@@ -18,7 +21,6 @@ Feature: 40 Submit Disclosure For Approval Screen
   @P2
   @EBE000320-1218
   Scenario: 40-1 Verify that Submit Disclosure for Approval screen contains expected elements
-    Given I open NetReveal Environment
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Disclosures"
@@ -56,7 +58,6 @@ Feature: 40 Submit Disclosure For Approval Screen
   @EBE000320-1218
   @EBE000320-1897
   Scenario: 40-2 Verify that user cannot send disclosure for approval to himself
-    Given I open NetReveal Environment
     When I log into NetReveal as "MLRO"
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->Create Case"

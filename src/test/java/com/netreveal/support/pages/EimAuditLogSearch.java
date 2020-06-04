@@ -1,10 +1,10 @@
 package com.netreveal.support.pages;
 
 public class EimAuditLogSearch {
-    private String performedBy = "";
     private String action = "";
     private String performedBetweenFrom = "";
     private String performedBetweenTo = "";
+    private String performedBy = "";
 
     public void setValues(String field, String value) {
         switch (field) {

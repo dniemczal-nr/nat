@@ -26,7 +26,7 @@ public class DisclosureNarrativePage extends CommonNetRevealPage<DisclosureNarra
     @FindBy(xpath = "//div[contains(@id, 'Disclosure_Key_Actions')]//div[contains(@id, 'section')]")
     private WebElement disclosureKeyActionsSection;
 
-    public static DisclosureNarrativePage initCreateDisclosurePage() {
+    public static DisclosureNarrativePage initDisclosureNarrativePage() {
         return new DisclosureNarrativePage().get();
     }
 
