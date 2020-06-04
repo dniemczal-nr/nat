@@ -47,9 +47,11 @@ public class PolicySearchPage extends CommonNetRevealPage<PolicySearchPage> {
     @FindBy(xpath = "//input[contains(@id, 'SearchPolicyBrokerAddress')]")
     private WebElement intermediaryAddress;
 
+    @FindBy(xpath = "(//tr[@role = 'row' and @class]/child::td/a)[1]")
+    private WebElement policyFromFirstRow;
+
     public void iOpenPolicyDetailsOfFirstPolicyFromList() {
-        String path = "(//tr[@role = 'row' and @class]/child::td/a)[1]";
-        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+        waits.waitForElementToBeClickableAndClick(policyFromFirstRow);
     }
 
     public void clickSearch() {

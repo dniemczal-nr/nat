@@ -10,11 +10,11 @@
 @TestCaseId:TESTAUTOAI-435
 @AXAGC-1109
 
-Feature: As a CDD Supervisor L2 I want to perform Actions for CDD/ODD Cases as part of investigation from All Cases
+Feature: As a CDD Supervisor L2 I want to perform Actions for ODD Cases as part of investigation from All Cases
 
   Background:
     Given I open NetReveal Environment
-    When I log into NetReveal as "test_cdd_investigator"
+    When I log into NetReveal as "test_cdd_investigator_odd_queues"
     And I am on Main Menu
     And I open menu item: "My Work->Get Next Alert"
     Then I assert that the screen ID of the page contains: "AXAGC__iCDDAlertDetailsSM"
@@ -25,6 +25,8 @@ Feature: As a CDD Supervisor L2 I want to perform Actions for CDD/ODD Cases as p
     When I click on "Send for Review" action button on CDD Alert Details page
     Then I assert that workflow action is completed successfully on CDD Alert Details page
     And I assert that status of the alert is "Ready for review" on CDD Alert Details page
+    And I log out
+    When I log into NetReveal as "test_cdd_entity_alert_supervisor"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
@@ -37,11 +39,11 @@ Feature: As a CDD Supervisor L2 I want to perform Actions for CDD/ODD Cases as p
     And I click on first not locked alert id link on All Alerts page
     Then I assert that the screen ID of the page contains: "AXAGC__iCDDAlertDetailsSM"
     And I assert that status of the alert is "Ready for review" on CDD Alert Details page
-    When I click on "Link alert to new CDD Case" action button on CDD Alert Details page
+    When I click on "Link alert to a new case" action button on CDD Alert Details page
     Then I assert that the screen ID of the page contains: "EIM_SelectReasonAndComment_GetNextAlert_LinkAlToCase"
     When I select Go to case details on Select Reason and Comment page
     And I enter a comment "automated test for AXAGC-1109" and submit on Action Comment section
-    Then I assert that the screen ID of the page contains: "CDD_Case_CreateCDDCA"
+    Then I assert that the screen ID of the page contains: "EIM__CreateCaseStep1"
     When I enter case name "AT case AXAGC-1109" on Create CDD Case page
     And I enter text "Case created by automated test for AXAGC-1109" into description on Create CDD Case page
     And I click Continue button on Create CDD Case page
@@ -49,7 +51,21 @@ Feature: As a CDD Supervisor L2 I want to perform Actions for CDD/ODD Cases as p
     And I assert that section with name "Create Case(Step2)" is visible on Create CDD Case page
     When I enter "01/01/2025" as a Due Date on Create CDD Case page
     And I click on Save button on Create CDD Case page
-    Then I assert that the screen ID of the page contains: "CDD__iCddCaseDetails_v41"
+    Then I assert that the screen ID of the page contains: "CDD__iCddTlCaseDetails"
+    And I assert that status of the case is "Under Investigation" on CDD Case Details page
+    And I log out
+    When I log into NetReveal as "test_cdd_investigator"
+    And I am on Main Menu
+    When I open menu item: "Group Work->All Cases"
+    Then I assert that the screen ID of the page contains: "EIM_Case_Search_1"
+    When I provide and submit a search criteria on All Cases page:
+      | field                | value               |
+      | Created Between From | 01/01/2000          |
+      | Type/Sub-Type        | CDD - ODD           |
+      | Active/Inactive      | Active              |
+      | Status               | Under Investigation |
+    And I click on first not locked case id link on All Cases page
+    Then I assert that the screen ID of the page contains: "CDD__iCddTlCaseDetails"
     And I assert that status of the case is "Under Investigation" on CDD Case Details page
     When I click on "Send for Review" action button on CDD Case Details page
     Then I assert that status of the case is "Ready for review" on CDD Case Details page

@@ -10,7 +10,7 @@
 @TestCaseId:TESTAUTOAI-435
 @AXAGC-1109
 
-Feature: As a CDD Supervisor L2 I want to perform Actions for CDD/ODD Cases as part of investigation from All Cases
+Feature: As a CDD Supervisor L2 I want to perform Actions for CDD Cases as part of investigation from All Cases
 
   Background:
     Given I open NetReveal Environment
@@ -52,6 +52,20 @@ Feature: As a CDD Supervisor L2 I want to perform Actions for CDD/ODD Cases as p
     When I enter "01/01/2025" as a Due Date on Create CDD Case page
     And I click on Save button on Create CDD Case page
     Then I assert that the screen ID of the page contains: "CDD__iCddCaseDetails_v41"
+    And I assert that status of the case is "Under Investigation" on CDD Case Details page
+    And I log out
+    When I log into NetReveal as "test_cdd_investigator"
+    And I am on Main Menu
+    When I open menu item: "Group Work->All Cases"
+    Then I assert that the screen ID of the page contains: "EIM_Case_Search_1"
+    When I provide and submit a search criteria on All Cases page:
+      | field                | value               |
+      | Created Between From | 01/01/2000          |
+      | Type/Sub-Type        | CDD - ODD           |
+      | Active/Inactive      | Active              |
+      | Status               | Under Investigation |
+    And I click on first not locked case id link on All Cases page
+    Then I assert that the screen ID of the page contains: "CDD__iCddTlCaseDetails"
     And I assert that status of the case is "Under Investigation" on CDD Case Details page
     When I click on "Send for Review" action button on CDD Case Details page
     Then I assert that status of the case is "Ready for review" on CDD Case Details page
