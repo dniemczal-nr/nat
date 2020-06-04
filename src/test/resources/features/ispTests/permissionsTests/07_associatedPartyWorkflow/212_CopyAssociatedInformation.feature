@@ -20,11 +20,12 @@ Feature: Permissions - 212 - Associated Party - Copy Associated Information
     And I search any Associated Party on Associated Parties Page
     And I select the first available Associated Party on Associated Parties Page
     And I navigate to "Associated Information" tab on Associated Party Details Page
+    And I add Associated Information about Arrest Details if there is no added on Associated Party Details Page
+    And I count number of Arrest Details Associated Information on Associated Party Details Page
     And I navigate to "1" Arrest Details editing section on Associated Party Details Page
     And I get data from Charged Offence Field on Associated Party Details Page
     And I copy Associated Information about Arrest Details on Associated Party Details Page
-    And I navigate to "2" Arrest Details editing section on Associated Party Details Page
-    Then I assert that copied Arrest Details Associated Information are correct on Associated Party Details Page
+    Then I assert that there is one more Arrest Details Associated Information after copy on Associated Party Details Page
 
     Examples:
       | user                           |

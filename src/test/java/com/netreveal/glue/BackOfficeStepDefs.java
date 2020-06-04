@@ -225,7 +225,7 @@ public class BackOfficeStepDefs {
     public void iFillRequiredFieldsAndSaveToCreateANewPersonalAssociatedPartyOnCustomerDetailsPage() {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         customerDetailsPage.fillRequiredField();
-        customerDetailsPage.clickSave();
+        customerDetailsPage.clickSaveAssociatedPartyButton();
     }
 
     @Then("^I assert that Associated Party is created and contains data entered during creation "
@@ -241,7 +241,7 @@ public class BackOfficeStepDefs {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         customerDetailsPage.clickOnFirstRelatedAsIcon();
         customerDetailsPage.changeRelationshipType();
-        customerDetailsPage.clickSave();
+        customerDetailsPage.clickSaveRelationshipStatusButton();
     }
 
     @When("^I change first relationship type in Subject Associated Parties tab on Customer Details Page$")
@@ -249,7 +249,7 @@ public class BackOfficeStepDefs {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         customerDetailsPage.clickOnFirstRelatedAsIconInAssociatedPartyTab();
         customerDetailsPage.changeRelationshipType();
-        customerDetailsPage.clickSave();
+        customerDetailsPage.clickSaveRelationshipStatusButton();
     }
 
     @Then("^I assert that first relationship type of customer to customer is changed on Customer Details Page$")
@@ -1183,5 +1183,54 @@ public class BackOfficeStepDefs {
         associatedPartyDetailsPage.findCaseById("%C%");
         associatedPartyDetailsPage.getFirstCaseName();
         associatedPartyDetailsPage.selectFirstCase();
+    }
+
+    @When("^I link another \"(.*)\" Customer if there is no customer linked on Customer Details Page$")
+    public void iLinkAnotherCustomerIfThereIsNoCustomerLinkedOnCustomerDetailsPage(String customerType) {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.linkAnotherCustomerIfThereIsNoCustomerLinked(customerType);
+    }
+
+    @When("^I count number of Arrest Details Associated Information on Customer Details Page$")
+    public void iCountNumberOfArrestDetailsAssociatedInformationOnCustomerDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.countNumberOfArrestDetailsInformation();
+    }
+
+    @Then("^I assert that there is one more Arrest Details Associated Information after copy on Customer Details Page$")
+    public void iAssertThatThereIsOneMoreArrestDetailsAssociatedInformationAfterCopyOnCustomerDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        assertThat(customerDetailsPage.isOneMoreArrestDetailsAssociatedInformation()).isTrue();
+    }
+
+    @When("^I link Associated Party if there is no Associated Party linked on Customer Details Page$")
+    public void iLinkAssociatedPartyIfThereIsNoAssociatedPartyLinkedOnCustomerDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.linkAnotherAssociatedPartyIfThereIsNoAssociatedPartyLinked("%A%");
+    }
+
+    @When("^I add Associated Information about Arrest Details if there is no added on Associated Party Details Page$")
+    public void iAddAssociatedInformationAboutArrestDetailsIfThereIsNoAddedOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.addAssociatedInformationAboutArrestDetailsIfThereIsNoAdded();
+    }
+
+    @When("^I add Associated Information about Arrest Details if there is no added on Customer Details Page$")
+    public void iAddAssociatedInformationAboutArrestDetailsIfThereIsNoAddedOnCustomerDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.addAssociatedInformationAboutArrestDetailsIfThereIsNoAdded();
+    }
+
+    @When("^I count number of Arrest Details Associated Information on Associated Party Details Page$")
+    public void iCountNumberOfArrestDetailsAssociatedInformationOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.countNumberOfArrestDetailsInformation();
+    }
+
+    @Then("^I assert that there is one more Arrest Details Associated Information after copy "
+            + "on Associated Party Details Page$")
+    public void iAssertThatThereIsOneMoreArrestDetailsAssociatedInformationAfterCopyOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        assertThat(associatedPartyDetailsPage.isOneMoreArrestDetailsAssociatedInformation()).isTrue();
     }
 }

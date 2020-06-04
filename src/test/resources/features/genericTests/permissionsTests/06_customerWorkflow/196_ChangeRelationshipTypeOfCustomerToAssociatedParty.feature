@@ -17,6 +17,7 @@ Feature: Permissions - 196 - Customer - Change Relationship Type of Customer to 
     And I select the first available Customer on Customers Page
     And I navigate to "Subject" tab on Customer Details Page
     And I navigate to "Associated Parties" tab in Subject tab on Customer Details Page
+    And I link Associated Party if there is no Associated Party linked on Customer Details Page
     And I change first relationship type in Subject Associated Parties tab on Customer Details Page
     Then I assert that first relationship type of customer to associated party is changed on Customer Details Page
 

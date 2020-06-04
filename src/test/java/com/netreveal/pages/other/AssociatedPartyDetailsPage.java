@@ -91,6 +91,9 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
     private WebElement searchButton;
 
+    @FindBy(xpath = "//a[contains(text(),'Date Charged:')]")
+    private WebElement arrestDetailsInformation;
+
     private String sampleDate = "30/04/2025";
 
     public static AssociatedPartyDetailsPage initAssociatedPartyDetailsPage() {
@@ -115,8 +118,9 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         waits.waitForElementVisibility(dateChargedField);
         dateChargedField.sendKeys(sampleDate);
         waits.waitForElementVisibility(chargedOffenceField);
-        chargedOffenceField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
-        scenarioDataContainer.putValue("sampleText", utils.getTextWithUniqueTimestamp("BEAST text"));
+        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        chargedOffenceField.sendKeys(uniqueText);
+        scenarioDataContainer.putValue("sampleText", uniqueText);
     }
 
     public void clickSaveInformationButton() {
@@ -134,8 +138,9 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         waits.waitForElementVisibility(editArrestDetailsHeader);
         waits.waitForElementVisibility(chargedOffenceField);
         chargedOffenceField.clear();
-        chargedOffenceField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
-        scenarioDataContainer.putValue("sampleText", utils.getTextWithUniqueTimestamp("BEAST text"));
+        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        chargedOffenceField.sendKeys(uniqueText);
+        scenarioDataContainer.putValue("sampleText", uniqueText);
     }
 
     public void getDataFromChargedOffenceField() {
@@ -297,5 +302,52 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
 
     public void selectFirstCase() {
         waits.waitForElementToBeClickableAndClick(firstCaseName);
+    }
+
+    public void addAssociatedInformationAboutArrestDetailsIfThereIsNoAdded() {
+        if (!utils.isElementPresent(arrestDetailsInformation)) {
+            waits.waitForElementToBeClickableAndClick(addItemButton);
+            waits.waitForElementToBeClickableAndClick(arrestDetailsOption);
+            waits.waitForElementVisibility(addArrestDetailsHeader);
+            waits.waitForElementVisibility(dateChargedField);
+            dateChargedField.sendKeys(sampleDate);
+            waits.waitForElementVisibility(chargedOffenceField);
+            String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+            chargedOffenceField.sendKeys(uniqueText);
+            waits.waitForElementToBeClickableAndClick(saveAssociatedInformationButton);
+        }
+    }
+
+    public void countNumberOfArrestDetailsInformation() {
+        Integer counter = 0;
+        Integer row = 1;
+        while (true) {
+            String path = "(//a[contains(text(),'Date Charged:')])[" + row + "]";
+            if (utils.isElementPresent(By.xpath(path))) {
+                counter++;
+                row++;
+            } else {
+                String stringCounter = String.valueOf(counter);
+                scenarioDataContainer.putValue("counter", stringCounter);
+                break;
+            }
+        }
+    }
+
+    public boolean isOneMoreArrestDetailsAssociatedInformation() {
+        Integer counter = 0;
+        Integer row = 1;
+        while (true) {
+            String path = "(//a[contains(text(),'Date Charged:')])[" + row + "]";
+            if (utils.isElementPresent(By.xpath(path))) {
+                counter++;
+                row++;
+            } else {
+                break;
+            }
+        }
+        String amountOfInfoBeforeCopy = scenarioDataContainer.getValue("counter");
+        int inyAmountOfInfoBeforeCopy = Integer.parseInt(amountOfInfoBeforeCopy);
+        return (inyAmountOfInfoBeforeCopy + 1 == counter);
     }
 }

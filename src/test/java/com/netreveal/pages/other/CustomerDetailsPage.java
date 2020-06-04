@@ -35,6 +35,12 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//span[contains(@id,'AssociatedInformation')][contains(text(),'Save')]")
     private WebElement saveAssociatedInformationButton;
 
+    @FindBy(xpath = "//span[contains(@id,'AssociatedParty')][contains(text(),'Save')]")
+    private WebElement saveAssociatedPartyButton;
+
+    @FindBy(xpath = "//span[contains(@id,'Relationships')][contains(text(),'Save')]")
+    private WebElement saveRelationshipStatusButton;
+
     @FindBy(xpath = "//a[contains(@id,'EditAssociatedInformationArrestDetails')]/img")
     private WebElement arrestDetailsEditingSectionButton;
 
@@ -167,6 +173,15 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//textarea[contains(@name,'CASE_DESCRIPTION')]")
     private WebElement caseDescriptionField;
 
+    @FindBy(xpath = "//td[contains(text(),'No records found')]")
+    private WebElement noRecordsFound;
+
+    @FindBy(xpath = "(//tr[contains(@id,'CurrentExemptionsrow')])[1]")
+    private WebElement firstCurrentExemptionsRow;
+
+    @FindBy(xpath = "//a[contains(text(),'Date Charged:')]")
+    private WebElement arrestDetailsInformation;
+
     private String sampleDate = "30/04/2025";
 
     public void accessAssociatedInformationTab() {
@@ -186,8 +201,9 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         waits.waitForElementVisibility(dateChargedField);
         dateChargedField.sendKeys(sampleDate);
         waits.waitForElementVisibility(chargedOffenceField);
-        chargedOffenceField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
-        scenarioDataContainer.putValue("sampleText", utils.getTextWithUniqueTimestamp("BEAST text"));
+        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        chargedOffenceField.sendKeys(uniqueText);
+        scenarioDataContainer.putValue("sampleText", uniqueText);
     }
 
     public void clickSaveInformationButton() {
@@ -214,8 +230,9 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         waits.waitForElementVisibility(editArrestDetailsHeader);
         waits.waitForElementVisibility(chargedOffenceField);
         chargedOffenceField.clear();
-        chargedOffenceField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
-        scenarioDataContainer.putValue("sampleText", utils.getTextWithUniqueTimestamp("BEAST text"));
+        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        chargedOffenceField.sendKeys(uniqueText);
+        scenarioDataContainer.putValue("sampleText", uniqueText);
     }
 
     public void clickDeleteButton() {
@@ -259,8 +276,9 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
 
     public void fillRequiredField() {
         waits.waitForElementVisibility(newAssociatedPartyHeader);
-        associatedPartyLastNameField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
-        scenarioDataContainer.putValue("sampleText", utils.getTextWithUniqueTimestamp("BEAST text"));
+        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        associatedPartyLastNameField.sendKeys(uniqueText);
+        scenarioDataContainer.putValue("sampleText", uniqueText);
     }
 
     public boolean isWorkflowActionCompletedLabelPresent() {
@@ -303,8 +321,9 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
 
     public void addNote() {
         waits.waitForElementToBeClickableAndClick(addNoteIcon);
-        noteTextField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
-        scenarioDataContainer.putValue("sampleText", utils.getTextWithUniqueTimestamp("BEAST text"));
+        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        noteTextField.sendKeys(uniqueText);
+        scenarioDataContainer.putValue("sampleText", uniqueText);
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
 
@@ -368,7 +387,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     public boolean isSelectedAssociatedPartyLinked() {
         String path = "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a[contains(text(),'"
                 + scenarioDataContainer.getValue("assoPartyName") + "')]";
-        waits.waitForElementVisibility(firstAssoPartyRow);
+        waits.waitForElementVisibility(endOfAssoPartyTable);
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -384,8 +403,10 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     public void fillRequiredFieldsToUpdateCustomerExemptionStatus() {
         waits.waitForElementVisibility(getHeader());
         newExpiryDateField.sendKeys(sampleDate);
-        commentField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
-        scenarioDataContainer.putValue("sampleText", utils.getTextWithUniqueTimestamp("BEAST text"));
+        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        commentField.clear();
+        commentField.sendKeys(uniqueText);
+        scenarioDataContainer.putValue("sampleText", uniqueText);
     }
 
     public void clickAddOrUpdateButton() {
@@ -395,6 +416,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     public boolean isCustomerExemptionStatusContainsTextEnteredDuringAddingOrUpdating() {
         String path = "//textarea[contains(@name,'ACTION_COMMENTS')][contains(text(),'"
                 + scenarioDataContainer.getValue("sampleText") + "')]";
+        waits.waitForElementVisibility(firstCurrentExemptionsRow);
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -477,5 +499,82 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
 
     public void clickContinue() {
         waits.waitForElementToBeClickableAndClick(continueButton);
+    }
+
+    public void linkAnotherCustomerIfThereIsNoCustomerLinked(String customerType) {
+        if (utils.isElementPresent(noRecordsFound)) {
+            waits.waitForElementToBeClickableAndClick(linkAnotherCustomerButton);
+            waits.waitForElementToBeClickableAndClick(customerTypeDropdown);
+            String path = "//select[contains(@id,'CUSTOMER_TYPE')]/option[contains(text(),'" + customerType + "')]";
+            waits.waitForElementToBeClickableAndClick(By.xpath(path));
+            waits.waitForElementToBeClickableAndClick(searchButton);
+            waits.waitForElementVisibility(firstCustomerId);
+            waits.waitForElementToBeClickableAndClick(firstAvailableCustomer);
+        }
+    }
+
+    public void countNumberOfArrestDetailsInformation() {
+        Integer counter = 0;
+        Integer row = 1;
+        while (true) {
+            String path = "(//a[contains(text(),'Date Charged:')])[" + row + "]";
+            if (utils.isElementPresent(By.xpath(path))) {
+                counter++;
+                row++;
+            } else {
+                String stringCounter = String.valueOf(counter);
+                scenarioDataContainer.putValue("counter", stringCounter);
+                break;
+            }
+        }
+    }
+
+    public boolean isOneMoreArrestDetailsAssociatedInformation() {
+        Integer counter = 0;
+        Integer row = 1;
+        while (true) {
+            String path = "(//a[contains(text(),'Date Charged:')])[" + row + "]";
+            if (utils.isElementPresent(By.xpath(path))) {
+                counter++;
+                row++;
+            } else {
+                break;
+            }
+        }
+        String amountOfInfoBeforeCopy = scenarioDataContainer.getValue("counter");
+        int inyAmountOfInfoBeforeCopy = Integer.parseInt(amountOfInfoBeforeCopy);
+        return (inyAmountOfInfoBeforeCopy + 1 == counter);
+    }
+
+    public void clickSaveAssociatedPartyButton() {
+        waits.waitForElementToBeClickableAndClick(saveAssociatedPartyButton);
+    }
+
+    public void clickSaveRelationshipStatusButton() {
+        waits.waitForElementToBeClickableAndClick(saveRelationshipStatusButton);
+    }
+
+    public void linkAnotherAssociatedPartyIfThereIsNoAssociatedPartyLinked(String name) {
+        if (utils.isElementPresent(noRecordsFound)) {
+            waits.waitForElementToBeClickableAndClick(linkAnotherAssociatedPartyButton);
+            waits.waitForElementVisibility(associatedPartyNameField);
+            associatedPartyNameField.sendKeys(name);
+            searchButton.click();
+            waits.waitForElementToBeClickableAndClick(firstAssociatedPartyName);
+        }
+    }
+
+    public void addAssociatedInformationAboutArrestDetailsIfThereIsNoAdded() {
+        if (!utils.isElementPresent(arrestDetailsInformation)) {
+            waits.waitForElementToBeClickableAndClick(addItemButton);
+            waits.waitForElementToBeClickableAndClick(arrestDetailsOption);
+            waits.waitForElementVisibility(addArrestDetailsHeader);
+            waits.waitForElementVisibility(dateChargedField);
+            dateChargedField.sendKeys(sampleDate);
+            waits.waitForElementVisibility(chargedOffenceField);
+            String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+            chargedOffenceField.sendKeys(uniqueText);
+            waits.waitForElementToBeClickableAndClick(saveAssociatedInformationButton);
+        }
     }
 }

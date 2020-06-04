@@ -76,7 +76,7 @@ public class CaseStepDefs {
     public void iAssertThatEntitiesThatAreLinkedToTheSelectedAlertAreAlsoLinkedToTheCase() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.getIntoCardsTab();
-        assertThat(caseDetailsPage.isAppropriateCardIdPresent()).isTrue();
+        assertThat(caseDetailsPage.isAppropriateCardPresent()).isTrue();
     }
 
     @When("^I am going back to current Alert$")
