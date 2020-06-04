@@ -515,6 +515,7 @@ public class StepDefs {
 
     @Then("^I assert that workflow action is completed successfully on WLM Alert Details page$")
     public void iAssertThatWorkflowActionIsCompletedSuccessfullyOnWlmAlertDetailsPage() {
+        wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
         assertThat(wlmAlertDetailsPage.isWorkflowActionSuccessPresent()).contains("success");
     }
 
