@@ -2071,7 +2071,7 @@ public class StepDefs {
 
     @Then("^I check that all users in the Approver dropdown have MLRO group on EIM Submit Disclosure "
             + "for Approval screen$")
-    public void iCheckThatAllUsersInTheApproverDropdownHaveMLROGroupOnEimSubmitDisclosureForApprovalScreen()
+    public void iCheckThatAllUsersInTheApproverDropdownHaveMlroGroupOnEimSubmitDisclosureForApprovalScreen()
             throws SQLException {
         eimSubmitDisclosureForApprovalPage = EimSubmitDisclosureForApprovalPage.initPage();
         List<String> usernames = eimSubmitDisclosureForApprovalPage.getUsersFromApproverDropdown();
@@ -2358,7 +2358,7 @@ public class StepDefs {
     }
 
     @Then("^I assert that screen ID of the page does not contain: \"(.*)\"$")
-    public void iAssertThatScreenIDOfThePageDoesNotContain(String title) {
+    public void iAssertThatScreenIdOfThePageDoesNotContain(String title) {
         commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
         assertThat(commonNetRevealPage.getPageFooter()).doesNotContain(title);
     }
