@@ -1,0 +1,69 @@
+package com.netreveal.support.pages;
+
+import java.util.Optional;
+
+public class MyAlerts {
+    private String typeSubType;
+    private String alertSource;
+    private String createdBetweenFrom;
+    private String status;
+    private String dataSource;
+    private String messageId;
+    private String alertId;
+
+    public void setValues(String field, String value) {
+        switch (field) {
+            case "Type/Sub-Type":
+                typeSubType = value;
+                break;
+            case "Alert Source":
+                alertSource = value;
+                break;
+            case "Created Between (From)":
+                createdBetweenFrom = value;
+                break;
+            case "Status":
+                status = value;
+                break;
+            case "Data Source":
+                dataSource = value;
+                break;
+            case "Message ID":
+                messageId = value;
+                break;
+            case "Alert ID":
+                alertId = value;
+                break;
+            default:
+                break;
+        }
+    }
+
+    public String getTypeSubType() {
+        return Optional.ofNullable(typeSubType).orElse("");
+    }
+
+    public String getAlertSource() {
+        return Optional.ofNullable(alertSource).orElse("");
+    }
+
+    public String getCreatedBetweenFrom() {
+        return Optional.ofNullable(createdBetweenFrom).orElse("");
+    }
+
+    public String getStatus() {
+        return Optional.ofNullable(status).orElse("");
+    }
+
+    public String getDataSource() {
+        return Optional.ofNullable(dataSource).orElse("");
+    }
+
+    public String getMessageId() {
+        return Optional.ofNullable(messageId).orElse("");
+    }
+
+    public String getAlertId() {
+        return Optional.ofNullable(alertId).orElse("");
+    }
+}

@@ -1,7 +1,7 @@
 package com.netreveal.pages.menuItems.myWork;
 
 import com.netreveal.pages.CommonNetRevealPage;
-import com.netreveal.support.CreateCase;
+import com.netreveal.support.pages.CreateCase;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
@@ -34,11 +34,14 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
     @FindBy(xpath = "//input[contains(@name, \"DUE_DATE\")]")
     private WebElement dueDate;
 
+    @FindBy(xpath = "//select[contains(@name, \"CASE_RISK\")]")
+    private WebElement caseRisk;
+
     public void fillCreateNewCaseFields(CreateCase createCase) {
         waits.waitForElementVisibility(typeSubTypeDropDown);
         utils.selectElementByVisibleText(organizationUnitDropdown, createCase.getOrgUnit());
         utils.selectElementByVisibleText(typeSubTypeDropDown, createCase.getTypeSubType());
-        utils.fillTextField(caseName, createCase.getName() + (System.currentTimeMillis()));
+        utils.fillTextField(caseName, createCase.getName());
         utils.fillTextField(caseDescription, createCase.getDescription());
         continueButton.click();
         waits.waitForElementVisibility(dueDate);

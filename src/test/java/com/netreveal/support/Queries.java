@@ -370,6 +370,84 @@ public class Queries {
         return alertCount;
     }
 
+    public int getNumberOfAlerts(String domain, String source, String status) throws SQLException {
+        String strSelect = "SELECT COUNT(*) FROM ALERT_HEADER "
+                + "WHERE WW_DOMAIN_CODE = '" + domain + "' "
+                + "AND SOURCE_SYSTEM = '" + source + "' "
+                + "AND WW_STATUS_CODE = (SELECT CODE from WORKFLOW_STATUSES "
+                + "WHERE NAME = '" + status + "')";
+        int alertCount = 0;
+        try (Connection connection = DatabaseConnection.getConnection()) {
+            PreparedStatement stmt = connection.prepareStatement(strSelect);
+            ResultSet rset = stmt.executeQuery();
+            while (rset.next()) {
+                alertCount = rset.getInt("COUNT(*)");
+                System.out.println("Alerts in desired status:" + alertCount);
+            }
+        }
+        return alertCount;
+    }
+
+    private void updateAlertStatusInWorkflowWorkitemTable(String domain, String source, String statusBefore,
+                                                          String desiredStatus) throws SQLException {
+        String strUpdate = "update WORKFLOW_WORKITEM set "
+                + "LATEST_ACTION_TIMESTAMP=CURRENT_TIMESTAMP,"
+                + "STATUS_ID=(select ID from WORKFLOW_STATUSES "
+                + "where CODE=(select CODE from WORKFLOW_STATUSES where NAME = '" + desiredStatus + "')),"
+                + "STATUS_TIMESTAMP=CURRENT_TIMESTAMP,"
+                + "STATUS_CODE=(select CODE from WORKFLOW_STATUSES where NAME = '" + desiredStatus + "'),"
+                + "LATEST_ACTION_REASON_ID = (select ID from WORKFLOW_ACTION_REASONS "
+                + "where CODE='" + desiredStatus + "') "
+                + "where ENTITY_KEY in (select * from (select ALERT_KEY from ALERT_HEADER "
+                + "where WW_DOMAIN_CODE = '" + domain + "' and SOURCE_SYSTEM='" + source + "' "
+                + "and WW_STATUS_CODE=(select CODE from WORKFLOW_STATUSES where NAME = '" + statusBefore + "')"
+                + "order by EVENT_DATE desc) where ROWNUM = 1)";
+        try (Connection connection = DatabaseConnection.getConnection()) {
+            PreparedStatement stmt = connection.prepareStatement(strUpdate);
+            stmt.executeUpdate(strUpdate);
+        }
+    }
+
+    private void updateAlertStatusInAlertHeaderTable(String domain, String source, String statusBefore,
+                                                     String desiredStatus) throws SQLException {
+        String strUpdate = "update ALERT_HEADER set "
+                + "WW_ASSIGNED_BY_USERNAME = '',"
+                + "WW_ASSIGNED_TO_USERNAME = '',"
+                + "WW_CREATED_BY_USERID = 0,"
+                + "WW_CREATED_BY_USERNAME = 'admin lastname',"
+                + "WW_LATEST_ACTION_TIMESTAMP = CURRENT_TIMESTAMP,"
+                + "WW_LATEST_ACTION_USERID = 0,"
+                + "WW_LATEST_ACTION_USERNAME = 'admin lastname',"
+                + "WW_STATUS_ACTIVE_FLAG = (SELECT ACTIVE_FLAG from WORKFLOW_STATUSES "
+                + "where NAME = '" + desiredStatus + "'), "
+                + "WW_STATUS_ID = (select ID from WORKFLOW_STATUSES where NAME = '" + desiredStatus + "'),"
+                + "WW_EXECUTION_TIMESTAMP = null,"
+                + "WW_STATUS_CODE=(select CODE from WORKFLOW_STATUSES where NAME = '" + desiredStatus + "'),"
+                + "WW_LATEST_ACTION_REASON_ID = (select ID from WORKFLOW_ACTION_REASONS "
+                + "where CODE =(select CODE from WORKFLOW_STATUSES where NAME = '" + desiredStatus + "')) "
+                + "where ALERT_KEY in (select * from (select ALERT_KEY from ALERT_HEADER "
+                + "where WW_DOMAIN_CODE = '" + domain + "' and SOURCE_SYSTEM = '" + source + "' "
+                + "and WW_STATUS_CODE = (select CODE from WORKFLOW_STATUSES where NAME = '" + statusBefore + "') "
+                + "order by EVENT_DATE desc) where ROWNUM = 1)";
+        try (Connection connection = DatabaseConnection.getConnection()) {
+            PreparedStatement stmt = connection.prepareStatement(strUpdate);
+            stmt.executeUpdate(strUpdate);
+        }
+    }
+
+    private void updateAlertStatus(String domain, String source, String statusBefore, String desiredStatus)
+            throws SQLException {
+        updateAlertStatusInAlertHeaderTable(domain, source, statusBefore, desiredStatus);
+        updateAlertStatusInWorkflowWorkitemTable(domain, source, statusBefore, desiredStatus);
+    }
+
+    public void updateAlertsStatusIfThereAreNoAlertsInDesiredStatus(String domain, String source, String statusBefore,
+                                                                    String desiredStatus) throws SQLException {
+        if (getNumberOfAlerts(domain, source, desiredStatus) == 0) {
+            updateAlertStatus(domain, source, statusBefore, desiredStatus);
+        }
+    }
+
     public String getCaseNameById(String caseId) throws SQLException {
         String strSelect = "SELECT CASE_NAME FROM CASES\n"
                 + "WHERE CASE_IDENTIFIER = ?";
@@ -383,5 +461,35 @@ public class Queries {
             }
         }
         return caseName;
+    }
+
+    public String getDisclosureStatusById(String id) throws SQLException {
+        String strSelect = "SELECT STATUS FROM V_DFRM_CASES_DISCLOSURE_LIST \n"
+                + "WHERE DISCLOSURE_ID = '" + id + "'";
+        String status = "";
+        try (Connection connection = DatabaseConnection.getConnection()) {
+            PreparedStatement stmt = connection.prepareStatement(strSelect);
+            ResultSet resultSet = stmt.executeQuery();
+            while (resultSet.next()) {
+                status = resultSet.getString("STATUS");
+            }
+        }
+        return status;
+    }
+
+    public boolean isUserInGroup(String userName, String role) throws SQLException {
+        String strSelect = "SELECT COUNT(*) FROM V_USERS_LIST\n"
+                + "WHERE USER_NAME like '%" + userName.trim() + "%'\n"
+                + "AND GROUPS like '%" + role + "%'";
+        System.out.println(strSelect);
+        int roles = 0;
+        try (Connection connection = DatabaseConnection.getConnection()) {
+            PreparedStatement stmt = connection.prepareStatement(strSelect);
+            ResultSet resultSet = stmt.executeQuery();
+            while (resultSet.next()) {
+                roles = resultSet.getInt("COUNT(*)");
+            }
+        }
+        return roles > 0;
     }
 }

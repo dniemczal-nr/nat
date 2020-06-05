@@ -5,6 +5,7 @@ import com.netreveal.pages.alertDetailsPages.AlertDetailsAmlManualPage;
 import com.netreveal.pages.alertDetailsPages.AlertDetailsAmlPage;
 import com.netreveal.pages.alertDetailsPages.AlertDetailsPage;
 import com.netreveal.pages.alertDetailsPages.AlertDetailsWlmSwiftPage;
+import com.netreveal.pages.caseDetailsPages.CaseDetailsAmlPage;
 import com.netreveal.pages.caseDetailsPages.CaseDetailsPage;
 import com.netreveal.pages.menuItems.administration.*;
 import com.netreveal.pages.menuItems.backOffice.AccountsPage;
@@ -19,8 +20,11 @@ import com.netreveal.pages.menuItems.watchlistManager.StandardListsPage;
 import com.netreveal.pages.userPages.UserDetailsPage;
 import com.netreveal.pages.userPages.UserGroupDetailsPage;
 import com.netreveal.pages.userPages.UserRoleDetailsPage;
+import com.netreveal.pages.workflowsRelatedPages.EimApproveDisclosurePage;
+import com.netreveal.pages.workflowsRelatedPages.EimDeclineDisclosurePage;
+import com.netreveal.pages.workflowsRelatedPages.EimSubmitDisclosureForReworkPage;
 import com.netreveal.support.*;
-import com.util.Config;
+import com.netreveal.support.pages.User;
 import cucumber.api.DataTable;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
@@ -34,10 +38,7 @@ import java.nio.file.StandardOpenOption;
 import java.sql.SQLException;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.concurrent.TimeUnit;
 
 import static com.google.common.truth.Truth.assertThat;
@@ -47,47 +48,65 @@ import static org.awaitility.Awaitility.await;
 
 public class StepDefs {
     private AccountsPage accountsPage;
-    private AlertDetailsAmlPage alertDetailsAmlPage;
     private AlertDetailsAmlManualPage alertDetailsAmlManualPage;
-    private AmlScenarioManagerPage amlScenarioManagerPage;
+    private AlertDetailsAmlPage alertDetailsAmlPage;
+    private AlertDetailsPage alertDetailsPage;
+    private AlertDetailsWlmSwiftPage alertDetailsWlmSwiftPage;
     private AllAlertsPage allAlertsPage;
+    private AllCasesPage allCasesPage;
+    private AllDisclosuresPage allDisclosuresPage;
+    private AllMinorGroupsPage allMinorGroupsPage;
+    private AllScreeningBatchesPage allScreeningBatchesPage;
+    private AmlScenarioManagerPage amlScenarioManagerPage;
     private BatchProcessingPage batchProcessingPage;
+    private CaseDetailsAmlPage caseDetailsAmlPage;
+    private CaseDetailsPage caseDetailsPage;
+    private ChangePasswordPage changePasswordPage;
     private CommonNetRevealPage commonNetRevealPage;
     private CreateAlertPage createAlertPage;
+    private CreateCasePage createCasePage;
+    private CreateGroupsPage createGroupsPage;
+    private CreateMyMinorGroupsPage createMyMinorGroupsPage;
     private CreateUserPage createUserPage;
     private CustomersPage customersPage;
+    private DisclosureNarrativePage disclosureNarrativePage;
     private DowJonesPFAPage dowJonesPFAPage;
-    private FreeTextSearchPage freeTextSearchPage;
-    private LoginPage loginPage;
-    private MainMenuPage mainMenuPage;
-    private SendTestMessagePage sendTestMessagePage;
-    private SimpleSupport simpleSupport;
-    private UserDetailsPage userDetailsPage;
-    private UserPage userPage;
-    private TransactionWorklistPage transactionWorklistPage;
-    private AllScreeningBatchesPage allScreeningBatchesPage;
-    private AlertDetailsWlmSwiftPage alertDetailsWlmSwiftPage;
+    private EimActionCommentPage eimActionCommentPage;
     private EimActionEscalatePage eimActionEscalatePage;
-    private SearchEimUserPage searchEimUserPage;
-    private MyActiveAlertsPage myActiveAlertsPage;
-    private AlertDetailsPage alertDetailsPage;
-    private ManageSubscribersPage manageSubscribersPage;
-    private AllCasesPage allCasesPage;
-    private CreateMyMinorGroupsPage createMyMinorGroupsPage;
-    private AllMinorGroupsPage allMinorGroupsPage;
-    private CaseDetailsPage caseDetailsPage;
-    private CreateCasePage createCasePage;
-    private MyActiveCasesPage myActiveCasesPage;
+    private EimApproveDisclosurePage eimApproveDisclosurePage;
+    private EimAuditLogSearchPage eimAuditLogSearchPage;
+    private EimDeclineDisclosurePage eimDeclineDisclosurePage;
+    private EimFileDisclosurePage eimFileDisclosurePage;
+    private EimMyDisclosuresPage eimMyDisclosuresPage;
+    private EimSearchAccountsPage eimSearchAccountsPage;
     private EimSearchAlertsPage eimSearchAlertsPage;
     private EimSearchCasesPage eimSearchCasesPage;
+    private EimSearchDisclosuresPage eimSearchDisclosuresPage;
+    private EimSearchSubjectsPage eimSearchSubjectsPage;
+    private EimSearchTransactionsPage eimSearchTransactionsPage;
+    private EimSubmitDisclosureForApprovalPage eimSubmitDisclosureForApprovalPage;
+    private EimSubmitDisclosureForReworkPage eimSubmitDisclosureForReworkPage;
+    private FreeTextSearchPage freeTextSearchPage;
+    private InboxPage inboxPage;
+    private LoginPage loginPage;
+    private MainMenuPage mainMenuPage;
+    private ManageSubscribersPage manageSubscribersPage;
     private MinorGroupDetailsPage minorGroupDetailsPage;
+    private MyActiveAlertsPage myActiveAlertsPage;
+    private MyActiveCasesPage myActiveCasesPage;
+    private MyDisclosuresPage myDisclosuresPage;
+    private MyNotificationsPage myNotificationsPage;
     private RolesPage rolesPage;
-    private UserRoleDetailsPage userRoleDetailsPage;
-    private ChangePasswordPage changePasswordPage;
-    private CreateGroupsPage createGroupsPage;
-    private UserGroupDetailsPage userGroupDetailsPage;
+    private SearchEimUserPage searchEimUserPage;
+    private SendTestMessagePage sendTestMessagePage;
+    private SentNotificationsPage sentNotificationsPage;
+    private SimpleSupport simpleSupport;
     private StandardListsPage standardListsPage;
-    private AllDisclosuresPage allDisclosuresPage;
+    private TransactionWorklistPage transactionWorklistPage;
+    private UserDetailsPage userDetailsPage;
+    private UserGroupDetailsPage userGroupDetailsPage;
+    private UserPage userPage;
+    private UserRoleDetailsPage userRoleDetailsPage;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -97,36 +116,13 @@ public class StepDefs {
 
     @Then("^I am on the NetReveal LoginPage$")
     public void iAmOnTheNetRevealLoginPage() {
-        assertThat(loginPage.getLoginFormTitle())
-                .contains("Login");
+        assertThat(loginPage.getLoginFormTitle()).contains("Login");
     }
 
     @When("^I log into NetReveal as \"(.*)\"$")
-    public void iLogIntoNetRevealAs(String userType) {
-        switch (userType) {
-            case "admin":
-                loginPage.loginToNetReveal(Config.getUserDataAdminUsername(),
-                        Config.getUserDataAdminPassword(), 3);
-                break;
-            case "WLM Real-Time L1 Investigator (4-eyes ON)":
-                loginPage.loginToNetReveal(Config.getUserDataWlmRtL1Investigator4EyesOnUsername(),
-                        Config.getUserDataWlmRtL1Investigator4EyesOnPassword(), 3);
-                break;
-            case "WLM Real-Time L1 Investigator (4-eyes OFF)":
-                loginPage.loginToNetReveal(Config.getUserDataWlmRtL1Investigator4EyesOffUsername(),
-                        Config.getUserDataWlmRtL1Investigator4EyesOffPassword(), 3);
-                break;
-            case "WLM Real-Time L1 Investigator 4-eyes Required":
-                loginPage.loginToNetReveal(Config.getUserDataWlmRtL1Investigator4EyesRequiredUsername(),
-                        Config.getUserDataWlmRtL1Investigator4EyesRequiredPassword(), 3);
-                break;
-            case "WLM Real-Time L1 Supervisor":
-                loginPage.loginToNetReveal(Config.getUserDataWlmRtL1SupervisorUsername(),
-                        Config.getUserDataWlmRtL1SupervisorPassword(), 3);
-                break;
-            default:
-                throw new IllegalArgumentException("Enter the correct user type: [admin, amlinvestigator]");
-        }
+    public void iLogIntoNetRevealAs(String userName) {
+        simpleSupport = new SimpleSupport();
+        simpleSupport.getLoginHelper().loginAsUser(userName, loginPage);
     }
 
     @When("^I am on Main Menu")
@@ -137,6 +133,7 @@ public class StepDefs {
 
     @When("^I log out")
     public void iLogOut() {
+        loginPage = LoginPage.initLoginPage();
         loginPage = mainMenuPage.clickOnLogout();
     }
 
@@ -152,6 +149,7 @@ public class StepDefs {
 
     @When("^I save user details$")
     public void iSaveUserDetails() {
+        createUserPage = CreateUserPage.initCreateUserPage();
         createUserPage.saveCreatedUser();
     }
 
@@ -163,6 +161,7 @@ public class StepDefs {
 
     @When("^I add user role with values - Role: \"(.*)\", Domain: \"(.*)\", Organization Unit: \"(.*)\"$")
     public void iAddUserRoleWithRoleDomainOrganizationUnit(String role, String domain, String unit) {
+        userDetailsPage = UserDetailsPage.initUserDetailPage();
         userDetailsPage.grantRole(role, domain, unit);
     }
 
@@ -187,6 +186,7 @@ public class StepDefs {
     @Then("^Success message is displayed$")
     public void successMessageIsDisplayed() {
         Utils utils = new Utils();
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
         assertThat(utils.isElementPresent(commonNetRevealPage.getSuccess())).isTrue();
     }
 
@@ -202,14 +202,22 @@ public class StepDefs {
         allAlertsPage.clickSearch();
     }
 
-    @Then("^I see at least: \"(.*)\" rows in Matching Alerts section$")
-    public void iSeeAtLeastRowsInMatchingAlertsSection(String rowNumber) {
+    @Then("^I see at least: \"(.*)\" rows in Matching Alerts section on All Alerts screen$")
+    public void iSeeAtLeastRowsInMatchingAlertsSectionOnAllAlertsScreen(String rowNumber) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
         assertThat(allAlertsPage.getListOfAlertsSearchResults().size()).isAtLeast(Integer.parseInt(rowNumber));
     }
 
-    @Then("^I see at least one alert in Matching Alerts section$")
-    public void iSeeAtLeastOneAlertInMatchingAlertsSection() {
+    @Then("^I see at least one alert in Matching Alerts section on All Alerts screen$")
+    public void iSeeAtLeastOneAlertInMatchingAlertsSectionOnAllAlertsScreen() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
         assertThat(allAlertsPage.isAnyAlertDisplayed()).isTrue();
+    }
+
+    @Then("^I see at least one case in Matching Cases section on All Cases screen$")
+    public void iSeeAtLeastOneCaseInMatchingCasesSectionOnAllCasesScreen() {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        assertThat(allCasesPage.isAnyCaseDisplayed()).isTrue();
     }
 
     @When("^I provide and submit a search criteria on All Alerts screen:$")
@@ -218,18 +226,7 @@ public class StepDefs {
         simpleSupport = new SimpleSupport();
         simpleSupport.setAllAlerts(list);
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        switch (allAlertsPage.getActualViewName()) {
-            case "View: Generic":
-                allAlertsPage.fillAllAlertsFieldsGeneric(simpleSupport.getAllAlerts());
-                break;
-            case "View: Watch List Manager":
-                allAlertsPage.fillAllAlertsFieldsWlm(simpleSupport.getAllAlerts());
-                break;
-            default:
-                System.out.println("Could't find view name, using generic view");
-                allAlertsPage.fillAllAlertsFieldsGeneric(simpleSupport.getAllAlerts());
-                break;
-        }
+        allAlertsPage.fillAllAlertsFields(simpleSupport.getAllAlerts());
         allAlertsPage.clickSearch();
     }
 
@@ -241,6 +238,7 @@ public class StepDefs {
     @Then("^I assert that the title of the page contains: \"(.*)\"$")
     public void iAssertThatTheTitleOfThePageContains(String title) {
         Utils utils = new Utils();
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
         if (!title.equals("")) {
             await()
                     .atMost(30, TimeUnit.SECONDS)
@@ -251,6 +249,7 @@ public class StepDefs {
         } else if (utils.isElementPresent(commonNetRevealPage.getHeader())) {
             assertThat(commonNetRevealPage.getHeader().getText()).contains(title);
         } else {
+            mainMenuPage = MainMenuPage.initMainMenuPage();
             mainMenuPage.closeMenu();
             assertThat((commonNetRevealPage.getFooter().getText()).contains("NRK-HOM"));
         }
@@ -271,6 +270,7 @@ public class StepDefs {
 
     @Then("^I am able to open and close the show more section of the free text search$")
     public void iAmAbleToOpenAndCloseTheShowMoreSectionOfTheFreeTextSearch() {
+        freeTextSearchPage = FreeTextSearchPage.initFreeTextSearchPage();
         freeTextSearchPage.openAndCloseTheShowMoreSectionOfTheFreeTextSearch();
     }
 
@@ -330,6 +330,7 @@ public class StepDefs {
 
     @Then("^The Dow Jones list is imported successfully$")
     public void theDowJonesListIsImportedSuccessfully() {
+        dowJonesPFAPage = DowJonesPFAPage.initDowJonesPFAPage();
         assertThat(dowJonesPFAPage.wasImportSuccessfull()).isTrue();
     }
 
@@ -414,7 +415,7 @@ public class StepDefs {
     public void iSeeAMatchInTheAllMatchesSectionWithInCheckNameColumn(String checkName) {
         transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
         for (String tableRow : transactionWorklistPage.getListOfCheckNameFieldValues()) {
-            assertThat(tableRow).matches(checkName);
+            assertThat(tableRow).isEqualTo(checkName);
         }
     }
 
@@ -437,7 +438,7 @@ public class StepDefs {
                 .until(() -> !queries.getSwiftAlertCheckNameFromDb(transactionReference, checkName).isEmpty());
         assertThat(queries.getMessageContentFromDb(transactionReference, checkName)).isNotEmpty();
         for (String result : queries.getSwiftAlertCheckNameFromDb(transactionReference, checkName)) {
-            assertThat(result).matches(checkName);
+            assertThat(result).isEqualTo(checkName);
         }
         for (String result : queries.getMessageContentFromDb(transactionReference, checkName)) {
             assertThat(result).containsMatch(transactionReference);
@@ -450,7 +451,7 @@ public class StepDefs {
         Queries queries = new Queries();
         assertThat(queries.getSwiftRealTimeAlertIndexNameFromDb(transactionReference)).isNotEmpty();
         for (String result : queries.getSwiftRealTimeAlertIndexNameFromDb(transactionReference)) {
-            assertThat(result).matches(indexName);
+            assertThat(result).isEqualTo(indexName);
         }
     }
 
@@ -488,12 +489,12 @@ public class StepDefs {
     public void searchedBatchHasAlertsAndRecordsAssignedToIt(String numberOfAlerts, String numberOfRecords) {
         allScreeningBatchesPage = AllScreeningBatchesPage.initAllScreeningBatchesPage();
         allScreeningBatchesPage.waitForBatchStatusToChangeFromRunning();
-        assertThat(allScreeningBatchesPage.getNumberOfAlertsFromGui()).matches(numberOfAlerts);
-        assertThat(allScreeningBatchesPage.getNumberOfRecordsFromGui()).matches(numberOfRecords);
+        assertThat(allScreeningBatchesPage.getNumberOfAlertsFromGui()).isEqualTo(numberOfAlerts);
+        assertThat(allScreeningBatchesPage.getNumberOfRecordsFromGui()).isEqualTo(numberOfRecords);
     }
 
     @Then("^In DB I find matches triggered by \"(.*)\" batch file against following checks using \"(.*)\" index:$")
-    public void inDBIFindMatchesTriggeredByBatchFileAgainstFollowingChecksUsingIndex(
+    public void inDbIFindMatchesTriggeredByBatchFileAgainstFollowingChecksUsingIndex(
             String filename, String index, DataTable table) throws SQLException {
         Queries queries = new Queries();
         List<String> expectedChecks = table.asList(String.class);
@@ -504,7 +505,7 @@ public class StepDefs {
                 .until(() -> !queries.getSepaBatchAlertIndexNameFromDb(filename).isEmpty());
         List<String> alertsChecks = queries.getSepaBatchAlertCheckNameFromDb(filename);
         for (String result : queries.getSepaBatchAlertIndexNameFromDb(filename)) {
-            assertThat(result).matches(index);
+            assertThat(result).isEqualTo(index);
         }
         for (String result : alertsChecks) {
             assertThat(expectedChecks).contains(result);
@@ -544,7 +545,7 @@ public class StepDefs {
     }
 
     @When("^I search for the customer: \"(.*)\" and I click on the value in Name column to go to EIM: Customer screen$")
-    public void iSearchForTheCustomerAndIClickOnTheValueInNameColumnToGoToEIMCustomerScreen(String customerID) {
+    public void iSearchForTheCustomerAndIClickOnTheValueInNameColumnToGoToEimCustomerScreen(String customerID) {
         customersPage = CustomersPage.initCustomersPage();
         customersPage.findCustomerById(customerID);
     }
@@ -586,72 +587,76 @@ public class StepDefs {
         }
     }
 
-    @Then("^I can see the following detection in Alert Score section:$")
-    public void iCanSeeTheFollowingDetectionInAlertScoreSection(DataTable table) {
+    @Then("^I can see the following detection in Alert Score section on AML Alert Details screen:$")
+    public void iCanSeeTheFollowingDetectionInAlertScoreSectionOnAmlAlertDetailsScreen(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         alertDetailsAmlPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
         for (Map<String, String> element : data) {
             alertDetailsAmlPage.alertScoreTabInsertFilterCriteria(element.get("Time Period"),
                     element.get("Scenario Name"), element.get("Account ID"));
-            assertThat(alertDetailsAmlPage.getFirstMatchingTimePeriod()).matches(element.get("Time Period"));
-            assertThat(alertDetailsAmlPage.getFirstMatchingScenarioName()).matches(element.get("Scenario Name"));
-            assertThat(alertDetailsAmlPage.getFirstMatchingAccountId()).matches(element.get("Account ID"));
+            assertThat(alertDetailsAmlPage.getFirstMatchingTimePeriod()).isEqualTo(element.get("Time Period"));
+            assertThat(alertDetailsAmlPage.getFirstMatchingScenarioName()).isEqualTo(element.get("Scenario Name"));
+            assertThat(alertDetailsAmlPage.getFirstMatchingAccountId()).isEqualTo(element.get("Account ID"));
         }
     }
 
-    @When("^I click on view hyperlink in Contributing Transactions column next to detection details$")
-    public void iClickOnViewHyperlinkInContributingTransactionsColumnNextToDetectionDetails() {
+    @When("^I click on view hyperlink in Contributing Transactions column next to detection details on AML Alert "
+            + "Details screen$")
+    public void iClickOnViewHyperlinkInContributingTransactionsColumnNextToDetectionDetailsOnAmlAlertDetailsScreen() {
         alertDetailsAmlPage.clickOnTheFirstContributingTransactionsView();
     }
 
-    @Then("^The Contributing Transactions section gets populated with following transactions:$")
-    public void theContributingTransactionsSectionGetsPopulatedWithFollowingTransactions(DataTable table) {
+    @Then("^The Contributing Transactions section gets populated with following transactions on AML Alert "
+            + "Details screen:$")
+    public void theContributingTransactionsSectionGetsPopulatedWithFollowingTransactionsOnAmlAlertDetailsScreen(
+            DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         for (Map<String, String> element : data) {
             assertThat(alertDetailsAmlPage.getFirstMatchingIdFromContributingTransactions())
-                    .matches(element.get("Transaction ID"));
+                    .isEqualTo(element.get("Transaction ID"));
             assertThat(alertDetailsAmlPage.getFirstMatchingLinkedAsFromContributingTransactions())
-                    .matches(element.get("Linked As"));
+                    .isEqualTo(element.get("Linked As"));
             assertThat(alertDetailsAmlPage.getFirstMatchingUnlinkFromContributingTransactions())
-                    .matches(element.get("Unlink"));
+                    .isEqualTo(element.get("Unlink"));
         }
     }
 
-    @When("^I click on Link transactions to current alert icon$")
-    public void iClickOnLinkTransactionsToCurrentAlertIcon() {
+    @When("^I click on Link transactions to current alert icon on AML Alert Details screen$")
+    public void iClickOnLinkTransactionsToCurrentAlertIconOnAmlAlertDetailsScreen() {
         alertDetailsAmlPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
         alertDetailsAmlPage.clickFirstMatchingContributingTransactionsCheckbox();
         alertDetailsAmlPage.clickLinkTransactionsToCurrentAlert();
     }
 
-    @Then("^The transaction is described by initial values$")
-    public void theTransactionIsDescribedByInitialValues(DataTable table) {
+    @Then("^The transaction is described by initial values on AML Alert Details screen$")
+    public void theTransactionIsDescribedByInitialValuesOnAmlAlertDetailsScreen(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         alertDetailsAmlPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
         for (Map<String, String> element : data) {
             assertThat(alertDetailsAmlPage.getFirstMatchingIdFromContributingTransactions())
-                    .matches(element.get("Transaction ID"));
+                    .isEqualTo(element.get("Transaction ID"));
             assertThat(alertDetailsAmlPage.getFirstMatchingLinkedAsFromContributingTransactions())
-                    .matches(element.get("Linked As"));
+                    .isEqualTo(element.get("Linked As"));
             assertThat(alertDetailsAmlPage.getFirstMatchingUnlinkFromContributingTransactions())
-                    .matches(element.get("Unlink"));
+                    .isEqualTo(element.get("Unlink"));
         }
     }
 
-    @Then("^Linked As value is changed to \"(.*)\"$")
-    public void linkedAsValueIsChangedToEvidence(String linkedAs) {
+    @Then("^Linked As value is changed to \"(.*)\" on AML Alert Details screen$")
+    public void linkedAsValueIsChangedToOnAmlAlertDetailsScreen(String linkedAs) {
+        alertDetailsAmlPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
         assertThat(alertDetailsAmlPage.getFirstMatchingLinkedAsFromContributingTransactions())
-                .matches(linkedAs);
+                .isEqualTo(linkedAs);
     }
 
-    @When("^I click on Unlink Transaction From Alert icon$")
-    public void iClickOnUnlinkTransactionFromAlertIcon() {
+    @When("^I click on Unlink Transaction From Alert icon on AML Alert Details screen$")
+    public void iClickOnUnlinkTransactionFromAlertIconOnAmlAlertDetailsScreen() {
         alertDetailsAmlPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
         alertDetailsAmlPage.clickUnlinkTransactionFromAlertIcon();
     }
 
-    @When("^I open the first not locked alert from the search results list$")
-    public void iOpenTheFirstNotLockedAlertFromTheSearchResultsList() {
+    @When("^I open the first not locked alert from the search results list on All Alerts screen$")
+    public void iOpenTheFirstNotLockedAlertFromTheSearchResultsListOnAllAlertsScreen() {
         allAlertsPage.openUnlockedAlertFromAllAlertsScreen();
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
     }
@@ -664,15 +669,15 @@ public class StepDefs {
     }
 
     @Then("^I don't see \"(.*)\" button in Matching Alerts section on \"(.*)\" view on My Alerts screen$")
-    public void iDontSeeButtonInMatchingAlertsSectionOnViewOnMyAlertsScreen(String actionButton, String viewName) {
+    public void iDontSeeButtonInMatchingAlertsSectionOnViewOnMyAlertsScreen(String actionButton) {
         myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
-        assertThat(myActiveAlertsPage.checkIfElementIsPresent(viewName, actionButton)).isFalse();
+        assertThat(myActiveAlertsPage.checkIfElementIsPresent(actionButton)).isFalse();
     }
 
     @Then("^I don't see \"(.*)\" button in Toolbar section on My Alerts screen$")
     public void iDontSeeButtonInToolbarSectionOnMyAlertsScreen(String actionButton) {
         myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
-        assertThat(myActiveAlertsPage.checkIfElementIsPresent("", actionButton)).isFalse();
+        assertThat(myActiveAlertsPage.checkIfElementIsPresent(actionButton)).isFalse();
     }
 
     @When("^I switch All Alerts screen view to \"(.*)\"$")
@@ -683,11 +688,12 @@ public class StepDefs {
 
     @Then("^I see \"(.*)\" button in Key Actions section on Alert Details screen$")
     public void iSeeButtonInKeyActionsSectionOnAlertDetailsScreen(String button) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         assertThat(alertDetailsPage.isKeyActionButtonDisplayed(button)).isTrue();
     }
 
-    @When("^I go to EIM: screen by clicking on \"(.*)\" button$")
-    public void iGoToEIMScreenByClickingOnButton(String button) {
+    @When("^I go to EIM: screen by clicking on \"(.*)\" button on Alert Details screen$")
+    public void iGoToEimScreenByClickingOnButtonOnAlertDetailsScreen(String button) {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         alertDetailsPage.clickKeyActionButton(button);
     }
@@ -695,6 +701,11 @@ public class StepDefs {
     @Then("^I don't see \"(.*)\" link in Matching Alerts section$")
     public void iDontSeeLinkInMatchingAlertsSection(String actionLink) {
         assertThat(new Utils().checkIfElementLocatedByLinkTextIsPresent(actionLink)).isFalse();
+    }
+
+    @Then("^I see \"(.*)\" link in Matching Alerts section$")
+    public void iSeeLinkInMatchingAlertsSection(String actionLink) {
+        assertThat(new Utils().checkIfElementLocatedByLinkTextIsPresent(actionLink)).isTrue();
     }
 
     @Then("^I don't see \"(.*)\" button in Matching Alerts section on All Alerts screen$")
@@ -709,44 +720,40 @@ public class StepDefs {
         assertThat(allAlertsPage.checkIfElementIsPresentInToolbar(actionButton)).isFalse();
     }
 
-    @Then("^I see \"(.*)\" link in Matching Alerts section$")
-    public void iSeeLinkInMatchingAlertsSection(String actionLink) {
-        assertThat(new Utils().checkIfElementLocatedByLinkTextIsPresent(actionLink)).isTrue();
-    }
-
-    @When("^I select \"(.*)\" unlocked alerts without \"(.*)\" value in Assigned to column$")
-    public void iSelectUnlockedAlertsWithoutValueInAssignedToColumn(int numberOfAlerts, String assigneeName) {
+    @When("^I select \"(.*)\" unlocked alerts without \"(.*)\" value in Assigned to column on All Alerts screen$")
+    public void iSelectUnlockedAlertsWithoutValueInAssignedToColumnOnAllAlertsScreen(int numberOfAlerts,
+                                                                                     String assigneeName) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.checkAlertsUnlockedNotAssignedToGivenAssignee(assigneeName, numberOfAlerts);
     }
 
-    @When("^I select an unlocked alert without \"(.*)\" value in Assigned to column$")
-    public void iSelectAnUnlockedAlertWithoutValueInAssignedToColumn(String assigneeName) {
+    @When("^I select \"(.*)\" unlocked alerts on All Alerts screen$")
+    public void iSelectUnlockedAlertsOnAllAlertsScreen(int numberOfAlerts) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.checkUnlockedAlerts(numberOfAlerts);
+    }
+
+    @When("^I select an unlocked alert without \"(.*)\" value in Assigned to column on All Alerts screen$")
+    public void iSelectAnUnlockedAlertWithoutValueInAssignedToColumnOnAllAlertsScreen(String assigneeName) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.waitForProcessingToFinish();
         allAlertsPage.checkAlertUnlockedNotAssignedToGivenAssignee(assigneeName);
     }
 
-    @Then("^I note down selected Alerts IDs$")
-    public void iNoteDownSelectedAlertsIds() throws Exception {
+    @Then("^I note down selected Alerts IDs on All Alerts screen$")
+    public void iNoteDownSelectedAlertsIdsOnAllAlertsScreen() throws Exception {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.saveCheckedAlertsId();
     }
 
-    @When("^I click on \"(.*)\" mass action link$")
-    public void iClickOnMassActionLink(String actionLinkName) {
-        allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.massAssignClick(actionLinkName);
-    }
-
-    @When("^I search for \"(.*)\" Name in Find User section$")
-    public void iSearchForNameInFindUserSection(String userName) {
+    @When("^I search for \"(.*)\" Name in Find User section on EIM Search User screen$")
+    public void iSearchForNameInFindUserSectionOnEimSearchUserScreen(String userName) {
         searchEimUserPage = SearchEimUserPage.initSearchEimUser();
         searchEimUserPage.searchByUserName(userName);
     }
 
-    @When("^I select \"(.*)\" from search results list in Matching Users section$")
-    public void iSelectFromSearchResultsListInMatchingUsersSection(String userName) {
+    @When("^I select \"(.*)\" from search results list in Matching Users section on EIM Search User screen$")
+    public void iSelectFromSearchResultsListInMatchingUsersSectionOnEimSearchUserScreen(String userName) {
         searchEimUserPage = SearchEimUserPage.initSearchEimUser();
         searchEimUserPage.chooseUserToAssignAlert(userName);
     }
@@ -758,14 +765,24 @@ public class StepDefs {
         searchEimUserPage.clickSaveButton();
     }
 
-    @Then("^Previously assigned alerts are assigned to \"(.*)\" in Assigned to column and they are in status \"(.*)\"$")
-    public void previouslyAssignedAlertsAreAssignedToInAssignedToColumnAlertsAreStillInStatus(
+    @Then("^Previously assigned alerts are assigned to \"(.*)\" in Assigned to column and they are in status \"(.*)\""
+            + " on All Alerts screen$")
+    public void previouslyAssignedAlertsAreAssignedToInAssignedToColumnAlertsAreInStatusOnAllAlertsScreen(
             String userName, String status) throws Exception {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.waitForProcessingToFinish();
         for (Object alertId : allAlertsPage.scenarioDataContainer.getValues(alertsIds)) {
-            assertThat(allAlertsPage.getUserAssignedToAlert(alertId.toString())).matches(userName);
-            assertThat(allAlertsPage.getAssignedAlertStatus(alertId.toString())).matches(status);
+            assertThat(allAlertsPage.getUserAssignedToAlert(alertId.toString())).isEqualTo(userName);
+            assertThat(allAlertsPage.getAssignedAlertStatus(alertId.toString())).isEqualTo(status);
+        }
+    }
+
+    @Then("^Previously selected alerts are in status \"(.*)\" on All Alerts screen$")
+    public void previouslySelectedAlertsAreInStatusOnAllAlertsScreen(String status) throws Exception {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.waitForProcessingToFinish();
+        for (Object alertId : allAlertsPage.scenarioDataContainer.getValues(alertsIds)) {
+            assertThat(allAlertsPage.getAssignedAlertStatus(alertId.toString())).isEqualTo(status);
         }
     }
 
@@ -775,80 +792,86 @@ public class StepDefs {
         eimActionEscalatePage.selectGetNextAlert();
     }
 
-    @Then("^I assert that changed alert has now status \"(.*)\"$")
-    public void iAssertThatChangedAlertHasNowStatus(String status) throws Exception {
+    @Then("^I assert that changed alert has now status \"(.*)\" in the database$")
+    public void iAssertThatChangedAlertHasNowStatusInTheDatabase(String status) throws Exception {
         Queries queries = new Queries();
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         assertThat(queries.getWlmRealTimeAlertStatusFromDb(alertDetailsPage.scenarioDataContainer
-                .getValue(alertId))).matches(status);
+                .getValue(alertId))).isEqualTo(status);
     }
 
-    @When("^I go to Search EIM User screen by clicking on Assign button$")
-    public void iGoToSearchEIMUserScreenByClickingOnAssignButton() {
-        alertDetailsPage.clickKeyActionButton("Assign");
-    }
-
-    @When("^I go to Alert Details tab$")
-    public void iGoToAlertDetailsTab() {
+    @When("^I go to Alert Details tab on Alert Details screen$")
+    public void iGoToAlertDetailsTabOnAlertDetailsScreen() {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         alertDetailsPage.openTab("Alert Details");
     }
 
-    @Then("^I see that \"(.*)\" is displayed in Assigned To field$")
-    public void iSeeThatIsDisplayedInAssignedToField(String assignee) {
-        assertThat(alertDetailsPage.getAssignedToValue()).matches(assignee);
+    @Then("^I see that \"(.*)\" is displayed in Assigned To field on Alert Details screen$")
+    public void iSeeThatIsDisplayedInAssignedToFieldOnAlertDetailsScreen(String assignee) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        assertThat(alertDetailsPage.getAssignedToValue()).isEqualTo(assignee);
     }
 
     @Then("^The alert is still in status \"(.*)\" on Alert Details screen$")
     public void theAlertIsStillInStatusOnAlertDetailsScreen(String status) throws Exception {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
-        assertThat(alertDetailsPage.scenarioDataContainer.getValue(alertStatus)).matches(status);
+        assertThat(alertDetailsPage.scenarioDataContainer.getValue(alertStatus)).isEqualTo(status);
     }
 
-    @When("^I go to Notes tab$")
-    public void iGoToNotesTab() {
+    @When("^I go to Notes tab on Alert Details screen$")
+    public void iGoToNotesTabOnAlertDetailsScreen() {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         alertDetailsPage.openTab("Notes");
     }
 
-    @Then("^I can see the Add Note icon$")
-    public void iCanSeeTheIcon() {
+    @Then("^I can see the Add Note icon on Alert Details screen$")
+    public void iCanSeeTheIconOnAlertDetailsScreen() {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         assertThat(alertDetailsPage.isElementPresent("Add Note Icon")).isTrue();
     }
 
-    @When("^I click on Add a note to alert icon, populate the text field with \"(.*)\" "
-            + "value on Add Note pop-up and save changes$")
-    public void iClickOnAddANoteToAlertIconPopulateTheTextFieldWithValueOnAddNotePopUpAndSaveChanges(String note) {
+    @When("^I click on Add a note to alert icon, populate text field with \"(.*)\" "
+            + "value on Add Note pop-up and save changes on Alert Details screen$")
+    public void iClickOnAddANoteToAlertIconPopulateTextFieldWithValueOnAddNotePopUpAndSaveChangesOnAlertDetailsScreen(
+            String note) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         alertDetailsPage.addNote(note);
     }
 
-    @Then("^A record \"(.*)\" is added in the Notes tab$")
-    public void aRecordIsAddedInTheNotesTab(String note) {
+    @Then("^A record \"(.*)\" is added in the Notes tab on Alert Details screen$")
+    public void aRecordIsAddedInTheNotesTabOnAlertDetailsScreen(String note) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         assertThat(alertDetailsPage.findProvidedNotesText(note)).isTrue();
     }
 
-    @When("^I select Assign to me option for an unlocked alert$")
-    public void iSelectAssignToMeOptionForAnUnlockedAlert() {
+    @When("^I select Assign to me option for an unlocked alert on All Alerts screen$")
+    public void iSelectAssignToMeOptionForAnUnlockedAlertOnAllAlertsScreen() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.assignAnAlertToMe();
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
     }
 
-    @Then("^I can see logged user's \"(.*)\" in Assigned To field on Alert Details tab$")
-    public void iCanSeeLoggedUserSAndInAssignedToFieldOnAlertDetailsTab(String name) {
+    @Then("^I can see logged user's \"(.*)\" in Assigned To field on Alert Details tab on Alert Details screen$")
+    public void iCanSeeLoggedUserSAndInAssignedToFieldOnAlertDetailsTabOnAlertDetailsScreen(String name) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         alertDetailsPage.openTab("Alert Details");
         assertThat(alertDetailsPage.getAssignedToValue()).contains(name);
     }
 
     @Then("^I don't see \"(.*)\" on toolbar on Alert Details screen$")
     public void iDontSeeOnToolbarOnAlertDetailsScreen(String buttonName) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         assertThat(alertDetailsPage.isButtonOnToolbarVisible(buttonName)).isFalse();
     }
 
-    @When("^I note down opened alert status$")
-    public void iNoteDownOpenedAlertStatus() {
+    @When("^I note down opened alert status on Alert Details screen$")
+    public void iNoteDownOpenedAlertStatusOnAlertDetailsScreen() {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         alertDetailsPage.saveAlertsStatus();
     }
 
-    @When("^I note down opened alertID$")
-    public void iNoteDownOpenedAlertID() {
+    @When("^I note down opened alertID on Alert Details screen$")
+    public void iNoteDownOpenedAlertIdOnAlertDetailsScreen() {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         alertDetailsPage.saveAlertsId();
     }
@@ -867,85 +890,93 @@ public class StepDefs {
 
     @Then("^I don't see \"(.*)\" button on Alert Details screen$")
     public void iDontSeeButtonOnAlertDetailsScreen(String buttonName) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         assertThat(alertDetailsPage.isElementPresent(buttonName)).isFalse();
     }
 
-    @Then("^I can see Related Alerts tab$")
-    public void iCanSeeRelatedAlertsTab() {
+    @Then("^I can see Related Alerts tab on Alert Details screen$")
+    public void iCanSeeRelatedAlertsTabOnAlertDetailsScreen() {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         assertThat(alertDetailsPage.isTabPresent("Related Alerts")).isTrue();
     }
 
-    @When("^I go to Related Alerts tab$")
-    public void iGoToRelatedAlertsTab() {
+    @When("^I go to Related Alerts tab on Alert Details screen$")
+    public void iGoToRelatedAlertsTabOnAlertDetailsScreen() {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         alertDetailsPage.openTab("Related Alerts");
     }
 
-    @Then("^I can see related alerts in the related alerts tab$")
-    public void iCanSeeRelatedAlertsInTheRelatedAlertsTab() {
+    @Then("^I can see related alerts in the related alerts tab on Alert Details screen$")
+    public void iCanSeeRelatedAlertsInTheRelatedAlertsTabOnAlertDetailsScreen() {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         assertThat(alertDetailsPage.getRelatedAlerts().size() > 1).isTrue();
     }
 
-    @Then("^I can't see Related Alerts tab$")
-    public void iCanTSeeRelatedAlertsTab() {
+    @Then("^I can't see Related Alerts tab on Alert Details screen$")
+    public void iCanTSeeRelatedAlertsTabOnAlertDetailsScreen() {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         assertThat(alertDetailsPage.isTabPresent("Related Alerts")).isFalse();
     }
 
     @Then("^I can open menu item: \"(.*)\"$")
     public void iCanOpenMenuItem(String menuItem) {
+        mainMenuPage = MainMenuPage.initMainMenuPage();
         assertThat(mainMenuPage.isMenuItemPresent(menuItem)).isTrue();
     }
 
     @Then("^I cannot open menu item: \"(.*)\"$")
     public void iCannotOpenMenuItem(String menuItem) {
+        mainMenuPage = MainMenuPage.initMainMenuPage();
         assertThat(mainMenuPage.isMenuItemPresent(menuItem)).isFalse();
     }
 
-    @When("^I search for \"(.*)\" Name and \"(.*)\" in Search for Users section$")
-    public void iSearchForNameAndInSearchForUsersSection(String userName, String userGroup) {
+    @When("^I search for \"(.*)\" Name and \"(.*)\" in Search for Users section on Manage Subscribers screen$")
+    public void iSearchForNameAndInSearchForUsersSectionOnManageSubscribersScreen(String userName, String userGroup) {
         manageSubscribersPage = ManageSubscribersPage.initManageSubscribersPage();
         manageSubscribersPage.searchForUser(userName, userGroup);
     }
 
-    @Then("^I see that \"(.*)\" is now visible in Subscribed Queues section$")
-    public void iSeeThatIsNowVisibleInSubscribedQueuesSection(String queueName) {
+    @Then("^I see that \"(.*)\" is now visible in Subscribed Queues section on Manage Subscribers screen$")
+    public void iSeeThatIsNowVisibleInSubscribedQueuesSectionOnManageSubscribersScreen(String queueName) {
+        manageSubscribersPage = ManageSubscribersPage.initManageSubscribersPage();
         assertThat(manageSubscribersPage.isQueueSubscribed(queueName)).isTrue();
     }
 
-    @Then("^I see that \"(.*)\" is now visible in Candidate Queues section$")
-    public void iSeeThatIsNowVisibleInCandidateQueuesSection(String queueName) {
+    @Then("^I see that \"(.*)\" is now visible in Candidate Queues section on Manage Subscribers screen$")
+    public void iSeeThatIsNowVisibleInCandidateQueuesSectionOnManageSubscribersScreen(String queueName) {
+        manageSubscribersPage = ManageSubscribersPage.initManageSubscribersPage();
         assertThat(manageSubscribersPage.isQueueInCandidateQueues(queueName)).isTrue();
     }
 
-    @When("^I choose \"(.*)\" from Candidate Queues section and click Subscribe button$")
-    public void iChooseFromCandidateQueuesSectionAndClickSubscribeButton(String queueName) {
+    @When("^I choose \"(.*)\" from Candidate Queues section and click Subscribe button on Manage Subscribers screen$")
+    public void iChooseFromCandidateQueuesSectionAndClickSubscribeButtonOnManageSubscribersScreen(String queueName) {
+        manageSubscribersPage = ManageSubscribersPage.initManageSubscribersPage();
         manageSubscribersPage.subscribeUserToQueue(queueName);
     }
 
-    @When("^I choose \"(.*)\" from Subscribed Queues section and click Unsubscribe button$")
-    public void iChooseFromSubscribedQueuesSectionAndClickUnsubscribeButton(String queueName) {
+    @When("^I choose \"(.*)\" from Subscribed Queues section and click Unsubscribe button on Manage "
+            + "Subscribers screen$")
+    public void iChooseFromSubscribedQueuesSectionAndClickUnsubscribeButtonOnManageSubscribersScreen(String queueName) {
+        manageSubscribersPage = ManageSubscribersPage.initManageSubscribersPage();
         manageSubscribersPage.unsubscribeUserToQueue(queueName);
     }
 
-    @Then("^I make sure \"(.*)\" is not already subscribed$")
-    public void iMakeSureIsNotAlreadySubscribed(String queueName) {
+    @Then("^I make sure \"(.*)\" is not already subscribed on Manage Subscribers screen$")
+    public void iMakeSureIsNotAlreadySubscribedOnManageSubscribersScreen(String queueName) {
+        manageSubscribersPage = ManageSubscribersPage.initManageSubscribersPage();
         if (manageSubscribersPage.isQueueSubscribed(queueName)) {
             manageSubscribersPage.unsubscribeUserToQueue(queueName);
         }
         assertThat(manageSubscribersPage.isQueueSubscribed(queueName)).isFalse();
     }
 
-    @Then("^I make sure \"(.*)\" is not already unsubscribed$")
-    public void iMakeSureIsNotAlreadyUnsubscribed(String queueName) {
+    @Then("^I make sure \"(.*)\" is not already unsubscribed on Manage Subscribers screen$")
+    public void iMakeSureIsNotAlreadyUnsubscribedOnManageSubscribersScreen(String queueName) {
+        manageSubscribersPage = ManageSubscribersPage.initManageSubscribersPage();
         if (manageSubscribersPage.isQueueInCandidateQueues(queueName)) {
             manageSubscribersPage.subscribeUserToQueue(queueName);
         }
         assertThat(manageSubscribersPage.isQueueInCandidateQueues(queueName)).isFalse();
-    }
-
-    @When("^I set Created Between From date to \"(.*)\" on My Alerts screen$")
-    public void iSetCreatedBetweenFromDateToOnMyAlertsScreen(String date) {
-        myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
-        myActiveAlertsPage.enterSearchCriteria(date);
     }
 
     @Then("^I can see Outcome section on Alert Details screen$")
@@ -1041,15 +1072,17 @@ public class StepDefs {
         assertThat(alertDetailsWlmSwiftPage.isKeyActionButtonDisplayed(buttonText)).isFalse();
     }
 
-    @When("^I open the first not locked alert without provided outcomes from the search results list$")
-    public void iOpenTheFirstNotLockedAlertWithoutProvidedOutcomesFromTheSearchResultsList() {
+    @When("^I open the first not locked alert without provided outcomes from the search results list on All "
+            + "Alerts screen$")
+    public void iOpenTheFirstNotLockedAlertWithoutProvidedOutcomesFromTheSearchResultsListOnAllAlertsScreen() {
         allAlertsPage.openUnlockedAlertWithoutOutcome();
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
     }
 
     @When("^I add comment in Action Comment Section and click Save button$")
     public void iAddCommentInActionCommentSectionAndClickSaveButton() {
-        alertDetailsPage.workflowAddComment();
+        eimActionCommentPage = EimActionCommentPage.initEimActionCommentPage();
+        eimActionCommentPage.workflowAddComment("AutoTest");
     }
 
     @When("^I store alert identifier on Alert Details screen$")
@@ -1078,15 +1111,16 @@ public class StepDefs {
         allCasesPage.clickSearch();
     }
 
-    @When("^I open the first not locked case from the search results list$")
-    public void iOpenTheFirstNotLockedCaseFromTheSearchResultsList() {
+    @When("^I open the first not locked case from the search results list on All Cases screen$")
+    public void iOpenTheFirstNotLockedCaseFromTheSearchResultsListOnAllCasesScreen() {
         allCasesPage.openUnlockedCaseFromAllCasesScreen();
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
     }
 
     @Then("^I assert that Case is assigned to \"(.*)\"$")
     public void iAssertThatCaseIsAssignedTo(String userName) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        assertThat(caseDetailsPage.getAssignedToValue()).matches(userName);
+        assertThat(caseDetailsPage.getAssignedToValue()).isEqualTo(userName);
     }
 
     @When("^I create a new Minor Group with following data:$")
@@ -1130,13 +1164,13 @@ public class StepDefs {
     @Then("^I am on Case Details screen and I see case is in status \"(.*)\"$")
     public void iAmOnCaseDetailsScreenAndISeeCaseIsInStatus(String status) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        assertThat(caseDetailsPage.getStatus()).matches(status);
+        assertThat(caseDetailsPage.getStatus()).isEqualTo(status);
     }
 
     @Then("^I see alert in status \"(.*)\" on Alert Details screen$")
     public void iSeeAlertInStatusOnAlertDetailsScreen(String status) {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
-        assertThat(alertDetailsPage.getAlertsStatus()).matches(status);
+        assertThat(alertDetailsPage.getAlertsStatus()).isEqualTo(status);
     }
 
     @When("^I note case name on Case Details screen$")
@@ -1190,6 +1224,12 @@ public class StepDefs {
     public void iSelectFirstCaseAndSaveItSIdentifierOnEimSearchCasesScreen() {
         eimSearchCasesPage = EimSearchCasesPage.initEimSearchCasesPage();
         eimSearchCasesPage.selectFirstCaseAndSaveItsId();
+    }
+
+    @When("^I select first case on Eim Search Cases screen$")
+    public void iSelectFirstCaseOnEimSearchCasesScreen() {
+        eimSearchCasesPage = EimSearchCasesPage.initEimSearchCasesPage();
+        eimSearchCasesPage.selectFirstCase();
     }
 
     @Then("^I can see selected case name on Manual Alert Details screen$")
@@ -1267,8 +1307,8 @@ public class StepDefs {
     @When("^I log into application by saved credentials$")
     public void iLogIntoApplicationBySavedCredentials() {
         User user = (User) ScenarioDataContainer.getInstance().getObject(userDetails);
-        loginPage = LoginPage.initLoginPage();
         System.out.println(user.getLogin() + user.getPassword());
+        loginPage = LoginPage.initLoginPage();
         loginPage.loginToNetReveal(user.getLogin(), user.getPassword(), 3);
     }
 
@@ -1282,9 +1322,9 @@ public class StepDefs {
 
     @When("^I create a new user group with following data:$")
     public void iCreateANewUserGroupWithFollowingData(DataTable dataTable) {
-        createGroupsPage = CreateGroupsPage.initCreateGroupsPage();
         simpleSupport = new SimpleSupport();
         simpleSupport.setUserGroup(dataTable.asMaps(String.class, String.class));
+        createGroupsPage = CreateGroupsPage.initCreateGroupsPage();
         createGroupsPage.createGroup(simpleSupport.getUserGroup());
     }
 
@@ -1404,8 +1444,8 @@ public class StepDefs {
         assertThat(amlScenarioManagerPage.getSmStatusMessage()).isEqualTo(statusMessage);
     }
 
-    @When("^I open \"(.*)\" tab on Aml Scenario Manager page$")
-    public void iOpenTabOnAmlScenarioManagerPage(String tab) {
+    @When("^I go to \"(.*)\" tab on Aml Scenario Manager page$")
+    public void iGoToTabOnAmlScenarioManagerPage(String tab) {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         amlScenarioManagerPage.openTab(tab);
     }
@@ -1428,8 +1468,8 @@ public class StepDefs {
         amlScenarioManagerPage.selectFieldFromPanel(field, panel, tab);
     }
 
-    @When("^I open \"(.*)\" panel on \"(.*)\" tab on Aml Scenraio Manager page$")
-    public void iOpenPanelOnTabOnAmlScenraioManagerPage(String panel, String tab) {
+    @When("^I open \"(.*)\" panel on \"(.*)\" tab on Aml Scenario Manager page$")
+    public void iOpenPanelOnTabOnAmlScenarioManagerPage(String panel, String tab) {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         amlScenarioManagerPage.openPanelOnTab(panel, tab);
     }
@@ -1458,16 +1498,113 @@ public class StepDefs {
         assertThat(amlScenarioManagerPage.getForTheDataLabel()).isEqualTo(dataLabelCondition);
     }
 
+    @When("^I open case related to the alert on Alert Details screen$")
+    public void iOpenCaseRelatedToTheAlertOnAlertDetailsScreen() {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        alertDetailsPage.openAlertsCase();
+    }
+
+    @When("^I go to the previous screen by clicking Back button$")
+    public void iGoToThePreviousScreenByClickingBackButton() {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        commonNetRevealPage.goToThePreviousPage();
+    }
+
+    @Then("^Key Actions section is empty on Alert Details screen$")
+    public void keyActionsSectionIsEmptyOnAlertDetailsScreen() {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        assertThat(alertDetailsPage.getListOfVisibleKeyActions()).isEmpty();
+    }
+
+    @Then("^Key Actions section is empty on Case Details screen$")
+    public void keyActionsSectionIsEmptyOnCaseDetailsScreen() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.getListOfVisibleKeyActions()).isEmpty();
+    }
+
+    @Then("^I cannot use 'Assign to me' on any alert on All Alerts screen$")
+    public void iCannotUseAssignToMeOnAnyAlertOnAllAlertsScreen() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.canUserSeeAssignToMeActionLink()).isFalse();
+    }
+
+    @When("^I click on \"(.*)\" mass action button on All Alerts screen$")
+    public void iClickOnMassActionButtonOnAllAlertsScreen(String buttonName) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.performMassActionInMatchingAlertsSection(buttonName);
+    }
+
+    @When("^I edit alert by replacing \"(.*)\" field value with \"(.*)\" on Manual AML Alert Details screen$")
+    public void iEditAlertByReplacingFieldValueWithOnManualAmlAlertDetailsScreen(String field, String newFieldValue) {
+        alertDetailsAmlManualPage = AlertDetailsAmlManualPage.initAlertDetailsManualPage();
+        alertDetailsAmlManualPage.editAlert(field, newFieldValue);
+    }
+
+    @Then("^I see alert's \"(.*)\" field value equals \"(.*)\" on Manual AML Alert Details Screen$")
+    public void iSeeAlertsFieldValueEqualsOnManualAmlAlertDetailsScreen(String field, String fieldValue) {
+        String getField = "";
+        alertDetailsAmlManualPage = AlertDetailsAmlManualPage.initAlertDetailsManualPage();
+        switch (field) {
+            case "Description":
+                getField = alertDetailsAmlManualPage.getAlertsDescription();
+                break;
+            case "Organization Unit":
+                getField = alertDetailsAmlManualPage.getAlertsOrgUnit();
+                break;
+            case "Due Date":
+                getField = alertDetailsAmlManualPage.getAlertsDueDate();
+                break;
+            default:
+                System.out.println("Choose field to get text from");
+        }
+        assertThat(getField).isEqualTo(fieldValue);
+    }
+
+    @Given("^I have \"(.*)\" \"(.*)\" alert in status \"(.*)\" in DB$")
+    public void iHaveAlertInStatusInDb(String domain, String source, String desiredStatus) throws SQLException {
+        Queries queries = new Queries();
+        queries.updateAlertsStatusIfThereAreNoAlertsInDesiredStatus(domain, source, "Triage", desiredStatus);
+        assertThat(queries.getNumberOfAlerts(domain, source, desiredStatus)).isAtLeast(1);
+    }
+
+    @Then("^I assert that I am back on the same Alert Details screen$")
+    public void iAssertThatIAmBackOnTheSameAlertDetailsScreen() throws Exception {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        assertThat(alertDetailsPage.getAlertsId()).isEqualTo(alertDetailsPage.scenarioDataContainer.getValue(alertId));
+    }
+
+    @Then("^I am not able to open Alert Details screen by clicking on alert identifier due to role permissions on "
+            + "All Alerts screen$")
+    public void iAmNotAbleToOpenAlertDetailsScreenByClickingOnAlertIdentifierDueToRolePermissionsOnAllAlertsScreen() {
+        allAlertsPage.clickOnTheFirstVisibleAlertIdentifierInMatchingAlertsSection();
+        assertThat(allAlertsPage.getWarningMessageText())
+                .isEqualTo("CFG-10038 - Your privileges do not allow you to view this screen.");
+    }
+
+    @When("^I refresh page$")
+    public void iRefreshPage() {
+        commonNetRevealPage.refreshPage();
+    }
+
+    @When("^I click on \"(.*)\" mass action button on My Alerts screen$")
+    public void iClickOnMassActionButtonOnMyAlertsScreen(String actionButton) {
+        myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
+        myActiveAlertsPage.performMassActionInMatchingAlertsSection(actionButton);
+    }
+
+    @When("^I provide and submit a search criteria on My Alerts screen:$")
+    public void iProvideAndSubmitASearchCriteriaOnMyAlertsScreen(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setMyAlerts(list);
+        myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
+        myActiveAlertsPage.fillSearchMyAlertsFields(simpleSupport.getMyAlerts());
+    }
+
     @When("^I click on the first not locked alert from the search results list on the My Alerts screen$")
     public void iClickOnTheFirstNotLockedAlertFromTheSearchResultsListOnTheMyAlertsScreen() {
         myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
         myActiveAlertsPage.checkAlertUnlocked();
-    }
-
-    @When("^I click on the Assign button on the My Alerts screen$")
-    public void iClickOnTheAssignButtonOnTheMyAlertsScreen() {
-        myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
-        myActiveAlertsPage.clickOnAssign();
     }
 
     @Then("^The success message is displayed on the My Alerts screen$")
@@ -1650,5 +1787,765 @@ public class StepDefs {
         for (String orgUnit : organizationUnitList) {
             allDisclosuresPage.chooseElementFromOrgUnit(orgUnit);
         }
+    }
+
+    @When("^I click on link customer to case icon on Case Details screen$")
+    public void iClickOnLinkCustomerToCaseIconOnCaseDetailsScreen() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickLinkCustomerToCaseIcon();
+    }
+
+    @When("^I provide and submit a search criteria on EIM Search Subjects screen:$")
+    public void iProvideAndSubmitASearchCriteriaOnEimSearchSubjectsScreen(DataTable dataTable) {
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setEimSearchSubjects(dataTable.asMaps(String.class, String.class));
+        eimSearchSubjectsPage = EimSearchSubjectsPage.initEimSearchSubjectsPage();
+        eimSearchSubjectsPage.fillSearchForSubject(simpleSupport.getEimSearchSubjects());
+    }
+
+
+    @When("^I provide and submit a search criteria on EIM Search Transactions screen:$")
+    public void iProvideAndSubmitASearchCriteriaOnEimSearchTransactionsScreen(DataTable dataTable) {
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setEimSearchTransactions(dataTable.asMaps(String.class, String.class));
+        eimSearchTransactionsPage = EimSearchTransactionsPage.initEimSearchSubjectsPage();
+        eimSearchTransactionsPage.fillSearchForTransactions(simpleSupport.getEimSearchTransactions());
+    }
+
+
+    @When("^I provide and submit a search criteria on EIM Search Accounts screen:$")
+    public void iProvideAndSubmitASearchCriteriaOnEimSearchAccountsScreen(DataTable dataTable) {
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setEimSearchAccounts(dataTable.asMaps(String.class, String.class));
+        eimSearchAccountsPage = EimSearchAccountsPage.initEimSearchAccountsPage();
+        eimSearchAccountsPage.fillSearchForAccounts(simpleSupport.getEimSearchAccounts());
+    }
+
+    @When("^I save first matched customer name on EIM Search Subjects screen$")
+    public void iSaveFirstMatchedCustomerNameOnEimSearchSubjectsScreen() {
+        eimSearchSubjectsPage = EimSearchSubjectsPage.initEimSearchSubjectsPage();
+        eimSearchSubjectsPage.saveFirstMatchedCustomerName();
+    }
+
+    @When("^I select first matched customer and save its id on EIM Search Subjects screen$")
+    public void iSelectFirstMatchedCustomerAndSaveItsIdOnEimSearchSubjectsScreen() {
+        eimSearchSubjectsPage = EimSearchSubjectsPage.initEimSearchSubjectsPage();
+        eimSearchSubjectsPage.selectFirstMatchedCustomer();
+    }
+
+    @Then("^I can see that customer with saved name is linked to case on Case Details screen$")
+    public void iCanSeeThatCustomerWithSavedNameIsLinkedToCaseOnCaseDetailsScreen() throws Exception {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.getLinkedCustomersNames())
+                .contains(caseDetailsPage.scenarioDataContainer.getValue(customerName));
+    }
+
+    @When("^I click on link another transaction to the case on Case Details screen$")
+    public void iClickOnLinkAnotherTransactionToTheCaseOnCaseDetailsScreen() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickLinkTransactionToCaseIcon();
+    }
+
+    @When("^I save first matched transaction id on EIM Search Transactions screen$")
+    public void iSaveFirstMatchedTransactionIdOnEimSearchTransactionsScreen() {
+        eimSearchTransactionsPage = EimSearchTransactionsPage.initEimSearchSubjectsPage();
+        eimSearchTransactionsPage.saveFirstMatchedTransactionId();
+    }
+
+    @When("^I select first matched transaction on EIM Search Transactions screen$")
+    public void iSelectFirstMatchedTransactionOnEimSearchTransactionsScreen() {
+        eimSearchTransactionsPage = EimSearchTransactionsPage.initEimSearchSubjectsPage();
+        eimSearchTransactionsPage.linkFirstMatchedTransactionToCurrentCase();
+    }
+
+    @Then("^I can see that transaction with saved id is linked to case on Case Details screen$")
+    public void iCanSeeThatTransactionWithSavedIdIsLinkedToCaseOnCaseDetailsScreen() throws Exception {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.getLinkedTransactionsIds())
+                .contains(caseDetailsPage.scenarioDataContainer.getValue(transactionId));
+    }
+
+    @When("^I click on link an account to the case on Case Details screen$")
+    public void iClickOnLinkAnAccountToTheCaseOnCaseDetailsScreen() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickLinkAccountToCaseIcon();
+    }
+
+    @When("^I save first matched account name on EIM Search Accounts screen$")
+    public void iSaveFirstMatchedAccountNameOnEimSearchAccountsScreen() {
+        eimSearchAccountsPage = EimSearchAccountsPage.initEimSearchAccountsPage();
+        eimSearchAccountsPage.saveFirstMatchedAccountName();
+    }
+
+    @When("^I select first matched account on EIM Search Accounts screen$")
+    public void iSelectFirstMatchedAccountOnEimSearchAccountsScreen() {
+        eimSearchAccountsPage = EimSearchAccountsPage.initEimSearchAccountsPage();
+        eimSearchAccountsPage.linkFirstMatchedAccountToCurrentCase();
+    }
+
+    @Then("^I can see that account with saved name is linked to case$")
+    public void iCanSeeThatAccountWithSavedNameIsLinkedToCase() throws Exception {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.getLinkedAccountsNames())
+                .contains(caseDetailsPage.scenarioDataContainer.getValue(accountName));
+    }
+
+    @Then("^I can see that case is in status \"(.*)\" on Case Details screen$")
+    public void iCanSeeThatCaseIsInStatusOnCaseDetailsScreen(String status) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.getStatus()).contains(status);
+    }
+
+    @Then("^I can see that case description is equal to \"(.*)\" on Case Details screen$")
+    public void iCanSeeThatCaseDescriptionIsEqualToOnCaseDetailsScreen(String expectedDescription) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.getDescription()).isEqualTo(expectedDescription);
+    }
+
+    @When("^I create disclosure with following data on Create Disclosure screen:$")
+    public void iCreateDisclosureWithFollowingDataOnCreateDisclosureScreen(DataTable dataTable) {
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setCreateOrEditDisclosure(dataTable.asMaps(String.class, String.class));
+        disclosureNarrativePage = DisclosureNarrativePage.initDisclosureNarrativePage();
+        disclosureNarrativePage.createOrEditDisclosure(simpleSupport.getCreateOrEditDisclosure());
+    }
+
+    @Then("^I cannot see \"(.*)\" button in Key Actions sections on Case Details screen$")
+    public void iCannotSeeButtonInKeyActionsSectionsOnCaseDetailsScreen(String buttonText) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.getKeyActionButtonsText()).doesNotContain(buttonText);
+    }
+
+    @Then("^I can see following data in disclosures tab on Case Details screen$")
+    public void iCanSeeFollowingDataInDisclosuresTabOnCaseDetailsScreen(DataTable dataTable) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        List<Map<String, String>> expected = dataTable.asMaps(String.class, String.class);
+        assertThat(caseDetailsPage.getCommonRowsInDisclosuresTable(expected)).containsAllIn(expected);
+    }
+
+    @Then("^I can see following columns in disclosures table on Case Details screen$")
+    public void iCanSeeFollowingColumnsInDisclosuresTableOnCaseDetailsScreen(DataTable dataTable) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.getDisclosuresTableColumns()).containsAllIn(dataTable.asList(String.class));
+    }
+
+    @When("^I cancel creation of disclosure on Create Disclosure screen$")
+    public void iCancelCreationOfDisclosureOnCreateDisclosureScreen() {
+        disclosureNarrativePage = DisclosureNarrativePage.initDisclosureNarrativePage();
+        disclosureNarrativePage.cancelCreation();
+    }
+
+    @Then("^I can see \"(.*)\" message in place of table on Case Details screen$")
+    public void iCanSeeMessageInPlaceOfTableOnCaseDetailsScreen(String message) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.getNoRowsMessage()).isEqualTo(message);
+    }
+
+    @When("^I create disclosure with \"(.*)\" characters on Create Disclosure screen$")
+    public void iCreateDisclosureWithCharactersOnCreateDisclosureScreen(int numberOfCharacters) {
+        disclosureNarrativePage = DisclosureNarrativePage.initDisclosureNarrativePage();
+        disclosureNarrativePage.createDisclosure(numberOfCharacters);
+    }
+
+    @Then("^I can see error message \"(.*)\"$")
+    public void iCanSeeErrorMessage(String message) {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        assertThat(commonNetRevealPage.getErrorText()).contains(message);
+    }
+
+    @Then("^I see the following values in the Script dropdown on Create Disclosure screen:$")
+    public void iSeeTheFollowingValuesInTheScriptDropdownOnCreateDisclosureScreen(DataTable dataTable) {
+        disclosureNarrativePage = DisclosureNarrativePage.initDisclosureNarrativePage();
+        assertThat(disclosureNarrativePage.getScriptDropdownOptions()).containsAllIn(dataTable.asList(String.class));
+    }
+
+    @Then("^I see Explanation / Description text area on Create Disclosure screen$")
+    public void iSeeExplanationDescriptionTextAreaOnCreateDisclosureScreen() {
+        disclosureNarrativePage = DisclosureNarrativePage.initDisclosureNarrativePage();
+        disclosureNarrativePage.isExplanationTextAreaVisible();
+    }
+
+    @Then("^I see button with label: \"(.*)\"$")
+    public void iSeeButtonWithLabel(String label) {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        assertThat(commonNetRevealPage.isButtonVisible(label)).isTrue();
+    }
+
+    @When("^I provide and submit a search criteria on EIM Search Disclosures screen:$")
+    public void iProvideAndSubmitASearchCriteriaOnEimSearchDisclosuresScreen(DataTable dataTable) {
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setEimSearchDisclosures(dataTable.asMaps(String.class, String.class));
+        eimSearchDisclosuresPage = EimSearchDisclosuresPage.initEimSearchDisclosuresPage();
+        eimSearchDisclosuresPage.fillSearchForm(simpleSupport.getEimSearchDisclosures());
+    }
+
+    @When("^I open the first not locked case from matching disclosures on EIM Search Disclosures screen$")
+    public void iOpenTheFirstNotLockedCaseFromMatchingDisclosuresOnEimSearchDisclosuresScreen() {
+        eimSearchDisclosuresPage = EimSearchDisclosuresPage.initEimSearchDisclosuresPage();
+        eimSearchDisclosuresPage.openFirstNotLockedCase();
+    }
+
+    @When("^I start to edit first disclosure in case on Case Details screen$")
+    public void iStartToEditFirstDisclosureInCaseOnCaseDetailsScreen() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.editFirstDisclosure();
+    }
+
+    @When("^I edit disclosure with following values on Disclosure Narrative screen$")
+    public void iEditDisclosureWithFollowingValuesOnDisclosureNarrativeScreen(DataTable dataTable) {
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setCreateOrEditDisclosure(dataTable.asMaps(String.class, String.class));
+        disclosureNarrativePage = DisclosureNarrativePage.initDisclosureNarrativePage();
+        disclosureNarrativePage.createOrEditDisclosure(simpleSupport.getCreateOrEditDisclosure());
+    }
+
+    @When("^I start editing the first not locked disclosure My Pending Disclosures screen$")
+    public void iStartEditingTheFirstNotLockedDisclosureMyPendingDisclosuresScreen() {
+        eimMyDisclosuresPage = EimMyDisclosuresPage.initEimMyDisclosuresPage();
+        eimMyDisclosuresPage.startEditingFirstNotLockedDisclosure();
+    }
+
+    @When("^I save first editable disclosure ID on Case Details screen$")
+    public void iSaveFirstEditableDisclosureIdOnCaseDetailsScreen() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.saveFirstEditableDisclosureId();
+    }
+
+    @When("^I click \"(.*)\" on key action section on Edit Disclosure screen$")
+    public void iClickOnKeyActionSectionOnEditDisclosureScreen(String actionText) {
+        disclosureNarrativePage = DisclosureNarrativePage.initDisclosureNarrativePage();
+        disclosureNarrativePage.clickKeyActionButton(actionText);
+    }
+
+    @Then("^I can see that disclosure with saved id is in status \"(.*)\" on Case Details screen$")
+    public void iCanSeeThatDisclosureWithSavedIdIsInStatusOnCaseDetailsScreen(String status) throws Exception {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.getDisclosureStatusById(
+                caseDetailsPage.scenarioDataContainer.getValue(disclosureId))).isEqualTo(status);
+    }
+
+    @Then("^I can see that disclosure with saved id status changed in DB to \"(.*)\"$")
+    public void iCanSeeThatDisclosureWithSavedIdStatusChangedInDbTo(String status) throws Exception {
+        assertThat(new Queries().getDisclosureStatusById(ScenarioDataContainer.getInstance().getValue(disclosureId)))
+                .isEqualTo(status);
+    }
+
+    @Then("^I can't see disclosure with saved id on Case Details screen$")
+    public void iCanTSeeDisclosureWithSavedIdOnCaseDetailsScreen() throws Exception {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.isDisclosureVisibleById(caseDetailsPage.scenarioDataContainer.getValue(disclosureId));
+    }
+
+    @Then("^I cannot see \"(.*)\" button in Key Actions section on Edit Disclosure screen$")
+    public void iCannotSeeButtonInKeyActionsSectionOnEditDisclosureScreen(String buttonText) {
+        disclosureNarrativePage = DisclosureNarrativePage.initDisclosureNarrativePage();
+        assertThat(disclosureNarrativePage.isKeyActionButtonVisible(buttonText)).isFalse();
+    }
+
+    @Then("^I check that all users in the Approver dropdown have MLRO group on EIM Submit Disclosure "
+            + "for Approval screen$")
+    public void iCheckThatAllUsersInTheApproverDropdownHaveMLROGroupOnEimSubmitDisclosureForApprovalScreen()
+            throws SQLException {
+        eimSubmitDisclosureForApprovalPage = EimSubmitDisclosureForApprovalPage.initPage();
+        List<String> usernames = eimSubmitDisclosureForApprovalPage.getUsersFromApproverDropdown();
+        Queries queries = new Queries();
+        for (String username : usernames) {
+            assertThat(queries.isUserInGroup(username, "MLRO")).isTrue();
+        }
+    }
+
+    @When("^I fill approval form with following data on EIM Submit Disclosure for Approval screen:$")
+    public void iFillApprovalFormWithFollowingDataOnEimSubmitDisclosureForApprovalScreen(DataTable dataTable) {
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setEimSubmitDisclosure(dataTable.asMaps(String.class, String.class));
+        eimSubmitDisclosureForApprovalPage = EimSubmitDisclosureForApprovalPage.initPage();
+        eimSubmitDisclosureForApprovalPage.fillActionCommentForm(simpleSupport.getEimSubmitDisclosure());
+    }
+
+    @Then("^I can see notification with following data on Notifications screen:$")
+    public void iCanSeeNotificationWithFollowingDataOnNotificationsScreen(DataTable dataTable) {
+        inboxPage = InboxPage.initInboxPage();
+        List<Map<String, String>> expected = dataTable.asMaps(String.class, String.class);
+        assertThat(inboxPage.getCommonRowsInInbox(expected)).containsAllIn(expected);
+    }
+
+    @When("^I save first editable disclosure ID on My Pending Disclosures screen$")
+    public void iSaveFirstEditableDisclosureIdOnMyPendingDisclosuresScreen() {
+        eimMyDisclosuresPage = EimMyDisclosuresPage.initEimMyDisclosuresPage();
+        eimMyDisclosuresPage.saveIdOfFirstEditableDisclosure();
+    }
+
+    @When("^I fill rework form with following data on EIM Submit Disclosure for Rework screen:$")
+    public void iFillReworkFormWithFollowingDataOnEimSubmitDisclosureForReworkScreen(DataTable dataTable) {
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setEimSubmitDisclosure(dataTable.asMaps(String.class, String.class));
+        eimSubmitDisclosureForReworkPage = EimSubmitDisclosureForReworkPage.initEimSubmitDisclosureForReworkPage();
+        eimSubmitDisclosureForReworkPage.fillActionCommentForm(simpleSupport.getEimSubmitDisclosure());
+    }
+
+    @When("^I open the case with saved disclosure id from matching disclosures on EIM Search Disclosures screen$")
+    public void iOpenTheCaseWithSavedDisclosureIdFromMatchingDisclosuresOnEimSearchDisclosuresScreen()
+            throws Exception {
+        eimSearchDisclosuresPage = EimSearchDisclosuresPage.initEimSearchDisclosuresPage();
+        eimSearchDisclosuresPage.openCaseByDisclosureId(
+                eimSearchDisclosuresPage.scenarioDataContainer.getValue(disclosureId));
+    }
+
+    @When("^I fill decline form with following data on EIM Decline Disclosure screen:$")
+    public void iFillDeclineFormWithFollowingDataOnEimDeclineDisclosureScreen(DataTable dataTable) {
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setEimSubmitDisclosure(dataTable.asMaps(String.class, String.class));
+        eimDeclineDisclosurePage = EimDeclineDisclosurePage.initEimDeclineDisclosurePage();
+        eimDeclineDisclosurePage.fillActionCommentForm(simpleSupport.getEimSubmitDisclosure());
+    }
+
+    @When("^I fill approve form with following data on EIM Decline Disclosure screen:$")
+    public void iFillApproveFormWithFollowingDataOnEimDeclineDisclosureScreen(DataTable dataTable) {
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setEimSubmitDisclosure(dataTable.asMaps(String.class, String.class));
+        eimApproveDisclosurePage = EimApproveDisclosurePage.initEimApproveDisclosurePage();
+        eimApproveDisclosurePage.fillActionCommentForm(simpleSupport.getEimSubmitDisclosure());
+    }
+
+    @When("^I fill file form with following data on EIM File Disclosure screen:$")
+    public void iFillFileFormWithFollowingDataOnEimFileDisclosureScreen(DataTable dataTable) {
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setEimSubmitDisclosure(dataTable.asMaps(String.class, String.class));
+        eimFileDisclosurePage = EimFileDisclosurePage.initPage();
+        eimFileDisclosurePage.fillActionCommentForm(simpleSupport.getEimSubmitDisclosure());
+    }
+
+    @Then("^I assert that script dropdown have following options on Edit Disclosure screen:$")
+    public void iAssertThatScriptDropdownHaveFollowingOptionsOnEditDisclosureScreen(DataTable dataTable) {
+        disclosureNarrativePage = DisclosureNarrativePage.initDisclosureNarrativePage();
+        assertThat(disclosureNarrativePage.getScriptDropdownOptions()).containsAllIn(dataTable.asList(String.class));
+    }
+
+    @Then("^I can see Key Actions section on Edit Disclosure screen$")
+    public void iCanSeeKeyActionsSectionOnEditDisclosureScreen() {
+        disclosureNarrativePage = DisclosureNarrativePage.initDisclosureNarrativePage();
+        assertThat(disclosureNarrativePage.isKeyActionSectionVisible()).isTrue();
+    }
+
+    @Then("^I see Explanation / Description text area on Edit Disclosure screen$")
+    public void iSeeExplanationDescriptionTextAreaOnEditDisclosureScreen() {
+        disclosureNarrativePage = DisclosureNarrativePage.initDisclosureNarrativePage();
+        assertThat(disclosureNarrativePage.isExplanationTextAreaVisible()).isTrue();
+    }
+
+    @Then("^I can see disclosure with saved id on My Pending Disclosure screen$")
+    public void iCanSeeDisclosureWithSavedIdOnMyPendingDisclosureScreen() throws Exception {
+        eimMyDisclosuresPage = EimMyDisclosuresPage.initEimMyDisclosuresPage();
+        assertThat(eimMyDisclosuresPage.getDisclosuresIds()).contains(
+                eimMyDisclosuresPage.scenarioDataContainer.getValue(disclosureId));
+    }
+
+    @Then("^I assert that reason dropdown have following options on File Disclosure screen:$")
+    public void iAssertThatReasonDropdownHaveFollowingOptionsOnFileDisclosureScreen(DataTable dataTable) {
+        eimFileDisclosurePage = EimFileDisclosurePage.initPage();
+        assertThat(eimFileDisclosurePage.getReasonDropdownOption()).containsAllIn(dataTable.asList(String.class));
+    }
+
+    @Then("^I see Comment text area on File Disclosure screen$")
+    public void iSeeCommentTextAreaOnFileDisclosureScreen() {
+        eimFileDisclosurePage = EimFileDisclosurePage.initPage();
+        assertThat(eimFileDisclosurePage.isCommentTextareaVisible()).isTrue();
+    }
+
+    @Then("^I can see label with text \"(.*)\"$")
+    public void iCanSeeLabelWithText(String labelText) {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        commonNetRevealPage.isLabelVisible(labelText);
+    }
+
+    @Then("^I assert that reason dropdown have following options on Approve Disclosure screen:$")
+    public void iAssertThatReasonDropdownHaveFollowingOptionsOnApproveDisclosureScreen(DataTable dataTable) {
+        eimApproveDisclosurePage = EimApproveDisclosurePage.initEimApproveDisclosurePage();
+        assertThat(eimApproveDisclosurePage.getReasonDropdownOptions()).containsAllIn(dataTable.asList(String.class));
+    }
+
+    @Then("^I see Comment text area on Approve Disclosure screen$")
+    public void iSeeCommentTextAreaOnApproveDisclosureScreen() {
+        eimApproveDisclosurePage = EimApproveDisclosurePage.initEimApproveDisclosurePage();
+        assertThat(eimApproveDisclosurePage.isCommentTextareaVisible()).isTrue();
+    }
+
+    @Then("^I can see following columns in Audit Log table on Audit Log screen:$")
+    public void iCanSeeFollowingColumnsInAuditLogTableOnAuditLogScreen(DataTable dataTable) {
+        eimAuditLogSearchPage = EimAuditLogSearchPage.initPage();
+        assertThat(eimAuditLogSearchPage.getAuditLogTableColumns()).containsAllIn(dataTable.asList(String.class));
+    }
+
+    @Then("^I can see Performed By input field on Audit Log screen$")
+    public void iCanSeePerformedByInputFieldOnAuditLogScreen() {
+        eimAuditLogSearchPage = EimAuditLogSearchPage.initPage();
+        assertThat(eimAuditLogSearchPage.isPerformedByInputFieldVisible()).isTrue();
+    }
+
+    @Then("^I can see Performed Between From input field on Audit Log screen$")
+    public void iCanSeePerformedBetweenFromInputFieldOnAuditLogScreen() {
+        eimAuditLogSearchPage = EimAuditLogSearchPage.initPage();
+        assertThat(eimAuditLogSearchPage.isPerformedBetweenFromInputFieldVisible()).isTrue();
+    }
+
+    @Then("^I can see Performed Between To input field on Audit Log screen$")
+    public void iCanSeePerformedBetweenToInputFieldOnAuditLogScreen() {
+        eimAuditLogSearchPage = EimAuditLogSearchPage.initPage();
+        assertThat(eimAuditLogSearchPage.isPerformedBetweenToInputFieldVisible()).isTrue();
+    }
+
+    @Then("^I can see Action dropdown on Audit Log screen$")
+    public void iCanSeeActionDropdownOnAuditLogScreen() {
+        eimAuditLogSearchPage = EimAuditLogSearchPage.initPage();
+        assertThat(eimAuditLogSearchPage.isActionDropdownVisible()).isTrue();
+    }
+
+    @Then("^I can see following actions in action dropdown on Audit Log screen:$")
+    public void iCanSeeFollowingActionsInActionDropdownOnAuditLogScreen(DataTable dataTable) {
+        eimAuditLogSearchPage = EimAuditLogSearchPage.initPage();
+        assertThat(eimAuditLogSearchPage.getActionDropdownOptions()).containsAllIn(dataTable.asList(String.class));
+    }
+
+    @Then("^I can see link with text \"(.*)\"$")
+    public void iCanSeeLinkWithText(String linkText) {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        assertThat(commonNetRevealPage.isLinkVisible(linkText)).isTrue();
+    }
+
+    @Then("^I see Comment text area on Decline Disclosure screen$")
+    public void iSeeCommentTextAreaOnDeclineDisclosureScreen() {
+        eimDeclineDisclosurePage = EimDeclineDisclosurePage.initEimDeclineDisclosurePage();
+        assertThat(eimDeclineDisclosurePage.isCommentTextareaVisible()).isTrue();
+    }
+
+    @Then("^I don't see any link on \"(.*)\" column in Disclosure Table on Case Details screen$")
+    public void iDonTSeeAnyLinkOnColumnInDisclosureTableOnCaseDetailsScreen(String columnName) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.isLinkVisibleInDisclosureTableColumn(columnName);
+    }
+
+    @Then("^I see Comment text area on Rework Disclosure screen$")
+    public void iSeeCommentTextAreaOnReworkDisclosureScreen() {
+        eimSubmitDisclosureForReworkPage = EimSubmitDisclosureForReworkPage.initEimSubmitDisclosureForReworkPage();
+        assertThat(eimSubmitDisclosureForReworkPage.isCommentTextareaVisible()).isTrue();
+    }
+
+    @Then("^I can see following columns in disclosures table on EIM My Disclosures screen:$")
+    public void iCanSeeFollowingColumnsInDisclosuresTableOnEimMyDisclosuresScreen(DataTable dataTable) {
+        eimMyDisclosuresPage = EimMyDisclosuresPage.initEimMyDisclosuresPage();
+        assertThat(eimMyDisclosuresPage.getDisclosureTableColumns()).containsAllIn(dataTable.asList(String.class));
+    }
+
+    @When("^I provide and submit a search criteria on EIM Audit Log Search screen:$")
+    public void iProvideAndSubmitASearchCriteriaOnEimAuditLogSearchScreen(DataTable dataTable) {
+        SimpleSupport simpleSupport = new SimpleSupport();
+        simpleSupport.setEimAuditLogSearch(dataTable.asMaps(String.class, String.class));
+        eimAuditLogSearchPage = EimAuditLogSearchPage.initPage();
+        eimAuditLogSearchPage.fillSearchForm(simpleSupport.getEimAuditLogSearch());
+    }
+
+    @When("^I linked customer as \"(.*)\" on Case Details screen$")
+    public void iLinkedCustomerAsOnCaseDetailsScreen(String linkedAs) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.linkFirstCustomerAs(linkedAs);
+    }
+
+    @Then("^I can see saved customer id in Main Subject column on Case Details screen$")
+    public void iCanSeeSavedCustomerIdInMainSubjectColumnOnCaseDetailsScreen() throws Exception {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.getMainSubjectsOfDisclosures())
+                .contains(caseDetailsPage.scenarioDataContainer.getValue(customerId));
+    }
+
+    @When("^I open the first customer on Case Details screen$")
+    public void iOpenTheFirstCustomerOnCaseDetailsScreen() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.openFirstLinkedCustomer();
+    }
+
+    @Then("^I can see following columns in disclosures table on Customer Details screen:$")
+    public void iCanSeeFollowingColumnsInDisclosuresTableOnCustomerDetailsScreen(DataTable dataTable) {
+        customersPage = CustomersPage.initCustomersPage();
+        assertThat(customersPage.getDisclosuresTableColumns()).containsAllIn(dataTable.asList(String.class));
+    }
+
+    @Then("^I can see following data in disclosures section on Customer Details screen:$")
+    public void iCanSeeFollowingDataInDisclosuresSectionOnCustomerDetailsScreen(DataTable dataTable) {
+        customersPage = CustomersPage.initCustomersPage();
+        List<Map<String, String>> expected = dataTable.asMaps(String.class, String.class);
+        assertThat(customersPage.getCommonRowsFromDisclosureTable(expected)).contains(expected);
+    }
+
+    @Then("^I don't see \"(.*)\" in the Approver dropdown on EIM Submit Disclosure for Approval screen$")
+    public void iDonTSeeInTheApproverDropdownOnEimSubmitDisclosureForApprovalScreen(String username) {
+        eimSubmitDisclosureForApprovalPage = EimSubmitDisclosureForApprovalPage.initPage();
+        assertThat(eimSubmitDisclosureForApprovalPage.getUsersFromApproverDropdown()).doesNotContain(username);
+    }
+
+    @Then("^I don't see following comments on EIM Audit Log Search screen:$")
+    public void iDonTSeeFollowingCommentsOnEimAuditLogSearchScreen(DataTable dataTable) {
+        eimAuditLogSearchPage = EimAuditLogSearchPage.initPage();
+        assertThat(eimAuditLogSearchPage.getComments()).containsNoneIn(dataTable.asList(String.class));
+    }
+
+    @When("^I save the first not locked case name on My Pending Disclosure screen$")
+    public void iSaveTheFirstNotLockedCaseNameOnMyPendingDisclosureScreen() {
+        eimMyDisclosuresPage = EimMyDisclosuresPage.initEimMyDisclosuresPage();
+        eimMyDisclosuresPage.saveNameOfFirstEditableCase();
+    }
+
+    @When("^I open case with saved case name on My Pending Disclosure screen$")
+    public void iOpenCaseWithSavedCaseNameOnMyPendingDisclosureScreen() throws Exception {
+        eimMyDisclosuresPage = EimMyDisclosuresPage.initEimMyDisclosuresPage();
+        eimMyDisclosuresPage.openCaseBySavedName();
+    }
+
+    @When("^I save first editable disclosure ID of \"(.*)\" on My Pending Disclosures screen$")
+    public void iSaveFirstEditableDisclosureIdOfOnMyPendingDisclosuresScreen(String username) {
+        eimMyDisclosuresPage = EimMyDisclosuresPage.initEimMyDisclosuresPage();
+        eimMyDisclosuresPage.saveIdOfFirstEditableDisclosureOf(username);
+    }
+
+    @When("^I start editing the first not locked disclosure of \"(.*)\" on My Pending Disclosures screen$")
+    public void iStartEditingTheFirstNotLockedDisclosureOfOnMyPendingDisclosuresScreen(String username) {
+        eimMyDisclosuresPage = EimMyDisclosuresPage.initEimMyDisclosuresPage();
+        eimMyDisclosuresPage.startEditingFirstNotLockedDisclosureOf(username);
+    }
+
+    @When("^I click on back button$")
+    public void iClickOnBackButton() {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        commonNetRevealPage.clickBackButton();
+    }
+
+    @When("^I open the first not locked case from the search results list on Search Disclosures screen$")
+    public void iOpenTheFirstNotLockedCaseFromTheSearchResultsListOnSearchDisclosuresScreen() {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        eimSearchDisclosuresPage.openFirstNotLockedCase();
+    }
+
+    @Then("^I assert that screen ID of the page contains: \"(.*)\"$")
+    public void iAssertThatScreenIdOfThePageContains(String title) {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        assertThat(commonNetRevealPage.getPageFooter()).contains(title);
+    }
+
+    @Then("^I assert that screen ID of the page does not contain: \"(.*)\"$")
+    public void iAssertThatScreenIDOfThePageDoesNotContain(String title) {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        assertThat(commonNetRevealPage.getPageFooter()).doesNotContain(title);
+    }
+
+    @Then("^I assert that workflow action is completed successfully on Common NetReveal screen$")
+    public void iAssertThatWorkflowActionIsCompletedSuccessfullyOnCommonNetRevealScreen() {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        assertThat(commonNetRevealPage.getStatusOfWorkflowAction()).contains("success");
+    }
+
+    @Then("^I assert that toolbar contains button with name \"(.*)\" on My Disclosures screen$")
+    public void iAssertThatToolbarContainsButtonWithNameOnMyDisclosuresScreen(String button) {
+        myDisclosuresPage = MyDisclosuresPage.initMyDisclosuresPage();
+        assertThat(myDisclosuresPage.getListOfToolbarButtons()).contains(button);
+    }
+
+    @Then("^I assert that toolbar contains button with label \"(.*)\" on My Disclosures screen$")
+    public void iAssertThatToolbarContainsButtonWithLabelOnMyDisclosuresScreen(String label) {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        assertThat(myDisclosuresPage.getListOfToolbarButtonsLabels()).contains(label);
+    }
+
+    @When("^I go to tab \"(.*)\" on My Disclosures screen$")
+    public void iGoToTabOnMyDisclosuresScreen(String tabName) {
+        myDisclosuresPage = MyDisclosuresPage.initMyDisclosuresPage();
+        myDisclosuresPage.goToTab(tabName);
+    }
+
+    @Then("^I assert that Pending Disclosures List contains column with name \"(.*)\" on My Disclosures screen$")
+    public void iAssertThatPendingDisclosuresListContainsColumnWithNameOnMyDisclosuresScreen(String columnName) {
+        myDisclosuresPage = MyDisclosuresPage.initMyDisclosuresPage();
+        assertThat(myDisclosuresPage.getListOfTableColumns()).contains(columnName);
+    }
+
+    @Then("^I assert that Pending Disclosures List contains two columns with name \"(.*)\" on My Disclosures screen$")
+    public void iAssertThatPendingDisclosuresListContainsTwoColumnsWithNameOnMyDisclosuresScreen(String columnsName) {
+        myDisclosuresPage = MyDisclosuresPage.initMyDisclosuresPage();
+        int occurrences = Collections.frequency(myDisclosuresPage.getListOfTableColumns(), columnsName);
+        assertThat(occurrences).isEqualTo(2);
+    }
+
+    @Then("^I assert that table contains hyperlink in cell for \"(.*)\" column on My Disclosures screen$")
+    public void iAssertThatTableContainsHyperlinkInCellForColumnOnMyDisclosuresScreen(String columnName) {
+        myDisclosuresPage = MyDisclosuresPage.initMyDisclosuresPage();
+        assertThat(myDisclosuresPage.isHyperlinkPresent(columnName)).isTrue();
+    }
+
+    @When("^I click on hyperlink from \"(.*)\" column on My Disclosures screen$")
+    public void iClickOnHyperlinkFromColumnOnMyDisclosuresScreen(String columnName) {
+        myDisclosuresPage = MyDisclosuresPage.initMyDisclosuresPage();
+        myDisclosuresPage.clickOnLinkFromColumn(columnName);
+    }
+
+    @When("^I click on Back button on Common NetReveal screen$")
+    public void iClickOnBackButtonOnCommonNetRevealScreen() {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        commonNetRevealPage.getBackButton().click();
+    }
+
+    @When("^I save Disclosure ID values for first \"(.*)\" not locked disclosures on My Disclosures screen$")
+    public void iSaveDisclosureIdValuesForFirstNotLockedDisclosuresOnMyDisclosuresScreen(int number) {
+        myDisclosuresPage = MyDisclosuresPage.initMyDisclosuresPage();
+        myDisclosuresPage.saveFirstNotLockedDisclosureIds(number);
+    }
+
+    @When("^I select check boxes for saved disclosures on My Pending Disclosures screen$")
+    public void iSelectCheckBoxesForSavedDisclosuresOnMyPendingDisclosuresScreen() throws Exception {
+        myDisclosuresPage.selectCheckBoxesForSavedDisclosures();
+    }
+
+    @When("^I click on \"(.*)\" action button on My Pending Disclosures screen$")
+    public void iClickOnActionButtonOnMyPendingDisclosuresScreen(String buttonName) {
+        myDisclosuresPage = MyDisclosuresPage.initMyDisclosuresPage();
+        myDisclosuresPage.clickActionButton(buttonName);
+    }
+
+    @When("^I select \"(.*)\" from Reason dropdown on Submit Disclosure For Rework screen$")
+    public void iSelectFromReasonDropdownOnSubmitDisclosureForReworkScreen(String option) {
+        eimSubmitDisclosureForReworkPage = EimSubmitDisclosureForReworkPage.initEimSubmitDisclosureForReworkPage();
+        eimSubmitDisclosureForReworkPage.selectReason(option);
+    }
+
+    @When("^I enter a comment \"(.*)\" and submit on Submit Disclosure For Rework screen$")
+    public void iEnterACommentAndSubmitOnSubmitDisclosureForReworkScreen(String text) {
+        eimSubmitDisclosureForReworkPage = EimSubmitDisclosureForReworkPage.initEimSubmitDisclosureForReworkPage();
+        eimSubmitDisclosureForReworkPage.enterCommentAndSubmit(text);
+    }
+
+    @Then("^I assert that saved Disclosure Ids are not present anymore on My Pending Disclosures screen$")
+    public void iAssertThatSavedDisclosureIdsAreNotPresentAnymoreOnMyPendingDisclosuresScreen() throws Exception {
+        for (Object disclosureId : ScenarioDataContainer.getInstance().getValues(disclosureIds)) {
+            assertThat(myDisclosuresPage.getDisclosuresIds()).doesNotContain(disclosureId.toString());
+        }
+    }
+
+    @When("^I select \"(.*)\" from Reason dropdown on Decline Disclosure screen$")
+    public void iSelectFromReasonDropdownOnDeclineDisclosureScreen(String option) {
+        eimDeclineDisclosurePage = EimDeclineDisclosurePage.initEimDeclineDisclosurePage();
+        eimDeclineDisclosurePage.selectReason(option);
+    }
+
+    @When("^I enter a comment \"(.*)\" and submit on Decline Disclosure screen$")
+    public void iEnterACommentAndSubmitOnDeclineDisclosureScreen(String text) {
+        eimDeclineDisclosurePage = EimDeclineDisclosurePage.initEimDeclineDisclosurePage();
+        eimDeclineDisclosurePage.enterCommentAndSubmit(text);
+    }
+
+    @When("^I save case name values for first \"(.*)\" not locked disclosures on My Disclosures screen$")
+    public void iSaveCaseNameValuesForFirstNotLockedDisclosuresOnMyDisclosuresScreen(int number) {
+        myDisclosuresPage = MyDisclosuresPage.initMyDisclosuresPage();
+        myDisclosuresPage.saveFirstNotLockedCasesNames(number);
+    }
+
+    @When("^I click on Search Disclosures button on My Pending Disclosures screen$")
+    public void iClickOnSearchDisclosuresButtonOnMyPendingDisclosuresScreen() {
+        myDisclosuresPage = MyDisclosuresPage.initMyDisclosuresPage();
+        myDisclosuresPage.clickSearchDisclosuresButton();
+    }
+
+    @Then("^I search and assert that saved disclosures statuses are \"(.*)\" on Search Disclosures screen$")
+    public void iSearchAndAssertThatSavedDisclosuresIDsStatusesAreOnSearchDisclosuresScreen(
+            String status) throws Exception {
+        eimSearchDisclosuresPage = EimSearchDisclosuresPage.initEimSearchDisclosuresPage();
+
+        for (Object caseName : ScenarioDataContainer.getInstance().getValues(casesNames)) {
+            eimSearchDisclosuresPage.searchForSavedCase(caseName.toString());
+            for (Object disclosureId : ScenarioDataContainer.getInstance().getValues(disclosureIds)) {
+                assertThat(eimSearchDisclosuresPage.getDisclosuresIds()).contains(disclosureId.toString());
+                assertThat(eimSearchDisclosuresPage.getStatusOfDisclosure(disclosureId.toString())).isEqualTo(status);
+            }
+        }
+    }
+
+    @Then("^I search and assert that cases statuses of saved disclosures are \"(.*)\" on Search Disclosures screen$")
+    public void iSearchAndAssertThatSavedDisclosuresIDsCasesStatusesAreOnSearchDisclosuresScreen(String status)
+            throws Exception {
+        eimSearchDisclosuresPage = EimSearchDisclosuresPage.initEimSearchDisclosuresPage();
+
+        for (Object caseName : ScenarioDataContainer.getInstance().getValues(casesNames)) {
+            eimSearchDisclosuresPage.searchForSavedCase(caseName.toString());
+            for (Object disclosureId : ScenarioDataContainer.getInstance().getValues(disclosureIds)) {
+                assertThat(eimSearchDisclosuresPage.getDisclosuresIds()).contains(disclosureId.toString());
+                eimSearchDisclosuresPage.openCase(disclosureId.toString());
+
+                assertThat(eimSearchDisclosuresPage.getPageFooter()).contains("CaseDetails");
+
+                caseDetailsAmlPage = CaseDetailsAmlPage.initCaseDetailsAmlPage();
+                assertThat(caseDetailsAmlPage.getStatus()).isEqualTo(status);
+                commonNetRevealPage.getBackButton().click();
+            }
+        }
+    }
+
+    @When("^I save user credentials for current disclosure on Search Disclosures screen$")
+    public void iSaveUserCredentialsForCurrentDisclosureOnSearchDisclosuresScreen() {
+        eimSearchDisclosuresPage = EimSearchDisclosuresPage.initEimSearchDisclosuresPage();
+        eimSearchDisclosuresPage.saveCreatedByValue();
+    }
+
+    @When("^I click on \"(.*)\" button on Search Disclosures screen$")
+    public void iClickOnButtonOnSearchDisclosuresScreen(String buttonName) {
+        eimSearchDisclosuresPage = EimSearchDisclosuresPage.initEimSearchDisclosuresPage();
+        eimSearchDisclosuresPage.clickButton(buttonName);
+    }
+
+    @When("^I click on \"(.*)\" button on My Notifications screen$")
+    public void iClickOnSentItemsButtonOnMyNotificationsScreen(String buttonName) {
+        myNotificationsPage = MyNotificationsPage.initMyNotificationsPage();
+        myNotificationsPage.clickButton(buttonName);
+    }
+
+    @Then("^I assert that notification was sent to saved user on Sent Notifications screen$")
+    public void iAssertThatNotificationWasSentToSavedUserOnSentNotificationsScreen() throws Exception {
+        sentNotificationsPage = SentNotificationsPage.initSentNotificationsPage();
+        assertThat(sentNotificationsPage.getValuesFromToUserColumn())
+                .contains(ScenarioDataContainer.getInstance().getValue(disclosureCreator));
+    }
+
+    @Then("^I assert that sent notification contains \"(.*)\" text on Sent Notifications screen$")
+    public void iAssertThatSentNotificationContainsTextOnSentNotificationsScreen(String text) {
+        sentNotificationsPage = SentNotificationsPage.initSentNotificationsPage();
+        assertThat(sentNotificationsPage.getValuesFromFirstLineOfNotificationTextColumn()).contains(text);
+    }
+
+    @When("^I select \"(.*)\" from Reason dropdown on Approve Disclosure screen$")
+    public void iSelectFromReasonDropdownOnApproveDisclosureScreen(String option) {
+        eimApproveDisclosurePage = EimApproveDisclosurePage.initEimApproveDisclosurePage();
+        eimApproveDisclosurePage.selectReason(option);
+    }
+
+    @When("^I enter a comment \"(.*)\" and submit on Approve Disclosure screen$")
+    public void iEnterACommentAndSubmitOnApproveDisclosureScreen(String text) {
+        eimApproveDisclosurePage = EimApproveDisclosurePage.initEimApproveDisclosurePage();
+        eimApproveDisclosurePage.enterCommentAndSubmit(text);
+    }
+
+    @Then("^I assert that disclosures table contains columns with following names on My Disclosures screen:$")
+    public void iAssertThatDisclosuresTableContainsColumnsWithFollowingNamesOnMyDisclosuresScreen(DataTable dataTable) {
+        myDisclosuresPage = MyDisclosuresPage.initMyDisclosuresPage();
+        List<String> columns = dataTable.asList(String.class);
+        columns.forEach(column -> assertThat(myDisclosuresPage.getListOfTableColumns()).contains(column));
+    }
+
+    @Then("^I assert that toolbar contains buttons with following names on My Disclosures screen:$")
+    public void iAssertThatToolbarContainsButtonsWithFollowingNamesOnMyDisclosuresScreen(DataTable dataTable) {
+        myDisclosuresPage = MyDisclosuresPage.initMyDisclosuresPage();
+        List<String> buttons = dataTable.asList(String.class);
+        buttons.forEach(button -> assertThat(myDisclosuresPage.getListOfToolbarButtons()).contains(button));
+    }
+
+    @Then("^I assert that table contains hyperlinks in cells for following columns on My Disclosures screen:$")
+    public void iAssertThatTableContainsHyperlinksInCellsForFollowingColumnsOnMyDisclosuresScreen(DataTable dataTable) {
+        myDisclosuresPage = MyDisclosuresPage.initMyDisclosuresPage();
+        List<String> columnNames = dataTable.asList(String.class);
+        columnNames.forEach(column -> assertThat(myDisclosuresPage.isHyperlinkPresent(column)).isTrue());
     }
 }

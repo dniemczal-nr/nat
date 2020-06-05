@@ -56,7 +56,7 @@ Feature: Standard lists screen
       | Created Between (From) | 01/01/2018             |
       | Active/Inactive        | Active                 |
       | Message ID             | EBE000320-1694#HIT     |
-    Then I see at least one alert in Matching Alerts section
+    Then I see at least one alert in Matching Alerts section on All Alerts screen
     When I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Standard Lists"
     When I click on link with text: "EU Country list"
@@ -78,3 +78,5 @@ Feature: Standard lists screen
       | Active/Inactive        | Active                 |
       | Message ID             | EBE000320-1694#NOHIT   |
     Then I can't see any alerts in Matching Alerts section on All Alerts screen
+    And I am on Main Menu
+    And I log out

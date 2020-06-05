@@ -1,5 +1,8 @@
 package com.netreveal.support;
 
+import com.netreveal.support.glue.LoginHelper;
+import com.netreveal.support.pages.*;
+
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
@@ -21,9 +24,17 @@ public class SimpleSupport {
     private CreateCase createCase;
     private EimSearchAlerts eimSearchAlerts;
     private EimSearchCases eimSearchCases;
+    private MyAlerts myAlerts;
     private UserRole userRole;
     private UserGroup userGroup;
     private StandardListRow standardListRow;
+    private EimSearchSubjects eimSearchSubjects;
+    private EimSearchTransactions eimSearchTransactions;
+    private EimSearchAccounts eimSearchAccounts;
+    private CreateOrEditDisclosure createOrEditDisclosure;
+    private EimSearchDisclosures eimSearchDisclosures;
+    private EimSubmitDisclosure eimSubmitDisclosure;
+    private EimAuditLogSearch eimAuditLogSearch;
 
     public static String setUploadDir(String dir) {
         switch (dir) {
@@ -50,6 +61,19 @@ public class SimpleSupport {
             String field = aList.get("field");
             String value = aList.get("value");
             user.setValues(field, value);
+        }
+    }
+
+    public MyAlerts getMyAlerts() {
+        return myAlerts;
+    }
+
+    public void setMyAlerts(List<Map<String, String>> list) {
+        myAlerts = new MyAlerts();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            myAlerts.setValues(field, value);
         }
     }
 
@@ -170,6 +194,71 @@ public class SimpleSupport {
         }
     }
 
+    public EimSearchSubjects getEimSearchSubjects() {
+        return eimSearchSubjects;
+    }
+
+    public void setEimSearchSubjects(List<Map<String, String>> list) {
+        eimSearchSubjects = new EimSearchSubjects();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            eimSearchSubjects.setValues(field, value);
+        }
+    }
+
+    public EimSearchTransactions getEimSearchTransactions() {
+        return eimSearchTransactions;
+    }
+
+    public void setEimSearchTransactions(List<Map<String, String>> list) {
+        eimSearchTransactions = new EimSearchTransactions();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            eimSearchTransactions.setValues(field, value);
+        }
+    }
+
+    public EimSearchAccounts getEimSearchAccounts() {
+        return eimSearchAccounts;
+    }
+
+    public void setEimSearchAccounts(List<Map<String, String>> list) {
+        eimSearchAccounts = new EimSearchAccounts();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            eimSearchAccounts.setValues(field, value);
+        }
+    }
+
+    public EimAuditLogSearch getEimAuditLogSearch() {
+        return eimAuditLogSearch;
+    }
+
+    public void setEimAuditLogSearch(List<Map<String, String>> list) {
+        eimAuditLogSearch = new EimAuditLogSearch();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            eimAuditLogSearch.setValues(field, value);
+        }
+    }
+
+    public CreateOrEditDisclosure getCreateOrEditDisclosure() {
+        return createOrEditDisclosure;
+    }
+
+    public void setCreateOrEditDisclosure(List<Map<String, String>> list) {
+        createOrEditDisclosure = new CreateOrEditDisclosure();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            createOrEditDisclosure.setValues(field, value);
+        }
+    }
+
     public UserRole getUserRole() {
         return userRole;
     }
@@ -209,29 +298,29 @@ public class SimpleSupport {
         }
     }
 
-    public MatchExclusionRule getMatchExclusionRule() {
-        return matchExclusionRule;
+    public EimSearchDisclosures getEimSearchDisclosures() {
+        return eimSearchDisclosures;
     }
 
-    public void setMatchExclusionRule(List<Map<String, String>> list) {
-        matchExclusionRule = new MatchExclusionRule();
+    public void setEimSearchDisclosures(List<Map<String, String>> list) {
+        eimSearchDisclosures = new EimSearchDisclosures();
         for (Map<String, String> aList : list) {
             String field = aList.get("field");
             String value = aList.get("value");
-            matchExclusionRule.setValues(field, value);
+            eimSearchDisclosures.setValues(field, value);
         }
     }
 
-    public MatchExclusionRuleSet getMatchExclusionRuleSet() {
-        return matchExclusionRuleSet;
+    public EimSubmitDisclosure getEimSubmitDisclosure() {
+        return eimSubmitDisclosure;
     }
 
-    public void setMatchExclusionRuleSet(List<Map<String, String>> list) {
-        matchExclusionRuleSet = new MatchExclusionRuleSet();
+    public void setEimSubmitDisclosure(List<Map<String, String>> list) {
+        eimSubmitDisclosure = new EimSubmitDisclosure();
         for (Map<String, String> aList : list) {
             String field = aList.get("field");
             String value = aList.get("value");
-            matchExclusionRuleSet.setValues(field, value);
+            eimSubmitDisclosure.setValues(field, value);
         }
     }
 
@@ -263,5 +352,9 @@ public class SimpleSupport {
                 break;
             }
         }
+    }
+
+    public LoginHelper getLoginHelper() {
+        return new LoginHelper();
     }
 }

@@ -1,15 +1,15 @@
 package com.netreveal.pages.menuItems.backOffice;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import com.netreveal.support.Utils;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
-public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
-    public static CustomersPage initCustomersPage() {
-        return new CustomersPage().get();
-    }
+import java.util.List;
+import java.util.Map;
 
+public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     @FindBy(id = "EIM_SearchCustomer__EIM_SearchCustomerName_7")
     private WebElement customerNameField;
 
@@ -33,6 +33,16 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
 
     @FindBy(id = "EIM_CustomerAlerts_AllAlerts_interactiveListTable_processing")
     private WebElement allAlertsTableProcessing;
+
+    @FindBy(xpath = "//table[contains(@id, 'Disclosure')]//tbody")
+    private WebElement disclosuresTableBody;
+
+    @FindBy(xpath = "//table[contains(@id, 'Disclosure')]//thead")
+    private WebElement disclosuresTableHead;
+
+    public static CustomersPage initCustomersPage() {
+        return new CustomersPage().get();
+    }
 
     public boolean verifyCustomerExists(String customerName) {
         waits.waitForElementToBeClickable(customerNameField);
@@ -65,5 +75,16 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         descriptionFilter.sendKeys(description);
         descriptionFilter.sendKeys(Keys.ENTER);
         waits.waitForElementInvisibility(allAlertsTableProcessing);
+    }
+
+    public List<String> getDisclosuresTableColumns() {
+        waits.waitForElementVisibility(disclosuresTableHead);
+        return Utils.getColumnNamesFromTable(disclosuresTableHead);
+    }
+
+    public List<Map<String, String>> getCommonRowsFromDisclosureTable(List<Map<String, String>> expected) {
+        waits.waitForElementVisibility(disclosuresTableBody);
+        List<Map<String, String>> tableAsMaps = Utils.getMapsFromTable(disclosuresTableBody, disclosuresTableHead);
+        return utils.getCommonRowsFromTwoMapLists(tableAsMaps, expected);
     }
 }

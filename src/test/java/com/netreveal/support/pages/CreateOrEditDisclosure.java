@@ -1,15 +1,15 @@
-package com.netreveal.support;
+package com.netreveal.support.pages;
 
-public class UserRole {
-    private String name;
-    private String description;
+public class CreateOrEditDisclosure {
+    private String script = "";
+    private String description = "";
 
     public void setValues(String field, String value) {
         switch (field) {
-            case "Name":
-                name = value;
+            case "Script":
+                script = value;
                 break;
-            case "Description":
+            case "Explanation / Description":
                 description = value;
                 break;
             default:
@@ -17,8 +17,8 @@ public class UserRole {
         }
     }
 
-    public String getName() {
-        return name;
+    public String getScript() {
+        return script;
     }
 
     public String getDescription() {
