@@ -209,6 +209,32 @@ public class SimpleSupport {
         }
     }
 
+    public MatchExclusionRule getMatchExclusionRule() {
+        return matchExclusionRule;
+    }
+
+    public void setMatchExclusionRule(List<Map<String, String>> list) {
+        matchExclusionRule = new MatchExclusionRule();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            matchExclusionRule.setValues(field, value);
+        }
+    }
+
+    public MatchExclusionRuleSet getMatchExclusionRuleSet() {
+        return matchExclusionRuleSet;
+    }
+
+    public void setMatchExclusionRuleSet(List<Map<String, String>> list) {
+        matchExclusionRuleSet = new MatchExclusionRuleSet();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            matchExclusionRuleSet.setValues(field, value);
+        }
+    }
+
     public Date dateYesterday() {
         Calendar calendar = Calendar.getInstance();
         calendar.add(Calendar.DATE, -1);
