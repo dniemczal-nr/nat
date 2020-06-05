@@ -45,6 +45,7 @@ Feature: Creates users and assign to them groups and queues
       | test_aml_entity_alert_supervisor_AT | Test1234% | Test1234%        | AML        | Supervisor_AT        | 02        |
       | test_aml_alert_supervisor_AT        | Test1234% | Test1234%        | AML Coe    | Alert Supervisor_AT  | 02        |
       | test_it_admin_AT                    | Test1234% | Test1234%        | IT         | Admin_AT             | 02        |
+      | test_group_compliance_AT            | Test1234% | Test1234%        | Group      | Compliance_AT        | 02        |
 
   @UsersCreation
   Scenario Outline: Assign appropriate queues for "<Username>" user

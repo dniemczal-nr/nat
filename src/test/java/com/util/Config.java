@@ -384,6 +384,14 @@ public class Config {
         return getProperty(sUserDataTestEntityAlertSupervisorUserPassword, false);
     }
 
+    public static String getUserDataTestGroupComplianceUserName() {
+        return getProperty(sUserDataTestGroupComplianceUsername, false);
+    }
+
+    public static String getUserDataTestGroupComplianceUserPassword() {
+        return getProperty(sUserDataTestGroupComplianceUserPassword, false);
+    }
+
     public static String getUserDataTestPassword() {
         return getProperty(sUserDataTestPassword, false);
     }
