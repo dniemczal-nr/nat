@@ -10,9 +10,6 @@ import org.openqa.selenium.support.FindBys;
 import java.util.List;
 
 public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
-    public static AllCasesPage initAllCasesPage() {
-        return new AllCasesPage().get();
-    }
 
     @FindBy(id = "Search_spanicon")
     private WebElement searchButton;
@@ -103,6 +100,10 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
 
     @FindBys(@FindBy(xpath = "//td[contains(@class,'ORG_UNIT')]"))
     private List<WebElement> orgUnitValuesInCasesTable;
+
+    public static AllCasesPage initAllCasesPage() {
+        return new AllCasesPage().get();
+    }
 
     public void clickSearch() {
         searchButton.click();

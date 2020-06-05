@@ -10,10 +10,6 @@ import java.util.Map;
 
 public class GroupDetailsPage extends CommonNetRevealPage<GroupDetailsPage> {
 
-    public static GroupDetailsPage initGroupDetailsPage() {
-        return new GroupDetailsPage().get();
-    }
-
     @FindBy(xpath = "//a[contains(@id,'GroupRolestab')]")
     private WebElement rolesTab;
 
@@ -46,6 +42,10 @@ public class GroupDetailsPage extends CommonNetRevealPage<GroupDetailsPage> {
 
     @FindBys(@FindBy(xpath = "//td[contains(@class,'ROLE_NAME')]"))
     private List<WebElement> roleValuesInRolesTable;
+
+    public static GroupDetailsPage initGroupDetailsPage() {
+        return new GroupDetailsPage().get();
+    }
 
     public void goToRolesTab() {
         waits.waitForElementToBeClickableAndClick(rolesTab);

@@ -17,10 +17,6 @@ import static com.netreveal.support.ScenarioDataContainer.Property.*;
 
 public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
-    public static AllAlertsPage initAllAlertsPage() {
-        return new AllAlertsPage().get();
-    }
-
     @FindBy(id = "Search_spanicon")
     private WebElement searchButton;
 
@@ -152,6 +148,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     @FindBys(@FindBy(xpath = "//td[contains(@class,'ORGUNIT')]"))
     private List<WebElement> orgUnitValuesInAlertsTable;
+
+    public static AllAlertsPage initAllAlertsPage() {
+        return new AllAlertsPage().get();
+    }
 
     public void clickSearch() {
         searchButton.click();

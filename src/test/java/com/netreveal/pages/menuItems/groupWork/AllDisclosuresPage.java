@@ -6,12 +6,12 @@ import org.openqa.selenium.support.FindBy;
 
 public class AllDisclosuresPage extends CommonNetRevealPage<AllDisclosuresPage> {
 
+    @FindBy(xpath = "//select[contains(@id,\"ORGUNIT_CODE\")]")
+    private WebElement organizationUnitDropdown;
+
     public static AllDisclosuresPage initAllDisclosuresPage() {
         return new AllDisclosuresPage().get();
     }
-
-    @FindBy(xpath = "//select[contains(@id,\"ORGUNIT_CODE\")]")
-    private WebElement organizationUnitDropdown;
 
     public void chooseElementFromOrgUnit(String value) {
         utils.selectElementByVisibleText(organizationUnitDropdown, value);

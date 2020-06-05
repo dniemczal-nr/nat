@@ -15,6 +15,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 public class StandardListsPage extends CommonNetRevealPage<StandardListsPage> {
+
     @FindBy(xpath = "//table[contains(@id, 'StdList_listTable')]/tbody")
     private WebElement listDataTableBody;
 

@@ -9,10 +9,6 @@ import org.openqa.selenium.support.FindBy;
 
 public class UserPage extends CommonNetRevealPage<UserPage> {
 
-    public static UserPage initUserPage() {
-        return new UserPage().get();
-    }
-
     @FindBy(xpath = "//table[contains(@id, \"interactiveListTable\")]")
     private WebElement interactiveListTable;
 
@@ -26,6 +22,10 @@ public class UserPage extends CommonNetRevealPage<UserPage> {
     private WebElement firstLoginOnUsersList;
 
     private Waits waits = new Waits();
+
+    public static UserPage initUserPage() {
+        return new UserPage().get();
+    }
 
     public void waitForProcessingToFinish() {
         try {

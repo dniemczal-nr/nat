@@ -9,10 +9,6 @@ import org.openqa.selenium.support.FindBy;
 
 public class CreateUserPage extends CommonNetRevealPage<CreateUserPage> {
 
-    public static CreateUserPage initCreateUserPage() {
-        return new CreateUserPage().get();
-    }
-
     @FindBy(id = "base_UserCreateSection__base_Users_Login")
     private WebElement loginField;
 
@@ -32,6 +28,10 @@ public class CreateUserPage extends CommonNetRevealPage<CreateUserPage> {
     private WebElement saveButton;
 
     private Waits waits = new Waits();
+
+    public static CreateUserPage initCreateUserPage() {
+        return new CreateUserPage().get();
+    }
 
     public UserDetailsPage saveCreatedUser() {
         clickSaveButton();

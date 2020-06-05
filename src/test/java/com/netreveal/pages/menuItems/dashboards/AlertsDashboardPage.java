@@ -10,10 +10,6 @@ import java.util.stream.Collectors;
 
 public class AlertsDashboardPage extends CommonNetRevealPage<AlertsDashboardPage> {
 
-    public static AlertsDashboardPage initAlertsDashboardPage() {
-        return new AlertsDashboardPage().get();
-    }
-
     @FindBy(xpath = "//a[contains(@id, 'AlertsDashboardAlertAttributes') and img[contains(@src, 'plus')]]")
     private WebElement revealAlertAttributesButton;
 
@@ -22,6 +18,10 @@ public class AlertsDashboardPage extends CommonNetRevealPage<AlertsDashboardPage
 
     @FindBys(@FindBy(xpath = "//div[contains(@id,'OrganizationUnit')]/div/div/ul/li"))
     private List<WebElement> orgUnitDropdownValues;
+
+    public static AlertsDashboardPage initAlertsDashboardPage() {
+        return new AlertsDashboardPage().get();
+    }
 
     public List<String> getListOfElementsFromOrgUnitDropdown() {
         if (utils.isElementPresent(revealAlertAttributesButton)) {

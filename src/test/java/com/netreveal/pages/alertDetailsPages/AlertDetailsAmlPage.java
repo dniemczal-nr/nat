@@ -9,9 +9,6 @@ import org.openqa.selenium.support.FindBy;
 import java.util.List;
 
 public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
-    public static AlertDetailsAmlPage initAlertDetailsAmlPage() {
-        return new AlertDetailsAmlPage().get();
-    }
 
     @FindBy(xpath = "//input[contains(@id, 'TimePeriod')]")
     private WebElement timePeriodFilter;
@@ -99,6 +96,10 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
 
     @FindBy(xpath = "//span[contains(@class, 'OrgUnit') and not(label)]")
     private WebElement orgUnitValue;
+
+    public static AlertDetailsAmlPage initAlertDetailsAmlPage() {
+        return new AlertDetailsAmlPage().get();
+    }
 
     public String getFirstMatchingTimePeriod() {
         return firstMatchingTimePeriod.getText();

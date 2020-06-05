@@ -16,9 +16,6 @@ import static com.netreveal.support.ScenarioDataContainer.Property.casesNames;
 import static com.netreveal.support.ScenarioDataContainer.Property.disclosureIds;
 
 public class MyDisclosuresPage extends CommonNetRevealPage<MyDisclosuresPage> {
-    public static MyDisclosuresPage initMyDisclosuresPage() {
-        return new MyDisclosuresPage().get();
-    }
 
     @FindBy(xpath = "//tr[contains(@id, 'HeaderRow')]")
     private WebElement tableHeaderRow;
@@ -43,6 +40,10 @@ public class MyDisclosuresPage extends CommonNetRevealPage<MyDisclosuresPage> {
 
     @FindBy(xpath = "//table[contains(@id, 'Disclosures')]")
     private WebElement disclosuresTable;
+
+    public static MyDisclosuresPage initMyDisclosuresPage() {
+        return new MyDisclosuresPage().get();
+    }
 
     public List<String> getListOfToolbarButtons() {
         By buttons = By.xpath("//div[@id = 'topButtons-NORDEIM_MyPendingDisclosures']/a/span");

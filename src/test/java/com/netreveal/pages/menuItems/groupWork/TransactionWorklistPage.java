@@ -13,10 +13,6 @@ import java.util.stream.Collectors;
 
 public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWorklistPage> {
 
-    public static TransactionWorklistPage initTransactionWorklistPage() {
-        return new TransactionWorklistPage().get();
-    }
-
     @FindBy(xpath = "//a[@class=\"minMaxButton\"]")
     private WebElement maximiseAndMinimiseButton;
 
@@ -88,6 +84,10 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
 
     @FindBys(@FindBy(xpath = "//td[contains(@class,'ORG_UNIT_ID')]"))
     private List<WebElement> orgUnitValuesInTransactionsTable;
+
+    public static TransactionWorklistPage initTransactionWorklistPage() {
+        return new TransactionWorklistPage().get();
+    }
 
     private void maximiseTransactionWorklistParametersSection() {
         waits.waitForElementToBeClickableAndClick(maximiseAndMinimiseButton);

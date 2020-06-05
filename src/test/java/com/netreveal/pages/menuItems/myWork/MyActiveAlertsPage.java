@@ -10,9 +10,6 @@ import org.openqa.selenium.support.FindBys;
 import java.util.List;
 
 public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> {
-    public static MyActiveAlertsPage initMyActiveAlertsPage() {
-        return new MyActiveAlertsPage().get();
-    }
 
     @FindBy(xpath = "//span[contains(@id, \"EIM_buttonSection_14_context_alertEIM_Toolbar_Item_ContextSwitch_Alert\")]")
     private WebElement viewButton;
@@ -161,6 +158,10 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
 
     @FindBys(@FindBy(xpath = "//td[contains(@class,'ORGUNIT')]"))
     private List<WebElement> orgUnitValuesInAlertsTable;
+
+    public static MyActiveAlertsPage initMyActiveAlertsPage() {
+        return new MyActiveAlertsPage().get();
+    }
 
     public String getActualViewName() {
         return viewButton.getText();

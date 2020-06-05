@@ -9,6 +9,7 @@ import org.openqa.selenium.support.FindBys;
 import java.util.List;
 
 public class MyActiveCasesPage extends CommonNetRevealPage<MyActiveCasesPage> {
+
     @FindBy(xpath = "//input[contains(@id, 'MyCases_NAME')]")
     private WebElement caseNameInput;
 

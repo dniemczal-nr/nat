@@ -14,10 +14,6 @@ import java.util.List;
 
 public class AllScreeningBatchesPage extends CommonNetRevealPage<AllScreeningBatchesPage> {
 
-    public static AllScreeningBatchesPage initAllScreeningBatchesPage() {
-        return new AllScreeningBatchesPage().get();
-    }
-
     @FindBy(id = "WLM_batch_DataSource_EimInt_tokenised_dropdown_WLM_Active"
             + "WLMBatchesFilter_EimInt_select_tokenised_chosen")
     private WebElement dataSourceField;
@@ -64,6 +60,10 @@ public class AllScreeningBatchesPage extends CommonNetRevealPage<AllScreeningBat
 
     @FindBys(@FindBy(xpath = "//td[contains(@class,'ORG_UNIT')]"))
     private List<WebElement> orgUnitValuesInBatchesTable;
+
+    public static AllScreeningBatchesPage initAllScreeningBatchesPage() {
+        return new AllScreeningBatchesPage().get();
+    }
 
     /**
      * @param source (Generic Transaction, SWIFT, SWIFT_MX_SEPA_IN, Subject)

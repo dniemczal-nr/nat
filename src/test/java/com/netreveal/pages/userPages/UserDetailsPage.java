@@ -12,10 +12,6 @@ import java.util.List;
 
 public class UserDetailsPage extends CommonNetRevealPage<UserDetailsPage> {
 
-    public static UserDetailsPage initUserDetailPage() {
-        return new UserDetailsPage().get();
-    }
-
     private static final String LIST_TABLE_WRAPPER = "#base_UserDetailRoles_interactiveListTable_wrapper";
 
     @FindBy(id = "base_UserDetailRolestab")
@@ -64,6 +60,10 @@ public class UserDetailsPage extends CommonNetRevealPage<UserDetailsPage> {
     private List<WebElement> orgUnitValuesInRolesTable;
 
     private Waits waits = new Waits();
+
+    public static UserDetailsPage initUserDetailPage() {
+        return new UserDetailsPage().get();
+    }
 
     private void selectElementByVisibleText(WebElement elementDropdown, String value) {
         Select dropdown = new Select(elementDropdown);

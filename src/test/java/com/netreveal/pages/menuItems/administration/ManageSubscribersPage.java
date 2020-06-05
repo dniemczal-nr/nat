@@ -9,9 +9,6 @@ import org.openqa.selenium.support.ui.Select;
 import java.util.List;
 
 public class ManageSubscribersPage extends CommonNetRevealPage<ManageSubscribersPage> {
-    public static ManageSubscribersPage initManageSubscribersPage() {
-        return new ManageSubscribersPage().get();
-    }
 
     @FindBy(id = "wqr_search_for_users_section__wqr_user_name_field")
     private WebElement userNameField;
@@ -39,6 +36,10 @@ public class ManageSubscribersPage extends CommonNetRevealPage<ManageSubscribers
 
     private static final String sCandidateQueuesTableXpath = "//table[@id=\"wqr_candidate_queues_section_listTable\"]//"
             + "tbody";
+
+    public static ManageSubscribersPage initManageSubscribersPage() {
+        return new ManageSubscribersPage().get();
+    }
 
     private void selectElementByVisibleText(WebElement elementDropdown, String value) {
         Select dropdown = new Select(elementDropdown);

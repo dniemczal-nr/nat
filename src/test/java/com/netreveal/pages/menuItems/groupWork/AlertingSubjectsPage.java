@@ -9,10 +9,6 @@ import java.util.List;
 
 public class AlertingSubjectsPage extends CommonNetRevealPage<AlertingSubjectsPage> {
 
-    public static AlertingSubjectsPage initAlertingSubjectsPage() {
-        return new AlertingSubjectsPage().get();
-    }
-
     @FindBy(xpath = "//table[contains(@id, \"interactiveListTable\")]")
     private WebElement alertingSubjectsTable;
 
@@ -36,6 +32,10 @@ public class AlertingSubjectsPage extends CommonNetRevealPage<AlertingSubjectsPa
 
     @FindBys(@FindBy(xpath = "//td[contains(@class,'ORGANIZATION_UNIT')]"))
     private List<WebElement> orgUnitValuesInAlertingSubjectsTable;
+
+    public static AlertingSubjectsPage initAlertingSubjectsPage() {
+        return new AlertingSubjectsPage().get();
+    }
 
     public void showOrgUnitColumn() {
         if (!utils.isElementPresent(orgUnitTextField)) {

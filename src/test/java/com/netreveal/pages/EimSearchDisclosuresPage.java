@@ -12,6 +12,7 @@ import java.util.stream.Collectors;
 import static com.netreveal.support.ScenarioDataContainer.Property.disclosureCreator;
 
 public class EimSearchDisclosuresPage extends CommonNetRevealPage<EimSearchDisclosuresPage> {
+
     @FindBy(xpath = "//table[contains(@id, 'Disclosures')]//tbody")
     private WebElement matchingDisclosures;
 

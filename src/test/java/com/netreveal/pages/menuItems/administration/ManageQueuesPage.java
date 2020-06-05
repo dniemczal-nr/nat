@@ -6,12 +6,12 @@ import org.openqa.selenium.support.FindBy;
 
 public class ManageQueuesPage extends CommonNetRevealPage<ManageQueuesPage> {
 
+    @FindBy(xpath = "//select[contains(@id, \"ORGANIZATION_ID\")]")
+    private WebElement orgUnitDropdown;
+
     public static ManageQueuesPage initManageQueuesPage() {
         return new ManageQueuesPage().get();
     }
-
-    @FindBy(xpath = "//select[contains(@id, \"ORGANIZATION_ID\")]")
-    private WebElement orgUnitDropdown;
 
     public void chooseElementFromOrgUnitDropdown(String value) {
         utils.selectElementByVisibleText(orgUnitDropdown, value);
