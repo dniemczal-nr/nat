@@ -40,9 +40,8 @@ Feature: Tests changes on All Alerts screen
   @FromAXAWithLove
   @TestCaseId:TESTAUTOAI-316
   @AXAGC-187
-  @AXAGC-1448
-  Scenario Outline: Check if customer details page entered from Alert Details page has implemented changes
-    When I log into NetReveal as "<USER>"
+  Scenario: Check if customer details page entered from Alert Details page has implemented changes
+    When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
     Then I assert that the screen ID of the page contains: "EIM_Customer_Search"
@@ -95,7 +94,58 @@ Feature: Tests changes on All Alerts screen
     And I assert that button to export to CSV is present on Customer Operations Personal page
     And I log out
 
-    Examples:
-      | USER                  |
-      | admin                 |
-      | test_cdd_investigator |
+  @FromAXAWithLove
+  @TestCaseId:TESTAUTOAI-316
+  @AXAGC-1448
+  Scenario: Check if customer details page entered from Alert Details page has implemented changes
+    When I log into NetReveal as "test_cdd_investigator"
+    And I am on Main Menu
+    And I open menu item: "Back Office->Subjects->Customers"
+    Then I assert that the screen ID of the page contains: "EIM_Customer_Search"
+    And I search for customer that has highest number of operations on Customer Search page
+    And I click on first customer name link on Customer Search page
+    Then I assert that the screen ID of the page contains: "INS__PersonalCustomerSummary"
+    When I select "Operations" tab on Personal Customer Summary screen
+    Then I assert that the screen ID of the page contains: "INS_Customer_OpsPersonal"
+    And I assert that following tabs are present on Customer Operations Personal page:
+      | Summary      |
+      | Alerts       |
+      | Content      |
+      | Subjects     |
+      | CDD Risk     |
+      | Exemptions   |
+      | Monitors     |
+      | Events       |
+      | Audit Log    |
+      | Applications |
+      | Network      |
+    And I assert that following tabs are not present on Customer Operations Personal page:
+      | Transactions    |
+      | CB Transactions |
+      | Cards           |
+      | Accounts        |
+    And I assert that values of fields Operations For and Customer Category are in correct format on Customer Operations Personal page
+    And I assert that following sections are present on Customer Operations Personal page:
+      | Search for Operations |
+      | Customer Operations   |
+    And I am providing and submitting a search criteria on Customer Operations Personal page:
+      | field                       | value      |
+      | Operation Date Between From | 01/01/2009 |
+    And I assert that section Customer Operations contains following fields or table titles on Customer Operations Personal page:
+      | Total Operations Amount Selected        |
+      | Total CREDIT Operations Amount Selected |
+      | Total DEBIT Operations Amount Selected  |
+      | Total Operations Number Selected        |
+      | Total CREDIT Operations Number Selected |
+      | Total DEBIT Operations Number Selected  |
+      | Total operations amount per day         |
+      | Number of operations per day            |
+      | Role(s)                                 |
+      | Policy(ies)                             |
+      | Operation Type                          |
+      | Payment Method                          |
+      | Foreign Operations                      |
+      | IBAN                                    |
+    And I assert that listed operations have hyperlinks on Customer Operations Personal page
+    And I assert that button to export to CSV is present on Customer Operations Personal page
+    And I log out
