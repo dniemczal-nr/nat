@@ -10,25 +10,6 @@ import static org.awaitility.Awaitility.await;
 
 public class Queries {
 
-    private String swiftBasicQuery = "from "
-            + "check_definition cd, "
-            + "wlm_rule_alert wra, "
-            + "alerting_transaction1 at, "
-            + "alert_match am, "
-            + "check_reason cr, "
-            + "list_check lc, "
-            + "LIST_WITH_DATA_SOURCE_CHECK lwdsc, "
-            + "LIST_INDEX li "
-            + "where "
-            + "cd.id=wra.check_definition_id "
-            + "and wra.transaction_id=at.id "
-            + "and am.wlm_rule_alert_id=wra.id "
-            + "and am.check_reason_id=cr.id "
-            + "and cr.id=lc.check_reason_id "
-            + "and lc.id=lwdsc.list_check_id "
-            + "and lwdsc.list_index_id=li.id "
-            + "and lc.check_definition_id=cd.id ";
-
     private String sepaBatchBasicQuery = "from "
             + "check_definition cd, "
             + "wlm_rule_alert wra, "
@@ -49,6 +30,24 @@ public class Queries {
             + "and lc.id = lwdsc.list_check_id "
             + "and lwdsc.list_index_id = li.id "
             + "and lc.check_definition_id = cd.id ";
+    private String swiftBasicQuery = "from "
+            + "check_definition cd, "
+            + "wlm_rule_alert wra, "
+            + "alerting_transaction1 at, "
+            + "alert_match am, "
+            + "check_reason cr, "
+            + "list_check lc, "
+            + "LIST_WITH_DATA_SOURCE_CHECK lwdsc, "
+            + "LIST_INDEX li "
+            + "where "
+            + "cd.id=wra.check_definition_id "
+            + "and wra.transaction_id=at.id "
+            + "and am.wlm_rule_alert_id=wra.id "
+            + "and am.check_reason_id=cr.id "
+            + "and cr.id=lc.check_reason_id "
+            + "and lc.id=lwdsc.list_check_id "
+            + "and lwdsc.list_index_id=li.id "
+            + "and lc.check_definition_id=cd.id ";
 
     public List<String> getSwiftRealTimeAlertIndexNameFromDb(String transactionReference) throws SQLException {
         List<String> dbIndexNameResultList = new ArrayList<>();
@@ -491,5 +490,24 @@ public class Queries {
             }
         }
         return roles > 0;
+    }
+
+    public boolean isDisclosureFilledByUser(String disclosureId, String username) throws SQLException {
+        String strSelect = "SELECT COUNT(*) FROM WORKFLOW_ACTION_LOG wal\n"
+                + "JOIN WORKFLOW_STATUSES ws on wal.TOSTATUS_ID = ws.id\n"
+                + "JOIN V_USERS_LIST ul on ul.USER_ID = wal.USERID\n"
+                + "WHERE wal.ENTITY_NAME = 'Disclosure_NORD'\n"
+                + "AND ws.NAME = 'Disclosed'\n"
+                + "AND ul.USER_NAME like '" + username + " '\n"
+                + "AND wal.ENTITY_KEY = '" + disclosureId + "'";
+        int rows = 0;
+        try (Connection connection = DatabaseConnection.getConnection()) {
+            PreparedStatement stmt = connection.prepareStatement(strSelect);
+            ResultSet resultSet = stmt.executeQuery();
+            while (resultSet.next()) {
+                rows = resultSet.getInt("COUNT(*)");
+            }
+        }
+        return rows > 0;
     }
 }

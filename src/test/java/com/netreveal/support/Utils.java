@@ -24,13 +24,6 @@ import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
-import java.io.*;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.time.LocalDate;
-import java.util.*;
-import java.util.stream.Collectors;
 import javax.jms.*;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
@@ -42,6 +35,14 @@ import javax.xml.transform.stream.StreamResult;
 import javax.xml.xpath.XPath;
 import javax.xml.xpath.XPathConstants;
 import javax.xml.xpath.XPathFactory;
+import java.io.*;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.*;
+import java.util.stream.Collectors;
 
 import static com.util.Config.getNordeaQaPassword;
 import static com.util.Config.getNordeaQaUsername;
@@ -49,9 +50,8 @@ import static java.lang.Thread.sleep;
 
 public class Utils extends BasePage<Utils> {
 
-    private Waits waits = new Waits();
-
     private Hashtable<String, String> replacementContainer = new Hashtable<>();
+    private Waits waits = new Waits();
 
     public static List<Map<String, String>> getMapsFromTable(WebElement table, WebElement tableHead) {
         List<Map<String, String>> rows = new LinkedList<>();
@@ -559,5 +559,19 @@ public class Utils extends BasePage<Utils> {
             }
         }
         return commonRows;
+    }
+
+    public List<String> getListOfWebElementText(List<WebElement> l) {
+        return l.stream().map(WebElement::getText).collect(Collectors.toList());
+    }
+
+    public List<String> getDatesInAscOrder(List<WebElement> dates, String pattern) {
+        waits.waitForElementVisibility(dates.get(0));
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern(pattern);
+        return dates.stream()
+                .map(x -> LocalDate.parse(x.getText(), formatter))
+                .sorted()
+                .map(formatter::format)
+                .collect(Collectors.toList());
     }
 }

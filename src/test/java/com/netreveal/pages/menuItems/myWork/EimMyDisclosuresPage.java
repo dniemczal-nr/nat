@@ -13,6 +13,11 @@ import static com.netreveal.support.ScenarioDataContainer.Property.caseName;
 import static com.netreveal.support.ScenarioDataContainer.Property.disclosureId;
 
 public class EimMyDisclosuresPage extends CommonNetRevealPage<EimMyDisclosuresPage> {
+    @FindBy(xpath = "//td[contains(@class, 'dateCreated')]")
+    private List<WebElement> dateCreatedColumnsValues;
+
+    @FindBy(xpath = "//th[contains(@class, 'dateCreated')]")
+    private WebElement dateCreatedHeader;
 
     @FindBy(xpath = "//table[contains(@id, 'Disclosure')]//tbody")
     private WebElement disclosureTable;
@@ -71,5 +76,24 @@ public class EimMyDisclosuresPage extends CommonNetRevealPage<EimMyDisclosuresPa
         System.out.println(scenarioDataContainer.getValue(caseName));
         disclosureTable.findElement(By.xpath("//td[contains(@class, 'caseName')]//a[text()='"
                 + scenarioDataContainer.getValue(caseName) + "']")).click();
+    }
+
+    public boolean isColumnAndValuesInAscOrder(String columnName) {
+        boolean isOrdered;
+        switch (columnName) {
+            case "Create Date":
+                isOrdered = isColumnOrdered(dateCreatedHeader);
+                isOrdered &= utils.getDatesInAscOrder(dateCreatedColumnsValues, "DD/MM/yyyy")
+                        .equals(utils.getListOfWebElementText(dateCreatedColumnsValues));
+                break;
+            default:
+                return false;
+        }
+        return isOrdered;
+    }
+
+    private boolean isColumnOrdered(WebElement column) {
+        waits.waitForElementVisibility(column);
+        return utils.isElementPresent(column.findElement(By.xpath(".//a/img[contains(@alt, 'Asc')]")));
     }
 }

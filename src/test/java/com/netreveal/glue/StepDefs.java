@@ -2548,4 +2548,26 @@ public class StepDefs {
         List<String> columnNames = dataTable.asList(String.class);
         columnNames.forEach(column -> assertThat(myDisclosuresPage.isHyperlinkPresent(column)).isTrue());
     }
+
+    @Then("^I can see all disclosures in matching disclosures are filled by \"(.*)\" on Eim Search Disclosures screen$")
+    public void iCanSeeAllDisclosuresInMatchingDisclosuresAreFilledByOnEimSearchDisclosuresScreen(String username)
+            throws SQLException {
+        eimSearchDisclosuresPage = EimSearchDisclosuresPage.initEimSearchDisclosuresPage();
+        Queries queries = new Queries();
+        for (String disclosureId : eimSearchDisclosuresPage.getDisclosuresIds()) {
+            assertThat(queries.isDisclosureFilledByUser(disclosureId, username)).isTrue();
+        }
+    }
+
+    @Then("^I see that disclosures are in asc order by \"(.*)\" column on My Pending Disclosures$")
+    public void iSeeThatDisclosuresAreInAscOrderByColumnOnMyPendingDisclosures(String columnName) {
+        eimMyDisclosuresPage = EimMyDisclosuresPage.initEimMyDisclosuresPage();
+        assertThat(eimMyDisclosuresPage.isColumnAndValuesInAscOrder(columnName)).isTrue();
+    }
+
+    @Then("^I see that disclosures are in asc order by \"(.*)\" column on My Previous Disclosures screen$")
+    public void iSeeThatDisclosuresAreInAscOrderByColumnOnMyPreviousDisclosuresScreen(String columnName) {
+        eimMyDisclosuresPage = EimMyDisclosuresPage.initEimMyDisclosuresPage();
+        assertThat(eimMyDisclosuresPage.isColumnAndValuesInAscOrder(columnName)).isTrue();
+    }
 }
