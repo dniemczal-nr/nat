@@ -1404,4 +1404,10 @@ public class StepDefs {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         alertDetailsPage.expandPeopleAndDatesSection();
     }
+
+    @Then("^I assert that there is no error message on Common NetReveal page$")
+    public void iAssertThatThereIsNoErrorMessageOnCommonNetRevealPage() {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        assertThat(commonNetRevealPage.isErrorOrWarningMessagePresent()).isFalse();
+    }
 }

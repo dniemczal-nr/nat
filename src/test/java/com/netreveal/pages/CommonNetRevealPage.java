@@ -40,6 +40,9 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     @FindBy(xpath = "//a[contains(@title, 'Refresh')]")
     private WebElement refreshButton;
 
+    @FindBy(xpath = "(//div[contains(@class, 'error' ) or contains(@class, 'warning')])")
+    private WebElement errorOrWarningMessage;
+
     public ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     public Utils utils = new Utils();
     public Waits waits = new Waits();
@@ -128,5 +131,9 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
             }
             waits.waitForElementToBeClickableAndClick(element);
         }
+    }
+
+    public boolean isErrorOrWarningMessagePresent() {
+        return utils.isElementPresent(errorOrWarningMessage);
     }
 }
