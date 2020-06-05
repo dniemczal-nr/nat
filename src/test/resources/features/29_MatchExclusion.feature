@@ -77,7 +77,7 @@ Feature: 29 Match Exclusion
       | Created Between (From) | 01/01/2000             |
       | Active/Inactive        | Active                 |
       | Message ID             | MATCHEXCLUSIONTEST#003 |
-    And I open the first not locked alert from the search results list
+    And I open the first not locked alert from the search results list on All Alerts screen
     Then I see following data in All Matches section on alert details screen:
       | Match Exclusions | Check Name                       | Match Data                                              |
       | N                | DUMMY_59_Free_Text_Match_85      | 59_na = Hui Mun Kim Free Text Match >= 85% Hui Mun Kim  |
@@ -169,7 +169,7 @@ Feature: 29 Match Exclusion
       | Created Between (From) | 01/01/2000             |
       | Active/Inactive        | Active                 |
       | Message ID             | MATCHEXCLUSIONTEST#001 |
-    And I open the first not locked alert from the search results list
+    And I open the first not locked alert from the search results list on All Alerts screen
     Then I see following data in All Matches section on alert details screen:
       | Match Exclusions | Check Name                       | Match Data                                                          |
       | Y                | DUMMY_59_Free_Text_Match_85      | 59_na = Ramchandra Gandhi Free Text Match >= 85% Ramchandra Gandhi  |
@@ -218,7 +218,7 @@ Feature: 29 Match Exclusion
       | Created Between (From) | 01/01/2000             |
       | Active/Inactive        | Active                 |
       | Message ID             | MATCHEXCLUSIONTEST#005 |
-    And I open the first not locked alert from the search results list
+    And I open the first not locked alert from the search results list on All Alerts screen
     And I open first match exclusion pop up on SWIFT alert details screen
     Then I can see following match exclusion in popup on SWIFT alert details screen
       | Match Data      | Exclusion Flag |
@@ -274,7 +274,7 @@ Feature: 29 Match Exclusion
       | Created Between (From) | 01/01/2000             |
       | Active/Inactive        | Active                 |
       | Message ID             | MATCHEXCLUSIONTEST#006 |
-    And I open the first not locked alert from the search results list
+    And I open the first not locked alert from the search results list on All Alerts screen
     Then I see following data in All Matches section on alert details screen:
       | Match Exclusions | Check Name                     | Match Data                                                                    |
       | Y                | DUMMY_59_Free_Text_Match_85    | 59_na = Zulkarnaen Ramchandra Gandhi Free Text Match >= 85% Ramchandra Gandhi |
@@ -323,7 +323,7 @@ Feature: 29 Match Exclusion
       | Created Between (From) | 01/01/2000             |
       | Active/Inactive        | Active                 |
       | Message ID             | MATCHEXCLUSIONTEST#004 |
-    And I open the first not locked alert from the search results list
+    And I open the first not locked alert from the search results list on All Alerts screen
     Then I see following data in All Matches section on alert details screen:
       | Match Exclusions | Check Name                       | Match Data                                                  |
       | Y                | DUMMY_59_Restrictive_Exact_Match | 59_na = Cheng-Yu Tsai Restrictive Exact Match Cheng-Yu Tsai |
@@ -370,7 +370,7 @@ Feature: 29 Match Exclusion
       | Created Between (From) | 01/01/2000   |
       | Active/Inactive        | Active       |
       | Message ID             | <Message ID> |
-    And I open the first not locked alert from the search results list
+    And I open the first not locked alert from the search results list on All Alerts screen
     Then I see following data in All Matches section on alert details screen:
       | Match Exclusions | Check Name                               | Match Data   |
       | Y                | DUMMY_50_Concatenated_Free_Text_Match_85 | <Match Data> |
@@ -385,4 +385,4 @@ Feature: 29 Match Exclusion
       | [EBE000320-575]MePrefixInfixSuffixSubstring.txt | EBE000320-575#MePrefixInfixSuffixSubstring | 50_na = XFlorenceXXX StoreyX Concatenated Free Text Match >= 85% Florence Storey  | XFlorenceXXX StoreyX  |
       | [EBE000320-575]MePrefixSubstring.txt            | EBE000320-575#MePrefixSubstring            | 50_na = PREFIXFlorence Storey Concatenated Free Text Match >= 85% Florence Storey | PREFIXFlorence Storey |
       | [EBE000320-575]MeSplited.txt                    | EBE000320-575#MeSplited                    | 50_na = Flo ren ce Stor ey Concatenated Free Text Match >= 85% Florence Storey    | Flo ren ce Stor ey    |
-      | [EBE000320-575]MeSuffixSubstring.txt            | EBE000320-575#MeSuffixSubstring            | 50_na = Florence StoreyXX Concatenated Free Text Match >= 85% Florence Storey     | Florence StoreyXX     | ł
+      | [EBE000320-575]MeSuffixSubstring.txt            | EBE000320-575#MeSuffixSubstring            | 50_na = Florence StoreyXX Concatenated Free Text Match >= 85% Florence Storey     | Florence StoreyXX     |

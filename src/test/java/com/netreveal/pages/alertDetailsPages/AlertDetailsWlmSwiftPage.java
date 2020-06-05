@@ -1,20 +1,19 @@
 package com.netreveal.pages.alertDetailsPages;
 
+import com.netreveal.support.Utils;
 import org.openqa.selenium.By;
 import org.openqa.selenium.InvalidArgumentException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
+import javax.rmi.CORBA.Util;
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSwiftPage> {
-    public static AlertDetailsWlmSwiftPage initAlertDetailsWlmSwiftPage() {
-        return new AlertDetailsWlmSwiftPage().get();
-    }
-
     @FindBy(xpath = "//div[contains(@id,\"outerSection\")][contains(@id,\"MessageDetails\")]")
     private WebElement alertDetailsSection;
 
@@ -92,6 +91,16 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
 
     @FindBy(id = "WLM_AlertDetails_Toolbar_1EIM_Toolbar_Item_1683_button_150")
     private WebElement toolbarMyCases;
+
+    @FindBy(id = "screenPopupContainer")
+    private WebElement screenPopupContainer;
+
+    @FindBy(xpath = "//div[contains(@id, 'WLM_AlertDetailsAllMatches_EimInt')]//thead[2]//tr[@role='row']")
+    private WebElement allMatchesTableHead;
+
+    public static AlertDetailsWlmSwiftPage initAlertDetailsWlmSwiftPage() {
+        return new AlertDetailsWlmSwiftPage().get();
+    }
 
     @Override
     public String getAlertsId() {
@@ -309,5 +318,48 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
         maximizeSection("All Matches Section");
         waits.waitForElementVisibility(By.xpath("//td[contains(@class, \"MATCH_OUTCOME\")]"));
         return !driver.findElements(By.xpath("//td[contains(@class, \"MATCH_OUTCOME\")][text()]")).isEmpty();
+    }
+
+    public List<WebElement> getListOfMatchDataFieldValue() {
+        utils.maximiseSection(allMatchesSection);
+        waits.waitForElementVisibility(allMatchesTable);
+        return allMatchesTable.findElements(By.xpath(".//td[contains(@class, \"MATCH_DATA\")]"));
+    }
+
+    public List<WebElement> getRowsOfAllMatchesTable() {
+        utils.maximiseSection(allMatchesSection);
+        waits.waitForElementVisibility(allMatchesTable);
+        return allMatchesTable.findElements(By.tagName("tr"));
+    }
+
+    public WebElement getAllMatchesTable() {
+        waits.waitForElementVisibility(allMatchesTable);
+        return allMatchesTable;
+    }
+
+    public WebElement getAllMatchesTableHead() {
+        waits.waitForElementVisibility(allMatchesTableHead);
+        return allMatchesTableHead;
+    }
+
+    public void openFirstMatchExclusionPopUp() {
+        waits.waitForElementVisibility(By.className("popupImg"));
+        allMatchesTable.findElements(By.className("popupImg")).get(0).click();
+        waits.waitForElementVisibility(screenPopupContainer);
+    }
+
+    public List<Map<String, String>> getCommonRowsInMatchTable(List<Map<String, String>> expected) {
+        utils.waitForTableProcessingToFinish();
+        waits.waitForElementVisibility(allMatchesTable);
+        List<Map<String, String>> matchesTable = Utils.getMapsFromTable(allMatchesTable, allMatchesTableHead);
+        return utils.getCommonRowsFromTwoMapLists(matchesTable, expected);
+    }
+
+    public List<Map<String, String>> getCommonRowsInMatchExclusionPopUp(List<Map<String, String>> expected) {
+        waits.waitForElementVisibility(screenPopupContainer);
+        List<Map<String, String>> popUpTableAsMaps = Utils.getMapsFromTable(
+                screenPopupContainer.findElement(By.xpath(".//table//tbody")),
+                screenPopupContainer.findElement(By.xpath(".//table//tr[contains(@id, 'Header')]")));
+        return utils.getCommonRowsFromTwoMapLists(popUpTableAsMaps, expected);
     }
 }

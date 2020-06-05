@@ -62,7 +62,7 @@ Feature: 28 Free Text Match
       | Created Between (From) | 01/01/2000   |
       | Active/Inactive        | Active       |
       | Message ID             | <Message Id> |
-    And I open the first not locked alert from the search results list
+    And I open the first not locked alert from the search results list on All Alerts screen
     Then I see a match in All Matches section with Check Name "<Check Name>" that Match Data column contains "<Match Data>"
     And I see a match in All Matches section with Check Name "<Check Name>" that Match Exclusion column equals "N"
     And I see that alert match score is equal to "<Score>" in the database:
@@ -107,7 +107,7 @@ Feature: 28 Free Text Match
       | Created Between (From) | 01/01/2000   |
       | Active/Inactive        | Active       |
       | Message ID             | <Message Id> |
-    And I open the first not locked alert from the search results list
+    And I open the first not locked alert from the search results list on All Alerts screen
     Then I don't see a match in All Matches section with Check Name "<Check Name>" that Match Data column contains "<Match Data>"
     And I am on Main Menu
     And I log out

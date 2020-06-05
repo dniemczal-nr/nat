@@ -1,4 +1,4 @@
-package com.netreveal.support;
+package com.netreveal.support.pages;
 
 import org.apache.commons.lang3.RandomStringUtils;
 

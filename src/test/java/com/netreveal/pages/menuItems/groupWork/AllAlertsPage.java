@@ -601,4 +601,19 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
         waits.waitForElementToBeClickable(organizationUnitDropDown);
     }
+
+    public void openAlertFromAllAlertsScreen() {
+        findFirstAlert();
+    }
+
+    private void findFirstAlert() {
+        waits.waitForElementVisibility(alertsTable);
+        List<WebElement> tableRows = alertsTable.findElements(By.xpath(".//tr"));
+        if (tableRows.size() > 0) {
+            tableRows.get(0).findElement(By.xpath(".//td[3]/a")).click();
+        } else {
+            throw new IllegalStateException("Alerts not found");
+        }
+    }
+
 }

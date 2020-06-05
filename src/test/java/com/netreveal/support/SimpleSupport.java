@@ -35,6 +35,9 @@ public class SimpleSupport {
     private EimSearchDisclosures eimSearchDisclosures;
     private EimSubmitDisclosure eimSubmitDisclosure;
     private EimAuditLogSearch eimAuditLogSearch;
+    private MatchExclusionRule matchExclusionRule;
+    private MatchExclusionRuleSet matchExclusionRuleSet;
+
 
     public static String setUploadDir(String dir) {
         switch (dir) {
@@ -321,6 +324,32 @@ public class SimpleSupport {
             String field = aList.get("field");
             String value = aList.get("value");
             eimSubmitDisclosure.setValues(field, value);
+        }
+    }
+
+    public MatchExclusionRule getMatchExclusionRule() {
+        return matchExclusionRule;
+    }
+
+    public void setMatchExclusionRule(List<Map<String, String>> list) {
+        matchExclusionRule = new MatchExclusionRule();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            matchExclusionRule.setValues(field, value);
+        }
+    }
+
+    public MatchExclusionRuleSet getMatchExclusionRuleSet() {
+        return matchExclusionRuleSet;
+    }
+
+    public void setMatchExclusionRuleSet(List<Map<String, String>> list) {
+        matchExclusionRuleSet = new MatchExclusionRuleSet();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            matchExclusionRuleSet.setValues(field, value);
         }
     }
 
