@@ -21,7 +21,7 @@ Feature: 48 All Disclosures Screen
     And I am on Main Menu
     And I open menu item: "Group Work->All Disclosures"
     And I switch All Disclosures screen view to "<View>"
-    Then I see the following values in the Organization Unit dropdown on the All Disclosures screen:
+    Then I assert that I see the following values in the Organization Unit dropdown on the All Disclosures screen:
       | Nordea Bank Denmark                |
       | Nordea Bank Denmark - CBB          |
       | Nordea Bank Denmark - Employee     |

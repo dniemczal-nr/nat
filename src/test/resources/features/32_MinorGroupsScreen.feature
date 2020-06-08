@@ -36,6 +36,6 @@ Feature: 32 Minor Groups Screen
       | field         | value                  |
       | Type/Sub-Type | Filtering Transactions |
     And I select first case and save it's identifier on Eim Search Cases screen
-    Then I see case with saved identifier in Matching cases on Minor Group Details screen
+    Then I assert that I see case with saved identifier in Matching cases on Minor Group Details screen
     And I am on Main Menu
     And I log out

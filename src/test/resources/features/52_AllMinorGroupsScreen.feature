@@ -20,7 +20,7 @@ Feature: 52 All Minor Groups Screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Minor Groups"
-    Then I see the following values in the Organization Unit dropdown on the All Minor Groups screen:
+    Then I assert that I see the following values in the Organization Unit dropdown on the All Minor Groups screen:
       | Nordea Bank Denmark                |
       | Nordea Bank Denmark - CBB          |
       | Nordea Bank Denmark - Employee     |

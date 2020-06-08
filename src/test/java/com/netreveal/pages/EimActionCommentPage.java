@@ -18,14 +18,14 @@ public class EimActionCommentPage extends CommonNetRevealPage<EimActionCommentPa
     private WebElement goToCaseDetails;
 
     @FindBy(xpath = "//textarea[contains(@id,\"ReasonAndComment\")]")
-    private WebElement addCommentField;
+    private WebElement commentField;
 
     @FindBy(xpath = "//span[@id=\"Save_spanicon\"]")
     private WebElement saveButton;
 
     public void workflowAddComment(String comment) {
-        waits.waitForElementVisibility(addCommentField);
-        addCommentField.sendKeys(comment);
+        waits.waitForElementVisibility(commentField);
+        commentField.sendKeys(comment);
         if (utils.isElementPresent(goToCaseDetails)) {
             goToCaseDetails.click();
         } else if (utils.isElementPresent(stayOnThisAlert)) {
@@ -35,8 +35,8 @@ public class EimActionCommentPage extends CommonNetRevealPage<EimActionCommentPa
     }
 
     public void workflowAddCommentDefaultOptions(String comment) {
-        waits.waitForElementVisibility(addCommentField);
-        addCommentField.sendKeys(comment);
+        waits.waitForElementVisibility(commentField);
+        commentField.sendKeys(comment);
         saveButton.click();
     }
 

@@ -30,7 +30,7 @@ Feature: 21 My Alerts Screen
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     And I switch My Alerts screen view to "<View>"
-    Then I don't see "<Action>" button in Matching Alerts section on "<View>" view on My Alerts screen
+    Then I assert that I don't see "<Action>" button in Matching Alerts section on "<View>" view on My Alerts screen
     And I am on Main Menu
     And I log out
 
@@ -76,7 +76,7 @@ Feature: 21 My Alerts Screen
       | Active/Inactive        | Active     |
       | Type/Sub-Type          | AML        |
       | Alert Source           | SM         |
-      | Status | Triage|
+      | Status                 | Triage     |
     And I select Assign to me option for an unlocked alert on All Alerts screen
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
@@ -89,7 +89,7 @@ Feature: 21 My Alerts Screen
     And I search for "admin lastname" Name in Find User section on EIM Search User screen
     And I select "admin lastname" from search results list in Matching Users section on EIM Search User screen
     And I add comment in Action Comment Section and click Save button
-    Then The success message is displayed on the My Alerts screen
+    Then I assert that the success message is displayed on the My Alerts screen
     And I am on Main Menu
     And I log out
 
@@ -118,7 +118,7 @@ Feature: 21 My Alerts Screen
       | Status                 | <Status>               |
       | Type/Sub-Type          | Filtering Transactions |
       | Alert Source           | Real Time              |
-    Then I see "Assign" link in Matching Alerts section
+    Then I assert that I see "Assign" link in Matching Alerts section
     When I select an unlocked alert without "<Name>" value in Assigned to column on All Alerts screen
     And I click on "Assign" mass action button on My Alerts screen
     And I search for "<Name>" Name in Find User section on EIM Search User screen
@@ -134,7 +134,7 @@ Feature: 21 My Alerts Screen
     And I provide and submit a search criteria on My Alerts screen:
       | field                  | value      |
       | Created Between (From) | 01/01/2018 |
-    Then I see alert in status "<Status>" on My Alerts screen
+    Then I assert that I see alert in status "<Status>" on My Alerts screen
     And I am on Main Menu
     And I log out
 
@@ -179,7 +179,7 @@ Feature: 21 My Alerts Screen
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     And I switch My Alerts screen view to "<View>"
-    Then I don't see "<Action>" link in Matching Alerts section
+    Then I assert that I don't see "<Action>" link in Matching Alerts section
     And I am on Main Menu
     And I log out
 
@@ -213,7 +213,7 @@ Feature: 21 My Alerts Screen
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     And I switch My Alerts screen view to "<View>"
-    Then I don't see "<Actions>" button in Matching Alerts section on "<View>" view on My Alerts screen
+    Then I assert that I don't see "<Actions>" button in Matching Alerts section on "<View>" view on My Alerts screen
     And I am on Main Menu
     And I log out
 
@@ -260,7 +260,7 @@ Feature: 21 My Alerts Screen
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
-    Then I don't see "<Button>" button in Toolbar section on My Alerts screen
+    Then I assert that I don't see "<Button>" button in Toolbar section on My Alerts screen
     And I am on Main Menu
     And I log out
 
@@ -286,7 +286,7 @@ Feature: 21 My Alerts Screen
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     And I switch My Alerts screen view to "<View>"
-    Then I see the following values in the Organization Unit dropdown on the My Alerts screen:
+    Then I assert that I see the following values in the Organization Unit dropdown on the My Alerts screen:
       | Nordea Bank Denmark                |
       | Nordea Bank Denmark - CBB          |
       | Nordea Bank Denmark - Employee     |

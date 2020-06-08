@@ -29,6 +29,6 @@ Feature: 33 Users Groups
       | Description | test                 |
     And I click on link with text: "Group Members"
     And I add user "wlminvestigator" to group on Group Details screen
-    Then I see user "wlminvestigator" in Member Of list
+    Then I assert that I see user "wlminvestigator" in Member Of list
     And I am on Main Menu
     And I log out

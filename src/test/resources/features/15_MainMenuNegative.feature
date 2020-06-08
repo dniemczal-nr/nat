@@ -26,7 +26,7 @@ Feature: 15 Main Menu Negative
   Scenario Outline: 15-1 Verify that logged user cannot see Create Alert screen
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
-    And I cannot open menu item: "My Work->My Alerts->Create Alert"
+    Then I assert that I cannot open menu item: "My Work->My Alerts->Create Alert"
     And I log out
 
     Examples:
@@ -49,7 +49,7 @@ Feature: 15 Main Menu Negative
   Scenario Outline: 15-2 Verify that logged user cannot see Performance procedures menu item
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
-    And I cannot open menu item: "Performance procedures"
+    Then I assert that I cannot open menu item: "Performance procedures"
     And I log out
 
     Examples:
@@ -71,7 +71,7 @@ Feature: 15 Main Menu Negative
   Scenario Outline: 15-3 Verify that logged user can't see All E-Files menu item
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
-    And I cannot open menu item: "Group Work->All E-Files"
+    Then I assert that I cannot open menu item: "Group Work->All E-Files"
     And I log out
 
     Examples:
@@ -93,7 +93,7 @@ Feature: 15 Main Menu Negative
   Scenario Outline: 15-4 Verify that logged user can't see Events screen
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
-    And I cannot open menu item: "Back Office->Events"
+    Then I assert that I cannot open menu item: "Back Office->Events"
     And I log out
     Examples:
       | User Role                                     |
@@ -114,7 +114,7 @@ Feature: 15 Main Menu Negative
   Scenario Outline: 15-5 Verify that logged user can't see Cards screen
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
-    And I cannot open menu item: "Back Office->Cards"
+    Then I assert that I cannot open menu item: "Back Office->Cards"
     And I log out
     Examples:
       | User Role                                     |
@@ -135,7 +135,7 @@ Feature: 15 Main Menu Negative
   Scenario Outline: 15-6 Verify that logged user can't see All Minor Groups screen
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
-    And I cannot open menu item: "Group Work->All Minor Groups"
+    Then I assert that I cannot open menu item: "Group Work->All Minor Groups"
     And I log out
 
     Examples:
@@ -157,7 +157,7 @@ Feature: 15 Main Menu Negative
   Scenario Outline: 15-7 Verify that logged user can't see My Minor Groups screen
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
-    And I cannot open menu item: "My Work->My Minor Groups"
+    Then I assert that I cannot open menu item: "My Work->My Minor Groups"
     And I log out
 
     Examples:
@@ -179,7 +179,7 @@ Feature: 15 Main Menu Negative
   Scenario Outline: 15-8 Verify that logged user can't see Command And Control menu item
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
-    And I cannot open menu item: "Command And Control"
+    Then I assert that I cannot open menu item: "Command And Control"
     And I log out
 
     Examples:
@@ -200,7 +200,7 @@ Feature: 15 Main Menu Negative
   Scenario Outline: 15-9 Verify that logged user can't see Disclosures: Home screen
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
-    And I cannot open menu item: "Group Work->Disclosures: Home"
+    Then I assert that I cannot open menu item: "Group Work->Disclosures: Home"
     And I log out
 
     Examples:
@@ -222,7 +222,7 @@ Feature: 15 Main Menu Negative
   Scenario Outline: 15-10 Verify that logged user can't see All Disclosures screen
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
-    And I cannot open menu item: "Group Work->All Disclosures"
+    Then I assert that I cannot open menu item: "Group Work->All Disclosures"
     And I log out
 
     Examples:
@@ -244,7 +244,7 @@ Feature: 15 Main Menu Negative
   Scenario Outline: 15-11 Verify that logged user can't see My Disclosures menu item
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
-    And I cannot open menu item: "My Work->My Disclosures"
+    Then I assert that I cannot open menu item: "My Work->My Disclosures"
     And I log out
 
     Examples:
@@ -266,7 +266,7 @@ Feature: 15 Main Menu Negative
   Scenario Outline: 15-12 Verify that logged user can't see All Cases screen
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
-    And I cannot open menu item: "Group Work->All Cases"
+    Then I assert that I cannot open menu item: "Group Work->All Cases"
     And I log out
 
     Examples:
@@ -288,7 +288,7 @@ Feature: 15 Main Menu Negative
   Scenario Outline: 15-13 Verify that logged user can't see My Cases in menu
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
-    And I cannot open menu item: "My Work->My Cases"
+    Then I assert that I cannot open menu item: "My Work->My Cases"
     And I log out
 
     Examples:
@@ -310,7 +310,7 @@ Feature: 15 Main Menu Negative
   Scenario Outline: 15-14 Verify that logged user can't see Queuing and Routing menu item
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
-    And I cannot open menu item: "Administration->Queuing and Routing"
+    Then I assert that I cannot open menu item: "Administration->Queuing and Routing"
     And I log out
 
     Examples:
@@ -332,7 +332,7 @@ Feature: 15 Main Menu Negative
   Scenario Outline: 15-15 Verify that logged user can't see Dashboards menu item
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
-    And I cannot open menu item: "Dashboards"
+    Then I assert that I cannot open menu item: "Dashboards"
     And I log out
 
     Examples:
@@ -358,7 +358,7 @@ Feature: 15 Main Menu Negative
   Scenario Outline: 15-16 Verify that logged user with <User Role> role can't see <Menu item> menu items
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
-    Then I cannot open menu item: "<Menu Item>"
+    Then I assert that I cannot open menu item: "<Menu Item>"
     And I log out
 
     Examples:

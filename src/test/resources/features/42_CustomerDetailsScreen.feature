@@ -1,0 +1,61 @@
+#mvn clean verify -Dtags="@42" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@Cases
+@AML
+@Screens
+@42
+Feature: 42 Customer Details Screen
+
+  Background:
+    Given I open NetReveal Environment
+
+  @42-1
+  @Positive
+  @Disclosures
+  @DisclosureScreens
+  @Functional
+  @ignore
+  @NetReveal
+  @P2
+  @EBE000320-1218
+  @EBE000320-1872
+  @EBE000320-1878
+  Scenario: 42-1 Verify that Customer screens – Disclosures section contains expected elements
+    When I log into NetReveal as "AML Investigator"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Cases->Create Case"
+    When I create a new case with the following data:
+      | field             | value               |
+      | Name              | AutoTestCase[42-1]  |
+      | Description       | desc                |
+      | Type/Sub-Type     | AML                 |
+      | Organization Unit | Nordea Bank Finland |
+    Then I see "CFG-20009 - Workflow action completed" success message
+    When I click on link with text: "Subjects"
+    And I click on link with text: "Customers"
+    And I click on link customer to case icon on Case Details screen
+    And I provide and submit a search criteria on EIM Search Subjects screen:
+      | field         | value    |
+      | Customer Type | Personal |
+    And I select first matched customer and save its id on EIM Search Subjects screen
+    And I linked customer as "Main Subject" on Case Details screen
+    And In Key Actions section I click on "Create Disclosure" button on Case Details screen
+    And I create disclosure with following data on Create Disclosure screen:
+      | field                     | value              |
+      | Script                    | Case Narrative     |
+      | Explanation / Description | AutoTestDisc[42-1] |
+    Then I can see saved customer id in Main Subject column on Case Details screen
+    When I click on link with text: "Subjects"
+    And I open the first customer on Case Details screen
+    And I click on link with text: "Disclosures"
+    Then I can see following columns in disclosures table on Customer Details screen:
+      | Date Filed    |
+      | Disclosure ID |
+      | Form          |
+      | Main Subject  |
+      | Status        |
+    And I can see following data in disclosures section on Customer Details screen:
+      | Main Subject | Status         |
+      | Yes          | Disclosure New |
+    And I am on Main Menu
+    And I log out

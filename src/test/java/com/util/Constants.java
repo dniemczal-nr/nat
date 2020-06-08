@@ -5,6 +5,8 @@ public class Constants {
     public static final String propertyFileKey = "prop.file";
     public static final String appHostnameKey = "application.hostname";
     public static final String appPortKey = "application.port";
+    public static final String headlessKey = "headless";
+    public static final String gridUrlKey = "gridURL";
 
     public static final String sDefaultAppHostname = "IEDC1NKMDEVV0732";
     public static final String sDefaultAppPort = "9090";
@@ -40,6 +42,8 @@ public class Constants {
 
     public static final String sUserDataAdminUsername = "userDataAdminUsername";
     public static final String sUserDataAdminPassword = "userDataAdminPassword";
+    public static final String sUserDataMlroUsername = "userDataMlroUsername";
+    public static final String sUserDataMlroPassword = "userDataMlroPassword";
     public static final String sUserDataWlmRtL1Investigator4EyesOnUsername
             = "userDataWlmRtL1Investigator4EyesOnUsername";
     public static final String sUserDataWlmRtL1Investigator4EyesOnPassword

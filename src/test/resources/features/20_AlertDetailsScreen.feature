@@ -37,8 +37,8 @@ Feature: 20 Alert Details Screen
       | Active/Inactive        | Active          |
       | Data Source            | <Data Source>   |
     And I open the first not locked alert from the search results list on All Alerts screen
-    Then I don't see "My Cases button" on toolbar on Alert Details screen
-    And I don't see "Create New Case button" on toolbar on Alert Details screen
+    Then I assert that I don't see "My Cases button" on toolbar on Alert Details screen
+    And I assert that I don't see "Create New Case button" on toolbar on Alert Details screen
     And I am on Main Menu
     And I log out
 
@@ -72,9 +72,9 @@ Feature: 20 Alert Details Screen
       | Active/Inactive        | Active                 |
       | Message ID             | EBE000320-625#20-2     |
     And I open the first not locked alert from the search results list on All Alerts screen
-    Then I can see Related Alerts tab on Alert Details screen
+    Then I assert that I can see Related Alerts tab on Alert Details screen
     When I go to Related Alerts tab on Alert Details screen
-    Then I can see related alerts in the related alerts tab on Alert Details screen
+    Then I assert that I can see related alerts in the related alerts tab on Alert Details screen
     And I am on Main Menu
     And I log out
 
@@ -117,7 +117,7 @@ Feature: 20 Alert Details Screen
       | Case Identifier | c%    |
     And I select first case on Eim Search Cases screen
     And I add comment in Action Comment Section without changing Action on Save and click Save button
-    Then I see alert in status "<Status After>" on Alert Details screen
+    Then I assert that I see alert in status "<Status After>" on Alert Details screen
     And I am on Main Menu
     And I log out
 
@@ -165,7 +165,7 @@ Feature: 20 Alert Details Screen
       | Organization Unit | Nordea Bank Finland       |
     Then I assert that the title of the page contains: "<CaseName>"
     When I go to the previous screen by clicking Back button
-    Then I see alert in status "<Status After>" on Alert Details screen
+    Then I assert that I see alert in status "<Status After>" on Alert Details screen
     And I am on Main Menu
     And I log out
 
@@ -213,7 +213,7 @@ Feature: 20 Alert Details Screen
     And I open the first not locked alert from the search results list on All Alerts screen
     And I go to EIM: screen by clicking on "Link to Current Case" button on Alert Details screen
     And I add comment in Action Comment Section without changing Action on Save and click Save button
-    Then I see alert in status "<Status After>" on Alert Details screen
+    Then I assert that I see alert in status "<Status After>" on Alert Details screen
     And I am on Main Menu
     And I log out
 
@@ -255,7 +255,7 @@ Feature: 20 Alert Details Screen
     And I open the first not locked alert from the search results list on All Alerts screen
     And I go to EIM: screen by clicking on "<Action>" button on Alert Details screen
     And I add comment in Action Comment Section and click Save button
-    Then I see alert in status "<Status After>" on Alert Details screen
+    Then I assert that I see alert in status "<Status After>" on Alert Details screen
     And I am on Main Menu
     And I log out
 
@@ -311,12 +311,12 @@ Feature: 20 Alert Details Screen
     And In Key Actions section I click on "Close" button on Case Details screen
     And I add comment in Action Comment Section and click Save button
     And I go to the previous screen by clicking Back button
-    Then I see alert in status "Linked Closed" on Alert Details screen
+    Then I assert that I see alert in status "Linked Closed" on Alert Details screen
     When I open case related to the alert on Alert Details screen
     And In Key Actions section I click on "Re-Open" button on Case Details screen
     And I add comment in Action Comment Section and click Save button
     And I go to the previous screen by clicking Back button
-    Then I see alert in status "Linked" on Alert Details screen
+    Then I assert that I see alert in status "Linked" on Alert Details screen
     And I am on Main Menu
     And I log out
 
@@ -347,8 +347,8 @@ Feature: 20 Alert Details Screen
       | Type/Sub-Type          | AML        |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I edit alert by replacing "<Field>" field value with "<NewValue>" on Manual AML Alert Details screen
-    Then I see alert in status "<Status>" on Alert Details screen
-    And I see alert's "<Field>" field value equals "<NewValue>" on Manual AML Alert Details Screen
+    Then I assert that I see alert in status "<Status>" on Alert Details screen
+    And I assert that I see alert's "<Field>" field value equals "<NewValue>" on Manual AML Alert Details Screen
     And I am on Main Menu
     And I log out
 
@@ -394,7 +394,7 @@ Feature: 20 Alert Details Screen
       | Active/Inactive        | Active          |
       | Data Source            | <Data Source>   |
     And I open the first not locked alert from the search results list on All Alerts screen
-    Then I don't see "<Button>" button on Alert Details screen
+    Then I assert that I don't see "<Button>" button on Alert Details screen
     And I am on Main Menu
     And I log out
 
@@ -428,7 +428,7 @@ Feature: 20 Alert Details Screen
       | Status                 | <Status>          |
       | Type/Sub-Type          | AML               |
     And I open the first not locked alert from the search results list on All Alerts screen
-    Then Key Actions section is empty on Alert Details screen
+    Then I assert that Key Actions section is empty on Alert Details screen
     And I am on Main Menu
     And I log out
 
@@ -485,7 +485,7 @@ Feature: 20 Alert Details Screen
     And I go to Alert Details tab on Alert Details screen
     And I note down opened alertID on Alert Details screen
     And I provide outcome "Escalate to L2" for all matches
-    Then I see "Escalate" button in Key Actions section on Alert Details screen
+    Then I assert that I see "Escalate" button in Key Actions section on Alert Details screen
     When I go to EIM: screen by clicking on "Escalate" button on Alert Details screen
     And I select Get next alert Action on Save and save changes
     Then I assert that changed alert has now status "<Status After>" in the database
@@ -528,13 +528,13 @@ Feature: 20 Alert Details Screen
       | Active/Inactive        | Active          |
       | Status                 | <Status Before> |
     And I open the first not locked alert from the search results list on All Alerts screen
-    Then I see "<Button>" button in Key Actions section on Alert Details screen
+    Then I assert that I see "<Button>" button in Key Actions section on Alert Details screen
     When I go to EIM: screen by clicking on "<Button>" button on Alert Details screen
     And I add comment in Action Comment Section and click Save button
     And I search for "admin lastname" Name in Find User section on EIM Search User screen
     And I select "admin lastname" from search results list in Matching Users section on EIM Search User screen
-    Then I see that "admin lastname" is displayed in Assigned To field on Alert Details screen
-    And I see alert in status "<Status After>" on Alert Details screen
+    Then I assert that I see that "admin lastname" is displayed in Assigned To field on Alert Details screen
+    And I assert that I see alert in status "<Status After>" on Alert Details screen
     And I am on Main Menu
     And I log out
 
@@ -571,7 +571,7 @@ Feature: 20 Alert Details Screen
     And I open the first not locked alert from the search results list on All Alerts screen
     And I go to Alert Details tab on Alert Details screen
     And I note down opened alertID on Alert Details screen
-    Then I see "Release" button in Key Actions section on Alert Details screen
+    Then I assert that I see "Release" button in Key Actions section on Alert Details screen
     When I click on link with text: "Release"
     And I select Get next alert Action on Save and save changes
     Then I assert that changed alert has now status "<Status After>" in the database
@@ -618,7 +618,7 @@ Feature: 20 Alert Details Screen
       | Active/Inactive        | <Active/Inactive> |
       | Status                 | <Status>          |
     And I open the first not locked alert from the search results list on All Alerts screen
-    Then I cannot see "<Button>" button in Key Actions sections on Alert Details screen
+    Then I assert that I cannot see "<Button>" button in Key Actions sections on Alert Details screen
     And I am on Main Menu
     And I log out
 
@@ -686,9 +686,9 @@ Feature: 20 Alert Details Screen
       | Status                 | New                    |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I go to Notes tab on Alert Details screen
-    Then I can see the Add Note icon on Alert Details screen
+    Then I assert that I can see the Add Note icon on Alert Details screen
     When I click on Add a note to alert icon, populate text field with "Test" value on Add Note pop-up and save changes on Alert Details screen
-    Then A record "Test" is added in the Notes tab on Alert Details screen
+    Then I assert that a record "Test" is added in the Notes tab on Alert Details screen
     And I am on Main Menu
     And I log out
 
@@ -724,7 +724,7 @@ Feature: 20 Alert Details Screen
       | Active/Inactive        | Active                 |
       | Message ID             | EBE000320-625#20-16    |
     And I open the first not locked alert from the search results list on All Alerts screen
-    Then I can't see Related Alerts tab on Alert Details screen
+    Then I assert that I can't see Related Alerts tab on Alert Details screen
     And I am on Main Menu
     And I log out
 
@@ -762,12 +762,12 @@ Feature: 20 Alert Details Screen
     And I search for "admin lastname" Name in Find User section on EIM Search User screen
     And I select "admin lastname" from search results list in Matching Users section on EIM Search User screen
     And I add comment in Action Comment Section and click Save button
-    Then I see that "admin lastname" is displayed in Assigned To field on Alert Details screen
+    Then I assert that I see that "admin lastname" is displayed in Assigned To field on Alert Details screen
     When I go to EIM: screen by clicking on "Match" button on Alert Details screen
-    And Success message is displayed
-    And I go to EIM: screen by clicking on "Confirm" button on Alert Details screen
+    Then I assert that success message is displayed
+    When I go to EIM: screen by clicking on "Confirm" button on Alert Details screen
     And I add comment in Action Comment Section and click Save button
-    Then I see alert in status "Confirmed" on Alert Details screen
+    Then I assert that I see alert in status "Confirmed" on Alert Details screen
     And I am on Main Menu
     And I log out
 
@@ -797,9 +797,9 @@ Feature: 20 Alert Details Screen
     And I search for "admin lastname" Name in Find User section on EIM Search User screen
     And I select "admin lastname" from search results list in Matching Users section on EIM Search User screen
     And I add comment in Action Comment Section and click Save button
-    Then I see that "admin lastname" is displayed in Assigned To field on Alert Details screen
+    Then I assert that I see that "admin lastname" is displayed in Assigned To field on Alert Details screen
     When I go to EIM: screen by clicking on "Match" button on Alert Details screen
-    Then I see alert in status "Suspected" on Alert Details screen
+    Then I assert that I see alert in status "Suspected" on Alert Details screen
     And I am on Main Menu
     And I log out
 
@@ -837,9 +837,9 @@ Feature: 20 Alert Details Screen
       | Status                 | Closed by Risk Event Triage |
       | Type/Sub-Type          | AML - Suspicious Activity   |
       | Alert Source           | MANUAL                      |
-    Then I see at least one alert in Matching Alerts section on All Alerts screen
+    Then I assert that I see at least one alert in Matching Alerts section on All Alerts screen
     When I open the first not locked alert from the search results list on All Alerts screen
-    Then Key Actions section is empty on Alert Details screen
+    Then I assert that Key Actions section is empty on Alert Details screen
     And I am on Main Menu
     And I log out
 
@@ -865,7 +865,7 @@ Feature: 20 Alert Details Screen
       | Active/Inactive        | <Active/Inactive> |
       | Status                 | <Status>          |
     And I open the first not locked alert from the search results list on All Alerts screen
-    Then I cannot edit the alert's details on the Manual Alert Details screen
+    Then I assert that I cannot edit the alert's details on the Manual Alert Details screen
     And I am on Main Menu
     And I log out
 
@@ -923,7 +923,7 @@ Feature: 20 Alert Details Screen
       | Active/Inactive        | <Active/Inactive>         |
       | Status                 | <Status>                  |
     And I open the first not locked alert from the search results list on All Alerts screen
-    Then I see "<NumberOfActions>" Key Actions which cannot move an alert into the 'Closed by Risk Event Triage' status
+    Then I assert that I see "<NumberOfActions>" Key Actions which cannot move an alert into the 'Closed by Risk Event Triage' status
     And I am on Main Menu
     And I log out
 
@@ -965,7 +965,7 @@ Feature: 20 Alert Details Screen
       | Alert Source           | MANUAL          |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I select the "Cash" alert category on the Manual Alert Details screen
-    Then I see the following values in the Sub-Category dropdown on the Manual Alert Details screen:
+    Then I assert that I see the following values in the Sub-Category dropdown on the Manual Alert Details screen:
       | Large cash deposit amount(s)    |
       | Large cash withdrawal amount(s) |
       | Large volume of cash deposits   |
@@ -973,23 +973,23 @@ Feature: 20 Alert Details Screen
       | Multiple cash withdrawals       |
       | Unusual foreign exchange        |
     When I select the "Cheque" alert category on the Manual Alert Details screen
-    Then I see the following values in the Sub-Category dropdown on the Manual Alert Details screen:
+    Then I assert that I see the following values in the Sub-Category dropdown on the Manual Alert Details screen:
       | Large cheque transaction amount(s)      |
       | Large volume of cheque transactions     |
       | Multiple cheques from different sources |
     When I select the "Deposits" alert category on the Manual Alert Details screen
-    Then I see the following values in the Sub-Category dropdown on the Manual Alert Details screen:
+    Then I assert that I see the following values in the Sub-Category dropdown on the Manual Alert Details screen:
       | Deposit(s) from high risk country |
       | Multiple Branches                 |
       | Unusually high deposit volume     |
       | Unusually high deposit amount(s)  |
       | Unusual safe deposit box activity |
     When I select the "Other" alert category on the Manual Alert Details screen
-    Then I see the following values in the Sub-Category dropdown on the Manual Alert Details screen:
+    Then I assert that I see the following values in the Sub-Category dropdown on the Manual Alert Details screen:
       | Intended Use breach |
       | Tip off             |
     When I select the "Suspicious Presentation" alert category on the Manual Alert Details screen
-    Then I see the following values in the Sub-Category dropdown on the Manual Alert Details screen:
+    Then I assert that I see the following values in the Sub-Category dropdown on the Manual Alert Details screen:
       | Branch distant from customer address         |
       | Customer reluctant to provide information    |
       | Identification concerns                      |
@@ -1023,7 +1023,7 @@ Feature: 20 Alert Details Screen
       | Active/Inactive        | Active     |
       | Alert Source           | MANUAL     |
     And I open the first not locked alert from the search results list on All Alerts screen
-    Then I see the following values in the Organization Unit dropdown on the Manual Alert Details screen:
+    Then I assert that I see the following values in the Organization Unit dropdown on the Manual Alert Details screen:
       | Nordea Bank Denmark                |
       | Nordea Bank Denmark - CBB          |
       | Nordea Bank Denmark - Employee     |

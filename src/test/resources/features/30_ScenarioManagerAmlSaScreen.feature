@@ -26,12 +26,14 @@ Feature: 30 Scenario Manager AML SA Screen
     And I am on Main Menu
     And I open menu item: "Scenario Manager - AML Suspicious Activity->Scenario Manager"
     And I open production configuration on Aml Scenario Manager screen
-    Then I assert that I see "In Production" status message on Aml Scenario Manager screen
+    Then I assert that "In Production" status message is present on AML Scenario Manager screen
     When I open "Profiling" tab on Aml Scenario Manager screen
     And I open "For each Transaction record" panel on "Profiling" tab on Aml Scenario Manager screen
     And I select "<Profile Field>" from "For each Transaction record" panel on "Profiling" tab on Aml Scenario Manager screen
     And I hover over For the data labels on Aml Scenario Manager screen
-    Then I can see "<Data Label Condition>" in hovered for the data labels on Aml Sa Scenario Manager screen
+    Then I assert that I can see "<Data Label Condition>" in hovered for the data labels on Aml Sa Scenario Manager screen
+    And I am on Main Menu
+    And I log out
 
     Examples:
       | Profile Field                                          | Data Label Condition                                                                                                                                                                                              |
@@ -127,11 +129,13 @@ Feature: 30 Scenario Manager AML SA Screen
     And I am on Main Menu
     And I open menu item: "Scenario Manager - AML Suspicious Activity->Scenario Manager"
     And I open production configuration on Aml Scenario Manager screen
-    Then I assert that I see "In Production" status message on Aml Scenario Manager screen
+    Then I assert that "In Production" status message is present on AML Scenario Manager screen
     When I open "Detection" tab on Aml Scenario Manager screen
     And I open "For each Transaction record" panel on "Detection" tab on Aml Scenario Manager screen
     And I select "<Scenario Field>" from "For each Transaction record" panel on "Detection" tab on Aml Scenario Manager screen
-    Then I can see "<Data Label Condition>" in scenario applies to data labels on Aml Sa Scenario Manager screen
+    Then I assert that I can see "<Data Label Condition>" in scenario applies to data labels on Aml Sa Scenario Manager screen
+    And I am on Main Menu
+    And I log out
 
     Examples:
       | Scenario Field                                                                                       | Data Label Condition                                                                                                                                                                                             |
@@ -166,7 +170,9 @@ Feature: 30 Scenario Manager AML SA Screen
     When I open "Profiling" tab on Aml Scenario Manager screen
     And I open "For each Transaction record" panel on "Profiling" tab on Aml Scenario Manager screen
     And I select "<Profile Field>" from "For each Transaction record" panel on "Profiling" tab on Aml Scenario Manager screen
-    Then I can see "<Data Label Condition>" in for the data labels on Aml Sa Scenario Manager screen
+    Then I assert that I can see "<Data Label Condition>" in for the data labels on Aml Sa Scenario Manager screen
+    And I am on Main Menu
+    And I log out
 
     Examples:
       | Profile Field                                          | Data Label Condition                                                                                                                                                                                              |
@@ -186,7 +192,7 @@ Feature: 30 Scenario Manager AML SA Screen
       | PepCrossBorderCreditAmount                             | NOT(CreditCard OR Loro OR Nostro) AND PepCustomer AND CrossBorder AND Credit AND NOT(PepSmallAmount) AND NOT (Loan)                                                                                               |
       | PepCrossBorderCreditCount                              | NOT(CreditCard OR Loro OR Nostro) AND PepCustomer AND CrossBorder AND Credit AND NOT(PepSmallAmount) AND NOT (Loan)                                                                                               |
       | PepCrossBorderCreditMaximum                            | NOT(CreditCard OR Loro OR Nostro) AND PepCustomer AND CrossBorder AND Credit AND NOT(PepSmallAmount) AND NOT (Loan)                                                                                               |
-      | ADMCreditAmountBase                                    | NOT(CreditCard OR Loro OR Nostro) AND ADM AND ( CurrencyDKK OR CurrencyEUR OR CurrencyGBP OR CurrencyNOK OR CurrencySEK OR CurrencyUSD )                                                                          |
+      | ADMCreditAmountBase                                    | NOT(CreditCard OR Loro OR Nostro) AND ADM    AND  (  CurrencyDKK OR  CurrencyEUR OR  CurrencyGBP OR  CurrencyNOK OR  CurrencySEK OR  CurrencyUSD )                                                                |
       | StructuredWithdrawalAmount                             | NOT(CreditCard OR Loro OR Nostro) AND (AtmDebit OR TellerDebit) AND Debit AND StructuredLimit                                                                                                                     |
       | StructuredWithdrawalCount                              | NOT(CreditCard OR Loro OR Nostro) AND (AtmDebit OR TellerDebit) AND Debit AND StructuredLimit                                                                                                                     |
       | MobilePaymentCreditMonthlyAmount                       | MobilePayment AND Credit AND NOT (Loro OR Nostro OR LoroGlobalCashPool OR NostroGlobalCashPool)                                                                                                                   |
@@ -211,16 +217,16 @@ Feature: 30 Scenario Manager AML SA Screen
       | ExternalCreditAmount                                   | External AND Credit AND NOT(CreditCard OR OwnAccountsTransfer OR TemporarySavingsAccount OR Loan OR Loro OR Nostro)                                                                                               |
       | ExternalCreditCount                                    | External AND Credit AND NOT(CreditCard OR OwnAccountsTransfer OR TemporarySavingsAccount OR Loan OR Loro OR Nostro)                                                                                               |
       | DomesticExternalWireDebitCount                         | Debit AND Wire AND External AND NOT(CreditCard OR CrossBorder OR Loan OR OwnAccountsTransfer OR TemporarySavingsAccount OR Loro OR Nostro)                                                                        |
-      | TellerDebitAmount                                      | Debit AND TellerDebit AND NOT(CreditCard OR Loan OR OwnAccountsTransfer OR TemporarySavingsAccount OR Loro OR Nostro)                                                                                             |
-      | TellerDebitCount                                       | Debit AND TellerDebit AND NOT(CreditCard OR Loan OR OwnAccountsTransfer OR TemporarySavingsAccount OR Loro OR Nostro)                                                                                             |
+      | TellerDebitAmount                                      | Debit AND TellerDebit AND  NOT(CreditCard OR Loan OR OwnAccountsTransfer OR TemporarySavingsAccount OR Loro OR Nostro)                                                                                            |
+      | TellerDebitCount                                       | Debit AND TellerDebit AND  NOT(CreditCard OR Loan OR OwnAccountsTransfer OR TemporarySavingsAccount OR Loro OR Nostro)                                                                                            |
       | ExternalWireDebitAmount                                | Debit AND External AND Wire AND NOT(Loan OR OwnAccountsTransfer OR TemporarySavingsAccount OR CreditCard OR GlobalCashPool OR Loro OR Nostro)                                                                     |
       | ExternalWireDebitCount                                 | Debit AND External AND Wire AND NOT(Loan OR OwnAccountsTransfer OR TemporarySavingsAccount OR CreditCard OR GlobalCashPool OR Loro OR Nostro)                                                                     |
       | HighRiskCountryWithThirdCountryDebitAmount             | Debit AND CustomerPrimaryCountryOfResidenceIsHighRiskCountry AND CrossBorder AND NOT(CreditCard OR Loro OR Nostro OR LoroGlobalCashPool OR NostroGlobalCashPool OR Domicile OR TransactionWithExpectedCountries)  |
       | HighRiskCountryWithThridCountryDebitCount              | Debit AND CustomerPrimaryCountryOfResidenceIsHighRiskCountry AND CrossBorder AND NOT(CreditCard OR Loro OR Nostro OR LoroGlobalCashPool OR NostroGlobalCashPool OR Domicile OR TransactionWithExpectedCountries)  |
       | CrossBorderWireDebitCount                              | Debit AND CrossBorder AND Wire AND NOT(Loan OR OwnAccountsTransfer OR TemporarySavingsAccount OR CreditCard OR GlobalCashPool OR Loro OR Nostro)                                                                  |
       | CrossBorderWireDebitAmount                             | Debit AND CrossBorder AND Wire AND NOT(Loan OR OwnAccountsTransfer OR TemporarySavingsAccount OR CreditCard OR GlobalCashPool OR Loro OR Nostro)                                                                  |
-      | AtmDebitAmount                                         | Debit AND AtmDebit AND NOT(CreditCard OR Loan OR OwnAccountsTransfer OR TemporarySavingsAccount OR Loro OR Nostro)                                                                                                |
-      | AtmDebitCount                                          | Debit AND AtmDebit AND NOT(CreditCard OR Loan OR OwnAccountsTransfer OR TemporarySavingsAccount OR Loro OR Nostro)                                                                                                |
+      | AtmDebitAmount                                         | Debit AND AtmDebit AND  NOT(CreditCard OR Loan OR OwnAccountsTransfer OR TemporarySavingsAccount OR Loro OR Nostro)                                                                                               |
+      | AtmDebitCount                                          | Debit AND AtmDebit AND  NOT(CreditCard OR Loan OR OwnAccountsTransfer OR TemporarySavingsAccount OR Loro OR Nostro)                                                                                               |
       | LoroCrossBorderCountryISOCodeMemory                    | CrossBorder AND NOT(Domicile) AND Loro AND NOT(TaxHaven OR TerroristHaven OR TerroristHavenProximity OR SanctionedCountry OR SanctionedProximityCountry OR CorruptedCountry OR DictatorshipCountry)               |
       | NostroDebitCrossBorderCountryISOCodeMemory             | CrossBorder AND Debit AND NOT(Domicile) AND Nostro AND NOT(TaxHaven OR TerroristHaven OR TerroristHavenProximity OR SanctionedCountry OR SanctionedProximityCountry OR CorruptedCountry OR DictatorshipCountry)   |
       | LoroDebitCrossBorderCountryISOCodeMemory               | CrossBorder AND Debit AND NOT(Domicile) AND Loro AND NOT(TaxHaven OR TerroristHaven OR TerroristHavenProximity OR SanctionedCountry OR SanctionedProximityCountry OR CorruptedCountry OR DictatorshipCountry)     |
@@ -231,7 +237,7 @@ Feature: 30 Scenario Manager AML SA Screen
       | CreditCardRefundsCount                                 | CreditCard AND CreditCardRefund AND RefundLowerLimit AND NOT(Loro OR Nostro)                                                                                                                                      |
       | CreditCardCashAdvance                                  | CreditCard AND Cash AND Debit AND NOT(CrossBorder) AND CashAdvance AND NOT(Loro OR Nostro)                                                                                                                        |
       | CreditCardAtmDebit                                     | CreditCard AND Cash AND Debit AND NOT(CrossBorder) AND AtmDebit AND NOT(Loro OR Nostro)                                                                                                                           |
-      | CreditCardManualPayout                                 | CreditCard AND Debit AND NOT(CrossBorder) AND ManualPayout AND NOT(Loro OR Nostro)                                                                                                                                |
+      | CreditCardManualPayout                                 | CreditCard AND  Debit AND NOT(CrossBorder) AND ManualPayout AND NOT(Loro OR Nostro)                                                                                                                               |
       | ExternalWireCreditAmount                               | Credit AND External AND Wire AND NOT(Loan OR OwnAccountsTransfer OR TemporarySavingsAccount OR CreditCard OR GlobalCashPool OR Loro OR Nostro)                                                                    |
       | ExternalWireCreditCount                                | Credit AND External AND Wire AND NOT(Loan OR OwnAccountsTransfer OR TemporarySavingsAccount OR CreditCard OR GlobalCashPool OR Loro OR Nostro)                                                                    |
       | HighRiskCountryWithThirdCountryCreditAmount            | Credit AND CustomerPrimaryCountryOfResidenceIsHighRiskCountry AND CrossBorder AND NOT(CreditCard OR Loro OR Nostro OR LoroGlobalCashPool OR NostroGlobalCashPool OR Domicile OR TransactionWithExpectedCountries) |
@@ -267,11 +273,12 @@ Feature: 30 Scenario Manager AML SA Screen
     When I open "Detection" tab on Aml Scenario Manager screen
     And I open "For each Transaction record" panel on "Detection" tab on Aml Scenario Manager screen
     And I select "<Scenario Field>" from "For each Transaction record" panel on "Detection" tab on Aml Scenario Manager screen
-    Then I can see "<Data Label Condition>" in scenario applies to data labels on Aml Sa Scenario Manager screen
+    Then I assert that I can see "<Data Label Condition>" in scenario applies to data labels on Aml Sa Scenario Manager screen
     And I am on Main Menu
     And I log out
 
     Examples:
+
       | Scenario Field                                                                                       | Data Label Condition                                                                                                                                                                                             |
       | NS21c Dormant account becomes active with a large withdrawal                                         | DormantAccount AND CreditCard AND Debit AND (AtmDebit OR MoneyTransfer OR CashAdvance OR ManualPayout)                                                                                                           |
       | CB04 Large cross border transaction to or from a new country compared to history                     | Loro AND CrossBorder AND NOT(Domicile) AND NOT(TaxHaven OR TerroristHaven OR TerroristHavenProximity OR SanctionedCountry OR SanctionedProximityCountry OR CorruptedCountry OR DictatorshipCountry)              |
@@ -301,7 +308,7 @@ Feature: 30 Scenario Manager AML SA Screen
     And I open latest configuration on Aml Scenario Manager screen
     And I start editing configuration on Aml Scenario Manager screen
     And I finish editing configuration on Aml Scenario Manager screen
-    When I go back from editing to configurations screen on Aml Scenario Manager screen
-    Then I successfully promote the latest configuration from development to production on Aml Scenario Manager screen
+    And I go back from editing to configurations screen on Aml Scenario Manager screen
+    Then I assert that I successfully promoted the latest configuration to production on AML Scenario Manager screen
     And I am on Main Menu
     And I log out

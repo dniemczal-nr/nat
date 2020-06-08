@@ -26,9 +26,9 @@ Feature: 8 Create user
     And I save user details
     And I open the Roles tab
     And I add user role with values - Role: "<Role>", Domain: "<Domain>", Organization Unit: "<Org_Unit>"
-    Then I am on Main Menu
+    When I am on Main Menu
     And I open menu item: "Administration->Authentication->Users"
-    And I search for the created user on the Users list
+    Then I assert that created user is present on the Users list
     And I am on Main Menu
     And I log out
 
@@ -60,7 +60,7 @@ Feature: 8 Create user
       | First Name       | FirstName     |
       | Last Name        | LastName      |
     And I save user details
-    Then I see "CFG-10058 - Action completed successfully." success message
+    Then I assert that I see "CFG-10058 - Action completed successfully." success message
     When I click on link with text: "Groups"
     And I add user to "System Administration Group" group on User Details screen
     And I am on Main Menu
@@ -69,7 +69,7 @@ Feature: 8 Create user
     And I am on Main Menu
     And I click on link with text: "Change Password"
     And I change password to "Testtest123" and save it
-    Then I see "CBP-11101 - Please login again as you have changed your password." success message
+    Then I assert that I see "CBP-11101 - Please login again as you have changed your password." success message
     When I log into application by saved credentials
     Then I am on Main Menu
     And I log out

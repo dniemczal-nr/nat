@@ -22,7 +22,7 @@ Feature: 51 Create Case Screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->Create Case"
-    Then I see the following values in the Organization Unit dropdown on the Create Case screen:
+    Then I assert that I see the following values in the Organization Unit dropdown on the Create Case screen:
       | Nordea Bank Denmark                |
       | Nordea Bank Denmark - CBB          |
       | Nordea Bank Denmark - Employee     |
@@ -74,7 +74,7 @@ Feature: 51 Create Case Screen
       | Description       | [AUTOTEST] Testing  |
       | Type/Sub-Type     | AML                 |
       | Organization Unit | Nordea Bank Denmark |
-    Then I see the following values in the Organization Unit dropdown on the Create Case screen:
+    Then I assert that I see the following values in the Organization Unit dropdown on the Create Case screen:
       | Nordea Bank Denmark                |
       | Nordea Bank Denmark - CBB          |
       | Nordea Bank Denmark - Employee     |
@@ -150,7 +150,7 @@ Feature: 51 Create Case Screen
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->Create Case"
-    Then I create a new case with the following data:
+    When I create a new case with the following data:
       | field             | value                     |
       | Name              | AmlInvCreateCase          |
       | Description       | AmlInvCreateCase          |

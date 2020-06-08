@@ -12,4 +12,4 @@ Feature: 6 Verify the Norkom log file
   @P1
   Scenario: 6-1 Verify that there are no errors in the Norkom log file
     Given I download Norkom.log file to "temp/norkom.log"
-    Then I check if there is a word "Error" in the file "temp/norkom.log"
+    Then I assert that there is no "Error" word in the file "temp/norkom.log"

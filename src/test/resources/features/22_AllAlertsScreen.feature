@@ -35,7 +35,7 @@ Feature: 22 All Alerts Screen
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "<View>"
-    Then I don't see "<Actions>" button in Matching Alerts section on All Alerts screen
+    Then I assert that I don't see "<Actions>" button in Matching Alerts section on All Alerts screen
     And I am on Main Menu
     And I log out
 
@@ -100,7 +100,7 @@ Feature: 22 All Alerts Screen
       | Active/Inactive        | Active     |
       | Status                 | <Status>   |
       | Type/Sub-Type          | AML        |
-    Then I cannot use 'Assign to me' on any alert on All Alerts screen
+    Then I assert that I cannot use 'Assign to me' on any alert on All Alerts screen
     And I am on Main Menu
     And I log out
 
@@ -147,7 +147,7 @@ Feature: 22 All Alerts Screen
       | Status                 | <Status>               |
       | Type/Sub-Type          | Filtering Transactions |
       | Alert Source           | Real Time              |
-    Then I see alert in status "<Status>" on All Alerts screen
+    Then I assert that I see alert in status "<Status>" on All Alerts screen
     And I am on Main Menu
     And I log out
 
@@ -201,10 +201,10 @@ Feature: 22 All Alerts Screen
       | Status                 | <Status Before> |
       | Type/Sub-Type          | <Type/Sub-Type> |
       | Alert Source           | <Source>        |
-    Then I see "Assign" link in Matching Alerts section
+    Then I assert that I see "Assign" link in Matching Alerts section
     When I select "1" unlocked alerts without "admin" value in Assigned to column on All Alerts screen
-    Then I note down selected Alerts IDs on All Alerts screen
-    When I click on "Assign" mass action button on All Alerts screen
+    And I note down selected Alerts IDs on All Alerts screen
+    And I click on "Assign" mass action button on All Alerts screen
     And I search for "admin lastname" Name in Find User section on EIM Search User screen
     And I select "admin lastname" from search results list in Matching Users section on EIM Search User screen
     And I populate mandatory fields on Action Comment Section and click Save button
@@ -218,7 +218,7 @@ Feature: 22 All Alerts Screen
       | Status                 | <Status After>  |
       | Type/Sub-Type          | <Type/Sub-Type> |
       | Alert Source           | <Source>        |
-    Then Previously assigned alerts are assigned to "admin lastname" in Assigned to column and they are in status "<Status After>" on All Alerts screen
+    Then I assert that previously assigned alerts are assigned to "admin lastname" in Assigned to column and they are in status "<Status After>" on All Alerts screen
     And I am on Main Menu
     And I log out
 
@@ -260,7 +260,7 @@ Feature: 22 All Alerts Screen
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "<View>"
-    Then I don't see "<Actions>" link in Matching Alerts section
+    Then I assert that I don't see "<Actions>" link in Matching Alerts section
     And I am on Main Menu
     And I log out
 
@@ -314,7 +314,7 @@ Feature: 22 All Alerts Screen
       | Type/Sub-Type     | AML - Suspicious Activity |
       | Organization Unit | Nordea Bank Finland       |
     Then I assert that the title of the page contains: "<Case Name>"
-    And Previously linked alerts are in status "<Status After>" in current alerts section on Case Details screen
+    And I assert that previously linked alerts are in status "<Status After>" in current alerts section on Case Details screen
     And I am on Main Menu
     And I log out
 
@@ -363,7 +363,7 @@ Feature: 22 All Alerts Screen
     And I click on "Link to the current Case" mass action button on All Alerts screen
     And I add comment in Action Comment Section without changing Action on Save and click Save button
     Then I assert that the title of the page contains: "<Case Name>"
-    And Previously linked alerts are in status "<Status After>" in current alerts section on Case Details screen
+    And I assert that previously linked alerts are in status "<Status After>" in current alerts section on Case Details screen
     And I am on Main Menu
     And I log out
 
@@ -408,7 +408,7 @@ Feature: 22 All Alerts Screen
     And I select first case on Eim Search Cases screen
     And I add comment in Action Comment Section without changing Action on Save and click Save button
     Then I assert that the title of the page contains: "Case"
-    And Previously linked alerts are in status "<Status After>" in current alerts section on Case Details screen
+    And I assert that previously linked alerts are in status "<Status After>" in current alerts section on Case Details screen
     And I am on Main Menu
     And I log out
 
@@ -435,7 +435,7 @@ Feature: 22 All Alerts Screen
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    Then I don't see "<Button>" button in Toolbar section on All Alerts screen
+    Then I assert that I don't see "<Button>" button in Toolbar section on All Alerts screen
     And I am on Main Menu
     And I log out
 
@@ -468,7 +468,7 @@ Feature: 22 All Alerts Screen
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "<View>"
-    Then I don't see "<Actions>" button in Matching Alerts section on All Alerts screen
+    Then I assert that I don't see "<Actions>" button in Matching Alerts section on All Alerts screen
     And I am on Main Menu
     And I log out
 
@@ -530,8 +530,8 @@ Feature: 22 All Alerts Screen
       | Type/Sub-Type          | <Type/Sub-Type> |
       | Alert Source           | <Source>        |
     And I select Assign to me option for an unlocked alert on All Alerts screen
-    Then I see that "<User Name>" is displayed in Assigned To field on Alert Details screen
-    And I see alert in status "<Status After>" on Alert Details screen
+    Then I assert that I see that "<User Name>" is displayed in Assigned To field on Alert Details screen
+    And I assert that I see alert in status "<Status After>" on Alert Details screen
     And I am on Main Menu
     And I log out
 
@@ -560,7 +560,7 @@ Feature: 22 All Alerts Screen
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "<View>"
-    Then I see the following values in the Organization Unit dropdown on the All Alerts screen:
+    Then I assert that I see the following values in the Organization Unit dropdown on the All Alerts screen:
       | Nordea Bank Denmark                |
       | Nordea Bank Denmark - CBB          |
       | Nordea Bank Denmark - Employee     |

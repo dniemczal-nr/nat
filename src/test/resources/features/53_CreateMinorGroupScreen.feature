@@ -20,7 +20,7 @@ Feature: 53 Create Minor Group Screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "My Work->My Minor Groups->Create Minor Group"
-    Then I see the following values in the Organization Unit dropdown on the Create Minor Group screen:
+    Then I assert that I see the following values in the Organization Unit dropdown on the Create Minor Group screen:
       | Nordea Bank Denmark                |
       | Nordea Bank Denmark - CBB          |
       | Nordea Bank Denmark - Employee     |

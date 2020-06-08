@@ -29,6 +29,6 @@ Feature: 34 Users Roles
     When I open role with name "Test User Role 34-1"
     And I click on link with text: "Disable"
     When I click Roles icon on Roles Details screen
-    Then I see that role with name "Test User Role 34-1" is disabled
+    Then I assert that I see that role with name "Test User Role 34-1" is disabled
     And I am on Main Menu
     And I log out
