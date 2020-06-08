@@ -335,7 +335,7 @@ public class StepDefs {
     }
 
     @Then("^I assert that I see successfully created Manual Alert with alert ID, status and description$")
-    public void iAssertThatISeeSuccessfullyCreatedManualAlertWithAlertIDStatusAndDescription() {
+    public void iAssertThatISeeSuccessfullyCreatedManualAlertWithAlertIdStatusAndDescription() {
         alertDetailsAmlManualPage = AlertDetailsAmlManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsAmlManualPage.verifyAlertCreatedSuccessfully());
     }
@@ -881,15 +881,6 @@ public class StepDefs {
     public void iSelectAssignToMeOptionForAnUnlockedAlertOnAllAlertsScreen() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.assignAnAlertToMe();
-        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
-    }
-
-    @Then("^I assert that I can see logged user's \"(.*)\" in Assigned To field on Alert Details tab on Alert Details "
-            + "screen$")
-    public void iAssertThatICanSeeLoggedUserSAndInAssignedToFieldOnAlertDetailsTabOnAlertDetailsScreen(String name) {
-        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
-        alertDetailsPage.openTab("Alert Details");
-        assertThat(alertDetailsPage.getAssignedToValue()).contains(name);
     }
 
     @Then("^I assert that I don't see \"(.*)\" on toolbar on Alert Details screen$")
@@ -947,7 +938,7 @@ public class StepDefs {
     }
 
     @Then("^I assert that I can't see Related Alerts tab on Alert Details screen$")
-    public void iAssertThatICanTSeeRelatedAlertsTabOnAlertDetailsScreen() {
+    public void iAssertThatICantSeeRelatedAlertsTabOnAlertDetailsScreen() {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         assertThat(alertDetailsPage.isTabPresent("Related Alerts")).isFalse();
     }
@@ -1004,8 +995,8 @@ public class StepDefs {
         assertThat(manageSubscribersPage.isQueueSubscribed(queueName)).isFalse();
     }
 
-    @Then("^I assert that \"(.*)\" is not already unsubscribed on Manage Subscribers screen$")
-    public void iAssertThatIsNotAlreadyUnsubscribedOnManageSubscribersScreen(String queueName) {
+    @Then("^I assert that \"(.*)\" is subscribed on Manage Subscribers screen$")
+    public void iAssertThatIsSubscribedOnManageSubscribersScreen(String queueName) {
         manageSubscribersPage = ManageSubscribersPage.initManageSubscribersPage();
         if (manageSubscribersPage.isQueueInCandidateQueues(queueName)) {
             manageSubscribersPage.subscribeUserToQueue(queueName);
@@ -1137,7 +1128,7 @@ public class StepDefs {
     }
 
     @Then("^I assert that Customer with ID \"(.*)\" have following alert:$")
-    public void iAssertThatICustomerWithIdHaveAnSMAlert(String customerId, DataTable dataTable) {
+    public void iAssertThatCustomerWithIdHaveAnSMAlert(String customerId, DataTable dataTable) {
         Map<String, String> parameters = dataTable.asMaps(String.class, String.class).get(0);
         new Queries().waitForAlertGenerationForCustomer(customerId, parameters);
     }
@@ -1421,7 +1412,7 @@ public class StepDefs {
     }
 
     @Then("^I assert that I can't see row with Country Name \"(.*)\" on Standard Lists screen$")
-    public void iAssertThatICanTSeeRowWithCountryNameOnStandardListsScreen(String countryName) {
+    public void iAssertThatICantSeeRowWithCountryNameOnStandardListsScreen(String countryName) {
         standardListsPage = StandardListsPage.initStandardListsPage();
         assertThat(standardListsPage.getAllCountryNames()).doesNotContain(countryName);
     }
@@ -1444,7 +1435,7 @@ public class StepDefs {
     }
 
     @Then("^I assert that I can't see any alerts in Matching Alerts section on All Alerts screen$")
-    public void iAssertThatICanTSeeAnyAlertsInMatchingAlertsSectionOnAllAlertsScreen() {
+    public void iAssertThatICantSeeAnyAlertsInMatchingAlertsSectionOnAllAlertsScreen() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         assertThat(allAlertsPage.isAnyAlertDisplayed()).isFalse();
     }
@@ -2172,7 +2163,7 @@ public class StepDefs {
     }
 
     @Then("^I assert that I can't see disclosure with saved id on Case Details screen$")
-    public void iAssertThatICanTSeeDisclosureWithSavedIdOnCaseDetailsScreen() throws Exception {
+    public void iAssertThatICantSeeDisclosureWithSavedIdOnCaseDetailsScreen() throws Exception {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.isDisclosureVisibleById(caseDetailsPage.scenarioDataContainer.getValue(disclosureId));
     }
@@ -2360,7 +2351,7 @@ public class StepDefs {
     }
 
     @Then("^I assert that I don't see any link on \"(.*)\" column in Disclosure Table on Case Details screen$")
-    public void iAssertThatIDonTSeeAnyLinkOnColumnInDisclosureTableOnCaseDetailsScreen(String columnName) {
+    public void iAssertThatIDontSeeAnyLinkOnColumnInDisclosureTableOnCaseDetailsScreen(String columnName) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.isLinkVisibleInDisclosureTableColumn(columnName);
     }
@@ -2418,13 +2409,13 @@ public class StepDefs {
     }
 
     @Then("^I assert that I don't see \"(.*)\" in the Approver dropdown on EIM Submit Disclosure for Approval screen$")
-    public void iAssertThatIDonTSeeInTheApproverDropdownOnEimSubmitDisclosureForApprovalScreen(String username) {
+    public void iAssertThatIDontSeeInTheApproverDropdownOnEimSubmitDisclosureForApprovalScreen(String username) {
         eimSubmitDisclosureForApprovalPage = EimSubmitDisclosureForApprovalPage.initPage();
         assertThat(eimSubmitDisclosureForApprovalPage.getUsersFromApproverDropdown()).doesNotContain(username);
     }
 
     @Then("^I assert that I don't see following comments on EIM Audit Log Search screen:$")
-    public void iAssertThatIDonTSeeFollowingCommentsOnEimAuditLogSearchScreen(DataTable dataTable) {
+    public void iAssertThatIDontSeeFollowingCommentsOnEimAuditLogSearchScreen(DataTable dataTable) {
         eimAuditLogSearchPage = EimAuditLogSearchPage.initPage();
         assertThat(eimAuditLogSearchPage.getComments()).containsNoneIn(dataTable.asList(String.class));
     }

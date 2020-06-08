@@ -13,94 +13,94 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
         return new MyActiveAlertsPage().get();
     }
 
-    @FindBy(xpath = "//span[contains(@id, \"EIM_buttonSection_14_context_alertEIM_Toolbar_Item_ContextSwitch_Alert\")]")
+    @FindBy(xpath = "//span[contains(@id, 'EIM_buttonSection_14_context_alertEIM_Toolbar_Item_ContextSwitch_Alert')]")
     private WebElement viewButton;
 
-    @FindBy(xpath = "//span[contains(@class, \"ddbutton_menu  iconbutton iconbuttonTopLevel\")]//a[contains"
-            + "(@id, \"dd_icon\")]")
+    @FindBy(xpath = "//span[contains(@class, 'ddbutton_menu  iconbutton iconbuttonTopLevel')]//a[contains"
+            + "(@id, 'dd_icon')]")
     private WebElement showPossibleViewsButton;
 
-    @FindBy(xpath = "//span[contains(@id, \"EIM_buttonSection_14_context_alertEIM_ContextSwitch_Alert_GenEIM_Toolbar_"
-            + "Item_ContextSwitch_Alert\")]")
+    @FindBy(xpath = "//span[contains(@id, 'EIM_buttonSection_14_context_alertEIM_ContextSwitch_Alert_GenEIM_Toolbar_"
+            + "Item_ContextSwitch_Alert')]")
     private WebElement genericViewButton;
 
-    @FindBy(xpath = "//span[contains(@id, \"EIM_buttonSection_14_context_alertWLM_ContextSwitch_Alert_WLMEIM_Toolbar_"
-            + "Item_ContextSwitch_Alert\")]")
+    @FindBy(xpath = "//span[contains(@id, 'EIM_buttonSection_14_context_alertWLM_ContextSwitch_Alert_WLMEIM_Toolbar_"
+            + "Item_ContextSwitch_Alert')]")
     private WebElement watchListManagerViewButton;
 
-    @FindBy(xpath = "//table[contains(@id,\"interactiveListTable\")]/tbody")
+    @FindBy(xpath = "//table[contains(@id,'interactiveListTable')]/tbody")
     private WebElement alertsTable;
 
-    @FindBy(xpath = "//input[@name=\"ALERT_IDENTIFIER\"]")
+    @FindBy(xpath = "//input[@name='ALERT_IDENTIFIER']")
     private WebElement alertIdTextBox;
 
-    @FindBy(xpath = "//select[contains(@id, \"STATUS_ID\")]")
+    @FindBy(xpath = "//select[contains(@id, 'STATUS_ID')]")
     private WebElement statusDropDownGeneric;
 
-    @FindBy(xpath = "//select[@name=\"AT_DATASOURCE_ID\"]")
+    @FindBy(xpath = "//select[@name='AT_DATASOURCE_ID']")
     private WebElement dataSourceDropDownWlm;
 
-    @FindBy(xpath = "//select[contains(@id, \"AlertsSearch__DOMAIN_ID\")]")
+    @FindBy(xpath = "//select[contains(@id, 'AlertsSearch__DOMAIN_ID')]")
     private WebElement typeSubTypeDropDown;
 
-    @FindBy(xpath = "//select[contains(@id, \"AlertsSearch__SOURCE_SYSTEM\")]")
+    @FindBy(xpath = "//select[contains(@id, 'AlertsSearch__SOURCE_SYSTEM')]")
     private WebElement alertSourceDropDown;
 
-    @FindBy(xpath = "//select[contains(@id, \"AlertsSearch__ORGUNIT_ID\")]")
+    @FindBy(xpath = "//select[contains(@id, 'AlertsSearch__ORGUNIT_ID')]")
     private WebElement organizationUnitDropDown;
 
-    @FindBy(xpath = "//input[@name=\"SCENARIO\"]")
+    @FindBy(xpath = "//input[@name='SCENARIO']")
     private WebElement scenarioTextboxGeneric;
 
-    @FindBy(xpath = "//input[@name=\"AT_MESSAGE_IDENTIFIER\"]")
+    @FindBy(xpath = "//input[@name='AT_MESSAGE_IDENTIFIER']")
     private WebElement messageIdTextBoxWlm;
 
-    @FindBy(xpath = "//span[contains(@id,\"CreateNewCaseLinkAlert\")]//img")
+    @FindBy(xpath = "//span[contains(@id,'CreateNewCaseLinkAlert')]//img")
     private WebElement linkToANewCaseButton;
 
-    @FindBy(xpath = "//span[contains(@id,\"LinkToExistingCase\")]")
+    @FindBy(xpath = "//span[contains(@id,'LinkToExistingCase')]")
     private WebElement linkToAnExistingCaseButton;
 
-    @FindBy(xpath = "//span[contains(@id,\"LinkAlertToCurrentCase\")]")
+    @FindBy(xpath = "//span[contains(@id,'LinkAlertToCurrentCase')]")
     private WebElement linkToTheCurrentCaseButton;
 
-    @FindBy(xpath = "//span[contains(@id,\"EIM__AlertsList_AddNote_Popup\")]")
+    @FindBy(xpath = "//span[contains(@id,'EIM__AlertsList_AddNote_Popup')]")
     private WebElement addNoteButton;
 
-    @FindBy(xpath = "//span[contains(@id,\"EIM_MyAlert_Email\")]")
+    @FindBy(xpath = "//span[contains(@id,'EIM_MyAlert_Email')]")
     private WebElement sendEmailButton;
 
-    @FindBy(xpath = "//span[contains(@id,\"SendNotification\")]")
+    @FindBy(xpath = "//span[contains(@id,'SendNotification')]")
     private WebElement sendNotificationButton;
 
-    @FindBy(xpath = "//span[contains(@id,\"EIM_CreateNewTask\")]")
+    @FindBy(xpath = "//span[contains(@id,'EIM_CreateNewTask')]")
     private WebElement createNewTaskButton;
 
-    @FindBy(xpath = "//span[contains(@id,\"EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1683\")]")
+    @FindBy(xpath = "//span[contains(@id,'EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1683')]")
     private WebElement myCasesButtonToolbar;
 
-    @FindBy(xpath = "//span[contains(@id,\"EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1684\")]")
+    @FindBy(xpath = "//span[contains(@id,'EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1684')]")
     private WebElement createNewCaseButtonToolbar;
 
-    @FindBy(xpath = "//span[contains(@id,\"EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1685\")]")
+    @FindBy(xpath = "//span[contains(@id,'EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1685')]")
     private WebElement myTasksButtonToolbar;
 
-    @FindBy(xpath = "//span[contains(@id,\"EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1686\")]")
+    @FindBy(xpath = "//span[contains(@id,'EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1686')]")
     private WebElement createNewAlertButtonToolbar;
 
-    @FindBy(xpath = "//span[contains(@id,\"EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1688\")]")
+    @FindBy(xpath = "//span[contains(@id,'EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1688')]")
     private WebElement myAlertsButtonToolbar;
 
-    @FindBy(xpath = "//span[contains(@id,\"EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1690\")]")
+    @FindBy(xpath = "//span[contains(@id,'EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1690')]")
     private WebElement myNotificationsButtonToolbar;
 
     @FindBy(className = "minMaxButton")
     private WebElement minMaxButton;
 
-    @FindBy(xpath = "//input[contains(@id, \"MyAlertsSearch\")][contains(@id, \"CreatedBetween__FROM\")]")
+    @FindBy(xpath = "//input[contains(@id, 'MyAlertsSearch')][contains(@id, 'CreatedBetween__FROM')]")
     private WebElement createdBetweenFrom;
 
-    @FindBy(xpath = "//a[@class=\"minMaxButton\" and @title=\"Maximise\"]")
+    @FindBy(xpath = "//a[@class='minMaxButton' and @title='Maximise']")
     private WebElement maximiseButton;
 
     @FindBy(id = "WLM_MyAlertsSearch__WLM_AlertsSearch_CreatedBetween__FROM")
@@ -112,44 +112,42 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
     @FindBy(id = "Search_spanicon")
     private WebElement searchButton;
 
-    @FindBy(xpath = "//a[contains(@id, \"LinkedTo\")]")
+    @FindBy(xpath = "//a[contains(@id, 'LinkedTo')]")
     private WebElement linkedToLabel;
 
-    @FindBy(xpath = "//a[contains(@id,\"interactiveListTable_next\")]")
+    @FindBy(xpath = "//a[contains(@id,'interactiveListTable_next')]")
     private WebElement nextPage;
 
-    @FindBy(xpath = "//a[contains(@id,\"interactiveListTable_next\")][contains(@class,\"disabled\")]")
+    @FindBy(xpath = "//a[contains(@id,'interactiveListTable_next')][contains(@class,'disabled')]")
     private WebElement nextPageDisabled;
 
-    @FindBy(xpath = "//span[contains(@id,\"AssignAlert\")]")
+    @FindBy(xpath = "//span[contains(@id,'AssignAlert')]")
     private WebElement assignButton;
 
-    @FindBy(xpath = "//div[@class=\"success\" and contains(text(), \"Workflow action completed\")]")
+    @FindBy(xpath = "//div[@class='success' and contains(text(), 'Workflow action completed')]")
     private WebElement workflowActionCompletedNotification;
 
-    @FindBy(xpath = "//select[@name=\"ORGUNIT_ID\" and contains(@id, \"ORGUNIT_ID\")]")
+    @FindBy(xpath = "//select[@name='ORGUNIT_ID' and contains(@id, 'ORGUNIT_ID')]")
     private WebElement orgUnitDropdown;
 
-    @FindBy(xpath = "//a[contains(@id, \"SupplementaryAttr\")]")
+    @FindBy(xpath = "//a[contains(@id, 'SupplementaryAttr')]")
     private WebElement supplementaryAttributesLabel;
 
-    @FindBy(xpath = "//div[contains(@id, \"outerSection\") and contains(@id, \"MyAlertsSearch\") and "
-            + "not(contains(@id, \"Results\"))]")
+    @FindBy(xpath = "//div[contains(@id, 'outerSection') and contains(@id, 'MyAlertsSearch') and "
+            + "not(contains(@id, 'Results'))]")
     private WebElement searchMyAlertsSection;
 
-    @FindBy(xpath = "//span[contains(@class, \"SectionDivider \") and contains(text(), \"Core Attributes\")]")
+    @FindBy(xpath = "//span[contains(@class, 'SectionDivider ') and contains(text(), 'Core Attributes')]")
     private WebElement coreAttributesLabel;
 
-    @FindBy(xpath = "//a[contains(@id, \"FilterMyAlertsDetails\")]//img[contains(@src, \"plus\")]")
-    private WebElement revealCoreAttrButtonGeneric;
-
-    @FindBy(xpath = "//a[contains(@id, \"WLM_AlertsSearch_CoreAttr_Static\")]//img[contains(@src, \"plus\")]")
-    private WebElement revealCoreAttrButtonWlm;
+    @FindBy(xpath = "//a[contains(@id, 'EIM_FilterMyAlertsDetails') or contains(@id, 'WLM_AlertsSearch_CoreAttr_"
+            + "Static')]//img[contains(@src, 'plus')]")
+    private WebElement revealCoreAttrButton;
 
     @FindBy(xpath = "//a[contains(@id, 'Linked')]//img[contains(@src, 'plus')]")
     private WebElement revealLinkedToButton;
 
-    @FindBy(xpath = "//a[contains(@id, \"SupplementaryAttr\")]//img[contains(@src, \"plus\")]")
+    @FindBy(xpath = "//a[contains(@id, 'SupplementaryAttr')]//img[contains(@src, 'plus')]")
     private WebElement revealSuppAttrButton;
 
     public String getActualViewName() {
@@ -316,21 +314,19 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
         searchButton.click();
     }
 
-    private void openCoreAttributesSection() {
-        waits.waitForElementVisibility(coreAttributesLabel);
-        if (utils.isElementPresent(revealCoreAttrButtonGeneric)) {
-            revealCoreAttrButtonGeneric.click();
-        }
-        if (utils.isElementPresent(revealCoreAttrButtonWlm)) {
-            revealCoreAttrButtonWlm.click();
-        }
-    }
-
     private void openLinkedToSection() {
         if (utils.isElementPresent(revealLinkedToButton)) {
             revealLinkedToButton.click();
         }
     }
+
+    private void openCoreAttributesSection() {
+        waits.waitForElementVisibility(coreAttributesLabel);
+        if (utils.isElementPresent(revealCoreAttrButton)) {
+            revealCoreAttrButton.click();
+        }
+    }
+
 
     private void openSupplementaryAttributesSection() {
         if (utils.isElementPresent(revealSuppAttrButton)) {
@@ -364,7 +360,7 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
     }
 
     private boolean isAlertChecked(int rowNum) {
-        return utils.isElementPresent(By.xpath("//tr[" + rowNum + "][contains(@class,\"DTTT_selected selected\")]"));
+        return utils.isElementPresent(By.xpath("//tr[" + rowNum + "][contains(@class,'DTTT_selected selected')]"));
     }
 
     public void chooseElementFromOrgUnit(String value) {
@@ -406,9 +402,9 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
         boolean found = false;
         while (!found) {
             findUnlockedAlert();
-            waits.waitForElementVisibility(By.xpath("//h1[contains(text(), \"EIM:\")]"));
+            waits.waitForElementVisibility(By.xpath("//h1[contains(text(), 'EIM:')]"));
             if (utils.isElementPresent(By.xpath("//div[@class='warning']"))) {
-                driver.findElement(By.xpath("//img[contains(@src, \"back.png\")]")).click();
+                driver.findElement(By.xpath("//img[contains(@src, 'back.png')]")).click();
             } else {
                 found = true;
             }

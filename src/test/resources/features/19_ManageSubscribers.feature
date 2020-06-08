@@ -55,7 +55,7 @@ Feature: 19 Manage Subscribers
     And I open menu item: "Administration->Queuing and Routing->Manage Subscribers"
     And I search for "<User2>" Name and "WLM Investigation Group" in Search for Users section on Manage Subscribers screen
     And I select "<User2>" from search results list in Matching Users section on EIM Search User screen
-    Then I assert that "<Queue>" is not already unsubscribed on Manage Subscribers screen
+    Then I assert that "<Queue>" is subscribed on Manage Subscribers screen
     When I choose "<Queue>" from Subscribed Queues section and click Unsubscribe button on Manage Subscribers screen
     Then I assert that "<Queue>" is now visible in Candidate Queues section on Manage Subscribers screen
     And I am on Main Menu

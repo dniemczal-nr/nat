@@ -18,6 +18,90 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
     @FindBy(xpath = "//a[contains(@id, 'CaseKey')]")
     protected WebElement keyActionsLink;
 
+    @FindBy(xpath = "//div[contains(@id, 'outerSection')][contains(@id, '_CaseDetails')]")
+    private WebElement caseDetailsSection;
+
+    @FindBy(xpath = "//a[contains(@id,'AML__CaseDetails_CaseManagement')]")
+    private WebElement caseManagementSection;
+
+    @FindBy(xpath = "//span[contains(@class, 'fieldspan')][contains(@class, 'Identifier')]")
+    private WebElement caseIdentifier;
+
+    @FindBy(xpath = "//span[contains(@class, 'fieldspan')][contains(@class, 'AssignedTo')]")
+    private WebElement assignedTo;
+
+    @FindBy(xpath = "//span[contains(@class, 'fieldspan')][contains(@class, 'Status')]")
+    private WebElement status;
+
+    @FindBy(xpath = "//span[contains(@class,'fieldspan')][contains(@class,'CaseClosedOn')]")
+    private WebElement closedOn;
+
+    @FindBy(id = "load")
+    private WebElement processingField;
+
+    @FindBy(xpath = "//div[contains(@id,'outerSection')][contains(@id,'CaseKeyAction')]")
+    private WebElement keyActionsSection;
+
+    @FindBy(xpath = "//div[contains(@id,'KeyAction')]")
+    private WebElement keyActionSection;
+
+    @FindBy(xpath = "//input[contains(@id, 'CaseSummary_Name') or contains(@id, 'CaseName')]")
+    private WebElement caseName;
+
+    @FindBy(xpath = "//span[contains(@id, 'LinkToCase')]//img")
+    private WebElement linkAlertToCaseIcon;
+
+    @FindBy(xpath = "//span[contains(@id, 'LinkTransactionToCase')]//img")
+    private WebElement linkTransactionToCaseIcon;
+
+    @FindBy(xpath = "//span[contains(@id, 'LinkCustomer')]//img")
+    private WebElement linkCustomerToCaseIcon;
+
+    @FindBy(xpath = "//img[contains(@alt, 'Link an account')]")
+    private WebElement linkAccountToCaseIcon;
+
+    @FindBy(xpath = "//table[contains(@id, 'Table')]/tbody")
+    private WebElement tableBody;
+
+    @FindBy(xpath = "//textarea[contains(@id, 'Description')]")
+    private WebElement description;
+
+    @FindBy(xpath = "//table[contains(@id, 'Disc')]//tbody")
+    private WebElement disclosuresTableBody;
+
+    @FindBy(xpath = "//div[contains(@class, 'nodata')]")
+    private WebElement noRowsMessage;
+
+    @FindBy(xpath = "//table[contains(@id, 'Alerts_interactiveListTable')]//tbody")
+    private WebElement currentAlertsTable;
+
+    @FindBy(xpath = "//input[@title='Alert Identifier']")
+    private WebElement currentAlertsAlertIdentifierFilter;
+
+    @FindBy(xpath = "//a[contains(@id, 'Alerts_interactiveListTable_next')]")
+    private WebElement nextPage;
+
+    @FindBy(xpath = "//td[contains(@class,'STATUS')]")
+    private WebElement currentAlertsStatus;
+
+    @FindBy(xpath = "//a[text()='Next']")
+    private WebElement nextButton;
+
+    @FindBy(xpath = "//td[contains(@class, 'LINK_CODE')][1]//a")
+    private WebElement firstCustomerLinkedAsButton;
+
+    @FindBy(xpath = "//select[contains(@id, 'Association')]")
+    private WebElement customerLinkedAsDropdown;
+
+    @FindBy(xpath = "//div[contains(@id,'Popup')]//span[text()='Save']")
+    private WebElement popupSaveButton;
+
+    @FindBy(xpath = "//td[contains(@class,'MainSubject')]")
+    private List<WebElement> mainSubjectsColumn;
+
+    @FindBy(xpath = "//table[contains(@id, 'Customer')]//tbody")
+    private WebElement customerTable;
+
     /**
      *
      */
@@ -47,90 +131,6 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
         return caseDetailsPage;
     }
 
-    @FindBy(xpath = "//div[contains(@id, \"outerSection\")][contains(@id, \"_CaseDetails\")]")
-    private WebElement caseDetailsSection;
-
-    @FindBy(xpath = "//a[contains(@id,\"AML__CaseDetails_CaseManagement\")]")
-    private WebElement caseManagementSection;
-
-    @FindBy(xpath = "//span[contains(@class, \"fieldspan\")][contains(@class, \"Identifier\")]")
-    private WebElement caseIdentifier;
-
-    @FindBy(xpath = "//span[contains(@class, \"fieldspan\")][contains(@class, \"AssignedTo\")]")
-    private WebElement assignedTo;
-
-    @FindBy(xpath = "//span[contains(@class, \"fieldspan\")][contains(@class, \"Status\")]")
-    private WebElement status;
-
-    @FindBy(xpath = "//span[contains(@class,\"fieldspan\")][contains(@class,\"CaseClosedOn\")]")
-    private WebElement closedOn;
-
-    @FindBy(id = "load")
-    private WebElement processingField;
-
-    @FindBy(xpath = "//div[contains(@id,\"outerSection\")][contains(@id,\"CaseKeyAction\")]")
-    private WebElement keyActionsSection;
-
-    @FindBy(xpath = "//div[contains(@id,\"KeyAction\")]")
-    private WebElement keyActionSection;
-
-    @FindBy(xpath = "//input[contains(@id, 'CaseSummary_Name') or contains(@id, 'CaseName')]")
-    private WebElement caseName;
-
-    @FindBy(xpath = "//span[contains(@id, \"LinkToCase\")]//img")
-    private WebElement linkAlertToCaseIcon;
-
-    @FindBy(xpath = "//span[contains(@id, 'LinkTransactionToCase')]//img")
-    private WebElement linkTransactionToCaseIcon;
-
-    @FindBy(xpath = "//span[contains(@id, 'LinkCustomer')]//img")
-    private WebElement linkCustomerToCaseIcon;
-
-    @FindBy(xpath = "//img[contains(@alt, 'Link an account')]")
-    private WebElement linkAccountToCaseIcon;
-
-    @FindBy(xpath = "//table[contains(@id, 'Table')]/tbody")
-    private WebElement tableBody;
-
-    @FindBy(xpath = "//textarea[contains(@id, 'Description')]")
-    private WebElement description;
-
-    @FindBy(xpath = "//table[contains(@id, 'Disc')]//tbody")
-    private WebElement disclosuresTableBody;
-
-    @FindBy(xpath = "//div[contains(@class, 'nodata')]")
-    private WebElement noRowsMessage;
-
-    @FindBy(xpath = "//table[contains(@id, 'Alerts_interactiveListTable')]//tbody")
-    private WebElement currentAlertsTable;
-
-    @FindBy(xpath = "//input[@title=\"Alert Identifier\"]")
-    private WebElement currentAlertsAlertIdentifierFilter;
-
-    @FindBy(xpath = "//a[contains(@id, 'Alerts_interactiveListTable_next')]")
-    private WebElement nextPage;
-
-    @FindBy(xpath = "//td[contains(@class,\"STATUS\")]")
-    private WebElement currentAlertsStatus;
-
-    @FindBy(xpath = "//a[text()='Next']")
-    private WebElement nextButton;
-
-    @FindBy(xpath = "//td[contains(@class, 'LINK_CODE')][1]//a")
-    private WebElement firstCustomerLinkedAsButton;
-
-    @FindBy(xpath = "//select[contains(@id, 'Association')]")
-    private WebElement customerLinkedAsDropdown;
-
-    @FindBy(xpath = "//div[contains(@id,'Popup')]//span[text()='Save']")
-    private WebElement popupSaveButton;
-
-    @FindBy(xpath = "//td[contains(@class,'MainSubject')]")
-    private List<WebElement> mainSubjectsColumn;
-
-    @FindBy(xpath = "//table[contains(@id, 'Customer')]//tbody")
-    private WebElement customerTable;
-
     public String getCaseName() {
         return caseName.getText();
     }
@@ -145,8 +145,8 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
 
     private void openCaseManagementSection() {
         utils.maximiseSection(caseDetailsSection);
-        if (utils.isElementPresent(By.xpath("//a[contains(@id,\"CaseDetails_CaseManagement\")]"
-                + "//img[contains(@src, \"plus\")]"))) {
+        if (utils.isElementPresent(By.xpath("//a[contains(@id,'CaseDetails_CaseManagement')]"
+                + "//img[contains(@src, 'plus')]"))) {
             caseManagementSection.click();
         }
     }
@@ -174,7 +174,7 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
 
     public List<String> getListOfVisibleKeyActions() {
         utils.maximiseSection(keyActionSection);
-        return keyActionSection.findElements(By.xpath(".//span[contains(@id,\"_spanicon\")]")).stream()
+        return keyActionSection.findElements(By.xpath(".//span[contains(@id,'_spanicon')]")).stream()
                 .map(element -> element.getText()).collect(Collectors.toList());
     }
 
@@ -335,8 +335,7 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
 
     public String getAlertsStatusFromCurrentAlertsSection(String alertId) {
         waits.waitForElementVisibility(currentAlertsAlertIdentifierFilter);
-        currentAlertsAlertIdentifierFilter.clear();
-        currentAlertsAlertIdentifierFilter.sendKeys(alertId);
+        utils.fillTextField(currentAlertsAlertIdentifierFilter, alertId);
         utils.waitForTableProcessingToFinish();
         waits.waitForElementVisibility(currentAlertsStatus,120);
         return currentAlertsStatus.getText();
