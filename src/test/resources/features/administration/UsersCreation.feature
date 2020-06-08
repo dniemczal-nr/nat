@@ -27,8 +27,8 @@ Feature: Creates users and assign to them groups and queues
       | Username                            | Password  | Confirm Password | First Name | Last Name            | Home Page |
       | admin_AT                            | Test1234% | Test1234%        | admin_AT   | lastname_AT          | 02        |
       | qatestuser_AT                       | Test1234% | Test1234%        | Qa         | Testuser_AT          | 02        |
-      | test_coe_analyst_AT                 | Test1234% | Test1234%        | Coe        | Analyst_AT           | 02        |
-      | test_coe_analyst2_AT                | Test1234% | Test1234%        | Coe        | Analyst2_AT          | 02        |
+      | test_coe_analyst_AT                 | Test1234% | Test1234%        | Coe        | Analyst_AT           | 06        |
+      | test_coe_analyst2_AT                | Test1234% | Test1234%        | Coe        | Analyst2_AT          | 06        |
       | test_coe_investigator_AT            | Test1234% | Test1234%        | Coe        | Investigator_AT      | 02        |
       | test_coe_investigator2_AT           | Test1234% | Test1234%        | Coe        | Investigator2_AT     | 02        |
       | test_coe_supervisor_l2_AT           | Test1234% | Test1234%        | Coe        | Supervisor_l2_AT     | 02        |
@@ -45,6 +45,7 @@ Feature: Creates users and assign to them groups and queues
       | test_aml_entity_alert_supervisor_AT | Test1234% | Test1234%        | AML        | Supervisor_AT        | 02        |
       | test_aml_alert_supervisor_AT        | Test1234% | Test1234%        | AML Coe    | Alert Supervisor_AT  | 02        |
       | test_it_admin_AT                    | Test1234% | Test1234%        | IT         | Admin_AT             | 02        |
+      | test_group_compliance_AT            | Test1234% | Test1234%        | Group      | Compliance_AT        | 02        |
 
   @UsersCreation
   Scenario Outline: Assign appropriate queues for "<Username>" user

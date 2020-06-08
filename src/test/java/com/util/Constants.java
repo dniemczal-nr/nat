@@ -137,4 +137,7 @@ public class Constants {
 
     public static final String sUserDataTestEntityAlertSupervisorUsername = "userDataTestEntityAlertSupervisor";
     public static final String sUserDataTestEntityAlertSupervisorUserPassword = "userDataTestPassword";
+
+    public static final String sUserDataTestGroupComplianceUsername = "userDataTestGroupCompliance";
+    public static final String sUserDataTestGroupComplianceUserPassword = "userDataTestPassword";
 }

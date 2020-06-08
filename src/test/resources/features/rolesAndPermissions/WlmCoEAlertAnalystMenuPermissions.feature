@@ -37,3 +37,24 @@ Feature: NetReveal User Roles Access test - WLM CoE Alert Analyst
       | Watchlist Manager->Ad hoc Lookup                                          | visible     |
       | Performance procedures->Session info (XML)                                | visible     |
     And I log out
+
+  @TestCaseId:TESTAUTOAI-507
+  @AXAGC-1375
+  Scenario: Test to check if reported issues for CoE Analyst are fixed
+    When I log into NetReveal as "test_coe_analyst"
+    And I am on Main Menu
+    And I open menu item: "My Work->Home"
+    Then I assert that the screen ID of the page contains: "AXAGC_InvestigatorHomePage"
+    And I assert that there is no error message on Common NetReveal page
+    And I assert that following tabs are not present on Home page:
+      | My Open Cases |
+    When I am on Main Menu
+    And I open menu item: "Back Office->Subjects->Customers"
+    Then I assert that the screen ID of the page contains: "EIM_Customer_Search"
+    And I assert that there is no error message on Common NetReveal page
+    When I am on Main Menu
+    And I open menu item: "Watchlist Manager->Ad hoc Lookup"
+    Then I assert that the screen ID of the page contains: "Lookup"
+    And I assert that there is no error message on Common NetReveal page
+    Then I am on Main Menu
+    And I log out

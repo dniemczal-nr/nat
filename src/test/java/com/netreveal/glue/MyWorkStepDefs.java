@@ -1,5 +1,6 @@
 package com.netreveal.glue;
 
+import com.netreveal.pages.HomePage;
 import com.netreveal.pages.menuItems.myWork.MyActiveCasesPage;
 import com.netreveal.pages.menuItems.myWork.myAlerts.MyAlertsPage;
 import com.netreveal.pages.menuItems.myWork.myCases.MyCasesPage;
@@ -19,6 +20,7 @@ import static com.google.common.truth.Truth.assertThat;
 public class MyWorkStepDefs {
 
     private DatabaseOperations databaseOperations;
+    private HomePage homePage;
     private MyActiveCasesPage myActiveCasesPage;
     private MyAlertsPage myAlertsPage;
     private MyCasesPage myCasesPage;
@@ -132,5 +134,12 @@ public class MyWorkStepDefs {
     public void iAssertThatTheValueIsPresentOnTheSelectToHideOrShowColumnsOnMyActiveAlertsPage(String value) {
         myAlertsPage = MyAlertsPage.initMyAlertsPage();
         assertThat(myAlertsPage.isElementPresentOnPlusMinusList(value)).isTrue();
+    }
+
+    @Then("^I assert that following tabs are not present on Home page:$")
+    public void iAssertThatFollowingTabsAreNotPresentOnHomePage(DataTable dataTable) {
+        homePage = HomePage.initHomePage();
+        List<String> notExpectedTabs = dataTable.asList(String.class);
+        notExpectedTabs.forEach(tab -> assertThat(homePage.getListOfTabs()).doesNotContain(tab));
     }
 }
