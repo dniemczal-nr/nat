@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@MenuItemsAccess" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@AXAGC-991" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 #
 #@NoWLM
 #@MainMenu
@@ -34,7 +34,6 @@ Feature: NetReveal User Roles Access test - WLM CoE Alert Investigator
       | My Work->My Delegated Tasks->Overdue       | visible |
       | My Work->My Notifications->Inbox           | visible |
       | My Work->My Notifications->Sent Items      | visible |
-      | My Work->My Notifications->Deleted Items   | visible |
       | Group Work->All Alerts                     | visible |
       | Group Work->Alerting Subjects              | visible |
       | Group Work->All Cases                      | visible |
