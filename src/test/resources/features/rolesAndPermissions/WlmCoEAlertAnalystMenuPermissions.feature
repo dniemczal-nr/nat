@@ -20,23 +20,22 @@ Feature: NetReveal User Roles Access test - WLM CoE Alert Analyst
     When I log into NetReveal as "test_coe_analyst"
     And I am on Main Menu
     And I assert that menu items are:
-      | menuItem                                   | status  |
-      | My Work->Home                              | visible |
-      | My Work->My Alerts->My Active Alerts       | visible |
-      | My Work->Get Next Alert                    | visible |
-      | My Work->My Tasks->Daily View              | visible |
-      | My Work->My Tasks->Weekly View             | visible |
-      | My Work->My Tasks->Overdue                 | visible |
-      | My Work->My Delegated Tasks->Daily View    | visible |
-      | My Work->My Delegated Tasks->Weekly View   | visible |
-      | My Work->My Delegated Tasks->Overdue       | visible |
-      | My Work->My Notifications->Inbox           | visible |
-      | My Work->My Notifications->Sent Items      | visible |
-      | My Work->My Notifications->Deleted Items   | visible |
-      | Back Office->Subjects->Customers           | visible |
-      | Back Office->Subjects->Associated Parties  | visible |
-      | Watchlist Manager->Ad hoc Lookup           | visible |
-      | Performance procedures->Session info (XML) | visible |
+      | menuItem                                                                  | status      |
+      | My Work->Home                                                             | visible     |
+      | My Work->My Alerts->My Active Alerts                                      | visible     |
+      | My Work->Get Next Alert                                                   | visible     |
+      | My Work->My Tasks->Daily View                                             | visible     |
+      | My Work->My Tasks->Weekly View                                            | visible     |
+      | My Work->My Tasks->Overdue                                                | visible     |
+      | My Work->My Delegated Tasks->Daily View                                   | visible     |
+      | My Work->My Delegated Tasks->Weekly View                                  | visible     |
+      | My Work->My Delegated Tasks->Overdue                                      | visible     |
+      | My Work->My Notifications->Inbox                                          | visible     |
+      | My Work->My Notifications->Sent Items                                     | visible     |
+      | Back Office->Subjects->Customers                                          | visible     |
+      | Back Office->Subjects->Associated Parties                                 | visible     |
+      | Watchlist Manager->Ad hoc Lookup                                          | visible     |
+      | Performance procedures->Session info (XML)                                | visible     |
     And I log out
 
   @TestCaseId:TESTAUTOAI-507
