@@ -65,7 +65,7 @@ Feature: 21 My Alerts Screen
   @MyAlertsScreenGeneric
   @EBE000320-1244
   @EBE000320-1520
-  @1520-Workflows1
+  @1036-Workflows
   Scenario: 21-3 Verify that logged user with AML Investigator role can perform Assign mass action on alert on My Alerts screen
     When I log into NetReveal as "AML Investigator"
     And I am on Main Menu
@@ -77,8 +77,8 @@ Feature: 21 My Alerts Screen
       | Type/Sub-Type          | AML        |
       | Alert Source           | SM         |
       | Status | Triage|
-    Then I select Assign to me option for an unlocked alert on All Alerts screen
-    When I am on Main Menu
+    And I select Assign to me option for an unlocked alert on All Alerts screen
+    And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     And I provide and submit a search criteria on My Alerts screen:
       | field                  | value      |

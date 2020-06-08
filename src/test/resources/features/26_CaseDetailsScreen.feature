@@ -168,7 +168,7 @@ Feature: 26 Case Details Screen
   @Positive
   @Workflows
   @EBE000320-1520
-  @1520-Workflows1
+  @1036-Workflows
   Scenario Outline: 26-5 Verify that logged user with <User Role> role is able to to see cases in status 'Case QA'
     And I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -194,7 +194,7 @@ Feature: 26 Case Details Screen
   @Workflows
   @KeyActionsSection
   @EBE000320-1520
-  @1520-Workflows1
+  @1036-Workflows
   Scenario Outline: 26-6 Verify that user logged with <User 2 Role> role can't perform any workflow action on cases
     When I log into NetReveal as "<User 1 Role>"
     And I am on Main Menu
@@ -481,7 +481,7 @@ Feature: 26 Case Details Screen
 
   @ignore
   @26-14
-  @1520-Workflows1
+  @1036-Workflows
   Scenario Outline: 26-14 Verify that user logged with <User Role> role can access Case Details screen from My Active Cases screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -492,7 +492,7 @@ Feature: 26 Case Details Screen
       | Type/Sub-Type          | AML - Suspicious Activity |
     And I open the first not locked case from the search results list on All Cases screen
     And In Key Actions section I click on "Assign" button on Case Details screen
-    And I search for "<User Name>%" Name in Find User section on EIM Search User screen
+    And I search for "<User Name>" Name in Find User section on EIM Search User screen
     And I choose first matched user on EIM Search User screen
     And I populate mandatory fields on Action Comment Section and click Save button
     Then I assert that Case is assigned to "<User Name>" on Case Details screen
@@ -502,24 +502,24 @@ Feature: 26 Case Details Screen
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->My Active Cases"
     And I provide and submit a search criteria on My Cases screen:
-      | field                  | value      |
-      | Created Between (From) | 01/01/2018 |
+      | field                  | value               |
+      | Created Between (From) | 01/01/2018          |
     And I open the first not locked case from the search results list on All Cases screen
-    Then I assert that I do not see any error or warning message
+    Then I assert that the title of the page contains: "AML - Suspicious Activity Case"
     And I am on Main Menu
     And I log out
 
     Examples:
       | User Role             | User Name                      |
-      | Group CRO Role        | group_cro lastname             |
+      | AML Investigator      | aml_investigator lastname      |
       | AML Supervisor        | aml_supervisor lastname        |
+      | Group CRO Role        | group_cro lastname             |
       | AML Read-Only         | aml_read_only lastname         |
       | AML Quality Assurance | aml_quality_assurance lastname |
-      | AML Investigator      | aml_investigator lastname      |
 
   @ignore
   @26-15
-  @1520-Workflows1
+  @1036-Workflows
   Scenario Outline: 26-15 Verify that user logged with <User Role> role can access Case Details screen from All Cases screen
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -529,14 +529,14 @@ Feature: 26 Case Details Screen
       | Created Between (From) | 04/04/2020                |
       | Type/Sub-Type          | AML - Suspicious Activity |
     And I open the first not locked case from the search results list on All Cases screen
-    Then I assert that I do not see any error or warning message
+    Then I assert that the title of the page contains: "AML - Suspicious Activity Case"
     And I am on Main Menu
     And I log out
 
     Examples:
       | User Role             |
-      | Group CRO Role        |
+      | AML Investigator      |
       | AML Supervisor        |
+      | Group CRO Role        |
       | AML Read-Only         |
-#      | AML Quality Assurance |
-#      | AML Investigator      |
+      | AML Quality Assurance |

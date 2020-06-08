@@ -16,7 +16,7 @@ Feature: 54 Help menu item
   @1520-MenuItemHelp
   Scenario Outline: 54-1 Logged user with <User Role> role can open <Page> item from menu and it is displayed correctly
     When I log into NetReveal as "<User Role>"
-    When I am on Main Menu
+    And I am on Main Menu
     And I open menu item: "<Page>"
     Then I assert that there are "2" browser tabs opened
     And I assert that the URL of opened browser tab contains "<URL>"

@@ -238,7 +238,7 @@ Feature: 7 Open each item from menu
   @1520-MenuItems
   Scenario Outline: 7-2 Verify that user with <User Role> can open <Page> item from menu and verify that it is displayed correctly
     When I log into NetReveal as "<User Role>"
-    When I am on Main Menu
+    And I am on Main Menu
     And I open menu item: "<Page>"
     Then I assert that the title of the page contains: "<Title>"
     And I am on Main Menu
@@ -443,7 +443,7 @@ Feature: 7 Open each item from menu
   @1520-MenuItems
   Scenario Outline: 7-4 Open <Page> item from menu and verify that <Tab> tab is visible
     When I log into NetReveal as "<User Role>"
-    When I am on Main Menu
+    And I am on Main Menu
     And I open menu item: "<Page>"
     Then I assert that the page contains "<Tab>" tab
     And I am on Main Menu

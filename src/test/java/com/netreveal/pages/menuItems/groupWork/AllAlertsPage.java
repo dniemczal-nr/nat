@@ -134,6 +134,15 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//a[contains(@id,\"interactiveListTable_previous\")][contains(@class,\"disabled\")]")
     private WebElement previousPageDisabled;
 
+    @FindBy(xpath = "//input[@title=\"Alert Identifier\"]")
+    private WebElement matchingAlertsAlertIdentifierFilter;
+
+    @FindBy(xpath = "//td[contains(@class,\"STATUS\")]")
+    private WebElement matchingAlertsStatus;
+
+    @FindBy(xpath = "//td[contains(@class,\"ASSIGNED_TO\")]")
+    private WebElement matchingAlertsAssignedTo;
+
     public void clickSearch() {
         searchButton.click();
     }
@@ -492,37 +501,21 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public String getUserAssignedToAlert(String alertId) {
-        List<WebElement> tableRows = alertsTable.findElements(By.xpath(".//tr"));
-        String assignedTo = "";
-        for (int i = 0; i < tableRows.size(); i++) {
-            if (tableRows.get(i).findElement(By.xpath(".//td[3]/a")).getText().contains(alertId)) {
-                assignedTo = tableRows.get(i).findElement(By.xpath(".//td[7]")).getText();
-                break;
-            } else if (i == tableRows.size() - 1) {
-                nextPage.click();
-                utils.waitForTableProcessingToFinish();
-                tableRows = alertsTable.findElements(By.xpath(".//tr"));
-                i = 0;
-            }
-        }
-        return assignedTo;
+        waits.waitForElementVisibility(matchingAlertsAlertIdentifierFilter);
+        matchingAlertsAlertIdentifierFilter.clear();
+        matchingAlertsAlertIdentifierFilter.sendKeys(alertId);
+        utils.waitForTableProcessingToFinish();
+        waits.waitForElementVisibility(matchingAlertsAssignedTo, 120);
+        return matchingAlertsAssignedTo.getText();
     }
 
     public String getAssignedAlertStatus(String alertId) {
-        List<WebElement> tableRows = alertsTable.findElements(By.xpath(".//tr"));
-        String status = "";
-        for (int i = 0; i < tableRows.size(); i++) {
-            if (tableRows.get(i).findElement(By.xpath(".//td[3]/a")).getText().contains(alertId)) {
-                status = tableRows.get(i).findElement(By.xpath(getAlertStatus())).getText();
-                break;
-            } else if (i == tableRows.size() - 1) {
-                nextPage.click();
-                utils.waitForTableProcessingToFinish();
-                tableRows = alertsTable.findElements(By.xpath(".//tr"));
-                i = 0;
-            }
-        }
-        return status;
+        waits.waitForElementVisibility(matchingAlertsAlertIdentifierFilter);
+        matchingAlertsAlertIdentifierFilter.clear();
+        matchingAlertsAlertIdentifierFilter.sendKeys(alertId);
+        utils.waitForTableProcessingToFinish();
+        waits.waitForElementVisibility(matchingAlertsStatus,60);
+        return matchingAlertsStatus.getText();
     }
 
     private void findUnlockedAlertWithAssignToMe() {

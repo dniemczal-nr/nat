@@ -28,7 +28,7 @@ public class EimActionCommentPage extends CommonNetRevealPage<EimActionCommentPa
         addCommentField.sendKeys(comment);
         if (utils.isElementPresent(goToCaseDetails)) {
             goToCaseDetails.click();
-        } else if ((utils.isElementPresent(stayOnThisAlert))) {
+        } else if (utils.isElementPresent(stayOnThisAlert)) {
             stayOnThisAlert.click();
         }
         saveButton.click();

@@ -14,7 +14,7 @@ Feature: 31 Shared List Management Screen
 
   @ignore
   @31-1
-  Scenario: 31-1 Verify that logged user with Scenario Manager Lists - Denmark role can see lists in Shared Lists
+  Scenario: 31-1 Verify that logged user with AML Scenario Manager role can see lists in Shared Lists
     When I log into NetReveal as "AML Scenario Manager"
     And I am on Main Menu
     And I open menu item: "Scenario Manager - AML Suspicious Activity->Shared List Management"

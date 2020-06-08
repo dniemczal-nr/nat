@@ -333,7 +333,7 @@ public class StepDefs {
             await()
                     .atMost(30, TimeUnit.SECONDS)
                     .pollDelay(100, TimeUnit.MILLISECONDS)
-                    .pollInterval(5, TimeUnit.SECONDS)
+                    .pollInterval(1, TimeUnit.SECONDS)
                     .until(() -> !commonNetRevealPage.getFooter().getText().isEmpty());
             assertThat(commonNetRevealPage.getFooter().getText()).contains(footer);
         } else if (utils.isElementPresent(commonNetRevealPage.getFooter())) {
@@ -752,7 +752,10 @@ public class StepDefs {
 
     @When("^I open the first not locked alert from the search results list on All Alerts screen$")
     public void iOpenTheFirstNotLockedAlertFromTheSearchResultsListOnAllAlertsScreen() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.openUnlockedAlertFromAllAlertsScreen();
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        assertThat(commonNetRevealPage.isWarningOrErrorMsgDisplayed()).isFalse();
     }
 
     @When("^I switch My Alerts screen view to \"(.*)\"$")
@@ -864,8 +867,6 @@ public class StepDefs {
             + " on All Alerts screen$")
     public void previouslyAssignedAlertsAreAssignedToInAssignedToColumnAlertsAreInStatusOnAllAlertsScreen(
             String userName, String status) throws Exception {
-        Utils utils = new Utils();
-        utils.waitForTableProcessingToFinish();
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         for (Object alertId : allAlertsPage.scenarioDataContainer.getValues(alertsIds)) {
             assertThat(allAlertsPage.getUserAssignedToAlert(alertId.toString())).isEqualTo(userName);
@@ -875,8 +876,6 @@ public class StepDefs {
 
     @Then("^Previously selected alerts are in status \"(.*)\" on All Alerts screen$")
     public void previouslySelectedAlertsAreInStatusOnAllAlertsScreen(String status) throws Exception {
-        Utils utils = new Utils();
-        utils.waitForTableProcessingToFinish();
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         for (Object alertId : allAlertsPage.scenarioDataContainer.getValues(alertsIds)) {
             assertThat(allAlertsPage.getAssignedAlertStatus(alertId.toString())).isEqualTo(status);
@@ -1162,11 +1161,10 @@ public class StepDefs {
         }
     }
 
-    @Then("^I cannot see \"(.*)\" button in Key Actions sections on SWIFT Alert Details screen$")
-    public void iCannotSeeButtonInKeyActionsSectionsOnSwiftAlertDetailsScreen(String buttonText) {
-        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
-        alertDetailsWlmSwiftPage.maximizeSection("Top Key Section");
-        assertThat(alertDetailsWlmSwiftPage.isKeyActionButtonDisplayed(buttonText)).isFalse();
+    @Then("^I cannot see \"(.*)\" button in Key Actions sections on Alert Details screen$")
+    public void iCannotSeeButtonInKeyActionsSectionsOnAlertDetailsScreen(String buttonText) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        assertThat(alertDetailsPage.isKeyActionButtonDisplayed(buttonText)).isFalse();
     }
 
     @When("^I open the first not locked alert without provided outcomes from the search results list on All "
@@ -1219,7 +1217,6 @@ public class StepDefs {
     public void iOpenTheFirstNotLockedCaseFromTheSearchResultsListOnAllCasesScreen() {
         allCasesPage = AllCasesPage.initAllCasesPage();
         allCasesPage.openUnlockedCaseFromAllCasesScreen();
-        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
     }
 
     @Then("^I assert that Case is assigned to \"(.*)\" on Case Details screen$")
@@ -1665,22 +1662,9 @@ public class StepDefs {
         assertThat(getField).isEqualTo(fieldValue);
     }
 
-    @Then("^I assert that I am back on the same Alert Details screen$")
-    public void iAssertThatIAmBackOnTheSameAlertDetailsScreen() throws Exception {
-        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
-        assertThat(alertDetailsPage.getAlertsId()).isEqualTo(alertDetailsPage.scenarioDataContainer.getValue(alertId));
-    }
-
-    @Then("^I am not able to open Alert Details screen by clicking on alert identifier due to role permissions on "
-            + "All Alerts screen$")
-    public void iAmNotAbleToOpenAlertDetailsScreenByClickingOnAlertIdentifierDueToRolePermissionsOnAllAlertsScreen() {
-        allAlertsPage.clickOnTheFirstVisibleAlertIdentifierInMatchingAlertsSection();
-        assertThat(allAlertsPage.getWarningMessageText())
-                .isEqualTo("CFG-10038 - Your privileges do not allow you to view this screen.");
-    }
-
     @When("^I refresh page$")
     public void iRefreshPage() {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
         commonNetRevealPage.refreshPage();
     }
 
@@ -1910,30 +1894,32 @@ public class StepDefs {
         utils.clickOnBrowserTabWithTitle("NORDEA");
     }
 
-    @Then("^I assert that I cannot create a case because of missing permissions$")
-    public void iAssertThatICannotCreateACaseBecauseOfMissingPermissions() {
+    @Then("^I assert that I see a message that I cannot create a case because of missing permissions$")
+    public void iAssertThatIseeAMessageThatICannotCreateACaseBecauseOfMissingPermissions() {
         createCasePage = CreateCasePage.initCreateCasePage();
-        assertThat(createCasePage.getWarning().getText()).contains(
-                "CFG-10040 - Your privileges do not allow you to process information on this screen.");
+        assertThat(createCasePage.isWarningOrErrorMsgDisplayed()).isTrue();
     }
 
-    @Then("^I assert that I cannot create an alert because of missing permissions$")
-    public void iAssertThatICannotCreateAnAlertBecauseOfMissingPermissions() {
+    @Then("^I assert that I see a message that I cannot create an alert because of missing permissions$")
+    public void iAssertThatIseeAMessageThatICannotCreateAnAlertBecauseOfMissingPermissions() {
         createAlertPage = CreateAlertPage.initCreateAlertPage();
-        assertThat(createAlertPage.getWarning().getText()).contains("CFG-10040 - Your privileges do not allow you "
-                + "to process information on this screen.");
+        assertThat(createAlertPage.isWarningOrErrorMsgDisplayed()).isTrue();
     }
 
     @When("^I open the first not locked case from the search results list on My Cases screen$")
     public void iOpenTheFirstNotLockedCaseFromTheSearchResultsListOnMyCasesScreen() {
         myActiveCasesPage = MyActiveCasesPage.initMyActiveCasesPage();
         myActiveCasesPage.openUnlockedCaseFromMyCasesScreen();
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        assertThat(commonNetRevealPage.isWarningOrErrorMsgDisplayed()).isFalse();
     }
 
     @When("^I open the first not locked alert from the search results list on My Alerts screen$")
     public void iOpenTheFirstNotLockedAlertFromTheSearchResultsListOnMyAlertsScreen() {
         myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
         myActiveAlertsPage.openUnlockedAlertFromMyAlertsScreen();
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        assertThat(commonNetRevealPage.isWarningOrErrorMsgDisplayed()).isFalse();
     }
 
     @Then("^I assert that I do not see any error or warning message$")
@@ -1952,8 +1938,8 @@ public class StepDefs {
 
     }
 
-    @When("^I select configuration in production and copy it$")
-    public void iSelectConfigurationInProductionAndCopyIt() {
+    @When("^I select configuration in production and copy it on AML Scenario Manager screen$")
+    public void iSelectConfigurationInProductionAndCopyItOnAmlScenarioManagerScreen() {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         amlScenarioManagerPage.copyCopyConfigurationInProduction();
     }
@@ -2225,8 +2211,6 @@ public class StepDefs {
     @Then("^Previously linked alerts are in status \"(.*)\" in current alerts section on Case Details screen$")
     public void previouslyLinkedAlertsAreInStatusInCurrentAlertsSectionOnCaseDetailsScreen(String status)
             throws Exception {
-        Utils utils = new Utils();
-        utils.waitForTableProcessingToFinish();
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         for (Object alertId : allAlertsPage.scenarioDataContainer.getValues(alertsIds)) {

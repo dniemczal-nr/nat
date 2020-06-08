@@ -354,7 +354,7 @@ Feature: 15 Main Menu Negative
   @Negative
   @Functional
   @EBE000320-1520
-  @1520-Workflows
+  @1036-Workflows
   Scenario Outline: 15-16 Verify that logged user with <User Role> role can't see <Menu item> menu items
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -362,27 +362,48 @@ Feature: 15 Main Menu Negative
     And I log out
 
     Examples:
-      | User Role                              | Menu Item  |
-      | System Administration                  | Group Work |
-      | System Administration                  | My Work    |
+      | User Role                              | Menu Item              |
+      | System Administration                  | Group Work->All Alerts |
+      | System Administration                  | Group Work->All Cases  |
+      | System Administration                  | My Work->My Alerts     |
+      | System Administration                  | My Work->My Cases      |
 
-      | User Administration                    | Group Work |
-      | User Administration                    | My Work    |
+      | User Administration                    | Group Work->All Alerts |
+      | User Administration                    | Group Work->All Cases  |
+      | User Administration                    | My Work->My Alerts     |
+      | User Administration                    | My Work->My Cases      |
 
-      | Administration Role                    | Group Work |
-      | Administration Role                    | My Work    |
+      | Administration Role                    | Group Work->All Alerts |
+      | Administration Role                    | Group Work->All Cases  |
+      | Administration Role                    | My Work->My Alerts     |
+      | Administration Role                    | My Work->My Cases      |
 
-      | Enterprise Investigation Administrator | Group Work |
-      | Enterprise Investigation Administrator | My Work    |
+      | Enterprise Investigation Administrator | Group Work->All Alerts |
+      | Enterprise Investigation Administrator | Group Work->All Cases  |
+      | Enterprise Investigation Administrator | My Work->My Alerts     |
+      | Enterprise Investigation Administrator | My Work->My Cases      |
 
-      | Nordea Local Administrator             | Group Work |
-      | Nordea Local Administrator             | My Work    |
+      | Nordea Local Administrator             | Group Work->All Alerts |
+      | Nordea Local Administrator             | Group Work->All Cases  |
+      | Nordea Local Administrator             | My Work->My Alerts     |
+      | Nordea Local Administrator             | My Work->My Cases      |
 
-      | Command and Control Report Builder     | Group Work |
-      | Command and Control Report Builder     | My Work    |
+      | Command and Control Report Builder     | Group Work->All Alerts |
+      | Command and Control Report Builder     | Group Work->All Cases  |
+      | Command and Control Report Builder     | My Work->My Alerts     |
+      | Command and Control Report Builder     | My Work->My Cases      |
 
-      | Command and Control Administrator      | Group Work |
-      | Command and Control Administrator      | My Work    |
+      | Command and Control Administrator      | Group Work->All Alerts |
+      | Command and Control Administrator      | Group Work->All Cases  |
+      | Command and Control Administrator      | My Work->My Alerts     |
+      | Command and Control Administrator      | My Work->My Cases      |
 
-      | Scenario Manager Lists - Denmark       | Group Work |
-      | Scenario Manager Lists - Denmark       | My Work    |
+      | Scenario Manager Lists - Denmark       | Group Work->All Alerts |
+      | Scenario Manager Lists - Denmark       | Group Work->All Cases  |
+      | Scenario Manager Lists - Denmark       | My Work->My Alerts     |
+      | Scenario Manager Lists - Denmark       | My Work->My Cases      |
+
+      | AML Scenario Manager                   | Group Work->All Alerts |
+      | AML Scenario Manager                   | Group Work->All Cases  |
+      | AML Scenario Manager                   | My Work->My Alerts     |
+      | AML Scenario Manager                   | My Work->My Cases      |

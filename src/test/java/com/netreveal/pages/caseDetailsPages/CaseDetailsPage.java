@@ -101,8 +101,14 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
     @FindBy(xpath = "//table[contains(@id, 'Alerts_interactiveListTable')]//tbody")
     private WebElement currentAlertsTable;
 
+    @FindBy(xpath = "//input[@title=\"Alert Identifier\"]")
+    private WebElement currentAlertsAlertIdentifierFilter;
+
     @FindBy(xpath = "//a[contains(@id, 'Alerts_interactiveListTable_next')]")
     private WebElement nextPage;
+
+    @FindBy(xpath = "//td[contains(@class,\"STATUS\")]")
+    private WebElement currentAlertsStatus;
 
     public String getCaseName() {
         return caseName.getText();
@@ -110,6 +116,7 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
 
     public void clickKeyActionButton(String buttonText) {
         waits.waitForElementVisibility(keyActionsSection);
+        utils.moveToElement( keyActionsSection.findElement(By.xpath("//span[text()='" + buttonText + "']")));
         keyActionsSection.findElement(By.xpath("//span[text()='" + buttonText + "']")).click();
     }
 
@@ -234,24 +241,12 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
         return noRowsMessage.getText();
     }
 
-    private String getAlertStatus() {
-        return ".//td[contains(@class,\"STATUS\")]";
-    }
-
     public String getAlertsStatusFromCurrentAlertsSection(String alertId) {
-        List<WebElement> tableRows = currentAlertsTable.findElements(By.xpath(".//tr"));
-        String status = "";
-        for (int i = 0; i < tableRows.size(); i++) {
-            if (tableRows.get(i).findElement(By.xpath(".//td[3]/a")).getText().contains(alertId)) {
-                status = tableRows.get(i).findElement(By.xpath(getAlertStatus())).getText();
-                break;
-            } else if (i == tableRows.size() - 1) {
-                nextPage.click();
-                utils.waitForTableProcessingToFinish();
-                tableRows = currentAlertsTable.findElements(By.xpath(".//tr"));
-                i = 0;
-            }
-        }
-        return status;
+        waits.waitForElementVisibility(currentAlertsAlertIdentifierFilter);
+        currentAlertsAlertIdentifierFilter.clear();
+        currentAlertsAlertIdentifierFilter.sendKeys(alertId);
+        utils.waitForTableProcessingToFinish();
+        waits.waitForElementVisibility(currentAlertsStatus,120);
+        return currentAlertsStatus.getText();
     }
 }

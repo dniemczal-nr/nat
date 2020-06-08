@@ -125,6 +125,7 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
 
     public void clickKeyActionButton(String buttonText) {
         waits.waitForElementVisibility(topKeyActionsSection);
+        utils.moveToElement(getKeyActionsSection().findElement(By.linkText(buttonText)));
         getKeyActionsSection().findElement(By.linkText(buttonText)).click();
     }
 

@@ -98,7 +98,7 @@ Feature: 20 Alert Details Screen
   @EBE000320-1428
   @EBE000320-1247
   @EBE000320-1520
-  @1520-Workflows2
+  @1036-Workflows
   Scenario Outline: 20-3 Verify that logged user with <User Role> role can Link <Status Before> AML alert to Existing Case and that changes its status to <Status After>
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -111,15 +111,13 @@ Feature: 20 Alert Details Screen
       | Type/Sub-Type          | AML             |
       | Alert Source           | SM              |
     And I open the first not locked alert from the search results list on All Alerts screen
-    And I note down opened alertID on Alert Details screen
     And I go to EIM: screen by clicking on "Link to Existing Case" button on Alert Details screen
     And I search for cases with following data on Eim Search Cases screen:
       | field           | value |
       | Case Identifier | c%    |
     And I select first case on Eim Search Cases screen
     And I add comment in Action Comment Section without changing Action on Save and click Save button
-    Then I assert that I am back on the same Alert Details screen
-    And I see alert in status "<Status After>" on Alert Details screen
+    Then I see alert in status "<Status After>" on Alert Details screen
     And I am on Main Menu
     And I log out
 
@@ -144,7 +142,7 @@ Feature: 20 Alert Details Screen
   @EBE000320-1428
   @EBE000320-1247
   @EBE000320-1520
-  @1520-Workflows1
+  @1036-Workflows
   Scenario Outline: 20-4 Verify that logged user with <User Role> role can Link <Status Before> AML alert to New Case and that changes its status to <Status After>
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -192,7 +190,7 @@ Feature: 20 Alert Details Screen
   @EBE000320-1428
   @EBE000320-1247
   @EBE000320-1520
-  @1520-Workflows2
+  @1036-Workflows
   Scenario Outline: 20-5 Verify that logged user with <User Role> role can Link <Status Before> AML alert to Current Case and that changes its status to <Status After>
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -213,11 +211,9 @@ Feature: 20 Alert Details Screen
       | Type/Sub-Type          | AML             |
       | Alert Source           | SM              |
     And I open the first not locked alert from the search results list on All Alerts screen
-    And I note down opened alertID on Alert Details screen
     And I go to EIM: screen by clicking on "Link to Current Case" button on Alert Details screen
     And I add comment in Action Comment Section without changing Action on Save and click Save button
-    Then I assert that I am back on the same Alert Details screen
-    And I see alert in status "<Status After>" on Alert Details screen
+    Then I see alert in status "<Status After>" on Alert Details screen
     And I am on Main Menu
     And I log out
 
@@ -245,7 +241,7 @@ Feature: 20 Alert Details Screen
   @Functional
   @EBE000320-1243
   @EBE000320-1520
-  @1520-Workflows1
+  @1036-Workflows
   Scenario Outline: 20-6 Verify that logged user with <User Role> role can <Action> <Status Before> AML Alert that changes its status to <Status After>
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -270,10 +266,10 @@ Feature: 20 Alert Details Screen
       | AML Investigator | Active          | New                   | Close as Non Suspicious | Closed Non Suspicious |
       | AML Investigator | Active          | Triage                | Close as Suspicious     | Closed Suspicious     |
       | AML Investigator | Active          | Triage                | Close as Non Suspicious | Closed Non Suspicious |
-      | AML Investigator | Active          | Triage                | Escalate                | Escalated             |
       | AML Investigator | Active          | Escalated             | Revert to Triage        | Triage                |
       | AML Investigator | Inactive        | Closed Suspicious     | Reopen                  | Triage                |
       | AML Investigator | Inactive        | Closed Non Suspicious | Reopen                  | Triage                |
+      | AML Investigator | Active          | Triage                | Escalate                | Escalated             |
 
       | AML Supervisor   | Active          | Triage                | Escalate                | Escalated             |
       | AML Supervisor   | Active          | Escalated             | Revert to Triage        | Triage                |
@@ -291,7 +287,7 @@ Feature: 20 Alert Details Screen
   @Positive
   @Functional
   @EBE000320-1520
-  @1520-Workflows1
+  @1036-Workflows
   Scenario: 20-7 Verify that logged user with AML Investigator role can close and reopen AML Alert linked to a case
     When I log into NetReveal as "AML Investigator"
     And I am on Main Menu
@@ -337,7 +333,7 @@ Feature: 20 Alert Details Screen
   @Positive
   @Functional
   @EBE000320-1520
-  @1520-Workflows1
+  @1036-Workflows
   Scenario Outline: 20-8 Verify that logged user with <User Role> role can edit <Status> AML Alert and it does not change alert's status
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -361,6 +357,14 @@ Feature: 20 Alert Details Screen
       | AML Investigator | Triage    | Description | Test01   |
       | AML Investigator | Escalated | Description | Test01   |
       | AML Investigator | Linked    | Description | Test01   |
+
+      | AML Supervisor   | Triage    | Description | Test01   |
+      | AML Supervisor   | Escalated | Description | Test01   |
+      | AML Supervisor   | Linked    | Description | Test01   |
+
+      | Group CRO Role   | Triage    | Description | Test01   |
+      | Group CRO Role   | Escalated | Description | Test01   |
+      | Group CRO Role   | Linked    | Description | Test01   |
 
   @ignore
   @P2
@@ -406,15 +410,13 @@ Feature: 20 Alert Details Screen
   @P2
   @AML
   @Workflows
-  @Visibility
-  @Screens
   @BasePlat
   @Permissions
   @Negative
   @Functional
   @KeyActionsSection
   @EBE000320-1520
-  @1520-Workflows1
+  @1036-Workflows
   Scenario Outline: 20-10 Verify that logged user with <User Role> role cannot perform any workflow action on <Status> AML Alert
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -425,19 +427,20 @@ Feature: 20 Alert Details Screen
       | Active/Inactive        | <Active/Inactive> |
       | Status                 | <Status>          |
       | Type/Sub-Type          | AML               |
-    Then I am not able to open Alert Details screen by clicking on alert identifier due to role permissions on All Alerts screen
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then Key Actions section is empty on Alert Details screen
     And I am on Main Menu
     And I log out
 
     Examples:
       | User Role             | Active/Inactive | Status                |
-      | AML Quality Assurance | Active          | New                   |
-      | AML Quality Assurance | Active          | Triage                |
-      | AML Quality Assurance | Active          | Escalated             |
-      | AML Quality Assurance | Active          | Linked                |
-      | AML Quality Assurance | Inactive        | Closed Suspicious     |
-      | AML Quality Assurance | Inactive        | Closed Non Suspicious |
-      | AML Quality Assurance | Inactive        | Linked Closed         |
+      | Group CRO Role        | Active          | New                   |
+      | Group CRO Role        | Active          | Triage                |
+      | Group CRO Role        | Active          | Escalated             |
+      | Group CRO Role        | Active          | Linked                |
+      | Group CRO Role        | Inactive        | Closed Suspicious     |
+      | Group CRO Role        | Inactive        | Closed Non Suspicious |
+      | Group CRO Role        | Inactive        | Linked Closed         |
 
       | AML Read-Only         | Active          | New                   |
       | AML Read-Only         | Active          | Triage                |
@@ -447,13 +450,13 @@ Feature: 20 Alert Details Screen
       | AML Read-Only         | Inactive        | Closed Non Suspicious |
       | AML Read-Only         | Inactive        | Linked Closed         |
 
-      | Group CRO             | Active          | New                   |
-      | Group CRO             | Active          | Triage                |
-      | Group CRO             | Active          | Escalated             |
-      | Group CRO             | Active          | Linked                |
-      | Group CRO             | Inactive        | Closed Suspicious     |
-      | Group CRO             | Inactive        | Closed Non Suspicious |
-      | Group CRO             | Inactive        | Linked Closed         |
+      | AML Quality Assurance | Active          | New                   |
+      | AML Quality Assurance | Active          | Triage                |
+      | AML Quality Assurance | Active          | Escalated             |
+      | AML Quality Assurance | Active          | Linked                |
+      | AML Quality Assurance | Inactive        | Closed Suspicious     |
+      | AML Quality Assurance | Inactive        | Closed Non Suspicious |
+      | AML Quality Assurance | Inactive        | Linked Closed         |
 
   @ignore
   @P2
@@ -513,9 +516,7 @@ Feature: 20 Alert Details Screen
   @ChangingStatus
   @EBE000320-623
   @EBE000320-1244
-  @EBE000320-1520
-  @1520-Workflows1
-  Scenario Outline: 20-12 Verify that logged user with <User 1 Role> role can Assign an alert to another user (<Status Before> -> <Status After>, Assigned)
+  Scenario Outline: 20-12 Verify that logged user with <User 1 Role> role can <Button> an alert to another user (<Status Before> -> <Status After>, Assigned)
     When I log into NetReveal as "<User 1 Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -527,28 +528,24 @@ Feature: 20 Alert Details Screen
       | Active/Inactive        | Active          |
       | Status                 | <Status Before> |
     And I open the first not locked alert from the search results list on All Alerts screen
-    Then I see "Assign" button in Key Actions section on Alert Details screen
-    When I go to EIM: screen by clicking on "Assign" button on Alert Details screen
+    Then I see "<Button>" button in Key Actions section on Alert Details screen
+    When I go to EIM: screen by clicking on "<Button>" button on Alert Details screen
     And I add comment in Action Comment Section and click Save button
-    And I search for "<User 2 Name>" Name in Find User section on EIM Search User screen
-    And I select "<User 2 Name>" from search results list in Matching Users section on EIM Search User screen
-    Then I see that "<User 2 Name>" is displayed in Assigned To field on Alert Details screen
+    And I search for "admin lastname" Name in Find User section on EIM Search User screen
+    And I select "admin lastname" from search results list in Matching Users section on EIM Search User screen
+    Then I see that "admin lastname" is displayed in Assigned To field on Alert Details screen
     And I see alert in status "<Status After>" on Alert Details screen
     And I am on Main Menu
     And I log out
 
     Examples:
-      | User 1 Role      | User 2 Name    | Status Before | Type | Alert Source | Status After |
-#      | WLM Real-Time L1 Supervisor | admin lastname | New              | Filtering Transactions | Real Time    | New       |
-#      | WLM Real-Time L1 Supervisor | admin lastname | Review Requested | Filtering Transactions | Real Time    | New       |
+      | User 1 Role      | Button | Status Before | Type | Alert Source | Status After |
+#      | WLM Real-Time L1 Supervisor | Assign   | New              | Filtering Transactions | Real Time    | New          |
+#      | WLM Real-Time L1 Supervisor | Assign   | Review Requested | Filtering Transactions | Real Time    | New          |
 
-      | AML Investigator | admin lastname | New           | AML  | SM           | Triage       |
-      | AML Investigator | admin lastname | Triage        | AML  | SM           | Triage       |
-      | AML Investigator | admin lastname | Escalated     | AML  | SM           | Escalated    |
-
-      | AML Supervisor   | admin lastname | New           | AML  | SM           | Triage       |
-      | AML Supervisor   | admin lastname | Triage        | AML  | SM           | Triage       |
-      | AML Supervisor   | admin lastname | Escalated     | AML  | SM           | Escalated    |
+      | AML Investigator | Assign | New           | AML  | SM           | Triage       |
+      | AML Investigator | Assign | Triage        | AML  | SM           | Triage       |
+      | AML Investigator | Assign | Escalated     | AML  | SM           | Escalated    |
 
   @ignore
   @P2
@@ -608,8 +605,7 @@ Feature: 20 Alert Details Screen
   @ChangingStatus
   @NonChangingStatus
   @EBE000320-622
-  @EBE000320-1520
-  @1520-Workflows1
+  @EBE000320-1036
   Scenario Outline: 20-14 Verify that logged user with <User Role> role cannot <Button> an alert in status <Status>
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -622,7 +618,7 @@ Feature: 20 Alert Details Screen
       | Active/Inactive        | <Active/Inactive> |
       | Status                 | <Status>          |
     And I open the first not locked alert from the search results list on All Alerts screen
-    Then I cannot see "<Button>" button in Key Actions sections on SWIFT Alert Details screen
+    Then I cannot see "<Button>" button in Key Actions sections on Alert Details screen
     And I am on Main Menu
     And I log out
 
@@ -856,7 +852,7 @@ Feature: 20 Alert Details Screen
   @Negative
   @Functional
   @EBE000320-1520
-  @1520-Workflows1
+  @1036-Workflows
   Scenario Outline: 20-20 Verify that logged user with <User> role cannot edit details of <Active/Inactive> alert in <Status> status
     When I log into NetReveal as "<User>"
     And I am on Main Menu
@@ -874,18 +870,37 @@ Feature: 20 Alert Details Screen
     And I log out
 
     Examples:
-      | User             | Active/Inactive | Status                      |
-      | AML Investigator | Inactive        | Linked Closed               |
-      | AML Investigator | Inactive        | Closed Suspicious           |
-      | AML Investigator | Inactive        | Closed Non Suspicious       |
-      | AML Investigator | Inactive        | Closed by Risk Event Triage |
-      | AML Supervisor   | Active          | Triage                      |
-      | AML Supervisor   | Active          | Escalated                   |
-      | AML Supervisor   | Active          | Linked                      |
-      | AML Supervisor   | Inactive        | Linked Closed               |
-      | AML Supervisor   | Inactive        | Closed Suspicious           |
-      | AML Supervisor   | Inactive        | Closed Non Suspicious       |
-      | AML Supervisor   | Inactive        | Closed by Risk Event Triage |
+      | User                  | Active/Inactive | Status                      |
+      | AML Investigator      | Inactive        | Linked Closed               |
+      | AML Investigator      | Inactive        | Closed Suspicious           |
+      | AML Investigator      | Inactive        | Closed Non Suspicious       |
+      | AML Investigator      | Inactive        | Closed by Risk Event Triage |
+
+      | AML Supervisor        | Inactive        | Linked Closed               |
+      | AML Supervisor        | Inactive        | Closed Suspicious           |
+      | AML Supervisor        | Inactive        | Closed Non Suspicious       |
+      | AML Supervisor        | Inactive        | Closed by Risk Event Triage |
+
+      | Group CRO Role        | Inactive        | Linked Closed               |
+      | Group CRO Role        | Inactive        | Closed Suspicious           |
+      | Group CRO Role        | Inactive        | Closed Non Suspicious       |
+      | Group CRO Role        | Inactive        | Closed by Risk Event Triage |
+
+      | AML Read-Only         | Active          | Triage                      |
+      | AML Read-Only         | Active          | Escalated                   |
+      | AML Read-Only         | Active          | Linked                      |
+      | AML Read-Only         | Inactive        | Linked Closed               |
+      | AML Read-Only         | Inactive        | Closed Suspicious           |
+      | AML Read-Only         | Inactive        | Closed Non Suspicious       |
+      | AML Read-Only         | Inactive        | Closed by Risk Event Triage |
+
+      | AML Quality Assurance | Active          | Triage                      |
+      | AML Quality Assurance | Active          | Escalated                   |
+      | AML Quality Assurance | Active          | Linked                      |
+      | AML Quality Assurance | Inactive        | Linked Closed               |
+      | AML Quality Assurance | Inactive        | Closed Suspicious           |
+      | AML Quality Assurance | Inactive        | Closed Non Suspicious       |
+      | AML Quality Assurance | Inactive        | Closed by Risk Event Triage |
 
   @ignore
   @20-21
@@ -898,7 +913,7 @@ Feature: 20 Alert Details Screen
   @EBE000320-1242
   @EBE000320-1520
   Scenario Outline: 20-21 Verify that it is impossible to move an AML alert into 'Closed by Risk Event Triage' status by any workflow available for the user
-    And I log into NetReveal as "<User Role>"
+    When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I provide and submit a search criteria on All Alerts screen:
@@ -1059,11 +1074,12 @@ Feature: 20 Alert Details Screen
 
   @ignore
   @20-25
-  @1520-Workflows1
-  Scenario Outline: 20-24 Verify that user logged with <User Role> role can access Alert Details screen from My Active Alerts screen
+  @1036-Workflows
+  Scenario Outline: 20-25 Verify that user logged with <User Role> role can access Alert Details screen from My Active Alerts screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Generic"
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value                     |
       | Type/Sub-Type          | AML - Suspicious Activity |
@@ -1075,7 +1091,8 @@ Feature: 20 Alert Details Screen
     And I populate mandatory fields on Action Comment Section and click Save button
     And I search for "<User Name>" Name in Find User section on EIM Search User screen
     And I click on link with text: "<User Name>"
-    Then I assert that alert is assigned to "<User Name>" on Case Details screen
+    Then I assert that I do not see any error or warning message
+    And I assert that alert is assigned to "<User Name>" on Case Details screen
     When I am on Main Menu
     And I log out
     And I log into NetReveal as "<User Role>"
@@ -1085,22 +1102,22 @@ Feature: 20 Alert Details Screen
       | field                  | value      |
       | Created Between (From) | 01/01/2018 |
     And I open the first not locked alert from the search results list on My Alerts screen
-    Then I assert that I do not see any error or warning message
+    Then I assert that the title of the page contains: "Alert:"
     And I am on Main Menu
     And I log out
 
     Examples:
       | User Role             | User Name                      |
-      | Group CRO Role        | Group CRO Role lastname        |
-      | AML Supervisor        | AML Supervisor lastname        |
-      | AML Read-Only         | AML Read-Only lastname         |
-      | AML Quality Assurance | AML Quality Assurance lastname |
-      | AML Investigator      | AML Investigator lastname      |
+      | AML Investigator      | aml_investigator lastname      |
+      | AML Supervisor        | aml_supervisor lastname        |
+      | Group CRO Role        | group_cro lastname             |
+      | AML Read-Only         | aml_read_only lastname         |
+      | AML Quality Assurance | aml_quality_assurance lastname |
 
   @ignore
   @20-26
-  @1520-Workflows1
-  Scenario Outline: 20-25 Verify that user logged with <User Role> role can access Alert Details screen from All Alerts screen
+  @1036-Workflows
+  Scenario Outline: 20-26 Verify that user logged with <User Role> role can access Alert Details screen from All Alerts screen
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -1111,14 +1128,14 @@ Feature: 20 Alert Details Screen
       | Active/Inactive        | Active                    |
       | Status                 | Triage                    |
     And I open the first not locked alert from the search results list on All Alerts screen
-    Then I assert that I do not see any error or warning message
+    Then I assert that the title of the page contains: "Alert:"
     And I am on Main Menu
     And I log out
 
     Examples:
       | User Role             |
-      | Group CRO Role        |
+      | AML Investigator      |
       | AML Supervisor        |
+      | Group CRO Role        |
       | AML Read-Only         |
       | AML Quality Assurance |
-      | AML Investigator      |

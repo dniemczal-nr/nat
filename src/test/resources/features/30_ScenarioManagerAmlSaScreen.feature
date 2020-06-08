@@ -127,7 +127,7 @@ Feature: 30 Scenario Manager AML SA Screen
     And I am on Main Menu
     And I open menu item: "Scenario Manager - AML Suspicious Activity->Scenario Manager"
     And I open production configuration on Aml Scenario Manager screen
-    Then I assert That I see "In Production" status message on Aml Scenario Manager screen
+    Then I assert that I see "In Production" status message on Aml Scenario Manager screen
     When I open "Detection" tab on Aml Scenario Manager screen
     And I open "For each Transaction record" panel on "Detection" tab on Aml Scenario Manager screen
     And I select "<Scenario Field>" from "For each Transaction record" panel on "Detection" tab on Aml Scenario Manager screen
@@ -296,10 +296,10 @@ Feature: 30 Scenario Manager AML SA Screen
     And I am on Main Menu
     And I open menu item: "Scenario Manager - AML Suspicious Activity->Scenario Manager"
     And I open "Production" tab on Aml Scenario Manager screen
-    And I select configuration in production and copy it
+    And I select configuration in production and copy it on AML Scenario Manager screen
     And I open "Development" tab on Aml Scenario Manager screen
     And I open latest configuration on Aml Scenario Manager screen
-    Then I start editing configuration on Aml Scenario Manager screen
+    And I start editing configuration on Aml Scenario Manager screen
     And I finish editing configuration on Aml Scenario Manager screen
     When I go back from editing to configurations screen on Aml Scenario Manager screen
     Then I successfully promote the latest configuration from development to production on Aml Scenario Manager screen
