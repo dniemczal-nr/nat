@@ -638,9 +638,9 @@ public class StepDefs {
         alertDetailsAmlPage.clickOnTheFirstContributingTransactionsView();
     }
 
-    @Then("^I assert that the Contributing Transactions section gets populated with following transactions on AML "
-            + "Alert Details screen:$")
-    public void iAssertThatTheContributingTransactionsSectionGetsPopulatedWithFollowingTransactionsOnAmlAlertDetailsScreen(
+    @Then("^I assert that the Contributing Transactions section gets populated with transactions on AML Alert "
+            + "Details screen:$")
+    public void iAssertThatTheContributingTransactionsSectionGetsPopulatedWithTransactionsOnAmlAlertDetailsScreen(
             DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         for (Map<String, String> element : data) {
@@ -1425,7 +1425,8 @@ public class StepDefs {
 
     @Then("^I assert that I see that last build time for \"(.*)\" index correspond with today's date on Standard Lists "
             + "screen$")
-    public void iAssertThatISeeThatLastBuildTimeForIndexCorrespondWithTodaySDateOnStandardListsScreen(String indexName) {
+    public void iAssertThatISeeThatLastBuildTimeForIndexCorrespondWithTodaySDateOnStandardListsScreen(
+            String indexName) {
         standardListsPage = StandardListsPage.initStandardListsPage();
         LocalDateTime now = LocalDateTime.now().minusHours(1);
         await().atMost(5, TimeUnit.MINUTES)
@@ -1633,8 +1634,10 @@ public class StepDefs {
         assertThat(alertDetailsPage.isSaveButtonEnabled()).isFalse();
     }
 
-    @Then("^I assert that I see \"(.*)\" Key Actions which cannot move an alert into the 'Closed by Risk Event Triage' status$")
-    public void iAssertThatISeeKeyActionsWhichCannotMoveAnAlertIntoTheClosedByRiskEventTriageStatus(Integer numberOfActions) {
+    @Then("^I assert that I see \"(.*)\" Key Actions which cannot move an alert into the 'Closed by Risk Event "
+            + "Triage' status$")
+    public void iAssertThatISeeKeyActionsWhichCannotMoveAnAlertIntoTheClosedByRiskEventTriageStatus(
+            Integer numberOfActions) {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         assertThat(alertDetailsPage.getListOfVisibleKeyActions().size()).isEqualTo(numberOfActions);
     }
@@ -1665,7 +1668,8 @@ public class StepDefs {
     }
 
     @Then("^I assert that I see the following values in the Organization Unit dropdown on the Create Alert screen:$")
-    public void iAssertThatISeeTheFollowingValuesInTheOrganizationUnitDropdownOnTheCreateAlertScreen(DataTable dataTable) {
+    public void iAssertThatISeeTheFollowingValuesInTheOrganizationUnitDropdownOnTheCreateAlertScreen(
+            DataTable dataTable) {
         List<String> organizationUnitList = dataTable.asList(String.class);
         createAlertPage = CreateAlertPage.initCreateAlertPage();
         assertThat(createAlertPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(organizationUnitList.size());
@@ -1681,7 +1685,8 @@ public class StepDefs {
     }
 
     @Then("^I assert that I see the following values in the Sub-Category dropdown on the Manual Alert Details screen:$")
-    public void iAssertThatISeeTheFollowingValuesInTheSubCategoryDropdownOnTheManualAlertDetailsScreen(DataTable dataTable) {
+    public void iAssertThatISeeTheFollowingValuesInTheSubCategoryDropdownOnTheManualAlertDetailsScreen(
+            DataTable dataTable) {
         List<String> subCategoryList = dataTable.asList(String.class);
         alertDetailsAmlManualPage = AlertDetailsAmlManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsAmlManualPage.getNumberOfElementsFromAlertSubCategoryDropdown())
@@ -1691,8 +1696,10 @@ public class StepDefs {
         }
     }
 
-    @Then("^I assert that I see the following values in the Organization Unit dropdown on the Manual Alert Details screen:$")
-    public void iAssertThatISeeTheFollowingValuesInTheOrganizationUnitDropdownOnTheManualAlertDetailsScreen(DataTable dataTable) {
+    @Then("^I assert that I see the following values in the Organization Unit dropdown on the Manual Alert Details"
+            + " screen:$")
+    public void iAssertThatISeeTheFollowingValuesInTheOrganizationUnitDropdownOnTheManualAlertDetailsScreen(
+            DataTable dataTable) {
         List<String> organizationUnitList = dataTable.asList(String.class);
         alertDetailsAmlManualPage = AlertDetailsAmlManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsAmlManualPage.getNumberOfElementsFromOrgUnitDropdown())
@@ -1714,7 +1721,8 @@ public class StepDefs {
     }
 
     @Then("^I assert that I see the following values in the Organization Unit dropdown on the All Alerts screen:$")
-    public void iAssertThatISeeTheFollowingValuesInTheOrganizationUnitDropdownOnTheAllAlertsScreen(DataTable dataTable) {
+    public void iAssertThatISeeTheFollowingValuesInTheOrganizationUnitDropdownOnTheAllAlertsScreen(
+            DataTable dataTable) {
         List<String> organizationUnitList = dataTable.asList(String.class);
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.locateOrgUnitDropdown();
@@ -1756,7 +1764,8 @@ public class StepDefs {
     }
 
     @Then("^I assert that I see the following values in the Organization Unit dropdown on the Create Case screen:$")
-    public void iAssertThatISeeTheFollowingValuesInTheOrganizationUnitDropdownOnTheCreateCaseScreen(DataTable dataTable) {
+    public void iAssertThatISeeTheFollowingValuesInTheOrganizationUnitDropdownOnTheCreateCaseScreen(
+            DataTable dataTable) {
         List<String> organizationUnitList = dataTable.asList(String.class);
         createCasePage = CreateCasePage.initCreateCasePage();
         assertThat(createCasePage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(organizationUnitList.size());
@@ -1767,7 +1776,8 @@ public class StepDefs {
 
     @Then("^I assert that I see the following values in the Organization Unit dropdown on the Create Minor Group "
             + "screen:$")
-    public void iAssertThatISeeTheFollowingValuesInTheOrganizationUnitDropdownOnTheCreateMinorGroupScreen(DataTable dataTable) {
+    public void iAssertThatISeeTheFollowingValuesInTheOrganizationUnitDropdownOnTheCreateMinorGroupScreen(
+            DataTable dataTable) {
         List<String> organizationUnitList = dataTable.asList(String.class);
         createMyMinorGroupsPage = CreateMyMinorGroupsPage.initCreateMyMinorGroupsPage();
         assertThat(createMyMinorGroupsPage.getNumberOfElementsFromOrgUnitDropdown())
@@ -1777,8 +1787,10 @@ public class StepDefs {
         }
     }
 
-    @Then("^I assert that I see the following values in the Organization Unit dropdown on the All Minor Groups screen:$")
-    public void iAssertThatISeeTheFollowingValuesInTheOrganizationUnitDropdownOnTheAllMinorGroupsScreen(DataTable dataTable) {
+    @Then("^I assert that I see the following values in the Organization Unit dropdown on the All Minor Groups "
+            + "screen:$")
+    public void iAssertThatISeeTheFollowingValuesInTheOrganizationUnitDropdownOnTheAllMinorGroupsScreen(
+            DataTable dataTable) {
         List<String> organizationUnitList = dataTable.asList(String.class);
         allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
         assertThat(allMinorGroupsPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(organizationUnitList.size());
@@ -1794,7 +1806,8 @@ public class StepDefs {
     }
 
     @Then("^I assert that I see the following values in the Organization Unit dropdown on the All Disclosures screen:$")
-    public void iAssertThatISeeTheFollowingValuesInTheOrganizationUnitDropdownOnTheAllDisclosuresScreen(DataTable dataTable) {
+    public void iAssertThatISeeTheFollowingValuesInTheOrganizationUnitDropdownOnTheAllDisclosuresScreen(
+            DataTable dataTable) {
         List<String> organizationUnitList = dataTable.asList(String.class);
         allDisclosuresPage = AllDisclosuresPage.initAllDisclosuresPage();
         allDisclosuresPage.locateOrgUnitDropdown();
@@ -2150,7 +2163,8 @@ public class StepDefs {
     }
 
     @Then("^I assert that I can see that disclosure with saved ID is in status \"(.*)\" on Case Details screen$")
-    public void iAssertThatICanSeeThatDisclosureWithSavedIdIsInStatusOnCaseDetailsScreen(String status) throws Exception {
+    public void iAssertThatICanSeeThatDisclosureWithSavedIdIsInStatusOnCaseDetailsScreen(String status)
+            throws Exception {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.getDisclosureStatusById(
                 caseDetailsPage.scenarioDataContainer.getValue(disclosureId))).isEqualTo(status);

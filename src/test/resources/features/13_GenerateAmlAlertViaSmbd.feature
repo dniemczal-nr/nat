@@ -36,7 +36,7 @@ Feature: 13 Generate an AML alert on Nordea's SMBD configuration
       | Time Period | Scenario Name                                                | Account ID                     |
       | Weekly      | CB01d Transactions to or from countries known for corruption | EBE000320-535_RF_ACCT_CB01d_01 |
     When I click on view hyperlink in Contributing Transactions column next to detection details on AML Alert Details screen
-    Then I assert that the Contributing Transactions section gets populated with following transactions on AML Alert Details screen:
+    Then I assert that the Contributing Transactions section gets populated with transactions on AML Alert Details screen:
       | Transaction ID                           | Linked As | Unlink |
       | EBE000320-535-TX20161007000000-CB01d-1.1 |           |        |
     When I click on Link transactions to current alert icon on AML Alert Details screen
@@ -72,7 +72,7 @@ Feature: 13 Generate an AML alert on Nordea's SMBD configuration
       | Time Period   | Scenario Name                                                                    | Account ID                    |
       | ForEachRecord | CB04 Large cross border transaction to or from a new country compared to history | EBE000320-535_RF_ACCT_CB04_01 |
     When I click on view hyperlink in Contributing Transactions column next to detection details on AML Alert Details screen
-    Then I assert that the Contributing Transactions section gets populated with following transactions on AML Alert Details screen:
+    Then I assert that the Contributing Transactions section gets populated with transactions on AML Alert Details screen:
       | Transaction ID                          | Linked As | Unlink |
       | EBE000320-535-TX20161007000000-CB04-1.2 | Automatic |        |
     When I click on Link transactions to current alert icon on AML Alert Details screen
