@@ -2783,8 +2783,8 @@ public class StepDefs {
         }
     }
 
-    @When("^I select a user with login: \"(.*)\" on the Users screen$")
-    public void iSelectAUserWithLoginOnTheUsersScreen(String login) {
+    @When("^I select an user with login: \"(.*)\" on the Users screen$")
+    public void iSelectAnUserWithLoginOnTheUsersScreen(String login) {
         userPage = UserPage.initUserPage();
         userPage.selectUserWithLogin(login);
     }

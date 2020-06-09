@@ -10,6 +10,7 @@ Feature: 54 Help menu item
   Background:
     Given I open NetReveal Environment
 
+  @ignore
   @54-1
   @P2
   @AML
