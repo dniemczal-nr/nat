@@ -721,7 +721,6 @@ public class BackOfficeStepDefs {
     @When("^I search all Transactions on Transactions Page$")
     public void iSearchAllTransactionsOnTransactionsPage() {
         transactionsPage = TransactionsPage.initTransactionsPage();
-        transactionsPage.makeSureThatStandardTransactionViewIsActive();
         transactionsPage.fillSearchCardholderNameField("%T%");
         transactionsPage.clickSearch();
     }
@@ -1232,5 +1231,11 @@ public class BackOfficeStepDefs {
     public void iAssertThatThereIsOneMoreArrestDetailsAssociatedInformationAfterCopyOnAssociatedPartyDetailsPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
         assertThat(associatedPartyDetailsPage.isOneMoreArrestDetailsAssociatedInformation()).isTrue();
+    }
+
+    @When("^I make sure that transaction view is set to \"([^\"]*)\" on Transactions Page$")
+    public void iMakeSureThatTransactionViewIsSetToOnTransactionsPage(String view) {
+        transactionsPage = TransactionsPage.initTransactionsPage();
+        transactionsPage.makeSureThatTransactionViewIsSetTo(view);
     }
 }

@@ -17,6 +17,7 @@ Feature: Permissions - 057 - Alert - Unlink Associated Party from Alert
     And I select the first not locked alert on All Alerts Page
     And I navigate to "Subjects" tab on Alert Details Page
     And I navigate to "Other Associated Parties" Tab in Subjects Tab on Alert Details Page
+    And I link Associated Party if there is no Associated Party linked in Entities Tab on Alert Details Page
     And I get first available Associated Party Name in Associated Parties Tab on Alert Details Page
     And I unlink first available record on Alert Details Page
     Then I assert that remembered Associated Party is not present in Associated Parties Tab on Alert Details Page

@@ -16,6 +16,7 @@ Feature: Permissions - 004 - Alert - Remove Task
     And I am searching for all alerts on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     And I navigate to "Task" tab on Alert Details Page
+    And I create a new Task is there is no Task added on Alert Details Page
     And I get task description from first available task on Alert Details Page
     And I delete first task using trash icon on Alert Details Page
     Then I assert that task is deleted on Alert Details Page

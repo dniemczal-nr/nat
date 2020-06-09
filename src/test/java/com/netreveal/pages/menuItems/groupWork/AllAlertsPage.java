@@ -578,8 +578,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public void fillNotificationMessage() {
         waits.waitForElementVisibility(notificationMessageField);
-        notificationMessageField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
-        scenarioDataContainer.putValue("sampleText", utils.getTextWithUniqueTimestamp("BEAST text"));
+        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        notificationMessageField.sendKeys(uniqueText);
+        scenarioDataContainer.putValue("sampleText", uniqueText);
     }
 
     public void selectUserToWhomNotificationWillBeSent(String user) {

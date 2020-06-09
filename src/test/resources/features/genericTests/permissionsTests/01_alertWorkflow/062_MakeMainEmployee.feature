@@ -21,6 +21,7 @@ Feature: Permissions - 062 - Alert - Make Main Employee
     And I am getting Alert ID from main content on Alert Details Page
     And I navigate to "Subjects" tab on Alert Details Page
     And I navigate to "Employees" Tab in Subjects Tab on Alert Details Page
+    And I link Employee if there is no Employee linked in Entities Tab on Alert Details Page
     And I make the first not main "Employee" the main one on Alert Details Page
     Then I assert that standard "Employee" became main on Alert Details Page
 

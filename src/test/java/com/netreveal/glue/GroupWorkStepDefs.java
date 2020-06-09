@@ -920,7 +920,7 @@ public class GroupWorkStepDefs {
     @When("^I get first available Account Number in Accounts Tab on Alert Details Page$")
     public void iGetFirstAvailableAccountIdInAccountsTabOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.getFirstAvailableAccountNumberInAccountsTab();
+        alertDetailsManualPage.getFirstAvailableAccountIdInAccountsTab();
     }
 
     @When("^I unlink first available record on Alert Details Page$")
@@ -1169,5 +1169,53 @@ public class GroupWorkStepDefs {
     public void iSelectFirstCheckboxOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.selectFirstCheckbox();
+    }
+
+    @When("^I create a new Task is there is no Task added on Alert Details Page$")
+    public void iCreateANewTaskIsThereIsNoTaskAddedOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.createANewTaskIsThereIsNoTaskAdded();
+    }
+
+    @When("^I attach document if there is no attachment added on Alert Details Page$")
+    public void iAttachDocumentIfThereIsNoAttachmentAddedOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.attachDocumentIfThereIsNoAttachmentAdded();
+    }
+
+    @When("^I link Customer if there is no Customer linked in Customers Tab on Alert Details Page$")
+    public void iLinkCustomerIfThereIsNoCustomerLinkedInCustomersTabOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.linkCustomerIfThereIsNoCustomerLinked("%C%");
+    }
+
+    @When("^I link Account if there is no Account linked in Entities Tab on Alert Details Page$")
+    public void iLinkAccountIfThereIsNoAccountLinkedInEntitiesTabOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.linkAccountIfThereIsNoAccountLinked("%A%");
+    }
+
+    @When("^I link Transaction if there is no Transaction linked in Entities Tab on Alert Details Page$")
+    public void iLinkTransactionIfThereIsNoTransactionLinkedInEntitiesTabOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.linkTransactionIfThereIsNoTransactionLinked("%T%");
+    }
+
+    @When("^I link Card if there is no Card linked in Entities Tab on Alert Details Page$")
+    public void iLinkCardIfThereIsNoCardLinkedInEntitiesTabOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.linkCardIfThereIsNoCardLinked("%C%");
+    }
+
+    @When("^I link Employee if there is no Employee linked in Entities Tab on Alert Details Page$")
+    public void iLinkEmployeeIfThereIsNoEmployeeLinkedInEntitiesTabOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.linkEmployeeIfThereIsNoEmployeeLinked("%0%");
+    }
+
+    @When("^I link Associated Party if there is no Associated Party linked in Entities Tab on Alert Details Page$")
+    public void iLinkAssociatedPartyIfThereIsNoAssociatedPartyLinkedInEntitiesTabOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.linkAssociatedPartyIfThereIsNoAssociatedPartyLinked("%A%");
     }
 }

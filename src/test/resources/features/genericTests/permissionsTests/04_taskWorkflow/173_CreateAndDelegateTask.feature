@@ -1,7 +1,7 @@
-#mvn clean verify -Dtags="@GEN_CreateAndDelegateTask" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@GEN_173_CreateAndDelegateTask" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
-@GEN_CreateAndDelegateTask
+@GEN_173_CreateAndDelegateTask
 @ignore
 
 Feature:  Permissions - 173 - Tasks - Create and Delegate Task
@@ -13,11 +13,23 @@ Feature:  Permissions - 173 - Tasks - Create and Delegate Task
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "My Work->My Delegated Tasks->Daily View"
-    And I create and delegate to "Analyst" new Daily Task on Delegated Task Page
-    Then I assert that new Daily Task is created on Delegated Task Page
-    And I access specified Task by clicking Task description on Delegated Task Page
-    Then I assert that Task is delegated to "Analyst" on Delegated Task Page
+    And I create and delegate to "admin lastname" new Daily Task on Delegated Task Daily Page
+    Then I assert that new Daily Task is created on Delegated Task Daily Page
+    When I access specified Task by clicking Task description on Delegated Task Daily Page
+    Then I assert that Task is delegated to "admin lastname" on Delegated Task Daily Page
+    When I am on Main Menu
+    And I open menu item: "My Work->My Delegated Tasks->Weekly View"
+    And I create and delegate to "admin lastname" new Weekly Task on Delegated Task Weekly Page
+    Then I assert that new Weekly Task is created on Delegated Task Weekly Page
+    When I access specified Task by clicking Task description on Delegated Task Weekly Page
+    Then I assert that Task is delegated to "admin lastname" on Delegated Task Weekly Page
+    When I am on Main Menu
+    And I open menu item: "My Work->My Delegated Tasks->Overdue"
+    And I create and delegate to "admin lastname" new Overdue Task on Delegated Task Overdue Page
+    Then I assert that new Overdue Task is created on Delegated Task Overdue Page
+    When I access specified Task by clicking Task description on Delegated Task Overdue Page
+    Then I assert that Task is delegated to "admin lastname" on Delegated Task Overdue Page
 
     Examples:
-      | user  |
-      | admin |
+      | user        |
+      | aml_officer |

@@ -18,6 +18,7 @@ Feature: Permissions - 033 - Alert - Link Transaction To Current Alert
     And I am getting Alert ID from main content on Alert Details Page
     And I am on Main Menu
     And I open menu item: "Back Office->Transactions"
+    And I make sure that transaction view is set to "Transactions" on Transactions Page
     And I search all Transactions on Transactions Page
     And I get first available Transactions Id on Transactions Page
     And I select the first available Transaction on Transactions Page

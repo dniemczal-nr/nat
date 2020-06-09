@@ -13,6 +13,7 @@ Feature: Permissions - 030 - Alert - Link Transaction(s) To New Alert
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Back Office->Transactions"
+    And I make sure that transaction view is set to "Transactions" on Transactions Page
     And I search all Transactions on Transactions Page
     And I select first available Transactions checkbox on Transactions Page
     And I get first available Transactions Id on Transactions Page

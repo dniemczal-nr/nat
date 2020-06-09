@@ -21,6 +21,7 @@ Feature: Permissions - 061 - Alert - Make Main Customer
     And I am getting Alert ID from main content on Alert Details Page
     And I navigate to "Subjects" tab on Alert Details Page
     And I navigate to "Customers" Tab in Subjects Tab on Alert Details Page
+    And I link Customer if there is no Customer linked in Customers Tab on Alert Details Page
     And I make the first not main "Customer" the main one on Alert Details Page
     Then I assert that standard "Customer" became main on Alert Details Page
 
