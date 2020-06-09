@@ -86,7 +86,7 @@ Feature: 59 User Details Screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Administration->Authentication->Users"
-    And I select a user with login: "admin" on the Users screen
+    And I select an user with login: "admin" on the Users screen
     Then I filter the search results by given Organization Unit and I see corresponding roles on the User Details screen:
       | Nordea Bank Denmark                |
       | Nordea Bank Denmark - CBB          |

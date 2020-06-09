@@ -74,7 +74,7 @@ Feature: 51 Create Case Screen
       | Description       | [AUTOTEST] Testing  |
       | Type/Sub-Type     | AML                 |
       | Organization Unit | Nordea Bank Denmark |
-    Then I see the following values in the Organization Unit dropdown on the Create Case screen:
+    Then I assert that the following values are present in the Organization Unit dropdown on the Create Case screen:
       | Nordea Bank Denmark                |
       | Nordea Bank Denmark - CBB          |
       | Nordea Bank Denmark - Employee     |
@@ -122,3 +122,52 @@ Feature: 51 Create Case Screen
       | Shared                             |
     And I am on Main Menu
     And I log out
+
+  @ignore
+  @51-2
+  @P2
+  @AML
+  @Permissions
+  @Functional
+  @Negative
+  @EBE000320-1036
+  Scenario Outline: 51-2 User logged with <User Role> cannot manually create case
+    When I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Cases->Create Case"
+    Then I assert that I see a message that I cannot create a case because of missing permissions
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | User Role             |
+      | Group CRO Role        |
+      | AML Read-Only         |
+      | AML Quality Assurance |
+      | AML Supervisor        |
+
+  @ignore
+  @51-3
+  @P2
+  @AML
+  @Permissions
+  @Functional
+  @Negative
+  @EBE000320-1036
+  Scenario Outline: 51-3 User logged with <User Role> can manually create case
+    When I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Cases->Create Case"
+    When I create a new case with the following data:
+      | field             | value                     |
+      | Name              | AmlInvCreateCase          |
+      | Description       | AmlInvCreateCase          |
+      | Type/Sub-Type     | AML - Suspicious Activity |
+      | Organization Unit | Nordea Bank Denmark       |
+    Then I assert that I do not see any error or warning message
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | User Role        |
+      | AML Investigator |

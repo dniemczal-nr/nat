@@ -10,9 +10,6 @@ Feature: 30 Scenario Manager AML SA Screen
 
   Background:
     Given I open NetReveal Environment
-    When I log into NetReveal as "admin"
-    And I am on Main Menu
-    And I open menu item: "Scenario Manager - AML Suspicious Activity->Scenario Manager"
 
   @30-1
   @ignore
@@ -25,13 +22,18 @@ Feature: 30 Scenario Manager AML SA Screen
   @NetReveal
   @P2
   Scenario Outline: Verify that in the <Profile Field> profile, data label condition value field is not truncated.
-    When I open production configuration on Aml Scenario Manager page
-    Then I see "In Production" status message on Aml Scenario Manager page
-    When I go to "Profiling" tab on Aml Scenario Manager page
-    And I open "For each Transaction record" panel on "Profiling" tab on Aml Scenario Manager page
-    And I select "<Profile Field>" from "For each Transaction record" panel on "Profiling" tab on Aml Scenario Manager page
-    And I hover over For the data labels on Aml Scenario Manager page
-    Then I can see "<Data Label Condition>" in hovered for the data labels on Aml Sa Scenario Manager screen
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Scenario Manager - AML Suspicious Activity->Scenario Manager"
+    And I open production configuration on Aml Scenario Manager screen
+    Then I assert that "In Production" status message is present on AML Scenario Manager screen
+    When I open "Profiling" tab on Aml Scenario Manager screen
+    And I open "For each Transaction record" panel on "Profiling" tab on Aml Scenario Manager screen
+    And I select "<Profile Field>" from "For each Transaction record" panel on "Profiling" tab on Aml Scenario Manager screen
+    And I hover over For the data labels on Aml Scenario Manager screen
+    Then I assert that I can see "<Data Label Condition>" in hovered for the data labels on Aml Sa Scenario Manager screen
+    And I am on Main Menu
+    And I log out
 
     Examples:
       | Profile Field                                          | Data Label Condition                                                                                                                                                                                              |
@@ -123,12 +125,17 @@ Feature: 30 Scenario Manager AML SA Screen
   @NetReveal
   @P2
   Scenario Outline: Verify that in the <Scenario Field> scenario, data label condition value field is not truncated.
-    When I open production configuration on Aml Scenario Manager page
-    Then I see "In Production" status message on Aml Scenario Manager page
-    When I go to "Detection" tab on Aml Scenario Manager page
-    And I open "For each Transaction record" panel on "Detection" tab on Aml Scenario Manager page
-    And I select "<Scenario Field>" from "For each Transaction record" panel on "Detection" tab on Aml Scenario Manager page
-    Then I can see "<Data Label Condition>" in scenario applies to data labels on Aml Sa Scenario Manager screen
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Scenario Manager - AML Suspicious Activity->Scenario Manager"
+    And I open production configuration on Aml Scenario Manager screen
+    Then I assert that "In Production" status message is present on AML Scenario Manager screen
+    When I open "Detection" tab on Aml Scenario Manager screen
+    And I open "For each Transaction record" panel on "Detection" tab on Aml Scenario Manager screen
+    And I select "<Scenario Field>" from "For each Transaction record" panel on "Detection" tab on Aml Scenario Manager screen
+    Then I assert that I can see "<Data Label Condition>" in scenario applies to data labels on Aml Sa Scenario Manager screen
+    And I am on Main Menu
+    And I log out
 
     Examples:
       | Scenario Field                                                                                       | Data Label Condition                                                                                                                                                                                             |
@@ -154,15 +161,19 @@ Feature: 30 Scenario Manager AML SA Screen
   @NetReveal
   @P2
   Scenario Outline: Verify that in the <Profile Field> profile, data label condition value field is not truncated in edit mode.
-    When I go to "Development" tab on Aml Scenario Manager page
-    And I open latest configuration on Aml Scenario Manager page
-    And I start editing configuration on Aml Scenario Manager page
-    When I go to "Profiling" tab on Aml Scenario Manager page
-    And I open "For each Transaction record" panel on "Profiling" tab on Aml Scenario Manager page
-    And I select "<Profile Field>" from "For each Transaction record" panel on "Profiling" tab on Aml Scenario Manager page
-    Then I can see "<Data Label Condition>" in for the data labels on Aml Sa Scenario Manager screen
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Scenario Manager - AML Suspicious Activity->Scenario Manager"
+    And I open "Development" tab on Aml Scenario Manager screen
+    And I open latest configuration on Aml Scenario Manager screen
+    And I start editing configuration on Aml Scenario Manager screen
+    When I open "Profiling" tab on Aml Scenario Manager screen
+    And I open "For each Transaction record" panel on "Profiling" tab on Aml Scenario Manager screen
+    And I select "<Profile Field>" from "For each Transaction record" panel on "Profiling" tab on Aml Scenario Manager screen
+    Then I assert that I can see "<Data Label Condition>" in for the data labels on Aml Sa Scenario Manager screen
     And I am on Main Menu
     And I log out
+
     Examples:
       | Profile Field                                          | Data Label Condition                                                                                                                                                                                              |
       | TellerCreditAmount                                     | TellerCredit AND NOT(CreditCard OR Loan OR OwnAccountsTransfer OR TemporarySavingsAccount OR Loro OR Nostro)                                                                                                      |
@@ -253,16 +264,21 @@ Feature: 30 Scenario Manager AML SA Screen
   @NetReveal
   @P2
   Scenario Outline: Verify that in the <Profile Field> profile, data label condition value field is not truncated in edit mode.
-    When I go to "Development" tab on Aml Scenario Manager page
-    And I open latest configuration on Aml Scenario Manager page
-    And I start editing configuration on Aml Scenario Manager page
-    When I go to "Detection" tab on Aml Scenario Manager page
-    And I open "For each Transaction record" panel on "Detection" tab on Aml Scenario Manager page
-    And I select "<Scenario Field>" from "For each Transaction record" panel on "Detection" tab on Aml Scenario Manager page
-    Then I can see "<Data Label Condition>" in scenario applies to data labels on Aml Sa Scenario Manager screen
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Scenario Manager - AML Suspicious Activity->Scenario Manager"
+    And I open "Development" tab on Aml Scenario Manager screen
+    And I open latest configuration on Aml Scenario Manager screen
+    And I start editing configuration on Aml Scenario Manager screen
+    When I open "Detection" tab on Aml Scenario Manager screen
+    And I open "For each Transaction record" panel on "Detection" tab on Aml Scenario Manager screen
+    And I select "<Scenario Field>" from "For each Transaction record" panel on "Detection" tab on Aml Scenario Manager screen
+    Then I assert that I can see "<Data Label Condition>" in scenario applies to data labels on Aml Sa Scenario Manager screen
     And I am on Main Menu
     And I log out
+
     Examples:
+
       | Scenario Field                                                                                       | Data Label Condition                                                                                                                                                                                             |
       | NS21c Dormant account becomes active with a large withdrawal                                         | DormantAccount AND CreditCard AND Debit AND (AtmDebit OR MoneyTransfer OR CashAdvance OR ManualPayout)                                                                                                           |
       | CB04 Large cross border transaction to or from a new country compared to history                     | Loro AND CrossBorder AND NOT(Domicile) AND NOT(TaxHaven OR TerroristHaven OR TerroristHavenProximity OR SanctionedCountry OR SanctionedProximityCountry OR CorruptedCountry OR DictatorshipCountry)              |
@@ -273,3 +289,26 @@ Feature: 30 Scenario Manager AML SA Screen
       | CB14a Large outgoing cross border Nostro transaction with a new country compared to outgoing history | Nostro AND CrossBorder AND NOT(Domicile) AND Credit AND NOT(TaxHaven OR TerroristHaven OR TerroristHavenProximity OR SanctionedCountry OR SanctionedProximityCountry OR CorruptedCountry OR DictatorshipCountry) |
       | DA02 Large cash deposit or withdrawal from a dormant wholesale banking customer                      | Cash AND Corporate AND  NOT(TemporarySavingsAccount OR Loan OR CreditCard OR Loro OR Nostro OR GlobalCashPool OR LoroGlobalCashPool OR NostroGlobalCashPool)                                                     |
       | DA03 Large cross-border wire transfer on account dormant within previous month                       | Corporate AND Wire AND CrossBorder AND  NOT(TemporarySavingsAccount OR Loan OR CreditCard OR Loro OR Nostro OR  LoroGlobalCashPool OR NostroGlobalCashPool OR AccountInternal)                                   |
+
+  @ignore
+  @30-5
+  @P2
+  @AML
+  @Permissions
+  @Functional
+  @Positive
+  @EBE000320-1036
+  Scenario: 30-5 Verify that logged user with AML Scenario Manager role can edit scenario and promote it to production
+    When I log into NetReveal as "AML Scenario Manager"
+    And I am on Main Menu
+    And I open menu item: "Scenario Manager - AML Suspicious Activity->Scenario Manager"
+    And I open "Production" tab on Aml Scenario Manager screen
+    And I select configuration in production and copy it on AML Scenario Manager screen
+    And I open "Development" tab on Aml Scenario Manager screen
+    And I open latest configuration on Aml Scenario Manager screen
+    And I start editing configuration on Aml Scenario Manager screen
+    And I finish editing configuration on Aml Scenario Manager screen
+    And I go back from editing to configurations screen on Aml Scenario Manager screen
+    Then I assert that I successfully promoted the latest configuration to production on AML Scenario Manager screen
+    And I am on Main Menu
+    And I log out

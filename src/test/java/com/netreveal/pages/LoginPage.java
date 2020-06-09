@@ -44,6 +44,10 @@ public class LoginPage extends BasePage<LoginPage> {
         passwordField.sendKeys(password);
     }
 
+    public boolean isUserLoggedOut() {
+        waits.waitForElementVisibility(By.xpath("//h1"));
+        return utils.isElementPresent(By.xpath("//h1[contains(text(),\"Login to NetReveal\")]"));
+    }
 
     public LoginPage open(String website) {
         return new LoginPage().get(website);

@@ -23,7 +23,7 @@ Feature: Standard lists screen
   Scenario: Verify edit row action on a list
     When I click on link with text: "EU Country list"
     And I add remarks "edit test" to first entry on Standard lists screen
-    Then I can see "edit test" remarks on the first entry on Standard Lists screen
+    Then I assert that I can see "edit test" remarks on the first entry on Standard Lists screen
 
   @35-2
   @ignore
@@ -41,7 +41,7 @@ Feature: Standard lists screen
     And I add row with following data on Standard Lists screen:
       | field        | value           |
       | Country Name | AutoTestCountry |
-    Then I can see row with Country Name "AutoTestCountry" on Standard Lists screen
+    Then I assert that I can see row with Country Name "AutoTestCountry" on Standard Lists screen
     When I am on Main Menu
     And I open menu item: "Services Manager->Send Test Message"
     And I send this "StandardListsTestMessage[1].txt" through NetReveal SVN
@@ -56,14 +56,14 @@ Feature: Standard lists screen
       | Created Between (From) | 01/01/2018             |
       | Active/Inactive        | Active                 |
       | Message ID             | EBE000320-1694#HIT     |
-    Then I see at least one alert in Matching Alerts section on All Alerts screen
+    Then I assert that I see at least one alert in Matching Alerts section on All Alerts screen
     When I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Standard Lists"
     When I click on link with text: "EU Country list"
     And I delete row with Country Name "AutoTestCountry" on Standard Lists screen
-    Then I can't see row with Country Name "AutoTestCountry" on Standard Lists screen
+    Then I assert that I can't see row with Country Name "AutoTestCountry" on Standard Lists screen
     When I rebuild "country" index on Standard Lists screen
-    Then I see that last build time for "country" index correspond with today's date on Standard Lists screen
+    Then I assert that I see that last build time for "country" index correspond with today's date on Standard Lists screen
     And I am on Main Menu
     And I open menu item: "Services Manager->Send Test Message"
     And I send this "StandardListsTestMessage[2].txt" through NetReveal SVN
@@ -77,6 +77,6 @@ Feature: Standard lists screen
       | Created Between (From) | 01/01/2018             |
       | Active/Inactive        | Active                 |
       | Message ID             | EBE000320-1694#NOHIT   |
-    Then I can't see any alerts in Matching Alerts section on All Alerts screen
+    Then I assert that I can't see any alerts in Matching Alerts section on All Alerts screen
     And I am on Main Menu
     And I log out

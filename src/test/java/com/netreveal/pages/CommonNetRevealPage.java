@@ -102,6 +102,10 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
         waits.waitForElementToBeClickableAndClick(refreshButton);
     }
 
+    public boolean isWarningOrErrorMsgDisplayed() {
+        return utils.isElementPresent(warning) || utils.isElementPresent(error);
+    }
+
     public void searchUsingFreeTextSearch(String name) {
         getFtsSearchButton().click();
         getFtsSearchTextBox().clear();

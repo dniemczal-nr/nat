@@ -21,7 +21,7 @@ public class SearchEimUserPage extends CommonNetRevealPage<SearchEimUserPage> {
     @FindBy(id = "EIM_ReasonAndCommentEdit__EIM_Comment")
     private WebElement mandatoryCommentField;
 
-    @FindBy(id = "Save")
+    @FindBy(xpath = "//span[@id=\"Save_spanicon\"]")
     private WebElement saveButton;
 
     public static SearchEimUserPage initSearchEimUser() {
@@ -48,9 +48,13 @@ public class SearchEimUserPage extends CommonNetRevealPage<SearchEimUserPage> {
         waits.waitForElementToBeClickableAndClick(user);
     }
 
+    public void chooseFirstMatchedUser() {
+        waits.waitForElementToBeClickableAndClick(By.xpath("//td[contains(@class, 'UserName')][1]/a"));
+    }
+
     public void insertMandatoryComment() {
         waits.waitForElementVisibility(mandatoryCommentField);
         mandatoryCommentField.clear();
-        mandatoryCommentField.sendKeys("a");
+        mandatoryCommentField.sendKeys("AutoTest");
     }
 }

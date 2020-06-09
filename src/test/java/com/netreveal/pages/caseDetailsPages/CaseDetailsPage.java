@@ -19,37 +19,37 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
     @FindBy(xpath = "//a[contains(@id, 'CaseKey')]")
     protected WebElement keyActionsLink;
 
-    @FindBy(xpath = "//div[contains(@id, \"outerSection\")][contains(@id, \"_CaseDetails\")]")
+    @FindBy(xpath = "//div[contains(@id, 'outerSection')][contains(@id, '_CaseDetails')]")
     private WebElement caseDetailsSection;
 
-    @FindBy(xpath = "//a[contains(@id,\"AML__CaseDetails_CaseManagement\")]")
+    @FindBy(xpath = "//a[contains(@id,'AML__CaseDetails_CaseManagement')]")
     private WebElement caseManagementSection;
 
-    @FindBy(xpath = "//span[contains(@class, \"fieldspan\")][contains(@class, \"Identifier\")]")
+    @FindBy(xpath = "//span[contains(@class, 'fieldspan')][contains(@class, 'Identifier')]")
     private WebElement caseIdentifier;
 
-    @FindBy(xpath = "//span[contains(@class, \"fieldspan\")][contains(@class, \"AssignedTo\")]")
+    @FindBy(xpath = "//span[contains(@class, 'fieldspan')][contains(@class, 'AssignedTo')]")
     private WebElement assignedTo;
 
-    @FindBy(xpath = "//span[contains(@class, \"fieldspan\")][contains(@class, \"Status\")]")
+    @FindBy(xpath = "//span[contains(@class, 'fieldspan')][contains(@class, 'Status')]")
     private WebElement status;
 
-    @FindBy(xpath = "//span[contains(@class,\"fieldspan\")][contains(@class,\"CaseClosedOn\")]")
+    @FindBy(xpath = "//span[contains(@class,'fieldspan')][contains(@class,'CaseClosedOn')]")
     private WebElement closedOn;
 
     @FindBy(id = "load")
     private WebElement processingField;
 
-    @FindBy(xpath = "//div[contains(@id,\"outerSection\")][contains(@id,\"CaseKeyAction\")]")
+    @FindBy(xpath = "//div[contains(@id,'outerSection')][contains(@id,'CaseKeyAction')]")
     private WebElement keyActionsSection;
 
-    @FindBy(xpath = "//div[contains(@id,\"KeyAction\")]")
+    @FindBy(xpath = "//div[contains(@id,'KeyAction')]")
     private WebElement keyActionSection;
 
     @FindBy(xpath = "//input[contains(@id, 'CaseSummary_Name') or contains(@id, 'CaseName')]")
     private WebElement caseName;
 
-    @FindBy(xpath = "//span[contains(@id, \"LinkToCase\")]//img")
+    @FindBy(xpath = "//span[contains(@id, 'LinkToCase')]//img")
     private WebElement linkAlertToCaseIcon;
 
     @FindBy(xpath = "//span[contains(@id, 'LinkTransactionToCase')]//img")
@@ -73,6 +73,18 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
     @FindBy(xpath = "//div[contains(@class, 'nodata')]")
     private WebElement noRowsMessage;
 
+    @FindBy(xpath = "//table[contains(@id, 'Alerts_interactiveListTable')]//tbody")
+    private WebElement currentAlertsTable;
+
+    @FindBy(xpath = "//input[@title='Alert Identifier']")
+    private WebElement currentAlertsAlertIdentifierFilter;
+
+    @FindBy(xpath = "//a[contains(@id, 'Alerts_interactiveListTable_next')]")
+    private WebElement nextPage;
+
+    @FindBy(xpath = "//td[contains(@class,'STATUS')]")
+    private WebElement currentAlertsStatus;
+
     @FindBy(xpath = "//a[text()='Next']")
     private WebElement nextButton;
 
@@ -92,6 +104,7 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
     private WebElement customerTable;
 
     /**
+     *
      */
     public static CaseDetailsPage initCaseDetailsPage() {
         CommonNetRevealPage commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
@@ -133,8 +146,8 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
 
     private void openCaseManagementSection() {
         utils.maximiseSection(caseDetailsSection);
-        if (utils.isElementPresent(By.xpath("//a[contains(@id,\"CaseDetails_CaseManagement\")]"
-                + "//img[contains(@src, \"plus\")]"))) {
+        if (utils.isElementPresent(By.xpath("//a[contains(@id,'CaseDetails_CaseManagement')]"
+                + "//img[contains(@src, 'plus')]"))) {
             caseManagementSection.click();
         }
     }
@@ -145,6 +158,9 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
         return assignedTo.getText();
     }
 
+    /**
+     * Case status is not visible for any AML case
+     */
     public String getStatus() {
         openCaseManagementSection();
         waits.waitForElementVisibility(caseIdentifier);
@@ -159,7 +175,7 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
 
     public List<String> getListOfVisibleKeyActions() {
         utils.maximiseSection(keyActionSection);
-        return keyActionSection.findElements(By.xpath(".//span[contains(@id,\"_spanicon\")]")).stream()
+        return keyActionSection.findElements(By.xpath(".//span[contains(@id,'_spanicon')]")).stream()
                 .map(element -> element.getText()).collect(Collectors.toList());
     }
 
@@ -318,4 +334,11 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
         }
     }
 
+    public String getAlertsStatusFromCurrentAlertsSection(String alertId) {
+        waits.waitForElementVisibility(currentAlertsAlertIdentifierFilter);
+        utils.fillTextField(currentAlertsAlertIdentifierFilter, alertId);
+        utils.waitForTableProcessingToFinish();
+        waits.waitForElementVisibility(currentAlertsStatus,30);
+        return currentAlertsStatus.getText();
+    }
 }

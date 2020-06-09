@@ -11,16 +11,18 @@ Feature: 4 Manually create an alert
   Background:
     Given I open NetReveal Environment
 
+  @ignore
   @4-1
   @NetReveal
   @P1
   @AML
   @AMLSuspActivity
+  @EBE000320-1036
   Scenario: 4-1 Manually create an AML - Suspicious Activity alert
-    When I log into NetReveal as "amlinvestigator"
+    When I log into NetReveal as "AML Investigator"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Alert"
-    Then I see multiple Organization Unit on Create Alert screen:
+    Then I assert that I see multiple Organization Unit on Create Alert screen:
       | Nordea Bank Denmark                |
       | Nordea Bank Denmark - CBB          |
       | Nordea Bank Denmark - Employee     |
@@ -73,7 +75,7 @@ Feature: 4 Manually create an alert
       | Organization Unit | Shared                    |
       | Alert Reason      | Money Laundering          |
       | Score             | 1                         |
-    Then I see successfully created Manual Alert with alert ID, status and description
+    Then I assert that I see successfully created Manual Alert with alert ID, status and description
     And I am on Main Menu
     And I log out
 
@@ -106,8 +108,8 @@ Feature: 4 Manually create an alert
     And I select first case and save it's identifier on Eim Search Cases screen
     And I get case name by case identifier from Database
     And I add comment in Action Comment Section and click Save button
-    Then I can see selected case name on Manual Alert Details screen
-    And I see alert in status "Linked" on Alert Details screen
+    Then I assert that I can see selected case name on Manual Alert Details screen
+    And I assert that I see alert in status "Linked" on Alert Details screen
     And I am on Main Menu
     And I log out
 
@@ -231,7 +233,7 @@ Feature: 4 Manually create an alert
       | Description       | [AUTOTEST] Testing  |
       | Type/Sub-Type     | AML                 |
       | Organization Unit | Nordea Bank Denmark |
-    Then I see the following values in the Organization Unit dropdown on the Create Alert screen:
+    Then I assert that the following values are present in the Organization Unit dropdown on the Create Alert screen:
       | Nordea Bank Denmark                |
       | Nordea Bank Denmark - CBB          |
       | Nordea Bank Denmark - Employee     |
@@ -279,3 +281,22 @@ Feature: 4 Manually create an alert
       | Shared                             |
     And I am on Main Menu
     And I log out
+
+  @ignore
+  @4-5
+  @negative
+  @EBE000320-1036
+  Scenario Outline: 4-5 Logged user with <User Role> cannot manually create alert
+    When I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Alerts->Create Alert"
+    Then I assert that I see a message that I cannot create an alert because of missing permissions
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | User Role             |
+      | AML Supervisor        |
+      | Group CRO Role        |
+      | AML Read-Only         |
+      | AML Quality Assurance |

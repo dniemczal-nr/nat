@@ -32,8 +32,8 @@ Feature: 25 Give Outcome
       | Active/Inactive        | Active                 |
       | Status                 | New                    |
     And I open the first not locked alert from the search results list on All Alerts screen
-    Then I can see Outcome section on Alert Details screen
-    And I can see that outcome content contains only following entries:
+    Then I assert that I can see Outcome section on Alert Details screen
+    And I assert that outcome content contains only following entries:
       | NSI - Vessel not Individual   |
       | NSI - Individual mismatch     |
       | NSI - Location not individual |
@@ -82,7 +82,7 @@ Feature: 25 Give Outcome
       | Status                 | New                    |
       | Message ID             | EBE000320-627#4Matches |
     And I open the first not locked alert without provided outcomes from the search results list on All Alerts screen
-    Then I can see Outcome section on Alert Details screen
+    Then I assert that I can see Outcome section on Alert Details screen
     When I provide following outcomes "<Outcomes>" and I assure that "<Action>" action cannot be performed for each outcome except the last
     And I go to Alert Details tab on Alert Details screen
     Then I note down opened alertID on Alert Details screen
@@ -136,13 +136,13 @@ Feature: 25 Give Outcome
       | Status                 | New                    |
       | Message ID             | EBE000320-627#4Matches |
     And I open the first not locked alert from the search results list on All Alerts screen
-    Then I can see Outcome section on Alert Details screen
+    Then I assert that I can see Outcome section on Alert Details screen
     When I provide following outcomes with comment "Test":
       | NSI - Vessel not Individual |
       | NSI - Individual mismatch   |
       | NSV - Entity not Vessel     |
       | Escalate to L2              |
-    Then I cannot see "Release" button in Key Actions sections on SWIFT Alert Details screen
+    Then I assert that I cannot see "Release" button in Key Actions sections on Alert Details screen
     When I am on Main Menu
     Then I log out
 
@@ -170,7 +170,7 @@ Feature: 25 Give Outcome
       | Status                 | New                    |
       | Message ID             | EBE000320-627#4Matches |
     And I open the first not locked alert from the search results list on All Alerts screen
-    Then I can see Outcome section on Alert Details screen
+    Then I assert that I can see Outcome section on Alert Details screen
     And I provide following outcomes with comment "Test":
       | NSI - Vessel not Individual |
       | NSI - Individual mismatch   |
@@ -208,11 +208,11 @@ Feature: 25 Give Outcome
       | Status                 | New                    |
       | Message ID             | EBE000320-627#5Matches |
     And I open the first not locked alert without provided outcomes from the search results list on All Alerts screen
-    Then I can see Outcome section on Alert Details screen
+    Then I assert that I can see Outcome section on Alert Details screen
     When I provide following outcomes: "<Outcomes>" with comment "Test"
-    Then I can see Outcomes: "<Outcomes>" in all matches section on alert details screen
+    Then I assert that I can see Outcomes: "<Outcomes>" in all matches section on alert details screen
     When I go to Audit Log tab
-    Then I can see following Outcomes: "<Outcomes>" in Reason column on alert details screen
+    Then I assert that I can see following Outcomes: "<Outcomes>" in Reason column on alert details screen
     When I go to EIM: screen by clicking on "Escalate" button on Alert Details screen
     And I select Get next alert Action on Save and save changes
     And I am on Main Menu
@@ -247,6 +247,6 @@ Feature: 25 Give Outcome
       | Active/Inactive        | Active                 |
       | Status                 | New                    |
     And I open the first not locked alert from the search results list on All Alerts screen
-    Then I don't see "Outcome" button on Alert Details screen
+    Then I assert that I don't see "Outcome" button on Alert Details screen
     When I am on Main Menu
     Then I log out

@@ -1,6 +1,7 @@
 package com.netreveal.pages.menuItems.myWork;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import com.netreveal.support.pages.MyCases;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -11,7 +12,7 @@ import java.util.List;
 public class MyActiveCasesPage extends CommonNetRevealPage<MyActiveCasesPage> {
 
     @FindBy(xpath = "//input[contains(@id, 'MyCases_NAME')]")
-    private WebElement caseNameInput;
+    private WebElement myCasesCaseNameFilter;
 
     @FindBy(xpath = "//div[contains(@id, 'processing')]")
     private WebElement processing;
@@ -22,11 +23,47 @@ public class MyActiveCasesPage extends CommonNetRevealPage<MyActiveCasesPage> {
     @FindBy(xpath = "//select[@name=\"ORGUNIT_ID\" and contains(@id, \"ORGUNIT_ID\")]")
     private WebElement orgUnitDropdown;
 
-    @FindBy(xpath = "//table[contains(@id, \"interactiveListTable\")]/tbody")
+    @FindBy(xpath = "//table[contains(@id,\"interactiveListTable\")]/tbody")
     private WebElement casesTable;
 
-    @FindBy(xpath = "//a[contains(@id, \"interactiveListTable_next\")]")
+    @FindBy(xpath = "//a[contains(@id,\"interactiveListTable_previous\")]")
+    private WebElement previousPage;
+
+    @FindBy(xpath = "//a[contains(@id,\"interactiveListTable_next\")]")
     private WebElement nextPage;
+
+    @FindBy(xpath = "//a[contains(@id, \"CaseDetails\")]")
+    private WebElement caseDetailsSection;
+
+    @FindBy(xpath = "//a[contains(@id, \"LinkedTo\")]")
+    private WebElement linkedToLabel;
+
+    @FindBy(xpath = "//div[contains(@id,\"outerSection\")][contains(@id,\"CaseFilter\")]")
+    private WebElement searchMyCasesSection;
+
+    @FindBy(id = "Search_spanicon")
+    private WebElement searchButton;
+
+    @FindBy(xpath = "//div[contains(@id,\"interactiveListTable_processing\")]")
+    private WebElement processingField;
+
+    @FindBy(xpath = "//input[@name=\"CASE_IDENTIFIER\"]")
+    private WebElement caseIdTextBox;
+
+    @FindBy(xpath = "//select[@name=\"STATUS_ID\"]")
+    private WebElement statusDropDown;
+
+    @FindBy(xpath = "//select[@name=\"NAME\"]")
+    private WebElement caseNameTextBox;
+
+    @FindBy(xpath = "//select[contains(@id, \"DOMAIN_ID\")]")
+    private WebElement typeSubTypeDropDown;
+
+    @FindBy(xpath = "//select[contains(@id, \"ORGUNIT_ID\")]")
+    private WebElement organizationUnitDropDown;
+
+    @FindBy(xpath = "//input[@name=\"CREATION_TIMESTAMP_FROM\"]")
+    private WebElement createdBetweenFrom;
 
     @FindBy(xpath = "//a[contains(@class, \"next ui-state-disabled\")]")
     private WebElement nextPageDisabled;
@@ -50,11 +87,38 @@ public class MyActiveCasesPage extends CommonNetRevealPage<MyActiveCasesPage> {
         return new MyActiveCasesPage().get();
     }
 
+    public void fillSearchMyCasesFields(MyCases myCases) {
+        utils.maximiseSection(searchMyCasesSection);
+        openCaseDetailsSection();
+        openLinkedToSection();
+        waits.waitForElementVisibility(typeSubTypeDropDown);
+        utils.selectElementByVisibleText(typeSubTypeDropDown, myCases.getTypeSubType());
+        utils.fillTextField(createdBetweenFrom, myCases.getCreatedBetweenFrom());
+        utils.selectElementByVisibleText(statusDropDown, myCases.getStatus());
+        utils.fillTextField(caseIdTextBox, myCases.getCaseId());
+        utils.fillTextField(caseNameTextBox, myCases.getCaseName());
+        searchButton.click();
+    }
+
+    private void openLinkedToSection() {
+        waits.waitForElementVisibility(By.xpath("//a[contains(@id, 'Linked')]//img"));
+        if (utils.isElementPresent(By.xpath("//a[contains(@id, 'Linked')]//img[contains(@src, 'plus')]"))) {
+            linkedToLabel.click();
+        }
+    }
+
+    private void openCaseDetailsSection() {
+        waits.waitForElementVisibility(By.xpath("//a[contains(@id, 'CaseDetails')]//img"));
+        if (utils.isElementPresent(By.xpath("//a[contains(@id, 'CaseDetails')]//img[contains(@src, 'plus')]"))) {
+            caseDetailsSection.click();
+        }
+    }
+
     public void openCaseByName(String caseName) {
         utils.waitForTableProcessingToFinish();
-        waits.waitForElementVisibility(caseNameInput);
-        caseNameInput.clear();
-        caseNameInput.sendKeys(caseName);
+        waits.waitForElementVisibility(myCasesCaseNameFilter);
+        myCasesCaseNameFilter.clear();
+        myCasesCaseNameFilter.sendKeys(caseName);
         utils.waitForTableProcessingToFinish();
         waits.waitForElementToBeClickableAndClick(driver.findElement(By.linkText(caseName)));
     }
@@ -108,5 +172,39 @@ public class MyActiveCasesPage extends CommonNetRevealPage<MyActiveCasesPage> {
             }
         }
         return orgUnitsMatch;
+    }
+
+    private boolean isCaseUnlocked(WebElement row) {
+        return row.findElements(By.xpath(".//td[2]//img")).isEmpty();
+    }
+
+    private void findUnlockedCase() {
+        List<WebElement> tableRows = casesTable.findElements(By.xpath(".//tr"));
+        for (int i = 0; i < tableRows.size(); i++) {
+            if (isCaseUnlocked(tableRows.get(i))) {
+                tableRows.get(i).findElement(By.xpath(".//td[3]/a")).click();
+                break;
+            }
+            if (i == tableRows.size() - 1) {
+                nextPage.click();
+                utils.waitForTableProcessingToFinish();
+                tableRows = casesTable.findElements(By.xpath(".//tr"));
+                i = 0;
+            }
+        }
+    }
+
+    public void openUnlockedCaseFromMyCasesScreen() {
+        utils.waitForTableProcessingToFinish();
+        boolean found = false;
+        while (!found) {
+            findUnlockedCase();
+            waits.waitForElementVisibility(By.xpath("//h1[contains(text(), \"EIM:\")]"));
+            if (utils.isElementPresent(By.xpath("//div[@class='warning']"))) {
+                driver.findElement(By.xpath("//img[contains(@src, \"back.png\")]")).click();
+            } else {
+                found = true;
+            }
+        }
     }
 }

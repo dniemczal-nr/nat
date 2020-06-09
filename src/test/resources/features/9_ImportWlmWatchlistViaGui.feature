@@ -16,6 +16,6 @@ Feature: 9 Import WLM watchlist via GUI
     When I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->DowJones PFA"
     And I select watchlist file to import from "TestFiles/Watchlist/AutomationDJ/PFA2_201304162200_D.xml" in a "Daily Incremental" mode
-    Then The Dow Jones list is imported successfully
+    Then I assert that the Dow Jones list is imported successfully
     And I am on Main Menu
     And I log out

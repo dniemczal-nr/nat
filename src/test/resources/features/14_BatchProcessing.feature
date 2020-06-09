@@ -25,13 +25,13 @@ Feature: 14 Verify batch processing
       | Data Sources            | SWIFT                                       |
       | Data Source Transformer | SWIFT Transformer                           |
       | Entire File Path        | TestFiles/SWIFT/14_SendBatchTestMessage.txt |
-    Then I see "CFG-20009 - Workflow action completed." success message
+    Then I assert that I see "CFG-20009 - Workflow action completed." success message
     When I am on Main Menu
     And I open menu item: "Group Work->Transaction Worklist"
     And I search for an alert with the Transaction Reference: "T05+2916/2685489"
-    Then Searched alert "T05+2916/2685489" is displayed in Selected Transactions section
+    Then I assert that searched alert "T05+2916/2685489" is displayed in Selected Transactions section
     When I click on the hyperlink of the newest batch alert containing "T05+2916/2685489"
-    Then I see a match in the All Matches section with "50_EU_na" in Check Name column
-    And I see that "FARC" is highlighted in yellow in the match's entry
+    Then I assert that I see a match in the All Matches section with "50_EU_na" in Check Name column
+    And I assert that "FARC" is highlighted in yellow in the match's entry
     And I am on Main Menu
     And I log out

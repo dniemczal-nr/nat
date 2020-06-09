@@ -167,6 +167,110 @@ public class Config {
         return getProperty(sUserDataMlroPassword, false);
     }
 
+    public static String getUserDataAmlSupervisorUsername() {
+        return getProperty(sUserDataAmlSupervisorUsername, false);
+    }
+
+    public static String getUserDataAmlSupervisorPassword() {
+        return getProperty(sUserDataAmlSupervisorPassword, false);
+    }
+
+    public static String getUserDataAmlReadOnlyUsername() {
+        return getProperty(sUserDataAmlReadOnlyUsername, false);
+    }
+
+    public static String getUserDataAmlReadOnlyPassword() {
+        return getProperty(sUserDataAmlReadOnlyPassword, false);
+    }
+
+    public static String getUserDataAmlQualityAssuranceUsername() {
+        return getProperty(sUserDataAmlQualityAssuranceUsername, false);
+    }
+
+    public static String getUserDataAmlQualityAssurancePassword() {
+        return getProperty(sUserDataAmlQualityAssurancePassword, false);
+    }
+
+    public static String getUserDataAmlSystemAdministrationUsername() {
+        return getProperty(sUserDataAmlSystemAdministrationUsername, false);
+    }
+
+    public static String getUserDataAmlSystemAdministrationPassword() {
+        return getProperty(sUserDataAmlSystemAdministrationPassword, false);
+    }
+
+    public static String getUserDataAmlUserAdministrationUsername() {
+        return getProperty(sUserDataAmlUserAdministrationUsername, false);
+    }
+
+    public static String getUserDataAmlUserAdministrationPassword() {
+        return getProperty(sUserDataAmlUserAdministrationPassword, false);
+    }
+
+    public static String getUserDataAmlAdministrationRoleUsername() {
+        return getProperty(sUserDataAmlAdministrationRoleUsername, false);
+    }
+
+    public static String getUserDataAmlAdministrationRolePassword() {
+        return getProperty(sUserDataAmlAdministrationRolePassword, false);
+    }
+
+    public static String getUserDataAmlEnterpriseInvestigationAdministratorUsername() {
+        return getProperty(sUserDataAmlEnterpriseInvestigationAdministratorUsername, false);
+    }
+
+    public static String getUserDataAmlEnterpriseInvestigationAdministratorPassword() {
+        return getProperty(sUserDataAmlEnterpriseInvestigationAdministratorPassword, false);
+    }
+
+    public static String getUserDataAmlScenarioManagerUsername() {
+        return getProperty(sUserDataAmlScenarioManagerUsername, false);
+    }
+
+    public static String getUserDataAmlScenarioManagerPassword() {
+        return getProperty(sUserDataAmlScenarioManagerPassword, false);
+    }
+
+    public static String getUserDataAmlNordeaLocalAdministratorUsername() {
+        return getProperty(sUserDataAmlNordeaLocalAdministratorUsername, false);
+    }
+
+    public static String getUserDataAmlNordeaLocalAdministratorPassword() {
+        return getProperty(sUserDataAmlNordeaLocalAdministratorPassword, false);
+    }
+
+    public static String getUserDataAmlGroupCroRoleUsername() {
+        return getProperty(sUserDataAmlGroupCroRoleUsername, false);
+    }
+
+    public static String getUserDataAmlGroupCroRolePassword() {
+        return getProperty(sUserDataAmlGroupCroRolePassword, false);
+    }
+
+    public static String getUserDataAmlCommandAndControlReportBuilderUsername() {
+        return getProperty(sUserDataAmlCommandAndControlReportBuilderUsername, false);
+    }
+
+    public static String getUserDataAmlCommandAndControlReportBuilderPassword() {
+        return getProperty(sUserDataAmlCommandAndControlReportBuilderPassword, false);
+    }
+
+    public static String getUserDataAmlCommandAndControlAdministratorUsername() {
+        return getProperty(sUserDataAmlCommandAndControlAdministratorUsername, false);
+    }
+
+    public static String getUserDataAmlCommandAndControlAdministratorPassword() {
+        return getProperty(sUserDataAmlCommandAndControlAdministratorPassword, false);
+    }
+
+    public static String getUserDataAmlScenarioManagerListsDenmarkUsername() {
+        return getProperty(sUserDataAmlScenarioManagerListsDenmarkUsername, false);
+    }
+
+    public static String getUserDataAmlScenarioManagerListsDenmarkPassword() {
+        return getProperty(sUserDataAmlScenarioManagerListsDenmarkPassword, false);
+    }
+
     public static String getUserDataWlmRtL1Investigator4EyesOnUsername() {
         return getProperty(sUserDataWlmRtL1Investigator4EyesOnUsername, false);
     }

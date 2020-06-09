@@ -148,9 +148,7 @@ public class Utils extends BasePage<Utils> {
         List<String> menuPath = new ArrayList<>(Arrays.asList(menuOption.split("->")));
         for (int i = 0; i <= menuPath.size() - 1; i++) {
             if (i == 0) {
-                waits.waitForElementToBeClickable(By.linkText(menuPath.get(i)));
-                WebElement menuElement = driver.findElement(By.linkText(menuPath.get(i)));
-                clickActionForElement(menuElement, menuPath.get(i + 1));
+                waits.waitForElementToBeClickableAndClick(By.linkText(menuPath.get(i)));
             } else {
                 By submenuItem = (By.xpath("//li[a[contains(text(),\"" + menuPath.get(i - 1) + "\")]]"
                         + "//li[a[contains(text(),\"" + menuPath.get(i) + "\")]]/a"));
@@ -170,9 +168,7 @@ public class Utils extends BasePage<Utils> {
         List<String> menuPath = new ArrayList<>(Arrays.asList(menuOption.split("->")));
         for (int i = 0; i <= menuPath.size() - 1; i++) {
             if (i == 0) {
-                waits.waitForElementToBeClickable(By.linkText(menuPath.get(i)), timeout);
-                WebElement menuElement = driver.findElement(By.linkText(menuPath.get(i)));
-                clickActionForElement(menuElement, menuPath.get(i + 1), timeout);
+                waits.waitForElementToBeClickableAndClick(By.linkText(menuPath.get(i)), timeout);
             } else {
                 By submenuItem = (By.xpath("//li[a[contains(text(),\"" + menuPath.get(i - 1) + "\")]]"
                         + "//li[a[contains(text(),\"" + menuPath.get(i) + "\")]]/a"));
@@ -379,6 +375,10 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
+    public boolean isTabVisible(String tabName) {
+        return isElementPresent(new By.ByLinkText(tabName));
+    }
+
     public void unzip(String source, String destination, String password) {
         try {
             ZipFile zipFile = new ZipFile(source);
@@ -565,5 +565,35 @@ public class Utils extends BasePage<Utils> {
         fillTextField(textField, value);
         textField.sendKeys(Keys.RETURN);
         waitForTableProcessingToFinish();
+    }
+
+    public int getNumberOfBrowserTabs() {
+        return driver.getWindowHandles().size();
+    }
+
+    public List<String> getListOfUrlOfOpenedBrowserTabs(String desiredTitle) {
+        List<String> urls = new ArrayList<>();
+        String url;
+        for (String windowHandle : driver.getWindowHandles()) {
+            driver.switchTo().window(windowHandle);
+            url = driver.getCurrentUrl();
+            System.out.println(url);
+            if (url.contains(desiredTitle)) {
+                urls.add(url);
+            }
+        }
+        return urls;
+    }
+
+    public void clickOnBrowserTabWithTitle(String title) {
+        String getTitle;
+        for (String windowHandle : driver.getWindowHandles()) {
+            driver.switchTo().window(windowHandle);
+            getTitle = driver.getTitle();
+            System.out.println(getTitle);
+            if (getTitle.contains(title)) {
+                break;
+            }
+        }
     }
 }
