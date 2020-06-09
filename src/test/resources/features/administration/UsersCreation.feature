@@ -11,8 +11,8 @@ Feature: Creates users and assign to them groups and queues
     And I am on Main Menu
 
   @UsersCreation
-    @TestCaseId:TESTAUTOAI-373
-    @AXAGC-653
+  @TestCaseId:TESTAUTOAI-373
+  @AXAGC-653
   Scenario Outline: Create "<Username>" user and assign appropriate groups for that user
     When I open menu item: "Administration->Authentication->Create User"
     And I fill and submit fields "<Username>", "<Password>", "<Confirm Password>", "<First Name>", "<Last Name>", "<Home Page>" on Create User page
