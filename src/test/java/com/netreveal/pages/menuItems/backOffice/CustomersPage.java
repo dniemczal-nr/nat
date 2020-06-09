@@ -10,6 +10,7 @@ import java.util.List;
 import java.util.Map;
 
 public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
+
     @FindBy(id = "EIM_SearchCustomer__EIM_SearchCustomerName_7")
     private WebElement customerNameField;
 
@@ -33,6 +34,12 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
 
     @FindBy(id = "EIM_CustomerAlerts_AllAlerts_interactiveListTable_processing")
     private WebElement allAlertsTableProcessing;
+
+    @FindBy(xpath = "//select[contains(@id, \"ORGUNIT_ID\")]")
+    private WebElement orgUnitDropdown;
+
+    @FindBy(xpath = "//a[contains(@id, \"OtherCustAttributes\") and img[contains(@src, \"plus\")]]")
+    private WebElement revealSuppAttrButton;
 
     @FindBy(xpath = "//table[contains(@id, 'Disclosure')]//tbody")
     private WebElement disclosuresTableBody;
@@ -75,6 +82,21 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         descriptionFilter.sendKeys(description);
         descriptionFilter.sendKeys(Keys.ENTER);
         waits.waitForElementInvisibility(allAlertsTableProcessing);
+    }
+
+    public void chooseElementFromOrgUnitDropdown(String value) {
+        utils.selectElementByVisibleText(orgUnitDropdown, value);
+    }
+
+    public int getNumberOfElementsFromOrgUnitDropdown() {
+        return utils.getNumberOfDropdownElements(orgUnitDropdown);
+    }
+
+    public void locateOrgUnitDropdown() {
+        if (utils.isElementPresent(revealSuppAttrButton)) {
+            revealSuppAttrButton.click();
+        }
+        waits.waitForElementToBeClickable(orgUnitDropdown);
     }
 
     public List<String> getDisclosuresTableColumns() {

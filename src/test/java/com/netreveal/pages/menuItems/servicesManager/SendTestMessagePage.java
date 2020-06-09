@@ -25,10 +25,6 @@ import static com.util.Config.*;
 
 public class SendTestMessagePage extends CommonNetRevealPage<SendTestMessagePage> {
 
-    public static SendTestMessagePage initSendTestMessagePage() {
-        return new SendTestMessagePage().get();
-    }
-
     @FindBy(xpath = "//textarea[@name=\"MESSAGE_TEXT\"]")
     private WebElement messageTextField;
 
@@ -40,6 +36,10 @@ public class SendTestMessagePage extends CommonNetRevealPage<SendTestMessagePage
 
     @FindBy(xpath = "//div[@class='success' and contains(text(), 'Action completed successfully.')]")
     private WebElement messageSentSuccessfullyNotification;
+
+    public static SendTestMessagePage initSendTestMessagePage() {
+        return new SendTestMessagePage().get();
+    }
 
     public void fillMessageFieldHardcoded() {
         String hardcodedMessage = "test";

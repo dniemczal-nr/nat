@@ -6,9 +6,6 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
 public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
-    public static CreateCasePage initCreateCasePage() {
-        return new CreateCasePage().get();
-    }
 
     @FindBy(id = "Save_spanicon")
     private WebElement saveButton;
@@ -36,6 +33,10 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
 
     @FindBy(xpath = "//select[contains(@name, \"CASE_RISK\")]")
     private WebElement caseRisk;
+
+    public static CreateCasePage initCreateCasePage() {
+        return new CreateCasePage().get();
+    }
 
     public void fillCreateNewCaseFields(CreateCase createCase) {
         waits.waitForElementVisibility(typeSubTypeDropDown);

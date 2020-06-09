@@ -17,12 +17,12 @@ Feature: 51 Create Case Screen
   @Functional
   @NetReveal
   @P2
-  @EBE000320-1549
+  @EBE000320-1520
   Scenario: 51-1 Verify that all required Organization Units are available in the Organization Unit dropdown on the Create Case screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->Create Case"
-    Then I see the following values in the Organization Unit dropdown on the Create Case screen:
+    Then I assert that the following values are present in the Organization Unit dropdown on the Create Case screen:
       | Nordea Bank Denmark                |
       | Nordea Bank Denmark - CBB          |
       | Nordea Bank Denmark - Employee     |

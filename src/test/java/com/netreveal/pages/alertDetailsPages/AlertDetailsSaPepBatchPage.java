@@ -11,9 +11,6 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public class AlertDetailsSaPepBatchPage extends AlertDetailsPage<AlertDetailsSaPepBatchPage> {
-    public static AlertDetailsSaPepBatchPage initAlertDetailsSaPepBatchPage() {
-        return new AlertDetailsSaPepBatchPage().get();
-    }
 
     @FindBy(xpath = "//a[contains(@id,\"ListMatches\")][contains(@id,\"tab\")]")
     private WebElement allMatchesTab;
@@ -101,6 +98,10 @@ public class AlertDetailsSaPepBatchPage extends AlertDetailsPage<AlertDetailsSaP
 
     @FindBy(xpath = "//span[contains(@class,\"fieldspan\")][contains(@class,\"CaseName\")]")
     private WebElement caseName;
+
+    public static AlertDetailsSaPepBatchPage initAlertDetailsSaPepBatchPage() {
+        return new AlertDetailsSaPepBatchPage().get();
+    }
 
     @Override
     public String getAlertsId() {

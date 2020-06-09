@@ -9,9 +9,6 @@ import static com.netreveal.support.ScenarioDataContainer.Property.customerId;
 import static com.netreveal.support.ScenarioDataContainer.Property.customerName;
 
 public class EimSearchSubjectsPage extends CommonNetRevealPage<EimSearchSubjectsPage> {
-    public static EimSearchSubjectsPage initEimSearchSubjectsPage() {
-        return new EimSearchSubjectsPage().get();
-    }
 
     @FindBy(xpath = "//span[text()='Search']")
     private WebElement searchButton;
@@ -22,6 +19,10 @@ public class EimSearchSubjectsPage extends CommonNetRevealPage<EimSearchSubjects
     @FindBy(xpath = "//table[contains(@id, 'SearchCustomer')]//tbody")
     private WebElement customerSearchTableBody;
 
+    public static EimSearchSubjectsPage initEimSearchSubjectsPage() {
+        return new EimSearchSubjectsPage().get();
+    }
+
     public void fillSearchForSubject(EimSearchSubjects eimSearchSubjects) {
         waits.waitForElementVisibility(customerTypeSelect);
         utils.selectElementByVisibleText(customerTypeSelect, eimSearchSubjects.getCustomerType());
@@ -31,8 +32,8 @@ public class EimSearchSubjectsPage extends CommonNetRevealPage<EimSearchSubjects
 
     public void saveFirstMatchedCustomerName() {
         waits.waitForElementVisibility(customerSearchTableBody.findElement(By.xpath(".//tr")));
-        scenarioDataContainer.putValue(customerName,
-                customerSearchTableBody.findElement(By.xpath(".//tr[1]//a")).getText().replace("Select:", "").trim());
+        scenarioDataContainer.putValue(customerName, customerSearchTableBody.findElement(By.xpath(".//tr[1]//a"))
+                .getText().replace("Select:", "").trim());
     }
 
     public void selectFirstMatchedCustomer() {

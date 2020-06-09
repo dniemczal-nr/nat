@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public class UserGroupDetailsPage extends CommonNetRevealPage<UserGroupDetailsPage> {
+
     @FindBy(xpath = "//select[contains(@id, '_fromList')]")
     private WebElement groupMembersFromList;
 

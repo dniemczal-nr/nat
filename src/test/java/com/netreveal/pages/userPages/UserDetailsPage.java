@@ -5,13 +5,12 @@ import com.netreveal.support.Waits;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.FindBys;
 import org.openqa.selenium.support.ui.Select;
 
-public class UserDetailsPage extends CommonNetRevealPage<UserDetailsPage> {
+import java.util.List;
 
-    public static UserDetailsPage initUserDetailPage() {
-        return new UserDetailsPage().get();
-    }
+public class UserDetailsPage extends CommonNetRevealPage<UserDetailsPage> {
 
     private static final String LIST_TABLE_WRAPPER = "#base_UserDetailRoles_interactiveListTable_wrapper";
 
@@ -27,8 +26,8 @@ public class UserDetailsPage extends CommonNetRevealPage<UserDetailsPage> {
     @FindBy(id = "base_UserGrantNewRole__DOMAIN_ID")
     private WebElement domainDropdown;
 
-    @FindBy(id = "base_UserGrantNewRole__ORGANIZATION_ID")
-    private WebElement organizationDropdown;
+    @FindBy(xpath = "//select[contains(@id, \"ORGANIZATION_ID\")]")
+    private WebElement orgUnitDropdown;
 
     @FindBy(xpath = "//span[@id='Save_spanicon' or @id='save_spanicon']")
     private WebElement saveButton;
@@ -42,7 +41,29 @@ public class UserDetailsPage extends CommonNetRevealPage<UserDetailsPage> {
     @FindBy(xpath = "//input[@type='image' and contains(@src, 'right')]")
     private WebElement addGroupToUserArrow;
 
+    @FindBy(xpath = "//table[contains(@id, \"interactiveListTable\")]")
+    private WebElement rolesTable;
+
+    @FindBy(xpath = "//input[contains(@class, \"ui-widget\") and contains(@title, \"Organization Unit\")]")
+    private WebElement orgUnitTextField;
+
+    @FindBy(xpath = "//a[contains(@id, \"interactiveListTable\")]/span[text()=\"+/- Columns\"]")
+    private WebElement showHideColumnsButton;
+
+    @FindBy(xpath = "//a[contains(@id, \"interactiveListTable\")]/span[text()=\"Organization Unit\"]")
+    private WebElement orgUnitButtonOnShowHideColumnsList;
+
+    @FindBy(xpath = "//tr[1]/td[contains(@class,'ROLE_NAME')]")
+    private WebElement firstRoleNameInRolesTable;
+
+    @FindBys(@FindBy(xpath = "//td[contains(@class,'ORG_NAME')]"))
+    private List<WebElement> orgUnitValuesInRolesTable;
+
     private Waits waits = new Waits();
+
+    public static UserDetailsPage initUserDetailPage() {
+        return new UserDetailsPage().get();
+    }
 
     private void selectElementByVisibleText(WebElement elementDropdown, String value) {
         Select dropdown = new Select(elementDropdown);
@@ -59,7 +80,7 @@ public class UserDetailsPage extends CommonNetRevealPage<UserDetailsPage> {
         waits.waitForElementVisibility(roleDropdown);
         selectElementByVisibleText(roleDropdown, role);
         selectElementByVisibleText(domainDropdown, domain);
-        selectElementByVisibleText(organizationDropdown, organization);
+        selectElementByVisibleText(orgUnitDropdown, organization);
         waits.waitForElementToBeClickableAndClick(grantButton);
         waits.waitForElementVisibility(By.cssSelector(LIST_TABLE_WRAPPER));
     }
@@ -69,5 +90,46 @@ public class UserDetailsPage extends CommonNetRevealPage<UserDetailsPage> {
         selectElementByVisibleText(groupFromList, groupName);
         addGroupToUserArrow.click();
         saveButton.click();
+    }
+
+    public void chooseElementFromOrgUnitDropdown(String value) {
+        utils.selectElementByVisibleText(orgUnitDropdown, value);
+    }
+
+    public int getNumberOfElementsFromOrgUnitDropdown() {
+        return utils.getNumberOfDropdownElements(orgUnitDropdown);
+    }
+
+    public void locateOrgUnitDropdown() {
+        goToRolesTab();
+        waits.waitForElementToBeClickableAndClick(addNewRoleButton);
+        waits.waitForElementToBeClickable(orgUnitDropdown);
+    }
+
+    public void showOrgUnitColumn() {
+        if (!utils.isElementPresent(orgUnitTextField)) {
+            waits.waitForElementToBeClickableAndClick(showHideColumnsButton);
+            waits.waitForElementToBeClickableAndClick(orgUnitButtonOnShowHideColumnsList);
+            utils.waitForTableProcessingToFinish();
+        }
+    }
+
+    public void filterRolesByOrgUnit(String orgUnit) {
+        utils.filterSearchResults(orgUnitTextField, orgUnit);
+    }
+
+    private boolean doOrgUnitsContainGivenValue(String value) {
+        return orgUnitValuesInRolesTable.stream().map(WebElement::getText)
+                .allMatch(currentOrgUnit -> currentOrgUnit.contains(value));
+    }
+
+    public boolean doAllRolesContainGivenOrgUnit(String orgUnit) {
+        boolean orgUnitsMatch = false;
+        waits.waitForElementVisibility(rolesTable);
+        utils.waitForTableProcessingToFinish();
+        if (utils.isElementPresent(firstRoleNameInRolesTable)) {
+            orgUnitsMatch = doOrgUnitsContainGivenValue(orgUnit);
+        }
+        return orgUnitsMatch;
     }
 }

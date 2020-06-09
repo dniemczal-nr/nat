@@ -6,15 +6,13 @@ import com.netreveal.support.SimpleSupport;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.FindBys;
 import org.openqa.selenium.support.ui.Select;
 
 import java.sql.SQLException;
+import java.util.List;
 
 public class AllScreeningBatchesPage extends CommonNetRevealPage<AllScreeningBatchesPage> {
-
-    public static AllScreeningBatchesPage initAllScreeningBatchesPage() {
-        return new AllScreeningBatchesPage().get();
-    }
 
     @FindBy(id = "WLM_batch_DataSource_EimInt_tokenised_dropdown_WLM_Active"
             + "WLMBatchesFilter_EimInt_select_tokenised_chosen")
@@ -41,6 +39,31 @@ public class AllScreeningBatchesPage extends CommonNetRevealPage<AllScreeningBat
     @FindBy(id = "WLM_batch_DataSource_EimInt_tokenised_dropdown_WLM_ActiveWLMBatchesFilter_EimInt_select"
             + "_tokenised_chosen")
     private WebElement dataSourceDropdownList;
+
+    @FindBy(xpath = "//a[contains(@id, \"interactiveListTable_next\")]")
+    private WebElement nextPageButton;
+
+    @FindBy(xpath = "//a[contains(@class, \"next ui-state-disabled\")]")
+    private WebElement nextPageButtonDisabled;
+
+    @FindBy(xpath = "//input[contains(@class, \"ui-widget\") and contains(@title, \"Organization Unit\")]")
+    private WebElement orgUnitTextField;
+
+    @FindBy(xpath = "//a[contains(@id, \"interactiveListTable\")]/span[text()=\"+/- Columns\"]")
+    private WebElement showHideColumnsButton;
+
+    @FindBy(xpath = "//a[contains(@id, \"interactiveListTable\")]/span[text()=\"Organization Unit\"]")
+    private WebElement orgUnitButtonOnShowHideColumnsList;
+
+    @FindBy(xpath = "//tr[1]/td[contains(@class,'BATCH_NAME')]/a")
+    private WebElement firstBatchNameInBatchesTable;
+
+    @FindBys(@FindBy(xpath = "//td[contains(@class,'ORG_UNIT')]"))
+    private List<WebElement> orgUnitValuesInBatchesTable;
+
+    public static AllScreeningBatchesPage initAllScreeningBatchesPage() {
+        return new AllScreeningBatchesPage().get();
+    }
 
     /**
      * @param source (Generic Transaction, SWIFT, SWIFT_MX_SEPA_IN, Subject)
@@ -109,5 +132,47 @@ public class AllScreeningBatchesPage extends CommonNetRevealPage<AllScreeningBat
                 submitButton.click();
             }
         }
+    }
+
+    public void chooseAllDataSources() {
+        filterByDataSource("SWIFT");
+        filterByDataSource("Subject");
+        filterByDataSource("GenericTransaction");
+    }
+
+    public void showOrgUnitColumn() {
+        if (!utils.isElementPresent(orgUnitTextField)) {
+            waits.waitForElementToBeClickableAndClick(showHideColumnsButton);
+            waits.waitForElementToBeClickableAndClick(orgUnitButtonOnShowHideColumnsList);
+            utils.waitForTableProcessingToFinish();
+        }
+    }
+
+    public void filterBatchesByOrgUnit(String orgUnit) {
+        utils.filterSearchResults(orgUnitTextField, orgUnit);
+    }
+
+    private boolean doBatchesOnCurrentPageContainGivenOrgUnit(String orgUnit) {
+        return orgUnitValuesInBatchesTable.stream().map(WebElement::getText)
+                .allMatch(currentOrgUnit -> currentOrgUnit.contains(orgUnit));
+    }
+
+    public boolean doAllBatchesContainGivenOrgUnit(String orgUnit) {
+        boolean orgUnitsMatch = false;
+        waits.waitForElementVisibility(directBatchesResultTable);
+        utils.waitForTableProcessingToFinish();
+        while (utils.isElementPresent(firstBatchNameInBatchesTable)) {
+            if (!doBatchesOnCurrentPageContainGivenOrgUnit(orgUnit)) {
+                break;
+            }
+            if (!utils.isElementPresent(nextPageButtonDisabled)) {
+                nextPageButton.click();
+                utils.waitForTableProcessingToFinish();
+            } else {
+                orgUnitsMatch = true;
+                break;
+            }
+        }
+        return orgUnitsMatch;
     }
 }

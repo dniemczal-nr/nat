@@ -5,9 +5,6 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
 public class SearchEimUserPage extends CommonNetRevealPage<SearchEimUserPage> {
-    public static SearchEimUserPage initSearchEimUser() {
-        return new SearchEimUserPage().get();
-    }
 
     @FindBy(xpath = "//input[contains(@id, \"searchEIMUser_userName\")]")
     private WebElement searchUserName;
@@ -26,6 +23,10 @@ public class SearchEimUserPage extends CommonNetRevealPage<SearchEimUserPage> {
 
     @FindBy(id = "Save")
     private WebElement saveButton;
+
+    public static SearchEimUserPage initSearchEimUser() {
+        return new SearchEimUserPage().get();
+    }
 
     private void clickSearchButton() {
         waits.waitForElementToBeClickableAndClick(searchButton);

@@ -10,6 +10,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public class EimApproveDisclosurePage extends CommonNetRevealPage<EimApproveDisclosurePage> {
+
     @FindBy(xpath = "//select[contains(@id, 'REASON_CODE')]")
     private WebElement reasonDropdown;
 

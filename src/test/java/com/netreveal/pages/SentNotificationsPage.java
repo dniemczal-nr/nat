@@ -8,15 +8,16 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public class SentNotificationsPage extends CommonNetRevealPage<SentNotificationsPage> {
-    public static SentNotificationsPage initSentNotificationsPage() {
-        return new SentNotificationsPage().get();
-    }
 
     @FindBy(xpath = "(//td[contains(@class, 'ToUser')])[1]")
     private WebElement sentToUserValueFromFirstRow;
 
     @FindBy(xpath = "(//td[contains(@class, 'FirstLineOfNotification')])[1]")
     private WebElement firstLineOfNotificationValueFromFirstRow;
+
+    public static SentNotificationsPage initSentNotificationsPage() {
+        return new SentNotificationsPage().get();
+    }
 
     public String getSentToUserValueFromFirstRow() {
         return sentToUserValueFromFirstRow.getText();
