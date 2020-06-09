@@ -4,9 +4,6 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
 public class EimActionCommentPage extends CommonNetRevealPage<EimActionCommentPage> {
-    public static EimActionCommentPage initEimActionCommentPage() {
-        return new EimActionCommentPage().get();
-    }
 
     @FindBy(xpath = "//label[contains(text(),\"Stay on this alert\")]")
     private WebElement stayOnThisAlert;
@@ -22,6 +19,10 @@ public class EimActionCommentPage extends CommonNetRevealPage<EimActionCommentPa
 
     @FindBy(xpath = "//span[@id=\"Save_spanicon\"]")
     private WebElement saveButton;
+
+    public static EimActionCommentPage initEimActionCommentPage() {
+        return new EimActionCommentPage().get();
+    }
 
     public void workflowAddComment(String comment) {
         waits.waitForElementVisibility(commentField);

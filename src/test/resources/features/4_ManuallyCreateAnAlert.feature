@@ -11,6 +11,7 @@ Feature: 4 Manually create an alert
   Background:
     Given I open NetReveal Environment
 
+  @ignore
   @4-1
   @NetReveal
   @P1
@@ -119,7 +120,7 @@ Feature: 4 Manually create an alert
   @Functional
   @NetReveal
   @P2
-  @EBE000320-1549
+  @EBE000320-1520
   Scenario Outline: 4-3 Verify that for the <Type/Sub-Type> domain, all required alert sub-categories are available on the Create Alert screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -130,7 +131,7 @@ Feature: 4 Manually create an alert
       | Type/Sub-Type     | <Type/Sub-Type>     |
       | Organization Unit | Nordea Bank Denmark |
     And I select the "Cash" alert category on the Create Alert screen
-    Then I assert that I see the following values in the Sub-Category dropdown on the Create Alert screen:
+    Then I assert that the following values are present in the Sub-Category dropdown on the Create Alert screen:
       | Large cash deposit amount(s)    |
       | Large cash withdrawal amount(s) |
       | Large volume of cash deposits   |
@@ -138,23 +139,23 @@ Feature: 4 Manually create an alert
       | Multiple cash withdrawals       |
       | Unusual foreign exchange        |
     When I select the "Cheque" alert category on the Create Alert screen
-    Then I assert that I see the following values in the Sub-Category dropdown on the Create Alert screen:
+    Then I assert that the following values are present in the Sub-Category dropdown on the Create Alert screen:
       | Large cheque transaction amount(s)      |
       | Large volume of cheque transactions     |
       | Multiple cheques from different sources |
     When I select the "Deposits" alert category on the Create Alert screen
-    Then I assert that I see the following values in the Sub-Category dropdown on the Create Alert screen:
+    Then I assert that the following values are present in the Sub-Category dropdown on the Create Alert screen:
       | Deposit(s) from high risk country |
       | Multiple Branches                 |
       | Unusually high deposit volume     |
       | Unusually high deposit amount(s)  |
       | Unusual safe deposit box activity |
     When I select the "Other" alert category on the Create Alert screen
-    Then I assert that I see the following values in the Sub-Category dropdown on the Create Alert screen:
+    Then I assert that the following values are present in the Sub-Category dropdown on the Create Alert screen:
       | Intended Use breach |
       | Tip off             |
     When I select the "Suspicious Presentation" alert category on the Create Alert screen
-    Then I assert that I see the following values in the Sub-Category dropdown on the Create Alert screen:
+    Then I assert that the following values are present in the Sub-Category dropdown on the Create Alert screen:
       | Branch distant from customer address         |
       | Customer reluctant to provide information    |
       | Identification concerns                      |
@@ -176,12 +177,12 @@ Feature: 4 Manually create an alert
   @Functional
   @NetReveal
   @P2
-  @EBE000320-1549
+  @EBE000320-1520
   Scenario: 4-4 Verify that all required Organization Units are available in the Organization Unit dropdown on the Create Alert screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Alert"
-    Then I assert that I see the following values in the Organization Unit dropdown on the Create Alert screen:
+    Then I assert that the following values are present in the Organization Unit dropdown on the Create Alert screen:
       | Nordea Bank Denmark                |
       | Nordea Bank Denmark - CBB          |
       | Nordea Bank Denmark - Employee     |
@@ -232,7 +233,7 @@ Feature: 4 Manually create an alert
       | Description       | [AUTOTEST] Testing  |
       | Type/Sub-Type     | AML                 |
       | Organization Unit | Nordea Bank Denmark |
-    Then I assert that I see the following values in the Organization Unit dropdown on the Create Alert screen:
+    Then I assert that the following values are present in the Organization Unit dropdown on the Create Alert screen:
       | Nordea Bank Denmark                |
       | Nordea Bank Denmark - CBB          |
       | Nordea Bank Denmark - Employee     |

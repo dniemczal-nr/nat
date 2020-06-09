@@ -7,6 +7,7 @@ import com.netreveal.support.ScenarioDataContainer;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.FindBys;
 
 import java.util.Collections;
 import java.util.LinkedList;
@@ -15,10 +16,6 @@ import java.util.List;
 import static com.netreveal.support.ScenarioDataContainer.Property.*;
 
 public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
-
-    public static AllAlertsPage initAllAlertsPage() {
-        return new AllAlertsPage().get();
-    }
 
     @FindBy(id = "Search_spanicon")
     private WebElement searchButton;
@@ -142,6 +139,25 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     @FindBy(xpath = "//td[contains(@class,'ASSIGNED_TO')][1]")
     private WebElement firstMatchingAlertsAssignedTo;
+
+    @FindBy(xpath = "//input[contains(@class, \"ui-widget\") and contains(@title, \"Organization Unit\")]")
+    private WebElement orgUnitTextField;
+
+    @FindBy(xpath = "//a[contains(@id, \"interactiveListTable\")]/span[text()=\"+/- Columns\"]")
+    private WebElement showHideColumnsButton;
+
+    @FindBy(xpath = "//a[contains(@id, \"interactiveListTable\")]/span[text()=\"Organization Unit\"]")
+    private WebElement orgUnitButtonOnShowHideColumnsList;
+
+    @FindBy(xpath = "//tr[1]/td[contains(@class,'ALERT_IDENTIFIER')]/a")
+    private WebElement firstAlertIdentifierInAlertsTable;
+
+    @FindBys(@FindBy(xpath = "//td[contains(@class,'ORGUNIT')]"))
+    private List<WebElement> orgUnitValuesInAlertsTable;
+
+    public static AllAlertsPage initAllAlertsPage() {
+        return new AllAlertsPage().get();
+    }
 
     public void clickSearch() {
         searchButton.click();
@@ -580,5 +596,41 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             revealSuppAttrButton.click();
         }
         waits.waitForElementToBeClickable(organizationUnitDropDown);
+    }
+
+    public void showOrgUnitColumn() {
+        if (!utils.isElementPresent(orgUnitTextField)) {
+            waits.waitForElementToBeClickableAndClick(showHideColumnsButton);
+            waits.waitForElementToBeClickableAndClick(orgUnitButtonOnShowHideColumnsList);
+            utils.waitForTableProcessingToFinish();
+        }
+    }
+
+    public void filterAlertsByOrgUnit(String orgUnit) {
+        utils.filterSearchResults(orgUnitTextField, orgUnit);
+    }
+
+    private boolean doAlertsOnCurrentPageContainGivenOrgUnit(String orgUnit) {
+        return orgUnitValuesInAlertsTable.stream().map(WebElement::getText)
+                .allMatch(currentOrgUnit -> currentOrgUnit.contains(orgUnit));
+    }
+
+    public boolean doAllAlertsContainGivenOrgUnit(String orgUnit) {
+        boolean orgUnitsMatch = false;
+        waits.waitForElementVisibility(alertsTable);
+        utils.waitForTableProcessingToFinish();
+        while (utils.isElementPresent(firstAlertIdentifierInAlertsTable)) {
+            if (!doAlertsOnCurrentPageContainGivenOrgUnit(orgUnit)) {
+                break;
+            }
+            if (!utils.isElementPresent(nextPageDisabled)) {
+                nextPage.click();
+                utils.waitForTableProcessingToFinish();
+            } else {
+                orgUnitsMatch = true;
+                break;
+            }
+        }
+        return orgUnitsMatch;
     }
 }

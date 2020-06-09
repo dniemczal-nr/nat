@@ -6,9 +6,6 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
 public class EimDeclineDisclosurePage extends CommonNetRevealPage<EimDeclineDisclosurePage> {
-    public static EimDeclineDisclosurePage initEimDeclineDisclosurePage() {
-        return new EimDeclineDisclosurePage().get();
-    }
 
     @FindBy(xpath = "//select[contains(@id, 'REASON_CODE')]")
     private WebElement reasonDropdown;
@@ -18,6 +15,10 @@ public class EimDeclineDisclosurePage extends CommonNetRevealPage<EimDeclineDisc
 
     @FindBy(xpath = "//span[contains(@id, 'Decline')]")
     private WebElement declineButton;
+
+    public static EimDeclineDisclosurePage initEimDeclineDisclosurePage() {
+        return new EimDeclineDisclosurePage().get();
+    }
 
     public void selectReason(String option) {
         waits.waitForElementVisibility(reasonDropdown);

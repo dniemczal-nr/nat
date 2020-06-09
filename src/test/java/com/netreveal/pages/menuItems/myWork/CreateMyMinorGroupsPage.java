@@ -6,9 +6,6 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
 public class CreateMyMinorGroupsPage extends CommonNetRevealPage<CreateMyMinorGroupsPage> {
-    public static CreateMyMinorGroupsPage initCreateMyMinorGroupsPage() {
-        return new CreateMyMinorGroupsPage().get();
-    }
 
     @FindBy(xpath = "//input[contains(@id,\"EIM_CreateMinorGroupDetails_Name\")]")
     private WebElement groupName;
@@ -21,6 +18,10 @@ public class CreateMyMinorGroupsPage extends CommonNetRevealPage<CreateMyMinorGr
 
     @FindBy(xpath = "//select[contains(@id,'TYPE') or contains(@id, 'DOMAIN_ID')]")
     private WebElement typeSubTypeDropDown;
+
+    public static CreateMyMinorGroupsPage initCreateMyMinorGroupsPage() {
+        return new CreateMyMinorGroupsPage().get();
+    }
 
     public void fillCreateMinorGroupFields(CreateMinorGroup createMinorGroup) {
         waits.waitForElementVisibility(typeSubTypeDropDown);

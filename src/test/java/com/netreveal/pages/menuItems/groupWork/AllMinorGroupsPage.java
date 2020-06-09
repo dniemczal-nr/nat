@@ -6,9 +6,6 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
 public class AllMinorGroupsPage extends CommonNetRevealPage<AllMinorGroupsPage> {
-    public static AllMinorGroupsPage initAllMinorGroupsPage() {
-        return new AllMinorGroupsPage().get();
-    }
 
     @FindBy(id = "Search_spanicon")
     private WebElement searchButton;
@@ -27,6 +24,10 @@ public class AllMinorGroupsPage extends CommonNetRevealPage<AllMinorGroupsPage> 
 
     @FindBy(xpath = "//select[contains(@id,\"ORG_UNIT_ID\")]")
     private WebElement organizationUnitDropdown;
+
+    public static AllMinorGroupsPage initAllMinorGroupsPage() {
+        return new AllMinorGroupsPage().get();
+    }
 
     public void fillAllMinorGroupFields(AllMinorGroups allMinorGroups) {
         waits.waitForElementVisibility(typeSubTypeDropDown);

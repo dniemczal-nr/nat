@@ -9,7 +9,10 @@ import com.netreveal.pages.caseDetailsPages.CaseDetailsAmlPage;
 import com.netreveal.pages.caseDetailsPages.CaseDetailsPage;
 import com.netreveal.pages.menuItems.administration.*;
 import com.netreveal.pages.menuItems.backOffice.AccountsPage;
+import com.netreveal.pages.menuItems.backOffice.CounterpartiesPage;
 import com.netreveal.pages.menuItems.backOffice.CustomersPage;
+import com.netreveal.pages.menuItems.commandAndControl.ConfigurationPage;
+import com.netreveal.pages.menuItems.dashboards.AlertsDashboardPage;
 import com.netreveal.pages.menuItems.groupWork.*;
 import com.netreveal.pages.menuItems.myWork.*;
 import com.netreveal.pages.menuItems.scenarioManagerAMLSuspiciousActivity.AmlScenarioManagerPage;
@@ -49,10 +52,13 @@ import static org.awaitility.Awaitility.await;
 
 public class StepDefs {
     private AccountsPage accountsPage;
+    private AddChannelPage addChannelPage;
     private AlertDetailsAmlManualPage alertDetailsAmlManualPage;
     private AlertDetailsAmlPage alertDetailsAmlPage;
     private AlertDetailsPage alertDetailsPage;
     private AlertDetailsWlmSwiftPage alertDetailsWlmSwiftPage;
+    private AlertingSubjectsPage alertingSubjectsPage;
+    private AlertsDashboardPage alertsDashboardPage;
     private AllAlertsPage allAlertsPage;
     private AllCasesPage allCasesPage;
     private AllDisclosuresPage allDisclosuresPage;
@@ -64,6 +70,8 @@ public class StepDefs {
     private CaseDetailsPage caseDetailsPage;
     private ChangePasswordPage changePasswordPage;
     private CommonNetRevealPage commonNetRevealPage;
+    private ConfigurationPage configurationPage;
+    private CounterpartiesPage counterpartiesPage;
     private CreateAlertPage createAlertPage;
     private CreateCasePage createCasePage;
     private CreateGroupsPage createGroupsPage;
@@ -72,6 +80,7 @@ public class StepDefs {
     private CustomersPage customersPage;
     private DisclosureNarrativePage disclosureNarrativePage;
     private DowJonesPFAPage dowJonesPFAPage;
+    private EditChannelPage editChannelPage;
     private EimActionCommentPage eimActionCommentPage;
     private EimActionEscalatePage eimActionEscalatePage;
     private EimApproveDisclosurePage eimApproveDisclosurePage;
@@ -88,10 +97,14 @@ public class StepDefs {
     private EimSubmitDisclosureForApprovalPage eimSubmitDisclosureForApprovalPage;
     private EimSubmitDisclosureForReworkPage eimSubmitDisclosureForReworkPage;
     private FreeTextSearchPage freeTextSearchPage;
+    private GroupDetailsPage groupDetailsPage;
+    private GroupsPage groupsPage;
     private InboxPage inboxPage;
     private LoginPage loginPage;
     private MainMenuPage mainMenuPage;
+    private ManageQueuesPage manageQueuesPage;
     private ManageSubscribersPage manageSubscribersPage;
+    private ManageWorkflowRulesPage manageWorkflowRulesPage;
     private MinorGroupDetailsPage minorGroupDetailsPage;
     private MyActiveAlertsPage myActiveAlertsPage;
     private MyActiveCasesPage myActiveCasesPage;
@@ -104,6 +117,7 @@ public class StepDefs {
     private SimpleSupport simpleSupport;
     private StandardListsPage standardListsPage;
     private TransactionWorklistPage transactionWorklistPage;
+    private TransactionWorklistPreferencesPage transactionWorklistPreferencesPage;
     private UserDetailsPage userDetailsPage;
     private UserGroupDetailsPage userGroupDetailsPage;
     private UserPage userPage;
@@ -1657,8 +1671,9 @@ public class StepDefs {
         createAlertPage.chooseElementFromAlertCategory(alertCategory);
     }
 
-    @Then("^I assert that I see the following values in the Sub-Category dropdown on the Create Alert screen:$")
-    public void iAssertThatISeeTheFollowingValuesInTheSubCategoryDropdownOnTheCreateAlertScreen(DataTable dataTable) {
+    @Then("^I assert that the following values are present in the Sub-Category dropdown on the Create Alert screen:$")
+    public void iAssertThatTheFollowingValuesArePresentInTheSubCategoryDropdownOnTheCreateAlertScreen(
+            DataTable dataTable) {
         List<String> subCategoryList = dataTable.asList(String.class);
         createAlertPage = CreateAlertPage.initCreateAlertPage();
         assertThat(createAlertPage.getNumberOfElementsFromAlertSubCategoryDropdown()).isEqualTo(subCategoryList.size());
@@ -1667,8 +1682,9 @@ public class StepDefs {
         }
     }
 
-    @Then("^I assert that I see the following values in the Organization Unit dropdown on the Create Alert screen:$")
-    public void iAssertThatISeeTheFollowingValuesInTheOrganizationUnitDropdownOnTheCreateAlertScreen(
+    @Then("^I assert that the following values are present in the Organization Unit dropdown on the Create Alert"
+            + " screen:$")
+    public void iAssertThatTheFollowingValuesArePresentInTheOrganizationUnitDropdownOnTheCreateAlertScreen(
             DataTable dataTable) {
         List<String> organizationUnitList = dataTable.asList(String.class);
         createAlertPage = CreateAlertPage.initCreateAlertPage();
@@ -1684,8 +1700,9 @@ public class StepDefs {
         alertDetailsAmlManualPage.chooseElementFromAlertCategory(alertCategory);
     }
 
-    @Then("^I assert that I see the following values in the Sub-Category dropdown on the Manual Alert Details screen:$")
-    public void iAssertThatISeeTheFollowingValuesInTheSubCategoryDropdownOnTheManualAlertDetailsScreen(
+    @Then("^I assert that the following values are present in the Sub-Category dropdown on the Manual Alert Details"
+            + " screen:$")
+    public void iAssertThatTheFollowingValuesArePresentInTheSubCategoryDropdownOnTheManualAlertDetailsScreen(
             DataTable dataTable) {
         List<String> subCategoryList = dataTable.asList(String.class);
         alertDetailsAmlManualPage = AlertDetailsAmlManualPage.initAlertDetailsManualPage();
@@ -1696,9 +1713,9 @@ public class StepDefs {
         }
     }
 
-    @Then("^I assert that I see the following values in the Organization Unit dropdown on the Manual Alert Details"
-            + " screen:$")
-    public void iAssertThatISeeTheFollowingValuesInTheOrganizationUnitDropdownOnTheManualAlertDetailsScreen(
+    @Then("^I assert that the following values are present in the Organization Unit dropdown on the Manual Alert"
+            + " Details screen:$")
+    public void iAssertThatTheFollowingValuesArePresentInTheOrganizationUnitDropdownOnTheManualAlertDetailsScreen(
             DataTable dataTable) {
         List<String> organizationUnitList = dataTable.asList(String.class);
         alertDetailsAmlManualPage = AlertDetailsAmlManualPage.initAlertDetailsManualPage();
@@ -1709,8 +1726,9 @@ public class StepDefs {
         }
     }
 
-    @Then("^I assert that I see the following values in the Organization Unit dropdown on the My Alerts screen:$")
-    public void iAssertThatISeeTheFollowingValuesInTheOrganizationUnitDropdownOnTheMyAlertsScreen(DataTable dataTable) {
+    @Then("^I assert that the following values are present in the Organization Unit dropdown on the My Alerts screen:$")
+    public void iAssertThatTheFollowingValuesArePresentInTheOrganizationUnitDropdownOnTheMyAlertsScreen(
+            DataTable dataTable) {
         List<String> organizationUnitList = dataTable.asList(String.class);
         myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
         myActiveAlertsPage.locateOrgUnitDropdown();
@@ -1720,8 +1738,9 @@ public class StepDefs {
         }
     }
 
-    @Then("^I assert that I see the following values in the Organization Unit dropdown on the All Alerts screen:$")
-    public void iAssertThatISeeTheFollowingValuesInTheOrganizationUnitDropdownOnTheAllAlertsScreen(
+    @Then("^I assert that the following values are present in the Organization Unit dropdown on the All Alerts"
+            + " screen:$")
+    public void iAssertThatTheFollowingValuesArePresentInTheOrganizationUnitDropdownOnTheAllAlertsScreen(
             DataTable dataTable) {
         List<String> organizationUnitList = dataTable.asList(String.class);
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
@@ -1732,8 +1751,9 @@ public class StepDefs {
         }
     }
 
-    @Then("^I assert that I see the following values in the Organization Unit dropdown on the All Cases screen:$")
-    public void iAssertThatISeeTheFollowingValuesInTheOrganizationUnitDropdownOnTheAllCasesScreen(DataTable dataTable) {
+    @Then("^I assert that the following values are present in the Organization Unit dropdown on the All Cases screen:$")
+    public void iAssertThatTheFollowingValuesArePresentInTheOrganizationUnitDropdownOnTheAllCasesScreen(
+            DataTable dataTable) {
         List<String> organizationUnitList = dataTable.asList(String.class);
         allCasesPage = AllCasesPage.initAllCasesPage();
         allCasesPage.locateOrgUnitDropdown();
@@ -1743,8 +1763,9 @@ public class StepDefs {
         }
     }
 
-    @Then("^I assert that I see the following values in the Organization Unit dropdown on the My Cases screen:$")
-    public void iAssertThatISeeTheFollowingValuesInTheOrganizationUnitDropdownOnTheMyCasesScreen(DataTable dataTable) {
+    @Then("^I assert that the following values are present in the Organization Unit dropdown on the My Cases screen:$")
+    public void iAssertThatTheFollowingValuesArePresentInTheOrganizationUnitDropdownOnTheMyCasesScreen(
+            DataTable dataTable) {
         List<String> organizationUnitList = dataTable.asList(String.class);
         myActiveCasesPage = MyActiveCasesPage.initMyActiveCasesPage();
         myActiveCasesPage.locateOrgUnitDropdown();
@@ -1763,8 +1784,9 @@ public class StepDefs {
         createCasePage.fillCreateNewCaseFirstStepFields(simpleSupport.getCreateCase());
     }
 
-    @Then("^I assert that I see the following values in the Organization Unit dropdown on the Create Case screen:$")
-    public void iAssertThatISeeTheFollowingValuesInTheOrganizationUnitDropdownOnTheCreateCaseScreen(
+    @Then("^I assert that the following values are present in the Organization Unit dropdown on the Create Case"
+            + " screen:$")
+    public void iAssertThatTheFollowingValuesArePresentInTheOrganizationUnitDropdownOnTheCreateCaseScreen(
             DataTable dataTable) {
         List<String> organizationUnitList = dataTable.asList(String.class);
         createCasePage = CreateCasePage.initCreateCasePage();
@@ -1774,9 +1796,9 @@ public class StepDefs {
         }
     }
 
-    @Then("^I assert that I see the following values in the Organization Unit dropdown on the Create Minor Group "
-            + "screen:$")
-    public void iAssertThatISeeTheFollowingValuesInTheOrganizationUnitDropdownOnTheCreateMinorGroupScreen(
+    @Then("^I assert that the following values are present in the Organization Unit dropdown on the Create Minor Group"
+            + " screen:$")
+    public void iAssertThatTheFollowingValuesArePresentInTheOrganizationUnitDropdownOnTheCreateMinorGroupScreen(
             DataTable dataTable) {
         List<String> organizationUnitList = dataTable.asList(String.class);
         createMyMinorGroupsPage = CreateMyMinorGroupsPage.initCreateMyMinorGroupsPage();
@@ -1787,9 +1809,9 @@ public class StepDefs {
         }
     }
 
-    @Then("^I assert that I see the following values in the Organization Unit dropdown on the All Minor Groups "
-            + "screen:$")
-    public void iAssertThatISeeTheFollowingValuesInTheOrganizationUnitDropdownOnTheAllMinorGroupsScreen(
+    @Then("^I assert that the following values are present in the Organization Unit dropdown on the All Minor Groups"
+            + " screen:$")
+    public void iAssertThatTheFollowingValuesArePresentInTheOrganizationUnitDropdownOnTheAllMinorGroupsScreen(
             DataTable dataTable) {
         List<String> organizationUnitList = dataTable.asList(String.class);
         allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
@@ -1805,12 +1827,12 @@ public class StepDefs {
         allDisclosuresPage.changeView(viewName);
     }
 
-    @Then("^I assert that I see the following values in the Organization Unit dropdown on the All Disclosures screen:$")
-    public void iAssertThatISeeTheFollowingValuesInTheOrganizationUnitDropdownOnTheAllDisclosuresScreen(
+    @Then("^I assert that the following values are present in the Organization Unit dropdown on the All Disclosures"
+            + " screen:$")
+    public void iAssertThatTheFollowingValuesArePresentInTheOrganizationUnitDropdownOnTheAllDisclosuresScreen(
             DataTable dataTable) {
         List<String> organizationUnitList = dataTable.asList(String.class);
         allDisclosuresPage = AllDisclosuresPage.initAllDisclosuresPage();
-        allDisclosuresPage.locateOrgUnitDropdown();
         assertThat(allDisclosuresPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(organizationUnitList.size());
         for (String orgUnit : organizationUnitList) {
             allDisclosuresPage.chooseElementFromOrgUnit(orgUnit);
@@ -2477,7 +2499,7 @@ public class StepDefs {
     }
 
     @Then("^I assert that screen ID of the page does not contain: \"(.*)\"$")
-    public void iAssertThatScreenIDOfThePageDoesNotContain(String title) {
+    public void iAssertThatScreenIdOfThePageDoesNotContain(String title) {
         commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
         assertThat(commonNetRevealPage.getPageFooter()).doesNotContain(title);
     }
@@ -2486,6 +2508,339 @@ public class StepDefs {
     public void iAssertThatWorkflowActionIsCompletedSuccessfullyOnCommonNetRevealScreen() {
         commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
         assertThat(commonNetRevealPage.getStatusOfWorkflowAction()).contains("success");
+    }
+
+    @Then("^I assert that the following values are present in the Organization Unit dropdown on the Customers screen:$")
+    public void iAssertThatTheFollowingValuesArePresentInTheOrganizationUnitDropdownOnTheCustomersScreen(
+            DataTable dataTable) {
+        List<String> organizationUnitList = dataTable.asList(String.class);
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.locateOrgUnitDropdown();
+        assertThat(customersPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(organizationUnitList.size());
+        for (String orgUnit : organizationUnitList) {
+            customersPage.chooseElementFromOrgUnitDropdown(orgUnit);
+        }
+    }
+
+    @Then("^I assert that the following values are present in the Organization Unit dropdown on the Counterparties"
+            + " screen:$")
+    public void iAssertThatTheFollowingValuesArePresentInTheOrganizationUnitDropdownOnTheCounterpartiesScreen(
+            DataTable dataTable) {
+        List<String> organizationUnitList = dataTable.asList(String.class);
+        counterpartiesPage = CounterpartiesPage.initCounterpartiesPage();
+        counterpartiesPage.locateOrgUnitDropdown();
+        assertThat(counterpartiesPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(organizationUnitList.size());
+        for (String orgUnit : organizationUnitList) {
+            counterpartiesPage.chooseElementFromOrgUnitDropdown(orgUnit);
+        }
+    }
+
+    @Then("^I assert that the following values are present in the Organization Unit dropdown on the Accounts screen:$")
+    public void iAssertThatTheFollowingValuesArePresentInTheOrganizationUnitDropdownOnTheAccountsScreen(
+            DataTable dataTable) {
+        List<String> organizationUnitList = dataTable.asList(String.class);
+        accountsPage = AccountsPage.initAccountsPage();
+        accountsPage.locateOrgUnitDropdown();
+        assertThat(accountsPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(organizationUnitList.size());
+        for (String orgUnit : organizationUnitList) {
+            accountsPage.chooseElementFromOrgUnitDropdown(orgUnit);
+        }
+    }
+
+    @Then("^I assert that the following values are present in the Organization Unit dropdown on the Manage Queues"
+            + " screen:$")
+    public void iAssertThatTheFollowingValuesArePresentInTheOrganizationUnitDropdownOnTheManageQueuesScreen(
+            DataTable dataTable) {
+        List<String> organizationUnitList = dataTable.asList(String.class);
+        manageQueuesPage = ManageQueuesPage.initManageQueuesPage();
+        assertThat(manageQueuesPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(organizationUnitList.size());
+        for (String orgUnit : organizationUnitList) {
+            manageQueuesPage.chooseElementFromOrgUnitDropdown(orgUnit);
+        }
+    }
+
+    @Then("^I assert that the following values are present in the Organization Unit dropdown on the Manage Workflow"
+            + " Rules screen:$")
+    public void iAssertThatTheFollowingValuesArePresentInTheOrganizationUnitDropdownOnTheManageWorkflowRulesScreen(
+            DataTable dataTable) {
+        List<String> organizationUnitList = dataTable.asList(String.class);
+        manageWorkflowRulesPage = ManageWorkflowRulesPage.initManageWorkflowRulesPage();
+        assertThat(manageWorkflowRulesPage.getNumberOfElementsFromOrgUnitDropdown())
+                .isEqualTo(organizationUnitList.size());
+        for (String orgUnit : organizationUnitList) {
+            manageWorkflowRulesPage.chooseElementFromOrgUnitDropdown(orgUnit);
+        }
+    }
+
+    @When("^I select the first User from the Users list on the Users screen$")
+    public void iSelectTheFirstUserFromTheUsersListOnTheUsersScreen() {
+        userPage = UserPage.initUserPage();
+        userPage.selectFirstUserFromUsersList();
+    }
+
+    @Then("^I assert that the following values are present in the Org Unit dropdown in the Add New Role form on the"
+            + " User Details screen:$")
+    public void iAssertThatTheFollowingValuesArePresentInTheOrgUnitDropdownInTheAddNewRoleFormOnTheUserDetailsScreen(
+            DataTable dataTable) {
+        List<String> organizationUnitList = dataTable.asList(String.class);
+        userDetailsPage = UserDetailsPage.initUserDetailPage();
+        userDetailsPage.locateOrgUnitDropdown();
+        assertThat(userDetailsPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(organizationUnitList.size());
+        for (String orgUnit : organizationUnitList) {
+            userDetailsPage.chooseElementFromOrgUnitDropdown(orgUnit);
+        }
+    }
+
+    @When("^I select the first Group from the Groups list on the Groups screen$")
+    public void iSelectTheFirstGroupFromTheGroupsListOnTheGroupsScreen() {
+        groupsPage = GroupsPage.initGroupsPage();
+        groupsPage.selectFirstGroupFromGroupsList();
+    }
+
+    @Then("^I assert that the following values are present in the Org Unit dropdown in the Add New Role form on the"
+            + " Group Details screen:$")
+    public void iAssertThatTheFollowingValuesArePresentInTheOrgUnitDropdownInTheAddNewRoleFormOnTheGroupDetailsScreen(
+            DataTable dataTable) {
+        List<String> organizationUnitList = dataTable.asList(String.class);
+        groupDetailsPage = GroupDetailsPage.initGroupDetailsPage();
+        groupDetailsPage.locateOrgUnitDropdown();
+        assertThat(groupDetailsPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(organizationUnitList.size());
+        for (String orgUnit : organizationUnitList) {
+            groupDetailsPage.chooseElementFromOrgUnitDropdown(orgUnit);
+        }
+    }
+
+    @When("^I go to the Add Channel screen$")
+    public void iGoToTheAddChannelScreen() {
+        configurationPage = ConfigurationPage.initConfigurationPage();
+        configurationPage.goToAddChannelScreen();
+    }
+
+    @Then("^I assert that the following values are present in the Organization Unit dropdown on the Add Channel"
+            + " screen:$")
+    public void iAssertThatTheFollowingValuesArePresentInTheOrganizationUnitDropdownOnTheAddChannelScreen(
+            DataTable dataTable) {
+        List<String> organizationUnitList = dataTable.asList(String.class);
+        addChannelPage = AddChannelPage.initAddChannelPage();
+        assertThat(addChannelPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(organizationUnitList.size());
+        for (String orgUnit : organizationUnitList) {
+            addChannelPage.chooseElementFromOrgUnitDropdown(orgUnit);
+        }
+    }
+
+    @When("^I select the first Channel from the Channels list on the Configuration screen$")
+    public void iSelectTheFirstChannelFromTheChannelsListOnTheConfigurationScreen() {
+        configurationPage = ConfigurationPage.initConfigurationPage();
+        configurationPage.selectFirstChannelFromChannelsList();
+    }
+
+    @Then("^I assert that the following values are present in the Organization Unit dropdown on the Edit Channel"
+            + " screen:$")
+    public void iAssertThatTheFollowingValuesArePresentInTheOrganizationUnitDropdownOnTheEditChannelScreen(
+            DataTable dataTable) {
+        List<String> organizationUnitList = dataTable.asList(String.class);
+        editChannelPage = EditChannelPage.initEditChannelPage();
+        assertThat(editChannelPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(organizationUnitList.size());
+        for (String orgUnit : organizationUnitList) {
+            editChannelPage.chooseElementFromOrgUnitDropdown(orgUnit);
+        }
+    }
+
+    @When("^I go to the Transaction Worklist Preferences screen$")
+    public void iGoToTheTransactionWorklistPreferencesScreen() {
+        transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
+        transactionWorklistPage.goToTransactionWorklistPreferencesScreen();
+    }
+
+    @Then("^I assert that the following values are present in the Org Unit dropdown on the Transaction Worklist"
+            + " Preferences screen:$")
+    public void iAssertThatTheFollowingValuesArePresentInTheOrgUnitDropdownOnTheTransactionWorklistPreferencesScreen(
+            DataTable dataTable) {
+        List<String> organizationUnitList = dataTable.asList(String.class);
+        transactionWorklistPreferencesPage = TransactionWorklistPreferencesPage
+                .initTransactionWorklistPreferencesPage();
+        assertThat(transactionWorklistPreferencesPage.getNumberOfElementsFromOrgUnitDropdown())
+                .isEqualTo(organizationUnitList.size());
+        for (String orgUnit : organizationUnitList) {
+            transactionWorklistPreferencesPage.chooseElementFromOrgUnitDropdown(orgUnit);
+        }
+    }
+
+    @Then("^I assert that the following values are present in the Organization Unit dropdown on the Transaction"
+            + " Worklist screen:$")
+    public void iAssertThatTheFollowingValuesArePresentInTheOrganizationUnitDropdownOnTheTransactionWorklistScreen(
+            DataTable dataTable) {
+        List<String> organizationUnitList = dataTable.asList(String.class);
+        transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
+        assertThat(transactionWorklistPage.getListOfElementsFromOrgUnitDropdown()).isEqualTo(organizationUnitList);
+    }
+
+    @Then("^I assert that the following values are present in the Organization Unit dropdown on the Alerts Dashboard"
+            + " screen:$")
+    public void iAssertThatTheFollowingValuesArePresentInTheOrganizationUnitDropdownOnTheAlertsDashboardScreen(
+            DataTable dataTable) {
+        List<String> organizationUnitList = dataTable.asList(String.class);
+        alertsDashboardPage = AlertsDashboardPage.initAlertsDashboardPage();
+        assertThat(alertsDashboardPage.getListOfElementsFromOrgUnitDropdown()).isEqualTo(organizationUnitList);
+    }
+
+    @Then("^I filter the search results by given Organization Unit and I see corresponding alerts on the All Alerts"
+            + " screen:$")
+    public void iFilterTheSearchResultsByGivenOrganizationUnitAndISeeCorrespondingAlertsOnTheAllAlertsScreen(
+            DataTable dataTable) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.showOrgUnitColumn();
+        for (String orgUnit : dataTable.asList(String.class)) {
+            allAlertsPage.filterAlertsByOrgUnit(orgUnit);
+            assertThat(allAlertsPage.doAllAlertsContainGivenOrgUnit(orgUnit)).isTrue();
+        }
+    }
+
+    @Then("^I filter the search results by given Organization Unit and I see corresponding alerts on the My Alerts"
+            + " screen:$")
+    public void iFilterTheSearchResultsByGivenOrganizationUnitAndISeeCorrespondingAlertsOnTheMyAlertsScreen(
+            DataTable dataTable) {
+        myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
+        myActiveAlertsPage.showOrgUnitColumn();
+        for (String orgUnit : dataTable.asList(String.class)) {
+            myActiveAlertsPage.filterAlertsByOrgUnit(orgUnit);
+            assertThat(myActiveAlertsPage.doAllAlertsContainGivenOrgUnit(orgUnit)).isTrue();
+        }
+    }
+
+    @Then("^I filter the search results by given Organization Unit and I see corresponding cases on the All Cases"
+            + " screen:$")
+    public void iFilterTheSearchResultsByGivenOrganizationUnitAndISeeCorrespondingCasesOnTheAllCasesScreen(
+            DataTable dataTable) {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.showOrgUnitColumn();
+        for (String orgUnit : dataTable.asList(String.class)) {
+            allCasesPage.filterCasesByOrgUnit(orgUnit);
+            assertThat(allCasesPage.doAllCasesContainGivenOrgUnit(orgUnit)).isTrue();
+        }
+    }
+
+    @Then("^I filter the search results by given Organization Unit and I see corresponding cases on the My Cases"
+            + " screen:$")
+    public void iFilterTheSearchResultsByGivenOrganizationUnitAndISeeCorrespondingCasesOnTheMyCasesScreen(
+            DataTable dataTable) {
+        myActiveCasesPage = MyActiveCasesPage.initMyActiveCasesPage();
+        myActiveCasesPage.showOrgUnitColumn();
+        for (String orgUnit : dataTable.asList(String.class)) {
+            myActiveCasesPage.filterCasesByOrgUnit(orgUnit);
+            assertThat(myActiveCasesPage.doAllCasesContainGivenOrgUnit(orgUnit)).isTrue();
+        }
+    }
+
+    @When("^I search transactions by alert date from: \"(.*)\" on the Transaction Worklist screen$")
+    public void iSearchTransactionsByAlertDateFromOnTheTransactionWorklistScreen(String date) {
+        transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
+        transactionWorklistPage.searchTransactionsByAlertDateFrom(date);
+    }
+
+    @Then("^I filter the search results by given Organization Unit and I see corresponding entries on the"
+            + " Transaction Worklist screen:$")
+    public void iFilterTheSearchResultsByGivenOrganizationUnitAndISeeCorrespondingEntriesOnTheTransactionWorklistScreen(
+            DataTable dataTable) {
+        transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
+        transactionWorklistPage.showOrgUnitColumn();
+        for (String orgUnit : dataTable.asList(String.class)) {
+            transactionWorklistPage.filterTransactionsByOrgUnit(orgUnit);
+            assertThat(transactionWorklistPage.doAllTransactionsContainGivenOrgUnit(orgUnit)).isTrue();
+        }
+    }
+
+    @Then("^I filter the search results by given Organization Unit and I see corresponding subjects on the Alerting"
+            + " Subjects screen:$")
+    public void iFilterTheSearchResultsByGivenOrganizationUnitAndISeeCorrespondingSubjectsOnTheAlertingSubjectsScreen(
+            DataTable dataTable) {
+        alertingSubjectsPage = AlertingSubjectsPage.initAlertingSubjectsPage();
+        alertingSubjectsPage.showOrgUnitColumn();
+        for (String orgUnit : dataTable.asList(String.class)) {
+            alertingSubjectsPage.filterAlertingSubjectsByOrgUnit(orgUnit);
+            assertThat(alertingSubjectsPage.doAllAlertingSubjectsContainGivenOrgUnit(orgUnit)).isTrue();
+        }
+    }
+
+    @When("^I search batches from all data sources$")
+    public void iSearchBatchesFromAllDataSources() {
+        allScreeningBatchesPage = AllScreeningBatchesPage.initAllScreeningBatchesPage();
+        allScreeningBatchesPage.chooseAllDataSources();
+        SimpleSupport simpleSupport = new SimpleSupport();
+        allScreeningBatchesPage.setYesterdayDateAsStartDate(simpleSupport.getDateString(simpleSupport.dateYesterday()));
+        allScreeningBatchesPage.clickSubmitButton();
+    }
+
+    @Then("^I filter the search results by given Organization Unit and I see corresponding batches on the All Screening"
+            + " Batches screen:$")
+    public void iFilterTheSearchResultsByGivenOrganizationUnitAndISeeCorrespondingBatchesOnTheAllScreeningBatchesScreen(
+            DataTable dataTable) {
+        allScreeningBatchesPage = AllScreeningBatchesPage.initAllScreeningBatchesPage();
+        allScreeningBatchesPage.showOrgUnitColumn();
+        for (String orgUnit : dataTable.asList(String.class)) {
+            allScreeningBatchesPage.filterBatchesByOrgUnit(orgUnit);
+            assertThat(allScreeningBatchesPage.doAllBatchesContainGivenOrgUnit(orgUnit)).isTrue();
+        }
+    }
+
+    @When("^I select a user with login: \"(.*)\" on the Users screen$")
+    public void iSelectAUserWithLoginOnTheUsersScreen(String login) {
+        userPage = UserPage.initUserPage();
+        userPage.selectUserWithLogin(login);
+    }
+
+    @Then("^I filter the search results by given Organization Unit and I see corresponding roles on the User Details"
+            + " screen:$")
+    public void iFilterTheSearchResultsByGivenOrganizationUnitAndISeeCorrespondingRolesOnTheUserDetailsScreen(
+            DataTable dataTable) {
+        userDetailsPage = UserDetailsPage.initUserDetailPage();
+        userDetailsPage.goToRolesTab();
+        userDetailsPage.showOrgUnitColumn();
+        for (String orgUnit : dataTable.asList(String.class)) {
+            userDetailsPage.filterRolesByOrgUnit(orgUnit);
+            assertThat(userDetailsPage.doAllRolesContainGivenOrgUnit(orgUnit)).isTrue();
+        }
+    }
+
+    @When("^I select a group with name: \"(.*)\" on the Groups screen$")
+    public void iSelectAGroupWithNameOnTheGroupsScreen(String groupName) {
+        groupsPage = GroupsPage.initGroupsPage();
+        groupsPage.selectGroupWithName(groupName);
+    }
+
+    @Then("^I filter the search results by given Organization Unit and I see corresponding roles on the Group Details"
+            + " screen:$")
+    public void iFilterTheSearchResultsByGivenOrganizationUnitAndISeeCorrespondingRolesOnTheGroupDetailsScreen(
+            DataTable dataTable) {
+        groupDetailsPage = GroupDetailsPage.initGroupDetailsPage();
+        groupDetailsPage.goToRolesTab();
+        groupDetailsPage.showOrgUnitColumn();
+        for (String orgUnit : dataTable.asList(String.class)) {
+            groupDetailsPage.filterRolesByOrgUnit(orgUnit);
+            assertThat(groupDetailsPage.doAllRolesContainGivenOrgUnit(orgUnit)).isTrue();
+        }
+    }
+
+    @When("^I set the Organization Unit dropdown value to: \"(.*)\" on the All Alerts screen$")
+    public void iSetTheOrganizationUnitDropdownValueToOnTheAllAlertsScreen(String orgUnit) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.locateOrgUnitDropdown();
+        allAlertsPage.chooseElementFromOrgUnit(orgUnit);
+    }
+
+    @Then("^I assert that the Organization Unit value is: \"(.*)\" on the SM Alert Details screen$")
+    public void iAssertThatTheOrganizationUnitValueIsOnTheSmAlertDetailsScreen(String orgUnit) {
+        alertDetailsAmlPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
+        assertThat(alertDetailsAmlPage.getOrgUnitValue()).isEqualTo(orgUnit);
+    }
+
+    @Then("^I assert that the following roles are present in the Roles tab on the Group Details screen:$")
+    public void iAssertThatTheFollowingRolesArePresentInTheRolesTabOnTheGroupDetailsScreen(DataTable dataTable) {
+        groupDetailsPage = GroupDetailsPage.initGroupDetailsPage();
+        groupDetailsPage.goToRolesTab();
+        List<Map<String, String>> expected = dataTable.asMaps(String.class, String.class);
+        assertThat(groupDetailsPage.getNumberOfRolesFromRolesTable()).isEqualTo(expected.size());
+        assertThat(groupDetailsPage.getCommonRowsInRolesTable(expected)).containsAllIn(expected);
     }
 
     @Then("^I assert that toolbar contains button with name \"(.*)\" on My Disclosures screen$")

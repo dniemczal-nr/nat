@@ -6,6 +6,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
 public class EimSubmitDisclosureForReworkPage extends CommonNetRevealPage<EimSubmitDisclosureForReworkPage> {
+
     @FindBy(xpath = "//select[contains(@id, 'REASON_CODE')]")
     private WebElement reasonDropdown;
 

@@ -15,6 +15,7 @@ import static com.netreveal.support.ScenarioDataContainer.Property.disclosureId;
 import static com.netreveal.support.Utils.getColumnNamesFromTable;
 
 public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends CommonNetRevealPage<T> {
+
     @FindBy(xpath = "//a[contains(@id, 'CaseKey')]")
     protected WebElement keyActionsLink;
 

@@ -5,16 +5,13 @@ import com.netreveal.support.Queries;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.FindBys;
 
 import java.sql.SQLException;
 import java.util.List;
 import java.util.stream.Collectors;
 
 public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWorklistPage> {
-
-    public static TransactionWorklistPage initTransactionWorklistPage() {
-        return new TransactionWorklistPage().get();
-    }
 
     @FindBy(xpath = "//a[@class=\"minMaxButton\"]")
     private WebElement maximiseAndMinimiseButton;
@@ -43,10 +40,10 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     private WebElement alertDetailsCheckName;
 
     @FindBy(id = "WLM_TransactionWorklist_SelectedTransactions_interactiveListTable")
-    private WebElement alertsSearchResultsTable;
+    private WebElement transactionsTable;
 
     @FindBy(id = "WLM_TransactionWorklist_SelectedTransactions_interactiveListTable_processing")
-    private WebElement alertSearchResultsTableProcessing;
+    private WebElement transactionsTableProcessing;
 
     @FindBy(id = "WLM_TransactionWorklist_SelectedTransactions_interactiveListTable_next")
     private WebElement nextPage;
@@ -57,6 +54,40 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
 
     @FindBy(id = "Send_spanicon")
     private WebElement sendButton;
+
+    @FindBy(xpath = "//span[text()='Transaction Worklist Preferences']")
+    private WebElement transactionWorklistPreferencesButton;
+
+    @FindBy(xpath = "//div[contains(@id, \"OrgUnit\") and contains(@class, \"controllerElement\")]")
+    private WebElement orgUnitDropdown;
+
+    @FindBys(@FindBy(xpath = "//div[contains(@id,'OrgUnit')]/div/div/ul/li"))
+    private List<WebElement> orgUnitDropdownValues;
+
+    @FindBy(xpath = "//input[contains(@id, \"AlertDateBetween_EimInt_v46__FROM\")]")
+    private WebElement alertDateFromField;
+
+    @FindBy(xpath = "//a[contains(@class, \"next ui-state-disabled\")]")
+    private WebElement nextPageDisabled;
+
+    @FindBy(xpath = "//input[contains(@class, \"ui-widget\") and contains(@title, \"Organization Unit\")]")
+    private WebElement orgUnitTextField;
+
+    @FindBy(xpath = "//a[contains(@id, \"interactiveListTable\")]/span[text()=\"+/- Columns\"]")
+    private WebElement showHideColumnsButton;
+
+    @FindBy(xpath = "//a[contains(@id, \"interactiveListTable\")]/span[text()=\"Organization Unit\"]")
+    private WebElement orgUnitButtonOnShowHideColumnsList;
+
+    @FindBy(xpath = "//tr[1]/td[contains(@class,'NO_OF_ALERTS')]/a")
+    private WebElement firstAlertsNumberInTransactionsTable;
+
+    @FindBys(@FindBy(xpath = "//td[contains(@class,'ORG_UNIT_ID')]"))
+    private List<WebElement> orgUnitValuesInTransactionsTable;
+
+    public static TransactionWorklistPage initTransactionWorklistPage() {
+        return new TransactionWorklistPage().get();
+    }
 
     private void maximiseTransactionWorklistParametersSection() {
         waits.waitForElementToBeClickableAndClick(maximiseAndMinimiseButton);
@@ -71,7 +102,7 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
 
     public void clickSearchedRealTimeAlertHyperlink(String transactionReference) throws SQLException {
         Queries queries = new Queries();
-        waits.waitForElementInvisibility(alertSearchResultsTableProcessing);
+        waits.waitForElementInvisibility(transactionsTableProcessing);
         final String alertIdFromDb = queries.getSwiftRealTimeAlertIdFromDb(transactionReference);
         WebElement alertHyperlink = driver.findElement(By.linkText(alertIdFromDb));
         alertHyperlink.click();
@@ -79,16 +110,16 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
 
     public void clickSearchedBatchAlertHyperlink(String transactionReference) throws SQLException {
         Queries queries = new Queries();
-        waits.waitForElementInvisibility(alertSearchResultsTableProcessing);
+        waits.waitForElementInvisibility(transactionsTableProcessing);
         final String alertIdFromDb = queries.getSwiftBatchAlertIdFromDb(transactionReference);
         WebElement alertHyperlink = driver.findElement(By.linkText(alertIdFromDb));
         alertHyperlink.click();
     }
 
     public List<String> getListOfDisplayedAlerts() {
-        waits.waitForElementVisibility(alertsSearchResultsTable);
-        waits.waitForElementInvisibility(alertSearchResultsTableProcessing);
-        return alertsSearchResultsTable.findElements(By.xpath("//table[@id=\"WLM_TransactionWorklist_"
+        waits.waitForElementVisibility(transactionsTable);
+        waits.waitForElementInvisibility(transactionsTableProcessing);
+        return transactionsTable.findElements(By.xpath("//table[@id=\"WLM_TransactionWorklist_"
                 + "SelectedTransactions_interactiveListTable\"]//td[@class=\" REFERENCE\"]")).stream()
                 .map(element -> element.getText()).collect(Collectors.toList());
     }
@@ -108,5 +139,59 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
                 .xpath("//table[contains(@id, \"WLM_AlertDetailsAllMatches_EimInt\")][contains(@id, "
                         + "\"interactiveListTable\")]//span[@class='platformHighlighted']")).stream()
                 .map(element -> element.getText()).collect(Collectors.toList());
+    }
+
+    public  void goToTransactionWorklistPreferencesScreen() {
+        waits.waitForElementToBeClickableAndClick(transactionWorklistPreferencesButton);
+    }
+
+    public List<String> getListOfElementsFromOrgUnitDropdown() {
+        maximiseTransactionWorklistParametersSection();
+        waits.waitForElementToBeClickableAndClick(orgUnitDropdown);
+        return orgUnitDropdownValues.stream().map(WebElement::getText).collect(Collectors.toList());
+    }
+
+    public void searchTransactionsByAlertDateFrom(String date) {
+        maximiseTransactionWorklistParametersSection();
+        waits.waitForElementToBeClickable(alertDateFromField);
+        utils.fillTextField(alertDateFromField, date);
+        searchButton.click();
+        utils.waitForTableProcessingToFinish();
+    }
+
+    public void showOrgUnitColumn() {
+        if (!utils.isElementPresent(orgUnitTextField)) {
+            waits.waitForElementToBeClickableAndClick(showHideColumnsButton);
+            waits.waitForElementToBeClickableAndClick(orgUnitButtonOnShowHideColumnsList);
+            utils.waitForTableProcessingToFinish();
+        }
+    }
+
+    public void filterTransactionsByOrgUnit(String orgUnit) {
+        utils.filterSearchResults(orgUnitTextField, orgUnit);
+    }
+
+    private boolean doTransactionsOnCurrentPageContainGivenOrgUnit(String orgUnit) {
+        return orgUnitValuesInTransactionsTable.stream().map(WebElement::getText)
+                .allMatch(currentOrgUnit -> currentOrgUnit.contains(orgUnit));
+    }
+
+    public boolean doAllTransactionsContainGivenOrgUnit(String orgUnit) {
+        boolean orgUnitsMatch = false;
+        waits.waitForElementVisibility(transactionsTable);
+        utils.waitForTableProcessingToFinish();
+        while (utils.isElementPresent(firstAlertsNumberInTransactionsTable)) {
+            if (!doTransactionsOnCurrentPageContainGivenOrgUnit(orgUnit)) {
+                break;
+            }
+            if (!utils.isElementPresent(nextPageDisabled)) {
+                nextPage.click();
+                utils.waitForTableProcessingToFinish();
+            } else {
+                orgUnitsMatch = true;
+                break;
+            }
+        }
+        return orgUnitsMatch;
     }
 }

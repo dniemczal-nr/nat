@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.Map;
 
 public class RolesPage extends CommonNetRevealPage<RolesPage> {
+
     @FindBy(xpath = "//span[contains(@id, 'RoleCreate')]//img")
     private WebElement createRoleButton;
 

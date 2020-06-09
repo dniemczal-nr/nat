@@ -5,6 +5,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
 public class UserRoleDetailsPage extends CommonNetRevealPage<UserRoleDetailsPage> {
+
     @FindBy(xpath = "//span[text()='Roles']")
     private WebElement backToRolesButton;
 

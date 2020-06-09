@@ -7,9 +7,6 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
 public class DowJonesPFAPage extends CommonNetRevealPage<DowJonesPFAPage> {
-    public static DowJonesPFAPage initDowJonesPFAPage() {
-        return new DowJonesPFAPage().get();
-    }
 
     By successfulMessage = By.xpath("//span[contains(text(),'Importing Lists completed successfully')]");
 
@@ -24,6 +21,10 @@ public class DowJonesPFAPage extends CommonNetRevealPage<DowJonesPFAPage> {
 
     @FindBy(css = "select[name='LIST_LOAD_METHOD']")
     WebElement loadMethodsSelect;
+
+    public static DowJonesPFAPage initDowJonesPFAPage() {
+        return new DowJonesPFAPage().get();
+    }
 
     public void importFile(String fileLocation, String mode) {
         waits.waitForElementToBeClickableAndClick(importButton);
