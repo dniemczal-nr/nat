@@ -19,7 +19,7 @@ Feature: As a CoE Alert Investigator I want to close WLM alerts as part of my in
   Scenario: As a CoE Alert Analyst I provide Escalated alert to link an alert to the case
     When I log into NetReveal as "test_coe_analyst"
     And I am on Home Page
-    Then I assert that the screen ID of the page contains: "EIM_InvestigatorHomePage"
+    Then I assert that the screen ID of the page contains: "AXAGC_InvestigatorHomePage"
     When I am on Main Menu
     And I open menu item: "My Work->Get Next Alert"
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"

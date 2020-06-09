@@ -19,7 +19,7 @@ Feature: Checks if users have assigned alerts from Indonesia queues
   Scenario: As a CoE Alert Analyst I am escalating alert so it can be found in the L2 queue
     When I log into NetReveal as "test_coe_analyst2"
     And I am on Home Page
-    Then I assert that the screen ID of the page contains: "EIM_InvestigatorHomePage"
+    Then I assert that the screen ID of the page contains: "AXAGC_InvestigatorHomePage"
     When I am on Main Menu
     And I open menu item: "My Work->Get Next Alert"
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"

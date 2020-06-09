@@ -33,7 +33,7 @@ public class CreateUserPage extends CommonNetRevealPage<CreateUserPage> {
     @FindBy(id = "base_UserCreateSection__base_Users_NeverDisabled")
     private WebElement neverDisabledValueStorageField;
 
-    @FindBy(id = "base_UserCreateSection__HOME_PAGE_ID")
+    @FindBy(xpath = "//select[contains(@name, 'HOME_PAGE_ID')]")
     private WebElement homePageDropdown;
 
     @FindBy(id = "base_UserCreateSection__LANGUAGE_CODE")
