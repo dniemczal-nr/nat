@@ -1233,7 +1233,7 @@ public class BackOfficeStepDefs {
         assertThat(associatedPartyDetailsPage.isOneMoreArrestDetailsAssociatedInformation()).isTrue();
     }
 
-    @When("^I make sure that transaction view is set to \"([^\"]*)\" on Transactions Page$")
+    @When("^I make sure that transaction view is set to \"(.*)\" on Transactions Page$")
     public void iMakeSureThatTransactionViewIsSetToOnTransactionsPage(String view) {
         transactionsPage = TransactionsPage.initTransactionsPage();
         transactionsPage.makeSureThatTransactionViewIsSetTo(view);
