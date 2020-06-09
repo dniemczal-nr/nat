@@ -6,7 +6,7 @@ import com.util.Config;
 public class LoginHelper {
 
     /**
-     * Method that login to application by username (1)
+     * Method that logs into application by username (1)
      *
      * @param userName  name of user that is converted to lowerCase.
      * @param loginPage page that is used for login

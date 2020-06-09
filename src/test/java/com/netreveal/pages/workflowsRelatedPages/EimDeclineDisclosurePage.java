@@ -37,7 +37,7 @@ public class EimDeclineDisclosurePage extends CommonNetRevealPage<EimDeclineDisc
         waits.waitForElementToBeClickableAndClick(declineButton);
     }
 
-    public boolean isCommentTextareaVisible() {
+    public boolean isCommentTextAreaVisible() {
         return utils.isElementPresent(commentField);
     }
 }

@@ -5,6 +5,7 @@
 @BasePlat
 @Permissions
 @MyAlertsScreen
+@NetReveal
 
 Feature: 21 My Alerts Screen
 
@@ -13,7 +14,6 @@ Feature: 21 My Alerts Screen
 
   @ignore
   @21-1
-  @NetReveal
   @P2
   @Screens
   @TssLevel1
@@ -57,15 +57,13 @@ Feature: 21 My Alerts Screen
 
   @ignore
   @21-3
-  @NetReveal
   @P2
   @Workflows
   @MassActionAssign
   @Positive
   @MyAlertsScreenGeneric
-  @EBE000320-1244
-  @EBE000320-1520
-  @1036-Workflows
+  @EBE000320-1217
+  @EBE000320-1036
   Scenario: 21-3 Verify that logged user with AML Investigator role can perform Assign mass action on alert on My Alerts screen
     When I log into NetReveal as "AML Investigator"
     And I am on Main Menu
@@ -95,7 +93,6 @@ Feature: 21 My Alerts Screen
 
   @ignore
   @21-4
-  @NetReveal
   @P2
   @Screens
   @TssLevel1
@@ -159,7 +156,6 @@ Feature: 21 My Alerts Screen
 
   @ignore
   @21-7
-  @NetReveal
   @P2
   @Workflows
   @TssLevel1
@@ -194,7 +190,6 @@ Feature: 21 My Alerts Screen
 
   @ignore
   @21-15
-  @NetReveal
   @P2
   @TssLevel1
   @WorkflowLevel1
@@ -246,7 +241,6 @@ Feature: 21 My Alerts Screen
 
   @ignore
   @21-16
-  @NetReveal
   @P2
   @TssLevel1
   @WorkflowLevel1

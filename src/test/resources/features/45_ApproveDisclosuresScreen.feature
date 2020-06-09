@@ -38,7 +38,6 @@ Feature: 45 Approve Disclosures Screen
     And I am on Main Menu
     And I log out
 
-
   @45-2
   @Negative
   @Disclosures
@@ -59,6 +58,6 @@ Feature: 45 Approve Disclosures Screen
     And I open the first not locked case from matching disclosures on EIM Search Disclosures screen
     And I click on link with text: "Content"
     And I click on link with text: "Disclosures"
-    And I assert that I don't see any link on "Action" column in Disclosure Table on Case Details screen
+    Then I assert that I don't see any link on "Action" column in Disclosure Table on Case Details screen
     And I am on Main Menu
     And I log out

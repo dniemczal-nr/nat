@@ -25,7 +25,7 @@ Feature: 23 Dashboards menu item
   Scenario Outline: 23-1 Verify that logged <User> can see Dashboards menu item
     When I log into NetReveal as "<User>"
     And I am on Main Menu
-    And I assert that I can open menu item: "Dashboards"
+    Then I assert that I can open menu item: "Dashboards"
     And I log out
 
     Examples:

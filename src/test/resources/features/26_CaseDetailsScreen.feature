@@ -127,8 +127,7 @@ Feature: 26 Case Details Screen
   @Functional
   @NetReveal
   @ActionOnSave
-  @EBE000320-1428
-  @EBE000320-1247
+  @EBE000320-1219
   Scenario: Verify possibility of manually creating a case in EIM from My Cases menu item
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -167,8 +166,7 @@ Feature: 26 Case Details Screen
   @Aml
   @Positive
   @Workflows
-  @EBE000320-1520
-  @1036-Workflows
+  @EBE000320-1036
   Scenario Outline: 26-5 Verify that logged user with <User Role> role is able to to see cases in status 'Case QA'
     And I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -193,8 +191,7 @@ Feature: 26 Case Details Screen
   @Negative
   @Workflows
   @KeyActionsSection
-  @EBE000320-1520
-  @1036-Workflows
+  @EBE000320-1036
   Scenario Outline: 26-6 Verify that user logged with <User 2 Role> role can't perform any workflow action on cases
     When I log into NetReveal as "<User 1 Role>"
     And I am on Main Menu
@@ -251,7 +248,7 @@ Feature: 26 Case Details Screen
       | Customer Type | Personal |
     And I save first matched customer name on EIM Search Subjects screen
     And I select first matched customer and save its id on EIM Search Subjects screen
-    Then I assert that I can see that customer with saved name is linked to case on Case Details screen
+    Then I assert that the customer with saved name is linked to case on Case Details screen
     And I am on Main Menu
     And I log out
 
@@ -285,7 +282,7 @@ Feature: 26 Case Details Screen
     And I select first matched transaction on EIM Search Transactions screen
     And I click on link with text: "Entities"
     And I click on link with text: "Transactions"
-    Then I assert that I can see that transaction with saved ID is linked to case on Case Details screen
+    Then I assert that the transaction with saved ID is linked to case on Case Details screen
     And I am on Main Menu
     And I log out
 
@@ -316,7 +313,7 @@ Feature: 26 Case Details Screen
       | Account Type | Currency |
     And I save first matched account name on EIM Search Accounts screen
     And I select first matched account on EIM Search Accounts screen
-    Then I assert that I can see that account with saved name is linked to case
+    Then I assert that the account with saved name is linked to case
     And I am on Main Menu
     And I log out
 
@@ -340,15 +337,15 @@ Feature: 26 Case Details Screen
       | Type/Sub-Type     | AML                 |
       | Organization Unit | Nordea Bank Finland |
     Then I assert that I see "CFG-20009 - Workflow action completed" success message
-    And I assert that I can see that case is in status "Under Investigation" on Case Details screen
+    And I assert that the case is in status "Under Investigation" on Case Details screen
     When In Key Actions section I click on "Create Disclosure" button on Case Details screen
     And I create disclosure with following data on Create Disclosure screen:
       | field                     | value               |
       | Script                    | Case Narrative      |
       | Explanation / Description | AutoTestDisc[26-10] |
-    Then I assert that I can see that case is in status "Disclosure Determined" on Case Details screen
+    Then I assert that the case is in status "Disclosure Determined" on Case Details screen
     When I click on link with text: "Case Details"
-    Then I assert that I can see that case description is equal to "AutoTestDisc[26-10]" on Case Details screen
+    Then I assert that case description is equal to "AutoTestDisc[26-10]" on Case Details screen
     When I click on link with text: "Content"
     And I click on link with text: "Disclosures"
     Then I assert that I can see following data in disclosures tab on Case Details screen
@@ -376,7 +373,7 @@ Feature: 26 Case Details Screen
       | Status                 | <Status>   |
       | Created Between (From) | 01/05/2020 |
     And I open the first not locked case from the search results list on All Cases screen
-    Then I assert that I can see that case is in status "<Status>" on Case Details screen
+    Then I assert that the case is in status "<Status>" on Case Details screen
     And I assert that I cannot see "Create Disclosure" button in Key Actions sections on Case Details screen
     And I am on Main Menu
     And I log out
@@ -409,7 +406,7 @@ Feature: 26 Case Details Screen
       | Status                 | <Status>   |
       | Created Between (From) | 01/05/2020 |
     And I open the first not locked case from the search results list on All Cases screen
-    Then I assert that I can see that case is in status "<Status>" on Case Details screen
+    Then I assert that the case is in status "<Status>" on Case Details screen
     And I assert that I cannot see "<Create FinCEN Disclosure>" button in Key Actions sections on Case Details screen
     And I am on Main Menu
     And I log out
@@ -457,7 +454,12 @@ Feature: 26 Case Details Screen
 
   @ignore
   @26-14
-  @1036-Workflows
+  @P2
+  @AML
+  @Permissions
+  @Functional
+  @Positive
+  @EBE000320-1036
   Scenario Outline: 26-14 Verify that user logged with <User Role> role can access Case Details screen from My Active Cases screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -478,8 +480,8 @@ Feature: 26 Case Details Screen
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->My Active Cases"
     And I provide and submit a search criteria on My Cases screen:
-      | field                  | value               |
-      | Created Between (From) | 01/01/2018          |
+      | field                  | value      |
+      | Created Between (From) | 01/01/2018 |
     And I open the first not locked case from the search results list on All Cases screen
     Then I assert that the title of the page contains: "AML - Suspicious Activity Case"
     And I am on Main Menu
@@ -495,7 +497,12 @@ Feature: 26 Case Details Screen
 
   @ignore
   @26-15
-  @1036-Workflows
+  @P2
+  @AML
+  @Permissions
+  @Functional
+  @Positive
+  @EBE000320-1036
   Scenario Outline: 26-15 Verify that user logged with <User Role> role can access Case Details screen from All Cases screen
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -548,6 +555,6 @@ Feature: 26 Case Details Screen
       | Explanation / Description | 26-14 Test     |
     And I click on link with text: "Cancel"
     And I click on link with text: "Case Details"
-    Then I assert that I can see that case description is equal to "26-14 Test" on Case Details screen
+    Then I assert that case description is equal to "26-14 Test" on Case Details screen
     And I am on Main Menu
     And I log out

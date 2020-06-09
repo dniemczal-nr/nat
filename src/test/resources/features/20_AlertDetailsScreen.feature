@@ -95,10 +95,8 @@ Feature: 20 Alert Details Screen
   @Positive
   @Functional
   @ActionOnSave
-  @EBE000320-1428
-  @EBE000320-1247
-  @EBE000320-1520
-  @1036-Workflows
+  @EBE000320-1219
+  @EBE000320-1036
   Scenario Outline: 20-3 Verify that logged user with <User Role> role can Link <Status Before> AML alert to Existing Case and that changes its status to <Status After>
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -139,10 +137,8 @@ Feature: 20 Alert Details Screen
   @Positive
   @Functional
   @ActionOnSave
-  @EBE000320-1428
-  @EBE000320-1247
-  @EBE000320-1520
-  @1036-Workflows
+  @EBE000320-1219
+  @EBE000320-1036
   Scenario Outline: 20-4 Verify that logged user with <User Role> role can Link <Status Before> AML alert to New Case and that changes its status to <Status After>
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -187,10 +183,8 @@ Feature: 20 Alert Details Screen
   @Positive
   @Functional
   @ActionOnSave
-  @EBE000320-1428
-  @EBE000320-1247
-  @EBE000320-1520
-  @1036-Workflows
+  @EBE000320-1219
+  @EBE000320-1036
   Scenario Outline: 20-5 Verify that logged user with <User Role> role can Link <Status Before> AML alert to Current Case and that changes its status to <Status After>
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -239,9 +233,8 @@ Feature: 20 Alert Details Screen
   @ChangingStatus
   @Positive
   @Functional
-  @EBE000320-1243
-  @EBE000320-1520
-  @1036-Workflows
+  @EBE000320-1216
+  @EBE000320-1036
   Scenario Outline: 20-6 Verify that logged user with <User Role> role can <Action> <Status Before> AML Alert that changes its status to <Status After>
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -286,8 +279,7 @@ Feature: 20 Alert Details Screen
   @ChangingStatus
   @Positive
   @Functional
-  @EBE000320-1520
-  @1036-Workflows
+  @EBE000320-1036
   Scenario: 20-7 Verify that logged user with AML Investigator role can close and reopen AML Alert linked to a case
     When I log into NetReveal as "AML Investigator"
     And I am on Main Menu
@@ -332,8 +324,7 @@ Feature: 20 Alert Details Screen
   @NotChangingStatus
   @Positive
   @Functional
-  @EBE000320-1520
-  @1036-Workflows
+  @EBE000320-1036
   Scenario Outline: 20-8 Verify that logged user with <User Role> role can edit <Status> AML Alert and it does not change alert's status
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -415,8 +406,7 @@ Feature: 20 Alert Details Screen
   @Negative
   @Functional
   @KeyActionsSection
-  @EBE000320-1520
-  @1036-Workflows
+  @EBE000320-1036
   Scenario Outline: 20-10 Verify that logged user with <User Role> role cannot perform any workflow action on <Status> AML Alert
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -515,7 +505,8 @@ Feature: 20 Alert Details Screen
   @NonChangingStatus
   @ChangingStatus
   @EBE000320-623
-  @EBE000320-1244
+  @EBE000320-1217
+  @EBE000320-1036
   Scenario Outline: 20-12 Verify that logged user with <User 1 Role> role can <Button> an alert to another user (<Status Before> -> <Status After>, Assigned)
     When I log into NetReveal as "<User 1 Role>"
     And I am on Main Menu
@@ -606,6 +597,7 @@ Feature: 20 Alert Details Screen
   @NonChangingStatus
   @EBE000320-622
   @EBE000320-1036
+  @EBE000320-1216
   Scenario Outline: 20-14 Verify that logged user with <User Role> role cannot <Button> an alert in status <Status>
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -851,8 +843,7 @@ Feature: 20 Alert Details Screen
   @Visibility
   @Negative
   @Functional
-  @EBE000320-1520
-  @1036-Workflows
+  @EBE000320-1036
   Scenario Outline: 20-20 Verify that logged user with <User> role cannot edit details of <Active/Inactive> alert in <Status> status
     When I log into NetReveal as "<User>"
     And I am on Main Menu
@@ -910,8 +901,8 @@ Feature: 20 Alert Details Screen
   @Visibility
   @Negative
   @Functional
-  @EBE000320-1242
-  @EBE000320-1520
+  @EBE000320-1162
+  @EBE000320-1036
   Scenario Outline: 20-21 Verify that it is impossible to move an AML alert into 'Closed by Risk Event Triage' status by any workflow available for the user
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -1074,7 +1065,12 @@ Feature: 20 Alert Details Screen
 
   @ignore
   @20-25
-  @1036-Workflows
+  @P2
+  @AML
+  @Permissions
+  @Functional
+  @Positive
+  @EBE000320-1036
   Scenario Outline: 20-25 Verify that user logged with <User Role> role can access Alert Details screen from My Active Alerts screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -1115,8 +1111,12 @@ Feature: 20 Alert Details Screen
       | AML Quality Assurance | aml_quality_assurance lastname |
 
   @ignore
-  @20-26
-  @1036-Workflows
+  @P2
+  @AML
+  @Permissions
+  @Functional
+  @Positive
+  @EBE000320-1036
   Scenario Outline: 20-26 Verify that user logged with <User Role> role can access Alert Details screen from All Alerts screen
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu

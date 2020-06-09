@@ -31,7 +31,7 @@ Feature: 36 Create Disclosure
       | Type/Sub-Type     | AML                 |
       | Organization Unit | Nordea Bank Finland |
     Then I assert that I see "CFG-20009 - Workflow action completed" success message
-    And I assert that I can see that case is in status "Under Investigation" on Case Details screen
+    And I assert that the case is in status "Under Investigation" on Case Details screen
     When In Key Actions section I click on "Create Disclosure" button on Case Details screen
     And I cancel creation of disclosure on Create Disclosure screen
     And I click on link with text: "Content"

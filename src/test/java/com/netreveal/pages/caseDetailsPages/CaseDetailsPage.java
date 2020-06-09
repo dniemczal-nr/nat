@@ -337,7 +337,7 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
         waits.waitForElementVisibility(currentAlertsAlertIdentifierFilter);
         utils.fillTextField(currentAlertsAlertIdentifierFilter, alertId);
         utils.waitForTableProcessingToFinish();
-        waits.waitForElementVisibility(currentAlertsStatus,120);
+        waits.waitForElementVisibility(currentAlertsStatus,30);
         return currentAlertsStatus.getText();
     }
 }

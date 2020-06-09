@@ -124,9 +124,12 @@ Feature: 51 Create Case Screen
     And I log out
 
   @51-2
-  @negative
-  @EBE000320-1520
-  @1036-Workflows
+  @P2
+  @AML
+  @Permissions
+  @Functional
+  @Negative
+  @EBE000320-1036
   Scenario Outline: 51-2 User logged with <User Role> cannot manually create case
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -143,9 +146,12 @@ Feature: 51 Create Case Screen
       | AML Supervisor        |
 
   @51-3
-  @negative
-  @EBE000320-1520
-  @1036-Workflows
+  @P2
+  @AML
+  @Permissions
+  @Functional
+  @Negative
+  @EBE000320-1036
   Scenario Outline: 51-3 User logged with <User Role> can manually create case
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu

@@ -30,7 +30,7 @@ Feature: 42 Customer Details Screen
       | Description       | desc                |
       | Type/Sub-Type     | AML                 |
       | Organization Unit | Nordea Bank Finland |
-    Then I see "CFG-20009 - Workflow action completed" success message
+    Then I assert that I see "CFG-20009 - Workflow action completed" success message
     When I click on link with text: "Subjects"
     And I click on link with text: "Customers"
     And I click on link customer to case icon on Case Details screen
@@ -44,17 +44,17 @@ Feature: 42 Customer Details Screen
       | field                     | value              |
       | Script                    | Case Narrative     |
       | Explanation / Description | AutoTestDisc[42-1] |
-    Then I can see saved customer id in Main Subject column on Case Details screen
+    Then I assert that I can see saved customer ID in Main Subject column on Case Details screen
     When I click on link with text: "Subjects"
     And I open the first customer on Case Details screen
     And I click on link with text: "Disclosures"
-    Then I can see following columns in disclosures table on Customer Details screen:
+    Then I assert that I can see following columns in disclosures table on Customer Details screen:
       | Date Filed    |
       | Disclosure ID |
       | Form          |
       | Main Subject  |
       | Status        |
-    And I can see following data in disclosures section on Customer Details screen:
+    And I assert that I can see following data in disclosures section on Customer Details screen:
       | Main Subject | Status         |
       | Yes          | Disclosure New |
     And I am on Main Menu

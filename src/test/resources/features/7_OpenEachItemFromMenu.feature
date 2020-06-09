@@ -235,7 +235,7 @@ Feature: 7 Open each item from menu
   @OpenJDK
   @NetReveal
   @P1
-  @1520-MenuItems
+  @EBE000320-1036
   Scenario Outline: 7-2 Verify that user with <User Role> can open <Page> item from menu and verify that it is displayed correctly
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -375,7 +375,7 @@ Feature: 7 Open each item from menu
   @OpenJDK
   @NetReveal
   @P2
-  @1520-MenuItems
+  @@EBE000320-1036
   Scenario Outline: 7-3 Open <Page> item from menu and verify that its footer is displayed correctly
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -440,7 +440,7 @@ Feature: 7 Open each item from menu
   @OpenJDK
   @NetReveal
   @P2
-  @1520-MenuItems
+  @@EBE000320-1036
   Scenario Outline: 7-4 Open <Page> item from menu and verify that <Tab> tab is visible
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu

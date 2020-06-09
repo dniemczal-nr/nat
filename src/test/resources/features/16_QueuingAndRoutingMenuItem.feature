@@ -14,6 +14,7 @@ Feature: 16 Queuing and Routing menu item
   Background:
     Given I open NetReveal Environment
 
+  @ignore
   @16-1
   @Verify
   @Visibility
@@ -25,7 +26,7 @@ Feature: 16 Queuing and Routing menu item
   Scenario Outline: 16-1 Verify that logged <User> can see Queuing and Routing menu item
     When I log into NetReveal as "<User>"
     And I am on Main Menu
-    And I assert that I can open menu item: "Administration->Queuing and Routing"
+    Then I assert that I can open menu item: "Administration->Queuing and Routing"
     And I log out
 
     Examples:

@@ -1,6 +1,5 @@
 #mvn clean verify -Dtags="@40" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-
 @Cases
 @SubmitDisclosureForApprovalScreen
 @AML
@@ -46,7 +45,6 @@ Feature: 40 Submit Disclosure For Approval Screen
     And I am on Main Menu
     And I log out
 
-
   @40-2
   @Positive
   @Disclosures
@@ -61,7 +59,7 @@ Feature: 40 Submit Disclosure For Approval Screen
     When I log into NetReveal as "MLRO"
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->Create Case"
-    When I create a new case with the following data:
+    And I create a new case with the following data:
       | field             | value               |
       | Name              | AutoTestCase[40-2]  |
       | Description       | desc                |

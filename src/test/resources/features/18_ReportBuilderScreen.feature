@@ -26,7 +26,7 @@ Feature: 18 Report Builder screen
   Scenario Outline: 18-1 Verify that logged <User> can access Report Builder screen
     When I log into NetReveal as "<User>"
     And I am on Main Menu
-    And I assert that I can open menu item: "Command And Control->Report Builder"
+    Then I assert that I can open menu item: "Command And Control->Report Builder"
     And I am on Main Menu
     And I log out
 

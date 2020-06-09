@@ -619,8 +619,8 @@ public class StepDefs {
         }
     }
 
-    @Then("^I assert that I can see the following detection in Alert Score section on AML Alert Details screen:$")
-    public void iAssertThatICanSeeTheFollowingDetectionInAlertScoreSectionOnAmlAlertDetailsScreen(DataTable table) {
+    @Then("^I assert that the following detection is visible in Alert Score section on AML Alert Details screen:$")
+    public void iAssertThatTheFollowingDetectionIsVisibleInAlertScoreSectionOnAmlAlertDetailsScreen(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         alertDetailsAmlPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
         for (Map<String, String> element : data) {
@@ -1010,8 +1010,8 @@ public class StepDefs {
         assertThat(alertDetailsWlmSwiftPage.isElementPresent("Outcome Section")).isTrue();
     }
 
-    @Then("^I assert that I can see that outcome content contains only following entries:$")
-    public void iAssertThatICanSeeThatOutcomeContentContainsOnlyFollowingEntries(DataTable dataTable) {
+    @Then("^I assert that outcome content contains only following entries:$")
+    public void iAssertThatOutcomeContentContainsOnlyFollowingEntries(DataTable dataTable) {
         alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
         assertThat(dataTable.asList(String.class).equals(alertDetailsWlmSwiftPage.getOutcomeOptions())).isTrue();
     }
@@ -1978,8 +1978,8 @@ public class StepDefs {
         eimSearchSubjectsPage.selectFirstMatchedCustomer();
     }
 
-    @Then("^I assert that I can see that customer with saved name is linked to case on Case Details screen$")
-    public void iAssertThatICanSeeThatCustomerWithSavedNameIsLinkedToCaseOnCaseDetailsScreen() throws Exception {
+    @Then("^I assert that the customer with saved name is linked to case on Case Details screen$")
+    public void iAssertThatTheCustomerWithSavedNameIsLinkedToCaseOnCaseDetailsScreen() throws Exception {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.getLinkedCustomersNames())
                 .contains(caseDetailsPage.scenarioDataContainer.getValue(customerName));
@@ -2003,8 +2003,8 @@ public class StepDefs {
         eimSearchTransactionsPage.linkFirstMatchedTransactionToCurrentCase();
     }
 
-    @Then("^I assert that I can see that transaction with saved ID is linked to case on Case Details screen$")
-    public void iAssertThatICanSeeThatTransactionWithSavedIdIsLinkedToCaseOnCaseDetailsScreen() throws Exception {
+    @Then("^I assert that the transaction with saved ID is linked to case on Case Details screen$")
+    public void iAssertThatTheTransactionWithSavedIdIsLinkedToCaseOnCaseDetailsScreen() throws Exception {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.getLinkedTransactionsIds())
                 .contains(caseDetailsPage.scenarioDataContainer.getValue(transactionId));
@@ -2028,21 +2028,21 @@ public class StepDefs {
         eimSearchAccountsPage.linkFirstMatchedAccountToCurrentCase();
     }
 
-    @Then("^I assert that I can see that account with saved name is linked to case$")
-    public void iAssertThatICanSeeThatAccountWithSavedNameIsLinkedToCase() throws Exception {
+    @Then("^I assert that the account with saved name is linked to case$")
+    public void iAssertThatTheAccountWithSavedNameIsLinkedToCase() throws Exception {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.getLinkedAccountsNames())
                 .contains(caseDetailsPage.scenarioDataContainer.getValue(accountName));
     }
 
-    @Then("^I assert that I can see that case is in status \"(.*)\" on Case Details screen$")
-    public void iAssertThatICanSeeThatCaseIsInStatusOnCaseDetailsScreen(String status) {
+    @Then("^I assert that the case is in status \"(.*)\" on Case Details screen$")
+    public void iAssertThatTheCaseIsInStatusOnCaseDetailsScreen(String status) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.getStatus()).contains(status);
     }
 
-    @Then("^I assert that I can see that case description is equal to \"(.*)\" on Case Details screen$")
-    public void iAssertThatICanSeeThatCaseDescriptionIsEqualToOnCaseDetailsScreen(String expectedDescription) {
+    @Then("^I assert that case description is equal to \"(.*)\" on Case Details screen$")
+    public void iAssertThatCaseDescriptionIsEqualToOnCaseDetailsScreen(String expectedDescription) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.getDescription()).isEqualTo(expectedDescription);
     }
@@ -2162,7 +2162,7 @@ public class StepDefs {
         disclosureNarrativePage.clickKeyActionButton(actionText);
     }
 
-    @Then("^I assert that I can see that disclosure with saved ID is in status \"(.*)\" on Case Details screen$")
+    @Then("^I assert that the disclosure with saved ID is in status \"(.*)\" on Case Details screen$")
     public void iAssertThatICanSeeThatDisclosureWithSavedIdIsInStatusOnCaseDetailsScreen(String status)
             throws Exception {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
@@ -2170,8 +2170,8 @@ public class StepDefs {
                 caseDetailsPage.scenarioDataContainer.getValue(disclosureId))).isEqualTo(status);
     }
 
-    @Then("^I assert that I can see that disclosure with saved id status changed in DB to \"(.*)\"$")
-    public void iAssertThatICanSeeThatDisclosureWithSavedIdStatusChangedInDbTo(String status) throws Exception {
+    @Then("^I assert that the disclosure with saved ID status changed in DB to \"(.*)\"$")
+    public void iAssertThatTheDisclosureWithSavedIdStatusChangedInDbTo(String status) throws Exception {
         assertThat(new Queries().getDisclosureStatusById(ScenarioDataContainer.getInstance().getValue(disclosureId)))
                 .isEqualTo(status);
     }
@@ -2190,7 +2190,7 @@ public class StepDefs {
 
     @Then("^I assert that all users in the Approver dropdown have MLRO group on EIM Submit Disclosure "
             + "for Approval screen$")
-    public void iAssertThatAllUsersInTheApproverDropdownHaveMLROGroupOnEimSubmitDisclosureForApprovalScreen()
+    public void iAssertThatAllUsersInTheApproverDropdownHaveMlroGroupOnEimSubmitDisclosureForApprovalScreen()
             throws SQLException {
         eimSubmitDisclosureForApprovalPage = EimSubmitDisclosureForApprovalPage.initPage();
         List<String> usernames = eimSubmitDisclosureForApprovalPage.getUsersFromApproverDropdown();
@@ -2361,7 +2361,7 @@ public class StepDefs {
     @Then("^I assert that I see Comment text area on Decline Disclosure screen$")
     public void iAssertThatISeeCommentTextAreaOnDeclineDisclosureScreen() {
         eimDeclineDisclosurePage = EimDeclineDisclosurePage.initEimDeclineDisclosurePage();
-        assertThat(eimDeclineDisclosurePage.isCommentTextareaVisible()).isTrue();
+        assertThat(eimDeclineDisclosurePage.isCommentTextAreaVisible()).isTrue();
     }
 
     @Then("^I assert that I don't see any link on \"(.*)\" column in Disclosure Table on Case Details screen$")
@@ -2611,7 +2611,7 @@ public class StepDefs {
     }
 
     @Then("^I assert that cases statuses of saved disclosures are \"(.*)\" on Search Disclosures screen$")
-    public void iAssertThatSavedDisclosuresIDsCasesStatusesAreOnSearchDisclosuresScreen(String status)
+    public void iAssertThatCasesStatusesOfSavedDisclosuresAreOnSearchDisclosuresScreen(String status)
             throws Exception {
         eimSearchDisclosuresPage = EimSearchDisclosuresPage.initEimSearchDisclosuresPage();
         for (Object caseName : ScenarioDataContainer.getInstance().getValues(casesNames)) {

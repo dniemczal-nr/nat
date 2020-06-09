@@ -293,11 +293,11 @@ Feature: 30 Scenario Manager AML SA Screen
   @ignore
   @30-5
   @P2
-  @Positive
+  @AML
+  @Permissions
   @Functional
-  @EditMode
-  @EBE000320-1520
-  @1520-ScenarioManager
+  @Positive
+  @EBE000320-1036
   Scenario: 30-5 Verify that logged user with AML Scenario Manager role can edit scenario and promote it to production
     When I log into NetReveal as "AML Scenario Manager"
     And I am on Main Menu

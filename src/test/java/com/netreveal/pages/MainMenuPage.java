@@ -30,7 +30,7 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
     }
 
     public void goToMainMenuSection() {
-        waits.waitForElementToBeClickableAndClick(mainMenuButton, 60);
+        waits.waitForElementToBeClickableAndClick(mainMenuButton, 30);
         waits.waitForElementVisibility(mainMenuHeader);
     }
 

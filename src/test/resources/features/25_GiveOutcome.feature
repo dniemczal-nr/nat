@@ -33,7 +33,7 @@ Feature: 25 Give Outcome
       | Status                 | New                    |
     And I open the first not locked alert from the search results list on All Alerts screen
     Then I assert that I can see Outcome section on Alert Details screen
-    And I assert that I can see that outcome content contains only following entries:
+    And I assert that outcome content contains only following entries:
       | NSI - Vessel not Individual   |
       | NSI - Individual mismatch     |
       | NSI - Location not individual |

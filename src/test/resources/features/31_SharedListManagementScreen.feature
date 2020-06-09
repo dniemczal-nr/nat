@@ -14,6 +14,12 @@ Feature: 31 Shared List Management Screen
 
   @ignore
   @31-1
+  @P2
+  @AML
+  @Permissions
+  @Functional
+  @Positive
+  @EBE000320-1036
   Scenario: 31-1 Verify that logged user with AML Scenario Manager role can see lists in Shared Lists
     When I log into NetReveal as "AML Scenario Manager"
     And I am on Main Menu

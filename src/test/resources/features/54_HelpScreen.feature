@@ -3,6 +3,7 @@
 @54
 @BasePlat
 @MainMenu
+@NetReveal
 
 Feature: 54 Help menu item
 
@@ -10,10 +11,12 @@ Feature: 54 Help menu item
     Given I open NetReveal Environment
 
   @54-1
-  @OpenJDK
-  @NetReveal
-  @P1
-  @1520-MenuItemHelp
+  @P2
+  @AML
+  @Permissions
+  @Functional
+  @Positive
+  @EBE000320-1036
   Scenario Outline: 54-1 Logged user with <User Role> role can open <Page> item from menu and it is displayed correctly
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu

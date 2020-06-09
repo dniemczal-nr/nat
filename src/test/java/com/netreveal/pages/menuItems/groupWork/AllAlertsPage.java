@@ -137,11 +137,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//input[@title='Alert Identifier']")
     private WebElement matchingAlertsAlertIdentifierFilter;
 
-    @FindBy(xpath = "//td[contains(@class,'STATUS')]")
-    private WebElement matchingAlertsStatus;
+    @FindBy(xpath = "//td[contains(@class,'STATUS')][1]")
+    private WebElement firstMatchingAlertsStatus;
 
-    @FindBy(xpath = "//td[contains(@class,'ASSIGNED_TO')]")
-    private WebElement matchingAlertsAssignedTo;
+    @FindBy(xpath = "//td[contains(@class,'ASSIGNED_TO')][1]")
+    private WebElement firstMatchingAlertsAssignedTo;
 
     public void clickSearch() {
         searchButton.click();
@@ -504,16 +504,16 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForElementVisibility(matchingAlertsAlertIdentifierFilter);
         utils.fillTextField(matchingAlertsAlertIdentifierFilter, alertId);
         utils.waitForTableProcessingToFinish();
-        waits.waitForElementVisibility(matchingAlertsAssignedTo, 120);
-        return matchingAlertsAssignedTo.getText();
+        waits.waitForElementVisibility(firstMatchingAlertsAssignedTo, 30);
+        return firstMatchingAlertsAssignedTo.getText();
     }
 
     public String getAssignedAlertStatus(String alertId) {
         waits.waitForElementVisibility(matchingAlertsAlertIdentifierFilter);
         utils.fillTextField(matchingAlertsAlertIdentifierFilter, alertId);
         utils.waitForTableProcessingToFinish();
-        waits.waitForElementVisibility(matchingAlertsStatus,60);
-        return matchingAlertsStatus.getText();
+        waits.waitForElementVisibility(firstMatchingAlertsStatus,30);
+        return firstMatchingAlertsStatus.getText();
     }
 
     private void findUnlockedAlertWithAssignToMe() {
