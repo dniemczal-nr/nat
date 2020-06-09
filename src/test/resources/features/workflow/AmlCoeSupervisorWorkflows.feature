@@ -43,11 +43,11 @@ Feature: To check if AML alerts for Coe Alert Supervisor has correct AML workflo
       | field                  | value      |
       | Performed Between From | 01/01/2000 |
     Then I assert that elements are displayed on list table on Alert Audit Log page:
-      | field        | value                    |
-      | Comment      | automated test           |
-      | Performed By | Coe AMM Alert Supervisor |
-      | Action       | Assign alert             |
-      | From Status  | New                      |
-      | To Status    | Triage                   |
+      | field        | value                       |
+      | Comment      | automated test              |
+      | Performed By | AML Coe Alert Supervisor_AT |
+      | Action       | Assign alert                |
+      | From Status  | New                         |
+      | To Status    | Triage                      |
     When I click on Alert Details button on Alert Audit Log page
     Then I log out

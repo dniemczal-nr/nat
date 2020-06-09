@@ -11,8 +11,8 @@ Feature: Creates users and assign to them groups and queues
     And I am on Main Menu
 
   @UsersCreation
-  @TestCaseId:TESTAUTOAI-373
-  @AXAGC-653
+    @TestCaseId:TESTAUTOAI-373
+    @AXAGC-653
   Scenario Outline: Create "<Username>" user and assign appropriate groups for that user
     When I open menu item: "Administration->Authentication->Create User"
     And I fill and submit fields "<Username>", "<Password>", "<Confirm Password>", "<First Name>", "<Last Name>", "<Home Page>" on Create User page
@@ -32,7 +32,7 @@ Feature: Creates users and assign to them groups and queues
       | test_coe_investigator_AT            | Test1234% | Test1234%        | Coe        | Investigator_AT      | 02        |
       | test_coe_investigator2_AT           | Test1234% | Test1234%        | Coe        | Investigator2_AT     | 02        |
       | test_coe_supervisor_l2_AT           | Test1234% | Test1234%        | Coe        | Supervisor_l2_AT     | 02        |
-      | test_coe_qa_analyst_AT              | Test1234% | Test1234%        | Coe        | QA_Analyst_AT        | 02        |
+      | test_coe_qa_analyst_AT              | Test1234% | Test1234%        | Coe        | QA_Analyst_AT        | 06        |
       | test_entity_alert_supervisor_AT     | Test1234% | Test1234%        | WLM        | Entity Supervisor_AT | 02        |
       | test_cdd_supervisor_WP_AT           | Test1234% | Test1234%        | Cdd        | Supervisor_WP_AT     | 02        |
       | test_cdd_entity_alert_supervisor_AT | Test1234% | Test1234%        | Cdd        | Supervisor_AT        | 02        |
@@ -40,10 +40,10 @@ Feature: Creates users and assign to them groups and queues
       | test_cdd_amlo_AT                    | Test1234% | Test1234%        | Cdd        | Amlo_AT              | 02        |
       | test_cdd_investigator_cdd_queues_AT | Test1234% | Test1234%        | Cdd Queues | Investigator_AT      | 02        |
       | test_cdd_investigator_odd_queues_AT | Test1234% | Test1234%        | Odd Queues | Investigator_AT      | 02        |
-      | test_aml_alert_analyst_AT           | Test1234% | Test1234%        | AML        | Analyst_AT           | 02        |
+      | test_aml_alert_analyst_AT           | Test1234% | Test1234%        | AML        | Analyst_AT           | 06        |
       | test_aml_entity_investigator_AT     | Test1234% | Test1234%        | AML        | Investigator_AT      | 02        |
       | test_aml_entity_alert_supervisor_AT | Test1234% | Test1234%        | AML        | Supervisor_AT        | 02        |
-      | test_aml_alert_supervisor_AT        | Test1234% | Test1234%        | AML Coe    | Alert Supervisor_AT  | 02        |
+      | test_aml_alert_supervisor_AT        | Test1234% | Test1234%        | AML Coe    | Alert Supervisor_AT  | 06        |
       | test_it_admin_AT                    | Test1234% | Test1234%        | IT         | Admin_AT             | 02        |
       | test_group_compliance_AT            | Test1234% | Test1234%        | Group      | Compliance_AT        | 02        |
 
