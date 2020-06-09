@@ -50,9 +50,6 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
     @FindBy(xpath = "//a[contains(@id,'ContextSwitch_Trans')]/img[contains(@alt,'Select View')]")
     private WebElement transactionViewDropdownArrow;
 
-    @FindBy(xpath = "//a[contains(@title,'Select View')]/span[contains(text(),'Transactions')]")
-    private WebElement standardTransactionOption;
-
     @FindBy(xpath = "//span[contains(@id,'TxnNewCase')]/img")
     private WebElement linkTransactionToNewCaseIcon;
 
@@ -70,6 +67,15 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
 
     @FindBy(xpath = "(//td[contains(@class,'SELECT_CASE')]/a)[1]")
     private WebElement firstCaseName;
+
+    @FindBy(xpath = "//a[contains(@title,'Select View')]/img")
+    private WebElement selectTransactionViewArrow;
+
+    @FindBy(xpath = "//a[contains(@title,'Select Transactions')]/span")
+    private WebElement standardTransactionOption;
+
+    @FindBy(xpath = "//a[contains(@title,'Correspondent Banking Transactions')]/span")
+    private WebElement cbTransactionOption;
 
     public void fillSearchCardholderNameField(String id) {
         searchTransactionId.clear();
@@ -94,8 +100,9 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
 
     public void fillRequiredToCreateNewAlertFields() {
         waits.waitForElementVisibility(descriptionField);
-        descriptionField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
-        scenarioDataContainer.putValue("sampleText", utils.getTextWithUniqueTimestamp("BEAST text"));
+        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        descriptionField.sendKeys(uniqueText);
+        scenarioDataContainer.putValue("sampleText", uniqueText);
         waits.waitForElementToBeClickableAndClick(continueButton);
         scoreField.sendKeys("5");
         waits.waitForElementToBeClickableAndClick(saveButton);
@@ -119,11 +126,6 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
 
     public void clickLinkCardToCurrentAlertIcon() {
         waits.waitForElementToBeClickableAndClick(linkAccountToCurrentAlertIcon);
-    }
-
-    public void makeSureThatStandardTransactionViewIsActive() {
-        waits.waitForElementToBeClickableAndClick(transactionViewDropdownArrow);
-        waits.waitForElementToBeClickableAndClick(standardTransactionOption);
     }
 
     public void clickLinkTransactionToNewCaseIcon() {
@@ -165,5 +167,14 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
 
     public void selectFirstCase() {
         waits.waitForElementToBeClickableAndClick(firstCaseName);
+    }
+
+    public void makeSureThatTransactionViewIsSetTo(String view) {
+        waits.waitForElementToBeClickableAndClick(selectTransactionViewArrow);
+        if (view.equals("Transactions")) {
+            waits.waitForElementToBeClickableAndClick(standardTransactionOption);
+        } else if (view.equals("CB Transactions")) {
+            waits.waitForElementToBeClickableAndClick(cbTransactionOption);
+        }
     }
 }

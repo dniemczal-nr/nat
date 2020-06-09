@@ -31,13 +31,15 @@ public class DelegatedDailyViewPage extends CommonNetRevealPage<DelegatedDailyVi
 
     public void createNewTask() {
         waits.waitForElementToBeClickableAndClick(newTaskButton);
-        descriptionField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
-        scenarioDataContainer.putValue("sampleText", utils.getTextWithUniqueTimestamp("BEAST text"));
+        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        descriptionField.sendKeys(uniqueText);
+        scenarioDataContainer.putValue("sampleText", uniqueText);
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
 
     public void delegateNewTask(String delegation) {
         waits.waitForElementVisibility(userNameField);
+        userNameField.clear();
         userNameField.sendKeys("%" + delegation + "%");
         waits.waitForElementToBeClickableAndClick(searchButton);
         waits.waitForElementToBeClickableAndClick(firstDelegationResult);

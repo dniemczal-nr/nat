@@ -5,8 +5,6 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
-import java.sql.Timestamp;
-
 public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
     public static WeeklyViewPage initMyTasksWeeklyViewPage() {
         return new WeeklyViewPage().get();
@@ -117,18 +115,23 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
     @FindBy(xpath = "(//td[contains(@class,'UserNameResults')]/a)[1]")
     private WebElement userGroupResult;
 
-    private Timestamp timestamp = new Timestamp(System.currentTimeMillis());
+    @FindBy(xpath = "//div[contains(text(),'no rows found')]")
+    private WebElement noRowsFoundLabel;
 
-    private String sampleDescription = "BEAST description " + timestamp;
+    @FindBy(xpath = "//tr[contains(@id,'ListTask')]")
+    private WebElement taskRecord;
 
     public void createNewWeeklyTask() {
         waits.waitForElementToBeClickableAndClick(newTaskButton);
-        descriptionField.sendKeys(sampleDescription);
+        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        descriptionField.sendKeys(uniqueText);
+        scenarioDataContainer.putValue("sampleText", uniqueText);
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
 
     public boolean isNewTaskPresent() {
-        String path = "//td[@class='cell_EIM_Task_urlLink']/a[contains(text(),'" + sampleDescription + "')]";
+        String path = "//td[contains(@class,'Task')]/a[contains(text(),'"
+                + scenarioDataContainer.getValue("sampleText") + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -235,7 +238,7 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
     }
 
     public boolean isCorrectStatusPresent(String status) {
-        String path = "//select[@id='EIM_EditWeeklyTask__STATUS_ID']/option[@selected='selected']"
+        String path = "//select[contains(@name,'STATUS_ID')]/option[contains(@selected,'selected')]"
                 + "[contains(text(),'" + status + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
@@ -268,8 +271,9 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
     public void updateTaskDescription() {
         waits.waitForElementVisibility(editableDescriptionField);
         editableDescriptionField.clear();
-        editableDescriptionField.sendKeys(sampleDescription);
-        scenarioDataContainer.putValue("sampleDescription", sampleDescription);
+        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        editableDescriptionField.sendKeys(uniqueText);
+        scenarioDataContainer.putValue("sampleText", uniqueText);
         waits.waitForElementToBeClickableAndClick(updateTaskButton);
     }
 
@@ -278,25 +282,31 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
     }
 
     public boolean isTaskDescriptionContainsTextEnteredDuringUpdating() {
-        String path = "//textarea[@id='EIM_EditWeeklyTask__EIM_EditDescription_1'][contains(text(),'"
-                + scenarioDataContainer.getValue("sampleDescription") + "')]";
+        String path = "//textarea[contains(@id,'EditDescription')][contains(text(),'"
+                + scenarioDataContainer.getValue("sampleText") + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
 
-    public void delegateTaskToUser(String user, String baseUser) {
+    public void delegateTaskToUser(String user) {
         waits.waitForElementToBeClickableAndClick(delegateToButton);
-        userNameTextArea.sendKeys(user);
+        userNameTextArea.clear();
+        userNameTextArea.sendKeys("%" + user + "%");
         waits.waitForElementToBeClickableAndClick(searchButton);
         waits.waitForElementToBeClickableAndClick(userGroupResult);
     }
 
-    public boolean isCorrectDelegationPresent(String user, String baseUser) {
-        String path;
-        if (baseUser.toLowerCase().equals("aml_analyst")) {
-            path = "//span[@class='pairRight fieldspan_EIM_DelegatedTo_2 '][contains(text(),'" + user + "')]";
-        } else {
-            path = "//span[@class='pairRight fieldspan_EIM_DelegatedTo_1 '][contains(text(),'" + user + "')]";
-        }
+    public boolean isCorrectDelegationPresent(String user) {
+        String path = "//span[contains(@class,'DelegatedTo')][contains(text(),'" + user + "')]";
         return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void createANewWeeklyTaskIfThereIsNoWeeklyTaskAdded() {
+        if (!utils.isElementPresent(taskRecord)) {
+            waits.waitForElementToBeClickableAndClick(newTaskButton);
+            String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+            descriptionField.sendKeys(uniqueText);
+            scenarioDataContainer.putValue("sampleText", uniqueText);
+            waits.waitForElementToBeClickableAndClick(saveButton);
+        }
     }
 }

@@ -5,8 +5,6 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
-import java.sql.Timestamp;
-
 public class OverduePage extends CommonNetRevealPage<OverduePage> {
 
     public static OverduePage initMyTasksOverduePage() {
@@ -25,7 +23,7 @@ public class OverduePage extends CommonNetRevealPage<OverduePage> {
     @FindBy(xpath = "(//td[contains(@class,'Task_overdueUrlLink')]/a)[1]")
     private WebElement firstTaskDescription;
 
-    @FindBy(xpath = "(//td[contains(@class,'check')]/input[contains(@type,'checkbox')])[1]")
+    @FindBy(xpath = "(//input[contains(@type,'checkbox')])[1]")
     private WebElement firstTaskCheckbox;
 
     @FindBy(xpath = "//span[contains(@id,'Task_Delete')]/img")
@@ -65,18 +63,20 @@ public class OverduePage extends CommonNetRevealPage<OverduePage> {
     @FindBy(xpath = "(//td[contains(@class,'UserNameResults')]/a)[1]")
     private WebElement userGroupResult;
 
-    private Timestamp timestamp = new Timestamp(System.currentTimeMillis());
-
-    private String sampleDescription = "BEAST description " + timestamp;
+    @FindBy(xpath = "//div[contains(text(),'no rows found')]")
+    private WebElement noRowsFoundLabel;
 
     public void createNewOverdueTask() {
         waits.waitForElementToBeClickableAndClick(newTaskButton);
-        descriptionField.sendKeys(sampleDescription);
+        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        descriptionField.sendKeys(uniqueText);
+        scenarioDataContainer.putValue("sampleText", uniqueText);
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
 
     public boolean isNewTaskPresent() {
-        String path = "//td[@class='cell_EIM_Task_overdueUrlLink']/a[contains(text(),'" + sampleDescription + "')]";
+        String path = "//td[contains(@class,'Task')]/a[contains(text(),'"
+                + scenarioDataContainer.getValue("sampleText") + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -96,7 +96,7 @@ public class OverduePage extends CommonNetRevealPage<OverduePage> {
 
     public boolean isCorrectTaskPresent() {
         waits.waitForElementVisibility(getHeader());
-        String path = "//td[@class='cell_EIM_Task_overdueUrlLink']/a[contains(text(),'"
+        String path = "//td[contains(@class,'Task')]/a[contains(text(),'"
                 + scenarioDataContainer.getValue("taskDescription") + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
@@ -110,7 +110,7 @@ public class OverduePage extends CommonNetRevealPage<OverduePage> {
     }
 
     public boolean isCorrectStatusPresent(String status) {
-        String path = "//select[@id='EIM_EditWeeklyTask__STATUS_ID']/option[@selected='selected']"
+        String path = "//select[contains(@name,'STATUS_ID')]/option[contains(@selected,'selected')]"
                 + "[contains(text(),'" + status + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
@@ -134,31 +134,38 @@ public class OverduePage extends CommonNetRevealPage<OverduePage> {
     public void updateTaskDescription() {
         waits.waitForElementVisibility(editableDescriptionField);
         editableDescriptionField.clear();
-        editableDescriptionField.sendKeys(sampleDescription);
-        scenarioDataContainer.putValue("sampleDescription", sampleDescription);
+        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        editableDescriptionField.sendKeys(uniqueText);
+        scenarioDataContainer.putValue("sampleText", uniqueText);
         waits.waitForElementToBeClickableAndClick(updateTaskButton);
     }
 
     public boolean isTaskDescriptionContainsTextEnteredDuringUpdating() {
-        String path = "//textarea[@id='EIM_EditWeeklyTask__EIM_EditDescription_1'][contains(text(),'"
-                + scenarioDataContainer.getValue("sampleDescription") + "')]";
+        String path = "//textarea[contains(@id,'EditDescription')][contains(text(),'"
+                + scenarioDataContainer.getValue("sampleText") + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
 
     public void delegateTaskToUser(String user) {
         waits.waitForElementToBeClickableAndClick(delegateToButton);
-        userNameTextArea.sendKeys(user);
+        userNameTextArea.clear();
+        userNameTextArea.sendKeys("%" + user + "%");
         waits.waitForElementToBeClickableAndClick(searchButton);
         waits.waitForElementToBeClickableAndClick(userGroupResult);
     }
 
-    public boolean isCorrectDelegationPresent(String user, String baseUser) {
-        String path;
-        if (baseUser.toLowerCase().equals("aml_analyst")) {
-            path = "//span[@class='pairRight fieldspan_EIM_DelegatedTo_2 '][contains(text(),'" + user + "')]";
-        } else {
-            path = "//span[@class='pairRight fieldspan_EIM_DelegatedTo_1 '][contains(text(),'" + user + "')]";
-        }
+    public boolean isCorrectDelegationPresent(String user) {
+        String path = "//span[contains(@class,'DelegatedTo')][contains(text(),'" + user + "')]";
         return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void createANewOverdueTaskIfThereIsNoOverdueTaskAdded() {
+        if (utils.isElementPresent(noRowsFoundLabel)) {
+            waits.waitForElementToBeClickableAndClick(newTaskButton);
+            String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+            descriptionField.sendKeys(uniqueText);
+            scenarioDataContainer.putValue("sampleText", uniqueText);
+            waits.waitForElementToBeClickableAndClick(saveButton);
+        }
     }
 }

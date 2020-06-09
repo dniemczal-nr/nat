@@ -17,6 +17,7 @@ Feature: Permissions - 054 - Alert - Unlink Card from Alert
     And I select the first not locked alert on All Alerts Page
     And I navigate to "Entities" tab on Alert Details Page
     And I navigate to "Cards" Tab in Entities Tab on Alert Details Page
+    And I link Card if there is no Card linked in Entities Tab on Alert Details Page
     And I get first available Card Number in Cards Tab on Alert Details Page
     And I unlink first available record on Alert Details Page
     Then I assert that remembered Card is not present in Cards Tab on Alert Details Page

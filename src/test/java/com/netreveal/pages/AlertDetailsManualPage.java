@@ -1,6 +1,7 @@
 package com.netreveal.pages;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
@@ -44,12 +45,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
     private WebElement searchButton;
-
-    @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'SELECT_CARD')]/a)[1]")
-    private WebElement firstAvailableCard;
-
-    @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'CARD_NUMBER')]/a)[1]")
-    private WebElement cardNumber;
 
     @FindBy(xpath = "//a[contains(text(),'Manual Alert Details')]")
     private WebElement manualAlertDetails;
@@ -179,7 +174,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "(//tr[contains(@id,'AlertContentCommentaryrow')])[1]")
     private WebElement firstNotificationRow;
 
-    @FindBy(xpath = "//span[contains(@id,'AlertSubjects_LinkCustomer')]/img")
+    @FindBy(xpath = "//span/img[contains(@alt,'Link Customer To Alert')]")
     private WebElement linkCustomerToAlertArrow;
 
     @FindBy(xpath = "//input[contains(@id,'CustomerSourceRefID')]")
@@ -314,6 +309,39 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@id,'LinkToCurrentCase')]/img")
     private WebElement linkEmployeeToCurrentCaseIcon;
 
+    @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'AssociatedParties')]")
+    private WebElement otherAssociatePartySection;
+
+    @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'Customers')]")
+    private WebElement customersSection;
+
+    @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'Account')]")
+    private WebElement accountsSection;
+
+    @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'Transaction')]")
+    private WebElement transactionsSection;
+
+    @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'Cards')]")
+    private WebElement cardsSection;
+
+    @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'Employee')]")
+    private WebElement employeeSection;
+
+    @FindBy(xpath = "//a[contains(@id,'AssembleViewAlertInformation')]/span[contains(@id,'Entities')]")
+    private WebElement entitiesTab;
+
+    @FindBy(xpath = "//a[contains(@id,'tab')][contains(text(),'Transactions')]")
+    private WebElement transactionsTab;
+
+    @FindBy(xpath = "//a[contains(@id,'AssembleViewAlertInformation')]/span[contains(@id,'Subjects')]/img")
+    private WebElement subjectsTab;
+
+    @FindBy(xpath = "//a[contains(@id,'Alert')][contains(text(),'Other Associated Parties')]")
+    private WebElement otherAssociatedPartiesTab;
+
+    @FindBy(xpath = "(//td[contains(@class,'CARD_NUMBER')]/a)[1]")
+    private WebElement firstAvailableCard;
+
     private String succesLabelCorrect = "CFG-20009 - Workflow action completed.";
 
     private String sampleDate = "30/04/2025 00:00:00";
@@ -380,7 +408,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void selectFirstAvailableCard() {
-        waits.waitForElementToBeClickableAndClick(firstAvailableCard);
+        waits.waitForElementToBeClickableAndClick(firstAvailableToSelectCard);
     }
 
     public void chooseCheckbox(String checkbox) {
@@ -542,7 +570,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         }
         while (!found) {
             waits.waitForElementVisibility(firstTaskResultRow);
-            for (int row = 0; row < 5 ; row++) {
+            for (int row = 0; row < 5; row++) {
                 String path = "//tr[contains(@id,'EIM_AlertTasksrow" + row + "')]"
                         + "/td[contains(@class,'AlertTasks_Description')]"
                         + "/a[contains(text(),'" + scenarioDataContainer.getValue("sampleText") + "')]";
@@ -602,8 +630,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void fillRequiredToAddNoteFields() {
-        commentNoteField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
-        scenarioDataContainer.putValue("sampleText", utils.getTextWithUniqueTimestamp("BEAST text"));
+        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        commentNoteField.sendKeys(uniqueText);
+        scenarioDataContainer.putValue("sampleText", uniqueText);
     }
 
     public void clickUniversalSaveButton() {
@@ -743,8 +772,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void fillNotificationMessage() {
         waits.waitForElementVisibility(notificationMessageField);
-        notificationMessageField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
-        scenarioDataContainer.putValue("sampleText", utils.getTextWithUniqueTimestamp("BEAST text"));
+        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        notificationMessageField.sendKeys(uniqueText);
+        scenarioDataContainer.putValue("sampleText", uniqueText);
     }
 
     public void clickSend() {
@@ -759,10 +789,15 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public boolean isRememberedCustomerPresent() {
-        String path = "//td[contains(@class,'CUSTOMER_NAME')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("customerName") + "')]";
-        waits.waitForElementVisibility(firstAlertEntitiesRow);
-        return utils.isElementPresent(By.xpath(path));
+        waits.waitForElementVisibility(customersSection);
+        if (utils.isElementPresent(noRecordsFoundLabel)) {
+            return false;
+        } else {
+            String path = "//td[contains(@class,'CUSTOMER_NAME')]/a[contains(text(),'"
+                    + scenarioDataContainer.getValue("customerName") + "')]";
+            waits.waitForElementVisibility(firstAlertEntitiesRow);
+            return utils.isElementPresent(By.xpath(path));
+        }
     }
 
     public void selectRememberedCustomer() {
@@ -772,6 +807,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void clickLinkCustomerToAlertArrow() {
+        JavascriptExecutor js = (JavascriptExecutor) driver;
+        js.executeScript("scroll(250, 0)");
         waits.waitForElementToBeClickableAndClick(linkCustomerToAlertArrow);
     }
 
@@ -798,15 +835,20 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public boolean isRememberedAccountPresent() {
-        String path = "//td[contains(@class,'ACCOUNT_SOURCE_REF_ID')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("accountNumber") + "')]";
-        waits.waitForElementVisibility(firstAlertEntitiesRow);
-        return utils.isElementPresent(By.xpath(path));
+        waits.waitForElementVisibility(accountsSection);
+        if (utils.isElementPresent(noRecordsFoundLabel)) {
+            return false;
+        } else {
+            String path = "//td[contains(@class,'ACCOUNT_SOURCE_REF_ID')]/a[contains(text(),'"
+                    + scenarioDataContainer.getValue("accountId") + "')]";
+            waits.waitForElementVisibility(firstAvailableToSelectAccount);
+            return utils.isElementPresent(By.xpath(path));
+        }
     }
 
     public void selectRememberedAccount() {
         String path = "//td[contains(@class,'ACCOUNT_SOURCE_REF_ID')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("accountNumber") + "')]";
+                + scenarioDataContainer.getValue("accountId") + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
@@ -832,10 +874,15 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public boolean isRememberedCardPresent() {
-        String path = "//td[contains(@class,'CARD_NUMBER')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("cardNumber") + "')]";
-        waits.waitForElementVisibility(previousButton);
-        return utils.isElementPresent(By.xpath(path));
+        waits.waitForElementVisibility(cardsSection);
+        if (utils.isElementPresent(noRecordsFoundLabel)) {
+            return false;
+        } else {
+            String path = "//td[contains(@class,'CARD_NUMBER')]/a[contains(text(),'"
+                    + scenarioDataContainer.getValue("cardNumber") + "')]";
+            waits.waitForElementVisibility(firstAvailableCard);
+            return utils.isElementPresent(By.xpath(path));
+        }
     }
 
     public void selectRememberedCard() {
@@ -863,10 +910,15 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public boolean isRememberedTransactionPresent() {
-        String path = "//td[contains(@class,'SOURCE_TXN_NUM')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("transactionId") + "')]";
-        waits.waitForElementVisibility(firstAlertEntitiesRow);
-        return utils.isElementPresent(By.xpath(path));
+        waits.waitForElementVisibility(transactionsSection);
+        if (utils.isElementPresent(noRecordsFoundLabel)) {
+            return false;
+        } else {
+            String path = "//td[contains(@class,'SOURCE_TXN_NUM')]/a[contains(text(),'"
+                    + scenarioDataContainer.getValue("transactionId") + "')]";
+            waits.waitForElementVisibility(firstAlertEntitiesRow);
+            return utils.isElementPresent(By.xpath(path));
+        }
     }
 
     public void selectRememberedTransaction() {
@@ -915,10 +967,15 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public boolean isRememberedEmployeePresent() {
-        String path = "//td[contains(@class,'EMPLOYEE_NAME')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("employeeName") + "')]";
-        waits.waitForElementVisibility(previousButton);
-        return utils.isElementPresent(By.xpath(path));
+        waits.waitForElementVisibility(employeeSection);
+        if (utils.isElementPresent(noRecordsFoundLabel)) {
+            return false;
+        } else {
+            String path = "//td[contains(@class,'EMPLOYEE_NAME')]/a[contains(text(),'"
+                    + scenarioDataContainer.getValue("employeeName") + "')]";
+            waits.waitForElementVisibility(firstAvailableEmployeeName);
+            return utils.isElementPresent(By.xpath(path));
+        }
     }
 
     public void selectFirstCheckbox() {
@@ -935,8 +992,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void fillRequiredToCreateNewAlertFields() {
         waits.waitForElementVisibility(descriptionField);
-        descriptionField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
-        scenarioDataContainer.putValue("sampleText", utils.getTextWithUniqueTimestamp("BEAST text"));
+        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        descriptionField.sendKeys(uniqueText);
+        scenarioDataContainer.putValue("sampleText", uniqueText);
         waits.waitForElementToBeClickableAndClick(continueButton);
         scoreField.sendKeys("5");
         waits.waitForElementToBeClickableAndClick(saveButton);
@@ -975,10 +1033,15 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public boolean isRememberedAssociatedPartyPresent() {
-        String path = "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("associatedPartyName") + "')]";
-        waits.waitForElementVisibility(previousButton);
-        return utils.isElementPresent(By.xpath(path));
+        waits.waitForElementVisibility(otherAssociatePartySection);
+        if (utils.isElementPresent(noRecordsFoundLabel)) {
+            return false;
+        } else {
+            String path = "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a[contains(text(),'"
+                    + scenarioDataContainer.getValue("associatedPartyName") + "')]";
+            waits.waitForElementVisibility(firstAssociatedParty);
+            return utils.isElementPresent(By.xpath(path));
+        }
     }
 
     public void selectRememberedAssociatedParty() {
@@ -992,9 +1055,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         scenarioDataContainer.putValue("customerName", firstCustomerName.getText());
     }
 
-    public void getFirstAvailableAccountNumberInAccountsTab() {
+    public void getFirstAvailableAccountIdInAccountsTab() {
         waits.waitForElementVisibility(firstAlertEntitiesRow);
-        scenarioDataContainer.putValue("accountNumber", firstAvailableToSelectAccount.getText());
+        scenarioDataContainer.putValue("accountId", firstAvailableToSelectAccount.getText());
     }
 
     public void unlinkFirstAvailableRecord() {
@@ -1008,7 +1071,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void getFirstAvailableCardNumberInCardsTab() {
         waits.waitForElementVisibility(firstAlertEntitiesRow);
-        scenarioDataContainer.putValue("cardNumber", cardNumber.getText());
+        scenarioDataContainer.putValue("cardNumber", firstAvailableCard.getText());
     }
 
     public void getFirstAvailableEmployeeNameInEmployeesTab() {
@@ -1022,9 +1085,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public boolean isRememberedRelationshipTypePresent() {
-        String path = "//td[contains(@class,'LINK_TYPE')][contains(text(),'"
+        String path = "//tr[1]/td[contains(@class,'LINK_TYPE')][contains(text(),'"
                 + scenarioDataContainer.getValue("linkedType") + "')]";
-        waits.waitForElementVisibility(previousButton);
+        waits.waitForElementVisibility(firstAlertEntitiesRow);
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -1103,8 +1166,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void fillRequiredToAttachFileFields() {
         waits.waitForElementVisibility(documentNameField);
-        documentNameField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
-        scenarioDataContainer.putValue("documentName", utils.getTextWithUniqueTimestamp("BEAST text"));
+        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        documentNameField.sendKeys(uniqueText);
+        scenarioDataContainer.putValue("documentName", uniqueText);
         File file = new File(".\\TestFiles\\attachments\\BEAST.png");
         String absolutePath = file.getAbsolutePath();
         chooseFileButton.sendKeys(absolutePath);
@@ -1112,5 +1176,109 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void clickLinkEmployeeToCurrentCaseIcon() {
         waits.waitForElementToBeClickableAndClick(linkEmployeeToCurrentCaseIcon);
+    }
+
+    public void createANewTaskIsThereIsNoTaskAdded() {
+        if (utils.isElementPresent(noRowsFoundLabel)) {
+            waits.waitForElementToBeClickableAndClick(newTaskButton);
+            waits.waitForElementVisibility(taskDescriptionField);
+            String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+            taskDescriptionField.sendKeys(uniqueText);
+            waits.waitForElementVisibility(taskDueDateTime);
+            taskDueDateTime.sendKeys(sampleDate);
+            waits.waitForElementToBeClickableAndClick(saveButton);
+        }
+    }
+
+    public void attachDocumentIfThereIsNoAttachmentAdded() {
+        if (utils.isElementPresent(noRowsFoundLabel)) {
+            waits.waitForElementToBeClickableAndClick(attachFileButton);
+            waits.waitForElementVisibility(documentNameField);
+            String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+            documentNameField.sendKeys(uniqueText);
+            File file = new File(".\\TestFiles\\attachments\\BEAST.png");
+            String absolutePath = file.getAbsolutePath();
+            chooseFileButton.sendKeys(absolutePath);
+            waits.waitForElementToBeClickableAndClick(saveButton);
+        }
+    }
+
+    public void linkCustomerIfThereIsNoCustomerLinked(String customerId) {
+        waits.waitForElementVisibility(customersSection);
+        if (utils.isElementPresent(noRecordsFoundLabel)) {
+            JavascriptExecutor js = (JavascriptExecutor) driver;
+            js.executeScript("scroll(250, 0)");
+            waits.waitForElementToBeClickableAndClick(linkCustomerToAlertArrow);
+            waits.waitForElementVisibility(customerIdField);
+            customerIdField.clear();
+            customerIdField.sendKeys(customerId);
+            searchButton.click();
+            waits.waitForElementToBeClickableAndClick(firstAvailableToSelectCustomer);
+        }
+    }
+
+    public void linkAccountIfThereIsNoAccountLinked(String accountName) {
+        waits.waitForElementVisibility(accountsSection);
+        if (utils.isElementPresent(noRecordsFoundLabel)) {
+            waits.waitForElementToBeClickableAndClick(linkAccountToAlertArrow);
+            waits.waitForElementVisibility(accountNameField);
+            accountNameField.clear();
+            accountNameField.sendKeys(accountName);
+            searchButton.click();
+            waits.waitForElementToBeClickableAndClick(firstAvailableToSelectAccount);
+        }
+    }
+
+    public void linkTransactionIfThereIsNoTransactionLinked(String id) {
+        waits.waitForElementVisibility(transactionsSection);
+        if (utils.isElementPresent(noRecordsFoundLabel)) {
+            waits.waitForElementToBeClickableAndClick(linkAnotherTransactionToAlertButton);
+            waits.waitForElementVisibility(noRecordsFoundLabel);
+            searchTransactionId.clear();
+            searchTransactionId.sendKeys(id);
+            waits.waitForElementToBeClickableAndClick(searchButton);
+            waits.waitForElementToBeClickableAndClick(firstCheckboxButton);
+            waits.waitForElementToBeClickableAndClick(linkTransactionToCurrentAlertIcon);
+            waits.waitForElementToBeClickableAndClick(entitiesTab);
+            waits.waitForElementToBeClickableAndClick(transactionsTab);
+        }
+    }
+
+    public void linkCardIfThereIsNoCardLinked(String cardName) {
+        waits.waitForElementVisibility(cardsSection);
+        if (utils.isElementPresent(noRecordsFoundLabel)) {
+            waits.waitForElementToBeClickableAndClick(linkCardToAlertArrow);
+            waits.waitForElementVisibility(cardNameField);
+            cardNameField.clear();
+            cardNameField.sendKeys(cardName);
+            searchButton.click();
+            waits.waitForElementToBeClickableAndClick(firstAvailableToSelectCard);
+        }
+    }
+
+    public void linkEmployeeIfThereIsNoEmployeeLinked(String id) {
+        waits.waitForElementVisibility(employeeSection);
+        if (utils.isElementPresent(noRecordsFoundLabel)) {
+            waits.waitForElementToBeClickableAndClick(linkEmployeeButton);
+            waits.waitForElementVisibility(noRecordsFoundLabel);
+            searchEmployeeId.clear();
+            searchEmployeeId.sendKeys(id);
+            waits.waitForElementToBeClickableAndClick(searchButton);
+            waits.waitForElementToBeClickableAndClick(firstSearchedEmployee);
+        }
+    }
+
+    public void linkAssociatedPartyIfThereIsNoAssociatedPartyLinked(String id) {
+        waits.waitForElementVisibility(otherAssociatePartySection);
+        if (utils.isElementPresent(noRecordsFoundLabel)) {
+            waits.waitForElementToBeClickableAndClick(linkAssociatedPartyButton);
+            searchAssociatedPartyName.clear();
+            searchAssociatedPartyName.sendKeys(id);
+            waits.waitForElementToBeClickableAndClick(searchButton);
+            waits.waitForElementToBeClickableAndClick(firstAvailableCheckbox);
+            waits.waitForElementToBeClickableAndClick(linkAssociatedPartyToCurrentAlertIcon);
+            waits.waitForElementToBeClickableAndClick(subjectsTab);
+            waits.waitForElementToBeClickableAndClick(otherAssociatedPartiesTab);
+        }
     }
 }
