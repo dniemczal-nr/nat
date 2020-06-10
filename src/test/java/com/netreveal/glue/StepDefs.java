@@ -3077,7 +3077,7 @@ public class StepDefs {
 
     @When("^I open audit log on Case Details screen$")
     public void iOpenAuditLogOnCaseDetailsScreen() {
-        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+                caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.openAuditLog();
     }
 
@@ -3090,9 +3090,6 @@ public class StepDefs {
     @Then("^I assert that an entry with \"(.*)\" comment is present on Case Audit Log screen$")
     public void iAssertThatAnEntryWithCommentIsPresentOnCaseAuditLogScreen(String auditLogComment) {
         caseAuditLogPage = CaseAuditLogPage.initCaseAuditLogPage();
-
-        System.out.println(caseAuditLogPage.getListOfAuditLogComments());
-
         assertThat(caseAuditLogPage.getListOfAuditLogComments()).contains(auditLogComment);
     }
 }
