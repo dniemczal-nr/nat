@@ -11,12 +11,12 @@ Feature: 37 Edit Disclosure Screen
   Background:
     Given I open NetReveal Environment
 
+  @ignore
   @37-1
   @Positive
   @Disclosures
   @EditDisclosure
   @Functional
-  @ignore
   @NetReveal
   @P2
   @EBE000320-1218
@@ -37,7 +37,7 @@ Feature: 37 Edit Disclosure Screen
       | Explanation / Description | 37-1 New Disclosure |
     And I click on back button
     And I click on link with text: "Case Details"
-    Then I can see that case description is equal to "37-1 New Disclosure" on Case Details screen
+    Then I assert that case description is equal to "37-1 New Disclosure" on Case Details screen
     And I am on Main Menu
     And I log out
 
@@ -62,7 +62,7 @@ Feature: 37 Edit Disclosure Screen
       | Explanation / Description | 37-2 Test      |
     And I click on back button
     And I open case with saved case name on My Pending Disclosure screen
-    Then I can see that case description is equal to "37-2 Test" on Case Details screen
+    Then I assert that case description is equal to "37-2 Test" on Case Details screen
     And I am on Main Menu
     And I log out
 
@@ -86,7 +86,7 @@ Feature: 37 Edit Disclosure Screen
       | Description       | desc                |
       | Type/Sub-Type     | AML                 |
       | Organization Unit | Nordea Bank Finland |
-    Then I see "CFG-20009 - Workflow action completed" success message
+    Then I assert that I see "CFG-20009 - Workflow action completed" success message
     When In Key Actions section I click on "Create Disclosure" button on Case Details screen
     And I create disclosure with following data on Create Disclosure screen:
       | field                     | value                    |
@@ -97,8 +97,8 @@ Feature: 37 Edit Disclosure Screen
     And I save first editable disclosure ID on Case Details screen
     And I start to edit first disclosure in case on Case Details screen
     And I click "Delete Disclosure" on key action section on Edit Disclosure screen
-    Then I can't see disclosure with saved id on Case Details screen
-    And I can see that disclosure with saved id status changed in DB to "Disclosure Deleted"
+    Then I assert that I can't see disclosure with saved id on Case Details screen
+    And I assert that the disclosure with saved ID status changed in DB to "Disclosure Deleted"
     And I am on Main Menu
     And I log out
 
@@ -122,7 +122,7 @@ Feature: 37 Edit Disclosure Screen
     And I click on link with text: "Content"
     And I click on link with text: "Disclosures"
     And I start to edit first disclosure in case on Case Details screen
-    And I cannot see "Delete Disclosure" button in Key Actions section on Edit Disclosure screen
+    And I assert that I cannot see "Delete Disclosure" button in Key Actions section on Edit Disclosure screen
     And I am on Main Menu
     And I log out
     Examples:
@@ -149,7 +149,7 @@ Feature: 37 Edit Disclosure Screen
     And I open the first not locked case from matching disclosures on EIM Search Disclosures screen
     And I click on link with text: "Content"
     And I click on link with text: "Disclosures"
-    Then I don't see any link on "Action" column in Disclosure Table on Case Details screen
+    Then I assert that I don't see any link on "Action" column in Disclosure Table on Case Details screen
     And I am on Main Menu
     And I log out
     Examples:
@@ -157,7 +157,6 @@ Feature: 37 Edit Disclosure Screen
       | Disclosure Pending Approval |
       | Disclosure Declined         |
       | Disclosed                   |
-
 
   @37-5
   @Positive
@@ -182,25 +181,25 @@ Feature: 37 Edit Disclosure Screen
     And I save first editable disclosure ID on Case Details screen
     And I start to edit first disclosure in case on Case Details screen
     And I click "Recommend for Approval" on key action section on Edit Disclosure screen
-    Then I check that all users in the Approver dropdown have MLRO group on EIM Submit Disclosure for Approval screen
+    Then I assert that all users in the Approver dropdown have MLRO group on EIM Submit Disclosure for Approval screen
     When I fill approval form with following data on EIM Submit Disclosure for Approval screen:
       | field    | value                       |
       | Reason   | Approval to Disclose        |
       | Approver | MLRO MLRO                   |
       | Comment  | Comment to send to approver |
-    Then I can see that disclosure with saved id is in status "Disclosure Pending Approval" on Case Details screen
-    But I don't see any link on "Action" column in Disclosure Table on Case Details screen
+    Then I assert that the disclosure with saved ID is in status "Disclosure Pending Approval" on Case Details screen
+    But I assert that I don't see any link on "Action" column in Disclosure Table on Case Details screen
     When I click on link with text: "Case Details"
-    Then I can see that case is in status "Disclosure Review" on Case Details screen
+    Then I assert that the case is in status "Disclosure Review" on Case Details screen
     When I am on Main Menu
     And I log out
-    When I log into NetReveal as "MLRO"
+    And I log into NetReveal as "MLRO"
     And I am on Main Menu
     And I open menu item: "My Work->My Disclosures->Pending"
-    Then I can see disclosure with saved id on My Pending Disclosure screen
+    Then I assert that I can see disclosure with saved id on My Pending Disclosure screen
     When I am on Main Menu
     And I open menu item: "My Work->My Notifications->Inbox"
-    Then I can see notification with following data on Notifications screen:
+    Then I assert that I can see notification with following data on Notifications screen:
       | First Line Of Notification Text | From           |
       | Comment to send to approver     | admin lastname |
     And I am on Main Menu
@@ -235,10 +234,10 @@ Feature: 37 Edit Disclosure Screen
       | field             | value          |
       | Disclosure Status | New Disclosure |
     And I open the case with saved disclosure id from matching disclosures on EIM Search Disclosures screen
-    Then I can see that case is in status "Disclosure Determined" on Case Details screen
+    Then I assert that the case is in status "Disclosure Determined" on Case Details screen
     When I am on Main Menu
     And I open menu item: "My Work->My Notifications->Inbox"
-    Then I can see notification with following data on Notifications screen:
+    Then I assert that I can see notification with following data on Notifications screen:
       | First Line Of Notification Text | From      |
       | Rework Comment                  | MLRO MLRO |
     And I am on Main Menu
@@ -273,13 +272,13 @@ Feature: 37 Edit Disclosure Screen
       | field             | value               |
       | Disclosure Status | Disclosure Declined |
     And I open the case with saved disclosure id from matching disclosures on EIM Search Disclosures screen
-    Then I can see that case is in status "Under Investigation" on Case Details screen
+    Then I assert that the case is in status "Under Investigation" on Case Details screen
     When I click on link with text: "Content"
     And I click on link with text: "Disclosures"
-    Then I can see that disclosure with saved id is in status "Disclosure Declined" on Case Details screen
+    Then I assert that the disclosure with saved ID is in status "Disclosure Declined" on Case Details screen
     When I am on Main Menu
     And I open menu item: "My Work->My Notifications->Inbox"
-    Then I can see notification with following data on Notifications screen:
+    Then I assert that I can see notification with following data on Notifications screen:
       | First Line Of Notification Text | From      |
       | Decline Comment                 | MLRO MLRO |
     And I am on Main Menu
@@ -314,13 +313,13 @@ Feature: 37 Edit Disclosure Screen
       | field             | value               |
       | Disclosure Status | Disclosure Approved |
     And I open the case with saved disclosure id from matching disclosures on EIM Search Disclosures screen
-    Then I can see that case is in status "Disclosure Review" on Case Details screen
+    Then I assert that the case is in status "Disclosure Review" on Case Details screen
     When I click on link with text: "Content"
     And I click on link with text: "Disclosures"
-    Then I can see that disclosure with saved id is in status "Disclosure Approved" on Case Details screen
+    Then I assert that the disclosure with saved ID is in status "Disclosure Approved" on Case Details screen
     When I am on Main Menu
     And I open menu item: "My Work->My Notifications->Inbox"
-    Then I can see notification with following data on Notifications screen:
+    Then I assert that I can see notification with following data on Notifications screen:
       | First Line Of Notification Text | From      |
       | Approve Comment                 | MLRO MLRO |
     And I am on Main Menu
@@ -349,9 +348,9 @@ Feature: 37 Edit Disclosure Screen
     Then I assert that the title of the page contains: "Disclosure Narrative"
     And I assert that script dropdown have following options on Edit Disclosure screen:
       | Case Narrative |
-    And I can see Key Actions section on Edit Disclosure screen
-    And I see Explanation / Description text area on Edit Disclosure screen
-    And I see button with label: "Cancel"
-    And I see button with label: "Save"
+    And I assert that I see Key Actions section on Edit Disclosure screen
+    And I assert that I can see Explanation / Description text area on Edit Disclosure screen
+    And I assert that I see button with label: "Cancel"
+    And I assert that I see button with label: "Save"
     And I am on Main Menu
     And I log out

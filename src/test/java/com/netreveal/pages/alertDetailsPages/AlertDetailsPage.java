@@ -12,6 +12,27 @@ import static com.netreveal.support.ScenarioDataContainer.Property.*;
 
 public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends CommonNetRevealPage<T> {
 
+    @FindBy(xpath = "//div[contains(@class, 'dataTables_processing')]")
+    private WebElement tableProcessing;
+
+    @FindBy(xpath = "//span[contains(@id,'LinkToCase')]//img")
+    private WebElement linkAlertToCaseIcon;
+
+    @FindBy(xpath = "(//div[contains(@id,'outerSection')][contains(@id,'Key')])[1]")
+    WebElement topKeyActionsSection;
+
+    @FindBy(xpath = "(//div[contains(@id,'outerSection')][contains(@id,'Key')])[2]")
+    WebElement bottomKeyActionsSection;
+
+    @FindBy(xpath = "//a[@title='Save' and not(contains(@class, 'disabledButton'))]")
+    private WebElement saveButtonEnabled;
+
+    @FindBy(xpath = "//a[@title='Save' and contains(@class, 'disabledButton')]")
+    private WebElement saveButtonDisabled;
+
+    @FindBy(xpath = "//div[contains(@id, 'outerSection') and contains(@id, 'KeyAction')]")
+    private WebElement keyActionSection;
+
     /**
      *
      */
@@ -44,27 +65,6 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
         }
         return alertDetailsPage;
     }
-
-    @FindBy(xpath = "//div[contains(@class, \"dataTables_processing\")]")
-    private WebElement tableProcessing;
-
-    @FindBy(xpath = "//span[contains(@id,'LinkToCase')]//img")
-    private WebElement linkAlertToCaseIcon;
-
-    @FindBy(xpath = "(//div[contains(@id,\"outerSection\")][contains(@id,\"Key\")])[1]")
-    WebElement topKeyActionsSection;
-
-    @FindBy(xpath = "(//div[contains(@id,\"outerSection\")][contains(@id,\"Key\")])[2]")
-    WebElement bottomKeyActionsSection;
-
-    @FindBy(xpath = "//a[@title=\"Save\" and not(contains(@class, \"disabledButton\"))]")
-    private WebElement saveButtonEnabled;
-
-    @FindBy(xpath = "//a[@title=\"Save\" and contains(@class, \"disabledButton\")]")
-    private WebElement saveButtonDisabled;
-
-    @FindBy(xpath = "//div[contains(@id, \"outerSection\") and contains(@id, \"KeyAction\")]")
-    private WebElement keyActionSection;
 
     public abstract void addNote(String note);
 
@@ -125,13 +125,14 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
 
     public void clickKeyActionButton(String buttonText) {
         waits.waitForElementVisibility(topKeyActionsSection);
+        utils.moveToElement(getKeyActionsSection().findElement(By.linkText(buttonText)));
         getKeyActionsSection().findElement(By.linkText(buttonText)).click();
     }
 
     public List<String> getListOfVisibleKeyActions() {
         waits.waitForElementVisibility(getKeyActionsSection());
         utils.maximiseSection(getKeyActionsSection());
-        return getKeyActionsSection().findElements(By.xpath(".//span[contains(@id,\"_spanicon\")]")).stream()
+        return getKeyActionsSection().findElements(By.xpath(".//span[contains(@id,'_spanicon')]")).stream()
                 .map(element -> element.getText()).collect(Collectors.toList());
     }
 

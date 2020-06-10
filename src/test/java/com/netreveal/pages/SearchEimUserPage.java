@@ -5,9 +5,6 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
 public class SearchEimUserPage extends CommonNetRevealPage<SearchEimUserPage> {
-    public static SearchEimUserPage initSearchEimUser() {
-        return new SearchEimUserPage().get();
-    }
 
     @FindBy(xpath = "//input[contains(@id, \"searchEIMUser_userName\")]")
     private WebElement searchUserName;
@@ -24,8 +21,12 @@ public class SearchEimUserPage extends CommonNetRevealPage<SearchEimUserPage> {
     @FindBy(id = "EIM_ReasonAndCommentEdit__EIM_Comment")
     private WebElement mandatoryCommentField;
 
-    @FindBy(id = "Save")
+    @FindBy(xpath = "//span[@id=\"Save_spanicon\"]")
     private WebElement saveButton;
+
+    public static SearchEimUserPage initSearchEimUser() {
+        return new SearchEimUserPage().get();
+    }
 
     private void clickSearchButton() {
         waits.waitForElementToBeClickableAndClick(searchButton);
@@ -47,9 +48,13 @@ public class SearchEimUserPage extends CommonNetRevealPage<SearchEimUserPage> {
         waits.waitForElementToBeClickableAndClick(user);
     }
 
+    public void chooseFirstMatchedUser() {
+        waits.waitForElementToBeClickableAndClick(By.xpath("//td[contains(@class, 'UserName')][1]/a"));
+    }
+
     public void insertMandatoryComment() {
         waits.waitForElementVisibility(mandatoryCommentField);
         mandatoryCommentField.clear();
-        mandatoryCommentField.sendKeys("a");
+        mandatoryCommentField.sendKeys("AutoTest");
     }
 }

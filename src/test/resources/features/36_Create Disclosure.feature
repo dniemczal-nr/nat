@@ -30,13 +30,13 @@ Feature: 36 Create Disclosure
       | Description       | desc                |
       | Type/Sub-Type     | AML                 |
       | Organization Unit | Nordea Bank Finland |
-    Then I see "CFG-20009 - Workflow action completed" success message
-    And I can see that case is in status "Under Investigation" on Case Details screen
+    Then I assert that I see "CFG-20009 - Workflow action completed" success message
+    And I assert that the case is in status "Under Investigation" on Case Details screen
     When In Key Actions section I click on "Create Disclosure" button on Case Details screen
     And I cancel creation of disclosure on Create Disclosure screen
     And I click on link with text: "Content"
     And I click on link with text: "Disclosures"
-    Then I can see "no rows found" message in place of table on Case Details screen
+    Then I assert that I can see "no rows found" message in place of table on Case Details screen
     And I am on Main Menu
     And I log out
 
@@ -57,13 +57,13 @@ Feature: 36 Create Disclosure
       | Description       | desc                |
       | Type/Sub-Type     | AML                 |
       | Organization Unit | Nordea Bank Finland |
-    Then I see "CFG-20009 - Workflow action completed" success message
+    Then I assert that I see "CFG-20009 - Workflow action completed" success message
     When In Key Actions section I click on "Create Disclosure" button on Case Details screen
     And I create disclosure with following data on Create Disclosure screen:
       | field                     | value          |
       | Script                    | Case Narrative |
       | Explanation / Description |                |
-    Then I can see error message "Explanation / Description is Mandatory"
+    Then I assert that I see error message "Explanation / Description is Mandatory"
     And I cancel creation of disclosure on Create Disclosure screen
     And I am on Main Menu
     And I log out
@@ -85,10 +85,10 @@ Feature: 36 Create Disclosure
       | Description       | desc                |
       | Type/Sub-Type     | AML                 |
       | Organization Unit | Nordea Bank Finland |
-    Then I see "CFG-20009 - Workflow action completed" success message
+    Then I assert that I see "CFG-20009 - Workflow action completed" success message
     When In Key Actions section I click on "Create Disclosure" button on Case Details screen
     And I create disclosure with "39205" characters on Create Disclosure screen
-    Then I can see error message "CBP-13124 - Database workflow action [NORD_UpdateCaseNarrative] failed"
+    Then I assert that I see error message "CBP-13124 - Database workflow action [NORD_UpdateCaseNarrative] failed"
     And I cancel creation of disclosure on Create Disclosure screen
     And I am on Main Menu
     And I log out
@@ -110,13 +110,13 @@ Feature: 36 Create Disclosure
       | Description       | desc                |
       | Type/Sub-Type     | AML                 |
       | Organization Unit | Nordea Bank Finland |
-    Then I see "CFG-20009 - Workflow action completed" success message
+    Then I assert that I see "CFG-20009 - Workflow action completed" success message
     When In Key Actions section I click on "Create Disclosure" button on Case Details screen
     Then I see page with title: "Disclosure Narrative"
-    And I see the following values in the Script dropdown on Create Disclosure screen:
+    And I assert that I see the following values in the Script dropdown on Create Disclosure screen:
       | Case Narrative |
-    And I see Explanation / Description text area on Create Disclosure screen
-    And I see button with label: "Cancel"
-    And I see button with label: "Save"
+    And I assert that I see Explanation / Description text area on Create Disclosure screen
+    And I assert that I see button with label: "Cancel"
+    And I assert that I see button with label: "Save"
     And I am on Main Menu
     And I log out

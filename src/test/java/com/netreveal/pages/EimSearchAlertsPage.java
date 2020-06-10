@@ -9,8 +9,10 @@ import org.openqa.selenium.support.FindBy;
 import static com.netreveal.support.ScenarioDataContainer.Property.alertId;
 
 public class EimSearchAlertsPage extends CommonNetRevealPage<EimSearchAlertsPage> {
+
     @FindBy(xpath = "//select[contains(@id,'DOMAIN')]")
     private WebElement typeSubTypeDropDown;
+
     @FindBy(id = "Search_spanicon")
     private WebElement searchButton;
 

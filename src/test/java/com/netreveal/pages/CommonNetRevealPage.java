@@ -9,6 +9,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
 public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BasePage<T> {
+
     public ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     public Utils utils = new Utils();
     public Waits waits = new Waits();
@@ -99,6 +100,10 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
 
     public void refreshPage() {
         waits.waitForElementToBeClickableAndClick(refreshButton);
+    }
+
+    public boolean isWarningOrErrorMsgDisplayed() {
+        return utils.isElementPresent(warning) || utils.isElementPresent(error);
     }
 
     public void searchUsingFreeTextSearch(String name) {

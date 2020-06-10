@@ -1,6 +1,5 @@
 #mvn clean verify -Dtags="@40" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-
 @Cases
 @SubmitDisclosureForApprovalScreen
 @AML
@@ -36,16 +35,15 @@ Feature: 40 Submit Disclosure For Approval Screen
       | Approval to Disclose        |
       | See audit log comment       |
       | Urgent Approval to Disclose |
-    And I can see label with text "Action:"
-    And I can see label with text "Approve Disclosure"
-    And I can see label with text "*Reason:"
-    And I see Comment text area on Approve Disclosure screen
-    And I can see label with text "*Comment:"
-    And I see button with label: "Perform"
-    And I see button with label: "Cancel"
+    And I assert that I can see label with text "Action:"
+    And I assert that I can see label with text "Approve Disclosure"
+    And I assert that I can see label with text "*Reason:"
+    And I assert that I see Comment text area on Approve Disclosure screen
+    And I assert that I can see label with text "*Comment:"
+    And I assert that I see button with label: "Perform"
+    And I assert that I see button with label: "Cancel"
     And I am on Main Menu
     And I log out
-
 
   @40-2
   @Positive
@@ -61,13 +59,13 @@ Feature: 40 Submit Disclosure For Approval Screen
     When I log into NetReveal as "MLRO"
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->Create Case"
-    When I create a new case with the following data:
+    And I create a new case with the following data:
       | field             | value               |
       | Name              | AutoTestCase[40-2]  |
       | Description       | desc                |
       | Type/Sub-Type     | AML                 |
       | Organization Unit | Nordea Bank Finland |
-    Then I see "CFG-20009 - Workflow action completed" success message
+    Then I assert that I see "CFG-20009 - Workflow action completed" success message
     When In Key Actions section I click on "Create Disclosure" button on Case Details screen
     And I create disclosure with following data on Create Disclosure screen:
       | field                     | value                    |
@@ -77,6 +75,6 @@ Feature: 40 Submit Disclosure For Approval Screen
     And I click on link with text: "Disclosures"
     And I start to edit first disclosure in case on Case Details screen
     And I click "Recommend for Approval" on key action section on Edit Disclosure screen
-    Then I don't see "MLRO MLRO" in the Approver dropdown on EIM Submit Disclosure for Approval screen
+    Then I assert that I don't see "MLRO MLRO" in the Approver dropdown on EIM Submit Disclosure for Approval screen
     And I am on Main Menu
     And I log out

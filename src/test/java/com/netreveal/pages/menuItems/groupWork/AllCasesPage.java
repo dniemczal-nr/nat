@@ -5,13 +5,11 @@ import com.netreveal.support.pages.AllCases;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.FindBys;
 
 import java.util.List;
 
 public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
-    public static AllCasesPage initAllCasesPage() {
-        return new AllCasesPage().get();
-    }
 
     @FindBy(id = "Search_spanicon")
     private WebElement searchButton;
@@ -25,7 +23,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     @FindBy(xpath = "//a[contains(@id, \"SearchOtherAttributes\") and img[contains(@src, \"plus\")]]")
     private WebElement revealSuppAttrButton;
 
-    @FindBy(id = "EIM_SearchCase_1__EIM_SearchCreatedDate__FROM")
+    @FindBy(xpath = "//input[@name=\"CREATION_TIMESTAMP_FROM\"]")
     private WebElement createdBetweenFromTextbox;
 
     @FindBy(xpath = "//input[@name = \"CASE_IDENTIFIER\"]")
@@ -87,6 +85,25 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
 
     @FindBy(xpath = "//a[contains(@id,\"interactiveListTable_previous\")][contains(@class,\"disabled\")]")
     private WebElement previousPageDisabled;
+
+    @FindBy(xpath = "//input[contains(@class, \"ui-widget\") and contains(@title, \"Organization Unit\")]")
+    private WebElement orgUnitTextField;
+
+    @FindBy(xpath = "//a[contains(@id, \"interactiveListTable\")]/span[text()=\"+/- Columns\"]")
+    private WebElement showHideColumnsButton;
+
+    @FindBy(xpath = "//a[contains(@id, \"interactiveListTable\")]/span[text()=\"Organization Unit\"]")
+    private WebElement orgUnitButtonOnShowHideColumnsList;
+
+    @FindBy(xpath = "//tr[1]/td[contains(@class,'CASE_NAME')]/a")
+    private WebElement firstCaseNameInCasesTable;
+
+    @FindBys(@FindBy(xpath = "//td[contains(@class,'ORG_UNIT')]"))
+    private List<WebElement> orgUnitValuesInCasesTable;
+
+    public static AllCasesPage initAllCasesPage() {
+        return new AllCasesPage().get();
+    }
 
     public void clickSearch() {
         searchButton.click();
@@ -170,5 +187,41 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
             revealSuppAttrButton.click();
         }
         waits.waitForElementToBeClickable(organizationUnitDropDown);
+    }
+
+    public void showOrgUnitColumn() {
+        if (!utils.isElementPresent(orgUnitTextField)) {
+            waits.waitForElementToBeClickableAndClick(showHideColumnsButton);
+            waits.waitForElementToBeClickableAndClick(orgUnitButtonOnShowHideColumnsList);
+            utils.waitForTableProcessingToFinish();
+        }
+    }
+
+    public void filterCasesByOrgUnit(String orgUnit) {
+        utils.filterSearchResults(orgUnitTextField, orgUnit);
+    }
+
+    private boolean doCasesOnCurrentPageContainGivenOrgUnit(String orgUnit) {
+        return orgUnitValuesInCasesTable.stream().map(WebElement::getText)
+                .allMatch(currentOrgUnit -> currentOrgUnit.contains(orgUnit));
+    }
+
+    public boolean doAllCasesContainGivenOrgUnit(String orgUnit) {
+        boolean orgUnitsMatch = false;
+        waits.waitForElementVisibility(casesTable);
+        utils.waitForTableProcessingToFinish();
+        while (utils.isElementPresent(firstCaseNameInCasesTable)) {
+            if (!doCasesOnCurrentPageContainGivenOrgUnit(orgUnit)) {
+                break;
+            }
+            if (!utils.isElementPresent(nextPageDisabled)) {
+                nextPage.click();
+                utils.waitForTableProcessingToFinish();
+            } else {
+                orgUnitsMatch = true;
+                break;
+            }
+        }
+        return orgUnitsMatch;
     }
 }

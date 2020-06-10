@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public class MinorGroupDetailsPage extends CommonNetRevealPage<MinorGroupDetailsPage> {
+
     @FindBy(xpath = "//span[contains(@id,'MinorGroupCases')]")
     private WebElement casesButton;
 

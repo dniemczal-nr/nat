@@ -26,16 +26,16 @@ Feature: 47 Decline Disclosures Screen
     And I open menu item: "My Work->My Disclosures->Pending"
     And I start editing the first not locked disclosure My Pending Disclosures screen
     And I click "Decline Disclosure" on key action section on Edit Disclosure screen
-    Then I can see link with text "Decline"
+    Then I assert that I can see link with text "Decline"
     And I assert that reason dropdown have following options on Approve Disclosure screen:
       | More investigation required |
       | See audit log comment       |
-    And I can see label with text "Action:"
-    And I can see label with text "Decline Disclosure"
-    And I can see label with text "*Reason:"
-    And I can see label with text "*Comment:"
-    And I see Comment text area on Decline Disclosure screen
-    And I see button with label: "Cancel"
+    And I assert that I can see label with text "Action:"
+    And I assert that I can see label with text "Decline Disclosure"
+    And I assert that I can see label with text "*Reason:"
+    And I assert that I can see label with text "*Comment:"
+    And I assert that I see Comment text area on Decline Disclosure screen
+    And I assert that I see button with label: "Cancel"
     And I am on Main Menu
     And I log out
 
@@ -59,6 +59,6 @@ Feature: 47 Decline Disclosures Screen
     And I open the first not locked case from matching disclosures on EIM Search Disclosures screen
     And I click on link with text: "Content"
     And I click on link with text: "Disclosures"
-    And I don't see any link on "Action" column in Disclosure Table on Case Details screen
+    Then I assert that I don't see any link on "Action" column in Disclosure Table on Case Details screen
     And I am on Main Menu
     And I log out

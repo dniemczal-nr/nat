@@ -1,6 +1,5 @@
 #mvn clean verify -Dtags="@41" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-
 @Cases
 @AML
 @Screens
@@ -31,7 +30,7 @@ Feature: 41 Audit Log Screen
     And I provide and submit a search criteria on EIM Audit Log Search screen:
       | field                  | value      |
       | Performed Between From | 01/05/2020 |
-    Then I can see following columns in Audit Log table on Audit Log screen:
+    Then I assert that I can see following columns in Audit Log table on Audit Log screen:
       | Date         |
       | Action       |
       | Performed By |
@@ -39,16 +38,16 @@ Feature: 41 Audit Log Screen
       | To Status    |
       | Comment      |
       | Reason       |
-    And I see button with label: "Clear"
-    And I see button with label: "Search"
-    And I can see label with text "Performed By:"
-    And I can see label with text "Action"
-    And I can see label with text "Performed Between:"
-    And I can see Performed By input field on Audit Log screen
-    And I can see Performed Between From input field on Audit Log screen
-    And I can see Performed Between To input field on Audit Log screen
-    And I can see Action dropdown on Audit Log screen
-    And I can see following actions in action dropdown on Audit Log screen:
+    And I assert that I see button with label: "Clear"
+    And I assert that I see button with label: "Search"
+    And I assert that I can see label with text "Performed By:"
+    And I assert that I can see label with text "Action"
+    And I assert that I can see label with text "Performed Between:"
+    And I assert that I can see Performed By input field on Audit Log screen
+    And I assert that I can see Performed Between From input field on Audit Log screen
+    And I assert that I can see Performed Between To input field on Audit Log screen
+    And I assert that I can see Action dropdown on Audit Log screen
+    And I assert that I can see following actions in action dropdown on Audit Log screen:
       | Approve Disclosure     |
       | Decline Disclosure     |
       | Delete Disclosure      |
@@ -81,7 +80,7 @@ Feature: 41 Audit Log Screen
     And I provide and submit a search criteria on EIM Audit Log Search screen:
       | field                  | value      |
       | Performed Between From | 01/05/2020 |
-    Then I don't see following comments on EIM Audit Log Search screen:
+    Then I assert that I don't see following comments on EIM Audit Log Search screen:
       | workflow-action-function.DISC_FileChangeCase.auditComment               |
       | workflow-action-function.DISC_SubmitDisclosureForApproval4.auditComment |
       | workflow-action-function.DISC_CreateDisclosure8.auditComment            |

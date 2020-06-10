@@ -12,10 +12,6 @@ import java.util.List;
 
 public class LoginPage extends BasePage<LoginPage> {
 
-    public static LoginPage initLoginPage() {
-        return new LoginPage().get();
-    }
-
     @FindBy(css = "#username")
     private WebElement usernameField;
 
@@ -34,6 +30,10 @@ public class LoginPage extends BasePage<LoginPage> {
     private Utils utils = new Utils();
     protected Waits waits = new Waits();
 
+    public static LoginPage initLoginPage() {
+        return new LoginPage().get();
+    }
+
     private void fillUsernameAndPassword(String username, String password) {
         waits.waitForElementToBeClickableAndClick(usernameField);
         usernameField.clear();
@@ -44,6 +44,10 @@ public class LoginPage extends BasePage<LoginPage> {
         passwordField.sendKeys(password);
     }
 
+    public boolean isUserLoggedOut() {
+        waits.waitForElementVisibility(By.xpath("//h1"));
+        return utils.isElementPresent(By.xpath("//h1[contains(text(),\"Login to NetReveal\")]"));
+    }
 
     public LoginPage open(String website) {
         return new LoginPage().get(website);

@@ -24,7 +24,7 @@ Feature: 44 Previous Disclosures Screen
     When I log into NetReveal as "MLRO"
     And I am on Main Menu
     And I open menu item: "My Work->My Disclosures->Previous"
-    Then I can see following columns in disclosures table on EIM My Disclosures screen:
+    Then I assert that I can see following columns in disclosures table on EIM My Disclosures screen:
       | Disclosure ID |
       | Date Created  |
       | Main Subject  |
@@ -37,8 +37,9 @@ Feature: 44 Previous Disclosures Screen
       | Last Updated  |
       | Form          |
       | View          |
-    And I can see link with text "Search Disclosures"
-
+    And I assert that I can see link with text "Search Disclosures"
+    And I am on Main Menu
+    And I log out
 
   @44-2
   @Negative
@@ -53,4 +54,5 @@ Feature: 44 Previous Disclosures Screen
   Scenario: 44-2 Verify that Previous Disclosures is not available for a user with Investigator permissions
     When I log into NetReveal as "AML Investigator"
     And I am on Main Menu
-    Then I cannot open menu item: "My Work->My Disclosures"
+    Then I assert that I cannot open menu item: "My Work->My Disclosures"
+    And I log out

@@ -31,16 +31,16 @@ Feature: 39 File Disclosure Screen
     And I open the first not locked case from matching disclosures on EIM Search Disclosures screen
     And I click on link with text: "Content"
     And I click on link with text: "Disclosures"
-    And I save first editable disclosure id on Case Details screen
+    And I save first editable disclosure ID on Case Details screen
     And I start to edit first disclosure in case on Case Details screen
     And I click "File Disclosure" on key action section on Edit Disclosure screen
     And I fill file form with following data on EIM File Disclosure screen:
       | field   | value                   |
       | Reason  | File Disclosure         |
       | Comment | File Disclosure Comment |
-    Then I can see that disclosure with saved id is in status "Disclosed" on Case Details screen
+    Then I assert that the disclosure with saved ID is in status "Disclosed" on Case Details screen
     And I click on link with text: "Case Details"
-    Then I can see that case is in status "Reported" on Case Details screen
+    Then I assert that the case is in status "Reported" on Case Details screen
     And I am on Main Menu
     And I log out
 
@@ -69,12 +69,12 @@ Feature: 39 File Disclosure Screen
     And I click "File Disclosure" on key action section on Edit Disclosure screen
     Then I assert that reason dropdown have following options on File Disclosure screen:
       | File Disclosure |
-    And I see Comment text area on File Disclosure screen
-    And I can see label with text "Action:"
-    And I can see label with text "File Disclosure"
-    And I can see label with text "*Reason:"
-    And I can see label with text "*Comment:"
-    And I see button with label: "Perform"
-    And I see button with label: "Cancel"
+    And I assert that I see Comment text area on File Disclosure screen
+    And I assert that I can see label with text "Action:"
+    And I assert that I can see label with text "File Disclosure"
+    And I assert that I can see label with text "*Reason:"
+    And I assert that I can see label with text "*Comment:"
+    And I assert that I see button with label: "Perform"
+    And I assert that I see button with label: "Cancel"
     And I am on Main Menu
     And I log out

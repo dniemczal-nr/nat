@@ -9,9 +9,6 @@ import org.openqa.selenium.support.FindBy;
 import static com.netreveal.support.ScenarioDataContainer.Property.caseId;
 
 public class EimSearchCasesPage extends CommonNetRevealPage<EimSearchCasesPage> {
-    public static EimSearchCasesPage initEimSearchCasesPage() {
-        return new EimSearchCasesPage().get();
-    }
 
     @FindBy(xpath = "//select[contains(@id,'DOMAIN')]")
     private WebElement typeSubTypeDropDown;
@@ -42,6 +39,10 @@ public class EimSearchCasesPage extends CommonNetRevealPage<EimSearchCasesPage> 
 
     @FindBy(xpath = "//a[contains(@id,\"SearchCases_CaseDetails\")]")
     private WebElement caseDetailsLabel;
+
+    public static EimSearchCasesPage initEimSearchCasesPage() {
+        return new EimSearchCasesPage().get();
+    }
 
     public void selectFirstCaseAndSaveItsId() {
         waits.waitForElementToBeClickable(By.xpath("(//td[contains(@class, 'SELECT_CASE')])[1]//a"));

@@ -11,9 +11,6 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public class AlertDetailsWlmSwiftBatchPage extends AlertDetailsPage<AlertDetailsWlmSwiftBatchPage> {
-    public static AlertDetailsWlmSwiftBatchPage initAlertDetailsWlmSwiftBatchPage() {
-        return new AlertDetailsWlmSwiftBatchPage().get();
-    }
 
     @FindBy(xpath = "//div[contains(@id,\"outerSection\")][contains(@id,\"MessageDetails\")]")
     private WebElement alertDetailsSection;
@@ -92,6 +89,10 @@ public class AlertDetailsWlmSwiftBatchPage extends AlertDetailsPage<AlertDetails
 
     @FindBy(id = "WLM_AlertDetails_Toolbar_1EIM_Toolbar_Item_1683_button_150")
     private WebElement toolbarMyCases;
+
+    public static AlertDetailsWlmSwiftBatchPage initAlertDetailsWlmSwiftBatchPage() {
+        return new AlertDetailsWlmSwiftBatchPage().get();
+    }
 
     @Override
     public String getAlertsId() {

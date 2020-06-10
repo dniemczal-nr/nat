@@ -11,10 +11,10 @@ Feature: 5 Verify free text search
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
-    Then I verify that the customer: "AMERY MEDLOCK" exists
+    Then I assert that the customer: "AMERY MEDLOCK" exists
     And I am on Main Menu
     And I open menu item: "Back Office->Accounts"
-    And I verify that the account: "PEMBROKE DIEHL-6-19920522" exists
+    And I assert that the account: "PEMBROKE DIEHL-6-19920522" exists
 
   @5-1
   @ignore
@@ -22,8 +22,8 @@ Feature: 5 Verify free text search
   @P1
   Scenario Outline: 5-1 Verify searching for <name> via free text search
     When I search for "<name>" using free text search
-    Then I see "<name>" as "<type>" on search results
-    And I am able to open and close the show more section of the free text search
+    Then I assert that I see "<name>" as "<type>" on search results
+    And I assert that I am able to open and close the show more section of the free text search
     And I am on Main Menu
     And I log out
 

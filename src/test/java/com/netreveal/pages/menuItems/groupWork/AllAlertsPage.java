@@ -7,6 +7,7 @@ import com.netreveal.support.ScenarioDataContainer;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.FindBys;
 
 import java.util.Collections;
 import java.util.LinkedList;
@@ -16,141 +17,162 @@ import static com.netreveal.support.ScenarioDataContainer.Property.*;
 
 public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
-    public static AllAlertsPage initAllAlertsPage() {
-        return new AllAlertsPage().get();
-    }
-
     @FindBy(id = "Search_spanicon")
     private WebElement searchButton;
 
-    @FindBy(xpath = "//select[contains(@id, \"AlertsSearch__DOMAIN_ID\")]")
+    @FindBy(xpath = "//select[contains(@id, 'AlertsSearch__DOMAIN_ID')]")
     private WebElement typeSubTypeDropDown;
 
-    @FindBy(xpath = "//select[contains(@id, \"AlertsSearch__SOURCE_SYSTEM\")]")
+    @FindBy(xpath = "//select[contains(@id, 'AlertsSearch__SOURCE_SYSTEM')]")
     private WebElement alertSourceDropDown;
 
-    @FindBy(xpath = "//select[contains(@id, \"AlertsSearch__ORGUNIT_ID\")]")
+    @FindBy(xpath = "//select[contains(@id, 'AlertsSearch__ORGUNIT_ID')]")
     private WebElement organizationUnitDropDown;
 
-    @FindBy(xpath = "//input[@name=\"SCENARIO\"]")
+    @FindBy(xpath = "//input[@name='SCENARIO']")
     private WebElement scenarioTextboxGeneric;
 
-    @FindBy(xpath = "//input[@name=\"AT_MESSAGE_IDENTIFIER\"]")
+    @FindBy(xpath = "//input[@name='AT_MESSAGE_IDENTIFIER']")
     private WebElement messageIdTextBoxWlm;
 
-    @FindBy(xpath = "//a[contains(@id, \"SupplementaryAttr\")]")
+    @FindBy(xpath = "//a[contains(@id, 'SupplementaryAttr')]")
     private WebElement supplementaryAttributesLabel;
 
-    @FindBy(xpath = "//a[contains(@id, \"SupplementaryAttr\") and img[contains(@src, \"plus\")]]")
+    @FindBy(xpath = "//a[contains(@id, 'SupplementaryAttr') and img[contains(@src, 'plus')]]")
     private WebElement revealSuppAttrButton;
 
-    @FindBy(xpath = "//a[contains(@id, \"LinkedTo\")]")
+    @FindBy(xpath = "//a[contains(@id, 'LinkedTo')]")
     private WebElement linkedToLabel;
 
-    @FindBy(xpath = "//span[contains(@id, \"EIM_buttonSection_14_context_alertEIM_Toolbar_Item_ContextSwitch_Alert\")]")
+    @FindBy(xpath = "//span[contains(@id, 'EIM_buttonSection_14_context_alertEIM_Toolbar_Item_ContextSwitch_Alert')]")
     private WebElement viewButton;
 
-    @FindBy(xpath = "//span[contains(@class, \"ddbutton_menu  iconbutton iconbuttonTopLevel\")]//a[contains"
-            + "(@id, \"dd_icon\")]")
+    @FindBy(xpath = "//span[contains(@class, 'ddbutton_menu  iconbutton iconbuttonTopLevel')]//a[contains"
+            + "(@id, 'dd_icon')]")
     private WebElement showPossibleViewsButton;
 
-    @FindBy(xpath = "//span[contains(@id, \"EIM_buttonSection_14_context_alertEIM_ContextSwitch_Alert_GenEIM_Toolbar_"
-            + "Item_ContextSwitch_Alert\")]")
+    @FindBy(xpath = "//span[contains(@id, 'EIM_buttonSection_14_context_alertEIM_ContextSwitch_Alert_GenEIM_Toolbar_"
+            + "Item_ContextSwitch_Alert')]")
     private WebElement genericViewButton;
 
-    @FindBy(xpath = "//span[contains(@id, \"EIM_buttonSection_14_context_alertWLM_ContextSwitch_Alert_WLMEIM_Toolbar_"
-            + "Item_ContextSwitch_Alert\")]")
+    @FindBy(xpath = "//span[contains(@id, 'EIM_buttonSection_14_context_alertWLM_ContextSwitch_Alert_WLMEIM_Toolbar_"
+            + "Item_ContextSwitch_Alert')]")
     private WebElement watchListManagerViewButton;
 
-    @FindBy(xpath = "//input[@name=\"CREATION_TIMESTAMP_FROM\"]")
+    @FindBy(xpath = "//input[@name='CREATION_TIMESTAMP_FROM']")
     private WebElement createdBetweenFromTextbox;
 
-    @FindBy(xpath = "//input[@name=\"ALERT_IDENTIFIER\"]")
+    @FindBy(xpath = "//input[@name='ALERT_IDENTIFIER']")
     private WebElement alertIdTextBox;
 
-    @FindBy(xpath = "//select[@name=\"ACTIVE_FLAG\"]")
+    @FindBy(xpath = "//select[@name='ACTIVE_FLAG']")
     private WebElement activeInactiveDropDown;
 
-    @FindBy(xpath = "//select[@name=\"STATUS_ID\"]")
+    @FindBy(xpath = "//select[@name='STATUS_ID']")
     private WebElement statusDropDown;
 
-    @FindBy(xpath = "//select[@name=\"AT_DATASOURCE_ID\"]")
+    @FindBy(xpath = "//select[@name='AT_DATASOURCE_ID']")
     private WebElement dataSourceDropDownWlm;
 
-    @FindBy(xpath = "//table[contains(@id,\"interactiveListTable\")]/tbody")
+    @FindBy(xpath = "//table[contains(@id,'interactiveListTable')]/tbody")
     private WebElement alertsTable;
 
-    @FindBy(xpath = "//a[contains(@id,\"interactiveListTable_previous\")]")
+    @FindBy(xpath = "//a[contains(@id,'interactiveListTable_previous')]")
     private WebElement previousPage;
 
-    @FindBy(xpath = "//a[contains(@id,\"interactiveListTable_next\")]")
+    @FindBy(xpath = "//a[contains(@id,'interactiveListTable_next')]")
     private WebElement nextPage;
 
-    @FindBy(xpath = "//div[contains(@id,\"interactiveListTable_processing\")]")
-    private WebElement processingField;
-
-    @FindBy(xpath = "//span[contains(@id,\"CreateNewCaseLinkAlert\")]//img")
+    @FindBy(xpath = "//span[contains(@id,'CreateNewCaseLinkAlert')]//img")
     private WebElement linkToANewCaseButton;
 
-    @FindBy(xpath = "//span[contains(@id,\"LinkToExistingCase\")]")
+    @FindBy(xpath = "//span[contains(@id,'LinkToExistingCase')]")
     private WebElement linkToAnExistingCaseButton;
 
-    @FindBy(xpath = "//span[contains(@id,\"LinkAlertToCurrentCase\")]")
+    @FindBy(xpath = "//span[contains(@id,'LinkAlertToCurrentCase')]")
     private WebElement linkToTheCurrentCaseButton;
 
-    @FindBy(xpath = "//span[contains(@id,\"EIM__AlertsList_AddNote_Popup\")]")
+    @FindBy(xpath = "//span[contains(@id,'EIM__AlertsList_AddNote_Popup')]")
     private WebElement addNoteButton;
 
-    @FindBy(xpath = "//span[contains(@id,\"EIM_MyAlert_Email\")]")
+    @FindBy(xpath = "//span[contains(@id,'EIM_MyAlert_Email')]")
     private WebElement sendEmailButton;
 
-    @FindBy(xpath = "//span[contains(@id,\"EIM_AlertSearchNotify\")]")
+    @FindBy(xpath = "//span[contains(@id,'EIM_AlertSearchNotify')]")
     private WebElement sendNotificationButton;
 
-    @FindBy(xpath = "//span[contains(@id,\"EIM_CreateNewTask\")]")
+    @FindBy(xpath = "//span[contains(@id,'EIM_CreateNewTask')]")
     private WebElement createNewTaskButton;
 
-    @FindBy(xpath = "//span[contains(@id,\"EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1683\")]")
+    @FindBy(xpath = "//span[contains(@id,'EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1683')]")
     private WebElement myCasesButtonToolbar;
 
-    @FindBy(xpath = "//span[contains(@id,\"EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1684\")]")
+    @FindBy(xpath = "//span[contains(@id,'EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1684')]")
     private WebElement createNewCaseButtonToolbar;
 
-    @FindBy(xpath = "//span[contains(@id,\"EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1685\")]")
+    @FindBy(xpath = "//span[contains(@id,'EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1685')]")
     private WebElement myTasksButtonToolbar;
 
-    @FindBy(xpath = "//span[contains(@id,\"EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1686\")]")
+    @FindBy(xpath = "//span[contains(@id,'EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1686')]")
     private WebElement createNewAlertButtonToolbar;
 
-    @FindBy(xpath = "//span[contains(@id,\"EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1688\")]")
+    @FindBy(xpath = "//span[contains(@id,'EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1688')]")
     private WebElement myAlertsButtonToolbar;
 
-    @FindBy(xpath = "//span[contains(@id,\"EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1690\")]")
+    @FindBy(xpath = "//span[contains(@id,'EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1690')]")
     private WebElement myNotificationsButtonToolbar;
 
-    @FindBy(xpath = "//span[contains(@id,\"AssignAlert\")]")
+    @FindBy(xpath = "//span[contains(@id,'AssignAlert')]")
     private WebElement assignButton;
 
-    @FindBy(xpath = "//a[contains(@id,\"interactiveListTable_next\")][contains(@class,\"disabled\")]")
+    @FindBy(xpath = "//a[contains(@id,'interactiveListTable_next')][contains(@class,'disabled')]")
     private WebElement nextPageDisabled;
 
-    @FindBy(xpath = "//a[contains(@id,\"interactiveListTable_previous\")][contains(@class,\"disabled\")]")
+    @FindBy(xpath = "//a[contains(@id,'interactiveListTable_previous')][contains(@class,'disabled')]")
     private WebElement previousPageDisabled;
+
+    @FindBy(xpath = "//input[@title='Alert Identifier']")
+    private WebElement matchingAlertsAlertIdentifierFilter;
+
+    @FindBy(xpath = "//td[contains(@class,'STATUS')][1]")
+    private WebElement firstMatchingAlertsStatus;
+
+    @FindBy(xpath = "//td[contains(@class,'ASSIGNED_TO')][1]")
+    private WebElement firstMatchingAlertsAssignedTo;
+
+    @FindBy(xpath = "//input[contains(@class, \"ui-widget\") and contains(@title, \"Organization Unit\")]")
+    private WebElement orgUnitTextField;
+
+    @FindBy(xpath = "//a[contains(@id, \"interactiveListTable\")]/span[text()=\"+/- Columns\"]")
+    private WebElement showHideColumnsButton;
+
+    @FindBy(xpath = "//a[contains(@id, \"interactiveListTable\")]/span[text()=\"Organization Unit\"]")
+    private WebElement orgUnitButtonOnShowHideColumnsList;
+
+    @FindBy(xpath = "//tr[1]/td[contains(@class,'ALERT_IDENTIFIER')]/a")
+    private WebElement firstAlertIdentifierInAlertsTable;
+
+    @FindBys(@FindBy(xpath = "//td[contains(@class,'ORGUNIT')]"))
+    private List<WebElement> orgUnitValuesInAlertsTable;
+
+    public static AllAlertsPage initAllAlertsPage() {
+        return new AllAlertsPage().get();
+    }
 
     public void clickSearch() {
         searchButton.click();
     }
 
     public List<WebElement> getListOfAlertsSearchResults() {
-        waitForProcessingToFinish();
+        utils.waitForTableProcessingToFinish();
         waits.waitForElementVisibility(alertsTable);
         return alertsTable.findElements(By.xpath(".//tr"));
     }
 
     public boolean isAnyAlertDisplayed() {
-        waitForProcessingToFinish();
+        utils.waitForTableProcessingToFinish();
         waits.waitForElementVisibility(alertsTable);
-        return utils.isElementPresent(By.xpath("//tr[1]/td[contains(@class, \"ALERT_IDENTIFIER\")]/a"));
+        return utils.isElementPresent(By.xpath("//tr[1]/td[contains(@class, 'ALERT_IDENTIFIER')]/a"));
     }
 
     public void fillAllAlertsFields(AllAlerts allAlerts) {
@@ -313,26 +335,18 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         return isPresent;
     }
 
-    public void waitForProcessingToFinish() {
-        try {
-            waits.waitForElementVisibility(processingField, 15);
-            waits.waitForElementInvisibility(processingField);
-        } catch (Exception ignored) {
-        }
-    }
-
     private String getAlertStatus() {
-        return ".//td[contains(@class,\"STATUS\")]";
+        return ".//td[contains(@class,'STATUS')]";
     }
 
     public void openUnlockedAlertWithoutOutcome() {
-        waitForProcessingToFinish();
+        utils.waitForTableProcessingToFinish();
         boolean found = false;
         while (!found) {
             findUnlockedAlertWithoutOutcome(getActualViewName());
-            waits.waitForElementVisibility(By.xpath("//h1[contains(text(), \"EIM: Alert\")]"));
+            waits.waitForElementVisibility(By.xpath("//h1[contains(text(), 'EIM: Alert')]"));
             if (utils.isElementPresent(By.xpath("//div[@class='warning']"))) {
-                driver.findElement(By.xpath("//img[contains(@src, \"back.png\")]")).click();
+                driver.findElement(By.xpath("//img[contains(@src, 'back.png')]")).click();
             } else {
                 found = true;
             }
@@ -347,14 +361,14 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 if (!AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage().isAnyOutcomeProvided()) {
                     break;
                 } else {
-                    driver.findElement(By.xpath("//img[contains(@src, \"back.png\")]")).click();
-                    waitForProcessingToFinish();
+                    driver.findElement(By.xpath("//img[contains(@src, 'back.png')]")).click();
+                    utils.waitForTableProcessingToFinish();
                     tableRows = alertsTable.findElements(By.xpath(".//tr"));
                 }
             }
             if (i == tableRows.size() - 1) {
                 nextPage.click();
-                waitForProcessingToFinish();
+                utils.waitForTableProcessingToFinish();
                 tableRows = alertsTable.findElements(By.xpath(".//tr"));
                 i = 0;
             }
@@ -362,13 +376,13 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void openUnlockedAlertFromAllAlertsScreen() {
-        waitForProcessingToFinish();
+        utils.waitForTableProcessingToFinish();
         boolean found = false;
         while (!found) {
             findUnlockedAlert();
-            waits.waitForElementVisibility(By.xpath("//h1[contains(text(), \"EIM:\")]"));
+            waits.waitForElementVisibility(By.xpath("//h1[contains(text(), 'EIM:')]"));
             if (utils.isElementPresent(By.xpath("//div[@class='warning']"))) {
-                driver.findElement(By.xpath("//img[contains(@src, \"back.png\")]")).click();
+                driver.findElement(By.xpath("//img[contains(@src, 'back.png')]")).click();
             } else {
                 found = true;
             }
@@ -376,7 +390,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void clickOnTheFirstVisibleAlertIdentifierInMatchingAlertsSection() {
-        waitForProcessingToFinish();
+        utils.waitForTableProcessingToFinish();
         waits.waitForElementVisibility(alertsTable);
         alertsTable.findElement(By.xpath(".//td[3]/a")).click();
     }
@@ -390,7 +404,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             }
             if (i == tableRows.size() - 1) {
                 nextPage.click();
-                waitForProcessingToFinish();
+                utils.waitForTableProcessingToFinish();
                 tableRows = alertsTable.findElements(By.xpath(".//tr"));
                 i = 0;
             }
@@ -402,7 +416,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         while (driver.findElements(By.linkText("Assign to me")).isEmpty()) {
             if (!utils.isElementPresent(nextPageDisabled)) {
                 nextPage.click();
-                waitForProcessingToFinish();
+                utils.waitForTableProcessingToFinish();
             } else {
                 can = false;
                 break;
@@ -416,7 +430,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     private boolean isAlertChecked(int rowNum) {
-        return utils.isElementPresent(By.xpath("//tr[" + rowNum + "][contains(@class,\"DTTT_selected selected\")]"));
+        return utils.isElementPresent(By.xpath("//tr[" + rowNum + "][contains(@class,'DTTT_selected selected')]"));
     }
 
     private boolean assignToMeActionIsVisible(int rowNum) {
@@ -428,7 +442,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void checkAlertsUnlockedNotAssignedToGivenAssignee(String assigneeName, int numberOfAlerts) {
-        waitForProcessingToFinish();
+        utils.waitForTableProcessingToFinish();
         scenarioDataContainer.putValue(numberOfAlertsUsed, Integer.toString(numberOfAlerts));
         for (int i = 0; i < numberOfAlerts; i++) {
             checkAlertUnlockedNotAssignedToGivenAssignee(assigneeName);
@@ -446,7 +460,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             }
             if (i == tableRows.size() - 1) {
                 nextPage.click();
-                waitForProcessingToFinish();
+                utils.waitForTableProcessingToFinish();
                 tableRows = alertsTable.findElements(By.xpath(".//tr"));
                 i = 0;
             }
@@ -463,7 +477,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             }
             if (i == tableRows.size() - 1) {
                 nextPage.click();
-                waitForProcessingToFinish();
+                utils.waitForTableProcessingToFinish();
                 tableRows = alertsTable.findElements(By.xpath(".//tr"));
                 i = 0;
             }
@@ -471,7 +485,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void checkUnlockedAlerts(int numberOfAlerts) {
-        waitForProcessingToFinish();
+        utils.waitForTableProcessingToFinish();
         scenarioDataContainer.putValue(numberOfAlertsUsed, Integer.toString(numberOfAlerts));
         for (int i = 0; i < numberOfAlerts; i++) {
             checkUnlockedAlert();
@@ -490,7 +504,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             }
             if (alerts > 0) {
                 previousPage.click();
-                waitForProcessingToFinish();
+                utils.waitForTableProcessingToFinish();
                 checkedRows = listOfCheckedRows();
                 Collections.reverse(checkedRows);
             }
@@ -499,53 +513,35 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     private List<WebElement> listOfCheckedRows() {
-        return driver.findElements(By.xpath("//tr[contains(@class,\"DTTT_selected selected\")]"));
+        return driver.findElements(By.xpath("//tr[contains(@class,'DTTT_selected selected')]"));
     }
 
     public String getUserAssignedToAlert(String alertId) {
-        List<WebElement> tableRows = alertsTable.findElements(By.xpath(".//tr"));
-        String assignedTo = "";
-        for (int i = 0; i < tableRows.size(); i++) {
-            if (tableRows.get(i).findElement(By.xpath(".//td[3]/a")).getText().contains(alertId)) {
-                assignedTo = tableRows.get(i).findElement(By.xpath(".//td[7]")).getText();
-                break;
-            } else if (i == tableRows.size() - 1) {
-                nextPage.click();
-                waitForProcessingToFinish();
-                tableRows = alertsTable.findElements(By.xpath(".//tr"));
-                i = 0;
-            }
-        }
-        return assignedTo;
+        waits.waitForElementVisibility(matchingAlertsAlertIdentifierFilter);
+        utils.fillTextField(matchingAlertsAlertIdentifierFilter, alertId);
+        utils.waitForTableProcessingToFinish();
+        waits.waitForElementVisibility(firstMatchingAlertsAssignedTo, 30);
+        return firstMatchingAlertsAssignedTo.getText();
     }
 
     public String getAssignedAlertStatus(String alertId) {
-        List<WebElement> tableRows = alertsTable.findElements(By.xpath(".//tr"));
-        String status = "";
-        for (int i = 0; i < tableRows.size(); i++) {
-            if (tableRows.get(i).findElement(By.xpath(".//td[3]/a")).getText().contains(alertId)) {
-                status = tableRows.get(i).findElement(By.xpath(getAlertStatus())).getText();
-                break;
-            } else if (i == tableRows.size() - 1) {
-                nextPage.click();
-                waitForProcessingToFinish();
-                tableRows = alertsTable.findElements(By.xpath(".//tr"));
-                i = 0;
-            }
-        }
-        return status;
+        waits.waitForElementVisibility(matchingAlertsAlertIdentifierFilter);
+        utils.fillTextField(matchingAlertsAlertIdentifierFilter, alertId);
+        utils.waitForTableProcessingToFinish();
+        waits.waitForElementVisibility(firstMatchingAlertsStatus,30);
+        return firstMatchingAlertsStatus.getText();
     }
 
     private void findUnlockedAlertWithAssignToMe() {
         List<WebElement> tableRows = alertsTable.findElements(By.xpath(".//tr"));
         for (int i = 0; i < tableRows.size(); i++) {
-            if (isAlertUnlocked(tableRows.get(i)) & assignToMeActionIsVisible(i)) {
+            if (isAlertUnlocked(tableRows.get(i)) && assignToMeActionIsVisible(i)) {
                 alertsTable.findElement(By.xpath(".//tr[" + i + "]/td[7]/a")).click();
                 break;
             }
             if (i == tableRows.size() - 1) {
                 nextPage.click();
-                waitForProcessingToFinish();
+                utils.waitForTableProcessingToFinish();
                 tableRows = alertsTable.findElements(By.xpath(".//tr"));
                 i = 0;
             }
@@ -553,17 +549,17 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void assignAnAlertToMe() {
-        waitForProcessingToFinish();
+        utils.waitForTableProcessingToFinish();
         findUnlockedAlertWithAssignToMe();
     }
 
     public boolean isAnyAlertWithGivenStatusPresent(String status) {
         waits.waitForElementVisibility(alertsTable);
         boolean isPresent = true;
-        while (driver.findElements(By.xpath("//td[contains(text(),\"" + status + "\")]")).isEmpty()) {
+        while (driver.findElements(By.xpath("//td[contains(text(),'" + status + "')]")).isEmpty()) {
             if (!utils.isElementPresent(nextPageDisabled)) {
                 nextPage.click();
-                waitForProcessingToFinish();
+                utils.waitForTableProcessingToFinish();
             } else {
                 isPresent = false;
                 break;
@@ -582,7 +578,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public String getWarningMessageText() {
-        waitForProcessingToFinish();
+        utils.waitForTableProcessingToFinish();
         waits.waitForElementVisibility(getWarning(), 30);
         return getWarning().getText();
     }
@@ -602,18 +598,39 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForElementToBeClickable(organizationUnitDropDown);
     }
 
-    public void openAlertFromAllAlertsScreen() {
-        findFirstAlert();
-    }
-
-    private void findFirstAlert() {
-        waits.waitForElementVisibility(alertsTable);
-        List<WebElement> tableRows = alertsTable.findElements(By.xpath(".//tr"));
-        if (tableRows.size() > 0) {
-            tableRows.get(0).findElement(By.xpath(".//td[3]/a")).click();
-        } else {
-            throw new IllegalStateException("Alerts not found");
+    public void showOrgUnitColumn() {
+        if (!utils.isElementPresent(orgUnitTextField)) {
+            waits.waitForElementToBeClickableAndClick(showHideColumnsButton);
+            waits.waitForElementToBeClickableAndClick(orgUnitButtonOnShowHideColumnsList);
+            utils.waitForTableProcessingToFinish();
         }
     }
 
+    public void filterAlertsByOrgUnit(String orgUnit) {
+        utils.filterSearchResults(orgUnitTextField, orgUnit);
+    }
+
+    private boolean doAlertsOnCurrentPageContainGivenOrgUnit(String orgUnit) {
+        return orgUnitValuesInAlertsTable.stream().map(WebElement::getText)
+                .allMatch(currentOrgUnit -> currentOrgUnit.contains(orgUnit));
+    }
+
+    public boolean doAllAlertsContainGivenOrgUnit(String orgUnit) {
+        boolean orgUnitsMatch = false;
+        waits.waitForElementVisibility(alertsTable);
+        utils.waitForTableProcessingToFinish();
+        while (utils.isElementPresent(firstAlertIdentifierInAlertsTable)) {
+            if (!doAlertsOnCurrentPageContainGivenOrgUnit(orgUnit)) {
+                break;
+            }
+            if (!utils.isElementPresent(nextPageDisabled)) {
+                nextPage.click();
+                utils.waitForTableProcessingToFinish();
+            } else {
+                orgUnitsMatch = true;
+                break;
+            }
+        }
+        return orgUnitsMatch;
+    }
 }

@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public class EimFileDisclosurePage extends CommonNetRevealPage<EimFileDisclosurePage> {
+
     @FindBy(xpath = "//textarea[contains(@id, 'Comment')]")
     private WebElement commentField;
     @FindBy(xpath = "//span[text()= 'Perform']")

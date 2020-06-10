@@ -6,7 +6,6 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
-
 public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManagerPage> {
 
     @FindBy(xpath = "//div[@id='tabs-profiling']//span[@role='presentation']")
@@ -33,6 +32,24 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
     @FindBy(xpath = "//button[contains(@class, 'edit')]")
     private WebElement editConfigurationButton;
 
+    @FindBy(xpath = "//i[contains(@class,\"copy\")]")
+    private WebElement copyConfigurationButton;
+
+    @FindBy(xpath = "//span[contains(text(),\"Create copy\")]")
+    private WebElement createCopyButton;
+
+    @FindBy(xpath = "//span[contains(text(),\"Finish Editing\")]")
+    private WebElement finishEditingButton;
+
+    @FindBy(xpath = "//a[contains(text(),\"Back to Configurations\")]")
+    private WebElement backToConfigurationsButton;
+
+    @FindBy(xpath = "//button[@title=\"Set Configuration to Production\"]")
+    private WebElement setConfigurationToProductionButton;
+
+    @FindBy(xpath = "//span[contains(text(),\"Set to production\")]")
+    private WebElement setToProductionButton;
+
     public static AmlScenarioManagerPage initScenarioManagerPage() {
         return new AmlScenarioManagerPage().get();
     }
@@ -40,6 +57,14 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
     public String getForTheDataLabel() {
         waits.waitForElementVisibility(forTheDataLabel);
         return forTheDataLabel.getText().trim();
+    }
+
+    public void promoteTheLatestConfigurationFromDevelopmentToProduction() {
+        waitForProcessingToFinish();
+        openTab("Development");
+        selectLatestConfiguration();
+        waits.waitForElementToBeClickableAndClick(setConfigurationToProductionButton);
+        waits.waitForElementToBeClickableAndClick(setToProductionButton);
     }
 
     public String getScenarioAppliesToDataLabels() {
@@ -93,6 +118,16 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
         }
     }
 
+    private void selectConfigurationInProduction() {
+        waitForProcessingToFinish();
+        waits.waitForElementToBeClickable(By.xpath("//td[4]"));
+        configurationTableBody.findElements(By.xpath("./tr[not(contains(@class, 'cs-detail-row collapse'))]"))
+                .stream()
+                .filter(row -> row.getText().contains("In production"))
+                .findFirst().orElseThrow(() -> new IllegalStateException("Configuration not found"))
+                .findElement(By.xpath("./td[1]//div")).click();
+    }
+
     public void openLatestConfiguration() {
         sortConfigurationTable("Modification Date", "desc");
         waitForProcessingToFinish();
@@ -108,6 +143,16 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
                 break;
             }
         }
+    }
+
+    private void selectLatestConfiguration() {
+        sortConfigurationTable("Modification Date", "desc");
+        waitForProcessingToFinish();
+        waits.waitForElementToBeClickable(By.xpath("//td[4]"));
+        configurationTableBody.findElements(By.xpath("./tr[not(contains(@class, 'cs-detail-row collapse'))]"))
+                .stream()
+                .findFirst().orElseThrow(() -> new IllegalStateException("Configuration not found"))
+                .findElement(By.xpath("./td[1]//div")).click();
     }
 
     private void sortConfigurationTable(String columnText, String order) {
@@ -126,7 +171,8 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
     }
 
     public void selectFieldFromPanel(String fieldText, String panel, String tab) {
-        panel = WordUtils.capitalizeFully(panel.toUpperCase().replaceAll("FOR EACH", "").replace("RECORD", "")).trim();
+        panel = WordUtils.capitalizeFully(panel.toUpperCase().replaceAll("FOR EACH", "")
+                .replace("RECORD", "")).trim();
         String fieldsXPath = String.format("//div[@id=\"collapse-%s-accordion-%s\"]//div//ul", panel, tab);
         waits.waitForElementVisibility(By.xpath(fieldsXPath));
         WebElement field = driver.findElement(By.xpath(fieldsXPath + "//li//a[text()='" + fieldText + "']"));
@@ -145,6 +191,26 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
             waits.waitForElementToBeClickableAndClick(editConfigurationButton);
             waitForProcessingToFinish();
         }
+    }
+
+    public void finishEditing() {
+        waitForProcessingToFinish();
+        if (utils.isElementPresent(finishEditingButton)) {
+            waits.waitForElementToBeClickableAndClick(finishEditingButton);
+            waitForProcessingToFinish();
+        }
+    }
+
+    public void goBackFromEditingToConfigurations() {
+        waits.waitForElementToBeClickableAndClick(backToConfigurationsButton);
+    }
+
+    public void copyCopyConfigurationInProduction() {
+        waits.waitForElementVisibility(configurationTableBody);
+        selectConfigurationInProduction();
+        waits.waitForElementToBeClickableAndClick(copyConfigurationButton);
+        waits.waitForElementToBeClickableAndClick(createCopyButton);
+        waitForProcessingToFinish();
     }
 
     private void waitForProcessingToFinish() {

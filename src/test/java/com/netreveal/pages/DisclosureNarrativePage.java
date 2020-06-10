@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public class DisclosureNarrativePage extends CommonNetRevealPage<DisclosureNarrativePage> {
+
     @FindBy(xpath = "//select[contains(@id, 'SCRIPT')]")
     private WebElement editScript;
 

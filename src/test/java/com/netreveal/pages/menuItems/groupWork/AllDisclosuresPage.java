@@ -5,9 +5,9 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
 public class AllDisclosuresPage extends CommonNetRevealPage<AllDisclosuresPage> {
-    public static AllDisclosuresPage initAllDisclosuresPage() {
-        return new AllDisclosuresPage().get();
-    }
+
+    @FindBy(xpath = "//select[contains(@id,\"ORGUNIT_CODE\")]")
+    private WebElement organizationUnitDropdown;
 
     @FindBy(xpath = "//span[contains(@id, \"DFRM_buttonSection_14_context_dfrmDFRM_Toolbar_Item_ContextSwitch_DFRM\")]")
     private WebElement viewButton;
@@ -26,9 +26,6 @@ public class AllDisclosuresPage extends CommonNetRevealPage<AllDisclosuresPage> 
 
     @FindBy(xpath = "//a[contains(@id, \"SearchDiscSupplementary\") and img[contains(@src, \"plus\")]]")
     private WebElement revealSuppAttrButton;
-
-    @FindBy(xpath = "//select[contains(@id,\"ORGUNIT_CODE\")]")
-    private WebElement organizationUnitDropdown;
 
     private String getActualViewName() {
         waits.waitForElementVisibility(viewButton);
@@ -55,18 +52,15 @@ public class AllDisclosuresPage extends CommonNetRevealPage<AllDisclosuresPage> 
         }
     }
 
+    public static AllDisclosuresPage initAllDisclosuresPage() {
+        return new AllDisclosuresPage().get();
+    }
+
     public void chooseElementFromOrgUnit(String value) {
         utils.selectElementByVisibleText(organizationUnitDropdown, value);
     }
 
     public int getNumberOfElementsFromOrgUnitDropdown() {
         return utils.getNumberOfDropdownElements(organizationUnitDropdown);
-    }
-
-    public void locateOrgUnitDropdown() {
-        if (utils.isElementPresent(revealSuppAttrButton)) {
-            revealSuppAttrButton.click();
-        }
-        waits.waitForElementToBeClickable(organizationUnitDropdown);
     }
 }

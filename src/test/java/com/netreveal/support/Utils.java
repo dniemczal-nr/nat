@@ -14,16 +14,21 @@ import net.schmizz.sshj.transport.verification.PromiscuousVerifier;
 import net.schmizz.sshj.xfer.FileSystemFile;
 import org.apache.commons.configuration.PropertiesConfiguration;
 import org.apache.commons.io.FileUtils;
-import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.WrapsElement;
+import org.openqa.selenium.*;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.Select;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
+import java.io.*;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.time.LocalDate;
+import java.util.*;
+import java.util.stream.Collectors;
+import java.util.NoSuchElementException;
 import javax.jms.*;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
@@ -35,13 +40,6 @@ import javax.xml.transform.stream.StreamResult;
 import javax.xml.xpath.XPath;
 import javax.xml.xpath.XPathConstants;
 import javax.xml.xpath.XPathFactory;
-import java.io.*;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.time.LocalDate;
-import java.util.*;
-import java.util.stream.Collectors;
 
 import static com.util.Config.getNordeaQaPassword;
 import static com.util.Config.getNordeaQaUsername;
@@ -49,8 +47,9 @@ import static java.lang.Thread.sleep;
 
 public class Utils extends BasePage<Utils> {
 
-    private Hashtable<String, String> replacementContainer = new Hashtable<>();
     private Waits waits = new Waits();
+
+    private Hashtable<String, String> replacementContainer = new Hashtable<>();
 
     public static List<Map<String, String>> getMapsFromTable(WebElement table, WebElement tableHead) {
         List<Map<String, String>> rows = new LinkedList<>();
@@ -82,10 +81,6 @@ public class Utils extends BasePage<Utils> {
             columnIndex += 1;
         }
         return row;
-    }
-
-    public static String prepareListToSqlInStatement(List<String> list) {
-        return String.format("('%s')", String.join("','", list));
     }
 
     public String getVariable(String variable) {
@@ -153,9 +148,7 @@ public class Utils extends BasePage<Utils> {
         List<String> menuPath = new ArrayList<>(Arrays.asList(menuOption.split("->")));
         for (int i = 0; i <= menuPath.size() - 1; i++) {
             if (i == 0) {
-                waits.waitForElementToBeClickable(By.linkText(menuPath.get(i)));
-                WebElement menuElement = driver.findElement(By.linkText(menuPath.get(i)));
-                clickActionForElement(menuElement, menuPath.get(i + 1));
+                waits.waitForElementToBeClickableAndClick(By.linkText(menuPath.get(i)));
             } else {
                 By submenuItem = (By.xpath("//li[a[contains(text(),\"" + menuPath.get(i - 1) + "\")]]"
                         + "//li[a[contains(text(),\"" + menuPath.get(i) + "\")]]/a"));
@@ -175,9 +168,7 @@ public class Utils extends BasePage<Utils> {
         List<String> menuPath = new ArrayList<>(Arrays.asList(menuOption.split("->")));
         for (int i = 0; i <= menuPath.size() - 1; i++) {
             if (i == 0) {
-                waits.waitForElementToBeClickable(By.linkText(menuPath.get(i)), timeout);
-                WebElement menuElement = driver.findElement(By.linkText(menuPath.get(i)));
-                clickActionForElement(menuElement, menuPath.get(i + 1), timeout);
+                waits.waitForElementToBeClickableAndClick(By.linkText(menuPath.get(i)), timeout);
             } else {
                 By submenuItem = (By.xpath("//li[a[contains(text(),\"" + menuPath.get(i - 1) + "\")]]"
                         + "//li[a[contains(text(),\"" + menuPath.get(i) + "\")]]/a"));
@@ -384,6 +375,10 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
+    public boolean isTabVisible(String tabName) {
+        return isElementPresent(new By.ByLinkText(tabName));
+    }
+
     public void unzip(String source, String destination, String password) {
         try {
             ZipFile zipFile = new ZipFile(source);
@@ -500,12 +495,6 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
-    public void toogleCheckbox(WebElement checkbox, boolean state) {
-        if (state != checkbox.isSelected()) {
-            checkbox.click();
-        }
-    }
-
     public void waitForTableProcessingToFinish() {
         String tableProcessing = ".//div[contains(@class, \"dataTables_processing\")]";
         try {
@@ -568,5 +557,43 @@ public class Utils extends BasePage<Utils> {
             }
         }
         return commonRows;
+    }
+
+    public void filterSearchResults(WebElement textField, String value) {
+        waitForTableProcessingToFinish();
+        waits.waitForElementToBeClickable(textField);
+        fillTextField(textField, value);
+        textField.sendKeys(Keys.RETURN);
+        waitForTableProcessingToFinish();
+    }
+
+    public int getNumberOfBrowserTabs() {
+        return driver.getWindowHandles().size();
+    }
+
+    public List<String> getListOfUrlOfOpenedBrowserTabs(String desiredTitle) {
+        List<String> urls = new ArrayList<>();
+        String url;
+        for (String windowHandle : driver.getWindowHandles()) {
+            driver.switchTo().window(windowHandle);
+            url = driver.getCurrentUrl();
+            System.out.println(url);
+            if (url.contains(desiredTitle)) {
+                urls.add(url);
+            }
+        }
+        return urls;
+    }
+
+    public void clickOnBrowserTabWithTitle(String title) {
+        String getTitle;
+        for (String windowHandle : driver.getWindowHandles()) {
+            driver.switchTo().window(windowHandle);
+            getTitle = driver.getTitle();
+            System.out.println(getTitle);
+            if (getTitle.contains(title)) {
+                break;
+            }
+        }
     }
 }
