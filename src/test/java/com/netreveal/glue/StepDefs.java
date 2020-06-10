@@ -3077,7 +3077,7 @@ public class StepDefs {
 
     @When("^I open audit log on Case Details screen$")
     public void iOpenAuditLogOnCaseDetailsScreen() {
-                caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.openAuditLog();
     }
 
