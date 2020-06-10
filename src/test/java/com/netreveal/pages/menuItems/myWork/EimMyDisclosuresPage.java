@@ -67,8 +67,6 @@ public class EimMyDisclosuresPage extends CommonNetRevealPage<EimMyDisclosuresPa
 
     public void openCaseBySavedName() throws Exception {
         waits.waitForElementVisibility(disclosureTable);
-        System.out.println("CASE NAME");
-        System.out.println(scenarioDataContainer.getValue(caseName));
         disclosureTable.findElement(By.xpath("//td[contains(@class, 'caseName')]//a[text()='"
                 + scenarioDataContainer.getValue(caseName) + "']")).click();
     }
