@@ -105,7 +105,9 @@ Feature: 26 Case Details Screen
       | Name              | testMinorGroupAmlSa       |
       | Type/Sub-Type     | AML - Suspicious Activity |
       | Organization Unit | Nordea Bank Finland       |
-    Then I assert that there is an entry with "Link to a New Minor Group" action and "testMinorGroupAmlSa" comment in Audit Log on Case Details screen
+    And I open audit log on Case Details screen
+    And I search for entry with "Link to a New Minor Group" action on Case Audit Log screen
+    Then I assert that an entry with "Linking Case(s) to Minor Group 'testMinorGroupAmlSa'" comment is present on Case Audit Log screen
     When I am on Main Menu
     And I open menu item: "Group Work->All Minor Groups"
     And I provide and submit a search criteria on All Minor Groups screen:

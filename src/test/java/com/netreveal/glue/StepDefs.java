@@ -1,6 +1,7 @@
 package com.netreveal.glue;
 
 import com.netreveal.pages.*;
+import com.netreveal.pages.Other.CaseAuditLogPage;
 import com.netreveal.pages.alertDetailsPages.AlertDetailsAmlManualPage;
 import com.netreveal.pages.alertDetailsPages.AlertDetailsAmlPage;
 import com.netreveal.pages.alertDetailsPages.AlertDetailsPage;
@@ -123,6 +124,7 @@ public class StepDefs {
     private UserPage userPage;
     private UserRoleDetailsPage userRoleDetailsPage;
     private SharedListManagementPage sharedListManagementPage;
+    private CaseAuditLogPage caseAuditLogPage;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -3073,12 +3075,24 @@ public class StepDefs {
         searchEimUserPage.chooseFirstMatchedUser();
     }
 
-    @Then("^I assert that there is an entry with \"(.*)\" action and \"(.*)\" comment in Audit Log on Case Details "
-            + "screen$")
-    public void iAssertThatThereIsAnEntryWithActionAndCommentInAuditLogOnCaseDetailsScreen(String auditLogAction,
-                                                                                        String partialCommentValue) {
+    @When("^I open audit log on Case Details screen$")
+    public void iOpenAuditLogOnCaseDetailsScreen() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        assertThat(caseDetailsPage.getAuditLogCommentValueByAuditLogAction(auditLogAction))
-                .contains(partialCommentValue);
+        caseDetailsPage.openAuditLog();
+    }
+
+    @When("^I search for entry with \"(.*)\" action on Case Audit Log screen$")
+    public void iSearchForEntryWithActionOnCaseAuditLogScreen(String auditLogAction) {
+        caseAuditLogPage = CaseAuditLogPage.initCaseAuditLogPage();
+        caseAuditLogPage.searchForAuditLogEntryByAuditLogAction(auditLogAction);
+    }
+
+    @Then("^I assert that an entry with \"(.*)\" comment is present on Case Audit Log screen$")
+    public void iAssertThatAnEntryWithCommentIsPresentOnCaseAuditLogScreen(String auditLogComment) {
+        caseAuditLogPage = CaseAuditLogPage.initCaseAuditLogPage();
+
+        System.out.println(caseAuditLogPage.getListOfAuditLogComments());
+
+        assertThat(caseAuditLogPage.getListOfAuditLogComments()).contains(auditLogComment);
     }
 }
