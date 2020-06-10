@@ -88,7 +88,8 @@ Feature: 4 Manually create an alert
   @Functional
   @NetReveal
   @P2
-  Scenario: Verify possibility of manually creating an alert in EIM from My Alerts 
+  @EBE000320-1929
+  Scenario: Verify possibility of manually creating an alert in EIM from My Alerts and linking it to an existing case
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Alert"
@@ -104,7 +105,6 @@ Feature: 4 Manually create an alert
     And I search for cases with following data on Eim Search Cases screen:
       | field         | value                  |
       | Type/Sub-Type | Filtering Transactions |
-      | Case Name     | %[%                    |
     And I select first case and save it's identifier on Eim Search Cases screen
     And I get case name by case identifier from Database
     And I add comment in Action Comment Section and click Save button
