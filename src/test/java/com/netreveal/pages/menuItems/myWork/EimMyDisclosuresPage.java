@@ -81,9 +81,9 @@ public class EimMyDisclosuresPage extends CommonNetRevealPage<EimMyDisclosuresPa
     public boolean isColumnAndValuesInAscOrder(String columnName) {
         boolean isOrdered;
         switch (columnName) {
-            case "Create Date":
+            case "Date Created":
                 isOrdered = isColumnOrdered(dateCreatedHeader);
-                isOrdered &= utils.getDatesInAscOrder(dateCreatedColumnsValues, "DD/MM/yyyy")
+                isOrdered &= utils.getDatesInAscOrder(dateCreatedColumnsValues, "dd/MM/yyyy")
                         .equals(utils.getListOfWebElementText(dateCreatedColumnsValues));
                 break;
             default:

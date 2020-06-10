@@ -69,4 +69,4 @@ Feature: 44 Previous Disclosures Screen
     When I log into NetReveal as "mlro"
     And I am on Main Menu
     And I open menu item: "My Work->My Disclosures->Previous"
-    Then I see that disclosures are in asc order by "Create Date" column on My Previous Disclosures screen
+    Then I see that disclosures are in asc order by "Date Created" column on My Previous Disclosures screen
