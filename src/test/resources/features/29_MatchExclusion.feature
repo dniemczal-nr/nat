@@ -250,13 +250,13 @@ Feature: 29 Match Exclusion
       | List Entity ID       | *                 |
       | Watchlist Expression | Ramchandra Gandhi |
     And I add new rule to previously created match exclusion rule set:
-      | field                | value            |
-      | Name                 | any              |
-      | Match Exclusion Term | Stojan Zupljanin |
-      | List                 | FACTIVA PFA      |
-      | List Index           | All              |
-      | List Entity ID       | *                |
-      | Watchlist Expression | Stojan Zupljanin |
+      | field                | value       |
+      | Name                 | any         |
+      | Match Exclusion Term | Zulkarnaen  |
+      | List                 | FACTIVA PFA |
+      | List Index           | All         |
+      | List Entity ID       | *           |
+      | Watchlist Expression | Zulkarnaen  |
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Match Exclusion->Reload Match Exclusion Configuration"
     Then I reload match exclusion configuration
