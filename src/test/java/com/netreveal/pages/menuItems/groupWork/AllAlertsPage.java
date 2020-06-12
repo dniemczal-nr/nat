@@ -522,10 +522,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         if (checkIfAlertsAreFound(numberOfAlerts)) {
             for (int i = 1; i <= numberOfAlerts; i++) {
                 By firstAlert = By.xpath("(//td[contains(concat(' ',normalize-space(@class),' '),"
-                        + "'check')]/a)[1]");
+                        + "'check')]/label)[3]");
                 By firstNotLockedAlert = By.xpath("(//table[contains(@id, 'AlertsSearchResults')]//tbody"
                         + "//tr[not(child::td/child::img)]//td[contains(concat(' ',normalize-space(@class),' '),"
-                        + "'check')]/a)[" + i + "]");
+                        + "'check')]/label)[" + i + "]");
 
                 waits.waitForElementToBeClickable(firstAlert);
                 while (!utils.isElementPresent(firstNotLockedAlert)) {
