@@ -519,12 +519,19 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void selectCheckBoxesForFirstAlerts(int numberOfAlerts) {
-        processingWait();
         if (checkIfAlertsAreFound(numberOfAlerts)) {
             for (int i = 1; i <= numberOfAlerts; i++) {
-                WebElement alertCheck = driver.findElement(
-                        By.xpath("(//input/ancestor::td[@class = ' check'])[" + i + "]"));
-                waits.waitForElementToBeClickableAndClick(alertCheck);
+                By firstAlert = By.xpath("(//td[contains(concat(' ',normalize-space(@class),' '),"
+                        + "'check')]/a)[1]");
+                By firstNotLockedAlert = By.xpath("(//table[contains(@id, 'AlertsSearchResults')]//tbody"
+                        + "//tr[not(child::td/child::img)]//td[contains(concat(' ',normalize-space(@class),' '),"
+                        + "'check')]/a)[" + i + "]");
+
+                waits.waitForElementToBeClickable(firstAlert);
+                while (!utils.isElementPresent(firstNotLockedAlert)) {
+                    waits.waitForElementToBeClickableAndClick(nextResultPage);
+                }
+                waits.waitForElementToBeClickableAndClick(firstNotLockedAlert);
             }
         } else {
             throw new IllegalStateException("Search did not return at least " + numberOfAlerts + " rows.");

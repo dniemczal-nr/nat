@@ -51,11 +51,11 @@ Feature: As a CoE Alert Investigator I want to be able to enter a comment when c
       | field                  | value      |
       | Performed Between From | 01/01/2000 |
     Then I assert that elements are displayed on list table on Alert Audit Log page:
-      | field        | value                                                 |
-      | Comment      | Alert Closed, AT test comment                         |
-      | Performed By | Coe Investigator_AT                                   |
-      | Action       | Close                                                 |
-      | From Status  | Escalated                                             |
-      | To Status    | Closed L2                                             |
-      | Reason       | No further investigation required                     |
+      | field        | value                         |
+      | Comment      | Alert Closed, AT test comment |
+      | Performed By | Coe Investigator_AT           |
+      | Action       | Close                         |
+      | From Status  | Escalated                     |
+      | To Status    | Closed L2                     |
+      | Reason       | Alert Closed                  |
     And I log out
