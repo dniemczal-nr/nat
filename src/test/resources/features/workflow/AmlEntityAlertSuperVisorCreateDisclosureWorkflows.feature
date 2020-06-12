@@ -54,5 +54,5 @@ Feature: To check if privilege to unlink alert for CoE Supervisor is visible
       | To Status    | Reported                |
       | Reason       | Disclosure determined   |
     When I click on Case Details button on Case Details page
-    Then I assert that case is assigned to " " on Case Details page
+    Then I assert that case is assigned to "AML Investigator_AT" on Case Details page
     And I log out

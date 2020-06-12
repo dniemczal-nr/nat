@@ -182,9 +182,9 @@ Feature: As a Local Entity Supervisor I want to perform actions for CDD/ODD aler
     And I log out
 
     Examples:
-      | Type/Sub-Type             | Action                     | Screen ID            | Screen ID2               |
-      | CDD - Customer Acceptance | Link alert to new CDD Case | CDD_Case_CreateCDDCA | CDD__iCddCaseDetails_v41 |
-      | CDD - ODD                 | Link alert to a new case   | EIM__CreateCaseStep1 | CDD__iCddTlCaseDetails   |
+      | Type/Sub-Type             | Action                       | Screen ID            | Screen ID2               |
+      | CDD - Customer Acceptance | Link alert to new CDD Case   | CDD_Case_CreateCDDCA | CDD__iCddCaseDetails_v41 |
+      | CDD - ODD                 | Link alert to a ODD new case | EIM__CreateCaseStep1 | CDD__iCddTlCaseDetails   |
 
   @helper
   Scenario: As local CDD Investigator I set new CDD alert to be ready for review

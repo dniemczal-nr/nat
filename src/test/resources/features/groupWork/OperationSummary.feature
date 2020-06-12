@@ -78,8 +78,6 @@ Feature: Tests changes on Alert Details screen - operation summary
       | dropdown name                 | dropdown option |
       | Create New Case                | AML - Insurance  |
       | Create New Alert               | AML - Insurance  |
-      | Link alert(s) to a new case    | AML - Insurance  |
-      | Create an Alert on Transaction | AML - Insurance  |
     And I assert that dropdown does not contain option with text on Operation Alert Details page
       | dropdown name             | dropdown option |
       | Go back to Alert->Subjects | Counterparties   |
@@ -111,7 +109,6 @@ Feature: Tests changes on Alert Details screen - operation summary
       | drop down name                        | drop down option |
       | Create New Case                       | AML - Insurance  |
       | Create New Alert                      | AML - Insurance  |
-      | Create a new Case on this transaction | AML - Insurance  |
     And I assert that dropdown does not contain option with text on Operation Case Details page
       | drop down name             | drop down option |
       | Go back to Alert->Subjects | Counterparties   |
