@@ -41,8 +41,7 @@ public class CddCaseDetailsPage extends CommonNetRevealPage<CddCaseDetailsPage> 
     @FindBy(xpath = "//form[contains(@name, 'Actions')]/div/div")
     private WebElement keyActionsButtonsSections;
 
-    @FindBy(xpath = "//div[contains(@id, 'CaseDetails']//span[contains(concat(' ',normalize-space(@class),' '),"
-            + "'pairRight fieldspan_EIM_CaseSummary_Identifier ')]")
+    @FindBy(xpath = "//span[contains(@class, 'CaseSummary_Identifier')]//span")
     private WebElement caseIdField;
 
     @FindBy(xpath = "//span[contains(@class, 'AssignedTo')]/span")
