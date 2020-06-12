@@ -23,7 +23,7 @@ Feature: Check if Case Type filtering have defined variables
       | field           | value      |
       | Case Identifier | %1%        |
       | Case Type       | PEP        |
-      | Source Type     | WLM SL     |
+      | Source Type     | WLM RT     |
     And I provide and submit a search criteria on Wlm Cases page:
       | field           | value      |
       | Case Identifier | %1%        |
