@@ -18,9 +18,7 @@ import com.netreveal.pages.menuItems.myWork.*;
 import com.netreveal.pages.menuItems.scenarioManagerAMLSuspiciousActivity.AmlScenarioManagerPage;
 import com.netreveal.pages.menuItems.scenarioManagerAMLSuspiciousActivity.SharedListManagementPage;
 import com.netreveal.pages.menuItems.servicesManager.SendTestMessagePage;
-import com.netreveal.pages.menuItems.watchlistManager.BatchProcessingPage;
-import com.netreveal.pages.menuItems.watchlistManager.DowJonesPFAPage;
-import com.netreveal.pages.menuItems.watchlistManager.StandardListsPage;
+import com.netreveal.pages.menuItems.watchlistManager.*;
 import com.netreveal.pages.userPages.UserDetailsPage;
 import com.netreveal.pages.userPages.UserGroupDetailsPage;
 import com.netreveal.pages.userPages.UserRoleDetailsPage;
@@ -28,6 +26,7 @@ import com.netreveal.pages.workflowsRelatedPages.EimApproveDisclosurePage;
 import com.netreveal.pages.workflowsRelatedPages.EimDeclineDisclosurePage;
 import com.netreveal.pages.workflowsRelatedPages.EimSubmitDisclosureForReworkPage;
 import com.netreveal.support.*;
+import com.netreveal.support.pages.MatchExclusionRuleSet;
 import com.netreveal.support.pages.User;
 import cucumber.api.DataTable;
 import cucumber.api.java.en.Given;
@@ -105,6 +104,7 @@ public class StepDefs {
     private ManageQueuesPage manageQueuesPage;
     private ManageSubscribersPage manageSubscribersPage;
     private ManageWorkflowRulesPage manageWorkflowRulesPage;
+    private MatchExclusionRulesPage matchExclusionRulesPage;
     private MinorGroupDetailsPage minorGroupDetailsPage;
     private MyActiveAlertsPage myActiveAlertsPage;
     private MyActiveCasesPage myActiveCasesPage;
@@ -116,6 +116,7 @@ public class StepDefs {
     private SentNotificationsPage sentNotificationsPage;
     private SimpleSupport simpleSupport;
     private StandardListsPage standardListsPage;
+    private ReloadMatchExclusionConfigurationPage reloadMatchExclusionConfigurationPage;
     private TransactionWorklistPage transactionWorklistPage;
     private TransactionWorklistPreferencesPage transactionWorklistPreferencesPage;
     private UserDetailsPage userDetailsPage;
@@ -705,8 +706,7 @@ public class StepDefs {
     public void iOpenTheFirstNotLockedAlertFromTheSearchResultsListOnAllAlertsScreen() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.openUnlockedAlertFromAllAlertsScreen();
-        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
-        assertThat(commonNetRevealPage.isWarningOrErrorMsgDisplayed()).isFalse();
+        assertThat(allAlertsPage.isWarningOrErrorMsgDisplayed()).isFalse();
     }
 
     @When("^I switch My Alerts screen view to \"(.*)\"$")
@@ -3080,5 +3080,161 @@ public class StepDefs {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.getAuditLogCommentValueByAuditLogAction(auditLogAction))
                 .contains(partialCommentValue);
+    }
+
+    @Given("^Following checks don't exists in database:$")
+    public void followingChecksDonTExistsInDatabase(DataTable dataTable) throws SQLException {
+        List<String> checks = dataTable.asList(String.class);
+        List<String> dbChecks = Queries.getChecksDefinitionsByCheckNames(checks);
+        assertThat(dbChecks).isEmpty();
+    }
+
+    @When("^I create CFTM checks:$")
+    public void iCreateCFTMChecks(DataTable dataTable) throws SQLException {
+        List<Map<String, String>> maps = dataTable.asMaps(String.class, String.class);
+        for (Map<String, String> map : maps) {
+            assertThat(map.values().contains(null)).isFalse();
+            Queries.createCheck(map.get("Check Name"), map.get("Description Key"), map.get("Field Name"));
+        }
+    }
+
+    @When("^I rebuild FACTIVA PFA indexes$")
+    public void iRebuildFactivaPfaIndexes() throws SQLException {
+        Queries.rebuildFactivaIndexes();
+    }
+
+    @When("^I update wlm cache state$")
+    public void iUpdateWlmCacheState() throws SQLException {
+        Queries.updateWlmCache();
+    }
+
+    @Then("^Following checks exist in database:$")
+    public void followingChecksExistInDatabase(DataTable dataTable) throws SQLException {
+        List<String> checks = dataTable.asList(String.class);
+        List<String> dbChecks = Queries.getChecksDefinitionsByCheckNames(checks);
+        assertThat(dbChecks).containsAllIn(checks);
+    }
+
+    @Then("^I see a match in All Matches section with Check Name \"(.*)\" that Match Data column contains \"(.*)\"$")
+    public void iSeeAMatchInAllMatchesSectionWithCheckNameThatMatchDataColumnContains(String checkName, String match) {
+        AlertDetailsWlmSwiftPage alertDetails = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        List<Map<String, String>> data = Utils.getMapsFromTable(alertDetails.getAllMatchesTable(),
+                alertDetails.getAllMatchesTableHead());
+        boolean anyMatch = data.stream().anyMatch(row -> row.get("Match Data").contains(match)
+                && row.get("Check Name").equals(checkName));
+        assertThat(anyMatch).isTrue();
+    }
+
+    @Then("^I see a match in All Matches section with Check Name \"(.*)\" that Match Exclusion column equals \"(.*)\"$")
+    public void iSeeAMatchInAllMatchesSectionWithCheckNameThatMatchExclusionColumnEquals(
+            String checkName, String matchExclusion) {
+        AlertDetailsWlmSwiftPage alertDetails = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        List<Map<String, String>> data = Utils.getMapsFromTable(alertDetails.getAllMatchesTable(),
+                alertDetails.getAllMatchesTableHead());
+        boolean anyMatch = data.stream().anyMatch(row -> row.get("Match Exclusions").equals(matchExclusion)
+                && row.get("Check Name").equals(checkName));
+        assertThat(anyMatch).isTrue();
+    }
+
+    @Then("^I see that alert match score is equal to \"(.*)\" in the database:$")
+    public void iSeeThatAlertMatchScoreIsEqualToInTheDatabase(String matchScore, DataTable dataTable)
+            throws SQLException {
+        List<Map<String, String>> queryArgs = dataTable.asMaps(String.class, String.class);
+        for (Map<String, String> args : queryArgs) {
+            double alertScore = Queries.getWlmAlertMatchScore(args.get("Message Id"),
+                    args.get("Check Name"), args.get("Match Data"));
+            assertThat(alertScore).isEqualTo(Double.valueOf(matchScore));
+        }
+    }
+
+    @Then("^I don't see a match in All Matches section with Check Name \"(.*)\""
+            + " that Match Data column contains \"(.*)\"$")
+    public void iDonTSeeAMatchInAllMatchesSectionWithCheckNameThatMatchDataColumnContains(
+            String checkName, String matchData) {
+        AlertDetailsWlmSwiftPage alertDetails = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        List<Map<String, String>> data = Utils.getMapsFromTable(alertDetails.getAllMatchesTable(),
+                alertDetails.getAllMatchesTableHead());
+        boolean noneMatch = data.stream().noneMatch(row -> row.get("Match Data").equals(matchData)
+                && row.get("Check Name").equals(checkName));
+        assertThat(noneMatch).isTrue();
+    }
+
+    @When("^I create match exclusion rule set and save its name:$")
+    public void iCreateMatchExclusionRuleSetAndSaveItsName(DataTable dataTable) {
+        matchExclusionRulesPage = MatchExclusionRulesPage.initMatchExclusionRulesPage();
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setMatchExclusionRuleSet(dataTable.asMaps(String.class, String.class));
+        MatchExclusionRuleSet meRuleSet = simpleSupport.getMatchExclusionRuleSet();
+        matchExclusionRulesPage.createNewRuleSet(meRuleSet);
+        ScenarioDataContainer.getInstance().putValue(meRuleSetName, meRuleSet.getName());
+    }
+
+    @When("^I add new rule to previously created match exclusion rule set:$")
+    public void iAddNewRuleToPreviouslyCreatedMatchExclusionRuleSet(DataTable dataTable) throws Exception {
+        matchExclusionRulesPage = MatchExclusionRulesPage.initMatchExclusionRulesPage();
+        matchExclusionRulesPage.selectRuleSetByName(ScenarioDataContainer.getInstance().getValue(meRuleSetName));
+        simpleSupport.setMatchExclusionRule(dataTable.asMaps(String.class, String.class));
+        matchExclusionRulesPage.createNewRule(simpleSupport.getMatchExclusionRule());
+    }
+
+    @Then("^I reload match exclusion configuration$")
+    public void iReloadMatchExclusionConfiguration() {
+        reloadMatchExclusionConfigurationPage =
+                ReloadMatchExclusionConfigurationPage.initReloadMatchExclusionConfigurationPage();
+        reloadMatchExclusionConfigurationPage.reloadConfiguration();
+    }
+
+    @Then("^I see following data in All Matches section on alert details screen:$")
+    public void iSeeFollowingDataInAllMatchesSectionOnAlertDetailsScreen(DataTable dataTable) {
+        AlertDetailsWlmSwiftPage alertDetails = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        List<Map<String, String>> expected = dataTable.asMaps(String.class, String.class);
+        assertThat(alertDetails.getCommonRowsInMatchTable(expected)).containsAllIn(expected);
+    }
+
+    @When("^I edit previously created match exclusion rule set:$")
+    public void iEditPreviouslyCreatedMatchExclusionRuleSet(DataTable dataTable) {
+        matchExclusionRulesPage = MatchExclusionRulesPage.initMatchExclusionRulesPage();
+        for (Map<String, String> aList : dataTable.asMaps(String.class, String.class)) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            simpleSupport.getMatchExclusionRuleSet().setValues(field, value);
+        }
+        matchExclusionRulesPage.editRuleSet(simpleSupport.getMatchExclusionRuleSet());
+    }
+
+    @Then("^I see following data in Match Exclusion Rules Sets section on Match Exclusion Rules page:$")
+    public void iSeeFollowingDataInMatchExclusionRulesSetsSectionOnMatchExclusionRulesPage(DataTable dataTable) {
+        matchExclusionRulesPage = MatchExclusionRulesPage.initMatchExclusionRulesPage();
+        List<Map<String, String>> expected = dataTable.asMaps(String.class, String.class);
+        assertThat(matchExclusionRulesPage.getCommonRowsInMatchExclusionRuleSetTable(expected)).containsAllIn(expected);
+    }
+
+    @When("^I edit rule in match exclusion rule set:$")
+    public void iEditRuleInMatchExclusionRuleSet(DataTable dataTable) throws Exception {
+        matchExclusionRulesPage = MatchExclusionRulesPage.initMatchExclusionRulesPage();
+        matchExclusionRulesPage.selectRuleSetByName(ScenarioDataContainer.getInstance().getValue(meRuleSetName));
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setMatchExclusionRule(dataTable.asMaps(String.class, String.class));
+        matchExclusionRulesPage.editRule(simpleSupport.getMatchExclusionRule());
+    }
+
+    @Then("^I see following data in Match Exclusion Rules section on Match Exclusion Rules page:$")
+    public void iSeeFollowingDataInMatchExclusionRulesSectionOnMatchExclusionRulesPage(DataTable dataTable) {
+        matchExclusionRulesPage = MatchExclusionRulesPage.initMatchExclusionRulesPage();
+        List<Map<String, String>> expected = dataTable.asMaps(String.class, String.class);
+        assertThat(matchExclusionRulesPage.getCommonRowsInMatchExclusionRuleTable(expected)).containsAllIn(expected);
+    }
+
+    @When("^I open first match exclusion pop up on SWIFT alert details screen$")
+    public void iOpenFirstMatchExclusionPopUpOnSWIFTAlertDetailsScreen() {
+        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        alertDetailsWlmSwiftPage.openFirstMatchExclusionPopUp();
+    }
+
+    @Then("^I can see following match exclusion in popup on SWIFT alert details screen$")
+    public void iCanSeeFollowingMatchExclusionInPopupOnSWIFTAlertDetailsScreen(DataTable dataTable) {
+        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        List<Map<String, String>> expected = dataTable.asMaps(String.class, String.class);
+        assertThat(alertDetailsWlmSwiftPage.getCommonRowsInMatchExclusionPopUp(expected)).containsAllIn(expected);
     }
 }
