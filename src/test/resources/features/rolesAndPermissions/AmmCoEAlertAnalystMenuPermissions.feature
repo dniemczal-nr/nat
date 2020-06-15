@@ -32,7 +32,6 @@ Feature: NetReveal User Roles Access test - AMM Alert Analyst
       | My Work->My Delegated Tasks->Overdue       | visible |
       | My Work->My Notifications->Inbox           | visible |
       | My Work->My Notifications->Sent Items      | visible |
-      | My Work->My Notifications->Deleted Items   | visible |
       | Back Office->Subjects->Customers           | visible |
       | Back Office->Subjects->Associated Parties  | visible |
       | Performance procedures->Session info (XML) | visible |
