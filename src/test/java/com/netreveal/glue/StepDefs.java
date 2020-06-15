@@ -1422,5 +1422,4 @@ public class StepDefs {
         cddAlertDetailsPage = CddAlertDetailsPage.initCddAlertDetailsPage();
         cddAlertDetailsPage.enterRescoreCommentAndSubmit(text);
     }
-
 }
