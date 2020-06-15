@@ -19,9 +19,7 @@ import com.netreveal.pages.menuItems.myWork.*;
 import com.netreveal.pages.menuItems.scenarioManagerAMLSuspiciousActivity.AmlScenarioManagerPage;
 import com.netreveal.pages.menuItems.scenarioManagerAMLSuspiciousActivity.SharedListManagementPage;
 import com.netreveal.pages.menuItems.servicesManager.SendTestMessagePage;
-import com.netreveal.pages.menuItems.watchlistManager.BatchProcessingPage;
-import com.netreveal.pages.menuItems.watchlistManager.DowJonesPFAPage;
-import com.netreveal.pages.menuItems.watchlistManager.StandardListsPage;
+import com.netreveal.pages.menuItems.watchlistManager.*;
 import com.netreveal.pages.userPages.UserDetailsPage;
 import com.netreveal.pages.userPages.UserGroupDetailsPage;
 import com.netreveal.pages.userPages.UserRoleDetailsPage;
@@ -29,6 +27,7 @@ import com.netreveal.pages.workflowsRelatedPages.EimApproveDisclosurePage;
 import com.netreveal.pages.workflowsRelatedPages.EimDeclineDisclosurePage;
 import com.netreveal.pages.workflowsRelatedPages.EimSubmitDisclosureForReworkPage;
 import com.netreveal.support.*;
+import com.netreveal.support.pages.MatchExclusionRuleSet;
 import com.netreveal.support.pages.User;
 import cucumber.api.DataTable;
 import cucumber.api.java.en.Given;
@@ -125,6 +124,10 @@ public class StepDefs {
     private UserRoleDetailsPage userRoleDetailsPage;
     private SharedListManagementPage sharedListManagementPage;
     private CaseAuditLogPage caseAuditLogPage;
+    private ExportConfigurationPage exportConfigurationPage;
+    private ExportWLMConfigPage exportWlmConfigPage;
+    private ExportMatchExclusionConfigurationPage exportMatchExclusionConfigurationPage;
+    private MatchExclusionRulesPage matchExclusionRulesPage;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -3091,5 +3094,60 @@ public class StepDefs {
     public void iAssertThatAnEntryWithCommentIsPresentOnCaseAuditLogScreen(String auditLogComment) {
         caseAuditLogPage = CaseAuditLogPage.initCaseAuditLogPage();
         assertThat(caseAuditLogPage.getListOfAuditLogComments()).contains(auditLogComment);
+    }
+
+    @When("^I select \"(.*)\" applications from the list and click Export on Base Platform Configuration Export "
+            + "screen$")
+    public void iSelectApplicationsFromTheListAndClickExportOnBasePlatformConfigurationExportScren(
+            int numberOfApplicationsToExport) {
+        exportConfigurationPage = ExportConfigurationPage.initExportConfigurationPage();
+        exportConfigurationPage.selectApplicationsFromTheList(numberOfApplicationsToExport);
+        exportConfigurationPage.exportConfiguration();
+    }
+
+    @When("^I check 'Export All The Configuration:' and click Next on Export WLM Config screen$")
+    public void iCheckExportAllTheConfigurationAndClickNextOnExportWLMConfigScreen() {
+        exportWlmConfigPage = ExportWLMConfigPage.initExportWLMConfigPage();
+        exportWlmConfigPage.checkExportAllConfigurations();
+        exportWlmConfigPage.clickNextButton();
+    }
+
+    @When("^I click Next on Export WLM Config screen$")
+    public void iClickNextOnExportWLMConfigScreen() {
+        exportWlmConfigPage = ExportWLMConfigPage.initExportWLMConfigPage();
+        exportWlmConfigPage.clickNextButton();
+    }
+
+    @When("^I select \"(.*)\" data sources from the list and click Next on Export WLM Config screen$")
+    public void iSelectDataSourcesFromTheListAndClickNextOnExportWLMConfigScreen(int numberOfDataSourcesToExport) {
+        exportWlmConfigPage = ExportWLMConfigPage.initExportWLMConfigPage();
+        exportWlmConfigPage.selectDataSourcesFromTheListAndClickExportButton(numberOfDataSourcesToExport);
+        exportWlmConfigPage.clickNextButton();
+    }
+
+    @When("^I select \"(.*)\" lists from the list and click Export on Export WLM Config screen$")
+    public void iSelectListsFromTheListAndClickExportOnExportWLMConfigScreen(int numberOfListsToExport) {
+        exportWlmConfigPage = ExportWLMConfigPage.initExportWLMConfigPage();
+        exportWlmConfigPage.selectListDataFromTheList(numberOfListsToExport);
+        exportWlmConfigPage.exportConfiguration();
+    }
+
+    @When("^I select \"(.*)\" rules from the list and click Export on Export Match Exclusion Configuration screen$")
+    public void iSelectRulesFromTheListAndClickExportOnExportMatchExclusionConfigurationScreen(
+            int numberOfRulesToExport) {
+        exportMatchExclusionConfigurationPage = ExportMatchExclusionConfigurationPage
+                .initExportMatchExclusionConfigurationPage();
+        exportMatchExclusionConfigurationPage.selectRulesToExport(numberOfRulesToExport);
+        exportMatchExclusionConfigurationPage.exportConfiguration();
+    }
+
+    @When("^I create match exclusion rule set and save its name on Match Exclusion Rules screen:$")
+    public void iCreateMatchExclusionRuleSetAndSaveItsNameOnMatchExclusionRulesScreen(DataTable dataTable) {
+        matchExclusionRulesPage = MatchExclusionRulesPage.initMatchExclusionRulesPage();
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setMatchExclusionRuleSet(dataTable.asMaps(String.class, String.class));
+        MatchExclusionRuleSet meRuleSet = simpleSupport.getMatchExclusionRuleSet();
+        matchExclusionRulesPage.createNewRuleSet(meRuleSet);
+        ScenarioDataContainer.getInstance().putValue(meRuleSetName, meRuleSet.getName());
     }
 }

@@ -104,9 +104,9 @@ Feature: 22 All Alerts Screen
 
     Examples:
       | User Role             | Status    |
-      | AML Supervisor        | New       |
-      | AML Supervisor        | Triage    |
-      | AML Supervisor        | Escalated |
+#      | AML Supervisor        | New       |
+#      | AML Supervisor        | Triage    |
+#      | AML Supervisor        | Escalated |
 
       | Group CRO Role        | New       |
       | Group CRO Role        | Triage    |
@@ -268,7 +268,7 @@ Feature: 22 All Alerts Screen
 #      | WLM Real-Time L1 Investigator (4-eyes ON)     | Key Actions | Watch List Manager |
 #      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Key Actions | Watch List Manager |
 #      | WLM Real-Time L1 Investigator 4-eyes Required | Key Actions | Watch List Manager |
-      | AML Supervisor        | Assign  |      |
+#      | AML Supervisor        | Assign  |      |
       | Group CRO Role        | Assign  |      |
       | AML Read-Only         | Assign  |      |
       | AML Quality Assurance | Assign  |      |
