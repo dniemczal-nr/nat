@@ -29,6 +29,6 @@ Feature: QA Revision - checks
     Then I assert that alert has proper comment text "<CommentText>" and decision "<DecisionStatus>" in database
     And I log out
     Examples:
-    | CommentText       | DecisionButton | DecisionStatus |
-    | test_comment_pass | Pass           | Passed         |
-    | test_comment_fail | Fail           | Failed         |
+      | CommentText       | DecisionButton | DecisionStatus |
+      | test_comment_pass | Pass           | PASSED         |
+      | test_comment_fail | Fail           | FAILED         |
