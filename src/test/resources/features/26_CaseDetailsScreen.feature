@@ -83,6 +83,7 @@ Feature: 26 Case Details Screen
   @Aml
   @ActionLinkToANewMinorGroup
   @Positive
+  @EBE000320-1929
   Scenario: 26-3 Link an AML - Suspicious Activity case to a New Minor Group
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -104,14 +105,15 @@ Feature: 26 Case Details Screen
       | Name              | testMinorGroupAmlSa       |
       | Type/Sub-Type     | AML - Suspicious Activity |
       | Organization Unit | Nordea Bank Finland       |
-    And I am on Main Menu
+    Then I assert that there is an entry with "Link to a New Minor Group" action and "testMinorGroupAmlSa" comment in Audit Log on Case Details screen
+    When I am on Main Menu
     And I open menu item: "Group Work->All Minor Groups"
     And I provide and submit a search criteria on All Minor Groups screen:
       | field | value               |
       | Name  | testMinorGroupAmlSa |
     Then I assert that I see "testMinorGroupAmlSa" link in Matching Matching Minor Groups section
-    When I am on Main Menu
-    Then I log out
+    And I am on Main Menu
+    And I log out
 
   @ignore
   @26-4
@@ -128,7 +130,8 @@ Feature: 26 Case Details Screen
   @NetReveal
   @ActionOnSave
   @EBE000320-1219
-  Scenario: Verify possibility of manually creating a case in EIM from My Cases menu item
+  @EBE000320-1929
+  Scenario: Verify possibility of manually creating a case in EIM from My Cases menu item and linking it to an alert
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->Create Case"
@@ -140,7 +143,7 @@ Feature: 26 Case Details Screen
       | Organization Unit | Nordea Bank Denmark - CBB |
       | Due Date          | 01/01/2022                |
     Then I assert that I see "CFG-20009 - Workflow action completed" success message
-    And I assert that the title of the page contains: "AutoTestCase[AML]"
+    And I assert that the title of the page contains: "AutoTestCase[26-4]"
     When I note case name on Case Details screen
     And In Key Actions section I click on "Assign" button on Case Details screen
     And I search for "admin lastname" Name in Find User section on EIM Search User screen

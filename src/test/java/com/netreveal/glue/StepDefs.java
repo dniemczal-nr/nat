@@ -1305,8 +1305,9 @@ public class StepDefs {
         minorGroupDetailsPage.openCasesTab();
     }
 
-    @Then("^I assert that I see case with saved identifier in Matching cases on Minor Group Details screen$")
-    public void iAssertThatISeeCaseWithSavedIdentifierInMatchingCasesOnMinorGroupDetailsScreen() throws Exception {
+    @Then("^I assert that the case with saved identifier is present in Matching cases on Minor Group Details screen$")
+    public void iAssertThatTheCaseWithSavedIdentifierIsPresentInMatchingCasesOnMinorGroupDetailsScreen()
+            throws Exception {
         minorGroupDetailsPage = MinorGroupDetailsPage.initMinorGroupDetailsPage();
         assertThat(minorGroupDetailsPage.getLinkedCasesIdentifiers()).contains(
                 minorGroupDetailsPage.scenarioDataContainer.getValue(caseId));
@@ -3070,5 +3071,14 @@ public class StepDefs {
     public void iChooseFirstMatchedUserOnEIMSearchUserScreen() {
         searchEimUserPage = SearchEimUserPage.initSearchEimUser();
         searchEimUserPage.chooseFirstMatchedUser();
+    }
+
+    @Then("^I assert that there is an entry with \"(.*)\" action and \"(.*)\" comment in Audit Log on Case Details "
+            + "screen$")
+    public void iAssertThatThereIsAnEntryWithActionAndCommentInAuditLogOnCaseDetailsScreen(String auditLogAction,
+                                                                                        String partialCommentValue) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.getAuditLogCommentValueByAuditLogAction(auditLogAction))
+                .contains(partialCommentValue);
     }
 }

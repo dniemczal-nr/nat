@@ -103,6 +103,15 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
     @FindBy(xpath = "//table[contains(@id, 'Customer')]//tbody")
     private WebElement customerTable;
 
+    @FindBy(xpath = "//span[text()='Audit']")
+    private WebElement auditHistory;
+
+    @FindBy(xpath = "//select[@name='ACTION']")
+    private WebElement searchAuditLogAction;
+
+    @FindBy(id = "Search_spanicon")
+    private WebElement searchButton;
+
     /**
      *
      */
@@ -140,8 +149,7 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
         waits.waitForElementToBeClickable(keyActionsSection);
         utils.moveToElement(keyActionsSection);
         utils.moveToElement(keyActionsSection.findElement(By.partialLinkText(buttonText)));
-        waits.waitForElementToBeClickableAndClick(keyActionsSection.findElement(By.xpath("//span[text()='"
-                + buttonText + "']")));
+        waits.waitForElementToBeClickableAndClick(keyActionsSection.findElement(By.linkText(buttonText)));
     }
 
     private void openCaseManagementSection() {
@@ -338,7 +346,21 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
         waits.waitForElementVisibility(currentAlertsAlertIdentifierFilter);
         utils.fillTextField(currentAlertsAlertIdentifierFilter, alertId);
         utils.waitForTableProcessingToFinish();
-        waits.waitForElementVisibility(currentAlertsStatus,30);
+        waits.waitForElementVisibility(currentAlertsStatus, 30);
         return currentAlertsStatus.getText();
+    }
+
+    private void openAuditLog() {
+        waits.waitForElementToBeClickableAndClick(auditHistory);
+    }
+
+    public String getAuditLogCommentValueByAuditLogAction(String auditLogAction) {
+        openAuditLog();
+        waits.waitForElementVisibility(searchAuditLogAction);
+        utils.selectElementByVisibleText(searchAuditLogAction, auditLogAction);
+        waits.waitForElementToBeClickableAndClick(searchButton);
+        utils.waitForTableProcessingToFinish();
+        waits.waitForElementVisibility(driver.findElement(By.xpath("//td[contains(@class, 'CommentText')]")));
+        return driver.findElement(By.xpath("//td[contains(@class, 'CommentText')]")).getText();
     }
 }
