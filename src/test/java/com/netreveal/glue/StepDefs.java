@@ -603,6 +603,11 @@ public class StepDefs {
         wlmAlertDetailsPage.clickAssignButton();
     }
 
+    @When("^I click Rescore button on CDD Alert Details page$")
+    public void iClickRescoreButtonOnCddAlertDetailsPage() {
+        cddAlertDetailsPage.clickRescoreButton();
+    }
+
     @When("^I click Info Received button on WLM Alert Details page$")
     public void iClickInfoReceivedButtonOnWlmAlertDetailsPage() {
         wlmAlertDetailsPage.clickInfoReceivedButton();
@@ -1411,4 +1416,11 @@ public class StepDefs {
         commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
         assertThat(commonNetRevealPage.isErrorOrWarningMessagePresent()).isFalse();
     }
+
+    @When("^I enter Rescore comment \"(.*)\" and submit on CDD Alert Details page$")
+    public void iEnterRescoreCommentAndSubmitOCddAlertDetailsPage(String text) {
+        cddAlertDetailsPage = CddAlertDetailsPage.initCddAlertDetailsPage();
+        cddAlertDetailsPage.enterRescoreCommentAndSubmit(text);
+    }
+
 }
