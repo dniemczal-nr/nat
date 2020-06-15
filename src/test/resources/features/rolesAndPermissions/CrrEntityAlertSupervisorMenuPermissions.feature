@@ -33,7 +33,6 @@ Feature: NetReveal User Roles Access test - CRR Entity Alert Supervisor
       | My Work->My Delegated Tasks->Overdue       | visible |
       | My Work->My Notifications->Inbox           | visible |
       | My Work->My Notifications->Sent Items      | visible |
-      | My Work->My Notifications->Deleted Items   | visible |
       | Group Work->All Alerts                     | visible |
       | Group Work->Alerting Subjects              | visible |
       | Group Work->All Cases                      | visible |
