@@ -39,7 +39,7 @@ Feature: As a CDD Supervisor L2 I want to perform Actions for ODD Cases as part 
     And I click on first not locked alert id link on All Alerts page
     Then I assert that the screen ID of the page contains: "AXAGC__iCDDAlertDetailsSM"
     And I assert that status of the alert is "Ready for review" on CDD Alert Details page
-    When I click on "Link alert to a new ODD case" action button on CDD Alert Details page
+    When I click on "Link alert to a new ODD Case" action button on CDD Alert Details page
     Then I assert that the screen ID of the page contains: "EIM_SelectReasonAndComment_GetNextAlert_LinkAlToCase"
     When I select Go to case details on Select Reason and Comment page
     And I enter a comment "automated test for AXAGC-1109" and submit on Action Comment section
