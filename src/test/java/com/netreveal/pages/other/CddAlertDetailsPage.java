@@ -101,6 +101,9 @@ public class CddAlertDetailsPage extends CommonNetRevealPage<CddAlertDetailsPage
     @FindBy(xpath = "//span[contains(text(), 'Rework needed')]")
     private WebElement reworkNeededButton;
 
+    @FindBy(xpath = "//span[contains(text(), 'Rescore')]")
+    private WebElement rescoreButton;
+
     @FindBy(xpath = "//span[contains(text(), 'Confirm')]")
     private WebElement confirmButton;
 
@@ -148,6 +151,12 @@ public class CddAlertDetailsPage extends CommonNetRevealPage<CddAlertDetailsPage
 
     @FindBy(xpath = "//span[contains(@class, 'AssignedTo')]/span")
     private WebElement assignedToValue;
+
+    @FindBy(xpath = "//textarea[contains(@name, 'COMMENTS')]")
+    private WebElement rescoreCommentField;
+
+    @FindBy(xpath = "//span[contains(text(), 'Submit')]")
+    private WebElement rescoreSubmitButton;
 
     public boolean isKeyActionSectionPresent() {
         return utils.isElementPresent(keyActionsSection);
@@ -507,5 +516,15 @@ public class CddAlertDetailsPage extends CommonNetRevealPage<CddAlertDetailsPage
         List<String> keyActionsList = new ArrayList<>();
         keyActions.forEach(element -> keyActionsList.add(element.getText()));
         return keyActionsList;
+    }
+
+    public void clickRescoreButton() {
+        waits.waitForElementToBeClickableAndClick(rescoreButton);
+    }
+
+    public void enterRescoreCommentAndSubmit(String text) {
+        waits.waitForElementVisibility(rescoreCommentField);
+        rescoreCommentField.sendKeys(text);
+        waits.waitForElementToBeClickableAndClick(rescoreSubmitButton);
     }
 }
