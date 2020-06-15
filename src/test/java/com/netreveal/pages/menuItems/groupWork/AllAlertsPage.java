@@ -137,7 +137,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_ContextSwitch_Alert0_dd_icon")
     private WebElement expandViewDropDownButton;
 
-    @FindBy(xpath = "//span[contains(text(), 'Assign')]")
+    @FindBy(xpath = "//span[text() = 'Assign')]")
     private WebElement assignButton;
 
     @FindBy(xpath = "//div[@class = 'success' "
