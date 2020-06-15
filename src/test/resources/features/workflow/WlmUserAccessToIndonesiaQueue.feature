@@ -9,6 +9,7 @@
 @TestCaseId:TESTAUTOAI-415
 @AXAGC-607
 @NoTimeToFail
+@ignore
 
 Feature: Checks if users have assigned alerts from Indonesia queues
 
