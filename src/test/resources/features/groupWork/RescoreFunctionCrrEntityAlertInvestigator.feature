@@ -11,7 +11,7 @@
 
 Feature: As a CRR Entity Alert Investigator I want to perform rescore function
 
-  Background:
+  Scenario: As a CRR Entity Alert Investigator I want to perform rescore function
     Given I open NetReveal Environment
     When I log into NetReveal as "test_cdd_investigator"
     And I am on Main Menu
