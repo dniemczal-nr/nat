@@ -42,14 +42,14 @@ Feature: 29 Match Exclusion
     And I log into NetReveal as "admin"
     And I am on Main Menu
     When I open menu item: "Watchlist Manager->Match Exclusion->Match Exclusion Rules"
-    And I create match exclusion rule set and save its name:
+    And I create match exclusion rule set and save its name on Match Exclusion Rules screen:
       | field       | value                  |
       | Name        | any                    |
       | Description | test                   |
       | Org Unit    | Shared                 |
       | Domain      | Filtering Transactions |
       | Enabled     | Yes                    |
-    And I add new rule to previously created match exclusion rule set:
+    And I add new rule to previously created match exclusion rule set on Match Exclusion Rules screen:
       | field                | value       |
       | Name                 | any         |
       | Match Exclusion Term | Hui Mun Kim |
@@ -57,12 +57,12 @@ Feature: 29 Match Exclusion
       | List Index           | All         |
       | List Entity ID       | *           |
       | Watchlist Expression | Hui Mun Kim |
-    And I edit previously created match exclusion rule set:
+    And I edit previously created match exclusion rule set on Match Exclusion Rules screen:
       | field   | value |
       | Enabled | No    |
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Match Exclusion->Reload Match Exclusion Configuration"
-    Then I reload match exclusion configuration
+    Then I reload match exclusion configuration on Reload Match Exclusion Configuration screen
     When I am on Main Menu
     And I open menu item: "Services Manager->Send Test Message"
     And I have file "ME#003.txt" available in SVN
@@ -78,7 +78,7 @@ Feature: 29 Match Exclusion
       | Active/Inactive        | Active                 |
       | Message ID             | MATCHEXCLUSIONTEST#003 |
     And I open the first not locked alert from the search results list on All Alerts screen
-    Then I see following data in All Matches section on alert details screen:
+    Then I see following data in All Matches section on Alert Details screen:
       | Match Exclusions | Check Name                       | Match Data                                              |
       | N                | DUMMY_59_Free_Text_Match_85      | 59_na = Hui Mun Kim Free Text Match >= 85% Hui Mun Kim  |
       | N                | DUMMY_59_Restrictive_Exact_Match | 59_na = Hui Mun Kim Restrictive Exact Match Hui Mun Kim |
@@ -94,14 +94,14 @@ Feature: 29 Match Exclusion
     And I log into NetReveal as "admin"
     And I am on Main Menu
     When I open menu item: "Watchlist Manager->Match Exclusion->Match Exclusion Rules"
-    And I create match exclusion rule set and save its name:
+    And I create match exclusion rule set and save its name on Match Exclusion Rules screen:
       | field       | value                  |
       | Name        | any                    |
       | Description | test                   |
       | Org Unit    | Shared                 |
       | Domain      | Filtering Transactions |
       | Enabled     | Yes                    |
-    And I add new rule to previously created match exclusion rule set:
+    And I add new rule to previously created match exclusion rule set on Match Exclusion Rules screen:
       | field                | value       |
       | Name                 | any         |
       | Match Exclusion Term | TEST        |
@@ -109,22 +109,22 @@ Feature: 29 Match Exclusion
       | List Index           | All         |
       | List Entity ID       | *           |
       | Watchlist Expression | TEST        |
-    And I edit previously created match exclusion rule set:
+    And I edit previously created match exclusion rule set on Match Exclusion Rules screen:
       | field       | value        |
       | Description | edited       |
       | Org Unit    | Nordea Group |
       | Domain      | WLM          |
       | Enabled     | No           |
-    Then I see following data in Match Exclusion Rules Sets section on Match Exclusion Rules page:
+    Then I see following data in Match Exclusion Rules Sets section on Match Exclusion Rules screen:
       | Description | Org Unit     | Domain | Enabled |
       | edited      | Nordea Group | WLM    | N       |
-    When I edit rule in match exclusion rule set:
+    When I edit rule in match exclusion rule set on Match Exclusion Rules screen:
       | field       | value  |
       | Name        | edited |
       | Description | edited |
       | Data Source | SWIFT  |
       | Enabled     | N      |
-    Then I see following data in Match Exclusion Rules section on Match Exclusion Rules page:
+    Then I see following data in Match Exclusion Rules section on Match Exclusion Rules screen:
       | Name   | Description | Data Source | Enabled |
       | edited | edited      | SWIFT       | N       |
 
@@ -137,14 +137,14 @@ Feature: 29 Match Exclusion
     And I log into NetReveal as "admin"
     And I am on Main Menu
     When I open menu item: "Watchlist Manager->Match Exclusion->Match Exclusion Rules"
-    And I create match exclusion rule set and save its name:
+    And I create match exclusion rule set and save its name on Match Exclusion Rules screen:
       | field       | value                  |
       | Name        | any                    |
       | Description | test                   |
       | Org Unit    | Shared                 |
       | Domain      | Filtering Transactions |
       | Enabled     | Yes                    |
-    And I add new rule to previously created match exclusion rule set:
+    And I add new rule to previously created match exclusion rule set on Match Exclusion Rules screen:
       | field                | value             |
       | Name                 | any               |
       | Match Exclusion Term | Ramchandra Gandhi |
@@ -154,7 +154,7 @@ Feature: 29 Match Exclusion
       | Watchlist Expression | Ramchandra Gandhi |
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Match Exclusion->Reload Match Exclusion Configuration"
-    Then I reload match exclusion configuration
+    Then I reload match exclusion configuration on Reload Match Exclusion Configuration screen
     When I am on Main Menu
     And I open menu item: "Services Manager->Send Test Message"
     And I have file "ME#001.txt" available in SVN
@@ -170,7 +170,7 @@ Feature: 29 Match Exclusion
       | Active/Inactive        | Active                 |
       | Message ID             | MATCHEXCLUSIONTEST#001 |
     And I open the first not locked alert from the search results list on All Alerts screen
-    Then I see following data in All Matches section on alert details screen:
+    Then I see following data in All Matches section on Alert Details screen:
       | Match Exclusions | Check Name                       | Match Data                                                          |
       | Y                | DUMMY_59_Free_Text_Match_85      | 59_na = Ramchandra Gandhi Free Text Match >= 85% Ramchandra Gandhi  |
       | Y                | DUMMY_59_Restrictive_Exact_Match | 59_na = Ramchandra Gandhi Restrictive Exact Match Ramchandra Gandhi |
@@ -186,14 +186,14 @@ Feature: 29 Match Exclusion
     And I log into NetReveal as "admin"
     And I am on Main Menu
     When I open menu item: "Watchlist Manager->Match Exclusion->Match Exclusion Rules"
-    And I create match exclusion rule set and save its name:
+    And I create match exclusion rule set and save its name on Match Exclusion Rules screen:
       | field       | value                  |
       | Name        | any                    |
       | Description | test                   |
       | Org Unit    | Shared                 |
       | Domain      | Filtering Transactions |
       | Enabled     | Yes                    |
-    And I add new rule to previously created match exclusion rule set:
+    And I add new rule to previously created match exclusion rule set on Match Exclusion Rules screen:
       | field                | value           |
       | Name                 | any             |
       | Match Exclusion Term | Boyka Bashlieva |
@@ -203,7 +203,7 @@ Feature: 29 Match Exclusion
       | Watchlist Expression | Boyka Bashlieva |
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Match Exclusion->Reload Match Exclusion Configuration"
-    Then I reload match exclusion configuration
+    Then I reload match exclusion configuration on Reload Match Exclusion Configuration screen
     When I am on Main Menu
     And I open menu item: "Services Manager->Send Test Message"
     And I have file "ME#005.txt" available in SVN
@@ -234,14 +234,14 @@ Feature: 29 Match Exclusion
     And I log into NetReveal as "admin"
     And I am on Main Menu
     When I open menu item: "Watchlist Manager->Match Exclusion->Match Exclusion Rules"
-    And I create match exclusion rule set and save its name:
+    And I create match exclusion rule set and save its name on Match Exclusion Rules screen:
       | field       | value                  |
       | Name        | any                    |
       | Description | test                   |
       | Org Unit    | Shared                 |
       | Domain      | Filtering Transactions |
       | Enabled     | Yes                    |
-    And I add new rule to previously created match exclusion rule set:
+    And I add new rule to previously created match exclusion rule set on Match Exclusion Rules screen:
       | field                | value             |
       | Name                 | any               |
       | Match Exclusion Term | Ramchandra Gandhi |
@@ -249,7 +249,7 @@ Feature: 29 Match Exclusion
       | List Index           | All               |
       | List Entity ID       | *                 |
       | Watchlist Expression | Ramchandra Gandhi |
-    And I add new rule to previously created match exclusion rule set:
+    And I add new rule to previously created match exclusion rule set on Match Exclusion Rules screen:
       | field                | value       |
       | Name                 | any         |
       | Match Exclusion Term | Zulkarnaen  |
@@ -259,7 +259,7 @@ Feature: 29 Match Exclusion
       | Watchlist Expression | Zulkarnaen  |
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Match Exclusion->Reload Match Exclusion Configuration"
-    Then I reload match exclusion configuration
+    Then I reload match exclusion configuration on Reload Match Exclusion Configuration screen
     When I am on Main Menu
     And I open menu item: "Services Manager->Send Test Message"
     And I have file "ME#006.txt" available in SVN
@@ -275,7 +275,7 @@ Feature: 29 Match Exclusion
       | Active/Inactive        | Active                 |
       | Message ID             | MATCHEXCLUSIONTEST#006 |
     And I open the first not locked alert from the search results list on All Alerts screen
-    Then I see following data in All Matches section on alert details screen:
+    Then I see following data in All Matches section on Alert Details screen:
       | Match Exclusions | Check Name                     | Match Data                                                                    |
       | Y                | DUMMY_59_Free_Text_Match_85    | 59_na = Zulkarnaen Ramchandra Gandhi Free Text Match >= 85% Ramchandra Gandhi |
       | Y                | DUMMY_59_Exact_Free_Text_Match | 59_na = Zulkarnaen Ramchandra Gandhi Exact Free Text Match Ramchandra Gandhi  |
@@ -291,14 +291,14 @@ Feature: 29 Match Exclusion
     And I log into NetReveal as "admin"
     And I am on Main Menu
     When I open menu item: "Watchlist Manager->Match Exclusion->Match Exclusion Rules"
-    And I create match exclusion rule set and save its name:
+    And I create match exclusion rule set and save its name on Match Exclusion Rules screen:
       | field       | value                  |
       | Name        | any                    |
       | Description | test                   |
       | Org Unit    | Shared                 |
       | Domain      | Filtering Transactions |
       | Enabled     | Yes                    |
-    And I add new rule to previously created match exclusion rule set:
+    And I add new rule to previously created match exclusion rule set on Match Exclusion Rules screen:
       | field                | value         |
       | Name                 | any           |
       | Match Exclusion Term | Cheng Yu Tsai |
@@ -308,7 +308,7 @@ Feature: 29 Match Exclusion
       | Watchlist Expression | Cheng Yu Tsai |
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Match Exclusion->Reload Match Exclusion Configuration"
-    Then I reload match exclusion configuration
+    Then I reload match exclusion configuration on Reload Match Exclusion Configuration screen
     When I am on Main Menu
     And I open menu item: "Services Manager->Send Test Message"
     And I have file "ME#004.txt" available in SVN
@@ -324,7 +324,7 @@ Feature: 29 Match Exclusion
       | Active/Inactive        | Active                 |
       | Message ID             | MATCHEXCLUSIONTEST#004 |
     And I open the first not locked alert from the search results list on All Alerts screen
-    Then I see following data in All Matches section on alert details screen:
+    Then I see following data in All Matches section on Alert Details screen:
       | Match Exclusions | Check Name                       | Match Data                                                  |
       | Y                | DUMMY_59_Restrictive_Exact_Match | 59_na = Cheng-Yu Tsai Restrictive Exact Match Cheng-Yu Tsai |
       | Y                | DUMMY_59_Exact_Free_Text_Match   | 59_na = Cheng-Yu Tsai Exact Free Text Match Cheng-Yu Tsai   |
@@ -338,14 +338,14 @@ Feature: 29 Match Exclusion
     And I log into NetReveal as "admin"
     And I am on Main Menu
     When I open menu item: "Watchlist Manager->Match Exclusion->Match Exclusion Rules"
-    And I create match exclusion rule set and save its name:
+    And I create match exclusion rule set and save its name on Match Exclusion Rules screen:
       | field       | value                  |
       | Name        | any                    |
       | Description | test                   |
       | Org Unit    | Shared                 |
       | Domain      | Filtering Transactions |
       | Enabled     | Yes                    |
-    And I add new rule to previously created match exclusion rule set:
+    And I add new rule to previously created match exclusion rule set on Match Exclusion Rules screen:
       | field                | value              |
       | Name                 | any                |
       | Match Exclusion Term | <Match to exclude> |
@@ -355,7 +355,7 @@ Feature: 29 Match Exclusion
       | Watchlist Expression | Florence Storey    |
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Match Exclusion->Reload Match Exclusion Configuration"
-    Then I reload match exclusion configuration
+    Then I reload match exclusion configuration on Reload Match Exclusion Configuration screen
     When I am on Main Menu
     And I open menu item: "Services Manager->Send Test Message"
     And I have file "<Message File>" available in SVN
@@ -371,7 +371,7 @@ Feature: 29 Match Exclusion
       | Active/Inactive        | Active       |
       | Message ID             | <Message ID> |
     And I open the first not locked alert from the search results list on All Alerts screen
-    Then I see following data in All Matches section on alert details screen:
+    Then I see following data in All Matches section on Alert Details screen:
       | Match Exclusions | Check Name                               | Match Data   |
       | Y                | DUMMY_50_Concatenated_Free_Text_Match_85 | <Match Data> |
     And I am on Main Menu
