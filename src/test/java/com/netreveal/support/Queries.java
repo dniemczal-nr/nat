@@ -481,7 +481,6 @@ public class Queries {
         return roles > 0;
     }
 
-
     public static void rebuildFactivaIndexes() throws SQLException {
         try (Connection connection = DatabaseConnection.getConnection()) {
             Statement stmt = connection.createStatement();

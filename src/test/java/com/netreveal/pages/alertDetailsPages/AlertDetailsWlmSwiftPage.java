@@ -353,7 +353,7 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
         return allMatchesTableHead;
     }
 
-    public void openFirstMatchExclusionPopUp() {
+    public void openFirstMatchExclusionPopup() {
         waits.waitForElementVisibility(By.className("popupImg"));
         allMatchesTable.findElements(By.className("popupImg")).get(0).click();
         waits.waitForElementVisibility(screenPopupContainer);
@@ -366,11 +366,11 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
         return utils.getCommonRowsFromTwoMapLists(matchesTable, expected);
     }
 
-    public List<Map<String, String>> getCommonRowsInMatchExclusionPopUp(List<Map<String, String>> expected) {
+    public List<Map<String, String>> getCommonRowsInMatchExclusionPopup(List<Map<String, String>> expected) {
         waits.waitForElementVisibility(screenPopupContainer);
-        List<Map<String, String>> popUpTableAsMaps = Utils.getMapsFromTable(
+        List<Map<String, String>> popupTableAsMaps = Utils.getMapsFromTable(
                 screenPopupContainer.findElement(By.xpath(".//table//tbody")),
                 screenPopupContainer.findElement(By.xpath(".//table//tr[contains(@id, 'Header')]")));
-        return utils.getCommonRowsFromTwoMapLists(popUpTableAsMaps, expected);
+        return utils.getCommonRowsFromTwoMapLists(popupTableAsMaps, expected);
     }
 }

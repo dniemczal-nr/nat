@@ -32,7 +32,7 @@ Feature: 27 Concatenated Free Text Match
       | DUMMY_50_Concatenated_Free_Text_Match_90 | 50_na      | configuration.detection.check.match.type.concatenated.free.text.match.90 |
       | DUMMY_50_Concatenated_Free_Text_Match_95 | 50_na      | configuration.detection.check.match.type.concatenated.free.text.match.95 |
     And I rebuild FACTIVA PFA indexes
-    And I update wlm cache state
+    And I update WLM cache state
     Then Following checks exist in database:
       | DUMMY_50_Concatenated_Free_Text_Match_70 |
       | DUMMY_50_Concatenated_Free_Text_Match_75 |
@@ -47,9 +47,9 @@ Feature: 27 Concatenated Free Text Match
   @Positive
   Scenario Outline: 27-2 Verify that CFTM generate alerts without Match Exclusion and <Score> score.
     Given I open NetReveal Environment
-    And I log into NetReveal as "admin"
+    When I log into NetReveal as "admin"
     And I am on Main Menu
-    When I open menu item: "Services Manager->Send Test Message"
+    And I open menu item: "Services Manager->Send Test Message"
     And I have file "<Filename>" available in SVN
     And I send this "<Filename>" through NetReveal SVN
     Then The message gets successfully processed
@@ -85,16 +85,15 @@ Feature: 27 Concatenated Free Text Match
       | CFTM#016.txt | JosephINFIXPhilippePierreIves Elli o t t Trudeau | 0.9631579  | CFTM#016   | DUMMY_50_Concatenated_Free_Text_Match_95 |
       | CFTM#017.txt | CaXrmen Liliana Burlacu                          | 0.95       | CFTM#017   | DUMMY_50_Concatenated_Free_Text_Match_95 |
 
-
   @27-3
   @ignore
   @CFTMRegression
   @Negative
   Scenario Outline: 27-3 Verify that CFTM do not generate match.
     Given I open NetReveal Environment
-    And I log into NetReveal as "admin"
+    When I log into NetReveal as "admin"
     And I am on Main Menu
-    When I open menu item: "Services Manager->Send Test Message"
+    And I open menu item: "Services Manager->Send Test Message"
     And I have file "<Filename>" available in SVN
     And I send this "<Filename>" through NetReveal SVN
     Then The message gets successfully processed

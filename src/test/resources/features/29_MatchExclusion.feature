@@ -39,9 +39,9 @@ Feature: 29 Match Exclusion
   @Positive
   Scenario: 29-2 Verify that administrator is able to disable match exclusion
     Given I open NetReveal Environment
-    And I log into NetReveal as "admin"
+    When I log into NetReveal as "admin"
     And I am on Main Menu
-    When I open menu item: "Watchlist Manager->Match Exclusion->Match Exclusion Rules"
+    And I open menu item: "Watchlist Manager->Match Exclusion->Match Exclusion Rules"
     And I create match exclusion rule set and save its name on Match Exclusion Rules screen:
       | field       | value                  |
       | Name        | any                    |
@@ -69,7 +69,7 @@ Feature: 29 Match Exclusion
     And I send this "ME#003.txt" through NetReveal SVN
     Then The message gets successfully processed
     When I am on Main Menu
-    When I open menu item: "Group Work->All Alerts"
+    And I open menu item: "Group Work->All Alerts"
     And I sort by column: "Alert Identifier" in "DESC" order
     And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
@@ -78,12 +78,14 @@ Feature: 29 Match Exclusion
       | Active/Inactive        | Active                 |
       | Message ID             | MATCHEXCLUSIONTEST#003 |
     And I open the first not locked alert from the search results list on All Alerts screen
-    Then I see following data in All Matches section on Alert Details screen:
+    Then I assert that following data is in All Matches section on Alert Details screen:
       | Match Exclusions | Check Name                       | Match Data                                              |
       | N                | DUMMY_59_Free_Text_Match_85      | 59_na = Hui Mun Kim Free Text Match >= 85% Hui Mun Kim  |
       | N                | DUMMY_59_Restrictive_Exact_Match | 59_na = Hui Mun Kim Restrictive Exact Match Hui Mun Kim |
       | N                | DUMMY_59_Fuzzy_Match_85          | 59_na = Hui Mun Kim Fuzzy Match >= 85% Hui Mun Kim      |
       | N                | DUMMY_59_Exact_Free_Text_Match   | 59_na = Hui Mun Kim Exact Free Text Match Hui Mun Kim   |
+    And I am on Main Menu
+    And I log out
 
   @29-3
   @ignore
@@ -91,9 +93,9 @@ Feature: 29 Match Exclusion
   @Positive
   Scenario: 29-3 Verify that administrator is able to edit Match Exclusion rule
     Given I open NetReveal Environment
-    And I log into NetReveal as "admin"
+    When I log into NetReveal as "admin"
     And I am on Main Menu
-    When I open menu item: "Watchlist Manager->Match Exclusion->Match Exclusion Rules"
+    And I open menu item: "Watchlist Manager->Match Exclusion->Match Exclusion Rules"
     And I create match exclusion rule set and save its name on Match Exclusion Rules screen:
       | field       | value                  |
       | Name        | any                    |
@@ -115,7 +117,7 @@ Feature: 29 Match Exclusion
       | Org Unit    | Nordea Group |
       | Domain      | WLM          |
       | Enabled     | No           |
-    Then I see following data in Match Exclusion Rules Sets section on Match Exclusion Rules screen:
+    Then I assert that following data is displayed in Match Exclusion Rules Sets section on Match Exclusion Rules screen:
       | Description | Org Unit     | Domain | Enabled |
       | edited      | Nordea Group | WLM    | N       |
     When I edit rule in match exclusion rule set on Match Exclusion Rules screen:
@@ -124,9 +126,11 @@ Feature: 29 Match Exclusion
       | Description | edited |
       | Data Source | SWIFT  |
       | Enabled     | N      |
-    Then I see following data in Match Exclusion Rules section on Match Exclusion Rules screen:
+    Then I assert that following data is displayed in Match Exclusion Rules section on Match Exclusion Rules screen:
       | Name   | Description | Data Source | Enabled |
       | edited | edited      | SWIFT       | N       |
+    And I am on Main Menu
+    And I log out
 
   @29-4
   @ignore
@@ -134,9 +138,9 @@ Feature: 29 Match Exclusion
   @Positive
   Scenario: 29-4 Verify that 'Exact Free Text Match', 'Restrictive Exact Match', 'Free Text Match >= 85%' and 'Fuzzy Match >= 85%' algorithms generate alerts.
     Given I open NetReveal Environment
-    And I log into NetReveal as "admin"
+    When I log into NetReveal as "admin"
     And I am on Main Menu
-    When I open menu item: "Watchlist Manager->Match Exclusion->Match Exclusion Rules"
+    And I open menu item: "Watchlist Manager->Match Exclusion->Match Exclusion Rules"
     And I create match exclusion rule set and save its name on Match Exclusion Rules screen:
       | field       | value                  |
       | Name        | any                    |
@@ -161,7 +165,7 @@ Feature: 29 Match Exclusion
     And I send this "ME#001.txt" through NetReveal SVN
     Then The message gets successfully processed
     When I am on Main Menu
-    When I open menu item: "Group Work->All Alerts"
+    And I open menu item: "Group Work->All Alerts"
     And I sort by column: "Alert Identifier" in "DESC" order
     And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
@@ -170,12 +174,14 @@ Feature: 29 Match Exclusion
       | Active/Inactive        | Active                 |
       | Message ID             | MATCHEXCLUSIONTEST#001 |
     And I open the first not locked alert from the search results list on All Alerts screen
-    Then I see following data in All Matches section on Alert Details screen:
+    Then I assert that following data is in All Matches section on Alert Details screen:
       | Match Exclusions | Check Name                       | Match Data                                                          |
       | Y                | DUMMY_59_Free_Text_Match_85      | 59_na = Ramchandra Gandhi Free Text Match >= 85% Ramchandra Gandhi  |
       | Y                | DUMMY_59_Restrictive_Exact_Match | 59_na = Ramchandra Gandhi Restrictive Exact Match Ramchandra Gandhi |
       | Y                | DUMMY_59_Fuzzy_Match_85          | 59_na = Ramchandra Gandhi Fuzzy Match >= 85% Ramchandra Gandhi      |
       | Y                | DUMMY_59_Exact_Free_Text_Match   | 59_na = Ramchandra Gandhi Exact Free Text Match Ramchandra Gandhi   |
+    And I am on Main Menu
+    And I log out
 
   @29-5
   @ignore
@@ -183,9 +189,9 @@ Feature: 29 Match Exclusion
   @Positive
   Scenario: 29-5 Verify that it is possible to create an alert containing both excluded and not excluded match
     Given I open NetReveal Environment
-    And I log into NetReveal as "admin"
+    When I log into NetReveal as "admin"
     And I am on Main Menu
-    When I open menu item: "Watchlist Manager->Match Exclusion->Match Exclusion Rules"
+    And I open menu item: "Watchlist Manager->Match Exclusion->Match Exclusion Rules"
     And I create match exclusion rule set and save its name on Match Exclusion Rules screen:
       | field       | value                  |
       | Name        | any                    |
@@ -210,7 +216,7 @@ Feature: 29 Match Exclusion
     And I send this "ME#005.txt" through NetReveal SVN
     Then The message gets successfully processed
     When I am on Main Menu
-    When I open menu item: "Group Work->All Alerts"
+    And I open menu item: "Group Work->All Alerts"
     And I sort by column: "Alert Identifier" in "DESC" order
     And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
@@ -219,11 +225,13 @@ Feature: 29 Match Exclusion
       | Active/Inactive        | Active                 |
       | Message ID             | MATCHEXCLUSIONTEST#005 |
     And I open the first not locked alert from the search results list on All Alerts screen
-    And I open first match exclusion pop up on SWIFT alert details screen
-    Then I can see following match exclusion in popup on SWIFT alert details screen
+    And I open first match exclusion popup on SWIFT alert details screen
+    Then I assert that following data is displayed in popup on SWIFT alert details screen
       | Match Data      | Exclusion Flag |
       | Boika Bashlieva | N              |
       | Boyka Bashlieva | Y              |
+    And I am on Main Menu
+    And I log out
 
   @29-6
   @ignore
@@ -231,9 +239,9 @@ Feature: 29 Match Exclusion
   @Positive
   Scenario: 29-6 Verify that match exclusion works on SWIFT message with Multi-Value Inputs - field 59F
     Given I open NetReveal Environment
-    And I log into NetReveal as "admin"
+    When I log into NetReveal as "admin"
     And I am on Main Menu
-    When I open menu item: "Watchlist Manager->Match Exclusion->Match Exclusion Rules"
+    And I open menu item: "Watchlist Manager->Match Exclusion->Match Exclusion Rules"
     And I create match exclusion rule set and save its name on Match Exclusion Rules screen:
       | field       | value                  |
       | Name        | any                    |
@@ -266,7 +274,7 @@ Feature: 29 Match Exclusion
     And I send this "ME#006.txt" through NetReveal SVN
     Then The message gets successfully processed
     When I am on Main Menu
-    When I open menu item: "Group Work->All Alerts"
+    And I open menu item: "Group Work->All Alerts"
     And I sort by column: "Alert Identifier" in "DESC" order
     And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
@@ -275,12 +283,14 @@ Feature: 29 Match Exclusion
       | Active/Inactive        | Active                 |
       | Message ID             | MATCHEXCLUSIONTEST#006 |
     And I open the first not locked alert from the search results list on All Alerts screen
-    Then I see following data in All Matches section on Alert Details screen:
+    Then I assert that following data is in All Matches section on Alert Details screen:
       | Match Exclusions | Check Name                     | Match Data                                                                    |
       | Y                | DUMMY_59_Free_Text_Match_85    | 59_na = Zulkarnaen Ramchandra Gandhi Free Text Match >= 85% Ramchandra Gandhi |
       | Y                | DUMMY_59_Exact_Free_Text_Match | 59_na = Zulkarnaen Ramchandra Gandhi Exact Free Text Match Ramchandra Gandhi  |
       | Y                | DUMMY_59_Free_Text_Match_85    | 59_na = Zulkarnaen Ramchandra Gandhi Free Text Match >= 85% Zulkarnaen        |
       | Y                | DUMMY_59_Exact_Free_Text_Match | 59_na = Zulkarnaen Ramchandra Gandhi Exact Free Text Match Zulkarnaen         |
+    And I am on Main Menu
+    And I log out
 
   @29-7
   @ignore
@@ -288,9 +298,9 @@ Feature: 29 Match Exclusion
   @Positive
   Scenario: 29-7 Verify that it is possible to create match exclusion for term containing non-alphanumeric character
     Given I open NetReveal Environment
-    And I log into NetReveal as "admin"
+    When I log into NetReveal as "admin"
     And I am on Main Menu
-    When I open menu item: "Watchlist Manager->Match Exclusion->Match Exclusion Rules"
+    And I open menu item: "Watchlist Manager->Match Exclusion->Match Exclusion Rules"
     And I create match exclusion rule set and save its name on Match Exclusion Rules screen:
       | field       | value                  |
       | Name        | any                    |
@@ -315,7 +325,7 @@ Feature: 29 Match Exclusion
     And I send this "ME#004.txt" through NetReveal SVN
     Then The message gets successfully processed
     When I am on Main Menu
-    When I open menu item: "Group Work->All Alerts"
+    And I open menu item: "Group Work->All Alerts"
     And I sort by column: "Alert Identifier" in "DESC" order
     And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
@@ -324,10 +334,12 @@ Feature: 29 Match Exclusion
       | Active/Inactive        | Active                 |
       | Message ID             | MATCHEXCLUSIONTEST#004 |
     And I open the first not locked alert from the search results list on All Alerts screen
-    Then I see following data in All Matches section on Alert Details screen:
+    Then I assert that following data is in All Matches section on Alert Details screen:
       | Match Exclusions | Check Name                       | Match Data                                                  |
       | Y                | DUMMY_59_Restrictive_Exact_Match | 59_na = Cheng-Yu Tsai Restrictive Exact Match Cheng-Yu Tsai |
       | Y                | DUMMY_59_Exact_Free_Text_Match   | 59_na = Cheng-Yu Tsai Exact Free Text Match Cheng-Yu Tsai   |
+    And I am on Main Menu
+    And I log out
 
   @29-8
   @ignore
@@ -335,9 +347,9 @@ Feature: 29 Match Exclusion
   @Positive
   Scenario Outline: 29-8 Verify that matches are excluded for Concatenated Free Text Match with different types of concatenations
     Given I open NetReveal Environment
-    And I log into NetReveal as "admin"
+    When I log into NetReveal as "admin"
     And I am on Main Menu
-    When I open menu item: "Watchlist Manager->Match Exclusion->Match Exclusion Rules"
+    And I open menu item: "Watchlist Manager->Match Exclusion->Match Exclusion Rules"
     And I create match exclusion rule set and save its name on Match Exclusion Rules screen:
       | field       | value                  |
       | Name        | any                    |
@@ -362,7 +374,7 @@ Feature: 29 Match Exclusion
     And I send this "<Message File>" through NetReveal SVN
     Then The message gets successfully processed
     When I am on Main Menu
-    When I open menu item: "Group Work->All Alerts"
+    And I open menu item: "Group Work->All Alerts"
     And I sort by column: "Alert Identifier" in "DESC" order
     And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
@@ -371,7 +383,7 @@ Feature: 29 Match Exclusion
       | Active/Inactive        | Active       |
       | Message ID             | <Message ID> |
     And I open the first not locked alert from the search results list on All Alerts screen
-    Then I see following data in All Matches section on Alert Details screen:
+    Then I assert that following data is in All Matches section on Alert Details screen:
       | Match Exclusions | Check Name                               | Match Data   |
       | Y                | DUMMY_50_Concatenated_Free_Text_Match_85 | <Match Data> |
     And I am on Main Menu

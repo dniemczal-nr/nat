@@ -47,9 +47,9 @@ Feature: 28 Free Text Match
   @Positive
   Scenario Outline: 28-2 Verify that FTM generate alerts without Match Exclusion and <score> score.
     Given I open NetReveal Environment
-    And I log into NetReveal as "admin"
+    When I log into NetReveal as "admin"
     And I am on Main Menu
-    When I open menu item: "Services Manager->Send Test Message"
+    And I open menu item: "Services Manager->Send Test Message"
     And I have file "<Filename>" available in SVN
     And I send this "<Filename>" through NetReveal SVN
     Then The message gets successfully processed
@@ -84,17 +84,16 @@ Feature: 28 Free Text Match
       | FTM#014.txt | Josepx Kony                                 | 0.9        | FreeTextMatch#014 | DUMMY_50_Free_Text_Match_90 |
       | FTM#016.txt | Aliya Rakhmetovna Mukashevaa                | 0.96       | FreeTextMatch#016 | DUMMY_50_Free_Text_Match_95 |
       | FTM#017.txt | Aliya x Rakhmetovna Mukasheva               | 0.95       | FreeTextMatch#017 | DUMMY_50_Free_Text_Match_95 |
-
-
+    
   @28-3
   @ignore
   @CFTMRegression
   @Negative
   Scenario Outline: 27-3 Verify that FTM do not generate match.
     Given I open NetReveal Environment
-    And I log into NetReveal as "admin"
+    When I log into NetReveal as "admin"
     And I am on Main Menu
-    When I open menu item: "Services Manager->Send Test Message"
+    And I open menu item: "Services Manager->Send Test Message"
     And I have file "<Filename>" available in SVN
     And I send this "<Filename>" through NetReveal SVN
     Then The message gets successfully processed
