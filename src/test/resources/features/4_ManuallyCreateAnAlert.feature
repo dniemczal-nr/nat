@@ -80,8 +80,11 @@ Feature: 4 Manually create an alert
     And I log out
 
   @4-2
-  @ignore
   @NetRevealSanity
+  @Alerts
+  @MyWork
+  @MyAlerts
+  @ManualAlert
   @Positive
   @OpenJDK
   @CreateAlert
@@ -89,7 +92,7 @@ Feature: 4 Manually create an alert
   @NetReveal
   @P2
   @EBE000320-978
-  Scenario: Verify possibility of manually creating an alert in EIM from My Alerts and linking it to an existing case
+  Scenario: 4-2 Verify possibility of manually creating an alert in EIM from My Alerts and linking it to an existing case
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Alert"

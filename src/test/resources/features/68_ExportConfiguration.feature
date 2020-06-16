@@ -24,9 +24,12 @@ Feature: 68 Export Configuration screens
     And I log out
 
   @68-2
-  @P1
+  @P2
   @NetRevealSanity
   @Positive
+  @Administration
+  @ExportWLMConfig
+  @WatchlistManager
   @EBE000320-978
   Scenario: 68-2 Export WLM Config
     When I log into NetReveal as "admin"
@@ -40,11 +43,14 @@ Feature: 68 Export Configuration screens
     And I log out
 
   @68-3
-  @P1
+  @P2
   @NetRevealSanity
   @Positive
+  @Administration
+  @ExportWLMConfig
+  @WatchlistManager
   @EBE000320-978
-  Scenario: 68-2 Export WLM Config with - export all the configuration
+  Scenario: 68-3 Export WLM Config with - export all the configuration
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Administration->Export WLM config"
@@ -56,8 +62,9 @@ Feature: 68 Export Configuration screens
     And I log out
 
   @68-4
-  @P1
+  @P2
   @NetRevealSanity
+  @Administration
   @Positive
   @EBE000320-978
   Scenario: 68-2 Export WLM Config

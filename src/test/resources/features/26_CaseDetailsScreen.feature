@@ -77,7 +77,7 @@ Feature: 26 Case Details Screen
     And I log out
 
   @26-3
-  @P1
+  @P2
   @Workflows
   @NetRevealSanity
   @Aml
@@ -117,7 +117,6 @@ Feature: 26 Case Details Screen
     And I am on Main Menu
     And I log out
 
-  @ignore
   @26-4
   @P2
   @EIM

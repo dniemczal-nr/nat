@@ -13,10 +13,11 @@ Feature: 32 Minor Groups Screen
     And I am on Main Menu
 
   @32-1
-  @ignore
   @NetRevealSanity
   @Positive
   @OpenJDK
+  @BasePlat
+  @MinorGroups
   @MyMinorGroups
   @ActionLinkAnotherCaseToThisMinorGroup
   @CreateMinorGroup
@@ -24,7 +25,7 @@ Feature: 32 Minor Groups Screen
   @NetReveal
   @P2
   @EBE000320-978
-  Scenario: Verify possibility of manually creating a minor group in EIM from My Minor Groups menu item and linking a case to the group
+  Scenario: 32-1 Verify possibility of manually creating a minor group in EIM from My Minor Groups menu item and linking a case to the group
     When I open menu item: "My Work->My Minor Groups->Create Minor Group"
     And I create a new Minor Group with following data:
       | field             | value                     |
