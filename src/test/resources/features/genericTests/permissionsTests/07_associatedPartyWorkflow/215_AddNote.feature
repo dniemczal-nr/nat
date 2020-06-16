@@ -1,7 +1,7 @@
-#mvn clean verify -Dtags="@GEN_AddNoteToAssociatedParty" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@GEN_215_AddNote" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
-@GEN_AddNoteToAssociatedParty
+@GEN_215_AddNote
 @ignore
 
 Feature: Permissions - 215 - Associated Party - Add Note

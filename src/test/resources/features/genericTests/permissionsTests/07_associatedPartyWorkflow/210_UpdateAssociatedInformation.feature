@@ -1,7 +1,7 @@
-#mvn clean verify -Dtags="@GEN_UpdateAssociatedInformationOnAssociatedPartyPage" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@GEN_210_UpdateAssociatedInformation" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
-@GEN_UpdateAssociatedInformationOnAssociatedPartyPage
+@GEN_210_UpdateAssociatedInformation
 @ignore
 
 Feature: Permissions - 210 - Associated Party - Update Associated Information
