@@ -1441,7 +1441,7 @@ public class BackOfficeStepDefs {
     @When("^I search Associated Party from \"(.*)\" source and category \"(.*)\" on Associated Parties Page$")
     public void iSearchAssociatedPartyFromSourceAndCategoryOnAssociatedPartiesPage(String source, String category) {
         associatedPartiesPage = AssociatedPartiesPage.initAssociatedPartiesPage();
-        associatedPartiesPage.fillSearchAssociatedPartyNameField("%BEAST text 2020-06-03 12%");
+        associatedPartiesPage.fillSearchAssociatedPartyNameField("%A%");
         associatedPartiesPage.openSupplementaryAttributesSection();
         associatedPartiesPage.fillSourceAssociatedPartyField(source);
         associatedPartiesPage.selectCategory(category);
