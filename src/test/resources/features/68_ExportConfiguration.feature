@@ -13,7 +13,7 @@ Feature: 68 Export Configuration screens
   @P1
   @NetRevealSanity
   @Positive
-  @EBE000320-1929
+  @EBE000320-978
   Scenario: 68-1 Base Platform Configuration Export
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -27,7 +27,7 @@ Feature: 68 Export Configuration screens
   @P1
   @NetRevealSanity
   @Positive
-  @EBE000320-1929
+  @EBE000320-978
   Scenario: 68-2 Export WLM Config
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -43,7 +43,7 @@ Feature: 68 Export Configuration screens
   @P1
   @NetRevealSanity
   @Positive
-  @EBE000320-1929
+  @EBE000320-978
   Scenario: 68-2 Export WLM Config with - export all the configuration
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -59,7 +59,7 @@ Feature: 68 Export Configuration screens
   @P1
   @NetRevealSanity
   @Positive
-  @EBE000320-1929
+  @EBE000320-978
   Scenario: 68-2 Export WLM Config
     When I log into NetReveal as "admin"
     And I am on Main Menu

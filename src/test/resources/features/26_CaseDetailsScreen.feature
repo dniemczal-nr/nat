@@ -83,7 +83,7 @@ Feature: 26 Case Details Screen
   @Aml
   @ActionLinkToANewMinorGroup
   @Positive
-  @EBE000320-1929
+  @EBE000320-978
   Scenario: 26-3 Link an AML - Suspicious Activity case to a New Minor Group
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -132,7 +132,7 @@ Feature: 26 Case Details Screen
   @NetReveal
   @ActionOnSave
   @EBE000320-1219
-  @EBE000320-1929
+  @EBE000320-978
   Scenario: 26-4 Verify possibility of manually creating a case in EIM from My Cases menu item and linking it to an alert
     When I log into NetReveal as "admin"
     And I am on Main Menu
