@@ -36,7 +36,7 @@ Feature: To check if AML alerts for Coe Alert Supervisor has correct AML workflo
     When I search for "test_aml_alert_analyst" on Alert Assign page
     And I click on matching user credentials from first row on Alert Assign page
     Then I assert that workflow action is completed successfully on WLM Alert Details page
-    And I assert that status of the alert is "Triage" on Alert Details page
+    And I assert that status of the alert is "New" on Alert Details page
     When I click on Audit button on Alert Details page
     Then I assert that the screen ID of the page contains: "EIM_Alert_AuditLog"
     When I provide and submit a search criteria on Alert Audit Log page:
@@ -48,6 +48,6 @@ Feature: To check if AML alerts for Coe Alert Supervisor has correct AML workflo
       | Performed By | AML Coe Alert Supervisor_AT |
       | Action       | Assign alert                |
       | From Status  | New                         |
-      | To Status    | Triage                      |
+      | To Status    | New                         |
     When I click on Alert Details button on Alert Audit Log page
     Then I log out
