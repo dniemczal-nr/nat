@@ -48,6 +48,6 @@ public class ExportWLMConfigPage extends CommonNetRevealPage<ExportWLMConfigPage
 
     public void exportConfiguration() {
         waits.waitForElementToBeClickableAndClick(exportButton);
-        waits.waitForElementVisibility(By.xpath("//b[text()='Wlm Configuration exported successfully']"));
+        waits.waitForElementVisibility(By.xpath("//b[text()='Wlm Configuration exported successfully']"),120);
     }
 }

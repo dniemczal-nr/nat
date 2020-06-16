@@ -12,6 +12,12 @@ import java.util.Map;
 
 public class MatchExclusionRulesPage extends CommonNetRevealPage<MatchExclusionRulesPage> {
 
+    @FindBy(xpath = "//img[contains(@alt, 'Unlock')]")
+    private WebElement startUnlockingConfigurationIcon;
+
+    @FindBy(xpath = "//span[text()= 'Unlock']")
+    private WebElement unlockButton;
+
     @FindBy(xpath = "//span[contains(@id,'SYSWLMAP_Ruleset_ListSYSWLMAP_Add_Ruleset')]")
     private WebElement addNewRuleSetButton;
 
@@ -132,6 +138,10 @@ public class MatchExclusionRulesPage extends CommonNetRevealPage<MatchExclusionR
     }
 
     public void createNewRuleSet(MatchExclusionRuleSet matchExclusionRuleSet) {
+        if (utils.isElementPresent(startUnlockingConfigurationIcon)) {
+            startUnlockingConfigurationIcon.click();
+            waits.waitForElementToBeClickableAndClick(unlockButton);
+        }
         waits.waitForElementToBeClickableAndClick(addNewRuleSetButton);
         fillNewRuleSetForm(matchExclusionRuleSet);
         saveButton.click();

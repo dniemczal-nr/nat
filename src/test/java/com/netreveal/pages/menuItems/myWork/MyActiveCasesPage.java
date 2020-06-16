@@ -14,6 +14,9 @@ public class MyActiveCasesPage extends CommonNetRevealPage<MyActiveCasesPage> {
     @FindBy(xpath = "//input[contains(@id, 'MyCases_NAME')]")
     private WebElement myCasesCaseNameFilter;
 
+    @FindBy(xpath = "//input[contains(@id, 'MyCases_CASEID')]")
+    private WebElement myCasesCaseIdFilter;
+
     @FindBy(xpath = "//div[contains(@id, 'processing')]")
     private WebElement processing;
 
@@ -114,13 +117,13 @@ public class MyActiveCasesPage extends CommonNetRevealPage<MyActiveCasesPage> {
         }
     }
 
-    public void openCaseByName(String caseName) {
+    public void openCaseByIdentifier(String caseId) {
         utils.waitForTableProcessingToFinish();
-        waits.waitForElementVisibility(myCasesCaseNameFilter);
-        myCasesCaseNameFilter.clear();
-        myCasesCaseNameFilter.sendKeys(caseName);
+        waits.waitForElementVisibility(myCasesCaseIdFilter);
+        myCasesCaseIdFilter.clear();
+        myCasesCaseIdFilter.sendKeys(caseId);
         utils.waitForTableProcessingToFinish();
-        waits.waitForElementToBeClickableAndClick(driver.findElement(By.linkText(caseName)));
+        waits.waitForElementToBeClickableAndClick(casesTable.findElement(By.xpath(".//tr[1]//td[3]/a")));
     }
 
     public void chooseElementFromOrgUnit(String value) {

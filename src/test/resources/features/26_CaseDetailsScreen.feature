@@ -133,7 +133,7 @@ Feature: 26 Case Details Screen
   @ActionOnSave
   @EBE000320-1219
   @EBE000320-1929
-  Scenario: Verify possibility of manually creating a case in EIM from My Cases menu item and linking it to an alert
+  Scenario: 26-4 Verify possibility of manually creating a case in EIM from My Cases menu item and linking it to an alert
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->Create Case"
@@ -146,7 +146,7 @@ Feature: 26 Case Details Screen
       | Due Date          | 01/01/2022                |
     Then I assert that I see "CFG-20009 - Workflow action completed" success message
     And I assert that the title of the page contains: "AutoTestCase[26-4]"
-    When I note case name on Case Details screen
+    When I note case identifier on Case Details screen
     And In Key Actions section I click on "Assign" button on Case Details screen
     And I search for "admin lastname" Name in Find User section on EIM Search User screen
     And I click on link with text: "admin lastname"
@@ -154,7 +154,7 @@ Feature: 26 Case Details Screen
     Then I assert that Case is assigned to "admin lastname" on Case Details screen
     When I am on Main Menu
     And I open menu item: "My Work->My Cases->My Active Cases"
-    And I open case with saved case name on My Active Cases screen
+    And I open case with saved case identifier on My Active Cases screen
     And I click link alert to case icon on Case Details screen
     And I search for alerts with following data on Eim Search Alerts screen:
       | field         | value                  |

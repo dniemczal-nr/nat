@@ -20,7 +20,7 @@ public class ExportMatchExclusionConfigurationPage extends CommonNetRevealPage<E
         waits.waitForElementVisibility(listOfRulesToExport);
         for (int i = 1; i <= numberOfRulesToExport; i++) {
             waits.waitForElementToBeClickableAndClick(listOfRulesToExport.findElement(By
-                    .xpath("//tr[" + i + "]//td[1]/input")));
+                    .xpath(".//tr[" + i + "]//td[1]/input")));
         }
     }
 

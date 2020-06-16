@@ -1230,10 +1230,16 @@ public class StepDefs {
         caseDetailsPage.saveCaseName();
     }
 
-    @When("^I open case with saved case name on My Active Cases screen$")
-    public void iOpenCaseWithSavedCaseNameOnMyActiveCasesScreen() throws Exception {
+    @When("^I note case identifier on Case Details screen$")
+    public void iNoteCaseIdentifierOnCaseDetailsScreen() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.saveCaseIdentifier();
+    }
+
+    @When("^I open case with saved case identifier on My Active Cases screen$")
+    public void iOpenCaseWithSavedCaseIdentifierOnMyActiveCasesScreen() throws Exception {
         myActiveCasesPage = MyActiveCasesPage.initMyActiveCasesPage();
-        myActiveCasesPage.openCaseByName(ScenarioDataContainer.getInstance().getValue(caseName));
+        myActiveCasesPage.openCaseByIdentifier(ScenarioDataContainer.getInstance().getValue(caseId));
     }
 
     @When("^I click link alert to case icon on Case Details screen$")

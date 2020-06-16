@@ -184,7 +184,13 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
     public void saveCaseName() {
         waits.waitForElementVisibility(caseName);
         ScenarioDataContainer.getInstance().putValue(
-                ScenarioDataContainer.Property.caseName, caseName.getAttribute("value"));
+                ScenarioDataContainer.Property.caseName, caseName.getText());
+    }
+
+    public void saveCaseIdentifier() {
+        waits.waitForElementVisibility(caseIdentifier);
+        ScenarioDataContainer.getInstance().putValue(
+                ScenarioDataContainer.Property.caseId, caseIdentifier.getText());
     }
 
     public void clickLinkAlertToCaseIcon() {
