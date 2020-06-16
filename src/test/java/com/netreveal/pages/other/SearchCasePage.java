@@ -72,6 +72,9 @@ public class SearchCasePage extends CommonNetRevealPage<SearchCasePage> {
     @FindBy(xpath = "//div[contains(@id, 'interactiveListTable_processing')]")
     private WebElement processingField;
 
+    @FindBy(xpath = "//a[contains(@id, 'interactiveListTable_next')]")
+    private WebElement nextResultPage;
+
     public boolean isOrgUnitOptionPresent(String option) {
         try {
             new Select(organizationUnitDropDown).selectByVisibleText(option);
@@ -188,5 +191,18 @@ public class SearchCasePage extends CommonNetRevealPage<SearchCasePage> {
         String path = "(//td[contains(concat(' ',normalize-space(@class),' '),"
                 + "'SELECT_CASE')]/a)[1]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+
+    public void selectFirstNotLockedCase() {
+        By firstNotLockedCase = By.xpath("(//table//tbody//tr[not(.//img)]"
+                + "//td[contains(concat(' ',normalize-space(@class),' '),'SELECT_CASE')]/a)[1]");
+        By firstCase = By.xpath("(//td[contains(concat(' ',normalize-space(@class),' '),"
+                + "'SELECT_CASE')]/a)[1]");
+
+        waits.waitForElementToBeClickable(firstCase);
+        while (!utils.isElementPresent(firstNotLockedCase)) {
+            waits.waitForElementToBeClickableAndClick(nextResultPage);
+        }
+        waits.waitForElementToBeClickableAndClick(firstNotLockedCase);
     }
 }
