@@ -11,9 +11,6 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 public class CaseAuditLogPage extends CommonNetRevealPage<CaseAuditLogPage> {
-    public static CaseAuditLogPage initCaseAuditLogPage() {
-        return new CaseAuditLogPage().get();
-    }
 
     @FindBy(xpath = "//select[@name='ACTION']")
     private WebElement searchAuditLogAction;
@@ -59,6 +56,10 @@ public class CaseAuditLogPage extends CommonNetRevealPage<CaseAuditLogPage> {
 
     @FindBy(xpath = "//table[contains(@id,'AuditLog') and contains(@id,'listTable')]/tbody")
     private WebElement auditLogsTable;
+
+    public static CaseAuditLogPage initCaseAuditLogPage() {
+        return new CaseAuditLogPage().get();
+    }
 
     /**
      * *
