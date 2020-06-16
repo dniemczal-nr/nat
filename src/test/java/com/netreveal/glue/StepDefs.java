@@ -635,7 +635,7 @@ public class StepDefs {
 
     @When("^I select first case link on Search Case page$")
     public void iClickOnFirstAlertLinkOnSearchCasePage() {
-        searchCasePage.selectFirstCase();
+        searchCasePage.selectFirstNotLockedCase();
     }
 
     @Then("^I assert that \"(.*)\" tab is present on Corporate Customer Summary page$")
