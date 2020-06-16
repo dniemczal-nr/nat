@@ -38,6 +38,7 @@ public class SimpleSupport {
     private EimAuditLogSearch eimAuditLogSearch;
     private MatchExclusionRule matchExclusionRule;
     private MatchExclusionRuleSet matchExclusionRuleSet;
+    private CaseAuditLog caseAuditLog;
 
     public static String setUploadDir(String dir) {
         switch (dir) {
@@ -246,6 +247,22 @@ public class SimpleSupport {
             String field = aList.get("field");
             String value = aList.get("value");
             eimSearchAccounts.setValues(field, value);
+        }
+    }
+
+    public CaseAuditLog getCaseAuditLog() {
+        return caseAuditLog;
+    }
+
+    public void setCaseAuditLog(List<Map<String, String>> list) {
+        caseAuditLog = new CaseAuditLog();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            if (value.equals("/Today/")) {
+                value = getDateString(new Date());
+            }
+            caseAuditLog.setValues(field, value);
         }
     }
 

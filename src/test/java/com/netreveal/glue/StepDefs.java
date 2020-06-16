@@ -3090,16 +3090,13 @@ public class StepDefs {
         caseDetailsPage.openAuditLog();
     }
 
-    @When("^I search for entry with \"(.*)\" action on Case Audit Log screen$")
-    public void iSearchForEntryWithActionOnCaseAuditLogScreen(String auditLogAction) {
+    @Then("^I assert that elements are displayed on list table on Case Audit Log page:$")
+    public void iAssertThatElementsAreDisplayedOnListTableOnCaseAuditLogPage(DataTable dataTable) {
         caseAuditLogPage = CaseAuditLogPage.initCaseAuditLogPage();
-        caseAuditLogPage.searchForAuditLogEntryByAuditLogAction(auditLogAction);
-    }
-
-    @Then("^I assert that an entry with \"(.*)\" comment is present on Case Audit Log screen$")
-    public void iAssertThatAnEntryWithCommentIsPresentOnCaseAuditLogScreen(String auditLogComment) {
-        caseAuditLogPage = CaseAuditLogPage.initCaseAuditLogPage();
-        assertThat(caseAuditLogPage.getListOfAuditLogComments()).contains(auditLogComment);
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setCaseAuditLog(list);
+        assertThat(caseAuditLogPage.hasAuditLogEntrySpecifiedData(simpleSupport.getCaseAuditLog(), list)).isTrue();
     }
 
     @When("^I select \"(.*)\" applications from the list and click Export on Base Platform Configuration Export "
