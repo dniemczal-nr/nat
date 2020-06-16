@@ -1,4 +1,4 @@
-package com.netreveal.pages.menuItems.scenarioManagerAMLSuspiciousActivity;
+package com.netreveal.pages.menuItems.scenarioManagerAmlSuspiciousActivity;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.By;
