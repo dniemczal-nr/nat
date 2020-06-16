@@ -5,9 +5,9 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
-public class ExportWLMConfigPage extends CommonNetRevealPage<ExportWLMConfigPage> {
-    public static ExportWLMConfigPage initExportWLMConfigPage() {
-        return new ExportWLMConfigPage().get();
+public class ExportWlmConfigPage extends CommonNetRevealPage<ExportWlmConfigPage> {
+    public static ExportWlmConfigPage initExportWlmConfigPage() {
+        return new ExportWlmConfigPage().get();
     }
 
     @FindBy(xpath = "//input[@type='checkbox']")

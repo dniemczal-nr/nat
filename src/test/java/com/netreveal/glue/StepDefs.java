@@ -125,7 +125,7 @@ public class StepDefs {
     private SharedListManagementPage sharedListManagementPage;
     private CaseAuditLogPage caseAuditLogPage;
     private ExportConfigurationPage exportConfigurationPage;
-    private ExportWLMConfigPage exportWlmConfigPage;
+    private ExportWlmConfigPage exportWlmConfigPage;
     private ExportMatchExclusionConfigurationPage exportMatchExclusionConfigurationPage;
     private MatchExclusionRulesPage matchExclusionRulesPage;
 
@@ -3109,28 +3109,28 @@ public class StepDefs {
     }
 
     @When("^I check 'Export All The Configuration:' and click Next on Export WLM Config screen$")
-    public void iCheckExportAllTheConfigurationAndClickNextOnExportWLMConfigScreen() {
-        exportWlmConfigPage = ExportWLMConfigPage.initExportWLMConfigPage();
+    public void iCheckExportAllTheConfigurationAndClickNextOnExportWlmConfigScreen() {
+        exportWlmConfigPage = ExportWlmConfigPage.initExportWlmConfigPage();
         exportWlmConfigPage.checkExportAllConfigurations();
         exportWlmConfigPage.clickNextButton();
     }
 
     @When("^I click Next on Export WLM Config screen$")
-    public void iClickNextOnExportWLMConfigScreen() {
-        exportWlmConfigPage = ExportWLMConfigPage.initExportWLMConfigPage();
+    public void iClickNextOnExportWlmConfigScreen() {
+        exportWlmConfigPage = ExportWlmConfigPage.initExportWlmConfigPage();
         exportWlmConfigPage.clickNextButton();
     }
 
     @When("^I select \"(.*)\" data sources from the list and click Next on Export WLM Config screen$")
-    public void iSelectDataSourcesFromTheListAndClickNextOnExportWLMConfigScreen(int numberOfDataSourcesToExport) {
-        exportWlmConfigPage = ExportWLMConfigPage.initExportWLMConfigPage();
+    public void iSelectDataSourcesFromTheListAndClickNextOnExportWlmConfigScreen(int numberOfDataSourcesToExport) {
+        exportWlmConfigPage = ExportWlmConfigPage.initExportWlmConfigPage();
         exportWlmConfigPage.selectDataSourcesFromTheListAndClickExportButton(numberOfDataSourcesToExport);
         exportWlmConfigPage.clickNextButton();
     }
 
     @When("^I select \"(.*)\" lists from the list and click Export on Export WLM Config screen$")
-    public void iSelectListsFromTheListAndClickExportOnExportWLMConfigScreen(int numberOfListsToExport) {
-        exportWlmConfigPage = ExportWLMConfigPage.initExportWLMConfigPage();
+    public void iSelectListsFromTheListAndClickExportOnExportWlmConfigScreen(int numberOfListsToExport) {
+        exportWlmConfigPage = ExportWlmConfigPage.initExportWlmConfigPage();
         exportWlmConfigPage.selectListDataFromTheList(numberOfListsToExport);
         exportWlmConfigPage.exportConfiguration();
     }
