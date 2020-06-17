@@ -3153,4 +3153,27 @@ public class StepDefs {
         matchExclusionRulesPage.createNewRuleSet(meRuleSet);
         ScenarioDataContainer.getInstance().putValue(meRuleSetName, meRuleSet.getName());
     }
+
+    @Then("^I assert that I can select first displayed configuration on AML Scenario Manager"
+            + " screen$")
+    public void iAssertThatICanSelectFirstDisplayedConfigurationOnAmlScenarioManagerScreen() {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        amlScenarioManagerPage.selectFirstDisplayedConfiguration();
+        amlScenarioManagerPage.saveFirstConfigurationName();
+        assertThat(amlScenarioManagerPage.isAnyConfigurationSelected()).isTrue();
+    }
+
+    @Then("^I assert that I can download selected configuration and I note its name on AML Scenario Manager screen$")
+    public void iAssertThatICanDownloadSelectedConfigurationAndINoteItsNameOnAMLScenarioManagerScreen() {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        amlScenarioManagerPage.downloadConfiguration();
+        assertThat(amlScenarioManagerPage.getAlertMessage()).contains("download requested");
+    }
+
+    @Then("^I assert that I can upload previously downloaded configuration on AML Scenario Manager screen$")
+    public void iAssertThatICanUploadPreviouslyDownloadedConfigurationOnAMLScenarioManagerScreen() throws Exception {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        amlScenarioManagerPage.uploadPreviouslyDownloadedConfiguration();
+        //assertThat(amlScenarioManagerPage.getAlertMessage()).contains(".zip imported as");
+    }
 }

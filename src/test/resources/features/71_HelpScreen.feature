@@ -11,7 +11,7 @@ Feature: 71 Help menu item
     Given I open NetReveal Environment
 
   @ignore
-  @54-1
+  @71-1
   @P2
   @AML
   @Permissions

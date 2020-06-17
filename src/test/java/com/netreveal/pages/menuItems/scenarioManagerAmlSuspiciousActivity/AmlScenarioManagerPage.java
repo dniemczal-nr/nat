@@ -6,6 +6,8 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
+import static com.netreveal.support.ScenarioDataContainer.Property.configurationName;
+
 public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManagerPage> {
 
     @FindBy(xpath = "//div[@id='tabs-profiling']//span[@role='presentation']")
@@ -49,6 +51,21 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
 
     @FindBy(xpath = "//span[contains(text(),'Set to production')]")
     private WebElement setToProductionButton;
+
+    @FindBy(xpath = "//button[@title='Download configuration'][@disabled]")
+    private WebElement downloadConfigurationButtonDisabled;
+
+    @FindBy(xpath = "//button[@title='Download configuration']")
+    private WebElement downloadConfigurationButton;
+
+    @FindBy(xpath = "//button[@title='Upload configuration']")
+    private WebElement uploadConfigurationButton;
+
+    @FindBy(xpath = "//div[contains(@class, 'file-drop-zone')]")
+    private WebElement uploadFileDropZone;
+
+    @FindBy(xpath = "//span[text()='Upload']")
+    private WebElement popUpUploadButton;
 
     public static AmlScenarioManagerPage initScenarioManagerPage() {
         return new AmlScenarioManagerPage().get();
@@ -146,7 +163,7 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
         }
     }
 
-    private void selectLatestConfiguration() {
+    public void selectLatestConfiguration() {
         sortConfigurationTable("Modification Date", "desc");
         waitForProcessingToFinish();
         waits.waitForElementToBeClickable(By.xpath("//td[4]"));
@@ -154,6 +171,18 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
                 .stream()
                 .findFirst().orElseThrow(() -> new IllegalStateException("Configuration not found"))
                 .findElement(By.xpath("./td[1]//div")).click();
+    }
+
+    public void selectFirstDisplayedConfiguration() {
+        waitForProcessingToFinish();
+        waits.waitForElementToBeClickableAndClick(configurationTableBody
+                .findElement(By.xpath(".//tr[1]//td[1]//div")));
+    }
+
+    public void saveFirstConfigurationName() {
+        waitForProcessingToFinish();
+        scenarioDataContainer.putValue(configurationName, configurationTableBody.findElement(
+                By.xpath(".//tr[1]//td[3]/a")).getText());
     }
 
     private void sortConfigurationTable(String columnText, String order) {
@@ -220,5 +249,34 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
             waits.waitForElementInvisibility(By.xpath("//div[contains(@class, 'circle-loader-container')]"));
         } catch (Exception ignored) {
         }
+    }
+
+    public boolean isAnyConfigurationSelected() {
+        return !utils.isElementPresent(downloadConfigurationButtonDisabled);
+    }
+
+    public void downloadConfiguration() {
+        waits.waitForElementToBeClickableAndClick(downloadConfigurationButton);
+    }
+
+    public void uploadPreviouslyDownloadedConfiguration() throws Exception {
+        //waits.waitForElementToBeClickableAndClick(uploadConfigurationButton);
+        waits.waitForElementToBeClickable(uploadConfigurationButton);
+        String currentUser = System.getProperty("user.name");
+        String savedConfigurationName = scenarioDataContainer.getValue(configurationName);
+        //path do sprawdzenia najpierw, bo moze byc inaczej na innym servie
+        String downloadedFilePath = "D:\\Users\\" + currentUser + "\\Downloads\\Configuration_"
+                + savedConfigurationName.charAt(savedConfigurationName.length() - 4)
+                + savedConfigurationName.charAt(savedConfigurationName.length() - 3)
+                + savedConfigurationName.charAt(savedConfigurationName.length() - 2)
+                + savedConfigurationName.charAt(savedConfigurationName.length() - 1)
+                + ".zip";
+
+        System.out.println(downloadedFilePath);
+
+        //dowiedziec sie gdzie ten sendkeys ma isc
+        //        uploadFileDropZone.sendKeys(downloadedFilePath);
+        uploadConfigurationButton.sendKeys(downloadedFilePath);
+        waits.waitForElementToBeClickableAndClick(popUpUploadButton);
     }
 }
