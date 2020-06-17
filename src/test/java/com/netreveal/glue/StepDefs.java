@@ -1,6 +1,7 @@
 package com.netreveal.glue;
 
 import com.netreveal.pages.*;
+import com.netreveal.pages.Other.CaseAuditLogPage;
 import com.netreveal.pages.alertDetailsPages.AlertDetailsAmlManualPage;
 import com.netreveal.pages.alertDetailsPages.AlertDetailsAmlPage;
 import com.netreveal.pages.alertDetailsPages.AlertDetailsPage;
@@ -15,8 +16,8 @@ import com.netreveal.pages.menuItems.commandAndControl.ConfigurationPage;
 import com.netreveal.pages.menuItems.dashboards.AlertsDashboardPage;
 import com.netreveal.pages.menuItems.groupWork.*;
 import com.netreveal.pages.menuItems.myWork.*;
-import com.netreveal.pages.menuItems.scenarioManagerAMLSuspiciousActivity.AmlScenarioManagerPage;
-import com.netreveal.pages.menuItems.scenarioManagerAMLSuspiciousActivity.SharedListManagementPage;
+import com.netreveal.pages.menuItems.scenarioManagerAmlSuspiciousActivity.AmlScenarioManagerPage;
+import com.netreveal.pages.menuItems.scenarioManagerAmlSuspiciousActivity.SharedListManagementPage;
 import com.netreveal.pages.menuItems.servicesManager.SendTestMessagePage;
 import com.netreveal.pages.menuItems.watchlistManager.*;
 import com.netreveal.pages.userPages.UserDetailsPage;
@@ -65,6 +66,7 @@ public class StepDefs {
     private AllScreeningBatchesPage allScreeningBatchesPage;
     private AmlScenarioManagerPage amlScenarioManagerPage;
     private BatchProcessingPage batchProcessingPage;
+    private CaseAuditLogPage caseAuditLogPage;
     private CaseDetailsAmlPage caseDetailsAmlPage;
     private CaseDetailsPage caseDetailsPage;
     private ChangePasswordPage changePasswordPage;
@@ -95,6 +97,9 @@ public class StepDefs {
     private EimSearchTransactionsPage eimSearchTransactionsPage;
     private EimSubmitDisclosureForApprovalPage eimSubmitDisclosureForApprovalPage;
     private EimSubmitDisclosureForReworkPage eimSubmitDisclosureForReworkPage;
+    private ExportConfigurationPage exportConfigurationPage;
+    private ExportMatchExclusionConfigurationPage exportMatchExclusionConfigurationPage;
+    private ExportWlmConfigPage exportWlmConfigPage;
     private FreeTextSearchPage freeTextSearchPage;
     private GroupDetailsPage groupDetailsPage;
     private GroupsPage groupsPage;
@@ -1225,10 +1230,16 @@ public class StepDefs {
         caseDetailsPage.saveCaseName();
     }
 
-    @When("^I open case with saved case name on My Active Cases screen$")
-    public void iOpenCaseWithSavedCaseNameOnMyActiveCasesScreen() throws Exception {
+    @When("^I note case identifier on Case Details screen$")
+    public void iNoteCaseIdentifierOnCaseDetailsScreen() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.saveCaseIdentifier();
+    }
+
+    @When("^I open case with saved case identifier on My Active Cases screen$")
+    public void iOpenCaseWithSavedCaseIdentifierOnMyActiveCasesScreen() throws Exception {
         myActiveCasesPage = MyActiveCasesPage.initMyActiveCasesPage();
-        myActiveCasesPage.openCaseByName(ScenarioDataContainer.getInstance().getValue(caseName));
+        myActiveCasesPage.openCaseByIdentifier(ScenarioDataContainer.getInstance().getValue(caseId));
     }
 
     @When("^I click link alert to case icon on Case Details screen$")
@@ -3073,13 +3084,64 @@ public class StepDefs {
         searchEimUserPage.chooseFirstMatchedUser();
     }
 
-    @Then("^I assert that there is an entry with \"(.*)\" action and \"(.*)\" comment in Audit Log on Case Details "
-            + "screen$")
-    public void iAssertThatThereIsAnEntryWithActionAndCommentInAuditLogOnCaseDetailsScreen(String auditLogAction,
-                                                                                           String partialCommentValue) {
+    @When("^I open audit log on Case Details screen$")
+    public void iOpenAuditLogOnCaseDetailsScreen() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        assertThat(caseDetailsPage.getAuditLogCommentValueByAuditLogAction(auditLogAction))
-                .contains(partialCommentValue);
+        caseDetailsPage.openAuditLog();
+    }
+
+    @Then("^I assert that elements are displayed on list table on Case Audit Log page:$")
+    public void iAssertThatElementsAreDisplayedOnListTableOnCaseAuditLogPage(DataTable dataTable) {
+        caseAuditLogPage = CaseAuditLogPage.initCaseAuditLogPage();
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setCaseAuditLog(list);
+        assertThat(caseAuditLogPage.hasAuditLogEntrySpecifiedData(simpleSupport.getCaseAuditLog(), list)).isTrue();
+    }
+
+    @When("^I select \"(.*)\" applications from the list and click Export on Base Platform Configuration Export "
+            + "screen$")
+    public void iSelectApplicationsFromTheListAndClickExportOnBasePlatformConfigurationExportScren(
+            int numberOfApplicationsToExport) {
+        exportConfigurationPage = ExportConfigurationPage.initExportConfigurationPage();
+        exportConfigurationPage.selectApplicationsFromTheList(numberOfApplicationsToExport);
+        exportConfigurationPage.exportConfiguration();
+    }
+
+    @When("^I check 'Export All The Configuration:' and click Next on Export WLM Config screen$")
+    public void iCheckExportAllTheConfigurationAndClickNextOnExportWlmConfigScreen() {
+        exportWlmConfigPage = ExportWlmConfigPage.initExportWlmConfigPage();
+        exportWlmConfigPage.checkExportAllConfigurations();
+        exportWlmConfigPage.clickNextButton();
+    }
+
+    @When("^I click Next on Export WLM Config screen$")
+    public void iClickNextOnExportWlmConfigScreen() {
+        exportWlmConfigPage = ExportWlmConfigPage.initExportWlmConfigPage();
+        exportWlmConfigPage.clickNextButton();
+    }
+
+    @When("^I select \"(.*)\" data sources from the list and click Next on Export WLM Config screen$")
+    public void iSelectDataSourcesFromTheListAndClickNextOnExportWlmConfigScreen(int numberOfDataSourcesToExport) {
+        exportWlmConfigPage = ExportWlmConfigPage.initExportWlmConfigPage();
+        exportWlmConfigPage.selectDataSourcesFromTheListAndClickExportButton(numberOfDataSourcesToExport);
+        exportWlmConfigPage.clickNextButton();
+    }
+
+    @When("^I select \"(.*)\" lists from the list and click Export on Export WLM Config screen$")
+    public void iSelectListsFromTheListAndClickExportOnExportWlmConfigScreen(int numberOfListsToExport) {
+        exportWlmConfigPage = ExportWlmConfigPage.initExportWlmConfigPage();
+        exportWlmConfigPage.selectListDataFromTheList(numberOfListsToExport);
+        exportWlmConfigPage.exportConfiguration();
+    }
+
+    @When("^I select \"(.*)\" rules from the list and click Export on Export Match Exclusion Configuration screen$")
+    public void iSelectRulesFromTheListAndClickExportOnExportMatchExclusionConfigurationScreen(
+            int numberOfRulesToExport) {
+        exportMatchExclusionConfigurationPage = ExportMatchExclusionConfigurationPage
+                .initExportMatchExclusionConfigurationPage();
+        exportMatchExclusionConfigurationPage.selectRulesToExport(numberOfRulesToExport);
+        exportMatchExclusionConfigurationPage.exportConfiguration();
     }
 
     @Given("^Following checks don't exists in database:$")

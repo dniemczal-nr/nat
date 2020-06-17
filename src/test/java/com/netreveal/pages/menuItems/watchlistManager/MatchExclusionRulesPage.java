@@ -1,7 +1,6 @@
 package com.netreveal.pages.menuItems.watchlistManager;
 
 import com.netreveal.pages.CommonNetRevealPage;
-import com.netreveal.support.Utils;
 import com.netreveal.support.pages.MatchExclusionRule;
 import com.netreveal.support.pages.MatchExclusionRuleSet;
 import org.openqa.selenium.By;
@@ -10,6 +9,7 @@ import org.openqa.selenium.support.FindBy;
 
 import java.util.List;
 import java.util.Map;
+import com.netreveal.support.Utils;
 
 public class MatchExclusionRulesPage extends CommonNetRevealPage<MatchExclusionRulesPage> {
     @FindBy(xpath = "//span[contains(@id,'SYSWLMAP_Rule_ListSYSWLMAP_AddRule')]")
