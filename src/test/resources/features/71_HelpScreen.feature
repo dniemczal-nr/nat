@@ -1,11 +1,11 @@
 #mvn clean verify -Dtags="@7" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@54
+@71
 @BasePlat
 @MainMenu
 @NetReveal
 
-Feature: 54 Help menu item
+Feature: 71 Help menu item
 
   Background:
     Given I open NetReveal Environment
@@ -18,7 +18,7 @@ Feature: 54 Help menu item
   @Functional
   @Positive
   @EBE000320-1036
-  Scenario Outline: 54-1 Logged user with <User Role> role can open <Page> item from menu and it is displayed correctly
+  Scenario Outline: 71-1 Logged user with <User Role> role can open <Page> item from menu and it is displayed correctly
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "<Page>"

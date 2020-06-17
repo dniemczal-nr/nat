@@ -956,7 +956,7 @@ Feature: 20 Alert Details Screen
       | Alert Source           | MANUAL          |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I select the "Cash" alert category on the Manual Alert Details screen
-    Then I assert that I see the following values in the Sub-Category dropdown on the Manual Alert Details screen:
+    Then I assert that the following values are present in the Sub-Category dropdown on the Manual Alert Details screen:
       | Large cash deposit amount(s)    |
       | Large cash withdrawal amount(s) |
       | Large volume of cash deposits   |
@@ -964,23 +964,23 @@ Feature: 20 Alert Details Screen
       | Multiple cash withdrawals       |
       | Unusual foreign exchange        |
     When I select the "Cheque" alert category on the Manual Alert Details screen
-    Then I assert that I see the following values in the Sub-Category dropdown on the Manual Alert Details screen:
+    Then I assert that the following values are present in the Sub-Category dropdown on the Manual Alert Details screen:
       | Large cheque transaction amount(s)      |
       | Large volume of cheque transactions     |
       | Multiple cheques from different sources |
     When I select the "Deposits" alert category on the Manual Alert Details screen
-    Then I assert that I see the following values in the Sub-Category dropdown on the Manual Alert Details screen:
+    Then I assert that the following values are present in the Sub-Category dropdown on the Manual Alert Details screen:
       | Deposit(s) from high risk country |
       | Multiple Branches                 |
       | Unusually high deposit volume     |
       | Unusually high deposit amount(s)  |
       | Unusual safe deposit box activity |
     When I select the "Other" alert category on the Manual Alert Details screen
-    Then I assert that I see the following values in the Sub-Category dropdown on the Manual Alert Details screen:
+    Then I assert that the following values are present in the Sub-Category dropdown on the Manual Alert Details screen:
       | Intended Use breach |
       | Tip off             |
     When I select the "Suspicious Presentation" alert category on the Manual Alert Details screen
-    Then I assert that I see the following values in the Sub-Category dropdown on the Manual Alert Details screen:
+    Then I assert that the following values are present in the Sub-Category dropdown on the Manual Alert Details screen:
       | Branch distant from customer address         |
       | Customer reluctant to provide information    |
       | Identification concerns                      |
@@ -1014,7 +1014,7 @@ Feature: 20 Alert Details Screen
       | Active/Inactive        | Active     |
       | Alert Source           | MANUAL     |
     And I open the first not locked alert from the search results list on All Alerts screen
-    Then I assert that I see the following values in the Organization Unit dropdown on the Manual Alert Details screen:
+    Then I assert that the following values are present in the Organization Unit dropdown on the Manual Alert Details screen:
       | Nordea Bank Denmark                |
       | Nordea Bank Denmark - CBB          |
       | Nordea Bank Denmark - Employee     |

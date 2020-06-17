@@ -280,7 +280,7 @@ Feature: 21 My Alerts Screen
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     And I switch My Alerts screen view to "<View>"
-    Then I assert that I see the following values in the Organization Unit dropdown on the My Alerts screen:
+    Then I assert that the following values are present in the Organization Unit dropdown on the My Alerts screen:
       | Nordea Bank Denmark                |
       | Nordea Bank Denmark - CBB          |
       | Nordea Bank Denmark - Employee     |
