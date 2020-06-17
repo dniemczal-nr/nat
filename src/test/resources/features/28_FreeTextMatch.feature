@@ -11,6 +11,7 @@ Feature: 28 Free Text Match
 
   @28-1
   @ignore
+  @api
   @FTMCheckDefinitions
   @CheckDefinitions
   @Positive
@@ -84,7 +85,7 @@ Feature: 28 Free Text Match
       | FTM#014.txt | Josepx Kony                                 | 0.9        | FreeTextMatch#014 | DUMMY_50_Free_Text_Match_90 |
       | FTM#016.txt | Aliya Rakhmetovna Mukashevaa                | 0.96       | FreeTextMatch#016 | DUMMY_50_Free_Text_Match_95 |
       | FTM#017.txt | Aliya x Rakhmetovna Mukasheva               | 0.95       | FreeTextMatch#017 | DUMMY_50_Free_Text_Match_95 |
-    
+
   @28-3
   @ignore
   @CFTMRegression

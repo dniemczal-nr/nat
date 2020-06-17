@@ -11,6 +11,7 @@ Feature: 27 Concatenated Free Text Match
 
   @27-1
   @ignore
+  @api
   @CFTMCheckDefinitions
   @CheckDefinitions
   @Positive

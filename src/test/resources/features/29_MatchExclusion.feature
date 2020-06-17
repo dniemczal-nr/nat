@@ -11,6 +11,7 @@ Feature: 29 Match Exclusion
 
   @29-1
   @ignore
+  @api
   @CheckDefinitions
   @Positive
   Scenario: 29-1 Create check definitions for text algorithms
