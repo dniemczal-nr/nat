@@ -85,6 +85,9 @@ public class AssociatedPartiesPage extends CommonNetRevealPage<AssociatedParties
     @FindBy(xpath = "(//td[contains(@class,'SELECT_CASE')]/a)[1]")
     private WebElement firstCaseName;
 
+    @FindBy(xpath = "//select[contains(@name,'PARTY_CATEGORY_CODE')]")
+    private WebElement categoryDropdown;
+
     public static AssociatedPartiesPage initAssociatedPartiesPage() {
         return new AssociatedPartiesPage().get();
     }
@@ -216,5 +219,17 @@ public class AssociatedPartiesPage extends CommonNetRevealPage<AssociatedParties
 
     public void selectFirstCase() {
         waits.waitForElementToBeClickableAndClick(firstCaseName);
+    }
+
+    public void selectCategory(String category) {
+        String path = "//select[contains(@name,'PARTY_CATEGORY_CODE')]/option[contains(text(),'" + category + "')]";
+        waits.waitForElementToBeClickableAndClick(categoryDropdown);
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+
+    public boolean isRememberedAssociatedPartyPresent() {
+        String path = "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a[contains(text(),'"
+                + scenarioDataContainer.getValue("associatedPartyName") + "')]";
+        return utils.isElementPresent(By.xpath(path));
     }
 }

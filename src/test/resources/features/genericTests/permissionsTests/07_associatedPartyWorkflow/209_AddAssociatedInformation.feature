@@ -1,7 +1,7 @@
-#mvn clean verify -Dtags="@GEN_AddAssociatedInformationToAssociatedParty" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@GEN_209_AddAssociatedInformation" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
-@GEN_AddAssociatedInformationToAssociatedParty
+@GEN_209_AddAssociatedInformation
 @ignore
 
 Feature: Permissions - 209 - Associated Party - Add Associated Information

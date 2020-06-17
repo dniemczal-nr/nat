@@ -1238,4 +1238,271 @@ public class BackOfficeStepDefs {
         transactionsPage = TransactionsPage.initTransactionsPage();
         transactionsPage.makeSureThatTransactionViewIsSetTo(view);
     }
+
+    @When("^I attach document on Associated Party Details Page$")
+    public void iAttachDocumentOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.clickAttachFileButton();
+        associatedPartyDetailsPage.fillRequiredToAttachFileFields();
+        associatedPartyDetailsPage.clickSave();
+    }
+
+    @Then("^I assert that remembered document is present on Associated Party Details Page$")
+    public void iAssertThatRememberedDocumentIsPresentOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        assertThat(associatedPartyDetailsPage.isRememberedDocumentPresent()).isTrue();
+    }
+
+    @When("^I attach document if there is no attachment added on Associated Party Details Page$")
+    public void iAttachDocumentIfThereIsNoAttachmentAddedOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.attachDocumentIfThereIsNoAttachmentAdded();
+    }
+
+    @When("^I get first attached document name on Associated Party Details Page$")
+    public void iGetFirstAttachedDocumentNameOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.getFirstAttachedDocumentName();
+    }
+
+    @When("^I delete first attached document using trash icon on Associated Party Details Page$")
+    public void iDeleteFirstAttachedDocumentUsingTrashIconOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.deleteFirstAttachedDocumentUsingTrashIcon();
+    }
+
+    @Then("^I assert that remembered document is deleted on Associated Party Details Page$")
+    public void iAssertThatRememberedDocumentIsDeletedOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        assertThat(associatedPartyDetailsPage.isRememberedDocumentPresent()).isFalse();
+    }
+
+    @When("^I link another Customer to Associated Party on Associated Party Details Page$")
+    public void iLinkAnotherCustomerToAssociatedPartyOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.clickLinkAnotherCustomerButton();
+        associatedPartyDetailsPage.findCustomerById("%C%");
+        associatedPartyDetailsPage.getFirstAvailableCustomerName();
+        associatedPartyDetailsPage.selectFirstAvailableCustomer();
+    }
+
+    @Then("^I assert that remembered Customer is present on Associated Party Details Page$")
+    public void iAssertThatRememberedCustomerIsPresentOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        assertThat(associatedPartyDetailsPage.isRememberedCustomerPresent()).isTrue();
+    }
+
+    @Then("^I assert that remembered Customer is not present on Associated Party Details Page$")
+    public void iAssertThatRememberedCustomerIsNotPresentOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        assertThat(associatedPartyDetailsPage.isRememberedCustomerPresent()).isFalse();
+    }
+
+    @When("^I link Customer if there is no Customer linked on Associated Party Details Page$")
+    public void iLinkCustomerIfThereIsNoCustomerLinkedOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.linkCustomerIfThereIsNoCustomerLinked("%C%");
+    }
+
+    @When("^I get first Customer name on Associated Party Details Page$")
+    public void iGetFirstCustomerNameOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.getFirstCustomerName();
+    }
+
+    @When("^I remove first link in Subjects tab on Associated Party Details Page$")
+    public void iRemoveFirstLinkInSubjectsTabOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.removeFirstLinkLinkInSubjectsTab();
+    }
+
+    @When("^I change first relationship type in Subject \"(.*)\" tab on Associated Party Details Page$")
+    public void iChangeFirstRelationshipTypeInSubjectTabOnAssociatedPartyDetailsPage(String tab) {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.clickOnFirstRelatedAsIconInSubjectCustomersTab(tab);
+        associatedPartyDetailsPage.changeCustomerRelationshipType();
+        associatedPartyDetailsPage.clickSaveRelationshipStatusButton();
+    }
+
+    @Then("^I assert that first relationship type in Subjects tab is changed on Associated Party Details Page$")
+    public void iAssertThatFirstRelationshipTypeInSubjectsTabIsChangedOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        assertThat(associatedPartyDetailsPage.isFirstRelationshipTypeInSubjectsTabIsChanged()).isTrue();
+    }
+
+    @When("^I link another Associated Party to Associated Party on Associated Party Details Page$")
+    public void iLinkAnotherAssociatedPartyToAssociatedPartyOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.clickLinkAnotherAssociatedPartyButton();
+        associatedPartyDetailsPage.findAssociatedPartyByName("%A%");
+        associatedPartyDetailsPage.getFirstAvailableToSelectAssociatedPartyName();
+        associatedPartyDetailsPage.selectFirstAvailableAssociatedParty();
+    }
+
+    @Then("^I assert that remembered Associated Party is present on Associated Party Details Page$")
+    public void iAssertThatRememberedAssociatedPartyIsPresentOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        assertThat(associatedPartyDetailsPage.isRememberedAssociatedPartyPresent()).isTrue();
+    }
+
+    @Then("^I assert that remembered Associated Party is not present on Associated Party Details Page$")
+    public void iAssertThatRememberedAssociatedPartyIsNotPresentOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        assertThat(associatedPartyDetailsPage.isRememberedAssociatedPartyPresent()).isFalse();
+    }
+
+    @When("^I link Associated Party if there is no Associated Party linked on Associated Party Details Page$")
+    public void iLinkAssociatedPartyIfThereIsNoAssociatedPartyLinkedOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.linkAssociatedPartyIfThereIsNoAssociatedPartyLinked("%A%");
+    }
+
+    @When("^I get first Associated Party name on Associated Party Details Page$")
+    public void iGetFirstAssociatedPartyNameOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.getFirstAssociatedPartyName();
+    }
+
+    @When("^I update CDD Rick factor on Associated Party Details Page$")
+    public void iUpdateCddRickFactorOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.updateCddRickFactor();
+        associatedPartyDetailsPage.clickSaveCddRisk();
+    }
+
+    @Then("^I assert that remembered CDD Risk factor is present on Associated Party Details Page$")
+    public void iAssertThatRememberedCddRiskFactorIsPresentOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        assertThat(associatedPartyDetailsPage.isRememberedCDDRiskFactorIsPresent()).isTrue();
+    }
+
+    @When("^I update PEP factor on Associated Party Details Page$")
+    public void iUpdatePepFactorOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.clickEditPepButton();
+        associatedPartyDetailsPage.updatePepFactor();
+        associatedPartyDetailsPage.clickSavePep();
+    }
+
+    @Then("^I assert that remembered PEP factor is present on Associated Party Details Page$")
+    public void iAssertThatRememberedPepFactorIsPresentOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        assertThat(associatedPartyDetailsPage.isRememberedPepFactorIsPresent()).isTrue();
+    }
+
+    @When("^I make sure that PEP factor is set to Yes on Associated Party Details Page$")
+    public void iMakeSureThatPepFactorIsSetToYesOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.makeSureThatPEPFactorIsSetToYes();
+    }
+
+    @When("^I update PEP Type factor on Associated Party Details Page$")
+    public void iUpdatePepTypeFactorOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.clickEditPepTypeButton();
+        associatedPartyDetailsPage.updatePepTypeFactor();
+        associatedPartyDetailsPage.clickSavePep();
+    }
+
+    @Then("^I assert that remembered PEP Type factor is present on Associated Party Details Page$")
+    public void iAssertThatRememberedPepTypeFactorIsPresentOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        assertThat(associatedPartyDetailsPage.isRememberedPepTypeFactorPresent()).isTrue();
+    }
+
+    @When("^I update Sanctioned factor on Associated Party Details Page$")
+    public void iUpdateSanctionedFactorOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.clickEditSanctionedButton();
+        associatedPartyDetailsPage.updateSanctionedFactor();
+        associatedPartyDetailsPage.clickSaveSanction();
+    }
+
+    @Then("^I assert that remembered Sanctioned factor is present on Associated Party Details Page$")
+    public void iAssertThatRememberedSanctionedFactorIsPresentOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        assertThat(associatedPartyDetailsPage.isRememberedSanctionedFactorPresent()).isTrue();
+    }
+
+    @When("^I update On Other Watch List factor on Associated Party Details Page$")
+    public void iUpdateOnOtherWatchListFactorOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.clickEditOnOtherWatchListButton();
+        associatedPartyDetailsPage.updateOnOtherWatchListFactor();
+        associatedPartyDetailsPage.clickSaveOnOtherWatchList();
+    }
+
+    @Then("^I assert that remembered On Other Watch List factor is present on Associated Party Details Page$")
+    public void iAssertThatRememberedOnOtherWatchListFactorIsPresentOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        assertThat(associatedPartyDetailsPage.isRememberedOnOtherWatchListFactorPresent()).isTrue();
+    }
+
+    @When("^I search Associated Party from \"(.*)\" source and category \"(.*)\" on Associated Parties Page$")
+    public void iSearchAssociatedPartyFromSourceAndCategoryOnAssociatedPartiesPage(String source, String category) {
+        associatedPartiesPage = AssociatedPartiesPage.initAssociatedPartiesPage();
+        associatedPartiesPage.fillSearchAssociatedPartyNameField("%A%");
+        associatedPartiesPage.openSupplementaryAttributesSection();
+        associatedPartiesPage.fillSourceAssociatedPartyField(source);
+        associatedPartiesPage.selectCategory(category);
+        associatedPartiesPage.clickSearch();
+    }
+
+    @When("^I update RCA factor on Associated Party Details Page$")
+    public void iUpdateRcaFactorOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.clickEditRcaButton();
+        associatedPartyDetailsPage.updateRcaFactor();
+        associatedPartyDetailsPage.clickSaveRca();
+    }
+
+    @Then("^I assert that remembered RCA factor is present on Associated Party Details Page$")
+    public void iAssertThatRememberedRcaFactorIsPresentOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        assertThat(associatedPartyDetailsPage.isRememberedRcaFactorPresent()).isTrue();
+    }
+
+    @When("^I make sure there are no linked Cases on Associated Party Details Page$")
+    public void iMakeSureThereAreNoLinkedCasesOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.makeSureThereAreNoLinkedCases();
+    }
+
+    @When("^I make sure there are no linked Alerts on Associated Party Details Page$")
+    public void iMakeSureThereAreNoLinkedAlertsOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.makeSureThereAreNoLinkedAlerts();
+    }
+
+    @When("^I make sure there are no linked Customers in Subjects tab on Associated Party Details Page$")
+    public void iMakeSureThereAreNoLinkedCustomersInSubjectsTabOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.makeSureThereAreNoLinkedCustomers();
+    }
+
+    @When("^I make sure there are no linked Associated Party in Subjects tab on Associated Party Details Page$")
+    public void iMakeSureThereAreNoLinkedAssociatedPartyInSubjectsTabOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.makeSureThereAreNoLinkedAssociatedParty();
+    }
+
+    @When("^I delete Associated Party on Associated Party Details Page$")
+    public void iDeleteAssociatedPartyOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.deleteAssociatedParty();
+    }
+
+    @When("^I search remembered Associated Party on Associated Parties Page$")
+    public void iSearchRememberedAssociatedPartyOnAssociatedPartiesPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.clickClear();
+        associatedPartyDetailsPage.fillSearchAssociatedPartyNameFieldWithRememberedValue();
+        associatedPartyDetailsPage.clickSearch();
+    }
+
+    @Then("^I assert that remembered Associated Party is not present on Associated Parties Page$")
+    public void iAssertThatRememberedAssociatedPartyIsNotPresentOnAssociatedPartiesPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        assertThat(associatedPartiesPage.isRememberedAssociatedPartyPresent()).isFalse();
+    }
 }
