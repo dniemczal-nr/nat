@@ -27,9 +27,7 @@ public class EimActionCommentPage extends CommonNetRevealPage<EimActionCommentPa
     public void workflowAddComment(String comment) {
         waits.waitForElementVisibility(commentField);
         commentField.sendKeys(comment);
-        if (utils.isElementPresent(goToCaseDetails)) {
-            goToCaseDetails.click();
-        } else if (utils.isElementPresent(stayOnThisAlert)) {
+        if (utils.isElementPresent(stayOnThisAlert)) {
             stayOnThisAlert.click();
         }
         saveButton.click();

@@ -77,13 +77,13 @@ Feature: 26 Case Details Screen
     And I log out
 
   @26-3
-  @P1
+  @P2
   @Workflows
   @NetRevealSanity
   @Aml
   @ActionLinkToANewMinorGroup
   @Positive
-  @EBE000320-1929
+  @EBE000320-978
   Scenario: 26-3 Link an AML - Suspicious Activity case to a New Minor Group
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -105,7 +105,17 @@ Feature: 26 Case Details Screen
       | Name              | testMinorGroupAmlSa       |
       | Type/Sub-Type     | AML - Suspicious Activity |
       | Organization Unit | Nordea Bank Finland       |
-    Then I assert that there is an entry with "Link to a New Minor Group" action and "testMinorGroupAmlSa" comment in Audit Log on Case Details screen
+    And I open audit log on Case Details screen
+    And I provide and submit a search criteria on EIM Audit Log Search screen:
+      | field                  | value                     |
+      | Performed Between From | 01/05/2020                |
+      | Action                 | Link to a New Minor Group |
+      | Performed By           | admin lastname            |
+    Then I assert that elements are displayed on list table on Case Audit Log page:
+      | field        | value                                                |
+      | Comment      | Linking Case(s) to Minor Group 'testMinorGroupAmlSa' |
+      | Action       | Link to a New Minor Group                            |
+      | Performed By | admin lastname                                       |
     When I am on Main Menu
     And I open menu item: "Group Work->All Minor Groups"
     And I provide and submit a search criteria on All Minor Groups screen:
@@ -115,7 +125,6 @@ Feature: 26 Case Details Screen
     And I am on Main Menu
     And I log out
 
-  @ignore
   @26-4
   @P2
   @EIM
@@ -130,8 +139,8 @@ Feature: 26 Case Details Screen
   @NetReveal
   @ActionOnSave
   @EBE000320-1219
-  @EBE000320-1929
-  Scenario: Verify possibility of manually creating a case in EIM from My Cases menu item and linking it to an alert
+  @EBE000320-978
+  Scenario: 26-4 Verify possibility of manually creating a case in EIM from My Cases menu item and linking it to an alert
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->Create Case"
@@ -144,7 +153,7 @@ Feature: 26 Case Details Screen
       | Due Date          | 01/01/2022                |
     Then I assert that I see "CFG-20009 - Workflow action completed" success message
     And I assert that the title of the page contains: "AutoTestCase[26-4]"
-    When I note case name on Case Details screen
+    When I note case identifier on Case Details screen
     And In Key Actions section I click on "Assign" button on Case Details screen
     And I search for "admin lastname" Name in Find User section on EIM Search User screen
     And I click on link with text: "admin lastname"
@@ -152,7 +161,7 @@ Feature: 26 Case Details Screen
     Then I assert that Case is assigned to "admin lastname" on Case Details screen
     When I am on Main Menu
     And I open menu item: "My Work->My Cases->My Active Cases"
-    And I open case with saved case name on My Active Cases screen
+    And I open case with saved case identifier on My Active Cases screen
     And I click link alert to case icon on Case Details screen
     And I search for alerts with following data on Eim Search Alerts screen:
       | field         | value                  |

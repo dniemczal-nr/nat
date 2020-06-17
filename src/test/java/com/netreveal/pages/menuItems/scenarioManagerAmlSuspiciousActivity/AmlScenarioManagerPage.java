@@ -1,4 +1,4 @@
-package com.netreveal.pages.menuItems.scenarioManagerAMLSuspiciousActivity;
+package com.netreveal.pages.menuItems.scenarioManagerAmlSuspiciousActivity;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import org.apache.commons.lang.WordUtils;
@@ -23,7 +23,7 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
     @FindBy(xpath = "//div[contains(@class, 'sm-status-message-content')]")
     private WebElement smStatusMessage;
 
-    @FindBy(xpath = "//div[@id=\"collapse-Transaction-accordion-Profiling\"]//div//ul")
+    @FindBy(xpath = "//div[@id='collapse-Transaction-accordion-Profiling']//div//ul")
     private WebElement fetrFields;
 
     @FindBy(xpath = "//div[contains(@class, 'alert')]")
@@ -32,22 +32,22 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
     @FindBy(xpath = "//button[contains(@class, 'edit')]")
     private WebElement editConfigurationButton;
 
-    @FindBy(xpath = "//i[contains(@class,\"copy\")]")
+    @FindBy(xpath = "//i[contains(@class,'copy')]")
     private WebElement copyConfigurationButton;
 
-    @FindBy(xpath = "//span[contains(text(),\"Create copy\")]")
+    @FindBy(xpath = "//span[contains(text(),'Create copy')]")
     private WebElement createCopyButton;
 
-    @FindBy(xpath = "//span[contains(text(),\"Finish Editing\")]")
+    @FindBy(xpath = "//span[contains(text(),'Finish Editing')]")
     private WebElement finishEditingButton;
 
-    @FindBy(xpath = "//a[contains(text(),\"Back to Configurations\")]")
+    @FindBy(xpath = "//a[contains(text(),'Back to Configurations')]")
     private WebElement backToConfigurationsButton;
 
-    @FindBy(xpath = "//button[@title=\"Set Configuration to Production\"]")
+    @FindBy(xpath = "//button[@title='Set Configuration to Production']")
     private WebElement setConfigurationToProductionButton;
 
-    @FindBy(xpath = "//span[contains(text(),\"Set to production\")]")
+    @FindBy(xpath = "//span[contains(text(),'Set to production')]")
     private WebElement setToProductionButton;
 
     public static AmlScenarioManagerPage initScenarioManagerPage() {
@@ -95,7 +95,8 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
     }
 
     public void openPanelOnTab(String panel, String tab) {
-        panel = WordUtils.capitalizeFully(panel.toUpperCase().replaceAll("FOR EACH", "").replace("RECORD", "")).trim();
+        panel = WordUtils.capitalizeFully(panel.toUpperCase().replaceAll("FOR EACH", "")
+                .replace("RECORD", "")).trim();
         String xPath = String.format("//a[@aria-controls='collapse-%s-accordion-%s']", panel, tab);
         waits.waitForElementVisibility(By.xpath(xPath));
         driver.findElement(By.xpath(xPath)).click();
@@ -173,7 +174,7 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
     public void selectFieldFromPanel(String fieldText, String panel, String tab) {
         panel = WordUtils.capitalizeFully(panel.toUpperCase().replaceAll("FOR EACH", "")
                 .replace("RECORD", "")).trim();
-        String fieldsXPath = String.format("//div[@id=\"collapse-%s-accordion-%s\"]//div//ul", panel, tab);
+        String fieldsXPath = String.format("//div[@id='collapse-%s-accordion-%s']//div//ul", panel, tab);
         waits.waitForElementVisibility(By.xpath(fieldsXPath));
         WebElement field = driver.findElement(By.xpath(fieldsXPath + "//li//a[text()='" + fieldText + "']"));
         utils.moveToElement(field);
