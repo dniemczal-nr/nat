@@ -4,12 +4,12 @@
 @GEN_228_UpdateSanctioned
 @ignore
 
-Feature: Permissions - 228 - Associated Party - Update Associated Party PEP Type
+Feature: Permissions - 228 - Associated Party - Update Sanctioned
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Checking if user with permissions can update associated party PEP type
+  Scenario Outline: Checking if user with permissions can update sanctioned field
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Associated Parties"
