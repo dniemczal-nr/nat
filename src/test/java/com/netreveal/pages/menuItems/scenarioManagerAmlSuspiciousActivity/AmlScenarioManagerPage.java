@@ -284,13 +284,13 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
 
     public String getUploadedConfigurationStatus() throws Exception {
         waitForProcessingToFinish();
+        String uploadedConfigurationName = scenarioDataContainer.getValue(UploadedConfigurationName);
         waits.waitForElementToBeClickable(By.xpath("//td[4]"));
-        return configurationTableBody.findElements(By.xpath("./tr[text()= '"
-                + scenarioDataContainer.getValue(UploadedConfigurationName) + "']"))
+        return configurationTableBody.findElements(By.xpath("./tr[not(contains(@class, 'cs-detail-row collapse'))]"))
                 .stream()
+                .filter(row -> row.getText().contains(uploadedConfigurationName))
                 .findFirst().orElseThrow(() -> new IllegalStateException("Configuration not found"))
-                .findElement(By.xpath("./td[3]//a")).getText();
-        //do poprawy!!
+                .findElement(By.xpath("./td[4]")).getText();
     }
 
     public void clickOnButton(String buttonText) {
