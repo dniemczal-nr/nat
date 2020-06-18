@@ -323,19 +323,18 @@ Feature: 30 Scenario Manager AML SA Screen
   @Positive
   @EBE000320-1036
   @EBE000320-1931
-  Scenario Outline: 30-6 Verify that logged user with AML Scenario Manager role can download and upload configuration
+  Scenario: 30-6 Verify that logged user with AML Scenario Manager role can download and upload configuration
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Scenario Manager - AML Suspicious Activity->Scenario Manager"
-    And I open "<Tab>" tab on Aml Scenario Manager screen
-    Then I assert that I can select first displayed configuration on AML Scenario Manager screen
-    And I assert that I can download selected configuration and I note its name on AML Scenario Manager screen
-    And I assert that I can upload previously downloaded configuration on AML Scenario Manager screen
-      #   dowiedziec sie gdzie ten sendkeys w uploadzie ma isc bo poki co nie dziala
+    And I open "Production" tab on Aml Scenario Manager screen
+    Then I assert that I can select first displayed configuration and I save its name on AML Scenario Manager screen
+    When I click on "Download configuration" button on AML Scenario Manager screen
+    Then I assert that the configuration was downloaded successfully on AML Scenario Manager screen
+    When I open "Development" tab on Aml Scenario Manager screen
+    And I click on "Upload configuration" button on AML Scenario Manager screen
+    And I choose previously downloaded configuration to upload on AML Scenario Manager screen
+    Then I assert that the configuration was uploaded successfully and I save its new name on AML Scenario Manager screen
+    And I assert that uploaded configuration's status does not contain "Validation error"
     And I am on Main Menu
     And I log out
-
-    Examples:
-      | Tab         |
-      | Production  |
-#      | Development |

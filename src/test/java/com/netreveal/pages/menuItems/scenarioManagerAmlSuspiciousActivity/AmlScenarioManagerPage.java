@@ -6,7 +6,10 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
-import static com.netreveal.support.ScenarioDataContainer.Property.configurationName;
+import java.io.File;
+
+import static com.netreveal.support.ScenarioDataContainer.Property.ConfigurationToDownloadName;
+import static com.netreveal.support.ScenarioDataContainer.Property.UploadedConfigurationName;
 
 public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManagerPage> {
 
@@ -61,7 +64,7 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
     @FindBy(xpath = "//button[@title='Upload configuration']")
     private WebElement uploadConfigurationButton;
 
-    @FindBy(xpath = "//div[contains(@class, 'file-drop-zone')]")
+    @FindBy(xpath = "//input[@type='file']")
     private WebElement uploadFileDropZone;
 
     @FindBy(xpath = "//span[text()='Upload']")
@@ -100,9 +103,8 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
     }
 
     public String getAlertMessage() {
-        String xPath = "//div[contains(@class, 'alert')]";
-        waits.waitForElementVisibility(By.xpath(xPath));
-        return driver.findElement(By.xpath(xPath)).getText();
+        waits.waitForElementVisibility(alertMessage);
+        return alertMessage.getText();
     }
 
     public void openTab(String tab) {
@@ -173,19 +175,20 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
                 .findElement(By.xpath("./td[1]//div")).click();
     }
 
-    public void selectFirstDisplayedConfiguration() {
+    public void selectFirstDisplayedConfigurationAndSaveItsName() {
         waitForProcessingToFinish();
         waits.waitForElementToBeClickableAndClick(configurationTableBody
                 .findElement(By.xpath(".//tr[1]//td[1]//div")));
+        scenarioDataContainer.putValue(ConfigurationToDownloadName, configurationTableBody.findElement(
+                By.xpath(".//tr[1]//td[3]//a")).getText());
     }
 
-    public void saveFirstConfigurationName() {
-        waitForProcessingToFinish();
-        scenarioDataContainer.putValue(configurationName, configurationTableBody.findElement(
-                By.xpath(".//tr[1]//td[3]/a")).getText());
+    public void saveUploadedConfigurationName() {
+        scenarioDataContainer.putValue(UploadedConfigurationName, alertMessage.findElement(By.xpath(".//a"))
+                .getText());
     }
 
-    private void sortConfigurationTable(String columnText, String order) {
+    public void sortConfigurationTable(String columnText, String order) {
         WebElement columnHeader = driver.findElements(By.xpath("//th[contains(@class, 'sm-configurations-table')]"))
                 .stream()
                 .filter(column -> column.getText().trim().equals(columnText))
@@ -255,28 +258,43 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
         return !utils.isElementPresent(downloadConfigurationButtonDisabled);
     }
 
-    public void downloadConfiguration() {
-        waits.waitForElementToBeClickableAndClick(downloadConfigurationButton);
-    }
-
-    public void uploadPreviouslyDownloadedConfiguration() throws Exception {
-        //waits.waitForElementToBeClickableAndClick(uploadConfigurationButton);
-        waits.waitForElementToBeClickable(uploadConfigurationButton);
-        String currentUser = System.getProperty("user.name");
-        String savedConfigurationName = scenarioDataContainer.getValue(configurationName);
-        //path do sprawdzenia najpierw, bo moze byc inaczej na innym servie
-        String downloadedFilePath = "D:\\Users\\" + currentUser + "\\Downloads\\Configuration_"
+    public CharSequence getDownloadedConfigurationArchiveName() throws Exception {
+        String savedConfigurationName = scenarioDataContainer.getValue(ConfigurationToDownloadName);
+        return "Configuration_"
                 + savedConfigurationName.charAt(savedConfigurationName.length() - 4)
                 + savedConfigurationName.charAt(savedConfigurationName.length() - 3)
                 + savedConfigurationName.charAt(savedConfigurationName.length() - 2)
                 + savedConfigurationName.charAt(savedConfigurationName.length() - 1)
                 + ".zip";
+    }
 
-        System.out.println(downloadedFilePath);
-
-        //dowiedziec sie gdzie ten sendkeys ma isc
-        //        uploadFileDropZone.sendKeys(downloadedFilePath);
-        uploadConfigurationButton.sendKeys(downloadedFilePath);
+    public void uploadPreviouslyDownloadedConfiguration() throws Exception {
+        Thread.sleep(10000);
+        String configurationPath = new File(System.getProperty("user.home") + "/Downloads/"
+                + getDownloadedConfigurationArchiveName()).toString();
+        uploadFileDropZone.sendKeys(configurationPath);
         waits.waitForElementToBeClickableAndClick(popUpUploadButton);
+        waitForProcessingToFinish();
+    }
+
+    public boolean isUploadedConfigurationPresentInConfigurationsTable() throws Exception {
+        return utils.isElementPresent(configurationTableBody.findElement(By.xpath(".//tr//td//a[text()='"
+                + scenarioDataContainer.getValue(UploadedConfigurationName) + "']")));
+    }
+
+    public String getUploadedConfigurationStatus() throws Exception {
+        waitForProcessingToFinish();
+        waits.waitForElementToBeClickable(By.xpath("//td[4]"));
+        return configurationTableBody.findElements(By.xpath("./tr[text()= '"
+                + scenarioDataContainer.getValue(UploadedConfigurationName) + "']"))
+                .stream()
+                .findFirst().orElseThrow(() -> new IllegalStateException("Configuration not found"))
+                .findElement(By.xpath("./td[3]//a")).getText();
+        //do poprawy!!
+    }
+
+    public void clickOnButton(String buttonText) {
+        waits.waitForElementToBeClickableAndClick(driver.findElement(By.xpath("//button[@title='"
+                + buttonText + "']")));
     }
 }

@@ -399,25 +399,25 @@ public class StepDefs {
     }
 
     @Given("^I have file \"(.*)\" available in SVN$")
-    public void iHaveFileAvailableInSVN(String filename) {
+    public void iHaveFileAvailableInSvn(String filename) {
         assertThat(new SvnClient().getMessageFromFileFromSvn(filename)).isNotEmpty();
     }
 
     @Given("^I have file \"(.*)\" available in SVN testBox directory$")
-    public void iHaveFileAvailableInSVNTestBoxDirectory(String filename) {
+    public void iHaveFileAvailableInSvnTestBoxDirectory(String filename) {
         assertThat(new SvnClient().getMessageFromFileFromSvn(filename, getSvnMessageDirectory() + "/testBox"))
                 .isNotEmpty();
     }
 
     @Given("^I have file \"(.*)\" available in SVN directory \"(.*)\"$")
-    public void iHaveFileAvailableInSVNDirectory(String filename, String directory) {
+    public void iHaveFileAvailableInSvnDirectory(String filename, String directory) {
         sendTestMessagePage = SendTestMessagePage.initSendTestMessagePage();
         assertThat(sendTestMessagePage.getMessageFromFileFromSvn(filename,
                 getSvnMessageDirectory() + "/" + directory)).isNotEmpty();
     }
 
     @When("^I send this \"(.*)\" through NetReveal SVN$")
-    public void iSendThisThroughNetRevealSVN(String filename) {
+    public void iSendThisThroughNetRevealSvn(String filename) {
         sendTestMessagePage = SendTestMessagePage.initSendTestMessagePage();
         sendTestMessagePage.sendRealTimeMessageFromFileFromSvn(filename);
     }
@@ -505,7 +505,7 @@ public class StepDefs {
     }
 
     @When("^I put \"(.*)\" batch named \"(.*)\" from SVN dir \"(.*)\" with its corresponding flag file$")
-    public void iPutBatchNamedFromSVNDirWithItsCorrespondingFlagFile(String messageType, String filename, String dir)
+    public void iPutBatchNamedFromSvnDirWithItsCorrespondingFlagFile(String messageType, String filename, String dir)
             throws IOException {
         String uploadDir = SimpleSupport.setUploadDir(messageType);
         SshClient sshClient = new SshClient(getNordeaQaBatchHostname(), getNordeaQaUsername(), getNordeaQaPassword());
@@ -1468,7 +1468,7 @@ public class StepDefs {
     }
 
     @When("^I download \"(.*)\" file from SVN into \"(.*)\" directory$")
-    public void iDownloadFileFromSVNIntoDirectory(String filename, String localDir) throws IOException {
+    public void iDownloadFileFromSvnIntoDirectory(String filename, String localDir) throws IOException {
         SvnClient svnClient = new SvnClient();
         svnClient.createTxtFileAndFillItFromSvn(filename, Paths.get(localDir), getSvnMessageDirectory());
     }
@@ -3154,26 +3154,50 @@ public class StepDefs {
         ScenarioDataContainer.getInstance().putValue(meRuleSetName, meRuleSet.getName());
     }
 
-    @Then("^I assert that I can select first displayed configuration on AML Scenario Manager"
+    @Then("^I assert that I can select first displayed configuration and I save its name on AML Scenario Manager"
             + " screen$")
-    public void iAssertThatICanSelectFirstDisplayedConfigurationOnAmlScenarioManagerScreen() {
+    public void iAssertThatICanSelectFirstDisplayedConfigurationAndISaveItsNameOnAmlScenarioManagerScreen() {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
-        amlScenarioManagerPage.selectFirstDisplayedConfiguration();
-        amlScenarioManagerPage.saveFirstConfigurationName();
+        amlScenarioManagerPage.selectFirstDisplayedConfigurationAndSaveItsName();
         assertThat(amlScenarioManagerPage.isAnyConfigurationSelected()).isTrue();
     }
 
-    @Then("^I assert that I can download selected configuration and I note its name on AML Scenario Manager screen$")
-    public void iAssertThatICanDownloadSelectedConfigurationAndINoteItsNameOnAMLScenarioManagerScreen() {
+    @When("^I click on \"(.*)\" button on AML Scenario Manager screen$")
+    public void iClickOnButtonOnAMLScenarioManagerScreen(String buttonText) {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
-        amlScenarioManagerPage.downloadConfiguration();
+        amlScenarioManagerPage.clickOnButton(buttonText);
+    }
+
+    @Then("^I assert that the configuration was downloaded successfully on AML Scenario Manager screen$")
+    public void iAssertThatTheConfigurationWasDownloadedSuccessfullyOnAMLScenarioManagerScreen() {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         assertThat(amlScenarioManagerPage.getAlertMessage()).contains("download requested");
     }
 
-    @Then("^I assert that I can upload previously downloaded configuration on AML Scenario Manager screen$")
-    public void iAssertThatICanUploadPreviouslyDownloadedConfigurationOnAMLScenarioManagerScreen() throws Exception {
+    @When("^I choose previously downloaded configuration to upload on AML Scenario Manager screen$")
+    public void iChoosePreviouslyDownloadedConfigurationToUploadOnAMLScenarioManagerScreen() throws Exception {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         amlScenarioManagerPage.uploadPreviouslyDownloadedConfiguration();
-        //assertThat(amlScenarioManagerPage.getAlertMessage()).contains(".zip imported as");
+    }
+
+    @Then("^I assert that the configuration was uploaded successfully and I save its new name on AML Scenario "
+            + "Manager screen$")
+    public void iAssertThatTheConfigurationWasUploadedSuccessfullyAndISaveTtsNewNameOnAMLScenarioManagerScreen()
+            throws Exception {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+
+        System.out.println(amlScenarioManagerPage.getAlertMessage());
+        System.out.println(amlScenarioManagerPage.getDownloadedConfigurationArchiveName());
+
+        assertThat(amlScenarioManagerPage.getAlertMessage()).contains(amlScenarioManagerPage
+                .getDownloadedConfigurationArchiveName() + " imported as");
+        amlScenarioManagerPage.saveUploadedConfigurationName();
+        assertThat(amlScenarioManagerPage.isUploadedConfigurationPresentInConfigurationsTable()).isTrue();
+    }
+
+    @Then("^I assert that uploaded configuration's status does not contain \"(.*)\"$")
+    public void iAssertThatUploadedConfigurationSStatusDoesNotContain(String status) throws Exception {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        assertThat(amlScenarioManagerPage.getUploadedConfigurationStatus()).doesNotContain(status);
     }
 }
