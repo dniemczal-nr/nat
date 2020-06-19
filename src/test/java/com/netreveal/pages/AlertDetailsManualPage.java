@@ -677,7 +677,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         return utils.isElementPresent(By.xpath(path));
     }
 
-    public void selectFirstAlertToSelect() {
+    public void selectFirstAlertAvailableToSelect() {
         waits.waitForElementToBeClickableAndClick(firstAlertToSelect);
     }
 

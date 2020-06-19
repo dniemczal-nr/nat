@@ -471,7 +471,7 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.fillSearchAlertIdField("A%");
         alertDetailsManualPage.clickSearch();
         alertDetailsManualPage.getFirstSelectAlertId();
-        alertDetailsManualPage.selectFirstAlertToSelect();
+        alertDetailsManualPage.selectFirstAlertAvailableToSelect();
     }
 
     @When("^I get task description from first available task on Alert Details Page$")
@@ -647,7 +647,7 @@ public class GroupWorkStepDefs {
     @Then("^I assert that Card is linked to Case in Cards Tab on Case Details Page$")
     public void iAssertThatCardIsLinkedToCaseInCardsTabOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        assertThat(caseDetailsPage.isCardLinkedCase()).isTrue();
+        assertThat(caseDetailsPage.isRememberedCardPresent()).isTrue();
     }
 
     @Then("^I assert that selected Task is linked on Alert Details Page$")
@@ -1217,5 +1217,29 @@ public class GroupWorkStepDefs {
     public void iLinkAssociatedPartyIfThereIsNoAssociatedPartyLinkedInEntitiesTabOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.linkAssociatedPartyIfThereIsNoAssociatedPartyLinked("%A%");
+    }
+
+    @When("^I link Case to current Case on All Cases Page \\(Mass Action\\)$")
+    public void iLinkCaseToCurrentCaseOnAllCasesPageMassAction() {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.clickLinkCaseToCurrentCaseIcon();
+    }
+
+    @When("^I get \"(.*)\" available Case Name on All Cases Page$")
+    public void iGetAvailableCaseNameOnAllCasesPage(String which) {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.getAvailableCaseName(which);
+    }
+
+    @When("^I select \"(.*)\" entity checkbox on All Cases Page$")
+    public void iSelectEntityCheckboxOnAllCasesPage(String which) {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.selectCheckbox(which);
+    }
+
+    @When("^I navigate back to current Case on All Cases Page$")
+    public void iNavigateBackToCurrentCaseOnAllCasesPage() {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.navigateBackToCurrentCase();
     }
 }
