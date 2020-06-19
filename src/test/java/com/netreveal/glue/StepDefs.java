@@ -1918,10 +1918,10 @@ public class StepDefs {
 
     }
 
-    @When("^I select configuration in production and copy it on AML Scenario Manager screen$")
-    public void iSelectConfigurationInProductionAndCopyItOnAmlScenarioManagerScreen() {
+    @When("^I select configuration in production on AML Scenario Manager screen$")
+    public void iSelectConfigurationInProductionOnAmlScenarioManagerScreen() {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
-        amlScenarioManagerPage.copyCopyConfigurationInProduction();
+        amlScenarioManagerPage.selectConfigurationInProduction();
     }
 
     @When("^I finish editing configuration on AML Scenario Manager screen$")
@@ -3162,20 +3162,14 @@ public class StepDefs {
         assertThat(amlScenarioManagerPage.isAnyConfigurationSelected()).isTrue();
     }
 
-    @When("^I click on \"(.*)\" button on AML Scenario Manager screen$")
-    public void iClickOnButtonOnAMLScenarioManagerScreen(String buttonText) {
-        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
-        amlScenarioManagerPage.clickOnButton(buttonText);
-    }
-
     @Then("^I assert that the configuration was downloaded successfully on AML Scenario Manager screen$")
     public void iAssertThatTheConfigurationWasDownloadedSuccessfullyOnAMLScenarioManagerScreen() {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         assertThat(amlScenarioManagerPage.getAlertMessage()).contains("download requested");
     }
 
-    @When("^I choose previously downloaded configuration to upload on AML Scenario Manager screen$")
-    public void iChoosePreviouslyDownloadedConfigurationToUploadOnAMLScenarioManagerScreen() throws Exception {
+    @When("^I upload previously downloaded configuration on AML Scenario Manager screen$")
+    public void iUploadPreviouslyDownloadedConfigurationOnAMLScenarioManagerScreen() throws Exception {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         amlScenarioManagerPage.uploadPreviouslyDownloadedConfiguration();
     }
@@ -3221,5 +3215,35 @@ public class StepDefs {
             throws Exception {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         assertThat(amlScenarioManagerPage.isSavedConfigurationNamePresentInConfigurationsTable()).isTrue();
+    }
+
+    @Then("^I assert that \"(.*)\" button is enabled on AML Scenario Manager screen$")
+    public void iAssertThatButtonIsEnabledOnAMLScenarioManagerScreen(String buttonText) {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        assertThat(amlScenarioManagerPage.isButtonDisabled(buttonText)).isFalse();
+    }
+
+    @Then("^I assert that the configuration was copied successfully on AML Scenario Manager screen$")
+    public void iAssertThatTheConfigurationWasCopiedSuccessfullyOnAMLScenarioManagerScreen() {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        assertThat(amlScenarioManagerPage.getAlertMessage()).isEqualTo("Configuration Copied Successfully");
+    }
+
+    @When("^I copy selected configuration on AML Scenario Manager screen$")
+    public void iCopySelectedConfigurationOnAMLScenarioManagerScreen() {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        amlScenarioManagerPage.copySelectedConfiguration();
+    }
+
+    @When("^I create a new configuration on AML Scenario Manager screen$")
+    public void iCreateANewConfigurationOnAMLScenarioManagerScreen() {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        amlScenarioManagerPage.createNewConfiguration();
+    }
+
+    @When("^I download selected configuration on AML Scenario Manager screen$")
+    public void iDownloadSelectedConfigurationOnAMLScenarioManagerScreen() {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        amlScenarioManagerPage.downloadSelectedConfiguration();
     }
 }

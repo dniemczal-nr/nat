@@ -36,12 +36,6 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
     @FindBy(xpath = "//button[contains(@class, 'edit')]")
     private WebElement editConfigurationButton;
 
-    @FindBy(xpath = "//i[contains(@class,'copy')]")
-    private WebElement copyConfigurationButton;
-
-    @FindBy(xpath = "//span[contains(text(),'Create copy')]")
-    private WebElement createCopyButton;
-
     @FindBy(xpath = "//span[contains(text(),'Finish Editing')]")
     private WebElement finishEditingButton;
 
@@ -68,6 +62,18 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
 
     @FindBy(xpath = "//span[text()='Upload']")
     private WebElement popUpUploadButton;
+
+    @FindBy(xpath = "//button[@title='Copy configuration']")
+    private WebElement copyConfigurationButton;
+
+    @FindBy(xpath = "//span[text()='Create copy']")
+    private WebElement copyButton;
+
+    @FindBy(xpath = "//button[@title='Create configuration']")
+    private WebElement createConfigurationButton;
+
+    @FindBy(xpath = "//span[text()='Create']")
+    private WebElement createButton;
 
     public static AmlScenarioManagerPage initScenarioManagerPage() {
         return new AmlScenarioManagerPage().get();
@@ -137,7 +143,7 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
         }
     }
 
-    private void selectConfigurationInProduction() {
+    public void selectConfigurationInProduction() {
         waitForProcessingToFinish();
         waits.waitForElementToBeClickable(By.xpath("//td[4]"));
         configurationTableBody.findElements(By.xpath("./tr[not(contains(@class, 'cs-detail-row collapse'))]"))
@@ -230,23 +236,13 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
     }
 
     public void finishEditing() {
+        waits.waitForElementToBeClickableAndClick(finishEditingButton);
         waitForProcessingToFinish();
-        if (utils.isElementPresent(finishEditingButton)) {
-            waits.waitForElementToBeClickableAndClick(finishEditingButton);
-            waitForProcessingToFinish();
-        }
     }
 
     public void goBackFromEditingToConfigurations() {
-        waits.waitForElementToBeClickableAndClick(backToConfigurationsButton);
-    }
-
-    public void copyCopyConfigurationInProduction() {
-        waits.waitForElementVisibility(configurationTableBody);
-        selectConfigurationInProduction();
-        waits.waitForElementToBeClickableAndClick(copyConfigurationButton);
-        waits.waitForElementToBeClickableAndClick(createCopyButton);
         waitForProcessingToFinish();
+        waits.waitForElementToBeClickableAndClick(backToConfigurationsButton);
     }
 
     private void waitForProcessingToFinish() {
@@ -272,7 +268,8 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
     }
 
     public void uploadPreviouslyDownloadedConfiguration() throws Exception {
-        Thread.sleep(10000);
+        waits.waitForElementInvisibility(alertMessage.findElement(By.xpath(".//a")));
+        uploadConfigurationButton.click();
         String configurationPath = new File(System.getProperty("user.home") + "/Downloads/"
                 + getDownloadedConfigurationArchiveName()).toString();
         uploadFileDropZone.sendKeys(configurationPath);
@@ -297,8 +294,21 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
                 .findElement(By.xpath("./td[4]")).getText();
     }
 
-    public void clickOnButton(String buttonText) {
-        waits.waitForElementToBeClickableAndClick(driver.findElement(By.xpath("//*[text()='"
-                + buttonText + "']")));
+    public boolean isButtonDisabled(String buttonText) {
+        return utils.isElementPresent(By.xpath("//button[@title='" + buttonText + "'][@disabled]"));
+    }
+
+    public void copySelectedConfiguration() {
+        waits.waitForElementToBeClickableAndClick(copyConfigurationButton);
+        waits.waitForElementToBeClickableAndClick(copyButton);
+    }
+
+    public void createNewConfiguration() {
+        waits.waitForElementToBeClickableAndClick(createConfigurationButton);
+        waits.waitForElementToBeClickableAndClick(createButton);
+    }
+
+    public void downloadSelectedConfiguration() {
+        waits.waitForElementToBeClickableAndClick(downloadConfigurationButton);
     }
 }

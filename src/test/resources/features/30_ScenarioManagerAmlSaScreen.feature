@@ -299,15 +299,19 @@ Feature: 30 Scenario Manager AML SA Screen
   @Positive
   @EBE000320-1036
   @EBE000320-1931
-  Scenario: 30-5 Verify that logged user with AML Scenario Manager role can edit scenario and promote it to production
+  Scenario: 30-5 Verify that logged user with AML Scenario Manager role can copy scenario, edit and promote it to production
     When I log into NetReveal as "AML Scenario Manager"
     And I am on Main Menu
     And I open menu item: "Scenario Manager - AML Suspicious Activity->Scenario Manager"
     And I open "Production" tab on AML Scenario Manager screen
-    And I select configuration in production and copy it on AML Scenario Manager screen
-    And I open "Development" tab on AML Scenario Manager screen
+    And I select configuration in production on AML Scenario Manager screen
+    Then I assert that "Copy configuration" button is enabled on AML Scenario Manager screen
+    When I copy selected configuration on AML Scenario Manager screen
+    Then I assert that the configuration was copied successfully on AML Scenario Manager screen
+    When I open "Development" tab on AML Scenario Manager screen
     And I select latest configuration on AML Scenario Manager screen
-    And I open latest configuration on AML Scenario Manager screen
+    Then I assert that "Copy configuration" button is enabled on AML Scenario Manager screen
+    When I open latest configuration on AML Scenario Manager screen
     And I start editing configuration on AML Scenario Manager screen
     And I finish editing configuration on AML Scenario Manager screen
     And I go back from editing to configurations screen on AML Scenario Manager screen
@@ -329,11 +333,10 @@ Feature: 30 Scenario Manager AML SA Screen
     And I open menu item: "Scenario Manager - AML Suspicious Activity->Scenario Manager"
     And I open "Production" tab on AML Scenario Manager screen
     Then I assert that I can select first displayed configuration and I save its name on AML Scenario Manager screen
-    When I click on "Download configuration" button on AML Scenario Manager screen
+    When I download selected configuration on AML Scenario Manager screen
     Then I assert that the configuration was downloaded successfully on AML Scenario Manager screen
     When I open "Development" tab on AML Scenario Manager screen
-    And I click on "Upload configuration" button on AML Scenario Manager screen
-    And I choose previously downloaded configuration to upload on AML Scenario Manager screen
+    And I upload previously downloaded configuration on AML Scenario Manager screen
     Then I assert that the configuration was uploaded successfully and I save its new name on AML Scenario Manager screen
     And I assert that uploaded configuration's status does not contain "Validation error"
     And I am on Main Menu
@@ -352,8 +355,7 @@ Feature: 30 Scenario Manager AML SA Screen
     And I am on Main Menu
     And I open menu item: "Scenario Manager - AML Suspicious Activity->Scenario Manager"
     And I open "Development" tab on AML Scenario Manager screen
-    And I click on "Create configuration" button on AML Scenario Manager screen
-    And I click on "Create" button on AML Scenario Manager screen
+    And I create a new configuration on AML Scenario Manager screen
     Then I assert that new configuration was created successfully and it is in edit mode on AML Scenario Manager screen
     When I note down opened configuration name on AML Scenario Manager screen
     And I finish editing configuration on AML Scenario Manager screen
