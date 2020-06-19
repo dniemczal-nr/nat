@@ -61,7 +61,7 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
     private WebElement uploadFileDropZone;
 
     @FindBy(xpath = "//span[text()='Upload']")
-    private WebElement popUpUploadButton;
+    private WebElement uploadButton;
 
     @FindBy(xpath = "//button[@title='Copy configuration']")
     private WebElement copyConfigurationButton;
@@ -273,7 +273,7 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
         String configurationPath = new File(System.getProperty("user.home") + "/Downloads/"
                 + getDownloadedConfigurationArchiveName()).toString();
         uploadFileDropZone.sendKeys(configurationPath);
-        waits.waitForElementToBeClickableAndClick(popUpUploadButton);
+        waits.waitForElementToBeClickableAndClick(uploadButton);
         waitForProcessingToFinish();
     }
 

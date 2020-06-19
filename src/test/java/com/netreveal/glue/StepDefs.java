@@ -3163,20 +3163,20 @@ public class StepDefs {
     }
 
     @Then("^I assert that the configuration was downloaded successfully on AML Scenario Manager screen$")
-    public void iAssertThatTheConfigurationWasDownloadedSuccessfullyOnAMLScenarioManagerScreen() {
+    public void iAssertThatTheConfigurationWasDownloadedSuccessfullyOnAmlScenarioManagerScreen() {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         assertThat(amlScenarioManagerPage.getAlertMessage()).contains("download requested");
     }
 
     @When("^I upload previously downloaded configuration on AML Scenario Manager screen$")
-    public void iUploadPreviouslyDownloadedConfigurationOnAMLScenarioManagerScreen() throws Exception {
+    public void iUploadPreviouslyDownloadedConfigurationOnAmlScenarioManagerScreen() throws Exception {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         amlScenarioManagerPage.uploadPreviouslyDownloadedConfiguration();
     }
 
     @Then("^I assert that the configuration was uploaded successfully and I save its new name on AML Scenario "
             + "Manager screen$")
-    public void iAssertThatTheConfigurationWasUploadedSuccessfullyAndISaveTtsNewNameOnAMLScenarioManagerScreen()
+    public void iAssertThatTheConfigurationWasUploadedSuccessfullyAndISaveTtsNewNameOnAmlScenarioManagerScreen()
             throws Exception {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         assertThat(amlScenarioManagerPage.getAlertMessage()).contains(amlScenarioManagerPage
@@ -3205,7 +3205,7 @@ public class StepDefs {
     }
 
     @When("^I note down opened configuration name on AML Scenario Manager screen$")
-    public void iNoteDownOpenedConfigurationNameOnAMLScenarioManagerScreen() {
+    public void iNoteDownOpenedConfigurationNameOnAmlScenarioManagerScreen() {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         amlScenarioManagerPage.saveOpenedConfigurationName();
     }
@@ -3218,31 +3218,31 @@ public class StepDefs {
     }
 
     @Then("^I assert that \"(.*)\" button is enabled on AML Scenario Manager screen$")
-    public void iAssertThatButtonIsEnabledOnAMLScenarioManagerScreen(String buttonText) {
+    public void iAssertThatButtonIsEnabledOnAmlScenarioManagerScreen(String buttonText) {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         assertThat(amlScenarioManagerPage.isButtonDisabled(buttonText)).isFalse();
     }
 
     @Then("^I assert that the configuration was copied successfully on AML Scenario Manager screen$")
-    public void iAssertThatTheConfigurationWasCopiedSuccessfullyOnAMLScenarioManagerScreen() {
+    public void iAssertThatTheConfigurationWasCopiedSuccessfullyOnAmlScenarioManagerScreen() {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         assertThat(amlScenarioManagerPage.getAlertMessage()).isEqualTo("Configuration Copied Successfully");
     }
 
     @When("^I copy selected configuration on AML Scenario Manager screen$")
-    public void iCopySelectedConfigurationOnAMLScenarioManagerScreen() {
+    public void iCopySelectedConfigurationOnAmlScenarioManagerScreen() {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         amlScenarioManagerPage.copySelectedConfiguration();
     }
 
     @When("^I create a new configuration on AML Scenario Manager screen$")
-    public void iCreateANewConfigurationOnAMLScenarioManagerScreen() {
+    public void iCreateANewConfigurationOnAmlScenarioManagerScreen() {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         amlScenarioManagerPage.createNewConfiguration();
     }
 
     @When("^I download selected configuration on AML Scenario Manager screen$")
-    public void iDownloadSelectedConfigurationOnAMLScenarioManagerScreen() {
+    public void iDownloadSelectedConfigurationOnAmlScenarioManagerScreen() {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         amlScenarioManagerPage.downloadSelectedConfiguration();
     }
