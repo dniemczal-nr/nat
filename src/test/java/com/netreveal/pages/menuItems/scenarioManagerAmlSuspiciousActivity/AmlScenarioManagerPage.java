@@ -8,8 +8,7 @@ import org.openqa.selenium.support.FindBy;
 
 import java.io.File;
 
-import static com.netreveal.support.ScenarioDataContainer.Property.ConfigurationToDownloadName;
-import static com.netreveal.support.ScenarioDataContainer.Property.UploadedConfigurationName;
+import static com.netreveal.support.ScenarioDataContainer.Property.ConfigurationName;
 
 public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManagerPage> {
 
@@ -179,16 +178,20 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
         waitForProcessingToFinish();
         waits.waitForElementToBeClickableAndClick(configurationTableBody
                 .findElement(By.xpath(".//tr[1]//td[1]//div")));
-        scenarioDataContainer.putValue(ConfigurationToDownloadName, configurationTableBody.findElement(
+        scenarioDataContainer.putValue(ConfigurationName, configurationTableBody.findElement(
                 By.xpath(".//tr[1]//td[3]//a")).getText());
     }
 
     public void saveUploadedConfigurationName() {
-        scenarioDataContainer.putValue(UploadedConfigurationName, alertMessage.findElement(By.xpath(".//a"))
+        scenarioDataContainer.putValue(ConfigurationName, alertMessage.findElement(By.xpath(".//a"))
                 .getText());
     }
 
-    public void sortConfigurationTable(String columnText, String order) {
+    public void saveOpenedConfigurationName() {
+        scenarioDataContainer.putValue(ConfigurationName, getHeader().getText());
+    }
+
+    private void sortConfigurationTable(String columnText, String order) {
         WebElement columnHeader = driver.findElements(By.xpath("//th[contains(@class, 'sm-configurations-table')]"))
                 .stream()
                 .filter(column -> column.getText().trim().equals(columnText))
@@ -259,7 +262,7 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
     }
 
     public CharSequence getDownloadedConfigurationArchiveName() throws Exception {
-        String savedConfigurationName = scenarioDataContainer.getValue(ConfigurationToDownloadName);
+        String savedConfigurationName = scenarioDataContainer.getValue(ConfigurationName);
         return "Configuration_"
                 + savedConfigurationName.charAt(savedConfigurationName.length() - 4)
                 + savedConfigurationName.charAt(savedConfigurationName.length() - 3)
@@ -277,24 +280,25 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
         waitForProcessingToFinish();
     }
 
-    public boolean isUploadedConfigurationPresentInConfigurationsTable() throws Exception {
+    public boolean isSavedConfigurationNamePresentInConfigurationsTable() throws Exception {
+        waitForProcessingToFinish();
         return utils.isElementPresent(configurationTableBody.findElement(By.xpath(".//tr//td//a[text()='"
-                + scenarioDataContainer.getValue(UploadedConfigurationName) + "']")));
+                + scenarioDataContainer.getValue(ConfigurationName) + "']")));
     }
 
-    public String getUploadedConfigurationStatus() throws Exception {
+    public String getSavedConfigurationStatus() throws Exception {
         waitForProcessingToFinish();
-        String uploadedConfigurationName = scenarioDataContainer.getValue(UploadedConfigurationName);
+        String configurationName = scenarioDataContainer.getValue(ConfigurationName);
         waits.waitForElementToBeClickable(By.xpath("//td[4]"));
         return configurationTableBody.findElements(By.xpath("./tr[not(contains(@class, 'cs-detail-row collapse'))]"))
                 .stream()
-                .filter(row -> row.getText().contains(uploadedConfigurationName))
+                .filter(row -> row.getText().contains(configurationName))
                 .findFirst().orElseThrow(() -> new IllegalStateException("Configuration not found"))
                 .findElement(By.xpath("./td[4]")).getText();
     }
 
     public void clickOnButton(String buttonText) {
-        waits.waitForElementToBeClickableAndClick(driver.findElement(By.xpath("//button[@title='"
+        waits.waitForElementToBeClickableAndClick(driver.findElement(By.xpath("//*[text()='"
                 + buttonText + "']")));
     }
 }

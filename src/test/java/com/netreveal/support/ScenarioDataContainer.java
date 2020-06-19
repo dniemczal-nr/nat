@@ -34,7 +34,7 @@ public class ScenarioDataContainer {
         customerId,
         disclosureId,
         meRuleSetName,
-        ConfigurationToDownloadName,
+        ConfigurationName,
         UploadedConfigurationName
     }
 
