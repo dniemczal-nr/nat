@@ -103,10 +103,6 @@ public class Config {
         return getProperty(sSVNMessageDirectory, false);
     }
 
-    public static String getSvnConfigurationsDirectory() {
-        return getProperty(sSvnConfigurationsDirectory, false);
-    }
-
     public static String getSvnSmbdTestdataDirectory() {
         return getProperty(sSvnSmbdTestdataDirectory, false);
     }

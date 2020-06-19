@@ -21,7 +21,6 @@ public class Constants {
     public static final String sSVNPassword = "svnPassword";
     public static final String sSVNMessageDirectory = "svnMessageDirectory";
     public static final String sSvnSmbdTestdataDirectory = "svnSmbdTestdataDirectory";
-    public static final String sSvnConfigurationsDirectory = "svnConfigurationsDirectory";
 
     public static final String sNordeaQaUsername = "nordeaQaUsername";
     public static final String sNordeaQaPassword = "nordeaQaPassword";
