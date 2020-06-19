@@ -85,6 +85,16 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     @FindBys(@FindBy(xpath = "//td[contains(@class,'ORG_UNIT_ID')]"))
     private List<WebElement> orgUnitValuesInTransactionsTable;
 
+    @FindBy(xpath = "//div[contains(@id, 'TransactionWorklist_Parameters')]"
+            + "//span[contains(concat(' ',normalize-space(@class),' '),'pairLeft')]")
+    private List<WebElement> fieldsList;
+
+    @FindBy(xpath = "//div[@class = 'DataTables_sort_wrapper']")
+    private List<WebElement> columnsList;
+
+    @FindBy(xpath = "//tr[contains(@id, 'SelectedTransactions')]/following-sibling::tr")
+    private WebElement columnsRow;
+
     public static TransactionWorklistPage initTransactionWorklistPage() {
         return new TransactionWorklistPage().get();
     }
@@ -193,5 +203,18 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
             }
         }
         return orgUnitsMatch;
+    }
+
+    public List<String> getListOfFields() {
+        if (!searchButton.isDisplayed()) {
+            maximiseTransactionWorklistParametersSection();
+        }
+        waits.waitForElementVisibility(driver.findElement(By.xpath("(//tbody//label)[1]")));
+        return fieldsList.stream().map(WebElement::getText).collect(Collectors.toList());
+    }
+
+    public List<String> getListOfColumns() {
+        waits.waitForElementVisibility(columnsRow);
+        return columnsList.stream().map(WebElement::getText).collect(Collectors.toList());
     }
 }

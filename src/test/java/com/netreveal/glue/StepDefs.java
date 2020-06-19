@@ -3153,4 +3153,18 @@ public class StepDefs {
         matchExclusionRulesPage.createNewRuleSet(meRuleSet);
         ScenarioDataContainer.getInstance().putValue(meRuleSetName, meRuleSet.getName());
     }
+
+    @Then("^I assert that following fields are present on Transaction Worklist screen:$")
+    public void iAssertThatFollowingFieldsArePresentOnTransactionWorklistScreen(DataTable dataTable) {
+        transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
+        List<String> fields = dataTable.asList(String.class);
+        fields.forEach(field -> assertThat(transactionWorklistPage.getListOfFields()).contains(field));
+    }
+
+    @Then("^I assert that following columns are present on Transaction Worklist screen:$")
+    public void iAssertThatFollowingColumnsArePresentOnTransactionWorklistScreen(DataTable dataTable) {
+        transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
+        List<String> columns = dataTable.asList(String.class);
+        columns.forEach(column -> assertThat(transactionWorklistPage.getListOfColumns()).contains(column));
+    }
 }
