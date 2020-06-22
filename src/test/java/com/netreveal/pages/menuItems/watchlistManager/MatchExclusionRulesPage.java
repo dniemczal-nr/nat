@@ -51,16 +51,16 @@ public class MatchExclusionRulesPage extends CommonNetRevealPage<MatchExclusionR
     @FindBy(xpath = "//input[@id='SYSWLMAP_Rule_Add_Popup__SYSWLMAP_AddRule_WatchlistExpression']")
     private WebElement addNewRuleWatchlistExpression;
 
-    @FindBy(id = "SYSWLMAP_Edit_Rule__DATA_SOURCE_ID_EDIT")
+    @FindBy(xpath = "//select[contains(@id, 'DATA_SOURCE_ID')]")
     private WebElement editRuleDataSource;
 
-    @FindBy(id = "SYSWLMAP_Edit_Rule__SYSWLMAP_Rule_Description_Edit")
+    @FindBy(xpath = "//textarea[contains(@id, 'Rule_Description')]")
     private WebElement editRuleDescription;
 
-    @FindBy(id = "checkbox_SYSWLMAP_Edit_Rule__SYSWLMAP_Rule_Enabled_Edit")
+    @FindBy(xpath = "//input[contains(@id, 'Rule_Enabled') and @type='checkbox']")
     private WebElement editRuleEnabledCheckbox;
 
-    @FindBy(id = "SYSWLMAP_Edit_Rule__SYSWLMAP_Rule_Name_Edit")
+    @FindBy(xpath = "//input[contains(@id, 'Rule_Name_Edit')]")
     private WebElement editRuleName;
 
     @FindBy(xpath = "//textarea[@id='SYSWLMAP_Ruleset_Edit_Popup__SYSWLMAP_Ruleset_Description_New']")

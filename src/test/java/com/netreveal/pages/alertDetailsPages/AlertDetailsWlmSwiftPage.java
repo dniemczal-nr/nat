@@ -95,7 +95,7 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
     @FindBy(id = "//div[contains(@id, 'processing')]")
     private WebElement wlmProcessing;
 
-    @FindBy(id = "screenPopupContainer")
+    @FindBy(xpath = "//div[contains(@id, 'screenPopupContainer')]")
     private WebElement screenPopupContainer;
 
     @FindBy(xpath = "//div[contains(@id, 'AlertDetailsAllMatches')]//thead[2]//tr[@role='row']")
