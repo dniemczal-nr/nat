@@ -292,6 +292,7 @@ public class SimpleSupport {
                     break;
                 case "Home Page":
                     user.setHomePage(entry.getValue());
+                    break;
                 default:
                     break;
             }
