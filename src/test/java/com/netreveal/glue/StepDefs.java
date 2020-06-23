@@ -400,25 +400,25 @@ public class StepDefs {
     }
 
     @Given("^I have file \"(.*)\" available in SVN$")
-    public void iHaveFileAvailableInSVN(String filename) {
+    public void iHaveFileAvailableInSvn(String filename) {
         assertThat(new SvnClient().getMessageFromFileFromSvn(filename)).isNotEmpty();
     }
 
     @Given("^I have file \"(.*)\" available in SVN testBox directory$")
-    public void iHaveFileAvailableInSVNTestBoxDirectory(String filename) {
+    public void iHaveFileAvailableInSvnTestBoxDirectory(String filename) {
         assertThat(new SvnClient().getMessageFromFileFromSvn(filename, getSvnMessageDirectory() + "/testBox"))
                 .isNotEmpty();
     }
 
     @Given("^I have file \"(.*)\" available in SVN directory \"(.*)\"$")
-    public void iHaveFileAvailableInSVNDirectory(String filename, String directory) {
+    public void iHaveFileAvailableInSvnDirectory(String filename, String directory) {
         sendTestMessagePage = SendTestMessagePage.initSendTestMessagePage();
         assertThat(sendTestMessagePage.getMessageFromFileFromSvn(filename,
                 getSvnMessageDirectory() + "/" + directory)).isNotEmpty();
     }
 
     @When("^I send this \"(.*)\" through NetReveal SVN$")
-    public void iSendThisThroughNetRevealSVN(String filename) {
+    public void iSendThisThroughNetRevealSvn(String filename) {
         sendTestMessagePage = SendTestMessagePage.initSendTestMessagePage();
         sendTestMessagePage.sendRealTimeMessageFromFileFromSvn(filename);
     }
@@ -506,7 +506,7 @@ public class StepDefs {
     }
 
     @When("^I put \"(.*)\" batch named \"(.*)\" from SVN dir \"(.*)\" with its corresponding flag file$")
-    public void iPutBatchNamedFromSVNDirWithItsCorrespondingFlagFile(String messageType, String filename, String dir)
+    public void iPutBatchNamedFromSvnDirWithItsCorrespondingFlagFile(String messageType, String filename, String dir)
             throws IOException {
         String uploadDir = SimpleSupport.setUploadDir(messageType);
         SshClient sshClient = new SshClient(getNordeaQaBatchHostname(), getNordeaQaUsername(), getNordeaQaPassword());
@@ -1257,7 +1257,7 @@ public class StepDefs {
     }
 
     @When("^I select first alert and save it's identifier on Eim Search Alerts screen$")
-    public void iSelectFirstAlertAndSaveItSIdentifierOnEimSearchAlertsScreen() {
+    public void iSelectFirstAlertAndSaveItsIdentifierOnEimSearchAlertsScreen() {
         eimSearchAlertsPage = EimSearchAlertsPage.initEimSearchAlertsPage();
         eimSearchAlertsPage.selectFirstAlertAndSaveItsId();
     }
@@ -1278,7 +1278,7 @@ public class StepDefs {
     }
 
     @When("^I select first case and save it's identifier on Eim Search Cases screen$")
-    public void iSelectFirstCaseAndSaveItSIdentifierOnEimSearchCasesScreen() {
+    public void iSelectFirstCaseAndSaveItsIdentifierOnEimSearchCasesScreen() {
         eimSearchCasesPage = EimSearchCasesPage.initEimSearchCasesPage();
         eimSearchCasesPage.selectFirstCaseAndSaveItsId();
     }
@@ -1451,7 +1451,7 @@ public class StepDefs {
 
     @Then("^I assert that I see that last build time for \"(.*)\" index correspond with today's date on Standard Lists "
             + "screen$")
-    public void iAssertThatISeeThatLastBuildTimeForIndexCorrespondWithTodaySDateOnStandardListsScreen(
+    public void iAssertThatISeeThatLastBuildTimeForIndexCorrespondWithTodaysDateOnStandardListsScreen(
             String indexName) {
         standardListsPage = StandardListsPage.initStandardListsPage();
         LocalDateTime now = LocalDateTime.now().minusHours(1);
@@ -1468,7 +1468,7 @@ public class StepDefs {
     }
 
     @When("^I download \"(.*)\" file from SVN into \"(.*)\" directory$")
-    public void iDownloadFileFromSVNIntoDirectory(String filename, String localDir) throws IOException {
+    public void iDownloadFileFromSvnIntoDirectory(String filename, String localDir) throws IOException {
         SvnClient svnClient = new SvnClient();
         svnClient.createTxtFileAndFillItFromSvn(filename, Paths.get(localDir), getSvnMessageDirectory());
     }
@@ -1487,13 +1487,13 @@ public class StepDefs {
         assertThat(commonNetRevealPage.getSuccessText()).contains(message);
     }
 
-    @Then("^I assert that I can see \"(.*)\" in hovered for the data labels on Aml Sa Scenario Manager screen$")
+    @Then("^I assert that I can see \"(.*)\" in hovered for the data labels on AML Sa Scenario Manager screen$")
     public void iAssertThatICanSeeInHoveredForTheDataLabelsOnAmlSaScenarioManagerScreen(String dataLabelCondition) {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         assertThat(amlScenarioManagerPage.getHoveredForTheDataLabel()).isEqualTo(dataLabelCondition);
     }
 
-    @When("^I open production configuration on Aml Scenario Manager screen$")
+    @When("^I open production configuration on AML Scenario Manager screen$")
     public void iOpenProductionConfigurationOnAmlScenarioManagerScreen() {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         amlScenarioManagerPage.openConfigurationInProduction();
@@ -1505,55 +1505,55 @@ public class StepDefs {
         assertThat(amlScenarioManagerPage.getSmStatusMessage()).isEqualTo(statusMessage);
     }
 
-    @When("^I open \"(.*)\" tab on Aml Scenario Manager screen$")
+    @When("^I open \"(.*)\" tab on AML Scenario Manager screen$")
     public void iOpenTabOnAmlScenarioManagerScreen(String tab) {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         amlScenarioManagerPage.openTab(tab);
     }
 
-    @When("^I select \"(.*)\" from Fetr tab on Aml Scenario Manager screen$")
+    @When("^I select \"(.*)\" from Fetr tab on AML Scenario Manager screen$")
     public void iSelectFromFetrTabOnAmlScenarioManagerScreen(String field) {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         amlScenarioManagerPage.selectFetrField(field);
     }
 
-    @When("^I hover over For the data labels on Aml Scenario Manager screen$")
+    @When("^I hover over For the data labels on AML Scenario Manager screen$")
     public void iHoverOverForTheDataLabelsOnAmlScenarioManagerScreen() {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         amlScenarioManagerPage.hoverOverForTheDataLabels();
     }
 
-    @When("^I select \"(.*)\" from \"(.*)\" panel on \"(.*)\" tab on Aml Scenario Manager screen$")
+    @When("^I select \"(.*)\" from \"(.*)\" panel on \"(.*)\" tab on AML Scenario Manager screen$")
     public void iSelectFromPanelOnTabOnAmlScenarioManagerScreen(String field, String panel, String tab) {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         amlScenarioManagerPage.selectFieldFromPanel(field, panel, tab);
     }
 
-    @When("^I open \"(.*)\" panel on \"(.*)\" tab on Aml Scenario Manager screen$")
+    @When("^I open \"(.*)\" panel on \"(.*)\" tab on AML Scenario Manager screen$")
     public void iOpenPanelOnTabOnAmlScearioManagerScreen(String panel, String tab) {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         amlScenarioManagerPage.openPanelOnTab(panel, tab);
     }
 
-    @Then("^I assert that I can see \"(.*)\" in scenario applies to data labels on Aml Sa Scenario Manager screen$")
+    @Then("^I assert that I can see \"(.*)\" in scenario applies to data labels on AML Sa Scenario Manager screen$")
     public void iAssertThatICanSeeInScenarioAppliesToDataLabelsOnAmlSaScenarioManagerScreen(String dataLabelCondition) {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         assertThat(amlScenarioManagerPage.getScenarioAppliesToDataLabels()).isEqualTo(dataLabelCondition);
     }
 
-    @When("^I open latest configuration on Aml Scenario Manager screen$")
+    @When("^I open latest configuration on AML Scenario Manager screen$")
     public void iOpenLatestConfigurationOnAmlScenarioManagerScreen() {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         amlScenarioManagerPage.openLatestConfiguration();
     }
 
-    @When("^I start editing configuration on Aml Scenario Manager screen$")
+    @When("^I start editing configuration on AML Scenario Manager screen$")
     public void iStartEditingConfigurationOnAmlScenarioManagerScreen() {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         amlScenarioManagerPage.startEditing();
     }
 
-    @Then("^I assert that I can see \"(.*)\" in for the data labels on Aml Sa Scenario Manager screen$")
+    @Then("^I assert that I can see \"(.*)\" in for the data labels on AML Sa Scenario Manager screen$")
     public void iAssertThatICanSeeInForTheDataLabelsOnAmlSaScenarioManagerScreen(String dataLabelCondition) {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         assertThat(amlScenarioManagerPage.getForTheDataLabel()).isEqualTo(dataLabelCondition);
@@ -1655,7 +1655,7 @@ public class StepDefs {
     }
 
     @Then("^I assert that I cannot edit the alert's details on the Manual Alert Details screen$")
-    public void iAssertThatICannotEditTheAlertSDetailsOnTheManualAlertDetailsScreen() {
+    public void iAssertThatICannotEditTheAlertsDetailsOnTheManualAlertDetailsScreen() {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         assertThat(alertDetailsPage.isSaveButtonEnabled()).isFalse();
     }
@@ -1918,19 +1918,19 @@ public class StepDefs {
 
     }
 
-    @When("^I select configuration in production and copy it on AML Scenario Manager screen$")
-    public void iSelectConfigurationInProductionAndCopyItOnAmlScenarioManagerScreen() {
+    @When("^I select configuration in production on AML Scenario Manager screen$")
+    public void iSelectConfigurationInProductionOnAmlScenarioManagerScreen() {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
-        amlScenarioManagerPage.copyCopyConfigurationInProduction();
+        amlScenarioManagerPage.selectConfigurationInProduction();
     }
 
-    @When("^I finish editing configuration on Aml Scenario Manager screen$")
+    @When("^I finish editing configuration on AML Scenario Manager screen$")
     public void iFinishEditingConfigurationOnAmlScenarioManagerScreen() {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         amlScenarioManagerPage.finishEditing();
     }
 
-    @When("^I go back from editing to configurations screen on Aml Scenario Manager screen$")
+    @When("^I go back from editing to configurations screen on AML Scenario Manager screen$")
     public void iGoBackFromEditingToConfigurationsScreenOnAmlScenarioManagerScreen() {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         amlScenarioManagerPage.goBackFromEditingToConfigurations();
@@ -3306,5 +3306,98 @@ public class StepDefs {
         alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
         List<Map<String, String>> expected = dataTable.asMaps(String.class, String.class);
         assertThat(alertDetailsWlmSwiftPage.getCommonRowsInMatchExclusionPopup(expected)).containsAllIn(expected);
+    }
+
+    @Then("^I assert that I can select first displayed configuration and I save its name on AML Scenario Manager"
+            + " screen$")
+    public void iAssertThatICanSelectFirstDisplayedConfigurationAndISaveItsNameOnAmlScenarioManagerScreen() {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        amlScenarioManagerPage.selectFirstDisplayedConfigurationAndSaveItsName();
+        assertThat(amlScenarioManagerPage.isAnyConfigurationSelected()).isTrue();
+    }
+
+    @Then("^I assert that the configuration was downloaded successfully on AML Scenario Manager screen$")
+    public void iAssertThatTheConfigurationWasDownloadedSuccessfullyOnAmlScenarioManagerScreen() {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        assertThat(amlScenarioManagerPage.getAlertMessage()).contains("download requested");
+    }
+
+    @When("^I upload previously downloaded configuration on AML Scenario Manager screen$")
+    public void iUploadPreviouslyDownloadedConfigurationOnAmlScenarioManagerScreen() throws Exception {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        amlScenarioManagerPage.uploadPreviouslyDownloadedConfiguration();
+    }
+
+    @Then("^I assert that the configuration was uploaded successfully and I save its new name on AML Scenario "
+            + "Manager screen$")
+    public void iAssertThatTheConfigurationWasUploadedSuccessfullyAndISaveTtsNewNameOnAmlScenarioManagerScreen()
+            throws Exception {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        assertThat(amlScenarioManagerPage.getAlertMessage()).contains(amlScenarioManagerPage
+                .getDownloadedConfigurationArchiveName() + " imported as");
+        amlScenarioManagerPage.saveUploadedConfigurationName();
+        assertThat(amlScenarioManagerPage.isSavedConfigurationNamePresentInConfigurationsTable()).isTrue();
+    }
+
+    @Then("^I assert that uploaded configuration's status does not contain \"(.*)\"$")
+    public void iAssertThatUploadedConfigurationsStatusDoesNotContain(String status) throws Exception {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        assertThat(amlScenarioManagerPage.getSavedConfigurationStatus()).doesNotContain(status);
+    }
+
+    @When("^I select latest configuration on AML Scenario Manager screen$")
+    public void iSelectLatestConfigurationOnAmlScenarioManagerScreen() {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        amlScenarioManagerPage.selectLatestConfiguration();
+    }
+
+    @Then("^I assert that new configuration was created successfully and it is in edit mode on AML Scenario "
+            + "Manager screen$")
+    public void iAssertThatNewConfigurationWasCreatedSuccessfullyAndItIsInEditModeOnAmlScenarioManagerScreen() {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        assertThat(amlScenarioManagerPage.getAlertMessage()).contains("You are now editing this configuration");
+    }
+
+    @When("^I note down opened configuration name on AML Scenario Manager screen$")
+    public void iNoteDownOpenedConfigurationNameOnAmlScenarioManagerScreen() {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        amlScenarioManagerPage.saveOpenedConfigurationName();
+    }
+
+    @Then("^I assert that created configuration is visible in configurations table on AML Scenario Manager screen$")
+    public void iAssertThatCreatedConfigurationIsVisibleInConfigurationsTableOnAmlScenarioManagerScreen()
+            throws Exception {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        assertThat(amlScenarioManagerPage.isSavedConfigurationNamePresentInConfigurationsTable()).isTrue();
+    }
+
+    @Then("^I assert that \"(.*)\" button is enabled on AML Scenario Manager screen$")
+    public void iAssertThatButtonIsEnabledOnAmlScenarioManagerScreen(String buttonText) {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        assertThat(amlScenarioManagerPage.isButtonDisabled(buttonText)).isFalse();
+    }
+
+    @Then("^I assert that the configuration was copied successfully on AML Scenario Manager screen$")
+    public void iAssertThatTheConfigurationWasCopiedSuccessfullyOnAmlScenarioManagerScreen() {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        assertThat(amlScenarioManagerPage.getAlertMessage()).isEqualTo("Configuration Copied Successfully");
+    }
+
+    @When("^I copy selected configuration on AML Scenario Manager screen$")
+    public void iCopySelectedConfigurationOnAmlScenarioManagerScreen() {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        amlScenarioManagerPage.copySelectedConfiguration();
+    }
+
+    @When("^I create a new configuration on AML Scenario Manager screen$")
+    public void iCreateANewConfigurationOnAmlScenarioManagerScreen() {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        amlScenarioManagerPage.createNewConfiguration();
+    }
+
+    @When("^I download selected configuration on AML Scenario Manager screen$")
+    public void iDownloadSelectedConfigurationOnAmlScenarioManagerScreen() {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        amlScenarioManagerPage.downloadSelectedConfiguration();
     }
 }
