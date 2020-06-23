@@ -65,7 +65,7 @@ Feature: 44 Previous Disclosures Screen
   @ignore
   @NetReveal
   @P2
-  Scenario: Verify that default sort order is asc by 'CREATE_DATE' on My Pending Disclosures
+  Scenario: Verify that default sort order is asc by 'CREATE_DATE' on My Previous Disclosures
     When I log into NetReveal as "mlro"
     And I am on Main Menu
     And I open menu item: "My Work->My Disclosures->Previous"

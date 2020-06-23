@@ -352,6 +352,7 @@ Feature: 26 Case Details Screen
     Then I see "CFG-20009 - Workflow action completed" success message
     And I can see that case is in status "Under Investigation" on Case Details screen
     When In Key Actions section I click on "Create Disclosure" button on Case Details screen
+    And I click on link with text: "Continue"
     And I create disclosure with following data on Create Disclosure screen:
       | field                     | value               |
       | Script                    | Case Narrative      |
@@ -457,10 +458,12 @@ Feature: 26 Case Details Screen
       | Disclosure ID |
       | Date Created  |
       | Date Filed    |
+      | Customer Name |
       | Created By    |
       | Status        |
       | Last Updated  |
       | Form          |
+      | Action        |
     And I am on Main Menu
     And I log out
 

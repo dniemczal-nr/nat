@@ -55,7 +55,6 @@ public class DisclosureNarrativePage extends CommonNetRevealPage<DisclosureNarra
         return new Select(editScript).getOptions()
                 .stream()
                 .map(WebElement::getText)
-                .filter(element -> !element.isEmpty())
                 .collect(Collectors.toList());
     }
 

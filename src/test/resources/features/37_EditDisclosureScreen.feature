@@ -87,7 +87,8 @@ Feature: 37 Edit Disclosure Screen
       | Type/Sub-Type     | AML                 |
       | Organization Unit | Nordea Bank Finland |
     Then I see "CFG-20009 - Workflow action completed" success message
-    When In Key Actions section I click on "Create Disclosure" button on Case Details screen
+    When In Key Actions section I click on "Create Disclosure" button on Case Details
+    And I click on link with text: "Continue"
     And I create disclosure with following data on Create Disclosure screen:
       | field                     | value                    |
       | Script                    | Case Narrative           |

@@ -15,6 +15,7 @@ Feature: 36 Create Disclosure
 
   @36-1
   @EBE000320-1218
+  @EBE000320-1899
   @Positive
   @Disclosures
   @CancelCreation
@@ -33,6 +34,7 @@ Feature: 36 Create Disclosure
     Then I see "CFG-20009 - Workflow action completed" success message
     And I can see that case is in status "Under Investigation" on Case Details screen
     When In Key Actions section I click on "Create Disclosure" button on Case Details screen
+    And I click on link with text: "Continue"
     And I cancel creation of disclosure on Create Disclosure screen
     And I click on link with text: "Content"
     And I click on link with text: "Disclosures"
@@ -59,6 +61,7 @@ Feature: 36 Create Disclosure
       | Organization Unit | Nordea Bank Finland |
     Then I see "CFG-20009 - Workflow action completed" success message
     When In Key Actions section I click on "Create Disclosure" button on Case Details screen
+    And I click on link with text: "Continue"
     And I create disclosure with following data on Create Disclosure screen:
       | field                     | value          |
       | Script                    | Case Narrative |
@@ -87,6 +90,7 @@ Feature: 36 Create Disclosure
       | Organization Unit | Nordea Bank Finland |
     Then I see "CFG-20009 - Workflow action completed" success message
     When In Key Actions section I click on "Create Disclosure" button on Case Details screen
+    And I click on link with text: "Continue"
     And I create disclosure with "39205" characters on Create Disclosure screen
     Then I can see error message "CBP-13124 - Database workflow action [NORD_UpdateCaseNarrative] failed"
     And I cancel creation of disclosure on Create Disclosure screen
@@ -112,11 +116,42 @@ Feature: 36 Create Disclosure
       | Organization Unit | Nordea Bank Finland |
     Then I see "CFG-20009 - Workflow action completed" success message
     When In Key Actions section I click on "Create Disclosure" button on Case Details screen
+    And I click on link with text: "Continue"
     Then I see page with title: "Disclosure Narrative"
     And I see the following values in the Script dropdown on Create Disclosure screen:
       | Case Narrative |
     And I see Explanation / Description text area on Create Disclosure screen
     And I see button with label: "Cancel"
     And I see button with label: "Save"
+    And I am on Main Menu
+    And I log out
+
+  @36-5
+  @EBE000320-1218
+  @EBE000320-1899
+  @Positive
+  @Disclosures
+  @DisclosureScreens
+  @Functional
+  @ignore
+  @NetReveal
+  @P2
+  Scenario: Verify that Create Disclosure screen contains expected elements
+    When I open menu item: "My Work->My Cases->Create Case"
+    And I create a new case with the following data:
+      | field             | value               |
+      | Name              | AutoTestCase[36-5]  |
+      | Description       | desc                |
+      | Type/Sub-Type     | AML                 |
+      | Organization Unit | Nordea Bank Finland |
+    Then I see "CFG-20009 - Workflow action completed" success message
+    When In Key Actions section I click on "Create Disclosure" button on Case Details screen
+    Then I see the following values in the SAR types dropdown on Create Disclosure screen:
+      | NORDEA |
+    And I can see label with text "Hint:"
+    And I can see label with text "*SAR Types:"
+    And I can see label with text "Please select one of the following disclosure types to create"
+    And I see button with label: "Cancel"
+    And I see button with label: "Continue"
     And I am on Main Menu
     And I log out
