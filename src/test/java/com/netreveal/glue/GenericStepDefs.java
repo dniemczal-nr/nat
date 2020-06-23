@@ -359,6 +359,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         } else if (currentSortOrder.contains("descending") && order.contains("asc")) {
             driver.findElement(By.xpath(columnLabelXpath + columnLabel + "']")).click();
         }
+        utils.waitForTableProcessingToFinish();
     }
 
     @And("^I select value: \"(.*)\" from multi-choice dropdown list with name: \"(.*)\"$")

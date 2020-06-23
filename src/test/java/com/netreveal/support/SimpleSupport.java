@@ -14,31 +14,31 @@ import static com.util.Config.*;
 
 public class SimpleSupport {
 
-    private User user;
     private AllAlerts allAlerts;
     private AllCases allCases;
-    private CreateMinorGroup createMinorGroup;
     private AllMinorGroups allMinorGroups;
     private BatchProcessing batchProcessing;
+    private CaseAuditLog caseAuditLog;
     private CreateAlert createAlert;
     private CreateCase createCase;
+    private CreateMinorGroup createMinorGroup;
+    private CreateOrEditDisclosure createOrEditDisclosure;
+    private EimAuditLogSearch eimAuditLogSearch;
+    private EimSearchAccounts eimSearchAccounts;
     private EimSearchAlerts eimSearchAlerts;
     private EimSearchCases eimSearchCases;
-    private MyAlerts myAlerts;
-    private MyCases myCases;
-    private UserRole userRole;
-    private UserGroup userGroup;
-    private StandardListRow standardListRow;
+    private EimSearchDisclosures eimSearchDisclosures;
     private EimSearchSubjects eimSearchSubjects;
     private EimSearchTransactions eimSearchTransactions;
-    private EimSearchAccounts eimSearchAccounts;
-    private CreateOrEditDisclosure createOrEditDisclosure;
-    private EimSearchDisclosures eimSearchDisclosures;
     private EimSubmitDisclosure eimSubmitDisclosure;
-    private EimAuditLogSearch eimAuditLogSearch;
     private MatchExclusionRule matchExclusionRule;
     private MatchExclusionRuleSet matchExclusionRuleSet;
-    private CaseAuditLog caseAuditLog;
+    private MyAlerts myAlerts;
+    private MyCases myCases;
+    private StandardListRow standardListRow;
+    private User user;
+    private UserGroup userGroup;
+    private UserRole userRole;
 
     public static String setUploadDir(String dir) {
         switch (dir) {
@@ -331,32 +331,6 @@ public class SimpleSupport {
         }
     }
 
-    public MatchExclusionRule getMatchExclusionRule() {
-        return matchExclusionRule;
-    }
-
-    public void setMatchExclusionRule(List<Map<String, String>> list) {
-        matchExclusionRule = new MatchExclusionRule();
-        for (Map<String, String> aList : list) {
-            String field = aList.get("field");
-            String value = aList.get("value");
-            matchExclusionRule.setValues(field, value);
-        }
-    }
-
-    public MatchExclusionRuleSet getMatchExclusionRuleSet() {
-        return matchExclusionRuleSet;
-    }
-
-    public void setMatchExclusionRuleSet(List<Map<String, String>> list) {
-        matchExclusionRuleSet = new MatchExclusionRuleSet();
-        for (Map<String, String> aList : list) {
-            String field = aList.get("field");
-            String value = aList.get("value");
-            matchExclusionRuleSet.setValues(field, value);
-        }
-    }
-
     public EimSearchDisclosures getEimSearchDisclosures() {
         return eimSearchDisclosures;
     }
@@ -380,6 +354,32 @@ public class SimpleSupport {
             String field = aList.get("field");
             String value = aList.get("value");
             eimSubmitDisclosure.setValues(field, value);
+        }
+    }
+
+    public MatchExclusionRule getMatchExclusionRule() {
+        return matchExclusionRule;
+    }
+
+    public void setMatchExclusionRule(List<Map<String, String>> list) {
+        matchExclusionRule = new MatchExclusionRule();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            matchExclusionRule.setValues(field, value);
+        }
+    }
+
+    public MatchExclusionRuleSet getMatchExclusionRuleSet() {
+        return matchExclusionRuleSet;
+    }
+
+    public void setMatchExclusionRuleSet(List<Map<String, String>> list) {
+        matchExclusionRuleSet = new MatchExclusionRuleSet();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            matchExclusionRuleSet.setValues(field, value);
         }
     }
 
