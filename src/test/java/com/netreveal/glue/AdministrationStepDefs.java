@@ -35,6 +35,7 @@ public class AdministrationStepDefs {
                 {"Confirm Password", confirmPassword},
                 {"First Name", firstName},
                 {"Last Name", lastName},
+                {"Home Page", homePageNo},
         }).collect(Collectors.toMap(data -> data[0], data -> data[1]));
         simpleSupport = new SimpleSupport();
         simpleSupport.setUser(map);

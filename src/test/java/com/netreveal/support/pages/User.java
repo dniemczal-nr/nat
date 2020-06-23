@@ -13,6 +13,7 @@ public class User {
     private String confirmPassword;
     private String firstName;
     private String lastName;
+    private String homePage;
 
     public String getUsername() {
         return username;
@@ -191,5 +192,13 @@ public class User {
             field.click();
             field.sendKeys(text);
         }
+    }
+
+    public String getHomePage() {
+        return homePage;
+    }
+
+    public void setHomePage(String homePage) {
+        this.homePage = homePage;
     }
 }
