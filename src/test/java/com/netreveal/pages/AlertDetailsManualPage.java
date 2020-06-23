@@ -1270,7 +1270,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         }
     }
 
-    public void linkEmployeeIfThereIsLessThanTwoEmployeeLinked(String id) {
+    public void linkEmployeeIfThereIsLessThanTwoEmployeeLinked(String employeeId) {
         String secondTableRowPath = "//form/div/table/tbody/tr[2]";
         if (!utils.isElementPresent(noRecordsFoundLabel)) {
             waits.waitForElementVisibility(firstAlertEntitiesRow);
@@ -1281,7 +1281,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 waits.waitForElementToBeClickableAndClick(linkEmployeeButton);
                 waits.waitForElementVisibility(searchEmployeeId);
                 searchEmployeeId.clear();
-                searchEmployeeId.sendKeys("%" + id + i + "%");
+                searchEmployeeId.sendKeys("%" + employeeId + i + "%");
                 searchButton.click();
                 waits.waitForElementToBeClickableAndClick(firstSearchedEmployee);
             }

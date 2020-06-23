@@ -326,9 +326,9 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
         waits.waitForElementToBeClickableAndClick(goBackToCaseButton);
     }
 
-    public void getAvailableCaseName(String which) {
+    public void getAvailableCaseName(String rowNumber) {
         waits.waitForElementVisibility(firstAvailableCase);
-        switch (which) {
+        switch (rowNumber) {
             case "1":
                 scenarioDataContainer.putValue("caseName", firstAvailableCase.getText());
                 break;

@@ -1226,9 +1226,9 @@ public class GroupWorkStepDefs {
     }
 
     @When("^I get \"(.*)\" available Case Name on All Cases Page$")
-    public void iGetAvailableCaseNameOnAllCasesPage(String which) {
+    public void iGetAvailableCaseNameOnAllCasesPage(String rowNumber) {
         allCasesPage = AllCasesPage.initAllCasesPage();
-        allCasesPage.getAvailableCaseName(which);
+        allCasesPage.getAvailableCaseName(rowNumber);
     }
 
     @When("^I select \"(.*)\" entity checkbox on All Cases Page$")
