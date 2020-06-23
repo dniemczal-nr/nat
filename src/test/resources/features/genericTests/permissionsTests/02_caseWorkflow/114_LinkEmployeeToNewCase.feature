@@ -18,7 +18,7 @@ Feature:  Permissions - 114 - Case - Link Employee(s) to New Case
     And I navigate to "Subjects" tab on Case Details Page
     And I navigate to "Employees" Tab in Subjects Tab on Case Details Page
     And I get first available Employee Name in Subjects Tab on Case Details Page
-    And I select first available Employee checkbox on Case Details Page
+    And I select first entity checkbox on Case Details Page
     And I link Employee to new Case on Case Details Page (Mass Action)
     And I navigate to "Subjects" tab on Case Details Page
     And I navigate to "Employees" Tab in Subjects Tab on Case Details Page

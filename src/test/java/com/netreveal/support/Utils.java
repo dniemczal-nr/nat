@@ -84,7 +84,7 @@ public class Utils extends BasePage<Utils> {
     }
 
     private void clickActionForElement(WebElement element, String menuElementToWaitFor) {
-        ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();", element);
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", element);
         Actions action = new Actions(driver);
         action.moveToElement(element).perform();
         waits.waitForElementToBeClickable(By.linkText(menuElementToWaitFor));
@@ -103,7 +103,7 @@ public class Utils extends BasePage<Utils> {
                 waits.waitForElementToBeClickable(submenuItem);
                 WebElement menuElement = driver.findElement(submenuItem);
                 if (i == menuPath.size() - 1) {  // last menu option must be clicked
-                    ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();", menuElement);
+                    ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", menuElement);
                     waits.waitForElementToBeClickable(menuElement);
                     menuElement.click();
                 } else {
@@ -398,5 +398,10 @@ public class Utils extends BasePage<Utils> {
             String result = text + " " + timestamp.toString();
             return result;
         }
+    }
+
+    public String getSampleDate() {
+        String date = "30/04/2025 00:00:00";
+        return date;
     }
 }

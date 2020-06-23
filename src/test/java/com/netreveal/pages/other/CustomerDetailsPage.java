@@ -182,8 +182,6 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//a[contains(text(),'Date Charged:')]")
     private WebElement arrestDetailsInformation;
 
-    private String sampleDate = "30/04/2025";
-
     public void accessAssociatedInformationTab() {
         waits.waitForElementToBeClickableAndClick(associatedInformationTab);
     }
@@ -199,7 +197,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     public void fillRequiredFields() {
         waits.waitForElementVisibility(addArrestDetailsHeader);
         waits.waitForElementVisibility(dateChargedField);
-        dateChargedField.sendKeys(sampleDate);
+        dateChargedField.sendKeys(utils.getSampleDate());
         waits.waitForElementVisibility(chargedOffenceField);
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
         chargedOffenceField.sendKeys(uniqueText);
@@ -402,7 +400,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
 
     public void fillRequiredFieldsToUpdateCustomerExemptionStatus() {
         waits.waitForElementVisibility(getHeader());
-        newExpiryDateField.sendKeys(sampleDate);
+        newExpiryDateField.sendKeys(utils.getSampleDate());
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
         commentField.clear();
         commentField.sendKeys(uniqueText);
@@ -422,7 +420,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
 
     public void fillRequiredFieldsToUpdateCustomerMonitoringStatus() {
         waits.waitForElementVisibility(getHeader());
-        newExpiryDateField.sendKeys(sampleDate);
+        newExpiryDateField.sendKeys(utils.getSampleDate());
         commentField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
         scenarioDataContainer.putValue("sampleText", utils.getTextWithUniqueTimestamp("BEAST text"));
     }
@@ -572,7 +570,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
             waits.waitForElementToBeClickableAndClick(arrestDetailsOption);
             waits.waitForElementVisibility(addArrestDetailsHeader);
             waits.waitForElementVisibility(dateChargedField);
-            dateChargedField.sendKeys(sampleDate);
+            dateChargedField.sendKeys(utils.getSampleDate());
             waits.waitForElementVisibility(chargedOffenceField);
             String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
             chargedOffenceField.sendKeys(uniqueText);

@@ -163,6 +163,18 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//span[contains(@id,'Send')]")
     private WebElement sendButton;
 
+    @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'Email')]")
+    private WebElement emailsSection;
+
+    @FindBy(xpath = "//img[contains(@alt,'Send Email')]")
+    private WebElement sendEmailIcon;
+
+    @FindBy(xpath = "//input[contains(@name,'USER_EMAIL')]")
+    private WebElement addresseeField;
+
+    @FindBy(xpath = "//span[contains(@class,'MessageBody')]/textarea[contains(@name,'MESSAGE_BODY')]")
+    private WebElement messageBodyField;
+
     public void clickSearch() {
         if (utils.isElementPresent(searchButton)) {
             searchButton.click();
@@ -427,7 +439,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForElementToBeClickableAndClick(linkAlertToCurrentCaseButton);
     }
 
-    public void provideLinkActionComment() {
+    public void provideActionComment() {
         commentField.sendKeys("BEAST comment");
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
@@ -618,5 +630,31 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForElementVisibility(searchAlertId);
         searchAlertId.clear();
         searchAlertId.sendKeys(scenarioDataContainer.getValue("alertId"));
+    }
+
+    public void clickSendEmailIcon() {
+        waits.waitForElementToBeClickableAndClick(sendEmailIcon);
+    }
+
+    public void fillRequiredToSendEmailFields(String addressee) {
+        waits.waitForElementVisibility(emailsSection);
+        addresseeField.clear();
+        addresseeField.sendKeys(addressee);
+        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        messageBodyField.clear();
+        messageBodyField.sendKeys(uniqueText);
+        scenarioDataContainer.putValue("messageBody", uniqueText);
+    }
+
+    public boolean isEmailPresent() {
+        waits.waitForElementVisibility(emailsSection);
+        String path = "//textarea[contains(@name,'MESSAGE_BODY')][contains(text(),'"
+                + scenarioDataContainer.getValue("messageBody") + "')]";
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public boolean isLabelPresent(String label) {
+        String path = "//div[contains(@class,'success')][contains(text(),'" + label + "')]";
+        return utils.isElementPresent(By.xpath(path));
     }
 }
