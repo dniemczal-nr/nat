@@ -1,6 +1,7 @@
 package com.netreveal.pages.menuItems.scenarioManagerAmlSuspiciousActivity;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import com.netreveal.support.ScenarioDataContainer;
 import org.apache.commons.lang.WordUtils;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
@@ -8,7 +9,7 @@ import org.openqa.selenium.support.FindBy;
 
 import java.io.File;
 
-import static com.netreveal.support.ScenarioDataContainer.Property.ConfigurationName;
+import static com.netreveal.support.ScenarioDataContainer.Property.configurationName;
 
 public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManagerPage> {
 
@@ -184,17 +185,17 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
         waitForProcessingToFinish();
         waits.waitForElementToBeClickableAndClick(configurationTableBody
                 .findElement(By.xpath(".//tr[1]//td[1]//div")));
-        scenarioDataContainer.putValue(ConfigurationName, configurationTableBody.findElement(
+        scenarioDataContainer.putValue(configurationName, configurationTableBody.findElement(
                 By.xpath(".//tr[1]//td[3]//a")).getText());
     }
 
     public void saveUploadedConfigurationName() {
-        scenarioDataContainer.putValue(ConfigurationName, alertMessage.findElement(By.xpath(".//a"))
+        scenarioDataContainer.putValue(configurationName, alertMessage.findElement(By.xpath(".//a"))
                 .getText());
     }
 
     public void saveOpenedConfigurationName() {
-        scenarioDataContainer.putValue(ConfigurationName, getHeader().getText());
+        scenarioDataContainer.putValue(configurationName, getHeader().getText());
     }
 
     private void sortConfigurationTable(String columnText, String order) {
@@ -258,7 +259,7 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
     }
 
     public CharSequence getDownloadedConfigurationArchiveName() throws Exception {
-        String savedConfigurationName = scenarioDataContainer.getValue(ConfigurationName);
+        String savedConfigurationName = scenarioDataContainer.getValue(configurationName);
         return "Configuration_"
                 + savedConfigurationName.charAt(savedConfigurationName.length() - 4)
                 + savedConfigurationName.charAt(savedConfigurationName.length() - 3)
@@ -280,12 +281,12 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
     public boolean isSavedConfigurationNamePresentInConfigurationsTable() throws Exception {
         waitForProcessingToFinish();
         return utils.isElementPresent(configurationTableBody.findElement(By.xpath(".//tr//td//a[text()='"
-                + scenarioDataContainer.getValue(ConfigurationName) + "']")));
+                + scenarioDataContainer.getValue(configurationName) + "']")));
     }
 
     public String getSavedConfigurationStatus() throws Exception {
         waitForProcessingToFinish();
-        String configurationName = scenarioDataContainer.getValue(ConfigurationName);
+        String configurationName = scenarioDataContainer.getValue(ScenarioDataContainer.Property.configurationName);
         waits.waitForElementToBeClickable(By.xpath("//td[4]"));
         return configurationTableBody.findElements(By.xpath("./tr[not(contains(@class, 'cs-detail-row collapse'))]"))
                 .stream()

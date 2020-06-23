@@ -34,7 +34,7 @@ public class ScenarioDataContainer {
         customerId,
         disclosureId,
         meRuleSetName,
-        ConfigurationName
+        configurationName
     }
 
     public void putValue(Property property, String value) {
