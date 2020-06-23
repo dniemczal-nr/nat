@@ -290,6 +290,9 @@ public class SimpleSupport {
                 case "Last Name":
                     user.setLastName(entry.getValue());
                     break;
+                case "Home Page":
+                    user.setHomePage(entry.getValue());
+                    break;
                 default:
                     break;
             }

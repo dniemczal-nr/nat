@@ -24,6 +24,7 @@ Feature: To check if workflow actions are working correctly for AML Alert Analys
     Then I assert that workflow action is completed successfully on All Alerts page
     And I assert that status of the alert is "New" on Alert Details page
     And I assert that in Key Actions section available actions on Alert Details page are:
+      | Assign To Me                  |
       | Close Alert as Non-Suspicious |
       | Investigate (Escalate)        |
     And I log out
