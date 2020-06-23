@@ -294,6 +294,9 @@ Feature: 30 Scenario Manager AML SA Screen
   @30-5
   @P2
   @AML
+  @EditMode
+  @CopyConfiguration
+  @PromoteToProduction
   @Permissions
   @Functional
   @Positive
@@ -323,6 +326,8 @@ Feature: 30 Scenario Manager AML SA Screen
   @30-6
   @P2
   @AML
+  @DownloadConfiguration
+  @UploadConfiguration
   @Permissions
   @Functional
   @Positive
@@ -346,6 +351,7 @@ Feature: 30 Scenario Manager AML SA Screen
   @30-7
   @P2
   @AML
+  @CreateConfiguration
   @Permissions
   @Functional
   @Positive
