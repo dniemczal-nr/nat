@@ -342,9 +342,19 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "(//td[contains(@class,'CARD_NUMBER')]/a)[1]")
     private WebElement firstAvailableCard;
 
-    private String succesLabelCorrect = "CFG-20009 - Workflow action completed.";
+    @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'Email')]")
+    private WebElement emailsSection;
 
-    private String sampleDate = "30/04/2025 00:00:00";
+    @FindBy(xpath = "//img[contains(@alt,'Send email')]")
+    private WebElement sendEmailIcon;
+
+    @FindBy(xpath = "//input[contains(@name,'USER_EMAIL')]")
+    private WebElement addresseeField;
+
+    @FindBy(xpath = "//span[contains(@class,'MessageBody')]/textarea[contains(@name,'MESSAGE_BODY')]")
+    private WebElement messageBodyField;
+
+    private String succesLabelCorrect = "CFG-20009 - Workflow action completed.";
 
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
         return new AlertDetailsManualPage().get();
@@ -560,7 +570,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         taskDescriptionField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
         waits.waitForElementVisibility(taskDueDateTime);
-        taskDueDateTime.sendKeys(sampleDate);
+        taskDueDateTime.sendKeys(utils.getSampleDate());
     }
 
     public boolean isCorrectTaskPresent() {
@@ -1185,7 +1195,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
             taskDescriptionField.sendKeys(uniqueText);
             waits.waitForElementVisibility(taskDueDateTime);
-            taskDueDateTime.sendKeys(sampleDate);
+            taskDueDateTime.sendKeys(utils.getSampleDate());
             waits.waitForElementToBeClickableAndClick(saveButton);
         }
     }
@@ -1203,17 +1213,21 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         }
     }
 
-    public void linkCustomerIfThereIsNoCustomerLinked(String customerId) {
-        waits.waitForElementVisibility(customersSection);
-        if (utils.isElementPresent(noRecordsFoundLabel)) {
-            JavascriptExecutor js = (JavascriptExecutor) driver;
-            js.executeScript("scroll(250, 0)");
-            waits.waitForElementToBeClickableAndClick(linkCustomerToAlertArrow);
-            waits.waitForElementVisibility(customerIdField);
-            customerIdField.clear();
-            customerIdField.sendKeys(customerId);
-            searchButton.click();
-            waits.waitForElementToBeClickableAndClick(firstAvailableToSelectCustomer);
+    public void linkCustomerIfThereIsLessThanTwoCustomerLinked(String customerId) {
+        String secondTableRowPath = "//form/div/table/tbody/tr[2]";
+        if (!utils.isElementPresent(noRecordsFoundLabel)) {
+            waits.waitForElementVisibility(firstAlertEntitiesRow);
+        }
+        if (!utils.isElementPresent(By.xpath(secondTableRowPath))) {
+            for (int i = 1; i < 3; i++) {
+                waits.waitForElementVisibility(customersSection);
+                waits.waitForElementToBeClickableAndClick(linkCustomerToAlertArrow);
+                waits.waitForElementVisibility(customerIdField);
+                customerIdField.clear();
+                customerIdField.sendKeys("%" + customerId + i + "%");
+                searchButton.click();
+                waits.waitForElementToBeClickableAndClick(firstAvailableToSelectCustomer);
+            }
         }
     }
 
@@ -1256,15 +1270,21 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         }
     }
 
-    public void linkEmployeeIfThereIsNoEmployeeLinked(String id) {
-        waits.waitForElementVisibility(employeeSection);
-        if (utils.isElementPresent(noRecordsFoundLabel)) {
-            waits.waitForElementToBeClickableAndClick(linkEmployeeButton);
-            waits.waitForElementVisibility(noRecordsFoundLabel);
-            searchEmployeeId.clear();
-            searchEmployeeId.sendKeys(id);
-            waits.waitForElementToBeClickableAndClick(searchButton);
-            waits.waitForElementToBeClickableAndClick(firstSearchedEmployee);
+    public void linkEmployeeIfThereIsLessThanTwoEmployeeLinked(String id) {
+        String secondTableRowPath = "//form/div/table/tbody/tr[2]";
+        if (!utils.isElementPresent(noRecordsFoundLabel)) {
+            waits.waitForElementVisibility(firstAlertEntitiesRow);
+        }
+        if (!utils.isElementPresent(By.xpath(secondTableRowPath))) {
+            for (int i = 0; i < 2; i++) {
+                waits.waitForElementVisibility(employeeSection);
+                waits.waitForElementToBeClickableAndClick(linkEmployeeButton);
+                waits.waitForElementVisibility(searchEmployeeId);
+                searchEmployeeId.clear();
+                searchEmployeeId.sendKeys("%" + id + i + "%");
+                searchButton.click();
+                waits.waitForElementToBeClickableAndClick(firstSearchedEmployee);
+            }
         }
     }
 
@@ -1280,5 +1300,19 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             waits.waitForElementToBeClickableAndClick(subjectsTab);
             waits.waitForElementToBeClickableAndClick(otherAssociatedPartiesTab);
         }
+    }
+
+    public void clickSendEmailIcon() {
+        waits.waitForElementToBeClickableAndClick(sendEmailIcon);
+    }
+
+    public void fillRequiredToSendEmailFields(String addressee) {
+        waits.waitForElementVisibility(emailsSection);
+        addresseeField.clear();
+        addresseeField.sendKeys(addressee);
+        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        messageBodyField.clear();
+        messageBodyField.sendKeys(uniqueText);
+        scenarioDataContainer.putValue("messageBody", uniqueText);
     }
 }

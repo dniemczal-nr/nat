@@ -565,4 +565,18 @@ public class CaseStepDefs {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.isTaskPresent()).isFalse();
     }
+
+    @Then("^I assert that remembered email is present on Case Details Page$")
+    public void iAssertThatRememberedEmailIsPresentOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isEmailPresent()).isTrue();
+    }
+
+    @When("^I send Email to \"(.*)\" on on Case Details Page$")
+    public void iSendEmailToOnOnCaseDetailsPage(String addressee) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickSendEmailIcon();
+        caseDetailsPage.fillRequiredToSendEmailFields(addressee);
+        caseDetailsPage.clickSend();
+    }
 }

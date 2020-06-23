@@ -365,7 +365,17 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//span[contains(@id,'Delete')]/img")
     private WebElement trashIcon;
 
-    private String sampleDate = "30/04/2025 00:00:00";
+    @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'Email')]")
+    private WebElement emailsSection;
+
+    @FindBy(xpath = "//img[contains(@alt,'Send email')]")
+    private WebElement sendEmailIcon;
+
+    @FindBy(xpath = "//input[contains(@name,'USER_EMAIL')]")
+    private WebElement addresseeField;
+
+    @FindBy(xpath = "//span[contains(@class,'MessageBody')]/textarea[contains(@name,'MESSAGE_BODY')]")
+    private WebElement messageBodyField;
 
     private String successLabelCorrect = "CFG-20009 - Workflow action completed. ";
 
@@ -620,8 +630,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public void fillRequiredToAttachFileFields() {
         waits.waitForElementVisibility(documentNameField);
-        documentNameField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
-        scenarioDataContainer.putValue("documentName", utils.getTextWithUniqueTimestamp("BEAST text"));
+        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        documentNameField.sendKeys(uniqueText);
+        scenarioDataContainer.putValue("documentName", uniqueText);
         File file = new File(".\\TestFiles\\attachments\\BEAST.png");
         String absolutePath = file.getAbsolutePath();
         chooseFileButton.sendKeys(absolutePath);
@@ -1184,7 +1195,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         descriptionField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("taskDescription", uniqueText);
         waits.waitForElementVisibility(taskDueDateTime);
-        taskDueDateTime.sendKeys(sampleDate);
+        taskDueDateTime.sendKeys(utils.getSampleDate());
     }
 
     public boolean isTaskPresent() {
@@ -1241,7 +1252,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             descriptionField.sendKeys(uniqueText);
             scenarioDataContainer.putValue("sampleText", uniqueText);
             waits.waitForElementVisibility(taskDueDateTime);
-            taskDueDateTime.sendKeys(sampleDate);
+            taskDueDateTime.sendKeys(utils.getSampleDate());
             waits.waitForElementToBeClickableAndClick(saveButton);
         }
     }
@@ -1259,5 +1270,26 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public void clickTrashIcon() {
         waits.waitForElementToBeClickableAndClick(trashIcon);
+    }
+
+    public boolean isEmailPresent() {
+        waits.waitForElementVisibility(emailsSection);
+        String path = "//textarea[contains(@name,'MESSAGE_BODY')][contains(text(),'"
+                + scenarioDataContainer.getValue("messageBody") + "')]";
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void clickSendEmailIcon() {
+        waits.waitForElementToBeClickableAndClick(sendEmailIcon);
+    }
+
+    public void fillRequiredToSendEmailFields(String addressee) {
+        waits.waitForElementVisibility(emailsSection);
+        addresseeField.clear();
+        addresseeField.sendKeys(addressee);
+        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        messageBodyField.clear();
+        messageBodyField.sendKeys(uniqueText);
+        scenarioDataContainer.putValue("messageBody", uniqueText);
     }
 }

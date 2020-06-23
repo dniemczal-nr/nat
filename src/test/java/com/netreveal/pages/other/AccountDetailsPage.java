@@ -67,8 +67,6 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
     @FindBy(xpath = "//a[contains(@class,'disabled')][contains(@id,'interactiveListTable')][contains(text(),'Next')]")
     private WebElement disabledNextPageButton;
 
-    String sampleDate = "31/12/2022";
-
     public void navigateToTab(String tab) {
         String path = "//a[contains(@id,'tab')][contains(text(),'" + tab + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
@@ -76,7 +74,7 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
 
     public void overwriteTheExemptionsData() {
         newExpiryDateTextFieldExemptions.clear();
-        newExpiryDateTextFieldExemptions.sendKeys(sampleDate);
+        newExpiryDateTextFieldExemptions.sendKeys(utils.getSampleDate());
         commentsTextFieldExemptions.clear();
         commentsTextFieldExemptions.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
         scenarioDataContainer.putValue("sampleText", utils.getTextWithUniqueTimestamp("BEAST text"));
@@ -94,7 +92,7 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
 
     public void overwriteTheMonitorsData() {
         newExpiryDateTextFieldMonitors.clear();
-        newExpiryDateTextFieldMonitors.sendKeys(sampleDate);
+        newExpiryDateTextFieldMonitors.sendKeys(utils.getSampleDate());
         commentsTextFieldMonitors.clear();
         commentsTextFieldMonitors.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
         scenarioDataContainer.putValue("sampleText", utils.getTextWithUniqueTimestamp("BEAST text"));

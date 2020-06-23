@@ -57,6 +57,9 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     @FindBy(xpath = "//span[contains(@id,'Save')]")
     private WebElement saveButton;
 
+    @FindBy(xpath = "//span[contains(@id,'Send')]")
+    private WebElement sendButton;
+
     @FindBy(xpath = "//th[contains(@class,'CaseEntitiesMG_Name')]")
     private WebElement minorGroupNameColumn;
 
@@ -81,6 +84,9 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     @FindBy(xpath = "//span[contains(@id,'Assign')]/img")
     private WebElement assignIcon;
 
+    @FindBy(xpath = "//span[contains(@id,'SendEmail')]/img")
+    private WebElement sendEmailIcon;
+
     @FindBy(xpath = "//input[contains(@id,'userName')]")
     private WebElement groupNameField;
 
@@ -101,6 +107,15 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
 
     @FindBy(xpath = "//span/img[contains(@alt,'Go back to Case')]")
     private WebElement goBackToCaseButton;
+
+    @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'Email')]")
+    private WebElement emailsSection;
+
+    @FindBy(xpath = "//input[contains(@name,'USER_EMAIL')]")
+    private WebElement addresseeField;
+
+    @FindBy(xpath = "//textarea[contains(@name,'MESSAGE_BODY')]")
+    private WebElement messageBodyField;
 
     public void openSupplementaryAttributesSection() {
         supplementaryAttributesLabel.click();
@@ -328,9 +343,32 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
         }
     }
 
-    public void selectCheckbox(String which) {
+    public void selectCheckbox(String rowNumber) {
         waits.waitForElementVisibility(firstEntitiesRow);
-        String path = "(//td[contains(@class,'check')]/input[contains(@type,'checkbox')])[" + which + "]";
+        String path = "(//td[contains(@class,'check')]/input[contains(@type,'checkbox')])[" + rowNumber + "]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+
+    public void clickSendEmailIcon() {
+        waits.waitForElementToBeClickableAndClick(sendEmailIcon);
+    }
+
+    public void fillRequiredToSendEmailFields(String addressee) {
+        waits.waitForElementVisibility(emailsSection);
+        addresseeField.clear();
+        addresseeField.sendKeys(addressee);
+        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        messageBodyField.clear();
+        messageBodyField.sendKeys(uniqueText);
+        scenarioDataContainer.putValue("messageBody", uniqueText);
+    }
+
+    public void clickSend() {
+        waits.waitForElementToBeClickableAndClick(sendButton);
+    }
+
+    public boolean isLabelPresent(String label) {
+        String path = "//div[contains(@class,'success')][contains(text(),'" + label + "')]";
+        return utils.isElementPresent(By.xpath(path));
     }
 }

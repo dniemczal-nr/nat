@@ -156,7 +156,7 @@ public class GroupWorkStepDefs {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.chooseFirstAlertCheckBox();
         allAlertsPage.linkAlertToCurrentCase();
-        allAlertsPage.provideLinkActionComment();
+        allAlertsPage.provideActionComment();
     }
 
     @When("^I select the first available alert on All Alerts Page$")
@@ -187,7 +187,7 @@ public class GroupWorkStepDefs {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.chooseFirstAlertCheckBox();
         allAlertsPage.linkAlertToNewCase();
-        allAlertsPage.provideLinkActionComment();
+        allAlertsPage.provideActionComment();
     }
 
     @When("^I am linking Alert to Existing Case$")
@@ -1183,10 +1183,10 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.attachDocumentIfThereIsNoAttachmentAdded();
     }
 
-    @When("^I link Customer if there is no Customer linked in Customers Tab on Alert Details Page$")
-    public void iLinkCustomerIfThereIsNoCustomerLinkedInCustomersTabOnAlertDetailsPage() {
+    @When("^I link Customer if there is less than two Customers linked in Customers Tab on Alert Details Page$")
+    public void iLinkCustomerIfThereIsLessThanTwoCustomersLinkedInCustomersTabOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.linkCustomerIfThereIsNoCustomerLinked("%C%");
+        alertDetailsManualPage.linkCustomerIfThereIsLessThanTwoCustomerLinked("C");
     }
 
     @When("^I link Account if there is no Account linked in Entities Tab on Alert Details Page$")
@@ -1207,10 +1207,10 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.linkCardIfThereIsNoCardLinked("%C%");
     }
 
-    @When("^I link Employee if there is no Employee linked in Entities Tab on Alert Details Page$")
-    public void iLinkEmployeeIfThereIsNoEmployeeLinkedInEntitiesTabOnAlertDetailsPage() {
+    @When("^I link Employee if there is less than two Employee linked in Entities Tab on Alert Details Page$")
+    public void iLinkEmployeeIfThereIsLessThanTwoEmployeeLinkedInEntitiesTabOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.linkEmployeeIfThereIsNoEmployeeLinked("%0%");
+        alertDetailsManualPage.linkEmployeeIfThereIsLessThanTwoEmployeeLinked("0");
     }
 
     @When("^I link Associated Party if there is no Associated Party linked in Entities Tab on Alert Details Page$")
@@ -1232,14 +1232,57 @@ public class GroupWorkStepDefs {
     }
 
     @When("^I select \"(.*)\" entity checkbox on All Cases Page$")
-    public void iSelectEntityCheckboxOnAllCasesPage(String which) {
+    public void iSelectEntityCheckboxOnAllCasesPage(String rowNumber) {
         allCasesPage = AllCasesPage.initAllCasesPage();
-        allCasesPage.selectCheckbox(which);
+        allCasesPage.selectCheckbox(rowNumber);
     }
 
     @When("^I navigate back to current Case on All Cases Page$")
     public void iNavigateBackToCurrentCaseOnAllCasesPage() {
         allCasesPage = AllCasesPage.initAllCasesPage();
         allCasesPage.navigateBackToCurrentCase();
+    }
+
+    @When("^I send Email to \"(.*)\" on all Cases Page$")
+    public void iSendEmailToOnAllCasesPage(String addressee) {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.clickSendEmailIcon();
+        allCasesPage.fillRequiredToSendEmailFields(addressee);
+        allCasesPage.clickSend();
+    }
+
+    @Then("^I assert that \"(.*)\" label is present on all Cases Page$")
+    public void iAssertThatLabelIsPresentOnAllCasesPage(String label) {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        assertThat(allCasesPage.isLabelPresent(label)).isTrue();
+    }
+
+    @When("^I send Email to \"(.*)\" on Alert Details Page$")
+    public void iSendEmailToOnAlertDetailsPage(String addressee) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickSendEmailIcon();
+        alertDetailsManualPage.fillRequiredToSendEmailFields(addressee);
+        alertDetailsManualPage.clickSend();
+    }
+
+    @Then("^I assert that remembered email is present on Alert Details Page$")
+    public void iAssertThatRememberedEmailIsPresentOnAlertDetailsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.isEmailPresent()).isTrue();
+    }
+
+    @When("^I send Email to \"(.*)\" on All Alerts Page$")
+    public void iSendEmailToOnAllAlertsPage(String addressee) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.clickSendEmailIcon();
+        allAlertsPage.provideActionComment();
+        allAlertsPage.fillRequiredToSendEmailFields(addressee);
+        allAlertsPage.clickSend();
+    }
+
+    @Then("^I assert that \"(.*)\" label is present on All Alerts Page$")
+    public void iAssertThatLabelIsPresentOnAllAlertsPage(String label) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.isLabelPresent(label)).isTrue();
     }
 }
