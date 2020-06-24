@@ -25,7 +25,6 @@ Feature: NetReveal User Roles Access test - Group Compliance
       | My Work->My Alerts->My Active Alerts                    | visible |
       | My Work->My Alerts->Create Alert                        | visible |
       | My Work->Get Next Alert                                 | visible |
-      | My Work->Get Next AMM Alert                             | visible |
       | My Work->My Cases->My Active Cases                      | visible |
       | My Work->My Cases->Create Case                          | visible |
       | My Work->My Tasks->Daily View                           | visible |
