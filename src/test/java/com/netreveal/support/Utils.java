@@ -51,6 +51,10 @@ public class Utils extends BasePage<Utils> {
 
     private Hashtable<String, String> replacementContainer = new Hashtable<>();
 
+    public static String prepareListToSqlInStatement(List<String> list) {
+        return String.format("('%s')", String.join("','", list));
+    }
+
     public static List<Map<String, String>> getMapsFromTable(WebElement table, WebElement tableHead) {
         List<Map<String, String>> rows = new LinkedList<>();
         List<String> columnNames = getColumnNamesFromTable(tableHead);
