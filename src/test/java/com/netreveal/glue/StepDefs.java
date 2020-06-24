@@ -24,6 +24,7 @@ import com.netreveal.pages.userPages.UserDetailsPage;
 import com.netreveal.pages.userPages.UserGroupDetailsPage;
 import com.netreveal.pages.userPages.UserRoleDetailsPage;
 import com.netreveal.pages.workflowsRelatedPages.EimApproveDisclosurePage;
+import com.netreveal.pages.workflowsRelatedPages.EimCreateNewTask;
 import com.netreveal.pages.workflowsRelatedPages.EimDeclineDisclosurePage;
 import com.netreveal.pages.workflowsRelatedPages.EimSubmitDisclosureForReworkPage;
 import com.netreveal.support.*;
@@ -85,6 +86,7 @@ public class StepDefs {
     private EimActionEscalatePage eimActionEscalatePage;
     private EimApproveDisclosurePage eimApproveDisclosurePage;
     private EimAuditLogSearchPage eimAuditLogSearchPage;
+    private EimCreateNewTask eimCreateNewTask;
     private EimDeclineDisclosurePage eimDeclineDisclosurePage;
     private EimFileDisclosurePage eimFileDisclosurePage;
     private EimMyDisclosuresPage eimMyDisclosuresPage;
@@ -99,6 +101,7 @@ public class StepDefs {
     private FreeTextSearchPage freeTextSearchPage;
     private GroupDetailsPage groupDetailsPage;
     private GroupsPage groupsPage;
+    private HomePage homePage;
     private InboxPage inboxPage;
     private LoginPage loginPage;
     private MainMenuPage mainMenuPage;
@@ -108,6 +111,7 @@ public class StepDefs {
     private MinorGroupDetailsPage minorGroupDetailsPage;
     private MyActiveAlertsPage myActiveAlertsPage;
     private MyActiveCasesPage myActiveCasesPage;
+    private MyTasksDailyViewPage myTasksDailyViewPage;
     private MyDisclosuresPage myDisclosuresPage;
     private MyNotificationsPage myNotificationsPage;
     private RolesPage rolesPage;
@@ -3152,5 +3156,30 @@ public class StepDefs {
         MatchExclusionRuleSet meRuleSet = simpleSupport.getMatchExclusionRuleSet();
         matchExclusionRulesPage.createNewRuleSet(meRuleSet);
         ScenarioDataContainer.getInstance().putValue(meRuleSetName, meRuleSet.getName());
+    }
+
+    @When("^I click on \"(.*)\" button from toolbar on Home Page screen$")
+    public void iClickOnButtonFromToolbarOnHomePageScreen(String button) {
+        homePage = HomePage.initHomePage();
+        homePage.clickToolbarButton(button);
+    }
+
+    @When("^I click on New Task button on My Tasks Daily View screen$")
+    public void iClickOnNewTaskButtonOnMyTasksDailyViewScreen() {
+        myTasksDailyViewPage = MyTasksDailyViewPage.initMyTasksDailyViewPage();
+        myTasksDailyViewPage.clickButton("New Task");
+    }
+
+    @When("^I enter Description, Due Date Time and I set Reminder and submit on Create New Task screen:$")
+    public void iEnterDescriptionDueDateTimeAndISetReminderAndSubmitOnCreateNewTaskScreen(DataTable dataTable) {
+        eimCreateNewTask = EimCreateNewTask.initEimCreateNewTask();
+        Map<String, String> map = dataTable.asMap(String.class, String.class);
+        eimCreateNewTask.performCreateNewTaskWorkflow(map);
+    }
+
+    @Then("^I assert that amount of listed tasks is equal to five on Home Page screen$")
+    public void iAssertThatAmountOfListedTasksIsEqualToFiveOnHomePageScreen() {
+        homePage = HomePage.initHomePage();
+        assertThat(homePage.getAmountOfListedTasks()).isEqualTo(5);
     }
 }

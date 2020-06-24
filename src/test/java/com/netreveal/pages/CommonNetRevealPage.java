@@ -141,4 +141,13 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     public void goToThePreviousPage() {
         waits.waitForElementToBeClickableAndClick(backButton);
     }
+
+    public void clickToolbarButton(String button) {
+        waits.waitForElementToBeClickableAndClick(By.xpath("//a[contains(@id, 'Toolbar')]"
+                + "/span[text() = '" + button + "']"));
+    }
+
+    public void clickButton(String button) {
+        waits.waitForElementToBeClickableAndClick(By.xpath("//span[text() = '" + button + "']"));
+    }
 }
