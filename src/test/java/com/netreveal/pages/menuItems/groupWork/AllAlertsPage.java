@@ -140,6 +140,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//span[text() = 'Assign')]")
     private WebElement assignButton;
 
+    @FindBy(xpath = "//span[text() = 'Assign as Supervisor')]")
+    private WebElement assignAsSupervisorButton;
+
     @FindBy(xpath = "//div[@class = 'success' "
             + "and contains(normalize-space(text()), 'CFG-20009 - Workflow action completed.')]")
     private WebElement workflowActionSuccess;
@@ -571,6 +574,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public void clickOnAssignButton() {
         processingWait();
         waits.waitForElementToBeClickableAndClick(assignButton);
+    }
+
+    public void clickOnAssignAsSupervisorButton() {
+        processingWait();
+        waits.waitForElementToBeClickableAndClick(assignAsSupervisorButton);
     }
 
     public String getStatusOfWorkflowAction() {

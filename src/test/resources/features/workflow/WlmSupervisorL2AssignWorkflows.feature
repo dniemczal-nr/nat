@@ -29,7 +29,7 @@ Feature: As a CoE Alert Supervisor L2 I want to assign/reassign the alert to a d
     And I save alert identifier value for first match on All Alerts page
     And I save alert status value for first alert in Matching Alerts section on All Alerts page
     And I select check box for first "1" alerts in Matching Alerts section on All Alerts page
-    And I click on Assign button on All Alerts page
+    And I click on Assign as Supervisor button on All Alerts page
     And I search and select user "Coe Investigator_AT" on Assign Alert workflow
     And I enter a comment "AT test" and submit on Action Comment section
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
