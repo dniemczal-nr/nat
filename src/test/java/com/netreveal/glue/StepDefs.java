@@ -3400,4 +3400,10 @@ public class StepDefs {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         amlScenarioManagerPage.downloadSelectedConfiguration();
     }
+
+    @Then("^I assert that currently displayed view equals \"(.*)\" on All Alerts screen$")
+    public void iAssertThatCurrentlyDisplayedViewEqualsOnAllAlertsScreen(String viewName) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.getActualViewName()).isEqualTo(viewName);
+    }
 }

@@ -675,3 +675,145 @@ Feature: 22 All Alerts Screen
       | View               |
       | Generic            |
       | Watch List Manager |
+
+  @ignore
+  @22-21
+  @Screens
+  @Visibility
+  @SanctionsView
+  @FraudView
+  @Positive
+  @Functional
+  @NetReveal
+  @P2
+  @EBE000320-1960
+  Scenario Outline:  22-21 Verify that All Alerts <View> View displays active alerts that contain Outcome Escalate to L3 for a match that was raised on <Check> check
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "<View>"
+    Then I assert that currently displayed view equals "View: <View>" on All Alerts screen
+    When I provide and submit a search criteria on All Alerts screen:
+      | field                  | value            |
+      | Created Between (From) | 01/01/2018       |
+      | Data Source            | SWIFT_MX_SEPA_IN |
+      | Type/Sub Type          | WLM              |
+      | Active/Inactive        | Active           |
+      | Status                 | <Status>         |
+      | Detection Check        | <Check>          |
+    Then I assert that I see at least one alert in Matching Alerts section on All Alerts screen
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | View      | Check     | Status                  |
+      | Sanctions | sanctions | L3 Awaiting Advice      |
+      | Sanctions | sanctions | L3 Advice Received      |
+      | Sanctions | sanctions | L3 Awaiting Information |
+      | Sanctions | sanctions | L3 Information Received |
+      | Sanctions | sanctions | L3 Pending              |
+      | Sanctions | sanctions | L3 Review Requested     |
+
+      | Fraud     | sanctions | L3 Awaiting Advice      |
+      | Fraud     | sanctions | L3 Advice Received      |
+      | Fraud     | sanctions | L3 Awaiting Information |
+      | Fraud     | sanctions | L3 Information Received |
+      | Fraud     | sanctions | L3 Pending              |
+      | Fraud     | sanctions | L3 Review Requested     |
+
+  @ignore
+  @22-22
+  @Screens
+  @Visibility
+  @SanctionsView
+  @FraudView
+  @Negative
+  @Functional
+  @NetReveal
+  @P2
+  @EBE000320-1960
+  Scenario Outline:  22-22 Verify that All Alerts <View> View does not display active L3 alerts with a match against <Check> check
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "<View>"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value            |
+      | Created Between (From) | 01/01/2018       |
+      | Data Source            | SWIFT_MX_SEPA_IN |
+      | Type/Sub Type          | WLM              |
+      | Active/Inactive        | Active           |
+      | Detection Check        | <Check>          |
+    Then I assert that I can't see any alerts in Matching Alerts section on All Alerts screen
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | View      | Check |
+      | Sanctions | 1     |
+      | Sanctions | 2     |
+      | Sanctions | 3     |
+      | Sanctions | 4     |
+      | Sanctions | 5     |
+      | Sanctions | 6     |
+
+      | Fraud     | 1     |
+      | Fraud     | 2     |
+      | Fraud     | 3     |
+      | Fraud     | 4     |
+      | Fraud     | 5     |
+      | Fraud     | 6     |
+
+  @ignore
+  @22-23
+  @Screens
+  @Visibility
+  @SanctionsView
+  @FraudView
+  @Negative
+  @Functional
+  @NetReveal
+  @P2
+  @EBE000320-1960
+  Scenario Outline:  22-23 Verify that All Alerts <View> View does not display <Active/Inactive> L1 and L2 alerts and inactive L3 alerts
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "<View>"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value             |
+      | Created Between (From) | 01/01/2018        |
+      | Data Source            | SWIFT_MX_SEPA_IN  |
+      | Type/Sub Type          | WLM               |
+      | Active/Inactive        | <Active/Inactive> |
+      | Status                 | <Status>          |
+      | Detection Check        | <Check>           |
+    Then I assert that I can't see any alerts in Matching Alerts section on All Alerts screen
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | View      | Active/Inactive | Status                  |
+      | Sanctions | Active          | L1 New                  |
+      | Sanctions | Active          | L1 Review Requested     |
+      | Sanctions | Active          | L2 Information Received |
+      | Sanctions | Active          | L2 Pending              |
+      | Sanctions | Active          | L2 Review Requested     |
+      | Sanctions | Inactive        | L1 Close                |
+      | Sanctions | Inactive        | L1 Released             |
+      | Sanctions | Inactive        | L2 Released             |
+      | Sanctions | Inactive        | L3 Released             |
+      | Sanctions | Inactive        | L3 Frozen               |
+      | Sanctions | Inactive        | L3 Seized               |
+
+      | Fraud     | Active          | L1 New                  |
+      | Fraud     | Active          | L1 Review Requested     |
+      | Fraud     | Active          | L2 Information Received |
+      | Fraud     | Active          | L2 Pending              |
+      | Fraud     | Active          | L2 Review Requested     |
+      | Fraud     | Inactive        | L1 Close                |
+      | Fraud     | Inactive        | L1 Released             |
+      | Fraud     | Inactive        | L2 Released             |
+      | Fraud     | Inactive        | L3 Released             |
+      | Fraud     | Inactive        | L3 Frozen               |
+      | Fraud     | Inactive        | L3 Seized               |
