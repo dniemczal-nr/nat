@@ -38,7 +38,6 @@ Feature: NetReveal User Roles Access test - Group Compliance
       | Group Work->Alerting Subjects                           | visible |
       | Group Work->All Cases                                   | visible |
       | Group Work->All Minor Groups                            | visible |
-      | Group Work->WLM Cases                                   | visible |
       | Group Work->All Screening Batches                       | visible |
       | Administration->Queuing and Routing->Manage Queues      | visible |
       | Back Office->Subjects->Customers                        | visible |
