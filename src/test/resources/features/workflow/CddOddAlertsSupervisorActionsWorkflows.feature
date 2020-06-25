@@ -195,7 +195,7 @@ Feature: As a Local Entity Supervisor I want to perform actions for CDD/ODD aler
     And I click on first not locked alert id link on All Alerts page
     Then I assert that the screen ID of the page contains: "AXAGC__iCDDAlertDetailsSM"
     And I assert that status of the alert is "Ready for review" on CDD Alert Details page
-    When I click on "Link alert to new ODD Case" action button on CDD Alert Details page
+    When I click on "Link alert to a new ODD Case" action button on CDD Alert Details page
     Then I assert that the screen ID of the page contains: "EIM_SelectReasonAndComment_GetNextAlert_LinkAlToCase"
     When I select action "Stay on this alert" on save on Select Reason and Comment page
     And I enter a comment "automated test for AXAGC-1071" and submit on Action Comment section
@@ -217,14 +217,14 @@ Feature: As a Local Entity Supervisor I want to perform actions for CDD/ODD aler
     Then I assert that following keys and values are present in audit log entries on Alert Audit Log page:
       | Comment      | Changing the Status. User comments : automated test for AXAGC-1071 |
       | Performed By | Cdd Supervisor_AT                                                  |
-      | Action       | Link alert to new ODD Case                                         |
+      | Action       | Link alert to a new ODD Case                                       |
       | From Status  | Ready for review                                                   |
       | To Status    | Linked/Confirmed                                                   |
       | Reason       | Alert must be Reported                                             |
     And I assert that following keys and values are present in audit log entries on Alert Audit Log page:
       | Comment      | Linking alert to case. User comment: automated test for AXAGC-1071 |
       | Performed By | Cdd Supervisor_AT                                                  |
-      | Action       | Link alert to new ODD Case                                         |
+      | Action       | Link alert to a new ODD Case                                       |
       | From Status  | Ready for review                                                   |
       | To Status    | Ready for review                                                   |
       | Reason       | Alert must be Reported                                             |
