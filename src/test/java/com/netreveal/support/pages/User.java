@@ -83,7 +83,7 @@ public class User {
                 userGroups.add("CoE Supervisors L2");
                 break;
             case "test_coe_qa_analyst_AT":
-                userGroups.add("AMM CoE QA Analyst");
+                userGroups.add("CoE QA Analysts");
                 break;
             case "test_cdd_supervisor_WP_AT":
                 userGroups.add("CDD Investigation Group");

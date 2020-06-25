@@ -166,6 +166,11 @@ public class GroupWorkStepDefs {
         allAlertsPage.clickOnAssignButton();
     }
 
+    @When("^I click on Assign as Supervisor button on All Alerts page$")
+    public void iClickOnAssignAsSupervisorButtonOnAllAlertsPage() {
+        allAlertsPage.clickOnAssignAsSupervisorButton();
+    }
+
     @Then("^I assert that workflow action is completed successfully on All Alerts page$")
     public void iAssertThatWorkflowActionIsCompletedSuccessfullyOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
