@@ -392,6 +392,30 @@ public class Config {
         return getProperty(sUserDataTestGroupComplianceUserPassword, false);
     }
 
+    public static String getUserDataTestAmlEntityQaAnalystUserName() {
+        return getProperty(sUserDataTestAmlEntityQaAnalystUserName, false);
+    }
+
+    public static String getUserDataTestAmlEntityQaAnalystUserPassword() {
+        return getProperty(sUserDataTestAmlEntityQaAnalystUserPassword, false);
+    }
+
+    public static String getUserDataTestCddEntityQaAnalystUserName() {
+        return getProperty(sUserDataTestCddEntityQaAnalystUserName, false);
+    }
+
+    public static String getUserDataTestCddEntityQaAnalystUserPassword() {
+        return getProperty(sUserDataTestCddEntityQaAnalystUserPassword, false);
+    }
+
+    public static String getUserDataTestAmlCoeQaAnalystUserName() {
+        return getProperty(sUserDataTestAmlCoeQaAnalystUsername, false);
+    }
+
+    public static String getUserDataTestAmlCoeQaAnalystUserPassword() {
+        return getProperty(sUserDataTestAmlCoeQaAnalystUserPassword, false);
+    }
+
     public static String getUserDataTestPassword() {
         return getProperty(sUserDataTestPassword, false);
     }

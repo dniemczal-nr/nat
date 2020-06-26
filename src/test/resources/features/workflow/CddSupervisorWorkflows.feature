@@ -73,7 +73,7 @@ Feature: As a CDD Supervisor I should be able to perform actions on cases in the
 
   @AXAGC-Deep
   Scenario: As a CoE Supervisor I should be able to perform Rework needed on case in the status Under Investigation
-    When I log into NetReveal as "test_entity_alert_supervisor_at"
+    When I log into NetReveal as "test_entity_alert_supervisor"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     Then I assert that the screen ID of the page contains: "EIM_Case_Search_1"
