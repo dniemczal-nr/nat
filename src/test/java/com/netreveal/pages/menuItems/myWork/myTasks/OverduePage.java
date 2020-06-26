@@ -134,8 +134,7 @@ public class OverduePage extends CommonNetRevealPage<OverduePage> {
         for (int i = 3; i < 14; i++) {
             String userPath = "//table/tbody/tr[" + i + "]/td[8][contains(text(),'" + user + "')]";
             waits.waitForElementVisibility(overdueTaskSection);
-            Boolean found = utils.isElementPresent(By.xpath(userPath));
-            if (found) {
+            if (utils.isElementPresent(By.xpath(userPath))) {
                 String descriptionPath = "//table/tbody/tr[" + i + "]/td[6]/a";
                 waits.waitForElementToBeClickableAndClick(By.xpath(descriptionPath));
                 break;

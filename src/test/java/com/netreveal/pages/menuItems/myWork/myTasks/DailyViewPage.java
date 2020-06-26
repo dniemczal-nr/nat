@@ -109,8 +109,7 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
         for (int i = 3; i < 14; i++) {
             String userPath = "//table/tbody/tr[" + i + "]/td[6][contains(text(),'" + user + "')]";
             waits.waitForElementVisibility(listOfTaskSection);
-            Boolean found = utils.isElementPresent(By.xpath(userPath));
-            if (found) {
+            if (utils.isElementPresent(By.xpath(userPath))) {
                 String descriptionPath = "//table/tbody/tr[" + i + "]/td[4]/a";
                 waits.waitForElementToBeClickableAndClick(By.xpath(descriptionPath));
                 break;
@@ -181,8 +180,7 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
             for (int i = 3; i < 14; i++) {
                 String userPath = "//table/tbody/tr[" + i + "]/td[6][contains(text(),'" + user + "')]";
                 waits.waitForElementVisibility(listOfTaskSection);
-                Boolean found = utils.isElementPresent(By.xpath(userPath));
-                if (found) {
+                if (utils.isElementPresent(By.xpath(userPath))) {
                     break;
                 } else {
                     waits.waitForElementToBeClickableAndClick(newTaskButton);
