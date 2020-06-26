@@ -99,10 +99,27 @@ public class CardDetailsPage extends CommonNetRevealPage<CardDetailsPage> {
     }
 
     public boolean isRememberedAlertIdPresent() {
-        String path = "//td[contains(@class,'ALERT_IDENTIFIER')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("alertId") + "')]";
-        waits.waitForElementVisibility(firstAlertRow);
-        return utils.isElementPresent(By.xpath(path));
+        int i = 2;
+        Boolean found = false;
+        while (!found) {
+            waits.waitForElementVisibility(firstAlertRow);
+            String nextPagePath = "//a[contains(@aria-controls,'interactiveListTable')][contains(text(),'" + i + "')]";
+            String path = "//td[contains(@class,'ALERT_IDENTIFIER')]/a[contains(text(),'"
+                    + scenarioDataContainer.getValue("alertId") + "')]";
+            waits.waitForElementVisibility(alertsSection);
+            found = utils.isElementPresent(By.xpath(path));
+            if (found) {
+                break;
+            } else if (utils.isElementPresent(By.xpath(nextPagePath))) {
+                waits.waitForElementToBeClickableAndClick(By.xpath(nextPagePath));
+                String currentPagePath = "//a[contains(@class,'disabled')][contains(text(),'" + i + "')]";
+                waits.waitForElementVisibility(By.xpath(currentPagePath));
+            } else {
+                break;
+            }
+            i++;
+        }
+        return found;
     }
 
     public void clickLinkCardToCurrentAlertIcon() {
