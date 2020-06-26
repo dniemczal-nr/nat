@@ -1,7 +1,7 @@
-#mvn clean verify -Dtags="@GEN_AssignMinorGroupSingleAction" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@GEN_167_AssignMinorGroup" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
-@GEN_AssignMinorGroupSingleAction
+@GEN_167_AssignMinorGroup
 @ignore
 
 Feature: Permissions - 167 - Minor Groups - Assign Minor Group Single Action
@@ -9,7 +9,7 @@ Feature: Permissions - 167 - Minor Groups - Assign Minor Group Single Action
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Checking if user with permissions can execute Assign Key Action on Minor Group
+  Scenario Outline: Checking if user with permissions can execute assign key action on minor group
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Minor Groups"

@@ -1,7 +1,7 @@
-#mvn clean verify -Dtags="@GEN_AddOrUpdateAccountMonitoringStatus" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@GEN_232_AddOrUpdateAccountMonitoringStatus" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
-@GEN_AddOrUpdateAccountMonitoringStatus
+@GEN_232_AddOrUpdateAccountMonitoringStatus
 @ignore
 
 Feature: Permissions - 232 - Account - Add or Update Account Monitoring Status
@@ -13,7 +13,7 @@ Feature: Permissions - 232 - Account - Add or Update Account Monitoring Status
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Back Office->Accounts"
-    And I search a sample account on Accounts Page
+    And I search all account on Accounts Page
     And I select the first available account on Accounts Page
     And I navigate to "Monitors" tab on Account Details Page
     And I overwrite the monitors data

@@ -1,7 +1,7 @@
-#mvn clean verify -Dtags="@GEN_ReopenMinorGroup" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@GEN_170_ReopenMinorGroup" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
-@GEN_ReopenMinorGroup
+@GEN_170_ReopenMinorGroup
 @ignore
 
 Feature: Permissions - 170 - Minor Groups - Reopen Minor Group
@@ -9,7 +9,7 @@ Feature: Permissions - 170 - Minor Groups - Reopen Minor Group
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Checking if user with permissions can execute Reopen Key Action on Minor Group
+  Scenario Outline: Checking if user with permissions can execute reopen key action on minor group
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Minor Groups"

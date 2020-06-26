@@ -122,8 +122,9 @@ public class MinorGroupDetailsPage extends CommonNetRevealPage<MinorGroupDetails
     public void fillDescriptionField() {
         waits.waitForElementVisibility(descriptionField);
         descriptionField.clear();
-        descriptionField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
-        scenarioDataContainer.putValue("sampleText", utils.getTextWithUniqueTimestamp("BEAST text"));
+        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        descriptionField.sendKeys(uniqueText);
+        scenarioDataContainer.putValue("sampleText", uniqueText);
         waits.waitForElementToBeClickableAndClick(updateMinorGroupDetailsButton);
     }
 
@@ -143,8 +144,9 @@ public class MinorGroupDetailsPage extends CommonNetRevealPage<MinorGroupDetails
 
     public void writeNote() {
         waits.waitForElementVisibility(addNoteHeader);
-        addNoteTextarea.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
-        scenarioDataContainer.putValue("sampleText", utils.getTextWithUniqueTimestamp("BEAST text"));
+        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        addNoteTextarea.sendKeys(uniqueText);
+        scenarioDataContainer.putValue("sampleText", uniqueText);
     }
 
     public void saveNote() {
@@ -199,5 +201,13 @@ public class MinorGroupDetailsPage extends CommonNetRevealPage<MinorGroupDetails
         waits.waitForElementVisibility(caseAssignToFieldInSubSearcher);
         caseAssignToFieldInSubSearcher.clear();
         caseAssignToFieldInSubSearcher.sendKeys(assignment);
+    }
+
+    public void linkMinorGroupIfThereIsNoMinorGroupLinked() {
+        waits.waitForElementToBeClickableAndClick(linkAnotherCaseToThisMinorGroupButton);
+        searchCaseId.clear();
+        searchCaseId.sendKeys("%C%");
+        waits.waitForElementToBeClickableAndClick(searchButton);
+        waits.waitForElementToBeClickableAndClick(firstSelectCaseName);
     }
 }

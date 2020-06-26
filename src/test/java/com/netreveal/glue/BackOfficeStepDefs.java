@@ -1046,7 +1046,7 @@ public class BackOfficeStepDefs {
         transactionDetailsPage.clickMainActionButtonWithOption("Link to Existing Case");
         transactionDetailsPage.findCaseById("%C%");
         transactionDetailsPage.getFirstCaseName();
-        accountDetailPage.selectFirstCase();
+        transactionDetailsPage.selectFirstCase();
     }
 
     @Then("^I assert that Case with remembered Name is present on Card Details Page$")

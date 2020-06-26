@@ -1183,6 +1183,12 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.attachDocumentIfThereIsNoAttachmentAdded();
     }
 
+    @When("^I link Customer if there is no Customer linked in Customers Tab on Alert Details Page$")
+    public void iLinkCustomerIfThereIsNoCustomerLinkedInCustomersTabOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.linkCustomerIfThereIsNoCustomerLinked("%C%");
+    }
+
     @When("^I link Customer if there is less than two Customers linked in Customers Tab on Alert Details Page$")
     public void iLinkCustomerIfThereIsLessThanTwoCustomersLinkedInCustomersTabOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
@@ -1205,6 +1211,12 @@ public class GroupWorkStepDefs {
     public void iLinkCardIfThereIsNoCardLinkedInEntitiesTabOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.linkCardIfThereIsNoCardLinked("%C%");
+    }
+
+    @When("^I link Employee if there is no Employee linked in Entities Tab on Alert Details Page$")
+    public void iLinkEmployeeIfThereIsNoEmployeeLinkedInEntitiesTabOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.linkEmployeeIfThereIsNoEmployeeLinked("%E%");
     }
 
     @When("^I link Employee if there is less than two Employee linked in Entities Tab on Alert Details Page$")
@@ -1284,5 +1296,11 @@ public class GroupWorkStepDefs {
     public void iAssertThatLabelIsPresentOnAllAlertsPage(String label) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         assertThat(allAlertsPage.isLabelPresent(label)).isTrue();
+    }
+
+    @When("^I link Minor Group if there is no Minor Group linked on Minor Group Details Page$")
+    public void iLinkMinorGroupIfThereIsNoMinorGroupLinkedOnMinorGroupDetailsPage() {
+        minorGroupDetailsPage = MinorGroupDetailsPage.initMinorGroupDetailsPage();
+        minorGroupDetailsPage.linkMinorGroupIfThereIsNoMinorGroupLinked();
     }
 }

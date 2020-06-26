@@ -368,6 +368,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'Email')]")
     private WebElement emailsSection;
 
+    @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'AttachedFile')]")
+    private WebElement attachedFileSection;
+
     @FindBy(xpath = "//img[contains(@alt,'Send email')]")
     private WebElement sendEmailIcon;
 
@@ -667,8 +670,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public void fillRequiredToAddPersonalAssociatedPartyField() {
         waits.waitForElementVisibility(associatedPartyLastNameField);
-        associatedPartyLastNameField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
-        scenarioDataContainer.putValue("associatedPartyName", utils.getTextWithUniqueTimestamp("BEAST text"));
+        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        associatedPartyLastNameField.sendKeys(uniqueText);
+        scenarioDataContainer.putValue("associatedPartyName", uniqueText);
     }
 
     public void clickSubmit() {
@@ -699,6 +703,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void clickLinkCustomerToCaseArrow() {
+        waits.waitForElementVisibility(customersSection);
         waits.waitForElementToBeClickableAndClick(linkCustomerToCaseArrow);
     }
 
@@ -1291,5 +1296,20 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         messageBodyField.clear();
         messageBodyField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("messageBody", uniqueText);
+    }
+
+    public void attachDocumentIfThereIsNoDocumentsAdded() {
+        waits.waitForElementVisibility(attachedFileSection);
+        if (utils.isElementPresent(noRowsFoundLabel)) {
+            waits.waitForElementToBeClickableAndClick(attachFileButton);
+            waits.waitForElementVisibility(documentNameField);
+            String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+            documentNameField.sendKeys(uniqueText);
+            scenarioDataContainer.putValue("documentName", uniqueText);
+            File file = new File(".\\TestFiles\\attachments\\BEAST.png");
+            String absolutePath = file.getAbsolutePath();
+            chooseFileButton.sendKeys(absolutePath);
+            waits.waitForElementToBeClickableAndClick(saveButton);
+        }
     }
 }

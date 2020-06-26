@@ -579,4 +579,10 @@ public class CaseStepDefs {
         caseDetailsPage.fillRequiredToSendEmailFields(addressee);
         caseDetailsPage.clickSend();
     }
+
+    @When("^I attach document if there is no documents attached on Case Details Page$")
+    public void iAttachDocumentIfThereIsNoDocumentsAttachedOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.attachDocumentIfThereIsNoDocumentsAdded();
+    }
 }

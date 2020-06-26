@@ -21,7 +21,7 @@ Feature: Permissions - 129 - Case - Link Associated Party To New Case
     When I select remembered Case on Associated Party Details Page
     And I navigate to "Subjects" tab on Case Details Page
     And I navigate to "Other Associated Parties" Tab in Subjects Tab on Case Details Page
-    And I select first Associated Party checkbox on Case Details Page
+    And I select first entity checkbox on Case Details Page
     Then I assert that remembered Associated Party is present on Case Details Page
 
     Examples:

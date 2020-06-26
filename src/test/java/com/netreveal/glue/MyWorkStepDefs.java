@@ -305,6 +305,12 @@ public class MyWorkStepDefs {
         assertThat(overduePage.isCorrectStatusPresent(status)).isTrue();
     }
 
+    @When("^I access first Task assigned to \"(.*)\" by clicking Task description on Daily Tasks Page$")
+    public void iAccessFirstTaskAssignedToByClickingTaskDescriptionOnDailyTasksPage(String user) {
+        dailyViewPage = DailyViewPage.initMyTasksDailyViewPage();
+        dailyViewPage.accessFirstTaskDetailsOfTaskAssignedToUser(user);
+    }
+
     @When("^I access first Task by clicking Task description on Daily Tasks Page$")
     public void iAccessFirstTaskByClickingTaskDescriptionOnDailyTasksPage() {
         dailyViewPage = DailyViewPage.initMyTasksDailyViewPage();
@@ -324,7 +330,7 @@ public class MyWorkStepDefs {
         assertThat(dailyViewPage.isTaskDescriptionContainsTextEnteredDuringUpdating()).isTrue();
     }
 
-    @When("^I update first Weekly Task description on Weekly Tasks Page$")
+    @When("^I update Weekly Task description on Weekly Tasks Page$")
     public void iUpdateFirstWeeklyTaskDescriptionOnWeeklyTasksPage() {
         weeklyViewPage = WeeklyViewPage.initMyTasksWeeklyViewPage();
         weeklyViewPage.updateTaskDescription();
@@ -334,6 +340,12 @@ public class MyWorkStepDefs {
     public void iAccessFirstWeeklyTaskByClickingTaskDescriptionOnWeeklyTasksPage() {
         weeklyViewPage = WeeklyViewPage.initMyTasksWeeklyViewPage();
         weeklyViewPage.accessFirstTaskDetails();
+    }
+
+    @When("^I access remembered Weekly Task by clicking Task description on Weekly Tasks Page$")
+    public void iAccessRememberedWeeklyTaskByClickingTaskDescriptionOnWeeklyTasksPage() {
+        weeklyViewPage = WeeklyViewPage.initMyTasksWeeklyViewPage();
+        weeklyViewPage.accessRememberedTaskDetails();
     }
 
     @Then("^I assert that first Weekly task description contains text entered during updating on Weekly Tasks Page$")
@@ -349,7 +361,13 @@ public class MyWorkStepDefs {
         overduePage.accessFirstTaskDetails();
     }
 
-    @When("^I update first Overdue Task description on Overdue Tasks Page$")
+    @When("^I access first Overdue Task assigned to \"(.*)\" by clicking Task description on Overdue Tasks Page$")
+    public void iAccessFirstOverdueTaskAssignedToByClickingTaskDescriptionOnOverdueTasksPage(String user) {
+        overduePage = OverduePage.initMyTasksOverduePage();
+        overduePage.accessFirstTaskDetailsOfTaskAssignedToUser(user);
+    }
+
+    @When("^I update Overdue Task description on Overdue Tasks Page$")
     public void iUpdateFirstOverdueTaskDescriptionOnOverdueTasksPage() {
         overduePage = OverduePage.initMyTasksOverduePage();
         overduePage.updateTaskDescription();
@@ -480,10 +498,22 @@ public class MyWorkStepDefs {
         dailyViewPage.createANewDailyTaskIfThereIsNoDailyTaskAdded();
     }
 
+    @When("^I create a new Daily Task if there is no Daily Task assigned to \"(.*)\" added on Daily Tasks Page$")
+    public void iCreateANewDailyTaskIfThereIsNoDailyTaskAssignedToAddedOnDailyTasksPage(String user) {
+        dailyViewPage = DailyViewPage.initMyTasksDailyViewPage();
+        dailyViewPage.createANewDailyTaskIfThereIsNoDailyTaskAssignedToUserAdded(user);
+    }
+
     @When("^I create a new Overdue Task if there is no Overdue Task added on Overdue Tasks Page$")
     public void iCreateANewOverdueTaskIfThereIsNoOverdueTaskAddedOnOverdueTasksPage() {
         overduePage = OverduePage.initMyTasksOverduePage();
         overduePage.createANewOverdueTaskIfThereIsNoOverdueTaskAdded();
+    }
+
+    @When("^I create a new Overdue Task if there is no Overdue Task assigned to \"(.*)\" added on Overdue Tasks Page$")
+    public void iCreateANewOverdueTaskIfThereIsNoOverdueTaskAssignedToAddedOnOverdueTasksPage(String user) {
+        overduePage = OverduePage.initMyTasksOverduePage();
+        overduePage.createANewOverdueTaskIfThereIsNoOverdueTaskAssignedToUserAdded(user);
     }
 
     @When("^I create a new Weekly Task if there is no Weekly Task added on Weekly Tasks Page$")

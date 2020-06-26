@@ -1,7 +1,7 @@
-#mvn clean verify -Dtags="@GEN_RemoveCustomerAssociatedPartyLink" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@GEN_201_RemoveCustomerAssociatedPartyLink" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
-@GEN_RemoveCustomerAssociatedPartyLink
+@GEN_201_RemoveCustomerAssociatedPartyLink
 @ignore
 
 Feature: Permissions - 201 - Customer - Remove Customer Associated Party Link
