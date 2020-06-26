@@ -117,7 +117,6 @@ Feature: Tests changes on All Alerts screen
       | Monitors     |
       | Events       |
       | Audit Log    |
-      | Network      |
     And I assert that following tabs are not present on Customer Operations Personal page:
       | Transactions    |
       | CB Transactions |

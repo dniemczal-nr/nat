@@ -140,4 +140,13 @@ public class Constants {
 
     public static final String sUserDataTestGroupComplianceUsername = "userDataTestGroupCompliance";
     public static final String sUserDataTestGroupComplianceUserPassword = "userDataTestPassword";
+
+    public static final String sUserDataTestAmlEntityQaAnalystUserName = "userDataTestAmlEntityQaAnalyst";
+    public static final String sUserDataTestAmlEntityQaAnalystUserPassword = "userDataTestPassword";
+
+    public static final String sUserDataTestCddEntityQaAnalystUserName = "userDataTestCddEntityQaAnalyst";
+    public static final String sUserDataTestCddEntityQaAnalystUserPassword = "userDataTestPassword";
+
+    public static final String sUserDataTestAmlCoeQaAnalystUsername = "userDataTestAmlCoeQaAnalyst";
+    public static final String sUserDataTestAmlCoeQaAnalystUserPassword = "userDataTestPassword";
 }

@@ -121,6 +121,18 @@ public class User {
             case "test_group_compliance_AT":
                 userGroups.add("Group Compliance");
                 break;
+            case "test_entity_qa_analyst_AT":
+                userGroups.add("WLM Entity QA Analysts Group");
+                break;
+            case "test_aml_entity_qa_analyst_AT":
+                userGroups.add("AMM Entity QA Analysts Group");
+                break;
+            case "test_cdd_entity_qa_analyst_AT":
+                userGroups.add("CRR Entity QA Analysts Group");
+                break;
+            case "test_aml_coe_qa_analyst_AT":
+                userGroups.add("AMM CoE QA Analyst");
+                break;
             default:
                 throw new InvalidArgumentException("Passed user is not supported.");
         }

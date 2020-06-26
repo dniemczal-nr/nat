@@ -40,9 +40,13 @@ Feature: Check if Customer ID based search is working in Operations Search page
       | test_entity_alert_supervisor     |
       | test_coe_qa_analyst              |
       | test_cdd_investigator            |
-      | test_cdd_supervisor              |
+      | test_cdd_entity_alert_supervisor |
       | test_aml_alert_supervisor        |
       | test_aml_entity_investigator     |
       | test_aml_entity_alert_supervisor |
       | test_group_compliance            |
       | test_cdd_amlo                    |
+      | test_aml_entity_qa_analyst       |
+      | test_cdd_entity_qa_analyst       |
+      | test_aml_coe_qa_analyst          |
+      | test_entity_qa_analyst           |

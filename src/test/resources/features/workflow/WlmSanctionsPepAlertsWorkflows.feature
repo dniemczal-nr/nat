@@ -11,21 +11,12 @@
 @HappyNewSprint
 @NoTimeToFail
 @GoldenCode
+@ignore
 
 Feature: Set of queues for WLM Sanction and PEP alerts
 
   Background:
     Given I open NetReveal Environment
-
-  @AXAGC-Smoke
-  Scenario Outline: To check if selected users are created
-    When I log into NetReveal as "<users>"
-    And I am on Home Page
-    Then I assert that the screen ID of the page contains: "EIM_InvestigatorHomePage"
-    And I log out
-    Examples:
-      | users             |
-      | test_coe_analyst2 |
 
   @ignore
   @AXAGC-Sanctions
