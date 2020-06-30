@@ -1,7 +1,7 @@
-#mvn clean verify -Dtags="@GEN_CreateMinorGroup" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@GEN_165_CreateMinorGroup" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
-@GEN_CreateMinorGroup
+@GEN_165_CreateMinorGroup
 @ignore
 
 Feature: Permissions - 165 - Minor Groups - Create Minor Group
@@ -9,7 +9,7 @@ Feature: Permissions - 165 - Minor Groups - Create Minor Group
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Checking if user with permissions can create a Minor Group
+  Scenario Outline: Checking if user with permissions can create a minor group
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "My Work->My Minor Groups->Create Minor Group"

@@ -1,7 +1,7 @@
-#mvn clean verify -Dtags="@GEN_AddOrUpdateCustomerExemptionStatus" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@GEN_202_AddOrUpdateCustomerExemptionStatus" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
-@GEN_AddOrUpdateCustomerExemptionStatus
+@GEN_202_AddOrUpdateCustomerExemptionStatus
 @ignore
 
 Feature: Permissions - 202 - Customer - Add or Update Customer Exemption Status

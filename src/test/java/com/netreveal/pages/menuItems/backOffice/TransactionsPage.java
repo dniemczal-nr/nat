@@ -134,8 +134,9 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
 
     public void fillRequiredToCreateNewCaseFields() {
         waits.waitForElementVisibility(caseNameField);
-        caseNameField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
-        scenarioDataContainer.putValue("caseName", utils.getTextWithUniqueTimestamp("BEAST text"));
+        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        caseNameField.sendKeys(uniqueText);
+        scenarioDataContainer.putValue("caseName", uniqueText);
         waits.waitForElementVisibility(caseDescriptionField);
         caseDescriptionField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
     }

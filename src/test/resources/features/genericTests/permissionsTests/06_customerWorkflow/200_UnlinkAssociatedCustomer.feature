@@ -1,7 +1,7 @@
-#mvn clean verify -Dtags="@GEN_UnlinkAssociatedCustomer" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@GEN_200_UnlinkAssociatedCustomer" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
-@GEN_UnlinkAssociatedCustomer
+@GEN_200_UnlinkAssociatedCustomer
 @ignore
 
 Feature: Permissions - 200 - Customer - Unlink Associated Customer

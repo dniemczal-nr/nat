@@ -1,7 +1,7 @@
-#mvn clean verify -Dtags="@GEN_ReadNotification" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@GEN_181_ReadNotification" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
-@GEN_ReadNotification
+@GEN_181_ReadNotification
 @ignore
 
 Feature:  Permissions - 181 - Notifications - Read

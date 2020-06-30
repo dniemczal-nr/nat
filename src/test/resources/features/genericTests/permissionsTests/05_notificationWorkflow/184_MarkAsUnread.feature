@@ -1,7 +1,7 @@
-#mvn clean verify -Dtags="@GEN_MarkNotificationAsUnread" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@GEN_184_MarkNotificationAsUnread" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
-@GEN_MarkNotificationAsUnread
+@GEN_184_MarkNotificationAsUnread
 @ignore
 
 Feature:  Permissions - 184 - Notifications - Mark As Unread

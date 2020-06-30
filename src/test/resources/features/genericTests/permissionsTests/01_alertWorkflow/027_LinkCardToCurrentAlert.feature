@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@GEN_027_LinkCardToCurrentAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@NetRevealGenericPermissions" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @GEN_027_LinkCardToCurrentAlert

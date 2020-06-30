@@ -1,7 +1,7 @@
-#mvn clean verify -Dtags="@GEN_UpdateAssociatedInformationToCustomer" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@GEN_198_UpdateAssociatedInformation" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
-@GEN_UpdateAssociatedInformationToCustomer
+@GEN_198_UpdateAssociatedInformation
 @ignore
 
 Feature: Permissions - 189 - Customer - Update Associated Information

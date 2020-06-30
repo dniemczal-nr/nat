@@ -34,7 +34,6 @@ Feature: Permissions - 081 - Case - Change Case Type/Sub-Type
     And I change Case Type on Case Details Page
     Then I assert that Case has remembered Type/Sub-Type on Case Details Page
 
-
     Examples:
       | user  |
       | admin |

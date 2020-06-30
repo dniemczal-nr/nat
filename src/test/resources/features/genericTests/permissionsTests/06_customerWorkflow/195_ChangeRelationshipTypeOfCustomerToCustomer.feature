@@ -1,7 +1,7 @@
-#mvn clean verify -Dtags="@GEN_ChangeRelationshipTypeOfCustomerToCustomer" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@GEN_195_ChangeRelationshipTypeOfCustomerToCustomer" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
-@GEN_ChangeRelationshipTypeOfCustomerToCustomer
+@GEN_195_ChangeRelationshipTypeOfCustomerToCustomer
 @ignore
 
 Feature: Permissions - 195 - Customer - Change Relationship Type of Customer to Customer

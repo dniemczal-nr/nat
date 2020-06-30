@@ -1,7 +1,7 @@
-#mvn clean verify -Dtags="@GEN_AddNoteToMinorGroup" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@GEN_171_AddNote" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
-@GEN_AddNoteToMinorGroup
+@GEN_171_AddNote
 @ignore
 
 Feature: Permissions - 171 - Minor Groups - Add Note to Minor Group
@@ -9,7 +9,7 @@ Feature: Permissions - 171 - Minor Groups - Add Note to Minor Group
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Checking if user with permissions can add Note to Minor Group
+  Scenario Outline: Checking if user with permissions can add note to minor group
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Minor Groups"

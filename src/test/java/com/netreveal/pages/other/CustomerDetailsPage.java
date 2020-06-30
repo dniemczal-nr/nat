@@ -182,6 +182,9 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//a[contains(text(),'Date Charged:')]")
     private WebElement arrestDetailsInformation;
 
+    @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'CustCurrentMonitors')]")
+    private WebElement customersCurrentMonitorsSection;
+
     public void accessAssociatedInformationTab() {
         waits.waitForElementToBeClickableAndClick(associatedInformationTab);
     }
@@ -421,13 +424,15 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     public void fillRequiredFieldsToUpdateCustomerMonitoringStatus() {
         waits.waitForElementVisibility(getHeader());
         newExpiryDateField.sendKeys(utils.getSampleDate());
-        commentField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
-        scenarioDataContainer.putValue("sampleText", utils.getTextWithUniqueTimestamp("BEAST text"));
+        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        commentField.sendKeys(uniqueText);
+        scenarioDataContainer.putValue("sampleText", uniqueText);
     }
 
     public boolean isCustomerMonitoringStatusContainsTextEnteredDuringAddingOrUpdating() {
         String path = "//textarea[contains(@name,'ACTION_COMMENTS')][contains(text(),'"
                 + scenarioDataContainer.getValue("sampleText") + "')]";
+        waits.waitForElementVisibility(customersCurrentMonitorsSection);
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -451,8 +456,11 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     public boolean isRememberedAlertIdPresent() {
         String path = "//td[contains(@class,'ALERT_IDENTIFIER')]/a[contains(text(),'"
                 + scenarioDataContainer.getValue("alertId") + "')]";
+        String path2 = "//td[contains(@class,'ALERT_IDENTIFIER')][contains(text(),'"
+                + scenarioDataContainer.getValue("alertId") + "')]";
         waits.waitForElementVisibility(firstEntityRow);
-        return utils.isElementPresent(By.xpath(path));
+        Boolean result = utils.isElementPresent(By.xpath(path)) || utils.isElementPresent(By.xpath(path2));
+        return result;
     }
 
     public void fillRequiredToCreateNewAlertFields() {

@@ -23,7 +23,7 @@ Feature: Permissions - 133 - Case - Link Associated Party To Current Case
     And I link Associated Party to current Case on Associated Party Details Page
     And I navigate to "Subjects" tab on Case Details Page
     And I navigate to "Other Associated Parties" Tab in Subjects Tab on Case Details Page
-    And I select first Associated Party checkbox on Case Details Page
+    And I select first entity checkbox on Case Details Page
     Then I assert that remembered Associated Party is present on Case Details Page
     When I select remembered Associated Party on Case Details Page
     Then I assert that Case is linked to Associated Party in Case tab on Associated Party Details Page

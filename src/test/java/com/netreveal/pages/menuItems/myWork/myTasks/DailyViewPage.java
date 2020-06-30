@@ -55,6 +55,9 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
     @FindBy(xpath = "//div[contains(text(),'no rows found')]")
     private WebElement noRowsFoundLabel;
 
+    @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'ListTask')]")
+    private WebElement listOfTaskSection;
+
     public static DailyViewPage initMyTasksDailyViewPage() {
         return new DailyViewPage().get();
     }
@@ -100,6 +103,18 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
 
     public void accessFirstTaskDetails() {
         waits.waitForElementToBeClickableAndClick(firstTaskDescription);
+    }
+
+    public void accessFirstTaskDetailsOfTaskAssignedToUser(String user) {
+        for (int i = 3; i < 14; i++) {
+            String userPath = "//table/tbody/tr[" + i + "]/td[6][contains(text(),'" + user + "')]";
+            waits.waitForElementVisibility(listOfTaskSection);
+            if (utils.isElementPresent(By.xpath(userPath))) {
+                String descriptionPath = "//table/tbody/tr[" + i + "]/td[4]/a";
+                waits.waitForElementToBeClickableAndClick(By.xpath(descriptionPath));
+                break;
+            }
+        }
     }
 
     public boolean isCorrectTaskStatusPresent(String status) {
@@ -151,6 +166,30 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
             descriptionField.sendKeys(uniqueText);
             scenarioDataContainer.putValue("sampleText", uniqueText);
             waits.waitForElementToBeClickableAndClick(saveButton);
+        }
+    }
+
+    public void createANewDailyTaskIfThereIsNoDailyTaskAssignedToUserAdded(String user) {
+        if (utils.isElementPresent(noRowsFoundLabel)) {
+            waits.waitForElementToBeClickableAndClick(newTaskButton);
+            String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+            descriptionField.sendKeys(uniqueText);
+            scenarioDataContainer.putValue("sampleText", uniqueText);
+            waits.waitForElementToBeClickableAndClick(saveButton);
+        } else {
+            for (int i = 3; i < 14; i++) {
+                String userPath = "//table/tbody/tr[" + i + "]/td[6][contains(text(),'" + user + "')]";
+                waits.waitForElementVisibility(listOfTaskSection);
+                if (utils.isElementPresent(By.xpath(userPath))) {
+                    break;
+                } else {
+                    waits.waitForElementToBeClickableAndClick(newTaskButton);
+                    String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+                    descriptionField.sendKeys(uniqueText);
+                    scenarioDataContainer.putValue("sampleText", uniqueText);
+                    waits.waitForElementToBeClickableAndClick(saveButton);
+                }
+            }
         }
     }
 }

@@ -354,6 +354,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@class,'MessageBody')]/textarea[contains(@name,'MESSAGE_BODY')]")
     private WebElement messageBodyField;
 
+    @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'Task')]")
+    private WebElement tasksSection;
+
     private String succesLabelCorrect = "CFG-20009 - Workflow action completed.";
 
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
@@ -698,9 +701,26 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public boolean isCorrectTaskLinked() {
-        String path = "//td[contains(@class,'ALERT_IDENTIFIER')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("firstAlertId") + "')]";
-        return utils.isElementPresent(By.xpath(path));
+        int i = 2;
+        Boolean found = false;
+        while (!found) {
+            String nextPagePath = "//a[contains(@onclick,'GotoPage')][contains(text(),'" + i + "')]";
+            String path = "//td[contains(@class,'Task')]/a[contains(text(),'"
+                    + scenarioDataContainer.getValue("sampleText") + "')]";
+            waits.waitForElementVisibility(tasksSection);
+            found = utils.isElementPresent(By.xpath(path));
+            if (found) {
+                break;
+            } else if (utils.isElementPresent(By.xpath(nextPagePath))) {
+                waits.waitForElementToBeClickableAndClick(By.xpath(nextPagePath));
+                String currentPagePath = "//span[contains(@class,'currentPageNumber')][contains(text(),'" + i + "')]";
+                waits.waitForElementVisibility(By.xpath(currentPagePath));
+            } else {
+                break;
+            }
+            i++;
+        }
+        return found;
     }
 
     public void selectFirstAvailableTaskAssignToUser(String user) {
@@ -744,7 +764,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public boolean isAlertLinked() {
         waits.waitForElementVisibility(previousButton);
-        String path = "//td[contains(@class,' ALERT_IDENTIFIER')]/a[contains(text(),'"
+        String path = "//td[contains(@class,'ALERT_IDENTIFIER')]/a[contains(text(),'"
                 + scenarioDataContainer.getValue("firstAlertId") + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
@@ -1213,6 +1233,20 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         }
     }
 
+    public void linkCustomerIfThereIsNoCustomerLinked(String customerId) {
+        waits.waitForElementVisibility(customersSection);
+        if (utils.isElementPresent(noRecordsFoundLabel)) {
+            JavascriptExecutor js = (JavascriptExecutor) driver;
+            js.executeScript("scroll(250, 0)");
+            waits.waitForElementToBeClickableAndClick(linkCustomerToAlertArrow);
+            waits.waitForElementVisibility(customerIdField);
+            customerIdField.clear();
+            customerIdField.sendKeys(customerId);
+            searchButton.click();
+            waits.waitForElementToBeClickableAndClick(firstAvailableToSelectCustomer);
+        }
+    }
+
     public void linkCustomerIfThereIsLessThanTwoCustomerLinked(String customerId) {
         String secondTableRowPath = "//form/div/table/tbody/tr[2]";
         if (!utils.isElementPresent(noRecordsFoundLabel)) {
@@ -1267,6 +1301,18 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             cardNameField.sendKeys(cardName);
             searchButton.click();
             waits.waitForElementToBeClickableAndClick(firstAvailableToSelectCard);
+        }
+    }
+
+    public void linkEmployeeIfThereIsNoEmployeeLinked(String id) {
+        waits.waitForElementVisibility(employeeSection);
+        if (utils.isElementPresent(noRecordsFoundLabel)) {
+            waits.waitForElementToBeClickableAndClick(linkEmployeeButton);
+            waits.waitForElementVisibility(noRecordsFoundLabel);
+            searchEmployeeId.clear();
+            searchEmployeeId.sendKeys(id);
+            waits.waitForElementToBeClickableAndClick(searchButton);
+            waits.waitForElementToBeClickableAndClick(firstSearchedEmployee);
         }
     }
 

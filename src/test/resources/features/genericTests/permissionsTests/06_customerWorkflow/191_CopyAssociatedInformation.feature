@@ -1,7 +1,7 @@
-#mvn clean verify -Dtags="@GEN_CopyAssociatedInformation" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@GEN_191_CopyAssociatedInformation" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
-@GEN_CopyAssociatedInformation
+@GEN_191_CopyAssociatedInformation
 @ignore
 
 Feature: Permissions - 191 - Customer - Copy Associated Information
