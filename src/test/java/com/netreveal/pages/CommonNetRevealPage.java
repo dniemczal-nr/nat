@@ -144,10 +144,16 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
 
     public void clickToolbarButton(String button) {
         waits.waitForElementToBeClickableAndClick(By.xpath("//a[contains(@id, 'Toolbar')]"
-                + "/span[text() = '" + button + "']"));
+                + "/span[contains(text(), '" + button + "')]"));
     }
 
     public void clickButton(String button) {
         waits.waitForElementToBeClickableAndClick(By.xpath("//span[text() = '" + button + "']"));
+    }
+
+    public boolean isToolbarButtonPresent(String buttonName) {
+        By xpath = By.xpath("(//div[contains(concat(' ',normalize-space(@class),' '),'cfgButtonRow')])[1]"
+                + "/a/span[contains(text(), '" + buttonName + "')]");
+        return utils.isElementPresent(xpath);
     }
 }

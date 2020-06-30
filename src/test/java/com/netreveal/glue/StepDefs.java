@@ -24,13 +24,15 @@ import com.netreveal.pages.userPages.UserDetailsPage;
 import com.netreveal.pages.userPages.UserGroupDetailsPage;
 import com.netreveal.pages.userPages.UserRoleDetailsPage;
 import com.netreveal.pages.workflowsRelatedPages.EimApproveDisclosurePage;
-import com.netreveal.pages.workflowsRelatedPages.EimCreateNewTask;
 import com.netreveal.pages.workflowsRelatedPages.EimDeclineDisclosurePage;
 import com.netreveal.pages.workflowsRelatedPages.EimSubmitDisclosureForReworkPage;
+import com.netreveal.pages.workflowsRelatedPages.*;
 import com.netreveal.support.*;
 import com.netreveal.support.pages.MatchExclusionRuleSet;
 import com.netreveal.support.pages.User;
 import cucumber.api.DataTable;
+import cucumber.api.PendingException;
+import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -91,6 +93,7 @@ public class StepDefs {
     private EimDeclineDisclosurePage eimDeclineDisclosurePage;
     private EimFileDisclosurePage eimFileDisclosurePage;
     private EimMyDisclosuresPage eimMyDisclosuresPage;
+    private EimNotificationsNew eimNotificationsNew;
     private EimSearchAccountsPage eimSearchAccountsPage;
     private EimSearchAlertsPage eimSearchAlertsPage;
     private EimSearchCasesPage eimSearchCasesPage;
@@ -3011,7 +3014,7 @@ public class StepDefs {
     }
 
     @When("^I click on \"(.*)\" button on My Notifications screen$")
-    public void iClickOnSentItemsButtonOnMyNotificationsScreen(String buttonName) {
+    public void iClickOnButtonOnMyNotificationsScreen(String buttonName) {
         myNotificationsPage = MyNotificationsPage.initMyNotificationsPage();
         myNotificationsPage.clickButton(buttonName);
     }
@@ -3428,5 +3431,48 @@ public class StepDefs {
     public void iAssertThatAmountOfListedTasksIsEqualToFiveOnHomePageScreen() {
         homePage = HomePage.initHomePage();
         assertThat(homePage.getAmountOfListedTasks()).isEqualTo(5);
+    }
+
+    @Then("^I assert that toolbar does not contain My Tasks button on Common NetReveal screen$")
+    public void iAssertThatToolbarDoesNotContainMyTasksButtonOnCommonNetRevealScreen() {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        assertThat(commonNetRevealPage.isToolbarButtonPresent("My Tasks")).isFalse();
+    }
+
+    @When("^I enter \"(.*)\" in notification field and click Send button on EIM Notifications New screen$")
+    public void iEnterInNotificationFieldAndClickSendButtonOnEIMNotificationsNewScreen(String text) {
+        eimNotificationsNew = EimNotificationsNew.initEimNotificationsNew();
+        eimNotificationsNew.enterNotificationMessage(text);
+        eimNotificationsNew.clickSendButton();
+    }
+
+    @Then("^I assert that amount of listed notifications is equal to five on Home Page screen$")
+    public void iAssertThatAmountOfListedNotificationsIsEqualToFiveOnHomePageScreen() {
+        homePage = HomePage.initHomePage();
+        assertThat(homePage.getAmountOfListedNotifications()).isEqualTo(5);
+    }
+
+    @When("^I remove notifications with title \"(.*)\" if there are any on My Notifications screen$")
+    public void iRemoveNotificationsWithTitleIfThereAreAnyOnMyNotificationsScreen(String text) {
+        myNotificationsPage = MyNotificationsPage.initMyNotificationsPage();
+        myNotificationsPage.deleteNotifications(text);
+    }
+
+    @Then("^I assert that there is notification with title \"(.*)\" on My Notifications screen$")
+    public void iAssertThatThereIsNotificationWithTitleOnMyNotificationsScreen(String text) {
+        myNotificationsPage = MyNotificationsPage.initMyNotificationsPage();
+        assertThat(myNotificationsPage.isNotificationPresent(text)).isTrue();
+    }
+
+    @Then("^I assert that amount of listed tasks is greater than five on Home Page screen$")
+    public void iAssertThatAmountOfListedTasksIsGreaterThanFiveOnHomePageScreen() {
+        homePage = HomePage.initHomePage();
+        assertThat(homePage.getAmountOfListedNotifications()).isGreaterThan(5);
+    }
+
+    @And("^I assert that workflow action is not completed successfully on Common NetReveal screen$")
+    public void iAssertThatWorkflowActionIsNotCompletedSuccessfullyOnCommonNetRevealScreen() {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        assertThat(commonNetRevealPage.getStatusOfWorkflowAction()).doesNotContainMatch("success");
     }
 }
