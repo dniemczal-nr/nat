@@ -445,96 +445,211 @@ Feature: Tasks and notifications new features
     And I am on Main Menu
     And I log out
     Examples:
-      | User          | Alert Status            | Credentials                       | Tab              | Text                                 | Notification Status |
-      | admin         | L2 Pending              | admin_at lastname_at              | L2 Notifications | L2 Pending notification              | Unread              |
-      | L2 Supervisor | L2 Pending              | L2 Investigator Credentials       | L2 Notifications | L2 Pending notification              | Unread              |
-      | L2 Supervisor | L2 Awaiting Information | L2 Investigator Credentials       | L2 Notifications | L2 Awaiting Information notification | Unread              |
-      | L2 Supervisor | L2 Information Received | L2 Investigator Credentials       | L2 Notifications | L2 Information Received notification | Unread              |
-      | L2 Supervisor | L2 Review Requested     | L2 Investigator Credentials       | L2 Notifications | L2 Review Requested notification     | Unread              |
-      | L2 Supervisor | L3 Pending              | L3 Fraud Investigator Credentials | L3 Notifications | L3 Pending notification              | Unread              |
-      | L2 Supervisor | L3 Awaiting Information | L3 Fraud Investigator Credentials | L3 Notifications | L3 Awaiting Information notification | Unread              |
-      | L3 Supervisor | L3 Information Received | L3 Fraud Investigator Credentials | L3 Notifications | L3 Information Received notification | Unread              |
-      | L3 Supervisor | L3 Awaiting Advice      | L3 Fraud Investigator Credentials | L3 Notifications | L3 Awaiting Advice notification      | Unread              |
-      | L3 Supervisor | L3 Advice Received      | L3 Fraud Investigator Credentials | L3 Notifications | L3 Advice Received notification      | Unread              |
-      | L3 Supervisor | L3 Review Requested     | L3 Fraud Investigator Credentials | L3 Notifications | L3 Review Requested notification     | Unread              |
+      | User          | Alert Status            | Credentials                       | Text                                 |
+      | admin         | L2 Pending              | admin_at lastname_at              | L2 Pending notification              |
+      | L2 Supervisor | L2 Pending              | L2 Investigator Credentials       | L2 Pending notification              |
+      | L2 Supervisor | L2 Awaiting Information | L2 Investigator Credentials       | L2 Awaiting Information notification |
+      | L2 Supervisor | L2 Information Received | L2 Investigator Credentials       | L2 Information Received notification |
+      | L2 Supervisor | L2 Review Requested     | L2 Investigator Credentials       | L2 Review Requested notification     |
+      | L3 Supervisor | L3 Pending              | L3 Fraud Investigator Credentials | L3 Pending notification              |
+      | L3 Supervisor | L3 Awaiting Information | L3 Fraud Investigator Credentials | L3 Awaiting Information notification |
+      | L3 Supervisor | L3 Information Received | L3 Fraud Investigator Credentials | L3 Information Received notification |
+      | L3 Supervisor | L3 Awaiting Advice      | L3 Fraud Investigator Credentials | L3 Awaiting Advice notification      |
+      | L3 Supervisor | L3 Advice Received      | L3 Fraud Investigator Credentials | L3 Advice Received notification      |
+      | L3 Supervisor | L3 Review Requested     | L3 Fraud Investigator Credentials | L3 Review Requested notification     |
 
   @Notifications
   @HomePage
   @draft
-  Scenario Outline: As a <User> I want to see read and unread notifications created on alerts in status <Status> delegated by me to <User2> (who is in the same org unit) on my Home Page in tab with label <Label>
+  Scenario Outline: As a "<User>" I want to see unread notifications created on alerts on my Home Page in tab with label "<Tab>"
     When I log into NetReveal as "<User>"
     And I open menu item: "My Work->Home"
     And I click on tab with label: "<Tab>"
-    Then I assert that content of "<Tab>" contains notification with text "<Text>" in status <Notification Status> on my Home Page screen
+    Then I assert that content of tab "<Tab>" contains notification with text "<Text>" in status <Notification Status> on my Home Page screen
     And I am on Main Menu
     Examples:
-      | User          | User2                 | Status                  | Label            |
-      | L2 Supervisor | L2 Investigator       | L2 Pending              | L2 Notifications |
-      | L2 Supervisor | L2 Investigator       | L2 Awaiting Information | L2 Notifications |
-      | L2 Supervisor | L2 Investigator       | L2 Information Received | L2 Notifications |
-      | L2 Supervisor | L2 Investigator       | L2 Review Requested     | L2 Notifications |
-      | L3 Supervisor | L3 Fraud Investigator | L3 Pending              | L3 Notifications |
-      | L3 Supervisor | L3 Fraud Investigator | L3 Awaiting Information | L3 Notifications |
-      | L3 Supervisor | L3 Fraud Investigator | L3 Information Received | L3 Notifications |
-      | L3 Supervisor | L3 Fraud Investigator | L3 Awaiting Advice      | L3 Notifications |
-      | L3 Supervisor | L3 Fraud Investigator | L3 Advice Received      | L3 Notifications |
-      | L3 Supervisor | L3 Fraud Investigator | L3 Review Requested     | L3 Notifications |
+      | User          | Tab              | Notification Status | Text                                 |
+      | L2 Supervisor | L2 Notifications | Unread              | L2 Pending notification              |
+      | L2 Supervisor | L2 Notifications | Unread              | L2 Awaiting Information notification |
+      | L2 Supervisor | L2 Notifications | Unread              | L2 Information Received notification |
+      | L2 Supervisor | L2 Notifications | Unread              | L2 Review Requested notification     |
+      | L3 Supervisor | L3 Notifications | Unread              | L3 Pending notification              |
+      | L3 Supervisor | L3 Notifications | Unread              | L3 Awaiting Information notification |
+      | L3 Supervisor | L3 Notifications | Unread              | L3 Information Received notification |
+      | L3 Supervisor | L3 Notifications | Unread              | L3 Awaiting Advice notification      |
+      | L3 Supervisor | L3 Notifications | Unread              | L3 Advice Received notification      |
+      | L3 Supervisor | L3 Notifications | Unread              | L3 Review Requested notification     |
+
+  @helper
+  @draft
+  Scenario Outline: As a "<User>" I open my notifications inbox and I read notification with text "<Text>"
+    When I log into NetReveal as "<User>"
+    And I open menu item: "My Work->My Notifications->Inbox"
+    And I click on notification with text "<Text>" on My Notifications screen
+    Then I assert that status of notification with text "<Text>" is "<Notification Status>"
+    And I am on Main Menu
+    And I log out
+    Examples:
+      | User                  | Notification Status | Text                                 |
+      | L2 Investigator       | Read                | L2 Pending notification              |
+      | L2 Investigator       | Read                | L2 Awaiting Information notification |
+      | L2 Investigator       | Read                | L2 Information Received notification |
+      | L2 Investigator       | Read                | L2 Review Requested notification     |
+      | L3 Fraud Investigator | Read                | L3 Pending notification              |
+      | L3 Fraud Investigator | Read                | L3 Awaiting Information notification |
+      | L3 Fraud Investigator | Read                | L3 Information Received notification |
+      | L3 Fraud Investigator | Read                | L3 Awaiting Advice notification      |
+      | L3 Fraud Investigator | Read                | L3 Advice Received notification      |
+      | L3 Fraud Investigator | Read                | L3 Review Requested notification     |
+
+
+    # może trzeba będzie połączyć powyższego helpera z tym scenariuszem,
+    # aby uniknąć błędów na raporcie spowodowanych wykonywaniem się testów na wielu instancjach na raz
+  @Notifications
+  @HomePage
+  @draft
+  Scenario Outline: As a <User> I want to see read notifications created on alerts in status <Status> delegated by me to <User2> (who is in the same org unit) on my Home Page in tab with label <Label>
+    When I log into NetReveal as "<User>"
+    Then I assert that the title of the page contains: "HomePage"
+    When I click on tab with label: "<Tab>"
+    Then I assert that content of tab "<Tab>" contains notification with text "<Text>" in status <Notification Status> on my Home Page screen
+    And I am on Main Menu
+    And I log out
+    Examples:
+      | User          | Tab              | Notification Status | Text                                 |
+      | L2 Supervisor | L2 Notifications | Read                | L2 Pending notification              |
+      | L2 Supervisor | L2 Notifications | Read                | L2 Awaiting Information notification |
+      | L2 Supervisor | L2 Notifications | Read                | L2 Information Received notification |
+      | L2 Supervisor | L2 Notifications | Read                | L2 Review Requested notification     |
+      | L3 Supervisor | L3 Notifications | Read                | L3 Pending notification              |
+      | L3 Supervisor | L3 Notifications | Read                | L3 Awaiting Information notification |
+      | L3 Supervisor | L3 Notifications | Read                | L3 Information Received notification |
+      | L3 Supervisor | L3 Notifications | Read                | L3 Awaiting Advice notification      |
+      | L3 Supervisor | L3 Notifications | Read                | L3 Advice Received notification      |
+  
+    
+    #sprawdzic jeszcze czy Supervisor moze tworzyc notyfikacje na alercie i czy beda one przenoszone do zakladki z kolumny Label
+    #po delegowaniu taska - manualnie na razie i/lub dopytać czy tak ma to wyglądać
 
   @Notifications
   @HomePage
   @draft
-  Scenario Outline: As a <User> I want to see read and unread notifications created on alerts in status <Status> delegated by me to <User2> (who is in the same org unit) on my Home Page in tab with label <Label>
+  Scenario Outline: As a <User> I do not want to see deleted notifications created on alerts with status <Alert Status> that were sent to <User2> on my Home Page in tab with label <Label>
+    When I log into NetReveal as "<User2>"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Notifications->Inbox"
+    Then I assert that the title of the page contains: "MyNotifications"
+    When I select all notifications and click on "Delete" mass action button on My Notifications screen
+    Then I assert that workflow action is completed successfully on Common NetReveal screen
+    When I log out
+    And I log into NetReveal as "<User>"
+    Then I assert that the title of the page contains: "HomePage"
+    When I click on tab with label: "<Label>"
+    Then I assert that I do not see any notifications displayed on tab with label "<Label>" on my Home Page screen
+    And I am on Main Menu
+    And I log out
+    Examples:
+      | User          | User2                 | Label            |
+      | L2 Supervisor | L2 Investigator       | L2 Notifications |
+      | L3 Supervisor | L3 Fraud Investigator | L3 Notifications |
 
-#sprawdzic jeszcze czy Supervisor moze tworzyc notyfikacje na alercie i czy beda one przenoszone do zakladki z kolumny Label
-#po delegowaniu taska - manualnie na razie i/lub dopytać czy tak ma to wyglądać
 
-
+  @Notifications
   @HomePage
-  As a <User> I do not want to see deleted notifications created on alerts with status <Status> that were delegated to <User2> on my Home Page (My Work -> Home) in tab with label <Label>
+  @draft
+  Scenario Outline: As a <User> I want to see notifications restored from My Work->My Notifications->Deleted Items by <User2>
+    When I log into NetReveal as "<User>"
+    Then I assert that the title of the page contains: "HomePage"
+    When I click on tab with label: "<Label>"
+    Then I assert that I do not see any notifications displayed on tab with label "<Label>" on my Home Page screen
+    When I am on Main Menu
+    And I log out
+    And I log into NetReveal as "<User2>"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Notifications->Deleted Items"
+    Then I assert that the title of the page contains: "Notification_Deleted"
+    When I select all deleted notifications and click on button with label "Undelete" on Deleted Notifications screen
+    Then I assert that workflow action is completed successfully on Common NetReveal screen
+    When I log out
+    And I log into NetReveal as "<User>"
+    Then I assert that the title of the page contains: "HomePage"
+    When I click on tab with label: "<Label>"
+    Then I assert that I can see at least one notification in tab with label "<Label>" on my Home Page screen
+    And I am on Main Menu
+    And I log out
+    Examples:
+      | User          | User2                 | Label            |
+      | L2 Supervisor | L2 Investigator       | L2 Notifications |
+      | L3 Supervisor | L3 Fraud Investigator | L3 Notifications |
 
-  Scenario outline examples:
 
-  User	User2	Status	Label
-  L2 Supervisor	L2 Investigator	L2 Pending	L2 Notifications
-  L2 Supervisor	L2 Investigator	L2 Awaiting Information	L2 Notifications
-  L2 Supervisor	L2 Investigator	L2 Information Received	L2 Notifications
-  L2 Supervisor	L2 Investigator	L2 Review Requested	L2 Notifications
-  L3 Supervisor	L3 Fraud Investigator	L3 Pending	L3 Notifications
-  L3 Supervisor	L3 Fraud Investigator	L3 Awaiting Information	L3 Notifications
-  L3 Supervisor	L3 Fraud Investigator	L3 Information Received	L3 Notifications
-  L3 Supervisor	L3 Fraud Investigator	L3 Awaiting Advice	L3 Notifications
-  L3 Supervisor	L3 Fraud Investigator	L3 Advice Received	L3 Notifications
-  L3 Supervisor	L3 Fraud Investigator	L3 Review Requested	L3 Notifications
+  @helper
+  @draft
+  Scenario Outline: As a "<User>" I create a notification on alert in status <Alert Status> and send it to <Credentials>
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I provide and submit a search criteria on All Alerts screen:
+      | Created Between (From) | 01/01/2000     |
+#      | Type/Sub-Type          | SEPA       |
+      | Type/Sub-Type          | WML            |
+      | Active/Inactive        | Active         |
+      | Status                 | <Alert Status> |
+    And I open the first not locked alert from the search results list on All Alerts screen
+#    Then I assert that screen ID of the page contains: "XXX"
+    When I click button with label: "Send Notification"
+    And I search for "<Credentials>" Name in Find User section on EIM Search User screen
+    And I select "<Credentials>" from search results list in Matching Users section on EIM Search User screen
+    Then I assert that screen ID of the page contains: "Notification_New"
+    When I enter "<Text>" in notification field and click Send button on EIM Notifications New screen
+    Then I assert that workflow action is completed successfully on Common NetReveal screen
+    And I am on Main Menu
+    And I log out
+    Examples:
+      | User          | Alert Status | Credentials                       | Text                    |
+      | L2 Supervisor | L2 Pending   | L2 Investigator Credentials       | L2 Pending notification |
+      | L2 Supervisor | L2 Pending   | L2 Investigator Credentials       | L2 Pending notification |
+      | L2 Supervisor | L2 Pending   | L2 Investigator Credentials       | L2 Pending notification |
+      | L2 Supervisor | L2 Pending   | L2 Investigator Credentials       | L2 Pending notification |
+      | L2 Supervisor | L2 Pending   | L2 Investigator Credentials       | L2 Pending notification |
+      | L2 Supervisor | L2 Pending   | L2 Investigator Credentials       | L2 Pending notification |
+      | L3 Supervisor | L3 Pending   | L3 Fraud Investigator Credentials | L3 Pending notification |
+      | L3 Supervisor | L3 Pending   | L3 Fraud Investigator Credentials | L3 Pending notification |
+      | L3 Supervisor | L3 Pending   | L3 Fraud Investigator Credentials | L3 Pending notification |
+      | L3 Supervisor | L3 Pending   | L3 Fraud Investigator Credentials | L3 Pending notification |
+      | L3 Supervisor | L3 Pending   | L3 Fraud Investigator Credentials | L3 Pending notification |
+      | L3 Supervisor | L3 Pending   | L3 Fraud Investigator Credentials | L3 Pending notification |
 
-
-  As a L3 Supervisor I want to see notifications restorted from My Work->My Notifications->Deleted Items by L3 Investigator
-
-
-
+  @Notifications
   @HomePage
-  As a <User> I want to see more than 5 (final number of max rows displayed is not set yet) notifications on my Home Page (My Work -> Home) in tab with label <Label>
+  @draft
+  Scenario Outline: As a <User> I want to see more than 5 (final number of max rows displayed is not set yet) notifications on my Home Page in tab with label <Label>
+    When I log into NetReveal as "<User>"
+    Then I assert that the title of the page contains: "HomePage"
+    When I click on tab with label: "<Label>"
+    Then I assert that amount of listed notifications is greater than five on Home Page screen
+    And I am on Main Menu
+    And I log out
+    Examples:
+      | User          | Label            |
+      | L2 Supervisor | L2 Notifications |
+      | L3 Supervisor | L3 Notifications |
 
-  Scenario outline examples:
-
-  User	Label
-  L2 Supervisor	L2 Notifications
-  L3 Supervisor	L3 Notifications
-
-
+  @Notifications
+  @draft
   @negative
-  As a <User> I should not be able to see My Notifications button on toolbar on Group Work -> All Alerts page
-
-  Scenario outline examples:
-
-  User
-  L1 Investigator
-  L1 Supervisor
-  L1 Trainee
-
-
-
-
-
+  Scenario Outline: As a <User> I should not be able to see My Notifications button on toolbar on Group Work -> All Alerts page
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I don't see "My Notifications" button in Toolbar section on All Alerts screen
+    And I am on Main Menu
+    And I log out
+    Examples:
+      | User            |
+      | L1 Investigator |
+      | L1 Supervisor   |
+      | L1 Trainee      |
 
    ############ NOTIFICATIONS REGRESSION TESTS #################################
   @Notifications

@@ -3475,4 +3475,10 @@ public class StepDefs {
         commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
         assertThat(commonNetRevealPage.getStatusOfWorkflowAction()).doesNotContainMatch("success");
     }
+
+    @Then("^I assert that amount of listed notifications is greater than five on Home Page screen$")
+    public void iAssertThatAmountOfListedNotificationsIsGreaterThanFiveOnHomePageScreen() {
+        homePage = HomePage.initHomePage();
+        assertThat(homePage.getAmountOfListedNotifications()).isGreaterThan(5);
+    }
 }
