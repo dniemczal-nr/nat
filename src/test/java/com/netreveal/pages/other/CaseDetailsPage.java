@@ -1089,6 +1089,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public boolean isRememberedCasePresent() {
+        int i = 2;
+        Boolean found = false;
         waits.waitForElementVisibility(casesSection);
         if (utils.isElementPresent(noRecordsFoundLabel)) {
             return false;
@@ -1097,10 +1099,23 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             if (caseName.length() > 25) {
                 caseName = caseName.substring(0, 24);
             }
-            String path = "//td[contains(@class,'CASE_NAME')]/a[contains(text(),'"
-                    + caseName + "')]";
-            waits.waitForElementVisibility(firstEntitiesRow);
-            return utils.isElementPresent(By.xpath(path));
+            while (!found) {
+                waits.waitForElementVisibility(firstEntitiesRow);
+                String nextPagePath = "//a[contains(@aria-controls,'interactiveListTable')][contains(text(),'"
+                        + i + "')]";
+                String path = "//td[contains(@class,'CASE_NAME')]/a[contains(text(),'" + caseName + "')]";
+                waits.waitForElementVisibility(casesSection);
+                found = utils.isElementPresent(By.xpath(path));
+                if (!found && utils.isElementPresent(By.xpath(nextPagePath))) {
+                    waits.waitForElementToBeClickableAndClick(By.xpath(nextPagePath));
+                    String currentPagePath = "//a[contains(@class,'disabled')][contains(text(),'" + i + "')]";
+                    waits.waitForElementVisibility(By.xpath(currentPagePath));
+                } else {
+                    break;
+                }
+                i++;
+            }
+            return found;
         }
     }
 
