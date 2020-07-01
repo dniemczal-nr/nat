@@ -96,6 +96,28 @@ public class Constants {
             = "userDataAmlScenarioManagerListsDenmarkUsername";
     public static final String sUserDataAmlScenarioManagerListsDenmarkPassword
             = "userDataAmlScenarioManagerListsDenmarkPassword";
+    public static final String sUserDataSepaL1InvestigatorUsername = "userDataSepaL1InvestigatorUsername";
+    public static final String sUserDataSepaL1InvestigatorPassword = "userDataSepaL1InvestigatorPassword";
+    public static final String sUserDataSepaL1SupervisorUsername = "userDataSepaL1SupervisorUsername";
+    public static final String sUserDataSepaL1SupervisorPassword = "userDataSepaL1SupervisorPassword";
+    public static final String sUserDataSepaL1TraineeUsername = "userDataSepaL1TraineeUsername";
+    public static final String sUserDataSepaL1TraineePassword = "userDataSepaL1TraineePassword";
+    public static final String sUserDataSepaL2InvestigatorUsername = "userDataSepaL2InvestigatorUsername";
+    public static final String sUserDataSepaL2InvestigatorPassword = "userDataSepaL2InvestigatorPassword";
+    public static final String sUserDataSepaL2SupervisorUsername = "userDataSepaL2SupervisorUsername";
+    public static final String sUserDataSepaL2SupervisorPassword = "userDataSepaL2SupervisorPassword";
+    public static final String sUserDataSepaL2TraineeUsername = "userDataSepaL2TraineeUsername";
+    public static final String sUserDataSepaL2TraineePassword = "userDataSepaL2TraineePassword";
+    public static final String sUserDataSepaL3SanctionInvestigatorUsername = "userDataSepaL3SanctionInvestigatorUsername";
+    public static final String sUserDataSepaL3SanctionInvestigatorPassword = "userDataSepaL3SanctionInvestigatorPassword";
+    public static final String sUserDataSepaL3FraudInvestigatorUsername = "userDataSepaL3FraudInvestigatorUsername";
+    public static final String sUserDataSepaL3FraudInvestigatorPassword = "userDataSepaL3FraudInvestigatorPassword";
+    public static final String sUserDataSepaL3SupervisorUsername = "userDataSepaL3SupervisorUsername";
+    public static final String sUserDataSepaL3SupervisorPassword = "userDataSepaL3SupervisorPassword";
+    public static final String sUserDataSepaL3SanctionTraineeUsername = "userDataSepaL3SanctionTraineeUsername";
+    public static final String sUserDataSepaL3SanctionTraineePassword = "userDataSepaL3SanctionTraineePassword";
+    public static final String sUserDataSepaL3FraudTraineeUsername = "userDataSepaL3FraudTraineeUsername";
+    public static final String sUserDataSepaL3FraudTraineePassword = "userDataSepaL3FraudTraineePassword";
 
     public static final String sQueriesPath = "/com/netreveal/support/queries/";
 }
