@@ -633,4 +633,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
         return orgUnitsMatch;
     }
+
+    public List<String> getTypeSubtypeOptions() {
+        openSupplementaryAttributesSection();
+        return utils.getDropdownOptionsAsStrings(typeSubTypeDropDown);
+    }
 }

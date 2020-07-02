@@ -224,4 +224,11 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
         }
         return orgUnitsMatch;
     }
+
+    public List<String> getTypeSubtypeOptions() {
+        if (utils.isElementPresent(revealSuppAttrButton)) {
+            revealSuppAttrButton.click();
+        }
+        return utils.getDropdownOptionsAsStrings(typeSubTypeDropDown, (option) -> !option.isEmpty());
+    }
 }

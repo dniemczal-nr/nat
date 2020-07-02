@@ -35,7 +35,7 @@ Feature: Standard lists screen
   @Modify
   @Functional
   @P2
-  Scenario: Verify possibility of add and delete list row
+  Scenario: Verify possibility of add and delete list row with message
     When I click on link with text: "EU Country list"
     And I click add row icon on Standard Lists screen
     And I add row with following data on Standard Lists screen:
@@ -80,3 +80,26 @@ Feature: Standard lists screen
     Then I assert that I can't see any alerts in Matching Alerts section on All Alerts screen
     And I am on Main Menu
     And I log out
+
+  @ignore
+  @35-3
+  @Lists
+  @StandardLists
+  @Modify
+  @Functional
+  @P2
+  Scenario Outline: Verify possibility of add and delete list row
+    When I click on link with text: "EU Country list"
+    And I click add row icon on Standard Lists screen
+    And I add row with following data on Standard Lists screen:
+      | field        | value           |
+      | Country Name | AutoTestCountry |
+    Then I assert that I can see row with Country Name "AutoTestCountry" on Standard Lists screen
+    When I delete row with Country Name "AutoTestCountry" on Standard Lists screen
+    Then I assert that I can't see row with Country Name "AutoTestCountry" on Standard Lists screen
+
+  @EBE000320-1630
+  @WatchlistManager
+    Examples:
+      | User                      |
+      | [Watchlist Administrator] |

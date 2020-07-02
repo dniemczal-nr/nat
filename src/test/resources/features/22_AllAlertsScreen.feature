@@ -675,3 +675,76 @@ Feature: 22 All Alerts Screen
       | View               |
       | Generic            |
       | Watch List Manager |
+
+  @ignore
+  @22-21
+  @BasePlat
+  @Screens
+  @Visibility
+  @Positive
+  @Functional
+  @NetReveal
+  @P2
+  Scenario Outline: Verify that <User> can see only <Options> in Type/Subtype dropdown on All Alerts screen
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that "<Options>" options are available on Type/Sub-Type dropdown on All Alerts screen
+    And I am on Main Menu
+    And I log out
+
+  @EBE000320-1630
+  @TSSL1Investigator
+  @TSSL1Supervisor
+  @TSSL1Trainee
+  @TSSL2Investigator
+  @TSSL2Supervisor
+  @TSSL2Trainee
+  @TSSL3FraudInvestigator
+  @TSSL3SanctionsInvestigator
+  @TSSL3Supervisor
+  @TSSL3FraudTrainee
+  @TSSL3SanctionsTrainee
+    Examples:
+      | User                            | Options                                    |
+      | [TSS L1 Investigator]           | WLM,Sanctions & PEP,Filtering Transactions |
+      | [TSS L1 Supervisor]             | WLM,Sanctions & PEP,Filtering Transactions |
+      | [TSS L1 Trainee]                | WLM,Sanctions & PEP,Filtering Transactions |
+      | [TSS L2 Investigator]           | WLM,Sanctions & PEP,Filtering Transactions |
+      | [TSS L2 Supervisor]             | WLM,Sanctions & PEP,Filtering Transactions |
+      | [TSS L2 Trainee]                | WLM,Sanctions & PEP,Filtering Transactions |
+      | [TSS L3 Fraud Investigator]     | WLM,Sanctions & PEP,Filtering Transactions |
+      | [TSS L3 Supervisor]             | WLM,Sanctions & PEP,Filtering Transactions |
+      | [TSS L3 Sanctions Investigator] | WLM,Sanctions & PEP,Filtering Transactions |
+      | [TSS L3 Fraud Trainee]          | WLM,Sanctions & PEP,Filtering Transactions |
+      | [TSS L3 Sanctions Trainee]      | WLM,Sanctions & PEP,Filtering Transactions |
+
+  @ignore
+  @22-22
+  @Screens
+  @Visibility
+  @Positive
+  @Functional
+  @NetReveal
+  @P2
+  Scenario Outline: Verify that <User> can open alert from All Alerts screen
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value      |
+      | Created Between (From) | 01/01/2000 |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that I do not see any error or warning message
+
+  @EBE000320-1630
+    Examples:
+      | User                            |
+      | [TSS L1 Investigator]           |
+      | [TSS L1 Trainee]                |
+      | [TSS L2 Investigator]           |
+      | [TSS L2 Trainee]                |
+      | [TSS L3 Sanctions Investigator] |
+      | [TSS L3 Fraud Investigator]     |
+      | [TSS L3 Sanctions Trainee]      |
+      | [TSS L3 Fraud Trainee]ł         |

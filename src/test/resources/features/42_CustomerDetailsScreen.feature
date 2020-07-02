@@ -37,6 +37,7 @@ Feature: 42 Customer Details Screen
     And I provide and submit a search criteria on EIM Search Subjects screen:
       | field         | value    |
       | Customer Type | Personal |
+      | Subject Type  | Customer |
     And I select first matched customer and save its id on EIM Search Subjects screen
     And I linked customer as "Main Subject" on Case Details screen
     And In Key Actions section I click on "Create Disclosure" button on Case Details screen
@@ -59,3 +60,37 @@ Feature: 42 Customer Details Screen
       | Yes          | Disclosure New |
     And I am on Main Menu
     And I log out
+
+
+  @ignore
+  @42-2
+  @Screens
+  @BasePlat
+  @Positive
+  @NetReveal
+  @P1
+  Scenario Outline: Verify that "<User>" can open customer details screen
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Back Office->Subjects->Customers"
+    And I provide and submit a search criteria on EIM Search Subjects screen:
+      | field         | value    |
+      | Customer Name | a%       |
+      | Subject Type  | Customer |
+    And I select first matched customer and save its id on EIM Search Subjects screen
+    Then I assert that I do not see any error or warning message
+
+  @EBE000320-1630
+    Examples:
+      | User                            |
+      | [TSS L2 Investigator]           |
+      | [TSS L2 Trainee]                |
+      | [TSS L3 Sanctions Investigator] |
+      | [TSS L3 Fraud Investigator]     |
+      | [TSS L3 Sanctions Trainee]      |
+      | [TSS L3 Fraud Trainee]          |
+
+  @42-2-1
+    Examples:
+      | User  |
+      | admin |

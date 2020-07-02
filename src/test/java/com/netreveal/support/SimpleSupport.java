@@ -31,6 +31,7 @@ public class SimpleSupport {
     private EimSearchSubjects eimSearchSubjects;
     private EimSearchTransactions eimSearchTransactions;
     private EimSubmitDisclosure eimSubmitDisclosure;
+    private LockManager lockManager;
     private MatchExclusionRule matchExclusionRule;
     private MatchExclusionRuleSet matchExclusionRuleSet;
     private MyAlerts myAlerts;
@@ -416,4 +417,18 @@ public class SimpleSupport {
     public LoginHelper getLoginHelper() {
         return new LoginHelper();
     }
+
+    public LockManager getLockManager() {
+        return lockManager;
+    }
+
+    public void setLockManager(List<Map<String, String>> list) {
+        lockManager = new LockManager();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            lockManager.setValues(field, value);
+        }
+    }
+
 }

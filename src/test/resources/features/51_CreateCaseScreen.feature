@@ -153,21 +153,68 @@ Feature: 51 Create Case Screen
   @Permissions
   @Functional
   @Negative
-  @EBE000320-1036
-  Scenario Outline: 51-3 User logged with <User Role> can manually create case
-    When I log into NetReveal as "<User Role>"
+  Scenario Outline: 51-3 User logged with <User> can manually create case
+    When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->Create Case"
     When I create a new case with the following data:
-      | field             | value                     |
-      | Name              | AmlInvCreateCase          |
-      | Description       | AmlInvCreateCase          |
-      | Type/Sub-Type     | AML - Suspicious Activity |
-      | Organization Unit | Nordea Bank Denmark       |
+      | field             | value               |
+      | Name              | <Case Name>         |
+      | Description       | Description         |
+      | Type/Sub-Type     | <Type/Sub-Type>     |
+      | Organization Unit | Nordea Bank Denmark |
     Then I assert that I do not see any error or warning message
     And I am on Main Menu
     And I log out
 
+  @EBE000320-1036
     Examples:
-      | User Role        |
-      | AML Investigator |
+      | User             | Case Name             | Type/Sub-Type             |
+      | AML Investigator | AML Investigator Case | AML - Suspicious Activity |
+
+  @EBE000320-1630
+    Examples:
+      | User                            | Case Name                          | Type/Sub-Type |
+      | [TSS L1 Investigator]           | TSS L1 Investigator Case           | WLM           |
+      | [TSS L1 Trainee]                | TSS L1 Trainee Case                | WLM           |
+      | [TSS L2 Investigator]           | TSS L2 Investigator Case           | WLM           |
+      | [TSS L2 Trainee]                | TSS L2 Trainee Case                | WLM           |
+      | [TSS L3 Sanctions Investigator] | TSS L3 Sanctions Investigator Case | WLM           |
+      | [TSS L3 Fraud Investigator]     | TSS L3 Fraud Investigator Case     | WLM           |
+      | [TSS L3 Sanctions Trainee]      | TSS L3 Sanctions Trainee Case      | WLM           |
+      | [TSS L3 Fraud Trainee]          | TSS L3 Fraud Trainee Case          | WLM           |
+
+
+  @ignore
+  @51-4
+  @Positive
+  @ignore
+  @NetReveal
+  @P1
+  Scenario Outline: 51-4 Verify that <User> can see only <Options> in Type/Subtype dropdown on Create Case screen
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Cases->Create Case"
+    Then I assert that "<Options>" options are available on Type/Sub-Type dropdown on Create Case screen
+    And I am on Main Menu
+    And I log out
+
+  @EBE000320-1630
+  @TSSL1Investigator
+  @TSSL1Trainee
+  @TSSL2Investigator
+  @TSSL2Trainee
+  @TSSL3FraudInvestigator
+  @TSSL3SanctionsInvestigator
+  @TSSL3FraudTrainee
+  @TSSL3SanctionsTrainee
+    Examples:
+      | User                            | Options                                    |
+      | [TSS L1 Investigator]           | WLM,Sanctions & PEP,Filtering Transactions |
+      | [TSS L1 Trainee]                | WLM,Sanctions & PEP,Filtering Transactions |
+      | [TSS L2 Investigator]           | WLM,Sanctions & PEP,Filtering Transactions |
+      | [TSS L2 Trainee]                | WLM,Sanctions & PEP,Filtering Transactions |
+      | [TSS L3 Fraud Investigator]     | WLM,Sanctions & PEP,Filtering Transactions |
+      | [TSS L3 Sanctions Investigator] | WLM,Sanctions & PEP,Filtering Transactions |
+      | [TSS L3 Fraud Trainee]          | WLM,Sanctions & PEP,Filtering Transactions |
+      | [TSS L3 Sanctions Trainee]      | WLM,Sanctions & PEP,Filtering Transactions |

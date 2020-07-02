@@ -10,7 +10,7 @@ public class Constants {
 
     public static final String sDefaultAppHostname = "IEDC1NKMDEVV0732";
     public static final String sDefaultAppPort = "9090";
-    public static final String appsLoginURL = "/netreveal/login.do";
+    public static final String appsLoginURL = "/netreveal/loginPerform.do";
 
     public static final String sDefaultPropertyFilePath = "config/environment";
     public static final String sDBConnectionString = "DBConnectionString";

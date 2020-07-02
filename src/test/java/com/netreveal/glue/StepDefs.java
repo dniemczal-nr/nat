@@ -104,6 +104,7 @@ public class StepDefs {
     private GroupDetailsPage groupDetailsPage;
     private GroupsPage groupsPage;
     private InboxPage inboxPage;
+    private LockManagerPage lockManagerPage;
     private LoginPage loginPage;
     private MainMenuPage mainMenuPage;
     private ManageQueuesPage manageQueuesPage;
@@ -3399,5 +3400,69 @@ public class StepDefs {
     public void iDownloadSelectedConfigurationOnAmlScenarioManagerScreen() {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         amlScenarioManagerPage.downloadSelectedConfiguration();
+    }
+
+    @Then("^I assert that \"(.*)\" options are available on Type/Sub-Type dropdown on My Cases screen$")
+    public void iAssertThatOptionsAreAvailableOnTypeSubTypeDropdownOnMyCasesScreen(List<String> expectedOptions) {
+        myActiveCasesPage = MyActiveCasesPage.initMyActiveCasesPage();
+        assertThat(myActiveCasesPage.getTypeSubtypeOptions()).containsExactly(expectedOptions);
+    }
+
+    @Then("^I assert that \"(.*)\" options are available on Type/Sub-Type dropdown on Create Case screen$")
+    public void iAssertThatOptionsAreAvailableOnTypeSubTypeDropdownOnCreateCaseScreen(List<String> expectedOptions) {
+        createCasePage = CreateCasePage.initCreateCasePage();
+        assertThat(createCasePage.getTypeSubtypeOptions()).containsExactly(expectedOptions);
+    }
+
+    @Then("^I assert that \"(.*)\" options are available on Type/Sub-Type dropdown on All Alerts screen$")
+    public void iAssertThatOptionsAreAvailableOnTypeSubTypeDropdownOnAllAlertsScreen(List<String> expectedOptions) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.getTypeSubtypeOptions()).containsExactly(expectedOptions);
+    }
+
+    @Then("^I assert that \"(.*)\" options are available on Type/Sub-Type dropdown on All Cases screen$")
+    public void iAssertThatOptionsAreAvailableOnTypeSubTypeDropdownOnAllCasesScreen(List<String> expectedOptions) {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        assertThat(allCasesPage.getTypeSubtypeOptions()).containsExactly(expectedOptions);
+    }
+
+    @When("^I open the first not locked alert from the search results list on Transaction Worklist screen$")
+    public void iOpenTheFirstNotLockedAlertFromTheSearchResultsListOnTransactionWorklistScreen() {
+        transactionWorklistPage.openUnlockedAlert();
+    }
+
+    @When("^I select first matched associated party on EIM Search Subjects screen$")
+    public void iSelectFirstMatchedAssociatedPartyOnEIMSearchSubjectsScreen() {
+        eimSearchSubjectsPage = EimSearchSubjectsPage.initEimSearchSubjectsPage();
+        eimSearchSubjectsPage.selectFirstMatchedAssociatedParty();
+    }
+
+    @When("^I open new browser tab$")
+    public void iOpenNewBrowserTab() {
+        new Utils().openNewBrowserTab();
+    }
+
+    @When("^I switch to \"(.*)\" browser tab$")
+    public void iSwitchToBrowserTab(int tab) {
+        new Utils().switchToTab(tab);
+    }
+
+    @When("^I check first checkbox on Lock Manager screen$")
+    public void iCheckFirstCheckboxOnLockManagerScreen() {
+        lockManagerPage = LockManagerPage.initLockManagerPage();
+        lockManagerPage.checkFirstRow();
+    }
+
+    @When("^I provide and submit a workflow on Lock Manager screen:$")
+    public void iProvideAndSubmitAWorkflowOnLockManagerScreen(DataTable dataTable) {
+        lockManagerPage = LockManagerPage.initLockManagerPage();
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setLockManager(dataTable.asMaps(String.class, String.class));
+        lockManagerPage.fillWorkflowForm(simpleSupport.getLockManager());
+    }
+
+    @When("^I close browser tab$")
+    public void iCloseBrowserTab() {
+        new Utils().closeTab();
     }
 }

@@ -1,14 +1,16 @@
 package com.netreveal.support.pages;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.Optional;
 
 public class CreateCase {
 
-    private String name = "";
     private String description = "";
+    private String dueDate = LocalDate.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy"));
+    private String name = "";
     private String orgUnit = "";
     private String typeSubType = "";
-    private String dueDate = "";
 
     public void setValues(String field, String value) {
         switch (field) {

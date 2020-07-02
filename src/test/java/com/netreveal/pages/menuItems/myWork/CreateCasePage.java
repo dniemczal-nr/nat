@@ -5,6 +5,8 @@ import com.netreveal.support.pages.CreateCase;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
+import java.util.List;
+
 public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
 
     @FindBy(id = "Save_spanicon")
@@ -65,5 +67,9 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
 
     public int getNumberOfElementsFromOrgUnitDropdown() {
         return utils.getNumberOfDropdownElements(organizationUnitDropdown);
+    }
+
+    public List<String> getTypeSubtypeOptions() {
+        return utils.getDropdownOptionsAsStrings(typeSubTypeDropDown);
     }
 }

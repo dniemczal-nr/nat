@@ -17,11 +17,11 @@ public class LoginHelper {
                 loginPage.loginToNetReveal(Config.getUserDataAdminUsername(),
                         Config.getUserDataAdminPassword(), 3);
                 break;
-            case "AML Investigator":
+            case "aml investigator":
                 loginPage.loginToNetReveal(Config.getUserDataAmlInvestigatorUsername(),
                         Config.getUserDataAmlInvestigatorPassword(), 3);
                 break;
-            case "AML Supervisor":
+            case "aml Supervisor":
                 loginPage.loginToNetReveal(Config.getUserDataAmlSupervisorUsername(),
                         Config.getUserDataAmlSupervisorPassword(), 3);
                 break;

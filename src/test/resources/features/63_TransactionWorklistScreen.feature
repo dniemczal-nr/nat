@@ -134,3 +134,36 @@ Feature: 63 Transaction Worklist Screen
       | Shared                             |
     And I am on Main Menu
     And I log out
+
+  @ignore
+  @63-3
+  @Positive
+  @WLM
+  @Screens
+  @BasePlat
+
+  Scenario Outline: Verify that "<User>" can open alert from Transaction Worklist screen
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->Transaction Worklist"
+    And I search transactions by alert date from: "01/01/2010" on the Transaction Worklist screen
+    And I open the first not locked alert from the search results list on Transaction Worklist screen
+    Then I assert that I do not see any error or warning message
+    And I am on Main Menu
+    And I log out
+  @63-3-1
+    Examples:
+      | User  |
+      | admin |
+
+  @EBE000320-1630
+    Examples:
+      | User                            |
+      | [TSS L1 Investigator]           |
+      | [TSS L1 Trainee]                |
+      | [TSS L2 Investigator]           |
+      | [TSS L2 Trainee]                |
+      | [TSS L3 Sanctions Investigator] |
+      | [TSS L3 Fraud Investigator]     |
+      | [TSS L3 Sanctions Trainee]      |
+      | [TSS L3 Fraud Trainee]          |

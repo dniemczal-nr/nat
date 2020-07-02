@@ -37,8 +37,9 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.time.LocalDate;
-import java.util.NoSuchElementException;
 import java.util.*;
+import java.util.NoSuchElementException;
+import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
 import static com.util.Config.getNordeaQaPassword;
@@ -47,9 +48,8 @@ import static java.lang.Thread.sleep;
 
 public class Utils extends BasePage<Utils> {
 
-    private Waits waits = new Waits();
-
     private Hashtable<String, String> replacementContainer = new Hashtable<>();
+    private Waits waits = new Waits();
 
     public static String prepareListToSqlInStatement(List<String> list) {
         return String.format("('%s')", String.join("','", list));
@@ -603,5 +603,36 @@ public class Utils extends BasePage<Utils> {
 
     public boolean containsName(final List<WebElement> list, final String name) {
         return list.stream().anyMatch(o -> o.getText().contains(name));
+    }
+
+    public List<String> getDropdownOptionsAsStrings(WebElement dropdown, Predicate<String> predicate) {
+        waits.waitForElementToBeClickable(dropdown);
+        return new Select(dropdown).getOptions()
+                .stream()
+                .map(WebElement::getText)
+                .filter(predicate)
+                .collect(Collectors.toList());
+    }
+
+    public List<String> getDropdownOptionsAsStrings(WebElement dropdown) {
+        waits.waitForElementToBeClickable(dropdown);
+        return new Select(dropdown).getOptions()
+                .stream()
+                .map(WebElement::getText)
+                .collect(Collectors.toList());
+    }
+
+    public void openNewBrowserTab() {
+        JavascriptExecutor jse = (JavascriptExecutor) driver;
+        jse.executeScript("window.open()");
+    }
+
+    public void switchToTab(int tab) {
+        ArrayList<String> tabs = new ArrayList<>(driver.getWindowHandles());
+        driver.switchTo().window(tabs.get(tab));
+    }
+
+    public void closeTab() {
+        driver.close();
     }
 }

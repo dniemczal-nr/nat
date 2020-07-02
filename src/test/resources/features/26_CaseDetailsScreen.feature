@@ -258,6 +258,7 @@ Feature: 26 Case Details Screen
     And I provide and submit a search criteria on EIM Search Subjects screen:
       | field         | value    |
       | Customer Type | Personal |
+      | Subject Type  | Customer |
     And I save first matched customer name on EIM Search Subjects screen
     And I select first matched customer and save its id on EIM Search Subjects screen
     Then I assert that the customer with saved name is linked to case on Case Details screen

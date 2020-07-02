@@ -137,3 +137,38 @@ Feature: 49 All Cases Screen
       | Shared                             |
     And I am on Main Menu
     And I log out
+
+
+  @ignore
+  @49-3
+  @Positive
+  @ignore
+  @NetReveal
+  @P1
+  Scenario Outline: 49-3 Verify that <User> can see only <Options> in Type/Subtype dropdown on All Cases screen
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Cases"
+    Then I assert that "<Options>" options are available on Type/Sub-Type dropdown on All Cases screen
+    And I am on Main Menu
+    And I log out
+
+  @EBE000320-1630
+  @TSSL1Investigator
+  @TSSL1Trainee
+  @TSSL2Investigator
+  @TSSL2Trainee
+  @TSSL3FraudInvestigator
+  @TSSL3SanctionsInvestigator
+  @TSSL3FraudTrainee
+  @TSSL3SanctionsTrainee
+    Examples:
+      | User                            | Options                                    |
+      | [TSS L1 Investigator]           | WLM,Sanctions & PEP,Filtering Transactions |
+      | [TSS L1 Trainee]                | WLM,Sanctions & PEP,Filtering Transactions |
+      | [TSS L2 Investigator]           | WLM,Sanctions & PEP,Filtering Transactions |
+      | [TSS L2 Trainee]                | WLM,Sanctions & PEP,Filtering Transactions |
+      | [TSS L3 Fraud Investigator]     | WLM,Sanctions & PEP,Filtering Transactions |
+      | [TSS L3 Sanctions Investigator] | WLM,Sanctions & PEP,Filtering Transactions |
+      | [TSS L3 Fraud Trainee]          | WLM,Sanctions & PEP,Filtering Transactions |
+      | [TSS L3 Sanctions Trainee]      | WLM,Sanctions & PEP,Filtering Transactions |

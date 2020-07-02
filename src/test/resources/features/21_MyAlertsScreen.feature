@@ -333,3 +333,32 @@ Feature: 21 My Alerts Screen
       | View               |
       | Generic            |
       | Watch List Manager |
+
+  @ignore
+  @21-18
+  @WLM
+  @Screens
+  @BasePlat
+  @Positive
+  @NetReveal
+  @P1
+  Scenario Outline: Verify that <User> can open alert from My Alerts screen
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Alerts->My Active Alerts"
+    And I open the first not locked alert from the search results list on My Alerts screen
+    Then I assert that I do not see any error or warning message
+
+  @EBE000320-1630
+    Examples:
+      | User                         |
+      | TSS L1 Investigator          |
+      | TSS L1 Trainee               |
+      | TSS L2 Investigator          |
+      | TSS L2 Trainee               |
+      | TSS L3 SanctionsInvestigator |
+      | TSS L3 FraudInvestigator     |
+      | TSS L3 SanctionsTrainee      |
+      | TSS L3 FraudTrainee          |
+
+
