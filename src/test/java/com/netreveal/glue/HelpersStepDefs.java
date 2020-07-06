@@ -205,8 +205,7 @@ public class HelpersStepDefs extends BasePage<HelpersStepDefs> {
         List<String> subscriptionsList = manageSubscribersPage.getSubscriptions();
         List<String> expectedSubscriptionsList = manageSubscribersPage.getExpectedSubscriptions(username);
 
-        assertThat(subscriptionsList.stream().allMatch(subscription -> expectedSubscriptionsList.stream()
-                .anyMatch(subscription::contains))).isTrue();
+        assertThat(subscriptionsList).containsAllIn(expectedSubscriptionsList);
     }
 
     @When("^I reload queuing and routing configuration from Main Menu$")
