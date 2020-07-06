@@ -352,11 +352,11 @@ public class Config {
     }
 
     public static String getUserDataSepaL3SanctionInvestigatorUsername() {
-        return getProperty(sUserDataSepaL3SanctionInvestigatorUsername, false);
+        return getProperty(sUserDataSepaL3SanctionInvestigatorUsrn, false);
     }
 
     public static String getUserDataSepaL3SanctionInvestigatorPassword() {
-        return getProperty(sUserDataSepaL3SanctionInvestigatorPassword, false);
+        return getProperty(sUserDataSepaL3SanctionInvestigatorPwd, false);
     }
 
     public static String getUserDataSepaL3FraudInvestigatorUsername() {

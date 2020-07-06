@@ -108,8 +108,8 @@ public class Constants {
     public static final String sUserDataSepaL2SupervisorPassword = "userDataSepaL2SupervisorPassword";
     public static final String sUserDataSepaL2TraineeUsername = "userDataSepaL2TraineeUsername";
     public static final String sUserDataSepaL2TraineePassword = "userDataSepaL2TraineePassword";
-    public static final String sUserDataSepaL3SanctionInvestigatorUsername = "userDataSepaL3SanctionInvestigatorUsername";
-    public static final String sUserDataSepaL3SanctionInvestigatorPassword = "userDataSepaL3SanctionInvestigatorPassword";
+    public static final String sUserDataSepaL3SanctionInvestigatorUsrn = "userDataSepaL3SanctionInvestigatorUsername";
+    public static final String sUserDataSepaL3SanctionInvestigatorPwd = "userDataSepaL3SanctionInvestigatorPassword";
     public static final String sUserDataSepaL3FraudInvestigatorUsername = "userDataSepaL3FraudInvestigatorUsername";
     public static final String sUserDataSepaL3FraudInvestigatorPassword = "userDataSepaL3FraudInvestigatorPassword";
     public static final String sUserDataSepaL3SupervisorUsername = "userDataSepaL3SupervisorUsername";
