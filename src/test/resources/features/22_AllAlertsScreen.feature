@@ -677,17 +677,18 @@ Feature: 22 All Alerts Screen
       | Watch List Manager |
 
   @ignore
-  @22-21
+  @22-24
   @Screens
   @Visibility
   @SanctionsView
   @FraudView
   @Positive
+  @Regression
   @Functional
   @NetReveal
   @P2
   @EBE000320-1960
-  Scenario Outline:  22-21 Verify that All Alerts <View> View displays active alerts that contain Outcome Escalate to L3 for a match that was raised on <Check> check
+  Scenario Outline:  22-24 Verify that All Alerts <View> View displays active L3 alerts in status <Status> with a match against <Check> check
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -706,23 +707,37 @@ Feature: 22 All Alerts Screen
     And I log out
 
     Examples:
-      | View      | Check     | Status                  |
-      | Sanctions | sanctions | L3 Awaiting Advice      |
-      | Sanctions | sanctions | L3 Advice Received      |
-      | Sanctions | sanctions | L3 Awaiting Information |
-      | Sanctions | sanctions | L3 Information Received |
-      | Sanctions | sanctions | L3 Pending              |
-      | Sanctions | sanctions | L3 Review Requested     |
+      | View               | Check     | Status                  |
+      | Sanctions          | sanctions | L3 Awaiting Advice      |
+      | Sanctions          | sanctions | L3 Advice Received      |
+      | Sanctions          | sanctions | L3 Awaiting Information |
+      | Sanctions          | sanctions | L3 Information Received |
+      | Sanctions          | sanctions | L3 Pending              |
+      | Sanctions          | sanctions | L3 Review Requested     |
 
-      | Fraud     | sanctions | L3 Awaiting Advice      |
-      | Fraud     | sanctions | L3 Advice Received      |
-      | Fraud     | sanctions | L3 Awaiting Information |
-      | Fraud     | sanctions | L3 Information Received |
-      | Fraud     | sanctions | L3 Pending              |
-      | Fraud     | sanctions | L3 Review Requested     |
+      | Fraud              | NMAL      | L3 Awaiting Advice      |
+      | Fraud              | NMAL      | L3 Advice Received      |
+      | Fraud              | NMAL      | L3 Awaiting Information |
+      | Fraud              | NMAL      | L3 Information Received |
+      | Fraud              | NMAL      | L3 Pending              |
+      | Fraud              | NMAL      | L3 Review Requested     |
+
+      | Watch List Manager | sanctions | L3 Awaiting Advice      |
+      | Watch List Manager | sanctions | L3 Advice Received      |
+      | Watch List Manager | sanctions | L3 Awaiting Information |
+      | Watch List Manager | sanctions | L3 Information Received |
+      | Watch List Manager | sanctions | L3 Pending              |
+      | Watch List Manager | sanctions | L3 Review Requested     |
+
+      | Watch List Manager | NMAL      | L3 Awaiting Advice      |
+      | Watch List Manager | NMAL      | L3 Advice Received      |
+      | Watch List Manager | NMAL      | L3 Awaiting Information |
+      | Watch List Manager | NMAL      | L3 Information Received |
+      | Watch List Manager | NMAL      | L3 Pending              |
+      | Watch List Manager | NMAL      | L3 Review Requested     |
 
   @ignore
-  @22-22
+  @22-25
   @Screens
   @Visibility
   @SanctionsView
@@ -732,7 +747,7 @@ Feature: 22 All Alerts Screen
   @NetReveal
   @P2
   @EBE000320-1960
-  Scenario Outline:  22-22 Verify that All Alerts <View> View does not display active L3 alerts with a match against <Check> check
+  Scenario Outline:  22-25 Verify that All Alerts <View> View does not display active L3 alerts with a match against <Check> check
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -765,7 +780,7 @@ Feature: 22 All Alerts Screen
       | Fraud     | 6     |
 
   @ignore
-  @22-23
+  @22-26
   @Screens
   @Visibility
   @SanctionsView
@@ -775,7 +790,7 @@ Feature: 22 All Alerts Screen
   @NetReveal
   @P2
   @EBE000320-1960
-  Scenario Outline:  22-23 Verify that All Alerts <View> View does not display <Active/Inactive> L1 and L2 alerts and inactive L3 alerts
+  Scenario Outline:  22-26 Verify that All Alerts <View> View does not display <Active/Inactive> alerts in status <Status>
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -817,3 +832,52 @@ Feature: 22 All Alerts Screen
       | Fraud     | Inactive        | L3 Released             |
       | Fraud     | Inactive        | L3 Frozen               |
       | Fraud     | Inactive        | L3 Seized               |
+
+  @ignore
+  @22-27
+  @Screens
+  @Visibility
+  @SanctionsView
+  @FraudView
+  @Positive
+  @Regression
+  @Functional
+  @NetReveal
+  @P2
+  @EBE000320-1960
+  Scenario Outline:  22-27 Verify that All Alerts Watch List Manager View displays <Active/Inactive> alerts in status <Status>
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    Then I assert that currently displayed view equals "Watch List Manager" on All Alerts screen
+    When I provide and submit a search criteria on All Alerts screen:
+      | field                  | value             |
+      | Created Between (From) | 01/01/2018        |
+      | Data Source            | SWIFT_MX_SEPA_IN  |
+      | Type/Sub Type          | WLM               |
+      | Active/Inactive        | <Active/Inactive> |
+      | Status                 | <Status>          |
+    Then I assert that I see at least one alert in Matching Alerts section on All Alerts screen
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | Active/Inactive | Status                  |
+      | Active          | L1 New                  |
+      | Active          | L1 Review Requested     |
+      | Active          | L2 Information Received |
+      | Active          | L2 Pending              |
+      | Active          | L2 Review Requested     |
+      | Inactive        | L1 Close                |
+      | Inactive        | L1 Released             |
+      | Inactive        | L2 Released             |
+      | Inactive        | L3 Released             |
+      | Inactive        | L3 Frozen               |
+      | Inactive        | L3 Seized               |
+      | Active          | L3 Awaiting Advice      |
+      | Active          | L3 Advice Received      |
+      | Active          | L3 Awaiting Information |
+      | Active          | L3 Information Received |
+      | Active          | L3 Pending              |
+      | Active          | L3 Review Requested     |
