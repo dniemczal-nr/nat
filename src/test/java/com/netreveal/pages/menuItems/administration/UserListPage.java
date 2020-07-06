@@ -17,8 +17,7 @@ public class UserListPage extends CommonNetRevealPage<UserListPage> {
     public void searchAndEnterUserDetails(String username) {
         waits.waitForElementVisibility(By.xpath("//table[contains(@id, 'SearchResults')]/tbody/tr[1]"));
         waits.waitForElementToBeClickable(login);
-        login.clear();
-        login.sendKeys(username);
+        utils.fillTextField(login, username);
 
         processingWait();
 
