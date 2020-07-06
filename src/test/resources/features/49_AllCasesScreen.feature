@@ -138,7 +138,6 @@ Feature: 49 All Cases Screen
     And I am on Main Menu
     And I log out
 
-
   @ignore
   @49-3
   @Positive
@@ -172,3 +171,103 @@ Feature: 49 All Cases Screen
       | [TSS L3 Sanctions Investigator] | WLM,Sanctions & PEP,Filtering Transactions |
       | [TSS L3 Fraud Trainee]          | WLM,Sanctions & PEP,Filtering Transactions |
       | [TSS L3 Sanctions Trainee]      | WLM,Sanctions & PEP,Filtering Transactions |
+
+  @EBE000320-1652
+  @TSSL1Investigator
+  @TSSL1Trainee
+  @TSSL2Investigator
+  @TSSL2Trainee
+  @TSSL3FraudInvestigator
+  @TSSL3SanctionsInvestigator
+  @TSSL3FraudTrainee
+  @TSSL3SanctionsTrainee
+    Examples:
+      | User                                      | Options                                    |
+      | [TSS L1 Investigator DK group]            | WLM,Sanctions & PEP,Filtering Transactions |
+      | [TSS L1 Trainee DK group]                 | WLM,Sanctions & PEP,Filtering Transactions |
+      | [TSS L2 Investigator DK group]            | WLM,Sanctions & PEP,Filtering Transactions |
+      | [TSS L2 Trainee DK group]                 | WLM,Sanctions & PEP,Filtering Transactions |
+      | [Fraud Investigations Investigator DK]    | WLM,Sanctions & PEP,Filtering Transactions |
+      | [Sanctions Response Unit Investigator DK] | WLM,Sanctions & PEP,Filtering Transactions |
+      | [TSS L3 Fraud Trainee]                    | WLM,Sanctions & PEP,Filtering Transactions |
+      | [TSS L3 Sanctions Trainee]                | WLM,Sanctions & PEP,Filtering Transactions |
+
+
+  @ignore
+  @49-4
+  @Screens
+  @Visibility
+  @Positive
+  @Functional
+  @NetReveal
+  @P2
+  Scenario Outline: Verify that <User> can open case from All Cases screen
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Cases"
+    And I provide and submit a search criteria on All Cases screen:
+      | field                  | value      |
+      | Created Between (From) | 01/01/2000 |
+    And I open the first not locked case from the search results list on All Cases screen
+    Then I assert that I do not see any error or warning message
+    And I am on Main Menu
+    And I log out
+
+  @EBE000320-1630
+    Examples:
+      | User                           |
+      | [TSS L1 Investigator]          |
+      | [TSS L1 Trainee]               |
+      | [TSS L2 Investigator]          |
+      | [TSS L2 Trainee]               |
+      | [TSS L3 Sanction Investigator] |
+      | [TSS L3 Fraud Investigator]    |
+      | [TSS L3 Sanction Trainee]      |
+      | [TSS L3 Fraud Trainee]         |
+
+
+  @EBE000320-1652
+    Examples:
+      | User                                      |
+      | [TSS L1 Investigator DK group]            |
+      | [TSS L1 Trainee DK group]                 |
+      | [TSS L2 Investigator DK group]            |
+      | [TSS L2 Trainee DK group]                 |
+      | [Sanctions Response Unit Investigator DK] |
+      | [Fraud Investigations Investigator DK]    |
+      | [TSS L3 Sanction Trainee DK group]        |
+      | [TSS L3 Fraud Trainee DK group]           |
+      | [International Units Investigator GB]     |
+      | [International Units Investigator CN]     |
+
+
+  @ignore
+  @49-5
+  @WLM
+  @Screens
+  @BasePlat
+  @Positive
+  @NetReveal
+  @Permissions
+  @P1
+  Scenario Outline: Verify that <User> see only <Options> org units options on All Cases screen
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Cases"
+    Then I assert that I see only "<Options>" options in org unit dropdown on All Cases screen
+    And I am on Main Menu
+    And I log out
+
+  @EBE000320-1652
+    Examples:
+      | User                                      | Options             |
+      | [TSS L1 Investigator DK group]            | Nordea Bank Denmark |
+      | [TSS L1 Trainee DK group]                 | Nordea Bank Denmark |
+      | [TSS L2 Investigator DK group]            | Nordea Bank Denmark |
+      | [TSS L2 Trainee DK group]                 | Nordea Bank Denmark |
+      | [Sanctions Response Unit Investigator DK] | Nordea Bank Denmark |
+      | [Fraud Investigations Investigator DK]    | Nordea Bank Denmark |
+      | [TSS L3 Sanctions Trainee DK group]       | Nordea Bank Denmark |
+      | [TSS L3 Fraud Trainee DK group]           | Nordea Bank Denmark |
+      | [International Units Investigator GB]     | Nordea Bank Denmark |
+      | [International Units Investigator CN]     | Nordea Bank Denmark |

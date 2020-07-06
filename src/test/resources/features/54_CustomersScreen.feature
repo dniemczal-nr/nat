@@ -68,3 +68,30 @@ Feature: 54 Customers Screen
       | Shared                             |
     And I am on Main Menu
     And I log out
+
+  @ignore
+  @54-2
+  @Screens
+  @BasePlat
+  @Positive
+  @NetReveal
+  @Permissions
+  @P1
+  Scenario Outline: Verify that <User> see only <Options> org units options on Customer search screen
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Back Office->Subjects->Customers"
+    Then I assert that I see only "<Options>" options in org unit dropdown on Customer search screen
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | User                                      | Options             |
+      | [TSS L2 Investigator DK group]            | Nordea Bank Denmark |
+      | [TSS L2 Trainee DK group]                 | Nordea Bank Denmark |
+      | [Sanctions Response Unit Investigator DK] | Nordea Bank Denmark |
+      | [Fraud Investigations Investigator DK]    | Nordea Bank Denmark |
+      | [TSS L3 Sanctions Trainee DK group]       | Nordea Bank Denmark |
+      | [TSS L3 Fraud Trainee DK group]           | Nordea Bank Denmark |
+      | [International Units Investigator GB]     | Nordea Bank Denmark |
+      | [International Units Investigator CN]     | Nordea Bank Denmark |

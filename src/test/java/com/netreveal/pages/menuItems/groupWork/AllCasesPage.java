@@ -15,10 +15,10 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     private WebElement searchButton;
 
     @FindBy(xpath = "//select[contains(@name, \"DOMAIN_ID\")]")
-    private WebElement typeSubTypeDropDown;
+    private WebElement typeSubTypeDropdown;
 
     @FindBy(xpath = "//select[contains(@name, \"ORGUNIT_ID\")]")
-    private WebElement organizationUnitDropDown;
+    private WebElement organizationUnitDropdown;
 
     @FindBy(xpath = "//a[contains(@id, \"SearchOtherAttributes\") and img[contains(@src, \"plus\")]]")
     private WebElement revealSuppAttrButton;
@@ -116,10 +116,10 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
         }
         utils.fillTextField(caseNameTextbox, allCases.getCaseName());
         utils.fillTextField(caseIdentifierTextbox, allCases.getCaseIdentifier());
-        utils.selectElementByVisibleText(typeSubTypeDropDown, allCases.getTypeSubType());
+        utils.selectElementByVisibleText(typeSubTypeDropdown, allCases.getTypeSubType());
         utils.fillTextField(createdBetweenFromTextbox, allCases.getCreatedBetweenFrom());
         utils.selectElementByVisibleText(statusDropDown, allCases.getStatus());
-        utils.selectElementByVisibleText(organizationUnitDropDown, allCases.getOrgUnit());
+        utils.selectElementByVisibleText(organizationUnitDropdown, allCases.getOrgUnit());
     }
 
     private boolean isCaseUnlocked(WebElement row) {
@@ -175,18 +175,18 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     }
 
     public void chooseElementFromOrgUnit(String value) {
-        utils.selectElementByVisibleText(organizationUnitDropDown, value);
+        utils.selectElementByVisibleText(organizationUnitDropdown, value);
     }
 
     public int getNumberOfElementsFromOrgUnitDropdown() {
-        return utils.getNumberOfDropdownElements(organizationUnitDropDown);
+        return utils.getNumberOfDropdownElements(organizationUnitDropdown);
     }
 
     public void locateOrgUnitDropdown() {
         if (utils.isElementPresent(revealSuppAttrButton)) {
             revealSuppAttrButton.click();
         }
-        waits.waitForElementToBeClickable(organizationUnitDropDown);
+        waits.waitForElementToBeClickable(organizationUnitDropdown);
     }
 
     public void showOrgUnitColumn() {
@@ -229,6 +229,13 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
         if (utils.isElementPresent(revealSuppAttrButton)) {
             revealSuppAttrButton.click();
         }
-        return utils.getDropdownOptionsAsStrings(typeSubTypeDropDown, (option) -> !option.isEmpty());
+        return utils.getDropdownOptionsAsStrings(typeSubTypeDropdown, (option) -> !option.isEmpty());
+    }
+
+    public List<String> getOrganizationUnitDropdownOptions() {
+        if (utils.isElementPresent(revealSuppAttrButton)) {
+            revealSuppAttrButton.click();
+        }
+        return utils.getDropdownOptionsAsStrings(organizationUnitDropdown, (option) -> !option.isEmpty());
     }
 }

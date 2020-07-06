@@ -34,3 +34,15 @@ Feature: 69 Associated Parties Details Screen
       | [TSS L3 Fraud Investigator]     |
       | [TSS L3 Sanctions Trainee]      |
       | [TSS L3 Fraud Trainee]          |
+
+  @EBE000320-1652
+    Examples:
+      | User                                      |
+      | [TSS L2 Investigator DK group]            |
+      | [TSS L2 Trainee DK group]                 |
+      | [Sanctions Response Unit Investigator DK] |
+      | [Fraud Investigations Investigator DK]    |
+      | [TSS L3 Sanction Trainee DK group]        |
+      | [TSS L3 Fraud Trainee DK group]           |
+      | [International Units Investigator GB]     |
+      | [International Units Investigator CN]     |

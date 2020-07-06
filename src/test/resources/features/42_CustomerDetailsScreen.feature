@@ -80,6 +80,11 @@ Feature: 42 Customer Details Screen
     And I select first matched customer and save its id on EIM Search Subjects screen
     Then I assert that I do not see any error or warning message
 
+  @42-2-1
+    Examples:
+      | User  |
+      | admin |
+
   @EBE000320-1630
     Examples:
       | User                            |
@@ -90,7 +95,14 @@ Feature: 42 Customer Details Screen
       | [TSS L3 Sanctions Trainee]      |
       | [TSS L3 Fraud Trainee]          |
 
-  @42-2-1
+  @EBE000320-1652
     Examples:
-      | User  |
-      | admin |
+      | User                                      |
+      | [TSS L2 Investigator DK group]            |
+      | [TSS L2 Trainee DK group]                 |
+      | [Sanctions Response Unit Investigator DK] |
+      | [Fraud Investigations Investigator DK]    |
+      | [TSS L3 Sanction Trainee DK group]        |
+      | [TSS L3 Fraud Trainee DK group]           |
+      | [International Units Investigator GB]     |
+      | [International Units Investigator CN]     |

@@ -10,7 +10,6 @@ import org.openqa.selenium.support.FindBys;
 import java.util.List;
 
 public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> {
-
     @FindBy(xpath = "//span[contains(@id, 'EIM_buttonSection_14_context_alertEIM_Toolbar_Item_ContextSwitch_Alert')]")
     private WebElement viewButton;
 
@@ -45,7 +44,7 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
     private WebElement alertSourceDropDown;
 
     @FindBy(xpath = "//select[contains(@id, 'AlertsSearch__ORGUNIT_ID')]")
-    private WebElement organizationUnitDropDown;
+    private WebElement organizationUnitDropdown;
 
     @FindBy(xpath = "//input[@name='SCENARIO']")
     private WebElement scenarioTextboxGeneric;
@@ -145,7 +144,7 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
     @FindBy(xpath = "//a[contains(@id, 'Linked')]//img[contains(@src, 'plus')]")
     private WebElement revealLinkedToButton;
 
-    @FindBy(xpath = "//a[contains(@id, 'SupplementaryAttr')]//img[contains(@src, 'plus')]")
+    @FindBy(xpath = "//a[contains(@id, 'SupplementaryAttr')]//img[contains(@src, 'plus')]")
     private WebElement revealSuppAttrButton;
 
     @FindBy(xpath = "//input[contains(@class, \"ui-widget\") and contains(@title, \"Organization Unit\")]")
@@ -346,6 +345,7 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
 
 
     private void openSupplementaryAttributesSection() {
+        waits.waitForElementVisibility(supplementaryAttributesLabel);
         if (utils.isElementPresent(revealSuppAttrButton)) {
             revealSuppAttrButton.click();
         }
@@ -462,5 +462,12 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
                 found = true;
             }
         }
+    }
+
+    public List<String> getOrganizationUnitDropdownOptions() {
+        utils.maximiseSection(searchMyAlertsSection);
+        openSupplementaryAttributesSection();
+        waits.waitForElementVisibility(organizationUnitDropdown);
+        return utils.getDropdownOptionsAsStrings(organizationUnitDropdown, (option) -> !option.isEmpty());
     }
 }

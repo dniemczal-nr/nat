@@ -3465,4 +3465,40 @@ public class StepDefs {
     public void iCloseBrowserTab() {
         new Utils().closeTab();
     }
+
+    @Then("^I assert that I see only \"(.*)\" options in org unit dropdown on My Alerts screen$")
+    public void iAssertThatISeeOnlyOptionsInOrgUnitDropdownOnMyAlertsScreen(List<String> expected) {
+        myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
+        assertThat(myActiveAlertsPage.getOrganizationUnitDropdownOptions()).containsExactlyElementsIn(expected);
+    }
+
+    @Then("^I assert that I see only \"(.*)\" options in org unit dropdown on All Alerts screen$")
+    public void iAssertThatISeeOnlyOptionsInOrgUnitDropdownOnAllAlertsScreen(List<String> expected) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.getOrganizationUnitDropdownOptions()).containsExactlyElementsIn(expected);
+    }
+
+    @Then("^I assert that I see only \"(.*)\" options in org unit dropdown on All Cases screen$")
+    public void iAssertThatISeeOnlyOptionsInOrgUnitDropdownOnAllCasesScreen(List<String> expected) {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        assertThat(allCasesPage.getOrganizationUnitDropdownOptions()).containsExactlyElementsIn(expected);
+    }
+
+    @Then("^I assert that I see only \"(.*)\" options in org unit dropdown on Create Case screen$")
+    public void iAssertThatISeeOnlyOptionsInOrgUnitDropdownOnCreateCaseScreen(List<String> expected) {
+        createCasePage = CreateCasePage.initCreateCasePage();
+        assertThat(createCasePage.getOrganizationUnitDropdownOptions()).containsExactlyElementsIn(expected);
+    }
+
+    @Then("^I assert that I see only \"(.*)\" options in org unit dropdown on Customer search screen$")
+    public void iAssertThatISeeOnlyOptionsInOrgUnitDropdownOnCustomerSearchScreen(List<String> expected) {
+        eimSearchSubjectsPage = EimSearchSubjectsPage.initEimSearchSubjectsPage();
+        assertThat(eimSearchSubjectsPage.getOrganizationUnitDropdownOptions()).containsExactlyElementsIn(expected);
+    }
+
+    @Then("^I assert that I see only \"(.*)\" options in org unit dropdown on Transaction Worklist screen$")
+    public void iAssertThatISeeOnlyOptionsInOrgUnitDropdownOnTransactionWorklistScreen(List<String> expected) {
+        transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
+        assertThat(transactionWorklistPage.getListOfElementsFromOrgUnitDropdown()).containsExactlyElementsIn(expected);
+    }
 }

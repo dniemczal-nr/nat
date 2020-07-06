@@ -141,7 +141,6 @@ Feature: 63 Transaction Worklist Screen
   @WLM
   @Screens
   @BasePlat
-
   Scenario Outline: Verify that "<User>" can open alert from Transaction Worklist screen
     When I log into NetReveal as "<User>"
     And I am on Main Menu
@@ -151,10 +150,6 @@ Feature: 63 Transaction Worklist Screen
     Then I assert that I do not see any error or warning message
     And I am on Main Menu
     And I log out
-  @63-3-1
-    Examples:
-      | User  |
-      | admin |
 
   @EBE000320-1630
     Examples:
@@ -167,3 +162,47 @@ Feature: 63 Transaction Worklist Screen
       | [TSS L3 Fraud Investigator]     |
       | [TSS L3 Sanctions Trainee]      |
       | [TSS L3 Fraud Trainee]          |
+
+  @EBE000320-1652
+    Examples:
+      | User                                      |
+      | [TSS L1 Investigator DK group]            |
+      | [TSS L1 Trainee DK group]                 |
+      | [TSS L2 Investigator DK group]            |
+      | [TSS L2 Trainee DK group]                 |
+      | [Sanctions Response Unit Investigator DK] |
+      | [Fraud Investigations Investigator DK]    |
+      | [TSS L3 Sanction Trainee DK group]        |
+      | [TSS L3 Fraud Trainee DK group]           |
+      | [International Units Investigator GB]     |
+      | [International Units Investigator CN]     |
+
+  @ignore
+  @63-4
+  @Screens
+  @BasePlat
+  @Positive
+  @NetReveal
+  @Permissions
+  @P1
+  Scenario Outline: Verify that <User> see only <Options> org units options on Transaction Worklist screen
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->Transation Worklist"
+    Then I assert that I see only "<Options>" options in org unit dropdown on Transaction Worklist screen
+    And I am on Main Menu
+    And I log out
+
+  @EBE000320-1652
+    Examples:
+      | User                                      |
+      | [TSS L1 Investigator DK group]            |
+      | [TSS L1 Trainee DK group]                 |
+      | [TSS L2 Investigator DK group]            |
+      | [TSS L2 Trainee DK group]                 |
+      | [Sanctions Response Unit Investigator DK] |
+      | [Fraud Investigations Investigator DK]    |
+      | [TSS L3 Sanction Trainee DK group]        |
+      | [TSS L3 Fraud Trainee DK group]           |
+      | [International Units Investigator GB]     |
+      | [International Units Investigator CN]     |

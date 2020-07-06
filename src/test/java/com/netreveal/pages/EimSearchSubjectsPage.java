@@ -5,6 +5,8 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
+import java.util.List;
+
 import static com.netreveal.support.ScenarioDataContainer.Property.customerId;
 import static com.netreveal.support.ScenarioDataContainer.Property.customerName;
 
@@ -32,6 +34,9 @@ public class EimSearchSubjectsPage extends CommonNetRevealPage<EimSearchSubjects
 
     @FindBy(xpath = "//span[contains(text(), 'Supp')]/../a")
     private WebElement supplementaryAttributes;
+
+    @FindBy(xpath = "//select[contains(@id, 'ORGUNIT')]")
+    private WebElement orgunitDropdown;
 
     public static EimSearchSubjectsPage initEimSearchSubjectsPage() {
         return new EimSearchSubjectsPage().get();
@@ -96,5 +101,11 @@ public class EimSearchSubjectsPage extends CommonNetRevealPage<EimSearchSubjects
         if (utils.isElementPresent(supplementaryAttributes.findElement(By.xpath("./img[contains(@src, 'plus')]")))) {
             supplementaryAttributes.click();
         }
+    }
+
+    public List<String> getOrganizationUnitDropdownOptions() {
+        openSupplementaryAttributesSection();
+        waits.waitForElementVisibility(orgunitDropdown);
+        return utils.getDropdownOptionsAsStrings(orgunitDropdown, (option) -> !option.isEmpty());
     }
 }

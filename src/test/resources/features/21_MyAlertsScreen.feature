@@ -361,4 +361,57 @@ Feature: 21 My Alerts Screen
       | TSS L3 SanctionsTrainee      |
       | TSS L3 FraudTrainee          |
 
+  @EBE000320-1652
+    Examples:
+      | User                                    |
+      | TSS L1 Investigator DK group            |
+      | TSS L1 Trainee DK group                 |
+      | TSS L2 Investigator DK group            |
+      | TSS L2 Trainee DK group                 |
+      | Sanctions Response Unit Investigator DK |
+      | Fraud Investigations Investigator DK    |
+      | TSS L3 Sanction Trainee DK group        |
+      | TSS L3 Fraud Trainee DK group           |
+      | International Units Investigator GB     |
+      | International Units Investigator CN     |
 
+  @ignore
+  @21-19
+  @WLM
+  @Screens
+  @BasePlat
+  @Positive
+  @NetReveal
+  @Permissions
+  @P1
+  Scenario Outline: Verify that <User> see only <Options> org unit options on My Alerts screen
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Alerts->My Active Alerts"
+    Then I assert that I see only "<Options>" options in org unit dropdown on My Alerts screen
+    And I am on Main Menu
+    And I log out
+
+  @TSSL1Investigator
+  @TSSL1Trainee
+  @TSSL2Investigator
+  @TSSL2Trainee
+  @TSSL3SanctionsInvestigator
+  @TSSL3FraudInvestigator
+  @TSSL3SanctionsTrainee
+  @TSSL3FraudTrainee
+  @InternationalUnitsInvestigatorGB
+  @InternationalUnitsInvestigatorCN
+  @EBE000320-1652
+    Examples:
+      | User                                    | Options             |
+      | TSS L1 Investigator DK group            | Nordea Bank Denmark |
+      | TSS L1 Trainee DK group                 | Nordea Bank Denmark |
+      | TSS L2 Investigator DK group            | Nordea Bank Denmark |
+      | TSS L2 Trainee DK group                 | Nordea Bank Denmark |
+      | Sanctions Response Unit Investigator DK | Nordea Bank Denmark |
+      | Fraud Investigations Investigator DK    | Nordea Bank Denmark |
+      | TSS L3 Sanctions Trainee DK group       | Nordea Bank Denmark |
+      | TSS L3 Fraud Trainee DK group           | Nordea Bank Denmark |
+      | International Units Investigator GB     | Nordea Bank Denmark |
+      | International Units Investigator CN     | Nordea Bank Denmark |

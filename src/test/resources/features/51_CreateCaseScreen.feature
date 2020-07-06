@@ -184,6 +184,19 @@ Feature: 51 Create Case Screen
       | [TSS L3 Sanctions Trainee]      | TSS L3 Sanctions Trainee Case      | WLM           |
       | [TSS L3 Fraud Trainee]          | TSS L3 Fraud Trainee Case          | WLM           |
 
+  @EBE000320-1652
+    Examples:
+      | User                                      | Case Name                                    | Type/Sub-Type |
+      | [TSS L1 Investigator DK group]            | TSS L1 Investigator Case                     | WLM           |
+      | [TSS L1 Trainee DK group]                 | TSS L1 Trainee DK group Case                 | WLM           |
+      | [TSS L2 Investigator DK group]            | TSS L2 Investigator DK Case                  | WLM           |
+      | [TSS L2 Trainee DK group]                 | TSS L2 Trainee DK Case                       | WLM           |
+      | [Sanctions Response Unit Investigator DK] | Sanctions Response Unit Investigator DK Case | WLM           |
+      | [Fraud Investigations Investigator DK]    | Fraud Response Unit Investigator DK Case     | WLM           |
+      | [TSS L3 Sanction Trainee DK group]        | TSS L3 Sanction Trainee DK Case              | WLM           |
+      | [TSS L3 Fraud Trainee DK group]           | TSS L3 Fraud Trainee DK Case                 | WLM           |
+      | [International Units Investigator GB]     | International Units Investigator GB Case     | WLM           |
+      | [International Units Investigator CN]     | International Units Investigator CN Case     | WLM           |
 
   @ignore
   @51-4
@@ -218,3 +231,45 @@ Feature: 51 Create Case Screen
       | [TSS L3 Sanctions Investigator] | WLM,Sanctions & PEP,Filtering Transactions |
       | [TSS L3 Fraud Trainee]          | WLM,Sanctions & PEP,Filtering Transactions |
       | [TSS L3 Sanctions Trainee]      | WLM,Sanctions & PEP,Filtering Transactions |
+
+  @EBE000320-1652
+    Examples:
+      | User                         | Options                                    |
+      | [TSSL1Investigator]          | WLM,Sanctions & PEP,Filtering Transactions |
+      | [TSSL1Trainee]               | WLM,Sanctions & PEP,Filtering Transactions |
+      | [TSSL2Investigator]          | WLM,Sanctions & PEP,Filtering Transactions |
+      | [TSSL2Trainee]               | WLM,Sanctions & PEP,Filtering Transactions |
+      | [TSSL3FraudInvestigator]     | WLM,Sanctions & PEP,Filtering Transactions |
+      | [TSSL3SanctionsInvestigator] | WLM,Sanctions & PEP,Filtering Transactions |
+      | [TSSL3FraudTrainee]          | WLM,Sanctions & PEP,Filtering Transactions |
+      | [TSSL3SanctionsTrainee]      | WLM,Sanctions & PEP,Filtering Transactions |
+
+  @ignore
+  @51-5
+  @Screens
+  @BasePlat
+  @Positive
+  @NetReveal
+  @Permissions
+  @P1
+  Scenario Outline: Verify that <User> see only <Options> org units options on Create Case screen
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Cases->Create Case"
+    Then I assert that I see only "<Options>" options in org unit dropdown on Create Case screen
+    And I am on Main Menu
+    And I log out
+
+  @EBE000320-1652
+    Examples:
+      | User                                      | Options             |
+      | [TSS L1 Investigator DK group]            | Nordea Bank Denmark |
+      | [TSS L1 Trainee DK group]                 | Nordea Bank Denmark |
+      | [TSS L2 Investigator DK group]            | Nordea Bank Denmark |
+      | [TSS L2 Trainee DK group]                 | Nordea Bank Denmark |
+      | [Sanctions Response Unit Investigator DK] | Nordea Bank Denmark |
+      | [Fraud Investigations Investigator DK]    | Nordea Bank Denmark |
+      | [TSS L3 Sanctions Trainee DK group]       | Nordea Bank Denmark |
+      | [TSS L3 Fraud Trainee DK group]           | Nordea Bank Denmark |
+      | [International Units Investigator GB]     | Nordea Bank Denmark |
+      | [International Units Investigator CN]     | Nordea Bank Denmark |

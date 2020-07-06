@@ -169,3 +169,74 @@ Feature: 50 My Cases Screen
       | [TSS L3 Sanctions Investigator] | WLM,Sanctions & PEP,Filtering Transactions |
       | [TSS L3 Fraud Trainee]          | WLM,Sanctions & PEP,Filtering Transactions |
       | [TSS L3 Sanctions Trainee]      | WLM,Sanctions & PEP,Filtering Transactions |
+
+  @EBE000320-1652
+    Examples:
+      | User                                      | Options                                    |
+      | [TSS L1 Investigator DK group]            | WLM,Sanctions & PEP,Filtering Transactions |
+      | [TSS L1 Trainee DK group]                 | WLM,Sanctions & PEP,Filtering Transactions |
+      | [TSS L2 Investigator DK group]            | WLM,Sanctions & PEP,Filtering Transactions |
+      | [TSS L2 Trainee DK group]                 | WLM,Sanctions & PEP,Filtering Transactions |
+      | [Fraud Investigations Investigator DK]    | WLM,Sanctions & PEP,Filtering Transactions |
+      | [Sanctions Response Unit Investigator DK] | WLM,Sanctions & PEP,Filtering Transactions |
+      | [TSS L3 Fraud Trainee DK group]           | WLM,Sanctions & PEP,Filtering Transactions |
+      | [TSS L3 Sanctions Trainee DK group]       | WLM,Sanctions & PEP,Filtering Transactions |
+
+
+  @ignore
+  @50-4
+  @Screens
+  @Visibility
+  @Positive
+  @Functional
+  @NetReveal
+  @P2
+  Scenario Outline: Verify that <User> can open case from My Cases screen
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Cases->Create Case"
+    And I create a new case with the following data:
+      | field             | value                  |
+      | Name              | [Test Case]            |
+      | Description       | Description            |
+      | Type/Sub-Type     | Filtering Transactions |
+      | Organization Unit | Nordea Bank Denmark    |
+    And In Key Actions section I click on "Assign" button on Case Details screen
+    And I search for "<User>%" Name in Find User section on EIM Search User screen
+    And I choose first matched user on EIM Search User screen
+    Then I populate mandatory fields on Action Comment Section and click Save button
+    And I am on Main Menu
+    And I log out
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Cases->My Active Cases"
+    And I open the first not locked case from the search results list on My Cases screen
+    Then I assert that I do not see any error or warning message
+    And I am on Main Menu
+    And I log out
+
+  @EBE000320-1630
+    Examples:
+      | User                           |
+      | [TSS L1 Investigator]          |
+      | [TSS L1 Trainee]               |
+      | [TSS L2 Investigator]          |
+      | [TSS L2 Trainee]               |
+      | [TSS L3 Sanction Investigator] |
+      | [TSS L3 Fraud Investigator]    |
+      | [TSS L3 Sanction Trainee]      |
+      | [TSS L3 Fraud Trainee]         |
+
+  @EBE000320-1652
+    Examples:
+      | User                                      |
+      | [TSS L1 Investigator DK group]            |
+      | [TSS L1 Trainee DK group]                 |
+      | [TSS L2 Investigator DK group]            |
+      | [TSS L2 Trainee DK group]                 |
+      | [Sanctions Response Unit Investigator DK] |
+      | [Fraud Investigations Investigator DK]    |
+      | [TSS L3 Sanction Trainee DK group]        |
+      | [TSS L3 Fraud Trainee DK group]           |
+      | [International Units Investigator GB]     |
+      | [International Units Investigator CN]     |
