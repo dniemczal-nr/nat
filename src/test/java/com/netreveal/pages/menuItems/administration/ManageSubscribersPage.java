@@ -71,8 +71,7 @@ public class ManageSubscribersPage extends CommonNetRevealPage<ManageSubscribers
         userNameField.sendKeys(userCredentials);
         clickSearchButton();
 
-        By xpath = By.xpath("//table[@id = 'wqr_matching_users_section_listTable']"
-                + "//a[text() = '" + userCredentials + "']");
+        By xpath = By.xpath("//a[text() = '" + userCredentials + "']");
         waits.waitForElementToBeClickableAndClick(xpath);
     }
 
