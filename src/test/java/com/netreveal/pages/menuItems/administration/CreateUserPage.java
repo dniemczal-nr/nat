@@ -54,34 +54,6 @@ public class CreateUserPage extends CommonNetRevealPage<CreateUserPage> {
         user.fillTextField(lastNameField, user.getLastName());
     }
 
-    /**
-    * Overloaded method to be used by UsersCreation.feature
-    */
-    public void fillUserFields(
-            String login, String password, String confirmPassword, String firstName, String lastName) {
-        waits.waitForElementVisibility(saveButton);
-        loginField.sendKeys(login);
-
-        try {
-            Thread.sleep(500);
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
-        waits.waitForElementToBeClickableAndClick(passwordField);
-        passwordField.sendKeys(password);
-
-        try {
-            Thread.sleep(500);
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
-        waits.waitForElementToBeClickableAndClick(confirmPasswordField);
-        confirmPasswordField.sendKeys(confirmPassword);
-
-        firstNameField.sendKeys(firstName);
-        lastNameField.sendKeys(lastName);
-    }
-
     public void clickSaveButton() {
         waits.waitForElementToBeClickableAndClick(saveButton);
     }

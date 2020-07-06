@@ -138,7 +138,7 @@ public class HelpersStepDefs extends BasePage<HelpersStepDefs> {
         simpleSupport.setUser(map);
 
         createUserPage = CreateUserPage.initCreateUserPage();
-        createUserPage.fillUserFields(username, password, confirmPassword, firstName, lastName);
+        createUserPage.fillUserFields(simpleSupport.getUser());
         createUserPage.checkNeverDisabledCheckbox();
         createUserPage.setEnglishLanguage();
         createUserPage.chooseHomePage(homePageNo);
