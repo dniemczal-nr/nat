@@ -481,8 +481,8 @@ Feature: 60 Group Details Screen
     And I open menu item: "Administration->Authentication->Groups"
     And I select a group with name: "<Group>" on the Groups screen
     Then I assert that the following roles are present in the Roles tab on the Group Details screen:
-      | Role   | Domain   | Organization Unit    |
-      | <Role> | <Domain> | <Organization Unit > |
+      | Role   | Domain   | Organization Unit   |
+      | <Role> | <Domain> | <Organization Unit> |
 
     Examples:
       | Group                                   | Role                     | Domain                | Organization Unit |
