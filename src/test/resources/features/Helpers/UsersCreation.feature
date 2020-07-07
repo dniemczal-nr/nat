@@ -13,7 +13,14 @@ Feature: Creates users and assign to them groups and queues
   @CreateUserAndAddGroups
   Scenario Outline: Create "<Username>" user and assign appropriate groups for that user
     When I open menu item: "Administration->Authentication->Create User"
-    And I fill and submit fields "<Username>", "<Password>", "<Confirm Password>", "<First Name>", "<Last Name>", "<Home Page>" on Create User page
+    And I fill and submit fields on Create User page:
+      | field            | value              |
+      | Username         | <Username>         |
+      | Password         | <Password>         |
+      | Confirm Password | <Confirm Password> |
+      | First Name       | <First Name>       |
+      | Last Name        | <Last Name>        |
+      | Home Page        | <Home Page>        |
     When I am on Main Menu
     And I open menu item: "Administration->Authentication->Users"
     And I search and open user details for "<Username>" on User List page
@@ -28,7 +35,11 @@ Feature: Creates users and assign to them groups and queues
   @SubscribeForQueuesAndSetPriorities
   Scenario Outline: Assign appropriate queues for "<Username>" user
     When I open menu item: "Administration->Queuing and Routing->Manage Subscribers"
-    And I set user using "<Username>", "<First Name>", "<Last Name>" fields
+    And I set user using fields:
+      | field      | value        |
+      | Username   | <Username>   |
+      | First Name | <First Name> |
+      | Last Name  | <Last Name>  |
     And I search for user and click search button on Manage Subscribers page
     And I subscribe queues for "<Username>" user on Manage Subscribers page
     Then I assert that "<Username>" user is subscribed to correct queues on Manage Subscribers page

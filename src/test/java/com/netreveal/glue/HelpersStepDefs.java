@@ -17,9 +17,6 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 
 import java.util.List;
-import java.util.Map;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
 import static com.google.common.truth.Truth.assertThat;
 
@@ -123,25 +120,26 @@ public class HelpersStepDefs extends BasePage<HelpersStepDefs> {
         }
     }
 
-    @When("^I fill and submit fields \"(.*)\", \"(.*)\", \"(.*)\", \"(.*)\", \"(.*)\", \"(.*)\" on Create User page$")
-    public void iFillAndSubmitFieldsOnCreateUserPage(
-            String username, String password, String confirmPassword, String firstName, String lastName,
-            String homePageNo) {
-        Map<String, String> map = Stream.of(new String[][]{
-                {"Username", username},
-                {"Password", password},
-                {"Confirm Password", confirmPassword},
-                {"First Name", firstName},
-                {"Last Name", lastName},
-        }).collect(Collectors.toMap(data -> data[0], data -> data[1]));
-        simpleSupport = new SimpleSupport();
-        simpleSupport.setUser(map);
+    @When("^I fill and submit fields on Create User page:$")
+    public void iFillAndSubmitFieldsOnCreateUserPage(DataTable dataTable) {
+        //Map<String, String> map = Stream.of(new String[][]{
+        //        {"Username", username},
+        //        {"Password", password},
+        //        {"Confirm Password", confirmPassword},
+        //        {"First Name", firstName},
+        //        {"Last Name", lastName},
+        //        {"Home Page", homePageNo}
+        //}).collect(Collectors.toMap(data -> data[0], data -> data[1]));
+        //simpleSupport = new SimpleSupport();
+        //simpleSupport.setUser(map);
 
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setUser(dataTable.asMap(String.class, String.class));
         createUserPage = CreateUserPage.initCreateUserPage();
         createUserPage.fillUserFields(simpleSupport.getUser());
         createUserPage.checkNeverDisabledCheckbox();
         createUserPage.setEnglishLanguage();
-        createUserPage.chooseHomePage(homePageNo);
+        createUserPage.chooseHomePage(simpleSupport.getUser().getHomePage());
         createUserPage.clickSaveButton();
     }
 
@@ -177,15 +175,10 @@ public class HelpersStepDefs extends BasePage<HelpersStepDefs> {
         userDetailsPage.assignGroupsToUser(username);
     }
 
-    @When("^I set user using \"(.*)\", \"(.*)\", \"(.*)\" fields$")
-    public void iSetUserUsingFields(String username, String firstName, String lastName) {
-        Map<String, String> map = Stream.of(new String[][]{
-                {"Username", username},
-                {"First Name", firstName},
-                {"Last Name", lastName},
-        }).collect(Collectors.toMap(data -> data[0], data -> data[1]));
+    @When("^I set user using fields:$")
+    public void iSetUserUsingFields(DataTable dataTable) {
         simpleSupport = new SimpleSupport();
-        simpleSupport.setUser(map);
+        simpleSupport.setUser(dataTable.asMap(String.class, String.class));
     }
 
     @When("^I search for user and click search button on Manage Subscribers page$")

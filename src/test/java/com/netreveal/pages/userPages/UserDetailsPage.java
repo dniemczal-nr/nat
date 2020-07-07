@@ -4,9 +4,7 @@ import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.Waits;
 import com.netreveal.support.pages.User;
 import org.openqa.selenium.By;
-import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.FindBys;
 import org.openqa.selenium.support.ui.Select;
@@ -159,30 +157,21 @@ public class UserDetailsPage extends CommonNetRevealPage<UserDetailsPage> {
         List<String> listOfGroups = new ArrayList<>();
         assignedGroups.forEach(webElement -> listOfGroups.add(webElement.getText()));
 
-        Actions action = new Actions(driver);
-        action.keyDown(Keys.LEFT_CONTROL);
         for (String element : listOfGroups) {
             By groupXpath = By.xpath(
                     "//select[@name = 'LIST_TO']/option[text() = '" + element + "']");
             waits.waitForElementToBeClickableAndClick(groupXpath);
+            waits.waitForElementToBeClickableAndClick(moveToLeftButton);
         }
-        action.keyUp(Keys.LEFT_CONTROL);
-
-        waits.waitForElementToBeClickableAndClick(moveToLeftButton);
     }
 
     private void moveGroupsToMemberOfColumnAndSave(List<String> listOfStrings) {
-        Actions action = new Actions(driver);
-
-        action.keyDown(Keys.LEFT_CONTROL);
         for (String element : listOfStrings) {
             By xpath = By.xpath(
                     "//select[@id = 'base_UserDetailGroups__fromListField']/option[text() = '" + element + "']");
             waits.waitForElementToBeClickableAndClick(xpath);
+            waits.waitForElementToBeClickableAndClick(moveToRightButton);
         }
-        action.keyUp(Keys.LEFT_CONTROL);
-
-        waits.waitForElementToBeClickableAndClick(moveToRightButton);
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
 

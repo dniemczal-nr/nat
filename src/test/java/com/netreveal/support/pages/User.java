@@ -14,6 +14,7 @@ public class User {
     private String confirmPassword;
     private String firstName;
     private String lastName;
+    private String homePage;
 
 
     public String getLogin() {
@@ -40,6 +41,10 @@ public class User {
         return login;
     }
 
+    public String getHomePage() {
+        return homePage;
+    }
+
     public void setUsername(String username) {
         this.login = username;
     }
@@ -60,6 +65,10 @@ public class User {
         this.lastName = lastName;
     }
 
+    public void setHomePage(String homePage) {
+        this.homePage = homePage;
+    }
+
     public void setValues(String field, String value) {
         switch (field) {
             case "Login":
@@ -76,6 +85,9 @@ public class User {
                 break;
             case "Last Name":
                 lastName = value;
+                break;
+            case "Home Page":
+                homePage = value;
                 break;
             default:
                 break;
