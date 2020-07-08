@@ -677,6 +677,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public boolean isAnyAlertWithGivenDetectionCheckPresent(String detectionCheck) {
         boolean found = true;
+        waits.waitForElementInvisibility(alertsTable);
         while (driver.findElements(By.xpath("//td[contains(@class, 'CHECK_NAME')][contains(text(),'" + detectionCheck
                 + "')]")).isEmpty()) {
             utils.waitForTableProcessingToFinish();
