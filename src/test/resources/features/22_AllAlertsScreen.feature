@@ -678,6 +678,7 @@ Feature: 22 All Alerts Screen
 
   @ignore
   @22-24
+  @WLM
   @Screens
   @Visibility
   @SanctionsView
@@ -694,11 +695,11 @@ Feature: 22 All Alerts Screen
     And I switch All Alerts screen view to "<View>"
     Then I assert that currently displayed view equals "<View>" on All Alerts screen
     When I provide and submit a search criteria on All Alerts screen:
-      | field                  | value      |
-      | Created Between (From) | 01/01/2000 |
+      | field                  | value            |
+      | Created Between (From) | 01/01/2000       |
       | Data Source            | SWIFT_MX_SEPA_IN |
-      | Type/Sub-Type          | WLM        |
-      | Active/Inactive        | Active     |
+      | Type/Sub-Type          | WLM              |
+      | Active/Inactive        | Active           |
     Then I assert that there are only "<Level>" alerts with "<Check>" Detection Check displayed in Matching Alerts section on All Alerts screen
     And I am on Main Menu
     And I log out
@@ -710,6 +711,7 @@ Feature: 22 All Alerts Screen
 
   @ignore
   @22-25
+  @WLM
   @Screens
   @Visibility
   @SanctionsView
@@ -725,12 +727,12 @@ Feature: 22 All Alerts Screen
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager View"
     And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value      |
-      | Created Between (From) | 01/01/2018 |
+      | field                  | value            |
+      | Created Between (From) | 01/01/2018       |
       | Data Source            | SWIFT_MX_SEPA_IN |
-      | Type/Sub-Type          | WLM        |
-      | Active/Inactive        | Active     |
-      | Status                 | <Status>   |
+      | Type/Sub-Type          | WLM              |
+      | Active/Inactive        | Active           |
+      | Status                 | <Status>         |
     Then I assert that there is at least one alert with "<Check>" Detection Check displayed in Matching Alerts section on All Alerts screen
     And I am on Main Menu
     And I log out
@@ -753,6 +755,7 @@ Feature: 22 All Alerts Screen
 
   @ignore
   @22-26
+  @WLM
   @Screens
   @Visibility
   @SanctionsView
@@ -772,7 +775,7 @@ Feature: 22 All Alerts Screen
       | field                  | value            |
       | Created Between (From) | 01/01/2000       |
       | Data Source            | SWIFT_MX_SEPA_IN |
-      | Type/Sub Type          | WLM              |
+      | Type/Sub-Type          | WLM              |
       | Active/Inactive        | Inactive         |
     Then I assert that I can't see any alerts in Matching Alerts section on All Alerts screen
     And I am on Main Menu
@@ -785,6 +788,7 @@ Feature: 22 All Alerts Screen
 
   @ignore
   @22-27
+  @WLM
   @Screens
   @Visibility
   @SanctionsView
@@ -805,7 +809,7 @@ Feature: 22 All Alerts Screen
       | field                  | value             |
       | Created Between (From) | 01/01/2018        |
       | Data Source            | SWIFT_MX_SEPA_IN  |
-      | Type/Sub Type          | WLM               |
+      | Type/Sub-Type          | WLM               |
       | Active/Inactive        | <Active/Inactive> |
       | Status                 | <Status>          |
     Then I assert that I see at least one alert in Matching Alerts section on All Alerts screen
