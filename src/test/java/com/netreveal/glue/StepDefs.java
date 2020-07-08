@@ -3422,7 +3422,7 @@ public class StepDefs {
     }
 
     @Then("^I assert that there is at least one alert with \"(.*)\" Detection Check displayed in Matching Alerts "
-            +            "section on All Alerts screen$")
+            + "section on All Alerts screen$")
     public void iAssertThatThereIsAtLeastOneAlertWithDetectionCheckDisplayedInMatchingAlertsSectionOnAllAlertsScreen(
             String check) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
