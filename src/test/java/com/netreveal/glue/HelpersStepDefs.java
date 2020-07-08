@@ -122,17 +122,6 @@ public class HelpersStepDefs extends BasePage<HelpersStepDefs> {
 
     @When("^I fill and submit fields on Create User page:$")
     public void iFillAndSubmitFieldsOnCreateUserPage(DataTable dataTable) {
-        //Map<String, String> map = Stream.of(new String[][]{
-        //        {"Username", username},
-        //        {"Password", password},
-        //        {"Confirm Password", confirmPassword},
-        //        {"First Name", firstName},
-        //        {"Last Name", lastName},
-        //        {"Home Page", homePageNo}
-        //}).collect(Collectors.toMap(data -> data[0], data -> data[1]));
-        //simpleSupport = new SimpleSupport();
-        //simpleSupport.setUser(map);
-
         simpleSupport = new SimpleSupport();
         simpleSupport.setUser(dataTable.asMap(String.class, String.class));
         createUserPage = CreateUserPage.initCreateUserPage();
