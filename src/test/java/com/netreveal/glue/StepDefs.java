@@ -3404,7 +3404,7 @@ public class StepDefs {
     @Then("^I assert that currently displayed view equals \"(.*)\" on All Alerts screen$")
     public void iAssertThatCurrentlyDisplayedViewEqualsOnAllAlertsScreen(String viewName) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        assertThat(allAlertsPage.getActualViewName()).isEqualTo(viewName);
+        assertThat(allAlertsPage.getActualViewName()).isEqualTo("View: " + viewName);
     }
 
     @Then("^I assert that there are only \"(.*)\" alerts with \"(.*)\" Detection Check displayed in Matching Alerts "

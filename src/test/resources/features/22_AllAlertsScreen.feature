@@ -692,7 +692,7 @@ Feature: 22 All Alerts Screen
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "<View>"
-    Then I assert that currently displayed view equals "View: <View>" on All Alerts screen
+    Then I assert that currently displayed view equals "<View>" on All Alerts screen
     When I provide and submit a search criteria on All Alerts screen:
       | field                  | value      |
       | Created Between (From) | 01/01/2000 |
