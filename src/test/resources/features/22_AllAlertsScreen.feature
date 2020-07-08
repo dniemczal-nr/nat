@@ -183,9 +183,6 @@ Feature: 22 All Alerts Screen
   @ChangingStatus
   @AllAlertsScreenGeneric
   @AllAlertsScreenWLM
-  @EBE000320-623
-  @EBE000320-1217
-  @EBE000320-1036
   Scenario Outline: 22-7 Verify that logged user with <User Role> role can perform Assign mass action on alerts in status <Status Before> on <View> View
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -219,6 +216,9 @@ Feature: 22 All Alerts Screen
     And I am on Main Menu
     And I log out
 
+  @EBE000320-623
+  @EBE000320-1217
+  @EBE000320-1036
     Examples:
       | User Role        | Status Before | View | Status After | Type/Sub-Type | Source |
 #      | WLM Real-Time L1 Supervisor | New              | Generic            | New     |Filtering Transactions|Real Time|
@@ -229,6 +229,16 @@ Feature: 22 All Alerts Screen
       | AML Investigator | New           |      | Triage       | AML           | SM     |
       | AML Investigator | Triage        |      | Triage       | AML           | SM     |
       | AML Investigator | Escalated     |      | Escalated    | AML           | SM     |
+
+  @EBE000320-1652
+    Examples:
+      | User Role                           | Status Before | View | Status After | Type/Sub-Type | Source |
+      | TSS L1 Supervisor DK group          | New           |      | New          | WLM           |        |
+      | TSS L2 Supervisor DK group          | New           |      | New          | WLM           |        |
+      | TSS L3 Supervisor DK group          | New           |      | New          | WLM           |        |
+      | International Units Investigator GB | New           |      | New          | WLM           |        |
+      | International Units Investigator CN | New           |      | New          | WLM           |        |
+
 
   @ignore
   @22-8
@@ -249,8 +259,6 @@ Feature: 22 All Alerts Screen
   @MassActionAssign
   @AllAlertsScreenGeneric
   @AllAlertsScreenWLM
-  @EBE000320-622
-  @EBE000320-1036
   Scenario Outline: 22-8 Verify that logged user with <User Role> role cannot perform <Action> mass action on alerts on <View> View
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -260,6 +268,8 @@ Feature: 22 All Alerts Screen
     And I am on Main Menu
     And I log out
 
+  @EBE000320-622
+  @EBE000320-1036
     Examples:
       | User Role             | Actions | View |
 #      | WLM Real-Time L1 Investigator (4-eyes ON)     | Key Actions | Generic            |
@@ -272,6 +282,17 @@ Feature: 22 All Alerts Screen
       | Group CRO Role        | Assign  |      |
       | AML Read-Only         | Assign  |      |
       | AML Quality Assurance | Assign  |      |
+
+  @EBE000320-1652
+    Examples:
+      | User Role                                     | Actions | View |
+      | TSS L1 Investigator DK group                  | Assign  |      |
+      | TSS L2 Investigator DK group                  | Assign  |      |
+      | TSS L1 Trainee DK group                       | Assign  |      |
+      | TSS L2 Trainee DK group                       | Assign  |      |
+      | Sanctions Response Unit Investigator DK group | Assign  |      |
+      | Fraud Investigations Investigator DK group    | Assing  |      |
+
 
   @ignore
   @22-9
@@ -806,16 +827,6 @@ Feature: 22 All Alerts Screen
     And I am on Main Menu
     And I log out
 
-  @TSSL1Investigator
-  @TSSL1Trainee
-  @TSSL2Investigator
-  @TSSL2Trainee
-  @TSSL3SanctionsInvestigator
-  @TSSL3FraudInvestigator
-  @TSSL3SanctionsTrainee
-  @TSSL3FraudTrainee
-  @InternationalUnitsInvestigatorGB
-  @InternationalUnitsInvestigatorCN
   @EBE000320-1652
     Examples:
       | User                                      | Options             |
