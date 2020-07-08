@@ -772,7 +772,7 @@ Feature: 22 All Alerts Screen
       | field                  | value            |
       | Created Between (From) | 01/01/2000       |
       | Data Source            | SWIFT_MX_SEPA_IN |
-      | Type/Sub Type          | WLM              |
+      | Type/Sub-Type          | WLM              |
       | Active/Inactive        | Inactive         |
     Then I assert that I can't see any alerts in Matching Alerts section on All Alerts screen
     And I am on Main Menu
@@ -805,7 +805,7 @@ Feature: 22 All Alerts Screen
       | field                  | value             |
       | Created Between (From) | 01/01/2018        |
       | Data Source            | SWIFT_MX_SEPA_IN  |
-      | Type/Sub Type          | WLM               |
+      | Type/Sub-Type          | WLM               |
       | Active/Inactive        | <Active/Inactive> |
       | Status                 | <Status>          |
     Then I assert that I see at least one alert in Matching Alerts section on All Alerts screen

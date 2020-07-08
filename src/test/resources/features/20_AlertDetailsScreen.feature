@@ -1111,6 +1111,7 @@ Feature: 20 Alert Details Screen
       | AML Quality Assurance | aml_quality_assurance lastname |
 
   @ignore
+  @20-26
   @P2
   @AML
   @Permissions
@@ -1139,3 +1140,30 @@ Feature: 20 Alert Details Screen
       | Group CRO Role        |
       | AML Read-Only         |
       | AML Quality Assurance |
+
+  @ignore
+  @20-27
+  @P2
+  @WLM
+  @Permissions
+  @Functional
+  @Positive
+  @EBE000320-1629
+  Scenario Outline: 20-26 Verify that user logged with <User Role> role can access Alert Details screen from All Alerts screen
+    When I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                     |
+      | Type/Sub-Type          | AML - Suspicious Activity |
+      | Created Between (From) | 01/01/2018                |
+      | Active/Inactive        | Active                    |
+      | Status                 | Reviewł  Requested        |
+    Then I assert that 'Reviewed' column is visible in All Matches sections on Alert Details screen
+
+    Examples:
+      | User Role                |
+      | L1 Investigator          |
+      | L2 Investigator          |
+      | L3 Fraud Investigator    |
+      | L3 Sanction Investigator |
