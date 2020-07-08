@@ -759,6 +759,7 @@ Feature: 22 All Alerts Screen
   @FraudView
   @Negative
   @Functional
+  @Regression
   @NetReveal
   @P2
   @EBE000320-1628
@@ -793,7 +794,7 @@ Feature: 22 All Alerts Screen
   @Functional
   @NetReveal
   @P2
-  @EBE000320-1960
+  @EBE000320-1628
   Scenario Outline:  22-27 Verify that All Alerts Watch List Manager View displays <Active/Inactive> alerts in status <Status>
     When I log into NetReveal as "admin"
     And I am on Main Menu
