@@ -1149,7 +1149,7 @@ Feature: 20 Alert Details Screen
   @Functional
   @Positive
   @EBE000320-1629
-  Scenario Outline: 20-26 Verify that user logged with <User Role> role can access Alert Details screen from All Alerts screen
+  Scenario Outline: 20-27 Verify that there is 'Reviewed' column visible in All Matches section in Alert Details screen for <User Role> for alerts in status <Status>
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -1157,13 +1157,65 @@ Feature: 20 Alert Details Screen
       | field                  | value                     |
       | Type/Sub-Type          | AML - Suspicious Activity |
       | Created Between (From) | 01/01/2018                |
+      | Data Source            | SWIFT_MX_SEPA_IN          |
+      | Type/Sub-Type          | WLM                       |
       | Active/Inactive        | Active                    |
-      | Status                 | Reviewł  Requested        |
-    Then I assert that 'Reviewed' column is visible in All Matches sections on Alert Details screen
+      | Status                 | <Status>                  |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that "Reviewed" column is visible in All Matches sections on Alert Details screen
+    And I am on Main Menu
+    And I log out
 
     Examples:
-      | User Role                |
-      | L1 Investigator          |
-      | L2 Investigator          |
-      | L3 Fraud Investigator    |
-      | L3 Sanction Investigator |
+      | User Role                | Status              |
+      | L1 Investigator          | L1 Review Requested |
+      | L2 Investigator          | L2 Review Requested |
+      | L3 Fraud Investigator    | L3 Review Requested |
+      | L3 Sanction Investigator | L3 Review Requested |
+
+  @ignore
+  @20-28
+  @P2
+  @WLM
+  @Permissions
+  @Functional
+  @Negative
+  @EBE000320-1629
+  Scenario Outline: 20-28 Verify that there is 'Reviewed' column is not visible in All Matches section in Alert Details screen for <User Role> for alerts in status <Status>
+    When I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                     |
+      | Type/Sub-Type          | AML - Suspicious Activity |
+      | Created Between (From) | 01/01/2018                |
+      | Data Source            | SWIFT_MX_SEPA_IN          |
+      | Type/Sub-Type          | WLM                       |
+      | Active/Inactive        | <Active/Inactive>         |
+      | Status                 | <Status>                  |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that "All Matches" section is minimized by default on Alert Details screen
+    And I assert that "Reviewed" column is not visible in All Matches sections on Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | User Role                | Active/Inactive | Status                  |
+      | L1 Investigator          | Active          | L1 New                  |
+      | L1 Investigator          | Inactive        | L1 Close                |
+      | L1 Investigator          | Inactive        | L1 Released             |
+      | L1 Supervisor            | Active          | L1 Review Requested     |
+      | L1 Trainee               | Active          | L1 New                  |
+      | L2 Investigator          | Active          | L2 Information Received |
+      | L2 Investigator          | Inactive        | L2 Released             |
+      | L2 Supervisor            | Active          | L2 Pending              |
+      | L2 Trainee               | Active          | L2 Review Requested     |
+      | L3 Supervisor            | Active          | L3 Awaiting Advice      |
+      | L3 Fraud Investigator    | Active          | L3 Advice Received      |
+      | L3 Fraud Investigator    | Active          | L3 Pending              |
+      | L3 Fraud Investigator    | Inactive        | L3 Released             |
+      | L3 Sanction Investigator | Inactive        | L3 Frozen               |
+      | L3 Sanction Investigator | Active          | L3 Awaiting Information |
+      | L3 Sanction Investigator | Inactive        | L3 Seized               |
+      | L3 Sanction Trainee      | Active          | L3 Information Received |
+      | L3 Fraud Trainee         | Active          | L3 Review Requested     |

@@ -21,7 +21,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "Search_spanicon")
     private WebElement searchButton;
 
-    @FindBy(xpath = "//select[@name =  'DOMAIN_ID']")
+    @FindBy(xpath = "//select[@name = 'DOMAIN_ID']")
     private WebElement typeSubTypeDropDown;
 
     @FindBy(xpath = "//select[contains(@id, 'AlertsSearch__SOURCE_SYSTEM')]")

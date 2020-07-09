@@ -678,6 +678,7 @@ Feature: 22 All Alerts Screen
 
   @ignore
   @22-24
+  @WLM
   @Screens
   @Visibility
   @SanctionsView
@@ -710,6 +711,7 @@ Feature: 22 All Alerts Screen
 
   @ignore
   @22-25
+  @WLM
   @Screens
   @Visibility
   @SanctionsView
@@ -753,6 +755,7 @@ Feature: 22 All Alerts Screen
 
   @ignore
   @22-26
+  @WLM
   @Screens
   @Visibility
   @SanctionsView
@@ -785,6 +788,7 @@ Feature: 22 All Alerts Screen
 
   @ignore
   @22-27
+  @WLM
   @Screens
   @Visibility
   @SanctionsView
