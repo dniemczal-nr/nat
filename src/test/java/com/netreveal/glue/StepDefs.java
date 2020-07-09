@@ -3409,7 +3409,7 @@ public class StepDefs {
 
     @Then("^I assert that there are only \"(.*)\" alerts with \"(.*)\" Detection Check displayed in Matching Alerts "
             + "section on All Alerts screen$")
-    public void iAssertThatThereAreOnlyL3AlertsWithDetectionCheckDisplayedInMatchingAlertsSectionOnAllAlertsScreen(
+    public void iAssertThatThereAreOnlyAlertsWithDetectionCheckDisplayedInMatchingAlertsSectionOnAllAlertsScreen(
             String status, String check) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.setAllMatchingAlertsDetectionChecksAndStatuses();
