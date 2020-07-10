@@ -706,7 +706,7 @@ Feature: 22 All Alerts Screen
   @Functional
   @NetReveal
   @P2
-  Scenario Outline: Verify that <User> can see only <Options> in Type/Subtype dropdown on All Alerts screen
+  Scenario Outline: 22-21 Verify that <User> can see only <Options> in Type/Subtype dropdown on All Alerts screen
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -774,7 +774,7 @@ Feature: 22 All Alerts Screen
   @Functional
   @NetReveal
   @P2
-  Scenario Outline: Verify that <User> can open alert from All Alerts screen
+  Scenario Outline: 22-22 Verify that <User> can open alert from All Alerts screen
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -819,7 +819,7 @@ Feature: 22 All Alerts Screen
   @NetReveal
   @Permissions
   @P1
-  Scenario Outline: Verify that <User> see only <Options> org units options on My Alerts screen
+  Scenario Outline: 22-23 Verify that <User> see only <Options> org units options on My Alerts screen
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -840,3 +840,36 @@ Feature: 22 All Alerts Screen
       | [TSS L3 Fraud Trainee DK group]           | Nordea Bank Denmark |
       | [International Units Investigator GB]     | Nordea Bank Denmark |
       | [International Units Investigator CN]     | Nordea Bank Denmark |
+
+  @ignore
+  @22-24
+  @P2
+  @WLM
+  @AML
+  @Screens
+  @Workflows
+  @Positive
+  @MassActionSendEmail
+  @NonChangingStatus
+  Scenario Outline: 22-24 Verify that logged user <User> can perform mass send email action on alerts in status <Status>
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value      |
+      | Created Between (From) | 01/01/2010 |
+      | Active/Inactive        | Active     |
+      | Type/Sub-Type          | WLM        |
+    And I select "1" unlocked alerts without "admin" value in Assigned to column on All Alerts screen
+    And I click on "Send Email" mass action button on All Alerts screen
+    And I populate mandatory fields on Action Comment Section and click Save button
+    And I populate compose email section with following data on EIM: Create Alert screen
+      | field | value  |
+      | To    | <To>   |
+      | Body  | <Body> |
+    Then I assert that I see "CFG-20009 - Workflow action completed." success message
+
+  @EBE000320-1652
+    Examples:
+      | User  | To     | Body          |
+      | Admin | a@a.aa | Body of email |

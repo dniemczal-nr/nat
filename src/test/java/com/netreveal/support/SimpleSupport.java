@@ -24,6 +24,7 @@ public class SimpleSupport {
     private CreateMinorGroup createMinorGroup;
     private CreateOrEditDisclosure createOrEditDisclosure;
     private EimAuditLogSearch eimAuditLogSearch;
+    private EimCreateEmail eimCreateEmail;
     private EimSearchAccounts eimSearchAccounts;
     private EimSearchAlerts eimSearchAlerts;
     private EimSearchCases eimSearchCases;
@@ -431,4 +432,16 @@ public class SimpleSupport {
         }
     }
 
+    public EimCreateEmail getEimCreateEmail() {
+        return eimCreateEmail;
+    }
+
+    public void setEimCreateEmail(List<Map<String, String>> list) {
+        eimCreateEmail = new EimCreateEmail();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            eimCreateEmail.setValues(field, value);
+        }
+    }
 }

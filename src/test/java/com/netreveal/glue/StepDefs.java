@@ -86,6 +86,7 @@ public class StepDefs {
     private EimActionEscalatePage eimActionEscalatePage;
     private EimApproveDisclosurePage eimApproveDisclosurePage;
     private EimAuditLogSearchPage eimAuditLogSearchPage;
+    private EimCreateEmailPage eimCreateEmailPage;
     private EimDeclineDisclosurePage eimDeclineDisclosurePage;
     private EimFileDisclosurePage eimFileDisclosurePage;
     private EimMyDisclosuresPage eimMyDisclosuresPage;
@@ -3500,5 +3501,13 @@ public class StepDefs {
     public void iAssertThatISeeOnlyOptionsInOrgUnitDropdownOnTransactionWorklistScreen(List<String> expected) {
         transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
         assertThat(transactionWorklistPage.getListOfElementsFromOrgUnitDropdown()).containsExactlyElementsIn(expected);
+    }
+
+    @When("^I populate compose email section with following data on EIM: Create Alert screen$")
+    public void iPopulateComposeEmailSectionWithFollowingDataOnEIMCreateAlertScreen(DataTable dataTable) {
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setEimCreateEmail(dataTable.asMaps(String.class, String.class));
+        eimCreateEmailPage = EimCreateEmailPage.initEimCreateEmailPage();
+        eimCreateEmailPage.fillCreateEmailForm(simpleSupport.getEimCreateEmail());
     }
 }
