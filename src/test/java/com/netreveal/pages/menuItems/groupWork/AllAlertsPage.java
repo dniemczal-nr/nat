@@ -220,6 +220,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         return "View button not found";
     }
 
+    /**
+     * Available views:
+     * Generic, Watch List Manager, Watch List Manager Sanctions, Watch List Manager Fraud
+     */
     public void changeView(String viewName) {
         waits.waitForElementVisibility(alertsTable);
         if (utils.isElementPresent(viewButton) && !getActualViewName().equals("View: " + viewName)) {
