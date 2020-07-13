@@ -3409,7 +3409,7 @@ public class StepDefs {
 
     @Then("^I assert that there are only \"(.*)\" alerts with \"(.*)\" Detection Check displayed in Matching Alerts "
             + "section on All Alerts screen$")
-    public void iAssertThatThereAreOnlyL3AlertsWithDetectionCheckDisplayedInMatchingAlertsSectionOnAllAlertsScreen(
+    public void iAssertThatThereAreOnlyAlertsWithDetectionCheckDisplayedInMatchingAlertsSectionOnAllAlertsScreen(
             String status, String check) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.setAllMatchingAlertsDetectionChecksAndStatuses();
@@ -3427,5 +3427,12 @@ public class StepDefs {
             String check) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         assertThat(allAlertsPage.isAnyAlertWithGivenDetectionCheckPresent(check)).isTrue();
+    }
+
+    @Then("^I assert that \"(.*)\" column is visible in All Matches section on Alert Details screen$")
+    public void iAssertThatColumnIsVisibleInAllMatchesSectionOnAlertDetailsScreen(String columnName) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        alertDetailsPage.
+
     }
 }
