@@ -1111,6 +1111,7 @@ Feature: 20 Alert Details Screen
       | AML Quality Assurance | aml_quality_assurance lastname |
 
   @ignore
+  @20-26
   @P2
   @AML
   @Permissions
