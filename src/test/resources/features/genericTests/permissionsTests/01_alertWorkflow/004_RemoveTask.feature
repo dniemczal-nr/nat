@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_004_RemoveTask" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsAlert
 @GEN_004_RemoveTask
 @ignore
 

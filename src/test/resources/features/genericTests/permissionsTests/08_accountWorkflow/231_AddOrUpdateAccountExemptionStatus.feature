@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_231_AddOrUpdateAccountExemptionStatus" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsAccount
 @GEN_231_AddOrUpdateAccountExemptionStatus
 @ignore
 

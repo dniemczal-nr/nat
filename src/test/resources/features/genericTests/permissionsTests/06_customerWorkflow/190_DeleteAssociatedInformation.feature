@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_190_DeleteAssociatedInformation" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsCustomer
 @GEN_190_DeleteAssociatedInformation
 @ignore
 

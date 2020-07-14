@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_108_LinkCardToNewCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsCase
 @GEN_108_LinkCardToNewCase
 @ignore
 

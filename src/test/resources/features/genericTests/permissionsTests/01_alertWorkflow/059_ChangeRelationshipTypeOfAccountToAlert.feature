@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_059_ChangeRelationshipTypeOfAccountToAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsAlert
 @GEN_059_ChangeRelationshipTypeOfAccountToAlert
 @ignore
 

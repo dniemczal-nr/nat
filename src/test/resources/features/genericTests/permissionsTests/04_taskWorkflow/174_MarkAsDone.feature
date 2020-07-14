@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_174_MarkTaskAsDone" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsTask
 @GEN_174_MarkTaskAsDone
 @ignore
 

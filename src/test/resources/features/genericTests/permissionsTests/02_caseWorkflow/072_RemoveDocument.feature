@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_072_RemoveDocument" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsCase
 @GEN_072_RemoveDocument
 @ignore
 

@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_191_CopyAssociatedInformation" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsCustomer
 @GEN_191_CopyAssociatedInformation
 @ignore
 

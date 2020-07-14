@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_173_CreateAndDelegateTask" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsTask
 @GEN_173_CreateAndDelegateTask
 @ignore
 

@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_010_SendEmail" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsAlert
 @GEN_010_SendEmail
 @ignore
 

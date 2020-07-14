@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_101_LinkTransactionToCurrentCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsCase
 @GEN_101_LinkTransactionToCurrentCase
 @ignore
 

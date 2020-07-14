@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_232_AddOrUpdateAccountMonitoringStatus" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsAccount
 @GEN_232_AddOrUpdateAccountMonitoringStatus
 @ignore
 
