@@ -1148,19 +1148,19 @@ Feature: 20 Alert Details Screen
   @Permissions
   @Functional
   @Positive
-  @EBE000320-1629
+  @EBE000320-1631
   Scenario Outline: 20-27 Verify that there is 'Reviewed' column visible in All Matches section in Alert Details screen for <User Role> for alerts in status <Status>
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value                     |
-      | Type/Sub-Type          | AML - Suspicious Activity |
-      | Created Between (From) | 01/01/2018                |
-      | Data Source            | SWIFT_MX_SEPA_IN          |
-      | Type/Sub-Type          | WLM                       |
-      | Active/Inactive        | Active                    |
-      | Status                 | <Status>                  |
+      | field                  | value            |
+      | Created Between (From) | 01/01/2018       |
+      | Data Source            | SWIFT_MX_SEPA_IN |
+      | Type/Sub-Type          | WLM              |
+      | Active/Inactive        | Active           |
+      | Status                 | <Status>         |
     And I open the first not locked alert from the search results list on All Alerts screen
     Then I assert that "Reviewed" column is visible in All Matches sections on Alert Details screen
     And I am on Main Menu
@@ -1180,19 +1180,19 @@ Feature: 20 Alert Details Screen
   @Permissions
   @Functional
   @Negative
-  @EBE000320-1629
+  @EBE000320-1631
   Scenario Outline: 20-28 Verify that there is 'Reviewed' column is not visible in All Matches section in Alert Details screen for <User Role> for alerts in status <Status>
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value                     |
-      | Type/Sub-Type          | AML - Suspicious Activity |
-      | Created Between (From) | 01/01/2018                |
-      | Data Source            | SWIFT_MX_SEPA_IN          |
-      | Type/Sub-Type          | WLM                       |
-      | Active/Inactive        | <Active/Inactive>         |
-      | Status                 | <Status>                  |
+      | field                  | value             |
+      | Created Between (From) | 01/01/2018        |
+      | Data Source            | SWIFT_MX_SEPA_IN  |
+      | Type/Sub-Type          | WLM               |
+      | Active/Inactive        | <Active/Inactive> |
+      | Status                 | <Status>          |
     And I open the first not locked alert from the search results list on All Alerts screen
     Then I assert that "All Matches" section is minimized by default on Alert Details screen
     And I assert that "Reviewed" column is not visible in All Matches sections on Alert Details screen
@@ -1219,3 +1219,440 @@ Feature: 20 Alert Details Screen
       | L3 Sanction Investigator | Inactive        | L3 Seized               |
       | L3 Sanction Trainee      | Active          | L3 Information Received |
       | L3 Fraud Trainee         | Active          | L3 Review Requested     |
+
+  @ignore
+  @20-29
+  @P2
+  @WLM
+  @Screen
+  @Visibility
+  @Functional
+  @Positive
+  @EBE000320-1631
+  Scenario: 20-29 Verify that all the necessary fields are available on Alert Details screen for the Person category
+    Given I there is SEPA alert in the database with "" ID and "sip" category
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value      |
+      | Alert Identifier       | XXXXX      |
+      | Created Between (From) | 01/01/2018 |
+      | Type/Sub-Type          | WLM        |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that general data fields are visible in Watch Record Information Entry section on WLM SEPA Alert Details screen
+      | U Id:                                   |
+      | Record Type:                            |
+      | Categorization:                         |
+      | Gender:                                 |
+      | Sanctions Lists / Other Official Lists: |
+      | Names:                                  |
+      | Country:                                |
+      | Place of Birth:                         |
+      | Addresses:                              |
+      | Date of Birth:                          |
+      | Category1:                              |
+      | Category2:                              |
+      | Category3:                              |
+      | Active Status:                          |
+      | Role Dates                              |
+      | Id Information:                         |
+      | Profile Notes:                          |
+      | Last Updated Date:                      |
+    And I assert that specific data fields are visible in Watch Record Information Entry section on WLM SEPA Alert Details screen
+      | TYPE                 |
+      | TITLE                |
+      | First Name           |
+      | Middle Name          |
+      | Full Name            |
+      | Suffix               |
+      | Original_SCRIPT_NAME |
+      | SINGLE_STRING_NAME   |
+      | Country Type         |
+      | Country              |
+      | Date of Birth        |
+      | Birth Notes          |
+    And I am on Main Menu
+    And I log out
+
+  @ignore
+  @20-30
+  @P2
+  @WLM
+  @Screen
+  @Visibility
+  @Functional
+  @Positive
+  @EBE000320-1631
+  Scenario: 20-30 Verify that all the necessary fields are available on Alert Details screen for the Entity category
+    Given I there is SEPA alert in the database with "" ID and "sie" category
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value      |
+      | Alert Identifier       | XXXXX      |
+      | Created Between (From) | 01/01/2018 |
+      | Type/Sub-Type          | WLM        |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that general data fields are visible in Watch Record Information Entry section on WLM SEPA Alert Details screen
+      | U Id:                                   |
+      | Record Type:                            |
+      | Categorization:                         |
+      | Sanctions Lists / Other Official Lists: |
+      | Names:                                  |
+      | Country:                                |
+      | Id Information:                         |
+      | Addresses:                              |
+      | Category1:                              |
+      | Category2:                              |
+      | Category3:                              |
+      | Active Status:                          |
+      | Role Dates                              |
+      | Id Information:                         |
+      | Profile Notes:                          |
+      | Last Updated Date:                      |
+    And I assert that specific data fields are visible in Watch Record Information Entry section on WLM SEPA Alert Details screen
+      | LAST_DEFINITION_NAME |
+      | SINCAE_DATE          |
+      | TO DATE              |
+      | TYPE                 |
+      | Full Name            |
+      | ORIGINAL_SCRIPT_NAME |
+      | SINGLE_STRING_NAME   |
+      | Country Type         |
+      | Country              |
+      | DOC_ID_VALUE         |
+      | DOC_ID_TYPE          |
+      | DOC_ID_NOTES         |
+    And I am on Main Menu
+    And I log out
+
+  @ignore
+  @20-31
+  @P2
+  @WLM
+  @Screen
+  @Visibility
+  @Functional
+  @Positive
+  @EBE000320-1631
+  Scenario: 20-31 Verify that all the necessary fields are available on Alert Details screen for the Location category
+    Given I there is SEPA alert in the database with "" ID and "" category
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value      |
+      | Alert Identifier       | XXXXX      |
+      | Created Between (From) | 01/01/2018 |
+      | Type/Sub-Type          | WLM        |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that general data fields are visible in Watch Record Information Entry section on WLM SEPA Alert Details screen
+      | U Id                                     |
+      | Categorization                           |
+      | Sanctions Lists / Other, Official Lists: |
+      | Names:                                   |
+      | Country:                                 |
+      | Category2                                |
+      | Category3                                |
+      | Active Status                            |
+      | Id Information                           |
+      | Profile Notes                            |
+      | Last Updated Date                        |
+    And I assert that specific data fields are visible in Watch Record Information Entry section on WLM SEPA Alert Details screen
+      | LIST_DEFINITION_NAME |
+      | SINCE_DATE           |
+      | TO_DATE              |
+      | TYPE                 |
+      | Full Name            |
+      | ORIGINAL_SCRIPT_NAME |
+      | SINGLE_STRING_NAME   |
+      | Country Type         |
+      | Country              |
+    And I am on Main Menu
+    And I log out
+
+  @ignore
+  @20-32
+  @P2
+  @WLM
+  @Screen
+  @Visibility
+  @Functional
+  @Positive
+  @EBE000320-1631
+  Scenario: 20-32 Verify that all the necessary fields are available on Alert Details screen for the Ship category
+    Given I there is SEPA alert in the database with "" ID and "ship" category
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value      |
+      | Alert Identifier       | XXXXX      |
+      | Created Between (From) | 01/01/2018 |
+      | Type/Sub-Type          | WLM        |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that general data fields are visible in Watch Record Information Entry section on WLM SEPA Alert Details screen
+      | U Id                                     |
+      | Categorization                           |
+      | Sanctions Lists / Other, Official Lists: |
+      | Names:                                   |
+      | Vessel Details:                          |
+      | Id Information:                          |
+      | Addresses:                               |
+      | Country:                                 |
+      | Category2                                |
+      | Category3                                |
+      | Active Status                            |
+      | Id Information                           |
+      | Profile Notes                            |
+      | Last Updated Date                        |
+    And I assert that specific data fields are visible in Watch Record Information Entry section on WLM SEPA Alert Details screen
+      | LIST_DEFINITION_NAME |
+      | SINCE_DATE           |
+      | TO_DATE              |
+      | TYPE                 |
+      | Full Name            |
+      | ORIGINAL_SCRIPT_NAME |
+      | SINGLE_STRING_NAME   |
+      | VESSEL CALL SIGN     |
+      | VESSEL TYPE          |
+      | VESSEL TONNAGE       |
+      | VESSEL GRT           |
+      | VESSEL OWNER         |
+      | VESSEL FLAG          |
+      | DOC_ID_VALUE         |
+      | DOC_ID_TYPE          |
+      | DOC_ID_NOTES         |
+      | Address Line         |
+      | Address City         |
+      | Address Country      |
+      | Address_URL          |
+      | Country Type         |
+      | Country              |
+    And I am on Main Menu
+    And I log out
+
+  @ignore
+  @20-33
+  @P2
+  @WLM
+  @Screen
+  @Visibility
+  @Functional
+  @Positive
+  @EBE000320-1631
+  Scenario: 20-33 Verify that all the necessary fields are available on Alert Details screen for the Aircraft category
+    Given Przygotowac alert na jakikolwiek chech z airfcaft
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value      |
+      | Alert Identifier       | XXXXX      |
+      | Created Between (From) | 01/01/2018 |
+      | Type/Sub-Type          | WLM        |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that general data fields are visible in Watch Record Information Entry section on WLM SEPA Alert Details screen
+      | U Id                                     |
+      | Categorization                           |
+      | Sanctions Lists / Other, Official Lists: |
+      | Names:                                   |
+      | Id Information:                          |
+      | Country:                                 |
+      | Addresses:                               |
+      | Category2                                |
+      | Category3                                |
+      | Active Status                            |
+      | Id Information                           |
+      | Profile Notes                            |
+      | Last Updated Date                        |
+    And I assert that specific data fields are visible in Watch Record Information Entry section on WLM SEPA Alert Details screen
+      | LIST_DEFINITION_NAME |
+      | SINCE_DATE           |
+      | TO_DATE              |
+      | TYPE                 |
+      | Full Name            |
+      | ORIGINAL_SCRIPT_NAME |
+      | SINGLE_STRING_NAME   |
+      | DOC_ID_VALUE         |
+      | DOC_ID_TYPE          |
+      | DOC_ID_NOTES         |
+      | Country Type         |
+      | Country              |
+      | Address Line         |
+      | Address City         |
+      | Address Country      |
+      | Address_URL          |
+    And I am on Main Menu
+    And I log out
+
+  @ignore
+  @20-34
+  @P2
+  @WLM
+  @Screen
+  @Visibility
+  @Functional
+  @Positive
+  @EBE000320-1631
+  Scenario: 20-34 Verify that Parsed Fields section contains data table on WLM SEPA Alert Details screen
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value      |
+      | Alert Identifier       | XXXXX      |
+      | Created Between (From) | 01/01/2018 |
+      | Type/Sub-Type          | WLM        |
+      | Source                 | SWIFT_MX   |
+      | Active/Inactive        | Active     |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I assert that data table is visible in Parsed Fields section
+
+  @ignore
+  @20-34
+  @P2
+  @WLM
+  @Screen
+  @Visibility
+  @Functional
+  @Positive
+  @EBE000320-1631
+  Scenario: 20-34 Verify that Complete SEPA Message section contains a message in XML format
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value      |
+      | Alert Identifier       | XXXXX      |
+      | Created Between (From) | 01/01/2018 |
+      | Type/Sub-Type          | WLM        |
+      | Source                 | SWIFT_MX   |
+      | Active/Inactive        | Active     |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I assert "" is visible in Complete Sepa Message section
+
+  4. Outcome section and Key Actions section
+
+  Verify that the following elements are visible in the Outcome section:
+  Outcome dropdown
+  Save button
+  Comment box
+
+
+  Verify that the content of the additional Key Actions section is identical to the one of the primary Key Actions section
+
+
+  Verify that the following options are available in the Outcome dropdown:
+  For L1 statuses:
+
+  NSI – Vessel not Individual
+  NSI – Individual Mismatch
+  NSI – Location not Individual
+  NSI – Date of Birth Mismatch
+  NSE – Full Name Mismatch
+  NSE – Vessel not Entity
+  NSE – Individual not Entity
+  NSE – Location not Entity
+  NSE – Coincidental Match
+  NSV – Individual not Vessel
+  NSV – Entity not Vessel
+  NSV – Location not Vessel
+  NSV – Vessel Mismatch
+  NSV – Coincidental Match
+  NSL – Individual not Location
+  NSL – Location Mismatch
+  Escalate to L2
+  For L2 statuses:
+
+  Pass – Permissible Sectoral
+  Pass – False Positive
+  Request Information
+  Escalate to L3
+  For L3 statuses:
+
+  Pass - False Positive
+  Pass - No US Nexus
+  Pass - Sectoral Sanction
+  Pass - GFCC Exemption in Place
+  Permissible - General Licence
+  Permissible - Specific Licence
+  Pass - False Positive
+  Request Information
+  Request Advice
+  Cancel - Company Policy
+  Cancel - Sanctions Concern
+  Cancel – Lack of Information
+  Cancel – Payment Cancelation Request
+  Cancel – AML Concern
+  Cancel – Other Reason
+  Cancel – Fraud Concern
+  Cancel – AML Concern
+  Cancel – Misuse of Account
+  Freeze
+  Seize
+
+
+  Verify that users with below roles can enter and save outcomes for all matches and perform the "Request Review" action
+  L1 Investigator
+
+  L1 Trainee
+
+  L2 Investigator
+
+  L2 Trainee
+
+  L3 Fraud Investigator
+
+  L3 Sanction Investigator
+
+  L3 Sanction Trainee
+
+  L3 Fraud Trainee
+
+
+
+  Verify that in case of at least one match without an outcome, clicking a key action button to finalize an alert investigation will produce a warning
+
+
+  Verify that users with below roles can perform a 4-eye review of all matches and finalize an alert investigation
+  L1 Investigator
+
+  L2 Investigator
+
+  L3 Fraud Investigator
+
+  L3 Sanction Investigator
+
+
+
+  Verify that users with below roles can not perform a 4-eye review
+  L1 Supervisor
+
+  L1 Trainee
+
+  L2 Supervisor
+
+  L2 Trainee
+
+  L3 Supervisor
+
+  L3 Sanction Trainee
+
+  L3 Fraud Trainee
+
+
+
+  Verify that a 4-eye reviewer cannot be the same as the original investigator
+
+
+  Verify that in case of at least one match without a confirmed review, clicking a key action button to finalize an alert investigation will produce a warning

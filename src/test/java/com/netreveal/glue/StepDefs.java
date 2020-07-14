@@ -2,10 +2,7 @@ package com.netreveal.glue;
 
 import com.netreveal.pages.*;
 import com.netreveal.pages.Other.CaseAuditLogPage;
-import com.netreveal.pages.alertDetailsPages.AlertDetailsAmlManualPage;
-import com.netreveal.pages.alertDetailsPages.AlertDetailsAmlPage;
-import com.netreveal.pages.alertDetailsPages.AlertDetailsPage;
-import com.netreveal.pages.alertDetailsPages.AlertDetailsWlmSwiftPage;
+import com.netreveal.pages.alertDetailsPages.*;
 import com.netreveal.pages.caseDetailsPages.CaseDetailsAmlPage;
 import com.netreveal.pages.caseDetailsPages.CaseDetailsPage;
 import com.netreveal.pages.menuItems.administration.*;
@@ -33,6 +30,7 @@ import cucumber.api.DataTable;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
+import org.testng.asserts.SoftAssert;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -56,6 +54,7 @@ public class StepDefs {
     private AlertDetailsAmlManualPage alertDetailsAmlManualPage;
     private AlertDetailsAmlPage alertDetailsAmlPage;
     private AlertDetailsPage alertDetailsPage;
+    private AlertDetailsWlmSepaPage alertDetailsWlmSepaPage;
     private AlertDetailsWlmSwiftPage alertDetailsWlmSwiftPage;
     private AlertingSubjectsPage alertingSubjectsPage;
     private AlertsDashboardPage alertsDashboardPage;
@@ -3432,7 +3431,38 @@ public class StepDefs {
     @Then("^I assert that \"(.*)\" column is visible in All Matches section on Alert Details screen$")
     public void iAssertThatColumnIsVisibleInAllMatchesSectionOnAlertDetailsScreen(String columnName) {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
-        alertDetailsPage.
+        alertDetailsPage.;
+    }
 
+    @Then("^I assert that general data fields are visible in Watch Record Information Entry section on WLM SEPA Alert"
+            + " Details screen$")
+    public void iAssertThatGeneralDataFieldsAreVisibleInWatchRecordInformationEntrySectionOnWlmSepaAlertDetailsScreen(
+            DataTable dataTable) {
+        List<String> sectionElementsList = dataTable.asList(String.class);
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        SoftAssert sa = new SoftAssert();
+        sa.assertEquals(sectionElementsList.size(), alertDetailsWlmSepaPage
+                .getListOfWatchRecordInformationEntrySectionGeneralDataFields().size());
+        for (int i = 0; i < sectionElementsList.size(); i++) {
+            sa.assertEquals(alertDetailsWlmSepaPage.getListOfWatchRecordInformationEntrySectionGeneralDataFields()
+                    .get(i).getText(), sectionElementsList.get(i));
+        }
+        sa.assertAll();
+    }
+
+    @Then("^I assert that specific data fields are visible in Watch Record Information Entry section on WLM SEPA Alert"
+            + " Details screen$")
+    public void iAssertThatSpecificDataFieldsAreVisibleInWatchRecordInformationEntrySectionOnWlmSepaAlertDetailsScreen(
+            DataTable dataTable) {
+        List<String> sectionElementsList = dataTable.asList(String.class);
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        SoftAssert sa = new SoftAssert();
+        sa.assertEquals(sectionElementsList.size(), alertDetailsWlmSepaPage
+                .getListOfWatchRecordInformationEntrySectionSpecificDataFields().size());
+        for (int i = 0; i < sectionElementsList.size(); i++) {
+            sa.assertEquals(alertDetailsWlmSepaPage.getListOfWatchRecordInformationEntrySectionSpecificDataFields()
+                    .get(i).getText(), sectionElementsList.get(i));
+        }
+        sa.assertAll();
     }
 }

@@ -1,13 +1,26 @@
 package com.netreveal.pages.alertDetailsPages;
 
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
 
 import java.util.List;
 
 public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSepaPage> {
 
+    @FindBy (xpath = "//div[contains(@id,'outerSectionW') and contains(@id,'WatchRecord')]")
+    private WebElement watchRecordInformationEntrySection;
+
     public static AlertDetailsWlmSepaPage initAlertDetailsWlmSepaPage() {
         return new AlertDetailsWlmSepaPage().get();
+    }
+
+    public List<WebElement> getListOfWatchRecordInformationEntrySectionGeneralDataFields() {
+        return watchRecordInformationEntrySection.findElements(By.xpath(".//span[@class='pairLeft']"));
+    }
+
+    public List<WebElement> getListOfWatchRecordInformationEntrySectionSpecificDataFields() {
+        return watchRecordInformationEntrySection.findElements(By.xpath(".//span[contains(@class, 'pairRight')]//th"));
     }
 
     @Override
