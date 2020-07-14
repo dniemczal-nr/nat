@@ -16,7 +16,6 @@ public class User {
     private String lastName;
     private String homePage;
 
-
     public String getLogin() {
         return login;
     }
