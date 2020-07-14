@@ -8,7 +8,7 @@ public class Constants {
     public static final String sQueriesPath = "/com/netreveal/support/queries/";
 
     //Todo
-    public static final String sDefaultAppHostname = "10.227.6.191";
+    public static final String sDefaultAppHostname = "10.227.12.31";
     public static final String sDefaultAppPort = "8080";
     public static final String appsLoginURL = "/netreveal/swa.do";
 
@@ -42,6 +42,19 @@ public class Constants {
     public static final String sUserDataItAdministratorMonitoringUsername = "userDataItAdministratorMonitoringUsername";
     public static final String sUserDataItAdministratorDispositiveUsername
             = "userDataItAdministratorDispositiveUsername";
+    public static final String sUserDataL1AnalystUsername = "userDataL1AnalystUsername";
+    public static final String sUserDataL1AnalystExternalCcUsername = "userDataL1AnalystExternalCcUsername";
+    public static final String sUserDataL1SupervisorUsername = "userDataL1SupervisorUsername";
+    public static final String sUserDataL1SupervisorExternalCcUsername = "userDataL1SupervisorExternalCcUsername";
+    public static final String sUserDataL2SupervisorUsername = "userDataL2SupervisorUsername";
+    public static final String sUserDataL2AnalystUsername = "userDataL2AnalystUsername";
+    public static final String sUserDataCompetenceCenterManagerUsername = "userDataCompetenceCenterManagerUsername";
+    public static final String sUserDataAmlOfficerHeadOfficeUsername = "userDataAmlOfficerHeadOfficeUsername";
+    public static final String sUserDataQaTeamUsername = "userDataQaTeamUsername";
+    public static final String sUserDataFirstLevelControlsUsername = "userDataFirstLevelControlsUsername";
+    public static final String sUserDataComplianceAuditUsername = "userDataComplianceAuditUsername";
+    public static final String sUserDataSarsHeadOfficeFunctionUsername = "userDataSarsHeadOfficeFunctionUsername";
+    public static final String sUserDataFiAnalystUsername = "userDataFiAnalystUsername";
 
     public static final String sUserDataAmlAnalystPassword = "userDataAmlAnalystPassword";
     public static final String sUserDataAmlOfficerPassword = "userDataAmlOfficerPassword";

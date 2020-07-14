@@ -49,6 +49,45 @@ public class LoginHelper {
             case "it_administrator_dispositive":
                 loginPage.loginToNetRevealISP(Config.getUserDataItAdministratorDispositiveUsername(),2);
                 break;
+            case "l1 analyst":
+                loginPage.loginToNetRevealISP(Config.getUserDataL1AnalystUsername(),2);
+                break;
+            case "l1 analyst - external cc":
+                loginPage.loginToNetRevealISP(Config.getUserDataL1AnalystExternalCcUsername(),2);
+                break;
+            case "l1 supervisor":
+                loginPage.loginToNetRevealISP(Config.getUserDataL1SupervisorUsername(),2);
+                break;
+            case "l1 supervisor - external cc":
+                loginPage.loginToNetRevealISP(Config.getUserDataL1SupervisorExternalCcUsername(),2);
+                break;
+            case "l2 supervisor":
+                loginPage.loginToNetRevealISP(Config.getUserDataL2SupervisorUsername(),2);
+                break;
+            case "l2 analyst":
+                loginPage.loginToNetRevealISP(Config.getUserDataL2AnalystUsername(),2);
+                break;
+            case "competence center manager":
+                loginPage.loginToNetRevealISP(Config.getUserDataCompetenceCenterManagerUsername(),2);
+                break;
+            case "aml officer head office":
+                loginPage.loginToNetRevealISP(Config.getUserDataAmlOfficerHeadOfficeUsername(),2);
+                break;
+            case "qa team":
+                loginPage.loginToNetRevealISP(Config.getUserDataQaTeamUsername(),2);
+                break;
+            case "first level controls":
+                loginPage.loginToNetRevealISP(Config.getUserDataFirstLevelControlsUsername(),2);
+                break;
+            case "compliance audit":
+                loginPage.loginToNetRevealISP(Config.getUserDataComplianceAuditUsername(),2);
+                break;
+            case "sars head office function":
+                loginPage.loginToNetRevealISP(Config.getUserDataSarsHeadOfficeFunctionUsername(),2);
+                break;
+            case "fi analyst":
+                loginPage.loginToNetRevealISP(Config.getUserDataFiAnalystUsername(),2);
+                break;
             default:
                 System.out.println("Enter the correct user type: [admin, AmlInquiry, [...]] " + userType);
                 break;

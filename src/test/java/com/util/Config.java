@@ -169,6 +169,58 @@ public class Config {
         return getProperty(sUserDataItAdministratorDispositiveUsername, false);
     }
 
+    public static String getUserDataL1AnalystUsername() {
+        return getProperty(sUserDataL1AnalystUsername, false);
+    }
+
+    public static String getUserDataL1AnalystExternalCcUsername() {
+        return getProperty(sUserDataL1AnalystExternalCcUsername, false);
+    }
+
+    public static String getUserDataL1SupervisorUsername() {
+        return getProperty(sUserDataL1SupervisorUsername, false);
+    }
+
+    public static String getUserDataL1SupervisorExternalCcUsername() {
+        return getProperty(sUserDataL1SupervisorExternalCcUsername, false);
+    }
+
+    public static String getUserDataL2SupervisorUsername() {
+        return getProperty(sUserDataL2SupervisorUsername, false);
+    }
+
+    public static String getUserDataL2AnalystUsername() {
+        return getProperty(sUserDataL2AnalystUsername, false);
+    }
+
+    public static String getUserDataCompetenceCenterManagerUsername() {
+        return getProperty(sUserDataCompetenceCenterManagerUsername, false);
+    }
+
+    public static String getUserDataAmlOfficerHeadOfficeUsername() {
+        return getProperty(sUserDataAmlOfficerHeadOfficeUsername, false);
+    }
+
+    public static String getUserDataQaTeamUsername() {
+        return getProperty(sUserDataQaTeamUsername, false);
+    }
+
+    public static String getUserDataFirstLevelControlsUsername() {
+        return getProperty(sUserDataFirstLevelControlsUsername, false);
+    }
+
+    public static String getUserDataComplianceAuditUsername() {
+        return getProperty(sUserDataComplianceAuditUsername, false);
+    }
+
+    public static String getUserDataSarsHeadOfficeFunctionUsername() {
+        return getProperty(sUserDataSarsHeadOfficeFunctionUsername, false);
+    }
+
+    public static String getUserDataFiAnalystUsername() {
+        return getProperty(sUserDataFiAnalystUsername, false);
+    }
+
     public static String getUserDataAmlAnalystPassword() {
         return getProperty(sUserDataAmlAnalystPassword, false);
     }
