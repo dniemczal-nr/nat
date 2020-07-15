@@ -49,43 +49,43 @@ public class LoginHelper {
             case "it_administrator_dispositive":
                 loginPage.loginToNetRevealISP(Config.getUserDataItAdministratorDispositiveUsername(),2);
                 break;
-            case "l1 analyst":
+            case "l1_analyst":
                 loginPage.loginToNetRevealISP(Config.getUserDataL1AnalystUsername(),2);
                 break;
-            case "l1 analyst - external cc":
+            case "l1_analyst_external_cc":
                 loginPage.loginToNetRevealISP(Config.getUserDataL1AnalystExternalCcUsername(),2);
                 break;
-            case "l1 supervisor":
+            case "l1_supervisor":
                 loginPage.loginToNetRevealISP(Config.getUserDataL1SupervisorUsername(),2);
                 break;
-            case "l1 supervisor - external cc":
+            case "l1_supervisor_external_cc":
                 loginPage.loginToNetRevealISP(Config.getUserDataL1SupervisorExternalCcUsername(),2);
                 break;
-            case "l2 supervisor":
+            case "l2_supervisor":
                 loginPage.loginToNetRevealISP(Config.getUserDataL2SupervisorUsername(),2);
                 break;
-            case "l2 analyst":
+            case "l2_analyst":
                 loginPage.loginToNetRevealISP(Config.getUserDataL2AnalystUsername(),2);
                 break;
-            case "competence center manager":
+            case "competence_center_manager":
                 loginPage.loginToNetRevealISP(Config.getUserDataCompetenceCenterManagerUsername(),2);
                 break;
-            case "aml officer head office":
+            case "aml_officer_head_office":
                 loginPage.loginToNetRevealISP(Config.getUserDataAmlOfficerHeadOfficeUsername(),2);
                 break;
-            case "qa team":
+            case "qa_team":
                 loginPage.loginToNetRevealISP(Config.getUserDataQaTeamUsername(),2);
                 break;
-            case "first level controls":
+            case "first_level_controls":
                 loginPage.loginToNetRevealISP(Config.getUserDataFirstLevelControlsUsername(),2);
                 break;
-            case "compliance audit":
+            case "compliance_audit":
                 loginPage.loginToNetRevealISP(Config.getUserDataComplianceAuditUsername(),2);
                 break;
-            case "sars head office function":
+            case "sars_head_office_function":
                 loginPage.loginToNetRevealISP(Config.getUserDataSarsHeadOfficeFunctionUsername(),2);
                 break;
-            case "fi analyst":
+            case "fi_analyst":
                 loginPage.loginToNetRevealISP(Config.getUserDataFiAnalystUsername(),2);
                 break;
             default:
