@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_128_LinkAnAssociatedParty" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsCase
 @GEN_128_LinkAnAssociatedParty
 @ignore
 

@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_022_LinkAccountToCurrentAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsAlert
 @GEN_022_LinkAccountToCurrentAlert
 @ignore
 

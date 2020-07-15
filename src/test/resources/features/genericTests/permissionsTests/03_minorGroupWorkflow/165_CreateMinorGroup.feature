@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_165_CreateMinorGroup" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsMinorGroup
 @GEN_165_CreateMinorGroup
 @ignore
 

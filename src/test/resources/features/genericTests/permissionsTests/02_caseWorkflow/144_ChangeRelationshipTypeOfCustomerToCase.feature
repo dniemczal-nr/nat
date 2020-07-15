@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_144_ChangeRelationshipTypeOfCustomerToCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsCase
 @GEN_144_ChangeRelationshipTypeOfCustomerToCase
 @ignore
 

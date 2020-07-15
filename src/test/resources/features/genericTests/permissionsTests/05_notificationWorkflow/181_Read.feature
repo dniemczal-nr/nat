@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_181_ReadNotification" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsNotification
 @GEN_181_ReadNotification
 @ignore
 

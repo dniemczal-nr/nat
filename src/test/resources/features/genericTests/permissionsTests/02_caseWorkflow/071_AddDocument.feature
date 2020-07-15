@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_071_AddDocument" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsCase
 @GEN_071_AddDocument
 @ignore
 

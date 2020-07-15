@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_137_UnlinkAccount" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsCase
 @GEN_137_UnlinkAccount
 @ignore
 

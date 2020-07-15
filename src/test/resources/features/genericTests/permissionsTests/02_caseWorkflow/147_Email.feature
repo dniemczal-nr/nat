@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_147_Email" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsCase
 @GEN_147_Email
 @ignore
 

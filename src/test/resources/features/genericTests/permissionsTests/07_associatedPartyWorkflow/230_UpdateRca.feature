@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_230_UpdateRca" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsAssociatedParty
 @GEN_230_UpdateRca
 @ignore
 
