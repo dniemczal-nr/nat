@@ -47,9 +47,9 @@ public class SimpleSupport {
             case "SMBD bin directory":
                 return getNordeaSmbdBinDirectory();
             case "SWIFT":
-                return getNordeaQaBatchSwiftMessagesDirectory();
+                return getNordeaBatchSwiftMessagesDirectory();
             case "SEPA":
-                return getNordeaQaBatchSepaMessagesDirectory();
+                return getNordeaBatchSepaMessagesDirectory();
             default:
                 throw new IllegalArgumentException();
         }

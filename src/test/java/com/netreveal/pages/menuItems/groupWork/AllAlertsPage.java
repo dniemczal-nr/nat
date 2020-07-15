@@ -220,6 +220,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         return "View button not found";
     }
 
+    /**
+    *
+    *
+     * */
     public void changeView(String viewName) {
         waits.waitForElementVisibility(alertsTable);
         if (utils.isElementPresent(viewButton) && !getActualViewName().equals("View: " + viewName)) {

@@ -389,12 +389,12 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @And("^I read msg from queue: \"(.*)\" with Id: \"(.*)\" containing text: \"(.*)\"$")
-    public void iReadMsgfromQueueWithIdContainingText(String queueName, String messageId,
-                                                      String textToSearch) throws Throwable {
+    public void iReadMsgfromQueueWithIdContainingText(String queueName, String messageId, String textToSearch)
+            throws Throwable {
         String msgText = utils.getMsgFromQueue(queueName);
         assertThat(msgText).isNotNull();
         assertThat(msgText).contains(utils.getOrConvertValue(messageId));
-        assertThat(msgText.toLowerCase()).containsMatch(utils.getOrConvertValue(textToSearch).toLowerCase());
+        assertThat(msgText.toLowerCase()).contains(utils.getOrConvertValue(textToSearch).toLowerCase());
     }
 
     @When("^I clear all msgs from queue: \"(.*)\"$")

@@ -21,19 +21,19 @@ public class Constants {
     public static final String sSVNPassword = "svnPassword";
     public static final String sSVNMessageDirectory = "svnMessageDirectory";
     public static final String sSvnSmbdTestdataDirectory = "svnSmbdTestdataDirectory";
+    public static final String sSshAuthType = "SshAuthType";
+    public static final String sPpkPath = "PpkPath";
 
     public static final String sNordeaQaUsername = "nordeaQaUsername";
     public static final String sNordeaQaPassword = "nordeaQaPassword";
-    public static final String sNordeaQaBatchWatchlistDirectory = "nordeaQaBatchWatchlistDirectory";
-    public static final String sNordeaQaBatchHostname = "nordeaQaBatchHostname";
+    public static final String sNordeaBatchWatchlistDirectory = "nordeaBatchWatchlistDirectory";
+    public static final String sNordeaBatchHostname = "nordeaBatchHostname";
     public static final String sNordeaQaUiNorkomLogDirectory = "nordeaQaUiNorkomLogDirectory";
     public static final String sNordeaQaUiHostname = "nordeaQaUiHostname";
-    public static final String sNordeaQaBatchSwiftMessagesDirectory = "nordeaQaBatchSwiftMessagesDirectory";
-    public static final String sNordeaQaBatchSepaMessagesDirectory = "nordeaQaBatchSepaMessagesDirectory";
+    public static final String sNordeaBatchSwiftMessagesDirectory = "nordeaBatchSwiftMessagesDirectory";
+    public static final String sNordeaBatchSepaMessagesDirectory = "nordeaBatchSepaMessagesDirectory";
     public static final String sNordeaDevHostname = "NordeaDevHostname";
     public static final String sNordeaHostname = "nordeaHostname";
-    public static final String sNordeaDevBatchSwiftMessagesDirectory = "NordeaDevBatchSwiftMessagesDirectory";
-    public static final String sNordeaDevBatchSepaMessagesDirectory = "NordeaDevBatchSepaMessagesDirectory";
     public static final String sNordeaSmbdAcquisitionFolder = "nordeaSmbdAcquisitionFolder";
     public static final String sNordeaSmbdBinDirectory = "nordeaSmbdBinDirectory";
     public static final String sNordeaSmbdHostname = "nordeaSmbdHostname";
@@ -120,4 +120,10 @@ public class Constants {
     public static final String sUserDataSepaL3FraudTraineePassword = "userDataSepaL3FraudTraineePassword";
 
     public static final String sQueriesPath = "/com/netreveal/support/queries/";
+    public static final String sMqUsername = "MqUsername";
+    public static final String sMqHostname = "MqHostname";
+    public static final String sMqPassword = "MqPassword";
+    public static final String sMqChannel = "MqChannel";
+    public static final String sQueueManager = "QueueManager";
+    public static final String sQueuePort = "QueuePort";
 }
