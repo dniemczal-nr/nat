@@ -11,6 +11,7 @@ Feature: Tasks and notifications new features
     Given I open NetReveal Environment
 
   @Tasks
+  @XX-1
   @draft
   Scenario Outline: As a <User> I want to be able to create task connected to alert by clicking on 'New Task' button on SEPA Alert Details screen
     When I log into NetReveal as "<User>"
@@ -26,15 +27,15 @@ Feature: Tasks and notifications new features
     And I log out
     #TODO: dokonczyc
     Examples:
-      | User                     |
-      | L2 Investigator          |
-      | L2 Supervisor            |
-      | L2 Trainee               |
-      | L3 Sanction Investigator |
-      | L3 Fraud Investigator    |
-      | L3 Supervisor            |
-      | L3 Sanction Trainee      |
-      | L3 Fraud Trainee         |
+      | User                                |
+      | qa_tasks_l2_investigator_1          |
+      | qa_tasks_l2_supervisor_1            |
+      | qa_tasks_l2_trainee_1               |
+      | qa_tasks_l3_sanction_investigator_1 |
+      | qa_tasks_l3_fraud_investigator_1    |
+      | qa_tasks_l3_supervisor_1            |
+      | qa_tasks_l3_sanction_trainee_1      |
+      | qa_tasks_l3_fraud_trainee_1         |
 
   @Tasks
   @draft
@@ -54,10 +55,10 @@ Feature: Tasks and notifications new features
     And I am on Main Menu
     And I log out
     Examples:
-      | User            |
-      | L1 Investigator |
-      | L1 Supervisor   |
-      | L1 Trainee      |
+      | User                       |
+      | qa_tasks_l1_investigator_2 |
+      | qa_tasks_l1_supervisor_2   |
+      | qa_tasks_l1_trainee_2      |
 
   @Tasks
   @helper
@@ -76,7 +77,7 @@ Feature: Tasks and notifications new features
 #    Then I assert that screen ID of the page contains: "XXX"
 #    When I click button with label: "New Task"
     And I enter Description, Due Date Time and I set Reminder and submit on Create New Task screen:
-      | Description   | Delegated task  |
+      | Description   | Due Date Time   |
       | Due Date Time | <Date and time> |
     Then I assert that workflow action is completed successfully on Common NetReveal screen
     And I am on Main Menu
@@ -88,18 +89,17 @@ Feature: Tasks and notifications new features
     And I am on Main Menu
     And I log out
     Examples:
-      | User  | User2 | Status     | Date and time  | Credentials          |
-      | admin | admin | L2 Pending | Today 20:00:00 | admin_at lastname_at |
-#      | L2 Supervisor | L2 Investigator       | L2 Pending              | Today 20:00:00 |                      |
-#      | L2 Supervisor | L2 Investigator       | L2 Awaiting Information | Today 20:00:00 |                      |
-#      | L2 Supervisor | L2 Investigator       | L2 Information Received | Today 20:00:00 |                      |
-#      | L2 Supervisor | L2 Investigator       | L2 Review Requested     | Today 20:00:00 |                      |
-#      | L2 Supervisor | L3 Fraud Investigator | L3 Pending              | Today 20:00:00 |                      |
-#      | L2 Supervisor | L3 Fraud Investigator | L3 Awaiting Information | Today 20:00:00 |                      |
-#      | L3 Supervisor | L3 Fraud Investigator | L3 Information Received | Today 20:00:00 |                      |
-#      | L3 Supervisor | L3 Fraud Investigator | L3 Awaiting Advice      | Today 20:00:00 |                      |
-#      | L3 Supervisor | L3 Fraud Investigator | L3 Advice Received      | Today 20:00:00 |                      |
-#      | L3 Supervisor | L3 Fraud Investigator | L3 Review Requested     | Today 20:00:00 |                      |
+      | User                     | User2                            | Status                  | Date and time  | Credentials |
+      | qa_tasks_l2_supervisor_3 | qa_tasks_l2_investigator_3       | L2 Pending              | Today 20:00:00 |             |
+      | qa_tasks_l2_supervisor_3 | qa_tasks_l2_investigator_3       | L2 Awaiting Information | Today 20:00:00 |             |
+      | qa_tasks_l2_supervisor_3 | qa_tasks_l2_investigator_3       | L2 Information Received | Today 20:00:00 |             |
+      | qa_tasks_l2_supervisor_3 | qa_tasks_l2_investigator_3       | L2 Review Requested     | Today 20:00:00 |             |
+      | qa_tasks_l3_supervisor_3 | qa_tasks_l3_fraud_investigator_3 | L3 Pending              | Today 20:00:00 |             |
+      | qa_tasks_l3_supervisor_3 | qa_tasks_l3_fraud_investigator_3 | L3 Awaiting Information | Today 20:00:00 |             |
+      | qa_tasks_l3_supervisor_3 | qa_tasks_l3_fraud_investigator_3 | L3 Information Received | Today 20:00:00 |             |
+      | qa_tasks_l3_supervisor_3 | qa_tasks_l3_fraud_investigator_3 | L3 Awaiting Advice      | Today 20:00:00 |             |
+      | qa_tasks_l3_supervisor_3 | qa_tasks_l3_fraud_investigator_3 | L3 Advice Received      | Today 20:00:00 |             |
+      | qa_tasks_l3_supervisor_3 | qa_tasks_l3_fraud_investigator_3 | L3 Review Requested     | Today 20:00:00 |             |
 
   @Tasks
   @HomePage
@@ -113,38 +113,40 @@ Feature: Tasks and notifications new features
     And I am on Main Menu
     And I log out
     Examples:
-      | User          | User2                 | Status                  | Label    |
-      | L2 Supervisor | L2 Investigator       | L2 Pending              | L2 Tasks |
-      | L2 Supervisor | L2 Investigator       | L2 Awaiting Information | L2 Tasks |
-      | L2 Supervisor | L2 Investigator       | L2 Information Received | L2 Tasks |
-      | L2 Supervisor | L2 Investigator       | L2 Review Requested     | L2 Tasks |
-      | L3 Supervisor | L3 Fraud Investigator | L3 Pending              | L3 Tasks |
-      | L3 Supervisor | L3 Fraud Investigator | L3 Awaiting Information | L3 Tasks |
-      | L3 Supervisor | L3 Fraud Investigator | L3 Information Received | L3 Tasks |
-      | L3 Supervisor | L3 Fraud Investigator | L3 Awaiting Advice      | L3 Tasks |
-      | L3 Supervisor | L3 Fraud Investigator | L3 Advice Received      | L3 Tasks |
-      | L3 Supervisor | L3 Fraud Investigator | L3 Review Requested     | L3 Tasks |
+      | User                        | User2                            | Status                  | Label    |
+      | L2 qa_tasks_l2_supervisor_3 | qa_tasks_l2_investigator_3       | L2 Pending              | L2 Tasks |
+      | L2 qa_tasks_l2_supervisor_3 | qa_tasks_l2_investigator_3       | L2 Awaiting Information | L2 Tasks |
+      | L2 qa_tasks_l2_supervisor_3 | qa_tasks_l2_investigator_3       | L2 Information Received | L2 Tasks |
+      | L2 qa_tasks_l2_supervisor_3 | qa_tasks_l2_investigator_3       | L2 Review Requested     | L2 Tasks |
+      | qa_tasks_l3_supervisor_3    | qa_tasks_l3_fraud_investigator_3 | L3 Pending              | L3 Tasks |
+      | qa_tasks_l3_supervisor_3    | qa_tasks_l3_fraud_investigator_3 | L3 Awaiting Information | L3 Tasks |
+      | qa_tasks_l3_supervisor_3    | qa_tasks_l3_fraud_investigator_3 | L3 Information Received | L3 Tasks |
+      | qa_tasks_l3_supervisor_3    | qa_tasks_l3_fraud_investigator_3 | L3 Awaiting Advice      | L3 Tasks |
+      | qa_tasks_l3_supervisor_3    | qa_tasks_l3_fraud_investigator_3 | L3 Advice Received      | L3 Tasks |
+      | qa_tasks_l3_supervisor_3    | qa_tasks_l3_fraud_investigator_3 | L3 Review Requested     | L3 Tasks |
 
   @helper
   Scenario Outline: As a <User> I change status of a task from To Do to Done
     When I log into NetReveal as "<User>"
     Then I assert that screen ID of the page contains: "HomePage"
     When I click button with label: "My Tasks"
+    #tutaj raczej tylko czesc (po 1 tasku?) taskow zmienimy na done
     And I set status of all listed tasks from To Do to Done on My Tasks screen
     And I am on Main Menu
     And I log out
     Examples:                 # column below might be not needed
-      | User                  | Status                  |
-      | L2 Investigator       | L2 Pending              |
-      | L2 Investigator       | L2 Awaiting Information |
-      | L2 Investigator       | L2 Information Received |
-      | L2 Investigator       | L2 Review Requested     |
-      | L3 Fraud Investigator | L3 Pending              |
-      | L3 Fraud Investigator | L3 Awaiting Information |
-      | L3 Fraud Investigator | L3 Information Received |
-      | L3 Fraud Investigator | L3 Awaiting Advice      |
-      | L3 Fraud Investigator | L3 Advice Received      |
-      | L3 Fraud Investigator | L3 Review Requested     |
+    #prawdopodobnie ograniczymy examples po 1 dla usera
+      | User                             | Status                  |
+      | qa_tasks_l2_investigator_3       | L2 Pending              |
+      | qa_tasks_l2_investigator_3       | L2 Awaiting Information |
+      | qa_tasks_l2_investigator_3       | L2 Information Received |
+      | qa_tasks_l2_investigator_3       | L2 Review Requested     |
+      | qa_tasks_l3_fraud_investigator_3 | L3 Pending              |
+      | qa_tasks_l3_fraud_investigator_3 | L3 Awaiting Information |
+      | qa_tasks_l3_fraud_investigator_3 | L3 Information Received |
+      | qa_tasks_l3_fraud_investigator_3 | L3 Awaiting Advice      |
+      | qa_tasks_l3_fraud_investigator_3 | L3 Advice Received      |
+      | qa_tasks_l3_fraud_investigator_3 | L3 Review Requested     |
 
   @Tasks
   @negative
@@ -157,17 +159,17 @@ Feature: Tasks and notifications new features
     And I am on Main Menu
     And I log out
     Examples:
-      | User          | User2                 | Status                  | Label    |
-      | L2 Supervisor | L2 Investigator       | L2 Pending              | L2 Tasks |
-      | L2 Supervisor | L2 Investigator       | L2 Awaiting Information | L2 Tasks |
-      | L2 Supervisor | L2 Investigator       | L2 Information Received | L2 Tasks |
-      | L2 Supervisor | L2 Investigator       | L2 Review Requested     | L2 Tasks |
-      | L3 Supervisor | L3 Fraud Investigator | L3 Pending              | L3 Tasks |
-      | L3 Supervisor | L3 Fraud Investigator | L3 Awaiting Information | L3 Tasks |
-      | L3 Supervisor | L3 Fraud Investigator | L3 Information Received | L3 Tasks |
-      | L3 Supervisor | L3 Fraud Investigator | L3 Awaiting Advice      | L3 Tasks |
-      | L3 Supervisor | L3 Fraud Investigator | L3 Advice Received      | L3 Tasks |
-      | L3 Supervisor | L3 Fraud Investigator | L3 Review Requested     | L3 Tasks |
+      | User                     | User2                 | Status                  | Label    |
+      | qa_tasks_l2_supervisor_3 | L2 Investigator       | L2 Pending              | L2 Tasks |
+      | qa_tasks_l2_supervisor_3 | L2 Investigator       | L2 Awaiting Information | L2 Tasks |
+      | qa_tasks_l2_supervisor_3 | L2 Investigator       | L2 Information Received | L2 Tasks |
+      | qa_tasks_l2_supervisor_3 | L2 Investigator       | L2 Review Requested     | L2 Tasks |
+      | qa_tasks_l3_supervisor_3 | L3 Fraud Investigator | L3 Pending              | L3 Tasks |
+      | qa_tasks_l3_supervisor_3 | L3 Fraud Investigator | L3 Awaiting Information | L3 Tasks |
+      | qa_tasks_l3_supervisor_3 | L3 Fraud Investigator | L3 Information Received | L3 Tasks |
+      | qa_tasks_l3_supervisor_3 | L3 Fraud Investigator | L3 Awaiting Advice      | L3 Tasks |
+      | qa_tasks_l3_supervisor_3 | L3 Fraud Investigator | L3 Advice Received      | L3 Tasks |
+      | qa_tasks_l3_supervisor_3 | L3 Fraud Investigator | L3 Review Requested     | L3 Tasks |
 
   @Tasks
   @helper
@@ -186,25 +188,25 @@ Feature: Tasks and notifications new features
     And I am on Main Menu
     And I log out
     Examples:
-      | User  | Date and time  | Reminder time |
-      | admin | Today 20:00:00 | 15 minutes    |
-#      | L2 Supervisor | Today 20:00:00 | 15 minutes    |
-#      | L2 Supervisor | Today 20:00:00 | 15 minutes    |
-#      | L2 Supervisor | Today 20:00:00 | 15 minutes    |
-#      | L2 Supervisor | Today 20:00:00 | 15 minutes    |
-#      | L2 Supervisor | Today 20:00:00 | 15 minutes    |
-#      | L2 Supervisor | Today 20:00:00 | 15 minutes    |
-#      | L3 Supervisor | Today 20:00:00 | 15 minutes    |
-#      | L3 Supervisor | Today 20:00:00 | 15 minutes    |
-#      | L3 Supervisor | Today 20:00:00 | 15 minutes    |
-#      | L3 Supervisor | Today 20:00:00 | 15 minutes    |
-#      | L3 Supervisor | Today 20:00:00 | 15 minutes    |
-#      | L3 Supervisor | Today 20:00:00 | 15 minutes    |
+      | User                     | Date and time  | Reminder time |
+#      | admin | Today 20:00:00 | 15 minutes    |
+      | qa_tasks_l2_supervisor_4 | Today 20:00:00 | 15 minutes    |
+      | qa_tasks_l2_supervisor_4 | Today 20:00:00 | 15 minutes    |
+      | qa_tasks_l2_supervisor_4 | Today 20:00:00 | 15 minutes    |
+      | qa_tasks_l2_supervisor_4 | Today 20:00:00 | 15 minutes    |
+      | qa_tasks_l2_supervisor_4 | Today 20:00:00 | 15 minutes    |
+      | qa_tasks_l2_supervisor_4 | Today 20:00:00 | 15 minutes    |
+      | qa_tasks_l3_supervisor_4 | Today 20:00:00 | 15 minutes    |
+      | qa_tasks_l3_supervisor_4 | Today 20:00:00 | 15 minutes    |
+      | qa_tasks_l3_supervisor_4 | Today 20:00:00 | 15 minutes    |
+      | qa_tasks_l3_supervisor_4 | Today 20:00:00 | 15 minutes    |
+      | qa_tasks_l3_supervisor_4 | Today 20:00:00 | 15 minutes    |
+      | qa_tasks_l3_supervisor_4 | Today 20:00:00 | 15 minutes    |
 
   @Tasks
   @HomePage
   @draft
-  Scenario Outline: As a "<User>" I want to see only 5 tasks delegated to me in status "To Do" on my Home Page (My Work -> Home) in tab with label "Earliest Tasks due today"
+  Scenario Outline: As a "<User>" I want to see only 5 tasks in status "To Do" on my Home Page (My Work -> Home) in tab with label "Earliest Tasks due today"
     When I log into NetReveal as "<User>"
     Then I assert that screen ID of the page contains: "HomePage"
     When I click on tab with label: "Earliest Tasks due today"
@@ -214,8 +216,8 @@ Feature: Tasks and notifications new features
     Examples:
       | User  |
       | admin |
-#      | L2 Supervisor |
-#      | L3 Supervisor |
+#      | qa_tasks_l2_supervisor_4 |
+#      | qa_tasks_l3_supervisor_4 |
 
   @Tasks
   @negative
@@ -228,38 +230,43 @@ Feature: Tasks and notifications new features
     And I am on Main Menu
     And I log out
     Examples:
-      | User            |
-      | L1 Investigator |
-      | L1 Supervisor   |
-      | L1 Trainee      |
+      | User                       |
+      | qa_tasks_l1_investigator_5 |
+      | qa_tasks_l1_supervisor_5   |
+      | qa_tasks_l1_trainee_5      |
 
   @helper
   @Tasks
   @draft
   Scenario Outline: As a <User> I want to create task not connected to any entities like alerts, cases, etc.
     When I log into NetReveal as "<User>"
-    And I open menu item: "Group Work->All Alerts"
-    And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value      |
-      | Created Between (From) | 01/01/2000 |
-      | Type/Sub-Type          | SEPA       |
+    And I am on Main Menu
+    And I open menu item: "My Work->My Tasks->Daily View"
+    #trzeba poniższe rozpisać na więcej kroków - założenie taska zwykłego i delegowanie go do użytkownika
+    And I create a task and delegate it to "<User2>"
+    And I open details of first task with description "Delegated task" on My Tasks screen
+    And I click button with label: "Delegate To"
+    And I search for "<Credentials>" Name in Find User section on EIM Search User screen
+    And I select "<Credentials>" from search results list in Matching Users section on EIM Search User screen
+    And I am on Main Menu
+    And I log out
     And I open the first not locked alert from the search results list on All Alerts screen
 #    Then I assert that screen ID of the page contains: "XXX"
     When I click button with label: "<any>"
     And I am on Main Menu
     And I log out
     Examples:
-      | User          |
-      | L2 Supervisor |
-      | L2 Supervisor |
-      | L2 Supervisor |
-      | L2 Supervisor |
-      | L2 Supervisor |
-      | L3 Supervisor |
-      | L3 Supervisor |
-      | L3 Supervisor |
-      | L3 Supervisor |
-      | L3 Supervisor |
+      | User                     | User2                            |
+      | qa_tasks_l2_supervisor_6 | qa_tasks_l2_investigator_6       |
+      | qa_tasks_l2_supervisor_6 | qa_tasks_l2_investigator_6       |
+      | qa_tasks_l2_supervisor_6 | qa_tasks_l2_investigator_6       |
+      | qa_tasks_l2_supervisor_6 | qa_tasks_l2_investigator_6       |
+      | qa_tasks_l2_supervisor_6 | qa_tasks_l2_investigator_6       |
+      | qa_tasks_l3_supervisor_6 | qa_tasks_l3_fraud_investigator_6 |
+      | qa_tasks_l3_supervisor_6 | qa_tasks_l3_fraud_investigator_6 |
+      | qa_tasks_l3_supervisor_6 | qa_tasks_l3_fraud_investigator_6 |
+      | qa_tasks_l3_supervisor_6 | qa_tasks_l3_fraud_investigator_6 |
+      | qa_tasks_l3_supervisor_6 | qa_tasks_l3_fraud_investigator_6 |
 
   @Tasks
   @HomePage
@@ -271,20 +278,26 @@ Feature: Tasks and notifications new features
     Then I assert that tasks in status To Do delegated to "<User2>" are present in tab with label "<Label>" on My Home Page screen
     And I am on Main Menu
     And I log out
-    Examples:
-      | User          | User2                 | Label    |
-      | L2 Supervisor | L2 Investigator       | L2 Tasks |
-      | L3 Supervisor | L3 Fraud Investigator | L3 Tasks |
+    Examples:         #kolumna User2 być może będzie do usunięcia jako zbędna.
+      | User                     | User2                            | Label    |
+      | qa_tasks_l2_supervisor_6 | qa_tasks_l2_investigator_6       | L2 Tasks |
+      | qa_tasks_l3_supervisor_6 | qa_tasks_l3_fraud_investigator_6 | L3 Tasks |
 
   @helper
   @Tasks
   @draft
+  Scenario Outline: As a <User> I set task from To Do to Done
     When I log into NetReveal as "<User>"
     Then I assert that screen ID of the page contains: "HomePage"
     When I click button with label: "My Tasks"
+    #tutaj raczej tylko jeden z tych tasków przerzucimy na done
     And I set status of all listed tasks from To Do to Done on My Tasks screen
     And I am on Main Menu
     And I log out
+    Examples:
+      | User                             |
+      | qa_tasks_l2_investigator_6       |
+      | qa_tasks_l3_fraud_investigator_6 |
 
   @Tasks
   @HomePage
@@ -298,9 +311,9 @@ Feature: Tasks and notifications new features
     And I am on Main Menu
     And I log out
     Examples:
-      | User          | User2                 | Label    |
-      | L2 Supervisor | L2 Investigator       | L2 Tasks |
-      | L3 Supervisor | L3 Fraud Investigator | L3 Tasks |
+      | User                     | User2                            | Label    |
+      | qa_tasks_l2_supervisor_6 | qa_tasks_l2_investigator_6       | L2 Tasks |
+      | qa_tasks_l3_supervisor_6 | qa_tasks_l3_fraud_investigator_6 | L3 Tasks |
 
   @helper
   @Tasks
@@ -331,20 +344,20 @@ Feature: Tasks and notifications new features
     And I am on Main Menu
     And I log out
     Examples:
-      | User  | User2 | Status     | Date and time  | Credentials          |
-      | admin | admin | L2 Pending | Today 20:00:00 | admin_at lastname_at |
-#      | L2 Supervisor | L2 Investigator       | L2 Pending              | Today 20:00:00 |                      |
-#      | L2 Supervisor | L2 Investigator       | L2 Pending              | Today 20:00:00 |                      |
-#      | L2 Supervisor | L2 Investigator       | L2 Pending              | Today 20:00:00 |                      |
-#      | L2 Supervisor | L2 Investigator       | L2 Pending              | Today 20:00:00 |                      |
-#      | L2 Supervisor | L2 Investigator       | L2 Pending              | Today 20:00:00 |                      |
-#      | L2 Supervisor | L2 Investigator       | L2 Pending              | Today 20:00:00 |                      |
-#      | L2 Supervisor | L3 Fraud Investigator | L3 Pending              | Today 20:00:00 |                      |
-#      | L2 Supervisor | L3 Fraud Investigator | L3 Pending              | Today 20:00:00 |                      |
-#      | L2 Supervisor | L3 Fraud Investigator | L3 Pending              | Today 20:00:00 |                      |
-#      | L2 Supervisor | L3 Fraud Investigator | L3 Pending              | Today 20:00:00 |                      |
-#      | L2 Supervisor | L3 Fraud Investigator | L3 Pending              | Today 20:00:00 |                      |
-#      | L2 Supervisor | L3 Fraud Investigator | L3 Pending              | Today 20:00:00 |                      |
+      | User                     | User2                            | Status     | Date and time  | Credentials |
+#      | admin | admin | L2 Pending | Today 20:00:00 | admin_at lastname_at |
+      | qa_tasks_l2_supervisor_7 | qa_tasks_l2_investigator_7       | L2 Pending | Today 20:00:00 |             |
+      | qa_tasks_l2_supervisor_7 | qa_tasks_l2_investigator_7       | L2 Pending | Today 20:00:00 |             |
+      | qa_tasks_l2_supervisor_7 | qa_tasks_l2_investigator_7       | L2 Pending | Today 20:00:00 |             |
+      | qa_tasks_l2_supervisor_7 | qa_tasks_l2_investigator_7       | L2 Pending | Today 20:00:00 |             |
+      | qa_tasks_l2_supervisor_7 | qa_tasks_l2_investigator_7       | L2 Pending | Today 20:00:00 |             |
+      | qa_tasks_l2_supervisor_7 | qa_tasks_l2_investigator_7       | L2 Pending | Today 20:00:00 |             |
+      | qa_tasks_l3_supervisor_7 | qa_tasks_l3_fraud_investigator_7 | L3 Pending | Today 20:00:00 |             |
+      | qa_tasks_l3_supervisor_7 | qa_tasks_l3_fraud_investigator_7 | L3 Pending | Today 20:00:00 |             |
+      | qa_tasks_l3_supervisor_7 | qa_tasks_l3_fraud_investigator_7 | L3 Pending | Today 20:00:00 |             |
+      | qa_tasks_l3_supervisor_7 | qa_tasks_l3_fraud_investigator_7 | L3 Pending | Today 20:00:00 |             |
+      | qa_tasks_l3_supervisor_7 | qa_tasks_l3_fraud_investigator_7 | L3 Pending | Today 20:00:00 |             |
+      | qa_tasks_l3_supervisor_7 | qa_tasks_l3_fraud_investigator_7 | L3 Pending | Today 20:00:00 |             |
 
   @Tasks
   @HomePage
@@ -356,9 +369,38 @@ Feature: Tasks and notifications new features
     And I am on Main Menu
     And I log out
     Examples:
-      | User          | Label    |
-      | L2 Supervisor | L2 Tasks |
-      | L3 Supervisor | L3 Tasks |
+      | User                     | Label    |
+      | qa_tasks_l2_supervisor_7 | L2 Tasks |
+      | qa_tasks_l3_supervisor_7 | L3 Tasks |
+
+
+    #####TASKS REGERSSION##########
+
+  @Notifications
+  @draft
+  Scenario: As a L3 Supervisor I want to receive reminder in form of notification sent by system for task I created
+    #    When I log into NetReveal as "qa_tasks_l3_supervisor_8"
+    When I log into NetReveal as "admin"
+    Then I assert that screen ID of the page contains: "HomePage"
+    When I click on "My Tasks" button from toolbar on Home Page screen
+    Then I assert that screen ID of the page contains: "Task_DailyView"
+    When I click on New Task button on My Tasks Daily View screen
+    #User should have timezone set to Poland, 1:0 GMT
+    And I enter Description, Due Date Time and I set Reminder and submit on Create New Task screen:
+      | Description   | Reminder test 15 minutes |
+      | Due Date Time | Today 14:15:00           |
+      | Reminder      | 15 minutes               |
+    Then I assert that workflow action is completed successfully on Common NetReveal screen
+    When I am on Main Menu
+    And I open menu item: "My Work->My Notifications->Inbox"
+    And I remove notifications with title "Reminder test 15 minutes" if there are any on My Notifications screen
+    Then I assert that workflow action is completed successfully on Common NetReveal screen
+#    When I wait here for: "120" seconds
+#    And I refresh page
+#    Then I assert that there is notification with title "Reminder test 15 minutes" on My Notifications screen
+    And I am on Main Menu
+    And I log out
+
 
     ############# NOTIFICATIONS ###############
 
@@ -386,16 +428,16 @@ Feature: Tasks and notifications new features
     Then I assert that sent notification contains "test for sending notifications using mass action button" text on Sent Notifications screen
     And I am on Main Menu
     And I log out
-    Examples:
-      | User                     | Credentials          |
-      | L2 Investigator          | admin_at lastname_at |
-      | L2 Supervisor            | admin_at lastname_at |
-      | L2 Trainee               | admin_at lastname_at |
-      | L3 Sanction Investigator | admin_at lastname_at |
-      | L3 Fraud Investigator    | admin_at lastname_at |
-      | L3 Supervisor            | admin_at lastname_at |
-      | L3 Sanction Trainee      | admin_at lastname_at |
-      | L3 Fraud Trainee         | admin_at lastname_at |
+    Examples:                                 #Credentials to be edited
+      | User                                        | Credentials          |
+      | qa_notifications_l2_investigator_1          | admin_at lastname_at |
+      | qa_notifications_l2_supervisor_1            | admin_at lastname_at |
+      | qa_notifications_l2_trainee_1               | admin_at lastname_at |
+      | qa_notifications_l3_sanction_investigator_1 | admin_at lastname_at |
+      | qa_notifications_l3_fraud_investigator_1    | admin_at lastname_at |
+      | qa_notifications_l3_supervisor_1            | admin_at lastname_at |
+      | qa_notifications_l3_sanction_trainee_1      | admin_at lastname_at |
+      | qa_notifications_l3_fraud_trainee_1         | admin_at lastname_at |
 
   @Notifications
   @negative
@@ -416,11 +458,10 @@ Feature: Tasks and notifications new features
     And I am on Main Menu
     And I log out
     Examples:
-      | User            |
-      | L1 Investigator |
-      | L1 Supervisor   |
-      | L1 Trainee      |
-
+      | User                               |
+      | qa_notifications_l1_investigator_2 |
+      | qa_notifications_l1_supervisor_2   |
+      | qa_notifications_l1_trainee_2      |
 
   @helper
   @draft
@@ -445,18 +486,18 @@ Feature: Tasks and notifications new features
     And I am on Main Menu
     And I log out
     Examples:
-      | User          | Alert Status            | Credentials                       | Text                                 |
-      | admin         | L2 Pending              | admin_at lastname_at              | L2 Pending notification              |
-      | L2 Supervisor | L2 Pending              | L2 Investigator Credentials       | L2 Pending notification              |
-      | L2 Supervisor | L2 Awaiting Information | L2 Investigator Credentials       | L2 Awaiting Information notification |
-      | L2 Supervisor | L2 Information Received | L2 Investigator Credentials       | L2 Information Received notification |
-      | L2 Supervisor | L2 Review Requested     | L2 Investigator Credentials       | L2 Review Requested notification     |
-      | L3 Supervisor | L3 Pending              | L3 Fraud Investigator Credentials | L3 Pending notification              |
-      | L3 Supervisor | L3 Awaiting Information | L3 Fraud Investigator Credentials | L3 Awaiting Information notification |
-      | L3 Supervisor | L3 Information Received | L3 Fraud Investigator Credentials | L3 Information Received notification |
-      | L3 Supervisor | L3 Awaiting Advice      | L3 Fraud Investigator Credentials | L3 Awaiting Advice notification      |
-      | L3 Supervisor | L3 Advice Received      | L3 Fraud Investigator Credentials | L3 Advice Received notification      |
-      | L3 Supervisor | L3 Review Requested     | L3 Fraud Investigator Credentials | L3 Review Requested notification     |
+      | User                             | Alert Status            | Credentials                                          | Text                                 |
+      | admin                            | L2 Pending              | admin_at lastname_at                                 | L2 Pending notification              |
+      | qa_notifications_l2_supervisor_3 | L2 Pending              | qa_notifications_l2_investigator_3 Credentials       | L2 Pending notification              |
+      | qa_notifications_l2_supervisor_3 | L2 Awaiting Information | qa_notifications_l2_investigator_3 Credentials       | L2 Awaiting Information notification |
+      | qa_notifications_l2_supervisor_3 | L2 Information Received | qa_notifications_l2_investigator_3 Credentials       | L2 Information Received notification |
+      | qa_notifications_l2_supervisor_3 | L2 Review Requested     | qa_notifications_l2_investigator_3 Credentials       | L2 Review Requested notification     |
+      | qa_notifications_l3_supervisor_3 | L3 Pending              | qa_notifications_l3_fraud_investigator_3 Credentials | L3 Pending notification              |
+      | qa_notifications_l3_supervisor_3 | L3 Awaiting Information | qa_notifications_l3_fraud_investigator_3 Credentials | L3 Awaiting Information notification |
+      | qa_notifications_l3_supervisor_3 | L3 Information Received | qa_notifications_l3_fraud_investigator_3 Credentials | L3 Information Received notification |
+      | qa_notifications_l3_supervisor_3 | L3 Awaiting Advice      | qa_notifications_l3_fraud_investigator_3 Credentials | L3 Awaiting Advice notification      |
+      | qa_notifications_l3_supervisor_3 | L3 Advice Received      | qa_notifications_l3_fraud_investigator_3 Credentials | L3 Advice Received notification      |
+      | qa_notifications_l3_supervisor_3 | L3 Review Requested     | qa_notifications_l3_fraud_investigator_3 Credentials | L3 Review Requested notification     |
 
   @Notifications
   @HomePage
@@ -468,17 +509,17 @@ Feature: Tasks and notifications new features
     Then I assert that content of tab "<Tab>" contains notification with text "<Text>" in status <Notification Status> on my Home Page screen
     And I am on Main Menu
     Examples:
-      | User          | Tab              | Notification Status | Text                                 |
-      | L2 Supervisor | L2 Notifications | Unread              | L2 Pending notification              |
-      | L2 Supervisor | L2 Notifications | Unread              | L2 Awaiting Information notification |
-      | L2 Supervisor | L2 Notifications | Unread              | L2 Information Received notification |
-      | L2 Supervisor | L2 Notifications | Unread              | L2 Review Requested notification     |
-      | L3 Supervisor | L3 Notifications | Unread              | L3 Pending notification              |
-      | L3 Supervisor | L3 Notifications | Unread              | L3 Awaiting Information notification |
-      | L3 Supervisor | L3 Notifications | Unread              | L3 Information Received notification |
-      | L3 Supervisor | L3 Notifications | Unread              | L3 Awaiting Advice notification      |
-      | L3 Supervisor | L3 Notifications | Unread              | L3 Advice Received notification      |
-      | L3 Supervisor | L3 Notifications | Unread              | L3 Review Requested notification     |
+      | User                             | Tab              | Notification Status | Text                                 |
+      | qa_notifications_l2_supervisor_3 | L2 Notifications | Unread              | L2 Pending notification              |
+      | qa_notifications_l2_supervisor_3 | L2 Notifications | Unread              | L2 Awaiting Information notification |
+      | qa_notifications_l2_supervisor_3 | L2 Notifications | Unread              | L2 Information Received notification |
+      | qa_notifications_l2_supervisor_3 | L2 Notifications | Unread              | L2 Review Requested notification     |
+      | qa_notifications_l3_supervisor_3 | L3 Notifications | Unread              | L3 Pending notification              |
+      | qa_notifications_l3_supervisor_3 | L3 Notifications | Unread              | L3 Awaiting Information notification |
+      | qa_notifications_l3_supervisor_3 | L3 Notifications | Unread              | L3 Information Received notification |
+      | qa_notifications_l3_supervisor_3 | L3 Notifications | Unread              | L3 Awaiting Advice notification      |
+      | qa_notifications_l3_supervisor_3 | L3 Notifications | Unread              | L3 Advice Received notification      |
+      | qa_notifications_l3_supervisor_3 | L3 Notifications | Unread              | L3 Review Requested notification     |
 
   @helper
   @draft
@@ -490,17 +531,17 @@ Feature: Tasks and notifications new features
     And I am on Main Menu
     And I log out
     Examples:
-      | User                  | Notification Status | Text                                 |
-      | L2 Investigator       | Read                | L2 Pending notification              |
-      | L2 Investigator       | Read                | L2 Awaiting Information notification |
-      | L2 Investigator       | Read                | L2 Information Received notification |
-      | L2 Investigator       | Read                | L2 Review Requested notification     |
-      | L3 Fraud Investigator | Read                | L3 Pending notification              |
-      | L3 Fraud Investigator | Read                | L3 Awaiting Information notification |
-      | L3 Fraud Investigator | Read                | L3 Information Received notification |
-      | L3 Fraud Investigator | Read                | L3 Awaiting Advice notification      |
-      | L3 Fraud Investigator | Read                | L3 Advice Received notification      |
-      | L3 Fraud Investigator | Read                | L3 Review Requested notification     |
+      | User                                     | Notification Status | Text                                 |
+      | qa_notifications_l2_investigator_3       | Read                | L2 Pending notification              |
+      | qa_notifications_l2_investigator_3       | Read                | L2 Awaiting Information notification |
+      | qa_notifications_l2_investigator_3       | Read                | L2 Information Received notification |
+      | qa_notifications_l2_investigator_3       | Read                | L2 Review Requested notification     |
+      | qa_notifications_l3_fraud_investigator_3 | Read                | L3 Pending notification              |
+      | qa_notifications_l3_fraud_investigator_3 | Read                | L3 Awaiting Information notification |
+      | qa_notifications_l3_fraud_investigator_3 | Read                | L3 Information Received notification |
+      | qa_notifications_l3_fraud_investigator_3 | Read                | L3 Awaiting Advice notification      |
+      | qa_notifications_l3_fraud_investigator_3 | Read                | L3 Advice Received notification      |
+      | qa_notifications_l3_fraud_investigator_3 | Read                | L3 Review Requested notification     |
 
 
     # może trzeba będzie połączyć powyższego helpera z tym scenariuszem,
@@ -516,16 +557,16 @@ Feature: Tasks and notifications new features
     And I am on Main Menu
     And I log out
     Examples:
-      | User          | Tab              | Notification Status | Text                                 |
-      | L2 Supervisor | L2 Notifications | Read                | L2 Pending notification              |
-      | L2 Supervisor | L2 Notifications | Read                | L2 Awaiting Information notification |
-      | L2 Supervisor | L2 Notifications | Read                | L2 Information Received notification |
-      | L2 Supervisor | L2 Notifications | Read                | L2 Review Requested notification     |
-      | L3 Supervisor | L3 Notifications | Read                | L3 Pending notification              |
-      | L3 Supervisor | L3 Notifications | Read                | L3 Awaiting Information notification |
-      | L3 Supervisor | L3 Notifications | Read                | L3 Information Received notification |
-      | L3 Supervisor | L3 Notifications | Read                | L3 Awaiting Advice notification      |
-      | L3 Supervisor | L3 Notifications | Read                | L3 Advice Received notification      |
+      | User                             | Tab              | Notification Status | Text                                 |
+      | qa_notifications_l2_supervisor_3 | L2 Notifications | Read                | L2 Pending notification              |
+      | qa_notifications_l2_supervisor_3 | L2 Notifications | Read                | L2 Awaiting Information notification |
+      | qa_notifications_l2_supervisor_3 | L2 Notifications | Read                | L2 Information Received notification |
+      | qa_notifications_l2_supervisor_3 | L2 Notifications | Read                | L2 Review Requested notification     |
+      | qa_notifications_l3_supervisor_3 | L3 Notifications | Read                | L3 Pending notification              |
+      | qa_notifications_l3_supervisor_3 | L3 Notifications | Read                | L3 Awaiting Information notification |
+      | qa_notifications_l3_supervisor_3 | L3 Notifications | Read                | L3 Information Received notification |
+      | qa_notifications_l3_supervisor_3 | L3 Notifications | Read                | L3 Awaiting Advice notification      |
+      | qa_notifications_l3_supervisor_3 | L3 Notifications | Read                | L3 Advice Received notification      |
   
     
     #sprawdzic jeszcze czy Supervisor moze tworzyc notyfikacje na alercie i czy beda one przenoszone do zakladki z kolumny Label
@@ -549,9 +590,9 @@ Feature: Tasks and notifications new features
     And I am on Main Menu
     And I log out
     Examples:
-      | User          | User2                 | Label            |
-      | L2 Supervisor | L2 Investigator       | L2 Notifications |
-      | L3 Supervisor | L3 Fraud Investigator | L3 Notifications |
+      | User                             | User2                                    | Label            |
+      | qa_notifications_l2_supervisor_3 | qa_notifications_l2_investigator_3       | L2 Notifications |
+      | qa_notifications_l3_supervisor_3 | qa_notifications_l3_fraud_investigator_3 | L3 Notifications |
 
 
   @Notifications
@@ -578,9 +619,9 @@ Feature: Tasks and notifications new features
     And I am on Main Menu
     And I log out
     Examples:
-      | User          | User2                 | Label            |
-      | L2 Supervisor | L2 Investigator       | L2 Notifications |
-      | L3 Supervisor | L3 Fraud Investigator | L3 Notifications |
+      | User                             | User2                                    | Label            |
+      | qa_notifications_l2_supervisor_3 | qa_notifications_l2_investigator_3       | L2 Notifications |
+      | qa_notifications_l3_supervisor_3 | qa_notifications_l3_fraud_investigator_3 | L3 Notifications |
 
 
   @helper
@@ -606,19 +647,19 @@ Feature: Tasks and notifications new features
     And I am on Main Menu
     And I log out
     Examples:
-      | User          | Alert Status | Credentials                       | Text                    |
-      | L2 Supervisor | L2 Pending   | L2 Investigator Credentials       | L2 Pending notification |
-      | L2 Supervisor | L2 Pending   | L2 Investigator Credentials       | L2 Pending notification |
-      | L2 Supervisor | L2 Pending   | L2 Investigator Credentials       | L2 Pending notification |
-      | L2 Supervisor | L2 Pending   | L2 Investigator Credentials       | L2 Pending notification |
-      | L2 Supervisor | L2 Pending   | L2 Investigator Credentials       | L2 Pending notification |
-      | L2 Supervisor | L2 Pending   | L2 Investigator Credentials       | L2 Pending notification |
-      | L3 Supervisor | L3 Pending   | L3 Fraud Investigator Credentials | L3 Pending notification |
-      | L3 Supervisor | L3 Pending   | L3 Fraud Investigator Credentials | L3 Pending notification |
-      | L3 Supervisor | L3 Pending   | L3 Fraud Investigator Credentials | L3 Pending notification |
-      | L3 Supervisor | L3 Pending   | L3 Fraud Investigator Credentials | L3 Pending notification |
-      | L3 Supervisor | L3 Pending   | L3 Fraud Investigator Credentials | L3 Pending notification |
-      | L3 Supervisor | L3 Pending   | L3 Fraud Investigator Credentials | L3 Pending notification |
+      | User                             | Alert Status | Credentials                                          | Text                    |
+      | qa_notifications_l2_supervisor_4 | L2 Pending   | qa_notifications_l2_investigator_4 Credentials       | L2 Pending notification |
+      | qa_notifications_l2_supervisor_4 | L2 Pending   | qa_notifications_l2_investigator_4 Credentials       | L2 Pending notification |
+      | qa_notifications_l2_supervisor_4 | L2 Pending   | qa_notifications_l2_investigator_4 Credentials       | L2 Pending notification |
+      | qa_notifications_l2_supervisor_4 | L2 Pending   | qa_notifications_l2_investigator_4 Credentials       | L2 Pending notification |
+      | qa_notifications_l2_supervisor_4 | L2 Pending   | qa_notifications_l2_investigator_4 Credentials       | L2 Pending notification |
+      | qa_notifications_l2_supervisor_4 | L2 Pending   | qa_notifications_l2_investigator_4 Credentials       | L2 Pending notification |
+      | qa_notifications_l3_supervisor_4 | L3 Pending   | qa_notifications_l3_fraud_investigator_4 Credentials | L3 Pending notification |
+      | qa_notifications_l3_supervisor_4 | L3 Pending   | qa_notifications_l3_fraud_investigator_4 Credentials | L3 Pending notification |
+      | qa_notifications_l3_supervisor_4 | L3 Pending   | qa_notifications_l3_fraud_investigator_4 Credentials | L3 Pending notification |
+      | qa_notifications_l3_supervisor_4 | L3 Pending   | qa_notifications_l3_fraud_investigator_4 Credentials | L3 Pending notification |
+      | qa_notifications_l3_supervisor_4 | L3 Pending   | qa_notifications_l3_fraud_investigator_4 Credentials | L3 Pending notification |
+      | qa_notifications_l3_supervisor_4 | L3 Pending   | qa_notifications_l3_fraud_investigator_4 Credentials | L3 Pending notification |
 
   @Notifications
   @HomePage
@@ -631,9 +672,9 @@ Feature: Tasks and notifications new features
     And I am on Main Menu
     And I log out
     Examples:
-      | User          | Label            |
-      | L2 Supervisor | L2 Notifications |
-      | L3 Supervisor | L3 Notifications |
+      | User                             | Label            |
+      | qa_notifications_l2_supervisor_4 | L2 Notifications |
+      | qa_notifications_l3_supervisor_4 | L3 Notifications |
 
   @Notifications
   @draft
@@ -646,10 +687,10 @@ Feature: Tasks and notifications new features
     And I am on Main Menu
     And I log out
     Examples:
-      | User            |
-      | L1 Investigator |
-      | L1 Supervisor   |
-      | L1 Trainee      |
+      | User                               |
+      | qa_notifications_l1_investigator_2 |
+      | qa_notifications_l1_supervisor_2   |
+      | qa_notifications_l1_trainee_2      |
 
    ############ NOTIFICATIONS REGRESSION TESTS #################################
   @Notifications
@@ -672,18 +713,18 @@ Feature: Tasks and notifications new features
     Examples:
       | User  | Credentials    |
       | admin | admin lastname |
-#      | L2 Supervisor |
-#      | L2 Supervisor |
-#      | L2 Supervisor |
-#      | L2 Supervisor |
-#      | L2 Supervisor |
-#      | L2 Supervisor |
-#      | L3 Supervisor |
-#      | L3 Supervisor |
-#      | L3 Supervisor |
-#      | L3 Supervisor |
-#      | L3 Supervisor |
-#      | L3 Supervisor |
+#      | qa_notifications_l2_supervisor_5 |
+#      | qa_notifications_l2_supervisor_5 |
+#      | qa_notifications_l2_supervisor_5 |
+#      | qa_notifications_l2_supervisor_5 |
+#      | qa_notifications_l2_supervisor_5 |
+#      | qa_notifications_l2_supervisor_5 |
+#      | qa_notifications_l3_supervisor_5 |
+#      | qa_notifications_l3_supervisor_5 |
+#      | qa_notifications_l3_supervisor_5 |
+#      | qa_notifications_l3_supervisor_5 |
+#      | qa_notifications_l3_supervisor_5 |
+#      | qa_notifications_l3_supervisor_5 |
 
   @Notifications
   @HomePage
@@ -695,15 +736,15 @@ Feature: Tasks and notifications new features
     And I am on Main Menu
     And I log out
     Examples:
-      | User          |
-      | L2 Supervisor |
-      | L3 Supervisor |
+      | User                             |
+      | qa_notifications_l2_supervisor_5 |
+      | qa_notifications_l3_supervisor_5 |
 
   @Notifications
   @HomePage
   @draft
   Scenario: As a L3 Supervisor I want to see asterisk icon on toolbar panel next to My Notifications button on my Home Page when I send notification to myself
-#    When I log into NetReveal as "L3 Supervisor"
+#    When I log into NetReveal as "qa_notifications_l3_supervisor_6"
     When I log into NetReveal as "admin"
     Then I assert that screen ID of the page contains: "HomePage"
     When I click on "My Notifications" button from toolbar on Home Page screen
@@ -719,29 +760,3 @@ Feature: Tasks and notifications new features
     And I assert that I see button with label: "My Notifications *"
     And I am on Main Menu
     And I log out
-
-  @Notifications
-  @draft
-  Scenario: As a L3 Supervisor I want to receive reminder in form of notification sent by system for task I created
-    #    When I log into NetReveal as "L3 Supervisor"
-    When I log into NetReveal as "admin"
-    Then I assert that screen ID of the page contains: "HomePage"
-    When I click on "My Tasks" button from toolbar on Home Page screen
-    Then I assert that screen ID of the page contains: "Task_DailyView"
-    When I click on New Task button on My Tasks Daily View screen
-    #User should have timezone set to Poland, 1:0 GMT
-    And I enter Description, Due Date Time and I set Reminder and submit on Create New Task screen:
-      | Description   | Reminder test 15 minutes |
-      | Due Date Time | Today 14:15:00           |
-      | Reminder      | 15 minutes               |
-    Then I assert that workflow action is completed successfully on Common NetReveal screen
-    When I am on Main Menu
-    And I open menu item: "My Work->My Notifications->Inbox"
-    And I remove notifications with title "Reminder test 15 minutes" if there are any on My Notifications screen
-    Then I assert that workflow action is completed successfully on Common NetReveal screen
-#    When I wait here for: "120" seconds
-#    And I refresh page
-#    Then I assert that there is notification with title "Reminder test 15 minutes" on My Notifications screen
-    And I am on Main Menu
-    And I log out
-    
