@@ -93,6 +93,31 @@ public class User {
         }
     }
 
+    public void setValuesWithUniqueLogin(String field, String value) {
+        switch (field) {
+            case "Login":
+                login = value + new Date().getTime();
+                break;
+            case "Password":
+                password = value;
+                break;
+            case "Confirm Password":
+                confirmPassword = value;
+                break;
+            case "First Name":
+                firstName = value;
+                break;
+            case "Last Name":
+                lastName = value;
+                break;
+            case "Home Page":
+                homePage = value;
+                break;
+            default:
+                break;
+        }
+    }
+
     public void fillTextField(WebElement field, String text) {
         if (!text.isEmpty()) {
             field.clear();

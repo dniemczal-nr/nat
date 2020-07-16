@@ -176,6 +176,16 @@ public class StepDefs {
         ScenarioDataContainer.getInstance().putValue(userDetails, simpleSupport.getUser());
     }
 
+    @When("^I provide following values using unique login on Create User screen:$")
+    public void iProvideFollowingValuesUsingUniqueLoginOnCreateUserScreen(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setUserWithUniqueLogin(list);
+        createUserPage = CreateUserPage.initCreateUserPage();
+        createUserPage.fillUserFields(simpleSupport.getUser());
+        ScenarioDataContainer.getInstance().putValue(userDetails, simpleSupport.getUser());
+    }
+
     @When("^I save user details$")
     public void iSaveUserDetails() {
         createUserPage = CreateUserPage.initCreateUserPage();
