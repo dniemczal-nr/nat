@@ -17,7 +17,7 @@ public class UserDetailsPage extends CommonNetRevealPage<UserDetailsPage> {
     @FindBy(id = "base_UserDetailRolestab")
     private WebElement rolesTab;
 
-    @FindBy(id = "base_UserDetailRolesbase_UserGrantRole10_spanicon")
+    @FindBy(xpath = "//img[@alt = 'Add New Role']/parent::span")
     private WebElement addNewRoleButton;
 
     @FindBy(id = "base_UserGrantNewRole__ROLE_ID")

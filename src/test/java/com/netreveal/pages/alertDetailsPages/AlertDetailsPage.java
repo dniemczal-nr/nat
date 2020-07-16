@@ -139,4 +139,9 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
     public Boolean isSaveButtonEnabled() {
         return utils.isElementPresent(saveButtonEnabled);
     }
+
+    public void clickButtonFromAllMatchesSection(String label) {
+        By xpath = By.xpath("//div[contains(@id, 'AlertDetailsAllMatches')]//span[text() = '" + label + "']");
+        waits.waitForElementToBeClickableAndClick(xpath);
+    }
 }

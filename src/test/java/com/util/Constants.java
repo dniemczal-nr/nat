@@ -96,6 +96,7 @@ public class Constants {
             = "userDataAmlScenarioManagerListsDenmarkUsername";
     public static final String sUserDataAmlScenarioManagerListsDenmarkPassword
             = "userDataAmlScenarioManagerListsDenmarkPassword";
+    public static final String sUserDataDefaultPassword = "userDataDefaultPassword";
 
     public static final String sQueriesPath = "/com/netreveal/support/queries/";
 }

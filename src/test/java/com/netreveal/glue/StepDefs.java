@@ -3480,4 +3480,16 @@ public class StepDefs {
         homePage = HomePage.initHomePage();
         assertThat(homePage.getAmountOfListedNotifications()).isGreaterThan(5);
     }
+
+    @When("^I click button with label: \"(.*)\" in All Matches section on Alert Details screen$")
+    public void iClickButtonWithLabelInAllMatchesSectionOnAlertDetailsScreen(String label) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        alertDetailsPage.clickButtonFromAllMatchesSection(label);
+    }
+
+    @Then("^I assert that button with label \"(.*)\" is not present on Common NetReveal screen$")
+    public void iAssertThatButtonWithLabelIsNotPresentOnCommonNetRevealScreen(String label) {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        assertThat(commonNetRevealPage.isButtonVisible(label)).isFalse();
+    }
 }

@@ -27,6 +27,9 @@ public class CreateUserPage extends CommonNetRevealPage<CreateUserPage> {
     @FindBy(id = "save")
     private WebElement saveButton;
 
+    @FindBy(xpath = "//select[contains(@name, 'HOME_PAGE')]")
+    private WebElement homePageDropdown;
+
     private Waits waits = new Waits();
 
     public static CreateUserPage initCreateUserPage() {
@@ -38,6 +41,11 @@ public class CreateUserPage extends CommonNetRevealPage<CreateUserPage> {
         return (UserDetailsPage) new UserDetailsPage().get();
     }
 
+    /**
+     * Fills most common fields with data provided in data table on Create User screen.
+     * Thread.sleep methods added to avoid an error on the screen - while entering the password, the cursor was
+     * switching to login field and part of password was getting entered to the login field instead.
+     */
     public void fillUserFields(User user) {
         waits.waitForElementVisibility(saveButton);
         user.fillTextField(loginField, user.getLogin());
@@ -59,6 +67,7 @@ public class CreateUserPage extends CommonNetRevealPage<CreateUserPage> {
         user.fillTextField(confirmPasswordField, user.getConfirmPassword());
         user.fillTextField(firstNameField, user.getFirstName());
         user.fillTextField(lastNameField, user.getLastName());
+        utils.selectElementByVisibleText(homePageDropdown, user.getHomePage());
     }
 
     private void clickSaveButton() {

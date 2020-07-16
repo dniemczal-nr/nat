@@ -9,7 +9,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 public class Waits extends BasePage<Waits> {
 
     public void waitForElementVisibility(WebElement locator) {
-        new WebDriverWait(driver, 30)
+        new WebDriverWait(driver, 10)
                 .until(ExpectedConditions.visibilityOf(locator));
     }
 
@@ -19,7 +19,7 @@ public class Waits extends BasePage<Waits> {
     }
 
     public void waitForElementVisibility(By locator) {
-        new WebDriverWait(driver, 30)
+        new WebDriverWait(driver, 10)
                 .until(ExpectedConditions.visibilityOfElementLocated(locator));
     }
 
@@ -29,7 +29,7 @@ public class Waits extends BasePage<Waits> {
     }
 
     public void waitForElementInvisibility(WebElement locator) {
-        new WebDriverWait(driver, 30)
+        new WebDriverWait(driver, 10)
                 .until(ExpectedConditions.invisibilityOf(locator));
     }
 
@@ -39,7 +39,7 @@ public class Waits extends BasePage<Waits> {
     }
 
     public void waitForElementInvisibility(By locator) {
-        new WebDriverWait(driver, 30)
+        new WebDriverWait(driver, 10)
                 .until(ExpectedConditions.invisibilityOfElementLocated(locator));
     }
 
@@ -49,7 +49,7 @@ public class Waits extends BasePage<Waits> {
     }
 
     public void waitForElementToBeClickable(WebElement locator) {
-        new WebDriverWait(driver, 30)
+        new WebDriverWait(driver, 10)
                 .until(ExpectedConditions.elementToBeClickable(locator));
     }
 
@@ -59,7 +59,7 @@ public class Waits extends BasePage<Waits> {
     }
 
     public void waitForElementToBeClickable(By locator) {
-        new WebDriverWait(driver, 30)
+        new WebDriverWait(driver, 10)
                 .until(ExpectedConditions.elementToBeClickable(locator));
     }
 
@@ -69,7 +69,7 @@ public class Waits extends BasePage<Waits> {
     }
 
     public void waitForElementToBeClickableAndClick(WebElement locator) {
-        new WebDriverWait(driver, 30)
+        new WebDriverWait(driver, 10)
                 .until(ExpectedConditions.elementToBeClickable(locator));
         locator.click();
     }
@@ -81,7 +81,7 @@ public class Waits extends BasePage<Waits> {
     }
 
     public void waitForElementToBeClickableAndClick(By locator) {
-        new WebDriverWait(driver, 30)
+        new WebDriverWait(driver, 10)
                 .until(ExpectedConditions.elementToBeClickable(locator));
         driver.findElement(locator).click();
     }

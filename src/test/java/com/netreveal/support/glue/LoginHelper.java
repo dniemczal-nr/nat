@@ -90,7 +90,8 @@ public class LoginHelper {
                         Config.getUserDataWlmRtL1SupervisorPassword(), 3);
                 break;
             default:
-                throw new IllegalArgumentException("Enter the correct user type: [admin, amlinvestigator]");
+                loginPage.loginToNetReveal(userName.toLowerCase(),
+                        Config.getUserDataDefaultPassword(), 3);
         }
     }
 }

@@ -9,6 +9,7 @@ public class User {
     private String confirmPassword;
     private String firstName;
     private String lastName;
+    private String homePage;
 
 
     public String getLogin() {
@@ -31,6 +32,10 @@ public class User {
         return lastName;
     }
 
+    public String getHomePage() {
+        return homePage;
+    }
+
     public void setValues(String field, String value) {
         switch (field) {
             case "Login":
@@ -47,6 +52,9 @@ public class User {
                 break;
             case "Last Name":
                 lastName = value;
+                break;
+            case "Home Page":
+                homePage = value;
                 break;
             default:
                 break;

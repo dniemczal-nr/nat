@@ -44,19 +44,17 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//a[contains(@id, 'LinkedTo')]")
     private WebElement linkedToLabel;
 
-    @FindBy(xpath = "//span[contains(@id, 'EIM_buttonSection_14_context_alertEIM_Toolbar_Item_ContextSwitch_Alert')]")
+    @FindBy(xpath = "//img[@alt = 'Select View']/parent::span")
     private WebElement viewButton;
 
     @FindBy(xpath = "//span[contains(@class, 'ddbutton_menu  iconbutton iconbuttonTopLevel')]//a[contains"
             + "(@id, 'dd_icon')]")
     private WebElement showPossibleViewsButton;
 
-    @FindBy(xpath = "//span[contains(@id, 'EIM_buttonSection_14_context_alertEIM_ContextSwitch_Alert_GenEIM_Toolbar_"
-            + "Item_ContextSwitch_Alert')]")
+    @FindBy(xpath = "//span[text() = 'Generic'")
     private WebElement genericViewButton;
 
-    @FindBy(xpath = "//span[contains(@id, 'EIM_buttonSection_14_context_alertWLM_ContextSwitch_Alert_WLMEIM_Toolbar_"
-            + "Item_ContextSwitch_Alert')]")
+    @FindBy(xpath = "//span[text() = 'Watch List Manager']")
     private WebElement watchListManagerViewButton;
 
     @FindBy(xpath = "//input[@name='CREATION_TIMESTAMP_FROM']")
