@@ -34,9 +34,9 @@ Feature: Tasks and notifications new features
 #      | qa_tasks_l2_investigator_1                  | Password123! | Password123!     | qa_tasks_l2      | investigator_1             | L2 Investigator          | Filtering Transactions | Nordea Group | 06        |
 #      | qa_tasks_l2_supervisor_1                    | Password123! | Password123!     | qa_tasks_l2      | supervisor_1               | L2 Supervisor            | Filtering Transactions | Nordea Group | 06        |
 #      | qa_tasks_l2_trainee_1                       | Password123! | Password123!     | qa_tasks_l2      | trainee_1                  | L2 Trainee               | Filtering Transactions | Nordea Group | 06        |
+#      | qa_tasks_l3_sanction_investigator_1         | Password123! | Password123!     | qa_tasks_l3      | sanction_investigator_1    | L3 Sanction Investigator | Filtering Transactions | Nordea Group | 06        |
 #
-      | qa_tasks_l3_sanction_investigator_1         | Password123! | Password123!     | qa_tasks_l3      | sanction_investigator_1    | L3 Sanction Investigator | Filtering Transactions | Nordea Group | 06        |
-#      | qa_tasks_l3_fraud_investigator_1            | Password123! | Password123!     | qa_tasks_l3      | fraud_investigator_1       | L3 Fraud Investigator    | Filtering Transactions | Nordea Group | 06        |
+      | qa_tasks_l3_fraud_investigator_1            | Password123! | Password123!     | qa_tasks_l3      | fraud_investigator_1       | L3 Fraud Investigator    | Filtering Transactions | Nordea Group | 06        |
 #      | qa_tasks_l3_supervisor_1                    | Password123! | Password123!     | qa_tasks_l3      | supervisor_1               | L3 Supervisor            | Filtering Transactions | Nordea Group | 06        |
 #      | qa_tasks_l3_sanction_trainee_1              | Password123! | Password123!     | qa_tasks_l3      | sanction_trainee_1         | L3 Sanction Trainee      | Filtering Transactions | Nordea Group | 06        |
 #      | qa_tasks_l3_fraud_trainee_1                 | Password123! | Password123!     | qa_tasks_l3      | fraud_trainee_1            | L3 Fraud Trainee         | Filtering Transactions | Nordea Group | 06        |
