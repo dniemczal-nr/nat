@@ -3407,6 +3407,34 @@ public class StepDefs {
         amlScenarioManagerPage.downloadSelectedConfiguration();
     }
 
+    @Then("^I assert that currently displayed view equals \"(.*)\" on All Alerts screen$")
+    public void iAssertThatCurrentlyDisplayedViewEqualsOnAllAlertsScreen(String viewName) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.getActualViewName()).isEqualTo("View: " + viewName);
+    }
+
+    @Then("^I assert that there are only \"(.*)\" alerts with \"(.*)\" Detection Check displayed in Matching Alerts "
+            + "section on All Alerts screen$")
+    public void iAssertThatThereAreOnlyAlertsWithDetectionCheckDisplayedInMatchingAlertsSectionOnAllAlertsScreen(
+            String status, String check) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.setAllMatchingAlertsDetectionChecksAndStatuses();
+        for (String foundCheck : allAlertsPage.getAllMatchingAlertsDetectionChecks()) {
+            assertThat(foundCheck.toLowerCase()).contains(check.toLowerCase());
+        }
+        for (String foundStatus : allAlertsPage.getAllMatchingAlertsStatuses()) {
+            assertThat(foundStatus.toLowerCase()).contains(status.toLowerCase());
+        }
+    }
+
+    @Then("^I assert that there is at least one alert with \"(.*)\" Detection Check displayed in Matching Alerts "
+            + "section on All Alerts screen$")
+    public void iAssertThatThereIsAtLeastOneAlertWithDetectionCheckDisplayedInMatchingAlertsSectionOnAllAlertsScreen(
+            String check) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.isAnyAlertWithGivenDetectionCheckPresent(check)).isTrue();
+    }
+
     @When("^I click on \"(.*)\" button from toolbar on Home Page screen$")
     public void iClickOnButtonFromToolbarOnHomePageScreen(String button) {
         homePage = HomePage.initHomePage();

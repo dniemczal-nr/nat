@@ -2,12 +2,14 @@ package com.netreveal.pages.userPages;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.Waits;
+import com.netreveal.support.pages.User;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.FindBys;
 import org.openqa.selenium.support.ui.Select;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class UserDetailsPage extends CommonNetRevealPage<UserDetailsPage> {
@@ -58,6 +60,12 @@ public class UserDetailsPage extends CommonNetRevealPage<UserDetailsPage> {
 
     @FindBys(@FindBy(xpath = "//td[contains(@class,'ORG_NAME')]"))
     private List<WebElement> orgUnitValuesInRolesTable;
+
+    @FindBy(xpath = "//input[@alt = 'Move option to the right select list']")
+    private WebElement moveToRightButton;
+
+    @FindBy(xpath = "//input[@alt = 'Move option to the left select list']")
+    private WebElement moveToLeftButton;
 
     private Waits waits = new Waits();
 
@@ -131,5 +139,45 @@ public class UserDetailsPage extends CommonNetRevealPage<UserDetailsPage> {
             orgUnitsMatch = doOrgUnitsContainGivenValue(orgUnit);
         }
         return orgUnitsMatch;
+    }
+
+    public void goToTab(String tabName) {
+        By xpath = By.xpath("//ul[contains(concat(' ',normalize-space(@class),' '),'tabs multipleTabs')]"
+                + "//a[text() = '" + tabName + "']");
+        waits.waitForElementToBeClickableAndClick(xpath);
+    }
+
+    private void unassignAllGroups() {
+        waits.waitForElementVisibility(By.xpath("(//select[@name = 'LIST_FROM']/option)[1] |"
+                + "(//select[@name = 'LIST_TO']/option)[1]"));
+
+        By xpath = By.xpath("//select[@name = 'LIST_TO']/option");
+        List<WebElement> assignedGroups = driver.findElements(xpath);
+
+        List<String> listOfGroups = new ArrayList<>();
+        assignedGroups.forEach(webElement -> listOfGroups.add(webElement.getText()));
+
+        for (String element : listOfGroups) {
+            By groupXpath = By.xpath(
+                    "//select[@name = 'LIST_TO']/option[text() = '" + element + "']");
+            waits.waitForElementToBeClickableAndClick(groupXpath);
+            waits.waitForElementToBeClickableAndClick(moveToLeftButton);
+        }
+    }
+
+    private void moveGroupsToMemberOfColumnAndSave(List<String> listOfStrings) {
+        for (String element : listOfStrings) {
+            By xpath = By.xpath(
+                    "//select[@id = 'base_UserDetailGroups__fromListField']/option[text() = '" + element + "']");
+            waits.waitForElementToBeClickableAndClick(xpath);
+            waits.waitForElementToBeClickableAndClick(moveToRightButton);
+        }
+        waits.waitForElementToBeClickableAndClick(saveButton);
+    }
+
+    public void assignGroupsToUser(String username) {
+        List<String> userGroups = User.getGroupsList(username);
+        unassignAllGroups();
+        moveGroupsToMemberOfColumnAndSave(userGroups);
     }
 }
