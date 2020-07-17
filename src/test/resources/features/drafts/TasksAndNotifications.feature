@@ -72,7 +72,7 @@ Feature: Tasks and notifications new features
   @Tasks
   @helper
   @draft
-  Scenario Outline: As a "<User>" I create a task on alert in status <Status> and delegate it to <User2>
+  Scenario Outline: As a "<User>" I create a task on alert in status <Status> and delegate it to <Credentials>
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -416,42 +416,48 @@ Feature: Tasks and notifications new features
 #
 #
 #    ############# NOTIFICATIONS ###############
-#
-#  @Notifications
-#  @draft
-#  Scenario Outline: As a <User> I want to be able to send notification connected to SEPA alert by clicking on 'Send notification' mass action button on Group Work->All Alerts screen
-#    When I log into NetReveal as "<User>"
-#    And I am on Main Menu
-#    And I open menu item: "Group Work->All Alerts"
-#    And I provide and submit a search criteria on All Alerts screen:
-#      | field                  | value      |
-#      | Created Between (From) | 01/01/2000 |
-#      | Active/Inactive        | Active     |
-#      | Type/Sub-Type          | SEPA       |
-#      | Status                 | L2 Pending |
-#    And I select "1" unlocked alerts on All Alerts screen
-#    And I click on "Send notification" mass action button on All Alerts screen
-#    And I search for "<Credentials>" Name in Find User section on EIM Search User screen
-#    And I select "<Credentials>" from search results list in Matching Users section on EIM Search User screen
-#    Then I assert that screen ID of the page contains: "Notification_New"
-#    When I enter "test for sending notifications using mass action button" in notification field and click Send button on EIM Notifications New screen
-#    Then I assert that workflow action is completed successfully on Common NetReveal screen
-#    When I am on Main Menu
-#    And I open menu item: "My Work->My Notifications->Sent Items"
-#    Then I assert that sent notification contains "test for sending notifications using mass action button" text on Sent Notifications screen
-#    And I am on Main Menu
-#    And I log out
-#    Examples:                                 #Credentials to be edited
-#      | User                                        | Credentials          |
-#      | qa_notifications_l2_investigator_1          | admin_at lastname_at |
-#      | qa_notifications_l2_supervisor_1            | admin_at lastname_at |
-#      | qa_notifications_l2_trainee_1               | admin_at lastname_at |
-#      | qa_notifications_l3_sanction_investigator_1 | admin_at lastname_at |
-#      | qa_notifications_l3_fraud_investigator_1    | admin_at lastname_at |
-#      | qa_notifications_l3_supervisor_1            | admin_at lastname_at |
-#      | qa_notifications_l3_sanction_trainee_1      | admin_at lastname_at |
-#      | qa_notifications_l3_fraud_trainee_1         | admin_at lastname_at |
-#
+
+  #TODO: update - trzeba przerobic test - użytkownicy nie będą korzystać z mass action button
+  #nowe steps to reproduce:
+#  tak, że jak mam task na alercie z reminderem, to jak przyjdzie notyfikacja ze względu na reminder to do niej powinien być zalinkowany alert którego dotyczył task
+
+  @YY-1
+  @Notifications
+  Scenario Outline: As a <User> I want to be able to send notification connected to SEPA alert by clicking on 'Send notification' mass action button on Group Work->All Alerts screen
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                  |
+      | Created Between (From) | 01/01/2000             |
+      | Active/Inactive        | Active                 |
+      | Data Source            | SWIFT_MX               |
+      | Type/Sub-Type          | Filtering Transactions |
+      | Status                 | L2 Pending             |
+    And I select "1" unlocked alerts on All Alerts screen
+    And I click on "Send Notification" mass action button on All Alerts screen
+    And I search for "<Value>" Name in Find User section on EIM Search User screen
+    And I select "<Credentials>" from search results list in Matching Users section on EIM Search User screen
+    Then I assert that screen ID of the page contains: "Notification_New"
+    When I enter "test for sending notifications using mass action button" in notification field and click Send button on EIM Notifications New screen
+    Then I assert that workflow action is completed successfully on Common NetReveal screen
+    When I am on Main Menu
+    And I open menu item: "My Work->My Notifications->Sent Items"
+    Then I assert that sent notification contains "test for sending notifications using mass action button" text on Sent Notifications screen
+    And I am on Main Menu
+    And I log out
+    Examples:                                 #Credentials to be edited
+      | User                                        | Value                            | Credentials                                 |
+      | qa_notifications_l2_investigator_1          | %tif% l2_supervisor_1            | qa_notifications l2_supervisor_1            |
+      | qa_notifications_l2_supervisor_1            | %tif% l2_trainee_1               | qa_notifications l2_trainee_1               |
+      | qa_notifications_l2_trainee_1               | %tif% l2_investigator_1          | qa_notifications l2_investigator_1          |
+      | qa_notifications_l3_sanction_investigator_1 | %tif% l3_fraud_investigator_1    | qa_notifications l3_fraud_investigator_1    |
+      | qa_notifications_l3_fraud_investigator_1    | %tif% l3_supervisor_1            | qa_notifications l3_supervisor_1            |
+      | qa_notifications_l3_supervisor_1            | %tif% l3_sanction_trainee_1      | qa_notifications l3_sanction_trainee_1      |
+      | qa_notifications_l3_sanction_trainee_1      | %tif% l3_fraud_trainee_1         | qa_notifications l3_fraud_trainee_1         |
+      | qa_notifications_l3_fraud_trainee_1         | %tif% l3_sanction_investigator_1 | qa_notifications l3_sanction_investigator_1 |
+
 #  @Notifications
 #  @negative
 #  @draft

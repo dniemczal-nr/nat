@@ -3530,4 +3530,10 @@ public class StepDefs {
         commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
         assertThat(commonNetRevealPage.isButtonVisible(label)).isFalse();
     }
+
+    @When("^I open details of first task with description \"(.*)\" on My Tasks screen$")
+    public void iOpenDetailsOfFirstTaskWithDescriptionOnMyTasksScreen(String description) {
+        myTasksDailyViewPage = MyTasksDailyViewPage.initMyTasksDailyViewPage();
+        myTasksDailyViewPage.openFirstTaskWithDescription(description);
+    }
 }

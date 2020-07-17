@@ -1,6 +1,5 @@
 package com.netreveal.pages.workflowsRelatedPages;
 
-
 import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
