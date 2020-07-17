@@ -24,7 +24,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     }
 
     public int getAmountOfListedTasks() {
-        waits.waitForElementVisibility(earliestTaskTable);git 
+        waits.waitForElementVisibility(earliestTaskTable);
         return listedTasks.size();
     }
 
