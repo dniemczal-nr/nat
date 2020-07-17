@@ -639,7 +639,7 @@ public class Queries {
         try (Connection connection = DatabaseConnection.getConnection()) {
             Statement stmt = connection.createStatement();
             String content = "";
-            String selectStr = "SELECT * FROM ALERTING_TRANSACTION\n"
+            String selectStr = "SELECT * FROM ALERTING_TRANSACTION \n"
                     + "WHERE TXN_ID = '" + txnId + "'\n"
                     + "AND TYPE like '%SWIFT-MX%" + queue + "%'\n"
                     + "order by ALERT_DATE DESC\n"
@@ -675,11 +675,12 @@ public class Queries {
                     + "             and lc.id = lwdsc.list_check_id \n"
                     + "             and lwdsc.list_index_id = li.id \n"
                     + "             and lc.check_definition_id = cd.id\n"
-                    + "             and at.ID = (      SELECT ID FROM ALERTING_TRANSACTION\n"
-                    + "                                WHERE TXN_ID = '321-CdtrAcct-tss_g_fraud_bban#1'\n"
-                    + "                                ORDER BY ALERT_DATE DESC\n"
-                    + "                                FETCH FIRST 1 ROWS ONLY\n"
+                    + "             and at.ID = (      SELECT ID FROM ALERTING_TRANSACTION \n"
+                    + "                                WHERE TXN_ID = '" + txnId + " '\n"
+                    + "                                ORDER BY ALERT_DATE DESC \n"
+                    + "                                FETCH FIRST 1 ROWS ONLY \n"
                     + "             )";
+            System.out.println(selectStr);
             ResultSet resultSet = stmt.executeQuery(selectStr);
             return resultSetToMaps(resultSet);
         }
@@ -700,9 +701,9 @@ public class Queries {
     }
 
     public static boolean hasTheTransactionGeneratedAnAlerts(String txnId) throws SQLException {
-        String strSelect = "SELECT Count(*) FROM C##NORDEA_UPGR_MTO.ALERT_HEADER ah \n"
+        String strSelect = "SELECT Count(*) FROM ALERT_HEADER ah \n"
                 + "JOIN ALERTING_TRANSACTION at on at.TXN_ID = ah.AT_TXN_IDENTIFIER \n"
-                + "WHERE ah.AT_TXN_IDENTIFIER = 'WLM-QUEUES-1-L1N#1'\n";
+                + "WHERE ah.AT_TXN_IDENTIFIER = '" + txnId + " '\n";
         int alerts = 0;
         try (Connection connection = DatabaseConnection.getConnection()) {
             PreparedStatement stmt = connection.prepareStatement(strSelect);

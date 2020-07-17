@@ -1,0 +1,21 @@
+#mvn clean verify -Dtags=@73 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@74
+@NetReveal
+@WLM
+@DataSourceManagerScreen
+
+Feature: 74 Data Source Manager Screen
+
+  Background:
+    Given I open NetReveal Environment
+
+  @Screens
+  @74-1
+  Scenario: Verify that <Columns> do not exists on Data Source Manager screen
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Watchlist Manage->Administration->Data Source Manager"
+    And I click element with label: "SWIFT_MX"
+    And I assert that I can not see following columns data source fields table on Data Source Manager screen:
+      | SEPA Message | Edit Field | Delete Field |

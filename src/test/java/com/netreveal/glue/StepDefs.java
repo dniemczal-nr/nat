@@ -30,6 +30,8 @@ import com.netreveal.support.*;
 import com.netreveal.support.pages.MatchExclusionRuleSet;
 import com.netreveal.support.pages.User;
 import cucumber.api.DataTable;
+import cucumber.api.PendingException;
+import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -79,6 +81,7 @@ public class StepDefs {
     private CreateMyMinorGroupsPage createMyMinorGroupsPage;
     private CreateUserPage createUserPage;
     private CustomersPage customersPage;
+    private DataSourceManagerPage dataSourceManager;
     private DisclosureNarrativePage disclosureNarrativePage;
     private DowJonesPFAPage dowJonesPFAPage;
     private EditChannelPage editChannelPage;
@@ -3472,6 +3475,15 @@ public class StepDefs {
 
     @Then("^I assert that SEPA message \"(.*)\" hit \"(.*)\" check on \"(.*)\" index$")
     public void iAssertThatSEPAMessageHitCheckOnIndex(String txnId, String check, String index) throws SQLException {
-        Queries.getChecksWithIndexesByTxnId(txnId);
+        Map<String, String> expectedRow = new HashMap<>();
+        expectedRow.put(check, index);
+        assertThat(Queries.getChecksWithIndexesByTxnId(txnId)).contains(expectedRow);
+    }
+
+    @Then("^I assert that I can not see following columns data source fields table on Data Source Manager screen:$")
+    public void iAssertThatICanNotSeeFollowingColumnsDataSourceFieldsTableOnDataSourceManagerScreen(
+            DataTable dataTable) {
+        dataSourceManager = DataSourceManagerPage.initDataSourceManagerPage();
+        assertThat(dataSourceManager.getListOfTableColumns()).doesNotContain(dataTable.asList(String.class));
     }
 }
