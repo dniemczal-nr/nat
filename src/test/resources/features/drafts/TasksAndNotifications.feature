@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@XX-6" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=iedc1nkmdevv0732
+#mvn clean verify -Dtags="@XX-7" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=iedc1nkmdevv0732
 #mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@TasksAndNotifications" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.23
 
 @TasksAndNotifications
@@ -218,7 +218,6 @@ Feature: Tasks and notifications new features
   @XX-6
   @Tasks
   @HomePage
-  @draft
   Scenario Outline: As a "<User>" I want to see only 5 tasks in status "To Do" on my Home Page (My Work -> Home) in tab with label "Earliest Tasks due today"
     When I log into NetReveal as "<User>"
     Then I assert that screen ID of the page contains: "HomePage"
@@ -227,58 +226,62 @@ Feature: Tasks and notifications new features
     And I am on Main Menu
     And I log out
     Examples:
-      | User  |
+      | User                     |
       | qa_tasks_l2_supervisor_4 |
       | qa_tasks_l3_supervisor_4 |
-#
-#  @Tasks
-#  @negative
-#  @draft
-#  Scenario Outline: As a <User> I should not be able to see My Tasks button on toolbar on Group Work -> All Alerts page
-#    When I log into NetReveal as "<User>"
-#    And I am on Main Menu
-#    And I open menu item: "Group Work->All Alerts"
-#    Then I assert that toolbar does not contain My Tasks button on Common NetReveal screen
-#    And I am on Main Menu
-#    And I log out
-#    Examples:
-#      | User                       |
-#      | qa_tasks_l1_investigator_5 |
-#      | qa_tasks_l1_supervisor_5   |
-#      | qa_tasks_l1_trainee_5      |
-#
-#  @helper
-#  @Tasks
-#  @draft
-#  Scenario Outline: As a <User> I want to create task not connected to any entities like alerts, cases, etc.
-#    When I log into NetReveal as "<User>"
-#    And I am on Main Menu
-#    And I open menu item: "My Work->My Tasks->Daily View"
-#    #trzeba poniższe rozpisać na więcej kroków - założenie taska zwykłego i delegowanie go do użytkownika
-##    And I create a task and delegate it to "<User2>"
-##    And I open details of first task with description "Delegated task" on My Tasks screen
-#    And I click button with label: "Delegate To"
-#    And I search for "<Credentials>" Name in Find User section on EIM Search User screen
-#    And I select "<Credentials>" from search results list in Matching Users section on EIM Search User screen
-#    And I am on Main Menu
-#    And I log out
-#    And I open the first not locked alert from the search results list on All Alerts screen
-##    Then I assert that screen ID of the page contains: "XXX"
-#    When I click button with label: "<any>"
-#    And I am on Main Menu
-#    And I log out
-#    Examples:
-#      | User                     | User2                            |
-#      | qa_tasks_l2_supervisor_6 | qa_tasks_l2_investigator_6       |
-#      | qa_tasks_l2_supervisor_6 | qa_tasks_l2_investigator_6       |
-#      | qa_tasks_l2_supervisor_6 | qa_tasks_l2_investigator_6       |
-#      | qa_tasks_l2_supervisor_6 | qa_tasks_l2_investigator_6       |
-#      | qa_tasks_l2_supervisor_6 | qa_tasks_l2_investigator_6       |
-#      | qa_tasks_l3_supervisor_6 | qa_tasks_l3_fraud_investigator_6 |
-#      | qa_tasks_l3_supervisor_6 | qa_tasks_l3_fraud_investigator_6 |
-#      | qa_tasks_l3_supervisor_6 | qa_tasks_l3_fraud_investigator_6 |
-#      | qa_tasks_l3_supervisor_6 | qa_tasks_l3_fraud_investigator_6 |
-#      | qa_tasks_l3_supervisor_6 | qa_tasks_l3_fraud_investigator_6 |
+
+  @XX-7
+  @Tasks
+  @negative
+  @draft
+    #TODO: do przetestowania ponownie w poniedziałek
+  Scenario Outline: As a <User> I should not be able to see My Tasks button on toolbar on Group Work -> All Alerts page
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that toolbar does not contain My Tasks button on Common NetReveal screen
+    #pytanie czy dodac jeszcze walidacje na home page'u i z menu itemow - raczej tak
+    And I am on Main Menu
+    And I log out
+    Examples:
+      | User                       |
+      | qa_tasks_l1_investigator_5 |
+      | qa_tasks_l1_supervisor_5   |
+      | qa_tasks_l1_trainee_5      |
+
+  @XX-8
+  @helper
+  @Tasks
+  @draft
+  Scenario Outline: As a <User> I want to create task not connected to any entities like alerts, cases, etc.
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Tasks->Daily View"
+    #trzeba poniższe rozpisać na więcej kroków - założenie taska zwykłego i delegowanie go do użytkownika
+#    And I create a task and delegate it to "<User2>"
+#    And I open details of first task with description "Delegated task" on My Tasks screen
+    And I click button with label: "Delegate To"
+    And I search for "<Credentials>" Name in Find User section on EIM Search User screen
+    And I select "<Credentials>" from search results list in Matching Users section on EIM Search User screen
+    And I am on Main Menu
+    And I log out
+    And I open the first not locked alert from the search results list on All Alerts screen
+#    Then I assert that screen ID of the page contains: "XXX"
+    When I click button with label: "<any>"
+    And I am on Main Menu
+    And I log out
+    Examples:
+      | User                     | User2                            |
+      | qa_tasks_l2_supervisor_6 | qa_tasks_l2_investigator_6       |
+      | qa_tasks_l2_supervisor_6 | qa_tasks_l2_investigator_6       |
+      | qa_tasks_l2_supervisor_6 | qa_tasks_l2_investigator_6       |
+      | qa_tasks_l2_supervisor_6 | qa_tasks_l2_investigator_6       |
+      | qa_tasks_l2_supervisor_6 | qa_tasks_l2_investigator_6       |
+      | qa_tasks_l3_supervisor_6 | qa_tasks_l3_fraud_investigator_6 |
+      | qa_tasks_l3_supervisor_6 | qa_tasks_l3_fraud_investigator_6 |
+      | qa_tasks_l3_supervisor_6 | qa_tasks_l3_fraud_investigator_6 |
+      | qa_tasks_l3_supervisor_6 | qa_tasks_l3_fraud_investigator_6 |
+      | qa_tasks_l3_supervisor_6 | qa_tasks_l3_fraud_investigator_6 |
 #
 #  @Tasks
 #  @HomePage
