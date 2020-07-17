@@ -2,8 +2,9 @@ package com.netreveal.pages.menuItems.administration;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.pages.userPages.UserDetailsPage;
-import com.netreveal.support.pages.User;
 import com.netreveal.support.Waits;
+import com.netreveal.support.pages.User;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
@@ -27,6 +28,12 @@ public class CreateUserPage extends CommonNetRevealPage<CreateUserPage> {
     @FindBy(id = "save")
     private WebElement saveButton;
 
+    @FindBy(id = "base_UserCreateSection__HOME_PAGE_ID")
+    private WebElement homePageDropdown;
+
+    @FindBy(id = "base_UserCreateSection__LANGUAGE_CODE")
+    private WebElement languageDropdown;
+
     private Waits waits = new Waits();
 
     public static CreateUserPage initCreateUserPage() {
@@ -39,15 +46,45 @@ public class CreateUserPage extends CommonNetRevealPage<CreateUserPage> {
     }
 
     public void fillUserFields(User user) {
-        waits.waitForElementVisibility(loginField);
+        waits.waitForElementVisibility(saveButton);
         user.fillTextField(loginField, user.getLogin());
+
+        try {
+            Thread.sleep(500);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+
         user.fillTextField(passwordField, user.getPassword());
+
+        try {
+            Thread.sleep(500);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+
         user.fillTextField(confirmPasswordField, user.getConfirmPassword());
         user.fillTextField(firstNameField, user.getFirstName());
         user.fillTextField(lastNameField, user.getLastName());
     }
 
-    private void clickSaveButton() {
-        saveButton.click();
+    public void clickSaveButton() {
+        waits.waitForElementToBeClickableAndClick(saveButton);
+    }
+
+    public void checkNeverDisabledCheckbox() {
+        JavascriptExecutor js = (JavascriptExecutor) driver;
+        js.executeScript("document.getElementById('base_UserCreateSection__base_Users_NeverDisabled')"
+                + ".setAttribute('value', 'Y')");
+    }
+
+    public void chooseHomePage(String homePageNo) {
+        waits.waitForElementToBeClickable(homePageDropdown);
+        utils.selectElementByVisibleText(homePageDropdown, homePageNo);
+    }
+
+    public void setEnglishLanguage() {
+        waits.waitForElementToBeClickable(languageDropdown);
+        utils.selectElementByVisibleText(languageDropdown, "English");
     }
 }

@@ -2,6 +2,7 @@ package com.netreveal.support;
 
 import java.sql.*;
 import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
@@ -478,5 +479,146 @@ public class Queries {
             }
         }
         return roles > 0;
+    }
+
+    public static void rebuildFactivaIndexes() throws SQLException {
+        try (Connection connection = DatabaseConnection.getConnection()) {
+            Statement stmt = connection.createStatement();
+            String query = "UPDATE SERVER_STATES\n"
+                    + " SET NEW_STATE = NEW_STATE+1\n"
+                    + " WHERE TOPIC =\n"
+                    + " (SELECT 'WLM_CUSTOMLIST_INDEXES.' ||\n"
+                    + " ld.ID ||\n"
+                    + " '.' ||\n"
+                    + " li.ID\n"
+                    + " FROM LIST_DEFINITION ld,\n"
+                    + " LIST_INDEX li\n"
+                    + " WHERE ld.LIST_DEFINITION_NAME = 'FACTIVA PFA'\n"
+                    + " AND ld.IS_DELETED = 0\n"
+                    + " AND li.LIST_DEFINITION_ID = ld.ID\n"
+                    + " AND li.INDEX_NAME = 'name'\n"
+                    + " AND li.IS_DELETED = 0\n"
+                    + " )";
+            stmt.executeUpdate(query);
+        }
+    }
+
+    public static void updateWlmCache() throws SQLException {
+        try (Connection connection = DatabaseConnection.getConnection()) {
+            Statement stmt = connection.createStatement();
+            String query = "UPDATE SERVER_STATES\n"
+                    + " SET NEW_STATE = NEW_STATE+1\n"
+                    + " WHERE TOPIC = 'WLM_PROCESSING_CACHE'";
+            stmt.executeUpdate(query);
+        }
+    }
+
+    public static List<String> getChecksDefinitionsByCheckNames(List<String> checkNames) throws SQLException {
+        List<String> dbCheckNames = new LinkedList<>();
+        try (Connection connection = DatabaseConnection.getConnection()) {
+            Statement stmt = connection.createStatement();
+            String strSelect = "SELECT * FROM CHECK_DEFINITION "
+                    + "WHERE CHECK_NAME in "
+                    + Utils.prepareListToSqlInStatement(checkNames);
+            System.out.println(strSelect);
+            ResultSet resultSet = stmt.executeQuery(strSelect);
+            while (resultSet.next()) {
+                dbCheckNames.add(resultSet.getString("CHECK_NAME"));
+            }
+        }
+        return dbCheckNames;
+    }
+
+    public static void createCheck(String checkName, String descriptionKey, String field) throws SQLException {
+        insertCheckDefinition(checkName);
+        insertListCheck(checkName);
+        insertListWithDataSourceCheck(checkName, descriptionKey, field);
+        updateUniqueKeys();
+    }
+
+    private static void insertCheckDefinition(String checkName) throws SQLException {
+        try (Connection connection = DatabaseConnection.getConnection()) {
+            Statement stmt = connection.createStatement();
+            String strInsertCheckDefiniion = "insert into CHECK_DEFINITION (ID, CHECK_NAME, CHECK_TYPE, ACTIVE,"
+                    + " DESCRIPTION, DATA_SOURCE_ID, IS_DELETED) values ((select NEXT_ID from UNIQUE_KEYS where "
+                    + "upper(TABLE_NAME)='CHECK_DEFINITION'), '" + checkName + "', 'alert', -2,"
+                    + " null, (select ID from DATA_SOURCE where NAME='SWIFT' and IS_DELETED=0), 0)";
+            stmt.executeUpdate(strInsertCheckDefiniion);
+        }
+    }
+
+    private static void insertListCheck(String checkName) throws SQLException {
+        try (Connection connection = DatabaseConnection.getConnection()) {
+            Statement stmt = connection.createStatement();
+            String strInsertListCheck = "insert into LIST_CHECK (ID, CHECK_DEFINITION_ID, LIST_ID, "
+                    + "LIST_CHECK_CONDITION_ID, CHECK_REASON_ID) values ((select NEXT_ID from UNIQUE_KEYS "
+                    + "where upper(TABLE_NAME)='LIST_CHECK'), (select ID from CHECK_DEFINITION "
+                    + "where CHECK_NAME='" + checkName + "' and IS_DELETED=0 and DATA_SOURCE_ID=(select ID from"
+                    + " DATA_SOURCE where NAME='SWIFT' and IS_DELETED=0)), (select ID from LIST_DEFINITION "
+                    + "where LIST_DEFINITION_NAME='FACTIVA PFA' and IS_DELETED=0), 1, 0)";
+            stmt.executeUpdate(strInsertListCheck);
+        }
+    }
+
+    private static void insertListWithDataSourceCheck(String checkName, String descriptionKey, String field)
+            throws SQLException {
+        try (Connection connection = DatabaseConnection.getConnection()) {
+            Statement stmt = connection.createStatement();
+            String strInsertListWithDataSourceCheck = "insert into LIST_WITH_DATA_SOURCE_CHECK "
+                    + "(ID, LIST_CHECK_ID, DATA_SOURCE_FIELD_ID, MATCH_TYPE_ID, LIST_INDEX_ID, IS_PRIMARY, "
+                    + "IS_DELETED, SEARCH_LEVEL) values ((select NEXT_ID from UNIQUE_KEYS "
+                    + "where upper(TABLE_NAME)='LIST_WITH_DATA_SOURCE_CHECK'), (select ID from LIST_CHECK "
+                    + "where CHECK_DEFINITION_ID=(select ID from CHECK_DEFINITION where "
+                    + "CHECK_NAME='" + checkName + "' and IS_DELETED=0 and DATA_SOURCE_ID="
+                    + "(select ID from DATA_SOURCE where NAME='SWIFT' and IS_DELETED=0)) and LIST_ID="
+                    + "(select ID from LIST_DEFINITION where LIST_DEFINITION_NAME='FACTIVA PFA' and IS_DELETED=0) and "
+                    + "LIST_CHECK_CONDITION_ID=1), (select ID from DATA_SOURCE_FIELD where FIELD_NAME='" + field + "' "
+                    + "and IS_DELETED=0 and DATA_SOURCE_ID=(select ID from DATA_SOURCE where NAME='SWIFT' "
+                    + "and IS_DELETED=0)), (select ID from MATCH_TYPE where DESCRIPTION_KEY='" + descriptionKey + "' "
+                    + "and DATA_TYPE_ID=-2), (select ID from LIST_INDEX where INDEX_NAME='name' "
+                    + "and IS_DELETED=0 and LIST_DEFINITION_ID=(select ID from LIST_DEFINITION where "
+                    + "LIST_DEFINITION_NAME='FACTIVA PFA' and IS_DELETED=0)), 'N', 0, 0)";
+            stmt.executeUpdate(strInsertListWithDataSourceCheck);
+        }
+    }
+
+    private static void updateUniqueKeys() throws SQLException {
+        try (Connection connection = DatabaseConnection.getConnection()) {
+            Statement stmt = connection.createStatement();
+            String strUpdateCheckDefinition = "update UNIQUE_KEYS set NEXT_ID=1+("
+                    + "select NEXT_ID from UNIQUE_KEYS where upper(TABLE_NAME)='CHECK_DEFINITION') "
+                    + "where upper(TABLE_NAME)='CHECK_DEFINITION'";
+            String strUpdateListCheck = "update UNIQUE_KEYS set NEXT_ID=1+"
+                    + "(select NEXT_ID from UNIQUE_KEYS where upper(TABLE_NAME)='LIST_CHECK') "
+                    + "where upper(TABLE_NAME)='LIST_CHECK'";
+            String strUpdateListWithDataSourceCheck = "update UNIQUE_KEYS set NEXT_ID=1+"
+                    + "(select NEXT_ID from UNIQUE_KEYS where upper(TABLE_NAME)='LIST_WITH_DATA_SOURCE_CHECK') "
+                    + "where upper(TABLE_NAME)='LIST_WITH_DATA_SOURCE_CHECK'";
+            stmt.executeUpdate(strUpdateCheckDefinition);
+            stmt.executeUpdate(strUpdateListCheck);
+            stmt.executeUpdate(strUpdateListWithDataSourceCheck);
+        }
+    }
+
+    public static double getWlmAlertMatchScore(String txnId, String checkName, String matchData) throws SQLException {
+        try (Connection connection = DatabaseConnection.getConnection()) {
+            Statement stmt = connection.createStatement();
+            double score = 0.0;
+            String selectStr = "SELECT amd.SCORE, amd.INPUT as AMD_INPUT, cd.CHECK_NAME FROM ALERTING_TRANSACTION at\n"
+                    + " join WLM_RULE_ALERT wra on wra.transaction_id = at.id\n"
+                    + " join alert_match am on am.WLM_RULE_ALERT_ID = wra.id\n"
+                    + " join ALERT_MATCH_DATA amd on amd.ALERT_MATCH_ID = am.ID\n"
+                    + " join check_definition cd on cd.ID = wra.CHECK_DEFINITION_ID\n"
+                    + " WHERE at.TXN_ID like ('" + txnId + "')\n"
+                    + " AND cd.CHECK_NAME = '" + checkName + "'\n"
+                    + " AND Replace(Replace(amd.INPUT, '</cm>', ''), '<cm>', '') like ('%" + matchData + "%')\n"
+                    + " order by amd.INPUT";
+            System.out.println(selectStr);
+            ResultSet rset = stmt.executeQuery(selectStr);
+            if (rset.next()) {
+                score = rset.getDouble("SCORE");
+            }
+            return score;
+        }
     }
 }

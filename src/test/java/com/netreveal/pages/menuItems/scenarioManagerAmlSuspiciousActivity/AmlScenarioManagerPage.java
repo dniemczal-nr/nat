@@ -1,10 +1,15 @@
 package com.netreveal.pages.menuItems.scenarioManagerAmlSuspiciousActivity;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import com.netreveal.support.ScenarioDataContainer;
 import org.apache.commons.lang.WordUtils;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+
+import java.io.File;
+
+import static com.netreveal.support.ScenarioDataContainer.Property.configurationName;
 
 public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManagerPage> {
 
@@ -32,12 +37,6 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
     @FindBy(xpath = "//button[contains(@class, 'edit')]")
     private WebElement editConfigurationButton;
 
-    @FindBy(xpath = "//i[contains(@class,'copy')]")
-    private WebElement copyConfigurationButton;
-
-    @FindBy(xpath = "//span[contains(text(),'Create copy')]")
-    private WebElement createCopyButton;
-
     @FindBy(xpath = "//span[contains(text(),'Finish Editing')]")
     private WebElement finishEditingButton;
 
@@ -49,6 +48,33 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
 
     @FindBy(xpath = "//span[contains(text(),'Set to production')]")
     private WebElement setToProductionButton;
+
+    @FindBy(xpath = "//button[@title='Download configuration'][@disabled]")
+    private WebElement downloadConfigurationButtonDisabled;
+
+    @FindBy(xpath = "//button[@title='Download configuration']")
+    private WebElement downloadConfigurationButton;
+
+    @FindBy(xpath = "//button[@title='Upload configuration']")
+    private WebElement uploadConfigurationButton;
+
+    @FindBy(xpath = "//input[@type='file']")
+    private WebElement uploadFileDropZone;
+
+    @FindBy(xpath = "//span[text()='Upload']")
+    private WebElement uploadButton;
+
+    @FindBy(xpath = "//button[@title='Copy configuration']")
+    private WebElement copyConfigurationButton;
+
+    @FindBy(xpath = "//span[text()='Create copy']")
+    private WebElement copyButton;
+
+    @FindBy(xpath = "//button[@title='Create configuration']")
+    private WebElement createConfigurationButton;
+
+    @FindBy(xpath = "//span[text()='Create']")
+    private WebElement createButton;
 
     public static AmlScenarioManagerPage initScenarioManagerPage() {
         return new AmlScenarioManagerPage().get();
@@ -83,9 +109,8 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
     }
 
     public String getAlertMessage() {
-        String xPath = "//div[contains(@class, 'alert')]";
-        waits.waitForElementVisibility(By.xpath(xPath));
-        return driver.findElement(By.xpath(xPath)).getText();
+        waits.waitForElementVisibility(alertMessage);
+        return alertMessage.getText();
     }
 
     public void openTab(String tab) {
@@ -119,7 +144,7 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
         }
     }
 
-    private void selectConfigurationInProduction() {
+    public void selectConfigurationInProduction() {
         waitForProcessingToFinish();
         waits.waitForElementToBeClickable(By.xpath("//td[4]"));
         configurationTableBody.findElements(By.xpath("./tr[not(contains(@class, 'cs-detail-row collapse'))]"))
@@ -146,7 +171,7 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
         }
     }
 
-    private void selectLatestConfiguration() {
+    public void selectLatestConfiguration() {
         sortConfigurationTable("Modification Date", "desc");
         waitForProcessingToFinish();
         waits.waitForElementToBeClickable(By.xpath("//td[4]"));
@@ -154,6 +179,23 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
                 .stream()
                 .findFirst().orElseThrow(() -> new IllegalStateException("Configuration not found"))
                 .findElement(By.xpath("./td[1]//div")).click();
+    }
+
+    public void selectFirstDisplayedConfigurationAndSaveItsName() {
+        waitForProcessingToFinish();
+        waits.waitForElementToBeClickableAndClick(configurationTableBody
+                .findElement(By.xpath(".//tr[1]//td[1]//div")));
+        scenarioDataContainer.putValue(configurationName, configurationTableBody.findElement(
+                By.xpath(".//tr[1]//td[3]//a")).getText());
+    }
+
+    public void saveUploadedConfigurationName() {
+        scenarioDataContainer.putValue(configurationName, alertMessage.findElement(By.xpath(".//a"))
+                .getText());
+    }
+
+    public void saveOpenedConfigurationName() {
+        scenarioDataContainer.putValue(configurationName, getHeader().getText());
     }
 
     private void sortConfigurationTable(String columnText, String order) {
@@ -195,23 +237,13 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
     }
 
     public void finishEditing() {
+        waits.waitForElementToBeClickableAndClick(finishEditingButton);
         waitForProcessingToFinish();
-        if (utils.isElementPresent(finishEditingButton)) {
-            waits.waitForElementToBeClickableAndClick(finishEditingButton);
-            waitForProcessingToFinish();
-        }
     }
 
     public void goBackFromEditingToConfigurations() {
-        waits.waitForElementToBeClickableAndClick(backToConfigurationsButton);
-    }
-
-    public void copyCopyConfigurationInProduction() {
-        waits.waitForElementVisibility(configurationTableBody);
-        selectConfigurationInProduction();
-        waits.waitForElementToBeClickableAndClick(copyConfigurationButton);
-        waits.waitForElementToBeClickableAndClick(createCopyButton);
         waitForProcessingToFinish();
+        waits.waitForElementToBeClickableAndClick(backToConfigurationsButton);
     }
 
     private void waitForProcessingToFinish() {
@@ -220,5 +252,64 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
             waits.waitForElementInvisibility(By.xpath("//div[contains(@class, 'circle-loader-container')]"));
         } catch (Exception ignored) {
         }
+    }
+
+    public boolean isAnyConfigurationSelected() {
+        return !utils.isElementPresent(downloadConfigurationButtonDisabled);
+    }
+
+    public CharSequence getDownloadedConfigurationArchiveName() throws Exception {
+        String savedConfigurationName = scenarioDataContainer.getValue(configurationName);
+        return "Configuration_"
+                + savedConfigurationName.charAt(savedConfigurationName.length() - 4)
+                + savedConfigurationName.charAt(savedConfigurationName.length() - 3)
+                + savedConfigurationName.charAt(savedConfigurationName.length() - 2)
+                + savedConfigurationName.charAt(savedConfigurationName.length() - 1)
+                + ".zip";
+    }
+
+    public void uploadPreviouslyDownloadedConfiguration() throws Exception {
+        waits.waitForElementInvisibility(alertMessage.findElement(By.xpath(".//a")));
+        uploadConfigurationButton.click();
+        String configurationPath = new File(System.getProperty("user.home") + "/Downloads/"
+                + getDownloadedConfigurationArchiveName()).toString();
+        uploadFileDropZone.sendKeys(configurationPath);
+        waits.waitForElementToBeClickableAndClick(uploadButton);
+        waitForProcessingToFinish();
+    }
+
+    public boolean isSavedConfigurationNamePresentInConfigurationsTable() throws Exception {
+        waitForProcessingToFinish();
+        return utils.isElementPresent(configurationTableBody.findElement(By.xpath(".//tr//td//a[text()='"
+                + scenarioDataContainer.getValue(configurationName) + "']")));
+    }
+
+    public String getSavedConfigurationStatus() throws Exception {
+        waitForProcessingToFinish();
+        String configurationName = scenarioDataContainer.getValue(ScenarioDataContainer.Property.configurationName);
+        waits.waitForElementToBeClickable(By.xpath("//td[4]"));
+        return configurationTableBody.findElements(By.xpath("./tr[not(contains(@class, 'cs-detail-row collapse'))]"))
+                .stream()
+                .filter(row -> row.getText().contains(configurationName))
+                .findFirst().orElseThrow(() -> new IllegalStateException("Configuration not found"))
+                .findElement(By.xpath("./td[4]")).getText();
+    }
+
+    public boolean isButtonDisabled(String buttonText) {
+        return utils.isElementPresent(By.xpath("//button[@title='" + buttonText + "'][@disabled]"));
+    }
+
+    public void copySelectedConfiguration() {
+        waits.waitForElementToBeClickableAndClick(copyConfigurationButton);
+        waits.waitForElementToBeClickableAndClick(copyButton);
+    }
+
+    public void createNewConfiguration() {
+        waits.waitForElementToBeClickableAndClick(createConfigurationButton);
+        waits.waitForElementToBeClickableAndClick(createButton);
+    }
+
+    public void downloadSelectedConfiguration() {
+        waits.waitForElementToBeClickableAndClick(downloadConfigurationButton);
     }
 }

@@ -66,6 +66,7 @@ public class StepDefs {
     private AllScreeningBatchesPage allScreeningBatchesPage;
     private AmlScenarioManagerPage amlScenarioManagerPage;
     private BatchProcessingPage batchProcessingPage;
+    private CaseAuditLogPage caseAuditLogPage;
     private CaseDetailsAmlPage caseDetailsAmlPage;
     private CaseDetailsPage caseDetailsPage;
     private ChangePasswordPage changePasswordPage;
@@ -96,6 +97,9 @@ public class StepDefs {
     private EimSearchTransactionsPage eimSearchTransactionsPage;
     private EimSubmitDisclosureForApprovalPage eimSubmitDisclosureForApprovalPage;
     private EimSubmitDisclosureForReworkPage eimSubmitDisclosureForReworkPage;
+    private ExportConfigurationPage exportConfigurationPage;
+    private ExportMatchExclusionConfigurationPage exportMatchExclusionConfigurationPage;
+    private ExportWlmConfigPage exportWlmConfigPage;
     private FreeTextSearchPage freeTextSearchPage;
     private GroupDetailsPage groupDetailsPage;
     private GroupsPage groupsPage;
@@ -105,15 +109,18 @@ public class StepDefs {
     private ManageQueuesPage manageQueuesPage;
     private ManageSubscribersPage manageSubscribersPage;
     private ManageWorkflowRulesPage manageWorkflowRulesPage;
+    private MatchExclusionRulesPage matchExclusionRulesPage;
     private MinorGroupDetailsPage minorGroupDetailsPage;
     private MyActiveAlertsPage myActiveAlertsPage;
     private MyActiveCasesPage myActiveCasesPage;
     private MyDisclosuresPage myDisclosuresPage;
     private MyNotificationsPage myNotificationsPage;
+    private ReloadMatchExclusionConfigurationPage reloadMatchExclusionConfigurationPage;
     private RolesPage rolesPage;
     private SearchEimUserPage searchEimUserPage;
     private SendTestMessagePage sendTestMessagePage;
     private SentNotificationsPage sentNotificationsPage;
+    private SharedListManagementPage sharedListManagementPage;
     private SimpleSupport simpleSupport;
     private StandardListsPage standardListsPage;
     private TransactionWorklistPage transactionWorklistPage;
@@ -122,12 +129,6 @@ public class StepDefs {
     private UserGroupDetailsPage userGroupDetailsPage;
     private UserPage userPage;
     private UserRoleDetailsPage userRoleDetailsPage;
-    private SharedListManagementPage sharedListManagementPage;
-    private CaseAuditLogPage caseAuditLogPage;
-    private ExportConfigurationPage exportConfigurationPage;
-    private ExportWlmConfigPage exportWlmConfigPage;
-    private ExportMatchExclusionConfigurationPage exportMatchExclusionConfigurationPage;
-    private MatchExclusionRulesPage matchExclusionRulesPage;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -399,25 +400,25 @@ public class StepDefs {
     }
 
     @Given("^I have file \"(.*)\" available in SVN$")
-    public void iHaveFileAvailableInSVN(String filename) {
+    public void iHaveFileAvailableInSvn(String filename) {
         assertThat(new SvnClient().getMessageFromFileFromSvn(filename)).isNotEmpty();
     }
 
     @Given("^I have file \"(.*)\" available in SVN testBox directory$")
-    public void iHaveFileAvailableInSVNTestBoxDirectory(String filename) {
+    public void iHaveFileAvailableInSvnTestBoxDirectory(String filename) {
         assertThat(new SvnClient().getMessageFromFileFromSvn(filename, getSvnMessageDirectory() + "/testBox"))
                 .isNotEmpty();
     }
 
     @Given("^I have file \"(.*)\" available in SVN directory \"(.*)\"$")
-    public void iHaveFileAvailableInSVNDirectory(String filename, String directory) {
+    public void iHaveFileAvailableInSvnDirectory(String filename, String directory) {
         sendTestMessagePage = SendTestMessagePage.initSendTestMessagePage();
         assertThat(sendTestMessagePage.getMessageFromFileFromSvn(filename,
                 getSvnMessageDirectory() + "/" + directory)).isNotEmpty();
     }
 
     @When("^I send this \"(.*)\" through NetReveal SVN$")
-    public void iSendThisThroughNetRevealSVN(String filename) {
+    public void iSendThisThroughNetRevealSvn(String filename) {
         sendTestMessagePage = SendTestMessagePage.initSendTestMessagePage();
         sendTestMessagePage.sendRealTimeMessageFromFileFromSvn(filename);
     }
@@ -505,7 +506,7 @@ public class StepDefs {
     }
 
     @When("^I put \"(.*)\" batch named \"(.*)\" from SVN dir \"(.*)\" with its corresponding flag file$")
-    public void iPutBatchNamedFromSVNDirWithItsCorrespondingFlagFile(String messageType, String filename, String dir)
+    public void iPutBatchNamedFromSvnDirWithItsCorrespondingFlagFile(String messageType, String filename, String dir)
             throws IOException {
         String uploadDir = SimpleSupport.setUploadDir(messageType);
         SshClient sshClient = new SshClient(getNordeaQaBatchHostname(), getNordeaQaUsername(), getNordeaQaPassword());
@@ -710,8 +711,7 @@ public class StepDefs {
     public void iOpenTheFirstNotLockedAlertFromTheSearchResultsListOnAllAlertsScreen() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.openUnlockedAlertFromAllAlertsScreen();
-        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
-        assertThat(commonNetRevealPage.isWarningOrErrorMsgDisplayed()).isFalse();
+        assertThat(allAlertsPage.isWarningOrErrorMsgDisplayed()).isFalse();
     }
 
     @When("^I switch My Alerts screen view to \"(.*)\"$")
@@ -1257,7 +1257,7 @@ public class StepDefs {
     }
 
     @When("^I select first alert and save it's identifier on Eim Search Alerts screen$")
-    public void iSelectFirstAlertAndSaveItSIdentifierOnEimSearchAlertsScreen() {
+    public void iSelectFirstAlertAndSaveItsIdentifierOnEimSearchAlertsScreen() {
         eimSearchAlertsPage = EimSearchAlertsPage.initEimSearchAlertsPage();
         eimSearchAlertsPage.selectFirstAlertAndSaveItsId();
     }
@@ -1278,7 +1278,7 @@ public class StepDefs {
     }
 
     @When("^I select first case and save it's identifier on Eim Search Cases screen$")
-    public void iSelectFirstCaseAndSaveItSIdentifierOnEimSearchCasesScreen() {
+    public void iSelectFirstCaseAndSaveItsIdentifierOnEimSearchCasesScreen() {
         eimSearchCasesPage = EimSearchCasesPage.initEimSearchCasesPage();
         eimSearchCasesPage.selectFirstCaseAndSaveItsId();
     }
@@ -1451,7 +1451,7 @@ public class StepDefs {
 
     @Then("^I assert that I see that last build time for \"(.*)\" index correspond with today's date on Standard Lists "
             + "screen$")
-    public void iAssertThatISeeThatLastBuildTimeForIndexCorrespondWithTodaySDateOnStandardListsScreen(
+    public void iAssertThatISeeThatLastBuildTimeForIndexCorrespondWithTodaysDateOnStandardListsScreen(
             String indexName) {
         standardListsPage = StandardListsPage.initStandardListsPage();
         LocalDateTime now = LocalDateTime.now().minusHours(1);
@@ -1468,7 +1468,7 @@ public class StepDefs {
     }
 
     @When("^I download \"(.*)\" file from SVN into \"(.*)\" directory$")
-    public void iDownloadFileFromSVNIntoDirectory(String filename, String localDir) throws IOException {
+    public void iDownloadFileFromSvnIntoDirectory(String filename, String localDir) throws IOException {
         SvnClient svnClient = new SvnClient();
         svnClient.createTxtFileAndFillItFromSvn(filename, Paths.get(localDir), getSvnMessageDirectory());
     }
@@ -1487,13 +1487,13 @@ public class StepDefs {
         assertThat(commonNetRevealPage.getSuccessText()).contains(message);
     }
 
-    @Then("^I assert that I can see \"(.*)\" in hovered for the data labels on Aml Sa Scenario Manager screen$")
+    @Then("^I assert that I can see \"(.*)\" in hovered for the data labels on AML Sa Scenario Manager screen$")
     public void iAssertThatICanSeeInHoveredForTheDataLabelsOnAmlSaScenarioManagerScreen(String dataLabelCondition) {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         assertThat(amlScenarioManagerPage.getHoveredForTheDataLabel()).isEqualTo(dataLabelCondition);
     }
 
-    @When("^I open production configuration on Aml Scenario Manager screen$")
+    @When("^I open production configuration on AML Scenario Manager screen$")
     public void iOpenProductionConfigurationOnAmlScenarioManagerScreen() {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         amlScenarioManagerPage.openConfigurationInProduction();
@@ -1505,55 +1505,55 @@ public class StepDefs {
         assertThat(amlScenarioManagerPage.getSmStatusMessage()).isEqualTo(statusMessage);
     }
 
-    @When("^I open \"(.*)\" tab on Aml Scenario Manager screen$")
+    @When("^I open \"(.*)\" tab on AML Scenario Manager screen$")
     public void iOpenTabOnAmlScenarioManagerScreen(String tab) {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         amlScenarioManagerPage.openTab(tab);
     }
 
-    @When("^I select \"(.*)\" from Fetr tab on Aml Scenario Manager screen$")
+    @When("^I select \"(.*)\" from Fetr tab on AML Scenario Manager screen$")
     public void iSelectFromFetrTabOnAmlScenarioManagerScreen(String field) {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         amlScenarioManagerPage.selectFetrField(field);
     }
 
-    @When("^I hover over For the data labels on Aml Scenario Manager screen$")
+    @When("^I hover over For the data labels on AML Scenario Manager screen$")
     public void iHoverOverForTheDataLabelsOnAmlScenarioManagerScreen() {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         amlScenarioManagerPage.hoverOverForTheDataLabels();
     }
 
-    @When("^I select \"(.*)\" from \"(.*)\" panel on \"(.*)\" tab on Aml Scenario Manager screen$")
+    @When("^I select \"(.*)\" from \"(.*)\" panel on \"(.*)\" tab on AML Scenario Manager screen$")
     public void iSelectFromPanelOnTabOnAmlScenarioManagerScreen(String field, String panel, String tab) {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         amlScenarioManagerPage.selectFieldFromPanel(field, panel, tab);
     }
 
-    @When("^I open \"(.*)\" panel on \"(.*)\" tab on Aml Scenario Manager screen$")
+    @When("^I open \"(.*)\" panel on \"(.*)\" tab on AML Scenario Manager screen$")
     public void iOpenPanelOnTabOnAmlScearioManagerScreen(String panel, String tab) {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         amlScenarioManagerPage.openPanelOnTab(panel, tab);
     }
 
-    @Then("^I assert that I can see \"(.*)\" in scenario applies to data labels on Aml Sa Scenario Manager screen$")
+    @Then("^I assert that I can see \"(.*)\" in scenario applies to data labels on AML Sa Scenario Manager screen$")
     public void iAssertThatICanSeeInScenarioAppliesToDataLabelsOnAmlSaScenarioManagerScreen(String dataLabelCondition) {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         assertThat(amlScenarioManagerPage.getScenarioAppliesToDataLabels()).isEqualTo(dataLabelCondition);
     }
 
-    @When("^I open latest configuration on Aml Scenario Manager screen$")
+    @When("^I open latest configuration on AML Scenario Manager screen$")
     public void iOpenLatestConfigurationOnAmlScenarioManagerScreen() {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         amlScenarioManagerPage.openLatestConfiguration();
     }
 
-    @When("^I start editing configuration on Aml Scenario Manager screen$")
+    @When("^I start editing configuration on AML Scenario Manager screen$")
     public void iStartEditingConfigurationOnAmlScenarioManagerScreen() {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         amlScenarioManagerPage.startEditing();
     }
 
-    @Then("^I assert that I can see \"(.*)\" in for the data labels on Aml Sa Scenario Manager screen$")
+    @Then("^I assert that I can see \"(.*)\" in for the data labels on AML Sa Scenario Manager screen$")
     public void iAssertThatICanSeeInForTheDataLabelsOnAmlSaScenarioManagerScreen(String dataLabelCondition) {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         assertThat(amlScenarioManagerPage.getForTheDataLabel()).isEqualTo(dataLabelCondition);
@@ -1655,7 +1655,7 @@ public class StepDefs {
     }
 
     @Then("^I assert that I cannot edit the alert's details on the Manual Alert Details screen$")
-    public void iAssertThatICannotEditTheAlertSDetailsOnTheManualAlertDetailsScreen() {
+    public void iAssertThatICannotEditTheAlertsDetailsOnTheManualAlertDetailsScreen() {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         assertThat(alertDetailsPage.isSaveButtonEnabled()).isFalse();
     }
@@ -1918,19 +1918,19 @@ public class StepDefs {
 
     }
 
-    @When("^I select configuration in production and copy it on AML Scenario Manager screen$")
-    public void iSelectConfigurationInProductionAndCopyItOnAmlScenarioManagerScreen() {
+    @When("^I select configuration in production on AML Scenario Manager screen$")
+    public void iSelectConfigurationInProductionOnAmlScenarioManagerScreen() {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
-        amlScenarioManagerPage.copyCopyConfigurationInProduction();
+        amlScenarioManagerPage.selectConfigurationInProduction();
     }
 
-    @When("^I finish editing configuration on Aml Scenario Manager screen$")
+    @When("^I finish editing configuration on AML Scenario Manager screen$")
     public void iFinishEditingConfigurationOnAmlScenarioManagerScreen() {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         amlScenarioManagerPage.finishEditing();
     }
 
-    @When("^I go back from editing to configurations screen on Aml Scenario Manager screen$")
+    @When("^I go back from editing to configurations screen on AML Scenario Manager screen$")
     public void iGoBackFromEditingToConfigurationsScreenOnAmlScenarioManagerScreen() {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         amlScenarioManagerPage.goBackFromEditingToConfigurations();
@@ -3144,6 +3144,86 @@ public class StepDefs {
         exportMatchExclusionConfigurationPage.exportConfiguration();
     }
 
+    @Given("^Following checks don't exists in database:$")
+    public void followingChecksDontExistsInDatabase(DataTable dataTable) throws SQLException {
+        List<String> checks = dataTable.asList(String.class);
+        List<String> dbChecks = Queries.getChecksDefinitionsByCheckNames(checks);
+        assertThat(dbChecks).isEmpty();
+    }
+
+    @When("^I create CFTM checks:$")
+    public void iCreateCftmChecks(DataTable dataTable) throws SQLException {
+        List<Map<String, String>> maps = dataTable.asMaps(String.class, String.class);
+        for (Map<String, String> map : maps) {
+            assertThat(map.values().contains(null)).isFalse();
+            Queries.createCheck(map.get("Check Name"), map.get("Description Key"), map.get("Field Name"));
+        }
+    }
+
+    @When("^I rebuild FACTIVA PFA indexes$")
+    public void iRebuildFactivaPfaIndexes() throws SQLException {
+        Queries.rebuildFactivaIndexes();
+    }
+
+    @When("^I update WLM cache state$")
+    public void iUpdateWlmCacheState() throws SQLException {
+        Queries.updateWlmCache();
+    }
+
+    @Then("^Following checks exist in database:$")
+    public void followingChecksExistInDatabase(DataTable dataTable) throws SQLException {
+        List<String> checks = dataTable.asList(String.class);
+        List<String> dbChecks = Queries.getChecksDefinitionsByCheckNames(checks);
+        assertThat(dbChecks).containsAllIn(checks);
+    }
+
+    @Then("^I see a match in All Matches section with Check Name \"(.*)\" that Match Data column contains \"(.*)\" "
+            + "on Alert Details screen$")
+    public void iSeeAMatchInAllMatchesSectionWithCheckNameThatMatchDataColumnContainsOnAlertDetailsScreen(
+            String checkName, String match) {
+        AlertDetailsWlmSwiftPage alertDetails = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        List<Map<String, String>> data = Utils.getMapsFromTable(alertDetails.getAllMatchesTable(),
+                alertDetails.getAllMatchesTableHead());
+        boolean anyMatch = data.stream().anyMatch(row -> row.get("Match Data").contains(match)
+                && row.get("Check Name").equals(checkName));
+        assertThat(anyMatch).isTrue();
+    }
+
+    @Then("^I see a match in All Matches section with Check Name \"(.*)\" that Match Exclusion column equals \"(.*)\" "
+            + "on Alert Details screen$")
+    public void iSeeAMatchInAllMatchesSectionWithCheckNameThatMatchExclusionColumnEqualsOnAlertDetailsScreen(
+            String checkName, String matchExclusion) {
+        AlertDetailsWlmSwiftPage alertDetails = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        List<Map<String, String>> data = Utils.getMapsFromTable(alertDetails.getAllMatchesTable(),
+                alertDetails.getAllMatchesTableHead());
+        boolean anyMatch = data.stream().anyMatch(row -> row.get("Match Exclusions").equals(matchExclusion)
+                && row.get("Check Name").equals(checkName));
+        assertThat(anyMatch).isTrue();
+    }
+
+    @Then("^I see that alert match score is equal to \"(.*)\" in the database:$")
+    public void iSeeThatAlertMatchScoreIsEqualToInTheDatabase(String matchScore, DataTable dataTable)
+            throws SQLException {
+        List<Map<String, String>> queryArgs = dataTable.asMaps(String.class, String.class);
+        for (Map<String, String> args : queryArgs) {
+            double alertScore = Queries.getWlmAlertMatchScore(args.get("Message Id"),
+                    args.get("Check Name"), args.get("Match Data"));
+            assertThat(alertScore).isEqualTo(Double.valueOf(matchScore));
+        }
+    }
+
+    @Then("^I don't see a match in All Matches section with Check Name \"(.*)\""
+            + " that Match Data column contains \"(.*)\" on Alert Details screen$")
+    public void iDontSeeAMatchInAllMatchesSectionWithCheckNameThatMatchDataColumnContainsOnAlertDetailsScreen(
+            String checkName, String matchData) {
+        AlertDetailsWlmSwiftPage alertDetails = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        List<Map<String, String>> data = Utils.getMapsFromTable(alertDetails.getAllMatchesTable(),
+                alertDetails.getAllMatchesTableHead());
+        boolean noneMatch = data.stream().noneMatch(row -> row.get("Match Data").equals(matchData)
+                && row.get("Check Name").equals(checkName));
+        assertThat(noneMatch).isTrue();
+    }
+
     @When("^I create match exclusion rule set and save its name on Match Exclusion Rules screen:$")
     public void iCreateMatchExclusionRuleSetAndSaveItsNameOnMatchExclusionRulesScreen(DataTable dataTable) {
         matchExclusionRulesPage = MatchExclusionRulesPage.initMatchExclusionRulesPage();
@@ -3152,6 +3232,201 @@ public class StepDefs {
         MatchExclusionRuleSet meRuleSet = simpleSupport.getMatchExclusionRuleSet();
         matchExclusionRulesPage.createNewRuleSet(meRuleSet);
         ScenarioDataContainer.getInstance().putValue(meRuleSetName, meRuleSet.getName());
+    }
+
+    @When("^I add new rule to previously created match exclusion rule set on Match Exclusion Rules screen:$")
+    public void iAddNewRuleToPreviouslyCreatedMatchExclusionRuleSetOnMatchExclusionRulesScreen(DataTable dataTable)
+            throws Exception {
+        matchExclusionRulesPage = MatchExclusionRulesPage.initMatchExclusionRulesPage();
+        matchExclusionRulesPage.selectRuleSetByName(ScenarioDataContainer.getInstance().getValue(meRuleSetName));
+        simpleSupport.setMatchExclusionRule(dataTable.asMaps(String.class, String.class));
+        matchExclusionRulesPage.createNewRule(simpleSupport.getMatchExclusionRule());
+    }
+
+    @Then("^I reload match exclusion configuration on Reload Match Exclusion Configuration screen$")
+    public void iReloadMatchExclusionConfigurationOnReloadMatchExclusionConfigurationScreen() {
+        reloadMatchExclusionConfigurationPage =
+                ReloadMatchExclusionConfigurationPage.initReloadMatchExclusionConfigurationPage();
+        reloadMatchExclusionConfigurationPage.reloadConfiguration();
+    }
+
+    @Then("^I assert that following data is in All Matches section on Alert Details screen:$")
+    public void iAssertThatFollowingDataIsInAllMatchesSectionOnAlertDetailsScreen(DataTable dataTable) {
+        AlertDetailsWlmSwiftPage alertDetails = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        List<Map<String, String>> expected = dataTable.asMaps(String.class, String.class);
+        assertThat(alertDetails.getCommonRowsInMatchTable(expected)).containsAllIn(expected);
+    }
+
+    @When("^I edit previously created match exclusion rule set on Match Exclusion Rules screen:$")
+    public void iEditPreviouslyCreatedMatchExclusionRuleSetOnMatchExclusionRulesScreen(DataTable dataTable) {
+        matchExclusionRulesPage = MatchExclusionRulesPage.initMatchExclusionRulesPage();
+        for (Map<String, String> aList : dataTable.asMaps(String.class, String.class)) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            simpleSupport.getMatchExclusionRuleSet().setValues(field, value);
+        }
+        matchExclusionRulesPage.editRuleSet(simpleSupport.getMatchExclusionRuleSet());
+    }
+
+    @Then("^I assert that following data is displayed in Match Exclusion Rules Sets section "
+            + "on Match Exclusion Rules screen:$")
+    public void iAssertThatFollowingDataIsDisplayedInMatchExclusionRulesSetsSectionOnMatchExclusionRulesScreen(
+            DataTable dataTable) {
+        matchExclusionRulesPage = MatchExclusionRulesPage.initMatchExclusionRulesPage();
+        List<Map<String, String>> expected = dataTable.asMaps(String.class, String.class);
+        assertThat(matchExclusionRulesPage.getCommonRowsInMatchExclusionRuleSetTable(expected)).containsAllIn(expected);
+    }
+
+    @When("^I edit rule in match exclusion rule set on Match Exclusion Rules screen:$")
+    public void iEditRuleInMatchExclusionRuleSetOnMatchExclusionRulesScreen(DataTable dataTable) throws Exception {
+        matchExclusionRulesPage = MatchExclusionRulesPage.initMatchExclusionRulesPage();
+        matchExclusionRulesPage.selectRuleSetByName(ScenarioDataContainer.getInstance().getValue(meRuleSetName));
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setMatchExclusionRule(dataTable.asMaps(String.class, String.class));
+        matchExclusionRulesPage.editRule(simpleSupport.getMatchExclusionRule());
+    }
+
+    @Then("^I assert that following data is displayed in Match Exclusion Rules section "
+            + "on Match Exclusion Rules screen:$")
+    public void iAssertThatFollowingDataIsDisplayedInMatchExclusionRulesSectionOnMatchExclusionRulesScreen(
+            DataTable dataTable) {
+        matchExclusionRulesPage = MatchExclusionRulesPage.initMatchExclusionRulesPage();
+        List<Map<String, String>> expected = dataTable.asMaps(String.class, String.class);
+        assertThat(matchExclusionRulesPage.getCommonRowsInMatchExclusionRuleTable(expected)).containsAllIn(expected);
+    }
+
+    @When("^I open first match exclusion popup on SWIFT alert details screen$")
+    public void iOpenFirstMatchExclusionPopupOnSwiftAlertDetailsScreen() {
+        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        alertDetailsWlmSwiftPage.openFirstMatchExclusionPopup();
+    }
+
+    @Then("^I assert that following data is displayed in popup on SWIFT alert details screen$")
+    public void iAssertThatFollowingDataIsDisplayedInPopupOnSwiftAlertDetailsScreen(DataTable dataTable) {
+        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        List<Map<String, String>> expected = dataTable.asMaps(String.class, String.class);
+        assertThat(alertDetailsWlmSwiftPage.getCommonRowsInMatchExclusionPopup(expected)).containsAllIn(expected);
+    }
+
+    @Then("^I assert that I can select first displayed configuration and I save its name on AML Scenario Manager"
+            + " screen$")
+    public void iAssertThatICanSelectFirstDisplayedConfigurationAndISaveItsNameOnAmlScenarioManagerScreen() {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        amlScenarioManagerPage.selectFirstDisplayedConfigurationAndSaveItsName();
+        assertThat(amlScenarioManagerPage.isAnyConfigurationSelected()).isTrue();
+    }
+
+    @Then("^I assert that the configuration was downloaded successfully on AML Scenario Manager screen$")
+    public void iAssertThatTheConfigurationWasDownloadedSuccessfullyOnAmlScenarioManagerScreen() {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        assertThat(amlScenarioManagerPage.getAlertMessage()).contains("download requested");
+    }
+
+    @When("^I upload previously downloaded configuration on AML Scenario Manager screen$")
+    public void iUploadPreviouslyDownloadedConfigurationOnAmlScenarioManagerScreen() throws Exception {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        amlScenarioManagerPage.uploadPreviouslyDownloadedConfiguration();
+    }
+
+    @Then("^I assert that the configuration was uploaded successfully and I save its new name on AML Scenario "
+            + "Manager screen$")
+    public void iAssertThatTheConfigurationWasUploadedSuccessfullyAndISaveTtsNewNameOnAmlScenarioManagerScreen()
+            throws Exception {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        assertThat(amlScenarioManagerPage.getAlertMessage()).contains(amlScenarioManagerPage
+                .getDownloadedConfigurationArchiveName() + " imported as");
+        amlScenarioManagerPage.saveUploadedConfigurationName();
+        assertThat(amlScenarioManagerPage.isSavedConfigurationNamePresentInConfigurationsTable()).isTrue();
+    }
+
+    @Then("^I assert that uploaded configuration's status does not contain \"(.*)\"$")
+    public void iAssertThatUploadedConfigurationsStatusDoesNotContain(String status) throws Exception {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        assertThat(amlScenarioManagerPage.getSavedConfigurationStatus()).doesNotContain(status);
+    }
+
+    @When("^I select latest configuration on AML Scenario Manager screen$")
+    public void iSelectLatestConfigurationOnAmlScenarioManagerScreen() {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        amlScenarioManagerPage.selectLatestConfiguration();
+    }
+
+    @Then("^I assert that new configuration was created successfully and it is in edit mode on AML Scenario "
+            + "Manager screen$")
+    public void iAssertThatNewConfigurationWasCreatedSuccessfullyAndItIsInEditModeOnAmlScenarioManagerScreen() {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        assertThat(amlScenarioManagerPage.getAlertMessage()).contains("You are now editing this configuration");
+    }
+
+    @When("^I note down opened configuration name on AML Scenario Manager screen$")
+    public void iNoteDownOpenedConfigurationNameOnAmlScenarioManagerScreen() {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        amlScenarioManagerPage.saveOpenedConfigurationName();
+    }
+
+    @Then("^I assert that created configuration is visible in configurations table on AML Scenario Manager screen$")
+    public void iAssertThatCreatedConfigurationIsVisibleInConfigurationsTableOnAmlScenarioManagerScreen()
+            throws Exception {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        assertThat(amlScenarioManagerPage.isSavedConfigurationNamePresentInConfigurationsTable()).isTrue();
+    }
+
+    @Then("^I assert that \"(.*)\" button is enabled on AML Scenario Manager screen$")
+    public void iAssertThatButtonIsEnabledOnAmlScenarioManagerScreen(String buttonText) {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        assertThat(amlScenarioManagerPage.isButtonDisabled(buttonText)).isFalse();
+    }
+
+    @Then("^I assert that the configuration was copied successfully on AML Scenario Manager screen$")
+    public void iAssertThatTheConfigurationWasCopiedSuccessfullyOnAmlScenarioManagerScreen() {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        assertThat(amlScenarioManagerPage.getAlertMessage()).isEqualTo("Configuration Copied Successfully");
+    }
+
+    @When("^I copy selected configuration on AML Scenario Manager screen$")
+    public void iCopySelectedConfigurationOnAmlScenarioManagerScreen() {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        amlScenarioManagerPage.copySelectedConfiguration();
+    }
+
+    @When("^I create a new configuration on AML Scenario Manager screen$")
+    public void iCreateANewConfigurationOnAmlScenarioManagerScreen() {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        amlScenarioManagerPage.createNewConfiguration();
+    }
+
+    @When("^I download selected configuration on AML Scenario Manager screen$")
+    public void iDownloadSelectedConfigurationOnAmlScenarioManagerScreen() {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        amlScenarioManagerPage.downloadSelectedConfiguration();
+    }
+
+    @Then("^I assert that currently displayed view equals \"(.*)\" on All Alerts screen$")
+    public void iAssertThatCurrentlyDisplayedViewEqualsOnAllAlertsScreen(String viewName) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.getActualViewName()).isEqualTo("View: " + viewName);
+    }
+
+    @Then("^I assert that there are only \"(.*)\" alerts with \"(.*)\" Detection Check displayed in Matching Alerts "
+            + "section on All Alerts screen$")
+    public void iAssertThatThereAreOnlyAlertsWithDetectionCheckDisplayedInMatchingAlertsSectionOnAllAlertsScreen(
+            String status, String check) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.setAllMatchingAlertsDetectionChecksAndStatuses();
+        for (String foundCheck : allAlertsPage.getAllMatchingAlertsDetectionChecks()) {
+            assertThat(foundCheck.toLowerCase()).contains(check.toLowerCase());
+        }
+        for (String foundStatus : allAlertsPage.getAllMatchingAlertsStatuses()) {
+            assertThat(foundStatus.toLowerCase()).contains(status.toLowerCase());
+        }
+    }
+
+    @Then("^I assert that there is at least one alert with \"(.*)\" Detection Check displayed in Matching Alerts "
+            + "section on All Alerts screen$")
+    public void iAssertThatThereIsAtLeastOneAlertWithDetectionCheckDisplayedInMatchingAlertsSectionOnAllAlertsScreen(
+            String check) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.isAnyAlertWithGivenDetectionCheckPresent(check)).isTrue();
     }
 
     @Then("^I assert that following fields are present on Transaction Worklist screen:$")

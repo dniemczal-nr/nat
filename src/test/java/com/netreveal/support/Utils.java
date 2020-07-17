@@ -21,6 +21,14 @@ import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
+import java.io.*;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.time.LocalDate;
+import java.util.*;
+import java.util.NoSuchElementException;
+import java.util.stream.Collectors;
 import javax.jms.*;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
@@ -32,14 +40,6 @@ import javax.xml.transform.stream.StreamResult;
 import javax.xml.xpath.XPath;
 import javax.xml.xpath.XPathConstants;
 import javax.xml.xpath.XPathFactory;
-import java.io.*;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.time.LocalDate;
-import java.util.NoSuchElementException;
-import java.util.*;
-import java.util.stream.Collectors;
 
 import static com.util.Config.getNordeaQaPassword;
 import static com.util.Config.getNordeaQaUsername;
@@ -50,6 +50,10 @@ public class Utils extends BasePage<Utils> {
     private Waits waits = new Waits();
 
     private Hashtable<String, String> replacementContainer = new Hashtable<>();
+
+    public static String prepareListToSqlInStatement(List<String> list) {
+        return String.format("('%s')", String.join("','", list));
+    }
 
     public static List<Map<String, String>> getMapsFromTable(WebElement table, WebElement tableHead) {
         List<Map<String, String>> rows = new LinkedList<>();

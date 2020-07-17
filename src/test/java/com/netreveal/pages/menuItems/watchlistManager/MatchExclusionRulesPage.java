@@ -9,32 +9,32 @@ import org.openqa.selenium.support.FindBy;
 
 import java.util.List;
 import java.util.Map;
+import com.netreveal.support.Utils;
 
 public class MatchExclusionRulesPage extends CommonNetRevealPage<MatchExclusionRulesPage> {
+    @FindBy(xpath = "//span[contains(@id,'SYSWLMAP_Rule_ListSYSWLMAP_AddRule')]")
+    private WebElement addNewRuleButton;
 
-    @FindBy(xpath = "//img[contains(@alt, 'Unlock')]")
-    private WebElement startUnlockingConfigurationIcon;
+    @FindBy(xpath = "//select[@id='SYSWLMAP_Rule_Add_Popup__LIST_ID']")
+    private WebElement addNewRuleList;
 
-    @FindBy(xpath = "//span[text()= 'Unlock']")
-    private WebElement unlockButton;
+    @FindBy(xpath = "//input[@id='SYSWLMAP_Rule_Add_Popup__SYSWLMAP_AddRule_ListEntityId']")
+    private WebElement addNewRuleListEntityId;
+
+    @FindBy(xpath = "//select[@id='SYSWLMAP_Rule_Add_Popup__LIST_INDEX_ID']")
+    private WebElement addNewRuleListIndex;
+
+    @FindBy(xpath = "//input[@id='SYSWLMAP_Rule_Add_Popup__SYSWLMAP_AddRule_MatchExclusionTerm']")
+    private WebElement addNewRuleMatchExclusionTerm;
+
+    @FindBy(xpath = "//input[@id='SYSWLMAP_Rule_Add_Popup__SYSWLMAP_AddRule_Name']")
+    private WebElement addNewRuleName;
 
     @FindBy(xpath = "//span[contains(@id,'SYSWLMAP_Ruleset_ListSYSWLMAP_Add_Ruleset')]")
     private WebElement addNewRuleSetButton;
 
-    @FindBy(xpath = "//span[contains(@id,'SYSWLMAP_Rule_ListSYSWLMAP_AddRule')]")
-    private WebElement addNewRuleButton;
-
-    @FindBy(id = "screenPopupContainer")
-    private WebElement screenPopUpContainer;
-
-    @FindBy(xpath = "//input[@id='SYSWLMAP_Ruleset_Add_Popup__SYSWLMAP_Ruleset_Name_New']")
-    private WebElement addNewRuleSetName;
-
     @FindBy(xpath = "//textarea[@id='SYSWLMAP_Ruleset_Add_Popup__SYSWLMAP_Ruleset_Description_New']")
     private WebElement addNewRuleSetDescription;
-
-    @FindBy(xpath = "//select[@id='SYSWLMAP_Ruleset_Add_Popup__ORGUNIT_ID_NEW']")
-    private WebElement addNewRuleSetOrgUnit;
 
     @FindBy(xpath = "//select[@id='SYSWLMAP_Ruleset_Add_Popup__DOMAIN_ID_NEW']")
     private WebElement addNewRuleSetDomain;
@@ -42,26 +42,29 @@ public class MatchExclusionRulesPage extends CommonNetRevealPage<MatchExclusionR
     @FindBy(xpath = "//select[@id='SYSWLMAP_Ruleset_Add_Popup__RULESET_ENABLED_NEW']")
     private WebElement addNewRuleSetEnabled;
 
-    @FindBy(xpath = "//input[@id='SYSWLMAP_Ruleset_Edit_Popup__SYSWLMAP_Ruleset_Name_New']")
-    private WebElement editRuleSetName;
+    @FindBy(xpath = "//input[@id='SYSWLMAP_Ruleset_Add_Popup__SYSWLMAP_Ruleset_Name_New']")
+    private WebElement addNewRuleSetName;
 
-    @FindBy(id = "SYSWLMAP_Edit_Rule__SYSWLMAP_Rule_Name_Edit")
-    private WebElement editRuleName;
+    @FindBy(xpath = "//select[@id='SYSWLMAP_Ruleset_Add_Popup__ORGUNIT_ID_NEW']")
+    private WebElement addNewRuleSetOrgUnit;
 
-    @FindBy(id = "SYSWLMAP_Edit_Rule__SYSWLMAP_Rule_Description_Edit")
-    private WebElement editRuleDescription;
+    @FindBy(xpath = "//input[@id='SYSWLMAP_Rule_Add_Popup__SYSWLMAP_AddRule_WatchlistExpression']")
+    private WebElement addNewRuleWatchlistExpression;
 
-    @FindBy(id = "SYSWLMAP_Edit_Rule__DATA_SOURCE_ID_EDIT")
+    @FindBy(xpath = "//select[contains(@id, 'DATA_SOURCE_ID')]")
     private WebElement editRuleDataSource;
 
-    @FindBy(id = "checkbox_SYSWLMAP_Edit_Rule__SYSWLMAP_Rule_Enabled_Edit")
+    @FindBy(xpath = "//textarea[contains(@id, 'Rule_Description')]")
+    private WebElement editRuleDescription;
+
+    @FindBy(xpath = "//input[contains(@id, 'Rule_Enabled') and @type='checkbox']")
     private WebElement editRuleEnabledCheckbox;
+
+    @FindBy(xpath = "//input[contains(@id, 'Rule_Name_Edit')]")
+    private WebElement editRuleName;
 
     @FindBy(xpath = "//textarea[@id='SYSWLMAP_Ruleset_Edit_Popup__SYSWLMAP_Ruleset_Description_New']")
     private WebElement editRuleSetDescription;
-
-    @FindBy(xpath = "//select[@id='SYSWLMAP_Ruleset_Edit_Popup__ORGUNIT_ID_NEW']")
-    private WebElement editRuleSetOrgUnit;
 
     @FindBy(xpath = "//select[@id='SYSWLMAP_Ruleset_Edit_Popup__DOMAIN_ID_NEW']")
     private WebElement editRuleSetDomain;
@@ -69,26 +72,17 @@ public class MatchExclusionRulesPage extends CommonNetRevealPage<MatchExclusionR
     @FindBy(xpath = "//select[@id='SYSWLMAP_Ruleset_Edit_Popup__RULESET_ENABLED_NEW']")
     private WebElement editRuleSetEnabled;
 
-    @FindBy(xpath = "//a[@id='Save']//span[@id='Save_spanicon']")
-    private WebElement saveButton;
+    @FindBy(xpath = "//input[@id='SYSWLMAP_Ruleset_Edit_Popup__SYSWLMAP_Ruleset_Name_New']")
+    private WebElement editRuleSetName;
 
-    @FindBy(xpath = "//input[@id='SYSWLMAP_Rule_Add_Popup__SYSWLMAP_AddRule_Name']")
-    private WebElement addNewRuleName;
+    @FindBy(xpath = "//select[@id='SYSWLMAP_Ruleset_Edit_Popup__ORGUNIT_ID_NEW']")
+    private WebElement editRuleSetOrgUnit;
 
-    @FindBy(xpath = "//input[@id='SYSWLMAP_Rule_Add_Popup__SYSWLMAP_AddRule_MatchExclusionTerm']")
-    private WebElement addNewRuleMatchExclusionTerm;
+    @FindBy(xpath = "//a[contains(@title, 'Go To Next Page')]")
+    private WebElement nextRuleSetButton;
 
-    @FindBy(xpath = "//select[@id='SYSWLMAP_Rule_Add_Popup__LIST_ID']")
-    private WebElement addNewRuleList;
-
-    @FindBy(xpath = "//select[@id='SYSWLMAP_Rule_Add_Popup__LIST_INDEX_ID']")
-    private WebElement addNewRuleListIndex;
-
-    @FindBy(xpath = "//input[@id='SYSWLMAP_Rule_Add_Popup__SYSWLMAP_AddRule_ListEntityId']")
-    private WebElement addNewRuleListEntityId;
-
-    @FindBy(xpath = "//input[@id='SYSWLMAP_Rule_Add_Popup__SYSWLMAP_AddRule_WatchlistExpression']")
-    private WebElement addNewRuleWatchlistExpression;
+    @FindBy(id = "load")
+    private WebElement processingField;
 
     @FindBy(xpath = "//table[contains(@id, 'SYSWLMAP_Ruleset_List')]//tbody")
     private WebElement ruleSetsTable;
@@ -99,11 +93,17 @@ public class MatchExclusionRulesPage extends CommonNetRevealPage<MatchExclusionR
     @FindBy(xpath = "//table[@id=\"SYSWLMAP_Rule_List_interactiveListTable\"]//thead//tr[@role='row']")
     private WebElement rulesTableHead;
 
-    @FindBy(id = "load")
-    private WebElement processingField;
+    @FindBy(xpath = "//a[@id='Save']//span[@id='Save_spanicon']")
+    private WebElement saveButton;
 
-    @FindBy(xpath = "//a[contains(@title, 'Go To Next Page')]")
-    private WebElement nextRuleSetButton;
+    @FindBy(id = "screenPopupContainer")
+    private WebElement screenPopupContainer;
+
+    @FindBy(xpath = "//img[contains(@alt, 'Unlock')]")
+    private WebElement startUnlockingConfigurationIcon;
+
+    @FindBy(xpath = "//span[text()='Unlock']")
+    private WebElement unlockButton;
 
     public static MatchExclusionRulesPage initMatchExclusionRulesPage() {
         return new MatchExclusionRulesPage().get();
@@ -157,8 +157,7 @@ public class MatchExclusionRulesPage extends CommonNetRevealPage<MatchExclusionR
     }
 
     /**
-     *
-     */
+     * */
     public void editRuleSet(MatchExclusionRuleSet matchExclusionRuleSet) {
         waitForProcessingToFinish();
         waits.waitForElementVisibility(ruleSetsTable);
@@ -182,6 +181,7 @@ public class MatchExclusionRulesPage extends CommonNetRevealPage<MatchExclusionR
         fillEditRuleSetForm(matchExclusionRuleSet);
         saveButton.click();
     }
+
 
     private void fillEditRuleSetForm(MatchExclusionRuleSet matchExclusionRuleSet) {
         waits.waitForElementToBeClickable(editRuleSetName);
@@ -212,7 +212,7 @@ public class MatchExclusionRulesPage extends CommonNetRevealPage<MatchExclusionR
 
     public List<Map<String, String>> getCommonRowsInMatchExclusionRuleSetTable(List<Map<String, String>> expected) {
         waits.waitForElementVisibility(ruleSetsTable);
-        List<Map<String, String>> matchesTable = utils.getMapsFromTable(ruleSetsTable,
+        List<Map<String, String>> matchesTable = Utils.getMapsFromTable(ruleSetsTable,
                 ruleSetsTable.findElement(By.xpath(".//tr[contains(@id,'HeaderRow')]")));
         while (utils.isElementPresent(nextRuleSetButton)) {
             nextRuleSetButton.click();
@@ -220,7 +220,7 @@ public class MatchExclusionRulesPage extends CommonNetRevealPage<MatchExclusionR
             waits.waitForElementVisibility(ruleSetsTable);
             waits.waitForElementVisibility(
                     By.xpath("//div[@id='SYSWLMAP_Ruleset_List' and @style='opacity: 1;']"));
-            matchesTable.addAll(utils.getMapsFromTable(ruleSetsTable,
+            matchesTable.addAll(Utils.getMapsFromTable(ruleSetsTable,
                     ruleSetsTable.findElement(By.xpath(".//tr[contains(@id,'HeaderRow')]"))));
         }
         return utils.getCommonRowsFromTwoMapLists(matchesTable, expected);
@@ -238,7 +238,7 @@ public class MatchExclusionRulesPage extends CommonNetRevealPage<MatchExclusionR
     public List<Map<String, String>> getCommonRowsInMatchExclusionRuleTable(List<Map<String, String>> expected) {
         waits.waitForElementVisibility(rulesTableBody);
         waits.waitForElementVisibility(rulesTableHead);
-        List<Map<String, String>> matchesTable = utils.getMapsFromTable(rulesTableBody, rulesTableHead);
+        List<Map<String, String>> matchesTable = Utils.getMapsFromTable(rulesTableBody, rulesTableHead);
         return utils.getCommonRowsFromTwoMapLists(matchesTable, expected);
     }
 }
