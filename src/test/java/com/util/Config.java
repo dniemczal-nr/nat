@@ -151,12 +151,12 @@ public class Config {
         return getProperty(sUserDataAdminPassword, false);
     }
 
-    public static String getUserDataAmlInvestigatorUsername() {
-        return getProperty(sUserDataAmlInvestigatorUsername, false);
+    public static String getUserDataQaAmlInvestigatorUsername() {
+        return getProperty(sUserDataQaAmlInvestigatorUsername, false);
     }
 
-    public static String getUserDataAmlInvestigatorPassword() {
-        return getProperty(sUserDataAmlInvestigatorPassword, false);
+    public static String getUserDataQaAmlInvestigatorPassword() {
+        return getProperty(sUserDataQaAmlInvestigatorPassword, false);
     }
 
     public static String getUserDataMlroUsername() {
@@ -167,108 +167,108 @@ public class Config {
         return getProperty(sUserDataMlroPassword, false);
     }
 
-    public static String getUserDataAmlSupervisorUsername() {
-        return getProperty(sUserDataAmlSupervisorUsername, false);
+    public static String getUserDataQaAmlSupervisorUsername() {
+        return getProperty(sUserDataQaAmlSupervisorUsername, false);
     }
 
-    public static String getUserDataAmlSupervisorPassword() {
-        return getProperty(sUserDataAmlSupervisorPassword, false);
+    public static String getUserDataQaAmlSupervisorPassword() {
+        return getProperty(sUserDataQaAmlSupervisorPassword, false);
     }
 
-    public static String getUserDataAmlReadOnlyUsername() {
-        return getProperty(sUserDataAmlReadOnlyUsername, false);
+    public static String getUserDataQaAmlReadOnlyUsername() {
+        return getProperty(sUserDataQaAmlReadOnlyUsername, false);
     }
 
-    public static String getUserDataAmlReadOnlyPassword() {
-        return getProperty(sUserDataAmlReadOnlyPassword, false);
+    public static String getUserDataQaAmlReadOnlyPassword() {
+        return getProperty(sUserDataQaAmlReadOnlyPassword, false);
     }
 
-    public static String getUserDataAmlQualityAssuranceUsername() {
-        return getProperty(sUserDataAmlQualityAssuranceUsername, false);
+    public static String getUserDataQaAmlQualityAssuranceUsername() {
+        return getProperty(sUserDataQaAmlQualityAssuranceUsername, false);
     }
 
-    public static String getUserDataAmlQualityAssurancePassword() {
-        return getProperty(sUserDataAmlQualityAssurancePassword, false);
+    public static String getUserDataQaAmlQualityAssurancePassword() {
+        return getProperty(sUserDataQaAmlQualityAssurancePassword, false);
     }
 
-    public static String getUserDataAmlSystemAdministrationUsername() {
-        return getProperty(sUserDataAmlSystemAdministrationUsername, false);
+    public static String getUserDataQaAmlSystemAdministrationUsername() {
+        return getProperty(sUserDataQaAmlSystemAdministrationUsername, false);
     }
 
-    public static String getUserDataAmlSystemAdministrationPassword() {
-        return getProperty(sUserDataAmlSystemAdministrationPassword, false);
+    public static String getUserDataQaAmlSystemAdministrationPassword() {
+        return getProperty(sUserDataQaAmlSystemAdministrationPassword, false);
     }
 
-    public static String getUserDataAmlUserAdministrationUsername() {
-        return getProperty(sUserDataAmlUserAdministrationUsername, false);
+    public static String getUserDataQaAmlUserAdministrationUsername() {
+        return getProperty(sUserDataQaAmlUserAdministrationUsername, false);
     }
 
-    public static String getUserDataAmlUserAdministrationPassword() {
-        return getProperty(sUserDataAmlUserAdministrationPassword, false);
+    public static String getUserDataQaAmlUserAdministrationPassword() {
+        return getProperty(sUserDataQaAmlUserAdministrationPassword, false);
     }
 
-    public static String getUserDataAmlAdministrationRoleUsername() {
-        return getProperty(sUserDataAmlAdministrationRoleUsername, false);
+    public static String getUserDataQaAmlAdministrationRoleUsername() {
+        return getProperty(sUserDataQaAmlAdministrationRoleUsername, false);
     }
 
-    public static String getUserDataAmlAdministrationRolePassword() {
-        return getProperty(sUserDataAmlAdministrationRolePassword, false);
+    public static String getUserDataQaAmlAdministrationRolePassword() {
+        return getProperty(sUserDataQaAmlAdministrationRolePassword, false);
     }
 
-    public static String getUserDataAmlEnterpriseInvestigationAdministratorUsername() {
-        return getProperty(sUserDataAmlEnterpriseInvestigationAdministratorUsername, false);
+    public static String getUserDataQaAmlEnterpriseInvestigationAdministratorUsername() {
+        return getProperty(sUserDataQaAmlEnterpriseInvestigationAdministratorUsername, false);
     }
 
-    public static String getUserDataAmlEnterpriseInvestigationAdministratorPassword() {
-        return getProperty(sUserDataAmlEnterpriseInvestigationAdministratorPassword, false);
+    public static String getUserDataQaAmlEnterpriseInvestigationAdministratorPassword() {
+        return getProperty(sUserDataQaAmlEnterpriseInvestigationAdministratorPassword, false);
     }
 
-    public static String getUserDataAmlScenarioManagerUsername() {
-        return getProperty(sUserDataAmlScenarioManagerUsername, false);
+    public static String getUserDataQaAmlScenarioManagerUsername() {
+        return getProperty(sUserDataQaAmlScenarioManagerUsername, false);
     }
 
-    public static String getUserDataAmlScenarioManagerPassword() {
-        return getProperty(sUserDataAmlScenarioManagerPassword, false);
+    public static String getUserDataQaAmlScenarioManagerPassword() {
+        return getProperty(sUserDataQaAmlScenarioManagerPassword, false);
     }
 
-    public static String getUserDataAmlNordeaLocalAdministratorUsername() {
-        return getProperty(sUserDataAmlNordeaLocalAdministratorUsername, false);
+    public static String getUserDataQaAmlNordeaLocalAdministratorUsername() {
+        return getProperty(sUserDataQaAmlNordeaLocalAdministratorUsername, false);
     }
 
-    public static String getUserDataAmlNordeaLocalAdministratorPassword() {
-        return getProperty(sUserDataAmlNordeaLocalAdministratorPassword, false);
+    public static String getUserDataQaAmlNordeaLocalAdministratorPassword() {
+        return getProperty(sUserDataQaAmlNordeaLocalAdministratorPassword, false);
     }
 
-    public static String getUserDataAmlGroupCroRoleUsername() {
-        return getProperty(sUserDataAmlGroupCroRoleUsername, false);
+    public static String getUserDataQaAmlGroupCroRoleUsername() {
+        return getProperty(sUserDataQaAmlGroupCroRoleUsername, false);
     }
 
-    public static String getUserDataAmlGroupCroRolePassword() {
-        return getProperty(sUserDataAmlGroupCroRolePassword, false);
+    public static String getUserDataQaAmlGroupCroRolePassword() {
+        return getProperty(sUserDataQaAmlGroupCroRolePassword, false);
     }
 
-    public static String getUserDataAmlCommandAndControlReportBuilderUsername() {
-        return getProperty(sUserDataAmlCommandAndControlReportBuilderUsername, false);
+    public static String getUserDataQaAmlCommandAndControlReportBuilderUsername() {
+        return getProperty(sUserDataQaAmlCommandAndControlReportBuilderUsername, false);
     }
 
-    public static String getUserDataAmlCommandAndControlReportBuilderPassword() {
-        return getProperty(sUserDataAmlCommandAndControlReportBuilderPassword, false);
+    public static String getUserDataQaAmlCommandAndControlReportBuilderPassword() {
+        return getProperty(sUserDataQaAmlCommandAndControlReportBuilderPassword, false);
     }
 
-    public static String getUserDataAmlCommandAndControlAdministratorUsername() {
-        return getProperty(sUserDataAmlCommandAndControlAdministratorUsername, false);
+    public static String getUserDataQaAmlCommandAndControlAdministratorUsername() {
+        return getProperty(sUserDataQaAmlCommandAndControlAdministratorUsername, false);
     }
 
-    public static String getUserDataAmlCommandAndControlAdministratorPassword() {
-        return getProperty(sUserDataAmlCommandAndControlAdministratorPassword, false);
+    public static String getUserDataQaAmlCommandAndControlAdministratorPassword() {
+        return getProperty(sUserDataQaAmlCommandAndControlAdministratorPassword, false);
     }
 
-    public static String getUserDataAmlScenarioManagerListsDenmarkUsername() {
-        return getProperty(sUserDataAmlScenarioManagerListsDenmarkUsername, false);
+    public static String getUserDataQaAmlScenarioManagerListsDenmarkUsername() {
+        return getProperty(sUserDataQaAmlScenarioManagerListsDenmarkUsername, false);
     }
 
-    public static String getUserDataAmlScenarioManagerListsDenmarkPassword() {
-        return getProperty(sUserDataAmlScenarioManagerListsDenmarkPassword, false);
+    public static String getUserDataQaAmlScenarioManagerListsDenmarkPassword() {
+        return getProperty(sUserDataQaAmlScenarioManagerListsDenmarkPassword, false);
     }
 
     public static String getUserDataWlmRtL1Investigator4EyesOnUsername() {

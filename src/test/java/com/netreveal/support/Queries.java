@@ -621,4 +621,18 @@ public class Queries {
             return score;
         }
     }
+
+    public static boolean isAlertWithGivenIdPresent(String alertId) throws SQLException {
+        int dbAlertCount = 0;
+        try (Connection connection = DatabaseConnection.getConnection()) {
+            Statement stmt = connection.createStatement();
+            String selectStr = "select count(*) from alert_header where alert_identifier = '" + alertId + "'";
+            System.out.println(selectStr);
+            ResultSet rset = stmt.executeQuery(selectStr);
+            if (rset.next()) {
+                dbAlertCount = rset.getInt("COUNT(*)");
+            }
+            return dbAlertCount == 1;
+        }
+    }
 }

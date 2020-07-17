@@ -189,6 +189,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForElementVisibility(typeSubTypeDropDown);
         utils.selectElementByVisibleText(activeInactiveDropDown, allAlerts.getActiveInactive());
         utils.selectElementByVisibleText(typeSubTypeDropDown, allAlerts.getTypeSubType());
+        utils.fillTextField(alertIdTextBox, allAlerts.getAlertId());
         utils.fillTextField(createdBetweenFromTextbox, allAlerts.getCreatedBetweenFrom());
         utils.selectElementByVisibleText(statusDropDown, allAlerts.getStatus());
         utils.selectElementByVisibleText(alertSourceDropDown, allAlerts.getAlertSource());

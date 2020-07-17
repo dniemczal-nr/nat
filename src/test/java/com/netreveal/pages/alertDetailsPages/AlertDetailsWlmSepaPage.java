@@ -8,19 +8,34 @@ import java.util.List;
 
 public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSepaPage> {
 
-    @FindBy (xpath = "//div[contains(@id,'outerSectionW') and contains(@id,'WatchRecord')]")
+    @FindBy(xpath = "//div[contains(@id,'outerSectionW') and contains(@id,'WatchRecord')]")
     private WebElement watchRecordInformationEntrySection;
+
+    @FindBy(xpath = "//div[contains(@id, 'outerSection') and contains(@id, 'KeyActions_Sepa')]"
+            + "[not(contains(@id, 'Sepa_1'))]")
+    private WebElement primaryKeyActionsSection;
+
+    @FindBy(xpath = "//div[contains(@id, 'outerSection') and contains(@id, 'KeyActions_Sepa_1')]")
+    private WebElement bottomKeyActionsSection;
 
     public static AlertDetailsWlmSepaPage initAlertDetailsWlmSepaPage() {
         return new AlertDetailsWlmSepaPage().get();
     }
 
     public List<WebElement> getListOfWatchRecordInformationEntrySectionGeneralDataFields() {
-        return watchRecordInformationEntrySection.findElements(By.xpath(".//span[@class='pairLeft']"));
+        return watchRecordInformationEntrySection.findElements(By.xpath(".//span[contains(@class,'pairLeft')]"));
     }
 
     public List<WebElement> getListOfWatchRecordInformationEntrySectionSpecificDataFields() {
         return watchRecordInformationEntrySection.findElements(By.xpath(".//span[contains(@class, 'pairRight')]//th"));
+    }
+
+    public List<WebElement> getListOfPrimaryKeyActions() {
+        return primaryKeyActionsSection.findElements(By.xpath(".//span"));
+    }
+
+    public List<WebElement> getListOfBottomKeyActions() {
+        return bottomKeyActionsSection.findElements(By.xpath(".//span"));
     }
 
     @Override

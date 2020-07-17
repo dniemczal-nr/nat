@@ -58,44 +58,44 @@ public class Constants {
             = "userDataWlmRtL1Investigator4EyesRequiredPassword";
     public static final String sUserDataWlmRtL1SupervisorUsername = "userDataWlmRtL1SupervisorUsername";
     public static final String sUserDataWlmRtL1SupervisorPassword = "userDataWlmRtL1SupervisorPassword";
-    public static final String sUserDataAmlInvestigatorUsername = "userDataAmlInvestigatorUsername";
-    public static final String sUserDataAmlInvestigatorPassword = "userDataAmlInvestigatorPassword";
-    public static final String sUserDataAmlSupervisorUsername = "userDataAmlSupervisorUsername";
-    public static final String sUserDataAmlSupervisorPassword = "userDataAmlSupervisorPassword";
-    public static final String sUserDataAmlReadOnlyUsername = "userDataAmlReadOnlyUsername";
-    public static final String sUserDataAmlReadOnlyPassword = "userDataAmlReadOnlyPassword";
-    public static final String sUserDataAmlQualityAssuranceUsername = "userDataAmlQualityAssuranceUsername";
-    public static final String sUserDataAmlQualityAssurancePassword = "userDataAmlQualityAssurancePassword";
-    public static final String sUserDataAmlSystemAdministrationUsername = "userDataAmlSystemAdministrationUsername";
-    public static final String sUserDataAmlSystemAdministrationPassword = "userDataAmlSystemAdministrationPassword";
-    public static final String sUserDataAmlUserAdministrationUsername = "userDataAmlUserAdministrationUsername";
-    public static final String sUserDataAmlUserAdministrationPassword = "userDataAmlUserAdministrationPassword";
-    public static final String sUserDataAmlAdministrationRoleUsername = "userDataAmlAdministrationRoleUsername";
-    public static final String sUserDataAmlAdministrationRolePassword = "userDataAmlAdministrationRolePassword";
-    public static final String sUserDataAmlEnterpriseInvestigationAdministratorUsername
-            = "userDataAmlEnterpriseInvestigationAdministratorUsername";
-    public static final String sUserDataAmlEnterpriseInvestigationAdministratorPassword
-            = "userDataAmlEnterpriseInvestigationAdministratorPassword";
-    public static final String sUserDataAmlScenarioManagerUsername = "userDataAmlScenarioManagerUsername";
-    public static final String sUserDataAmlScenarioManagerPassword = "userDataAmlScenarioManagerPassword";
-    public static final String sUserDataAmlNordeaLocalAdministratorUsername
-            = "userDataAmlNordeaLocalAdministratorUsername";
-    public static final String sUserDataAmlNordeaLocalAdministratorPassword
-            = "userDataAmlNordeaLocalAdministratorPassword";
-    public static final String sUserDataAmlGroupCroRoleUsername = "userDataAmlGroupCroRoleUsername";
-    public static final String sUserDataAmlGroupCroRolePassword = "userDataAmlGroupCroRolePassword";
-    public static final String sUserDataAmlCommandAndControlReportBuilderUsername
-            = "userDataAmlCommandAndControlReportBuilderUsername";
-    public static final String sUserDataAmlCommandAndControlReportBuilderPassword
-            = "userDataAmlCommandAndControlReportBuilderPassword";
-    public static final String sUserDataAmlCommandAndControlAdministratorUsername
-            = "userDataAmlCommandAndControlAdministratorUsername";
-    public static final String sUserDataAmlCommandAndControlAdministratorPassword
-            = "userDataAmlCommandAndControlAdministratorPassword";
-    public static final String sUserDataAmlScenarioManagerListsDenmarkUsername
-            = "userDataAmlScenarioManagerListsDenmarkUsername";
-    public static final String sUserDataAmlScenarioManagerListsDenmarkPassword
-            = "userDataAmlScenarioManagerListsDenmarkPassword";
+    public static final String sUserDataQaAmlInvestigatorUsername = "userDataQaAmlInvestigatorUsername";
+    public static final String sUserDataQaAmlInvestigatorPassword = "userDataQaAmlInvestigatorPassword";
+    public static final String sUserDataQaAmlSupervisorUsername = "userDataQaAmlSupervisorUsername";
+    public static final String sUserDataQaAmlSupervisorPassword = "userDataQaAmlSupervisorPassword";
+    public static final String sUserDataQaAmlReadOnlyUsername = "userDataQaAmlReadOnlyUsername";
+    public static final String sUserDataQaAmlReadOnlyPassword = "userDataQaAmlReadOnlyPassword";
+    public static final String sUserDataQaAmlQualityAssuranceUsername = "userDataQaAmlQualityAssuranceUsername";
+    public static final String sUserDataQaAmlQualityAssurancePassword = "userDataQaAmlQualityAssurancePassword";
+    public static final String sUserDataQaAmlSystemAdministrationUsername = "userDataQaAmlSystemAdministrationUsername";
+    public static final String sUserDataQaAmlSystemAdministrationPassword = "userDataQaAmlSystemAdministrationPassword";
+    public static final String sUserDataQaAmlUserAdministrationUsername = "userDataQaAmlUserAdministrationUsername";
+    public static final String sUserDataQaAmlUserAdministrationPassword = "userDataQaAmlUserAdministrationPassword";
+    public static final String sUserDataQaAmlAdministrationRoleUsername = "userDataQaAmlAdministrationRoleUsername";
+    public static final String sUserDataQaAmlAdministrationRolePassword = "userDataQaAmlAdministrationRolePassword";
+    public static final String sUserDataQaAmlEnterpriseInvestigationAdministratorUsername
+            = "userDataQaAmlEnterpriseInvestigationAdministratorUsername";
+    public static final String sUserDataQaAmlEnterpriseInvestigationAdministratorPassword
+            = "userDataQaAmlEnterpriseInvestigationAdministratorPassword";
+    public static final String sUserDataQaAmlScenarioManagerUsername = "userDataQaAmlScenarioManagerUsername";
+    public static final String sUserDataQaAmlScenarioManagerPassword = "userDataQaAmlScenarioManagerPassword";
+    public static final String sUserDataQaAmlNordeaLocalAdministratorUsername
+            = "userDataQaAmlNordeaLocalAdministratorUsername";
+    public static final String sUserDataQaAmlNordeaLocalAdministratorPassword
+            = "userDataQaAmlNordeaLocalAdministratorPassword";
+    public static final String sUserDataQaAmlGroupCroRoleUsername = "userDataQaAmlGroupCroRoleUsername";
+    public static final String sUserDataQaAmlGroupCroRolePassword = "userDataQaAmlGroupCroRolePassword";
+    public static final String sUserDataQaAmlCommandAndControlReportBuilderUsername
+            = "userDataQaAmlCommandAndControlReportBuilderUsername";
+    public static final String sUserDataQaAmlCommandAndControlReportBuilderPassword
+            = "userDataQaAmlCommandAndControlReportBuilderPassword";
+    public static final String sUserDataQaAmlCommandAndControlAdministratorUsername
+            = "userDataQaAmlCommandAndControlAdministratorUsername";
+    public static final String sUserDataQaAmlCommandAndControlAdministratorPassword
+            = "userDataQaAmlCommandAndControlAdministratorPassword";
+    public static final String sUserDataQaAmlScenarioManagerListsDenmarkUsername
+            = "userDataQaAmlScenarioManagerListsDenmarkUsername";
+    public static final String sUserDataQaAmlScenarioManagerListsDenmarkPassword
+            = "userDataQaAmlScenarioManagerListsDenmarkPassword";
 
     public static final String sQueriesPath = "/com/netreveal/support/queries/";
 }

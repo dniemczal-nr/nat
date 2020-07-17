@@ -139,12 +139,23 @@ Feature: 51 Create Case Screen
     And I am on Main Menu
     And I log out
 
+  @EBE000320-1922
     Examples:
       | User Role             |
       | Group CRO Role        |
-      | AML Read-Only         |
-      | AML Quality Assurance |
+
+  @EBE000320-1923
+    Examples:
+      | User Role             |
       | AML Supervisor        |
+
+#    Examples:
+#      | User Role             |
+#      | AML Read-Only         |
+#
+#    Examples:
+#      | User Role             |
+#      | AML Quality Assurance |
 
   @ignore
   @51-3

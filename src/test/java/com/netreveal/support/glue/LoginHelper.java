@@ -17,61 +17,61 @@ public class LoginHelper {
                 loginPage.loginToNetReveal(Config.getUserDataAdminUsername(),
                         Config.getUserDataAdminPassword(), 3);
                 break;
-            case "AML Investigator":
-                loginPage.loginToNetReveal(Config.getUserDataAmlInvestigatorUsername(),
-                        Config.getUserDataAmlInvestigatorPassword(), 3);
+            case "aml investigator":
+                loginPage.loginToNetReveal(Config.getUserDataQaAmlInvestigatorUsername(),
+                        Config.getUserDataQaAmlInvestigatorPassword(), 3);
                 break;
-            case "AML Supervisor":
-                loginPage.loginToNetReveal(Config.getUserDataAmlSupervisorUsername(),
-                        Config.getUserDataAmlSupervisorPassword(), 3);
+            case "aml supervisor":
+                loginPage.loginToNetReveal(Config.getUserDataQaAmlSupervisorUsername(),
+                        Config.getUserDataQaAmlSupervisorPassword(), 3);
                 break;
             case "AML Read-Only":
-                loginPage.loginToNetReveal(Config.getUserDataAmlReadOnlyUsername(),
-                        Config.getUserDataAmlReadOnlyPassword(), 3);
+                loginPage.loginToNetReveal(Config.getUserDataQaAmlReadOnlyUsername(),
+                        Config.getUserDataQaAmlReadOnlyPassword(), 3);
                 break;
             case "AML Quality Assurance":
-                loginPage.loginToNetReveal(Config.getUserDataAmlQualityAssuranceUsername(),
-                        Config.getUserDataAmlQualityAssurancePassword(), 3);
+                loginPage.loginToNetReveal(Config.getUserDataQaAmlQualityAssuranceUsername(),
+                        Config.getUserDataQaAmlQualityAssurancePassword(), 3);
                 break;
             case "System Administration":
-                loginPage.loginToNetReveal(Config.getUserDataAmlSystemAdministrationUsername(),
-                        Config.getUserDataAmlSystemAdministrationPassword(), 3);
+                loginPage.loginToNetReveal(Config.getUserDataQaAmlSystemAdministrationUsername(),
+                        Config.getUserDataQaAmlSystemAdministrationPassword(), 3);
                 break;
             case "User Administration":
-                loginPage.loginToNetReveal(Config.getUserDataAmlUserAdministrationUsername(),
-                        Config.getUserDataAmlUserAdministrationPassword(), 3);
+                loginPage.loginToNetReveal(Config.getUserDataQaAmlUserAdministrationUsername(),
+                        Config.getUserDataQaAmlUserAdministrationPassword(), 3);
                 break;
             case "Administration Role":
-                loginPage.loginToNetReveal(Config.getUserDataAmlAdministrationRoleUsername(),
-                        Config.getUserDataAmlAdministrationRolePassword(), 3);
+                loginPage.loginToNetReveal(Config.getUserDataQaAmlAdministrationRoleUsername(),
+                        Config.getUserDataQaAmlAdministrationRolePassword(), 3);
                 break;
             case "Enterprise Investigation Administrator":
-                loginPage.loginToNetReveal(Config.getUserDataAmlEnterpriseInvestigationAdministratorUsername(),
-                        Config.getUserDataAmlEnterpriseInvestigationAdministratorPassword(), 3);
+                loginPage.loginToNetReveal(Config.getUserDataQaAmlEnterpriseInvestigationAdministratorUsername(),
+                        Config.getUserDataQaAmlEnterpriseInvestigationAdministratorPassword(), 3);
                 break;
             case "AML Scenario Manager":
-                loginPage.loginToNetReveal(Config.getUserDataAmlScenarioManagerUsername(),
-                        Config.getUserDataAmlScenarioManagerPassword(), 3);
+                loginPage.loginToNetReveal(Config.getUserDataQaAmlScenarioManagerUsername(),
+                        Config.getUserDataQaAmlScenarioManagerPassword(), 3);
                 break;
             case "Nordea Local Administrator":
-                loginPage.loginToNetReveal(Config.getUserDataAmlNordeaLocalAdministratorUsername(),
-                        Config.getUserDataAmlNordeaLocalAdministratorPassword(), 3);
+                loginPage.loginToNetReveal(Config.getUserDataQaAmlNordeaLocalAdministratorUsername(),
+                        Config.getUserDataQaAmlNordeaLocalAdministratorPassword(), 3);
                 break;
             case "Group CRO Role":
-                loginPage.loginToNetReveal(Config.getUserDataAmlGroupCroRoleUsername(),
-                        Config.getUserDataAmlGroupCroRolePassword(), 3);
+                loginPage.loginToNetReveal(Config.getUserDataQaAmlGroupCroRoleUsername(),
+                        Config.getUserDataQaAmlGroupCroRolePassword(), 3);
                 break;
             case "Command and Control Report Builder":
-                loginPage.loginToNetReveal(Config.getUserDataAmlCommandAndControlReportBuilderUsername(),
-                        Config.getUserDataAmlCommandAndControlReportBuilderPassword(), 3);
+                loginPage.loginToNetReveal(Config.getUserDataQaAmlCommandAndControlReportBuilderUsername(),
+                        Config.getUserDataQaAmlCommandAndControlReportBuilderPassword(), 3);
                 break;
             case "Command and Control Administrator":
-                loginPage.loginToNetReveal(Config.getUserDataAmlCommandAndControlAdministratorUsername(),
-                        Config.getUserDataAmlCommandAndControlAdministratorPassword(), 3);
+                loginPage.loginToNetReveal(Config.getUserDataQaAmlCommandAndControlAdministratorUsername(),
+                        Config.getUserDataQaAmlCommandAndControlAdministratorPassword(), 3);
                 break;
             case "Scenario Manager Lists - Denmark":
-                loginPage.loginToNetReveal(Config.getUserDataAmlScenarioManagerListsDenmarkUsername(),
-                        Config.getUserDataAmlScenarioManagerListsDenmarkPassword(), 3);
+                loginPage.loginToNetReveal(Config.getUserDataQaAmlScenarioManagerListsDenmarkUsername(),
+                        Config.getUserDataQaAmlScenarioManagerListsDenmarkPassword(), 3);
                 break;
             case "WLM Real-Time L1 Investigator (4-eyes ON)":
                 loginPage.loginToNetReveal(Config.getUserDataWlmRtL1Investigator4EyesOnUsername(),

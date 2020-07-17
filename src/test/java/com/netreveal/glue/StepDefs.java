@@ -128,6 +128,7 @@ public class StepDefs {
     private UserGroupDetailsPage userGroupDetailsPage;
     private UserPage userPage;
     private UserRoleDetailsPage userRoleDetailsPage;
+    private HomePage homePage;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -3431,7 +3432,7 @@ public class StepDefs {
     @Then("^I assert that \"(.*)\" column is visible in All Matches section on Alert Details screen$")
     public void iAssertThatColumnIsVisibleInAllMatchesSectionOnAlertDetailsScreen(String columnName) {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
-        alertDetailsPage.;
+        //to implement!!!!
     }
 
     @Then("^I assert that general data fields are visible in Watch Record Information Entry section on WLM SEPA Alert"
@@ -3440,9 +3441,9 @@ public class StepDefs {
             DataTable dataTable) {
         List<String> sectionElementsList = dataTable.asList(String.class);
         alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        assertThat(alertDetailsWlmSepaPage.getListOfWatchRecordInformationEntrySectionGeneralDataFields()
+                .size()).isEqualTo(sectionElementsList.size());
         SoftAssert sa = new SoftAssert();
-        sa.assertEquals(sectionElementsList.size(), alertDetailsWlmSepaPage
-                .getListOfWatchRecordInformationEntrySectionGeneralDataFields().size());
         for (int i = 0; i < sectionElementsList.size(); i++) {
             sa.assertEquals(alertDetailsWlmSepaPage.getListOfWatchRecordInformationEntrySectionGeneralDataFields()
                     .get(i).getText(), sectionElementsList.get(i));
@@ -3456,13 +3457,39 @@ public class StepDefs {
             DataTable dataTable) {
         List<String> sectionElementsList = dataTable.asList(String.class);
         alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        assertThat(alertDetailsWlmSepaPage.getListOfWatchRecordInformationEntrySectionSpecificDataFields().size())
+                .isEqualTo(sectionElementsList.size());
         SoftAssert sa = new SoftAssert();
-        sa.assertEquals(sectionElementsList.size(), alertDetailsWlmSepaPage
-                .getListOfWatchRecordInformationEntrySectionSpecificDataFields().size());
         for (int i = 0; i < sectionElementsList.size(); i++) {
             sa.assertEquals(alertDetailsWlmSepaPage.getListOfWatchRecordInformationEntrySectionSpecificDataFields()
                     .get(i).getText(), sectionElementsList.get(i));
         }
         sa.assertAll();
+    }
+
+    @Then("^I assert that bottom Key Actions section is the same as primary Key Actions section on WLM SEPA Alert "
+            + "Details screen$")
+    public void iAssertThatBottomKeyActionsSectionIsTheSameAsPrimaryKeyActionsSectionOnWlmSepaAlertDetailsScreen() {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        assertThat(alertDetailsWlmSepaPage.getListOfBottomKeyActions().size())
+                .isEqualTo(alertDetailsWlmSepaPage.getListOfPrimaryKeyActions().size());
+        SoftAssert sa = new SoftAssert();
+        for (int i = 0; i < alertDetailsWlmSepaPage.getListOfBottomKeyActions().size(); i++) {
+            sa.assertEquals(alertDetailsWlmSepaPage.getListOfBottomKeyActions().get(i).getText(),
+                    alertDetailsWlmSepaPage.getListOfPrimaryKeyActions().get(i).getText());
+        }
+        sa.assertAll();
+    }
+
+    @Given("^There is an alert with \"(.*)\" ID in the database$")
+    public void thereIsAnAlertWithIdInTheDatabase(String alertId) throws SQLException {
+        assertThat(new Queries().isAlertWithGivenIdPresent(alertId)).isTrue();
+    }
+
+    @Then("^I assert that 'About NetReveal' window is displayed and I am able to close it by clicking 'Ok'$")
+    public void iAssertThatAboutNetRevealWindowIsDisplayedAndIAmAbleToCloseItByClickingOk() {
+        homePage = HomePage.initHomePage();
+        assertThat(homePage.getPopupWindowTitle()).isEqualTo("About NetReveal");
+        homePage.clickOkButton();
     }
 }

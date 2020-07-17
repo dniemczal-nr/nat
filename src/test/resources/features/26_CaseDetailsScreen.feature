@@ -229,6 +229,7 @@ Feature: 26 Case Details Screen
     And I am on Main Menu
     And I log out
 
+  @EBE000320-1924
     Examples:
       | User 1 Role | User 2 Role   | Case Name             | Type/Sub-Type             | Organization Unit   |
       | admin       | AML Read-Only | testAmlSaCaseReadOnly | AML - Suspicious Activity | Nordea Bank Finland |
@@ -499,13 +500,28 @@ Feature: 26 Case Details Screen
     And I am on Main Menu
     And I log out
 
+  @EBE000320-1923
     Examples:
-      | User Role             | User Name                      |
-      | AML Investigator      | aml_investigator lastname      |
-      | AML Supervisor        | aml_supervisor lastname        |
-      | Group CRO Role        | group_cro lastname             |
-      | AML Read-Only         | aml_read_only lastname         |
-      | AML Quality Assurance | aml_quality_assurance lastname |
+      | User Role      | User Name               |
+      | AML Supervisor | aml_supervisor lastname |
+
+  @EBE000320-1922
+    Examples:
+      | User Role      | User Name          |
+      | Group CRO Role | group_cro lastname |
+
+  @EBE000320-1924
+    Examples:
+      | User Role     | User Name              |
+      | AML Read-Only | aml_read_only lastname |
+
+#    Examples:
+#      | User Role        | User Name                 |
+#      | AML Investigator | aml_investigator lastname |
+
+#    Examples:
+#      | User Role             | User Name                      |
+#      | AML Quality Assurance | aml_quality_assurance lastname |
 
   @ignore
   @26-15
@@ -528,13 +544,27 @@ Feature: 26 Case Details Screen
     And I am on Main Menu
     And I log out
 
+  @EBE000320-1923
     Examples:
-      | User Role             |
-      | AML Investigator      |
-      | AML Supervisor        |
-      | Group CRO Role        |
-      | AML Read-Only         |
-      | AML Quality Assurance |
+      | User Role      |
+      | AML Supervisor |
+
+  @EBE000320-1922
+    Examples:
+      | User Role      |
+      | Group CRO Role |
+
+  @EBE000320-1924
+    Examples:
+      | User Role     |
+      | AML Read-Only |
+
+#    Examples:
+#      | User Role        |
+#      | AML Investigator |
+#    Examples:
+#      | User Role             |
+#      | AML Quality Assurance |
 
   @26-16
   @EBE000320-1218
