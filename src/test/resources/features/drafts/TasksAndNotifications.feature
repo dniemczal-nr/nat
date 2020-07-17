@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@XX-3" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=iedc1nkmdevv0732
+#mvn clean verify -Dtags="@XX-6" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=iedc1nkmdevv0732
 #mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@TasksAndNotifications" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.23
 
 @TasksAndNotifications
@@ -184,53 +184,52 @@ Feature: Tasks and notifications new features
 #      | qa_tasks_l3_supervisor_3 | L3 Fraud Investigator | L3 Advice Received      | L3 Tasks |
 #      | qa_tasks_l3_supervisor_3 | L3 Fraud Investigator | L3 Review Requested     | L3 Tasks |
 #
-#  @Tasks
-#  @helper
-#  @draft
-#  Scenario Outline: As a "<User>" I create a task
-#    When I log into NetReveal as "<User>"
-#    Then I assert that screen ID of the page contains: "HomePage"
-#    When I click on "My Tasks" button from toolbar on Home Page screen
-#    Then I assert that screen ID of the page contains: "Task_DailyView"
-#    When I click on New Task button on My Tasks Daily View screen
-#    And I enter Description, Due Date Time and I set Reminder and submit on Create New Task screen:
-#      | Description   | Task            |
-#      | Due Date Time | <Date and time> |
-#      | Reminder      | <Reminder time> |
-#    Then I assert that workflow action is completed successfully on Common NetReveal screen
-#    And I am on Main Menu
-#    And I log out
-#    Examples:
-#      | User                     | Date and time  | Reminder time |
-##      | admin | Today 20:00:00 | 15 minutes    |
-#      | qa_tasks_l2_supervisor_4 | Today 20:00:00 | 15 minutes    |
-#      | qa_tasks_l2_supervisor_4 | Today 20:00:00 | 15 minutes    |
-#      | qa_tasks_l2_supervisor_4 | Today 20:00:00 | 15 minutes    |
-#      | qa_tasks_l2_supervisor_4 | Today 20:00:00 | 15 minutes    |
-#      | qa_tasks_l2_supervisor_4 | Today 20:00:00 | 15 minutes    |
-#      | qa_tasks_l2_supervisor_4 | Today 20:00:00 | 15 minutes    |
-#      | qa_tasks_l3_supervisor_4 | Today 20:00:00 | 15 minutes    |
-#      | qa_tasks_l3_supervisor_4 | Today 20:00:00 | 15 minutes    |
-#      | qa_tasks_l3_supervisor_4 | Today 20:00:00 | 15 minutes    |
-#      | qa_tasks_l3_supervisor_4 | Today 20:00:00 | 15 minutes    |
-#      | qa_tasks_l3_supervisor_4 | Today 20:00:00 | 15 minutes    |
-#      | qa_tasks_l3_supervisor_4 | Today 20:00:00 | 15 minutes    |
-#
-#  @Tasks
-#  @HomePage
-#  @draft
-#  Scenario Outline: As a "<User>" I want to see only 5 tasks in status "To Do" on my Home Page (My Work -> Home) in tab with label "Earliest Tasks due today"
-#    When I log into NetReveal as "<User>"
-#    Then I assert that screen ID of the page contains: "HomePage"
-#    When I click on tab with label: "Earliest Tasks due today"
-#    Then I assert that amount of listed tasks is equal to five on Home Page screen
-#    And I am on Main Menu
-#    And I log out
-#    Examples:
-#      | User  |
-#      | admin |
-##      | qa_tasks_l2_supervisor_4 |
-##      | qa_tasks_l3_supervisor_4 |
+  @XX-6-h
+  @Tasks
+  @helper
+  Scenario Outline: As a "<User>" I create a task
+    When I log into NetReveal as "<User>"
+    Then I assert that screen ID of the page contains: "HomePage"
+    When I click on "My Tasks" button from toolbar on Home Page screen
+    Then I assert that screen ID of the page contains: "Task_DailyView"
+    When I click on New Task button on My Tasks Daily View screen
+    And I enter Description, Due Date Time and I set Reminder and submit on Create New Task screen:
+      | Description   | Task            |
+      | Due Date Time | <Date and time> |
+      | Reminder      | <Reminder time> |
+    Then I assert that workflow action is completed successfully on Common NetReveal screen
+    And I am on Main Menu
+    And I log out
+    Examples:
+      | User                     | Date and time  | Reminder time |
+      | qa_tasks_l2_supervisor_4 | Today 20:00:00 | 15 minutes    |
+      | qa_tasks_l2_supervisor_4 | Today 20:00:00 | 15 minutes    |
+      | qa_tasks_l2_supervisor_4 | Today 20:00:00 | 15 minutes    |
+      | qa_tasks_l2_supervisor_4 | Today 20:00:00 | 15 minutes    |
+      | qa_tasks_l2_supervisor_4 | Today 20:00:00 | 15 minutes    |
+      | qa_tasks_l2_supervisor_4 | Today 20:00:00 | 15 minutes    |
+      | qa_tasks_l3_supervisor_4 | Today 20:00:00 | 15 minutes    |
+      | qa_tasks_l3_supervisor_4 | Today 20:00:00 | 15 minutes    |
+      | qa_tasks_l3_supervisor_4 | Today 20:00:00 | 15 minutes    |
+      | qa_tasks_l3_supervisor_4 | Today 20:00:00 | 15 minutes    |
+      | qa_tasks_l3_supervisor_4 | Today 20:00:00 | 15 minutes    |
+      | qa_tasks_l3_supervisor_4 | Today 20:00:00 | 15 minutes    |
+
+  @XX-6
+  @Tasks
+  @HomePage
+  @draft
+  Scenario Outline: As a "<User>" I want to see only 5 tasks in status "To Do" on my Home Page (My Work -> Home) in tab with label "Earliest Tasks due today"
+    When I log into NetReveal as "<User>"
+    Then I assert that screen ID of the page contains: "HomePage"
+    When I click on tab with label: "Earliest Tasks due today"
+    Then I assert that amount of listed tasks is equal to five on Home Page screen
+    And I am on Main Menu
+    And I log out
+    Examples:
+      | User  |
+      | qa_tasks_l2_supervisor_4 |
+      | qa_tasks_l3_supervisor_4 |
 #
 #  @Tasks
 #  @negative

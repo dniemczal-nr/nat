@@ -7,10 +7,10 @@ import java.util.List;
 
 public class HomePage extends CommonNetRevealPage<HomePage> {
 
-    @FindBy(xpath = "//table[contains(@id, 'Notifications')]//tr[not(contains(@id, 'Header'))]")
+    @FindBy(xpath = "//table[contains(@id, 'Tasks')]//tr[not(contains(@id, 'Header'))]")
     private List<WebElement> listedTasks;
 
-    @FindBy(xpath = "")
+    @FindBy(xpath = "//table[contains(@id, 'Notifications')]//tr[not(contains(@id, 'Header'))]")
     private List<WebElement> listedNotifications;
 
     @FindBy(xpath = "//table[contains(@id, 'Tasks')]")
@@ -24,7 +24,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     }
 
     public int getAmountOfListedTasks() {
-        waits.waitForElementVisibility(earliestTaskTable);
+        waits.waitForElementVisibility(earliestTaskTable);git 
         return listedTasks.size();
     }
 
