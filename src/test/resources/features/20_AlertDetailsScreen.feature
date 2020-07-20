@@ -343,24 +343,19 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
-  @EBE000320-1923
     Examples:
       | User Role      | Status    | Field       | NewValue |
       | AML Supervisor | Triage    | Description | Test01   |
       | AML Supervisor | Escalated | Description | Test01   |
       | AML Supervisor | Linked    | Description | Test01   |
 
-  @EBE000320-1922
-    Examples:
-      | User Role      | Status    | Field       | NewValue |
       | Group CRO Role | Triage    | Description | Test01   |
       | Group CRO Role | Escalated | Description | Test01   |
       | Group CRO Role | Linked    | Description | Test01   |
-#    Examples:
-#      | User Role        | Status    | Field       | NewValue |
-#      | AML Investigator | Triage    | Description | Test01   |
-#      | AML Investigator | Escalated | Description | Test01   |
-#      | AML Investigator | Linked    | Description | Test01   |
+
+      | AML Investigator | Triage    | Description | Test01   |
+      | AML Investigator | Escalated | Description | Test01   |
+      | AML Investigator | Linked    | Description | Test01   |
 
   @ignore
   @P2
@@ -427,7 +422,6 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
-  @EBE000320-1922
     Examples:
       | User Role      | Active/Inactive | Status                |
       | Group CRO Role | Active          | New                   |
@@ -438,25 +432,21 @@ Feature: 20 Alert Details Screen
       | Group CRO Role | Inactive        | Closed Non Suspicious |
       | Group CRO Role | Inactive        | Linked Closed         |
 
-#    Examples:
-#      | User Role     | Active/Inactive | Status                |
-#      | AML Read-Only | Active          | New                   |
-#      | AML Read-Only | Active          | Triage                |
-#      | AML Read-Only | Active          | Escalated             |
-#      | AML Read-Only | Active          | Linked                |
-#      | AML Read-Only | Inactive        | Closed Suspicious     |
-#      | AML Read-Only | Inactive        | Closed Non Suspicious |
-#      | AML Read-Only | Inactive        | Linked Closed         |
-#
-#    Examples:
-#      | User Role             | Active/Inactive | Status                |
-#      | AML Quality Assurance | Active          | New                   |
-#      | AML Quality Assurance | Active          | Triage                |
-#      | AML Quality Assurance | Active          | Escalated             |
-#      | AML Quality Assurance | Active          | Linked                |
-#      | AML Quality Assurance | Inactive        | Closed Suspicious     |
-#      | AML Quality Assurance | Inactive        | Closed Non Suspicious |
-#      | AML Quality Assurance | Inactive        | Linked Closed         |
+      | AML Read-Only | Active          | New                   |
+      | AML Read-Only | Active          | Triage                |
+      | AML Read-Only | Active          | Escalated             |
+      | AML Read-Only | Active          | Linked                |
+      | AML Read-Only | Inactive        | Closed Suspicious     |
+      | AML Read-Only | Inactive        | Closed Non Suspicious |
+      | AML Read-Only | Inactive        | Linked Closed         |
+
+      | AML Quality Assurance | Active          | New                   |
+      | AML Quality Assurance | Active          | Triage                |
+      | AML Quality Assurance | Active          | Escalated             |
+      | AML Quality Assurance | Active          | Linked                |
+      | AML Quality Assurance | Inactive        | Closed Suspicious     |
+      | AML Quality Assurance | Inactive        | Closed Non Suspicious |
+      | AML Quality Assurance | Inactive        | Linked Closed         |
 
   @ignore
   @P2
@@ -870,7 +860,6 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
-  @EBE000320-1921
     Examples:
       | User             | Active/Inactive | Status                      |
       | AML Investigator | Inactive        | Linked Closed               |
@@ -878,31 +867,31 @@ Feature: 20 Alert Details Screen
       | AML Investigator | Inactive        | Closed Non Suspicious       |
       | AML Investigator | Inactive        | Closed by Risk Event Triage |
 
-#      | AML Supervisor        | Inactive        | Linked Closed               |
-#      | AML Supervisor        | Inactive        | Closed Suspicious           |
-#      | AML Supervisor        | Inactive        | Closed Non Suspicious       |
-#      | AML Supervisor        | Inactive        | Closed by Risk Event Triage |
-#
-#      | Group CRO Role        | Inactive        | Linked Closed               |
-#      | Group CRO Role        | Inactive        | Closed Suspicious           |
-#      | Group CRO Role        | Inactive        | Closed Non Suspicious       |
-#      | Group CRO Role        | Inactive        | Closed by Risk Event Triage |
-#
-#      | AML Read-Only         | Active          | Triage                      |
-#      | AML Read-Only         | Active          | Escalated                   |
-#      | AML Read-Only         | Active          | Linked                      |
-#      | AML Read-Only         | Inactive        | Linked Closed               |
-#      | AML Read-Only         | Inactive        | Closed Suspicious           |
-#      | AML Read-Only         | Inactive        | Closed Non Suspicious       |
-#      | AML Read-Only         | Inactive        | Closed by Risk Event Triage |
-#
-#      | AML Quality Assurance | Active          | Triage                      |
-#      | AML Quality Assurance | Active          | Escalated                   |
-#      | AML Quality Assurance | Active          | Linked                      |
-#      | AML Quality Assurance | Inactive        | Linked Closed               |
-#      | AML Quality Assurance | Inactive        | Closed Suspicious           |
-#      | AML Quality Assurance | Inactive        | Closed Non Suspicious       |
-#      | AML Quality Assurance | Inactive        | Closed by Risk Event Triage |
+      | AML Supervisor        | Inactive        | Linked Closed               |
+      | AML Supervisor        | Inactive        | Closed Suspicious           |
+      | AML Supervisor        | Inactive        | Closed Non Suspicious       |
+      | AML Supervisor        | Inactive        | Closed by Risk Event Triage |
+
+      | Group CRO Role        | Inactive        | Linked Closed               |
+      | Group CRO Role        | Inactive        | Closed Suspicious           |
+      | Group CRO Role        | Inactive        | Closed Non Suspicious       |
+      | Group CRO Role        | Inactive        | Closed by Risk Event Triage |
+
+      | AML Read-Only         | Active          | Triage                      |
+      | AML Read-Only         | Active          | Escalated                   |
+      | AML Read-Only         | Active          | Linked                      |
+      | AML Read-Only         | Inactive        | Linked Closed               |
+      | AML Read-Only         | Inactive        | Closed Suspicious           |
+      | AML Read-Only         | Inactive        | Closed Non Suspicious       |
+      | AML Read-Only         | Inactive        | Closed by Risk Event Triage |
+
+      | AML Quality Assurance | Active          | Triage                      |
+      | AML Quality Assurance | Active          | Escalated                   |
+      | AML Quality Assurance | Active          | Linked                      |
+      | AML Quality Assurance | Inactive        | Linked Closed               |
+      | AML Quality Assurance | Inactive        | Closed Suspicious           |
+      | AML Quality Assurance | Inactive        | Closed Non Suspicious       |
+      | AML Quality Assurance | Inactive        | Closed by Risk Event Triage |
 
   @ignore
   @20-21

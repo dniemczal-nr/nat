@@ -38,8 +38,8 @@ Feature: 22 All Alerts Screen
     And I am on Main Menu
     And I log out
 
-#    Examples:
-#      | User Role | Actions | View |
+    Examples:
+      | User Role             | Actions                  | View |
 #      | WLM Real-Time L1 Investigator (4-eyes ON)     | Link to a new Case       | Generic            |
 #      | WLM Real-Time L1 Investigator (4-eyes ON)     | Link to a new Case       | Watch List Manager |
 #      | WLM Real-Time L1 Investigator (4-eyes ON)     | Link to an existing Case | Generic            |
@@ -61,35 +61,26 @@ Feature: 22 All Alerts Screen
 #      | WLM Real-Time L1 Investigator 4-eyes Required | Link to the current Case | Generic            |
 #      | WLM Real-Time L1 Investigator 4-eyes Required | Link to the current Case | Watch List Manager |
 
-  @EBE000320-1918
-    Examples:
-      | User Role      | Actions            | View |
-      | AML Supervisor | Link to a new Case |      |
-      | Group CRO Role | Link to a new Case |      |
+      | AML Supervisor        | Link to a new Case       |      |
+      | Group CRO Role        | Link to a new Case       |      |
 
-  @EBE000320-1919
-    Examples:
-      | User Role      | Actions                  | View |
-      | AML Supervisor | Link to an existing Case |      |
-      | Group CRO Role | Link to an existing Case |      |
+      | AML Supervisor        | Link to an existing Case |      |
+      | Group CRO Role        | Link to an existing Case |      |
 
-  @EBE000320-1920
-    Examples:
-      | User Role      | Actions                  | View |
-      | AML Supervisor | Link to the current Case |      |
-      | Group CRO Role | Link to the current Case |      |
+      | AML Supervisor        | Link to the current Case |      |
+      | Group CRO Role        | Link to the current Case |      |
 
-#      | AML Read-Only         | Link to a new Case       |      |
-#      | AML Read-Only         | Link to an existing Case |      |
-#      | AML Read-Only         | Link to the current Case |      |
-#
-#      | AML Quality Assurance | Link to a new Case       |      |
-#      | AML Quality Assurance | Link to an existing Case |      |
-#      | AML Quality Assurance | Link to the current Case |      |
-#
-#      | Group CRO Role        | Link to a new Case       |      |
-#      | Group CRO Role        | Link to an existing Case |      |
-#      | Group CRO Role        | Link to the current Case |      |
+      | AML Read-Only         | Link to a new Case       |      |
+      | AML Read-Only         | Link to an existing Case |      |
+      | AML Read-Only         | Link to the current Case |      |
+
+      | AML Quality Assurance | Link to a new Case       |      |
+      | AML Quality Assurance | Link to an existing Case |      |
+      | AML Quality Assurance | Link to the current Case |      |
+
+      | Group CRO Role        | Link to a new Case       |      |
+      | Group CRO Role        | Link to an existing Case |      |
+      | Group CRO Role        | Link to the current Case |      |
 
   @ignore
   @22-2
@@ -116,30 +107,23 @@ Feature: 22 All Alerts Screen
     And I am on Main Menu
     And I log out
 
-  @EBE000320-1923
     Examples:
-      | User Role      | Status    |
-      | AML Supervisor | New       |
-      | AML Supervisor | Triage    |
-      | AML Supervisor | Escalated |
+      | User Role             | Status    |
+      | AML Supervisor        | New       |
+      | AML Supervisor        | Triage    |
+      | AML Supervisor        | Escalated |
 
-  @EBE000320-1922
-    Examples:
-      | User Role      | Status    |
-      | Group CRO Role | New       |
-      | Group CRO Role | Triage    |
-      | Group CRO Role | Escalated |
+      | Group CRO Role        | New       |
+      | Group CRO Role        | Triage    |
+      | Group CRO Role        | Escalated |
 
-#    Examples:
-#      | User Role     | Status    |
-#      | AML Read-Only | New       |
-#      | AML Read-Only | Triage    |
-#      | AML Read-Only | Escalated |
-#    Examples:
-#      | User Role             | Status    |
-#      | AML Quality Assurance | New       |
-#      | AML Quality Assurance | Triage    |
-#      | AML Quality Assurance | Escalated |
+      | AML Read-Only         | New       |
+      | AML Read-Only         | Triage    |
+      | AML Read-Only         | Escalated |
+
+      | AML Quality Assurance | New       |
+      | AML Quality Assurance | Triage    |
+      | AML Quality Assurance | Escalated |
 
   @ignore
   @22-4
@@ -281,8 +265,8 @@ Feature: 22 All Alerts Screen
     And I am on Main Menu
     And I log out
 
-#    Examples:
-#      | User Role | Actions | View |
+    Examples:
+      | User Role             | Actions | View |
 #      | WLM Real-Time L1 Investigator (4-eyes ON)     | Key Actions | Generic            |
 #      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Key Actions | Generic            |
 #      | WLM Real-Time L1 Investigator 4-eyes Required | Key Actions | Generic            |
@@ -291,23 +275,10 @@ Feature: 22 All Alerts Screen
 #      | WLM Real-Time L1 Investigator 4-eyes Required | Key Actions | Watch List Manager |
 #      | AML Supervisor        | Assign  |      |
 
-  @EBE000320-1922
-    Examples:
-      | User Role      | Actions | View |
-      | Group CRO Role | Assign  |      |
-
-  @EBE000320-1923
-    Examples:
-      | User Role      | Actions | View |
-      | AML Supervisor | Assign  |      |
-#
-#    Examples:
-#      | User Role     | Actions | View |
-#      | AML Read-Only | Assign  |      |
-#
-#    Examples:
-#      | User Role             | Actions | View |
-#      | AML Quality Assurance | Assign  |      |
+      | Group CRO Role        | Assign  |      |
+      | AML Supervisor        | Assign  |      |
+      | AML Read-Only         | Assign  |      |
+      | AML Quality Assurance | Assign  |      |
 
   @ignore
   @22-9
@@ -731,13 +702,13 @@ Feature: 22 All Alerts Screen
     And I switch All Alerts screen view to "<View>"
     Then I assert that currently displayed view equals "<View>" on All Alerts screen
     When I provide and submit a search criteria on All Alerts screen:
-      | field                  | value            |
-      | Created Between (From) | 01/01/2000       |
-      | Data Source            | SWIFT_MX_SEPA_IN |
-      | Type/Sub-Type          | WLM              |
-      | Active/Inactive        | Active           |
-    Then I assert that alert identifier is a clickable link in Matching Alerts section on All Alerts screen
-    And I assert that there are only "<Level>" alerts with "<Check>" Detection Check displayed in Matching Alerts section on All Alerts screen
+      | field                  | value      |
+      | Created Between (From) | 01/01/2000 |
+      | Data Source            | SWIFT_MX   |
+      | Type/Sub-Type          | WLM        |
+    Then I assert that there are only "<Level>" alerts with "<Check>" Detection Check displayed in Matching Alerts section on All Alerts screen
+    When I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that the title of the page contains: "EIM: Alert:"
     And I am on Main Menu
     And I log out
 
@@ -758,37 +729,44 @@ Feature: 22 All Alerts Screen
   @NetReveal
   @P2
   @EBE000320-1628
-  Scenario Outline: 22-25 Verify that All Alerts Watch List Manager View displays active <Status> alerts with a match against <Check> checks
+  Scenario Outline: 22-25 Verify that All Alerts <View> displays active <Status> alerts with a match against <Check> checks
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I switch All Alerts screen view to "Watch List Manager View"
+    And I switch All Alerts screen view to "<View>"
     And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value            |
-      | Created Between (From) | 01/01/2018       |
-      | Data Source            | SWIFT_MX_SEPA_IN |
-      | Type/Sub-Type          | WLM              |
-      | Active/Inactive        | Active           |
-      | Status                 | <Status>         |
+      | field                  | value      |
+      | Created Between (From) | 01/01/2000 |
+      | Data Source            | SWIFT_MX   |
+      | Type/Sub-Type          | WLM        |
+      | Active/Inactive        | Active     |
+      | Status                 | <Status>   |
     Then I assert that there is at least one alert with "<Check>" Detection Check displayed in Matching Alerts section on All Alerts screen
     And I am on Main Menu
     And I log out
 
     Examples:
-      | Status                  | Check     |
-      | L3 Awaiting Advice      | sanctions |
-      | L3 Advice Received      | sanctions |
-      | L3 Awaiting Information | sanctions |
-      | L3 Information Received | sanctions |
-      | L3 Pending              | sanctions |
-      | L3 Review Requested     | sanctions |
+      | Status                  | Check     | View                         |
+      | L3 Awaiting Advice      | Sanctions | Watch List Manager Sanctions |
+      | L3 Advice Received      | Sanctions | Watch List Manager Sanctions |
+      | L3 Awaiting Information | Sanctions | Watch List Manager Sanctions |
+      | L3 Information Received | Sanctions | Watch List Manager Sanctions |
+      | L3 Pending              | Sanctions | Watch List Manager Sanctions |
+      | L3 Review Requested     | Sanctions | Watch List Manager Sanctions |
 
-      | L3 Awaiting Advice      | fraud     |
-      | L3 Advice Received      | fraud     |
-      | L3 Awaiting Information | fraud     |
-      | L3 Information Received | fraud     |
-      | L3 Pending              | fraud     |
-      | L3 Review Requested     | fraud     |
+      | L3 Awaiting Advice      | Fraud     | Watch List Manager Fraud     |
+      | L3 Advice Received      | Fraud     | Watch List Manager Fraud     |
+      | L3 Awaiting Information | Fraud     | Watch List Manager Fraud     |
+      | L3 Information Received | Fraud     | Watch List Manager Fraud     |
+      | L3 Pending              | Fraud     | Watch List Manager Fraud     |
+      | L3 Review Requested     | Fraud     | Watch List Manager Fraud     |
+
+      | L3 Awaiting Advice      | Fraud     | Watch List Manager           |
+      | L3 Advice Received      | Fraud     | Watch List Manager           |
+      | L3 Awaiting Information | Fraud     | Watch List Manager           |
+      | L3 Information Received | Fraud     | Watch List Manager           |
+      | L3 Pending              | Fraud     | Watch List Manager           |
+      | L3 Review Requested     | Fraud     | Watch List Manager           |
 
   @ignore
   @22-26
@@ -809,11 +787,9 @@ Feature: 22 All Alerts Screen
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "<View>"
     And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value            |
-      | Created Between (From) | 01/01/2000       |
-      | Data Source            | SWIFT_MX_SEPA_IN |
-      | Type/Sub-Type          | WLM              |
-      | Active/Inactive        | Inactive         |
+      | field                  | value      |
+      | Created Between (From) | 01/01/2000 |
+      | Active/Inactive        | Inactive   |
     Then I assert that I can't see any alerts in Matching Alerts section on All Alerts screen
     And I am on Main Menu
     And I log out
@@ -845,7 +821,7 @@ Feature: 22 All Alerts Screen
     When I provide and submit a search criteria on All Alerts screen:
       | field                  | value             |
       | Created Between (From) | 01/01/2018        |
-      | Data Source            | SWIFT_MX_SEPA_IN  |
+      | Data Source            | SWIFT_MX          |
       | Type/Sub-Type          | WLM               |
       | Active/Inactive        | <Active/Inactive> |
       | Status                 | <Status>          |
@@ -857,6 +833,7 @@ Feature: 22 All Alerts Screen
       | Active/Inactive | Status                  |
       | Active          | L1 New                  |
       | Active          | L1 Review Requested     |
+      | Active          | L2 Awaiting Information |
       | Active          | L2 Information Received |
       | Active          | L2 Pending              |
       | Active          | L2 Review Requested     |
@@ -867,9 +844,8 @@ Feature: 22 All Alerts Screen
       | Active          | L3 Pending              |
       | Active          | L3 Review Requested     |
 
-      | Inactive        | L1 Close                |
       | Inactive        | L1 Released             |
       | Inactive        | L2 Released             |
       | Inactive        | L3 Released             |
-      | Inactive        | L3 Frozen               |
-      | Inactive        | L3 Seized               |
+#      | Inactive        | L3 Frozen               |
+#      | Inactive        | L3 Seized               |

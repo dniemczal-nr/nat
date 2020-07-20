@@ -18,7 +18,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         return new HomePage().get();
     }
 
-    public String getPopupWindowTitle(){
+    public String getPopupWindowTitle() {
         waits.waitForElementInvisibility(aboutNetRevealWindow);
         return aboutNetRevealWindowTitle.getText();
     }

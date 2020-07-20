@@ -681,18 +681,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public boolean isAnyAlertWithGivenDetectionCheckPresent(String detectionCheck) {
-        boolean found = true;
-        waits.waitForElementInvisibility(alertsTable);
-        while (driver.findElements(By.xpath("//td[contains(@class, 'CHECK_NAME')][contains(text(),'" + detectionCheck
-                + "')]")).isEmpty()) {
-            utils.waitForTableProcessingToFinish();
-            if (!utils.isElementPresent(nextPageDisabled)) {
-                nextPage.click();
-            } else {
-                found = false;
-                break;
-            }
-        }
-        return found;
+        waits.waitForElementVisibility(alertsTable);
+        return utils.isElementPresent(By.xpath(".//td[contains(@class, 'CHECK_NAME')][contains(text(),'"
+                + detectionCheck + "')]"));
     }
 }
