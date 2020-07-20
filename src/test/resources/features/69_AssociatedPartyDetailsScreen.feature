@@ -28,12 +28,12 @@ Feature: 69 Associated Parties Details Screen
   @EBE000320-1630
     Examples:
       | User                            |
-      | [TSS L2 Investigator]           |
-      | [TSS L2 Trainee]                |
+      | TSS L2 Investigator             |
+      | TSS L2 Trainee                  |
       | [TSS L3 Sanctions Investigator] |
-      | [TSS L3 Fraud Investigator]     |
+      | TSS L3 Fraud Investigator       |
       | [TSS L3 Sanctions Trainee]      |
-      | [TSS L3 Fraud Trainee]          |
+      | TSS L3 Fraud Trainee            |
 
   @EBE000320-1652
     Examples:

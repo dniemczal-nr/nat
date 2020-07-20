@@ -102,4 +102,4 @@ Feature: Standard lists screen
   @WatchlistManager
     Examples:
       | User                      |
-      | [Watchlist Administrator] |
+      | Watchlist Administrator |

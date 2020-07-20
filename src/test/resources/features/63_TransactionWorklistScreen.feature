@@ -154,14 +154,14 @@ Feature: 63 Transaction Worklist Screen
   @EBE000320-1630
     Examples:
       | User                            |
-      | [TSS L1 Investigator]           |
-      | [TSS L1 Trainee]                |
-      | [TSS L2 Investigator]           |
-      | [TSS L2 Trainee]                |
+      | TSS L1 Investigator             |
+      | TSS L1 Trainee                  |
+      | TSS L2 Investigator             |
+      | TSS L2 Trainee                  |
       | [TSS L3 Sanctions Investigator] |
-      | [TSS L3 Fraud Investigator]     |
+      | TSS L3 Fraud Investigator       |
       | [TSS L3 Sanctions Trainee]      |
-      | [TSS L3 Fraud Trainee]          |
+      | TSS L3 Fraud Trainee            |
 
   @EBE000320-1652
     Examples:

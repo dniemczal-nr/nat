@@ -41,9 +41,9 @@ Feature: 19 Manage Subscribers
   @EBE000320-1630
     Examples:
       | User1                                   | User2            | Queue                            |
-      | [TSS L1 Supervisor]                     | wlm investigator | TF Real time Investigation Queue |
-      | [TSS L2 Supervisor]                     | wlm investigator | TF Real time Investigation Queue |
-      | [WLM Alert Investigation Administrator] | wlm investigator | TF Real time Investigation Queue |
+      | TSS L1 Supervisor                       | wlm investigator | TF Real time Investigation Queue |
+      | TSS L2 Supervisor                       | wlm investigator | TF Real time Investigation Queue |
+      | WLM Alert Investigation Administrator | wlm investigator | TF Real time Investigation Queue |
 
   @EBE000320-1652
     Examples:
@@ -82,9 +82,9 @@ Feature: 19 Manage Subscribers
   @EBE000320-1630
     Examples:
       | User1                                   | User2            | Queue                            |
-      | [TSS L1 Supervisor]                     | wlm investigator | TF Real time Investigation Queue |
-      | [TSS L2 Supervisor]                     | wlm investigator | TF Real time Investigation Queue |
-      | [WLM Alert Investigation Administrator] | wlm investigator | TF Real time Investigation Queue |
+      | TSS L1 Supervisor                       | wlm investigator | TF Real time Investigation Queue |
+      | TSS L2 Supervisor                       | wlm investigator | TF Real time Investigation Queue |
+      | WLM Alert Investigation Administrator | wlm investigator | TF Real time Investigation Queue |
 
   @EBE000320-1652
     Examples:

@@ -311,6 +311,14 @@ public class Config {
         return getProperty(sUserDataSepaL1InvestigatorPassword, false);
     }
 
+    public static String getUserDataSepaL1DKInvestigatorDkUsername() {
+        return getProperty(sUserDataSepaL1InvestigatorDKUsername, false);
+    }
+
+    public static String sUserDataSepaL1InvestigatorDkPassword() {
+        return getProperty(sUserDataSepaL1InvestigatorDKPassword, false);
+    }
+
     public static String getUserDataSepaL1SupervisorUsername() {
         return getProperty(sUserDataSepaL1SupervisorUsername, false);
     }
@@ -389,6 +397,38 @@ public class Config {
 
     public static String getUserDataSepaL3FraudTraineePassword() {
         return getProperty(sUserDataSepaL3FraudTraineePassword, false);
+    }
+
+    public static String getUserDataWachlistAdministratorUsername() {
+        return getProperty(sUserDataWachlistAdministratorUsername, false);
+    }
+
+    public static String getUserDataWachlistAdministratorPassword() {
+        return getProperty(sUserDataWachlistAdministratorPassword, false);
+    }
+
+    public static String getUserDataMatchExclusionAdministratorUsername() {
+        return getProperty(sUserDataMatchExclusionAdministratorUsername, false);
+    }
+
+    public static String getUserDataMatchExclusionAdministratorPassword() {
+        return getProperty(sUserDataMatchExclusionAdministratorPassword, false);
+    }
+
+    public static String getUserDataWLMScreeningAdministratorUsername() {
+        return getProperty(sUserDataWLMScreeningAdministratorUsername, false);
+    }
+
+    public static String getUserDataWLMScreeningAdministratorPassword() {
+        return getProperty(sUserDataWLMScreeningAdministratorPassword, false);
+    }
+
+    public static String getUserWLMAlertInvestigationAdministratorUsername() {
+        return getProperty(sUserWLMAlertInvestigationAdministratorUsername, false);
+    }
+
+    public static String getUserWLMAlertInvestigationAdministratorPassword() {
+        return getProperty(sUserWLMAlertInvestigationAdministratorPassword, false);
     }
 
     public static String getNordeaDevHostname() {

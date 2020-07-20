@@ -140,7 +140,7 @@ Feature: 29 Match Exclusion
   @EBE000320-1630
     Examples:
       | User                            |
-      | [Match Exclusion Administrator] |
+      | Match Exclusion Administrator |
 
   @29-4
   @ignore

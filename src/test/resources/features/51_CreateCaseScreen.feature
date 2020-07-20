@@ -175,14 +175,14 @@ Feature: 51 Create Case Screen
   @EBE000320-1630
     Examples:
       | User                            | Case Name                          | Type/Sub-Type |
-      | [TSS L1 Investigator]           | TSS L1 Investigator Case           | WLM           |
-      | [TSS L1 Trainee]                | TSS L1 Trainee Case                | WLM           |
-      | [TSS L2 Investigator]           | TSS L2 Investigator Case           | WLM           |
-      | [TSS L2 Trainee]                | TSS L2 Trainee Case                | WLM           |
+      | TSS L1 Investigator             | TSS L1 Investigator Case           | WLM           |
+      | TSS L1 Trainee                  | TSS L1 Trainee Case                | WLM           |
+      | TSS L2 Investigator             | TSS L2 Investigator Case           | WLM           |
+      | TSS L2 Trainee                  | TSS L2 Trainee Case                | WLM           |
       | [TSS L3 Sanctions Investigator] | TSS L3 Sanctions Investigator Case | WLM           |
-      | [TSS L3 Fraud Investigator]     | TSS L3 Fraud Investigator Case     | WLM           |
+      | TSS L3 Fraud Investigator       | TSS L3 Fraud Investigator Case     | WLM           |
       | [TSS L3 Sanctions Trainee]      | TSS L3 Sanctions Trainee Case      | WLM           |
-      | [TSS L3 Fraud Trainee]          | TSS L3 Fraud Trainee Case          | WLM           |
+      | TSS L3 Fraud Trainee            | TSS L3 Fraud Trainee Case          | WLM           |
 
   @EBE000320-1652
     Examples:
@@ -223,13 +223,13 @@ Feature: 51 Create Case Screen
   @TSSL3SanctionsTrainee
     Examples:
       | User                            | Options                                    |
-      | [TSS L1 Investigator]           | WLM,Sanctions & PEP,Filtering Transactions |
-      | [TSS L1 Trainee]                | WLM,Sanctions & PEP,Filtering Transactions |
-      | [TSS L2 Investigator]           | WLM,Sanctions & PEP,Filtering Transactions |
-      | [TSS L2 Trainee]                | WLM,Sanctions & PEP,Filtering Transactions |
-      | [TSS L3 Fraud Investigator]     | WLM,Sanctions & PEP,Filtering Transactions |
+      | TSS L1 Investigator             | WLM,Sanctions & PEP,Filtering Transactions |
+      | TSS L1 Trainee                  | WLM,Sanctions & PEP,Filtering Transactions |
+      | TSS L2 Investigator             | WLM,Sanctions & PEP,Filtering Transactions |
+      | TSS L2 Trainee                  | WLM,Sanctions & PEP,Filtering Transactions |
+      | TSS L3 Fraud Investigator       | WLM,Sanctions & PEP,Filtering Transactions |
       | [TSS L3 Sanctions Investigator] | WLM,Sanctions & PEP,Filtering Transactions |
-      | [TSS L3 Fraud Trainee]          | WLM,Sanctions & PEP,Filtering Transactions |
+      | TSS L3 Fraud Trainee            | WLM,Sanctions & PEP,Filtering Transactions |
       | [TSS L3 Sanctions Trainee]      | WLM,Sanctions & PEP,Filtering Transactions |
 
   @EBE000320-1652

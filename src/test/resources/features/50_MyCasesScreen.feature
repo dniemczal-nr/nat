@@ -161,13 +161,13 @@ Feature: 50 My Cases Screen
   @TSSL3SanctionsTrainee
     Examples:
       | User                            | Options                                    |
-      | [TSS L1 Investigator]           | WLM,Sanctions & PEP,Filtering Transactions |
-      | [TSS L1 Trainee]                | WLM,Sanctions & PEP,Filtering Transactions |
-      | [TSS L2 Investigator]           | WLM,Sanctions & PEP,Filtering Transactions |
-      | [TSS L2 Trainee]                | WLM,Sanctions & PEP,Filtering Transactions |
-      | [TSS L3 Fraud Investigator]     | WLM,Sanctions & PEP,Filtering Transactions |
+      | TSS L1 Investigator             | WLM,Sanctions & PEP,Filtering Transactions |
+      | TSS L1 Trainee                  | WLM,Sanctions & PEP,Filtering Transactions |
+      | TSS L2 Investigator             | WLM,Sanctions & PEP,Filtering Transactions |
+      | TSS L2 Trainee                  | WLM,Sanctions & PEP,Filtering Transactions |
+      | TSS L3 Fraud Investigator       | WLM,Sanctions & PEP,Filtering Transactions |
       | [TSS L3 Sanctions Investigator] | WLM,Sanctions & PEP,Filtering Transactions |
-      | [TSS L3 Fraud Trainee]          | WLM,Sanctions & PEP,Filtering Transactions |
+      | TSS L3 Fraud Trainee            | WLM,Sanctions & PEP,Filtering Transactions |
       | [TSS L3 Sanctions Trainee]      | WLM,Sanctions & PEP,Filtering Transactions |
 
   @EBE000320-1652
@@ -217,15 +217,15 @@ Feature: 50 My Cases Screen
 
   @EBE000320-1630
     Examples:
-      | User                           |
-      | [TSS L1 Investigator]          |
-      | [TSS L1 Trainee]               |
-      | [TSS L2 Investigator]          |
-      | [TSS L2 Trainee]               |
-      | [TSS L3 Sanction Investigator] |
-      | [TSS L3 Fraud Investigator]    |
-      | [TSS L3 Sanction Trainee]      |
-      | [TSS L3 Fraud Trainee]         |
+      | User                         |
+      | TSS L1 Investigator          |
+      | TSS L1 Trainee               |
+      | TSS L2 Investigator          |
+      | TSS L2 Trainee               |
+      | TSS L3 Sanction Investigator |
+      | TSS L3 Fraud Investigator    |
+      | TSS L3 Sanction Trainee      |
+      | TSS L3 Fraud Trainee         |
 
   @EBE000320-1652
     Examples:
