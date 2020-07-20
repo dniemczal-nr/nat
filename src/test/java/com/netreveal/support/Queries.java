@@ -714,4 +714,20 @@ public class Queries {
         }
         return alerts > 0;
     }
+
+    public static List<String> getContentByBatchName(String filename) throws SQLException {
+        List<String> contents = new LinkedList<>();
+        try (Connection connection = DatabaseConnection.getConnection()) {
+            Statement stmt = connection.createStatement();
+            String strSelect = "SELECT * FROM ALERTING_TRANSACTION at\n" +
+                    "join BATCH_INFO bi on bi.ID = at.BATCH_INFO_ID\n" +
+                    "WHERE bi.BATCH_NAME like '%" + filename + "%'\n" +
+                    "ORDER BY bi.START_TIME\n";
+            ResultSet resultSet = stmt.executeQuery(strSelect);
+            while (resultSet.next()) {
+                contents.add(resultSet.getString("CONTENT"));
+            }
+        }
+        return contents;
+    }
 }

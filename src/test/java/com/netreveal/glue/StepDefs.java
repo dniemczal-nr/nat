@@ -48,6 +48,7 @@ import java.util.*;
 import java.util.concurrent.TimeUnit;
 
 import static com.google.common.truth.Truth.assertThat;
+import static com.netreveal.support.Queries.getContentByBatchName;
 import static com.netreveal.support.ScenarioDataContainer.Property.*;
 import static com.util.Config.*;
 import static org.awaitility.Awaitility.await;
@@ -3485,5 +3486,13 @@ public class StepDefs {
             DataTable dataTable) {
         dataSourceManager = DataSourceManagerPage.initDataSourceManagerPage();
         assertThat(dataSourceManager.getListOfTableColumns()).doesNotContain(dataTable.asList(String.class));
+    }
+
+    @Then("^I assert that transaction in batch message named \"(.*)\" contains \"(.*)\"$")
+    public void iAssertThatTransactionInBatchMessageNamedContains(String filename, List<String> expectedContent)
+            throws SQLException {
+        List <String> contents = Queries.getContentByBatchName(filename);
+        assertThat(contents.stream().anyMatch(content -> expectedContent.stream().allMatch(content::contains)))
+                .isTrue();
     }
 }
