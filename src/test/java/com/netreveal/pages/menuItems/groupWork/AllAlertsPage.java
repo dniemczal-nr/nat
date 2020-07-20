@@ -2,8 +2,8 @@ package com.netreveal.pages.menuItems.groupWork;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.pages.alertDetailsPages.AlertDetailsWlmSwiftPage;
-import com.netreveal.support.pages.AllAlerts;
 import com.netreveal.support.ScenarioDataContainer;
+import com.netreveal.support.pages.AllAlerts;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -12,6 +12,7 @@ import org.openqa.selenium.support.FindBys;
 import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import static com.netreveal.support.ScenarioDataContainer.Property.*;
 
@@ -29,10 +30,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//select[contains(@id, 'AlertsSearch__ORGUNIT_ID')]")
     private WebElement organizationUnitDropdown;
 
-    @FindBy(xpath = "//input[@name='SCENARIO']")
+    @FindBy(xpath = "//input[@name = 'SCENARIO']")
     private WebElement scenarioTextboxGeneric;
 
-    @FindBy(xpath = "//input[@name='AT_MESSAGE_IDENTIFIER']")
+    @FindBy(xpath = "//input[@name = 'AT_MESSAGE_IDENTIFIER']")
     private WebElement messageIdTextBoxWlm;
 
     @FindBy(xpath = "//a[contains(@id, 'SupplementaryAttr')]")
@@ -44,34 +45,37 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//a[contains(@id, 'LinkedTo')]")
     private WebElement linkedToLabel;
 
-    @FindBy(xpath = "//span[contains(@id, 'EIM_buttonSection_14_context_alertEIM_Toolbar_Item_ContextSwitch_Alert')]")
+    @FindBy(xpath = "//span[contains(@id, 'ContextSwitch')][contains(text(), 'View:')]")
     private WebElement viewButton;
 
-    @FindBy(xpath = "//span[contains(@class, 'ddbutton_menu  iconbutton iconbuttonTopLevel')]//a[contains"
-            + "(@id, 'dd_icon')]")
+    @FindBy(xpath = "//a[@title = 'Select View'][@class = 'menuClickPoint']")
     private WebElement showPossibleViewsButton;
 
-    @FindBy(xpath = "//span[contains(@id, 'EIM_buttonSection_14_context_alertEIM_ContextSwitch_Alert_GenEIM_Toolbar_"
-            + "Item_ContextSwitch_Alert')]")
+    @FindBy(xpath = "//span[text() = 'Generic'][contains(@id, 'ContextSwitch')]")
     private WebElement genericViewButton;
 
-    @FindBy(xpath = "//span[contains(@id, 'EIM_buttonSection_14_context_alertWLM_ContextSwitch_Alert_WLMEIM_Toolbar_"
-            + "Item_ContextSwitch_Alert')]")
+    @FindBy(xpath = "//span[text() = 'Watch List Manager'][contains(@id, 'ContextSwitch')]")
     private WebElement watchListManagerViewButton;
 
-    @FindBy(xpath = "//input[@name='CREATION_TIMESTAMP_FROM']")
+    @FindBy(xpath = "//span[text() = 'Watch List Manager Sanctions'][contains(@id, 'ContextSwitch')]")
+    private WebElement sanctionsViewButton;
+
+    @FindBy(xpath = "//span[text() = 'Watch List Manager Fraud'][contains(@id, 'ContextSwitch')]")
+    private WebElement fraudViewButton;
+
+    @FindBy(xpath = "//input[@name = 'CREATION_TIMESTAMP_FROM']")
     private WebElement createdBetweenFromTextbox;
 
-    @FindBy(xpath = "//input[@name='ALERT_IDENTIFIER']")
+    @FindBy(xpath = "//input[@name = 'ALERT_IDENTIFIER']")
     private WebElement alertIdTextBox;
 
-    @FindBy(xpath = "//select[@name='ACTIVE_FLAG']")
+    @FindBy(xpath = "//select[@name = 'ACTIVE_FLAG']")
     private WebElement activeInactiveDropDown;
 
-    @FindBy(xpath = "//select[@name='STATUS_ID']")
+    @FindBy(xpath = "//select[@name = 'STATUS_ID']")
     private WebElement statusDropDown;
 
-    @FindBy(xpath = "//select[@name='AT_DATASOURCE_ID']")
+    @FindBy(xpath = "//select[@name = 'AT_DATASOURCE_ID']")
     private WebElement dataSourceDropDownWlm;
 
     @FindBy(xpath = "//table[contains(@id,'interactiveListTable')]/tbody")
@@ -131,7 +135,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//a[contains(@id,'interactiveListTable_previous')][contains(@class,'disabled')]")
     private WebElement previousPageDisabled;
 
-    @FindBy(xpath = "//input[@title='Alert Identifier']")
+    @FindBy(xpath = "//input[@title = 'Alert Identifier']")
     private WebElement matchingAlertsAlertIdentifierFilter;
 
     @FindBy(xpath = "//td[contains(@class,'STATUS')][1]")
@@ -154,6 +158,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     @FindBys(@FindBy(xpath = "//td[contains(@class,'ORGUNIT')]"))
     private List<WebElement> orgUnitValuesInAlertsTable;
+
+    private List<String> allMatchingAlertsDetectionChecks;
+
+    private List<String> allMatchingAlertsStatuses;
 
     public static AllAlertsPage initAllAlertsPage() {
         return new AllAlertsPage().get();
@@ -212,9 +220,13 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         return "View button not found";
     }
 
+    /**
+     * Available views:
+     * Generic, Watch List Manager, Watch List Manager Sanctions, Watch List Manager Fraud
+     */
     public void changeView(String viewName) {
         waits.waitForElementVisibility(alertsTable);
-        if (utils.isElementPresent(viewButton) && !getActualViewName().contains(viewName)) {
+        if (utils.isElementPresent(viewButton) && !getActualViewName().equals("View: " + viewName)) {
             showPossibleViewsButton.click();
             switch (viewName) {
                 case "Generic":
@@ -223,8 +235,15 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 case "Watch List Manager":
                     waits.waitForElementToBeClickableAndClick(watchListManagerViewButton);
                     break;
+                case "Watch List Manager Sanctions":
+                    waits.waitForElementToBeClickableAndClick(sanctionsViewButton);
+                    break;
+                case "Watch List Manager Fraud":
+                    waits.waitForElementToBeClickableAndClick(fraudViewButton);
+                    break;
                 default:
-                    System.out.println("Available views: Generic, Watch List Manager");
+                    System.out.println("Available views: Generic, Watch List Manager, Watch List Manager Sanctions, "
+                            + "Watch List Manager Fraud");
                     break;
             }
         }
@@ -528,7 +547,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForElementVisibility(matchingAlertsAlertIdentifierFilter);
         utils.fillTextField(matchingAlertsAlertIdentifierFilter, alertId);
         utils.waitForTableProcessingToFinish();
-        waits.waitForElementVisibility(firstMatchingAlertsStatus,30);
+        waits.waitForElementVisibility(firstMatchingAlertsStatus, 30);
         return firstMatchingAlertsStatus.getText();
     }
 
@@ -632,6 +651,48 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             }
         }
         return orgUnitsMatch;
+    }
+
+    public void setAllMatchingAlertsDetectionChecksAndStatuses() {
+        utils.waitForTableProcessingToFinish();
+        allMatchingAlertsDetectionChecks = alertsTable.findElements(By.xpath(".//td[contains(@class, 'CHECK_NAME')]"))
+                .stream().map(WebElement::getText).collect(Collectors.toList());
+        allMatchingAlertsStatuses = alertsTable.findElements(By.xpath(".//td[contains(@class, 'STATUS_CODE')]"))
+                .stream().map(WebElement::getText).collect(Collectors.toList());
+        while (!utils.isElementPresent(nextPageDisabled)) {
+            nextPage.click();
+            utils.waitForTableProcessingToFinish();
+            allMatchingAlertsDetectionChecks.addAll(alertsTable.findElements(
+                    By.xpath(".//td[contains(@class, 'CHECK_NAME')]"))
+                    .stream().map(WebElement::getText).collect(Collectors.toList()));
+            allMatchingAlertsStatuses.addAll(alertsTable.findElements(
+                    By.xpath(".//td[contains(@class, 'STATUS_CODE')]"))
+                    .stream().map(WebElement::getText).collect(Collectors.toList()));
+        }
+    }
+
+    public List<String> getAllMatchingAlertsDetectionChecks() {
+        return this.allMatchingAlertsDetectionChecks;
+    }
+
+    public List<String> getAllMatchingAlertsStatuses() {
+        return this.allMatchingAlertsStatuses;
+    }
+
+    public boolean isAnyAlertWithGivenDetectionCheckPresent(String detectionCheck) {
+        boolean found = true;
+        waits.waitForElementInvisibility(alertsTable);
+        while (driver.findElements(By.xpath("//td[contains(@class, 'CHECK_NAME')][contains(text(),'" + detectionCheck
+                + "')]")).isEmpty()) {
+            utils.waitForTableProcessingToFinish();
+            if (!utils.isElementPresent(nextPageDisabled)) {
+                nextPage.click();
+            } else {
+                found = false;
+                break;
+            }
+        }
+        return found;
     }
 
     public List<String> getTypeSubtypeOptions() {

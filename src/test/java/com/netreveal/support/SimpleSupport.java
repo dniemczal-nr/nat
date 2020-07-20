@@ -70,6 +70,34 @@ public class SimpleSupport {
         }
     }
 
+    public void setUser(Map<String, String> map) {
+        user = new User();
+        for (Map.Entry<String, String> entry : map.entrySet()) {
+            switch (entry.getKey()) {
+                case "Username":
+                    user.setUsername(entry.getValue());
+                    break;
+                case "Password":
+                    user.setPassword(entry.getValue());
+                    break;
+                case "Confirm Password":
+                    user.setConfirmPassword(entry.getValue());
+                    break;
+                case "First Name":
+                    user.setFirstName(entry.getValue());
+                    break;
+                case "Last Name":
+                    user.setLastName(entry.getValue());
+                    break;
+                case "Home Page":
+                    user.setHomePage(entry.getValue());
+                    break;
+                default:
+                    break;
+            }
+        }
+    }
+
     public MyAlerts getMyAlerts() {
         return myAlerts;
     }

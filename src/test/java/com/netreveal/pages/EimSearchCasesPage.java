@@ -1,7 +1,7 @@
 package com.netreveal.pages;
 
-import com.netreveal.support.pages.EimSearchCases;
 import com.netreveal.support.ScenarioDataContainer;
+import com.netreveal.support.pages.EimSearchCases;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;

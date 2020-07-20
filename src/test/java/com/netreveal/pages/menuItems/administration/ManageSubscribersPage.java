@@ -1,12 +1,18 @@
 package com.netreveal.pages.menuItems.administration;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import com.netreveal.support.pages.User;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 
 public class ManageSubscribersPage extends CommonNetRevealPage<ManageSubscribersPage> {
 
@@ -31,6 +37,12 @@ public class ManageSubscribersPage extends CommonNetRevealPage<ManageSubscribers
     @FindBy(xpath = sCandidateQueuesTableXpath)
     private WebElement candidateQueuesTable;
 
+    @FindBy(id = "wqr_edit_subscription_priority_section__wqr_subscription_priority_field")
+    private WebElement editPriorityInputField;
+
+    @FindBy(id = "Save_spanicon")
+    private WebElement saveButton;
+
     private static final String sSubscribedQueuesTableXpath = "//table[@id=\"wqr_user_is_subscribed_section_"
             + "listTable\"]//tbody";
 
@@ -51,6 +63,20 @@ public class ManageSubscribersPage extends CommonNetRevealPage<ManageSubscribers
         userNameField.sendKeys(userName);
         selectElementByVisibleText(userGroupField, userGroup);
         searchButton.click();
+    }
+
+    public void searchForUsersCredentials(String firstName, String lastName) {
+        waits.waitForElementToBeClickable(userNameField);
+        String userCredentials = firstName + " " + lastName;
+        userNameField.sendKeys(userCredentials);
+        clickSearchButton();
+
+        By xpath = By.xpath("//a[text() = '" + userCredentials + "']");
+        waits.waitForElementToBeClickableAndClick(xpath);
+    }
+
+    private void clickSearchButton() {
+        waits.waitForElementToBeClickableAndClick(searchButton);
     }
 
     public void subscribeUserToQueue(String queueName) {
@@ -112,4 +138,112 @@ public class ManageSubscribersPage extends CommonNetRevealPage<ManageSubscribers
         }
         return isSubscribed;
     }
+
+    private void setPriority(String queueName, int number) {
+        By xpath = By.xpath("//a[text() = '" + queueName + "']/ancestor::td/following-sibling::td/a");
+        By priorityXpath = By.xpath("//a[text() = '" + queueName + "']"
+                + "/ancestor::td/following-sibling::td[contains(@class, 'priority')]");
+        WebElement priority = driver.findElement(priorityXpath);
+
+        if (Integer.parseInt(priority.getText().trim()) != number) {
+            waits.waitForElementToBeClickableAndClick(xpath);
+            waits.waitForElementToBeClickable(editPriorityInputField);
+
+            editPriorityInputField.clear();
+            editPriorityInputField.sendKeys(Integer.toString(number));
+
+            waits.waitForElementToBeClickableAndClick(saveButton);
+        }
+    }
+
+    public List<String> getSubscriptions() {
+        By xpath = By.xpath("//table[@id = 'wqr_user_is_subscribed_section_listTable']"
+                + "//td[@class = 'cell_wqr_list_queue_name_field']/a");
+        List<WebElement> listOfSubscribedQueues = driver.findElements(xpath);
+        List<String> listOfStrings = new ArrayList<>();
+
+        for (WebElement element : listOfSubscribedQueues) {
+            listOfStrings.add(element.getText());
+        }
+        return listOfStrings;
+    }
+
+    public void setPriorities() {
+        List<String> subscriptionsList = getSubscriptions();
+        for (String subscription : subscriptionsList) {
+            switch (subscription) {
+                case "TF Real time Supervisor Queue":
+                    setPriority(subscription, 1);
+                    break;
+                case "High-Risk AML Alerts":
+                    setPriority(subscription, 2);
+                    break;
+                default:
+                    break;
+            }
+        }
+    }
+
+    public List<String> getExpectedSubscriptions(String username) {
+        return User.getQueuesList(username);
+    }
+
+    public Map<String, Integer> getQueuesAndPrioritiesMap() {
+        List<String> queues = getSubscriptions();
+        List<Integer> priorities = getPriorities();
+        return IntStream.range(0, queues.size()).boxed()
+                .collect(Collectors.toMap(queues::get, priorities::get));
+    }
+
+    private List<Integer> getPriorities() {
+        By xpath = By.xpath("//td[@class = 'cell_wqr_list_queue_subscriber_priority_field']");
+        List<Integer> priorities = new ArrayList<>();
+        List<WebElement> prioritiesList = driver.findElements(xpath);
+        for (WebElement element : prioritiesList) {
+            priorities.add(Integer.parseInt(element.getText().trim()));
+        }
+        return priorities;
+    }
+
+    public Map<String, Integer> getExpectedQueuesAndPrioritiesMap(String username) {
+        List<String> subscriptions = getExpectedSubscriptions(username);
+        Map<String, Integer> queuesAndPriorities = new HashMap<>();
+        switch (username) {
+            case "example_user":
+                for (String subscription : subscriptions) {
+                    switch (subscription) {
+                        case "TF Real time Supervisor Queue":
+                            queuesAndPriorities.put(subscription, 1);
+                            break;
+                        case "High-Risk AML Alerts":
+                            queuesAndPriorities.put(subscription, 2);
+                            break;
+                        default:
+                            break;
+                    }
+                }
+                break;
+            default:
+                break;
+        }
+        return queuesAndPriorities;
+    }
+
+    public void subscribeUserToQueues(String username) {
+        List<String> queuesList = User.getQueuesList(username);
+
+        for (String element : queuesList) {
+            By firstRowXpath = By.xpath("(//table[contains(@id, 'queues')]/tbody/tr[1]"
+                    + " | //table[contains(@id, 'subscribed')]/tbody/tr[1])[1]");
+            waits.waitForElementVisibility(firstRowXpath);
+
+            By xpath = By.xpath("//table[@id = 'wqr_candidate_queues_section_listTable']//a[contains(text(), '"
+                    + element + "')]/ancestor::td/preceding-sibling::td/input");
+            if (utils.isElementPresent(xpath)) {
+                waits.waitForElementToBeClickableAndClick(xpath);
+            }
+        }
+        waits.waitForElementToBeClickableAndClick(subscribeButton);
+    }
+
 }
