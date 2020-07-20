@@ -1,5 +1,5 @@
-#mvn clean verify -Dtags="@XX-7" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=iedc1nkmdevv0732
-#mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@TasksAndNotifications" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.23
+#mvn clean verify -Dtags="@XX-1" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=iedc1nkmdevv0732
+#mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@XX-1" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=iedc1nkmdevv0732
 
 @TasksAndNotifications
 @EBE000320-1953
@@ -22,12 +22,13 @@ Feature: Tasks and notifications new features
       | Created Between (From) | 01/01/2000             |
       | Data Source            | SWIFT_MX               |
       | Type/Sub-Type          | Filtering Transactions |
+#      | Organization Unit      | Nordea Bank Poland     |
     And I open the first not locked alert from the search results list on All Alerts screen
     Then I assert that screen ID of the page contains: "RTAlertDetails"
-    When I click button with label: "New Task" in All Matches section on Alert Details screen
+    When I click button with label New Task in All Matches section on Alert Details screen
     Then I assert that screen ID of the page contains: "Alert_CreateNewTask"
     When I enter Description, Due Date Time and I set Reminder and submit on Create New Task screen:
-      | Description   | Due Date Time  |
+      | Description   | New Task test  |
       | Due Date Time | Today 20:00:00 |
     Then I assert that workflow action is completed successfully on Common NetReveal screen
     And I am on Main Menu
@@ -40,7 +41,7 @@ Feature: Tasks and notifications new features
       | qa_tasks_l3_sanction_investigator_1 |
       | qa_tasks_l3_fraud_investigator_1    |
       | qa_tasks_l3_supervisor_1            |
-      | qa_tasks_l3_sanction_trainee_1      |
+#      | qa_tasks_l3_sanction_trainee_1      |
       | qa_tasks_l3_fraud_trainee_1         |
 
   @XX-2
@@ -57,6 +58,7 @@ Feature: Tasks and notifications new features
       | Created Between (From) | 01/01/2000             |
       | Data Source            | SWIFT_MX               |
       | Type/Sub-Type          | Filtering Transactions |
+#      | Organization Unit      | Nordea Bank Poland     |
     And I open the first not locked alert from the search results list on All Alerts screen
     Then I assert that screen ID of the page contains: "RTAlertDetails"
     Then I assert that button with label "New Task" is not present on Common NetReveal screen
@@ -83,10 +85,11 @@ Feature: Tasks and notifications new features
       | Data Source            | SWIFT_MX               |
       | Type/Sub-Type          | Filtering Transactions |
       | Active/Inactive        | Active                 |
+#      | Organization Unit      | Nordea Bank Poland     |
       | Status                 | <Status>               |
     And I open the first not locked alert from the search results list on All Alerts screen
     Then I assert that screen ID of the page contains: "RTAlertDetails"
-    When I click button with label: "New Task" in All Matches section on Alert Details screen
+    When I click button with label New Task in All Matches section on Alert Details screen
     Then I assert that screen ID of the page contains: "Alert_CreateNewTask"
     When I enter Description, Due Date Time and I set Reminder and submit on Create New Task screen:
       | Description    | Due Date Time   |
@@ -234,8 +237,8 @@ Feature: Tasks and notifications new features
   @Tasks
   @negative
   @draft
-    #TODO: do przetestowania ponownie w poniedziałek
   Scenario Outline: As a <User> I should not be able to see My Tasks button on toolbar on Group Work -> All Alerts page
+    #przetestowania ponownie w poniedziałek
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -249,7 +252,7 @@ Feature: Tasks and notifications new features
       | qa_tasks_l1_supervisor_5   |
       | qa_tasks_l1_trainee_5      |
 
-  @XX-8
+  @XX-8-h
   @helper
   @Tasks
   @draft
@@ -257,32 +260,32 @@ Feature: Tasks and notifications new features
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "My Work->My Tasks->Daily View"
-    #trzeba poniższe rozpisać na więcej kroków - założenie taska zwykłego i delegowanie go do użytkownika
-#    And I create a task and delegate it to "<User2>"
-#    And I open details of first task with description "Delegated task" on My Tasks screen
+    And I click on New Task button on My Tasks Daily View screen
+    And I enter Description, Due Date Time and I set Reminder and submit on Create New Task screen:
+      | Description   | Task not connected to any entities like alerts, cases, etc. |
+      | Due Date Time | Today 20:00:00                                              |
+    Then I assert that workflow action is completed successfully on Common NetReveal screen
+    When I open details of first task with description "Task not connected to any entities like alerts, cases, etc." on My Tasks screen
     And I click button with label: "Delegate To"
     And I search for "<Credentials>" Name in Find User section on EIM Search User screen
     And I select "<Credentials>" from search results list in Matching Users section on EIM Search User screen
-    And I am on Main Menu
-    And I log out
-    And I open the first not locked alert from the search results list on All Alerts screen
-#    Then I assert that screen ID of the page contains: "XXX"
-    When I click button with label: "<any>"
+    Then I assert that workflow action is completed successfully on Common NetReveal screen
     And I am on Main Menu
     And I log out
     Examples:
-      | User                     | User2                            |
-      | qa_tasks_l2_supervisor_6 | qa_tasks_l2_investigator_6       |
-      | qa_tasks_l2_supervisor_6 | qa_tasks_l2_investigator_6       |
-      | qa_tasks_l2_supervisor_6 | qa_tasks_l2_investigator_6       |
-      | qa_tasks_l2_supervisor_6 | qa_tasks_l2_investigator_6       |
-      | qa_tasks_l2_supervisor_6 | qa_tasks_l2_investigator_6       |
-      | qa_tasks_l3_supervisor_6 | qa_tasks_l3_fraud_investigator_6 |
-      | qa_tasks_l3_supervisor_6 | qa_tasks_l3_fraud_investigator_6 |
-      | qa_tasks_l3_supervisor_6 | qa_tasks_l3_fraud_investigator_6 |
-      | qa_tasks_l3_supervisor_6 | qa_tasks_l3_fraud_investigator_6 |
-      | qa_tasks_l3_supervisor_6 | qa_tasks_l3_fraud_investigator_6 |
+      | User                     | Credentials                |
+      | qa_tasks_l2_supervisor_6 | qa_tasks_l2 investigator_6 |
+#      | qa_tasks_l2_supervisor_6 | qa_tasks_l2 investigator_6       |
+#      | qa_tasks_l2_supervisor_6 | qa_tasks_l2 investigator_6       |
+#      | qa_tasks_l2_supervisor_6 | qa_tasks_l2 investigator_6       |
+#      | qa_tasks_l2_supervisor_6 | qa_tasks_l2 investigator_6       |
+#      | qa_tasks_l3_supervisor_6 | qa_tasks_l3 fraud_investigator_6 |
+#      | qa_tasks_l3_supervisor_6 | qa_tasks_l3 fraud_investigator_6 |
+#      | qa_tasks_l3_supervisor_6 | qa_tasks_l3 fraud_investigator_6 |
+#      | qa_tasks_l3_supervisor_6 | qa_tasks_l3 fraud_investigator_6 |
+#      | qa_tasks_l3_supervisor_6 | qa_tasks_l3 fraud_investigator_6 |
 #
+#  @XX-8
 #  @Tasks
 #  @HomePage
 #  @draft
@@ -298,6 +301,7 @@ Feature: Tasks and notifications new features
 #      | qa_tasks_l2_supervisor_6 | qa_tasks_l2_investigator_6       | L2 Tasks |
 #      | qa_tasks_l3_supervisor_6 | qa_tasks_l3_fraud_investigator_6 | L3 Tasks |
 #
+#  @XX-9-h
 #  @helper
 #  @Tasks
 #  @draft
@@ -314,6 +318,7 @@ Feature: Tasks and notifications new features
 #      | qa_tasks_l2_investigator_6       |
 #      | qa_tasks_l3_fraud_investigator_6 |
 #
+#  @XX-9
 #  @Tasks
 #  @HomePage
 #  @negative
@@ -330,6 +335,7 @@ Feature: Tasks and notifications new features
 #      | qa_tasks_l2_supervisor_6 | qa_tasks_l2_investigator_6       | L2 Tasks |
 #      | qa_tasks_l3_supervisor_6 | qa_tasks_l3_fraud_investigator_6 | L3 Tasks |
 #
+#  @XX-10-h
 #  @helper
 #  @Tasks
 #  @draft
@@ -374,6 +380,7 @@ Feature: Tasks and notifications new features
 #      | qa_tasks_l3_supervisor_7 | qa_tasks_l3_fraud_investigator_7 | L3 Pending | Today 20:00:00 |             |
 #      | qa_tasks_l3_supervisor_7 | qa_tasks_l3_fraud_investigator_7 | L3 Pending | Today 20:00:00 |             |
 #
+#  @XX-10
 #  @Tasks
 #  @HomePage
 #  Scenario Outline: As a <User> I want to see more than 5 (final number of max rows displayed is not set yet) tasks delegated by me in status "To Do" on my Home Page in tab with label <Label>
@@ -435,6 +442,7 @@ Feature: Tasks and notifications new features
       | Created Between (From) | 01/01/2000             |
       | Active/Inactive        | Active                 |
       | Data Source            | SWIFT_MX               |
+#      | Organization Unit      | Nordea Bank Poland     |
       | Type/Sub-Type          | Filtering Transactions |
       | Status                 | L2 Pending             |
     And I select "1" unlocked alerts on All Alerts screen
@@ -460,27 +468,30 @@ Feature: Tasks and notifications new features
       | qa_notifications_l3_sanction_trainee_1      | %tif% l3_fraud_trainee_1         | qa_notifications l3_fraud_trainee_1         |
       | qa_notifications_l3_fraud_trainee_1         | %tif% l3_sanction_investigator_1 | qa_notifications l3_sanction_investigator_1 |
 
-#  @Notifications
-#  @negative
-#  @draft
-#  Scenario Outline: As a <User> I should not be able to send notification connected to SEPA alert by clicking on 'Send notification' mass action button on Group Work->All Alerts screen
-#    When I log into NetReveal as "<User>"
-#    And I am on Main Menu
-#    And I open menu item: "Group Work->All Alerts"
-#    And I provide and submit a search criteria on All Alerts screen:
-#      | field                  | value      |
-#      | Created Between (From) | 01/01/2000 |
-#      | Active/Inactive        | Active     |
-#      | Type/Sub-Type          | SEPA       |
-#      | Status                 | L2 Pending |
-#    And I select "1" unlocked alerts on All Alerts screen
-#    And I click on "Send notification" mass action button on All Alerts screen
-#    Then I assert that workflow action is not completed successfully on Common NetReveal screen
-#    And I am on Main Menu
-#    And I log out
-#    Examples:
-#      | User                               |
-#      | qa_notifications_l1_investigator_2 |
+  @YY-2
+  @Notifications
+  @negative
+  @draft
+  Scenario Outline: As a <User> I should not be able to send notification connected to SEPA alert by clicking on 'Send notification' mass action button on Group Work->All Alerts screen
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                  |
+      | Created Between (From) | 01/01/2000             |
+      | Active/Inactive        | Active                 |
+      | Type/Sub-Type          | Filtering Transactions |
+      | Data Source            | SWIFT_MX               |
+      | Status                 | L1 Pending             |
+    And I select "1" unlocked alerts on All Alerts screen
+    And I click on "Send notification" mass action button on All Alerts screen
+    Then I assert that workflow action is not completed successfully on Common NetReveal screen
+    And I am on Main Menu
+    And I log out
+    Examples:
+      | User                               |
+      | qa_notifications_l1_investigator_2 |
 #      | qa_notifications_l1_supervisor_2   |
 #      | qa_notifications_l1_trainee_2      |
 #
@@ -490,10 +501,11 @@ Feature: Tasks and notifications new features
 #    When I log into NetReveal as "<User>"
 #    And I am on Main Menu
 #    And I open menu item: "Group Work->All Alerts"
+  #    And I switch All Alerts screen view to "Watch List Manager"
 #    And I provide and submit a search criteria on All Alerts screen:
 #      | Created Between (From) | 01/01/2000     |
-##      | Type/Sub-Type          | SEPA       |
-#      | Type/Sub-Type          | WML            |
+#      | Data Source            | SWIFT_MX               |
+#      | Type/Sub-Type          | Filtering Transactions            |
 #      | Active/Inactive        | Active         |
 #      | Status                 | <Alert Status> |
 #    And I open the first not locked alert from the search results list on All Alerts screen
@@ -651,10 +663,12 @@ Feature: Tasks and notifications new features
 #    When I log into NetReveal as "<User>"
 #    And I am on Main Menu
 #    And I open menu item: "Group Work->All Alerts"
+  #    And I switch All Alerts screen view to "Watch List Manager"
 #    And I provide and submit a search criteria on All Alerts screen:
 #      | Created Between (From) | 01/01/2000     |
 ##      | Type/Sub-Type          | SEPA       |
-#      | Type/Sub-Type          | WML            |
+#      | Data Source            | SWIFT_MX               |
+#      | Type/Sub-Type          | Filtering Transactions|
 #      | Active/Inactive        | Active         |
 #      | Status                 | <Alert Status> |
 #    And I open the first not locked alert from the search results list on All Alerts screen

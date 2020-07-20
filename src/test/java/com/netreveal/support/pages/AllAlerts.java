@@ -10,6 +10,7 @@ public class AllAlerts {
     private String status;
     private String dataSource;
     private String messageId;
+    private String orgUnit;
 
     public void setValues(String field, String value) {
         switch (field) {
@@ -33,6 +34,9 @@ public class AllAlerts {
                 break;
             case "Message ID":
                 messageId = value;
+                break;
+            case "Organization Unit":
+                orgUnit = value;
                 break;
             default:
                 break;
@@ -65,5 +69,9 @@ public class AllAlerts {
 
     public String getMessageId() {
         return Optional.ofNullable(messageId).orElse("");
+    }
+
+    public String getOrgUnit() {
+        return Optional.ofNullable(orgUnit).orElse("");
     }
 }

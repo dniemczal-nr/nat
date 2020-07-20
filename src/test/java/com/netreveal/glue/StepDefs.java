@@ -2,10 +2,7 @@ package com.netreveal.glue;
 
 import com.netreveal.pages.*;
 import com.netreveal.pages.Other.CaseAuditLogPage;
-import com.netreveal.pages.alertDetailsPages.AlertDetailsAmlManualPage;
-import com.netreveal.pages.alertDetailsPages.AlertDetailsAmlPage;
-import com.netreveal.pages.alertDetailsPages.AlertDetailsPage;
-import com.netreveal.pages.alertDetailsPages.AlertDetailsWlmSwiftPage;
+import com.netreveal.pages.alertDetailsPages.*;
 import com.netreveal.pages.caseDetailsPages.CaseDetailsAmlPage;
 import com.netreveal.pages.caseDetailsPages.CaseDetailsPage;
 import com.netreveal.pages.menuItems.administration.*;
@@ -58,6 +55,7 @@ public class StepDefs {
     private AlertDetailsAmlManualPage alertDetailsAmlManualPage;
     private AlertDetailsAmlPage alertDetailsAmlPage;
     private AlertDetailsPage alertDetailsPage;
+    private AlertDetailsWlmSepaPage alertDetailsWlmSepaPage;
     private AlertDetailsWlmSwiftPage alertDetailsWlmSwiftPage;
     private AlertingSubjectsPage alertingSubjectsPage;
     private AlertsDashboardPage alertsDashboardPage;
@@ -3519,10 +3517,10 @@ public class StepDefs {
         assertThat(homePage.getAmountOfListedNotifications()).isGreaterThan(5);
     }
 
-    @When("^I click button with label: \"(.*)\" in All Matches section on Alert Details screen$")
-    public void iClickButtonWithLabelInAllMatchesSectionOnAlertDetailsScreen(String label) {
-        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
-        alertDetailsPage.clickButtonFromAllMatchesSection(label);
+    @When("^I click button with label New Task in All Matches section on Alert Details screen$")
+    public void iClickButtonWithLabelNewTaskInAllMatchesSectionOnAlertDetailsScreen() {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        alertDetailsWlmSepaPage.clickNewTaskButton();
     }
 
     @Then("^I assert that button with label \"(.*)\" is not present on Common NetReveal screen$")

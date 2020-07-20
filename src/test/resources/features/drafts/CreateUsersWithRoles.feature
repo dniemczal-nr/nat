@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@CreateUserWithRole" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=iedc1nkmdevv0732
+#mvn clean verify -Dtags="@CreateUserWithRole" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.247 -Dheadless=true
 #mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@TasksAndNotifications" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.23
 
 @TasksAndNotifications
@@ -37,7 +37,7 @@ Feature: Tasks and notifications new features
 #      | qa_tasks_l3_sanction_investigator_1         | Password123! | Password123!     | qa_tasks_l3      | sanction_investigator_1    | L3 Sanction Investigator | Filtering Transactions | Nordea Group | 06        |
 #      | qa_tasks_l3_fraud_investigator_1            | Password123! | Password123!     | qa_tasks_l3      | fraud_investigator_1       | L3 Fraud Investigator    | Filtering Transactions | Nordea Group | 06        |
 #      | qa_tasks_l3_supervisor_1                    | Password123! | Password123!     | qa_tasks_l3      | supervisor_1               | L3 Supervisor            | Filtering Transactions | Nordea Group | 06        |
-#      | qa_tasks_l3_sanction_trainee_1              | Password123! | Password123!     | qa_tasks_l3      | sanction_trainee_1         | L3 Sanction Trainee      | Filtering Transactions | Nordea Group | 06        |
+      | qa_tasks_l3_sanction_trainee_1              | Password123! | Password123!     | qa_tasks_l3      | sanction_trainee_1         | L3 Sanction Trainee      | Filtering Transactions | Nordea Group | 06        |
 #      | qa_tasks_l3_fraud_trainee_1                 | Password123! | Password123!     | qa_tasks_l3      | fraud_trainee_1            | L3 Fraud Trainee         | Filtering Transactions | Nordea Group | 06        |
 #      | qa_tasks_l2_supervisor_3                    | Password123! | Password123!     | qa_tasks_l2      | supervisor_3               | L3 Supervisor            | Filtering Transactions | Nordea Group | 06        |
 #      | qa_tasks_l2_investigator_3                  | Password123! | Password123!     | qa_tasks_l2      | investigator_3             | L2 Investigator          | Filtering Transactions | Nordea Group | 06        |
@@ -45,9 +45,9 @@ Feature: Tasks and notifications new features
 #      | qa_tasks_l3_fraud_investigator_3            | Password123! | Password123!     | qa_tasks_l3      | fraud_investigator_3       | L3 Fraud Investigator    | Filtering Transactions | Nordea Group | 06        |
 #      | qa_tasks_l2_supervisor_4                    | Password123! | Password123!     | qa_tasks_l2      | supervisor_4               | L2 Supervisor            | Filtering Transactions | Nordea Group | 06        |
 #      | qa_tasks_l3_supervisor_4                    | Password123! | Password123!     | qa_tasks_l3      | supervisor_4               | L3 Supervisor            | Filtering Transactions | Nordea Group | 06        |
-      | qa_tasks_l1_investigator_5                  | Password123! | Password123!     | qa_tasks_l1      | investigator_5             | L1 Investigator          | Filtering Transactions | Nordea Group | 06        |
-      | qa_tasks_l1_supervisor_5                    | Password123! | Password123!     | qa_tasks_l1      | supervisor_5               | L1 Supervisor            | Filtering Transactions | Nordea Group | 06        |
-      | qa_tasks_l1_trainee_5                       | Password123! | Password123!     | qa_tasks_l1      | trainee_5                  | L1 Trainee               | Filtering Transactions | Nordea Group | 06        |
+#      | qa_tasks_l1_investigator_5                  | Password123! | Password123!     | qa_tasks_l1      | investigator_5             | L1 Investigator          | Filtering Transactions | Nordea Group | 06        |
+#      | qa_tasks_l1_supervisor_5                    | Password123! | Password123!     | qa_tasks_l1      | supervisor_5               | L1 Supervisor            | Filtering Transactions | Nordea Group | 06        |
+#      | qa_tasks_l1_trainee_5                       | Password123! | Password123!     | qa_tasks_l1      | trainee_5                  | L1 Trainee               | Filtering Transactions | Nordea Group | 06        |
 #      | qa_tasks_l2_supervisor_6                    | Password123! | Password123!     | qa_tasks_l2      | supervisor_6               | L2 Supervisor            | Filtering Transactions | Nordea Group | 06        |
 #      | qa_tasks_l3_supervisor_6                    | Password123! | Password123!     | qa_tasks_l3      | supervisor_6               | L3 Supervisor            | Filtering Transactions | Nordea Group | 06        |
 #      | qa_tasks_l2_investigator_6                  | Password123! | Password123!     | qa_tasks_l2      | investigator_6             | L2 Investigator          | Filtering Transactions | Nordea Group | 06        |

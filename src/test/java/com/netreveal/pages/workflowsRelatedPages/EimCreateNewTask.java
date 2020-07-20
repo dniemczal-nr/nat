@@ -13,7 +13,7 @@ public class EimCreateNewTask extends CommonNetRevealPage<EimCreateNewTask> {
     @FindBy(xpath = "//textarea[@name = 'DESCRIPTION']")
     private WebElement description;
 
-    @FindBy(xpath = "//input[@name = 'DUE_DATE']")
+    @FindBy(xpath = "//input[@name = 'DUEDATE']")
     private WebElement dueDateTime;
 
     @FindBy(xpath = "//select[@name = 'REMINDER']")
