@@ -127,7 +127,7 @@ public class LoginHelper {
                 break;
             case "tss l3 sanction trainee":
                 loginPage.loginToNetReveal(Config.getUserDataSepaL3SanctionTraineeUsername(),
-                        Config.getUserDataSepaL3SanctionTraineeUsername(), 3);
+                        Config.getUserDataSepaL3SanctionTraineePassword(), 3);
                 break;
             case "tss l3 fraud trainee":
                 loginPage.loginToNetReveal(Config.getUserDataSepaL3FraudTraineeUsername(),
@@ -148,6 +148,62 @@ public class LoginHelper {
             case "wlm alert investigation administrator":
                 loginPage.loginToNetReveal(Config.getUserWLMAlertInvestigationAdministratorUsername(),
                         Config.getUserWLMAlertInvestigationAdministratorPassword(), 3);
+                break;
+            case "wlm manual screening":
+                loginPage.loginToNetReveal(Config.getUserWLMManualScreeningUsername(),
+                        Config.getUserWLMManualScreeningPassword(), 3);
+                break;
+            case "tss l1 investigator dk group":
+                loginPage.loginToNetReveal(Config.getUserDataSepaL1InvestigatorDkUsername(),
+                        Config.getUserDataSepaL1InvestigatorDkPassword(), 3);
+                break;
+            case "tss l1 supervisor dk group":
+                loginPage.loginToNetReveal(Config.getUserDataSepaL1SupervisorDkUsername(),
+                        Config.getUserDataSepaL1SupervisorDkPassword(), 3);
+                break;
+            case "tss l1 trainee dk group":
+                loginPage.loginToNetReveal(Config.getUserDataSepaL1TraineeDkUsername(),
+                        Config.getUserDataSepaL1TraineeDkPassword(), 3);
+                break;
+            case "tss l2 investigator dk group":
+                loginPage.loginToNetReveal(Config.getUserDataSepaL2InvestigatorDkUsername(),
+                        Config.getUserDataSepaL2InvestigatorDkPassword(), 3);
+                break;
+            case "tss l2 supervisor dk group":
+                loginPage.loginToNetReveal(Config.getUserDataSepaL2SupervisorDkUsername(),
+                        Config.getUserDataSepaL2SupervisorDkPassword(), 3);
+                break;
+            case "tss l2 trainee dk group":
+                loginPage.loginToNetReveal(Config.getUserDataSepaL2TraineeDkUsername(),
+                        Config.getUserDataSepaL2TraineeDkPassword(), 3);
+                break;
+            case "sanctions response unit investigator dk group":
+                loginPage.loginToNetReveal(Config.getUserDataSepaL3SanctionInvestigatorDkUsername(),
+                        Config.getUserDataSepaL3SanctionInvestigatorDkPassword(), 3);
+                break;
+            case "fraud response unit investigator dk group":
+                loginPage.loginToNetReveal(Config.getUserDataSepaL3FraudInvestigatorDkUsername(),
+                        Config.getUserDataSepaL3FraudInvestigatorDkPassword(), 3);
+                break;
+            case "tss l3 supervisor dk group":
+                loginPage.loginToNetReveal(Config.getUserDataSepaL3SupervisorDkUsername(),
+                        Config.getUserDataSepaL3SupervisorDkPassword(), 3);
+                break;
+            case "tss l3 sanction trainee dk group":
+                loginPage.loginToNetReveal(Config.getUserDataSepaL3SanctionTraineeDkUsername(),
+                        Config.getUserDataSepaL3SanctionTraineeDkPassword(), 3);
+                break;
+            case "tss l3 fraud trainee dk group":
+                loginPage.loginToNetReveal(Config.getUserDataSepaL3FraudTraineeDkUsername(),
+                        Config.getUserDataSepaL3FraudTraineeDkPassword(), 3);
+                break;
+            case "international units investigator gb group":
+                loginPage.loginToNetReveal(Config.getUserDataSepaL3FraudTraineeDkUsername(),
+                        Config.getUserDataSepaL3FraudTraineeDkPassword(), 3);
+                break;
+            case "international units investigator cn group":
+                loginPage.loginToNetReveal(Config.getUserDataSepaL3FraudTraineeDkUsername(),
+                        Config.getUserDataSepaL3FraudTraineeDkPassword(), 3);
                 break;
             default:
                 throw new IllegalArgumentException("Enter the correct user type: [admin, amlinvestigator]");

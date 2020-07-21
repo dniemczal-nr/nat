@@ -18,6 +18,11 @@ public class Hooks {
                 scenario.embed(screenshot, "image/png");
                 byte[] source = getWebDriver().getPageSource().getBytes();
                 scenario.embed(source, "text/html");
+                if (!scenario.getSourceTagNames().contains("api")) {
+                    StepDefs stepDefs = new StepDefs();
+                    stepDefs.iAmOnMainMenu();
+                    stepDefs.iLogOut();
+                }
             } catch (Exception e) {
                 e.printStackTrace();
             }

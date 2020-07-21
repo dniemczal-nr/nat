@@ -142,13 +142,13 @@ public class Constants {
     public static final String sUserDataSepaL3SanctionTraineeDKPassword = "userDataSepaL3SanctionTraineeDKPassword";
     public static final String sUserDataSepaL3FraudTraineeDKUsername = "userDataSepaL3FraudTraineeDKUsername";
     public static final String sUserDataSepaL3FraudTraineeDKPassword = "userDataSepaL3FraudTraineeDKPassword";
-    public static final String sInternationUnitsInvestigatorGBUsername =
+    public static final String sUserDataInternationUnitsInvestigatorGBUsername =
             "userDataInternationUnitsInvestigatorGBUsername";
-    public static final String sInternationUnitsInvestigatorGBPassword =
+    public static final String sUserDataInternationUnitsInvestigatorGBPassword =
             "userDataInternationUnitsInvestigatorGBPassword";
-    public static final String sInternationUnitsInvestigatorCNUsername =
+    public static final String sUserDataInternationUnitsInvestigatorCNUsername =
             "userDataInternationUnitsInvestigatorCNUsername";
-    public static final String sInternationUnitsInvestigatorCNPassword =
+    public static final String sUserDataInternationUnitsInvestigatorCNPassword =
             "userDataInternationUnitsInvestigatorCNPassword";
 
     public static final String sUserDataWlmManualScreeningUsername = "userDataWlmManualScreeningUsername";

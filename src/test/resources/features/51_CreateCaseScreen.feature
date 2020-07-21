@@ -187,14 +187,14 @@ Feature: 51 Create Case Screen
   @EBE000320-1652
     Examples:
       | User                                      | Case Name                                    | Type/Sub-Type |
-      | [TSS L1 Investigator DK group]            | TSS L1 Investigator Case                     | WLM           |
-      | [TSS L1 Trainee DK group]                 | TSS L1 Trainee DK group Case                 | WLM           |
-      | [TSS L2 Investigator DK group]            | TSS L2 Investigator DK Case                  | WLM           |
-      | [TSS L2 Trainee DK group]                 | TSS L2 Trainee DK Case                       | WLM           |
+      | TSS L1 Investigator DK group            | TSS L1 Investigator Case                     | WLM           |
+      | TSS L1 Trainee DK group                 | TSS L1 Trainee DK group Case                 | WLM           |
+      | TSS L2 Investigator DK group            | TSS L2 Investigator DK Case                  | WLM           |
+      | TSS L2 Trainee DK group                 | TSS L2 Trainee DK Case                       | WLM           |
       | [Sanctions Response Unit Investigator DK] | Sanctions Response Unit Investigator DK Case | WLM           |
       | [Fraud Investigations Investigator DK]    | Fraud Response Unit Investigator DK Case     | WLM           |
-      | [TSS L3 Sanction Trainee DK group]        | TSS L3 Sanction Trainee DK Case              | WLM           |
-      | [TSS L3 Fraud Trainee DK group]           | TSS L3 Fraud Trainee DK Case                 | WLM           |
+      | TSS L3 Sanction Trainee DK group        | TSS L3 Sanction Trainee DK Case              | WLM           |
+      | TSS L3 Fraud Trainee DK group           | TSS L3 Fraud Trainee DK Case                 | WLM           |
       | [International Units Investigator GB]     | International Units Investigator GB Case     | WLM           |
       | [International Units Investigator CN]     | International Units Investigator CN Case     | WLM           |
 
@@ -263,13 +263,13 @@ Feature: 51 Create Case Screen
   @EBE000320-1652
     Examples:
       | User                                      | Options             |
-      | [TSS L1 Investigator DK group]            | Nordea Bank Denmark |
-      | [TSS L1 Trainee DK group]                 | Nordea Bank Denmark |
-      | [TSS L2 Investigator DK group]            | Nordea Bank Denmark |
-      | [TSS L2 Trainee DK group]                 | Nordea Bank Denmark |
+      | TSS L1 Investigator DK group            | Nordea Bank Denmark |
+      | TSS L1 Trainee DK group                 | Nordea Bank Denmark |
+      | TSS L2 Investigator DK group            | Nordea Bank Denmark |
+      | TSS L2 Trainee DK group                 | Nordea Bank Denmark |
       | [Sanctions Response Unit Investigator DK] | Nordea Bank Denmark |
       | [Fraud Investigations Investigator DK]    | Nordea Bank Denmark |
       | [TSS L3 Sanctions Trainee DK group]       | Nordea Bank Denmark |
-      | [TSS L3 Fraud Trainee DK group]           | Nordea Bank Denmark |
+      | TSS L3 Fraud Trainee DK group           | Nordea Bank Denmark |
       | [International Units Investigator GB]     | Nordea Bank Denmark |
       | [International Units Investigator CN]     | Nordea Bank Denmark |

@@ -166,14 +166,14 @@ Feature: 63 Transaction Worklist Screen
   @EBE000320-1652
     Examples:
       | User                                      |
-      | [TSS L1 Investigator DK group]            |
-      | [TSS L1 Trainee DK group]                 |
-      | [TSS L2 Investigator DK group]            |
-      | [TSS L2 Trainee DK group]                 |
+      | TSS L1 Investigator DK group            |
+      | TSS L1 Trainee DK group                 |
+      | TSS L2 Investigator DK group            |
+      | TSS L2 Trainee DK group                 |
       | [Sanctions Response Unit Investigator DK] |
       | [Fraud Investigations Investigator DK]    |
-      | [TSS L3 Sanction Trainee DK group]        |
-      | [TSS L3 Fraud Trainee DK group]           |
+      | TSS L3 Sanction Trainee DK group        |
+      | TSS L3 Fraud Trainee DK group           |
       | [International Units Investigator GB]     |
       | [International Units Investigator CN]     |
 
@@ -196,13 +196,13 @@ Feature: 63 Transaction Worklist Screen
   @EBE000320-1652
     Examples:
       | User                                      |
-      | [TSS L1 Investigator DK group]            |
-      | [TSS L1 Trainee DK group]                 |
-      | [TSS L2 Investigator DK group]            |
-      | [TSS L2 Trainee DK group]                 |
+      | TSS L1 Investigator DK group            |
+      | TSS L1 Trainee DK group                 |
+      | TSS L2 Investigator DK group            |
+      | TSS L2 Trainee DK group                 |
       | [Sanctions Response Unit Investigator DK] |
       | [Fraud Investigations Investigator DK]    |
-      | [TSS L3 Sanction Trainee DK group]        |
-      | [TSS L3 Fraud Trainee DK group]           |
+      | TSS L3 Sanction Trainee DK group        |
+      | TSS L3 Fraud Trainee DK group           |
       | [International Units Investigator GB]     |
       | [International Units Investigator CN]     |

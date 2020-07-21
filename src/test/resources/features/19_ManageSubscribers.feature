@@ -48,8 +48,8 @@ Feature: 19 Manage Subscribers
   @EBE000320-1652
     Examples:
       | User1                        | User2            | Queue                            |
-      | [TSS L1 Supervisor DK group] | wlm investigator | TF Real time Investigation Queue |
-      | [TSS L2 Supervisor DK group] | wlm investigator | TF Real time Investigation Queue |
+      | TSS L1 Supervisor DK group | wlm investigator | TF Real time Investigation Queue |
+      | TSS L2 Supervisor DK group | wlm investigator | TF Real time Investigation Queue |
 
   @ignore
   @19-2
@@ -89,5 +89,5 @@ Feature: 19 Manage Subscribers
   @EBE000320-1652
     Examples:
       | User1                        | User2            | Queue                            |
-      | [TSS L1 Supervisor DK group] | wlm investigator | TF Real time Investigation Queue |
-      | [TSS L2 Supervisor DK group] | wlm investigator | TF Real time Investigation Queue |
+      | TSS L1 Supervisor DK group | wlm investigator | TF Real time Investigation Queue |
+      | TSS L2 Supervisor DK group | wlm investigator | TF Real time Investigation Queue |

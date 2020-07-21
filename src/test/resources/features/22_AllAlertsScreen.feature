@@ -754,16 +754,16 @@ Feature: 22 All Alerts Screen
   @TSSL3SanctionsTrainee
     Examples:
       | User                                      | Options                                    |
-      | [TSS L1 Investigator DK group]            | WLM,Sanctions & PEP,Filtering Transactions |
-      | [TSS L1 Supervisor DK group]              | WLM,Sanctions & PEP,Filtering Transactions |
-      | [TSS L1 Trainee DK group]                 | WLM,Sanctions & PEP,Filtering Transactions |
-      | [TSS L2 Investigator DK group]            | WLM,Sanctions & PEP,Filtering Transactions |
-      | [TSS L2 Supervisor DK group]              | WLM,Sanctions & PEP,Filtering Transactions |
-      | [TSS L2 Trainee DK group]                 | WLM,Sanctions & PEP,Filtering Transactions |
+      | TSS L1 Investigator DK group            | WLM,Sanctions & PEP,Filtering Transactions |
+      | TSS L1 Supervisor DK group              | WLM,Sanctions & PEP,Filtering Transactions |
+      | TSS L1 Trainee DK group                 | WLM,Sanctions & PEP,Filtering Transactions |
+      | TSS L2 Investigator DK group            | WLM,Sanctions & PEP,Filtering Transactions |
+      | TSS L2 Supervisor DK group              | WLM,Sanctions & PEP,Filtering Transactions |
+      | TSS L2 Trainee DK group                 | WLM,Sanctions & PEP,Filtering Transactions |
       | [Fraud Investigations Investigator DK]    | WLM,Sanctions & PEP,Filtering Transactions |
-      | [TSS L3 Supervisor DK group]              | WLM,Sanctions & PEP,Filtering Transactions |
+      | TSS L3 Supervisor DK group              | WLM,Sanctions & PEP,Filtering Transactions |
       | [Sanctions Response Unit Investigator DK] | WLM,Sanctions & PEP,Filtering Transactions |
-      | [TSS L3 Fraud Trainee DK group]           | WLM,Sanctions & PEP,Filtering Transactions |
+      | TSS L3 Fraud Trainee DK group           | WLM,Sanctions & PEP,Filtering Transactions |
       | [TSS L3 Sanctions Trainee DK group]       | WLM,Sanctions & PEP,Filtering Transactions |
 
   @ignore
@@ -799,14 +799,14 @@ Feature: 22 All Alerts Screen
   @EBE000320-1652
     Examples:
       | User                                      |
-      | [TSS L1 Investigator DK group]            |
-      | [TSS L1 Trainee DK group]                 |
-      | [TSS L2 Investigator DK group]            |
-      | [TSS L2 Trainee DK group]                 |
+      | TSS L1 Investigator DK group            |
+      | TSS L1 Trainee DK group                 |
+      | TSS L2 Investigator DK group            |
+      | TSS L2 Trainee DK group                 |
       | [Sanctions Response Unit Investigator DK] |
       | [Fraud Investigations Investigator DK]    |
-      | [TSS L3 Sanction Trainee DK group]        |
-      | [TSS L3 Fraud Trainee DK group]           |
+      | TSS L3 Sanction Trainee DK group        |
+      | TSS L3 Fraud Trainee DK group           |
       | [International Units Investigator GB]     |
       | [International Units Investigator CN]     |
 
@@ -830,14 +830,14 @@ Feature: 22 All Alerts Screen
   @EBE000320-1652
     Examples:
       | User                                      | Options             |
-      | [TSS L1 Investigator DK group]            | Nordea Bank Denmark |
-      | [TSS L1 Trainee DK group]                 | Nordea Bank Denmark |
-      | [TSS L2 Investigator DK group]            | Nordea Bank Denmark |
-      | [TSS L2 Trainee DK group]                 | Nordea Bank Denmark |
+      | TSS L1 Investigator DK group            | Nordea Bank Denmark |
+      | TSS L1 Trainee DK group                 | Nordea Bank Denmark |
+      | TSS L2 Investigator DK group            | Nordea Bank Denmark |
+      | TSS L2 Trainee DK group                 | Nordea Bank Denmark |
       | [Sanctions Response Unit Investigator DK] | Nordea Bank Denmark |
       | [Fraud Investigations Investigator DK]    | Nordea Bank Denmark |
       | [TSS L3 Sanctions Trainee DK group]       | Nordea Bank Denmark |
-      | [TSS L3 Fraud Trainee DK group]           | Nordea Bank Denmark |
+      | TSS L3 Fraud Trainee DK group           | Nordea Bank Denmark |
       | [International Units Investigator GB]     | Nordea Bank Denmark |
       | [International Units Investigator CN]     | Nordea Bank Denmark |
 

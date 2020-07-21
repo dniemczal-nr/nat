@@ -311,11 +311,11 @@ public class Config {
         return getProperty(sUserDataSepaL1InvestigatorPassword, false);
     }
 
-    public static String getUserDataSepaL1DKInvestigatorDkUsername() {
+    public static String getUserDataSepaL1InvestigatorDkUsername() {
         return getProperty(sUserDataSepaL1InvestigatorDKUsername, false);
     }
 
-    public static String sUserDataSepaL1InvestigatorDkPassword() {
+    public static String getUserDataSepaL1InvestigatorDkPassword() {
         return getProperty(sUserDataSepaL1InvestigatorDKPassword, false);
     }
 
@@ -327,12 +327,28 @@ public class Config {
         return getProperty(sUserDataSepaL1SupervisorPassword, false);
     }
 
+    public static String getUserDataSepaL1SupervisorDkUsername() {
+        return getProperty(sUserDataSepaL1SupervisorDKUsername, false);
+    }
+
+    public static String getUserDataSepaL1SupervisorDkPassword() {
+        return getProperty(sUserDataSepaL1SupervisorDKPassword, false);
+    }
+
     public static String getUserDataSepaL1TraineeUsername() {
         return getProperty(sUserDataSepaL1TraineeUsername, false);
     }
 
     public static String getUserDataSepaL1TraineePassword() {
         return getProperty(sUserDataSepaL1TraineePassword, false);
+    }
+
+    public static String getUserDataSepaL1TraineeDkUsername() {
+        return getProperty(sUserDataSepaL1TraineeDKUsername, false);
+    }
+
+    public static String getUserDataSepaL1TraineeDkPassword() {
+        return getProperty(sUserDataSepaL1TraineeDKPassword, false);
     }
 
     public static String getUserDataSepaL2InvestigatorUsername() {
@@ -357,6 +373,30 @@ public class Config {
 
     public static String getUserDataSepaL2TraineePassword() {
         return getProperty(sUserDataSepaL2TraineePassword, false);
+    }
+
+    public static String getUserDataSepaL2InvestigatorDkUsername() {
+        return getProperty(sUserDataSepaL2InvestigatorDKUsername, false);
+    }
+
+    public static String getUserDataSepaL2InvestigatorDkPassword() {
+        return getProperty(sUserDataSepaL2InvestigatorDKPassword, false);
+    }
+
+    public static String getUserDataSepaL2SupervisorDkUsername() {
+        return getProperty(sUserDataSepaL2SupervisorDKUsername, false);
+    }
+
+    public static String getUserDataSepaL2SupervisorDkPassword() {
+        return getProperty(sUserDataSepaL2SupervisorDKPassword, false);
+    }
+
+    public static String getUserDataSepaL2TraineeDkUsername() {
+        return getProperty(sUserDataSepaL2TraineeDKUsername, false);
+    }
+
+    public static String getUserDataSepaL2TraineeDkPassword() {
+        return getProperty(sUserDataSepaL2TraineeDKPassword, false);
     }
 
     public static String getUserDataSepaL3SanctionInvestigatorUsername() {
@@ -399,6 +439,62 @@ public class Config {
         return getProperty(sUserDataSepaL3FraudTraineePassword, false);
     }
 
+    public static String getUserDataSepaL3SanctionInvestigatorDkUsername() {
+        return getProperty(sUserDataSepaL3SanctionInvestigatorDKUsername, false);
+    }
+
+    public static String getUserDataSepaL3SanctionInvestigatorDkPassword() {
+        return getProperty(sUserDataSepaL3SanctionInvestigatorDKPassword, false);
+    }
+
+    public static String getUserDataSepaL3FraudInvestigatorDkUsername() {
+        return getProperty(sUserDataSepaL3FraudInvestigatorDKUsername, false);
+    }
+
+    public static String getUserDataSepaL3FraudInvestigatorDkPassword() {
+        return getProperty(sUserDataSepaL3FraudInvestigatorDKPassword, false);
+    }
+
+    public static String getUserDataSepaL3SupervisorDkUsername() {
+        return getProperty(sUserDataSepaL3SupervisorDKUsername, false);
+    }
+
+    public static String getUserDataSepaL3SupervisorDkPassword() {
+        return getProperty(sUserDataSepaL3SupervisorDKPassword, false);
+    }
+
+    public static String getUserDataSepaL3SanctionTraineeDkUsername() {
+        return getProperty(sUserDataSepaL3SanctionTraineeDKUsername, false);
+    }
+
+    public static String getUserDataSepaL3SanctionTraineeDkPassword() {
+        return getProperty(sUserDataSepaL3SanctionTraineeDKPassword, false);
+    }
+
+    public static String getUserDataSepaL3FraudTraineeDkUsername() {
+        return getProperty(sUserDataSepaL3FraudTraineeDKUsername, false);
+    }
+
+    public static String getUserDataSepaL3FraudTraineeDkPassword() {
+        return getProperty(sUserDataSepaL3FraudTraineeDKPassword, false);
+    }
+
+    public static String getUserDataInternationUnitsInvestigatorGbUsername() {
+        return getProperty(sUserDataInternationUnitsInvestigatorGBUsername, false);
+    }
+
+    public static String getUserDataInternationUnitsInvestigatorGbPassword() {
+        return getProperty(sUserDataInternationUnitsInvestigatorGBPassword, false);
+    }
+
+    public static String getUserDataInternationUnitsInvestigatorCnUsername() {
+        return getProperty(sUserDataInternationUnitsInvestigatorCNUsername, false);
+    }
+
+    public static String getUserDataInternationUnitsInvestigatorCnPassword() {
+        return getProperty(sUserDataInternationUnitsInvestigatorCNPassword, false);
+    }
+
     public static String getUserDataWachlistAdministratorUsername() {
         return getProperty(sUserDataWachlistAdministratorUsername, false);
     }
@@ -429,6 +525,14 @@ public class Config {
 
     public static String getUserWLMAlertInvestigationAdministratorPassword() {
         return getProperty(sUserWLMAlertInvestigationAdministratorPassword, false);
+    }
+
+    public static String getUserWLMManualScreeningUsername() {
+        return getProperty(sUserDataWlmManualScreeningUsername, false);
+    }
+
+    public static String getUserWLMManualScreeningPassword() {
+        return getProperty(sUserDataWlmManualScreeningPassword, false);
     }
 
     public static String getNordeaDevHostname() {

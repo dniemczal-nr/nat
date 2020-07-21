@@ -442,30 +442,30 @@ Feature: 15 Main Menu Negative
   @EBE000320-1652
     Examples:
       | User Role                      | Menu Item                                  |
-      | [TSS L1 Investigator DK group] | My Work->My Alerts->Create Alert           |
-      | [TSS L1 Investigator DK group] | My Work->Get Next Alert                    |
-      | [TSS L1 Investigator DK group] | My Work->My Minor Groups                   |
-      | [TSS L1 Investigator DK group] | My Work->My Tasks                          |
-      | [TSS L1 Investigator DK group] | My Work->My Delegated Tasks                |
-      | [TSS L1 Investigator DK group] | My Work->My Notifications                  |
-      | [TSS L1 Investigator DK group] | My Work->My Disclosures                    |
-      | [TSS L1 Investigator DK group] | Group Work->Alerting Subjects              |
-      | [TSS L1 Investigator DK group] | Group Work->All Minor Groups               |
-      | [TSS L1 Investigator DK group] | Group Work->All Disclosures                |
-      | [TSS L1 Investigator DK group] | Back Office                                |
-      | [TSS L1 Investigator DK group] | Dashboards                                 |
-      | [TSS L1 Investigator DK group] | Administration                             |
-      | [TSS L1 Investigator DK group] | Application Builder                        |
-      | [TSS L1 Investigator DK group] | Workflow Configurator                      |
-      | [TSS L1 Investigator DK group] | Watchlist Manager                          |
-      | [TSS L1 Investigator DK group] | Scenario Manager                           |
-      | [TSS L1 Investigator DK group] | Scenario Manager - AML Suspicious Activity |
-      | [TSS L1 Investigator DK group] | Scenario Manager - CDD                     |
-      | [TSS L1 Investigator DK group] | Scenario Manager - Correspondent Banking   |
-      | [TSS L1 Investigator DK group] | Services Manager                           |
-      | [TSS L1 Investigator DK group] | Command And Control                        |
-      | [TSS L1 Investigator DK group] | Optimization                               |
-      | [TSS L1 Investigator DK group] | Performance procedures                     |
+      | TSS L1 Investigator DK group | My Work->My Alerts->Create Alert           |
+      | TSS L1 Investigator DK group | My Work->Get Next Alert                    |
+      | TSS L1 Investigator DK group | My Work->My Minor Groups                   |
+      | TSS L1 Investigator DK group | My Work->My Tasks                          |
+      | TSS L1 Investigator DK group | My Work->My Delegated Tasks                |
+      | TSS L1 Investigator DK group | My Work->My Notifications                  |
+      | TSS L1 Investigator DK group | My Work->My Disclosures                    |
+      | TSS L1 Investigator DK group | Group Work->Alerting Subjects              |
+      | TSS L1 Investigator DK group | Group Work->All Minor Groups               |
+      | TSS L1 Investigator DK group | Group Work->All Disclosures                |
+      | TSS L1 Investigator DK group | Back Office                                |
+      | TSS L1 Investigator DK group | Dashboards                                 |
+      | TSS L1 Investigator DK group | Administration                             |
+      | TSS L1 Investigator DK group | Application Builder                        |
+      | TSS L1 Investigator DK group | Workflow Configurator                      |
+      | TSS L1 Investigator DK group | Watchlist Manager                          |
+      | TSS L1 Investigator DK group | Scenario Manager                           |
+      | TSS L1 Investigator DK group | Scenario Manager - AML Suspicious Activity |
+      | TSS L1 Investigator DK group | Scenario Manager - CDD                     |
+      | TSS L1 Investigator DK group | Scenario Manager - Correspondent Banking   |
+      | TSS L1 Investigator DK group | Services Manager                           |
+      | TSS L1 Investigator DK group | Command And Control                        |
+      | TSS L1 Investigator DK group | Optimization                               |
+      | TSS L1 Investigator DK group | Performance procedures                     |
       | [TSS L1 Investigator DK group] | Help                                       |
 
   @SEPAL1Trainee
@@ -560,10 +560,10 @@ Feature: 15 Main Menu Negative
       | TSS L1 Supervisor | Dashboards->Customer Risk Dashboard                         |
       | TSS L1 Supervisor | Dashboards->Alerts Dashboard                                |
       | TSS L1 Supervisor | Dashboards->Sanction & PEP MIS Alerts                       |
-      | TSS L1 Supervisor | Administration->Queueing and Routing->Manage Workflow Rules |
-      | TSS L1 Supervisor | Administration->Queueing and Routing->Manage Expressions    |
-      | TSS L1 Supervisor | Administration->Queueing and Routing->Import Configuration  |
-      | TSS L1 Supervisor | Administration->Queueing and Routing->Export Configuration  |
+      | TSS L1 Supervisor | Administration->Queuing and Routing->Manage Workflow Rules |
+      | TSS L1 Supervisor | Administration->Queuing and Routing->Manage Expressions    |
+      | TSS L1 Supervisor | Administration->Queuing and Routing->Import Configuration  |
+      | TSS L1 Supervisor | Administration->Queuing and Routing->Export Configuration  |
       | TSS L1 Supervisor | Administration->Auditing->Audit Configuration               |
       | TSS L1 Supervisor | Administration->Auditing->User Summary                      |
       | TSS L1 Supervisor | Administration->Auditing->Permission Analysis               |
@@ -590,59 +590,59 @@ Feature: 15 Main Menu Negative
   @EBE000320-1652
     Examples:
       | User Role                    | Menu Item                                                   |
-      | [TSS L1 Supervisor DK group] | Back Office                                                 |
-      | [TSS L1 Supervisor DK group] | Application Builder                                         |
-      | [TSS L1 Supervisor DK group] | Workflow Configurator                                       |
-      | [TSS L1 Supervisor DK group] | Watchlist Manager                                           |
-      | [TSS L1 Supervisor DK group] | Scenario Manager                                            |
-      | [TSS L1 Supervisor DK group] | Scenario Manager - AML Suspicious Activity                  |
-      | [TSS L1 Supervisor DK group] | Scenario Manager - CDD                                      |
-      | [TSS L1 Supervisor DK group] | Scenario Manager - Correspondent Banking                    |
-      | [TSS L1 Supervisor DK group] | Services Manager                                            |
-      | [TSS L1 Supervisor DK group] | Optimization                                                |
-      | [TSS L1 Supervisor DK group] | Performance procedures                                      |
-      | [TSS L1 Supervisor DK group] | Help                                                        |
-      | [TSS L1 Supervisor DK group] | My Work->My Alerts                                          |
-      | [TSS L1 Supervisor DK group] | My Work->Get Next Alert                                     |
-      | [TSS L1 Supervisor DK group] | My Work->Get Next TF Alert                                  |
-      | [TSS L1 Supervisor DK group] | My Work->My Cases                                           |
-      | [TSS L1 Supervisor DK group] | My Work->My Minor Groups                                    |
-      | [TSS L1 Supervisor DK group] | My Work->My Tasks                                           |
-      | [TSS L1 Supervisor DK group] | My Work->My Delegated Tasks                                 |
-      | [TSS L1 Supervisor DK group] | My Work->My Notifications                                   |
-      | [TSS L1 Supervisor DK group] | My Work->My Disclosures                                     |
-      | [TSS L1 Supervisor DK group] | Group Work->Alerting Subjects                               |
-      | [TSS L1 Supervisor DK group] | Group Work->All Minor Groups                                |
-      | [TSS L1 Supervisor DK group] | Group Work->All Disclosures                                 |
-      | [TSS L1 Supervisor DK group] | Group Work->All Cases                                       |
-      | [TSS L1 Supervisor DK group] | Dashboards->Customer Risk Dashboard                         |
-      | [TSS L1 Supervisor DK group] | Dashboards->Alerts Dashboard                                |
-      | [TSS L1 Supervisor DK group] | Dashboards->Sanction & PEP MIS Alerts                       |
-      | [TSS L1 Supervisor DK group] | Administration->Queueing and Routing->Manage Workflow Rules |
-      | [TSS L1 Supervisor DK group] | Administration->Queueing and Routing->Manage Expressions    |
-      | [TSS L1 Supervisor DK group] | Administration->Queueing and Routing->Import Configuration  |
-      | [TSS L1 Supervisor DK group] | Administration->Queueing and Routing->Export Configuration  |
-      | [TSS L1 Supervisor DK group] | Administration->Auditing->Audit Configuration               |
-      | [TSS L1 Supervisor DK group] | Administration->Auditing->User Summary                      |
-      | [TSS L1 Supervisor DK group] | Administration->Auditing->Permission Analysis               |
-      | [TSS L1 Supervisor DK group] | Administration->Auditing->Role Analysis                     |
-      | [TSS L1 Supervisor DK group] | Administration->Operations->System Metrics                  |
-      | [TSS L1 Supervisor DK group] | Administration->Operations->Server States                   |
-      | [TSS L1 Supervisor DK group] | Administration->Operations->User Activity Traces            |
-      | [TSS L1 Supervisor DK group] | Administration->Operations->Tracing Parameters              |
-      | [TSS L1 Supervisor DK group] | Administration->Operations->Database Release History        |
-      | [TSS L1 Supervisor DK group] | Administration->Operations->Login Notices                   |
-      | [TSS L1 Supervisor DK group] | Administration->Authentication                              |
-      | [TSS L1 Supervisor DK group] | Administration->User Monitoring                             |
-      | [TSS L1 Supervisor DK group] | Administration->Authorisation                               |
-      | [TSS L1 Supervisor DK group] | Administration->Security                                    |
-      | [TSS L1 Supervisor DK group] | Administration->Session Management                          |
-      | [TSS L1 Supervisor DK group] | Administration->Scheduler                                   |
-      | [TSS L1 Supervisor DK group] | Administration->Connectivity                                |
-      | [TSS L1 Supervisor DK group] | Administration->Maintenance                                 |
-      | [TSS L1 Supervisor DK group] | Administration->System                                      |
-      | [TSS L1 Supervisor DK group] | Administration->Config Management                           |
-      | [TSS L1 Supervisor DK group] | Administration->Batch Process Monitor                       |
+      | TSS L1 Supervisor DK group | Back Office                                                 |
+      | TSS L1 Supervisor DK group | Application Builder                                         |
+      | TSS L1 Supervisor DK group | Workflow Configurator                                       |
+      | TSS L1 Supervisor DK group | Watchlist Manager                                           |
+      | TSS L1 Supervisor DK group | Scenario Manager                                            |
+      | TSS L1 Supervisor DK group | Scenario Manager - AML Suspicious Activity                  |
+      | TSS L1 Supervisor DK group | Scenario Manager - CDD                                      |
+      | TSS L1 Supervisor DK group | Scenario Manager - Correspondent Banking                    |
+      | TSS L1 Supervisor DK group | Services Manager                                            |
+      | TSS L1 Supervisor DK group | Optimization                                                |
+      | TSS L1 Supervisor DK group | Performance procedures                                      |
+      | TSS L1 Supervisor DK group | Help                                                        |
+      | TSS L1 Supervisor DK group | My Work->My Alerts                                          |
+      | TSS L1 Supervisor DK group | My Work->Get Next Alert                                     |
+      | TSS L1 Supervisor DK group | My Work->Get Next TF Alert                                  |
+      | TSS L1 Supervisor DK group | My Work->My Cases                                           |
+      | TSS L1 Supervisor DK group | My Work->My Minor Groups                                    |
+      | TSS L1 Supervisor DK group | My Work->My Tasks                                           |
+      | TSS L1 Supervisor DK group | My Work->My Delegated Tasks                                 |
+      | TSS L1 Supervisor DK group | My Work->My Notifications                                   |
+      | TSS L1 Supervisor DK group | My Work->My Disclosures                                     |
+      | TSS L1 Supervisor DK group | Group Work->Alerting Subjects                               |
+      | TSS L1 Supervisor DK group | Group Work->All Minor Groups                                |
+      | TSS L1 Supervisor DK group | Group Work->All Disclosures                                 |
+      | TSS L1 Supervisor DK group | Group Work->All Cases                                       |
+      | TSS L1 Supervisor DK group | Dashboards->Customer Risk Dashboard                         |
+      | TSS L1 Supervisor DK group | Dashboards->Alerts Dashboard                                |
+      | TSS L1 Supervisor DK group | Dashboards->Sanction & PEP MIS Alerts                       |
+      | TSS L1 Supervisor DK group | Administration->Queuing and Routing->Manage Workflow Rules |
+      | TSS L1 Supervisor DK group | Administration->Queuing and Routing->Manage Expressions    |
+      | TSS L1 Supervisor DK group | Administration->Queuing and Routing->Import Configuration  |
+      | TSS L1 Supervisor DK group | Administration->Queuing and Routing->Export Configuration  |
+      | TSS L1 Supervisor DK group | Administration->Auditing->Audit Configuration               |
+      | TSS L1 Supervisor DK group | Administration->Auditing->User Summary                      |
+      | TSS L1 Supervisor DK group | Administration->Auditing->Permission Analysis               |
+      | TSS L1 Supervisor DK group | Administration->Auditing->Role Analysis                     |
+      | TSS L1 Supervisor DK group | Administration->Operations->System Metrics                  |
+      | TSS L1 Supervisor DK group | Administration->Operations->Server States                   |
+      | TSS L1 Supervisor DK group | Administration->Operations->User Activity Traces            |
+      | TSS L1 Supervisor DK group | Administration->Operations->Tracing Parameters              |
+      | TSS L1 Supervisor DK group | Administration->Operations->Database Release History        |
+      | TSS L1 Supervisor DK group | Administration->Operations->Login Notices                   |
+      | TSS L1 Supervisor DK group | Administration->Authentication                              |
+      | TSS L1 Supervisor DK group | Administration->User Monitoring                             |
+      | TSS L1 Supervisor DK group | Administration->Authorisation                               |
+      | TSS L1 Supervisor DK group | Administration->Security                                    |
+      | TSS L1 Supervisor DK group | Administration->Session Management                          |
+      | TSS L1 Supervisor DK group | Administration->Scheduler                                   |
+      | TSS L1 Supervisor DK group | Administration->Connectivity                                |
+      | TSS L1 Supervisor DK group | Administration->Maintenance                                 |
+      | TSS L1 Supervisor DK group | Administration->System                                      |
+      | TSS L1 Supervisor DK group | Administration->Config Management                           |
+      | TSS L1 Supervisor DK group | Administration->Batch Process Monitor                       |
 
   @SEPAL2Investigator
   @EBE000320-1630
@@ -682,35 +682,35 @@ Feature: 15 Main Menu Negative
   @EBE000320-1652
     Examples:
       | User Role                      | Menu Item                                  |
-      | [TSS L2 Investigator DK group] | Dashboards                                 |
-      | [TSS L2 Investigator DK group] | Administration                             |
-      | [TSS L2 Investigator DK group] | Application Builder                        |
-      | [TSS L2 Investigator DK group] | Workflow Configurator                      |
-      | [TSS L2 Investigator DK group] | Watchlist Manager                          |
-      | [TSS L2 Investigator DK group] | Scenario Manager                           |
-      | [TSS L2 Investigator DK group] | Scenario Manager - AML Suspicious Activity |
-      | [TSS L2 Investigator DK group] | Scenario Manager - CDD                     |
-      | [TSS L2 Investigator DK group] | Scenario Manager - Correspondent Banking   |
-      | [TSS L2 Investigator DK group] | Services Manager                           |
-      | [TSS L2 Investigator DK group] | Command And Control                        |
-      | [TSS L2 Investigator DK group] | Optimization                               |
-      | [TSS L2 Investigator DK group] | Performance procedures                     |
-      | [TSS L2 Investigator DK group] | Help                                       |
-      | [TSS L2 Investigator DK group] | My Work->My Alerts->Create Alert           |
-      | [TSS L2 Investigator DK group] | My Work->Get Next Alert                    |
-      | [TSS L2 Investigator DK group] | My Work->My Minor Groups                   |
-      | [TSS L2 Investigator DK group] | My Work->My Delegated Tasks                |
-      | [TSS L2 Investigator DK group] | My Work->My Disclosures                    |
-      | [TSS L2 Investigator DK group] | Group Work->Alerting Subjects              |
-      | [TSS L2 Investigator DK group] | Group Work->All Minor Groups               |
-      | [TSS L2 Investigator DK group] | Group Work->All Disclosures                |
-      | [TSS L2 Investigator DK group] | Back Office->Subjects->Counterparties      |
-      | [TSS L2 Investigator DK group] | Back Office->Accounts                      |
-      | [TSS L2 Investigator DK group] | Back Office->Transactions                  |
-      | [TSS L2 Investigator DK group] | Back Office->Cards                         |
-      | [TSS L2 Investigator DK group] | Back Office->Events                        |
-      | [TSS L2 Investigator DK group] | Back Office->Web Events                    |
-      | [TSS L2 Investigator DK group] | Back Office->Applications                  |
+      | TSS L2 Investigator DK group | Dashboards                                 |
+      | TSS L2 Investigator DK group | Administration                             |
+      | TSS L2 Investigator DK group | Application Builder                        |
+      | TSS L2 Investigator DK group | Workflow Configurator                      |
+      | TSS L2 Investigator DK group | Watchlist Manager                          |
+      | TSS L2 Investigator DK group | Scenario Manager                           |
+      | TSS L2 Investigator DK group | Scenario Manager - AML Suspicious Activity |
+      | TSS L2 Investigator DK group | Scenario Manager - CDD                     |
+      | TSS L2 Investigator DK group | Scenario Manager - Correspondent Banking   |
+      | TSS L2 Investigator DK group | Services Manager                           |
+      | TSS L2 Investigator DK group | Command And Control                        |
+      | TSS L2 Investigator DK group | Optimization                               |
+      | TSS L2 Investigator DK group | Performance procedures                     |
+      | TSS L2 Investigator DK group | Help                                       |
+      | TSS L2 Investigator DK group | My Work->My Alerts->Create Alert           |
+      | TSS L2 Investigator DK group | My Work->Get Next Alert                    |
+      | TSS L2 Investigator DK group | My Work->My Minor Groups                   |
+      | TSS L2 Investigator DK group | My Work->My Delegated Tasks                |
+      | TSS L2 Investigator DK group | My Work->My Disclosures                    |
+      | TSS L2 Investigator DK group | Group Work->Alerting Subjects              |
+      | TSS L2 Investigator DK group | Group Work->All Minor Groups               |
+      | TSS L2 Investigator DK group | Group Work->All Disclosures                |
+      | TSS L2 Investigator DK group | Back Office->Subjects->Counterparties      |
+      | TSS L2 Investigator DK group | Back Office->Accounts                      |
+      | TSS L2 Investigator DK group | Back Office->Transactions                  |
+      | TSS L2 Investigator DK group | Back Office->Cards                         |
+      | TSS L2 Investigator DK group | Back Office->Events                        |
+      | TSS L2 Investigator DK group | Back Office->Web Events                    |
+      | TSS L2 Investigator DK group | Back Office->Applications                  |
 
   @SEPAL2Trainee
   @EBE000320-1630
@@ -750,35 +750,35 @@ Feature: 15 Main Menu Negative
   @EBE000320-1652
     Examples:
       | User Role                 | Menu Item                                  |
-      | [TSS L2 Trainee DK group] | Dashboards                                 |
-      | [TSS L2 Trainee DK group] | Administration                             |
-      | [TSS L2 Trainee DK group] | Application Builder                        |
-      | [TSS L2 Trainee DK group] | Workflow Configurator                      |
-      | [TSS L2 Trainee DK group] | Watchlist Manager                          |
-      | [TSS L2 Trainee DK group] | Scenario Manager                           |
-      | [TSS L2 Trainee DK group] | Scenario Manager - AML Suspicious Activity |
-      | [TSS L2 Trainee DK group] | Scenario Manager - CDD                     |
-      | [TSS L2 Trainee DK group] | Scenario Manager - Correspondent Banking   |
-      | [TSS L2 Trainee DK group] | Services Manager                           |
-      | [TSS L2 Trainee DK group] | Command And Control                        |
-      | [TSS L2 Trainee DK group] | Optimization                               |
-      | [TSS L2 Trainee DK group] | Performance procedures                     |
-      | [TSS L2 Trainee DK group] | Help                                       |
-      | [TSS L2 Trainee DK group] | My Work->My Alerts->Create Alert           |
-      | [TSS L2 Trainee DK group] | My Work->Get Next Alert                    |
-      | [TSS L2 Trainee DK group] | My Work->My Minor Groups                   |
-      | [TSS L2 Trainee DK group] | My Work->My Delegated Tasks                |
-      | [TSS L2 Trainee DK group] | My Work->My Disclosures                    |
-      | [TSS L2 Trainee DK group] | Group Work->Alerting Subjects              |
-      | [TSS L2 Trainee DK group] | Group Work->All Minor Groups               |
-      | [TSS L2 Trainee DK group] | Group Work->All Disclosures                |
-      | [TSS L2 Trainee DK group] | Back Office->Subjects->Counterparties      |
-      | [TSS L2 Trainee DK group] | Back Office->Accounts                      |
-      | [TSS L2 Trainee DK group] | Back Office->Transactions                  |
-      | [TSS L2 Trainee DK group] | Back Office->Cards                         |
-      | [TSS L2 Trainee DK group] | Back Office->Events                        |
-      | [TSS L2 Trainee DK group] | Back Office->Web Events                    |
-      | [TSS L2 Trainee DK group] | Back Office->Applications                  |
+      | TSS L2 Trainee DK group | Dashboards                                 |
+      | TSS L2 Trainee DK group | Administration                             |
+      | TSS L2 Trainee DK group | Application Builder                        |
+      | TSS L2 Trainee DK group | Workflow Configurator                      |
+      | TSS L2 Trainee DK group | Watchlist Manager                          |
+      | TSS L2 Trainee DK group | Scenario Manager                           |
+      | TSS L2 Trainee DK group | Scenario Manager - AML Suspicious Activity |
+      | TSS L2 Trainee DK group | Scenario Manager - CDD                     |
+      | TSS L2 Trainee DK group | Scenario Manager - Correspondent Banking   |
+      | TSS L2 Trainee DK group | Services Manager                           |
+      | TSS L2 Trainee DK group | Command And Control                        |
+      | TSS L2 Trainee DK group | Optimization                               |
+      | TSS L2 Trainee DK group | Performance procedures                     |
+      | TSS L2 Trainee DK group | Help                                       |
+      | TSS L2 Trainee DK group | My Work->My Alerts->Create Alert           |
+      | TSS L2 Trainee DK group | My Work->Get Next Alert                    |
+      | TSS L2 Trainee DK group | My Work->My Minor Groups                   |
+      | TSS L2 Trainee DK group | My Work->My Delegated Tasks                |
+      | TSS L2 Trainee DK group | My Work->My Disclosures                    |
+      | TSS L2 Trainee DK group | Group Work->Alerting Subjects              |
+      | TSS L2 Trainee DK group | Group Work->All Minor Groups               |
+      | TSS L2 Trainee DK group | Group Work->All Disclosures                |
+      | TSS L2 Trainee DK group | Back Office->Subjects->Counterparties      |
+      | TSS L2 Trainee DK group | Back Office->Accounts                      |
+      | TSS L2 Trainee DK group | Back Office->Transactions                  |
+      | TSS L2 Trainee DK group | Back Office->Cards                         |
+      | TSS L2 Trainee DK group | Back Office->Events                        |
+      | TSS L2 Trainee DK group | Back Office->Web Events                    |
+      | TSS L2 Trainee DK group | Back Office->Applications                  |
 
   @SEPAL2Supervisor
   @EBE000320-1630
@@ -809,10 +809,10 @@ Feature: 15 Main Menu Negative
       | TSS L2 Supervisor | Dashboards->Customer Risk Dashboard                         |
       | TSS L2 Supervisor | Dashboards->Alerts Dashboard                                |
       | TSS L2 Supervisor | Dashboards->Sanction & PEP MIS Alerts                       |
-      | TSS L2 Supervisor | Administration->Queueing and Routing->Manage Workflow Rules |
-      | TSS L2 Supervisor | Administration->Queueing and Routing->Manage Expressions    |
-      | TSS L2 Supervisor | Administration->Queueing and Routing->Import Configuration  |
-      | TSS L2 Supervisor | Administration->Queueing and Routing->Export Configuration  |
+      | TSS L2 Supervisor | Administration->Queuing and Routing->Manage Workflow Rules |
+      | TSS L2 Supervisor | Administration->Queuing and Routing->Manage Expressions    |
+      | TSS L2 Supervisor | Administration->Queuing and Routing->Import Configuration  |
+      | TSS L2 Supervisor | Administration->Queuing and Routing->Export Configuration  |
       | TSS L2 Supervisor | Administration->Auditing->Audit Configuration               |
       | TSS L2 Supervisor | Administration->Auditing->User Summary                      |
       | TSS L2 Supervisor | Administration->Auditing->Permission Analysis               |
@@ -839,56 +839,56 @@ Feature: 15 Main Menu Negative
   @EBE000320-1652
     Examples:
       | User Role                    | Menu Item                                                   |
-      | [TSS L2 Supervisor DK group] | Back Office                                                 |
-      | [TSS L2 Supervisor DK group] | Application Builder                                         |
-      | [TSS L2 Supervisor DK group] | Workflow Configurator                                       |
-      | [TSS L2 Supervisor DK group] | Watchlist Manager                                           |
-      | [TSS L2 Supervisor DK group] | Scenario Manager                                            |
-      | [TSS L2 Supervisor DK group] | Scenario Manager - AML Suspicious Activity                  |
-      | [TSS L2 Supervisor DK group] | Scenario Manager - CDD                                      |
-      | [TSS L2 Supervisor DK group] | Scenario Manager - Correspondent Banking                    |
-      | [TSS L2 Supervisor DK group] | Services Manager                                            |
-      | [TSS L2 Supervisor DK group] | Optimization                                                |
-      | [TSS L2 Supervisor DK group] | Performance procedures                                      |
-      | [TSS L2 Supervisor DK group] | Help                                                        |
-      | [TSS L2 Supervisor DK group] | My Work->My Alerts                                          |
-      | [TSS L2 Supervisor DK group] | My Work->Get Next Alert                                     |
-      | [TSS L2 Supervisor DK group] | My Work->Get Next TF Alert                                  |
-      | [TSS L2 Supervisor DK group] | My Work->My Cases                                           |
-      | [TSS L2 Supervisor DK group] | My Work->My Minor Groups                                    |
-      | [TSS L2 Supervisor DK group] | My Work->My Disclosures                                     |
-      | [TSS L2 Supervisor DK group] | Group Work->Alerting Subjects                               |
-      | [TSS L2 Supervisor DK group] | Group Work->All Minor Groups                                |
-      | [TSS L2 Supervisor DK group] | Group Work->All Disclosures                                 |
-      | [TSS L2 Supervisor DK group] | Group Work->All Cases                                       |
-      | [TSS L2 Supervisor DK group] | Dashboards->Customer Risk Dashboard                         |
-      | [TSS L2 Supervisor DK group] | Dashboards->Alerts Dashboard                                |
-      | [TSS L2 Supervisor DK group] | Dashboards->Sanction & PEP MIS Alerts                       |
-      | [TSS L2 Supervisor DK group] | Administration->Queueing and Routing->Manage Workflow Rules |
-      | [TSS L2 Supervisor DK group] | Administration->Queueing and Routing->Manage Expressions    |
-      | [TSS L2 Supervisor DK group] | Administration->Queueing and Routing->Import Configuration  |
-      | [TSS L2 Supervisor DK group] | Administration->Queueing and Routing->Export Configuration  |
-      | [TSS L2 Supervisor DK group] | Administration->Auditing->Audit Configuration               |
-      | [TSS L2 Supervisor DK group] | Administration->Auditing->User Summary                      |
-      | [TSS L2 Supervisor DK group] | Administration->Auditing->Permission Analysis               |
-      | [TSS L2 Supervisor DK group] | Administration->Auditing->Role Analysis                     |
-      | [TSS L2 Supervisor DK group] | Administration->Operations->System Metrics                  |
-      | [TSS L2 Supervisor DK group] | Administration->Operations->Server States                   |
-      | [TSS L2 Supervisor DK group] | Administration->Operations->User Activity Traces            |
-      | [TSS L2 Supervisor DK group] | Administration->Operations->Tracing Parameters              |
-      | [TSS L2 Supervisor DK group] | Administration->Operations->Database Release History        |
-      | [TSS L2 Supervisor DK group] | Administration->Operations->Login Notices                   |
-      | [TSS L2 Supervisor DK group] | Administration->Authentication                              |
-      | [TSS L2 Supervisor DK group] | Administration->User Monitoring                             |
-      | [TSS L2 Supervisor DK group] | Administration->Authorisation                               |
-      | [TSS L2 Supervisor DK group] | Administration->Security                                    |
-      | [TSS L2 Supervisor DK group] | Administration->Session Management                          |
-      | [TSS L2 Supervisor DK group] | Administration->Scheduler                                   |
-      | [TSS L2 Supervisor DK group] | Administration->Connectivity                                |
-      | [TSS L2 Supervisor DK group] | Administration->Maintenance                                 |
-      | [TSS L2 Supervisor DK group] | Administration->System                                      |
-      | [TSS L2 Supervisor DK group] | Administration->Config Management                           |
-      | [TSS L2 Supervisor DK group] | Administration->Batch Process Monitor                       |
+      | TSS L2 Supervisor DK group | Back Office                                                 |
+      | TSS L2 Supervisor DK group | Application Builder                                         |
+      | TSS L2 Supervisor DK group | Workflow Configurator                                       |
+      | TSS L2 Supervisor DK group | Watchlist Manager                                           |
+      | TSS L2 Supervisor DK group | Scenario Manager                                            |
+      | TSS L2 Supervisor DK group | Scenario Manager - AML Suspicious Activity                  |
+      | TSS L2 Supervisor DK group | Scenario Manager - CDD                                      |
+      | TSS L2 Supervisor DK group | Scenario Manager - Correspondent Banking                    |
+      | TSS L2 Supervisor DK group | Services Manager                                            |
+      | TSS L2 Supervisor DK group | Optimization                                                |
+      | TSS L2 Supervisor DK group | Performance procedures                                      |
+      | TSS L2 Supervisor DK group | Help                                                        |
+      | TSS L2 Supervisor DK group | My Work->My Alerts                                          |
+      | TSS L2 Supervisor DK group | My Work->Get Next Alert                                     |
+      | TSS L2 Supervisor DK group | My Work->Get Next TF Alert                                  |
+      | TSS L2 Supervisor DK group | My Work->My Cases                                           |
+      | TSS L2 Supervisor DK group | My Work->My Minor Groups                                    |
+      | TSS L2 Supervisor DK group | My Work->My Disclosures                                     |
+      | TSS L2 Supervisor DK group | Group Work->Alerting Subjects                               |
+      | TSS L2 Supervisor DK group | Group Work->All Minor Groups                                |
+      | TSS L2 Supervisor DK group | Group Work->All Disclosures                                 |
+      | TSS L2 Supervisor DK group | Group Work->All Cases                                       |
+      | TSS L2 Supervisor DK group | Dashboards->Customer Risk Dashboard                         |
+      | TSS L2 Supervisor DK group | Dashboards->Alerts Dashboard                                |
+      | TSS L2 Supervisor DK group | Dashboards->Sanction & PEP MIS Alerts                       |
+      | TSS L2 Supervisor DK group | Administration->Queuing and Routing->Manage Workflow Rules |
+      | TSS L2 Supervisor DK group | Administration->Queuing and Routing->Manage Expressions    |
+      | TSS L2 Supervisor DK group | Administration->Queuing and Routing->Import Configuration  |
+      | TSS L2 Supervisor DK group | Administration->Queuing and Routing->Export Configuration  |
+      | TSS L2 Supervisor DK group | Administration->Auditing->Audit Configuration               |
+      | TSS L2 Supervisor DK group | Administration->Auditing->User Summary                      |
+      | TSS L2 Supervisor DK group | Administration->Auditing->Permission Analysis               |
+      | TSS L2 Supervisor DK group | Administration->Auditing->Role Analysis                     |
+      | TSS L2 Supervisor DK group | Administration->Operations->System Metrics                  |
+      | TSS L2 Supervisor DK group | Administration->Operations->Server States                   |
+      | TSS L2 Supervisor DK group | Administration->Operations->User Activity Traces            |
+      | TSS L2 Supervisor DK group | Administration->Operations->Tracing Parameters              |
+      | TSS L2 Supervisor DK group | Administration->Operations->Database Release History        |
+      | TSS L2 Supervisor DK group | Administration->Operations->Login Notices                   |
+      | TSS L2 Supervisor DK group | Administration->Authentication                              |
+      | TSS L2 Supervisor DK group | Administration->User Monitoring                             |
+      | TSS L2 Supervisor DK group | Administration->Authorisation                               |
+      | TSS L2 Supervisor DK group | Administration->Security                                    |
+      | TSS L2 Supervisor DK group | Administration->Session Management                          |
+      | TSS L2 Supervisor DK group | Administration->Scheduler                                   |
+      | TSS L2 Supervisor DK group | Administration->Connectivity                                |
+      | TSS L2 Supervisor DK group | Administration->Maintenance                                 |
+      | TSS L2 Supervisor DK group | Administration->System                                      |
+      | TSS L2 Supervisor DK group | Administration->Config Management                           |
+      | TSS L2 Supervisor DK group | Administration->Batch Process Monitor                       |
 
   @SEPAL3SanctionInvestigator
   @EBE000320-1630
@@ -929,36 +929,36 @@ Feature: 15 Main Menu Negative
   @EBE000320-1652
     Examples:
       | User Role                                       | Menu Item                                  |
-      | [Sanctions Response Unit Investigator DK group] | Dashboards                                 |
-      | [Sanctions Response Unit Investigator DK group] | Administration                             |
-      | [Sanctions Response Unit Investigator DK group] | Application Builder                        |
-      | [Sanctions Response Unit Investigator DK group] | Workflow Configurator                      |
-      | [Sanctions Response Unit Investigator DK group] | Watchlist Manager                          |
-      | [Sanctions Response Unit Investigator DK group] | Scenario Manager                           |
-      | [Sanctions Response Unit Investigator DK group] | Scenario Manager - AML Suspicious Activity |
-      | [Sanctions Response Unit Investigator DK group] | Scenario Manager - CDD                     |
-      | [Sanctions Response Unit Investigator DK group] | Scenario Manager - Correspondent Banking   |
-      | [Sanctions Response Unit Investigator DK group] | Services Manager                           |
-      | [Sanctions Response Unit Investigator DK group] | Command And Control                        |
-      | [Sanctions Response Unit Investigator DK group] | Optimization                               |
-      | [Sanctions Response Unit Investigator DK group] | Performance procedures                     |
-      | [Sanctions Response Unit Investigator DK group] | Help                                       |
-      | [Sanctions Response Unit Investigator DK group] | My Work->My Alerts->Create Alert           |
-      | [Sanctions Response Unit Investigator DK group] | My Work->Get Next Alert                    |
-      | [Sanctions Response Unit Investigator DK group] | My Work->My Minor Groups                   |
-      | [Sanctions Response Unit Investigator DK group] | My Work->My Delegated Tasks                |
-      | [Sanctions Response Unit Investigator DK group] | My Work->My Disclosures                    |
-      | [Sanctions Response Unit Investigator DK group] | Group Work->Alerting Subjects              |
-      | [Sanctions Response Unit Investigator DK group] | Group Work->All Minor Groups               |
-      | [Sanctions Response Unit Investigator DK group] | Group Work->All Disclosures                |
-      | [Sanctions Response Unit Investigator DK group] | Back Office->Subjects->Counterparties      |
-      | [Sanctions Response Unit Investigator DK group] | Back Office->Accounts                      |
-      | [Sanctions Response Unit Investigator DK group] | Back Office->Transactions                  |
-      | [Sanctions Response Unit Investigator DK group] | Back Office->Cards                         |
-      | [Sanctions Response Unit Investigator DK group] | Back Office->Events                        |
-      | [Sanctions Response Unit Investigator DK group] | Back Office->Web Events                    |
-      | [Sanctions Response Unit Investigator DK group] | Back Office->Applications                  |
-      | [Sanctions Response Unit Investigator DK group] | My Work->Get Next TF Alert                 |
+      | Sanctions Response Unit Investigator DK group | Dashboards                                 |
+      | Sanctions Response Unit Investigator DK group | Administration                             |
+      | Sanctions Response Unit Investigator DK group | Application Builder                        |
+      | Sanctions Response Unit Investigator DK group | Workflow Configurator                      |
+      | Sanctions Response Unit Investigator DK group | Watchlist Manager                          |
+      | Sanctions Response Unit Investigator DK group | Scenario Manager                           |
+      | Sanctions Response Unit Investigator DK group | Scenario Manager - AML Suspicious Activity |
+      | Sanctions Response Unit Investigator DK group | Scenario Manager - CDD                     |
+      | Sanctions Response Unit Investigator DK group | Scenario Manager - Correspondent Banking   |
+      | Sanctions Response Unit Investigator DK group | Services Manager                           |
+      | Sanctions Response Unit Investigator DK group | Command And Control                        |
+      | Sanctions Response Unit Investigator DK group | Optimization                               |
+      | Sanctions Response Unit Investigator DK group | Performance procedures                     |
+      | Sanctions Response Unit Investigator DK group | Help                                       |
+      | Sanctions Response Unit Investigator DK group | My Work->My Alerts->Create Alert           |
+      | Sanctions Response Unit Investigator DK group | My Work->Get Next Alert                    |
+      | Sanctions Response Unit Investigator DK group | My Work->My Minor Groups                   |
+      | Sanctions Response Unit Investigator DK group | My Work->My Delegated Tasks                |
+      | Sanctions Response Unit Investigator DK group | My Work->My Disclosures                    |
+      | Sanctions Response Unit Investigator DK group | Group Work->Alerting Subjects              |
+      | Sanctions Response Unit Investigator DK group | Group Work->All Minor Groups               |
+      | Sanctions Response Unit Investigator DK group | Group Work->All Disclosures                |
+      | Sanctions Response Unit Investigator DK group | Back Office->Subjects->Counterparties      |
+      | Sanctions Response Unit Investigator DK group | Back Office->Accounts                      |
+      | Sanctions Response Unit Investigator DK group | Back Office->Transactions                  |
+      | Sanctions Response Unit Investigator DK group | Back Office->Cards                         |
+      | Sanctions Response Unit Investigator DK group | Back Office->Events                        |
+      | Sanctions Response Unit Investigator DK group | Back Office->Web Events                    |
+      | Sanctions Response Unit Investigator DK group | Back Office->Applications                  |
+      | Sanctions Response Unit Investigator DK group | My Work->Get Next TF Alert                 |
 
   @SEPAL3FraudInvestigator
   @EBE000320-1630
@@ -999,36 +999,36 @@ Feature: 15 Main Menu Negative
   @EBE000320-1652
     Examples:
       | User Role                                   | Menu Item                                  |
-      | [Fraud Response Unit Investigator DK group] | Dashboards                                 |
-      | [Fraud Response Unit Investigator DK group] | Administration                             |
-      | [Fraud Response Unit Investigator DK group] | Application Builder                        |
-      | [Fraud Response Unit Investigator DK group] | Workflow Configurator                      |
-      | [Fraud Response Unit Investigator DK group] | Watchlist Manager                          |
-      | [Fraud Response Unit Investigator DK group] | Scenario Manager                           |
-      | [Fraud Response Unit Investigator DK group] | Scenario Manager - AML Suspicious Activity |
-      | [Fraud Response Unit Investigator DK group] | Scenario Manager - CDD                     |
-      | [Fraud Response Unit Investigator DK group] | Scenario Manager - Correspondent Banking   |
-      | [Fraud Response Unit Investigator DK group] | Services Manager                           |
-      | [Fraud Response Unit Investigator DK group] | Command And Control                        |
-      | [Fraud Response Unit Investigator DK group] | Optimization                               |
-      | [Fraud Response Unit Investigator DK group] | Performance procedures                     |
-      | [Fraud Response Unit Investigator DK group] | Help                                       |
-      | [Fraud Response Unit Investigator DK group] | My Work->My Alerts->Create Alert           |
-      | [Fraud Response Unit Investigator DK group] | My Work->Get Next Alert                    |
-      | [Fraud Response Unit Investigator DK group] | My Work->My Minor Groups                   |
-      | [Fraud Response Unit Investigator DK group] | My Work->My Delegated Tasks                |
-      | [Fraud Response Unit Investigator DK group] | My Work->My Disclosures                    |
-      | [Fraud Response Unit Investigator DK group] | Group Work->Alerting Subjects              |
-      | [Fraud Response Unit Investigator DK group] | Group Work->All Minor Groups               |
-      | [Fraud Response Unit Investigator DK group] | Group Work->All Disclosures                |
-      | [Fraud Response Unit Investigator DK group] | Back Office->Subjects->Counterparties      |
-      | [Fraud Response Unit Investigator DK group] | Back Office->Accounts                      |
-      | [Fraud Response Unit Investigator DK group] | Back Office->Transactions                  |
-      | [Fraud Response Unit Investigator DK group] | Back Office->Cards                         |
-      | [Fraud Response Unit Investigator DK group] | Back Office->Events                        |
-      | [Fraud Response Unit Investigator DK group] | Back Office->Web Events                    |
-      | [Fraud Response Unit Investigator DK group] | Back Office->Applications                  |
-      | [Fraud Response Unit Investigator DK group] | My Work->Get Next TF Alert                 |
+      | Fraud Response Unit Investigator DK group | Dashboards                                 |
+      | Fraud Response Unit Investigator DK group | Administration                             |
+      | Fraud Response Unit Investigator DK group | Application Builder                        |
+      | Fraud Response Unit Investigator DK group | Workflow Configurator                      |
+      | Fraud Response Unit Investigator DK group | Watchlist Manager                          |
+      | Fraud Response Unit Investigator DK group | Scenario Manager                           |
+      | Fraud Response Unit Investigator DK group | Scenario Manager - AML Suspicious Activity |
+      | Fraud Response Unit Investigator DK group | Scenario Manager - CDD                     |
+      | Fraud Response Unit Investigator DK group | Scenario Manager - Correspondent Banking   |
+      | Fraud Response Unit Investigator DK group | Services Manager                           |
+      | Fraud Response Unit Investigator DK group | Command And Control                        |
+      | Fraud Response Unit Investigator DK group | Optimization                               |
+      | Fraud Response Unit Investigator DK group | Performance procedures                     |
+      | Fraud Response Unit Investigator DK group | Help                                       |
+      | Fraud Response Unit Investigator DK group | My Work->My Alerts->Create Alert           |
+      | Fraud Response Unit Investigator DK group | My Work->Get Next Alert                    |
+      | Fraud Response Unit Investigator DK group | My Work->My Minor Groups                   |
+      | Fraud Response Unit Investigator DK group | My Work->My Delegated Tasks                |
+      | Fraud Response Unit Investigator DK group | My Work->My Disclosures                    |
+      | Fraud Response Unit Investigator DK group | Group Work->Alerting Subjects              |
+      | Fraud Response Unit Investigator DK group | Group Work->All Minor Groups               |
+      | Fraud Response Unit Investigator DK group | Group Work->All Disclosures                |
+      | Fraud Response Unit Investigator DK group | Back Office->Subjects->Counterparties      |
+      | Fraud Response Unit Investigator DK group | Back Office->Accounts                      |
+      | Fraud Response Unit Investigator DK group | Back Office->Transactions                  |
+      | Fraud Response Unit Investigator DK group | Back Office->Cards                         |
+      | Fraud Response Unit Investigator DK group | Back Office->Events                        |
+      | Fraud Response Unit Investigator DK group | Back Office->Web Events                    |
+      | Fraud Response Unit Investigator DK group | Back Office->Applications                  |
+      | Fraud Response Unit Investigator DK group | My Work->Get Next TF Alert                 |
 
   @SEPAL3SanctionTrainee
   @EBE000320-1630
@@ -1069,36 +1069,36 @@ Feature: 15 Main Menu Negative
   @EBE000320-1652
     Examples:
       | User Role                          | Menu Item                                  |
-      | [TSS L3 Sanction Trainee DK group] | Dashboards                                 |
-      | [TSS L3 Sanction Trainee DK group] | Administration                             |
-      | [TSS L3 Sanction Trainee DK group] | Application Builder                        |
-      | [TSS L3 Sanction Trainee DK group] | Workflow Configurator                      |
-      | [TSS L3 Sanction Trainee DK group] | Watchlist Manager                          |
-      | [TSS L3 Sanction Trainee DK group] | Scenario Manager                           |
-      | [TSS L3 Sanction Trainee DK group] | Scenario Manager - AML Suspicious Activity |
-      | [TSS L3 Sanction Trainee DK group] | Scenario Manager - CDD                     |
-      | [TSS L3 Sanction Trainee DK group] | Scenario Manager - Correspondent Banking   |
-      | [TSS L3 Sanction Trainee DK group] | Services Manager                           |
-      | [TSS L3 Sanction Trainee DK group] | Command And Control                        |
-      | [TSS L3 Sanction Trainee DK group] | Optimization                               |
-      | [TSS L3 Sanction Trainee DK group] | Performance procedures                     |
-      | [TSS L3 Sanction Trainee DK group] | Help                                       |
-      | [TSS L3 Sanction Trainee DK group] | My Work->My Alerts->Create Alert           |
-      | [TSS L3 Sanction Trainee DK group] | My Work->Get Next Alert                    |
-      | [TSS L3 Sanction Trainee DK group] | My Work->My Minor Groups                   |
-      | [TSS L3 Sanction Trainee DK group] | My Work->My Delegated Tasks                |
-      | [TSS L3 Sanction Trainee DK group] | My Work->My Disclosures                    |
-      | [TSS L3 Sanction Trainee DK group] | Group Work->Alerting Subjects              |
-      | [TSS L3 Sanction Trainee DK group] | Group Work->All Minor Groups               |
-      | [TSS L3 Sanction Trainee DK group] | Group Work->All Disclosures                |
-      | [TSS L3 Sanction Trainee DK group] | Back Office->Subjects->Counterparties      |
-      | [TSS L3 Sanction Trainee DK group] | Back Office->Accounts                      |
-      | [TSS L3 Sanction Trainee DK group] | Back Office->Transactions                  |
-      | [TSS L3 Sanction Trainee DK group] | Back Office->Cards                         |
-      | [TSS L3 Sanction Trainee DK group] | Back Office->Events                        |
-      | [TSS L3 Sanction Trainee DK group] | Back Office->Web Events                    |
-      | [TSS L3 Sanction Trainee DK group] | Back Office->Applications                  |
-      | [TSS L3 Sanction Trainee DK group] | My Work->Get Next TF Alert                 |
+      | TSS L3 Sanction Trainee DK group | Dashboards                                 |
+      | TSS L3 Sanction Trainee DK group | Administration                             |
+      | TSS L3 Sanction Trainee DK group | Application Builder                        |
+      | TSS L3 Sanction Trainee DK group | Workflow Configurator                      |
+      | TSS L3 Sanction Trainee DK group | Watchlist Manager                          |
+      | TSS L3 Sanction Trainee DK group | Scenario Manager                           |
+      | TSS L3 Sanction Trainee DK group | Scenario Manager - AML Suspicious Activity |
+      | TSS L3 Sanction Trainee DK group | Scenario Manager - CDD                     |
+      | TSS L3 Sanction Trainee DK group | Scenario Manager - Correspondent Banking   |
+      | TSS L3 Sanction Trainee DK group | Services Manager                           |
+      | TSS L3 Sanction Trainee DK group | Command And Control                        |
+      | TSS L3 Sanction Trainee DK group | Optimization                               |
+      | TSS L3 Sanction Trainee DK group | Performance procedures                     |
+      | TSS L3 Sanction Trainee DK group | Help                                       |
+      | TSS L3 Sanction Trainee DK group | My Work->My Alerts->Create Alert           |
+      | TSS L3 Sanction Trainee DK group | My Work->Get Next Alert                    |
+      | TSS L3 Sanction Trainee DK group | My Work->My Minor Groups                   |
+      | TSS L3 Sanction Trainee DK group | My Work->My Delegated Tasks                |
+      | TSS L3 Sanction Trainee DK group | My Work->My Disclosures                    |
+      | TSS L3 Sanction Trainee DK group | Group Work->Alerting Subjects              |
+      | TSS L3 Sanction Trainee DK group | Group Work->All Minor Groups               |
+      | TSS L3 Sanction Trainee DK group | Group Work->All Disclosures                |
+      | TSS L3 Sanction Trainee DK group | Back Office->Subjects->Counterparties      |
+      | TSS L3 Sanction Trainee DK group | Back Office->Accounts                      |
+      | TSS L3 Sanction Trainee DK group | Back Office->Transactions                  |
+      | TSS L3 Sanction Trainee DK group | Back Office->Cards                         |
+      | TSS L3 Sanction Trainee DK group | Back Office->Events                        |
+      | TSS L3 Sanction Trainee DK group | Back Office->Web Events                    |
+      | TSS L3 Sanction Trainee DK group | Back Office->Applications                  |
+      | TSS L3 Sanction Trainee DK group | My Work->Get Next TF Alert                 |
 
   @SEPAL3FraudTrainee
   @EBE000320-1630
@@ -1139,36 +1139,36 @@ Feature: 15 Main Menu Negative
   @EBE000320-1652
     Examples:
       | User Role                       | Menu Item                                  |
-      | [TSS L3 Fraud Trainee DK group] | Dashboards                                 |
-      | [TSS L3 Fraud Trainee DK group] | Administration                             |
-      | [TSS L3 Fraud Trainee DK group] | Application Builder                        |
-      | [TSS L3 Fraud Trainee DK group] | Workflow Configurator                      |
-      | [TSS L3 Fraud Trainee DK group] | Watchlist Manager                          |
-      | [TSS L3 Fraud Trainee DK group] | Scenario Manager                           |
-      | [TSS L3 Fraud Trainee DK group] | Scenario Manager - AML Suspicious Activity |
-      | [TSS L3 Fraud Trainee DK group] | Scenario Manager - CDD                     |
-      | [TSS L3 Fraud Trainee DK group] | Scenario Manager - Correspondent Banking   |
-      | [TSS L3 Fraud Trainee DK group] | Services Manager                           |
-      | [TSS L3 Fraud Trainee DK group] | Command And Control                        |
-      | [TSS L3 Fraud Trainee DK group] | Optimization                               |
-      | [TSS L3 Fraud Trainee DK group] | Performance procedures                     |
-      | [TSS L3 Fraud Trainee DK group] | Help                                       |
-      | [TSS L3 Fraud Trainee DK group] | My Work->My Alerts->Create Alert           |
-      | [TSS L3 Fraud Trainee DK group] | My Work->Get Next Alert                    |
-      | [TSS L3 Fraud Trainee DK group] | My Work->My Minor Groups                   |
-      | [TSS L3 Fraud Trainee DK group] | My Work->My Delegated Tasks                |
-      | [TSS L3 Fraud Trainee DK group] | My Work->My Disclosures                    |
-      | [TSS L3 Fraud Trainee DK group] | Group Work->Alerting Subjects              |
-      | [TSS L3 Fraud Trainee DK group] | Group Work->All Minor Groups               |
-      | [TSS L3 Fraud Trainee DK group] | Group Work->All Disclosures                |
-      | [TSS L3 Fraud Trainee DK group] | Back Office->Subjects->Counterparties      |
-      | [TSS L3 Fraud Trainee DK group] | Back Office->Accounts                      |
-      | [TSS L3 Fraud Trainee DK group] | Back Office->Transactions                  |
-      | [TSS L3 Fraud Trainee DK group] | Back Office->Cards                         |
-      | [TSS L3 Fraud Trainee DK group] | Back Office->Events                        |
-      | [TSS L3 Fraud Trainee DK group] | Back Office->Web Events                    |
-      | [TSS L3 Fraud Trainee DK group] | Back Office->Applications                  |
-      | [TSS L3 Fraud Trainee DK group] | My Work->Get Next TF Alert                 |
+      | TSS L3 Fraud Trainee DK group | Dashboards                                 |
+      | TSS L3 Fraud Trainee DK group | Administration                             |
+      | TSS L3 Fraud Trainee DK group | Application Builder                        |
+      | TSS L3 Fraud Trainee DK group | Workflow Configurator                      |
+      | TSS L3 Fraud Trainee DK group | Watchlist Manager                          |
+      | TSS L3 Fraud Trainee DK group | Scenario Manager                           |
+      | TSS L3 Fraud Trainee DK group | Scenario Manager - AML Suspicious Activity |
+      | TSS L3 Fraud Trainee DK group | Scenario Manager - CDD                     |
+      | TSS L3 Fraud Trainee DK group | Scenario Manager - Correspondent Banking   |
+      | TSS L3 Fraud Trainee DK group | Services Manager                           |
+      | TSS L3 Fraud Trainee DK group | Command And Control                        |
+      | TSS L3 Fraud Trainee DK group | Optimization                               |
+      | TSS L3 Fraud Trainee DK group | Performance procedures                     |
+      | TSS L3 Fraud Trainee DK group | Help                                       |
+      | TSS L3 Fraud Trainee DK group | My Work->My Alerts->Create Alert           |
+      | TSS L3 Fraud Trainee DK group | My Work->Get Next Alert                    |
+      | TSS L3 Fraud Trainee DK group | My Work->My Minor Groups                   |
+      | TSS L3 Fraud Trainee DK group | My Work->My Delegated Tasks                |
+      | TSS L3 Fraud Trainee DK group | My Work->My Disclosures                    |
+      | TSS L3 Fraud Trainee DK group | Group Work->Alerting Subjects              |
+      | TSS L3 Fraud Trainee DK group | Group Work->All Minor Groups               |
+      | TSS L3 Fraud Trainee DK group | Group Work->All Disclosures                |
+      | TSS L3 Fraud Trainee DK group | Back Office->Subjects->Counterparties      |
+      | TSS L3 Fraud Trainee DK group | Back Office->Accounts                      |
+      | TSS L3 Fraud Trainee DK group | Back Office->Transactions                  |
+      | TSS L3 Fraud Trainee DK group | Back Office->Cards                         |
+      | TSS L3 Fraud Trainee DK group | Back Office->Events                        |
+      | TSS L3 Fraud Trainee DK group | Back Office->Web Events                    |
+      | TSS L3 Fraud Trainee DK group | Back Office->Applications                  |
+      | TSS L3 Fraud Trainee DK group | My Work->Get Next TF Alert                 |
 
   @SEPAL3Supervisor
   @EBE000320-1630
@@ -1199,10 +1199,10 @@ Feature: 15 Main Menu Negative
       | TSS L3 Supervisor | Dashboards->Customer Risk Dashboard                         |
       | TSS L3 Supervisor | Dashboards->Alerts Dashboard                                |
       | TSS L3 Supervisor | Dashboards->Sanction & PEP MIS Alerts                       |
-      | TSS L3 Supervisor | Administration->Queueing and Routing->Manage Workflow Rules |
-      | TSS L3 Supervisor | Administration->Queueing and Routing->Manage Expressions    |
-      | TSS L3 Supervisor | Administration->Queueing and Routing->Import Configuration  |
-      | TSS L3 Supervisor | Administration->Queueing and Routing->Export Configuration  |
+      | TSS L3 Supervisor | Administration->Queuing and Routing->Manage Workflow Rules |
+      | TSS L3 Supervisor | Administration->Queuing and Routing->Manage Expressions    |
+      | TSS L3 Supervisor | Administration->Queuing and Routing->Import Configuration  |
+      | TSS L3 Supervisor | Administration->Queuing and Routing->Export Configuration  |
       | TSS L3 Supervisor | Administration->Auditing->Audit Configuration               |
       | TSS L3 Supervisor | Administration->Auditing->User Summary                      |
       | TSS L3 Supervisor | Administration->Auditing->Permission Analysis               |
@@ -1229,83 +1229,83 @@ Feature: 15 Main Menu Negative
   @EBE000320-1652
     Examples:
       | User Role                    | Menu Item                                                   |
-      | [TSS L3 Supervisor DK group] | Back Office                                                 |
-      | [TSS L3 Supervisor DK group] | Application Builder                                         |
-      | [TSS L3 Supervisor DK group] | Workflow Configurator                                       |
-      | [TSS L3 Supervisor DK group] | Watchlist Manager                                           |
-      | [TSS L3 Supervisor DK group] | Scenario Manager                                            |
-      | [TSS L3 Supervisor DK group] | Scenario Manager - AML Suspicious Activity                  |
-      | [TSS L3 Supervisor DK group] | Scenario Manager - CDD                                      |
-      | [TSS L3 Supervisor DK group] | Scenario Manager - Correspondent Banking                    |
-      | [TSS L3 Supervisor DK group] | Services Manager                                            |
-      | [TSS L3 Supervisor DK group] | Optimization                                                |
-      | [TSS L3 Supervisor DK group] | Performance procedures                                      |
-      | [TSS L3 Supervisor DK group] | Help                                                        |
-      | [TSS L3 Supervisor DK group] | My Work->My Alerts                                          |
-      | [TSS L3 Supervisor DK group] | My Work->Get Next Alert                                     |
-      | [TSS L3 Supervisor DK group] | My Work->Get Next TF Alert                                  |
-      | [TSS L3 Supervisor DK group] | My Work->My Cases                                           |
-      | [TSS L3 Supervisor DK group] | My Work->My Minor Groups                                    |
-      | [TSS L3 Supervisor DK group] | My Work->My Disclosures                                     |
-      | [TSS L3 Supervisor DK group] | Group Work->Alerting Subjects                               |
-      | [TSS L3 Supervisor DK group] | Group Work->All Minor Groups                                |
-      | [TSS L3 Supervisor DK group] | Group Work->All Disclosures                                 |
-      | [TSS L3 Supervisor DK group] | Group Work->All Cases                                       |
-      | [TSS L3 Supervisor DK group] | Dashboards->Customer Risk Dashboard                         |
-      | [TSS L3 Supervisor DK group] | Dashboards->Alerts Dashboard                                |
-      | [TSS L3 Supervisor DK group] | Dashboards->Sanction & PEP MIS Alerts                       |
-      | [TSS L3 Supervisor DK group] | Administration->Queueing and Routing->Manage Workflow Rules |
-      | [TSS L3 Supervisor DK group] | Administration->Queueing and Routing->Manage Expressions    |
-      | [TSS L3 Supervisor DK group] | Administration->Queueing and Routing->Import Configuration  |
-      | [TSS L3 Supervisor DK group] | Administration->Queueing and Routing->Export Configuration  |
-      | [TSS L3 Supervisor DK group] | Administration->Auditing->Audit Configuration               |
-      | [TSS L3 Supervisor DK group] | Administration->Auditing->User Summary                      |
-      | [TSS L3 Supervisor DK group] | Administration->Auditing->Permission Analysis               |
-      | [TSS L3 Supervisor DK group] | Administration->Auditing->Role Analysis                     |
-      | [TSS L3 Supervisor DK group] | Administration->Operations->System Metrics                  |
-      | [TSS L3 Supervisor DK group] | Administration->Operations->Server States                   |
-      | [TSS L3 Supervisor DK group] | Administration->Operations->User Activity Traces            |
-      | [TSS L3 Supervisor DK group] | Administration->Operations->Tracing Parameters              |
-      | [TSS L3 Supervisor DK group] | Administration->Operations->Database Release History        |
-      | [TSS L3 Supervisor DK group] | Administration->Operations->Login Notices                   |
-      | [TSS L3 Supervisor DK group] | Administration->Authentication                              |
-      | [TSS L3 Supervisor DK group] | Administration->User Monitoring                             |
-      | [TSS L3 Supervisor DK group] | Administration->Authorisation                               |
-      | [TSS L3 Supervisor DK group] | Administration->Security                                    |
-      | [TSS L3 Supervisor DK group] | Administration->Session Management                          |
-      | [TSS L3 Supervisor DK group] | Administration->Scheduler                                   |
-      | [TSS L3 Supervisor DK group] | Administration->Connectivity                                |
-      | [TSS L3 Supervisor DK group] | Administration->Maintenance                                 |
-      | [TSS L3 Supervisor DK group] | Administration->System                                      |
-      | [TSS L3 Supervisor DK group] | Administration->Config Management                           |
-      | [TSS L3 Supervisor DK group] | Administration->Batch Process Monitor                       |
+      | TSS L3 Supervisor DK group | Back Office                                                 |
+      | TSS L3 Supervisor DK group | Application Builder                                         |
+      | TSS L3 Supervisor DK group | Workflow Configurator                                       |
+      | TSS L3 Supervisor DK group | Watchlist Manager                                           |
+      | TSS L3 Supervisor DK group | Scenario Manager                                            |
+      | TSS L3 Supervisor DK group | Scenario Manager - AML Suspicious Activity                  |
+      | TSS L3 Supervisor DK group | Scenario Manager - CDD                                      |
+      | TSS L3 Supervisor DK group | Scenario Manager - Correspondent Banking                    |
+      | TSS L3 Supervisor DK group | Services Manager                                            |
+      | TSS L3 Supervisor DK group | Optimization                                                |
+      | TSS L3 Supervisor DK group | Performance procedures                                      |
+      | TSS L3 Supervisor DK group | Help                                                        |
+      | TSS L3 Supervisor DK group | My Work->My Alerts                                          |
+      | TSS L3 Supervisor DK group | My Work->Get Next Alert                                     |
+      | TSS L3 Supervisor DK group | My Work->Get Next TF Alert                                  |
+      | TSS L3 Supervisor DK group | My Work->My Cases                                           |
+      | TSS L3 Supervisor DK group | My Work->My Minor Groups                                    |
+      | TSS L3 Supervisor DK group | My Work->My Disclosures                                     |
+      | TSS L3 Supervisor DK group | Group Work->Alerting Subjects                               |
+      | TSS L3 Supervisor DK group | Group Work->All Minor Groups                                |
+      | TSS L3 Supervisor DK group | Group Work->All Disclosures                                 |
+      | TSS L3 Supervisor DK group | Group Work->All Cases                                       |
+      | TSS L3 Supervisor DK group | Dashboards->Customer Risk Dashboard                         |
+      | TSS L3 Supervisor DK group | Dashboards->Alerts Dashboard                                |
+      | TSS L3 Supervisor DK group | Dashboards->Sanction & PEP MIS Alerts                       |
+      | TSS L3 Supervisor DK group | Administration->Queuing and Routing->Manage Workflow Rules |
+      | TSS L3 Supervisor DK group | Administration->Queuing and Routing->Manage Expressions    |
+      | TSS L3 Supervisor DK group | Administration->Queuing and Routing->Import Configuration  |
+      | TSS L3 Supervisor DK group | Administration->Queuing and Routing->Export Configuration  |
+      | TSS L3 Supervisor DK group | Administration->Auditing->Audit Configuration               |
+      | TSS L3 Supervisor DK group | Administration->Auditing->User Summary                      |
+      | TSS L3 Supervisor DK group | Administration->Auditing->Permission Analysis               |
+      | TSS L3 Supervisor DK group | Administration->Auditing->Role Analysis                     |
+      | TSS L3 Supervisor DK group | Administration->Operations->System Metrics                  |
+      | TSS L3 Supervisor DK group | Administration->Operations->Server States                   |
+      | TSS L3 Supervisor DK group | Administration->Operations->User Activity Traces            |
+      | TSS L3 Supervisor DK group | Administration->Operations->Tracing Parameters              |
+      | TSS L3 Supervisor DK group | Administration->Operations->Database Release History        |
+      | TSS L3 Supervisor DK group | Administration->Operations->Login Notices                   |
+      | TSS L3 Supervisor DK group | Administration->Authentication                              |
+      | TSS L3 Supervisor DK group | Administration->User Monitoring                             |
+      | TSS L3 Supervisor DK group | Administration->Authorisation                               |
+      | TSS L3 Supervisor DK group | Administration->Security                                    |
+      | TSS L3 Supervisor DK group | Administration->Session Management                          |
+      | TSS L3 Supervisor DK group | Administration->Scheduler                                   |
+      | TSS L3 Supervisor DK group | Administration->Connectivity                                |
+      | TSS L3 Supervisor DK group | Administration->Maintenance                                 |
+      | TSS L3 Supervisor DK group | Administration->System                                      |
+      | TSS L3 Supervisor DK group | Administration->Config Management                           |
+      | TSS L3 Supervisor DK group | Administration->Batch Process Monitor                       |
 
   @WLMManualScreening
   @EBE000320-1630
     Examples:
       | User Role              | Menu Item                                  |
-      | [WLM Manual Screening] | My Work                                    |
-      | [WLM Manual Screening] | Group Work                                 |
-      | [WLM Manual Screening] | Back Office                                |
-      | [WLM Manual Screening] | Dashboards                                 |
-      | [WLM Manual Screening] | Administration                             |
-      | [WLM Manual Screening] | Application Builder                        |
-      | [WLM Manual Screening] | Workflow Configurator                      |
-      | [WLM Manual Screening] | Scenario Manager                           |
-      | [WLM Manual Screening] | Scenario Manager - AML Suspicious Activity |
-      | [WLM Manual Screening] | Scenario Manager - CDD                     |
-      | [WLM Manual Screening] | Scenario Manager - Correspondent Banking   |
-      | [WLM Manual Screening] | Services Manager                           |
-      | [WLM Manual Screening] | Command And Control                        |
-      | [WLM Manual Screening] | Optimization                               |
-      | [WLM Manual Screening] | Performance procedures                     |
-      | [WLM Manual Screening] | Help                                       |
-      | [WLM Manual Screening] | Watchlist Manager->Lists                   |
-      | [WLM Manual Screening] | Watchlist Manager->Administration          |
-      | [WLM Manual Screening] | Watchlist Manager->Business Areas          |
-      | [WLM Manual Screening] | Watchlist Manager->Processing              |
-      | [WLM Manual Screening] | Watchlist Manager->Match Exclusion         |
-      | [WLM Manual Screening] | Watchlist Manager->Email Admin Table       |
+      | WLM Manual Screening | My Work                                    |
+      | WLM Manual Screening | Group Work                                 |
+      | WLM Manual Screening | Back Office                                |
+      | WLM Manual Screening | Dashboards                                 |
+      | WLM Manual Screening | Administration                             |
+      | WLM Manual Screening | Application Builder                        |
+      | WLM Manual Screening | Workflow Configurator                      |
+      | WLM Manual Screening | Scenario Manager                           |
+      | WLM Manual Screening | Scenario Manager - AML Suspicious Activity |
+      | WLM Manual Screening | Scenario Manager - CDD                     |
+      | WLM Manual Screening | Scenario Manager - Correspondent Banking   |
+      | WLM Manual Screening | Services Manager                           |
+      | WLM Manual Screening | Command And Control                        |
+      | WLM Manual Screening | Optimization                               |
+      | WLM Manual Screening | Performance procedures                     |
+      | WLM Manual Screening | Help                                       |
+      | WLM Manual Screening | Watchlist Manager->Lists                   |
+      | WLM Manual Screening | Watchlist Manager->Administration          |
+      | WLM Manual Screening | Watchlist Manager->Business Areas          |
+      | WLM Manual Screening | Watchlist Manager->Processing              |
+      | WLM Manual Screening | Watchlist Manager->Match Exclusion         |
+      | WLM Manual Screening | Watchlist Manager->Email Admin Table       |
 
   @WatchlistAdministrator
   @EBE000320-1630
@@ -1467,98 +1467,98 @@ Feature: 15 Main Menu Negative
   @SEPAInternationalUnitsInvestigatorCN
     Examples:
       | User Role                                   | Menu Item                                            |
-      | [International Units Investigator CN group] | Workflow Configurator                                |
-      | [International Units Investigator CN group] | Watchlist Manager                                    |
-      | [International Units Investigator CN group] | Scenario Manager                                     |
-      | [International Units Investigator CN group] | Scenario Manager - AML Suspicious Activity           |
-      | [International Units Investigator CN group] | Scenario Manager - CDD                               |
-      | [International Units Investigator CN group] | Scenario Manager - Correspondent Banking             |
-      | [International Units Investigator CN group] | Services Manager                                     |
-      | [International Units Investigator CN group] | Optimization                                         |
-      | [International Units Investigator CN group] | Performance procedures                               |
-      | [International Units Investigator CN group] | Help                                                 |
-      | [International Units Investigator CN group] | My Work->My Alerts->Create Alert                     |
-      | [International Units Investigator CN group] | My Work->Get Next TF Alert                           |
-      | [International Units Investigator CN group] | My Work->My Minor Groups                             |
-      | [International Units Investigator CN group] | Group Work->Alerting Subjects                        |
-      | [International Units Investigator CN group] | Group Work->All Minor Groups                         |
-      | [International Units Investigator CN group] | Back Office->Accounts                                |
-      | [International Units Investigator CN group] | Back Office->Transactions                            |
-      | [International Units Investigator CN group] | Back Office->Cards                                   |
-      | [International Units Investigator CN group] | Back Office->Events                                  |
-      | [International Units Investigator CN group] | Dashboards->Customer Risk Dashboard                  |
-      | [International Units Investigator CN group] | Dashboards->Alert Dashboard                          |
-      | [International Units Investigator CN group] | Dashboards->Sanction & PEP MIS Alerts                |
-      | [International Units Investigator CN group] | Administration->Queueing and Routing                 |
-      | [International Units Investigator CN group] | Administration->Auditing->Audit Log Search           |
-      | [International Units Investigator CN group] | Administration->Auditing->Audit Configuration        |
-      | [International Units Investigator CN group] | Administration->Auditing->User Summary               |
-      | [International Units Investigator CN group] | Administration->Auditing->Permission Analysis        |
-      | [International Units Investigator CN group] | Administration->Auditing->Role Analysis              |
-      | [International Units Investigator CN group] | Administration->Operations->System Metrics           |
-      | [International Units Investigator CN group] | Administration->Operations->Server States            |
-      | [International Units Investigator CN group] | Administration->Operations->User Activity Traces     |
-      | [International Units Investigator CN group] | Administration->Operations->Tracing Parameters       |
-      | [International Units Investigator CN group] | Administration->Operations->Database Release History |
-      | [International Units Investigator CN group] | Administration->Operations->Login Notices            |
-      | [International Units Investigator CN group] | Administration->Authentication                       |
-      | [International Units Investigator CN group] | Administration->User Monitoring                      |
-      | [International Units Investigator CN group] | Administration->Authorisation                        |
-      | [International Units Investigator CN group] | Administration->Security                             |
-      | [International Units Investigator CN group] | Administration->Session Management                   |
-      | [International Units Investigator CN group] | Administration->Scheduler                            |
-      | [International Units Investigator CN group] | Administration->Connectivity                         |
-      | [International Units Investigator CN group] | Administration->Maintenance                          |
-      | [International Units Investigator CN group] | Administration->System                               |
-      | [International Units Investigator CN group] | Administration->Config Management                    |
-      | [International Units Investigator CN group] | Administration->Batch Process Monitor                |
+      | International Units Investigator CN group | Workflow Configurator                                |
+      | International Units Investigator CN group | Watchlist Manager                                    |
+      | International Units Investigator CN group | Scenario Manager                                     |
+      | International Units Investigator CN group | Scenario Manager - AML Suspicious Activity           |
+      | International Units Investigator CN group | Scenario Manager - CDD                               |
+      | International Units Investigator CN group | Scenario Manager - Correspondent Banking             |
+      | International Units Investigator CN group | Services Manager                                     |
+      | International Units Investigator CN group | Optimization                                         |
+      | International Units Investigator CN group | Performance procedures                               |
+      | International Units Investigator CN group | Help                                                 |
+      | International Units Investigator CN group | My Work->My Alerts->Create Alert                     |
+      | International Units Investigator CN group | My Work->Get Next TF Alert                           |
+      | International Units Investigator CN group | My Work->My Minor Groups                             |
+      | International Units Investigator CN group | Group Work->Alerting Subjects                        |
+      | International Units Investigator CN group | Group Work->All Minor Groups                         |
+      | International Units Investigator CN group | Back Office->Accounts                                |
+      | International Units Investigator CN group | Back Office->Transactions                            |
+      | International Units Investigator CN group | Back Office->Cards                                   |
+      | International Units Investigator CN group | Back Office->Events                                  |
+      | International Units Investigator CN group | Dashboards->Customer Risk Dashboard                  |
+      | International Units Investigator CN group | Dashboards->Alert Dashboard                          |
+      | International Units Investigator CN group | Dashboards->Sanction & PEP MIS Alerts                |
+      | International Units Investigator CN group | Administration->Queuing and Routing                 |
+      | International Units Investigator CN group | Administration->Auditing->Audit Log Search           |
+      | International Units Investigator CN group | Administration->Auditing->Audit Configuration        |
+      | International Units Investigator CN group | Administration->Auditing->User Summary               |
+      | International Units Investigator CN group | Administration->Auditing->Permission Analysis        |
+      | International Units Investigator CN group | Administration->Auditing->Role Analysis              |
+      | International Units Investigator CN group | Administration->Operations->System Metrics           |
+      | International Units Investigator CN group | Administration->Operations->Server States            |
+      | International Units Investigator CN group | Administration->Operations->User Activity Traces     |
+      | International Units Investigator CN group | Administration->Operations->Tracing Parameters       |
+      | International Units Investigator CN group | Administration->Operations->Database Release History |
+      | International Units Investigator CN group | Administration->Operations->Login Notices            |
+      | International Units Investigator CN group | Administration->Authentication                       |
+      | International Units Investigator CN group | Administration->User Monitoring                      |
+      | International Units Investigator CN group | Administration->Authorisation                        |
+      | International Units Investigator CN group | Administration->Security                             |
+      | International Units Investigator CN group | Administration->Session Management                   |
+      | International Units Investigator CN group | Administration->Scheduler                            |
+      | International Units Investigator CN group | Administration->Connectivity                         |
+      | International Units Investigator CN group | Administration->Maintenance                          |
+      | International Units Investigator CN group | Administration->System                               |
+      | International Units Investigator CN group | Administration->Config Management                    |
+      | International Units Investigator CN group | Administration->Batch Process Monitor                |
 
   @EBE000320-1652
   @SEPAInternationalUnitsInvestigatorGB
     Examples:
       | User Role                                   | Menu Item                                            |
-      | [International Units Investigator GB group] | Workflow Configurator                                |
-      | [International Units Investigator GB group] | Watchlist Manager                                    |
-      | [International Units Investigator GB group] | Scenario Manager                                     |
-      | [International Units Investigator GB group] | Scenario Manager - AML Suspicious Activity           |
-      | [International Units Investigator GB group] | Scenario Manager - CDD                               |
-      | [International Units Investigator GB group] | Scenario Manager - Correspondent Banking             |
-      | [International Units Investigator GB group] | Services Manager                                     |
-      | [International Units Investigator GB group] | Optimization                                         |
-      | [International Units Investigator GB group] | Performance procedures                               |
-      | [International Units Investigator GB group] | Help                                                 |
-      | [International Units Investigator GB group] | My Work->My Alerts->Create Alert                     |
-      | [International Units Investigator GB group] | My Work->Get Next TF Alert                           |
-      | [International Units Investigator GB group] | My Work->My Minor Groups                             |
-      | [International Units Investigator GB group] | Group Work->Alerting Subjects                        |
-      | [International Units Investigator GB group] | Group Work->All Minor Groups                         |
-      | [International Units Investigator GB group] | Back Office->Accounts                                |
-      | [International Units Investigator GB group] | Back Office->Transactions                            |
-      | [International Units Investigator GB group] | Back Office->Cards                                   |
-      | [International Units Investigator GB group] | Back Office->Events                                  |
-      | [International Units Investigator GB group] | Dashboards->Customer Risk Dashboard                  |
-      | [International Units Investigator GB group] | Dashboards->Alert Dashboard                          |
-      | [International Units Investigator GB group] | Dashboards->Sanction & PEP MIS Alerts                |
-      | [International Units Investigator GB group] | Administration->Queueing and Routing                 |
-      | [International Units Investigator GB group] | Administration->Auditing->Audit Log Search           |
-      | [International Units Investigator GB group] | Administration->Auditing->Audit Configuration        |
-      | [International Units Investigator GB group] | Administration->Auditing->User Summary               |
-      | [International Units Investigator GB group] | Administration->Auditing->Permission Analysis        |
-      | [International Units Investigator GB group] | Administration->Auditing->Role Analysis              |
-      | [International Units Investigator GB group] | Administration->Operations->System Metrics           |
-      | [International Units Investigator GB group] | Administration->Operations->Server States            |
-      | [International Units Investigator GB group] | Administration->Operations->User Activity Traces     |
-      | [International Units Investigator GB group] | Administration->Operations->Tracing Parameters       |
-      | [International Units Investigator GB group] | Administration->Operations->Database Release History |
-      | [International Units Investigator GB group] | Administration->Operations->Login Notices            |
-      | [International Units Investigator GB group] | Administration->Authentication                       |
-      | [International Units Investigator GB group] | Administration->User Monitoring                      |
-      | [International Units Investigator GB group] | Administration->Authorisation                        |
-      | [International Units Investigator GB group] | Administration->Security                             |
-      | [International Units Investigator GB group] | Administration->Session Management                   |
-      | [International Units Investigator GB group] | Administration->Scheduler                            |
-      | [International Units Investigator GB group] | Administration->Connectivity                         |
-      | [International Units Investigator GB group] | Administration->Maintenance                          |
-      | [International Units Investigator GB group] | Administration->System                               |
-      | [International Units Investigator GB group] | Administration->Config Management                    |
-      | [International Units Investigator GB group] | Administration->Batch Process Monitor                |
+      | International Units Investigator GB group | Workflow Configurator                                |
+      | International Units Investigator GB group | Watchlist Manager                                    |
+      | International Units Investigator GB group | Scenario Manager                                     |
+      | International Units Investigator GB group | Scenario Manager - AML Suspicious Activity           |
+      | International Units Investigator GB group | Scenario Manager - CDD                               |
+      | International Units Investigator GB group | Scenario Manager - Correspondent Banking             |
+      | International Units Investigator GB group | Services Manager                                     |
+      | International Units Investigator GB group | Optimization                                         |
+      | International Units Investigator GB group | Performance procedures                               |
+      | International Units Investigator GB group | Help                                                 |
+      | International Units Investigator GB group | My Work->My Alerts->Create Alert                     |
+      | International Units Investigator GB group | My Work->Get Next TF Alert                           |
+      | International Units Investigator GB group | My Work->My Minor Groups                             |
+      | International Units Investigator GB group | Group Work->Alerting Subjects                        |
+      | International Units Investigator GB group | Group Work->All Minor Groups                         |
+      | International Units Investigator GB group | Back Office->Accounts                                |
+      | International Units Investigator GB group | Back Office->Transactions                            |
+      | International Units Investigator GB group | Back Office->Cards                                   |
+      | International Units Investigator GB group | Back Office->Events                                  |
+      | International Units Investigator GB group | Dashboards->Customer Risk Dashboard                  |
+      | International Units Investigator GB group | Dashboards->Alert Dashboard                          |
+      | International Units Investigator GB group | Dashboards->Sanction & PEP MIS Alerts                |
+      | International Units Investigator GB group | Administration->Queuing and Routing                 |
+      | International Units Investigator GB group | Administration->Auditing->Audit Log Search           |
+      | International Units Investigator GB group | Administration->Auditing->Audit Configuration        |
+      | International Units Investigator GB group | Administration->Auditing->User Summary               |
+      | International Units Investigator GB group | Administration->Auditing->Permission Analysis        |
+      | International Units Investigator GB group | Administration->Auditing->Role Analysis              |
+      | International Units Investigator GB group | Administration->Operations->System Metrics           |
+      | International Units Investigator GB group | Administration->Operations->Server States            |
+      | International Units Investigator GB group | Administration->Operations->User Activity Traces     |
+      | International Units Investigator GB group | Administration->Operations->Tracing Parameters       |
+      | International Units Investigator GB group | Administration->Operations->Database Release History |
+      | International Units Investigator GB group | Administration->Operations->Login Notices            |
+      | International Units Investigator GB group | Administration->Authentication                       |
+      | International Units Investigator GB group | Administration->User Monitoring                      |
+      | International Units Investigator GB group | Administration->Authorisation                        |
+      | International Units Investigator GB group | Administration->Security                             |
+      | International Units Investigator GB group | Administration->Session Management                   |
+      | International Units Investigator GB group | Administration->Scheduler                            |
+      | International Units Investigator GB group | Administration->Connectivity                         |
+      | International Units Investigator GB group | Administration->Maintenance                          |
+      | International Units Investigator GB group | Administration->System                               |
+      | International Units Investigator GB group | Administration->Config Management                    |
+      | International Units Investigator GB group | Administration->Batch Process Monitor                |

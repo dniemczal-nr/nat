@@ -390,17 +390,17 @@ Feature: 7 Open each item from menu
   @SEPAL1Investigator
     Examples:
       | User                           | Page                                 | Title                      |
-      | [TSS L1 Investigator DK group] | Change Password                      | Change Password            |
-      | [TSS L1 Investigator DK group] | My Work->Home                        | EIM                        |
-      | [TSS L1 Investigator DK group] | My Work->My Alerts->My Active Alerts | EIM: My Alerts             |
-      | [TSS L1 Investigator DK group] | My Work->Get Next TF Alert           |                            |
-      | [TSS L1 Investigator DK group] | My Work->My Cases->My Active Cases   | EIM: My Cases              |
-      | [TSS L1 Investigator DK group] | My Work->My Cases->Create Case       | EIM: Create Case           |
-      | [TSS L1 Investigator DK group] | Group Work->All Alerts               | EIM: Search Alerts         |
-      | [TSS L1 Investigator DK group] | Group Work->All Cases                | EIM: Search All Cases      |
-      | [TSS L1 Investigator DK group] | Group Work->Transaction Worklist     | EIM: Transaction Worklist  |
-      | [TSS L1 Investigator DK group] | Group Work->All Screening Batches    | EIM: All Screening Batches |
-      | [TSS L1 Investigator DK group] | Group Work->All Cases                | EIM: Search All Cases      |
+      | TSS L1 Investigator DK group | Change Password                      | Change Password            |
+      | TSS L1 Investigator DK group | My Work->Home                        | EIM                        |
+      | TSS L1 Investigator DK group | My Work->My Alerts->My Active Alerts | EIM: My Alerts             |
+      | TSS L1 Investigator DK group | My Work->Get Next TF Alert           |                            |
+      | TSS L1 Investigator DK group | My Work->My Cases->My Active Cases   | EIM: My Cases              |
+      | TSS L1 Investigator DK group | My Work->My Cases->Create Case       | EIM: Create Case           |
+      | TSS L1 Investigator DK group | Group Work->All Alerts               | EIM: Search Alerts         |
+      | TSS L1 Investigator DK group | Group Work->All Cases                | EIM: Search All Cases      |
+      | TSS L1 Investigator DK group | Group Work->Transaction Worklist     | EIM: Transaction Worklist  |
+      | TSS L1 Investigator DK group | Group Work->All Screening Batches    | EIM: All Screening Batches |
+      | TSS L1 Investigator DK group | Group Work->All Cases                | EIM: Search All Cases      |
 
   @EBE000320-1630
   @SEPAL1Trainee
@@ -422,36 +422,36 @@ Feature: 7 Open each item from menu
   @SEPAL1Trainee
     Examples:
       | User                      | Page                                 | Title                      |
-      | [TSS L1 Trainee DK group] | Change Password                      | Change Password            |
-      | [TSS L1 Trainee DK group] | My Work->Home                        | EIM                        |
-      | [TSS L1 Trainee DK group] | My Work->My Alerts->My Active Alerts | EIM: My Alerts             |
-      | [TSS L1 Trainee DK group] | My Work->Get Next TF Alert           |                            |
-      | [TSS L1 Trainee DK group] | My Work->My Cases->My Active Cases   | EIM: My Cases              |
-      | [TSS L1 Trainee DK group] | My Work->My Cases->Create Case       | EIM: Create Case           |
-      | [TSS L1 Trainee DK group] | Group Work->All Alerts               | EIM: Search Alerts         |
-      | [TSS L1 Trainee DK group] | Group Work->All Cases                | EIM: Search All Cases      |
-      | [TSS L1 Trainee DK group] | Group Work->Transaction Worklist     | EIM: Transaction Worklist  |
-      | [TSS L1 Trainee DK group] | Group Work->All Screening Batches    | EIM: All Screening Batches |
-      | [TSS L1 Trainee DK group] | Group Work->All Cases                | EIM: Search All Cases      |
+      | TSS L1 Trainee DK group | Change Password                      | Change Password            |
+      | TSS L1 Trainee DK group | My Work->Home                        | EIM                        |
+      | TSS L1 Trainee DK group | My Work->My Alerts->My Active Alerts | EIM: My Alerts             |
+      | TSS L1 Trainee DK group | My Work->Get Next TF Alert           |                            |
+      | TSS L1 Trainee DK group | My Work->My Cases->My Active Cases   | EIM: My Cases              |
+      | TSS L1 Trainee DK group | My Work->My Cases->Create Case       | EIM: Create Case           |
+      | TSS L1 Trainee DK group | Group Work->All Alerts               | EIM: Search Alerts         |
+      | TSS L1 Trainee DK group | Group Work->All Cases                | EIM: Search All Cases      |
+      | TSS L1 Trainee DK group | Group Work->Transaction Worklist     | EIM: Transaction Worklist  |
+      | TSS L1 Trainee DK group | Group Work->All Screening Batches    | EIM: All Screening Batches |
+      | TSS L1 Trainee DK group | Group Work->All Cases                | EIM: Search All Cases      |
 
   @EBE000320-1630
   @SEPAL1Supervisor
     Examples:
       | User              | Page                                                     | Title                                         |
       | TSS L1 Supervisor | Change Password                                          | Change Password                               |
-      | TSS L1 Supervisor | My Work -> Home                                          | EIM                                           |
+      | TSS L1 Supervisor | My Work->Home                                           | EIM                                           |
       | TSS L1 Supervisor | Group Work->All Alerts                                   | EIM: Search Alerts                            |
       | TSS L1 Supervisor | Group Work->Transaction Worklist                         | EIM: Transaction Worklist                     |
       | TSS L1 Supervisor | Group Work->All Screening Batches                        | EIM: All Screening Batches                    |
       | TSS L1 Supervisor | Dashboards->Transaction Filtering MIS                    | EIM: MIS Report: Transaction Filtering        |
       | TSS L1 Supervisor | Dashboards->Transaction Filtering MIS Alerts             | EIM: MIS Alerts Report: Transaction Filtering |
-      | TSS L1 Supervisor | Command & Control->Configuration                         | Command And Control                           |
-      | TSS L1 Supervisor | Command & Control->Configuration Export                  | Command And Control                           |
-      | TSS L1 Supervisor | Command & Control->Configuration Import                  | Command And Control                           |
-      | TSS L1 Supervisor | Command & Control-> Report Builder                       | Report Builder                                |
-      | TSS L1 Supervisor | Command & Control-> Metric Jobs                          | Metric Populator Jobs                         |
-      | TSS L1 Supervisor | Administration->Queueing and Routing->Manage Queues      | Manage Queues                                 |
-      | TSS L1 Supervisor | Administration->Queueing and Routing->Manage Subscribers | Manage Subscribers                            |
+      | TSS L1 Supervisor | Command And Control->Configuration                         | Command And Control                           |
+      | TSS L1 Supervisor | Command And Control->Configuration Export                  | Command And Control                           |
+      | TSS L1 Supervisor | Command And Control->Configuration Import                  | Command And Control                           |
+      | TSS L1 Supervisor | Command And Control-> Report Builder                       | Report Builder                                |
+      | TSS L1 Supervisor | Command And Control-> Metric Jobs                          | Metric Populator Jobs                         |
+      | TSS L1 Supervisor | Administration->Queuing and Routing->Manage Queues      | Manage Queues                                 |
+      | TSS L1 Supervisor | Administration->Queuing and Routing->Manage Subscribers | Manage Subscribers                            |
       | TSS L1 Supervisor | Administration->Auditing->Audit Log Search               | Audit Log Search                              |
       | TSS L1 Supervisor | Administration->Operations->Lock Manager                 | Lock Manager                                  |
 
@@ -459,22 +459,22 @@ Feature: 7 Open each item from menu
   @SEPAL1Supervisor
     Examples:
       | User                         | Page                                                     | Title                                         |
-      | [TSS L1 Supervisor DK group] | Change Password                                          | Change Password                               |
-      | [TSS L1 Supervisor DK group] | My Work -> Home                                          | EIM                                           |
-      | [TSS L1 Supervisor DK group] | Group Work->All Alerts                                   | EIM: Search Alerts                            |
-      | [TSS L1 Supervisor DK group] | Group Work->Transaction Worklist                         | EIM: Transaction Worklist                     |
-      | [TSS L1 Supervisor DK group] | Group Work->All Screening Batches                        | EIM: All Screening Batches                    |
-      | [TSS L1 Supervisor DK group] | Dashboards->Transaction Filtering MIS                    | EIM: MIS Report: Transaction Filtering        |
-      | [TSS L1 Supervisor DK group] | Dashboards->Transaction Filtering MIS Alerts             | EIM: MIS Alerts Report: Transaction Filtering |
-      | [TSS L1 Supervisor DK group] | Command & Control->Configuration                         | Command And Control                           |
-      | [TSS L1 Supervisor DK group] | Command & Control->Configuration Export                  | Command And Control                           |
-      | [TSS L1 Supervisor DK group] | Command & Control->Configuration Import                  | Command And Control                           |
-      | [TSS L1 Supervisor DK group] | Command & Control-> Report Builder                       | Report Builder                                |
-      | [TSS L1 Supervisor DK group] | Command & Control-> Metric Jobs                          | Metric Populator Jobs                         |
-      | [TSS L1 Supervisor DK group] | Administration->Queueing and Routing->Manage Queues      | Manage Queues                                 |
-      | [TSS L1 Supervisor DK group] | Administration->Queueing and Routing->Manage Subscribers | Manage Subscribers                            |
-      | [TSS L1 Supervisor DK group] | Administration->Auditing->Audit Log Search               | Audit Log Search                              |
-      | [TSS L1 Supervisor DK group] | Administration->Operations->Lock Manager                 | Lock Manager                                  |
+      | TSS L1 Supervisor DK group | Change Password                                          | Change Password                               |
+      | TSS L1 Supervisor DK group | My Work->Home                                           | EIM                                           |
+      | TSS L1 Supervisor DK group | Group Work->All Alerts                                   | EIM: Search Alerts                            |
+      | TSS L1 Supervisor DK group | Group Work->Transaction Worklist                         | EIM: Transaction Worklist                     |
+      | TSS L1 Supervisor DK group | Group Work->All Screening Batches                        | EIM: All Screening Batches                    |
+      | TSS L1 Supervisor DK group | Dashboards->Transaction Filtering MIS                    | EIM: MIS Report: Transaction Filtering        |
+      | TSS L1 Supervisor DK group | Dashboards->Transaction Filtering MIS Alerts             | EIM: MIS Alerts Report: Transaction Filtering |
+      | TSS L1 Supervisor DK group | Command And Control->Configuration                         | Command And Control                           |
+      | TSS L1 Supervisor DK group | Command And Control->Configuration Export                  | Command And Control                           |
+      | TSS L1 Supervisor DK group | Command And Control->Configuration Import                  | Command And Control                           |
+      | TSS L1 Supervisor DK group | Command And Control-> Report Builder                       | Report Builder                                |
+      | TSS L1 Supervisor DK group | Command And Control-> Metric Jobs                          | Metric Populator Jobs                         |
+      | TSS L1 Supervisor DK group | Administration->Queuing and Routing->Manage Queues      | Manage Queues                                 |
+      | TSS L1 Supervisor DK group | Administration->Queuing and Routing->Manage Subscribers | Manage Subscribers                            |
+      | TSS L1 Supervisor DK group | Administration->Auditing->Audit Log Search               | Audit Log Search                              |
+      | TSS L1 Supervisor DK group | Administration->Operations->Lock Manager                 | Lock Manager                                  |
 
   @EBE000320-1630
   @SEPAL2Investigator
@@ -491,8 +491,8 @@ Feature: 7 Open each item from menu
       | TSS L1 Investigator | Group Work->Transaction Worklist          | EIM: Transaction Worklist  |
       | TSS L1 Investigator | Group Work->All Screening Batches         | EIM: All Screening Batches |
       | TSS L1 Investigator | Group Work->All Cases                     | EIM: Search All Cases      |
-      | TSS L1 Investigator | My Work->My Tasks->Daily                  | EIM: My Tasks              |
-      | TSS L1 Investigator | My Work->My Tasks->Weekly                 | EIM: My Tasks              |
+      | TSS L1 Investigator | My Work->My Tasks->Daily View             | EIM: My Tasks              |
+      | TSS L1 Investigator | My Work->My Tasks->Weekly View            | EIM: My Tasks              |
       | TSS L1 Investigator | My Work->My Tasks->Overdue                | EIM: My Tasks              |
       | TSS L1 Investigator | My Work->My Notifications->Inbox          | EIM: Notifications         |
       | TSS L1 Investigator | My Work->My Notifications->Sent Items     | EIM: Notifications         |
@@ -504,25 +504,25 @@ Feature: 7 Open each item from menu
   @SEPAL2Investigator
     Examples:
       | User                           | Page                                      | Title                      |
-      | [TSS L2 Investigator DK group] | Change Password                           | Change Password            |
-      | [TSS L2 Investigator DK group] | My Work->Home                             | EIM                        |
-      | [TSS L2 Investigator DK group] | My Work->My Alerts->My Active Alerts      | EIM: My Alerts             |
-      | [TSS L2 Investigator DK group] | My Work->Get Next TF Alert                |                            |
-      | [TSS L2 Investigator DK group] | My Work->My Cases->My Active Cases        | EIM: My Cases              |
-      | [TSS L2 Investigator DK group] | My Work->My Cases->Create Case            | EIM: Create Case           |
-      | [TSS L2 Investigator DK group] | Group Work->All Alerts                    | EIM: Search Alerts         |
-      | [TSS L2 Investigator DK group] | Group Work->All Cases                     | EIM: Search All Cases      |
-      | [TSS L2 Investigator DK group] | Group Work->Transaction Worklist          | EIM: Transaction Worklist  |
-      | [TSS L2 Investigator DK group] | Group Work->All Screening Batches         | EIM: All Screening Batches |
-      | [TSS L2 Investigator DK group] | Group Work->All Cases                     | EIM: Search All Cases      |
-      | [TSS L2 Investigator DK group] | My Work->My Tasks->Daily                  | EIM: My Tasks              |
-      | [TSS L2 Investigator DK group] | My Work->My Tasks->Weekly                 | EIM: My Tasks              |
-      | [TSS L2 Investigator DK group] | My Work->My Tasks->Overdue                | EIM: My Tasks              |
-      | [TSS L2 Investigator DK group] | My Work->My Notifications->Inbox          | EIM: Notifications         |
-      | [TSS L2 Investigator DK group] | My Work->My Notifications->Sent Items     | EIM: Notifications         |
-      | [TSS L2 Investigator DK group] | My Work->My Notifications->Deleted Items  | EIM: Notifications         |
-      | [TSS L2 Investigator DK group] | Back Office->Subjects->Customers          | EIM: Search Subjects       |
-      | [TSS L2 Investigator DK group] | Back Office->Subjects->Associated Parties | EIM: Search Subjects       |
+      | TSS L2 Investigator DK group | Change Password                           | Change Password            |
+      | TSS L2 Investigator DK group | My Work->Home                             | EIM                        |
+      | TSS L2 Investigator DK group | My Work->My Alerts->My Active Alerts      | EIM: My Alerts             |
+      | TSS L2 Investigator DK group | My Work->Get Next TF Alert                |                            |
+      | TSS L2 Investigator DK group | My Work->My Cases->My Active Cases        | EIM: My Cases              |
+      | TSS L2 Investigator DK group | My Work->My Cases->Create Case            | EIM: Create Case           |
+      | TSS L2 Investigator DK group | Group Work->All Alerts                    | EIM: Search Alerts         |
+      | TSS L2 Investigator DK group | Group Work->All Cases                     | EIM: Search All Cases      |
+      | TSS L2 Investigator DK group | Group Work->Transaction Worklist          | EIM: Transaction Worklist  |
+      | TSS L2 Investigator DK group | Group Work->All Screening Batches         | EIM: All Screening Batches |
+      | TSS L2 Investigator DK group | Group Work->All Cases                     | EIM: Search All Cases      |
+      | TSS L2 Investigator DK group | My Work->My Tasks->Daily View             | EIM: My Tasks              |
+      | TSS L2 Investigator DK group | My Work->My Tasks->Weekly View            | EIM: My Tasks              |
+      | TSS L2 Investigator DK group | My Work->My Tasks->Overdue                | EIM: My Tasks              |
+      | TSS L2 Investigator DK group | My Work->My Notifications->Inbox          | EIM: Notifications         |
+      | TSS L2 Investigator DK group | My Work->My Notifications->Sent Items     | EIM: Notifications         |
+      | TSS L2 Investigator DK group | My Work->My Notifications->Deleted Items  | EIM: Notifications         |
+      | TSS L2 Investigator DK group | Back Office->Subjects->Customers          | EIM: Search Subjects       |
+      | TSS L2 Investigator DK group | Back Office->Subjects->Associated Parties | EIM: Search Subjects       |
 
   @EBE000320-1630
   @SEPAL2Trainee
@@ -539,8 +539,8 @@ Feature: 7 Open each item from menu
       | TSS L2 Trainee | Group Work->Transaction Worklist          | EIM: Transaction Worklist  |
       | TSS L2 Trainee | Group Work->All Screening Batches         | EIM: All Screening Batches |
       | TSS L2 Trainee | Group Work->All Cases                     | EIM: Search All Cases      |
-      | TSS L2 Trainee | My Work->My Tasks->Daily                  | EIM: My Tasks              |
-      | TSS L2 Trainee | My Work->My Tasks->Weekly                 | EIM: My Tasks              |
+      | TSS L2 Trainee | My Work->My Tasks->Daily View             | EIM: My Tasks              |
+      | TSS L2 Trainee | My Work->My Tasks->Weekly View            | EIM: My Tasks              |
       | TSS L2 Trainee | My Work->My Tasks->Overdue                | EIM: My Tasks              |
       | TSS L2 Trainee | My Work->My Notifications->Inbox          | EIM: Notifications         |
       | TSS L2 Trainee | My Work->My Notifications->Sent Items     | EIM: Notifications         |
@@ -553,85 +553,85 @@ Feature: 7 Open each item from menu
   @SEPAL2Trainee
     Examples:
       | User                      | Page                                      | Title                      |
-      | [TSS L2 Trainee DK group] | Change Password                           | Change Password            |
-      | [TSS L2 Trainee DK group] | My Work->Home                             | EIM                        |
-      | [TSS L2 Trainee DK group] | My Work->My Alerts->My Active Alerts      | EIM: My Alerts             |
-      | [TSS L2 Trainee DK group] | My Work->Get Next TF Alert                |                            |
-      | [TSS L2 Trainee DK group] | My Work->My Cases->My Active Cases        | EIM: My Cases              |
-      | [TSS L2 Trainee DK group] | My Work->My Cases->Create Case            | EIM: Create Case           |
-      | [TSS L2 Trainee DK group] | Group Work->All Alerts                    | EIM: Search Alerts         |
-      | [TSS L2 Trainee DK group] | Group Work->All Cases                     | EIM: Search All Cases      |
-      | [TSS L2 Trainee DK group] | Group Work->Transaction Worklist          | EIM: Transaction Worklist  |
-      | [TSS L2 Trainee DK group] | Group Work->All Screening Batches         | EIM: All Screening Batches |
-      | [TSS L2 Trainee DK group] | Group Work->All Cases                     | EIM: Search All Cases      |
-      | [TSS L2 Trainee DK group] | My Work->My Tasks->Daily                  | EIM: My Tasks              |
-      | [TSS L2 Trainee DK group] | My Work->My Tasks->Weekly                 | EIM: My Tasks              |
-      | [TSS L2 Trainee DK group] | My Work->My Tasks->Overdue                | EIM: My Tasks              |
-      | [TSS L2 Trainee DK group] | My Work->My Notifications->Inbox          | EIM: Notifications         |
-      | [TSS L2 Trainee DK group] | My Work->My Notifications->Sent Items     | EIM: Notifications         |
-      | [TSS L2 Trainee DK group] | My Work->My Notifications->Deleted Items  | EIM: Notifications         |
-      | [TSS L2 Trainee DK group] | Back Office->Subjects->Customers          | EIM: Search Subjects       |
-      | [TSS L2 Trainee DK group] | Back Office->Subjects->Associated Parties | EIM: Search Subjects       |
+      | TSS L2 Trainee DK group | Change Password                           | Change Password            |
+      | TSS L2 Trainee DK group | My Work->Home                             | EIM                        |
+      | TSS L2 Trainee DK group | My Work->My Alerts->My Active Alerts      | EIM: My Alerts             |
+      | TSS L2 Trainee DK group | My Work->Get Next TF Alert                |                            |
+      | TSS L2 Trainee DK group | My Work->My Cases->My Active Cases        | EIM: My Cases              |
+      | TSS L2 Trainee DK group | My Work->My Cases->Create Case            | EIM: Create Case           |
+      | TSS L2 Trainee DK group | Group Work->All Alerts                    | EIM: Search Alerts         |
+      | TSS L2 Trainee DK group | Group Work->All Cases                     | EIM: Search All Cases      |
+      | TSS L2 Trainee DK group | Group Work->Transaction Worklist          | EIM: Transaction Worklist  |
+      | TSS L2 Trainee DK group | Group Work->All Screening Batches         | EIM: All Screening Batches |
+      | TSS L2 Trainee DK group | Group Work->All Cases                     | EIM: Search All Cases      |
+      | TSS L2 Trainee DK group | My Work->My Tasks->Daily View             | EIM: My Tasks              |
+      | TSS L2 Trainee DK group | My Work->My Tasks->Weekly View            | EIM: My Tasks              |
+      | TSS L2 Trainee DK group | My Work->My Tasks->Overdue                | EIM: My Tasks              |
+      | TSS L2 Trainee DK group | My Work->My Notifications->Inbox          | EIM: Notifications         |
+      | TSS L2 Trainee DK group | My Work->My Notifications->Sent Items     | EIM: Notifications         |
+      | TSS L2 Trainee DK group | My Work->My Notifications->Deleted Items  | EIM: Notifications         |
+      | TSS L2 Trainee DK group | Back Office->Subjects->Customers          | EIM: Search Subjects       |
+      | TSS L2 Trainee DK group | Back Office->Subjects->Associated Parties | EIM: Search Subjects       |
 
   @EBE000320-1630
   @SEPAL2Supervisor
     Examples:
       | User              | Page                                                     | Title                                         |
       | TSS L2 Supervisor | Change Password                                          | Change Password                               |
-      | TSS L2 Supervisor | My Work -> Home                                          | EIM                                           |
+      | TSS L2 Supervisor | My Work->Home                                            | EIM                                           |
       | TSS L2 Supervisor | Group Work->All Alerts                                   | EIM: Search Alerts                            |
       | TSS L2 Supervisor | Group Work->Transaction Worklist                         | EIM: Transaction Worklist                     |
       | TSS L2 Supervisor | Group Work->All Screening Batches                        | EIM: All Screening Batches                    |
       | TSS L2 Supervisor | Dashboards->Transaction Filtering MIS                    | EIM: MIS Report: Transaction Filtering        |
       | TSS L2 Supervisor | Dashboards->Transaction Filtering MIS Alerts             | EIM: MIS Alerts Report: Transaction Filtering |
-      | TSS L2 Supervisor | Command & Control->Configuration                         | Command And Control                           |
-      | TSS L2 Supervisor | Command & Control->Configuration Export                  | Command And Control                           |
-      | TSS L2 Supervisor | Command & Control->Configuration Import                  | Command And Control                           |
-      | TSS L2 Supervisor | Command & Control-> Report Builder                       | Report Builder                                |
-      | TSS L2 Supervisor | Command & Control-> Metric Jobs                          | Metric Populator Jobs                         |
-      | TSS L2 Supervisor | Administration->Queueing and Routing->Manage Queues      | Manage Queues                                 |
-      | TSS L2 Supervisor | Administration->Queueing and Routing->Manage Subscribers | Manage Subscribers                            |
+      | TSS L2 Supervisor | Command And Control->Configuration                         | Command And Control                           |
+      | TSS L2 Supervisor | Command And Control->Configuration Export                  | Command And Control                           |
+      | TSS L2 Supervisor | Command And Control->Configuration Import                  | Command And Control                           |
+      | TSS L2 Supervisor | Command And Control-> Report Builder                       | Report Builder                                |
+      | TSS L2 Supervisor | Command And Control-> Metric Jobs                          | Metric Populator Jobs                         |
+      | TSS L2 Supervisor | Administration->Queuing and Routing->Manage Queues      | Manage Queues                                 |
+      | TSS L2 Supervisor | Administration->Queuing and Routing->Manage Subscribers | Manage Subscribers                            |
       | TSS L2 Supervisor | Administration->Auditing->Audit Log Search               | Audit Log Search                              |
       | TSS L2 Supervisor | Administration->Operations->Lock Manager                 | Lock Manager                                  |
-      | TSS L2 Supervisor | My Work->My Tasks->Daily                                 | EIM: My Tasks                                 |
-      | TSS L2 Supervisor | My Work->My Tasks->Weekly                                | EIM: My Tasks                                 |
+      | TSS L2 Supervisor | My Work->My Tasks->Daily View                            | EIM: My Tasks                                 |
+      | TSS L2 Supervisor | My Work->My Tasks->Weekly View                           | EIM: My Tasks                                 |
       | TSS L2 Supervisor | My Work->My Tasks->Overdue                               | EIM: My Tasks                                 |
       | TSS L2 Supervisor | My Work->My Notifications->Inbox                         | EIM: Notifications                            |
       | TSS L2 Supervisor | My Work->My Notifications->Sent Items                    | EIM: Notifications                            |
       | TSS L2 Supervisor | My Work->My Notifications->Deleted Items                 | EIM: Notifications                            |
-      | TSS L2 Supervisor | My Work->My Delegated Tasks->Daily                       | EIM: My Delegated Tasks                       |
-      | TSS L2 Supervisor | My Work->My Delegated Tasks->Weekly                      | EIM: My Delegated Tasks                       |
+      | TSS L2 Supervisor | My Work->My Delegated Tasks->Daily View                  | EIM: My Delegated Tasks                       |
+      | TSS L2 Supervisor | My Work->My Delegated Tasks->Weekly View                 | EIM: My Delegated Tasks                       |
       | TSS L2 Supervisor | My Work->My Delegated Tasks->Overdue                     | EIM: My Delegated Tasks                       |
 
   @EBE000320-1652
   @SEPAL2Supervisor
     Examples:
       | User                         | Page                                                     | Title                                         |
-      | [TSS L2 Supervisor DK group] | Change Password                                          | Change Password                               |
-      | [TSS L2 Supervisor DK group] | My Work -> Home                                          | EIM                                           |
-      | [TSS L2 Supervisor DK group] | Group Work->All Alerts                                   | EIM: Search Alerts                            |
-      | [TSS L2 Supervisor DK group] | Group Work->Transaction Worklist                         | EIM: Transaction Worklist                     |
-      | [TSS L2 Supervisor DK group] | Group Work->All Screening Batches                        | EIM: All Screening Batches                    |
-      | [TSS L2 Supervisor DK group] | Dashboards->Transaction Filtering MIS                    | EIM: MIS Report: Transaction Filtering        |
-      | [TSS L2 Supervisor DK group] | Dashboards->Transaction Filtering MIS Alerts             | EIM: MIS Alerts Report: Transaction Filtering |
-      | [TSS L2 Supervisor DK group] | Command & Control->Configuration                         | Command And Control                           |
-      | [TSS L2 Supervisor DK group] | Command & Control->Configuration Export                  | Command And Control                           |
-      | [TSS L2 Supervisor DK group] | Command & Control->Configuration Import                  | Command And Control                           |
-      | [TSS L2 Supervisor DK group] | Command & Control-> Report Builder                       | Report Builder                                |
-      | [TSS L2 Supervisor DK group] | Command & Control-> Metric Jobs                          | Metric Populator Jobs                         |
-      | [TSS L2 Supervisor DK group] | Administration->Queueing and Routing->Manage Queues      | Manage Queues                                 |
-      | [TSS L2 Supervisor DK group] | Administration->Queueing and Routing->Manage Subscribers | Manage Subscribers                            |
-      | [TSS L2 Supervisor DK group] | Administration->Auditing->Audit Log Search               | Audit Log Search                              |
-      | [TSS L2 Supervisor DK group] | Administration->Operations->Lock Manager                 | Lock Manager                                  |
-      | [TSS L2 Supervisor DK group] | My Work->My Tasks->Daily                                 | EIM: My Tasks                                 |
-      | [TSS L2 Supervisor DK group] | My Work->My Tasks->Weekly                                | EIM: My Tasks                                 |
-      | [TSS L2 Supervisor DK group] | My Work->My Tasks->Overdue                               | EIM: My Tasks                                 |
-      | [TSS L2 Supervisor DK group] | My Work->My Notifications->Inbox                         | EIM: Notifications                            |
-      | [TSS L2 Supervisor DK group] | My Work->My Notifications->Sent Items                    | EIM: Notifications                            |
-      | [TSS L2 Supervisor DK group] | My Work->My Notifications->Deleted Items                 | EIM: Notifications                            |
-      | [TSS L2 Supervisor DK group] | My Work->My Delegated Tasks->Daily                       | EIM: My Delegated Tasks                       |
-      | [TSS L2 Supervisor DK group] | My Work->My Delegated Tasks->Weekly                      | EIM: My Delegated Tasks                       |
-      | [TSS L2 Supervisor DK group] | My Work->My Delegated Tasks->Overdue                     | EIM: My Delegated Tasks                       |
+      | TSS L2 Supervisor DK group | Change Password                                          | Change Password                               |
+      | TSS L2 Supervisor DK group | My Work-> Home                                           | EIM                                           |
+      | TSS L2 Supervisor DK group | Group Work->All Alerts                                   | EIM: Search Alerts                            |
+      | TSS L2 Supervisor DK group | Group Work->Transaction Worklist                         | EIM: Transaction Worklist                     |
+      | TSS L2 Supervisor DK group | Group Work->All Screening Batches                        | EIM: All Screening Batches                    |
+      | TSS L2 Supervisor DK group | Dashboards->Transaction Filtering MIS                    | EIM: MIS Report: Transaction Filtering        |
+      | TSS L2 Supervisor DK group | Dashboards->Transaction Filtering MIS Alerts             | EIM: MIS Alerts Report: Transaction Filtering |
+      | TSS L2 Supervisor DK group | Command And Control->Configuration                         | Command And Control                           |
+      | TSS L2 Supervisor DK group | Command And Control->Configuration Export                  | Command And Control                           |
+      | TSS L2 Supervisor DK group | Command And Control->Configuration Import                  | Command And Control                           |
+      | TSS L2 Supervisor DK group | Command And Control-> Report Builder                       | Report Builder                                |
+      | TSS L2 Supervisor DK group | Command And Control-> Metric Jobs                          | Metric Populator Jobs                         |
+      | TSS L2 Supervisor DK group | Administration->Queuing and Routing->Manage Queues      | Manage Queues                                 |
+      | TSS L2 Supervisor DK group | Administration->Queuing and Routing->Manage Subscribers | Manage Subscribers                            |
+      | TSS L2 Supervisor DK group | Administration->Auditing->Audit Log Search               | Audit Log Search                              |
+      | TSS L2 Supervisor DK group | Administration->Operations->Lock Manager                 | Lock Manager                                  |
+      | TSS L2 Supervisor DK group | My Work->My Tasks->Daily View                            | EIM: My Tasks                                 |
+      | TSS L2 Supervisor DK group | My Work->My Tasks->Weekly View                           | EIM: My Tasks                                 |
+      | TSS L2 Supervisor DK group | My Work->My Tasks->Overdue                               | EIM: My Tasks                                 |
+      | TSS L2 Supervisor DK group | My Work->My Notifications->Inbox                         | EIM: Notifications                            |
+      | TSS L2 Supervisor DK group | My Work->My Notifications->Sent Items                    | EIM: Notifications                            |
+      | TSS L2 Supervisor DK group | My Work->My Notifications->Deleted Items                 | EIM: Notifications                            |
+      | TSS L2 Supervisor DK group | My Work->My Delegated Tasks->Daily View                  | EIM: My Delegated Tasks                       |
+      | TSS L2 Supervisor DK group | My Work->My Delegated Tasks->Weekly View                 | EIM: My Delegated Tasks                       |
+      | TSS L2 Supervisor DK group | My Work->My Delegated Tasks->Overdue                     | EIM: My Delegated Tasks                       |
 
   @EBE000320-1630
   @SEPAL3SanctionInvestigator
@@ -640,7 +640,6 @@ Feature: 7 Open each item from menu
       | TSS L3 Sanction Investigator | Change Password                           | Change Password            |
       | TSS L3 Sanction Investigator | My Work->Home                             | EIM                        |
       | TSS L3 Sanction Investigator | My Work->My Alerts->My Active Alerts      | EIM: My Alerts             |
-      | TSS L3 Sanction Investigator | My Work->Get Next TF Alert                |                            |
       | TSS L3 Sanction Investigator | My Work->My Cases->My Active Cases        | EIM: My Cases              |
       | TSS L3 Sanction Investigator | My Work->My Cases->Create Case            | EIM: Create Case           |
       | TSS L3 Sanction Investigator | Group Work->All Alerts                    | EIM: Search Alerts         |
@@ -648,8 +647,8 @@ Feature: 7 Open each item from menu
       | TSS L3 Sanction Investigator | Group Work->Transaction Worklist          | EIM: Transaction Worklist  |
       | TSS L3 Sanction Investigator | Group Work->All Screening Batches         | EIM: All Screening Batches |
       | TSS L3 Sanction Investigator | Group Work->All Cases                     | EIM: Search All Cases      |
-      | TSS L3 Sanction Investigator | My Work->My Tasks->Daily                  | EIM: My Tasks              |
-      | TSS L3 Sanction Investigator | My Work->My Tasks->Weekly                 | EIM: My Tasks              |
+      | TSS L3 Sanction Investigator | My Work->My Tasks->Daily View             | EIM: My Tasks              |
+      | TSS L3 Sanction Investigator | My Work->My Tasks->Weekly View            | EIM: My Tasks              |
       | TSS L3 Sanction Investigator | My Work->My Tasks->Overdue                | EIM: My Tasks              |
       | TSS L3 Sanction Investigator | My Work->My Notifications->Inbox          | EIM: Notifications         |
       | TSS L3 Sanction Investigator | My Work->My Notifications->Sent Items     | EIM: Notifications         |
@@ -661,25 +660,48 @@ Feature: 7 Open each item from menu
   @SEPAL3SanctionInvestigator
     Examples:
       | User                                            | Page                                      | Title                      |
-      | [Sanctions Response Unit Investigator DK group] | Change Password                           | Change Password            |
-      | [Sanctions Response Unit Investigator DK group] | My Work->Home                             | EIM                        |
-      | [Sanctions Response Unit Investigator DK group] | My Work->My Alerts->My Active Alerts      | EIM: My Alerts             |
-      | [Sanctions Response Unit Investigator DK group] | My Work->Get Next TF Alert                |                            |
-      | [Sanctions Response Unit Investigator DK group] | My Work->My Cases->My Active Cases        | EIM: My Cases              |
-      | [Sanctions Response Unit Investigator DK group] | My Work->My Cases->Create Case            | EIM: Create Case           |
-      | [Sanctions Response Unit Investigator DK group] | Group Work->All Alerts                    | EIM: Search Alerts         |
-      | [Sanctions Response Unit Investigator DK group] | Group Work->All Cases                     | EIM: Search All Cases      |
-      | [Sanctions Response Unit Investigator DK group] | Group Work->Transaction Worklist          | EIM: Transaction Worklist  |
-      | [Sanctions Response Unit Investigator DK group] | Group Work->All Screening Batches         | EIM: All Screening Batches |
-      | [Sanctions Response Unit Investigator DK group] | Group Work->All Cases                     | EIM: Search All Cases      |
-      | [Sanctions Response Unit Investigator DK group] | My Work->My Tasks->Daily                  | EIM: My Tasks              |
-      | [Sanctions Response Unit Investigator DK group] | My Work->My Tasks->Weekly                 | EIM: My Tasks              |
-      | [Sanctions Response Unit Investigator DK group] | My Work->My Tasks->Overdue                | EIM: My Tasks              |
-      | [Sanctions Response Unit Investigator DK group] | My Work->My Notifications->Inbox          | EIM: Notifications         |
-      | [Sanctions Response Unit Investigator DK group] | My Work->My Notifications->Sent Items     | EIM: Notifications         |
-      | [Sanctions Response Unit Investigator DK group] | My Work->My Notifications->Deleted Items  | EIM: Notifications         |
-      | [Sanctions Response Unit Investigator DK group] | Back Office->Subjects->Customers          | EIM: Search Subjects       |
-      | [Sanctions Response Unit Investigator DK group] | Back Office->Subjects->Associated Parties | EIM: Search Subjects       |
+      | Sanctions Response Unit Investigator DK group | Change Password                           | Change Password            |
+      | Sanctions Response Unit Investigator DK group | My Work->Home                             | EIM                        |
+      | Sanctions Response Unit Investigator DK group | My Work->My Alerts->My Active Alerts      | EIM: My Alerts             |
+      | Sanctions Response Unit Investigator DK group | My Work->My Cases->My Active Cases        | EIM: My Cases              |
+      | Sanctions Response Unit Investigator DK group | My Work->My Cases->Create Case            | EIM: Create Case           |
+      | Sanctions Response Unit Investigator DK group | Group Work->All Alerts                    | EIM: Search Alerts         |
+      | Sanctions Response Unit Investigator DK group | Group Work->All Cases                     | EIM: Search All Cases      |
+      | Sanctions Response Unit Investigator DK group | Group Work->Transaction Worklist          | EIM: Transaction Worklist  |
+      | Sanctions Response Unit Investigator DK group | Group Work->All Screening Batches         | EIM: All Screening Batches |
+      | Sanctions Response Unit Investigator DK group | Group Work->All Cases                     | EIM: Search All Cases      |
+      | Sanctions Response Unit Investigator DK group | My Work->My Tasks->Daily View             | EIM: My Tasks              |
+      | Sanctions Response Unit Investigator DK group | My Work->My Tasks->Weekly View            | EIM: My Tasks              |
+      | Sanctions Response Unit Investigator DK group | My Work->My Tasks->Overdue                | EIM: My Tasks              |
+      | Sanctions Response Unit Investigator DK group | My Work->My Notifications->Inbox          | EIM: Notifications         |
+      | Sanctions Response Unit Investigator DK group | My Work->My Notifications->Sent Items     | EIM: Notifications         |
+      | Sanctions Response Unit Investigator DK group | My Work->My Notifications->Deleted Items  | EIM: Notifications         |
+      | Sanctions Response Unit Investigator DK group | Back Office->Subjects->Customers          | EIM: Search Subjects       |
+      | Sanctions Response Unit Investigator DK group | Back Office->Subjects->Associated Parties | EIM: Search Subjects       |
+
+
+  @EBE000320-1652
+  @SEPAL3FraudInvestigator
+    Examples:
+      | User                                            | Page                                      | Title                      |
+      | Fraud Response Unit Investigator DK group | Change Password                           | Change Password            |
+      | Fraud Response Unit Investigator DK group | My Work->Home                             | EIM                        |
+      | Fraud Response Unit Investigator DK group | My Work->My Alerts->My Active Alerts      | EIM: My Alerts             |
+      | Fraud Response Unit Investigator DK group | My Work->My Cases->My Active Cases        | EIM: My Cases              |
+      | Fraud Response Unit Investigator DK group | My Work->My Cases->Create Case            | EIM: Create Case           |
+      | Fraud Response Unit Investigator DK group | Group Work->All Alerts                    | EIM: Search Alerts         |
+      | Fraud Response Unit Investigator DK group | Group Work->All Cases                     | EIM: Search All Cases      |
+      | Fraud Response Unit Investigator DK group | Group Work->Transaction Worklist          | EIM: Transaction Worklist  |
+      | Fraud Response Unit Investigator DK group | Group Work->All Screening Batches         | EIM: All Screening Batches |
+      | Fraud Response Unit Investigator DK group | Group Work->All Cases                     | EIM: Search All Cases      |
+      | Fraud Response Unit Investigator DK group | My Work->My Tasks->Daily View             | EIM: My Tasks              |
+      | Fraud Response Unit Investigator DK group | My Work->My Tasks->Weekly View            | EIM: My Tasks              |
+      | Fraud Response Unit Investigator DK group | My Work->My Tasks->Overdue                | EIM: My Tasks              |
+      | Fraud Response Unit Investigator DK group | My Work->My Notifications->Inbox          | EIM: Notifications         |
+      | Fraud Response Unit Investigator DK group | My Work->My Notifications->Sent Items     | EIM: Notifications         |
+      | Fraud Response Unit Investigator DK group | My Work->My Notifications->Deleted Items  | EIM: Notifications         |
+      | Fraud Response Unit Investigator DK group | Back Office->Subjects->Customers          | EIM: Search Subjects       |
+      | Fraud Response Unit Investigator DK group | Back Office->Subjects->Associated Parties | EIM: Search Subjects       |
 
   @EBE000320-1630
   @SEPAL3FraudInvestigator
@@ -688,7 +710,6 @@ Feature: 7 Open each item from menu
       | TSS L3 Fraud Investigator | Change Password                           | Change Password            |
       | TSS L3 Fraud Investigator | My Work->Home                             | EIM                        |
       | TSS L3 Fraud Investigator | My Work->My Alerts->My Active Alerts      | EIM: My Alerts             |
-      | TSS L3 Fraud Investigator | My Work->Get Next TF Alert                |                            |
       | TSS L3 Fraud Investigator | My Work->My Cases->My Active Cases        | EIM: My Cases              |
       | TSS L3 Fraud Investigator | My Work->My Cases->Create Case            | EIM: Create Case           |
       | TSS L3 Fraud Investigator | Group Work->All Alerts                    | EIM: Search Alerts         |
@@ -696,8 +717,8 @@ Feature: 7 Open each item from menu
       | TSS L3 Fraud Investigator | Group Work->Transaction Worklist          | EIM: Transaction Worklist  |
       | TSS L3 Fraud Investigator | Group Work->All Screening Batches         | EIM: All Screening Batches |
       | TSS L3 Fraud Investigator | Group Work->All Cases                     | EIM: Search All Cases      |
-      | TSS L3 Fraud Investigator | My Work->My Tasks->Daily                  | EIM: My Tasks              |
-      | TSS L3 Fraud Investigator | My Work->My Tasks->Weekly                 | EIM: My Tasks              |
+      | TSS L3 Fraud Investigator | My Work->My Tasks->Daily View             | EIM: My Tasks              |
+      | TSS L3 Fraud Investigator | My Work->My Tasks->Weekly View            | EIM: My Tasks              |
       | TSS L3 Fraud Investigator | My Work->My Tasks->Overdue                | EIM: My Tasks              |
       | TSS L3 Fraud Investigator | My Work->My Notifications->Inbox          | EIM: Notifications         |
       | TSS L3 Fraud Investigator | My Work->My Notifications->Sent Items     | EIM: Notifications         |
@@ -709,25 +730,24 @@ Feature: 7 Open each item from menu
   @SEPAL3FraudInvestigator
     Examples:
       | User                                         | Page                                      | Title                      |
-      | [Fraud Investigations Investigator DK group] | Change Password                           | Change Password            |
-      | [Fraud Investigations Investigator DK group] | My Work->Home                             | EIM                        |
-      | [Fraud Investigations Investigator DK group] | My Work->My Alerts->My Active Alerts      | EIM: My Alerts             |
-      | [Fraud Investigations Investigator DK group] | My Work->Get Next TF Alert                |                            |
-      | [Fraud Investigations Investigator DK group] | My Work->My Cases->My Active Cases        | EIM: My Cases              |
-      | [Fraud Investigations Investigator DK group] | My Work->My Cases->Create Case            | EIM: Create Case           |
-      | [Fraud Investigations Investigator DK group] | Group Work->All Alerts                    | EIM: Search Alerts         |
-      | [Fraud Investigations Investigator DK group] | Group Work->All Cases                     | EIM: Search All Cases      |
-      | [Fraud Investigations Investigator DK group] | Group Work->Transaction Worklist          | EIM: Transaction Worklist  |
-      | [Fraud Investigations Investigator DK group] | Group Work->All Screening Batches         | EIM: All Screening Batches |
-      | [Fraud Investigations Investigator DK group] | Group Work->All Cases                     | EIM: Search All Cases      |
-      | [Fraud Investigations Investigator DK group] | My Work->My Tasks->Daily                  | EIM: My Tasks              |
-      | [Fraud Investigations Investigator DK group] | My Work->My Tasks->Weekly                 | EIM: My Tasks              |
-      | [Fraud Investigations Investigator DK group] | My Work->My Tasks->Overdue                | EIM: My Tasks              |
-      | [Fraud Investigations Investigator DK group] | My Work->My Notifications->Inbox          | EIM: Notifications         |
-      | [Fraud Investigations Investigator DK group] | My Work->My Notifications->Sent Items     | EIM: Notifications         |
-      | [Fraud Investigations Investigator DK group] | My Work->My Notifications->Deleted Items  | EIM: Notifications         |
-      | [Fraud Investigations Investigator DK group] | Back Office->Subjects->Customers          | EIM: Search Subjects       |
-      | [Fraud Investigations Investigator DK group] | Back Office->Subjects->Associated Parties | EIM: Search Subjects       |
+      | Fraud Investigations Investigator DK group | Change Password                           | Change Password            |
+      | Fraud Investigations Investigator DK group | My Work->Home                             | EIM                        |
+      | Fraud Investigations Investigator DK group | My Work->My Alerts->My Active Alerts      | EIM: My Alerts             |
+      | Fraud Investigations Investigator DK group | My Work->My Cases->My Active Cases        | EIM: My Cases              |
+      | Fraud Investigations Investigator DK group | My Work->My Cases->Create Case            | EIM: Create Case           |
+      | Fraud Investigations Investigator DK group | Group Work->All Alerts                    | EIM: Search Alerts         |
+      | Fraud Investigations Investigator DK group | Group Work->All Cases                     | EIM: Search All Cases      |
+      | Fraud Investigations Investigator DK group | Group Work->Transaction Worklist          | EIM: Transaction Worklist  |
+      | Fraud Investigations Investigator DK group | Group Work->All Screening Batches         | EIM: All Screening Batches |
+      | Fraud Investigations Investigator DK group | Group Work->All Cases                     | EIM: Search All Cases      |
+      | Fraud Investigations Investigator DK group | My Work->My Tasks->Daily View             | EIM: My Tasks              |
+      | Fraud Investigations Investigator DK group | My Work->My Tasks->Weekly View            | EIM: My Tasks              |
+      | Fraud Investigations Investigator DK group | My Work->My Tasks->Overdue                | EIM: My Tasks              |
+      | Fraud Investigations Investigator DK group | My Work->My Notifications->Inbox          | EIM: Notifications         |
+      | Fraud Investigations Investigator DK group | My Work->My Notifications->Sent Items     | EIM: Notifications         |
+      | Fraud Investigations Investigator DK group | My Work->My Notifications->Deleted Items  | EIM: Notifications         |
+      | Fraud Investigations Investigator DK group | Back Office->Subjects->Customers          | EIM: Search Subjects       |
+      | Fraud Investigations Investigator DK group | Back Office->Subjects->Associated Parties | EIM: Search Subjects       |
 
   @EBE000320-1630
   @SEPAL3SanctionTrainee
@@ -736,7 +756,6 @@ Feature: 7 Open each item from menu
       | TSS L3 Sanction Trainee | Change Password                           | Change Password            |
       | TSS L3 Sanction Trainee | My Work->Home                             | EIM                        |
       | TSS L3 Sanction Trainee | My Work->My Alerts->My Active Alerts      | EIM: My Alerts             |
-      | TSS L3 Sanction Trainee | My Work->Get Next TF Alert                |                            |
       | TSS L3 Sanction Trainee | My Work->My Cases->My Active Cases        | EIM: My Cases              |
       | TSS L3 Sanction Trainee | My Work->My Cases->Create Case            | EIM: Create Case           |
       | TSS L3 Sanction Trainee | Group Work->All Alerts                    | EIM: Search Alerts         |
@@ -744,8 +763,8 @@ Feature: 7 Open each item from menu
       | TSS L3 Sanction Trainee | Group Work->Transaction Worklist          | EIM: Transaction Worklist  |
       | TSS L3 Sanction Trainee | Group Work->All Screening Batches         | EIM: All Screening Batches |
       | TSS L3 Sanction Trainee | Group Work->All Cases                     | EIM: Search All Cases      |
-      | TSS L3 Sanction Trainee | My Work->My Tasks->Daily                  | EIM: My Tasks              |
-      | TSS L3 Sanction Trainee | My Work->My Tasks->Weekly                 | EIM: My Tasks              |
+      | TSS L3 Sanction Trainee | My Work->My Tasks->Daily View             | EIM: My Tasks              |
+      | TSS L3 Sanction Trainee | My Work->My Tasks->Weekly View            | EIM: My Tasks              |
       | TSS L3 Sanction Trainee | My Work->My Tasks->Overdue                | EIM: My Tasks              |
       | TSS L3 Sanction Trainee | My Work->My Notifications->Inbox          | EIM: Notifications         |
       | TSS L3 Sanction Trainee | My Work->My Notifications->Sent Items     | EIM: Notifications         |
@@ -757,25 +776,24 @@ Feature: 7 Open each item from menu
   @SEPAL3SanctionTrainee
     Examples:
       | User                               | Page                                      | Title                      |
-      | [TSS L3 Sanction Trainee DK group] | Change Password                           | Change Password            |
-      | [TSS L3 Sanction Trainee DK group] | My Work->Home                             | EIM                        |
-      | [TSS L3 Sanction Trainee DK group] | My Work->My Alerts->My Active Alerts      | EIM: My Alerts             |
-      | [TSS L3 Sanction Trainee DK group] | My Work->Get Next TF Alert                |                            |
-      | [TSS L3 Sanction Trainee DK group] | My Work->My Cases->My Active Cases        | EIM: My Cases              |
-      | [TSS L3 Sanction Trainee DK group] | My Work->My Cases->Create Case            | EIM: Create Case           |
-      | [TSS L3 Sanction Trainee DK group] | Group Work->All Alerts                    | EIM: Search Alerts         |
-      | [TSS L3 Sanction Trainee DK group] | Group Work->All Cases                     | EIM: Search All Cases      |
-      | [TSS L3 Sanction Trainee DK group] | Group Work->Transaction Worklist          | EIM: Transaction Worklist  |
-      | [TSS L3 Sanction Trainee DK group] | Group Work->All Screening Batches         | EIM: All Screening Batches |
-      | [TSS L3 Sanction Trainee DK group] | Group Work->All Cases                     | EIM: Search All Cases      |
-      | [TSS L3 Sanction Trainee DK group] | My Work->My Tasks->Daily                  | EIM: My Tasks              |
-      | [TSS L3 Sanction Trainee DK group] | My Work->My Tasks->Weekly                 | EIM: My Tasks              |
-      | [TSS L3 Sanction Trainee DK group] | My Work->My Tasks->Overdue                | EIM: My Tasks              |
-      | [TSS L3 Sanction Trainee DK group] | My Work->My Notifications->Inbox          | EIM: Notifications         |
-      | [TSS L3 Sanction Trainee DK group] | My Work->My Notifications->Sent Items     | EIM: Notifications         |
-      | [TSS L3 Sanction Trainee DK group] | My Work->My Notifications->Deleted Items  | EIM: Notifications         |
-      | [TSS L3 Sanction Trainee DK group] | Back Office->Subjects->Customers          | EIM: Search Subjects       |
-      | [TSS L3 Sanction Trainee DK group] | Back Office->Subjects->Associated Parties | EIM: Search Subjects       |
+      | TSS L3 Sanction Trainee DK group | Change Password                           | Change Password            |
+      | TSS L3 Sanction Trainee DK group | My Work->Home                             | EIM                        |
+      | TSS L3 Sanction Trainee DK group | My Work->My Alerts->My Active Alerts      | EIM: My Alerts             |
+      | TSS L3 Sanction Trainee DK group | My Work->My Cases->My Active Cases        | EIM: My Cases              |
+      | TSS L3 Sanction Trainee DK group | My Work->My Cases->Create Case            | EIM: Create Case           |
+      | TSS L3 Sanction Trainee DK group | Group Work->All Alerts                    | EIM: Search Alerts         |
+      | TSS L3 Sanction Trainee DK group | Group Work->All Cases                     | EIM: Search All Cases      |
+      | TSS L3 Sanction Trainee DK group | Group Work->Transaction Worklist          | EIM: Transaction Worklist  |
+      | TSS L3 Sanction Trainee DK group | Group Work->All Screening Batches         | EIM: All Screening Batches |
+      | TSS L3 Sanction Trainee DK group | Group Work->All Cases                     | EIM: Search All Cases      |
+      | TSS L3 Sanction Trainee DK group | My Work->My Tasks->Daily View             | EIM: My Tasks              |
+      | TSS L3 Sanction Trainee DK group | My Work->My Tasks->Weekly View            | EIM: My Tasks              |
+      | TSS L3 Sanction Trainee DK group | My Work->My Tasks->Overdue                | EIM: My Tasks              |
+      | TSS L3 Sanction Trainee DK group | My Work->My Notifications->Inbox          | EIM: Notifications         |
+      | TSS L3 Sanction Trainee DK group | My Work->My Notifications->Sent Items     | EIM: Notifications         |
+      | TSS L3 Sanction Trainee DK group | My Work->My Notifications->Deleted Items  | EIM: Notifications         |
+      | TSS L3 Sanction Trainee DK group | Back Office->Subjects->Customers          | EIM: Search Subjects       |
+      | TSS L3 Sanction Trainee DK group | Back Office->Subjects->Associated Parties | EIM: Search Subjects       |
 
   @EBE000320-1630
   @SEPAL3FraudTrainee
@@ -784,7 +802,6 @@ Feature: 7 Open each item from menu
       | TSS L3 Fraud Trainee | Change Password                           | Change Password            |
       | TSS L3 Fraud Trainee | My Work->Home                             | EIM                        |
       | TSS L3 Fraud Trainee | My Work->My Alerts->My Active Alerts      | EIM: My Alerts             |
-      | TSS L3 Fraud Trainee | My Work->Get Next TF Alert                |                            |
       | TSS L3 Fraud Trainee | My Work->My Cases->My Active Cases        | EIM: My Cases              |
       | TSS L3 Fraud Trainee | My Work->My Cases->Create Case            | EIM: Create Case           |
       | TSS L3 Fraud Trainee | Group Work->All Alerts                    | EIM: Search Alerts         |
@@ -792,8 +809,8 @@ Feature: 7 Open each item from menu
       | TSS L3 Fraud Trainee | Group Work->Transaction Worklist          | EIM: Transaction Worklist  |
       | TSS L3 Fraud Trainee | Group Work->All Screening Batches         | EIM: All Screening Batches |
       | TSS L3 Fraud Trainee | Group Work->All Cases                     | EIM: Search All Cases      |
-      | TSS L3 Fraud Trainee | My Work->My Tasks->Daily                  | EIM: My Tasks              |
-      | TSS L3 Fraud Trainee | My Work->My Tasks->Weekly                 | EIM: My Tasks              |
+      | TSS L3 Fraud Trainee | My Work->My Tasks->Daily View             | EIM: My Tasks              |
+      | TSS L3 Fraud Trainee | My Work->My Tasks->Weekly View            | EIM: My Tasks              |
       | TSS L3 Fraud Trainee | My Work->My Tasks->Overdue                | EIM: My Tasks              |
       | TSS L3 Fraud Trainee | My Work->My Notifications->Inbox          | EIM: Notifications         |
       | TSS L3 Fraud Trainee | My Work->My Notifications->Sent Items     | EIM: Notifications         |
@@ -805,103 +822,102 @@ Feature: 7 Open each item from menu
   @SEPAL3FraudTrainee
     Examples:
       | User                            | Page                                      | Title                      |
-      | [TSS L3 Fraud Trainee DK group] | Change Password                           | Change Password            |
-      | [TSS L3 Fraud Trainee DK group] | My Work->Home                             | EIM                        |
-      | [TSS L3 Fraud Trainee DK group] | My Work->My Alerts->My Active Alerts      | EIM: My Alerts             |
-      | [TSS L3 Fraud Trainee DK group] | My Work->Get Next TF Alert                |                            |
-      | [TSS L3 Fraud Trainee DK group] | My Work->My Cases->My Active Cases        | EIM: My Cases              |
-      | [TSS L3 Fraud Trainee DK group] | My Work->My Cases->Create Case            | EIM: Create Case           |
-      | [TSS L3 Fraud Trainee DK group] | Group Work->All Alerts                    | EIM: Search Alerts         |
-      | [TSS L3 Fraud Trainee DK group] | Group Work->All Cases                     | EIM: Search All Cases      |
-      | [TSS L3 Fraud Trainee DK group] | Group Work->Transaction Worklist          | EIM: Transaction Worklist  |
-      | [TSS L3 Fraud Trainee DK group] | Group Work->All Screening Batches         | EIM: All Screening Batches |
-      | [TSS L3 Fraud Trainee DK group] | Group Work->All Cases                     | EIM: Search All Cases      |
-      | [TSS L3 Fraud Trainee DK group] | My Work->My Tasks->Daily                  | EIM: My Tasks              |
-      | [TSS L3 Fraud Trainee DK group] | My Work->My Tasks->Weekly                 | EIM: My Tasks              |
-      | [TSS L3 Fraud Trainee DK group] | My Work->My Tasks->Overdue                | EIM: My Tasks              |
-      | [TSS L3 Fraud Trainee DK group] | My Work->My Notifications->Inbox          | EIM: Notifications         |
-      | [TSS L3 Fraud Trainee DK group] | My Work->My Notifications->Sent Items     | EIM: Notifications         |
-      | [TSS L3 Fraud Trainee DK group] | My Work->My Notifications->Deleted Items  | EIM: Notifications         |
-      | [TSS L3 Fraud Trainee DK group] | Back Office->Subjects->Customers          | EIM: Search Subjects       |
-      | [TSS L3 Fraud Trainee DK group] | Back Office->Subjects->Associated Parties | EIM: Search Subjects       |
+      | TSS L3 Fraud Trainee DK group | Change Password                           | Change Password            |
+      | TSS L3 Fraud Trainee DK group | My Work->Home                             | EIM                        |
+      | TSS L3 Fraud Trainee DK group | My Work->My Alerts->My Active Alerts      | EIM: My Alerts             |
+      | TSS L3 Fraud Trainee DK group | My Work->My Cases->My Active Cases        | EIM: My Cases              |
+      | TSS L3 Fraud Trainee DK group | My Work->My Cases->Create Case            | EIM: Create Case           |
+      | TSS L3 Fraud Trainee DK group | Group Work->All Alerts                    | EIM: Search Alerts         |
+      | TSS L3 Fraud Trainee DK group | Group Work->All Cases                     | EIM: Search All Cases      |
+      | TSS L3 Fraud Trainee DK group | Group Work->Transaction Worklist          | EIM: Transaction Worklist  |
+      | TSS L3 Fraud Trainee DK group | Group Work->All Screening Batches         | EIM: All Screening Batches |
+      | TSS L3 Fraud Trainee DK group | Group Work->All Cases                     | EIM: Search All Cases      |
+      | TSS L3 Fraud Trainee DK group | My Work->My Tasks->Daily View             | EIM: My Tasks              |
+      | TSS L3 Fraud Trainee DK group | My Work->My Tasks->Weekly View            | EIM: My Tasks              |
+      | TSS L3 Fraud Trainee DK group | My Work->My Tasks->Overdue                | EIM: My Tasks              |
+      | TSS L3 Fraud Trainee DK group | My Work->My Notifications->Inbox          | EIM: Notifications         |
+      | TSS L3 Fraud Trainee DK group | My Work->My Notifications->Sent Items     | EIM: Notifications         |
+      | TSS L3 Fraud Trainee DK group | My Work->My Notifications->Deleted Items  | EIM: Notifications         |
+      | TSS L3 Fraud Trainee DK group | Back Office->Subjects->Customers          | EIM: Search Subjects       |
+      | TSS L3 Fraud Trainee DK group | Back Office->Subjects->Associated Parties | EIM: Search Subjects       |
 
   @EBE000320-1630
   @SEPAL3Supervisor
     Examples:
-      | User                     | Page                                         | Title                                         |
-      | [TSS L3 Supervisor Role] | Change Password                              | Change Password                               |
-      | [TSS L3 Supervisor Role] | My Work -> Home                              | EIM                                           |
-      | [TSS L3 Supervisor Role] | Group Work->All Alerts                       | EIM: Search Alerts                            |
-      | [TSS L3 Supervisor Role] | Group Work->Transaction Worklist             | EIM: Transaction Worklist                     |
-      | [TSS L3 Supervisor Role] | Group Work->All Screening Batches            | EIM: All Screening Batches                    |
-      | [TSS L3 Supervisor Role] | Dashboards->Transaction Filtering MIS        | EIM: MIS Report: Transaction Filtering        |
-      | [TSS L3 Supervisor Role] | Dashboards->Transaction Filtering MIS Alerts | EIM: MIS Alerts Report: Transaction Filtering |
-      | [TSS L3 Supervisor Role] | Command & Control->Configuration             | Command And Control                           |
-      | [TSS L3 Supervisor Role] | Command & Control->Configuration Export      | Command And Control                           |
-      | [TSS L3 Supervisor Role] | Command & Control->Configuration Import      | Command And Control                           |
-      | [TSS L3 Supervisor Role] | Command & Control-> Report Builder           | Report Builder                                |
-      | [TSS L3 Supervisor Role] | Command & Control-> Metric Jobs              | Metric Populator Jobs                         |
-      | [TSS L3 Supervisor Role] | Administration->Auditing->Audit Log Search   | Audit Log Search                              |
-      | [TSS L3 Supervisor Role] | Administration->Operations->Lock Manager     | Lock Manager                                  |
-      | [TSS L3 Supervisor Role] | My Work->My Tasks->Daily                     | EIM: My Tasks                                 |
-      | [TSS L3 Supervisor Role] | My Work->My Tasks->Weekly                    | EIM: My Tasks                                 |
-      | [TSS L3 Supervisor Role] | My Work->My Tasks->Overdue                   | EIM: My Tasks                                 |
-      | [TSS L3 Supervisor Role] | My Work->My Notifications->Inbox             | EIM: Notifications                            |
-      | [TSS L3 Supervisor Role] | My Work->My Notifications->Sent Items        | EIM: Notifications                            |
-      | [TSS L3 Supervisor Role] | My Work->My Notifications->Deleted Items     | EIM: Notifications                            |
-      | [TSS L3 Supervisor Role] | My Work->My Delegated Tasks->Daily           | EIM: My Delegated Tasks                       |
-      | [TSS L3 Supervisor Role] | My Work->My Delegated Tasks->Weekly          | EIM: My Delegated Tasks                       |
-      | [TSS L3 Supervisor Role] | My Work->My Delegated Tasks->Overdue         | EIM: My Delegated Tasks                       |
+      | User              | Page                                         | Title                                         |
+      | TSS L3 Supervisor | Change Password                              | Change Password                               |
+      | TSS L3 Supervisor | My Work->Home                                | EIM                                           |
+      | TSS L3 Supervisor | Group Work->All Alerts                       | EIM: Search Alerts                            |
+      | TSS L3 Supervisor | Group Work->Transaction Worklist             | EIM: Transaction Worklist                     |
+      | TSS L3 Supervisor | Group Work->All Screening Batches            | EIM: All Screening Batches                    |
+      | TSS L3 Supervisor | Dashboards->Transaction Filtering MIS        | EIM: MIS Report: Transaction Filtering        |
+      | TSS L3 Supervisor | Dashboards->Transaction Filtering MIS Alerts | EIM: MIS Alerts Report: Transaction Filtering |
+      | TSS L3 Supervisor | Command And Control->Configuration             | Command And Control                           |
+      | TSS L3 Supervisor | Command And Control->Configuration Export      | Command And Control                           |
+      | TSS L3 Supervisor | Command And Control->Configuration Import      | Command And Control                           |
+      | TSS L3 Supervisor | Command And Control-> Report Builder           | Report Builder                                |
+      | TSS L3 Supervisor | Command And Control-> Metric Jobs              | Metric Populator Jobs                         |
+      | TSS L3 Supervisor | Administration->Auditing->Audit Log Search   | Audit Log Search                              |
+      | TSS L3 Supervisor | Administration->Operations->Lock Manager     | Lock Manager                                  |
+      | TSS L3 Supervisor | My Work->My Tasks->Daily View                | EIM: My Tasks                                 |
+      | TSS L3 Supervisor | My Work->My Tasks->Weekly View               | EIM: My Tasks                                 |
+      | TSS L3 Supervisor | My Work->My Tasks->Overdue                   | EIM: My Tasks                                 |
+      | TSS L3 Supervisor | My Work->My Notifications->Inbox             | EIM: Notifications                            |
+      | TSS L3 Supervisor | My Work->My Notifications->Sent Items        | EIM: Notifications                            |
+      | TSS L3 Supervisor | My Work->My Notifications->Deleted Items     | EIM: Notifications                            |
+      | TSS L3 Supervisor | My Work->My Delegated Tasks->Daily View      | EIM: My Delegated Tasks                       |
+      | TSS L3 Supervisor | My Work->My Delegated Tasks->Weekly View     | EIM: My Delegated Tasks                       |
+      | TSS L3 Supervisor | My Work->My Delegated Tasks->Overdue         | EIM: My Delegated Tasks                       |
 
   @EBE000320-1652
   @SEPAL3Supervisor
     Examples:
-      | User                              | Page                                         | Title                                         |
-      | [TSS L3 Supervisor Role DK group] | Change Password                              | Change Password                               |
-      | [TSS L3 Supervisor Role DK group] | My Work -> Home                              | EIM                                           |
-      | [TSS L3 Supervisor Role DK group] | Group Work->All Alerts                       | EIM: Search Alerts                            |
-      | [TSS L3 Supervisor Role DK group] | Group Work->Transaction Worklist             | EIM: Transaction Worklist                     |
-      | [TSS L3 Supervisor Role DK group] | Group Work->All Screening Batches            | EIM: All Screening Batches                    |
-      | [TSS L3 Supervisor Role DK group] | Dashboards->Transaction Filtering MIS        | EIM: MIS Report: Transaction Filtering        |
-      | [TSS L3 Supervisor Role DK group] | Dashboards->Transaction Filtering MIS Alerts | EIM: MIS Alerts Report: Transaction Filtering |
-      | [TSS L3 Supervisor Role DK group] | Command & Control->Configuration             | Command And Control                           |
-      | [TSS L3 Supervisor Role DK group] | Command & Control->Configuration Export      | Command And Control                           |
-      | [TSS L3 Supervisor Role DK group] | Command & Control->Configuration Import      | Command And Control                           |
-      | [TSS L3 Supervisor Role DK group] | Command & Control-> Report Builder           | Report Builder                                |
-      | [TSS L3 Supervisor Role DK group] | Command & Control-> Metric Jobs              | Metric Populator Jobs                         |
-      | [TSS L3 Supervisor Role DK group] | Administration->Auditing->Audit Log Search   | Audit Log Search                              |
-      | [TSS L3 Supervisor Role DK group] | Administration->Operations->Lock Manager     | Lock Manager                                  |
-      | [TSS L3 Supervisor Role DK group] | My Work->My Tasks->Daily                     | EIM: My Tasks                                 |
-      | [TSS L3 Supervisor Role DK group] | My Work->My Tasks->Weekly                    | EIM: My Tasks                                 |
-      | [TSS L3 Supervisor Role DK group] | My Work->My Tasks->Overdue                   | EIM: My Tasks                                 |
-      | [TSS L3 Supervisor Role DK group] | My Work->My Notifications->Inbox             | EIM: Notifications                            |
-      | [TSS L3 Supervisor Role DK group] | My Work->My Notifications->Sent Items        | EIM: Notifications                            |
-      | [TSS L3 Supervisor Role DK group] | My Work->My Notifications->Deleted Items     | EIM: Notifications                            |
-      | [TSS L3 Supervisor Role DK group] | My Work->My Delegated Tasks->Daily           | EIM: My Delegated Tasks                       |
-      | [TSS L3 Supervisor Role DK group] | My Work->My Delegated Tasks->Weekly          | EIM: My Delegated Tasks                       |
-      | [TSS L3 Supervisor Role DK group] | My Work->My Delegated Tasks->Overdue         | EIM: My Delegated Tasks                       |
+      | User                         | Page                                         | Title                                         |
+      | TSS L3 Supervisor DK group | Change Password                              | Change Password                               |
+      | TSS L3 Supervisor DK group | My Work->Home                                | EIM                                           |
+      | TSS L3 Supervisor DK group | Group Work->All Alerts                       | EIM: Search Alerts                            |
+      | TSS L3 Supervisor DK group | Group Work->Transaction Worklist             | EIM: Transaction Worklist                     |
+      | TSS L3 Supervisor DK group | Group Work->All Screening Batches            | EIM: All Screening Batches                    |
+      | TSS L3 Supervisor DK group | Dashboards->Transaction Filtering MIS        | EIM: MIS Report: Transaction Filtering        |
+      | TSS L3 Supervisor DK group | Dashboards->Transaction Filtering MIS Alerts | EIM: MIS Alerts Report: Transaction Filtering |
+      | TSS L3 Supervisor DK group | Command And Control->Configuration             | Command And Control                           |
+      | TSS L3 Supervisor DK group | Command And Control->Configuration Export      | Command And Control                           |
+      | TSS L3 Supervisor DK group | Command And Control->Configuration Import      | Command And Control                           |
+      | TSS L3 Supervisor DK group | Command And Control-> Report Builder           | Report Builder                                |
+      | TSS L3 Supervisor DK group | Command And Control-> Metric Jobs              | Metric Populator Jobs                         |
+      | TSS L3 Supervisor DK group | Administration->Auditing->Audit Log Search   | Audit Log Search                              |
+      | TSS L3 Supervisor DK group | Administration->Operations->Lock Manager     | Lock Manager                                  |
+      | TSS L3 Supervisor DK group | My Work->My Tasks->Daily View                | EIM: My Tasks                                 |
+      | TSS L3 Supervisor DK group | My Work->My Tasks->Weekly View               | EIM: My Tasks                                 |
+      | TSS L3 Supervisor DK group | My Work->My Tasks->Overdue                   | EIM: My Tasks                                 |
+      | TSS L3 Supervisor DK group | My Work->My Notifications->Inbox             | EIM: Notifications                            |
+      | TSS L3 Supervisor DK group | My Work->My Notifications->Sent Items        | EIM: Notifications                            |
+      | TSS L3 Supervisor DK group | My Work->My Notifications->Deleted Items     | EIM: Notifications                            |
+      | TSS L3 Supervisor DK group | My Work->My Delegated Tasks->Daily View      | EIM: My Delegated Tasks                       |
+      | TSS L3 Supervisor DK group | My Work->My Delegated Tasks->Weekly View     | EIM: My Delegated Tasks                       |
+      | TSS L3 Supervisor DK group | My Work->My Delegated Tasks->Overdue         | EIM: My Delegated Tasks                       |
 
   @EBE000320-1630
   @WLMManualScreening
     Examples:
-      | User                   | Page                      | Title           |
-      | [WLM Manual Screening] | Change Password           | Change Password |
-      | [WLM Manual Screening] | My Work->My Tasks->Weekly | EIM: My Tasks   |
+      | User                 | Page                      | Title           |
+      | WLM Manual Screening | Change Password           | Change Password |
+      | WLM Manual Screening | My Work->My Tasks->Weekly | EIM: My Tasks   |
 
   @EBE000320-1630
   @WatchlistAdministrator
     Examples:
-      | User                      | Page                                                              | Title                  |
-      | Watchlist Administrator | Change Password                                                   | Change Password        |
-      | Watchlist Administrator | (OUTLINE) Watchlist Manager->Lists->Standard Lists                | Standard List Manager  |
-      | Watchlist Administrator | (OUTLINE) Watchlist Manager->Lists->DownJones PFA                 | Dow Jones List Manager |
-      | Watchlist Administrator | (OUTLINE) Watchlist Manager->Administration->View Coverage Report | WLM Coverage Report    |
-      | Watchlist Administrator | (OUTLINE) Watchlist Manager->Processing->Single Lookup            | Single Lookup          |
+      | User                    | Page                                                    | Title                  |
+      | Watchlist Administrator | Change Password                                         | Change Password        |
+      | Watchlist Administrator | Watchlist Manager->Lists->Standard Lists                | Standard List Manager  |
+      | Watchlist Administrator | Watchlist Manager->Lists->DownJones PFA                 | Dow Jones List Manager |
+      | Watchlist Administrator | Watchlist Manager->Administration->View Coverage Report | WLM Coverage Report    |
+      | Watchlist Administrator | Watchlist Manager->Processing->Single Lookup            | Single Lookup          |
 
   @EBE000320-1630
   @MatchExclusionAdministrator
     Examples:
-      | User                            | Page                                                                    | Title                                |
+      | User                          | Page                                                                    | Title                                |
       | Match Exclusion Administrator | Change Password                                                         | Change Password                      |
       | Match Exclusion Administrator | Watchlist Manager->Administration->Text Normalization Rule Sets         | Normalization Rule Sets              |
       | Match Exclusion Administrator | Watchlist Manager->Administration->Text Normalization Data Source Rules | Text Normalization Data Source Rules |
@@ -919,7 +935,7 @@ Feature: 7 Open each item from menu
   @EBE000320-1630
   @WLMScreeningAdministrator
     Examples:
-      | User                          | Page                                                     | Title                    |
+      | User                        | Page                                                     | Title                    |
       | WLM Screening Administrator | Change Password                                          | Change Password          |
       | WLM Screening Administrator | Watchlist Manager->Administration->View Coverage Report  | WLM Coverage Report      |
       | WLM Screening Administrator | Watchlist Manager->Administration->Data Source Manager   | DataSource Manager       |
@@ -939,90 +955,88 @@ Feature: 7 Open each item from menu
   @EBE000320-1630
   @WLMAlertInvestigationAdministrator
     Examples:
-      | User                                    | Page                                                     | Title                     |
+      | User                                  | Page                                                     | Title                     |
       | WLM Alert Investigation Administrator | Change Password                                          | Change Password           |
       | WLM Alert Investigation Administrator | Watchlist Manager->Email Admin Table                     | Email Request Admin Table |
-      | WLM Alert Investigation Administrator | Administration->Queueing and Routing->Manage Queues      | Manage Queues             |
-      | WLM Alert Investigation Administrator | Administration->Queueing and Routing->Manage Subscribers | Manage Subscribers        |
-      | WLM Alert Investigation Administrator | Administration->Queueing and Routing->Manage Expressions | Manage Expressions        |
+      | WLM Alert Investigation Administrator | Administration->Queuing and Routing->Manage Queues      | Manage Queues             |
+      | WLM Alert Investigation Administrator | Administration->Queuing and Routing->Manage Subscribers | Manage Subscribers        |
+      | WLM Alert Investigation Administrator | Administration->Queuing and Routing->Manage Expressions | Manage Expressions        |
       | WLM Alert Investigation Administrator | Application Builder->Application Parameters              | Application Parameters    |
 
   @EBE000320-1652
   @SEPAInternationalUnitsInvestigatorCN
     Examples:
       | User                                        | Page                                         | Title                                         |
-      | [International Units Investigator CN group] | Change Password                              | Change Password                               |
-      | [International Units Investigator CN group] | My Work->Home                                | EIM                                           |
-      | [International Units Investigator CN group] | My Work->My Alerts->My Active Alerts         | EIM: My Alerts                                |
-      | [International Units Investigator CN group] | My Work->Get Next TF Alert                   |                                               |
-      | [International Units Investigator CN group] | My Work->My Cases->My Active Cases           | EIM: My Cases                                 |
-      | [International Units Investigator CN group] | My Work->My Cases->Create Case               | EIM: Create Cases                             |
-      | [International Units Investigator CN group] | Group Work->All Alerts                       | EIM: Search Alerts                            |
-      | [International Units Investigator CN group] | Group Work->All Cases                        | EIM: Search All Cases                         |
-      | [International Units Investigator CN group] | Group Work->Transaction Worklist             | EIM: Transaction Worklist                     |
-      | [International Units Investigator CN group] | Group Work->All Screening Batches            | EIM: All Screening Batches                    |
-      | [International Units Investigator CN group] | My Work->My Tasks->Daily                     | EIM: My Tasks                                 |
-      | [International Units Investigator CN group] | My Work->My Tasks->Weekly                    | EIM: My Tasks                                 |
-      | [International Units Investigator CN group] | My Work->My Tasks->Overdue                   | EIM: My Tasks                                 |
-      | [International Units Investigator CN group] | My Work->My Notifications->Inbox             | EIM: Notifications                            |
-      | [International Units Investigator CN group] | My Work->My Notifications->Sent Items        | EIM: Notifications                            |
-      | [International Units Investigator CN group] | My Work->My Notifications->Deleted Items     | EIM: Notifications                            |
-      | [International Units Investigator CN group] | Back Office->Subjects->Customers             | EIM: Search Subjects                          |
-      | [International Units Investigator CN group] | Back Office->Subjects->Associated Parties    | EIM: Search Subjects                          |
-      | [International Units Investigator CN group] | Dashboards->Transaction Filtering MIS        | EIM: MIS Report: Transaction Filtering        |
-      | [International Units Investigator CN group] | Dashboards->Transaction Filtering MIS Alerts | EIM: MIS Alerts Report: Transaction Filtering |
-      | [International Units Investigator CN group] | Command And Control->Configuration           | Command And Control                           |
-      | [International Units Investigator CN group] | Command And Control->Configuration Export    | Command And Control                           |
-      | [International Units Investigator CN group] | Command And Control->Configuration Import    | Import Configuration                          |
-      | [International Units Investigator CN group] | Command And Control-> Report Builder         | Report Builder                                |
-      | [International Units Investigator CN group] | Command And Control-> Metric Jobs            | Metric Populator Jobs                         |
-      | [International Units Investigator CN group] | Administration->Auditing->Audit Log Search   | Audit Log Search                              |
-      | [International Units Investigator CN group] | Administration->Operations->Lock Manager     | Lock Manager                                  |
-      | [International Units Investigator CN group] | My Work->My Delegated Tasks->Daily           | EIM: My Delegated Tasks                       |
-      | [International Units Investigator CN group] | My Work->My Delegated Tasks->Weekly          | EIM: My Delegated Tasks                       |
-      | [International Units Investigator CN group] | My Work->My Delegated Tasks->Overdue         | EIM: My Delegated Tasks                       |
+      | International Units Investigator CN group | Change Password                              | Change Password                               |
+      | International Units Investigator CN group | My Work->Home                                | EIM                                           |
+      | International Units Investigator CN group | My Work->My Alerts->My Active Alerts         | EIM: My Alerts                                |
+      | International Units Investigator CN group | My Work->My Cases->My Active Cases           | EIM: My Cases                                 |
+      | International Units Investigator CN group | My Work->My Cases->Create Case               | EIM: Create Cases                             |
+      | International Units Investigator CN group | Group Work->All Alerts                       | EIM: Search Alerts                            |
+      | International Units Investigator CN group | Group Work->All Cases                        | EIM: Search All Cases                         |
+      | International Units Investigator CN group | Group Work->Transaction Worklist             | EIM: Transaction Worklist                     |
+      | International Units Investigator CN group | Group Work->All Screening Batches            | EIM: All Screening Batches                    |
+      | International Units Investigator CN group | My Work->My Tasks->Daily View                | EIM: My Tasks                                 |
+      | International Units Investigator CN group | My Work->My Tasks->Weekly View               | EIM: My Tasks                                 |
+      | International Units Investigator CN group | My Work->My Tasks->Overdue                   | EIM: My Tasks                                 |
+      | International Units Investigator CN group | My Work->My Notifications->Inbox             | EIM: Notifications                            |
+      | International Units Investigator CN group | My Work->My Notifications->Sent Items        | EIM: Notifications                            |
+      | International Units Investigator CN group | My Work->My Notifications->Deleted Items     | EIM: Notifications                            |
+      | International Units Investigator CN group | Back Office->Subjects->Customers             | EIM: Search Subjects                          |
+      | International Units Investigator CN group | Back Office->Subjects->Associated Parties    | EIM: Search Subjects                          |
+      | International Units Investigator CN group | Dashboards->Transaction Filtering MIS        | EIM: MIS Report: Transaction Filtering        |
+      | International Units Investigator CN group | Dashboards->Transaction Filtering MIS Alerts | EIM: MIS Alerts Report: Transaction Filtering |
+      | International Units Investigator CN group | Command And Control->Configuration           | Command And Control                           |
+      | International Units Investigator CN group | Command And Control->Configuration Export    | Command And Control                           |
+      | International Units Investigator CN group | Command And Control->Configuration Import    | Import Configuration                          |
+      | International Units Investigator CN group | Command And Control-> Report Builder         | Report Builder                                |
+      | International Units Investigator CN group | Command And Control-> Metric Jobs            | Metric Populator Jobs                         |
+      | International Units Investigator CN group | Administration->Auditing->Audit Log Search   | Audit Log Search                              |
+      | International Units Investigator CN group | Administration->Operations->Lock Manager     | Lock Manager                                  |
+      | International Units Investigator CN group | My Work->My Delegated Tasks->Daily View      | EIM: My Delegated Tasks                       |
+      | International Units Investigator CN group | My Work->My Delegated Tasks->Weekly View     | EIM: My Delegated Tasks                       |
+      | International Units Investigator CN group | My Work->My Delegated Tasks->Overdue         | EIM: My Delegated Tasks                       |
 
   @EBE000320-1652
   @SEPAInternationalUnitsInvestigatorGB
     Examples:
       | User                                        | Page                                         | Title                                         |
-      | [International Units Investigator GB group] | Change Password                              | Change Password                               |
-      | [International Units Investigator GB group] | My Work->Home                                | EIM                                           |
-      | [International Units Investigator GB group] | My Work->My Alerts->My Active Alerts         | EIM: My Alerts                                |
-      | [International Units Investigator GB group] | My Work->Get Next TF Alert                   |                                               |
-      | [International Units Investigator GB group] | My Work->My Cases->My Active Cases           | EIM: My Cases                                 |
-      | [International Units Investigator GB group] | My Work->My Cases->Create Case               | EIM: Create Cases                             |
-      | [International Units Investigator GB group] | Group Work->All Alerts                       | EIM: Search Alerts                            |
-      | [International Units Investigator GB group] | Group Work->All Cases                        | EIM: Search All Cases                         |
-      | [International Units Investigator GB group] | Group Work->Transaction Worklist             | EIM: Transaction Worklist                     |
-      | [International Units Investigator GB group] | Group Work->All Screening Batches            | EIM: All Screening Batches                    |
-      | [International Units Investigator GB group] | My Work->My Tasks->Daily                     | EIM: My Tasks                                 |
-      | [International Units Investigator GB group] | My Work->My Tasks->Weekly                    | EIM: My Tasks                                 |
-      | [International Units Investigator GB group] | My Work->My Tasks->Overdue                   | EIM: My Tasks                                 |
-      | [International Units Investigator GB group] | My Work->My Notifications->Inbox             | EIM: Notifications                            |
-      | [International Units Investigator GB group] | My Work->My Notifications->Sent Items        | EIM: Notifications                            |
-      | [International Units Investigator GB group] | My Work->My Notifications->Deleted Items     | EIM: Notifications                            |
-      | [International Units Investigator GB group] | Back Office->Subjects->Customers             | EIM: Search Subjects                          |
-      | [International Units Investigator GB group] | Back Office->Subjects->Associated Parties    | EIM: Search Subjects                          |
-      | [International Units Investigator GB group] | Dashboards->Transaction Filtering MIS        | EIM: MIS Report: Transaction Filtering        |
-      | [International Units Investigator GB group] | Dashboards->Transaction Filtering MIS Alerts | EIM: MIS Alerts Report: Transaction Filtering |
-      | [International Units Investigator GB group] | Command And Control->Configuration           | Command And Control                           |
-      | [International Units Investigator GB group] | Command And Control->Configuration Export    | Command And Control                           |
-      | [International Units Investigator GB group] | Command And Control->Configuration Import    | Import Configuration                          |
-      | [International Units Investigator GB group] | Command And Control-> Report Builder         | Report Builder                                |
-      | [International Units Investigator GB group] | Command And Control-> Metric Jobs            | Metric Populator Jobs                         |
-      | [International Units Investigator GB group] | Administration->Auditing->Audit Log Search   | Audit Log Search                              |
-      | [International Units Investigator GB group] | Administration->Operations->Lock Manager     | Lock Manager                                  |
-      | [International Units Investigator GB group] | My Work->My Delegated Tasks->Daily           | EIM: My Delegated Tasks                       |
-      | [International Units Investigator GB group] | My Work->My Delegated Tasks->Weekly          | EIM: My Delegated Tasks                       |
-      | [International Units Investigator GB group] | My Work->My Delegated Tasks->Overdue         | EIM: My Delegated Tasks                       |
+      | International Units Investigator GB group | Change Password                              | Change Password                               |
+      | International Units Investigator GB group | My Work->Home                                | EIM                                           |
+      | International Units Investigator GB group | My Work->My Alerts->My Active Alerts         | EIM: My Alerts                                |
+      | International Units Investigator GB group | My Work->My Cases->My Active Cases           | EIM: My Cases                                 |
+      | International Units Investigator GB group | My Work->My Cases->Create Case               | EIM: Create Cases                             |
+      | International Units Investigator GB group | Group Work->All Alerts                       | EIM: Search Alerts                            |
+      | International Units Investigator GB group | Group Work->All Cases                        | EIM: Search All Cases                         |
+      | International Units Investigator GB group | Group Work->Transaction Worklist             | EIM: Transaction Worklist                     |
+      | International Units Investigator GB group | Group Work->All Screening Batches            | EIM: All Screening Batches                    |
+      | International Units Investigator GB group | My Work->My Tasks->Daily View                | EIM: My Tasks                                 |
+      | International Units Investigator GB group | My Work->My Tasks->Weekly View               | EIM: My Tasks                                 |
+      | International Units Investigator GB group | My Work->My Tasks->Overdue                   | EIM: My Tasks                                 |
+      | International Units Investigator GB group | My Work->My Notifications->Inbox             | EIM: Notifications                            |
+      | International Units Investigator GB group | My Work->My Notifications->Sent Items        | EIM: Notifications                            |
+      | International Units Investigator GB group | My Work->My Notifications->Deleted Items     | EIM: Notifications                            |
+      | International Units Investigator GB group | Back Office->Subjects->Customers             | EIM: Search Subjects                          |
+      | International Units Investigator GB group | Back Office->Subjects->Associated Parties    | EIM: Search Subjects                          |
+      | International Units Investigator GB group | Dashboards->Transaction Filtering MIS        | EIM: MIS Report: Transaction Filtering        |
+      | International Units Investigator GB group | Dashboards->Transaction Filtering MIS Alerts | EIM: MIS Alerts Report: Transaction Filtering |
+      | International Units Investigator GB group | Command And Control->Configuration           | Command And Control                           |
+      | International Units Investigator GB group | Command And Control->Configuration Export    | Command And Control                           |
+      | International Units Investigator GB group | Command And Control->Configuration Import    | Import Configuration                          |
+      | International Units Investigator GB group | Command And Control-> Report Builder         | Report Builder                                |
+      | International Units Investigator GB group | Command And Control-> Metric Jobs            | Metric Populator Jobs                         |
+      | International Units Investigator GB group | Administration->Auditing->Audit Log Search   | Audit Log Search                              |
+      | International Units Investigator GB group | Administration->Operations->Lock Manager     | Lock Manager                                  |
+      | International Units Investigator GB group | My Work->My Delegated Tasks->Daily View      | EIM: My Delegated Tasks                       |
+      | International Units Investigator GB group | My Work->My Delegated Tasks->Weekly View     | EIM: My Delegated Tasks                       |
+      | International Units Investigator GB group | My Work->My Delegated Tasks->Overdue         | EIM: My Delegated Tasks                       |
 
   @ignore
   @7-3
   @OpenJDK
   @NetReveal
   @P2
-  @@EBE000320-1036
+  @EBE000320-1036
   Scenario Outline: 7-3 Open <Page> item from menu and verify that its footer is displayed correctly
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -1087,7 +1101,7 @@ Feature: 7 Open each item from menu
   @OpenJDK
   @NetReveal
   @P2
-  @@EBE000320-1036
+  @EBE000320-1036
   Scenario Outline: 7-4 Open <Page> item from menu and verify that <Tab> tab is visible
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
