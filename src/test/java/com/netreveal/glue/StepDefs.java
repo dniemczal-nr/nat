@@ -82,6 +82,7 @@ public class StepDefs {
     private DisclosureNarrativePage disclosureNarrativePage;
     private DowJonesPFAPage dowJonesPFAPage;
     private EditChannelPage editChannelPage;
+    private EimActionCommentEmailPage eimActionCommentEmailPage;
     private EimActionCommentPage eimActionCommentPage;
     private EimActionEscalatePage eimActionEscalatePage;
     private EimApproveDisclosurePage eimApproveDisclosurePage;
@@ -3427,5 +3428,27 @@ public class StepDefs {
             String check) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         assertThat(allAlertsPage.isAnyAlertWithGivenDetectionCheckPresent(check)).isTrue();
+    }
+
+    @When("^I perform the \"(.*)\" key action on the WLM RT Alert Details screen$")
+    public void iPerformTheKeyActionOnTheWlmRtAlertDetailsScreen(String actionName) {
+        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        alertDetailsWlmSwiftPage.performKeyAction(actionName);
+    }
+
+    @Then("^I assert that the alert workflow status is \"(.*)\" on the WLM RT Alert Details screen$")
+    public void iAssertThatTheAlertWorkflowStatusIsOnTheWlmRtAlertDetailsScreen(String status) {
+        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        assertThat(alertDetailsWlmSwiftPage.getKeyActionsSectionHeader()).contains(status);
+    }
+
+    @When("^I add a comment and select the Stay on this alert and Don't Send Email options on the EIM Action Comment"
+            + " Email screen$")
+    public void iAddACommentAndSelectTheStayOnThisAlertAndDontSendEmailOptionsOnTheEimActionCommentEmailScreen() {
+        eimActionCommentEmailPage = EimActionCommentEmailPage.initEimActionCommentEmailPage();
+        eimActionCommentEmailPage.fillInCommentField("AutoTest");
+        eimActionCommentEmailPage.selectStayOnThisAlertLabel();
+        eimActionCommentEmailPage.selectDontSendEmailLabel();
+        eimActionCommentEmailPage.clickSaveButton();
     }
 }

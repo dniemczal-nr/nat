@@ -5,19 +5,19 @@ import org.openqa.selenium.support.FindBy;
 
 public class EimActionCommentPage extends CommonNetRevealPage<EimActionCommentPage> {
 
-    @FindBy(xpath = "//label[contains(text(),\"Stay on this alert\")]")
+    @FindBy(xpath = "//label[contains(text(),'Stay on this alert')]")
     private WebElement stayOnThisAlert;
 
-    @FindBy(xpath = "//label[contains(text(),\"Get next alert\")]")
+    @FindBy(xpath = "//label[contains(text(),'Get next alert')]")
     private WebElement getNextAlert;
 
-    @FindBy(xpath = "//label[contains(text(),\"Go to case details\")]")
+    @FindBy(xpath = "//label[contains(text(),'Go to case details')]")
     private WebElement goToCaseDetails;
 
-    @FindBy(xpath = "//textarea[contains(@id,\"ReasonAndComment\")]")
+    @FindBy(xpath = "//textarea[contains(@id,'Comment')]")
     private WebElement commentField;
 
-    @FindBy(xpath = "//span[@id=\"Save_spanicon\"]")
+    @FindBy(xpath = "//span[contains(@id,'Save')]")
     private WebElement saveButton;
 
     public static EimActionCommentPage initEimActionCommentPage() {
