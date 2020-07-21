@@ -1142,21 +1142,67 @@ Feature: 20 Alert Details Screen
       | AML Quality Assurance |
 
   @ignore
-  @20-100
+  @20-100a
   @P2
   @WLM
   @Sepa
-  @4-eye
   @Permissions
+  @TssLevel1
   @Workflows
+  @WorkflowLevel1
   @Positive
   @ActionEscalate
   @ChangingStatus
   @EBE000320-1823
   @EBE000320-1617
+  Scenario Outline: 20-?? Verify that a user with the <User Role> role can perform the Escalate action on level 1 (<Status Before> -> <Status After>, match: <Match Type>, 4-eye: <4-eye>)
+    When I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                  |
+      | Created Between (From) | 01/01/2018             |
+      | Alert Source           | Real Time              |
+      | Type/Sub-Type          | Filtering Transactions |
+      | Organization Unit      | Nordea Bank Estonia    |
+      | Check Reason           | <Check Reason>         |
+      | Active/Inactive        | Active                 |
+      | Status                 | <Status Before>        |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I provide outcome "<Outcome>" for all matches
+    And I perform the "Escalate" key action on the WLM RT Alert Details screen
+    And I add comment in Action Comment Section and click Save button
+    Then I assert that the alert workflow status is "<Status After>" on the WLM RT Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | User Role            | Status Before       | Status After | Outcome        | Check Reason        | Match Type | 4-eye |
+      | SEPA L1 Investigator | L1 New              | L2 Pending   | Escalate to L2 | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
+#      | SEPA L1 Investigator | L1 New              | L2 Pending   | Escalate to L2 | tss_g_fraud_iban    | Fraud      | Off   |
+#      | SEPA L1 Investigator | L1 Review Requested | L2 Pending   | Escalate to L2 | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
+
+#      | SEPA L1 Investigator | L1 New              | L2 Pending   | Escalate to L2 | tss_g_sanc_ent_bic6 | Sanctions  | On    |
+#      | SEPA L1 Investigator | L1 New              | L2 Pending   | Escalate to L2 | tss_g_fraud_iban    | Fraud      | On    |
+#      | SEPA L1 Investigator | L1 Review Requested | L2 Pending   | Escalate to L2 | tss_g_sanc_ent_bic6 | Sanctions  | On    |
+
+  @ignore
+  @20-100b
+  @P2
+  @WLM
+  @Sepa
+  @Permissions
+  @TssLevel2
+  @Workflows
+  @WorkflowLevel2
+  @Positive
+  @ActionEscalate
+  @ChangingStatus
+  @EBE000320-1823
   @EBE000320-1618
-  Scenario Outline: 20-?? Verify that a user with the <User Role> role can perform the Escalate action (<Status Before> -> <Status After>, match: <Match Type>, 4-eye: <4-eye>)
-    When I log into NetReveal as "admin"
+  Scenario Outline: 20-?? Verify that a user with the <User Role> role can perform the Escalate action on level 2 (<Status Before> -> <Status After>, match: <Match Type>, 4-eye: <4-eye>)
+    When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
@@ -1179,18 +1225,12 @@ Feature: 20 Alert Details Screen
 
     Examples:
       | User Role            | Status Before           | Status After | Outcome        | Check Reason        | Match Type | 4-eye |
-      | SEPA L1 Investigator | L1 New                  | L2 Pending   | Escalate to L2 | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
-      | SEPA L1 Investigator | L1 New                  | L2 Pending   | Escalate to L2 | tss_g_fraud_iban    | Fraud      | Off   |
-      | SEPA L1 Investigator | L1 Review Requested     | L2 Pending   | Escalate to L2 | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
       | SEPA L2 Investigator | L2 Pending              | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
       | SEPA L2 Investigator | L2 Pending              | L3 Pending   | Escalate to L3 | tss_g_fraud_iban    | Fraud      | Off   |
       | SEPA L2 Investigator | L2 Review Requested     | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
       | SEPA L2 Investigator | L2 Awaiting Information | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
       | SEPA L2 Investigator | L2 Information Received | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
 
-      | SEPA L1 Investigator | L1 New                  | L2 Pending   | Escalate to L2 | tss_g_sanc_ent_bic6 | Sanctions  | On    |
-      | SEPA L1 Investigator | L1 New                  | L2 Pending   | Escalate to L2 | tss_g_fraud_iban    | Fraud      | On    |
-      | SEPA L1 Investigator | L1 Review Requested     | L2 Pending   | Escalate to L2 | tss_g_sanc_ent_bic6 | Sanctions  | On    |
       | SEPA L2 Investigator | L2 Pending              | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | On    |
       | SEPA L2 Investigator | L2 Pending              | L3 Pending   | Escalate to L3 | tss_g_fraud_iban    | Fraud      | On    |
       | SEPA L2 Investigator | L2 Review Requested     | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | On    |
@@ -1198,22 +1238,21 @@ Feature: 20 Alert Details Screen
       | SEPA L2 Investigator | L2 Information Received | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | On    |
 
   @ignore
-  @20-101
+  @20-101a
   @P2
   @WLM
   @Sepa
-  @4-eye
   @Permissions
+  @TssLevel1
   @Workflows
+  @WorkflowLevel1
   @Positive
   @ActionRequestReview
   @ChangingStatus
   @EBE000320-1823
   @EBE000320-1617
-  @EBE000320-1618
-  @EBE000320-1619
-  Scenario Outline: 20-?? Verify that a user with the <User Role> role can perform the Request Review action (<Status Before> -> <Status After>, match: <Match Type>, 4-eye: <4-eye>)
-    When I log into NetReveal as "admin"
+  Scenario Outline: 20-?? Verify that a user with the <User Role> role can perform the Request Review action on level 1 (<Status Before> -> <Status After>, match: <Match Type>, 4-eye: <4-eye>)
+    When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
@@ -1235,90 +1274,169 @@ Feature: 20 Alert Details Screen
     And I log out
 
     Examples:
-      | User Role                     | Status Before           | Status After        | Outcome                          | Check Reason        | Match Type | 4-eye |
-      | SEPA L1 Investigator          | L1 New                  | L1 Review Requested | NSI - Vessel not Individual      | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
-      | SEPA L1 Trainee               | L1 New                  | L1 Review Requested | NSI - Vessel not Individual      | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
-      | SEPA L2 Investigator          | L2 Pending              | L2 Review Requested | Pass - Permissible Sectoral      | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
-      | SEPA L2 Investigator          | L2 Awaiting Information | L2 Review Requested | Pass - Permissible Sectoral      | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
-      | SEPA L2 Investigator          | L2 Information Received | L2 Review Requested | Pass - Permissible Sectoral      | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
-      | SEPA L2 Trainee               | L2 Pending              | L2 Review Requested | Pass - Permissible Sectoral      | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
-      | SEPA L2 Trainee               | L2 Awaiting Information | L2 Review Requested | Pass - Permissible Sectoral      | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
-      | SEPA L2 Trainee               | L2 Information Received | L2 Review Requested | Pass - Permissible Sectoral      | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
-      | SEPA L3 Sanction Investigator | L3 Pending              | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
-      | SEPA L3 Sanction Investigator | L3 Pending              | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off   |
-      | SEPA L3 Sanction Investigator | L3 Awaiting Information | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
-      | SEPA L3 Sanction Investigator | L3 Awaiting Information | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off   |
-      | SEPA L3 Sanction Investigator | L3 Advice Received      | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
-      | SEPA L3 Sanction Investigator | L3 Advice Received      | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off   |
-      | SEPA L3 Sanction Investigator | L3 Information Received | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
-      | SEPA L3 Sanction Investigator | L3 Information Received | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off   |
-      | SEPA L3 Fraud Investigator    | L3 Pending              | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
-      | SEPA L3 Fraud Investigator    | L3 Pending              | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off   |
-      | SEPA L3 Fraud Investigator    | L3 Awaiting Information | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
-      | SEPA L3 Fraud Investigator    | L3 Awaiting Information | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off   |
-      | SEPA L3 Fraud Investigator    | L3 Advice Received      | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
-      | SEPA L3 Fraud Investigator    | L3 Advice Received      | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off   |
-      | SEPA L3 Fraud Investigator    | L3 Information Received | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
-      | SEPA L3 Fraud Investigator    | L3 Information Received | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off   |
-      | SEPA L3 Sanction Trainee      | L3 Pending              | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
-      | SEPA L3 Sanction Trainee      | L3 Awaiting Information | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
-      | SEPA L3 Sanction Trainee      | L3 Advice Received      | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
-      | SEPA L3 Sanction Trainee      | L3 Information Received | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
-      | SEPA L3 Fraud Trainee         | L3 Pending              | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off   |
-      | SEPA L3 Fraud Trainee         | L3 Awaiting Information | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off   |
-      | SEPA L3 Fraud Trainee         | L3 Advice Received      | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off   |
-      | SEPA L3 Fraud Trainee         | L3 Information Received | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off   |
+      | User Role               | Status Before | Status After        | Outcome                     | Check Reason        | Match Type | 4-eye |
+      | SEPA L1 Investigator RR | L1 New        | L1 Review Requested | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
+      | SEPA L1 Trainee RR      | L1 New        | L1 Review Requested | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
 
-      | SEPA L1 Investigator          | L1 New                  | L1 Review Requested | NSI - Vessel not Individual      | tss_g_sanc_ent_bic6 | Sanctions  | On    |
-      | SEPA L1 Trainee               | L1 New                  | L1 Review Requested | NSI - Vessel not Individual      | tss_g_sanc_ent_bic6 | Sanctions  | On    |
-      | SEPA L2 Investigator          | L2 Pending              | L2 Review Requested | Pass - Permissible Sectoral      | tss_g_sanc_ent_bic6 | Sanctions  | On    |
-      | SEPA L2 Investigator          | L2 Awaiting Information | L2 Review Requested | Pass - Permissible Sectoral      | tss_g_sanc_ent_bic6 | Sanctions  | On    |
-      | SEPA L2 Investigator          | L2 Information Received | L2 Review Requested | Pass - Permissible Sectoral      | tss_g_sanc_ent_bic6 | Sanctions  | On    |
-      | SEPA L2 Trainee               | L2 Pending              | L2 Review Requested | Pass - Permissible Sectoral      | tss_g_sanc_ent_bic6 | Sanctions  | On    |
-      | SEPA L2 Trainee               | L2 Awaiting Information | L2 Review Requested | Pass - Permissible Sectoral      | tss_g_sanc_ent_bic6 | Sanctions  | On    |
-      | SEPA L2 Trainee               | L2 Information Received | L2 Review Requested | Pass - Permissible Sectoral      | tss_g_sanc_ent_bic6 | Sanctions  | On    |
-      | SEPA L3 Sanction Investigator | L3 Pending              | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On    |
-      | SEPA L3 Sanction Investigator | L3 Pending              | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On    |
-      | SEPA L3 Sanction Investigator | L3 Awaiting Information | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On    |
-      | SEPA L3 Sanction Investigator | L3 Awaiting Information | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On    |
-      | SEPA L3 Sanction Investigator | L3 Advice Received      | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On    |
-      | SEPA L3 Sanction Investigator | L3 Advice Received      | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On    |
-      | SEPA L3 Sanction Investigator | L3 Information Received | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On    |
-      | SEPA L3 Sanction Investigator | L3 Information Received | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On    |
-      | SEPA L3 Fraud Investigator    | L3 Pending              | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On    |
-      | SEPA L3 Fraud Investigator    | L3 Pending              | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On    |
-      | SEPA L3 Fraud Investigator    | L3 Awaiting Information | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On    |
-      | SEPA L3 Fraud Investigator    | L3 Awaiting Information | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On    |
-      | SEPA L3 Fraud Investigator    | L3 Advice Received      | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On    |
-      | SEPA L3 Fraud Investigator    | L3 Advice Received      | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On    |
-      | SEPA L3 Fraud Investigator    | L3 Information Received | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On    |
-      | SEPA L3 Fraud Investigator    | L3 Information Received | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On    |
-      | SEPA L3 Sanction Trainee      | L3 Pending              | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On    |
-      | SEPA L3 Sanction Trainee      | L3 Awaiting Information | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On    |
-      | SEPA L3 Sanction Trainee      | L3 Advice Received      | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On    |
-      | SEPA L3 Sanction Trainee      | L3 Information Received | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On    |
-      | SEPA L3 Fraud Trainee         | L3 Pending              | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On    |
-      | SEPA L3 Fraud Trainee         | L3 Awaiting Information | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On    |
-      | SEPA L3 Fraud Trainee         | L3 Advice Received      | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On    |
-      | SEPA L3 Fraud Trainee         | L3 Information Received | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On    |
+      | SEPA L1 Investigator RR | L1 New        | L1 Review Requested | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | On    |
+      | SEPA L1 Trainee RR      | L1 New        | L1 Review Requested | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | On    |
 
   @ignore
-  @20-102
+  @20-101b
   @P2
   @WLM
   @Sepa
-  @4-eye
   @Permissions
+  @TssLevel2
   @Workflows
+  @WorkflowLevel2
+  @Positive
+  @ActionRequestReview
+  @ChangingStatus
+  @EBE000320-1823
+  @EBE000320-1618
+  Scenario Outline: 20-?? Verify that a user with the <User Role> role can perform the Request Review action on level 2 (<Status Before> -> <Status After>, match: <Match Type>, 4-eye: <4-eye>)
+    When I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                  |
+      | Created Between (From) | 01/01/2018             |
+      | Alert Source           | Real Time              |
+      | Type/Sub-Type          | Filtering Transactions |
+      | Organization Unit      | Nordea Bank Estonia    |
+      | Check Reason           | <Check Reason>         |
+      | Active/Inactive        | Active                 |
+      | Status                 | <Status Before>        |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I provide outcome "<Outcome>" for all matches
+    And I perform the "Request Review" key action on the WLM RT Alert Details screen
+    And I add comment in Action Comment Section and click Save button
+    Then I assert that the alert workflow status is "<Status After>" on the WLM RT Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | User Role               | Status Before           | Status After        | Outcome                     | Check Reason        | Match Type | 4-eye |
+      | SEPA L2 Investigator RR | L2 Pending              | L2 Review Requested | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
+      | SEPA L2 Investigator RR | L2 Awaiting Information | L2 Review Requested | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
+      | SEPA L2 Investigator RR | L2 Information Received | L2 Review Requested | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
+      | SEPA L2 Trainee RR      | L2 Pending              | L2 Review Requested | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
+      | SEPA L2 Trainee RR      | L2 Awaiting Information | L2 Review Requested | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
+      | SEPA L2 Trainee RR      | L2 Information Received | L2 Review Requested | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
+
+      | SEPA L2 Investigator RR | L2 Pending              | L2 Review Requested | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | On    |
+      | SEPA L2 Investigator RR | L2 Awaiting Information | L2 Review Requested | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | On    |
+      | SEPA L2 Investigator RR | L2 Information Received | L2 Review Requested | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | On    |
+      | SEPA L2 Trainee RR      | L2 Pending              | L2 Review Requested | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | On    |
+      | SEPA L2 Trainee RR      | L2 Awaiting Information | L2 Review Requested | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | On    |
+      | SEPA L2 Trainee RR      | L2 Information Received | L2 Review Requested | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | On    |
+
+  @ignore
+  @20-101c
+  @P2
+  @WLM
+  @Sepa
+  @Permissions
+  @TssLevel3
+  @Workflows
+  @WorkflowLevel3
+  @Positive
+  @ActionRequestReview
+  @ChangingStatus
+  @EBE000320-1823
+  @EBE000320-1619
+  Scenario Outline: 20-?? Verify that a user with the <User Role> role can perform the Request Review action on level 3 (<Status Before> -> <Status After>, match: <Match Type>, 4-eye: <4-eye>)
+    When I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                  |
+      | Created Between (From) | 01/01/2018             |
+      | Alert Source           | Real Time              |
+      | Type/Sub-Type          | Filtering Transactions |
+      | Organization Unit      | Nordea Bank Estonia    |
+      | Check Reason           | <Check Reason>         |
+      | Active/Inactive        | Active                 |
+      | Status                 | <Status Before>        |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I provide outcome "<Outcome>" for all matches
+    And I perform the "Request Review" key action on the WLM RT Alert Details screen
+    And I add comment in Action Comment Section and click Save button
+    Then I assert that the alert workflow status is "<Status After>" on the WLM RT Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | User Role                        | Status Before           | Status After        | Outcome                          | Check Reason        | Match Type | 4-eye |
+      | SEPA L3 Sanction Investigator RR | L3 Pending              | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
+      | SEPA L3 Sanction Investigator RR | L3 Pending              | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off   |
+      | SEPA L3 Sanction Investigator RR | L3 Awaiting Information | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
+      | SEPA L3 Sanction Investigator RR | L3 Awaiting Information | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off   |
+      | SEPA L3 Sanction Investigator RR | L3 Advice Received      | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
+      | SEPA L3 Sanction Investigator RR | L3 Advice Received      | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off   |
+      | SEPA L3 Sanction Investigator RR | L3 Information Received | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
+      | SEPA L3 Sanction Investigator RR | L3 Information Received | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off   |
+      | SEPA L3 Fraud Investigator RR    | L3 Pending              | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
+      | SEPA L3 Fraud Investigator RR    | L3 Pending              | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off   |
+      | SEPA L3 Fraud Investigator RR    | L3 Awaiting Information | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
+      | SEPA L3 Fraud Investigator RR    | L3 Awaiting Information | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off   |
+      | SEPA L3 Fraud Investigator RR    | L3 Advice Received      | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
+      | SEPA L3 Fraud Investigator RR    | L3 Advice Received      | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off   |
+      | SEPA L3 Fraud Investigator RR    | L3 Information Received | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
+      | SEPA L3 Fraud Investigator RR    | L3 Information Received | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off   |
+      | SEPA L3 Sanction Trainee RR      | L3 Pending              | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
+      | SEPA L3 Sanction Trainee RR      | L3 Awaiting Information | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
+      | SEPA L3 Sanction Trainee RR      | L3 Advice Received      | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
+      | SEPA L3 Sanction Trainee RR      | L3 Information Received | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
+      | SEPA L3 Fraud Trainee RR         | L3 Pending              | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off   |
+      | SEPA L3 Fraud Trainee RR         | L3 Awaiting Information | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off   |
+      | SEPA L3 Fraud Trainee RR         | L3 Advice Received      | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off   |
+      | SEPA L3 Fraud Trainee RR         | L3 Information Received | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off   |
+
+      | SEPA L3 Sanction Investigator RR | L3 Pending              | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On    |
+      | SEPA L3 Sanction Investigator RR | L3 Pending              | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On    |
+      | SEPA L3 Sanction Investigator RR | L3 Awaiting Information | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On    |
+      | SEPA L3 Sanction Investigator RR | L3 Awaiting Information | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On    |
+      | SEPA L3 Sanction Investigator RR | L3 Advice Received      | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On    |
+      | SEPA L3 Sanction Investigator RR | L3 Advice Received      | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On    |
+      | SEPA L3 Sanction Investigator RR | L3 Information Received | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On    |
+      | SEPA L3 Sanction Investigator RR | L3 Information Received | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On    |
+      | SEPA L3 Fraud Investigator RR    | L3 Pending              | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On    |
+      | SEPA L3 Fraud Investigator RR    | L3 Pending              | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On    |
+      | SEPA L3 Fraud Investigator RR    | L3 Awaiting Information | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On    |
+      | SEPA L3 Fraud Investigator RR    | L3 Awaiting Information | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On    |
+      | SEPA L3 Fraud Investigator RR    | L3 Advice Received      | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On    |
+      | SEPA L3 Fraud Investigator RR    | L3 Advice Received      | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On    |
+      | SEPA L3 Fraud Investigator RR    | L3 Information Received | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On    |
+      | SEPA L3 Fraud Investigator RR    | L3 Information Received | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On    |
+      | SEPA L3 Sanction Trainee RR      | L3 Pending              | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On    |
+      | SEPA L3 Sanction Trainee RR      | L3 Awaiting Information | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On    |
+      | SEPA L3 Sanction Trainee RR      | L3 Advice Received      | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On    |
+      | SEPA L3 Sanction Trainee RR      | L3 Information Received | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On    |
+      | SEPA L3 Fraud Trainee RR         | L3 Pending              | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On    |
+      | SEPA L3 Fraud Trainee RR         | L3 Awaiting Information | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On    |
+      | SEPA L3 Fraud Trainee RR         | L3 Advice Received      | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On    |
+      | SEPA L3 Fraud Trainee RR         | L3 Information Received | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On    |
+
+  @ignore
+  @20-102a
+  @P2
+  @WLM
+  @Sepa
+  @Permissions
+  @TssLevel1
+  @Workflows
+  @WorkflowLevel1
   @Positive
   @ActionRelease
   @ChangingStatus
   @EBE000320-1823
   @EBE000320-1617
-  @EBE000320-1618
-  @EBE000320-1619
-  Scenario Outline: 20-?? Verify that a user with the <User Role> role can perform the Release action (<Status Before> -> <Status After>, match: <Match Type>, 4-eye: <4-eye>)
-    When I log into NetReveal as "admin"
+  Scenario Outline: 20-?? Verify that a user with the <User Role> role can perform the Release action on level 1 (<Status Before> -> <Status After>, match: <Match Type>, 4-eye: <4-eye>)
+    When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
@@ -1343,10 +1461,92 @@ Feature: 20 Alert Details Screen
       | User Role                     | Status Before           | Status After | Outcome                          | Check Reason        | Match Type | 4-eye |
       | SEPA L1 Investigator          | L1 New                  | L1 Released  | NSI - Vessel not Individual      | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
       | SEPA L1 Investigator          | L1 Review Requested     | L1 Released  | NSI - Vessel not Individual      | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
+
+      | SEPA L1 Investigator          | L1 Review Requested     | L1 Released  | NSI - Vessel not Individual      | tss_g_sanc_ent_bic6 | Sanctions  | On    |
+
+  @ignore
+  @20-102b
+  @P2
+  @WLM
+  @Sepa
+  @Permissions
+  @TssLevel2
+  @Workflows
+  @WorkflowLevel2
+  @Positive
+  @ActionRelease
+  @ChangingStatus
+  @EBE000320-1823
+  @EBE000320-1618
+  Scenario Outline: 20-?? Verify that a user with the <User Role> role can perform the Release action on level 2 (<Status Before> -> <Status After>, match: <Match Type>, 4-eye: <4-eye>)
+    When I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                  |
+      | Created Between (From) | 01/01/2018             |
+      | Alert Source           | Real Time              |
+      | Type/Sub-Type          | Filtering Transactions |
+      | Organization Unit      | Nordea Bank Estonia    |
+      | Check Reason           | <Check Reason>         |
+      | Active/Inactive        | Active                 |
+      | Status                 | <Status Before>        |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I provide outcome "<Outcome>" for all matches
+    And I perform the "Release" key action on the WLM RT Alert Details screen
+    And I add comment in Action Comment Section and click Save button
+    Then I assert that the alert workflow status is "<Status After>" on the WLM RT Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | User Role                     | Status Before           | Status After | Outcome                          | Check Reason        | Match Type | 4-eye |
       | SEPA L2 Investigator          | L2 Pending              | L2 Released  | Pass - Permissible Sectoral      | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
       | SEPA L2 Investigator          | L2 Review Requested     | L2 Released  | Pass - Permissible Sectoral      | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
       | SEPA L2 Investigator          | L2 Awaiting Information | L2 Released  | Pass - Permissible Sectoral      | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
       | SEPA L2 Investigator          | L2 Information Received | L2 Released  | Pass - Permissible Sectoral      | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
+
+      | SEPA L2 Investigator          | L2 Review Requested     | L2 Released  | Pass - Permissible Sectoral      | tss_g_sanc_ent_bic6 | Sanctions  | On    |
+
+  @ignore
+  @20-102c
+  @P2
+  @WLM
+  @Sepa
+  @Permissions
+  @TssLevel3
+  @Workflows
+  @WorkflowLevel3
+  @Positive
+  @ActionRelease
+  @ChangingStatus
+  @EBE000320-1823
+  @EBE000320-1619
+  Scenario Outline: 20-?? Verify that a user with the <User Role> role can perform the Release action on level 3 (<Status Before> -> <Status After>, match: <Match Type>, 4-eye: <4-eye>)
+    When I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                  |
+      | Created Between (From) | 01/01/2018             |
+      | Alert Source           | Real Time              |
+      | Type/Sub-Type          | Filtering Transactions |
+      | Organization Unit      | Nordea Bank Estonia    |
+      | Check Reason           | <Check Reason>         |
+      | Active/Inactive        | Active                 |
+      | Status                 | <Status Before>        |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I provide outcome "<Outcome>" for all matches
+    And I perform the "Release" key action on the WLM RT Alert Details screen
+    And I add comment in Action Comment Section and click Save button
+    Then I assert that the alert workflow status is "<Status After>" on the WLM RT Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | User Role                     | Status Before           | Status After | Outcome                          | Check Reason        | Match Type | 4-eye |
       | SEPA L3 Sanction Investigator | L3 Pending              | L3 Released  | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
       | SEPA L3 Sanction Investigator | L3 Pending              | L3 Released  | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off   |
       | SEPA L3 Sanction Investigator | L3 Review Requested     | L3 Released  | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
@@ -1368,29 +1568,27 @@ Feature: 20 Alert Details Screen
       | SEPA L3 Fraud Investigator    | L3 Information Received | L3 Released  | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
       | SEPA L3 Fraud Investigator    | L3 Information Received | L3 Released  | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off   |
 
-      | SEPA L1 Investigator          | L1 Review Requested     | L1 Released  | NSI - Vessel not Individual      | tss_g_sanc_ent_bic6 | Sanctions  | On    |
-      | SEPA L2 Investigator          | L2 Review Requested     | L2 Released  | Pass - Permissible Sectoral      | tss_g_sanc_ent_bic6 | Sanctions  | On    |
       | SEPA L3 Sanction Investigator | L3 Review Requested     | L3 Released  | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On    |
       | SEPA L3 Sanction Investigator | L3 Review Requested     | L3 Released  | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On    |
       | SEPA L3 Fraud Investigator    | L3 Review Requested     | L3 Released  | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On    |
       | SEPA L3 Fraud Investigator    | L3 Review Requested     | L3 Released  | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On    |
 
   @ignore
-  @20-103
+  @20-103a
   @P2
   @WLM
   @Sepa
-  @4-eye
   @Permissions
+  @TssLevel2
   @Workflows
+  @WorkflowLevel2
   @Positive
   @ActionRequestTransactionInformation
   @ChangingStatus
   @EBE000320-1823
   @EBE000320-1618
-  @EBE000320-1619
-  Scenario Outline: 20-?? Verify that a user with the <User Role> role can perform the Request Transaction Information action (<Status Before> -> <Status After>, match: <Match Type>, 4-eye: <4-eye>)
-    When I log into NetReveal as "admin"
+  Scenario Outline: 20-?? Verify that a user with the <User Role> role can perform the Request Transaction Information action on level 2 (<Status Before> -> <Status After>, match: <Match Type>, 4-eye: <4-eye>)
+    When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
@@ -1419,6 +1617,52 @@ Feature: 20 Alert Details Screen
       | SEPA L2 Trainee               | L2 Pending              | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
       | SEPA L2 Trainee               | L2 Review Requested     | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
       | SEPA L2 Trainee               | L2 Information Received | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
+
+      | SEPA L2 Investigator          | L2 Pending              | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On    |
+      | SEPA L2 Investigator          | L2 Review Requested     | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On    |
+      | SEPA L2 Investigator          | L2 Information Received | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On    |
+      | SEPA L2 Trainee               | L2 Pending              | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On    |
+      | SEPA L2 Trainee               | L2 Review Requested     | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On    |
+      | SEPA L2 Trainee               | L2 Information Received | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On    |
+
+  @ignore
+  @20-103b
+  @P2
+  @WLM
+  @Sepa
+  @Permissions
+  @TssLevel3
+  @Workflows
+  @WorkflowLevel3
+  @Positive
+  @ActionRequestTransactionInformation
+  @ChangingStatus
+  @EBE000320-1823
+  @EBE000320-1619
+  Scenario Outline: 20-?? Verify that a user with the <User Role> role can perform the Request Transaction Information action on level 3 (<Status Before> -> <Status After>, match: <Match Type>, 4-eye: <4-eye>)
+    When I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                  |
+      | Created Between (From) | 01/01/2018             |
+      | Alert Source           | Real Time              |
+      | Type/Sub-Type          | Filtering Transactions |
+      | Organization Unit      | Nordea Bank Estonia    |
+      | Check Reason           | <Check Reason>         |
+      | Active/Inactive        | Active                 |
+      | Status                 | <Status Before>        |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I provide outcome "<Outcome>" for all matches
+    And I perform the "Request Transaction Information" key action on the WLM RT Alert Details screen
+    And I add a comment and select the Stay on this alert and Don't Send Email options on the EIM Action Comment Email screen
+    Then I assert that the alert workflow status is "<Status After>" on the WLM RT Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | User Role                     | Status Before           | Status After            | Outcome             | Check Reason        | Match Type | 4-eye |
       | SEPA L3 Sanction Investigator | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
       | SEPA L3 Sanction Investigator | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | Off   |
       | SEPA L3 Sanction Investigator | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
@@ -1444,12 +1688,6 @@ Feature: 20 Alert Details Screen
       | SEPA L3 Fraud Trainee         | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | Off   |
       | SEPA L3 Fraud Trainee         | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | Off   |
 
-      | SEPA L2 Investigator          | L2 Pending              | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On    |
-      | SEPA L2 Investigator          | L2 Review Requested     | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On    |
-      | SEPA L2 Investigator          | L2 Information Received | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On    |
-      | SEPA L2 Trainee               | L2 Pending              | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On    |
-      | SEPA L2 Trainee               | L2 Review Requested     | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On    |
-      | SEPA L2 Trainee               | L2 Information Received | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On    |
       | SEPA L3 Sanction Investigator | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On    |
       | SEPA L3 Sanction Investigator | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | On    |
       | SEPA L3 Sanction Investigator | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On    |
@@ -1476,21 +1714,21 @@ Feature: 20 Alert Details Screen
       | SEPA L3 Fraud Trainee         | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | On    |
 
   @ignore
-  @20-104
+  @20-104a
   @P2
   @WLM
   @Sepa
-  @4-eye
   @Permissions
+  @TssLevel2
   @Workflows
+  @WorkflowLevel2
   @Positive
   @ActionInfoReceived
   @ChangingStatus
   @EBE000320-1823
   @EBE000320-1618
-  @EBE000320-1619
-  Scenario Outline: 20-?? Verify that a user with the <User Role> role can perform the Info Received action (<Status Before> -> <Status After>, match: <Match Type>, 4-eye: <4-eye>)
-    When I log into NetReveal as "admin"
+  Scenario Outline: 20-?? Verify that a user with the <User Role> role can perform the Info Received action on level 2 (<Status Before> -> <Status After>, match: <Match Type>, 4-eye: <4-eye>)
+    When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
@@ -1515,6 +1753,48 @@ Feature: 20 Alert Details Screen
       | User Role                     | Status Before           | Status After            | Outcome                          | Check Reason        | Match Type | 4-eye |
       | SEPA L2 Investigator          | L2 Awaiting Information | L2 Information Received | Pass - Permissible Sectoral      | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
       | SEPA L2 Trainee               | L2 Awaiting Information | L2 Information Received | Pass - Permissible Sectoral      | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
+
+      | SEPA L2 Investigator          | L2 Awaiting Information | L2 Information Received | Pass - Permissible Sectoral      | tss_g_sanc_ent_bic6 | Sanctions  | On    |
+      | SEPA L2 Trainee               | L2 Awaiting Information | L2 Information Received | Pass - Permissible Sectoral      | tss_g_sanc_ent_bic6 | Sanctions  | On    |
+
+  @ignore
+  @20-104b
+  @P2
+  @WLM
+  @Sepa
+  @Permissions
+  @TssLevel3
+  @Workflows
+  @WorkflowLevel3
+  @Positive
+  @ActionInfoReceived
+  @ChangingStatus
+  @EBE000320-1823
+  @EBE000320-1619
+  Scenario Outline: 20-?? Verify that a user with the <User Role> role can perform the Info Received action on level 3 (<Status Before> -> <Status After>, match: <Match Type>, 4-eye: <4-eye>)
+    When I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                  |
+      | Created Between (From) | 01/01/2018             |
+      | Alert Source           | Real Time              |
+      | Type/Sub-Type          | Filtering Transactions |
+      | Organization Unit      | Nordea Bank Estonia    |
+      | Check Reason           | <Check Reason>         |
+      | Active/Inactive        | Active                 |
+      | Status                 | <Status Before>        |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I provide outcome "<Outcome>" for all matches
+    And I perform the "Info Received" key action on the WLM RT Alert Details screen
+    And I add comment in Action Comment Section and click Save button
+    Then I assert that the alert workflow status is "<Status After>" on the WLM RT Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | User Role                     | Status Before           | Status After            | Outcome                          | Check Reason        | Match Type | 4-eye |
       | SEPA L3 Sanction Investigator | L3 Awaiting Information | L3 Information Received | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
       | SEPA L3 Sanction Investigator | L3 Awaiting Information | L3 Information Received | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off   |
       | SEPA L3 Fraud Investigator    | L3 Awaiting Information | L3 Information Received | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
@@ -1522,8 +1802,6 @@ Feature: 20 Alert Details Screen
       | SEPA L3 Sanction Trainee      | L3 Awaiting Information | L3 Information Received | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off   |
       | SEPA L3 Fraud Trainee         | L3 Awaiting Information | L3 Information Received | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off   |
 
-      | SEPA L2 Investigator          | L2 Awaiting Information | L2 Information Received | Pass - Permissible Sectoral      | tss_g_sanc_ent_bic6 | Sanctions  | On    |
-      | SEPA L2 Trainee               | L2 Awaiting Information | L2 Information Received | Pass - Permissible Sectoral      | tss_g_sanc_ent_bic6 | Sanctions  | On    |
       | SEPA L3 Sanction Investigator | L3 Awaiting Information | L3 Information Received | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On    |
       | SEPA L3 Sanction Investigator | L3 Awaiting Information | L3 Information Received | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On    |
       | SEPA L3 Fraud Investigator    | L3 Awaiting Information | L3 Information Received | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On    |
@@ -1536,16 +1814,17 @@ Feature: 20 Alert Details Screen
   @P2
   @WLM
   @Sepa
-  @4-eye
   @Permissions
+  @TssLevel3
   @Workflows
+  @WorkflowLevel3
   @Positive
   @ActionRequestAdvice
   @ChangingStatus
   @EBE000320-1823
   @EBE000320-1619
-  Scenario Outline: 20-?? Verify that a user with the <User Role> role can perform the Request Advice action (<Status Before> -> <Status After>, match: <Match Type>, 4-eye: <4-eye>)
-    When I log into NetReveal as "admin"
+  Scenario Outline: 20-?? Verify that a user with the <User Role> role can perform the Request Advice action on level 3 (<Status Before> -> <Status After>, match: <Match Type>, 4-eye: <4-eye>)
+    When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
@@ -1635,16 +1914,17 @@ Feature: 20 Alert Details Screen
   @P2
   @WLM
   @Sepa
-  @4-eye
   @Permissions
+  @TssLevel3
   @Workflows
+  @WorkflowLevel3
   @Positive
   @ActionAdviceReceived
   @ChangingStatus
   @EBE000320-1823
   @EBE000320-1619
-  Scenario Outline: 20-?? Verify that a user with the <User Role> role can perform the Advice Received action (<Status Before> -> <Status After>, match: <Match Type>, 4-eye: <4-eye>)
-    When I log into NetReveal as "admin"
+  Scenario Outline: 20-?? Verify that a user with the <User Role> role can perform the Advice Received action on level 3 (<Status Before> -> <Status After>, match: <Match Type>, 4-eye: <4-eye>)
+    When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
@@ -1686,16 +1966,17 @@ Feature: 20 Alert Details Screen
   @P2
   @WLM
   @Sepa
-  @4-eye
   @Permissions
+  @TssLevel3
   @Workflows
+  @WorkflowLevel3
   @Positive
   @ActionCancel
   @ChangingStatus
   @EBE000320-1823
   @EBE000320-1619
-  Scenario Outline: 20-?? Verify that a user with the <User Role> role can perform the Cancel action (<Status Before> -> <Status After>, match: <Match Type>, 4-eye: <4-eye>)
-    When I log into NetReveal as "admin"
+  Scenario Outline: 20-?? Verify that a user with the <User Role> role can perform the Cancel action on level 3 (<Status Before> -> <Status After>, match: <Match Type>, 4-eye: <4-eye>)
+    When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
@@ -1749,16 +2030,17 @@ Feature: 20 Alert Details Screen
   @P2
   @WLM
   @Sepa
-  @4-eye
   @Permissions
+  @TssLevel3
   @Workflows
+  @WorkflowLevel3
   @Positive
   @ActionFreeze
   @ChangingStatus
   @EBE000320-1823
   @EBE000320-1619
-  Scenario Outline: 20-?? Verify that a user with the <User Role> role can perform the Freeze action (<Status Before> -> <Status After>, match: <Match Type>, 4-eye: <4-eye>)
-    When I log into NetReveal as "admin"
+  Scenario Outline: 20-?? Verify that a user with the <User Role> role can perform the Freeze action on level 3 (<Status Before> -> <Status After>, match: <Match Type>, 4-eye: <4-eye>)
+    When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
@@ -1800,16 +2082,17 @@ Feature: 20 Alert Details Screen
   @P2
   @WLM
   @Sepa
-  @4-eye
   @Permissions
+  @TssLevel3
   @Workflows
+  @WorkflowLevel3
   @Positive
   @ActionSeize
   @ChangingStatus
   @EBE000320-1823
   @EBE000320-1619
-  Scenario Outline: 20-?? Verify that a user with the <User Role> role can perform the Seize action (<Status Before> -> <Status After>, match: <Match Type>, 4-eye: <4-eye>)
-    When I log into NetReveal as "admin"
+  Scenario Outline: 20-?? Verify that a user with the <User Role> role can perform the Seize action on level 3 (<Status Before> -> <Status After>, match: <Match Type>, 4-eye: <4-eye>)
+    When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
