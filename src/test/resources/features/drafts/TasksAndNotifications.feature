@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@XX-1" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=iedc1nkmdevv0732
+#mvn clean verify -Dtags="@XX-8-h" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.247 -Dheadless=false
 #mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@XX-1" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=iedc1nkmdevv0732
 
 @TasksAndNotifications
@@ -22,7 +22,7 @@ Feature: Tasks and notifications new features
       | Created Between (From) | 01/01/2000             |
       | Data Source            | SWIFT_MX               |
       | Type/Sub-Type          | Filtering Transactions |
-#      | Organization Unit      | Nordea Bank Poland     |
+      | Organization Unit      | Nordea Bank Poland     |
     And I open the first not locked alert from the search results list on All Alerts screen
     Then I assert that screen ID of the page contains: "RTAlertDetails"
     When I click button with label New Task in All Matches section on Alert Details screen
@@ -255,17 +255,16 @@ Feature: Tasks and notifications new features
   @XX-8-h
   @helper
   @Tasks
-  @draft
   Scenario Outline: As a <User> I want to create task not connected to any entities like alerts, cases, etc.
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "My Work->My Tasks->Daily View"
     And I click on New Task button on My Tasks Daily View screen
     And I enter Description, Due Date Time and I set Reminder and submit on Create New Task screen:
-      | Description   | Task not connected to any entities like alerts, cases, etc. |
-      | Due Date Time | Today 20:00:00                                              |
+      | Description   | <Description>  |
+      | Due Date Time | Today 20:00:00 |
     Then I assert that workflow action is completed successfully on Common NetReveal screen
-    When I open details of first task with description "Task not connected to any entities like alerts, cases, etc." on My Tasks screen
+    When I open details of first task with description "<Description>" on My Tasks screen
     And I click button with label: "Delegate To"
     And I search for "<Credentials>" Name in Find User section on EIM Search User screen
     And I select "<Credentials>" from search results list in Matching Users section on EIM Search User screen
@@ -273,33 +272,33 @@ Feature: Tasks and notifications new features
     And I am on Main Menu
     And I log out
     Examples:
-      | User                     | Credentials                |
-      | qa_tasks_l2_supervisor_6 | qa_tasks_l2 investigator_6 |
-#      | qa_tasks_l2_supervisor_6 | qa_tasks_l2 investigator_6       |
-#      | qa_tasks_l2_supervisor_6 | qa_tasks_l2 investigator_6       |
-#      | qa_tasks_l2_supervisor_6 | qa_tasks_l2 investigator_6       |
-#      | qa_tasks_l2_supervisor_6 | qa_tasks_l2 investigator_6       |
-#      | qa_tasks_l3_supervisor_6 | qa_tasks_l3 fraud_investigator_6 |
-#      | qa_tasks_l3_supervisor_6 | qa_tasks_l3 fraud_investigator_6 |
-#      | qa_tasks_l3_supervisor_6 | qa_tasks_l3 fraud_investigator_6 |
-#      | qa_tasks_l3_supervisor_6 | qa_tasks_l3 fraud_investigator_6 |
-#      | qa_tasks_l3_supervisor_6 | qa_tasks_l3 fraud_investigator_6 |
-#
-#  @XX-8
-#  @Tasks
-#  @HomePage
-#  @draft
-#  Scenario Outline: As a <User> I want to see tasks in status "To Do" not associated with any entity (like alert, case) delegated by me to <User2> (who is in the same org unit) on my Home Page in tab with label <Label>
-#    When I log into NetReveal as "<User>"
-#    Then I assert that screen ID of the page contains: "HomePage"
-#    When I click on tab with label: "<Label>"
-##    Then I assert that tasks in status To Do delegated to "<User2>" are present in tab with label "<Label>" on My Home Page screen
-#    And I am on Main Menu
-#    And I log out
-#    Examples:         #kolumna User2 być może będzie do usunięcia jako zbędna.
-#      | User                     | User2                            | Label    |
-#      | qa_tasks_l2_supervisor_6 | qa_tasks_l2_investigator_6       | L2 Tasks |
-#      | qa_tasks_l3_supervisor_6 | qa_tasks_l3_fraud_investigator_6 | L3 Tasks |
+      | User                     | Credentials                      | Description                           |
+      | qa_tasks_l2_supervisor_6 | qa_tasks_l2 investigator_6       | Task not connected to any entities 1  |
+      | qa_tasks_l2_supervisor_6 | qa_tasks_l2 investigator_6       | Task not connected to any entities 2  |
+      | qa_tasks_l2_supervisor_6 | qa_tasks_l2 investigator_6       | Task not connected to any entities 3  |
+      | qa_tasks_l2_supervisor_6 | qa_tasks_l2 investigator_6       | Task not connected to any entities 4  |
+      | qa_tasks_l2_supervisor_6 | qa_tasks_l2 investigator_6       | Task not connected to any entities 5  |
+      | qa_tasks_l3_supervisor_6 | qa_tasks_l3 fraud_investigator_6 | Task not connected to any entities 6  |
+      | qa_tasks_l3_supervisor_6 | qa_tasks_l3 fraud_investigator_6 | Task not connected to any entities 7  |
+      | qa_tasks_l3_supervisor_6 | qa_tasks_l3 fraud_investigator_6 | Task not connected to any entities 8  |
+      | qa_tasks_l3_supervisor_6 | qa_tasks_l3 fraud_investigator_6 | Task not connected to any entities 9  |
+      | qa_tasks_l3_supervisor_6 | qa_tasks_l3 fraud_investigator_6 | Task not connected to any entities 10 |
+
+  @XX-8
+  @Tasks
+  @HomePage
+  @draft
+  Scenario Outline: As a <User> I want to see tasks in status "To Do" not associated with any entity (like alert, case) delegated by me to <User2> (who is in the same org unit) on my Home Page in tab with label <Label>
+    When I log into NetReveal as "<User>"
+    Then I assert that screen ID of the page contains: "HomePage"
+    When I click on tab with label: "<Label>"
+    Then I assert that tasks in status To Do delegated to "<User2>" are present in tab with label "<Label>" on My Home Page screen
+    And I am on Main Menu
+    And I log out
+    Examples:         #kolumna User2 być może będzie do usunięcia jako zbędna.
+      | User                     | User2                            | Label    |
+      | qa_tasks_l2_supervisor_6 | qa_tasks_l2_investigator_6       | L2 Tasks |
+      | qa_tasks_l3_supervisor_6 | qa_tasks_l3_fraud_investigator_6 | L3 Tasks |
 #
 #  @XX-9-h
 #  @helper

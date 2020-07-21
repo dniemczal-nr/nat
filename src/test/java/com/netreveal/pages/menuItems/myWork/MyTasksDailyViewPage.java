@@ -9,7 +9,7 @@ public class MyTasksDailyViewPage extends CommonNetRevealPage<MyTasksDailyViewPa
     }
 
     public void openFirstTaskWithDescription(String description) {
-        By xpath = By.xpath("(//td[contains(@class, 'urlLink')][//text() = '" + description + "']/a)[1]");
+        By xpath = By.xpath("(//td[contains(@class, 'urlLink')]//a[text() = '" + description + "'])[1]");
         waits.waitForElementToBeClickableAndClick(xpath);
     }
 }

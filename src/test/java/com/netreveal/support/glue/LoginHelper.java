@@ -136,6 +136,7 @@ public class LoginHelper {
             default:
                 loginPage.loginToNetReveal(userName.toLowerCase(),
                         Config.getUserDataDefaultPassword(), 3);
+                break;
         }
     }
 }
