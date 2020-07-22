@@ -72,8 +72,8 @@ Feature: 20 Alert Details Screen
       | Active/Inactive        | Active                 |
       | Message ID             | EBE000320-625#20-2     |
     And I open the first not locked alert from the search results list on All Alerts screen
-    Then I assert that I can see Related Alerts tab on Alert Details screen
-    When I go to Related Alerts tab on Alert Details screen
+    Then I assert that I can see "Related Alerts" tab on Alert Details screen
+    When I go to "Related Alerts" tab on Alert Details screen
     Then I assert that I can see related alerts in the related alerts tab on Alert Details screen
     And I am on Main Menu
     And I log out
@@ -344,14 +344,14 @@ Feature: 20 Alert Details Screen
     And I log out
 
     Examples:
-      | User Role      | Status    | Field       | NewValue |
-      | AML Supervisor | Triage    | Description | Test01   |
-      | AML Supervisor | Escalated | Description | Test01   |
-      | AML Supervisor | Linked    | Description | Test01   |
+      | User Role        | Status    | Field       | NewValue |
+      | AML Supervisor   | Triage    | Description | Test01   |
+      | AML Supervisor   | Escalated | Description | Test01   |
+      | AML Supervisor   | Linked    | Description | Test01   |
 
-      | Group CRO Role | Triage    | Description | Test01   |
-      | Group CRO Role | Escalated | Description | Test01   |
-      | Group CRO Role | Linked    | Description | Test01   |
+      | Group CRO Role   | Triage    | Description | Test01   |
+      | Group CRO Role   | Escalated | Description | Test01   |
+      | Group CRO Role   | Linked    | Description | Test01   |
 
       | AML Investigator | Triage    | Description | Test01   |
       | AML Investigator | Escalated | Description | Test01   |
@@ -423,22 +423,22 @@ Feature: 20 Alert Details Screen
     And I log out
 
     Examples:
-      | User Role      | Active/Inactive | Status                |
-      | Group CRO Role | Active          | New                   |
-      | Group CRO Role | Active          | Triage                |
-      | Group CRO Role | Active          | Escalated             |
-      | Group CRO Role | Active          | Linked                |
-      | Group CRO Role | Inactive        | Closed Suspicious     |
-      | Group CRO Role | Inactive        | Closed Non Suspicious |
-      | Group CRO Role | Inactive        | Linked Closed         |
+      | User Role             | Active/Inactive | Status                |
+      | Group CRO Role        | Active          | New                   |
+      | Group CRO Role        | Active          | Triage                |
+      | Group CRO Role        | Active          | Escalated             |
+      | Group CRO Role        | Active          | Linked                |
+      | Group CRO Role        | Inactive        | Closed Suspicious     |
+      | Group CRO Role        | Inactive        | Closed Non Suspicious |
+      | Group CRO Role        | Inactive        | Linked Closed         |
 
-      | AML Read-Only | Active          | New                   |
-      | AML Read-Only | Active          | Triage                |
-      | AML Read-Only | Active          | Escalated             |
-      | AML Read-Only | Active          | Linked                |
-      | AML Read-Only | Inactive        | Closed Suspicious     |
-      | AML Read-Only | Inactive        | Closed Non Suspicious |
-      | AML Read-Only | Inactive        | Linked Closed         |
+      | AML Read-Only         | Active          | New                   |
+      | AML Read-Only         | Active          | Triage                |
+      | AML Read-Only         | Active          | Escalated             |
+      | AML Read-Only         | Active          | Linked                |
+      | AML Read-Only         | Inactive        | Closed Suspicious     |
+      | AML Read-Only         | Inactive        | Closed Non Suspicious |
+      | AML Read-Only         | Inactive        | Linked Closed         |
 
       | AML Quality Assurance | Active          | New                   |
       | AML Quality Assurance | Active          | Triage                |
@@ -861,11 +861,11 @@ Feature: 20 Alert Details Screen
     And I log out
 
     Examples:
-      | User             | Active/Inactive | Status                      |
-      | AML Investigator | Inactive        | Linked Closed               |
-      | AML Investigator | Inactive        | Closed Suspicious           |
-      | AML Investigator | Inactive        | Closed Non Suspicious       |
-      | AML Investigator | Inactive        | Closed by Risk Event Triage |
+      | User                  | Active/Inactive | Status                      |
+      | AML Investigator      | Inactive        | Linked Closed               |
+      | AML Investigator      | Inactive        | Closed Suspicious           |
+      | AML Investigator      | Inactive        | Closed Non Suspicious       |
+      | AML Investigator      | Inactive        | Closed by Risk Event Triage |
 
       | AML Supervisor        | Inactive        | Linked Closed               |
       | AML Supervisor        | Inactive        | Closed Suspicious           |
@@ -1148,30 +1148,30 @@ Feature: 20 Alert Details Screen
   @Permissions
   @Functional
   @Positive
-  @EBE000320-1631
+  @EBE000320-1629
   Scenario Outline: 20-27 Verify that there is 'Reviewed' column visible in All Matches section in Alert Details screen for <User Role> for alerts in status <Status>
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value            |
-      | Created Between (From) | 01/01/2018       |
-      | Data Source            | SWIFT_MX_SEPA_IN |
-      | Type/Sub-Type          | WLM              |
-      | Active/Inactive        | Active           |
-      | Status                 | <Status>         |
+      | field                  | value      |
+      | Created Between (From) | 01/01/2000 |
+      | Data Source            | SWIFT_MX   |
+      | Active/Inactive        | Active     |
+      | Status                 | <Status>   |
     And I open the first not locked alert from the search results list on All Alerts screen
-    Then I assert that "Reviewed" column is visible in All Matches sections on Alert Details screen
+    Then I assert that "All Matches" section is maximized is by default on Alert Details screen
+    And I assert that "Reviewed?" column is visible in All Matches sections on WLM SEPA Alert Details screen
     And I am on Main Menu
     And I log out
+#    Passed on QA1
 
     Examples:
-      | User Role                | Status              |
-      | L1 Investigator          | L1 Review Requested |
-      | L2 Investigator          | L2 Review Requested |
-      | L3 Fraud Investigator    | L3 Review Requested |
-      | L3 Sanction Investigator | L3 Review Requested |
+      | User Role                    | Status              |
+      | qa_l1_investigator           | L1 Review Requested |
+      | qa_l3_fraud_investigator     | L3 Review Requested |
+      | qa_l3_sanctions_investigator | L3 Review Requested |
 
   @ignore
   @20-28
@@ -1188,37 +1188,95 @@ Feature: 20 Alert Details Screen
     And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value             |
-      | Created Between (From) | 01/01/2018        |
-      | Data Source            | SWIFT_MX_SEPA_IN  |
-      | Type/Sub-Type          | WLM               |
+      | Created Between (From) | 01/01/2000        |
+      | Data Source            | SWIFT_MX          |
       | Active/Inactive        | <Active/Inactive> |
       | Status                 | <Status>          |
     And I open the first not locked alert from the search results list on All Alerts screen
     Then I assert that "All Matches" section is minimized by default on Alert Details screen
-    And I assert that "Reviewed" column is not visible in All Matches sections on Alert Details screen
+    When I go to "All Matches" tab on Alert Details screen
+    Then I assert that "Reviewed" column is not visible in All Matches sections on WLM SEPA Alert Details screen
     And I am on Main Menu
     And I log out
+#    Passed on QA1
 
     Examples:
-      | User Role                | Active/Inactive | Status                  |
-      | L1 Investigator          | Active          | L1 New                  |
-      | L1 Investigator          | Inactive        | L1 Close                |
-      | L1 Investigator          | Inactive        | L1 Released             |
-      | L1 Supervisor            | Active          | L1 Review Requested     |
-      | L1 Trainee               | Active          | L1 New                  |
-      | L2 Investigator          | Active          | L2 Information Received |
-      | L2 Investigator          | Inactive        | L2 Released             |
-      | L2 Supervisor            | Active          | L2 Pending              |
-      | L2 Trainee               | Active          | L2 Review Requested     |
-      | L3 Supervisor            | Active          | L3 Awaiting Advice      |
-      | L3 Fraud Investigator    | Active          | L3 Advice Received      |
-      | L3 Fraud Investigator    | Active          | L3 Pending              |
-      | L3 Fraud Investigator    | Inactive        | L3 Released             |
-      | L3 Sanction Investigator | Inactive        | L3 Frozen               |
-      | L3 Sanction Investigator | Active          | L3 Awaiting Information |
-      | L3 Sanction Investigator | Inactive        | L3 Seized               |
-      | L3 Sanction Trainee      | Active          | L3 Information Received |
-      | L3 Fraud Trainee         | Active          | L3 Review Requested     |
+      | User Role                    | Active/Inactive | Status                  |
+      | qa_l1_investigator           | Active          | L1 New                  |
+      | qa_l1_investigator           | Inactive        | L1 Released             |
+
+      | qa_l1_supervisor             | Active          | L1 New                  |
+      | qa_l1_supervisor             | Active          | L1 Review Requested     |
+      | qa_l1_supervisor             | Inactive        | L1 Released             |
+
+      | qa_l1_trainee                | Active          | L1 New                  |
+      | qa_l1_trainee                | Active          | L1 Review Requested     |
+      | qa_l1_trainee                | Inactive        | L1 Released             |
+
+      | qa_l2_investigator           | Active          | L2 Pending              |
+      | qa_l2_investigator           | Active          | L2 Awaiting Information |
+      | qa_l2_investigator           | Active          | L2 Information Received |
+
+      | qa_l2_supervisor             | Active          | L2 Pending              |
+      | qa_l2_supervisor             | Active          | L2 Awaiting Information |
+      | qa_l2_supervisor             | Active          | L2 Information Received |
+
+      | qa_l2_trainee                | Active          | L2 Pending              |
+      | qa_l2_trainee                | Active          | L2 Awaiting Information |
+      | qa_l2_trainee                | Active          | L2 Information Received |
+
+      | qa_l3_sanctions_investigator | Active          | L3 Pending              |
+      | qa_l3_sanctions_investigator | Active          | L3 Awaiting Information |
+      | qa_l3_sanctions_investigator | Active          | L3 Information Received |
+      | qa_l3_sanctions_investigator | Active          | L3 Awaiting Advice      |
+      | qa_l3_sanctions_investigator | Active          | L3 Advice Received      |
+      | qa_l3_sanctions_investigator | Inactive        | L3 Released             |
+      | qa_l3_sanctions_investigator | Inactive        | L3 Cancelled            |
+      | qa_l3_sanctions_investigator | Inactive        | L3 Frozen               |
+      | qa_l3_sanctions_investigator | Inactive        | L3 Seized               |
+
+      | qa_l3_fraud_investigator     | Active          | L3 Pending              |
+      | qa_l3_fraud_investigator     | Active          | L3 Awaiting Information |
+      | qa_l3_fraud_investigator     | Active          | L3 Information Received |
+      | qa_l3_fraud_investigator     | Active          | L3 Awaiting Advice      |
+      | qa_l3_fraud_investigator     | Active          | L3 Advice Received      |
+      | qa_l3_fraud_investigator     | Inactive        | L3 Released             |
+      | qa_l3_fraud_investigator     | Inactive        | L3 Cancelled            |
+      | qa_l3_fraud_investigator     | Inactive        | L3 Frozen               |
+      | qa_l3_fraud_investigator     | Inactive        | L3 Seized               |
+
+      | qa_l3_sanctions_trainee      | Active          | L3 Pending              |
+      | qa_l3_sanctions_trainee      | Active          | L3 Review Requested     |
+      | qa_l3_sanctions_trainee      | Active          | L3 Awaiting Information |
+      | qa_l3_sanctions_trainee      | Active          | L3 Information Received |
+      | qa_l3_sanctions_trainee      | Active          | L3 Awaiting Advice      |
+      | qa_l3_sanctions_trainee      | Active          | L3 Advice Received      |
+      | qa_l3_sanctions_trainee      | Inactive        | L3 Released             |
+      | qa_l3_sanctions_trainee      | Inactive        | L3 Cancelled            |
+      | qa_l3_sanctions_trainee      | Inactive        | L3 Frozen               |
+      | qa_l3_sanctions_trainee      | Inactive        | L3 Seized               |
+
+      | qa_l3_fraud_trainee          | Active          | L3 Pending              |
+      | qa_l3_fraud_trainee          | Active          | L3 Review Requested     |
+      | qa_l3_fraud_trainee          | Active          | L3 Awaiting Information |
+      | qa_l3_fraud_trainee          | Active          | L3 Information Received |
+      | qa_l3_fraud_trainee          | Active          | L3 Awaiting Advice      |
+      | qa_l3_fraud_trainee          | Active          | L3 Advice Received      |
+      | qa_l3_fraud_trainee          | Inactive        | L3 Released             |
+      | qa_l3_fraud_trainee          | Inactive        | L3 Cancelled            |
+      | qa_l3_fraud_trainee          | Inactive        | L3 Frozen               |
+      | qa_l3_fraud_trainee          | Inactive        | L3 Seized               |
+
+      | qa_l3_supervisor             | Active          | L3 Pending              |
+      | qa_l3_supervisor             | Active          | L3 Review Requested     |
+      | qa_l3_supervisor             | Active          | L3 Awaiting Information |
+      | qa_l3_supervisor             | Active          | L3 Information Received |
+      | qa_l3_supervisor             | Active          | L3 Awaiting Advice      |
+      | qa_l3_supervisor             | Active          | L3 Advice Received      |
+      | qa_l3_supervisor             | Inactive        | L3 Released             |
+      | qa_l3_supervisor             | Inactive        | L3 Cancelled            |
+      | qa_l3_supervisor             | Inactive        | L3 Frozen               |
+      | qa_l3_supervisor             | Inactive        | L3 Seized               |
 
   @ignore
   @20-29
@@ -1260,22 +1318,22 @@ Feature: 20 Alert Details Screen
       | Active Status:     |
       | Last Updated Date: |
     And I assert that specific data fields are visible in Watch Record Information Entry section on WLM SEPA Alert Details screen
-      | TYPE                 |
-      | TITLE                |
-      | First Name           |
-      | Middle Name          |
-#      |Last Name|
-#      |Maiden Name|
-      | Full Name            |
-      | Suffix               |
-      | Original_SCRIPT_NAME |
-      | SINGLE_STRING_NAME   |
-      | Country Type         |
-      | Country              |
-#      |Country|
-#      |Place of birth|
-      | Date of Birth        |
-      | Birth Notes          |
+      | type                 |
+      | title                |
+      | first name           |
+      | middle name          |
+      | last name            |
+      | maiden name          |
+      | full name            |
+      | suffix               |
+      | original_script_name |
+      | single_string_name   |
+      | country type         |
+      | country              |
+      | country              |
+      | place of birth       |
+      | date of birth        |
+      | birth notes          |
     And I am on Main Menu
     And I log out
 
@@ -1289,47 +1347,46 @@ Feature: 20 Alert Details Screen
   @Positive
   @EBE000320-1631
   Scenario: 20-30 Verify that all the necessary fields are available on Alert Details screen for the Entity category
-    Given There is an alert with "WSR200716000000004161" ID in the database
+    Given There is an alert with "WSR200722000000008787" ID in the database
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value                 |
-      | Alert ID               | WSR200716000000004161 |
+      | Alert ID               | WSR200722000000008787 |
       | Created Between (From) | 01/01/2000            |
       | Type/Sub-Type          | WLM                   |
     And I open the first not locked alert from the search results list on All Alerts screen
     Then I assert that general data fields are visible in Watch Record Information Entry section on WLM SEPA Alert Details screen
       | U Id:              |
-      | Record Type:       |
       | Categorization:    |
+      | Record Type:       |
       | Names:             |
       | Country:           |
       | Id Information:    |
       | Addresses:         |
       | Category1:         |
       | Category2:         |
-      | Category3:         |
-      | Active Status:     |
-      | Role Dates         |
       | Id Information:    |
+      | Category3:         |
       | Profile Notes:     |
+      | Active Status:     |
       | Last Updated Date: |
     And I assert that specific data fields are visible in Watch Record Information Entry section on WLM SEPA Alert Details screen
-      | TYPE                 |
-      | Full Name            |
-      | ORIGINAL_SCRIPT_NAME |
-      | SINGLE_STRING_NAME   |
-      | Country Type         |
-      | Country              |
-      | DOC_ID_VALUE         |
-      | DOC_ID_TYPE          |
-      | DOC_ID_NOTES         |
-#      | Address Line         |
-#      | Address City         |
-#      | Address Country      |
-#      | Address_URL          |
+      | type                |
+      | full name            |
+      | original script name |
+      | single string name   |
+      | country type         |
+      | country              |
+      | doc_id_value         |
+      | doc_id_type          |
+      | doc_id_notes         |
+      | address line         |
+      | address city         |
+      | address country      |
+      | address_url          |
     And I am on Main Menu
     And I log out
 
@@ -1344,7 +1401,6 @@ Feature: 20 Alert Details Screen
   @EBE000320-1631
   Scenario: 20-31 Verify that all the necessary fields are available on Alert Details screen for the Location category
     Given There is an alert with "WSR200715000000002377" ID in the database
-#                                   /\ not working
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -1368,15 +1424,15 @@ Feature: 20 Alert Details Screen
       | Profile Notes                            |
       | Last Updated Date                        |
     And I assert that specific data fields are visible in Watch Record Information Entry section on WLM SEPA Alert Details screen
-      | LIST_DEFINITION_NAME |
-      | SINCE_DATE           |
-      | TO_DATE              |
-      | TYPE                 |
-      | Full Name            |
-      | ORIGINAL_SCRIPT_NAME |
-      | SINGLE_STRING_NAME   |
-      | Country Type         |
-      | Country              |
+      | list_definition_name |
+      | since_date           |
+      | to_date              |
+      | type                 |
+      | full name            |
+      | original_script_name |
+      | single_string_name   |
+      | country type         |
+      | country              |
     And I am on Main Menu
     And I log out
 
@@ -1417,28 +1473,28 @@ Feature: 20 Alert Details Screen
       | Profile Notes:                           |
       | Last Updated Date:                       |
     And I assert that specific data fields are visible in Watch Record Information Entry section on WLM SEPA Alert Details screen
-      | LIST_DEFINITION_NAME |
-      | SINCE_DATE           |
-      | TO_DATE              |
-      | TYPE                 |
-      | Full Name            |
-      | ORIGINAL_SCRIPT_NAME |
-      | SINGLE_STRING_NAME   |
-      | VESSEL CALL SIGN     |
-      | VESSEL TYPE          |
-      | VESSEL TONNAGE       |
-      | VESSEL GRT           |
-      | VESSEL OWNER         |
-      | VESSEL FLAG          |
-      | DOC_ID_VALUE         |
-      | DOC_ID_TYPE          |
-      | DOC_ID_NOTES         |
-      | Address Line         |
-      | Address City         |
-      | Address Country      |
-      | Address_URL          |
-      | Country Type         |
-      | Country              |
+      | list_definition_name |
+      | since_date           |
+      | to_date              |
+      | type                 |
+      | full name            |
+      | original_script_name |
+      | single_string_name   |
+      | vessel call sign     |
+      | vessel type          |
+      | vessel tonnage       |
+      | vessel grt           |
+      | vessel owner         |
+      | vessel flag          |
+      | doc_id_value         |
+      | doc_id_type          |
+      | doc_id_notes         |
+      | address line         |
+      | address city         |
+      | address country      |
+      | address_url          |
+      | country type         |
+      | country              |
     And I am on Main Menu
     And I log out
 
@@ -1478,22 +1534,22 @@ Feature: 20 Alert Details Screen
       | Profile Notes                            |
       | Last Updated Date                        |
     And I assert that specific data fields are visible in Watch Record Information Entry section on WLM SEPA Alert Details screen
-      | LIST_DEFINITION_NAME |
-      | SINCE_DATE           |
-      | TO_DATE              |
-      | TYPE                 |
-      | Full Name            |
-      | ORIGINAL_SCRIPT_NAME |
-      | SINGLE_STRING_NAME   |
-      | DOC_ID_VALUE         |
-      | DOC_ID_TYPE          |
-      | DOC_ID_NOTES         |
-      | Country Type         |
-      | Country              |
-      | Address Line         |
-      | Address City         |
-      | Address Country      |
-      | Address_URL          |
+      | list_definition_name |
+      | since_date           |
+      | to_date              |
+      | type                 |
+      | full name            |
+      | original_script_name |
+      | single_string_name   |
+      | doc_id_value         |
+      | doc_id_type          |
+      | doc_id_notes         |
+      | country type         |
+      | country              |
+      | address line         |
+      | address city         |
+      | address country      |
+      | address_url          |
     And I am on Main Menu
     And I log out
 
@@ -1505,51 +1561,37 @@ Feature: 20 Alert Details Screen
   @Visibility
   @Functional
   @Positive
-  @EBE000320-1631
+  @EBE000320-1629
   Scenario: 20-34 Verify that Parsed Fields section contains data table on WLM SEPA Alert Details screen
-  #  https://support.ai.baesystems.com/browse/EBE000320-1629
-  #  https://support.ai.baesystems.com/browse/EBE000320-2089
-  #  https://support.ai.baesystems.com/browse/EBE000320-2108
-  #  https://support.ai.baesystems.com/browse/EBE000320-2129
-
-    When I log into NetReveal as "admin"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I switch All Alerts screen view to "Watch List Manager"
-    And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value       |
-      | Alert Identifier       | GotowyAlert |
-      | Created Between (From) | 01/01/2018  |
-    And I open the first not locked alert from the search results list on All Alerts screen
-#    And I assert that data table is visible in Parsed Fields section
-#  Transaction Reference
-#  Debtor Agent BIC
-#  Value date
-#  Category Purpose Code
-
-  @ignore
-  @20-34
-  @P2
-  @WLM
-  @Screen
-  @Visibility
-  @Functional
-  @Positive
-  @EBE000320-1631
-  Scenario: 20-34 Verify that Complete SEPA Message section contains a message in XML format on WLM SEPA Alert Details screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value      |
-      | Alert Identifier       | XXXXX      |
       | Created Between (From) | 01/01/2018 |
+      | Data Source            | SWIFT_MX   |
       | Type/Sub-Type          | WLM        |
-      | Source                 | SWIFT_MX   |
-      | Active/Inactive        | Active     |
     And I open the first not locked alert from the search results list on All Alerts screen
-    Then I assert "" is visible in Complete Sepa Message section on WLM SEPA Alert Details screen
+    Then I assert that I can see "Parsed Fields" tab on Alert Details screen
+    When I go to "Parsed Fields" tab on Alert Details screen
+    Then I assert that following fields are visible in Parsed Fields section on WLM SEPA Alert Details screen:
+      | transaction_identification          |
+      | currency                            |
+      | amount                              |
+      | creditor_name                       |
+      | creditor_address_line               |
+      | creditor_account                    |
+      | creditor_agent_bic                  |
+      | debtor_name                         |
+      | debtor_address_line                 |
+      | debtor_bic                          |
+      | debtor_account                      |
+      | debtor_agent_bic                    |
+      | remittance_information_unstructured |
+      | ultimate_debtor_name                |
+      | ultimate_creditor_name              |
+      | value_date                          |
     And I am on Main Menu
     And I log out
 
@@ -1561,26 +1603,22 @@ Feature: 20 Alert Details Screen
   @Visibility
   @Functional
   @Positive
-  @EBE000320-1631
-  Scenario: 20-35 Verify that Outcome section contains necessary elements on WLM SEPA Alert Details screen
+  @EBE000320-1629
+  Scenario: 20-35 Verify that Complete SEPA Message section contains a message in XML format on WLM SEPA Alert Details screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value      |
-      | Alert Identifier       | XXXXX      |
-      | Created Between (From) | 01/01/2018 |
+      | Created Between (From) | 01/01/2000 |
       | Type/Sub-Type          | WLM        |
-      | Source                 | SWIFT_MX   |
+      | Data Source            | SWIFT_MX   |
       | Active/Inactive        | Active     |
     And I open the first not locked alert from the search results list on All Alerts screen
-    Then I assert that I can see Outcome section on Alert Details screen
-    And I assert that Outcome section contains following elements on WLM SEPA Alert Details screen
-      | Save button      |
-      | Cancel button    |
-      | Outcome dropdown |
-      | Comment box      |
+    Then I assert that I can see "Complete SEPA Message" tab on Alert Details screen
+    When I go to "Complete SEPA Message" tab on Alert Details screen
+    Then I assert that "Document xmlns" is visible in Complete SEPA Message section on WLM SEPA Alert Details screen
     And I am on Main Menu
     And I log out
 
@@ -1592,15 +1630,45 @@ Feature: 20 Alert Details Screen
   @Visibility
   @Functional
   @Positive
-  @EBE000320-1631
-  Scenario Outline: 20-36 Verify that bottom Key Actions section contains the same elements as primary Key Actions section on WLM SEPA Alert Details screen
+  @EBE000320-1629
+  Scenario: 20-36 Verify that Outcome section contains necessary elements on WLM SEPA Alert Details screen
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value      |
+      | Created Between (From) | 01/01/2000 |
+      | Type/Sub-Type          | WLM        |
+      | Data Source            | SWIFT_MX   |
+      | Active/Inactive        | Active     |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that "Outcome" section is present on Alert Details screen
+    And I assert that Outcome section contains following buttons on WLM SEPA Alert Details screen
+      | Cancel |
+      | Save   |
+    And I assert that Outcome section contains "1" dropdown on WLM SEPA Alert Details screen
+    And I assert that Outcome section contains "1" text area on WLM SEPA Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+  @ignore
+  @20-37
+  @P2
+  @WLM
+  @Screen
+  @Visibility
+  @Functional
+  @Positive
+  @EBE000320-1629
+  Scenario Outline: 20-37 Verify that bottom Key Actions section contains the same elements as primary Key Actions section on WLM SEPA Alert Details screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value             |
-      | Created Between (From) | 01/01/2018        |
+      | Created Between (From) | 01/01/2000        |
       | Type/Sub-Type          | WLM               |
       | Data Source            | SWIFT_MX          |
       | Active/Inactive        | <Active/Inactive> |
@@ -1611,11 +1679,22 @@ Feature: 20 Alert Details Screen
     And I log out
 
     Examples:
-      | Active/Inactive | Status |
-      | Active          | L1 New |
-#      | Active          | L2 Pending              |
-#      | Active          | L3 Awaiting Information |
-#
-#      | Inactive        | L1 Close                |
-#      | Inactive        | L2 Released             |
-#      | Inactive        | L3 Seized               |
+      | Active/Inactive | Status                  |
+      | Active          | L1 New                  |
+      | Active          | L1 Review Requested     |
+      | Active          | L2 Pending              |
+      | Active          | L2 Awaiting Information |
+      | Active          | L2 Information Received |
+      | Active          | L2 Review Requested     |
+      | Active          | L3 Pending              |
+      | Active          | L3 Review Requested     |
+      | Active          | L3 Awaiting Information |
+      | Active          | L3 Information Received |
+      | Active          | L3 Awaiting Advice      |
+      | Active          | L3 Advice Received      |
+      | Inactive        | L1 Released             |
+      | Inactive        | L2 Released             |
+      | Inactive        | L3 Released             |
+      | Inactive        | L3 Cancelled            |
+      | Inactive        | L3 Frozen               |
+      | Inactive        | L3 Seized               |

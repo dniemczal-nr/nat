@@ -1,10 +1,14 @@
 package com.netreveal.glue;
 
 import com.frameworkium.core.ui.pages.BasePage;
+import com.netreveal.support.SvnClient;
 import com.netreveal.support.Utils;
 import com.netreveal.support.Waits;
 import cucumber.api.DataTable;
-import cucumber.api.java.en.*;
+import cucumber.api.java.en.And;
+import cucumber.api.java.en.Given;
+import cucumber.api.java.en.Then;
+import cucumber.api.java.en.When;
 import org.openqa.selenium.By;
 import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebElement;
@@ -412,6 +416,16 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iReadMessageWithIdFromFileAndSendItToQueue(String messageId, String fileName,
                                                            String queueName) throws Throwable {
         utils.putMsgToQueue(queueName, utils.findMessage(fileName, messageId, "id"));
+    }
+
+    @When("^I send files from SVN to queue \"(.*)\"$")
+    public void iSendFilesFromSVNToQueueManagerAndQueue(DataTable dataTable, String qName) throws Throwable {
+        List<String> fileNames = dataTable.asList(String.class);
+        SvnClient svnClient = new SvnClient();
+        Utils utils = new Utils();
+        for (String filename: fileNames) {
+            utils.putMsgToQueue(qName, svnClient.getMessageFromFileFromSvn(filename));
+        }
     }
 
     @And("^I store value in field: \"(.*)\"$")

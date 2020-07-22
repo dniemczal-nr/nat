@@ -105,8 +105,9 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
         waits.waitForElementVisibility(topKeyActionsSection);
         if (utils.isElementPresent(bottomKeyActionsSection)) {
             return bottomKeyActionsSection;
+        } else {
+            return topKeyActionsSection;
         }
-        return topKeyActionsSection;
     }
 
     public void waitForProcessingToFinish() {
@@ -141,5 +142,17 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
 
     public Boolean isSaveButtonEnabled() {
         return utils.isElementPresent(saveButtonEnabled);
+    }
+
+    public boolean isSectionPresent(String sectionName) {
+        waits.waitForElementVisibility(getKeyActionsSection());
+        return utils.isElementPresent(By.xpath("//div[contains(@id, 'outerSection')]//a[contains(text(), "
+                + sectionName + ")]"));
+    }
+
+    public boolean isSectionMaximized(String sectionName) {
+        waits.waitForElementVisibility(getKeyActionsSection());
+        return utils.isElementPresent(By.xpath("//div[contains(@id, 'outerSection')]//a[contains(text(), '"
+                + sectionName + "')]/ancestor::div//a[@title='Minimise']"));
     }
 }

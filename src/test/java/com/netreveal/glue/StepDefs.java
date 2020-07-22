@@ -938,16 +938,16 @@ public class StepDefs {
         assertThat(alertDetailsPage.isElementPresent(buttonName)).isFalse();
     }
 
-    @Then("^I assert that I can see Related Alerts tab on Alert Details screen$")
-    public void iAssertThatICanSeeRelatedAlertsTabOnAlertDetailsScreen() {
+    @Then("^I assert that I can see \"(.*)\" tab on Alert Details screen$")
+    public void iAssertThatICanSeeTabOnAlertDetailsScreen(String tabName) {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
-        assertThat(alertDetailsPage.isTabPresent("Related Alerts")).isTrue();
+        assertThat(alertDetailsPage.isTabPresent(tabName)).isTrue();
     }
 
-    @When("^I go to Related Alerts tab on Alert Details screen$")
-    public void iGoToRelatedAlertsTabOnAlertDetailsScreen() {
+    @When("^I go to \"(.*)\" tab on Alert Details screen$")
+    public void iGoToRelatedAlertsTabOnAlertDetailsScreen(String tabName) {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
-        alertDetailsPage.openTab("Related Alerts");
+        alertDetailsPage.openTab(tabName);
     }
 
     @Then("^I assert that I can see related alerts in the related alerts tab on Alert Details screen$")
@@ -3446,7 +3446,7 @@ public class StepDefs {
         SoftAssert sa = new SoftAssert();
         for (int i = 0; i < sectionElementsList.size(); i++) {
             sa.assertEquals(alertDetailsWlmSepaPage.getListOfWatchRecordInformationEntrySectionGeneralDataFields()
-                    .get(i).getText(), sectionElementsList.get(i));
+                    .get(i).toLowerCase(), sectionElementsList.get(i).toLowerCase());
         }
         sa.assertAll();
     }
@@ -3457,14 +3457,10 @@ public class StepDefs {
             DataTable dataTable) {
         List<String> sectionElementsList = dataTable.asList(String.class);
         alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
-        assertThat(alertDetailsWlmSepaPage.getListOfWatchRecordInformationEntrySectionSpecificDataFields().size())
-                .isEqualTo(sectionElementsList.size());
-        SoftAssert sa = new SoftAssert();
-        for (int i = 0; i < sectionElementsList.size(); i++) {
-            sa.assertEquals(alertDetailsWlmSepaPage.getListOfWatchRecordInformationEntrySectionSpecificDataFields()
-                    .get(i).getText(), sectionElementsList.get(i));
+        for (String field : alertDetailsWlmSepaPage
+                .getListOfWatchRecordInformationEntrySectionSpecificDataFields()) {
+            assertThat(field.toLowerCase()).isIn(sectionElementsList);
         }
-        sa.assertAll();
     }
 
     @Then("^I assert that bottom Key Actions section is the same as primary Key Actions section on WLM SEPA Alert "
@@ -3491,5 +3487,77 @@ public class StepDefs {
         homePage = HomePage.initHomePage();
         assertThat(homePage.getPopupWindowTitle()).isEqualTo("About NetReveal");
         homePage.clickOkButton();
+    }
+
+    @Then("^I assert that \"(.*)\" is visible in Complete SEPA Message section on WLM SEPA Alert Details screen$")
+    public void iAssertThatIsVisibleInCompleteSepaMessageSectionOnWlmSepaAlertDetailsScreen(String message) {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        assertThat(alertDetailsWlmSepaPage.getCompleteSepaMessage()).contains(message);
+    }
+
+    @Then("^I assert that Outcome section contains following buttons on WLM SEPA Alert Details screen$")
+    public void iAssertThatOutcomeSectionContainsFollowingButtonsOnWlmSepaAlertDetailsScreen(DataTable dataTable) {
+        List<String> sectionButtonsList = dataTable.asList(String.class);
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        assertThat(alertDetailsWlmSepaPage.getListOfOutcomeSectionButtons().size())
+                .isEqualTo(sectionButtonsList.size());
+        SoftAssert sa = new SoftAssert();
+        for (int i = 0; i < sectionButtonsList.size(); i++) {
+            sa.assertEquals(alertDetailsWlmSepaPage.getListOfOutcomeSectionButtons().get(i).getText(),
+                    sectionButtonsList.get(i));
+        }
+        sa.assertAll();
+    }
+
+    @Then("^I assert that Outcome section contains \"(.*)\" dropdown on WLM SEPA Alert Details screen$")
+    public void iAssertThatOutcomeSectionContainsDropdownOnWlmSepaAlertDetailsScreen(int numberOfElements) {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        assertThat(alertDetailsWlmSepaPage.getListOfOutcomeSectionDropdowns().size()).isEqualTo(numberOfElements);
+    }
+
+    @Then("^I assert that Outcome section contains \"(.*)\" text area on WLM SEPA Alert Details screen$")
+    public void iAssertThatOutcomeSectionContainsTextAreaOnWlmSepaAlertDetailsScreen(int numberOfElements) {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        assertThat(alertDetailsWlmSepaPage.getListOfOutcomeSectionTextareas().size()).isEqualTo(numberOfElements);
+    }
+
+    @Then("^I assert that \"(.*)\" section is present on Alert Details screen$")
+    public void iAssertThatSectionIsPresentOnAlertDetailsScreen(String sectionName) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        assertThat(alertDetailsPage.isSectionPresent(sectionName)).isTrue();
+    }
+
+    @Then("^I assert that \"(.*)\" section is maximized is by default on Alert Details screen$")
+    public void iAssertThatSectionIsMaximizedByDefaultOnAlertDetailsScreen(String sectionName) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        assertThat(alertDetailsPage.isSectionMaximized(sectionName)).isTrue();
+    }
+
+    @Then("^I assert that \"(.*)\" section is minimized by default on Alert Details screen$")
+    public void iAssertThatSectionIsMinimizedByDefaultOnAlertDetailsScreen(String sectionName) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        assertThat(alertDetailsPage.isSectionMaximized(sectionName)).isFalse();
+    }
+
+    @Then("^I assert that \"(.*)\" column is not visible in All Matches sections on WLM SEPA Alert Details screen$")
+    public void iAssertThatColumnIsNotVisibleInAllMatchesSectionsOnWlmSepaAlertDetailsScreen(String columnName) {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        assertThat(alertDetailsWlmSepaPage.isColumnPresentInAllMatchesTable(columnName)).isFalse();
+    }
+
+    @Then("^I assert that \"(.*)\" column is visible in All Matches sections on WLM SEPA Alert Details screen$")
+    public void iAssertThatColumnIsVisibleInAllMatchesSectionsOnWlmSepaAlertDetailsScreen(String columnName) {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        assertThat(alertDetailsWlmSepaPage.isColumnPresentInAllMatchesTable(columnName)).isTrue();
+    }
+
+    @Then("^I assert that following fields are visible in Parsed Fields section on WLM SEPA Alert Details screen:$")
+    public void iAssertThatFollowingFieldsAreVisibleInParsedFieldsSectionOnWlmSepaAAlertDetailsScreen(
+            DataTable dataTable) {
+        List<String> parsedFieldList = dataTable.asList(String.class);
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        for (String field : alertDetailsWlmSepaPage.getListOfParsedFields()) {
+            assertThat(field.toLowerCase()).isIn(parsedFieldList);
+        }
     }
 }

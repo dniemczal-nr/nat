@@ -5,6 +5,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSepaPage> {
 
@@ -18,16 +19,30 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
     @FindBy(xpath = "//div[contains(@id, 'outerSection') and contains(@id, 'KeyActions_Sepa_1')]")
     private WebElement bottomKeyActionsSection;
 
+    @FindBy(xpath = "//div[contains(@id, 'outerSection') and contains(@id, 'CompleteSEPAMessage')]")
+    private WebElement completeSepaMessageSection;
+
+    @FindBy(xpath = "//div[contains(@id, 'MessageInfo')]//div[@class = 'sectionContent']")
+    private WebElement parsedFieldsSection;
+
+    @FindBy(xpath = "//div[contains(@id, 'outerSection') and contains(@id, 'AllMatchesOutcome')]")
+    private WebElement outcomeSection;
+
+    @FindBy(xpath = "//div[contains(@id, 'AllMatches') and contains(@id, 'interactiveListTable')]")
+    private WebElement allMatchesTable;
+
     public static AlertDetailsWlmSepaPage initAlertDetailsWlmSepaPage() {
         return new AlertDetailsWlmSepaPage().get();
     }
 
-    public List<WebElement> getListOfWatchRecordInformationEntrySectionGeneralDataFields() {
-        return watchRecordInformationEntrySection.findElements(By.xpath(".//span[contains(@class,'pairLeft')]"));
+    public List<String> getListOfWatchRecordInformationEntrySectionGeneralDataFields() {
+        return watchRecordInformationEntrySection.findElements(By.xpath(".//span[contains(@class,'pairLeft')]"))
+                .stream().map(WebElement::getText).collect(Collectors.toList());
     }
 
-    public List<WebElement> getListOfWatchRecordInformationEntrySectionSpecificDataFields() {
-        return watchRecordInformationEntrySection.findElements(By.xpath(".//span[contains(@class, 'pairRight')]//th"));
+    public List<String> getListOfWatchRecordInformationEntrySectionSpecificDataFields() {
+        return watchRecordInformationEntrySection.findElements(By.xpath(".//span[contains(@class, 'pairRight')]//th"))
+                .stream().map(WebElement::getText).collect(Collectors.toList());
     }
 
     public List<WebElement> getListOfPrimaryKeyActions() {
@@ -36,6 +51,32 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
 
     public List<WebElement> getListOfBottomKeyActions() {
         return bottomKeyActionsSection.findElements(By.xpath(".//span"));
+    }
+
+    public String getCompleteSepaMessage() {
+        return completeSepaMessageSection.getText();
+    }
+
+    public List<String> getListOfParsedFields() {
+        return parsedFieldsSection.findElements(By.xpath(".//td[@class = 'map-table-key-cell']"))
+                .stream().map(WebElement::getText).collect(Collectors.toList());
+    }
+
+    public List<WebElement> getListOfOutcomeSectionDropdowns() {
+        return outcomeSection.findElements(By.xpath(".//select"));
+    }
+
+    public List<WebElement> getListOfOutcomeSectionButtons() {
+        return outcomeSection.findElements(By.xpath(".//span[not(contains(@class, 'pair'))]"));
+    }
+
+    public List<WebElement> getListOfOutcomeSectionTextareas() {
+        return outcomeSection.findElements(By.xpath(".//textarea"));
+    }
+
+    public boolean isColumnPresentInAllMatchesTable(String columnName) {
+        return utils.isElementPresent(By.xpath("//div[contains(@id, 'AllMatches') and contains(@id, "
+                + "'interactiveListTable')]//div[text()='" + columnName + "']"));
     }
 
     @Override
@@ -49,7 +90,7 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
 
     @Override
     public boolean isTabPresent(String tabName) {
-        return false;
+        return utils.isElementPresent(By.xpath("//a[contains(text(), '" + tabName + "')]"));
     }
 
     @Override
@@ -84,6 +125,9 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
 
     @Override
     public void openTab(String tabName) {
+        waits.waitForElementToBeClickableAndClick(driver.findElement(By.xpath("//a[contains(text(), '"
+                + tabName + "')]")));
+        waitForProcessingToFinish();
     }
 
     @Override
