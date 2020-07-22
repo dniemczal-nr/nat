@@ -154,7 +154,9 @@ Feature: Tasks and notifications new features
       | qa_tasks_l3_supervisor_3_pl | L3 Advice Received      | L3 Tasks | Delegated task 9 PL  | Delegated task 9 DE  |
       | qa_tasks_l3_supervisor_3_pl | L3 Review Requested     | L3 Tasks | Delegated task 10 PL | Delegated task 10 DE |
 #
+#  @XX-4-h
 #  @helper
+#  @draft
 #  Scenario Outline: As a <User> I change status of a task from To Do to Done
 #    When I log into NetReveal as "<User>"
 #    Then I assert that screen ID of the page contains: "HomePage"
@@ -177,9 +179,11 @@ Feature: Tasks and notifications new features
 #      | qa_tasks_l3_fraud_investigator_3 | L3 Advice Received      |
 #      | qa_tasks_l3_fraud_investigator_3 | L3 Review Requested     |
 #
+#  @XX-4
 #  @Tasks
 #  @negative
 #  @HomePage
+#  @draft
 #  Scenario Outline: As a <User> I don't want to see tasks in status other than "To Do" created on alerts in status <Status> delegated by me to <User2> on my Home Page in tab with label <Label>
 #    When I log into NetReveal as "<User>"
 #    Then I assert that screen ID of the page contains: "HomePage"
