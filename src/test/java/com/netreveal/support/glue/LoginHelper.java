@@ -73,19 +73,19 @@ public class LoginHelper {
                 loginPage.loginToNetReveal(Config.getUserDataAmlScenarioManagerListsDenmarkUsername(),
                         Config.getUserDataAmlScenarioManagerListsDenmarkPassword(), 3);
                 break;
-            case "WLM Real-Time L1 Investigator (4-eyes ON)":
+            case "wlm real-time l1 investigator (4-eyes on)":
                 loginPage.loginToNetReveal(Config.getUserDataWlmRtL1Investigator4EyesOnUsername(),
                         Config.getUserDataWlmRtL1Investigator4EyesOnPassword(), 3);
                 break;
-            case "WLM Real-Time L1 Investigator (4-eyes OFF)":
+            case "wlm real-time l1 investigator (4-eyes off)":
                 loginPage.loginToNetReveal(Config.getUserDataWlmRtL1Investigator4EyesOffUsername(),
                         Config.getUserDataWlmRtL1Investigator4EyesOffPassword(), 3);
                 break;
-            case "WLM Real-Time L1 Investigator 4-eyes Required":
+            case "wlm real-time l1 investigator 4-eyes required":
                 loginPage.loginToNetReveal(Config.getUserDataWlmRtL1Investigator4EyesRequiredUsername(),
                         Config.getUserDataWlmRtL1Investigator4EyesRequiredPassword(), 3);
                 break;
-            case "WLM Real-Time L1 Supervisor":
+            case "wlm real-time l1 supervisor":
                 loginPage.loginToNetReveal(Config.getUserDataWlmRtL1SupervisorUsername(),
                         Config.getUserDataWlmRtL1SupervisorPassword(), 3);
                 break;
@@ -133,47 +133,47 @@ public class LoginHelper {
                 loginPage.loginToNetReveal("qa_l3_supervisor",
                         "Password123!", 3);
                 break;
-            case "SEPA L1 Investigator":
+            case "sepa l1 investigator":
                 loginPage.loginToNetReveal(Config.getUserDataSepaL1InvestigatorUsername(),
                         Config.getUserDataSepaL1InvestigatorPassword(), 3);
                 break;
-            case "SEPA L1 Supervisor":
+            case "sepa l1 supervisor":
                 loginPage.loginToNetReveal(Config.getUserDataSepaL1SupervisorUsername(),
                         Config.getUserDataSepaL1SupervisorPassword(), 3);
                 break;
-            case "SEPA L1 Trainee":
+            case "sepa l1 trainee":
                 loginPage.loginToNetReveal(Config.getUserDataSepaL1TraineeUsername(),
                         Config.getUserDataSepaL1TraineePassword(), 3);
                 break;
-            case "SEPA L2 Investigator":
+            case "sepa l2 investigator":
                 loginPage.loginToNetReveal(Config.getUserDataSepaL2InvestigatorUsername(),
                         Config.getUserDataSepaL2InvestigatorPassword(), 3);
                 break;
-            case "SEPA L2 Supervisor":
+            case "sepa l2 supervisor":
                 loginPage.loginToNetReveal(Config.getUserDataSepaL2SupervisorUsername(),
                         Config.getUserDataSepaL2SupervisorPassword(), 3);
                 break;
-            case "SEPA L2 Trainee":
+            case "sepa l2 trainee":
                 loginPage.loginToNetReveal(Config.getUserDataSepaL2TraineeUsername(),
                         Config.getUserDataSepaL2TraineePassword(), 3);
                 break;
-            case "SEPA L3 Sanction Investigator":
+            case "sepa l3 sanction investigator":
                 loginPage.loginToNetReveal(Config.getUserDataSepaL3SanctionInvestigatorUsername(),
                         Config.getUserDataSepaL3SanctionInvestigatorPassword(), 3);
                 break;
-            case "SEPA L3 Fraud Investigator":
+            case "sepa l3 fraud investigator":
                 loginPage.loginToNetReveal(Config.getUserDataSepaL3FraudInvestigatorUsername(),
                         Config.getUserDataSepaL3FraudInvestigatorPassword(), 3);
                 break;
-            case "SEPA L3 Supervisor":
+            case "sepa l3 supervisor":
                 loginPage.loginToNetReveal(Config.getUserDataSepaL3SupervisorUsername(),
                         Config.getUserDataSepaL3SupervisorPassword(), 3);
                 break;
-            case "SEPA L3 Sanction Trainee":
+            case "sepa l3 sanction trainee":
                 loginPage.loginToNetReveal(Config.getUserDataSepaL3SanctionTraineeUsername(),
                         Config.getUserDataSepaL3SanctionTraineeUsername(), 3);
                 break;
-            case "SEPA L3 Fraud Trainee":
+            case "sepa l3 fraud trainee":
                 loginPage.loginToNetReveal(Config.getUserDataSepaL3FraudTraineeUsername(),
                         Config.getUserDataSepaL3FraudTraineePassword(), 3);
                 break;
