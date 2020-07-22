@@ -78,10 +78,6 @@ Feature: 22 All Alerts Screen
       | AML Quality Assurance | Link to an existing Case |      |
       | AML Quality Assurance | Link to the current Case |      |
 
-      | Group CRO Role        | Link to a new Case       |      |
-      | Group CRO Role        | Link to an existing Case |      |
-      | Group CRO Role        | Link to the current Case |      |
-
   @ignore
   @22-2
   @P2
@@ -273,7 +269,6 @@ Feature: 22 All Alerts Screen
 #      | WLM Real-Time L1 Investigator (4-eyes ON)     | Key Actions | Watch List Manager |
 #      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Key Actions | Watch List Manager |
 #      | WLM Real-Time L1 Investigator 4-eyes Required | Key Actions | Watch List Manager |
-#      | AML Supervisor        | Assign  |      |
 
       | Group CRO Role        | Assign  |      |
       | AML Supervisor        | Assign  |      |
@@ -847,5 +842,5 @@ Feature: 22 All Alerts Screen
       | Inactive        | L1 Released             |
       | Inactive        | L2 Released             |
       | Inactive        | L3 Released             |
-#      | Inactive        | L3 Frozen               |
-#      | Inactive        | L3 Seized               |
+      | Inactive        | L3 Frozen               |
+      | Inactive        | L3 Seized               |

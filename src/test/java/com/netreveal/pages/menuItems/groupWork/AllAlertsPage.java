@@ -30,10 +30,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//select[contains(@id, 'AlertsSearch__ORGUNIT_ID')]")
     private WebElement organizationUnitDropDown;
 
-    @FindBy(xpath = "//input[@name='SCENARIO']")
+    @FindBy(xpath = "//input[@name = 'SCENARIO']")
     private WebElement scenarioTextboxGeneric;
 
-    @FindBy(xpath = "//input[@name='AT_MESSAGE_IDENTIFIER']")
+    @FindBy(xpath = "//input[@name = 'AT_MESSAGE_IDENTIFIER']")
     private WebElement messageIdTextBoxWlm;
 
     @FindBy(xpath = "//a[contains(@id, 'SupplementaryAttr')]")
@@ -51,31 +51,31 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//a[@title = 'Select View'][@class = 'menuClickPoint']")
     private WebElement showPossibleViewsButton;
 
-    @FindBy(xpath = "//span[text()= 'Generic'][contains(@id, 'ContextSwitch')]")
+    @FindBy(xpath = "//span[text() = 'Generic'][contains(@id, 'ContextSwitch')]")
     private WebElement genericViewButton;
 
-    @FindBy(xpath = "//span[text()= 'Watch List Manager'][contains(@id, 'ContextSwitch')]")
+    @FindBy(xpath = "//span[text() = 'Watch List Manager'][contains(@id, 'ContextSwitch')]")
     private WebElement watchListManagerViewButton;
 
-    @FindBy(xpath = "//span[text()= 'Watch List Manager Sanctions'][contains(@id, 'ContextSwitch')]")
+    @FindBy(xpath = "//span[text() = 'Watch List Manager Sanctions'][contains(@id, 'ContextSwitch')]")
     private WebElement sanctionsViewButton;
 
-    @FindBy(xpath = "//span[text()= 'Watch List Manager Fraud'][contains(@id, 'ContextSwitch')]")
+    @FindBy(xpath = "//span[text() = 'Watch List Manager Fraud'][contains(@id, 'ContextSwitch')]")
     private WebElement fraudViewButton;
 
-    @FindBy(xpath = "//input[@name='CREATION_TIMESTAMP_FROM']")
+    @FindBy(xpath = "//input[@name = 'CREATION_TIMESTAMP_FROM']")
     private WebElement createdBetweenFromTextbox;
 
-    @FindBy(xpath = "//input[@name='ALERT_IDENTIFIER']")
+    @FindBy(xpath = "//input[@name = 'ALERT_IDENTIFIER']")
     private WebElement alertIdTextBox;
 
-    @FindBy(xpath = "//select[@name='ACTIVE_FLAG']")
+    @FindBy(xpath = "//select[@name = 'ACTIVE_FLAG']")
     private WebElement activeInactiveDropDown;
 
-    @FindBy(xpath = "//select[@name='STATUS_ID']")
+    @FindBy(xpath = "//select[@name = 'STATUS_ID']")
     private WebElement statusDropDown;
 
-    @FindBy(xpath = "//select[@name='AT_DATASOURCE_ID']")
+    @FindBy(xpath = "//select[@name = 'AT_DATASOURCE_ID']")
     private WebElement dataSourceDropDownWlm;
 
     @FindBy(xpath = "//table[contains(@id,'interactiveListTable')]/tbody")
@@ -135,7 +135,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//a[contains(@id,'interactiveListTable_previous')][contains(@class,'disabled')]")
     private WebElement previousPageDisabled;
 
-    @FindBy(xpath = "//input[@title='Alert Identifier']")
+    @FindBy(xpath = "//input[@title = 'Alert Identifier']")
     private WebElement matchingAlertsAlertIdentifierFilter;
 
     @FindBy(xpath = "//td[contains(@class,'STATUS')][1]")
