@@ -1,5 +1,6 @@
 package com.netreveal.pages;
 
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
@@ -19,6 +20,9 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     @FindBy(xpath = "//table[contains(@id, 'Notifications')]")
     private WebElement latestNotificationsTable;
 
+    @FindBy(xpath = "//table[contains(@id, 'CombinedTasksSection')]//tr[contains(@class, 'Header')]")
+    private WebElement listedTasksTableHeader;
+
     public static HomePage initHomePage() {
         return new HomePage().get();
     }
@@ -31,5 +35,18 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     public int getAmountOfListedNotifications() {
         waits.waitForElementVisibility(latestNotificationsTable);
         return listedNotifications.size();
+    }
+
+    public void goToTab(String label) {
+        By xpath = By.xpath("//a[text() = '" + label + "']");
+        waits.waitForElementToBeClickableAndClick(xpath);
+    }
+
+    public int getAmountOfListedTasksWithDescription(String description) {
+        waits.waitForElementVisibility(listedTasksTableHeader);
+        By xpath = By.xpath("//table[contains(@id, 'CombinedTasksSection')]//tr[not(contains(@class, 'Header'))]"
+                + "//a[contains(text(), 'test')]");
+        List<WebElement> listedTasks = driver.findElements(xpath);
+        return listedTasks.size();
     }
 }

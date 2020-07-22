@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@XX-8-h" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.247 -Dheadless=false
+#mvn clean verify -Dtags="@XX-8" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.247 -Dheadless=false
 #mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@XX-1" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=iedc1nkmdevv0732
 
 @TasksAndNotifications
@@ -92,30 +92,30 @@ Feature: Tasks and notifications new features
     When I click button with label New Task in All Matches section on Alert Details screen
     Then I assert that screen ID of the page contains: "Alert_CreateNewTask"
     When I enter Description, Due Date Time and I set Reminder and submit on Create New Task screen:
-      | Description    | Due Date Time   |
-      | Delegated task | <Date and time> |
+      | Description   | Due Date Time   |
+      | <Description> | <Date and time> |
     Then I assert that workflow action is completed successfully on Common NetReveal screen
     And I am on Main Menu
     And I open menu item: "My Work->My Tasks->Daily View"
-    And I open details of first task with description "Delegated task" on My Tasks screen
+    And I open details of first task with description "<Description>" on My Tasks screen
     And I click button with label: "Delegate To"
     And I search for "<Credentials>" Name in Find User section on EIM Search User screen
     And I select "<Credentials>" from search results list in Matching Users section on EIM Search User screen
     And I am on Main Menu
     And I log out
     Examples:
-      | User  | Status     | Date and time  | Credentials                |
-      | admin | L2 Pending | Today 20:00:00 | qa_tasks_l2 investigator_3 |
-#      | qa_tasks_l2_supervisor_3 | qa_tasks_l2_investigator_3 | L2 Pending | Today 20:00:00 | qa_tasks_l2 investigator_3 |
-#      | qa_tasks_l2_supervisor_3 | qa_tasks_l2_investigator_3       | L2 Awaiting Information | Today 20:00:00 | qa_tasks_l2 investigator_3       |
-#      | qa_tasks_l2_supervisor_3 | qa_tasks_l2_investigator_3       | L2 Information Received | Today 20:00:00 | qa_tasks_l2 investigator_3       |
-#      | qa_tasks_l2_supervisor_3 | qa_tasks_l2_investigator_3       | L2 Review Requested     | Today 20:00:00 | qa_tasks_l2 investigator_3       |
-#      | qa_tasks_l3_supervisor_3 | qa_tasks_l3_fraud_investigator_3 | L3 Pending              | Today 20:00:00 | qa_tasks_l3 fraud_investigator_3 |
-#      | qa_tasks_l3_supervisor_3 | qa_tasks_l3_fraud_investigator_3 | L3 Awaiting Information | Today 20:00:00 | qa_tasks_l3 fraud_investigator_3 |
-#      | qa_tasks_l3_supervisor_3 | qa_tasks_l3_fraud_investigator_3 | L3 Information Received | Today 20:00:00 | qa_tasks_l3 fraud_investigator_3 |
-#      | qa_tasks_l3_supervisor_3 | qa_tasks_l3_fraud_investigator_3 | L3 Awaiting Advice      | Today 20:00:00 | qa_tasks_l3 fraud_investigator_3 |
-#      | qa_tasks_l3_supervisor_3 | qa_tasks_l3_fraud_investigator_3 | L3 Advice Received      | Today 20:00:00 | qa_tasks_l3 fraud_investigator_3 |
-#      | qa_tasks_l3_supervisor_3 | qa_tasks_l3_fraud_investigator_3 | L3 Review Requested     | Today 20:00:00 | qa_tasks_l3 fraud_investigator_3 |
+      | User                     | Status                  | Date and time  | Credentials                      | Description       |
+      | admin                    | L2 Pending              | Today 20:00:00 | qa_tasks_l2 investigator_3       | Delegated task 1  |
+      | qa_tasks_l2_supervisor_3 | L2 Pending              | Today 20:00:00 | qa_tasks_l2 investigator_3       | Delegated task 2  |
+      | qa_tasks_l2_supervisor_3 | L2 Awaiting Information | Today 20:00:00 | qa_tasks_l2 investigator_3       | Delegated task 3  |
+      | qa_tasks_l2_supervisor_3 | L2 Information Received | Today 20:00:00 | qa_tasks_l2 investigator_3       | Delegated task 4  |
+      | qa_tasks_l2_supervisor_3 | L2 Review Requested     | Today 20:00:00 | qa_tasks_l2 investigator_3       | Delegated task 5  |
+      | qa_tasks_l3_supervisor_3 | L3 Pending              | Today 20:00:00 | qa_tasks_l3 fraud_investigator_3 | Delegated task 6  |
+      | qa_tasks_l3_supervisor_3 | L3 Awaiting Information | Today 20:00:00 | qa_tasks_l3 fraud_investigator_3 | Delegated task 7  |
+      | qa_tasks_l3_supervisor_3 | L3 Information Received | Today 20:00:00 | qa_tasks_l3 fraud_investigator_3 | Delegated task 8  |
+      | qa_tasks_l3_supervisor_3 | L3 Awaiting Advice      | Today 20:00:00 | qa_tasks_l3 fraud_investigator_3 | Delegated task 9  |
+      | qa_tasks_l3_supervisor_3 | L3 Advice Received      | Today 20:00:00 | qa_tasks_l3 fraud_investigator_3 | Delegated task 10 |
+      | qa_tasks_l3_supervisor_3 | L3 Review Requested     | Today 20:00:00 | qa_tasks_l3 fraud_investigator_3 | Delegated task 11 |
 #
 #  @Tasks
 #  @HomePage
@@ -287,35 +287,37 @@ Feature: Tasks and notifications new features
   @XX-8
   @Tasks
   @HomePage
-  @draft
   Scenario Outline: As a <User> I want to see tasks in status "To Do" not associated with any entity (like alert, case) delegated by me to <User2> (who is in the same org unit) on my Home Page in tab with label <Label>
     When I log into NetReveal as "<User>"
     Then I assert that screen ID of the page contains: "HomePage"
     When I click on tab with label: "<Label>"
-    Then I assert that tasks in status To Do delegated to "<User2>" are present in tab with label "<Label>" on My Home Page screen
+    Then I assert that tasks with description "<Description>" are present on My Home Page screen
+    And I go to details of each listed task and I assert that it has status To Do on My Home Page screen
     And I am on Main Menu
     And I log out
-    Examples:         #kolumna User2 być może będzie do usunięcia jako zbędna.
-      | User                     | User2                            | Label    |
-      | qa_tasks_l2_supervisor_6 | qa_tasks_l2_investigator_6       | L2 Tasks |
-      | qa_tasks_l3_supervisor_6 | qa_tasks_l3_fraud_investigator_6 | L3 Tasks |
-#
-#  @XX-9-h
-#  @helper
-#  @Tasks
-#  @draft
-#  Scenario Outline: As a <User> I set task from To Do to Done
-#    When I log into NetReveal as "<User>"
-#    Then I assert that screen ID of the page contains: "HomePage"
-#    When I click button with label: "My Tasks"
-#    #tutaj raczej tylko jeden z tych tasków przerzucimy na done
-#    And I set status of all listed tasks from To Do to Done on My Tasks screen
-#    And I am on Main Menu
-#    And I log out
-#    Examples:
-#      | User                             |
-#      | qa_tasks_l2_investigator_6       |
-#      | qa_tasks_l3_fraud_investigator_6 |
+    Examples:
+      | User                     | Label    | Description                        |
+#      | admin                    | L2 Tasks | Task not connected to any entities |
+      | qa_tasks_l2_supervisor_6 | L2 Tasks | Task not connected to any entities |
+      | qa_tasks_l3_supervisor_6 | L3 Tasks | Task not connected to any entities |
+
+  @XX-9-h
+  @helper
+  @Tasks
+  @draft
+  Scenario Outline: As a <User> I set task from To Do to Done
+    When I log into NetReveal as "<User>"
+    Then I assert that screen ID of the page contains: "HomePage"
+    When I click button with label: "My Tasks"
+    And I set status of all listed tasks from To Do to Done on My Tasks screen
+    Then I assert that workflow action is completed successfully on Common NetReveal screen
+    And I assert that tasks with status To Do are not present on My Tasks screen
+    And I am on Main Menu
+    And I log out
+    Examples:
+      | User                             |
+      | qa_tasks_l2_investigator_6       |
+      | qa_tasks_l3_fraud_investigator_6 |
 #
 #  @XX-9
 #  @Tasks
@@ -397,32 +399,32 @@ Feature: Tasks and notifications new features
 #
 #    #####TASKS REGERSSION##########
 #
-#  @Notifications
-#  @draft
-#  Scenario: As a L3 Supervisor I want to receive reminder in form of notification sent by system for task I created
-#    #    When I log into NetReveal as "qa_tasks_l3_supervisor_8"
-#    When I log into NetReveal as "admin"
-#    Then I assert that screen ID of the page contains: "HomePage"
-#    When I click on "My Tasks" button from toolbar on Home Page screen
-#    Then I assert that screen ID of the page contains: "Task_DailyView"
-#    When I click on New Task button on My Tasks Daily View screen
-#    #User should have timezone set to Poland, 1:0 GMT
-#    And I enter Description, Due Date Time and I set Reminder and submit on Create New Task screen:
-#      | Description   | Reminder test 15 minutes |
-#      | Due Date Time | Today 14:15:00           |
-#      | Reminder      | 15 minutes               |
-#    Then I assert that workflow action is completed successfully on Common NetReveal screen
-#    When I am on Main Menu
-#    And I open menu item: "My Work->My Notifications->Inbox"
-#    And I remove notifications with title "Reminder test 15 minutes" if there are any on My Notifications screen
-#    Then I assert that workflow action is completed successfully on Common NetReveal screen
-##    When I wait here for: "120" seconds
-##    And I refresh page
-##    Then I assert that there is notification with title "Reminder test 15 minutes" on My Notifications screen
-#    And I am on Main Menu
-#    And I log out
-#
-#
+  @XX-11
+  @Notifications
+  @draft
+  Scenario: As a L3 Supervisor I want to receive reminder in form of notification sent by system for task I created
+    When I log into NetReveal as "qa_tasks_l3_supervisor_8"
+    Then I assert that screen ID of the page contains: "HomePage"
+    When I click on "My Tasks" button from toolbar on Home Page screen
+    Then I assert that screen ID of the page contains: "Task_DailyView"
+    When I click on New Task button on My Tasks Daily View screen
+    #User should have timezone set to Poland, 1:0 GMT
+    And I enter Description, Due Date Time and I set Reminder and submit on Create New Task screen:
+      | Description   | Reminder test 15 minutes |
+      | Due Date Time | Today 14:15:00           |
+      | Reminder      | 15 minutes               |
+    Then I assert that workflow action is completed successfully on Common NetReveal screen
+    When I am on Main Menu
+    And I open menu item: "My Work->My Notifications->Inbox"
+    And I remove notifications with title "Reminder test 15 minutes" if there are any on My Notifications screen
+    Then I assert that workflow action is completed successfully on Common NetReveal screen
+#    When I wait here for: "120" seconds
+#    And I refresh page
+#    Then I assert that there is notification with title "Reminder test 15 minutes" on My Notifications screen
+    And I am on Main Menu
+    And I log out
+
+
 #    ############# NOTIFICATIONS ###############
 
   #TODO: update - trzeba przerobic test - użytkownicy nie będą korzystać z mass action button

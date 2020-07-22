@@ -3534,4 +3534,22 @@ public class StepDefs {
         myTasksDailyViewPage = MyTasksDailyViewPage.initMyTasksDailyViewPage();
         myTasksDailyViewPage.openFirstTaskWithDescription(description);
     }
+
+    @Then("^I assert that tasks with description \"(.*)\" are present on My Home Page screen$")
+    public void iAssertThatTasksWithDescriptionArePresentOnMyHomePageScreen(String description) {
+        homePage = HomePage.initHomePage();
+        assertThat(homePage.getAmountOfListedTasksWithDescription(description)).isGreaterThan(0);
+    }
+
+    @When("^I set status of all listed tasks from To Do to Done on My Tasks screen$")
+    public void iSetStatusOfAllListedTasksFromToDoToDoneOnMyTasksScreen() {
+        myTasksDailyViewPage = MyTasksDailyViewPage.initMyTasksDailyViewPage();
+        myTasksDailyViewPage.markAllTasksAsDone();
+    }
+
+    @Then("^I assert that tasks with status To Do are not present on My Tasks screen$")
+    public void iAssertThatTasksWithStatusToDoAreNotPresentOnMyTasksScreen() {
+        myTasksDailyViewPage = MyTasksDailyViewPage.initMyTasksDailyViewPage();
+        assertThat(myTasksDailyViewPage.getAmountOfToDoTasks()).isEqualTo(0);
+    }
 }
