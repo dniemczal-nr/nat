@@ -23,17 +23,20 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     @FindBy(xpath = "//table[contains(@id, 'CombinedTasksSection')]//tr[contains(@class, 'Header')]")
     private WebElement listedTasksTableHeader;
 
+    @FindBy(xpath = "//span[text() = 'Mark as Done']")
+    private WebElement markAsDoneButton;
+
     public static HomePage initHomePage() {
         return new HomePage().get();
     }
 
     public int getAmountOfListedTasks() {
-        waits.waitForElementVisibility(earliestTaskTable);
+        waits.waitForElementVisibility(markAsDoneButton);
         return listedTasks.size();
     }
 
     public int getAmountOfListedNotifications() {
-        waits.waitForElementVisibility(latestNotificationsTable);
+        waits.waitForElementVisibility(markAsDoneButton);
         return listedNotifications.size();
     }
 
@@ -43,9 +46,9 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     }
 
     public int getAmountOfListedTasksWithDescription(String description) {
-        waits.waitForElementVisibility(listedTasksTableHeader);
+        waits.waitForElementVisibility(markAsDoneButton);
         By xpath = By.xpath("//table[contains(@id, 'CombinedTasksSection')]//tr[not(contains(@class, 'Header'))]"
-                + "//a[contains(text(), 'test')]");
+                + "//a[contains(text(), '" + description + "')]");
         List<WebElement> listedTasks = driver.findElements(xpath);
         return listedTasks.size();
     }

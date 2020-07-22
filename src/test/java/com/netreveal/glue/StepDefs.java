@@ -3502,7 +3502,7 @@ public class StepDefs {
     @Then("^I assert that amount of listed tasks is greater than five on Home Page screen$")
     public void iAssertThatAmountOfListedTasksIsGreaterThanFiveOnHomePageScreen() {
         homePage = HomePage.initHomePage();
-        assertThat(homePage.getAmountOfListedNotifications()).isGreaterThan(5);
+        assertThat(homePage.getAmountOfListedTasks()).isGreaterThan(5);
     }
 
     @And("^I assert that workflow action is not completed successfully on Common NetReveal screen$")
@@ -3551,5 +3551,11 @@ public class StepDefs {
     public void iAssertThatTasksWithStatusToDoAreNotPresentOnMyTasksScreen() {
         myTasksDailyViewPage = MyTasksDailyViewPage.initMyTasksDailyViewPage();
         assertThat(myTasksDailyViewPage.getAmountOfToDoTasks()).isEqualTo(0);
+    }
+
+    @Then("^I assert that tasks with description \"(.*)\" are not present on My Home Page screen$")
+    public void iAssertThatTasksWithDescriptionAreNotPresentOnMyHomePageScreen(String description) {
+        homePage = HomePage.initHomePage();
+        assertThat(homePage.getAmountOfListedTasksWithDescription(description)).isEqualTo(0);
     }
 }

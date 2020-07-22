@@ -250,6 +250,30 @@ public class User {
                 userGroups.add("Wire Report Group");
                 userGroups.add("Wire Supervisors");
                 break;
+            case "qa_tasks_l2_supervisor_3_pl":
+                userGroups.add("L2 TSS Supervisor PL");
+                break;
+            case "qa_tasks_l2_investigator_3_pl":
+                userGroups.add("L2 TSS Investigator PL");
+                break;
+            case "qa_tasks_l2_supervisor_3_de":
+                userGroups.add("L2 TSS Supervisor DE");
+                break;
+            case "qa_tasks_l2_investigator_3_de":
+                userGroups.add("L2 TSS Investigator DE");
+                break;
+            case "qa_tasks_l3_supervisor_3_pl":
+                userGroups.add("L3 TSS Supervisor PL");
+                break;
+            case "qa_tasks_l3_fraud_investigator_3_pl":
+                userGroups.add("L3 TSS Fraud Investigator PL");
+                break;
+            case "qa_tasks_l3_supervisor_3_de":
+                userGroups.add("L3 TSS Supervisor DE");
+                break;
+            case "qa_tasks_l3_fraud_investigator_3_de":
+                userGroups.add("L3 TSS Fraud Investigator DE");
+                break;
             default:
                 throw new InvalidArgumentException("Passed user is not supported.");
         }
