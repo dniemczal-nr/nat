@@ -1165,7 +1165,6 @@ Feature: 20 Alert Details Screen
     And I assert that "Reviewed?" column is visible in All Matches sections on WLM SEPA Alert Details screen
     And I am on Main Menu
     And I log out
-#    Passed on QA1
 
     Examples:
       | User Role                    | Status              |
@@ -1198,7 +1197,6 @@ Feature: 20 Alert Details Screen
     Then I assert that "Reviewed" column is not visible in All Matches sections on WLM SEPA Alert Details screen
     And I am on Main Menu
     And I log out
-#    Passed on QA1
 
     Examples:
       | User Role                    | Active/Inactive | Status                  |
