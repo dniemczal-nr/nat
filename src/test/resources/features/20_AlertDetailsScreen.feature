@@ -1091,10 +1091,9 @@ Feature: 20 Alert Details Screen
     And I open the first not locked alert from the search results list on All Alerts screen
     And I go to EIM: screen by clicking on "Assign" button on Alert Details screen
     And I populate mandatory fields on Action Comment Section and click Save button
-    And I search for "<User Name>" Name in Find User section on EIM Search User screen
+    And I search for "<User Name>*" Name in Find User section on EIM Search User screen
     And I click on link with text: "<User Name>"
     Then I assert that I do not see any error or warning message
-    And I assert that alert is assigned to "<User Name>" on Case Details screen
     When I am on Main Menu
     And I log out
     And I log into NetReveal as "<User Role>"
@@ -1110,14 +1109,14 @@ Feature: 20 Alert Details Screen
 
 #    Examples:
 #      | User Role             | User Name                      |
-#      | AML Investigator      | aml_investigator lastname      |
-#      | AML Supervisor        | aml_supervisor lastname        |
-#      | Group CRO Role        | group_cro lastname             |
-#      | AML Read-Only         | aml_read_only lastname         |
+#      | AML Investigator      |  qa_aml_investigator       |
+#      | AML Supervisor        |  qa_aml_supervisor         |
+#      | Group CRO Role        |  qa_group_cro             |
+#      | AML Read-Only         | qa_aml_read_only         |
   @EBE000320-1934
     Examples:
       | User Role             | User Name                      |
-      | AML Quality Assurance | aml_quality_assurance lastname |
+      | AML Quality Assurance | QA_aml_quality_assurance |
 
   @ignore
   @20-26
