@@ -75,3 +75,4 @@ Feature: Tasks and notifications new features
       | qa_notifications_l2_supervisor_5            | Password123! | Password123!     | qa_notifications | l2_supervisor_5            | L2 Supervisor            | Filtering Transactions | Nordea Group | 06        |
       | qa_notifications_l3_supervisor_5            | Password123! | Password123!     | qa_notifications | l3_supervisor_5            | L3 Supervisor            | Filtering Transactions | Nordea Group | 06        |
       | qa_notifications_l3_supervisor_6            | Password123! | Password123!     | qa_notifications | l3_supervisor_6            | L3 Supervisor            | Filtering Transactions | Nordea Group | 06        |
+      | qa_tw_l2_investigator_1                     | Password123! | Password123!     | qa_tw_l2         | investigator_1             | L2 Investigator          | Filtering Transactions | Nordea Group | 06        |

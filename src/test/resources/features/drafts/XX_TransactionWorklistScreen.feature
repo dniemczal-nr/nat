@@ -1,15 +1,14 @@
-#mvn clean verify -Dtags="@TransactionWorklist" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.23
+#mvn clean verify -Dtags="@TransactionWorklist" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.247
 #mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@TransactionWorklist" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.23
 
 @TransactionWorklist
 @NetReveal
-@draft
 
 Feature: Verify changes on the Transaction Worklist screen
 
   Background:
     Given I open NetReveal Environment
-    When I log into NetReveal as "admin"
+    When I log into NetReveal as "qa_tw_l2_investigator_1"
     And I am on Main Menu
     And I open menu item: "Group Work->Transaction Worklist"
     Then I assert that screen ID of the page contains: "TransactionWorklist"
