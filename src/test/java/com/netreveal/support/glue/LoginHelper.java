@@ -134,7 +134,9 @@ public class LoginHelper {
                         Config.getUserDataSepaL3FraudTraineePassword(), 3);
                 break;
             default:
-                throw new IllegalArgumentException("Enter the correct user type: [admin, amlinvestigator]");
+                loginPage.loginToNetReveal(userName.toLowerCase(),
+                        Config.getUserDataDefaultPassword(), 3);
+                break;
         }
     }
 }

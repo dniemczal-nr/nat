@@ -2,10 +2,7 @@ package com.netreveal.glue;
 
 import com.netreveal.pages.*;
 import com.netreveal.pages.Other.CaseAuditLogPage;
-import com.netreveal.pages.alertDetailsPages.AlertDetailsAmlManualPage;
-import com.netreveal.pages.alertDetailsPages.AlertDetailsAmlPage;
-import com.netreveal.pages.alertDetailsPages.AlertDetailsPage;
-import com.netreveal.pages.alertDetailsPages.AlertDetailsWlmSwiftPage;
+import com.netreveal.pages.alertDetailsPages.*;
 import com.netreveal.pages.caseDetailsPages.CaseDetailsAmlPage;
 import com.netreveal.pages.caseDetailsPages.CaseDetailsPage;
 import com.netreveal.pages.menuItems.administration.*;
@@ -26,10 +23,12 @@ import com.netreveal.pages.userPages.UserRoleDetailsPage;
 import com.netreveal.pages.workflowsRelatedPages.EimApproveDisclosurePage;
 import com.netreveal.pages.workflowsRelatedPages.EimDeclineDisclosurePage;
 import com.netreveal.pages.workflowsRelatedPages.EimSubmitDisclosureForReworkPage;
+import com.netreveal.pages.workflowsRelatedPages.*;
 import com.netreveal.support.*;
 import com.netreveal.support.pages.MatchExclusionRuleSet;
 import com.netreveal.support.pages.User;
 import cucumber.api.DataTable;
+import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -56,6 +55,7 @@ public class StepDefs {
     private AlertDetailsAmlManualPage alertDetailsAmlManualPage;
     private AlertDetailsAmlPage alertDetailsAmlPage;
     private AlertDetailsPage alertDetailsPage;
+    private AlertDetailsWlmSepaPage alertDetailsWlmSepaPage;
     private AlertDetailsWlmSwiftPage alertDetailsWlmSwiftPage;
     private AlertingSubjectsPage alertingSubjectsPage;
     private AlertsDashboardPage alertsDashboardPage;
@@ -86,9 +86,11 @@ public class StepDefs {
     private EimActionEscalatePage eimActionEscalatePage;
     private EimApproveDisclosurePage eimApproveDisclosurePage;
     private EimAuditLogSearchPage eimAuditLogSearchPage;
+    private EimCreateNewTask eimCreateNewTask;
     private EimDeclineDisclosurePage eimDeclineDisclosurePage;
     private EimFileDisclosurePage eimFileDisclosurePage;
     private EimMyDisclosuresPage eimMyDisclosuresPage;
+    private EimNotificationsNew eimNotificationsNew;
     private EimSearchAccountsPage eimSearchAccountsPage;
     private EimSearchAlertsPage eimSearchAlertsPage;
     private EimSearchCasesPage eimSearchCasesPage;
@@ -103,6 +105,7 @@ public class StepDefs {
     private FreeTextSearchPage freeTextSearchPage;
     private GroupDetailsPage groupDetailsPage;
     private GroupsPage groupsPage;
+    private HomePage homePage;
     private InboxPage inboxPage;
     private LoginPage loginPage;
     private MainMenuPage mainMenuPage;
@@ -115,6 +118,7 @@ public class StepDefs {
     private MyActiveCasesPage myActiveCasesPage;
     private MyDisclosuresPage myDisclosuresPage;
     private MyNotificationsPage myNotificationsPage;
+    private MyTasksDailyViewPage myTasksDailyViewPage;
     private ReloadMatchExclusionConfigurationPage reloadMatchExclusionConfigurationPage;
     private RolesPage rolesPage;
     private SearchEimUserPage searchEimUserPage;
@@ -165,6 +169,16 @@ public class StepDefs {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
         simpleSupport.setUser(list);
+        createUserPage = CreateUserPage.initCreateUserPage();
+        createUserPage.fillUserFields(simpleSupport.getUser());
+        ScenarioDataContainer.getInstance().putValue(userDetails, simpleSupport.getUser());
+    }
+
+    @When("^I provide following values using unique login on Create User screen:$")
+    public void iProvideFollowingValuesUsingUniqueLoginOnCreateUserScreen(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setUserWithUniqueLogin(list);
         createUserPage = CreateUserPage.initCreateUserPage();
         createUserPage.fillUserFields(simpleSupport.getUser());
         ScenarioDataContainer.getInstance().putValue(userDetails, simpleSupport.getUser());
@@ -3007,7 +3021,7 @@ public class StepDefs {
     }
 
     @When("^I click on \"(.*)\" button on My Notifications screen$")
-    public void iClickOnSentItemsButtonOnMyNotificationsScreen(String buttonName) {
+    public void iClickOnButtonOnMyNotificationsScreen(String buttonName) {
         myNotificationsPage = MyNotificationsPage.initMyNotificationsPage();
         myNotificationsPage.clickButton(buttonName);
     }
@@ -3441,5 +3455,121 @@ public class StepDefs {
         transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
         List<String> columns = dataTable.asList(String.class);
         columns.forEach(column -> assertThat(transactionWorklistPage.getListOfColumns()).contains(column));
+    }
+
+    @When("^I click on \"(.*)\" button from toolbar on Home Page screen$")
+    public void iClickOnButtonFromToolbarOnHomePageScreen(String button) {
+        homePage = HomePage.initHomePage();
+        homePage.clickToolbarButton(button);
+    }
+
+    @When("^I click on New Task button on My Tasks Daily View screen$")
+    public void iClickOnNewTaskButtonOnMyTasksDailyViewScreen() {
+        myTasksDailyViewPage = MyTasksDailyViewPage.initMyTasksDailyViewPage();
+        myTasksDailyViewPage.clickButton("New Task");
+    }
+
+    @When("^I enter Description, Due Date Time and I set Reminder and submit on Create New Task screen:$")
+    public void iEnterDescriptionDueDateTimeAndISetReminderAndSubmitOnCreateNewTaskScreen(DataTable dataTable) {
+        eimCreateNewTask = EimCreateNewTask.initEimCreateNewTask();
+        Map<String, String> map = dataTable.asMap(String.class, String.class);
+        eimCreateNewTask.performCreateNewTaskWorkflow(map);
+    }
+
+    @Then("^I assert that amount of listed tasks is equal to five on Home Page screen$")
+    public void iAssertThatAmountOfListedTasksIsEqualToFiveOnHomePageScreen() {
+        homePage = HomePage.initHomePage();
+        assertThat(homePage.getAmountOfListedTasks()).isEqualTo(5);
+    }
+
+    @Then("^I assert that toolbar does not contain My Tasks button on Common NetReveal screen$")
+    public void iAssertThatToolbarDoesNotContainMyTasksButtonOnCommonNetRevealScreen() {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        assertThat(commonNetRevealPage.isToolbarButtonPresent("My Tasks")).isFalse();
+    }
+
+    @When("^I enter \"(.*)\" in notification field and click Send button on EIM Notifications New screen$")
+    public void iEnterInNotificationFieldAndClickSendButtonOnEIMNotificationsNewScreen(String text) {
+        eimNotificationsNew = EimNotificationsNew.initEimNotificationsNew();
+        eimNotificationsNew.enterNotificationMessage(text);
+        eimNotificationsNew.clickSendButton();
+    }
+
+    @Then("^I assert that amount of listed notifications is equal to five on Home Page screen$")
+    public void iAssertThatAmountOfListedNotificationsIsEqualToFiveOnHomePageScreen() {
+        homePage = HomePage.initHomePage();
+        assertThat(homePage.getAmountOfListedNotifications()).isEqualTo(5);
+    }
+
+    @When("^I remove notifications with title \"(.*)\" if there are any on My Notifications screen$")
+    public void iRemoveNotificationsWithTitleIfThereAreAnyOnMyNotificationsScreen(String text) {
+        myNotificationsPage = MyNotificationsPage.initMyNotificationsPage();
+        myNotificationsPage.deleteNotifications(text);
+    }
+
+    @Then("^I assert that there is notification with title \"(.*)\" on My Notifications screen$")
+    public void iAssertThatThereIsNotificationWithTitleOnMyNotificationsScreen(String text) {
+        myNotificationsPage = MyNotificationsPage.initMyNotificationsPage();
+        assertThat(myNotificationsPage.isNotificationPresent(text)).isTrue();
+    }
+
+    @Then("^I assert that amount of listed tasks is greater than five on Home Page screen$")
+    public void iAssertThatAmountOfListedTasksIsGreaterThanFiveOnHomePageScreen() {
+        homePage = HomePage.initHomePage();
+        assertThat(homePage.getAmountOfListedTasks()).isGreaterThan(5);
+    }
+
+    @And("^I assert that workflow action is not completed successfully on Common NetReveal screen$")
+    public void iAssertThatWorkflowActionIsNotCompletedSuccessfullyOnCommonNetRevealScreen() {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        assertThat(commonNetRevealPage.getStatusOfWorkflowAction()).doesNotContainMatch("success");
+    }
+
+    @Then("^I assert that amount of listed notifications is greater than five on Home Page screen$")
+    public void iAssertThatAmountOfListedNotificationsIsGreaterThanFiveOnHomePageScreen() {
+        homePage = HomePage.initHomePage();
+        assertThat(homePage.getAmountOfListedNotifications()).isGreaterThan(5);
+    }
+
+    @When("^I click button with label New Task in All Matches section on Alert Details screen$")
+    public void iClickButtonWithLabelNewTaskInAllMatchesSectionOnAlertDetailsScreen() {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        alertDetailsWlmSepaPage.clickNewTaskButton();
+    }
+
+    @Then("^I assert that button with label \"(.*)\" is not present on Common NetReveal screen$")
+    public void iAssertThatButtonWithLabelIsNotPresentOnCommonNetRevealScreen(String label) {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        assertThat(commonNetRevealPage.isButtonVisible(label)).isFalse();
+    }
+
+    @When("^I open details of first task with description \"(.*)\" on My Tasks screen$")
+    public void iOpenDetailsOfFirstTaskWithDescriptionOnMyTasksScreen(String description) {
+        myTasksDailyViewPage = MyTasksDailyViewPage.initMyTasksDailyViewPage();
+        myTasksDailyViewPage.openFirstTaskWithDescription(description);
+    }
+
+    @Then("^I assert that tasks with description \"(.*)\" are present on My Home Page screen$")
+    public void iAssertThatTasksWithDescriptionArePresentOnMyHomePageScreen(String description) {
+        homePage = HomePage.initHomePage();
+        assertThat(homePage.getAmountOfListedTasksWithDescription(description)).isGreaterThan(0);
+    }
+
+    @When("^I set status of all listed tasks from To Do to Done on My Tasks screen$")
+    public void iSetStatusOfAllListedTasksFromToDoToDoneOnMyTasksScreen() {
+        myTasksDailyViewPage = MyTasksDailyViewPage.initMyTasksDailyViewPage();
+        myTasksDailyViewPage.markAllTasksAsDone();
+    }
+
+    @Then("^I assert that tasks with status To Do are not present on My Tasks screen$")
+    public void iAssertThatTasksWithStatusToDoAreNotPresentOnMyTasksScreen() {
+        myTasksDailyViewPage = MyTasksDailyViewPage.initMyTasksDailyViewPage();
+        assertThat(myTasksDailyViewPage.getAmountOfToDoTasks()).isEqualTo(0);
+    }
+
+    @Then("^I assert that tasks with description \"(.*)\" are not present on My Home Page screen$")
+    public void iAssertThatTasksWithDescriptionAreNotPresentOnMyHomePageScreen(String description) {
+        homePage = HomePage.initHomePage();
+        assertThat(homePage.getAmountOfListedTasksWithDescription(description)).isEqualTo(0);
     }
 }

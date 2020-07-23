@@ -32,9 +32,11 @@ public class HelpersStepDefs extends BasePage<HelpersStepDefs> {
     private DisclosureNarrativePage disclosureNarrativePage;
     private EimApproveDisclosurePage eimApproveDisclosurePage;
     private EimDeclineDisclosurePage eimDeclineDisclosurePage;
+    private HomePage homePage;
     private ManageSubscribersPage manageSubscribersPage;
     private MainMenuPage mainMenuPage;
     private SimpleSupport simpleSupport;
+    private TaskDetailsPage taskDetailsPage;
     private UserDetailsPage userDetailsPage;
     private UserListPage userListPage;
 
@@ -196,5 +198,22 @@ public class HelpersStepDefs extends BasePage<HelpersStepDefs> {
         mainMenuPage.goToMainMenuSection();
         commonNetRevealPage = mainMenuPage.goToPage(
                 "Administration->Queuing and Routing->Reload Configuration");
+    }
+
+    @When("^I go to details of each listed task and I assert that it has status To Do on My Home Page screen$")
+    public void iGoToDetailsOfEachListedTaskAndIAssertThatItHasStatusToDoOnMyHomePageScreen() {
+        homePage = HomePage.initHomePage();
+        int size = homePage.getAmountOfListedTasks();
+        if (size != 0) {
+            for (int i = 1; i <= size; i++) {
+                By xpath = By.xpath("(//table[contains(@id, 'CombinedTasksSection')]"
+                        + "//tr[not(contains(@class, 'Header'))])[" + i + "]//td[contains(@class, 'TaskDaily')]/a");
+                waits.waitForElementToBeClickableAndClick(xpath);
+                taskDetailsPage = TaskDetailsPage.initTaskDetailsPage();
+                assertThat(taskDetailsPage.getTaskStatus()).isEqualTo("To Do");
+                taskDetailsPage.clickBackButton();
+                i++;
+            }
+        }
     }
 }

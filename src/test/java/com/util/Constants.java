@@ -118,6 +118,7 @@ public class Constants {
     public static final String sUserDataSepaL3SanctionTraineePassword = "userDataSepaL3SanctionTraineePassword";
     public static final String sUserDataSepaL3FraudTraineeUsername = "userDataSepaL3FraudTraineeUsername";
     public static final String sUserDataSepaL3FraudTraineePassword = "userDataSepaL3FraudTraineePassword";
+    public static final String sUserDataDefaultPassword = "userDataDefaultPassword";
 
     public static final String sQueriesPath = "/com/netreveal/support/queries/";
 }

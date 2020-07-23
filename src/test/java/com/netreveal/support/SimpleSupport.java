@@ -59,6 +59,15 @@ public class SimpleSupport {
         return user;
     }
 
+    public void setUserWithUniqueLogin(List<Map<String, String>> list) {
+        user = new User();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            user.setValuesWithUniqueLogin(field, value);
+        }
+    }
+
     public void setUser(List<Map<String, String>> list) {
         user = new User();
         for (Map<String, String> aList : list) {

@@ -303,6 +303,10 @@ public class Config {
         return getProperty(sUserDataWlmRtL1SupervisorPassword, false);
     }
 
+    public static String getUserDataDefaultPassword() {
+        return getProperty(sUserDataDefaultPassword, false);
+    }
+
     public static String getUserDataSepaL1InvestigatorUsername() {
         return getProperty(sUserDataSepaL1InvestigatorUsername, false);
     }

@@ -71,6 +71,31 @@ public class User {
     public void setValues(String field, String value) {
         switch (field) {
             case "Login":
+                login = value;
+                break;
+            case "Password":
+                password = value;
+                break;
+            case "Confirm Password":
+                confirmPassword = value;
+                break;
+            case "First Name":
+                firstName = value;
+                break;
+            case "Last Name":
+                lastName = value;
+                break;
+            case "Home Page":
+                homePage = value;
+                break;
+            default:
+                break;
+        }
+    }
+
+    public void setValuesWithUniqueLogin(String field, String value) {
+        switch (field) {
+            case "Login":
                 login = value + new Date().getTime();
                 break;
             case "Password":
@@ -224,6 +249,30 @@ public class User {
                 userGroups.add("Wire Report Administrator");
                 userGroups.add("Wire Report Group");
                 userGroups.add("Wire Supervisors");
+                break;
+            case "qa_tasks_l2_supervisor_3_pl":
+                userGroups.add("L2 TSS Supervisor PL");
+                break;
+            case "qa_tasks_l2_investigator_3_pl":
+                userGroups.add("L2 TSS Investigator PL");
+                break;
+            case "qa_tasks_l2_supervisor_3_de":
+                userGroups.add("L2 TSS Supervisor DE");
+                break;
+            case "qa_tasks_l2_investigator_3_de":
+                userGroups.add("L2 TSS Investigator DE");
+                break;
+            case "qa_tasks_l3_supervisor_3_pl":
+                userGroups.add("L3 TSS Supervisor PL");
+                break;
+            case "qa_tasks_l3_fraud_investigator_3_pl":
+                userGroups.add("L3 TSS Fraud Investigator PL");
+                break;
+            case "qa_tasks_l3_supervisor_3_de":
+                userGroups.add("L3 TSS Supervisor DE");
+                break;
+            case "qa_tasks_l3_fraud_investigator_3_de":
+                userGroups.add("L3 TSS Fraud Investigator DE");
                 break;
             default:
                 throw new InvalidArgumentException("Passed user is not supported.");
