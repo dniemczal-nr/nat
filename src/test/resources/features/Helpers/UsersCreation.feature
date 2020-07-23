@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@CreateUserAndAddGroups" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=iedc1nkmdevv0732 -Dheadless=false -Dthreads=2
+#mvn clean verify -Dtags="@CreateUserAndAddGroups" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.247 -Dheadless=false -Dthreads=2
 #mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@UsersCreation" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.23
 
 @UsersCreation
@@ -7,7 +7,7 @@ Feature: Creates users and assign to them groups and queues
 
   Background:
     Given I open NetReveal Environment
-    When I log into NetReveal as "admin"
+    When I log into NetReveal as "admin_at"
     And I am on Main Menu
 
   @CreateUserAndAddGroups
@@ -31,14 +31,14 @@ Feature: Creates users and assign to them groups and queues
     Examples:
       | Username                            | Password     | Confirm Password | First Name  | Last Name               | Home Page |
 #      | admin_AT                            | Test1234%    | Test1234%        | admin_AT    | lastname_AT             | 02        |
-#      | qa_tasks_l2_supervisor_3_pl         | Password123! | Password123!     | qa_tasks_l2 | supervisor_3_pl         | 06        |
-      | qa_tasks_l2_investigator_3_pl       | Password123! | Password123!     | qa_tasks_l2 | investigator_3_pl       | 06        |
-      | qa_tasks_l3_supervisor_3_pl         | Password123! | Password123!     | qa_tasks_l3 | supervisor_3_pl         | 06        |
-      | qa_tasks_l3_fraud_investigator_3_pl | Password123! | Password123!     | qa_tasks_l3 | fraud_investigator_3_pl | 06        |
-      | qa_tasks_l2_supervisor_3_de         | Password123! | Password123!     | qa_tasks_l2 | supervisor_3_de         | 06        |
-      | qa_tasks_l2_investigator_3_de       | Password123! | Password123!     | qa_tasks_l2 | investigator_3_de       | 06        |
-      | qa_tasks_l3_supervisor_3_de         | Password123! | Password123!     | qa_tasks_l3 | supervisor_3_de         | 06        |
-      | qa_tasks_l3_fraud_investigator_3_de | Password123! | Password123!     | qa_tasks_l3 | fraud_investigator_3_de | 06        |
+      | qa_tasks_l2_supervisor_3_pl         | Password123! | Password123!     | qa_tasks_l2 | supervisor_3_pl         | 06        |
+#      | qa_tasks_l2_investigator_3_pl       | Password123! | Password123!     | qa_tasks_l2 | investigator_3_pl       | 06        |
+#      | qa_tasks_l3_supervisor_3_pl         | Password123! | Password123!     | qa_tasks_l3 | supervisor_3_pl         | 06        |
+#      | qa_tasks_l3_fraud_investigator_3_pl | Password123! | Password123!     | qa_tasks_l3 | fraud_investigator_3_pl | 06        |
+#      | qa_tasks_l2_supervisor_3_de         | Password123! | Password123!     | qa_tasks_l2 | supervisor_3_de         | 06        |
+#      | qa_tasks_l2_investigator_3_de       | Password123! | Password123!     | qa_tasks_l2 | investigator_3_de       | 06        |
+#      | qa_tasks_l3_supervisor_3_de         | Password123! | Password123!     | qa_tasks_l3 | supervisor_3_de         | 06        |
+#      | qa_tasks_l3_fraud_investigator_3_de | Password123! | Password123!     | qa_tasks_l3 | fraud_investigator_3_de | 06        |
 
   @SubscribeForQueuesAndSetPriorities
   Scenario Outline: Assign appropriate queues for "<Username>" user

@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@XX-9-h" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.247 -Dheadless=false
+#mvn clean verify -Dtags="@XX-6-h" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.247 -Dheadless=true -Dthreads=2
 #mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@XX-1" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=iedc1nkmdevv0732
 
 @TasksAndNotifications
@@ -74,7 +74,6 @@ Feature: Tasks and notifications new features
   @XX-3-h
   @Tasks
   @helper
-  @draft
   Scenario Outline: As a "<User>" I create a task on alert in status <Status> and delegate it to <Credentials>
     When I log into NetReveal as "<User>"
     And I am on Main Menu
@@ -93,8 +92,8 @@ Feature: Tasks and notifications new features
     When I click button with label New Task in All Matches section on Alert Details screen
     Then I assert that screen ID of the page contains: "Alert_CreateNewTask"
     When I enter Description, Due Date Time and I set Reminder and submit on Create New Task screen:
-      | Description   | Due Date Time   |
-      | <Description> | <Date and time> |
+      | Description   | <Description>   |
+      | Due Date Time | <Date and time> |
     Then I assert that workflow action is completed successfully on Common NetReveal screen
     And I am on Main Menu
     And I open menu item: "My Work->My Tasks->Daily View"
@@ -127,83 +126,65 @@ Feature: Tasks and notifications new features
       | qa_tasks_l3_supervisor_3_de | L3 Advice Received      | Today 20:00:00 | qa_tasks_l3 fraud_investigator_3_de | Delegated task 9 DE  | Nordea Bank Frankfurt |
       | qa_tasks_l3_supervisor_3_de | L3 Review Requested     | Today 20:00:00 | qa_tasks_l3 fraud_investigator_3_de | Delegated task 10 DE | Nordea Bank Frankfurt |
 
-  @XX-3
-  @Tasks
-  @HomePage
-  @draft
-    #jak sprawdzic czy user jest w tej samej org unit?
-  Scenario Outline: As a <User> I want to see tasks in status "To Do" created on alerts in status <Status> delegated to user in the same org unit on my Home Page in tab with label <Label>
-    When I log into NetReveal as "<User>"
-    Then I assert that screen ID of the page contains: "HomePage"
-    When I click on tab with label: "<Label>"
-    Then I assert that tasks with description "<Description PL>" are present on My Home Page screen
-    Then I assert that tasks with description "<Description DE>" are not present on My Home Page screen
-    #opcjonalnie dodac krok wchodzacy do kazdego taska i sprawdzajacy status podpietego alertu czy rowna sie L2 Pending itp.
-    And I am on Main Menu
-    And I log out
-    Examples:
-      | User                        | Status                  | Label    | Description PL       | Description DE       |
-      | qa_tasks_l2_supervisor_3_pl | L2 Pending              | L2 Tasks | Delegated task 1 PL  | Delegated task 1 DE  |
-      | qa_tasks_l2_supervisor_3_pl | L2 Awaiting Information | L2 Tasks | Delegated task 2 PL  | Delegated task 2 DE  |
-      | qa_tasks_l2_supervisor_3_pl | L2 Information Received | L2 Tasks | Delegated task 3 PL  | Delegated task 3 DE  |
-      | qa_tasks_l2_supervisor_3_pl | L2 Review Requested     | L2 Tasks | Delegated task 4 PL  | Delegated task 4 DE  |
-      | qa_tasks_l3_supervisor_3_pl | L3 Pending              | L3 Tasks | Delegated task 5 PL  | Delegated task 5 DE  |
-      | qa_tasks_l3_supervisor_3_pl | L3 Awaiting Information | L3 Tasks | Delegated task 6 PL  | Delegated task 6 DE  |
-      | qa_tasks_l3_supervisor_3_pl | L3 Information Received | L3 Tasks | Delegated task 7 PL  | Delegated task 7 DE  |
-      | qa_tasks_l3_supervisor_3_pl | L3 Awaiting Advice      | L3 Tasks | Delegated task 8 PL  | Delegated task 8 DE  |
-      | qa_tasks_l3_supervisor_3_pl | L3 Advice Received      | L3 Tasks | Delegated task 9 PL  | Delegated task 9 DE  |
-      | qa_tasks_l3_supervisor_3_pl | L3 Review Requested     | L3 Tasks | Delegated task 10 PL | Delegated task 10 DE |
-#
-#  @XX-4-h
-#  @helper
-#  @draft
-#  Scenario Outline: As a <User> I change status of a task from To Do to Done
-#    When I log into NetReveal as "<User>"
-#    Then I assert that screen ID of the page contains: "HomePage"
-#    When I click button with label: "My Tasks"
-#    #tutaj raczej tylko czesc (po 1 tasku?) taskow zmienimy na done
-##    And I set status of all listed tasks from To Do to Done on My Tasks screen
-#    And I am on Main Menu
-#    And I log out
-#    Examples:                 # column below might be not needed
-#    #prawdopodobnie ograniczymy examples po 1 dla usera
-#      | User                             | Status                  |
-#      | qa_tasks_l2_investigator_3       | L2 Pending              |
-#      | qa_tasks_l2_investigator_3       | L2 Awaiting Information |
-#      | qa_tasks_l2_investigator_3       | L2 Information Received |
-#      | qa_tasks_l2_investigator_3       | L2 Review Requested     |
-#      | qa_tasks_l3_fraud_investigator_3 | L3 Pending              |
-#      | qa_tasks_l3_fraud_investigator_3 | L3 Awaiting Information |
-#      | qa_tasks_l3_fraud_investigator_3 | L3 Information Received |
-#      | qa_tasks_l3_fraud_investigator_3 | L3 Awaiting Advice      |
-#      | qa_tasks_l3_fraud_investigator_3 | L3 Advice Received      |
-#      | qa_tasks_l3_fraud_investigator_3 | L3 Review Requested     |
-#
-#  @XX-4
+#  @XX-3
 #  @Tasks
-#  @negative
 #  @HomePage
 #  @draft
-#  Scenario Outline: As a <User> I don't want to see tasks in status other than "To Do" created on alerts in status <Status> delegated by me to <User2> on my Home Page in tab with label <Label>
+#  Scenario Outline: As a <User> I want to see tasks in status "To Do" created on alerts in status <Status> delegated to user in the same org unit on my Home Page in tab with label <Label>
 #    When I log into NetReveal as "<User>"
 #    Then I assert that screen ID of the page contains: "HomePage"
 #    When I click on tab with label: "<Label>"
-##    Then I assert that I cannot see task with description "Delegated Task" assigned to <User2> in alert status <Status> and task status other than To Do on Home Page screen
+#    Then I assert that tasks with description "<Description PL>" are present on My Home Page screen
+#    Then I assert that tasks with description "<Description DE>" are not present on My Home Page screen
+#    #opcjonalnie dodac krok wchodzacy do kazdego taska i sprawdzajacy status podpietego alertu czy rowna sie L2 Pending itp.
 #    And I am on Main Menu
 #    And I log out
 #    Examples:
-#      | User                     | User2                 | Status                  | Label    |
-#      | qa_tasks_l2_supervisor_3 | L2 Investigator       | L2 Pending              | L2 Tasks |
-#      | qa_tasks_l2_supervisor_3 | L2 Investigator       | L2 Awaiting Information | L2 Tasks |
-#      | qa_tasks_l2_supervisor_3 | L2 Investigator       | L2 Information Received | L2 Tasks |
-#      | qa_tasks_l2_supervisor_3 | L2 Investigator       | L2 Review Requested     | L2 Tasks |
-#      | qa_tasks_l3_supervisor_3 | L3 Fraud Investigator | L3 Pending              | L3 Tasks |
-#      | qa_tasks_l3_supervisor_3 | L3 Fraud Investigator | L3 Awaiting Information | L3 Tasks |
-#      | qa_tasks_l3_supervisor_3 | L3 Fraud Investigator | L3 Information Received | L3 Tasks |
-#      | qa_tasks_l3_supervisor_3 | L3 Fraud Investigator | L3 Awaiting Advice      | L3 Tasks |
-#      | qa_tasks_l3_supervisor_3 | L3 Fraud Investigator | L3 Advice Received      | L3 Tasks |
-#      | qa_tasks_l3_supervisor_3 | L3 Fraud Investigator | L3 Review Requested     | L3 Tasks |
+#      | User                        | Status                  | Label    | Description PL       | Description DE       |
+#      | qa_tasks_l2_supervisor_3_pl | L2 Pending              | L2 Tasks | Delegated task 1 PL  | Delegated task 1 DE  |
+#      | qa_tasks_l2_supervisor_3_pl | L2 Awaiting Information | L2 Tasks | Delegated task 2 PL  | Delegated task 2 DE  |
+#      | qa_tasks_l2_supervisor_3_pl | L2 Information Received | L2 Tasks | Delegated task 3 PL  | Delegated task 3 DE  |
+#      | qa_tasks_l2_supervisor_3_pl | L2 Review Requested     | L2 Tasks | Delegated task 4 PL  | Delegated task 4 DE  |
+#      | qa_tasks_l3_supervisor_3_pl | L3 Pending              | L3 Tasks | Delegated task 5 PL  | Delegated task 5 DE  |
+#      | qa_tasks_l3_supervisor_3_pl | L3 Awaiting Information | L3 Tasks | Delegated task 6 PL  | Delegated task 6 DE  |
+#      | qa_tasks_l3_supervisor_3_pl | L3 Information Received | L3 Tasks | Delegated task 7 PL  | Delegated task 7 DE  |
+#      | qa_tasks_l3_supervisor_3_pl | L3 Awaiting Advice      | L3 Tasks | Delegated task 8 PL  | Delegated task 8 DE  |
+#      | qa_tasks_l3_supervisor_3_pl | L3 Advice Received      | L3 Tasks | Delegated task 9 PL  | Delegated task 9 DE  |
+#      | qa_tasks_l3_supervisor_3_pl | L3 Review Requested     | L3 Tasks | Delegated task 10 PL | Delegated task 10 DE |
 #
+  @XX-4-h
+  @helper
+  @draft
+  Scenario Outline: As a <User> I change status of a task from To Do to Done
+    When I log into NetReveal as "<User>"
+    Then I assert that screen ID of the page contains: "HomePage"
+    When I click button with label: "My Tasks"
+    And I set status of all listed tasks from To Do to Done on My Tasks screen
+    And I am on Main Menu
+    And I log out
+    Examples:
+      | User                                |
+      | qa_tasks_l2_investigator_3_pl       |
+      | qa_tasks_l3_fraud_investigator_3_pl |
+
+  @XX-4
+  @Tasks
+  @negative
+  @HomePage
+  @draft
+  Scenario Outline: As a <User> I don't want to see tasks in status other than "To Do" created on alerts in status <Status> delegated by me to <User2> on my Home Page in tab with label <Label>
+    When I log into NetReveal as "<User>"
+    Then I assert that screen ID of the page contains: "HomePage"
+    When I click on tab with label: "<Label>"
+    Then I assert that tasks with description "<Description>" are not present on My Home Page screen
+    And I go to details of each listed task and I assert that it has status To Do on My Home Page screen
+    And I am on Main Menu
+    And I log out
+    Examples:
+      | User                        | Label    | Description    |
+      | qa_tasks_l2_supervisor_3_pl | L2 Tasks | Delegated task |
+      | qa_tasks_l3_supervisor_3_pl | L3 Tasks | Delegated task |
+
   @XX-6-h
   @Tasks
   @helper
@@ -214,26 +195,25 @@ Feature: Tasks and notifications new features
     Then I assert that screen ID of the page contains: "Task_DailyView"
     When I click on New Task button on My Tasks Daily View screen
     And I enter Description, Due Date Time and I set Reminder and submit on Create New Task screen:
-      | Description   | Task            |
+      | Description   | <Description>   |
       | Due Date Time | <Date and time> |
-      | Reminder      | <Reminder time> |
     Then I assert that workflow action is completed successfully on Common NetReveal screen
     And I am on Main Menu
     And I log out
     Examples:
-      | User                     | Date and time  | Reminder time |
-      | qa_tasks_l2_supervisor_4 | Today 20:00:00 | 15 minutes    |
-      | qa_tasks_l2_supervisor_4 | Today 20:00:00 | 15 minutes    |
-      | qa_tasks_l2_supervisor_4 | Today 20:00:00 | 15 minutes    |
-      | qa_tasks_l2_supervisor_4 | Today 20:00:00 | 15 minutes    |
-      | qa_tasks_l2_supervisor_4 | Today 20:00:00 | 15 minutes    |
-      | qa_tasks_l2_supervisor_4 | Today 20:00:00 | 15 minutes    |
-      | qa_tasks_l3_supervisor_4 | Today 20:00:00 | 15 minutes    |
-      | qa_tasks_l3_supervisor_4 | Today 20:00:00 | 15 minutes    |
-      | qa_tasks_l3_supervisor_4 | Today 20:00:00 | 15 minutes    |
-      | qa_tasks_l3_supervisor_4 | Today 20:00:00 | 15 minutes    |
-      | qa_tasks_l3_supervisor_4 | Today 20:00:00 | 15 minutes    |
-      | qa_tasks_l3_supervisor_4 | Today 20:00:00 | 15 minutes    |
+      | User                     | Date and time  | Description |
+      | qa_tasks_l2_supervisor_4 | Today 20:00:00 | Task L2_1   |
+      | qa_tasks_l2_supervisor_4 | Today 20:00:00 | Task L2_2   |
+      | qa_tasks_l2_supervisor_4 | Today 20:00:00 | Task L2_3   |
+      | qa_tasks_l2_supervisor_4 | Today 20:00:00 | Task L2_4   |
+      | qa_tasks_l2_supervisor_4 | Today 20:00:00 | Task L2_5   |
+      | qa_tasks_l2_supervisor_4 | Today 20:00:00 | Task L2_6   |
+      | qa_tasks_l3_supervisor_4 | Today 20:00:00 | Task L3_1   |
+      | qa_tasks_l3_supervisor_4 | Today 20:00:00 | Task L3_2   |
+      | qa_tasks_l3_supervisor_4 | Today 20:00:00 | Task L3_3   |
+      | qa_tasks_l3_supervisor_4 | Today 20:00:00 | Task L3_4   |
+      | qa_tasks_l3_supervisor_4 | Today 20:00:00 | Task L3_5   |
+      | qa_tasks_l3_supervisor_4 | Today 20:00:00 | Task L3_6   |
 
   @XX-6
   @Tasks
@@ -371,8 +351,8 @@ Feature: Tasks and notifications new features
     And I am on Main Menu
     And I log out
     Examples:
-      | User | Credentials | Description |
-#      | qa_tasks_l2_supervisor_7 | qa_tasks_l2 investigator_7       | New Task 1  |
+      | User                     | Credentials                | Description |
+      | qa_tasks_l2_supervisor_7 | qa_tasks_l2 investigator_7 | New Task 1  |
 #      | qa_tasks_l2_supervisor_7 | qa_tasks_l2 investigator_7       | New Task 2  |
 #      | qa_tasks_l2_supervisor_7 | qa_tasks_l2 investigator_7       | New Task 3  |
 #      | qa_tasks_l2_supervisor_7 | qa_tasks_l2 investigator_7       | New Task 4  |
@@ -385,7 +365,6 @@ Feature: Tasks and notifications new features
 #      | qa_tasks_l3_supervisor_7 | qa_tasks_l3 fraud_investigator_7 | New Task 5  |
 #      | qa_tasks_l3_supervisor_7 | qa_tasks_l3 fraud_investigator_7 | New Task 6  |
 
-#
   @XX-10
   @Tasks
   @HomePage
