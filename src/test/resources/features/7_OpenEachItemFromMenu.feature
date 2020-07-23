@@ -360,7 +360,6 @@ Feature: 7 Open each item from menu
     Examples:
       | User Role     | Page                             | Title             |
       | AML Read-Only | My Work->My Alerts->Create Alert | EIM: Create Alert |
-      | AML Read-Only | My Work->My Cases->Create Case   | EIM: Create Case  |
 #      | AML Read-Only                          | My Work->My Minor Groups->My Minor Groups                    | EIM: My Minor Groups               |
 #      | AML Read-Only                          | My Work->My Minor Groups->Create Minor Group                 | EIM: Create Minor Group            |
 #      | AML Read-Only                          | My Work->My Tasks->Daily View                                | EIM: My Tasks                      |
@@ -379,6 +378,7 @@ Feature: 7 Open each item from menu
   @EBE000320-1908
     Examples:
       | User Role             | Page                             | Title             |
+      | AML Quality Assurance | My Work->My Cases->Create Case   | EIM: Create Case  |
       | AML Quality Assurance | My Work->My Alerts->Create Alert | EIM: Create Alert |
 #      | AML Quality Assurance                  | My Work->My Minor Groups->My Minor Groups                    | EIM: My Minor Groups               |
 #      | AML Quality Assurance                  | My Work->My Minor Groups->Create Minor Group                 | EIM: Create Minor Group            |
@@ -399,7 +399,7 @@ Feature: 7 Open each item from menu
   @OpenJDK
   @NetReveal
   @P2
-  @@EBE000320-1036
+  @EBE000320-1036
   Scenario Outline: 7-3 Open <Page> item from menu and verify that its footer is displayed correctly
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -464,7 +464,7 @@ Feature: 7 Open each item from menu
   @OpenJDK
   @NetReveal
   @P2
-  @@EBE000320-1036
+  @EBE000320-1036
   Scenario Outline: 7-4 Open <Page> item from menu and verify that <Tab> tab is visible
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
