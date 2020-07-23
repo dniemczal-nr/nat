@@ -1,11 +1,12 @@
-package com.netreveal.support;
+package com.netreveal.support.pages;
 
-public class AllAlerts {
-    private String assignedTo;
+public class MyAlerts {
+    private String createBetweenFrom;
     private String typeSubType;
-    private String alertSource;
+    private String alertReason;
     private String searchAlertId;
     private String dateFrom;
+    private String alertSource;
     private String customerRiskRate;
     private String branch;
     private String relationshipManager;
@@ -14,16 +15,20 @@ public class AllAlerts {
     private String pep;
     private String rca;
 
-    void setValues(String field, String value) {
+    public String getCreateBetweenFrom() {
+        return createBetweenFrom;
+    }
+
+    public void setValues(String field, String value) {
         switch (field) {
-            case "Assigned to":
-                assignedTo = value;
+            case "Create Between From":
+                createBetweenFrom = value;
                 break;
             case "Type/Sub-Type":
                 typeSubType = value;
                 break;
-            case "Alert Source":
-                alertSource = value;
+            case "Alert Reason":
+                alertReason = value;
                 break;
             case "Alert ID":
                 searchAlertId = value;
@@ -73,10 +78,6 @@ public class AllAlerts {
         return dateFrom;
     }
 
-    public String getAssignedTo() {
-        return assignedTo;
-    }
-
     public String getCustomerRiskRate() {
         return customerRiskRate;
     }
@@ -104,4 +105,5 @@ public class AllAlerts {
     public String getRca() {
         return rca;
     }
+
 }

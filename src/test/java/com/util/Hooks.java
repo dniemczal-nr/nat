@@ -1,4 +1,4 @@
-package com.netreveal.glue;
+package com.util;
 
 import cucumber.api.Scenario;
 import cucumber.api.java.After;
@@ -25,8 +25,10 @@ public class Hooks {
                 byte[] screenshot = ((TakesScreenshot) get().getWebDriver())
                         .getScreenshotAs(OutputType.BYTES);
                 saveScreenshot(screenshot);
+                scenario.embed(screenshot, "image/png");
                 byte[] source = get().getWebDriver().getPageSource().getBytes();
                 saveHtml(source);
+                scenario.embed(source, "text/html");
             } catch (Exception e) {
                 e.printStackTrace();
             }

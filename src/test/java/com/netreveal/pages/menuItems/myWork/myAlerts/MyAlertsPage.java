@@ -1,7 +1,7 @@
 package com.netreveal.pages.menuItems.myWork.myAlerts;
 
 import com.netreveal.pages.CommonNetRevealPage;
-import com.netreveal.support.MyAlerts;
+import com.netreveal.support.pages.MyAlerts;
 import com.netreveal.support.SimpleSupport;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;

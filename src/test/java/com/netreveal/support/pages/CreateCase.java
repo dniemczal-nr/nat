@@ -1,4 +1,4 @@
-package com.netreveal.support;
+package com.netreveal.support.pages;
 
 public class CreateCase {
     private String name;
@@ -22,7 +22,7 @@ public class CreateCase {
         return orgUnit;
     }
 
-    void setValues(String field, String value) {
+    public void setValues(String field, String value) {
         switch (field) {
             case "Name":
                 name = value;
