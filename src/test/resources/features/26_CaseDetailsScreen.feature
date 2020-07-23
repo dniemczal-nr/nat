@@ -204,6 +204,7 @@ Feature: 26 Case Details Screen
   @Workflows
   @KeyActionsSection
   @EBE000320-1036
+  @EBE000320-1924
   Scenario Outline: 26-6 Verify that user logged with <User 2 Role> role can't perform any workflow action on cases
     When I log into NetReveal as "<User 1 Role>"
     And I am on Main Menu
@@ -499,13 +500,20 @@ Feature: 26 Case Details Screen
     And I am on Main Menu
     And I log out
 
+  @EBE000320-1924
     Examples:
-      | User Role             | User Name                      |
-      | AML Supervisor        | aml_supervisor lastname        |
-      | Group CRO Role        | group_cro lastname             |
-      | AML Read-Only         | aml_read_only lastname         |
-      | AML Investigator      | aml_investigator lastname      |
-      | AML Quality Assurance | aml_quality_assurance lastname |
+      | User Role     | User Name                 |
+      | AML Read-Only | qa_aml_read_only lastname |
+  @EBE000320-1923
+    Examples:
+      | User Role      | User Name                  |
+      | AML Supervisor | qa_aml_supervisor lastname |
+  @EBE000320-1922
+    Examples:
+      | User Role      | User Name             |
+      | Group CRO Role | qa_group_cro lastname |
+#      | AML Investigator      | aml_investigator lastname      |
+#      | AML Quality Assurance | aml_quality_assurance lastname |
 
   @ignore
   @26-15
@@ -528,13 +536,20 @@ Feature: 26 Case Details Screen
     And I am on Main Menu
     And I log out
 
+  @EBE000320-1924
     Examples:
-      | User Role             |
-      | AML Supervisor        |
-      | Group CRO Role        |
-      | AML Read-Only         |
-      | AML Investigator      |
-      | AML Quality Assurance |
+      | User Role     |
+      | AML Read-Only |
+  @EBE000320-1923
+    Examples:
+      | User Role      |
+      | AML Supervisor |
+  @EBE000320-1922
+    Examples:
+      | User Role      |
+      | Group CRO Role |
+#      | AML Investigator      |
+#      | AML Quality Assurance |
 
   @26-16
   @EBE000320-1218

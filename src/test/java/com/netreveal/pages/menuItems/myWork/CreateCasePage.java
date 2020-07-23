@@ -51,12 +51,16 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
     }
 
     public void fillCreateNewCaseFirstStepFields(CreateCase createCase) {
-        waits.waitForElementVisibility(typeSubTypeDropDown);
-        utils.selectElementByVisibleText(organizationUnitDropdown, createCase.getOrgUnit());
-        utils.selectElementByVisibleText(typeSubTypeDropDown, createCase.getTypeSubType());
-        utils.fillTextField(caseName, createCase.getName() + (System.currentTimeMillis()));
-        utils.fillTextField(caseDescription, createCase.getDescription());
-        continueButton.click();
+        try {
+            waits.waitForElementVisibility(typeSubTypeDropDown);
+            utils.selectElementByVisibleText(organizationUnitDropdown, createCase.getOrgUnit());
+            utils.selectElementByVisibleText(typeSubTypeDropDown, createCase.getTypeSubType());
+            utils.fillTextField(caseName, createCase.getName() + (System.currentTimeMillis()));
+            utils.fillTextField(caseDescription, createCase.getDescription());
+            continueButton.click();
+        } catch (Exception e) {
+            System.out.println("The screen did not load.");
+        }
     }
 
     public void chooseElementFromOrgUnit(String value) {

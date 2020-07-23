@@ -432,17 +432,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public boolean canUserSeeAssignToMeActionLink() {
-        boolean can = true;
-        while (driver.findElements(By.linkText("Assign to me")).isEmpty()) {
-            if (!utils.isElementPresent(nextPageDisabled)) {
-                nextPage.click();
-                utils.waitForTableProcessingToFinish();
-            } else {
-                can = false;
-                break;
-            }
-        }
-        return can;
+        waits.waitForElementVisibility(alertsTable);
+        return utils.isElementPresent(By.xpath("//td//a[contains(text(),'Assign to')]"));
     }
 
     private boolean isAlertUnlocked(WebElement row) {

@@ -135,16 +135,27 @@ Feature: 51 Create Case Screen
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->Create Case"
+    And I provide and submit the following values in the first step on the Create Case screen:
+      | field             | value               |
+      | Name              | [AUTOTEST] Testing  |
+      | Description       | [AUTOTEST] Testing  |
+      | Type/Sub-Type     | AML                 |
+      | Organization Unit | Nordea Bank Denmark |
     Then I assert that I see a message that I cannot create a case because of missing permissions
     And I am on Main Menu
     And I log out
 
+  @EBE000320-1923
+    Examples:
+      | User Role             |
+      | AML Supervisor        |
+
+  @EBE000320-1922
     Examples:
       | User Role             |
       | Group CRO Role        |
-      | AML Supervisor        |
-      | AML Read-Only         |
-      | AML Quality Assurance |
+#      | AML Read-Only         |
+#      | AML Quality Assurance |
 
   @ignore
   @51-3

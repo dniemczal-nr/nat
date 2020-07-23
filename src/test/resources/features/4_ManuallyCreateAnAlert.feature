@@ -297,9 +297,13 @@ Feature: 4 Manually create an alert
     And I am on Main Menu
     And I log out
 
+  @EBE000320-1923
     Examples:
       | User Role             |
       | AML Supervisor        |
+  @EBE000320-1922
+    Examples:
+      | User Role             |
       | Group CRO Role        |
-      | AML Read-Only         |
-      | AML Quality Assurance |
+#      | AML Read-Only         |
+#      | AML Quality Assurance |

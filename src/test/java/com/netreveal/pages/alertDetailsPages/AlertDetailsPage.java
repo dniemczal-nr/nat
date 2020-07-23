@@ -49,7 +49,7 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
             case "NORD_WLM__Base_AlertDetails_Swift_EimInt_v46":
                 alertDetailsPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
                 break;
-            case "AML__iAlertDetails_SM_v45":
+            case "AMLNORD__iAlertDetails_SM_v45":
                 alertDetailsPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
                 break;
             case "AML__iAlertDetails_Manual_v32":

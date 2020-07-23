@@ -103,23 +103,27 @@ Feature: 22 All Alerts Screen
     And I am on Main Menu
     And I log out
 
+  @EBE000320-1923
     Examples:
-      | User Role             | Status    |
-      | AML Supervisor        | New       |
-      | AML Supervisor        | Triage    |
-      | AML Supervisor        | Escalated |
+      | User Role      | Status    |
+      | AML Supervisor | New       |
+      | AML Supervisor | Triage    |
+      | AML Supervisor | Escalated |
 
-      | Group CRO Role        | New       |
-      | Group CRO Role        | Triage    |
-      | Group CRO Role        | Escalated |
-
-      | AML Read-Only         | New       |
-      | AML Read-Only         | Triage    |
-      | AML Read-Only         | Escalated |
-
-      | AML Quality Assurance | New       |
-      | AML Quality Assurance | Triage    |
-      | AML Quality Assurance | Escalated |
+  @EBE000320-1922
+    Examples:
+      | User Role      | Status    |
+      | Group CRO Role | New       |
+      | Group CRO Role | Triage    |
+      | Group CRO Role | Escalated |
+#
+#      | AML Read-Only         | New       |
+#      | AML Read-Only         | Triage    |
+#      | AML Read-Only         | Escalated |
+#
+#      | AML Quality Assurance | New       |
+#      | AML Quality Assurance | Triage    |
+#      | AML Quality Assurance | Escalated |
 
   @ignore
   @22-4
@@ -220,16 +224,23 @@ Feature: 22 All Alerts Screen
     And I am on Main Menu
     And I log out
 
-    Examples:
-      | User Role        | Status Before | View | Status After | Type/Sub-Type | Source |
+#    Examples:
+#      | User Role | Status Before | View | Status After | Type/Sub-Type | Source |
 #      | WLM Real-Time L1 Supervisor | New              | Generic            | New     |Filtering Transactions|Real Time|
 #      | WLM Real-Time L1 Supervisor | Review Requested | Generic            | New     |Filtering Transactions|Real Time|
 #      | WLM Real-Time L1 Supervisor | New              | Watch List Manager | New     |Filtering Transactions|Real Time|
 #      | WLM Real-Time L1 Supervisor | Review Requested | Watch List Manager | New     |Filtering Transactions|Real Time|
 
-      | AML Investigator | New           |      | Triage       | AML           | SM     |
-      | AML Investigator | Triage        |      | Triage       | AML           | SM     |
-      | AML Investigator | Escalated     |      | Escalated    | AML           | SM     |
+  @EBE000320-1922
+    Examples:
+      | User Role      | Status Before | View | Status After | Type/Sub-Type | Source |
+      | Group CRO Role | New           |      | Triage       | AML           |        |
+      | Group CRO Role | Triage        |      | Triage       | AML           |        |
+      | Group CRO Role | Escalated     |      | Escalated    | AML           |        |
+
+#      | AML Investigator | New       |  | Triage    | AML | SM |
+#      | AML Investigator | Triage    |  | Triage    | AML | SM |
+#      | AML Investigator | Escalated |  | Escalated | AML | SM |
 
   @ignore
   @22-8
@@ -261,8 +272,8 @@ Feature: 22 All Alerts Screen
     And I am on Main Menu
     And I log out
 
-    Examples:
-      | User Role             | Actions | View |
+#    Examples:
+#      | User Role             | Actions | View |
 #      | WLM Real-Time L1 Investigator (4-eyes ON)     | Key Actions | Generic            |
 #      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Key Actions | Generic            |
 #      | WLM Real-Time L1 Investigator 4-eyes Required | Key Actions | Generic            |
@@ -270,10 +281,13 @@ Feature: 22 All Alerts Screen
 #      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Key Actions | Watch List Manager |
 #      | WLM Real-Time L1 Investigator 4-eyes Required | Key Actions | Watch List Manager |
 
-      | Group CRO Role        | Assign  |      |
-      | AML Supervisor        | Assign  |      |
-      | AML Read-Only         | Assign  |      |
-      | AML Quality Assurance | Assign  |      |
+  @EBE000320-1923
+    Examples:
+      | User Role      | Actions | View |
+      | AML Supervisor | Assign  |      |
+
+#      | AML Read-Only         | Assign  |      |
+#      | AML Quality Assurance | Assign  |      |
 
   @ignore
   @22-9
