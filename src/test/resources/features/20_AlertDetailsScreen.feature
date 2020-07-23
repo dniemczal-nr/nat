@@ -1629,7 +1629,7 @@ Feature: 20 Alert Details Screen
       | Active/Inactive        | Active     |
     And I open the first not locked alert from the search results list on All Alerts screen
     Then I assert that I can see "Complete SEPA Message" tab on Alert Details screen
-    When I go to "Complete SEPA Message" tab on Alert Details screen
+    When I go to "Complete SWIFT Message" tab on Alert Details screen
     Then I assert that "Document xmlns" is visible in Complete SEPA Message section on WLM SEPA Alert Details screen
     And I am on Main Menu
     And I log out
