@@ -51,7 +51,6 @@ Feature: Verify changes on the Transaction Worklist screen
       | I/O                           |
       | Sender BIC                    |
       | Receiver BIC                  |
-      #TODO: zalozyc ticket w jirze dla Michala M.
       | UETR                          |
       | Value Date                    |
       | Currency                      |
