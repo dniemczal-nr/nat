@@ -90,7 +90,6 @@ public class LoginPage extends BasePage<LoginPage> {
     public void loginToNetRevealISP(String username, int tries) {
         boolean success = false;
         while (!success && tries > 0) {
-            waits.waitForElementVisibility(swaSimulationLoginTextISP);
             fillIspUsername(username);
             loginButtonISP.click();
             waits.waitForElementToBeClickableAndClick(netRevealHyperLinkISP);
