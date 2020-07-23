@@ -27,11 +27,12 @@ Feature: 71 Help menu item
     And I switch to the NetReveal browser tab
     And I log out
 
+    @EBE000320-1906
     Examples:
       | User Role                         | Page                                                | URL                                       |
       | AML Scenario Manager              | Help->Scenario Manager User Guide                   | /Scenario%20Manager%20UI%20Guide.pdf      |
-      | Command and Control Administrator | Help->Command And Control Report Builder User Guide | /Command%20And%20Control%20UI%20Guide.pdf |
-      | Scenario Manager Lists - Denmark  | Help->Scenario Manager User Guide                   | /Scenario%20Manager%20UI%20Guide.pdf      |
+#      | Command and Control Administrator | Help->Command And Control Report Builder User Guide | /Command%20And%20Control%20UI%20Guide.pdf |
+#      | Scenario Manager Lists - Denmark  | Help->Scenario Manager User Guide                   | /Scenario%20Manager%20UI%20Guide.pdf      |
 
   @ignore
   @71-2

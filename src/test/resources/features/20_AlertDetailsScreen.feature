@@ -1108,12 +1108,15 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
+#    Examples:
+#      | User Role             | User Name                      |
+#      | AML Investigator      | aml_investigator lastname      |
+#      | AML Supervisor        | aml_supervisor lastname        |
+#      | Group CRO Role        | group_cro lastname             |
+#      | AML Read-Only         | aml_read_only lastname         |
+  @EBE000320-1934
     Examples:
       | User Role             | User Name                      |
-      | AML Investigator      | aml_investigator lastname      |
-      | AML Supervisor        | aml_supervisor lastname        |
-      | Group CRO Role        | group_cro lastname             |
-      | AML Read-Only         | aml_read_only lastname         |
       | AML Quality Assurance | aml_quality_assurance lastname |
 
   @ignore
@@ -1139,12 +1142,18 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
+#    Examples:
+#      | User Role             |
+#      | AML Investigator      |
+#      | AML Supervisor        |
+#      | Group CRO Role        |
+  @EBE000320-1933
     Examples:
       | User Role             |
-      | AML Investigator      |
-      | AML Supervisor        |
-      | Group CRO Role        |
       | AML Read-Only         |
+  @EBE000320-1934
+    Examples:
+      | User Role             |
       | AML Quality Assurance |
 
   @ignore

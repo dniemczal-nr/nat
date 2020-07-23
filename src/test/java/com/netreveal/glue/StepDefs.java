@@ -1171,7 +1171,7 @@ public class StepDefs {
     @Then("^I assert that Case is assigned to \"(.*)\" on Case Details screen$")
     public void iAssertThatCaseIsAssignedToOnCaseDetailsScreen(String userName) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        assertThat(caseDetailsPage.getAssignedToValue()).isEqualTo(userName);
+        assertThat(caseDetailsPage.getAssignedToValue().toLowerCase()).isEqualTo(userName.toLowerCase());
     }
 
     @When("^I create a new Minor Group with following data:$")
@@ -1967,7 +1967,7 @@ public class StepDefs {
     @Then("^I assert that alert is assigned to \"(.*)\" on Case Details screen$")
     public void iAssertThatAlertIsAssignedToOnCaseDetailsScreen(String userName) {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
-        assertThat(alertDetailsPage.getAssignedToValue()).isEqualTo(userName);
+        assertThat(alertDetailsPage.getAssignedToValue().toLowerCase()).isEqualTo(userName.toLowerCase());
     }
 
     @When("^I click on link customer to case icon on Case Details screen$")

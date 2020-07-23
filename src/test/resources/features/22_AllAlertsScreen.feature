@@ -38,8 +38,8 @@ Feature: 22 All Alerts Screen
     And I am on Main Menu
     And I log out
 
-    Examples:
-      | User Role             | Actions                  | View |
+#    Examples:
+#      | User Role             | Actions                  | View |
 #      | WLM Real-Time L1 Investigator (4-eyes ON)     | Link to a new Case       | Generic            |
 #      | WLM Real-Time L1 Investigator (4-eyes ON)     | Link to a new Case       | Watch List Manager |
 #      | WLM Real-Time L1 Investigator (4-eyes ON)     | Link to an existing Case | Generic            |
@@ -60,23 +60,29 @@ Feature: 22 All Alerts Screen
 #      | WLM Real-Time L1 Investigator 4-eyes Required | Link to an existing Case | Watch List Manager |
 #      | WLM Real-Time L1 Investigator 4-eyes Required | Link to the current Case | Generic            |
 #      | WLM Real-Time L1 Investigator 4-eyes Required | Link to the current Case | Watch List Manager |
-
+  @EBE000320-1918
+    Examples:
+      | User Role             | Actions                  | View |
       | AML Supervisor        | Link to a new Case       |      |
       | Group CRO Role        | Link to a new Case       |      |
-
+  @EBE000320-1919
+    Examples:
+      | User Role             | Actions                  | View |
       | AML Supervisor        | Link to an existing Case |      |
       | Group CRO Role        | Link to an existing Case |      |
-
+  @EBE000320-1920
+    Examples:
+      | User Role             | Actions                  | View |
       | AML Supervisor        | Link to the current Case |      |
       | Group CRO Role        | Link to the current Case |      |
 
-      | AML Read-Only         | Link to a new Case       |      |
-      | AML Read-Only         | Link to an existing Case |      |
-      | AML Read-Only         | Link to the current Case |      |
-
-      | AML Quality Assurance | Link to a new Case       |      |
-      | AML Quality Assurance | Link to an existing Case |      |
-      | AML Quality Assurance | Link to the current Case |      |
+#      | AML Read-Only         | Link to a new Case       |      |
+#      | AML Read-Only         | Link to an existing Case |      |
+#      | AML Read-Only         | Link to the current Case |      |
+#
+#      | AML Quality Assurance | Link to a new Case       |      |
+#      | AML Quality Assurance | Link to an existing Case |      |
+#      | AML Quality Assurance | Link to the current Case |      |
 
   @ignore
   @22-2

@@ -499,7 +499,7 @@ Feature: 26 Case Details Screen
     Then I assert that the title of the page contains: "AML - Suspicious Activity Case"
     And I am on Main Menu
     And I log out
-
+  @EBE000320-1933
   @EBE000320-1924
     Examples:
       | User Role     | User Name                 |
@@ -537,6 +537,7 @@ Feature: 26 Case Details Screen
     And I log out
 
   @EBE000320-1924
+  @EBE000320-1933
     Examples:
       | User Role     |
       | AML Read-Only |
