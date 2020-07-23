@@ -14,7 +14,7 @@ Feature: Change Alert Status - Unlink KA - Workflow 23
   @AML_ALERT_WORKFLOW_ACTION_23
   @AML_ALERT_WORKFLOW_ACTION_23_WITH_PERMISSION
   Scenario Outline: Checking if Alert status change after Unlink Key Action for user with permissions
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
@@ -38,7 +38,7 @@ Feature: Change Alert Status - Unlink KA - Workflow 23
   @AML_ALERT_WORKFLOW_ACTION_23
   @AML_ALERT_WORKFLOW_ACTION_23_WITHOUT_PERMISSION
   Scenario Outline: Checking if Alert status change after Unlink Key Action for user without permissions
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am searching for alerts in status "Linked", and type "AML" on All Alerts Page
@@ -58,7 +58,7 @@ Feature: Change Alert Status - Unlink KA - Workflow 23
   @AML_ALERT_WORKFLOW_ACTION_23
   @AML_ALERT_WORKFLOW_ACTION_23_WITHOUT_PERMISSION_BUSINESS_GROUP
   Scenario Outline: Checking if Alert status change after Unlink Key Action for user without permissions - business group
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:

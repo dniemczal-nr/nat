@@ -13,7 +13,7 @@ Feature:  Permissions - 173 - Tasks - Create and Delegate Task
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can create a Daily Task
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "My Work->My Delegated Tasks->Daily View"
     And I create and delegate to "ISP Quality Assurance Local" new Daily Task on Delegated Task Page

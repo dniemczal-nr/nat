@@ -14,7 +14,7 @@ Feature: Edit an Alert - Workflow 03
   @AML_ALERT_WORKFLOW_ACTION_03
   @AML_ALERT_WORKFLOW_ACTION_03_WITH_PERMISSION
   Scenario Outline: Check if specified user is allowed to Edit an alert
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
@@ -35,7 +35,7 @@ Feature: Edit an Alert - Workflow 03
   @AML_ALERT_WORKFLOW_ACTION_03
   @AML_ALERT_WORKFLOW_ACTION_03_WITHOUT_PERMISSION
   Scenario Outline: Check if specified user is not allowed to Edit an alert
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:

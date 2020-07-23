@@ -13,7 +13,7 @@ Feature: Permissions - 170 - Minor Groups - Reopen Minor Group
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can execute Reopen Key Action on Minor Group
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Minor Groups"
     And I search all Minor Groups in status "Closed" on All Minor Groups Page

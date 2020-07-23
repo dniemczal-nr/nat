@@ -14,7 +14,7 @@ Feature: Permissions - 210 - Associated Party - Update Associated Information
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can update associated information on associated party page
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Associated Parties"
     And I search Associated Party from "MANUAL" Source on Associated Parties Page

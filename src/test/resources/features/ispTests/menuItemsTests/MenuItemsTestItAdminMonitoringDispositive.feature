@@ -13,7 +13,7 @@ Feature: NetReveal Menu Items test for IT admin monitoring/dispositive
     Given I open NetReveal Environment
 
   Scenario Outline: A test for asserting that all of the menu items are displayed correctly
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     When I am on Main Menu
     And I open menu item: "<page>"
     Then I assert that the title of the page contains: "<title>"

@@ -11,7 +11,7 @@ Feature: Permissions - 195 - Customer - Change Relationship Type of Customer to 
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can change relationship type of customer to customer
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
     And I am searching for all customers

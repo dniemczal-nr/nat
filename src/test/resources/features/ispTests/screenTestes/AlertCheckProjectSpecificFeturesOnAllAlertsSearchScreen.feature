@@ -11,7 +11,7 @@ Feature: Search based on main alert attributes using All Alerts search page - Sc
 
   Background:
     Given I open NetReveal Environment
-    When I log into NetReveal as "aml_analyst" - ISP
+    When I log into NetReveal as "aml_analyst"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
 

@@ -11,7 +11,7 @@ Feature: Permissions - 088 - Case - Link Customer To Current Case
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can link a customer to current case (from main customer details page)
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I select the first not locked Case on All Cases Page

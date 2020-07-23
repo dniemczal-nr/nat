@@ -11,7 +11,7 @@ Feature: NetReveal login permission procedure tests per user
 
   @LoginPermissionPerUserISP
   Scenario Outline: A test for NetReveal Login and Logout
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
 
     Examples:

@@ -11,7 +11,7 @@ Feature: Search based on main alert attributes using My Alerts search page - Scr
 
   Background:
     Given I open NetReveal Environment
-    When I log into NetReveal as "aml_analyst" - ISP
+    When I log into NetReveal as "aml_analyst"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     And I maximize Search My Alerts section

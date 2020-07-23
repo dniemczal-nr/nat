@@ -11,7 +11,7 @@ Feature: Permissions - 001 - Alert - Create Alert
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can Create an Alert
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Alert"
     And I choose group: "admin", fill description: "An alert description" and score: "1"

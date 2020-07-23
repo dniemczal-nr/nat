@@ -11,7 +11,7 @@ Feature: Permissions - 004 - Alert - Remove Task
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can remove task from Alert
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am searching for all alerts on All Alerts Page

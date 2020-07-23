@@ -14,7 +14,7 @@ Feature: Change Alert Status - Assign  from Customer page MA - Workflow 05
   @AML_ALERT_WORKFLOW_ACTION_05
   @AML_ALERT_WORKFLOW_ACTION_05_WITH_PERMISSION
   Scenario Outline: Checking if Alert status change after Assign To Me Mass Action for user with permissions accessed from Customer page
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
     And I am searching for all customers
@@ -34,7 +34,7 @@ Feature: Change Alert Status - Assign  from Customer page MA - Workflow 05
   @AML_ALERT_WORKFLOW_ACTION_05
   @AML_ALERT_WORKFLOW_ACTION_05_WITHOUT_PERMISSION_BUSINESS_GROUP
   Scenario Outline: Checking if Alert status change after Assign To Me Mass Action for user without permissions accessed from Customer page - business group
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
     And I am searching for all customers
@@ -53,7 +53,7 @@ Feature: Change Alert Status - Assign  from Customer page MA - Workflow 05
   @AML_ALERT_WORKFLOW_ACTION_05
   @AML_ALERT_WORKFLOW_ACTION_05_WITHOUT_PERMISSION
   Scenario Outline: Checking if Alert status change after Assign To Me Mass Action for user without permissions accessed from Customer page
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
     And I am searching for all customers

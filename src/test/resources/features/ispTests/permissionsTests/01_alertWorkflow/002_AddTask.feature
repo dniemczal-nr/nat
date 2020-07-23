@@ -13,7 +13,7 @@ Feature: Permissions - 002 - Alert - Add Task
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can Add task to Alert
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:

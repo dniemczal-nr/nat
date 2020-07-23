@@ -11,7 +11,7 @@ Feature: NetReveal Menu Items test for Reviewer
 
   Background:
     Given I open NetReveal Environment
-    When I log into NetReveal as "reviewer" - ISP
+    When I log into NetReveal as "reviewer"
 
   Scenario Outline: A test for asserting that all of the menu items are displayed correctly
     When I am on Main Menu

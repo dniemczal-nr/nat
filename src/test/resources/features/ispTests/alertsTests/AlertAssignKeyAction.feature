@@ -14,7 +14,7 @@ Feature: Change Alert Status - Assign KA - Workflow 08
   @AML_ALERT_WORKFLOW_ACTION_08
   @AML_ALERT_WORKFLOW_ACTION_08_WITH_PERMISSION
   Scenario Outline: Checking if Alert status change after Assign Key Action for user with permissions
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am searching for alerts in status "Assigned", and type "AML" on All Alerts Page
@@ -33,7 +33,7 @@ Feature: Change Alert Status - Assign KA - Workflow 08
   @AML_ALERT_WORKFLOW_ACTION_08
   @AML_ALERT_WORKFLOW_ACTION_08_WITH_PERMISSION_BUSINESS_GROUP
   Scenario Outline: Checking if Alert status change after Assign Key Action for user with permissions - business group
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
@@ -57,7 +57,7 @@ Feature: Change Alert Status - Assign KA - Workflow 08
   @AML_ALERT_WORKFLOW_ACTION_08
   @AML_ALERT_WORKFLOW_ACTION_08_WITHOUT_PERMISSION
   Scenario Outline: Checking if Alert status change after Assign Key Action for user without permissions
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am searching for alerts in status "Assigned", and type "AML" on All Alerts Page

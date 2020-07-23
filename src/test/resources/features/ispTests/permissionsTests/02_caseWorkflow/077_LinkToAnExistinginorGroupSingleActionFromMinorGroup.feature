@@ -13,7 +13,7 @@ Feature:  Permissions - 077 - Case - Link to a Existing Minor Group Single Actio
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can link case to a existing minor group (single action) from minor group
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Minor Groups"
     And I search all Minor Groups in status "New" on All Minor Groups Page

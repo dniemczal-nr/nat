@@ -11,7 +11,7 @@ Feature: Permissions - 090 - Case - Link Account To New Case
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can link account to new case
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Accounts"
     And I search all account on Accounts Page

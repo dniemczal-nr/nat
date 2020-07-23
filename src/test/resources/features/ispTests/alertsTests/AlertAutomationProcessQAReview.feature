@@ -15,7 +15,7 @@ Feature: Alert - Automation Cron Process - Workflow 24
   @AML_ALERT_WORKFLOW_ACTION_24_WITH_PERMISSION
   @ignore
   Scenario Outline: Checking if alert can update status after automatic cron action for users with permissions
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
@@ -55,7 +55,7 @@ Feature: Alert - Automation Cron Process - Workflow 24
   @AML_ALERT_WORKFLOW_ACTION_24
   @AML_ALERT_WORKFLOW_ACTION_24_WITHOUT_PERMISSION
   Scenario Outline: Checking if alert can update status after automatic cron action for users without permissions
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
@@ -79,7 +79,7 @@ Feature: Alert - Automation Cron Process - Workflow 24
   @AML_ALERT_WORKFLOW_ACTION_24
   @AML_ALERT_WORKFLOW_ACTION_24_WITHOUT_PERMISSION_BUSINESS_GROUP
   Scenario Outline: Checking if alert can update status after automatic cron action for users without permissions - business group
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:

@@ -11,7 +11,7 @@ Feature:  Permissions - 108 - Case - Link Card to New Case
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can link card to new case (from main card details page)
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Cards"
     And I search all Cards on Cards Page

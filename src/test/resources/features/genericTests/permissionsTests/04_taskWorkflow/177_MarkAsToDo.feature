@@ -11,7 +11,7 @@ Feature:  Permissions - 177 - Tasks - Mark as To Do
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can mark a Daily Task as to do
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "My Work->My Tasks->Daily View"
     And I create a new Daily Task if there is no Daily Task added on Daily Tasks Page

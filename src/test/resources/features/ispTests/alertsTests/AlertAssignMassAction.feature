@@ -14,7 +14,7 @@ Feature: Change Alert Status - Assign MA - Workflow 07
   @AML_ALERT_WORKFLOW_ACTION_07
   @AML_ALERT_WORKFLOW_ACTION_07_WITH_PERMISSION_ACCESSED_FROM_OPEN_AML_ALERT
   Scenario Outline: Checking if Alert status change after Assign Mass Action for user with permissions accessed from Open AML Alerts
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
@@ -37,7 +37,7 @@ Feature: Change Alert Status - Assign MA - Workflow 07
   @AML_ALERT_WORKFLOW_ACTION_07
   @AML_ALERT_WORKFLOW_ACTION_07_WITH_PERMISSION_ACCESSED_FROM_ALL_ALERT
   Scenario Outline: Checking if Alert status change after Assign Mass Action for user with permissions accessed from All Alerts
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
@@ -68,7 +68,7 @@ Feature: Change Alert Status - Assign MA - Workflow 07
   @AML_ALERT_WORKFLOW_ACTION_07
   @AML_ALERT_WORKFLOW_ACTION_07_WITH_PERMISSION_BUSINESS_GROUP
   Scenario Outline: Checking if Alert status change after Assign Mass Action for user with permissions - business group
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
@@ -92,7 +92,7 @@ Feature: Change Alert Status - Assign MA - Workflow 07
   @AML_ALERT_WORKFLOW_ACTION_07
   @AML_ALERT_WORKFLOW_ACTION_07_WITHOUT_PERMISSION
   Scenario Outline: Checking if Alert status change after Assign Mass Action for user without permissions
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am searching for all alerts in status "Assigned" on All Alerts Page

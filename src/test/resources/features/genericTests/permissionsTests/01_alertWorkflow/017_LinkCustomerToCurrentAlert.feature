@@ -11,7 +11,7 @@ Feature: Permissions - 017 - Alert - Link Customer(s) To Current Alert
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can link customer(s) to current alert (mass action)
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am searching for all alerts on All Alerts Page

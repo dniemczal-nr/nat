@@ -11,7 +11,7 @@ Feature: Permissions - 166 - Minor Groups - Close Minor Group
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can execute close key action on minor group
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Minor Groups"
     And I search all Minor Groups in status "New" on All Minor Groups Page

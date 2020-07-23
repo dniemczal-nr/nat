@@ -14,7 +14,7 @@ Feature: Change Alert Status - Close as Non Suspicious KA - Workflow 11
   @AML_ALERT_WORKFLOW_ACTION_11
   @AML_ALERT_WORKFLOW_ACTION_11_WITH_PERMISSION
   Scenario Outline: Checking if Alert status change after Close As Non Suspicious Key Action for user with permissions
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
@@ -40,7 +40,7 @@ Feature: Change Alert Status - Close as Non Suspicious KA - Workflow 11
   @AML_ALERT_WORKFLOW_ACTION_11
   @AML_ALERT_WORKFLOW_ACTION_11_WITHOUT_PERMISSION_MANUAL_ALERTS
   Scenario Outline: Checking if Alert status change after Close As Non Suspicious Key Action for user without permissions - manual alerts
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
@@ -62,7 +62,7 @@ Feature: Change Alert Status - Close as Non Suspicious KA - Workflow 11
   @AML_ALERT_WORKFLOW_ACTION_11
   @AML_ALERT_WORKFLOW_ACTION_11_WITHOUT_PERMISSION
   Scenario Outline: Checking if Alert status change after Close As Non Suspicious Key Action for user without permissions
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am searching for alerts in status "Assigned", and type "AML" on All Alerts Page
@@ -82,7 +82,7 @@ Feature: Change Alert Status - Close as Non Suspicious KA - Workflow 11
   @AML_ALERT_WORKFLOW_ACTION_11
   @AML_ALERT_WORKFLOW_ACTION_11_WITHOUT_PERMISSION_BUSINESS_GROUP
   Scenario Outline: Checking if Alert status change after Close As Non Suspicious Key Action for user without permissions - business group
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:

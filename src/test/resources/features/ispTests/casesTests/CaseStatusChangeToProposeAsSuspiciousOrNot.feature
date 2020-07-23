@@ -15,7 +15,7 @@ Feature: Change Case Status - Propose As Suspicious or Not Suspicious KA - Workf
   @AML_CASE_WORKFLOW_ACTION_9
   @AML_CASE_WORKFLOW_ACTION_8_9_WITH_PERMISSION
   Scenario Outline: Checking if user with permissions can properly perform 'Propose as Suspicious' and 'Propose as Not Suspicious' Key Actions
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am searching for Cases in status "Under Investigation" and assignment "<assignment>" on All Cases Page
@@ -40,7 +40,7 @@ Feature: Change Case Status - Propose As Suspicious or Not Suspicious KA - Workf
   @AML_CASE_WORKFLOW_ACTION_9
   @AML_CASE_WORKFLOW_ACTION_8_9_WITHOUT_PERMISSION_BUSINESS_GROUP
   Scenario Outline: Checking if user without permissions can properly perform 'Propose as Suspicious' and 'Propose as Not Suspicious' Key Actions - business group
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     Then I am not able to access all cases as business group accessed from a Home Page
 
@@ -55,7 +55,7 @@ Feature: Change Case Status - Propose As Suspicious or Not Suspicious KA - Workf
   @AML_CASE_WORKFLOW_ACTION_9
   @AML_CASE_WORKFLOW_ACTION_8_9_WITHOUT_PERMISSION_OTHER_GROUP
   Scenario Outline: Checking if user without permissions can properly perform 'Propose as Suspicious' and 'Propose as Not Suspicious' Key Actions - other group
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am searching for all Cases in status "Under Investigation" on All Cases Page

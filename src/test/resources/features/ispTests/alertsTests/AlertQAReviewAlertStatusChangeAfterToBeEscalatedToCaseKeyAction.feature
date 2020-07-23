@@ -14,7 +14,7 @@ Feature: Alert - To be Escalated To Case KA - Workflow 10
   @AML_ALERT_WORKFLOW_ACTION_10
   @AML_ALERT_WORKFLOW_ACTION_10_WITH_PERMISSION
   Scenario Outline: Checking if Alert status change after To Be Escalated To Case Kay Action for user with permissions
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
@@ -38,7 +38,7 @@ Feature: Alert - To be Escalated To Case KA - Workflow 10
   @AML_ALERT_WORKFLOW_ACTION_10
   @AML_ALERT_WORKFLOW_ACTION_10_WITHOUT_PERMISSION
   Scenario Outline: Checking if Alert status change after To Be Escalated To Case Kay Action for user without permissions
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
@@ -61,7 +61,7 @@ Feature: Alert - To be Escalated To Case KA - Workflow 10
   @AML_ALERT_WORKFLOW_ACTION_10
   @AML_ALERT_WORKFLOW_ACTION_10_WITHOUT_PERMISSION_BUSINESS_GROUP
   Scenario Outline: Checking if Alert status change after To Be Escalated To Case Kay Action for user without permissions - business role
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
