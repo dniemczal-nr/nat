@@ -17,13 +17,13 @@ Feature: NetReveal login permission procedure tests per user
     Examples:
       | user                           |
       | admin                          |
-      | aml_analyst                    |
-      | aml_officer                    |
-      | aml_governance                 |
-      | reviewer                       |
-      | relationship_manager           |
-      | assistant_relationship_manager |
-      | general_manager                |
-      | aml_governance2                |
-      | group_delegate                 |
-      | quality_assurance              |
+#      | aml_analyst                    |
+#      | aml_officer                    |
+#      | aml_governance                 |
+#      | reviewer                       |
+#      | relationship_manager           |
+#      | assistant_relationship_manager |
+#      | general_manager                |
+#      | aml_governance2                |
+#      | group_delegate                 |
+#      | quality_assurance              |
