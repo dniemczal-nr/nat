@@ -286,6 +286,43 @@ public class User {
             case "qa_tasks_l3_fraud_investigator_3_de":
                 userGroups.add("L3 TSS Fraud Investigator DE");
                 break;
+            case "qa_4eyesrules_l1_investigator_1":
+
+                userGroups.add("L1 TSS Investigator DE");
+                userGroups.add("L1 TSS Investigator DK");
+                userGroups.add("L1 TSS Investigator EE");
+                userGroups.add("L1 TSS Investigator FI");
+                userGroups.add("L1 TSS Investigator NO");
+                userGroups.add("L1 TSS Investigator PL");
+                userGroups.add("L1 TSS Investigator SE");
+                break;
+            case "qa_4eyesrules_l2_investigator_1":
+                userGroups.add("L2 TSS Investigator DE");
+                userGroups.add("L2 TSS Investigator DK");
+                userGroups.add("L2 TSS Investigator EE");
+                userGroups.add("L2 TSS Investigator FI");
+                userGroups.add("L2 TSS Investigator NO");
+                userGroups.add("L2 TSS Investigator PL");
+                userGroups.add("L2 TSS Investigator SE");
+                break;
+            case "qa_4eyesrules_l3_fraud_investigator_1":
+                userGroups.add("L3 TSS Fraud Investigator DE");
+                userGroups.add("L3 TSS Fraud Investigator DK");
+                userGroups.add("L3 TSS Fraud Investigator EE");
+                userGroups.add("L3 TSS Fraud Investigator FI");
+                userGroups.add("L3 TSS Fraud Investigator NO");
+                userGroups.add("L3 TSS Fraud Investigator PL");
+                userGroups.add("L3 TSS Fraud Investigator SE");
+                break;
+            case "qa_4eyesrules_l3_sanction_investigator_1":
+                userGroups.add("L3 TSS Sanction Investigator DE");
+                userGroups.add("L3 TSS Sanction Investigator DK");
+                userGroups.add("L3 TSS Sanction Investigator EE");
+                userGroups.add("L3 TSS Sanction Investigator FI");
+                userGroups.add("L3 TSS Sanction Investigator NO");
+                userGroups.add("L3 TSS Sanction Investigator PL");
+                userGroups.add("L3 TSS Sanction Investigator SE");
+                break;
             default:
                 throw new InvalidArgumentException("Passed user is not supported.");
         }

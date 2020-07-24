@@ -780,22 +780,22 @@ Feature: Tasks and notifications new features
 #    And I am on Main Menu
 #    And I log out
 
-#  @asd
-#  @Tasks
-#  Scenario: As a User I want to be able to create task connected to alert by clicking on 'New Task' button on SEPA Alert Details screen
-#    When I log into NetReveal as "admin"
-#    And I am on Main Menu
-#    And I open menu item: "Group Work->All Alerts"
-#    And I switch All Alerts screen view to "Watch List Manager"
-#    And I provide and submit a search criteria on All Alerts screen:
-#      | field                  | value                  |
-#      | Created Between (From) | 01/01/2000             |
-#      | Data Source            | SWIFT_MX               |
-#      | Type/Sub-Type          | Filtering Transactions |
-#      | Active/Inactive        | Active                 |
-##      | Organization Unit      | Nordea Bank Poland     |
-#    And I open the first not locked alert from the search results list on All Alerts screen
-#    Then I assert that screen ID of the page contains: "RTAlertDetails"
-#    And I click first Escalate button on Sepa WLM Alert details page
-#    And I am on Main Menu
-#    And I log out
+  @asd
+  @Tasks
+  Scenario: As a User I want to be able to create task connected to alert by clicking on 'New Task' button on SEPA Alert Details screen
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                  |
+      | Created Between (From) | 01/01/2000             |
+      | Data Source            | SWIFT_MX               |
+      | Type/Sub-Type          | Filtering Transactions |
+      | Active/Inactive        | Active                 |
+#      | Organization Unit      | Nordea Bank Poland     |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that screen ID of the page contains: "RTAlertDetails"
+    And I click first Escalate button on Sepa WLM Alert details page
+    And I am on Main Menu
+    And I log out

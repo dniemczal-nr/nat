@@ -99,6 +99,9 @@ public class SimpleSupport {
                 case "Home Page":
                     user.setHomePage(entry.getValue());
                     break;
+                case "Time Zone":
+                    user.setTimeZone(entry.getValue());
+                    break;
                 default:
                     break;
             }
