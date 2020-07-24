@@ -34,6 +34,9 @@ public class CreateUserPage extends CommonNetRevealPage<CreateUserPage> {
     @FindBy(id = "base_UserCreateSection__LANGUAGE_CODE")
     private WebElement languageDropdown;
 
+    @FindBy(xpath = "//select[contains(@id, 'TIME_ZONE')]")
+    private WebElement timeZoneDropdown;
+
     private Waits waits = new Waits();
 
     public static CreateUserPage initCreateUserPage() {
@@ -71,7 +74,12 @@ public class CreateUserPage extends CommonNetRevealPage<CreateUserPage> {
         user.fillTextField(confirmPasswordField, user.getConfirmPassword());
         user.fillTextField(firstNameField, user.getFirstName());
         user.fillTextField(lastNameField, user.getLastName());
-        utils.selectElementByVisibleText(homePageDropdown, user.getHomePage());
+        if (!user.getHomePage().equals("")) {
+            utils.selectElementByVisibleText(homePageDropdown, user.getHomePage());
+        }
+        if (!user.getTimeZone().equals("")) {
+            utils.selectElementByVisibleText(timeZoneDropdown, user.getTimeZone());
+        }
     }
 
     public void clickSaveButton() {

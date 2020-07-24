@@ -15,6 +15,7 @@ public class User {
     private String firstName;
     private String lastName;
     private String homePage;
+    private String timeZone;
 
     public String getLogin() {
         return login;
@@ -42,6 +43,14 @@ public class User {
 
     public String getHomePage() {
         return homePage;
+    }
+
+    public String getTimeZone() {
+        return timeZone;
+    }
+
+    public void setTimeZone(String timeZone) {
+        this.timeZone = timeZone;
     }
 
     public void setUsername(String username) {
@@ -87,6 +96,9 @@ public class User {
                 break;
             case "Home Page":
                 homePage = value;
+                break;
+            case "Time Zone":
+                timeZone = value;
                 break;
             default:
                 break;

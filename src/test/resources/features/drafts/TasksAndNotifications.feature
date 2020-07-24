@@ -1,5 +1,5 @@
-#mvn clean verify -Dtags="@XX-6-h" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.247 -Dheadless=true -Dthreads=2
-#mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@XX-1" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=iedc1nkmdevv0732
+#mvn clean verify -Dtags="@XX-11" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.247 -Dheadless=false -Dthreads=2
+#mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@XX-11" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.247
 
 @TasksAndNotifications
 @EBE000320-1953
@@ -384,7 +384,7 @@ Feature: Tasks and notifications new features
 #    #####TASKS REGERSSION##########
 #
   @XX-11
-  @Notifications
+  @Tasks
   @draft
   Scenario: As a L3 Supervisor I want to receive reminder in form of notification sent by system for task I created
     When I log into NetReveal as "qa_tasks_l3_supervisor_8"
@@ -392,17 +392,16 @@ Feature: Tasks and notifications new features
     When I click on "My Tasks" button from toolbar on Home Page screen
     Then I assert that screen ID of the page contains: "Task_DailyView"
     When I click on New Task button on My Tasks Daily View screen
-    #User should have timezone set to Poland, 1:0 GMT
     And I enter Description, Due Date Time and I set Reminder and submit on Create New Task screen:
       | Description   | Reminder test 15 minutes |
-      | Due Date Time | Today 14:15:00           |
+      | Due Date Time | Today Now+15m05s         |
       | Reminder      | 15 minutes               |
     Then I assert that workflow action is completed successfully on Common NetReveal screen
-    When I am on Main Menu
-    And I open menu item: "My Work->My Notifications->Inbox"
-    And I remove notifications with title "Reminder test 15 minutes" if there are any on My Notifications screen
-    Then I assert that workflow action is completed successfully on Common NetReveal screen
-#    When I wait here for: "120" seconds
+#    When I am on Main Menu
+#    And I open menu item: "My Work->My Notifications->Inbox"
+#    And I remove notifications with title "Reminder test 15 minutes" if there are any on My Notifications screen
+#    Then I assert that workflow action is completed successfully on Common NetReveal screen
+#    When I wait here for: "6" seconds
 #    And I refresh page
 #    Then I assert that there is notification with title "Reminder test 15 minutes" on My Notifications screen
     And I am on Main Menu
@@ -778,5 +777,25 @@ Feature: Tasks and notifications new features
 #    When I enter "text" in notification field and click Send button on EIM Notifications New screen
 #    Then I assert that workflow action is completed successfully on Common NetReveal screen
 #    And I assert that I see button with label: "My Notifications *"
+#    And I am on Main Menu
+#    And I log out
+
+#  @asd
+#  @Tasks
+#  Scenario: As a User I want to be able to create task connected to alert by clicking on 'New Task' button on SEPA Alert Details screen
+#    When I log into NetReveal as "admin"
+#    And I am on Main Menu
+#    And I open menu item: "Group Work->All Alerts"
+#    And I switch All Alerts screen view to "Watch List Manager"
+#    And I provide and submit a search criteria on All Alerts screen:
+#      | field                  | value                  |
+#      | Created Between (From) | 01/01/2000             |
+#      | Data Source            | SWIFT_MX               |
+#      | Type/Sub-Type          | Filtering Transactions |
+#      | Active/Inactive        | Active                 |
+##      | Organization Unit      | Nordea Bank Poland     |
+#    And I open the first not locked alert from the search results list on All Alerts screen
+#    Then I assert that screen ID of the page contains: "RTAlertDetails"
+#    And I click first Escalate button on Sepa WLM Alert details page
 #    And I am on Main Menu
 #    And I log out

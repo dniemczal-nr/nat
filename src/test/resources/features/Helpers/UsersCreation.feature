@@ -21,7 +21,7 @@ Feature: Creates users and assign to them groups and queues
       | First Name       | <First Name>       |
       | Last Name        | <Last Name>        |
       | Home Page        | <Home Page>        |
-    When I am on Main Menu
+    And I am on Main Menu
     And I open menu item: "Administration->Authentication->Users"
     And I search and open user details for "<Username>" on User List page
     And I go to tab with label "Groups" on User Details page
