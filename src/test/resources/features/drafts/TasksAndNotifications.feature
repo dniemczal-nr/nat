@@ -42,7 +42,7 @@ Feature: Tasks and notifications new features
       | qa_tasks_l3_sanction_investigator_1 |
       | qa_tasks_l3_fraud_investigator_1    |
       | qa_tasks_l3_supervisor_1            |
-#      | qa_tasks_l3_sanction_trainee_1      |
+      | qa_tasks_l3_sanction_trainee_1      |
       | qa_tasks_l3_fraud_trainee_1         |
 
   @XX-2
@@ -351,19 +351,19 @@ Feature: Tasks and notifications new features
     And I am on Main Menu
     And I log out
     Examples:
-      | User                     | Credentials                | Description |
-      | qa_tasks_l2_supervisor_7 | qa_tasks_l2 investigator_7 | New Task 1  |
-#      | qa_tasks_l2_supervisor_7 | qa_tasks_l2 investigator_7       | New Task 2  |
-#      | qa_tasks_l2_supervisor_7 | qa_tasks_l2 investigator_7       | New Task 3  |
-#      | qa_tasks_l2_supervisor_7 | qa_tasks_l2 investigator_7       | New Task 4  |
-#      | qa_tasks_l2_supervisor_7 | qa_tasks_l2 investigator_7       | New Task 5  |
-#      | qa_tasks_l2_supervisor_7 | qa_tasks_l2 investigator_7       | New Task 6  |
-#      | qa_tasks_l3_supervisor_7 | qa_tasks_l3 fraud_investigator_7 | New Task 1  |
-#      | qa_tasks_l3_supervisor_7 | qa_tasks_l3 fraud_investigator_7 | New Task 2  |
-#      | qa_tasks_l3_supervisor_7 | qa_tasks_l3 fraud_investigator_7 | New Task 3  |
-#      | qa_tasks_l3_supervisor_7 | qa_tasks_l3 fraud_investigator_7 | New Task 4  |
-#      | qa_tasks_l3_supervisor_7 | qa_tasks_l3 fraud_investigator_7 | New Task 5  |
-#      | qa_tasks_l3_supervisor_7 | qa_tasks_l3 fraud_investigator_7 | New Task 6  |
+      | User                     | Credentials                      | Description |
+      | qa_tasks_l2_supervisor_7 | qa_tasks_l2 investigator_7       | New Task 1  |
+      | qa_tasks_l2_supervisor_7 | qa_tasks_l2 investigator_7       | New Task 2  |
+      | qa_tasks_l2_supervisor_7 | qa_tasks_l2 investigator_7       | New Task 3  |
+      | qa_tasks_l2_supervisor_7 | qa_tasks_l2 investigator_7       | New Task 4  |
+      | qa_tasks_l2_supervisor_7 | qa_tasks_l2 investigator_7       | New Task 5  |
+      | qa_tasks_l2_supervisor_7 | qa_tasks_l2 investigator_7       | New Task 6  |
+      | qa_tasks_l3_supervisor_7 | qa_tasks_l3 fraud_investigator_7 | New Task 1  |
+      | qa_tasks_l3_supervisor_7 | qa_tasks_l3 fraud_investigator_7 | New Task 2  |
+      | qa_tasks_l3_supervisor_7 | qa_tasks_l3 fraud_investigator_7 | New Task 3  |
+      | qa_tasks_l3_supervisor_7 | qa_tasks_l3 fraud_investigator_7 | New Task 4  |
+      | qa_tasks_l3_supervisor_7 | qa_tasks_l3 fraud_investigator_7 | New Task 5  |
+      | qa_tasks_l3_supervisor_7 | qa_tasks_l3 fraud_investigator_7 | New Task 6  |
 
   @XX-10
   @Tasks
@@ -379,15 +379,18 @@ Feature: Tasks and notifications new features
       | User                     | Label    |
       | qa_tasks_l2_supervisor_7 | L2 Tasks |
       | qa_tasks_l3_supervisor_7 | L3 Tasks |
-#
-#
-#    #####TASKS REGERSSION##########
-#
+
+#                          ########       T A S K S  R E G E R S S I O N        ##########
+
   @XX-11
   @Tasks
-  @draft
   Scenario: As a L3 Supervisor I want to receive reminder in form of notification sent by system for task I created
     When I log into NetReveal as "qa_tasks_l3_supervisor_8"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Notifications->Inbox"
+    And I remove notifications with title "Reminder test 15 minutes" if there are any on My Notifications screen
+    And I am on Main Menu
+    And I open menu item: "Home Page"
     Then I assert that screen ID of the page contains: "HomePage"
     When I click on "My Tasks" button from toolbar on Home Page screen
     Then I assert that screen ID of the page contains: "Task_DailyView"
@@ -397,13 +400,11 @@ Feature: Tasks and notifications new features
       | Due Date Time | Today Now+15m05s         |
       | Reminder      | 15 minutes               |
     Then I assert that workflow action is completed successfully on Common NetReveal screen
-#    When I am on Main Menu
-#    And I open menu item: "My Work->My Notifications->Inbox"
-#    And I remove notifications with title "Reminder test 15 minutes" if there are any on My Notifications screen
-#    Then I assert that workflow action is completed successfully on Common NetReveal screen
-#    When I wait here for: "6" seconds
-#    And I refresh page
-#    Then I assert that there is notification with title "Reminder test 15 minutes" on My Notifications screen
+    When I am on Main Menu
+    And I open menu item: "My Work->My Notifications->Inbox"
+    And I wait here for until new minute starts on Common NetReveal screen
+    And I refresh page
+    Then I assert that there is notification with title "Reminder test 15 minutes" on My Notifications screen
     And I am on Main Menu
     And I log out
 
@@ -416,7 +417,54 @@ Feature: Tasks and notifications new features
 
   @YY-1
   @Notifications
-  Scenario Outline: As a <User> I want to be able to send notification connected to SEPA alert by clicking on 'Send notification' mass action button on Group Work->All Alerts screen
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Notifications->Inbox"
+    And I remove notifications with title "<Description>" if there are any on My Notifications screen
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                  |
+      | Created Between (From) | 01/01/2000             |
+      | Data Source            | SWIFT_MX               |
+      | Type/Sub-Type          | Filtering Transactions |
+      | Active/Inactive        | Active                 |
+      | Organization Unit      | <Org Unit>             |
+      | Status                 | <Status>               |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that screen ID of the page contains: "RTAlertDetails"
+    When I click button with label New Task in All Matches section on Alert Details screen
+    Then I assert that screen ID of the page contains: "Alert_CreateNewTask"
+    When I enter Description, Due Date Time and I set Reminder and submit on Create New Task screen:
+      | Description   | <Description>   |
+      | Due Date Time | <Date and time> |
+      | Reminder      | 15 minutes      |
+    Then I assert that workflow action is completed successfully on Common NetReveal screen
+    When I am on Main Menu
+    And I open menu item: "My Work->My Notifications->Inbox"
+    And I wait here for until new minute starts on Common NetReveal screen
+    And I refresh page
+    Then I assert that there is notification with title "<Description>" on My Notifications screen
+    When I go to details of first notification with title "<Description>" on My Notifications screen
+    Then I assert that it is connected to alert with saved alert id on XXXXXX screen
+    And I am on Main Menu
+    And I log out
+    Examples:
+      | User                                        | Status     | Date and time  | Description          | Org Unit           |
+      | qa_notifications_l2_investigator_1          | L2 Pending | Today 20:00:00 | Task with reminder 1 | Nordea Bank Poland |
+      | qa_notifications_l2_supervisor_1            | L2 Pending | Today 20:00:00 | Task with reminder 2 | Nordea Bank Poland |
+      | qa_notifications_l2_trainee_1               | L2 Pending | Today 20:00:00 | Task with reminder 3 | Nordea Bank Poland |
+      | qa_notifications_l3_sanction_investigator_1 | L2 Pending | Today 20:00:00 | Task with reminder 4 | Nordea Bank Poland |
+      | qa_notifications_l3_fraud_investigator_1    | L2 Pending | Today 20:00:00 | Task with reminder 5 | Nordea Bank Poland |
+      | qa_notifications_l3_supervisor_1            | L2 Pending | Today 20:00:00 | Task with reminder 6 | Nordea Bank Poland |
+      | qa_notifications_l3_sanction_trainee_1      | L2 Pending | Today 20:00:00 | Task with reminder 7 | Nordea Bank Poland |
+      | qa_notifications_l3_fraud_trainee_1         | L2 Pending | Today 20:00:00 | Task with reminder 8 | Nordea Bank Poland |
+
+
+  @YY-1-deprecated
+  @Notifications
+  Scenario Outline: As a <User> I want to be able to receive reminder notification connected to SEPA alert by creating a reminder for task linked to alert
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -779,23 +827,3 @@ Feature: Tasks and notifications new features
 #    And I assert that I see button with label: "My Notifications *"
 #    And I am on Main Menu
 #    And I log out
-
-  @asd
-  @Tasks
-  Scenario: As a User I want to be able to create task connected to alert by clicking on 'New Task' button on SEPA Alert Details screen
-    When I log into NetReveal as "admin"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I switch All Alerts screen view to "Watch List Manager"
-    And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value                  |
-      | Created Between (From) | 01/01/2000             |
-      | Data Source            | SWIFT_MX               |
-      | Type/Sub-Type          | Filtering Transactions |
-      | Active/Inactive        | Active                 |
-#      | Organization Unit      | Nordea Bank Poland     |
-    And I open the first not locked alert from the search results list on All Alerts screen
-    Then I assert that screen ID of the page contains: "RTAlertDetails"
-    And I click first Escalate button on Sepa WLM Alert details page
-    And I am on Main Menu
-    And I log out

@@ -8,6 +8,9 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
+import java.text.SimpleDateFormat;
+import java.util.Date;
+
 public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BasePage<T> {
 
     public ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
@@ -155,5 +158,24 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
         By xpath = By.xpath("(//div[contains(concat(' ',normalize-space(@class),' '),'cfgButtonRow')])[1]"
                 + "/a/span[contains(text(), '" + buttonName + "')]");
         return utils.isElementPresent(xpath);
+    }
+
+    public void waitUntilNewMinuteStarts() throws InterruptedException {
+        SimpleDateFormat formatter = new SimpleDateFormat("ss");
+        Date date = new Date();
+        int seconds = Integer.parseInt(formatter.format(date));
+        System.out.println("\n");
+        System.out.println("\n");
+        System.out.println("\n");
+        System.out.println("\n");
+        System.out.println("Here are actual seconds:");
+        System.out.println(seconds);
+        System.out.println("\n");
+        System.out.println("\n");
+        System.out.println("\n");
+        System.out.println("\n");
+        int timeTillNewMinuteAndOneSecond = 61 - seconds;
+        String timeToWait = Integer.toString(timeTillNewMinuteAndOneSecond);
+        Thread.sleep(1000 * Integer.parseInt(timeToWait));
     }
 }

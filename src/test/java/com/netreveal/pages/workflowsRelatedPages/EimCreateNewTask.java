@@ -44,13 +44,15 @@ public class EimCreateNewTask extends CommonNetRevealPage<EimCreateNewTask> {
                         SimpleDateFormat simpleDateFormat = new SimpleDateFormat(pattern);
                         value = value.replace("Today", simpleDateFormat.format(new Date()));
                     }
-                    if (value.contains("Today") && value.matches(".*Now\\+\\d{2}m\\d{2}s$")) {
-                        SimpleDateFormat formatter = new SimpleDateFormat("HH:mm:ss");
-                        //SimpleDateFormat targetTime = new Date();
-                        //formatter.format(targetTime);
-                        //targetTime = DateUtils.addMinutes(targetTime, extractMinutesFromValue(value));
-                        //targetTime = DateUtils.addSeconds(targetTime, extractSecondsFromValue(value));
-                        //value = value.replaceAll(".*Now\\+\\d{2}m\\d{2}s$", targetTime.toString());
+                    if (value.matches(".*Now\\+\\d{2}m\\d{2}s$")) {
+                        if (value.matches(".*Now\\+\\d{2}m\\d{2}s$")) {
+                            SimpleDateFormat formatter = new SimpleDateFormat("dd/MM/yyyy HH:mm:ss");
+                            Date targetTime = new Date();
+                            targetTime = DateUtils.addMinutes(targetTime, extractMinutesFromValue(value));
+                            targetTime = DateUtils.addSeconds(targetTime, extractSecondsFromValue(value));
+                            String time = formatter.format(targetTime);
+                            value = value.replaceAll(".*Now\\+\\d{2}m\\d{2}s$", time);
+                        }
                     }
                     dueDateTime.clear();
                     dueDateTime.sendKeys(value);
@@ -72,10 +74,6 @@ public class EimCreateNewTask extends CommonNetRevealPage<EimCreateNewTask> {
     }
 
     private int extractMinutesFromValue(String value) {
-        //Pattern p = Pattern.compile("(.*)(\\d{2})(m)");
-        //Matcher m = p.matcher(value);
-        //String group = m.group($2);
-        //return Integer.parseInt(group.substring(0, 2));
         String pattern = "(.*)(\\d{2})(m)";
         value = value.replaceAll(pattern, "$2");
         return Integer.parseInt(value.substring(0, 2));

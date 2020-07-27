@@ -3572,4 +3572,9 @@ public class StepDefs {
         homePage = HomePage.initHomePage();
         assertThat(homePage.getAmountOfListedTasksWithDescription(description)).isEqualTo(0);
     }
+
+    @When("^I wait here for until new minute starts on Common NetReveal screen$")
+    public void iWaitHereForUntilNewMinuteStartsOnCommonNetRevealScreen() throws InterruptedException {
+        commonNetRevealPage.waitUntilNewMinuteStarts();
+    }
 }

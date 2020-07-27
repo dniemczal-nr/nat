@@ -6,6 +6,8 @@ import org.openqa.selenium.support.FindBy;
 
 import java.util.List;
 
+import static com.google.common.truth.Truth.assertThat;
+
 public class MyNotificationsPage extends CommonNetRevealPage<MyNotificationsPage> {
 
     @FindBy(xpath = "//table[contains(@id, 'List')]//tr[not(contains(@class, 'Header'))][1]")
@@ -28,6 +30,7 @@ public class MyNotificationsPage extends CommonNetRevealPage<MyNotificationsPage
         if (!checkboxes.isEmpty()) {
             checkboxes.forEach(WebElement::click);
             clickButton("Delete");
+            assertThat(getStatusOfWorkflowAction()).contains("success");
         }
     }
 
