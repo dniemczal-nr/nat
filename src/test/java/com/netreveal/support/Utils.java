@@ -6,6 +6,7 @@ import com.google.common.collect.Maps;
 import com.ibm.msg.client.jms.JmsConnectionFactory;
 import com.ibm.msg.client.jms.JmsFactoryFactory;
 import com.ibm.msg.client.wmq.WMQConstants;
+import com.util.Config;
 import net.lingala.zip4j.core.ZipFile;
 import net.lingala.zip4j.exception.ZipException;
 import net.schmizz.sshj.SSHClient;
@@ -56,8 +57,9 @@ import static java.lang.Thread.sleep;
 
 public class Utils extends BasePage<Utils> {
 
-    private Hashtable<String, String> replacementContainer = new Hashtable<>();
     private Waits waits = new Waits();
+
+    private Hashtable<String, String> replacementContainer = new Hashtable<>();
 
     public static String prepareListToSqlInStatement(List<String> list) {
         return String.format("('%s')", String.join("','", list));
@@ -312,25 +314,19 @@ public class Utils extends BasePage<Utils> {
 
     private JmsConnectionFactory prepareJMSCF() throws Throwable {
         // Create variables for the connection to MQ
-        String HOST = getPropertyValue("MQ_HOST_NAME"); // Host name or IP address
-        int PORT = Integer.parseInt(getPropertyValue("MQ_PORT")); // Listener port for your queue manager
-        String channel = "SYSTEM.ADMIN.SVRCONN"; // Channel name
-        String qmgr = getPropertyValue("MQ_MANAGER_NAME"); // Queue manager name
-        String appUser = getPropertyValue("MQ_USER"); // User name that application uses to connect to MQ
-        String appPassword = getPropertyValue("MQ_PASSW"); // Password that the application uses
         // Create a connection factory
         JmsFactoryFactory ff = JmsFactoryFactory.getInstance(WMQConstants.WMQ_PROVIDER);
         JmsConnectionFactory cf = ff.createConnectionFactory();
         // Set the properties
-        cf.setStringProperty(WMQConstants.WMQ_HOST_NAME, HOST);
-        cf.setIntProperty(WMQConstants.WMQ_PORT, PORT);
-        cf.setStringProperty(WMQConstants.WMQ_CHANNEL, channel);
+        cf.setStringProperty(WMQConstants.WMQ_HOST_NAME, Config.getMqHostname());
+        cf.setIntProperty(WMQConstants.WMQ_PORT, Config.getMqPort());
+        cf.setStringProperty(WMQConstants.WMQ_CHANNEL, Config.getMqChannel());
         cf.setIntProperty(WMQConstants.WMQ_CONNECTION_MODE, WMQConstants.WMQ_CM_CLIENT);
-        cf.setStringProperty(WMQConstants.WMQ_QUEUE_MANAGER, qmgr);
+        cf.setStringProperty(WMQConstants.WMQ_QUEUE_MANAGER, Config.getMqManager());
         cf.setStringProperty(WMQConstants.WMQ_APPLICATIONNAME, "Simple BEAST(JMS)");
         cf.setBooleanProperty(WMQConstants.USER_AUTHENTICATION_MQCSP, true);
-        cf.setStringProperty(WMQConstants.USERID, appUser);
-        cf.setStringProperty(WMQConstants.PASSWORD, appPassword);
+        cf.setStringProperty(WMQConstants.USERID, Config.getMqUsername());
+        cf.setStringProperty(WMQConstants.PASSWORD, Config.getMqPassword());
         return cf;
     }
 
@@ -338,7 +334,23 @@ public class Utils extends BasePage<Utils> {
         JMSContext context = prepareJMSCF().createContext();
         Destination destination = context.createQueue("queue:///" + queueName);
         JMSConsumer consumer = context.createConsumer(destination); // autoclosable
-        return consumer.receiveBody(String.class, 5000);
+        return consumer.receiveBody(String.class, 50000);
+    }
+
+    public String getMsgFromQueue(String queueName, String messageId) throws Throwable {
+        JMSContext context = prepareJMSCF().createContext();
+        QueueBrowser qb = context.createBrowser(context.createQueue("queue:///" + queueName));
+        Enumeration e = qb.getEnumeration();
+        String msgContent = "";
+        while (e.hasMoreElements()) {
+            TextMessage message = (TextMessage) e.nextElement();
+            if (message.getText().contains(messageId)) {
+                msgContent = message.getText();
+                System.out.println(msgContent);
+                break;
+            }
+        }
+        return msgContent;
     }
 
     public void putMsgToQueue(String queueName, String msgText) throws Throwable {

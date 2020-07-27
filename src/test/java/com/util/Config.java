@@ -115,8 +115,8 @@ public class Config {
         return getProperty(sNordeaQaPassword, false);
     }
 
-    public static String getNordeaQaBatchWatchlistDirectory() {
-        return getProperty(sNordeaQaBatchWatchlistDirectory, true);
+    public static String getNordeaBatchWatchlistDirectory() {
+        return getProperty(sNordeaBatchWatchlistDirectory, true);
     }
 
     public static String getNordeaQaUiHostname() {
@@ -127,20 +127,20 @@ public class Config {
         return getProperty(sNordeaQaUiNorkomLogDirectory, false);
     }
 
-    public static String getNordeaQaBatchHostname() {
-        return getProperty(sNordeaQaBatchHostname, true);
+    public static String getNordeaBatchHostname() {
+        return getProperty(sNordeaBatchHostname, true);
     }
 
     public static String getNordeaHostname() {
         return getProperty(sNordeaHostname, true);
     }
 
-    public static String getNordeaQaBatchSwiftMessagesDirectory() {
-        return getProperty(sNordeaQaBatchSwiftMessagesDirectory, true);
+    public static String getNordeaBatchSwiftMessagesDirectory() {
+        return getProperty(sNordeaBatchSwiftMessagesDirectory, true);
     }
 
-    public static String getNordeaQaBatchSepaMessagesDirectory() {
-        return getProperty(sNordeaQaBatchSepaMessagesDirectory, true);
+    public static String getNordeaBatchSepaMessagesDirectory() {
+        return getProperty(sNordeaBatchSepaMessagesDirectory, true);
     }
 
     public static String getUserDataAdminUsername() {
@@ -539,14 +539,6 @@ public class Config {
         return getProperty(sNordeaDevHostname, true);
     }
 
-    public static String getNordeaDevBatchSwiftMessagesDirectory() {
-        return getProperty(sNordeaDevBatchSwiftMessagesDirectory, true);
-    }
-
-    public static String getNordeaDevBatchSepaMessagesDirectory() {
-        return getProperty(sNordeaDevBatchSepaMessagesDirectory, true);
-    }
-
     public static String getNordeaSmbdAcquisitionFolder() {
         return getProperty(sNordeaSmbdAcquisitionFolder, false);
     }
@@ -573,5 +565,37 @@ public class Config {
 
     public static String getHeadlessMode() {
         return headlessMode;
+    }
+
+    public static String getMqUsername() {
+        return getProperty(sMqUsername, true);
+    }
+
+    public static String getMqPassword() {
+        return getProperty(sMqPassword, true);
+    }
+
+    public static String getMqHostname() {
+        return getProperty(sMqHostname, true);
+    }
+
+    public static String getMqChannel() {
+        return getProperty(sMqChannel, true);
+    }
+
+    public static int getMqPort() {
+        return Integer.parseInt(getProperty(sQueuePort, true));
+    }
+
+    public static String getMqManager() {
+        return getProperty(sQueueManager, true);
+    }
+
+    public static String getSshAuthType() {
+        return getProperty(sSshAuthType, true);
+    }
+
+    public static String getPpkPath() {
+        return getProperty(sPpkPath, true);
     }
 }

@@ -79,6 +79,7 @@ public class StepDefs {
     private CreateMyMinorGroupsPage createMyMinorGroupsPage;
     private CreateUserPage createUserPage;
     private CustomersPage customersPage;
+    private DataSourceManagerPage dataSourceManager;
     private DisclosureNarrativePage disclosureNarrativePage;
     private DowJonesPFAPage dowJonesPFAPage;
     private EditChannelPage editChannelPage;
@@ -375,7 +376,7 @@ public class StepDefs {
         Path tempPath = Paths.get(savePath);
         Path path = Paths.get(tempPath.getParent() + "/" + LocalDate.now() + "/" + tempPath.getFileName());
         utils.deleteOldFiles(path.subpath(0, 1));
-        utils.scpDownload(getNordeaQaBatchWatchlistDirectory(), getNordeaQaBatchHostname(), path.toString());
+        utils.scpDownload(getNordeaBatchWatchlistDirectory(), getNordeaBatchHostname(), path.toString());
         utils.unzip(path.toString(), unzipPath);
     }
 
@@ -414,9 +415,8 @@ public class StepDefs {
 
     @Given("^I have file \"(.*)\" available in SVN directory \"(.*)\"$")
     public void iHaveFileAvailableInSvnDirectory(String filename, String directory) {
-        sendTestMessagePage = SendTestMessagePage.initSendTestMessagePage();
-        assertThat(sendTestMessagePage.getMessageFromFileFromSvn(filename,
-                getSvnMessageDirectory() + "/" + directory)).isNotEmpty();
+        assertThat(new SvnClient().getMessageFromFileFromSvn(filename, getSvnMessageDirectory() + directory))
+                .isNotEmpty();
     }
 
     @When("^I send this \"(.*)\" through NetReveal SVN$")
@@ -511,7 +511,7 @@ public class StepDefs {
     public void iPutBatchNamedFromSvnDirWithItsCorrespondingFlagFile(String messageType, String filename, String dir)
             throws IOException {
         String uploadDir = SimpleSupport.setUploadDir(messageType);
-        SshClient sshClient = new SshClient(getNordeaQaBatchHostname(), getNordeaQaUsername(), getNordeaQaPassword());
+        SshClient sshClient = new SshClient(getNordeaBatchHostname(), getNordeaQaUsername(), getNordeaQaPassword());
         Path localPath = Paths.get("TestFiles/" + messageType);
         new SvnClient()
                 .createTxtFileAndFillItFromSvn(filename, localPath, getSvnMessageDirectory() + dir);
@@ -3429,6 +3429,71 @@ public class StepDefs {
             String check) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         assertThat(allAlertsPage.isAnyAlertWithGivenDetectionCheckPresent(check)).isTrue();
+    }
+
+    @When("^I send \"(.*)\" file from SVN to queue \"(.*)\"$")
+    public void iSendFileFromSVNToQueue(String filename, String qName)
+            throws Throwable {
+        SvnClient svnClient = new SvnClient();
+        new Utils().putMsgToQueue(qName, svnClient.getMessageFromFileFromSvn(filename));
+    }
+
+    @Then("^I assert that content of message with id \"(.*)\" contains \"([^\"]*)\"$")
+    public void iAssertThatContentOfMessageWithIdContains(String txnId, List<String> contentFields)
+            throws SQLException {
+        await().atMost(1, TimeUnit.MINUTES)
+                .pollDelay(100, TimeUnit.MILLISECONDS)
+                .pollInterval(1, TimeUnit.SECONDS)
+                .until(() -> !Queries.getTransactionContentByTxnId(txnId).isEmpty());
+        String content = Queries.getTransactionContentByTxnId(txnId);
+        for (String fieldValue : contentFields) {
+            assertThat(content).contains(fieldValue);
+        }
+    }
+
+    @Then("^I assert that content of message that was send via \"(.*)\" queue with id \"(.*)\" contains \"(.*)\"$")
+    public void iAssertThatContentOfMessageThatWasSendViaWithIdContains(String queue, String txnId,
+                                                                        List<String> contentFields)
+            throws SQLException {
+        await().atMost(1, TimeUnit.MINUTES)
+                .pollDelay(100, TimeUnit.MILLISECONDS)
+                .pollInterval(1, TimeUnit.SECONDS)
+                .until(() -> !Queries.getTransactionContentByTxnIdAndQueue(txnId, queue).isEmpty());
+        String content = Queries.getTransactionContentByTxnIdAndQueue(txnId, queue);
+        for (String fieldValue : contentFields) {
+            assertThat(content).contains(fieldValue);
+        }
+    }
+
+    @Given("^SEPA message with id \"(.*)\" was send and have create an alert$")
+    public void sepaMessageWithIdWasSendAndHaveCreateAnAlert(String txnId) {
+        await().atMost(1, TimeUnit.MINUTES)
+                .pollDelay(100, TimeUnit.MILLISECONDS)
+                .pollInterval(1, TimeUnit.SECONDS)
+                .until(() -> Queries.hasTheTransactionGeneratedAnAlerts(txnId));
+    }
+
+    @Then("^I assert that SEPA message \"(.*)\" hit \"(.*)\" check on \"(.*)\" index$")
+    public void iAssertThatSEPAMessageHitCheckOnIndex(String txnId, String check, String index) throws SQLException {
+        Map<String, String> expectedRow = new HashMap<>();
+        expectedRow.put("CHECK_NAME", check);
+        expectedRow.put("INDEX_NAME", index);
+        assertThat(Queries.getChecksWithIndexesByTxnId(txnId)).contains(expectedRow);
+    }
+
+    @Then("^I assert that I can not see following columns data source fields table on Data Source Manager screen:$")
+    public void iAssertThatICanNotSeeFollowingColumnsDataSourceFieldsTableOnDataSourceManagerScreen(
+            DataTable dataTable) {
+        dataSourceManager = DataSourceManagerPage.initDataSourceManagerPage();
+        assertThat(dataSourceManager.getListOfTableColumns()).doesNotContain(dataTable.asList(String.class));
+    }
+
+    @Then("^I assert that transaction in batch message named \"(.*)\" contains \"(.*)\"$")
+    public void iAssertThatTransactionInBatchMessageNamedContains(String filename, List<String> expectedContent)
+            throws SQLException {
+        List<String> contents = Queries.getContentByBatchName(filename);
+        assertThat(contents.stream().anyMatch(content -> expectedContent.stream().allMatch(content::contains)))
+                .isTrue();
     }
 
     @Then("^I assert that \"(.*)\" options are available on Type/Sub-Type dropdown on My Cases screen$")
