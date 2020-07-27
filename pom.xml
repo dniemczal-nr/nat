@@ -273,6 +273,7 @@
                                 <package>com.tfl.glue</package>
                                 <package>org.seleniumhq.glue</package>
                                 <package>com.netreveal.glue</package>
+                                <package>com.netreveal.generic</package>
                             </glue>
                             <featuresDirectory>src/test/resources/features/</featuresDirectory>
                             <!-- cucumber options -->
