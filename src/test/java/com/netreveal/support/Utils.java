@@ -327,6 +327,22 @@ public class Utils extends BasePage<Utils> {
         return consumer.receiveBody(String.class, 50000);
     }
 
+    public String getMsgFromQueue(String queueName, String messageId) throws Throwable {
+        JMSContext context = prepareJMSCF().createContext();
+        QueueBrowser qb = context.createBrowser(context.createQueue("queue:///" + queueName));
+        Enumeration e = qb.getEnumeration();
+        String msgContent = "";
+        while (e.hasMoreElements()) {
+            TextMessage message = (TextMessage) e.nextElement();
+            if (message.getText().contains(messageId)) {
+                msgContent = message.getText();
+                System.out.println(msgContent);
+                break;
+            }
+        }
+        return msgContent;
+    }
+
     public void putMsgToQueue(String queueName, String msgText) throws Throwable {
         JMSContext context = prepareJMSCF().createContext();
         Destination destination = context.createQueue("queue:///" + queueName);

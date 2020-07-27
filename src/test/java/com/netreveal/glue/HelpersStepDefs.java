@@ -7,21 +7,26 @@ import com.netreveal.pages.EimDeclineDisclosurePage;
 import com.netreveal.pages.caseDetailsPages.CaseDetailsPage;
 import com.netreveal.pages.menuItems.myWork.CreateCasePage;
 import com.netreveal.support.SimpleSupport;
+import com.netreveal.support.Utils;
 import com.netreveal.support.Waits;
 import cucumber.api.DataTable;
 import cucumber.api.java.en.Then;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 
+import java.io.File;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.List;
 
 public class HelpersStepDefs extends BasePage<HelpersStepDefs> {
     StepDefs stepDefs = new StepDefs();
     GenericStepDefs genericStepDefs = new GenericStepDefs();
     Waits waits = new Waits();
-
-    private CreateCasePage createCasePage;
     private CaseDetailsPage caseDetailsPage;
+    private CreateCasePage createCasePage;
     private DisclosureNarrativePage disclosureNarrativePage;
     private EimApproveDisclosurePage eimApproveDisclosurePage;
     private EimDeclineDisclosurePage eimDeclineDisclosurePage;
@@ -105,6 +110,24 @@ public class HelpersStepDefs extends BasePage<HelpersStepDefs> {
             stepDefs.iStartToEditFirstDisclosureInCaseOnCaseDetailsScreen();
             stepDefs.iClickOnKeyActionSectionOnEditDisclosureScreen("File Disclosure");
             stepDefs.iFillFileFormWithFollowingDataOnEimFileDisclosureScreen(dataTable);
+        }
+    }
+
+    @Then("^I send all files from \"(.*)\" path to queue \"(.*)\"$")
+    public void iSendAllFilesFromPathToQueue(String localPath, String queue) {
+        File[] files = new File(localPath).listFiles();
+        for (File file : files) {
+            if (file.isFile()) {
+                try {
+                    byte[] encoded = Files.readAllBytes(Paths.get(file.getAbsolutePath()));
+                    String content = new String(encoded, StandardCharsets.US_ASCII);
+                    new Utils().putMsgToQueue(queue, content);
+                } catch (IOException e) {
+                    System.out.println("Could not read file" + file.getName());
+                } catch (Throwable throwable) {
+                    throwable.printStackTrace();
+                }
+            }
         }
     }
 }

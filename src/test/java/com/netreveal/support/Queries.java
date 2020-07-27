@@ -655,7 +655,7 @@ public class Queries {
     public static List<Map<String, String>> getChecksWithIndexesByTxnId(String txnId) throws SQLException {
         try (Connection connection = DatabaseConnection.getConnection()) {
             Statement stmt = connection.createStatement();
-            String selectStr = "SELECT DISTINCT cd.CHECK_NAME, li.INDEX_NAME FROM \n"
+            String selectStr = "SELECT DISTINCT cd.CHECK_NAME, cr.NAME as INDEX_NAME FROM \n"
                     + "             check_definition cd, \n"
                     + "             wlm_rule_alert wra, \n"
                     + "             alerting_transaction at, \n"
@@ -676,11 +676,10 @@ public class Queries {
                     + "             and lwdsc.list_index_id = li.id \n"
                     + "             and lc.check_definition_id = cd.id\n"
                     + "             and at.ID = (      SELECT ID FROM ALERTING_TRANSACTION \n"
-                    + "                                WHERE TXN_ID = '" + txnId + " '\n"
+                    + "                                WHERE TXN_ID = '" + txnId + "'\n"
                     + "                                ORDER BY ALERT_DATE DESC \n"
                     + "                                FETCH FIRST 1 ROWS ONLY \n"
                     + "             )";
-            System.out.println(selectStr);
             ResultSet resultSet = stmt.executeQuery(selectStr);
             return resultSetToMaps(resultSet);
         }
@@ -703,7 +702,7 @@ public class Queries {
     public static boolean hasTheTransactionGeneratedAnAlerts(String txnId) throws SQLException {
         String strSelect = "SELECT Count(*) FROM ALERT_HEADER ah \n"
                 + "JOIN ALERTING_TRANSACTION at on at.TXN_ID = ah.AT_TXN_IDENTIFIER \n"
-                + "WHERE ah.AT_TXN_IDENTIFIER = '" + txnId + " '\n";
+                + "WHERE ah.AT_TXN_IDENTIFIER = '" + txnId + "'\n";
         int alerts = 0;
         try (Connection connection = DatabaseConnection.getConnection()) {
             PreparedStatement stmt = connection.prepareStatement(strSelect);
@@ -719,10 +718,10 @@ public class Queries {
         List<String> contents = new LinkedList<>();
         try (Connection connection = DatabaseConnection.getConnection()) {
             Statement stmt = connection.createStatement();
-            String strSelect = "SELECT * FROM ALERTING_TRANSACTION at\n" +
-                    "join BATCH_INFO bi on bi.ID = at.BATCH_INFO_ID\n" +
-                    "WHERE bi.BATCH_NAME like '%" + filename + "%'\n" +
-                    "ORDER BY bi.START_TIME\n";
+            String strSelect = "SELECT * FROM ALERTING_TRANSACTION at\n"
+                    + "join BATCH_INFO bi on bi.ID = at.BATCH_INFO_ID\n"
+                    + "WHERE bi.BATCH_NAME like '%" + filename + "%'\n"
+                    + "ORDER BY bi.START_TIME\n";
             ResultSet resultSet = stmt.executeQuery(strSelect);
             while (resultSet.next()) {
                 contents.add(resultSet.getString("CONTENT"));

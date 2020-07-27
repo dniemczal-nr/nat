@@ -30,8 +30,6 @@ import com.netreveal.support.*;
 import com.netreveal.support.pages.MatchExclusionRuleSet;
 import com.netreveal.support.pages.User;
 import cucumber.api.DataTable;
-import cucumber.api.PendingException;
-import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -48,7 +46,6 @@ import java.util.*;
 import java.util.concurrent.TimeUnit;
 
 import static com.google.common.truth.Truth.assertThat;
-import static com.netreveal.support.Queries.getContentByBatchName;
 import static com.netreveal.support.ScenarioDataContainer.Property.*;
 import static com.util.Config.*;
 import static org.awaitility.Awaitility.await;
@@ -3433,7 +3430,7 @@ public class StepDefs {
     }
 
     @When("^I send \"(.*)\" file from SVN to queue \"(.*)\"$")
-    public void iSendFileFromSVNToQueueManagerAndQueue(String filename, String qName)
+    public void iSendFileFromSVNToQueue(String filename, String qName)
             throws Throwable {
         SvnClient svnClient = new SvnClient();
         new Utils().putMsgToQueue(qName, svnClient.getMessageFromFileFromSvn(filename));
@@ -3477,7 +3474,8 @@ public class StepDefs {
     @Then("^I assert that SEPA message \"(.*)\" hit \"(.*)\" check on \"(.*)\" index$")
     public void iAssertThatSEPAMessageHitCheckOnIndex(String txnId, String check, String index) throws SQLException {
         Map<String, String> expectedRow = new HashMap<>();
-        expectedRow.put(check, index);
+        expectedRow.put("CHECK_NAME", check);
+        expectedRow.put("INDEX_NAME", index);
         assertThat(Queries.getChecksWithIndexesByTxnId(txnId)).contains(expectedRow);
     }
 
@@ -3491,7 +3489,7 @@ public class StepDefs {
     @Then("^I assert that transaction in batch message named \"(.*)\" contains \"(.*)\"$")
     public void iAssertThatTransactionInBatchMessageNamedContains(String filename, List<String> expectedContent)
             throws SQLException {
-        List <String> contents = Queries.getContentByBatchName(filename);
+        List<String> contents = Queries.getContentByBatchName(filename);
         assertThat(contents.stream().anyMatch(content -> expectedContent.stream().allMatch(content::contains)))
                 .isTrue();
     }
