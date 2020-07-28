@@ -164,18 +164,9 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
         SimpleDateFormat formatter = new SimpleDateFormat("ss");
         Date date = new Date();
         int seconds = Integer.parseInt(formatter.format(date));
-        System.out.println("\n");
-        System.out.println("\n");
-        System.out.println("\n");
-        System.out.println("\n");
-        System.out.println("Here are actual seconds:");
-        System.out.println(seconds);
-        System.out.println("\n");
-        System.out.println("\n");
-        System.out.println("\n");
-        System.out.println("\n");
-        int timeTillNewMinuteAndOneSecond = 61 - seconds;
+        int timeTillNewMinuteAndOneSecond = 63 - seconds;
         String timeToWait = Integer.toString(timeTillNewMinuteAndOneSecond);
+        System.out.println("Waiting here for " + timeToWait + " seconds before page will be refreshed.");
         Thread.sleep(1000 * Integer.parseInt(timeToWait));
     }
 }

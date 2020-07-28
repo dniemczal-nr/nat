@@ -13,6 +13,9 @@ public class MyNotificationsPage extends CommonNetRevealPage<MyNotificationsPage
     @FindBy(xpath = "//table[contains(@id, 'List')]//tr[not(contains(@class, 'Header'))][1]")
     private WebElement firstRowOfMyNotificationsTable;
 
+    @FindBy(xpath = "//span[text() = 'Delete']")
+    private WebElement deleteButton;
+
     public static MyNotificationsPage initMyNotificationsPage() {
         return new MyNotificationsPage().get();
     }
@@ -23,7 +26,7 @@ public class MyNotificationsPage extends CommonNetRevealPage<MyNotificationsPage
     }
 
     public void deleteNotifications(String text) {
-        waits.waitForElementVisibility(firstRowOfMyNotificationsTable);
+        waits.waitForElementVisibility(deleteButton);
         By xpath = By.xpath("//td[contains(@class, 'FirstLineOfNotification')]/a[text() = '" + text + "']"
                 + "/preceding::td/input[@type = 'checkbox']");
         List<WebElement> checkboxes = driver.findElements(xpath);
@@ -36,7 +39,7 @@ public class MyNotificationsPage extends CommonNetRevealPage<MyNotificationsPage
 
     public boolean isNotificationPresent(String text) {
         By xpath = By.xpath("//td[contains(@class, 'FirstLineOfNotification')]/a[text() = '" + text + "']");
-        waits.waitForElementVisibility(firstRowOfMyNotificationsTable);
+        waits.waitForElementVisibility(deleteButton);
         return utils.isElementPresent(xpath);
     }
 }

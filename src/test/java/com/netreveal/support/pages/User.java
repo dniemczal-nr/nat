@@ -286,8 +286,10 @@ public class User {
             case "qa_tasks_l3_fraud_investigator_3_de":
                 userGroups.add("L3 TSS Fraud Investigator DE");
                 break;
+            case "qa_tasks_l3_supervisor_8_pl":
+                userGroups.add("L3 TSS Supervisor PL");
+                break;
             case "qa_4eyesrules_l1_investigator_1":
-
                 userGroups.add("L1 TSS Investigator DE");
                 userGroups.add("L1 TSS Investigator DK");
                 userGroups.add("L1 TSS Investigator EE");

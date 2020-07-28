@@ -1,4 +1,5 @@
-#mvn clean verify -Dtags="@XX-11" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.247 -Dheadless=false -Dthreads=2
+#mvn clean verify -Dtags="@XX-10" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=iedc1nkmdevv0732 -Dheadless=true -Dthreads=2
+#mvn clean verify -Dtags="@XX-10" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.247 -Dheadless=true -Dthreads=2
 #mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@XX-11" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.247
 
 @TasksAndNotifications
@@ -23,7 +24,7 @@ Feature: Tasks and notifications new features
       | Data Source            | SWIFT_MX               |
       | Type/Sub-Type          | Filtering Transactions |
       | Active/Inactive        | Active                 |
-#      | Organization Unit      | Nordea Bank Poland     |
+      | Organization Unit      | Nordea Bank Poland     |
     And I open the first not locked alert from the search results list on All Alerts screen
     Then I assert that screen ID of the page contains: "RTAlertDetails"
     When I click button with label New Task in All Matches section on Alert Details screen
@@ -59,7 +60,7 @@ Feature: Tasks and notifications new features
       | Data Source            | SWIFT_MX               |
       | Type/Sub-Type          | Filtering Transactions |
       | Active/Inactive        | Active                 |
-#      | Organization Unit      | Nordea Bank Poland     |
+      | Organization Unit      | Nordea Bank Poland     |
     And I open the first not locked alert from the search results list on All Alerts screen
     Then I assert that screen ID of the page contains: "RTAlertDetails"
     Then I assert that button with label "New Task" is not present on Common NetReveal screen
@@ -104,53 +105,53 @@ Feature: Tasks and notifications new features
     And I am on Main Menu
     And I log out
     Examples:
-      | User                        | Status                  | Date and time  | Credentials                         | Description          | Org Unit              |
-      | qa_tasks_l2_supervisor_3_pl | L2 Pending              | Today 20:00:00 | qa_tasks_l2 investigator_3_pl       | Delegated task 1 PL  | Nordea Bank Poland    |
-      | qa_tasks_l2_supervisor_3_pl | L2 Awaiting Information | Today 20:00:00 | qa_tasks_l2 investigator_3_pl       | Delegated task 2 PL  | Nordea Bank Poland    |
-      | qa_tasks_l2_supervisor_3_pl | L2 Information Received | Today 20:00:00 | qa_tasks_l2 investigator_3_pl       | Delegated task 3 PL  | Nordea Bank Poland    |
-      | qa_tasks_l2_supervisor_3_pl | L2 Review Requested     | Today 20:00:00 | qa_tasks_l2 investigator_3_pl       | Delegated task 4 PL  | Nordea Bank Poland    |
-      | qa_tasks_l3_supervisor_3_pl | L3 Pending              | Today 20:00:00 | qa_tasks_l3 fraud_investigator_3_pl | Delegated task 5 PL  | Nordea Bank Poland    |
-      | qa_tasks_l3_supervisor_3_pl | L3 Awaiting Information | Today 20:00:00 | qa_tasks_l3 fraud_investigator_3_pl | Delegated task 6 PL  | Nordea Bank Poland    |
-      | qa_tasks_l3_supervisor_3_pl | L3 Information Received | Today 20:00:00 | qa_tasks_l3 fraud_investigator_3_pl | Delegated task 7 PL  | Nordea Bank Poland    |
-      | qa_tasks_l3_supervisor_3_pl | L3 Awaiting Advice      | Today 20:00:00 | qa_tasks_l3 fraud_investigator_3_pl | Delegated task 8 PL  | Nordea Bank Poland    |
-      | qa_tasks_l3_supervisor_3_pl | L3 Advice Received      | Today 20:00:00 | qa_tasks_l3 fraud_investigator_3_pl | Delegated task 9 PL  | Nordea Bank Poland    |
-      | qa_tasks_l3_supervisor_3_pl | L3 Review Requested     | Today 20:00:00 | qa_tasks_l3 fraud_investigator_3_pl | Delegated task 10 PL | Nordea Bank Poland    |
-      | qa_tasks_l2_supervisor_3_de | L2 Pending              | Today 20:00:00 | qa_tasks_l2 investigator_3_de       | Delegated task 1 DE  | Nordea Bank Frankfurt |
-      | qa_tasks_l2_supervisor_3_de | L2 Awaiting Information | Today 20:00:00 | qa_tasks_l2 investigator_3_de       | Delegated task 2 DE  | Nordea Bank Frankfurt |
-      | qa_tasks_l2_supervisor_3_de | L2 Information Received | Today 20:00:00 | qa_tasks_l2 investigator_3_de       | Delegated task 3 DE  | Nordea Bank Frankfurt |
-      | qa_tasks_l2_supervisor_3_de | L2 Review Requested     | Today 20:00:00 | qa_tasks_l2 investigator_3_de       | Delegated task 4 DE  | Nordea Bank Frankfurt |
-      | qa_tasks_l3_supervisor_3_de | L3 Pending              | Today 20:00:00 | qa_tasks_l3 fraud_investigator_3_de | Delegated task 5 DE  | Nordea Bank Frankfurt |
-      | qa_tasks_l3_supervisor_3_de | L3 Awaiting Information | Today 20:00:00 | qa_tasks_l3 fraud_investigator_3_de | Delegated task 6 DE  | Nordea Bank Frankfurt |
-      | qa_tasks_l3_supervisor_3_de | L3 Information Received | Today 20:00:00 | qa_tasks_l3 fraud_investigator_3_de | Delegated task 7 DE  | Nordea Bank Frankfurt |
-      | qa_tasks_l3_supervisor_3_de | L3 Awaiting Advice      | Today 20:00:00 | qa_tasks_l3 fraud_investigator_3_de | Delegated task 8 DE  | Nordea Bank Frankfurt |
-      | qa_tasks_l3_supervisor_3_de | L3 Advice Received      | Today 20:00:00 | qa_tasks_l3 fraud_investigator_3_de | Delegated task 9 DE  | Nordea Bank Frankfurt |
-      | qa_tasks_l3_supervisor_3_de | L3 Review Requested     | Today 20:00:00 | qa_tasks_l3 fraud_investigator_3_de | Delegated task 10 DE | Nordea Bank Frankfurt |
+      | User                        | Status                  | Date and time  | Credentials                         | Description                                 | Org Unit              |
+      | qa_tasks_l2_supervisor_3_pl | L2 Pending              | Today 20:00:00 | qa_tasks_l2 investigator_3_pl       | Delegated task 1 PL L2 Pending              | Nordea Bank Poland    |
+      | qa_tasks_l2_supervisor_3_pl | L2 Awaiting Information | Today 20:00:00 | qa_tasks_l2 investigator_3_pl       | Delegated task 2 PL L2 Awaiting Information | Nordea Bank Poland    |
+      | qa_tasks_l2_supervisor_3_pl | L2 Information Received | Today 20:00:00 | qa_tasks_l2 investigator_3_pl       | Delegated task 3 PL L2 Information Received | Nordea Bank Poland    |
+      | qa_tasks_l2_supervisor_3_pl | L2 Review Requested     | Today 20:00:00 | qa_tasks_l2 investigator_3_pl       | Delegated task 4 PL L2 Review Requested     | Nordea Bank Poland    |
+      | qa_tasks_l3_supervisor_3_pl | L3 Pending              | Today 20:00:00 | qa_tasks_l3 fraud_investigator_3_pl | Delegated task 5 PL L3 Pending              | Nordea Bank Poland    |
+      | qa_tasks_l3_supervisor_3_pl | L3 Awaiting Information | Today 20:00:00 | qa_tasks_l3 fraud_investigator_3_pl | Delegated task 6 PL L3 Awaiting Information | Nordea Bank Poland    |
+      | qa_tasks_l3_supervisor_3_pl | L3 Information Received | Today 20:00:00 | qa_tasks_l3 fraud_investigator_3_pl | Delegated task 7 PL L3 Information Received | Nordea Bank Poland    |
+      | qa_tasks_l3_supervisor_3_pl | L3 Awaiting Advice      | Today 20:00:00 | qa_tasks_l3 fraud_investigator_3_pl | Delegated task 8 PL L3 Awaiting Advice      | Nordea Bank Poland    |
+      | qa_tasks_l3_supervisor_3_pl | L3 Advice Received      | Today 20:00:00 | qa_tasks_l3 fraud_investigator_3_pl | Delegated task 9 PL L3 Advice Received      | Nordea Bank Poland    |
+      | qa_tasks_l3_supervisor_3_pl | L3 Review Requested     | Today 20:00:00 | qa_tasks_l3 fraud_investigator_3_pl | Delegated task 10 PL L3 Review Requested    | Nordea Bank Poland    |
+      | qa_tasks_l2_supervisor_3_de | L2 Pending              | Today 20:00:00 | qa_tasks_l2 investigator_3_de       | Delegated task 1 DE L2 Pending              | Nordea Bank Frankfurt |
+      | qa_tasks_l2_supervisor_3_de | L2 Awaiting Information | Today 20:00:00 | qa_tasks_l2 investigator_3_de       | Delegated task 2 DE L2 Awaiting Information | Nordea Bank Frankfurt |
+      | qa_tasks_l2_supervisor_3_de | L2 Information Received | Today 20:00:00 | qa_tasks_l2 investigator_3_de       | Delegated task 3 DE L2 Information Received | Nordea Bank Frankfurt |
+      | qa_tasks_l2_supervisor_3_de | L2 Review Requested     | Today 20:00:00 | qa_tasks_l2 investigator_3_de       | Delegated task 4 DE L2 Review Requested     | Nordea Bank Frankfurt |
+      | qa_tasks_l3_supervisor_3_de | L3 Pending              | Today 20:00:00 | qa_tasks_l3 fraud_investigator_3_de | Delegated task 5 DE L3 Pending              | Nordea Bank Frankfurt |
+      | qa_tasks_l3_supervisor_3_de | L3 Awaiting Information | Today 20:00:00 | qa_tasks_l3 fraud_investigator_3_de | Delegated task 6 DE L3 Awaiting Information | Nordea Bank Frankfurt |
+      | qa_tasks_l3_supervisor_3_de | L3 Information Received | Today 20:00:00 | qa_tasks_l3 fraud_investigator_3_de | Delegated task 7 DE L3 Information Received | Nordea Bank Frankfurt |
+      | qa_tasks_l3_supervisor_3_de | L3 Awaiting Advice      | Today 20:00:00 | qa_tasks_l3 fraud_investigator_3_de | Delegated task 8 DE L3 Awaiting Advice      | Nordea Bank Frankfurt |
+      | qa_tasks_l3_supervisor_3_de | L3 Advice Received      | Today 20:00:00 | qa_tasks_l3 fraud_investigator_3_de | Delegated task 9 DE L3 Advice Received      | Nordea Bank Frankfurt |
+      | qa_tasks_l3_supervisor_3_de | L3 Review Requested     | Today 20:00:00 | qa_tasks_l3 fraud_investigator_3_de | Delegated task 10 DE L3 Review Requested    | Nordea Bank Frankfurt |
 
-#  @XX-3
-#  @Tasks
-#  @HomePage
-#  @draft
-#  Scenario Outline: As a <User> I want to see tasks in status "To Do" created on alerts in status <Status> delegated to user in the same org unit on my Home Page in tab with label <Label>
-#    When I log into NetReveal as "<User>"
-#    Then I assert that screen ID of the page contains: "HomePage"
-#    When I click on tab with label: "<Label>"
-#    Then I assert that tasks with description "<Description PL>" are present on My Home Page screen
-#    Then I assert that tasks with description "<Description DE>" are not present on My Home Page screen
-#    #opcjonalnie dodac krok wchodzacy do kazdego taska i sprawdzajacy status podpietego alertu czy rowna sie L2 Pending itp.
-#    And I am on Main Menu
-#    And I log out
-#    Examples:
-#      | User                        | Status                  | Label    | Description PL       | Description DE       |
-#      | qa_tasks_l2_supervisor_3_pl | L2 Pending              | L2 Tasks | Delegated task 1 PL  | Delegated task 1 DE  |
-#      | qa_tasks_l2_supervisor_3_pl | L2 Awaiting Information | L2 Tasks | Delegated task 2 PL  | Delegated task 2 DE  |
-#      | qa_tasks_l2_supervisor_3_pl | L2 Information Received | L2 Tasks | Delegated task 3 PL  | Delegated task 3 DE  |
-#      | qa_tasks_l2_supervisor_3_pl | L2 Review Requested     | L2 Tasks | Delegated task 4 PL  | Delegated task 4 DE  |
-#      | qa_tasks_l3_supervisor_3_pl | L3 Pending              | L3 Tasks | Delegated task 5 PL  | Delegated task 5 DE  |
-#      | qa_tasks_l3_supervisor_3_pl | L3 Awaiting Information | L3 Tasks | Delegated task 6 PL  | Delegated task 6 DE  |
-#      | qa_tasks_l3_supervisor_3_pl | L3 Information Received | L3 Tasks | Delegated task 7 PL  | Delegated task 7 DE  |
-#      | qa_tasks_l3_supervisor_3_pl | L3 Awaiting Advice      | L3 Tasks | Delegated task 8 PL  | Delegated task 8 DE  |
-#      | qa_tasks_l3_supervisor_3_pl | L3 Advice Received      | L3 Tasks | Delegated task 9 PL  | Delegated task 9 DE  |
-#      | qa_tasks_l3_supervisor_3_pl | L3 Review Requested     | L3 Tasks | Delegated task 10 PL | Delegated task 10 DE |
+  @XX-3
+  @Tasks
+  @HomePage
+  @draft
+  Scenario Outline: As a <User> I want to see tasks in status "To Do" created on alerts in status <Status> delegated to user in the same org unit on my Home Page in tab with label <Label>
+    When I log into NetReveal as "<User>"
+    Then I assert that screen ID of the page contains: "HomePage"
+    When I click on tab with label: "<Label>"
+    Then I assert that tasks with description "<Description PL>" are present on My Home Page screen
+    Then I assert that tasks with description "<Description DE>" are not present on My Home Page screen
+    #opcjonalnie dodac krok wchodzacy do kazdego taska i sprawdzajacy status podpietego alertu czy rowna sie L2 Pending itp.
+    And I am on Main Menu
+    And I log out
+    Examples:
+      | User                        | Label    | Description PL                              | Description DE                              |
+      | qa_tasks_l2_supervisor_3_pl | L2 Tasks | Delegated task 1 PL L2 Pending              | Delegated task 1 DE L2 Pending              |
+      | qa_tasks_l2_supervisor_3_pl | L2 Tasks | Delegated task 2 PL L2 Awaiting Information | Delegated task 2 DE L2 Awaiting Information |
+      | qa_tasks_l2_supervisor_3_pl | L2 Tasks | Delegated task 3 PL L2 Information Received | Delegated task 3 DE L2 Information Received |
+      | qa_tasks_l2_supervisor_3_pl | L2 Tasks | Delegated task 4 PL L2 Review Requested     | Delegated task 4 DE L2 Review Requested     |
+      | qa_tasks_l3_supervisor_3_pl | L3 Tasks | Delegated task 5 PL L3 Pending              | Delegated task 5 DE L3 Pending              |
+      | qa_tasks_l3_supervisor_3_pl | L3 Tasks | Delegated task 6 PL L3 Awaiting Information | Delegated task 6 DE L3 Awaiting Information |
+      | qa_tasks_l3_supervisor_3_pl | L3 Tasks | Delegated task 7 PL L3 Information Received | Delegated task 7 DE L3 Information Received |
+      | qa_tasks_l3_supervisor_3_pl | L3 Tasks | Delegated task 8 PL L3 Awaiting Advice      | Delegated task 8 DE L3 Awaiting Advice      |
+      | qa_tasks_l3_supervisor_3_pl | L3 Tasks | Delegated task 9 PL L3 Advice Received      | Delegated task 9 DE L3 Advice Received      |
+      | qa_tasks_l3_supervisor_3_pl | L3 Tasks | Delegated task 10 PL L3 Review Requested    | Delegated task 10 DE L3 Review Requested    |
 #
   @XX-4-h
   @helper
@@ -234,7 +235,6 @@ Feature: Tasks and notifications new features
   @Tasks
   @negative
   Scenario Outline: As a <User> I should not be able to see My Tasks button on toolbar on Group Work -> All Alerts page and I should not see menu item
-    #przetestowania ponownie w poniedziałek
     When I log into NetReveal as "<User>"
     Then I assert that toolbar does not contain My Tasks button on Common NetReveal screen
     When I am on Main Menu
@@ -370,7 +370,7 @@ Feature: Tasks and notifications new features
   @HomePage
   Scenario Outline: As a <User> I want to see more than 5 tasks delegated by me in status "To Do" on my Home Page in tab with label <Label>
     When I log into NetReveal as "<User>"
-    Then I assert that the title of the page contains: "HomePage"
+    Then I assert that screen ID of the page contains: "HomePage"
     When I click on tab with label: "<Label>"
     Then I assert that amount of listed tasks is greater than five on Home Page screen
     And I am on Main Menu
@@ -385,7 +385,7 @@ Feature: Tasks and notifications new features
   @XX-11
   @Tasks
   Scenario: As a L3 Supervisor I want to receive reminder in form of notification sent by system for task I created
-    When I log into NetReveal as "qa_tasks_l3_supervisor_8"
+    When I log into NetReveal as "qa_tasks_l3_supervisor_8_pl"
     And I am on Main Menu
     And I open menu item: "My Work->My Notifications->Inbox"
     And I remove notifications with title "Reminder test 15 minutes" if there are any on My Notifications screen
@@ -417,6 +417,7 @@ Feature: Tasks and notifications new features
 
   @YY-1
   @Notifications
+  Scenario Outline: As a <User> I want to be able to receive reminder notification connected to SEPA alert by creating a reminder for task linked to alert
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "My Work->My Notifications->Inbox"
@@ -446,8 +447,8 @@ Feature: Tasks and notifications new features
     And I wait here for until new minute starts on Common NetReveal screen
     And I refresh page
     Then I assert that there is notification with title "<Description>" on My Notifications screen
-    When I go to details of first notification with title "<Description>" on My Notifications screen
-    Then I assert that it is connected to alert with saved alert id on XXXXXX screen
+#    When I go to details of first notification with title "<Description>" on My Notifications screen
+#    Then I assert that it is connected to alert with saved alert id on XXXXXX screen
     And I am on Main Menu
     And I log out
     Examples:
@@ -474,7 +475,7 @@ Feature: Tasks and notifications new features
       | Created Between (From) | 01/01/2000             |
       | Active/Inactive        | Active                 |
       | Data Source            | SWIFT_MX               |
-#      | Organization Unit      | Nordea Bank Poland     |
+      | Organization Unit      | Nordea Bank Poland     |
       | Type/Sub-Type          | Filtering Transactions |
       | Status                 | L2 Pending             |
     And I select "1" unlocked alerts on All Alerts screen

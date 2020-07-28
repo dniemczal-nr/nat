@@ -1,5 +1,5 @@
 #mvn clean verify -Dtags="@CreateUserAndAddGroups" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=iedc1nkmdevv0732 -Dheadless=true -Dthreads=2
-#mvn clean verify -Dtags="@CreateUserAndAddGroups" -Dbrowser=firefox -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.247 -Dheadless=true -Dthreads=2
+#mvn clean verify -Dtags="@CreateUserAndAddGroups" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.247 -Dheadless=true -Dthreads=2
   #mvn clean verify -Dcucumber.tags=@3-1 -Dapplication.hostname=IEDC1NKMDEVV0732 -Dapplication.port=9090 -Dbrowser=firefox -Dmaximise=true -Dresolution=1920x1080
 #mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@UsersCreation" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.23
 
@@ -42,10 +42,11 @@ Feature: Creates users and assign to them groups and queues
 #      | qa_tasks_l2_investigator_3_de       | Password123! | Password123!     | qa_tasks_l2      | investigator_3_de       | 06        | Poland, 1:0 GMT |
 #      | qa_tasks_l3_supervisor_3_de         | Password123! | Password123!     | qa_tasks_l3      | supervisor_3_de         | 06        | Poland, 1:0 GMT |
 #      | qa_tasks_l3_fraud_investigator_3_de | Password123! | Password123!     | qa_tasks_l3      | fraud_investigator_3_de | 06        | Poland, 1:0 GMT |
-      | qa_4eyesrules_l1_investigator_1          | Password123! | Password123!     | qa_4eyesrules_l1 | investigator_1          | 06        | Poland, 1:0 GMT |
-      | qa_4eyesrules_l2_investigator_1          | Password123! | Password123!     | qa_4eyesrules_l2 | investigator_1          | 06        | Poland, 1:0 GMT |
-      | qa_4eyesrules_l3_fraud_investigator_1    | Password123! | Password123!     | qa_4eyesrules_l3 | fraud_investigator_1    | 06        | Poland, 1:0 GMT |
-      | qa_4eyesrules_l3_sanction_investigator_1 | Password123! | Password123!     | qa_4eyesrules_l3 | sanction_investigator_1 | 06        | Poland, 1:0 GMT |
+#      | qa_4eyesrules_l1_investigator_1          | Password123! | Password123!     | qa_4eyesrules_l1 | investigator_1          | 06        | Poland, 1:0 GMT |
+#      | qa_4eyesrules_l2_investigator_1          | Password123! | Password123!     | qa_4eyesrules_l2 | investigator_1          | 06        | Poland, 1:0 GMT |
+#      | qa_4eyesrules_l3_fraud_investigator_1    | Password123! | Password123!     | qa_4eyesrules_l3 | fraud_investigator_1    | 06        | Poland, 1:0 GMT |
+#      | qa_4eyesrules_l3_sanction_investigator_1 | Password123! | Password123!     | qa_4eyesrules_l3 | sanction_investigator_1 | 06        | Poland, 1:0 GMT |
+      | qa_tasks_l3_supervisor_8_pl              | Password123! | Password123!     | qa_tasks_l3      | supervisor_8_pl          | 06        | Poland, 1:0 GMT |
 
   @SubscribeForQueuesAndSetPriorities
   Scenario Outline: Assign appropriate queues for "<Username>" user

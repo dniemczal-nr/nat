@@ -212,7 +212,7 @@ public class HelpersStepDefs extends BasePage<HelpersStepDefs> {
                 taskDetailsPage = TaskDetailsPage.initTaskDetailsPage();
                 assertThat(taskDetailsPage.getTaskStatus()).isEqualTo("To Do");
                 taskDetailsPage.clickBackButton();
-                i++;
+                //i++;
             }
         }
     }
