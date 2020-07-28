@@ -1,5 +1,5 @@
-#mvn clean verify -Dtags="@XX-10" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=iedc1nkmdevv0732 -Dheadless=true -Dthreads=2
-#mvn clean verify -Dtags="@XX-10" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.247 -Dheadless=true -Dthreads=2
+#mvn clean verify -Dtags="@YY-2" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=iedc1nkmdevv0732 -Dheadless=true -Dthreads=2
+#mvn clean verify -Dtags="@YY-2" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.247 -Dheadless=true -Dthreads=2
 #mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@XX-11" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.247
 
 @TasksAndNotifications
@@ -396,15 +396,15 @@ Feature: Tasks and notifications new features
     Then I assert that screen ID of the page contains: "Task_DailyView"
     When I click on New Task button on My Tasks Daily View screen
     And I enter Description, Due Date Time and I set Reminder and submit on Create New Task screen:
-      | Description   | Reminder test 15 minutes |
-      | Due Date Time | Today Now+15m05s         |
-      | Reminder      | 15 minutes               |
+      | Description   | Reminder test 15 minutes Test1 |
+      | Due Date Time | Today Now+15m05s               |
+      | Reminder      | 15 minutes                     |
     Then I assert that workflow action is completed successfully on Common NetReveal screen
     When I am on Main Menu
     And I open menu item: "My Work->My Notifications->Inbox"
     And I wait here for until new minute starts on Common NetReveal screen
     And I refresh page
-    Then I assert that there is notification with title "Reminder test 15 minutes" on My Notifications screen
+    Then I assert that there is notification with title "Reminder test 15 minutes Test1" on My Notifications screen
     And I am on Main Menu
     And I log out
 
@@ -417,6 +417,7 @@ Feature: Tasks and notifications new features
 
   @YY-1
   @Notifications
+  @draft
   Scenario Outline: As a <User> I want to be able to receive reminder notification connected to SEPA alert by creating a reminder for task linked to alert
     When I log into NetReveal as "<User>"
     And I am on Main Menu
@@ -452,119 +453,122 @@ Feature: Tasks and notifications new features
     And I am on Main Menu
     And I log out
     Examples:
-      | User                                        | Status     | Date and time  | Description          | Org Unit           |
-      | qa_notifications_l2_investigator_1          | L2 Pending | Today 20:00:00 | Task with reminder 1 | Nordea Bank Poland |
-      | qa_notifications_l2_supervisor_1            | L2 Pending | Today 20:00:00 | Task with reminder 2 | Nordea Bank Poland |
-      | qa_notifications_l2_trainee_1               | L2 Pending | Today 20:00:00 | Task with reminder 3 | Nordea Bank Poland |
-      | qa_notifications_l3_sanction_investigator_1 | L2 Pending | Today 20:00:00 | Task with reminder 4 | Nordea Bank Poland |
-      | qa_notifications_l3_fraud_investigator_1    | L2 Pending | Today 20:00:00 | Task with reminder 5 | Nordea Bank Poland |
-      | qa_notifications_l3_supervisor_1            | L2 Pending | Today 20:00:00 | Task with reminder 6 | Nordea Bank Poland |
-      | qa_notifications_l3_sanction_trainee_1      | L2 Pending | Today 20:00:00 | Task with reminder 7 | Nordea Bank Poland |
-      | qa_notifications_l3_fraud_trainee_1         | L2 Pending | Today 20:00:00 | Task with reminder 8 | Nordea Bank Poland |
-
-
-  @YY-1-deprecated
-  @Notifications
-  Scenario Outline: As a <User> I want to be able to receive reminder notification connected to SEPA alert by creating a reminder for task linked to alert
-    When I log into NetReveal as "<User>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I switch All Alerts screen view to "Watch List Manager"
-    And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value                  |
-      | Created Between (From) | 01/01/2000             |
-      | Active/Inactive        | Active                 |
-      | Data Source            | SWIFT_MX               |
-      | Organization Unit      | Nordea Bank Poland     |
-      | Type/Sub-Type          | Filtering Transactions |
-      | Status                 | L2 Pending             |
-    And I select "1" unlocked alerts on All Alerts screen
-    And I click on "Send Notification" mass action button on All Alerts screen
-    And I search for "<Value>" Name in Find User section on EIM Search User screen
-    And I select "<Credentials>" from search results list in Matching Users section on EIM Search User screen
-    Then I assert that screen ID of the page contains: "Notification_New"
-    When I enter "test for sending notifications using mass action button" in notification field and click Send button on EIM Notifications New screen
-    Then I assert that workflow action is completed successfully on Common NetReveal screen
-    When I am on Main Menu
-    And I open menu item: "My Work->My Notifications->Sent Items"
-    Then I assert that sent notification contains "test for sending notifications using mass action button" text on Sent Notifications screen
-    And I am on Main Menu
-    And I log out
-    Examples:                                 #Credentials to be edited
-      | User                                        | Value                            | Credentials                                 |
-      | qa_notifications_l2_investigator_1          | %tif% l2_supervisor_1            | qa_notifications l2_supervisor_1            |
-      | qa_notifications_l2_supervisor_1            | %tif% l2_trainee_1               | qa_notifications l2_trainee_1               |
-      | qa_notifications_l2_trainee_1               | %tif% l2_investigator_1          | qa_notifications l2_investigator_1          |
-      | qa_notifications_l3_sanction_investigator_1 | %tif% l3_fraud_investigator_1    | qa_notifications l3_fraud_investigator_1    |
-      | qa_notifications_l3_fraud_investigator_1    | %tif% l3_supervisor_1            | qa_notifications l3_supervisor_1            |
-      | qa_notifications_l3_supervisor_1            | %tif% l3_sanction_trainee_1      | qa_notifications l3_sanction_trainee_1      |
-      | qa_notifications_l3_sanction_trainee_1      | %tif% l3_fraud_trainee_1         | qa_notifications l3_fraud_trainee_1         |
-      | qa_notifications_l3_fraud_trainee_1         | %tif% l3_sanction_investigator_1 | qa_notifications l3_sanction_investigator_1 |
+      | User                                        | Status     | Date and time    | Description                              | Org Unit           |
+      | qa_notifications_l2_investigator_1          | L2 Pending | Today Now+15m05s | Task with reminder - notification test 1 | Nordea Bank Poland |
+      | qa_notifications_l2_supervisor_1            | L2 Pending | Today Now+15m05s | Task with reminder - notification test 2 | Nordea Bank Poland |
+      | qa_notifications_l2_trainee_1               | L2 Pending | Today Now+15m05s | Task with reminder - notification test 3 | Nordea Bank Poland |
+      | qa_notifications_l3_sanction_investigator_1 | L2 Pending | Today Now+15m05s | Task with reminder - notification test 4 | Nordea Bank Poland |
+      | qa_notifications_l3_fraud_investigator_1    | L2 Pending | Today Now+15m05s | Task with reminder - notification test 5 | Nordea Bank Poland |
+      | qa_notifications_l3_supervisor_1            | L2 Pending | Today Now+15m05s | Task with reminder - notification test 6 | Nordea Bank Poland |
+      | qa_notifications_l3_sanction_trainee_1      | L2 Pending | Today Now+15m05s | Task with reminder - notification test 7 | Nordea Bank Poland |
+      | qa_notifications_l3_fraud_trainee_1         | L2 Pending | Today Now+15m05s | Task with reminder - notification test 8 | Nordea Bank Poland |
 
   @YY-2
   @Notifications
   @negative
-  @draft
   Scenario Outline: As a <User> I should not be able to send notification connected to SEPA alert by clicking on 'Send notification' mass action button on Group Work->All Alerts screen
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
-    And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value                  |
-      | Created Between (From) | 01/01/2000             |
-      | Active/Inactive        | Active                 |
-      | Type/Sub-Type          | Filtering Transactions |
-      | Data Source            | SWIFT_MX               |
-      | Status                 | L1 Pending             |
-    And I select "1" unlocked alerts on All Alerts screen
-    And I click on "Send notification" mass action button on All Alerts screen
-    Then I assert that workflow action is not completed successfully on Common NetReveal screen
+    Then I assert that I don't see "Send Notification" button in Matching Alerts section on All Alerts screen
     And I am on Main Menu
     And I log out
     Examples:
       | User                               |
       | qa_notifications_l1_investigator_2 |
-#      | qa_notifications_l1_supervisor_2   |
-#      | qa_notifications_l1_trainee_2      |
-#
-#  @helper
-#  @draft
-#  Scenario Outline: As a "<User>" I create a notification on alert in status <Alert Status> and send it to <Credentials>
-#    When I log into NetReveal as "<User>"
-#    And I am on Main Menu
-#    And I open menu item: "Group Work->All Alerts"
-  #    And I switch All Alerts screen view to "Watch List Manager"
-#    And I provide and submit a search criteria on All Alerts screen:
-#      | Created Between (From) | 01/01/2000     |
-#      | Data Source            | SWIFT_MX               |
-#      | Type/Sub-Type          | Filtering Transactions            |
-#      | Active/Inactive        | Active         |
-#      | Status                 | <Alert Status> |
-#    And I open the first not locked alert from the search results list on All Alerts screen
-##    Then I assert that screen ID of the page contains: "XXX"
-#    When I click button with label: "Send Notification"
-#    And I search for "<Credentials>" Name in Find User section on EIM Search User screen
-#    And I select "<Credentials>" from search results list in Matching Users section on EIM Search User screen
-#    Then I assert that screen ID of the page contains: "Notification_New"
-#    When I enter "<Text>" in notification field and click Send button on EIM Notifications New screen
-#    Then I assert that workflow action is completed successfully on Common NetReveal screen
-#    And I am on Main Menu
-#    And I log out
-#    Examples:
-#      | User                             | Alert Status            | Credentials                                          | Text                                 |
-#      | admin                            | L2 Pending              | admin_at lastname_at                                 | L2 Pending notification              |
-#      | qa_notifications_l2_supervisor_3 | L2 Pending              | qa_notifications_l2_investigator_3 Credentials       | L2 Pending notification              |
-#      | qa_notifications_l2_supervisor_3 | L2 Awaiting Information | qa_notifications_l2_investigator_3 Credentials       | L2 Awaiting Information notification |
-#      | qa_notifications_l2_supervisor_3 | L2 Information Received | qa_notifications_l2_investigator_3 Credentials       | L2 Information Received notification |
-#      | qa_notifications_l2_supervisor_3 | L2 Review Requested     | qa_notifications_l2_investigator_3 Credentials       | L2 Review Requested notification     |
-#      | qa_notifications_l3_supervisor_3 | L3 Pending              | qa_notifications_l3_fraud_investigator_3 Credentials | L3 Pending notification              |
-#      | qa_notifications_l3_supervisor_3 | L3 Awaiting Information | qa_notifications_l3_fraud_investigator_3 Credentials | L3 Awaiting Information notification |
-#      | qa_notifications_l3_supervisor_3 | L3 Information Received | qa_notifications_l3_fraud_investigator_3 Credentials | L3 Information Received notification |
-#      | qa_notifications_l3_supervisor_3 | L3 Awaiting Advice      | qa_notifications_l3_fraud_investigator_3 Credentials | L3 Awaiting Advice notification      |
-#      | qa_notifications_l3_supervisor_3 | L3 Advice Received      | qa_notifications_l3_fraud_investigator_3 Credentials | L3 Advice Received notification      |
-#      | qa_notifications_l3_supervisor_3 | L3 Review Requested     | qa_notifications_l3_fraud_investigator_3 Credentials | L3 Review Requested notification     |
-#
+      | qa_notifications_l1_supervisor_2   |
+      | qa_notifications_l1_trainee_2      |
+
+  @YY-3-h
+  @helper
+  @draft
+  Scenario Outline: As a "<User>" I create a notification on alert in status <Alert Status> and send it to <Credentials>
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                  |
+      | Created Between (From) | 01/01/2000             |
+      | Data Source            | SWIFT_MX               |
+      | Type/Sub-Type          | Filtering Transactions |
+      | Active/Inactive        | Active                 |
+      | Status                 | <Alert Status>         |
+      | Organization Unit      | Nordea Bank Poland     |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that screen ID of the page contains: "RTAlertDetails"
+    When I click button with label New Task in All Matches section on Alert Details screen
+    Then I assert that screen ID of the page contains: "Alert_CreateNewTask"
+    When I enter Description, Due Date Time and I set Reminder and submit on Create New Task screen:
+      | Description   | <Description>   |
+      | Due Date Time | <Date and time> |
+      | Reminder      | 15 minutes      |
+    Then I assert that workflow action is completed successfully on Common NetReveal screen
+    When I am on Main Menu
+    And I open menu item: "My Work->My Tasks->Daily View"
+    And I open details of first task with description "<Description>" on My Tasks screen
+    And I click button with label: "Delegate To"
+    And I search for "<Credentials>" Name in Find User section on EIM Search User screen
+    And I select "<Credentials>" from search results list in Matching Users section on EIM Search User screen
+    Then I assert that workflow action is completed successfully on Common NetReveal screen
+
+    And I am on Main Menu
+    And I log out
+    Examples:
+      | User                             | Alert Status | Credentials                                          | Text                    |
+#      | admin | L2 Pending   | admin_at lastname_at | L2 Pending notification |
+      | qa_notifications_l2_supervisor_3 | L2 Pending   | qa_notifications_l2 investigator_3 Credentials       | L2 Pending notification |
+#      | qa_notifications_l2_supervisor_3 | L2 Awaiting Information | qa_notifications_l2 investigator_3 Credentials       | L2 Awaiting Information notification |
+#      | qa_notifications_l2_supervisor_3 | L2 Information Received | qa_notifications_l2 investigator_3 Credentials       | L2 Information Received notification |
+#      | qa_notifications_l2_supervisor_3 | L2 Review Requested     | qa_notifications_l2 investigator_3 Credentials       | L2 Review Requested notification     |
+      | qa_notifications_l3_supervisor_3 | L3 Pending   | qa_notifications_l3 fraud_investigator_3 Credentials | L3 Pending notification |
+#      | qa_notifications_l3_supervisor_3 | L3 Awaiting Information | qa_notifications_l3 fraud_investigator_3 Credentials | L3 Awaiting Information notification |
+#      | qa_notifications_l3_supervisor_3 | L3 Information Received | qa_notifications_l3 fraud_investigator_3 Credentials | L3 Information Received notification |
+#      | qa_notifications_l3_supervisor_3 | L3 Awaiting Advice      | qa_notifications_l3 fraud_investigator_3 Credentials | L3 Awaiting Advice notification      |
+#      | qa_notifications_l3_supervisor_3 | L3 Advice Received      | qa_notifications_l3 fraud_investigator_3 Credentials | L3 Advice Received notification      |
+#      | qa_notifications_l3_supervisor_3 | L3 Review Requested     | qa_notifications_l3 fraud_investigator_3 Credentials | L3 Review Requested notification     |
+
+  @YY-3-h-deprecated
+  @helper
+  @draft-deprecated
+  Scenario Outline: As a "<User>" I create a notification on alert in status <Alert Status> and send it to <Credentials>
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                  |
+      | Created Between (From) | 01/01/2000             |
+      | Data Source            | SWIFT_MX               |
+      | Type/Sub-Type          | Filtering Transactions |
+      | Active/Inactive        | Active                 |
+      | Status                 | <Alert Status>         |
+      | Organization Unit      | Nordea Bank Poland     |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that screen ID of the page contains: "RTAlertDetails"
+    When I click button with label: "Send Notification"
+    And I search for "<Credentials>" Name in Find User section on EIM Search User screen
+    And I select "<Credentials>" from search results list in Matching Users section on EIM Search User screen
+    Then I assert that screen ID of the page contains: "Notification_New"
+    When I enter "<Text>" in notification field and click Send button on EIM Notifications New screen
+    Then I assert that workflow action is completed successfully on Common NetReveal screen
+    And I am on Main Menu
+    And I log out
+    Examples:
+      | User                             | Alert Status | Credentials                                          | Text                    |
+#      | admin | L2 Pending   | admin_at lastname_at | L2 Pending notification |
+      | qa_notifications_l2_supervisor_3 | L2 Pending   | qa_notifications_l2 investigator_3 Credentials       | L2 Pending notification |
+#      | qa_notifications_l2_supervisor_3 | L2 Awaiting Information | qa_notifications_l2 investigator_3 Credentials       | L2 Awaiting Information notification |
+#      | qa_notifications_l2_supervisor_3 | L2 Information Received | qa_notifications_l2 investigator_3 Credentials       | L2 Information Received notification |
+#      | qa_notifications_l2_supervisor_3 | L2 Review Requested     | qa_notifications_l2 investigator_3 Credentials       | L2 Review Requested notification     |
+      | qa_notifications_l3_supervisor_3 | L3 Pending   | qa_notifications_l3 fraud_investigator_3 Credentials | L3 Pending notification |
+#      | qa_notifications_l3_supervisor_3 | L3 Awaiting Information | qa_notifications_l3 fraud_investigator_3 Credentials | L3 Awaiting Information notification |
+#      | qa_notifications_l3_supervisor_3 | L3 Information Received | qa_notifications_l3 fraud_investigator_3 Credentials | L3 Information Received notification |
+#      | qa_notifications_l3_supervisor_3 | L3 Awaiting Advice      | qa_notifications_l3 fraud_investigator_3 Credentials | L3 Awaiting Advice notification      |
+#      | qa_notifications_l3_supervisor_3 | L3 Advice Received      | qa_notifications_l3 fraud_investigator_3 Credentials | L3 Advice Received notification      |
+#      | qa_notifications_l3_supervisor_3 | L3 Review Requested     | qa_notifications_l3 fraud_investigator_3 Credentials | L3 Review Requested notification     |
+
 ##  @Notifications
 ##  @HomePage
 ##  @draft
