@@ -29,21 +29,21 @@ Feature: Creates users and assign to them groups and queues
     And I am on Main Menu
     And I log out
     Examples:
-      | Username                                         | Password  | Confirm Password | First Name | Last Name             | Home Page |
+      | Username                                         | Password | Confirm Password | First Name | Last Name             | Home Page |
 #      | admin_AT                                         | Test1234% | Test1234%        | admin_AT   | lastname_AT           | 02        |
-      | QA_L1_Investigator_DK_group                      | Wlm1234%  | Wlm1234%         | L1         | Investigator          | 06        |
-      | QA_L1_Trainee_DK_group                           | Wlm1234%  | Wlm1234%         | L1         | Trainee               | 06        |
-      | QA_L1_Supervisor_DK_group                        | Wlm1234%  | Wlm1234%         | L1         | Supervisor            | 06        |
-      | QA_L2_Investigator_DK_group                      | Wlm1234%  | Wlm1234%         | L2         | Investigator          | 06        |
-      | QA_L2_Trainee_DK_group                           | Wlm1234%  | Wlm1234%         | L2         | Trainee               | 06        |
-      | QA_L2_Supervisor_DK_group                        | Wlm1234%  | Wlm1234%         | L2         | Supervisor            | 06        |
-      | QA_Sanctions_Response_Unit_Investigator_DK_group | Wlm1234%  | Wlm1234%         | L3         | SanctionsInvestigator | 06        |
-      | QA_Fraud_Investigations_Investigator_DK_group    | Wlm1234%  | Wlm1234%         | L3         | FraudInvestigator     | 06        |
-      | QA_L3_Sanction_Trainee_DK_group                  | Wlm1234%  | Wlm1234%         | L3         | SanctionsTrainee      | 06        |
-      | QA_L3_Fraud_Trainee_DK_group                     | Wlm1234%  | Wlm1234%         | L3         | FraudTrainee          | 06        |
-      | QA_L3_Supervisor_DK_group                        | Wlm1234%  | Wlm1234%         | L3         | Supervisor            | 06        |
-      | QA_International_Units_Investigator_CN_group     | Wlm1234%  | Wlm1234%         | L3         | InternationalUnitCN   | 06        |
-      | QA_International_Units_Investigator_GB_group     | Wlm1234%  | Wlm1234%         | L3         | InternationalUnitGB   | 06        |
+      | QA_L1_Investigator_DK_group                      | Wlm1234% | Wlm1234%         | L1         | Investigator          | 06        |
+      | QA_L1_Trainee_DK_group                           | Wlm1234% | Wlm1234%         | L1         | Trainee               | 06        |
+      | QA_L1_Supervisor_DK_group                        | Wlm1234% | Wlm1234%         | L1         | Supervisor            | 06        |
+      | QA_L2_Investigator_DK_group                      | Wlm1234% | Wlm1234%         | L2         | Investigator          | 06        |
+      | QA_L2_Trainee_DK_group                           | Wlm1234% | Wlm1234%         | L2         | Trainee               | 06        |
+      | QA_L2_Supervisor_DK_group                        | Wlm1234% | Wlm1234%         | L2         | Supervisor            | 06        |
+      | QA_Sanctions_Response_Unit_Investigator_DK_group | Wlm1234% | Wlm1234%         | L3         | SanctionsInvestigator | 06        |
+      | QA_Fraud_Investigations_Investigator_DK_group    | Wlm1234% | Wlm1234%         | L3         | FraudInvestigator     | 06        |
+      | QA_L3_Sanction_Trainee_DK_group                  | Wlm1234% | Wlm1234%         | L3         | SanctionsTrainee      | 06        |
+      | QA_L3_Fraud_Trainee_DK_group                     | Wlm1234% | Wlm1234%         | L3         | FraudTrainee          | 06        |
+      | QA_L3_Supervisor_DK_group                        | Wlm1234% | Wlm1234%         | L3         | Supervisor            | 06        |
+      | QA_International_Units_Investigator_CN_group     | Wlm1234% | Wlm1234%         | L3         | InternationalUnitCN   | 06        |
+      | QA_International_Units_Investigator_GB_group     | Wlm1234% | Wlm1234%         | L3         | InternationalUnitGB   | 06        |
 
   @SubscribeForQueuesAndSetPriorities
   Scenario Outline: Assign appropriate queues for "<Username>" user

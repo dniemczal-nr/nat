@@ -644,6 +644,7 @@ public class Queries {
                     + "AND TYPE like '%SWIFT-MX%" + queue + "%'\n"
                     + "order by ALERT_DATE DESC\n"
                     + "FETCH FIRST 1 ROWS ONLY";
+            System.out.println(selectStr);
             ResultSet resultSet = stmt.executeQuery(selectStr);
             if (resultSet.next()) {
                 content = resultSet.getString("CONTENT");

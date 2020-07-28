@@ -52,5 +52,5 @@ Feature: 72 Lock Manager Screen
       | TSS L1 Supervisor DK group          |
       | TSS L2 Supervisor DK group          |
       | TSS L3 Supervisor DK group          |
-      | [International Units Investigator CN] |
-      | [International Units Investigator GB] |
+      | International Units Investigator CN group |
+      | International Units Investigator GB group |

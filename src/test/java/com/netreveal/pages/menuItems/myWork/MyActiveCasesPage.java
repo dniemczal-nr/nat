@@ -10,55 +10,78 @@ import org.openqa.selenium.support.FindBys;
 import java.util.List;
 
 public class MyActiveCasesPage extends CommonNetRevealPage<MyActiveCasesPage> {
-
     @FindBy(xpath = "//a[contains(@id, \"CaseDetails\")]")
     private WebElement caseDetailsSection;
+
     @FindBy(xpath = "//input[@name=\"CASE_IDENTIFIER\"]")
     private WebElement caseIdTextBox;
+
     @FindBy(xpath = "//select[@name=\"NAME\"]")
     private WebElement caseNameTextBox;
+
     @FindBy(xpath = "//table[contains(@id,\"interactiveListTable\")]/tbody")
     private WebElement casesTable;
+
     @FindBy(xpath = "//input[@name=\"CREATION_TIMESTAMP_FROM\"]")
     private WebElement createdBetweenFrom;
+
     @FindBy(xpath = "//tr[1]/td[contains(@class,'CASE_NAME')]/a")
     private WebElement firstCaseNameInCasesTable;
+
     @FindBy(xpath = "//a[contains(@id, \"LinkedTo\")]")
     private WebElement linkedToLabel;
+
     @FindBy(xpath = "//a[@class=\"minMaxButton\" and @title=\"Maximise\"]")
     private WebElement maximiseButton;
+
     @FindBy(xpath = "//input[contains(@id, 'MyCases_CASEID')]")
     private WebElement myCasesCaseIdFilter;
+
     @FindBy(xpath = "//input[contains(@id, 'MyCases_NAME')]")
     private WebElement myCasesCaseNameFilter;
+
     @FindBy(xpath = "//a[contains(@id,\"interactiveListTable_next\")]")
     private WebElement nextPage;
+
     @FindBy(xpath = "//a[contains(@class, \"next ui-state-disabled\")]")
     private WebElement nextPageDisabled;
+
     @FindBy(xpath = "//a[contains(@id, \"interactiveListTable\")]/span[text()=\"Organization Unit\"]")
     private WebElement orgUnitButtonOnShowHideColumnsList;
+
     @FindBy(xpath = "//select[@name=\"ORGUNIT_ID\" and contains(@id, \"ORGUNIT_ID\")]")
     private WebElement orgUnitDropdown;
+
     @FindBy(xpath = "//input[contains(@class, \"ui-widget\") and contains(@title, \"Organization Unit\")]")
     private WebElement orgUnitTextField;
+
     @FindBys(@FindBy(xpath = "//td[contains(@class,'ORG_UNIT')]"))
     private List<WebElement> orgUnitValuesInCasesTable;
+
     @FindBy(xpath = "//select[contains(@id, \"ORGUNIT_ID\")]")
     private WebElement organizationUnitDropDown;
+
     @FindBy(xpath = "//a[contains(@id,\"interactiveListTable_previous\")]")
     private WebElement previousPage;
+
     @FindBy(xpath = "//div[contains(@id, 'processing')]")
     private WebElement processing;
+
     @FindBy(xpath = "//div[contains(@id,\"interactiveListTable_processing\")]")
     private WebElement processingField;
+
     @FindBy(id = "Search_spanicon")
     private WebElement searchButton;
+
     @FindBy(xpath = "//div[contains(@id,\"outerSection\")][contains(@id,\"CaseFilter\")]")
     private WebElement searchMyCasesSection;
+
     @FindBy(xpath = "//a[contains(@id, \"interactiveListTable\")]/span[text()=\"+/- Columns\"]")
     private WebElement showHideColumnsButton;
+
     @FindBy(xpath = "//select[@name=\"STATUS_ID\"]")
     private WebElement statusDropDown;
+
     @FindBy(xpath = "//select[contains(@id, \"DOMAIN_ID\")]")
     private WebElement typeSubTypeDropDown;
 

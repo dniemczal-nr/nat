@@ -89,9 +89,9 @@ Feature: 54 Customers Screen
       | User                                      | Options             |
       | TSS L2 Investigator DK group            | Nordea Bank Denmark |
       | TSS L2 Trainee DK group                 | Nordea Bank Denmark |
-      | [Sanctions Response Unit Investigator DK] | Nordea Bank Denmark |
-      | [Fraud Investigations Investigator DK]    | Nordea Bank Denmark |
-      | [TSS L3 Sanctions Trainee DK group]       | Nordea Bank Denmark |
+      | Sanctions Response Unit Investigator DK group | Nordea Bank Denmark |
+      | Fraud Response Unit Investigator DK group    | Nordea Bank Denmark |
+      | TSS L3 Sanction Trainee DK group       | Nordea Bank Denmark |
       | TSS L3 Fraud Trainee DK group           | Nordea Bank Denmark |
-      | [International Units Investigator GB]     | Nordea Bank Denmark |
-      | [International Units Investigator CN]     | Nordea Bank Denmark |
+      | International Units Investigator GB group     | Nordea Bank Denmark |
+      | International Units Investigator CN group     | Nordea Bank Denmark |

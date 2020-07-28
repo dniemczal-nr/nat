@@ -90,9 +90,9 @@ Feature: 42 Customer Details Screen
       | User                            |
       | TSS L2 Investigator             |
       | TSS L2 Trainee                  |
-      | [TSS L3 Sanctions Investigator] |
+      | TSS L3 Sanction Investigator |
       | TSS L3 Fraud Investigator       |
-      | [TSS L3 Sanctions Trainee]      |
+      | TSS L3 Sanction Trainee      |
       | TSS L3 Fraud Trainee            |
 
   @EBE000320-1652
@@ -100,9 +100,9 @@ Feature: 42 Customer Details Screen
       | User                                      |
       | TSS L2 Investigator DK group            |
       | TSS L2 Trainee DK group                 |
-      | [Sanctions Response Unit Investigator DK] |
-      | [Fraud Investigations Investigator DK]    |
+      | Sanctions Response Unit Investigator DK group |
+      | Fraud Response Unit Investigator DK group    |
       | TSS L3 Sanction Trainee DK group        |
       | TSS L3 Fraud Trainee DK group           |
-      | [International Units Investigator GB]     |
-      | [International Units Investigator CN]     |
+      | International Units Investigator GB group     |
+      | International Units Investigator CN group     |

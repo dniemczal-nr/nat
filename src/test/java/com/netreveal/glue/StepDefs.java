@@ -3499,25 +3499,25 @@ public class StepDefs {
     @Then("^I assert that \"(.*)\" options are available on Type/Sub-Type dropdown on My Cases screen$")
     public void iAssertThatOptionsAreAvailableOnTypeSubTypeDropdownOnMyCasesScreen(List<String> expectedOptions) {
         myActiveCasesPage = MyActiveCasesPage.initMyActiveCasesPage();
-        assertThat(myActiveCasesPage.getTypeSubtypeOptions()).containsExactly(expectedOptions);
+        assertThat(myActiveCasesPage.getTypeSubtypeOptions()).containsExactlyElementsIn(expectedOptions);
     }
 
     @Then("^I assert that \"(.*)\" options are available on Type/Sub-Type dropdown on Create Case screen$")
     public void iAssertThatOptionsAreAvailableOnTypeSubTypeDropdownOnCreateCaseScreen(List<String> expectedOptions) {
         createCasePage = CreateCasePage.initCreateCasePage();
-        assertThat(createCasePage.getTypeSubtypeOptions()).containsExactly(expectedOptions);
+        assertThat(createCasePage.getTypeSubtypeOptions()).containsExactlyElementsIn(expectedOptions);
     }
 
     @Then("^I assert that \"(.*)\" options are available on Type/Sub-Type dropdown on All Alerts screen$")
     public void iAssertThatOptionsAreAvailableOnTypeSubTypeDropdownOnAllAlertsScreen(List<String> expectedOptions) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        assertThat(allAlertsPage.getTypeSubtypeOptions()).containsExactly(expectedOptions);
+        assertThat(allAlertsPage.getTypeSubtypeOptions()).containsExactlyElementsIn(expectedOptions);
     }
 
     @Then("^I assert that \"(.*)\" options are available on Type/Sub-Type dropdown on All Cases screen$")
     public void iAssertThatOptionsAreAvailableOnTypeSubTypeDropdownOnAllCasesScreen(List<String> expectedOptions) {
         allCasesPage = AllCasesPage.initAllCasesPage();
-        assertThat(allCasesPage.getTypeSubtypeOptions()).containsExactly(expectedOptions);
+        assertThat(allCasesPage.getTypeSubtypeOptions()).containsExactlyElementsIn(expectedOptions);
     }
 
     @When("^I open the first not locked alert from the search results list on Transaction Worklist screen$")

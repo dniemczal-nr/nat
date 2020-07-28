@@ -106,7 +106,7 @@ public class LoginPage extends BasePage<LoginPage> {
         while (!success && tries > 0) {
             fillUsernameAndPassword(username, password);
             loginButton.click();
-            success = wasLoginSuccessful();
+            success = wasLoginSuccessfulThreaded();
             tries -= 1;
         }
         if (!success) {

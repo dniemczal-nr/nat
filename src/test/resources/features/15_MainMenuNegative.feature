@@ -436,7 +436,6 @@ Feature: 15 Main Menu Negative
       | TSS L1 Investigator | Command And Control                        |
       | TSS L1 Investigator | Optimization                               |
       | TSS L1 Investigator | Performance procedures                     |
-      | TSS L1 Investigator | Help                                       |
 
   @SEPAL1Investigator
   @EBE000320-1652
@@ -466,7 +465,6 @@ Feature: 15 Main Menu Negative
       | TSS L1 Investigator DK group | Command And Control                        |
       | TSS L1 Investigator DK group | Optimization                               |
       | TSS L1 Investigator DK group | Performance procedures                     |
-      | [TSS L1 Investigator DK group] | Help                                       |
 
   @SEPAL1Trainee
   @EBE000320-1630
@@ -496,7 +494,6 @@ Feature: 15 Main Menu Negative
       | TSS L1 Trainee | Command And Control                        |
       | TSS L1 Trainee | Optimization                               |
       | TSS L1 Trainee | Performance procedures                     |
-      | TSS L1 Trainee | Help                                       |
 
   @SEPAL1Trainee
   @EBE000320-1652
@@ -526,7 +523,6 @@ Feature: 15 Main Menu Negative
       | [TSS L1 Trainee DK group] | Command And Control                        |
       | [TSS L1 Trainee DK group] | Optimization                               |
       | [TSS L1 Trainee DK group] | Performance procedures                     |
-      | [TSS L1 Trainee DK group] | Help                                       |
 
   @SEPAL1Supervisor
   @EBE000320-1630
@@ -543,7 +539,6 @@ Feature: 15 Main Menu Negative
       | TSS L1 Supervisor | Services Manager                                            |
       | TSS L1 Supervisor | Optimization                                                |
       | TSS L1 Supervisor | Performance procedures                                      |
-      | TSS L1 Supervisor | Help                                                        |
       | TSS L1 Supervisor | My Work->My Alerts                                          |
       | TSS L1 Supervisor | My Work->Get Next Alert                                     |
       | TSS L1 Supervisor | My Work->Get Next TF Alert                                  |
@@ -601,7 +596,6 @@ Feature: 15 Main Menu Negative
       | TSS L1 Supervisor DK group | Services Manager                                            |
       | TSS L1 Supervisor DK group | Optimization                                                |
       | TSS L1 Supervisor DK group | Performance procedures                                      |
-      | TSS L1 Supervisor DK group | Help                                                        |
       | TSS L1 Supervisor DK group | My Work->My Alerts                                          |
       | TSS L1 Supervisor DK group | My Work->Get Next Alert                                     |
       | TSS L1 Supervisor DK group | My Work->Get Next TF Alert                                  |
@@ -661,7 +655,6 @@ Feature: 15 Main Menu Negative
       | TSS L2 Investigator | Command And Control                        |
       | TSS L2 Investigator | Optimization                               |
       | TSS L2 Investigator | Performance procedures                     |
-      | TSS L2 Investigator | Help                                       |
       | TSS L2 Investigator | My Work->My Alerts->Create Alert           |
       | TSS L2 Investigator | My Work->Get Next Alert                    |
       | TSS L2 Investigator | My Work->My Minor Groups                   |
@@ -695,7 +688,6 @@ Feature: 15 Main Menu Negative
       | TSS L2 Investigator DK group | Command And Control                        |
       | TSS L2 Investigator DK group | Optimization                               |
       | TSS L2 Investigator DK group | Performance procedures                     |
-      | TSS L2 Investigator DK group | Help                                       |
       | TSS L2 Investigator DK group | My Work->My Alerts->Create Alert           |
       | TSS L2 Investigator DK group | My Work->Get Next Alert                    |
       | TSS L2 Investigator DK group | My Work->My Minor Groups                   |
@@ -729,7 +721,6 @@ Feature: 15 Main Menu Negative
       | TSS L2 Trainee | Command And Control                        |
       | TSS L2 Trainee | Optimization                               |
       | TSS L2 Trainee | Performance procedures                     |
-      | TSS L2 Trainee | Help                                       |
       | TSS L2 Trainee | My Work->My Alerts->Create Alert           |
       | TSS L2 Trainee | My Work->Get Next Alert                    |
       | TSS L2 Trainee | My Work->My Minor Groups                   |
@@ -763,7 +754,6 @@ Feature: 15 Main Menu Negative
       | TSS L2 Trainee DK group | Command And Control                        |
       | TSS L2 Trainee DK group | Optimization                               |
       | TSS L2 Trainee DK group | Performance procedures                     |
-      | TSS L2 Trainee DK group | Help                                       |
       | TSS L2 Trainee DK group | My Work->My Alerts->Create Alert           |
       | TSS L2 Trainee DK group | My Work->Get Next Alert                    |
       | TSS L2 Trainee DK group | My Work->My Minor Groups                   |
@@ -795,7 +785,6 @@ Feature: 15 Main Menu Negative
       | TSS L2 Supervisor | Services Manager                                            |
       | TSS L2 Supervisor | Optimization                                                |
       | TSS L2 Supervisor | Performance procedures                                      |
-      | TSS L2 Supervisor | Help                                                        |
       | TSS L2 Supervisor | My Work->My Alerts                                          |
       | TSS L2 Supervisor | My Work->Get Next Alert                                     |
       | TSS L2 Supervisor | My Work->Get Next TF Alert                                  |
@@ -850,7 +839,6 @@ Feature: 15 Main Menu Negative
       | TSS L2 Supervisor DK group | Services Manager                                            |
       | TSS L2 Supervisor DK group | Optimization                                                |
       | TSS L2 Supervisor DK group | Performance procedures                                      |
-      | TSS L2 Supervisor DK group | Help                                                        |
       | TSS L2 Supervisor DK group | My Work->My Alerts                                          |
       | TSS L2 Supervisor DK group | My Work->Get Next Alert                                     |
       | TSS L2 Supervisor DK group | My Work->Get Next TF Alert                                  |
@@ -907,7 +895,6 @@ Feature: 15 Main Menu Negative
       | TSS L3 Sanction Investigator | Command And Control                        |
       | TSS L3 Sanction Investigator | Optimization                               |
       | TSS L3 Sanction Investigator | Performance procedures                     |
-      | TSS L3 Sanction Investigator | Help                                       |
       | TSS L3 Sanction Investigator | My Work->My Alerts->Create Alert           |
       | TSS L3 Sanction Investigator | My Work->Get Next Alert                    |
       | TSS L3 Sanction Investigator | My Work->My Minor Groups                   |
@@ -942,7 +929,6 @@ Feature: 15 Main Menu Negative
       | Sanctions Response Unit Investigator DK group | Command And Control                        |
       | Sanctions Response Unit Investigator DK group | Optimization                               |
       | Sanctions Response Unit Investigator DK group | Performance procedures                     |
-      | Sanctions Response Unit Investigator DK group | Help                                       |
       | Sanctions Response Unit Investigator DK group | My Work->My Alerts->Create Alert           |
       | Sanctions Response Unit Investigator DK group | My Work->Get Next Alert                    |
       | Sanctions Response Unit Investigator DK group | My Work->My Minor Groups                   |
@@ -977,7 +963,6 @@ Feature: 15 Main Menu Negative
       | TSS L3 Fraud Investigator | Command And Control                        |
       | TSS L3 Fraud Investigator | Optimization                               |
       | TSS L3 Fraud Investigator | Performance procedures                     |
-      | TSS L3 Fraud Investigator | Help                                       |
       | TSS L3 Fraud Investigator | My Work->My Alerts->Create Alert           |
       | TSS L3 Fraud Investigator | My Work->Get Next Alert                    |
       | TSS L3 Fraud Investigator | My Work->My Minor Groups                   |
@@ -1012,7 +997,6 @@ Feature: 15 Main Menu Negative
       | Fraud Response Unit Investigator DK group | Command And Control                        |
       | Fraud Response Unit Investigator DK group | Optimization                               |
       | Fraud Response Unit Investigator DK group | Performance procedures                     |
-      | Fraud Response Unit Investigator DK group | Help                                       |
       | Fraud Response Unit Investigator DK group | My Work->My Alerts->Create Alert           |
       | Fraud Response Unit Investigator DK group | My Work->Get Next Alert                    |
       | Fraud Response Unit Investigator DK group | My Work->My Minor Groups                   |
@@ -1047,7 +1031,6 @@ Feature: 15 Main Menu Negative
       | TSS L3 Sanction Trainee | Command And Control                        |
       | TSS L3 Sanction Trainee | Optimization                               |
       | TSS L3 Sanction Trainee | Performance procedures                     |
-      | TSS L3 Sanction Trainee | Help                                       |
       | TSS L3 Sanction Trainee | My Work->My Alerts->Create Alert           |
       | TSS L3 Sanction Trainee | My Work->Get Next Alert                    |
       | TSS L3 Sanction Trainee | My Work->My Minor Groups                   |
@@ -1082,7 +1065,6 @@ Feature: 15 Main Menu Negative
       | TSS L3 Sanction Trainee DK group | Command And Control                        |
       | TSS L3 Sanction Trainee DK group | Optimization                               |
       | TSS L3 Sanction Trainee DK group | Performance procedures                     |
-      | TSS L3 Sanction Trainee DK group | Help                                       |
       | TSS L3 Sanction Trainee DK group | My Work->My Alerts->Create Alert           |
       | TSS L3 Sanction Trainee DK group | My Work->Get Next Alert                    |
       | TSS L3 Sanction Trainee DK group | My Work->My Minor Groups                   |
@@ -1117,7 +1099,6 @@ Feature: 15 Main Menu Negative
       | TSS L3 Fraud Trainee | Command And Control                        |
       | TSS L3 Fraud Trainee | Optimization                               |
       | TSS L3 Fraud Trainee | Performance procedures                     |
-      | TSS L3 Fraud Trainee | Help                                       |
       | TSS L3 Fraud Trainee | My Work->My Alerts->Create Alert           |
       | TSS L3 Fraud Trainee | My Work->Get Next Alert                    |
       | TSS L3 Fraud Trainee | My Work->My Minor Groups                   |
@@ -1152,7 +1133,6 @@ Feature: 15 Main Menu Negative
       | TSS L3 Fraud Trainee DK group | Command And Control                        |
       | TSS L3 Fraud Trainee DK group | Optimization                               |
       | TSS L3 Fraud Trainee DK group | Performance procedures                     |
-      | TSS L3 Fraud Trainee DK group | Help                                       |
       | TSS L3 Fraud Trainee DK group | My Work->My Alerts->Create Alert           |
       | TSS L3 Fraud Trainee DK group | My Work->Get Next Alert                    |
       | TSS L3 Fraud Trainee DK group | My Work->My Minor Groups                   |
@@ -1185,7 +1165,6 @@ Feature: 15 Main Menu Negative
       | TSS L3 Supervisor | Services Manager                                            |
       | TSS L3 Supervisor | Optimization                                                |
       | TSS L3 Supervisor | Performance procedures                                      |
-      | TSS L3 Supervisor | Help                                                        |
       | TSS L3 Supervisor | My Work->My Alerts                                          |
       | TSS L3 Supervisor | My Work->Get Next Alert                                     |
       | TSS L3 Supervisor | My Work->Get Next TF Alert                                  |
@@ -1240,7 +1219,6 @@ Feature: 15 Main Menu Negative
       | TSS L3 Supervisor DK group | Services Manager                                            |
       | TSS L3 Supervisor DK group | Optimization                                                |
       | TSS L3 Supervisor DK group | Performance procedures                                      |
-      | TSS L3 Supervisor DK group | Help                                                        |
       | TSS L3 Supervisor DK group | My Work->My Alerts                                          |
       | TSS L3 Supervisor DK group | My Work->Get Next Alert                                     |
       | TSS L3 Supervisor DK group | My Work->Get Next TF Alert                                  |
@@ -1299,7 +1277,6 @@ Feature: 15 Main Menu Negative
       | WLM Manual Screening | Command And Control                        |
       | WLM Manual Screening | Optimization                               |
       | WLM Manual Screening | Performance procedures                     |
-      | WLM Manual Screening | Help                                       |
       | WLM Manual Screening | Watchlist Manager->Lists                   |
       | WLM Manual Screening | Watchlist Manager->Administration          |
       | WLM Manual Screening | Watchlist Manager->Business Areas          |
@@ -1326,7 +1303,6 @@ Feature: 15 Main Menu Negative
       | Watchlist Administrator | Command And Control                                                     |
       | Watchlist Administrator | Optimization                                                            |
       | Watchlist Administrator | Performance procedures                                                  |
-      | Watchlist Administrator | Help                                                                    |
       | Watchlist Administrator | Watchlist Manager->Business Areas                                       |
       | Watchlist Administrator | Watchlist Manager->Ad hoc Lookup                                        |
       | Watchlist Administrator | Watchlist Manager->Match Exclusion                                      |
@@ -1368,7 +1344,6 @@ Feature: 15 Main Menu Negative
       | Match Exclusion Administrator | Command And Control                                              |
       | Match Exclusion Administrator | Optimization                                                     |
       | Match Exclusion Administrator | Performance procedures                                           |
-      | Match Exclusion Administrator | Help                                                             |
       | Match Exclusion Administrator | Watchlist Manager->Business Areas                                |
       | Match Exclusion Administrator | Watchlist Manager->Email Admin Table                             |
       | Match Exclusion Administrator | Watchlist Manager->Lists                                         |
@@ -1405,7 +1380,6 @@ Feature: 15 Main Menu Negative
       | WLM Screening Administrator | Command And Control                                                     |
       | WLM Screening Administrator | Optimization                                                            |
       | WLM Screening Administrator | Performance procedures                                                  |
-      | WLM Screening Administrator | Help                                                                    |
       | WLM Screening Administrator | Watchlist Manager->Lists                                                |
       | WLM Screening Administrator | Watchlist Manager->Administration->ReCalculate BO Screening Flag        |
       | WLM Screening Administrator | Watchlist Manager->Administration->Text Normalization Rule Sets         |
@@ -1432,7 +1406,6 @@ Feature: 15 Main Menu Negative
       | WLM Alert Investigation Administrator | Command And Control                                      |
       | WLM Alert Investigation Administrator | Optimization                                             |
       | WLM Alert Investigation Administrator | Performance procedures                                   |
-      | WLM Alert Investigation Administrator | Help                                                     |
       | WLM Alert Investigation Administrator | Watchlist Manager->Lists                                 |
       | WLM Alert Investigation Administrator | Watchlist Manager->Administration                        |
       | WLM Alert Investigation Administrator | Watchlist Manager->Business Areas                        |
@@ -1476,7 +1449,6 @@ Feature: 15 Main Menu Negative
       | International Units Investigator CN group | Services Manager                                     |
       | International Units Investigator CN group | Optimization                                         |
       | International Units Investigator CN group | Performance procedures                               |
-      | International Units Investigator CN group | Help                                                 |
       | International Units Investigator CN group | My Work->My Alerts->Create Alert                     |
       | International Units Investigator CN group | My Work->Get Next TF Alert                           |
       | International Units Investigator CN group | My Work->My Minor Groups                             |
@@ -1526,7 +1498,6 @@ Feature: 15 Main Menu Negative
       | International Units Investigator GB group | Services Manager                                     |
       | International Units Investigator GB group | Optimization                                         |
       | International Units Investigator GB group | Performance procedures                               |
-      | International Units Investigator GB group | Help                                                 |
       | International Units Investigator GB group | My Work->My Alerts->Create Alert                     |
       | International Units Investigator GB group | My Work->Get Next TF Alert                           |
       | International Units Investigator GB group | My Work->My Minor Groups                             |

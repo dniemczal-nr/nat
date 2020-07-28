@@ -174,29 +174,29 @@ Feature: 51 Create Case Screen
 
   @EBE000320-1630
     Examples:
-      | User                            | Case Name                          | Type/Sub-Type |
-      | TSS L1 Investigator             | TSS L1 Investigator Case           | WLM           |
-      | TSS L1 Trainee                  | TSS L1 Trainee Case                | WLM           |
-      | TSS L2 Investigator             | TSS L2 Investigator Case           | WLM           |
-      | TSS L2 Trainee                  | TSS L2 Trainee Case                | WLM           |
-      | [TSS L3 Sanctions Investigator] | TSS L3 Sanctions Investigator Case | WLM           |
-      | TSS L3 Fraud Investigator       | TSS L3 Fraud Investigator Case     | WLM           |
-      | [TSS L3 Sanctions Trainee]      | TSS L3 Sanctions Trainee Case      | WLM           |
-      | TSS L3 Fraud Trainee            | TSS L3 Fraud Trainee Case          | WLM           |
+      | User                         | Case Name                         | Type/Sub-Type |
+      | TSS L1 Investigator          | TSS L1 Investigator Case          | WLM           |
+      | TSS L1 Trainee               | TSS L1 Trainee Case               | WLM           |
+      | TSS L2 Investigator          | TSS L2 Investigator Case          | WLM           |
+      | TSS L2 Trainee               | TSS L2 Trainee Case               | WLM           |
+      | TSS L3 Sanction Investigator | TSS L3 Sanction Investigator Case | WLM           |
+      | TSS L3 Fraud Investigator    | TSS L3 Fraud Investigator Case    | WLM           |
+      | TSS L3 Sanction Trainee      | TSS L3 Sanction Trainee Case      | WLM           |
+      | TSS L3 Fraud Trainee         | TSS L3 Fraud Trainee Case         | WLM           |
 
   @EBE000320-1652
     Examples:
-      | User                                      | Case Name                                    | Type/Sub-Type |
-      | TSS L1 Investigator DK group            | TSS L1 Investigator Case                     | WLM           |
-      | TSS L1 Trainee DK group                 | TSS L1 Trainee DK group Case                 | WLM           |
-      | TSS L2 Investigator DK group            | TSS L2 Investigator DK Case                  | WLM           |
-      | TSS L2 Trainee DK group                 | TSS L2 Trainee DK Case                       | WLM           |
-      | [Sanctions Response Unit Investigator DK] | Sanctions Response Unit Investigator DK Case | WLM           |
-      | [Fraud Investigations Investigator DK]    | Fraud Response Unit Investigator DK Case     | WLM           |
-      | TSS L3 Sanction Trainee DK group        | TSS L3 Sanction Trainee DK Case              | WLM           |
-      | TSS L3 Fraud Trainee DK group           | TSS L3 Fraud Trainee DK Case                 | WLM           |
-      | [International Units Investigator GB]     | International Units Investigator GB Case     | WLM           |
-      | [International Units Investigator CN]     | International Units Investigator CN Case     | WLM           |
+      | User                                          | Case Name                                    | Type/Sub-Type |
+      | TSS L1 Investigator DK group                  | TSS L1 Investigator Case                     | WLM           |
+      | TSS L1 Trainee DK group                       | TSS L1 Trainee DK group Case                 | WLM           |
+      | TSS L2 Investigator DK group                  | TSS L2 Investigator DK Case                  | WLM           |
+      | TSS L2 Trainee DK group                       | TSS L2 Trainee DK Case                       | WLM           |
+      | Sanctions Response Unit Investigator DK group | Sanctions Response Unit Investigator DK Case | WLM           |
+      | Fraud Response Unit Investigator DK group     | Fraud Response Unit Investigator DK Case     | WLM           |
+      | TSS L3 Sanction Trainee DK group              | TSS L3 Sanction Trainee DK Case              | WLM           |
+      | TSS L3 Fraud Trainee DK group                 | TSS L3 Fraud Trainee DK Case                 | WLM           |
+      | International Units Investigator GB group     | International Units Investigator GB Case     | WLM           |
+      | International Units Investigator CN group     | International Units Investigator CN Case     | WLM           |
 
   @ignore
   @51-4
@@ -213,36 +213,30 @@ Feature: 51 Create Case Screen
     And I log out
 
   @EBE000320-1630
-  @TSSL1Investigator
-  @TSSL1Trainee
-  @TSSL2Investigator
-  @TSSL2Trainee
-  @TSSL3FraudInvestigator
-  @TSSL3SanctionsInvestigator
-  @TSSL3FraudTrainee
-  @TSSL3SanctionsTrainee
     Examples:
-      | User                            | Options                                    |
-      | TSS L1 Investigator             | WLM,Sanctions & PEP,Filtering Transactions |
-      | TSS L1 Trainee                  | WLM,Sanctions & PEP,Filtering Transactions |
-      | TSS L2 Investigator             | WLM,Sanctions & PEP,Filtering Transactions |
-      | TSS L2 Trainee                  | WLM,Sanctions & PEP,Filtering Transactions |
-      | TSS L3 Fraud Investigator       | WLM,Sanctions & PEP,Filtering Transactions |
-      | [TSS L3 Sanctions Investigator] | WLM,Sanctions & PEP,Filtering Transactions |
-      | TSS L3 Fraud Trainee            | WLM,Sanctions & PEP,Filtering Transactions |
-      | [TSS L3 Sanctions Trainee]      | WLM,Sanctions & PEP,Filtering Transactions |
+      | User                         | Options                |
+      | TSS L1 Investigator          | Filtering Transactions |
+      | TSS L1 Trainee               | Filtering Transactions |
+      | TSS L2 Investigator          | Filtering Transactions |
+      | TSS L2 Trainee               | Filtering Transactions |
+      | TSS L3 Fraud Investigator    | Filtering Transactions |
+      | TSS L3 Sanction Investigator | Filtering Transactions |
+      | TSS L3 Fraud Trainee         | Filtering Transactions |
+      | TSS L3 Sanction Trainee      | Filtering Transactions |
 
   @EBE000320-1652
     Examples:
-      | User                         | Options                                    |
-      | [TSSL1Investigator]          | WLM,Sanctions & PEP,Filtering Transactions |
-      | [TSSL1Trainee]               | WLM,Sanctions & PEP,Filtering Transactions |
-      | [TSSL2Investigator]          | WLM,Sanctions & PEP,Filtering Transactions |
-      | [TSSL2Trainee]               | WLM,Sanctions & PEP,Filtering Transactions |
-      | [TSSL3FraudInvestigator]     | WLM,Sanctions & PEP,Filtering Transactions |
-      | [TSSL3SanctionsInvestigator] | WLM,Sanctions & PEP,Filtering Transactions |
-      | [TSSL3FraudTrainee]          | WLM,Sanctions & PEP,Filtering Transactions |
-      | [TSSL3SanctionsTrainee]      | WLM,Sanctions & PEP,Filtering Transactions |
+      | User                                          | Options                |
+      | TSS L1 Investigator DK group                  | Filtering Transactions |
+      | TSS L1 Trainee DK group                       | Filtering Transactions |
+      | TSS L2 Investigator DK group                  | Filtering Transactions |
+      | TSS L2 Trainee DK group                       | Filtering Transactions |
+      | Sanctions Response Unit Investigator DK group | Filtering Transactions |
+      | Fraud Response Unit Investigator DK group     | Filtering Transactions |
+      | TSS L3 Sanction Trainee DK group              | Filtering Transactions |
+      | TSS L3 Fraud Trainee DK group                 | Filtering Transactions |
+      | International Units Investigator GB group     | Filtering Transactions |
+      | International Units Investigator CN group     | Filtering Transactions |
 
   @ignore
   @51-5
@@ -262,14 +256,14 @@ Feature: 51 Create Case Screen
 
   @EBE000320-1652
     Examples:
-      | User                                      | Options             |
-      | TSS L1 Investigator DK group            | Nordea Bank Denmark |
-      | TSS L1 Trainee DK group                 | Nordea Bank Denmark |
-      | TSS L2 Investigator DK group            | Nordea Bank Denmark |
-      | TSS L2 Trainee DK group                 | Nordea Bank Denmark |
-      | [Sanctions Response Unit Investigator DK] | Nordea Bank Denmark |
-      | [Fraud Investigations Investigator DK]    | Nordea Bank Denmark |
-      | [TSS L3 Sanctions Trainee DK group]       | Nordea Bank Denmark |
-      | TSS L3 Fraud Trainee DK group           | Nordea Bank Denmark |
-      | [International Units Investigator GB]     | Nordea Bank Denmark |
-      | [International Units Investigator CN]     | Nordea Bank Denmark |
+      | User                                          | Options             |
+      | TSS L1 Investigator DK group                  | Nordea Bank Denmark |
+      | TSS L1 Trainee DK group                       | Nordea Bank Denmark |
+      | TSS L2 Investigator DK group                  | Nordea Bank Denmark |
+      | TSS L2 Trainee DK group                       | Nordea Bank Denmark |
+      | Sanctions Response Unit Investigator DK group | Nordea Bank Denmark |
+      | Fraud Response Unit Investigator DK group     | Nordea Bank Denmark |
+      | TSS L3 Sanction Trainee DK group              | Nordea Bank Denmark |
+      | TSS L3 Fraud Trainee DK group                 | Nordea Bank Denmark |
+      | International Units Investigator GB group     | Nordea Bank Denmark |
+      | International Units Investigator CN group     | Nordea Bank Denmark |
