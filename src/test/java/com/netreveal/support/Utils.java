@@ -17,10 +17,6 @@ import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
-import java.io.*;
-import java.nio.file.Path;
-import java.time.LocalDate;
-import java.util.*;
 import javax.jms.*;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
@@ -32,6 +28,12 @@ import javax.xml.transform.stream.StreamResult;
 import javax.xml.xpath.XPath;
 import javax.xml.xpath.XPathConstants;
 import javax.xml.xpath.XPathFactory;
+import java.io.*;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.time.LocalDate;
+import java.util.*;
 
 public class Utils extends BasePage<Utils> {
 
@@ -82,7 +84,7 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
-    private void clickActionForElement(WebElement element, String menuElementToWaitFor) {
+    void clickActionForElement(WebElement element, String menuElementToWaitFor) {
         ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();", element);
         Actions action = new Actions(driver);
         action.moveToElement(element).perform();
@@ -387,5 +389,12 @@ public class Utils extends BasePage<Utils> {
     public void debuggingHighlightElement(WebElement element) {
         ((JavascriptExecutor) driver).executeScript("arguments[0].set Attribute(arguments[1], arguments[2])",
                 element, "style", "border: 2px solid yellow; color: yellow; font-weight: bold;");
+    }
+
+    public static String readFileAsString(String fileName)throws Exception
+    {
+        String data = "";
+        data = new String(Files.readAllBytes(Paths.get(fileName)));
+        return data;
     }
 }

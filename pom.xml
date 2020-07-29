@@ -84,7 +84,6 @@
             <artifactId>allure-java-commons</artifactId>
             <version>${allure.version}</version>
         </dependency>
-
         <!-- https://mvnrepository.com/artifact/org.tmatesoft.svnkit/svnkit -->
         <dependency>
             <groupId>org.tmatesoft.svnkit</groupId>
@@ -145,6 +144,31 @@
             <groupId>org.apache.tika</groupId>
             <artifactId>tika-core</artifactId>
             <version>1.20</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.poi</groupId>
+            <artifactId>poi</artifactId>
+            <version>4.1.1</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.poi</groupId>
+            <artifactId>poi-ooxml</artifactId>
+            <version>4.1.1</version>
+        </dependency>
+        <dependency>
+            <groupId>com.oracle</groupId>
+            <artifactId>ojdbc8</artifactId>
+            <version>12.2.0.1</version>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.platform</groupId>
+            <artifactId>junit-platform-commons</artifactId>
+            <version>1.4.0</version>
+        </dependency>
+        <dependency>
+            <groupId>com.hierynomus</groupId>
+            <artifactId>sshj</artifactId>
+            <version>0.27.0</version>
         </dependency>
     </dependencies>
     <repositories>
@@ -247,6 +271,7 @@
                     <usedDependencies>
                         <dependency>io.qameta.allure:allure-cucumber-jvm</dependency>
                         <dependency>info.cukes:cucumber-picocontainer</dependency>
+                        <dependency>org.apache.poi:poi-ooxml</dependency>
                     </usedDependencies>
                 </configuration>
             </plugin>

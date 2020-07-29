@@ -7,6 +7,8 @@ import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
+import static com.util.Config.*;
+
 public class SimpleSupport {
 
     private User user;
@@ -150,5 +152,28 @@ public class SimpleSupport {
     public void setAlertDetails(String type, String value) {
         alertDetails = new AlertDetails();
         alertDetails.setValues(type, value);
+    }
+
+    public static String setUploadDir(String dir) {
+        switch (dir) {
+            case "SMBD acquisition folder":
+                return getIspSmbdAcquisitionFolder();
+            case "ISP Waiting Folder":
+                return getIspWaitingFolder();
+            case "Hortonworks Folder":
+                return getIspHortonworksCbTransactions();
+            case "Hortonworks Ds Folder":
+                return getIspHortonworksDsTransactions();
+            case "Scripts Folder":
+                return getIspHortonworksScripts();
+            case "Ds Scripts Folder":
+                return getIspHortonworksDsScripts();
+            case "SMBD bin directory":
+                return getIspSmbdBinDirectory();
+            case "SWIFT":
+                return getIspQaBatchSwiftMessagesDirectory();
+            default:
+                throw new IllegalArgumentException();
+        }
     }
 }

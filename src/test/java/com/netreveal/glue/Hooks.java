@@ -20,7 +20,7 @@ public class Hooks {
 
     @After
     public void embedScreenshot(Scenario scenario) {
-        if (scenario.isFailed()) {
+        if (scenario.isFailed() && !scenario.getSourceTagNames().contains("@api")) {
             try {
                 byte[] screenshot = ((TakesScreenshot) get().getWebDriver())
                         .getScreenshotAs(OutputType.BYTES);

@@ -6,6 +6,8 @@ public class Constants {
     public static final String appHostnameKey = "application.hostname";
     public static final String appPortKey = "application.port";
     public static final String sQueriesPath = "/com/netreveal/support/queries/";
+    public static final String sLocalDataGenerationPath = "localDataGenerationPath";
+    public static final String sDoneFolderPath = "doneFolderPath";
 
     //Todo
     public static final String sDefaultAppHostname = "10.227.12.182";
@@ -26,7 +28,34 @@ public class Constants {
     public static final String sUserDataAdminPassword = "userDataAdminPassword";
 
     //ISP
+    public static final String sIspQaUsername = "ispQaUsername";
+    public static final String sIspQaPassword = "ispQaPassword";
+    public static final String sIspQaBatchWatchlistDirectory = "ispQaBatchWatchlistDirectory";
+    public static final String sIspQaBatchHostname = "ispQaBatchHostname";
+    public static final String sIspQaUiNorkomLogDirectory = "ispQaUiNorkomLogDirectory";
+    public static final String sIspQaUiHostname = "ispQaUiHostname";
+    public static final String sIspQaBatchSwiftMessagesDirectory = "ispQaBatchSwiftMessagesDirectory";
+    public static final String sIspWaitingFolder = "ispWaitingFolder";
+    public static final String sIspBadFolderPath = "ispBadFolderPath";
+    public static final String sIspHostname = "ispHostname";
+    public static final String sIspDevBatchSwiftMessagesDirectory = "ispDevBatchSwiftMessagesDirectory";
+    public static final String sIspDevBatchSepaMessagesDirectory = "ispDevBatchSepaMessagesDirectory";
+    public static final String sIspSmbdAcquisitionFolder = "ispSmbdAcquisitionFolder";
+    public static final String sIspSmbdBinDirectory = "ispSmbdBinDirectory";
+    public static final String sIspSmbdHostname = "ispSmbdHostname";
+    public static final String sIspSmbdUsername = "ispSmbdUsername";
+    public static final String sIspSmbdPassword = "ispSmbdPassword";
+    public static final String sIspHortonworksScripts = "ispHortonworksScriptsFolder";
+    public static final String sIspHortonworksDsScripts = "ispHortonworksDsScriptsFolder";
+    public static final String sIspSmbdPublicKey = "ispSmbdPublicKey";
+    public static final String sIspHortonworksHostname = "ispHortonworksHostname";
+    public static final String sIspHortonworksCbTransactions = "ispHortonworksCbTransactions";
+    public static final String sIspHortonworksDsTransactions = "ispHortonworksDsTransactions";
+
     public static final String sProjectName = "ProjectName";
+    public static final String sProjectsharePath = "ProjectsharePath";
+    public static final String sProjectshareUsername = "ProjectshareUsername";
+    public static final String sProjectsharePassword = "ProjectsharePassword";
     public static final String sUserDataAmlAnalystUsername = "userDataAmlAnalystUsername";
     public static final String sUserDataAmlOfficerUsername = "userDataAmlOfficerUsername";
     public static final String sUserDataAmlGovernanceUsername = "userDataAmlGovernanceUsername";
