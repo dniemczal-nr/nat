@@ -17,6 +17,11 @@ import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
+import java.io.*;
+import java.nio.file.Path;
+import java.sql.Timestamp;
+import java.time.LocalDate;
+import java.util.*;
 import javax.jms.*;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
@@ -28,12 +33,8 @@ import javax.xml.transform.stream.StreamResult;
 import javax.xml.xpath.XPath;
 import javax.xml.xpath.XPathConstants;
 import javax.xml.xpath.XPathFactory;
-import java.io.*;
 import java.nio.file.Files;
-import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.time.LocalDate;
-import java.util.*;
 
 public class Utils extends BasePage<Utils> {
 
@@ -104,7 +105,7 @@ public class Utils extends BasePage<Utils> {
                 waits.waitForElementToBeClickable(submenuItem);
                 WebElement menuElement = driver.findElement(submenuItem);
                 if (i == menuPath.size() - 1) {  // last menu option must be clicked
-                    ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();", menuElement);
+                    ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", menuElement);
                     waits.waitForElementToBeClickable(menuElement);
                     menuElement.click();
                 } else {
@@ -389,6 +390,21 @@ public class Utils extends BasePage<Utils> {
     public void debuggingHighlightElement(WebElement element) {
         ((JavascriptExecutor) driver).executeScript("arguments[0].set Attribute(arguments[1], arguments[2])",
                 element, "style", "border: 2px solid yellow; color: yellow; font-weight: bold;");
+    }
+
+    public String getTextWithUniqueTimestamp(String text) {
+        Timestamp timestamp = new Timestamp(System.currentTimeMillis());
+        if (text.equals("")) {
+            return timestamp.toString();
+        } else {
+            String result = text + " " + timestamp.toString();
+            return result;
+        }
+    }
+
+    public String getSampleDate() {
+        String date = "30/04/2025 00:00:00";
+        return date;
     }
 
     public static String readFileAsString(String fileName)throws Exception

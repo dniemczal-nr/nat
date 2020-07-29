@@ -13,6 +13,7 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     }
 
     private static final String sHeaderId = "main-content";
+    private static final String sHeaderPath = "//h1";
     private static final String sAlternativeHeaderId = "content";
 
     @FindBy(id = sHeaderId)
@@ -33,6 +34,10 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     public ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     public Utils utils = new Utils();
     public Waits waits = new Waits();
+
+    public String getsHeaderPath() {
+        return sHeaderPath;
+    }
 
     public String getsHeaderId() {
         return sHeaderId;
@@ -70,5 +75,13 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
         getFtsSearchTextBox().clear();
         getFtsSearchTextBox().sendKeys(name);
         getFtsSearchButton().click();
+    }
+
+    public String getPageFooter() {
+        return getFooter().getText();
+    }
+
+    public String getPageHeader() {
+        return getHeader().getText();
     }
 }

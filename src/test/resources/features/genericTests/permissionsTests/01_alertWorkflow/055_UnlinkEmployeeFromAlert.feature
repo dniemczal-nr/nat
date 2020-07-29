@@ -1,0 +1,28 @@
+#mvn clean verify -Dtags="@GEN_055_UnlinkEmployeeFromAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@NetRevealGenericPermissions
+@NetRevealGenericPermissionsAlert
+@GEN_055_UnlinkEmployeeFromAlert
+@ignore
+
+Feature: Permissions - 055 - Alert - Unlink Employee from Alert
+
+  Background:
+    Given I open NetReveal Environment
+
+  Scenario Outline: Checking if user with permissions unlink employee from alert
+    When I log into NetReveal as "<user>" - ISP
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am searching for all alerts on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
+    And I navigate to "Subjects" tab on Alert Details Page
+    And I navigate to "Employees" Tab in Subjects Tab on Alert Details Page
+    And I link Employee if there is no Employee linked in Entities Tab on Alert Details Page
+    And I get first available Employee Name in Employees Tab on Alert Details Page
+    And I unlink first available record on Alert Details Page
+    Then I assert that remembered Employee is not present in Employees Tab on Alert Details Page
+
+    Examples:
+      | user  |
+      | admin |

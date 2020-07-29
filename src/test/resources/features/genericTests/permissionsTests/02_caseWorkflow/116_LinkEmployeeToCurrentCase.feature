@@ -1,0 +1,35 @@
+#mvn clean verify -Dtags="@GEN_116_LinkEmployeeToCurrentCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@NetRevealGenericPermissions
+@NetRevealGenericPermissionsCase
+@GEN_116_LinkEmployeeToCurrentCase
+@ignore
+
+Feature:  Permissions - 116 - Case - Link Employee(s) to Current Case
+
+  Background:
+    Given I open NetReveal Environment
+
+  Scenario Outline: Checking if user with permissions can link employee(s) to current case (mass action)
+    When I log into NetReveal as "<user>" - ISP
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Cases"
+    And I select the first not locked Case on All Cases Page
+    And I am getting Case Name on Case Details Page
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am searching for all alerts on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
+    And I navigate to "Subjects" tab on Alert Details Page
+    And I navigate to "Employees" Tab in Subjects Tab on Alert Details Page
+    And I link Employee to Alert in Employee Section on Alert Details Page
+    And I get first available Employee Name on Alert Details Page
+    And I select first available Employee checkbox on Alert Details Page
+    And I link Employee to current Case on Alert Details Page (Mass Action)
+    And I navigate to "Subjects" tab on Case Details Page
+    And I navigate to "Employees" Tab in Subjects Tab on Case Details Page
+    Then I assert that Employee is linked to Case in Employee Tab on Case Details Page
+
+    Examples:
+      | user  |
+      | admin |

@@ -1,0 +1,31 @@
+#mvn clean verify -Dtags="@GEN_084_LinkACustomerToNewCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@NetRevealGenericPermissions
+@NetRevealGenericPermissionsCase
+@GEN_084_LinkACustomerToNewCase
+@ignore
+
+Feature: Permissions - 084 - Case - Link Customer To New Case
+
+  Background:
+    Given I open NetReveal Environment
+
+  Scenario Outline: Checking if user with permissions can link a customer to new case
+    When I log into NetReveal as "<user>" - ISP
+    And I am on Main Menu
+    And I open menu item: "Back Office->Subjects->Customers"
+    And I am searching for all customers
+    And I get first Customer Name on Customers Page
+    And I select the first available Customer on Customers Page
+    And I navigate to "Cases" tab on Customer Details Page
+    And I link Customer To new Case in Cases tab on Customer Details Page
+    And I navigate to "Subjects" tab on Case Details Page
+    And I navigate to "Customers" Tab in Subjects Tab on Case Details Page
+    Then I assert that remembered Customer is present on Case Details Page
+    When I select remembered Customer on Case Details Page
+    And I navigate to "Cases" tab on Customer Details Page
+    Then I assert that Case with remembered Name is present on Customer Details Page
+
+    Examples:
+      | user  |
+      | admin |
