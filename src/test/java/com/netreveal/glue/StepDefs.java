@@ -42,6 +42,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
+import java.util.stream.Collectors;
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.netreveal.support.ScenarioDataContainer.Property.*;
@@ -102,6 +103,7 @@ public class StepDefs {
     private FreeTextSearchPage freeTextSearchPage;
     private GroupDetailsPage groupDetailsPage;
     private GroupsPage groupsPage;
+    private HomePage homePage;
     private InboxPage inboxPage;
     private LoginPage loginPage;
     private MainMenuPage mainMenuPage;
@@ -128,7 +130,6 @@ public class StepDefs {
     private UserGroupDetailsPage userGroupDetailsPage;
     private UserPage userPage;
     private UserRoleDetailsPage userRoleDetailsPage;
-    private HomePage homePage;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -3439,16 +3440,12 @@ public class StepDefs {
             + " Details screen$")
     public void iAssertThatGeneralDataFieldsAreVisibleInWatchRecordInformationEntrySectionOnWlmSepaAlertDetailsScreen(
             DataTable dataTable) {
-        List<String> sectionElementsList = dataTable.asList(String.class);
         alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
-        assertThat(alertDetailsWlmSepaPage.getListOfWatchRecordInformationEntrySectionGeneralDataFields()
-                .size()).isEqualTo(sectionElementsList.size());
-        SoftAssert sa = new SoftAssert();
-        for (int i = 0; i < sectionElementsList.size(); i++) {
-            sa.assertEquals(alertDetailsWlmSepaPage.getListOfWatchRecordInformationEntrySectionGeneralDataFields()
-                    .get(i).toLowerCase(), sectionElementsList.get(i).toLowerCase());
-        }
-        sa.assertAll();
+        List<String> expectedSectionElements = dataTable.asList(String.class);
+        List<String> sectionElements = alertDetailsWlmSepaPage
+                .getListOfWatchRecordInformationEntrySectionGeneralDataFields();
+        assertThat(sectionElements.size()).isEqualTo(expectedSectionElements.size());
+        assertThat(sectionElements).containsAllIn(expectedSectionElements);
     }
 
     @Then("^I assert that specific data fields are visible in Watch Record Information Entry section on WLM SEPA Alert"
@@ -3457,10 +3454,12 @@ public class StepDefs {
             DataTable dataTable) {
         List<String> sectionElementsList = dataTable.asList(String.class);
         alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
-        for (String field : alertDetailsWlmSepaPage
-                .getListOfWatchRecordInformationEntrySectionSpecificDataFields()) {
-            assertThat(field.toLowerCase()).isIn(sectionElementsList);
-        }
+        assertThat(sectionElementsList).containsAllIn(alertDetailsWlmSepaPage
+                .getListOfWatchRecordInformationEntrySectionSpecificDataFields()
+                .stream()
+                .map(String::toLowerCase)
+                .collect(Collectors.toList())
+        );
     }
 
     @Then("^I assert that bottom Key Actions section is the same as primary Key Actions section on WLM SEPA Alert "
@@ -3492,7 +3491,7 @@ public class StepDefs {
     @Then("^I assert that \"(.*)\" is visible in Complete SEPA Message section on WLM SEPA Alert Details screen$")
     public void iAssertThatIsVisibleInCompleteSepaMessageSectionOnWlmSepaAlertDetailsScreen(String message) {
         alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
-        assertThat(alertDetailsWlmSepaPage.getCompleteSepaMessage()).contains(message);
+        assertThat(alertDetailsWlmSepaPage.getCompleteSwiftMessage()).contains(message);
     }
 
     @Then("^I assert that Outcome section contains following buttons on WLM SEPA Alert Details screen$")

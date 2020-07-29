@@ -19,8 +19,8 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
     @FindBy(xpath = "//div[contains(@id, 'outerSection') and contains(@id, 'KeyActions_Sepa_1')]")
     private WebElement bottomKeyActionsSection;
 
-    @FindBy(xpath = "//div[contains(@id, 'outerSection') and contains(@id, 'CompleteSEPAMessage')]")
-    private WebElement completeSepaMessageSection;
+    @FindBy(xpath = "//div[contains(@id, 'outerSection') and contains(@id, 'CompleteSWIFTMessage')]")
+    private WebElement completeSwiftmessageSection;
 
     @FindBy(xpath = "//div[contains(@id, 'MessageInfo')]//div[@class = 'sectionContent']")
     private WebElement parsedFieldsSection;
@@ -53,8 +53,8 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
         return bottomKeyActionsSection.findElements(By.xpath(".//span"));
     }
 
-    public String getCompleteSepaMessage() {
-        return completeSepaMessageSection.getText();
+    public String getCompleteSwiftMessage() {
+        return completeSwiftmessageSection.getText();
     }
 
     public List<String> getListOfParsedFields() {

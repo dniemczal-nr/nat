@@ -389,6 +389,7 @@ Feature: 7 Open each item from menu
 #      | AML Quality Assurance                  | Group Work->All Minor Groups                                 | EIM: Search Minor Groups           |
 #      | AML Quality Assurance                  | Group Work->All Disclosures                                  | EIM: Search Disclosures            |
 #      | AML Quality Assurance                  | Back Office->Accounts                                        | EIM: Search Accounts               |
+
   @EBE000320-1909
     Examples:
       | User Role             | Page                      | Title                    |

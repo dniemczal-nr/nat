@@ -1115,7 +1115,7 @@ Feature: 20 Alert Details Screen
 #      | AML Read-Only         | qa_aml_read_only         |
   @EBE000320-1934
     Examples:
-      | User Role             | User Name                      |
+      | User Role             | User Name                |
       | AML Quality Assurance | QA_aml_quality_assurance |
 
   @ignore
@@ -1148,8 +1148,8 @@ Feature: 20 Alert Details Screen
 #      | Group CRO Role        |
   @EBE000320-1933
     Examples:
-      | User Role             |
-      | AML Read-Only         |
+      | User Role     |
+      | AML Read-Only |
   @EBE000320-1934
     Examples:
       | User Role             |
@@ -1182,8 +1182,8 @@ Feature: 20 Alert Details Screen
 
     Examples:
       | User Role                    | Status              |
-      | qa_l1_investigator           | L1 Review Requested |
-      | qa_l3_fraud_investigator     | L3 Review Requested |
+#      | qa_l1_investigator           | L1 Review Requested |
+#      | qa_l3_fraud_investigator     | L3 Review Requested |
       | qa_l3_sanctions_investigator | L3 Review Requested |
 
   @ignore
@@ -1213,82 +1213,77 @@ Feature: 20 Alert Details Screen
     And I log out
 
     Examples:
-      | User Role                    | Active/Inactive | Status                  |
-      | qa_l1_investigator           | Active          | L1 New                  |
-      | qa_l1_investigator           | Inactive        | L1 Released             |
-
-      | qa_l1_supervisor             | Active          | L1 New                  |
-      | qa_l1_supervisor             | Active          | L1 Review Requested     |
-      | qa_l1_supervisor             | Inactive        | L1 Released             |
-
-      | qa_l1_trainee                | Active          | L1 New                  |
-      | qa_l1_trainee                | Active          | L1 Review Requested     |
-      | qa_l1_trainee                | Inactive        | L1 Released             |
-
-      | qa_l2_investigator           | Active          | L2 Pending              |
-      | qa_l2_investigator           | Active          | L2 Awaiting Information |
-      | qa_l2_investigator           | Active          | L2 Information Received |
-
-      | qa_l2_supervisor             | Active          | L2 Pending              |
-      | qa_l2_supervisor             | Active          | L2 Awaiting Information |
-      | qa_l2_supervisor             | Active          | L2 Information Received |
-
-      | qa_l2_trainee                | Active          | L2 Pending              |
-      | qa_l2_trainee                | Active          | L2 Awaiting Information |
-      | qa_l2_trainee                | Active          | L2 Information Received |
-
-      | qa_l3_sanctions_investigator | Active          | L3 Pending              |
-      | qa_l3_sanctions_investigator | Active          | L3 Awaiting Information |
-      | qa_l3_sanctions_investigator | Active          | L3 Information Received |
-      | qa_l3_sanctions_investigator | Active          | L3 Awaiting Advice      |
-      | qa_l3_sanctions_investigator | Active          | L3 Advice Received      |
-      | qa_l3_sanctions_investigator | Inactive        | L3 Released             |
-      | qa_l3_sanctions_investigator | Inactive        | L3 Cancelled            |
-      | qa_l3_sanctions_investigator | Inactive        | L3 Frozen               |
-      | qa_l3_sanctions_investigator | Inactive        | L3 Seized               |
-
-      | qa_l3_fraud_investigator     | Active          | L3 Pending              |
-      | qa_l3_fraud_investigator     | Active          | L3 Awaiting Information |
-      | qa_l3_fraud_investigator     | Active          | L3 Information Received |
-      | qa_l3_fraud_investigator     | Active          | L3 Awaiting Advice      |
-      | qa_l3_fraud_investigator     | Active          | L3 Advice Received      |
-      | qa_l3_fraud_investigator     | Inactive        | L3 Released             |
-      | qa_l3_fraud_investigator     | Inactive        | L3 Cancelled            |
-      | qa_l3_fraud_investigator     | Inactive        | L3 Frozen               |
-      | qa_l3_fraud_investigator     | Inactive        | L3 Seized               |
-
-      | qa_l3_sanctions_trainee      | Active          | L3 Pending              |
-      | qa_l3_sanctions_trainee      | Active          | L3 Review Requested     |
-      | qa_l3_sanctions_trainee      | Active          | L3 Awaiting Information |
-      | qa_l3_sanctions_trainee      | Active          | L3 Information Received |
-      | qa_l3_sanctions_trainee      | Active          | L3 Awaiting Advice      |
-      | qa_l3_sanctions_trainee      | Active          | L3 Advice Received      |
-      | qa_l3_sanctions_trainee      | Inactive        | L3 Released             |
-      | qa_l3_sanctions_trainee      | Inactive        | L3 Cancelled            |
-      | qa_l3_sanctions_trainee      | Inactive        | L3 Frozen               |
-      | qa_l3_sanctions_trainee      | Inactive        | L3 Seized               |
-
-      | qa_l3_fraud_trainee          | Active          | L3 Pending              |
-      | qa_l3_fraud_trainee          | Active          | L3 Review Requested     |
-      | qa_l3_fraud_trainee          | Active          | L3 Awaiting Information |
-      | qa_l3_fraud_trainee          | Active          | L3 Information Received |
-      | qa_l3_fraud_trainee          | Active          | L3 Awaiting Advice      |
-      | qa_l3_fraud_trainee          | Active          | L3 Advice Received      |
-      | qa_l3_fraud_trainee          | Inactive        | L3 Released             |
-      | qa_l3_fraud_trainee          | Inactive        | L3 Cancelled            |
-      | qa_l3_fraud_trainee          | Inactive        | L3 Frozen               |
-      | qa_l3_fraud_trainee          | Inactive        | L3 Seized               |
-
-      | qa_l3_supervisor             | Active          | L3 Pending              |
-      | qa_l3_supervisor             | Active          | L3 Review Requested     |
-      | qa_l3_supervisor             | Active          | L3 Awaiting Information |
-      | qa_l3_supervisor             | Active          | L3 Information Received |
-      | qa_l3_supervisor             | Active          | L3 Awaiting Advice      |
-      | qa_l3_supervisor             | Active          | L3 Advice Received      |
-      | qa_l3_supervisor             | Inactive        | L3 Released             |
-      | qa_l3_supervisor             | Inactive        | L3 Cancelled            |
-      | qa_l3_supervisor             | Inactive        | L3 Frozen               |
-      | qa_l3_supervisor             | Inactive        | L3 Seized               |
+      | User Role | Active/Inactive | Status |
+#      | qa_l1_investigator           | Active          | L1 New                  |
+#      | qa_l1_investigator           | Inactive        | L1 Released             |
+#
+#      | qa_l1_supervisor | Active          | L1 New |
+#      | qa_l1_supervisor             | Inactive        | L1 Released             |
+#
+#      | qa_l1_trainee                | Active          | L1 New                  |
+#      | qa_l1_trainee                | Inactive        | L1 Released             |
+#
+#      | qa_l2_investigator           | Active          | L2 Pending              |
+#      | qa_l2_investigator           | Active          | L2 Awaiting Information |
+#      | qa_l2_investigator           | Active          | L2 Information Received |
+#
+#      | qa_l2_supervisor             | Active          | L2 Pending              |
+#      | qa_l2_supervisor             | Active          | L2 Awaiting Information |
+#      | qa_l2_supervisor             | Active          | L2 Information Received |
+#
+#      | qa_l2_trainee                | Active          | L2 Pending              |
+#      | qa_l2_trainee                | Active          | L2 Awaiting Information |
+#      | qa_l2_trainee                | Active          | L2 Information Received |
+#
+#      | qa_l3_sanctions_investigator | Active          | L3 Pending              |
+#      | qa_l3_sanctions_investigator | Active          | L3 Awaiting Information |
+#      | qa_l3_sanctions_investigator | Active          | L3 Information Received |
+#      | qa_l3_sanctions_investigator | Active          | L3 Awaiting Advice      |
+#      | qa_l3_sanctions_investigator | Active          | L3 Advice Received      |
+#      | qa_l3_sanctions_investigator | Inactive        | L3 Released             |
+#      | qa_l3_sanctions_investigator | Inactive        | L3 Cancelled            |
+#      | qa_l3_sanctions_investigator | Inactive        | L3 Frozen               |
+#      | qa_l3_sanctions_investigator | Inactive        | L3 Seized               |
+#
+#      | qa_l3_fraud_investigator     | Active          | L3 Pending              |
+#      | qa_l3_fraud_investigator     | Active          | L3 Awaiting Information |
+#      | qa_l3_fraud_investigator     | Active          | L3 Information Received |
+#      | qa_l3_fraud_investigator     | Active          | L3 Awaiting Advice      |
+#      | qa_l3_fraud_investigator     | Active          | L3 Advice Received      |
+#      | qa_l3_fraud_investigator     | Inactive        | L3 Released             |
+#      | qa_l3_fraud_investigator     | Inactive        | L3 Cancelled            |
+#      | qa_l3_fraud_investigator     | Inactive        | L3 Frozen               |
+#      | qa_l3_fraud_investigator     | Inactive        | L3 Seized               |
+#
+#      | qa_l3_sanctions_trainee      | Active          | L3 Pending              |
+#      | qa_l3_sanctions_trainee      | Active          | L3 Awaiting Information |
+#      | qa_l3_sanctions_trainee      | Active          | L3 Information Received |
+#      | qa_l3_sanctions_trainee      | Active          | L3 Awaiting Advice      |
+#      | qa_l3_sanctions_trainee      | Active          | L3 Advice Received      |
+#      | qa_l3_sanctions_trainee      | Inactive        | L3 Released             |
+#      | qa_l3_sanctions_trainee      | Inactive        | L3 Cancelled            |
+#      | qa_l3_sanctions_trainee      | Inactive        | L3 Frozen               |
+#      | qa_l3_sanctions_trainee      | Inactive        | L3 Seized               |
+#
+#      | qa_l3_fraud_trainee          | Active          | L3 Pending              |
+#      | qa_l3_fraud_trainee          | Active          | L3 Awaiting Information |
+#      | qa_l3_fraud_trainee          | Active          | L3 Information Received |
+#      | qa_l3_fraud_trainee          | Active          | L3 Awaiting Advice      |
+#      | qa_l3_fraud_trainee          | Active          | L3 Advice Received      |
+#      | qa_l3_fraud_trainee          | Inactive        | L3 Released             |
+#      | qa_l3_fraud_trainee          | Inactive        | L3 Cancelled            |
+#      | qa_l3_fraud_trainee          | Inactive        | L3 Frozen               |
+#      | qa_l3_fraud_trainee          | Inactive        | L3 Seized               |
+#
+#      | qa_l3_supervisor             | Active          | L3 Pending              |
+#      | qa_l3_supervisor             | Active          | L3 Awaiting Information |
+#      | qa_l3_supervisor             | Active          | L3 Information Received |
+#      | qa_l3_supervisor             | Active          | L3 Awaiting Advice      |
+#      | qa_l3_supervisor             | Active          | L3 Advice Received      |
+#      | qa_l3_supervisor             | Inactive        | L3 Released             |
+#      | qa_l3_supervisor             | Inactive        | L3 Cancelled            |
+#      | qa_l3_supervisor             | Inactive        | L3 Frozen               |
+#      | qa_l3_supervisor             | Inactive        | L3 Seized               |
 
   @ignore
   @20-29
@@ -1300,14 +1295,14 @@ Feature: 20 Alert Details Screen
   @Positive
   @EBE000320-1631
   Scenario: 20-29 Verify that all the necessary fields are available on Alert Details screen for the Person category
-    Given There is an alert with "WSR200716000000004154" ID in the database
+    Given There is an alert with "WSR200727000000008408" ID in the database
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value                 |
-      | Alert ID               | WSR200716000000004154 |
+      | Alert ID               | WSR200727000000008408 |
       | Created Between (From) | 01/01/2000            |
       | Type/Sub-Type          | WLM                   |
     And I open the first not locked alert from the search results list on All Alerts screen
@@ -1338,14 +1333,15 @@ Feature: 20 Alert Details Screen
       | maiden name          |
       | full name            |
       | suffix               |
-      | original_script_name |
-      | single_string_name   |
+      | original script name |
+      | single string name   |
       | country type         |
       | country              |
       | country              |
       | place of birth       |
       | date of birth        |
       | birth notes          |
+      | date notes           |
     And I am on Main Menu
     And I log out
 
@@ -1359,14 +1355,14 @@ Feature: 20 Alert Details Screen
   @Positive
   @EBE000320-1631
   Scenario: 20-30 Verify that all the necessary fields are available on Alert Details screen for the Entity category
-    Given There is an alert with "WSR200722000000008787" ID in the database
+    Given There is an alert with "WSR200727000000008181" ID in the database
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value                 |
-      | Alert ID               | WSR200722000000008787 |
+      | Alert ID               | WSR200727000000008181 |
       | Created Between (From) | 01/01/2000            |
       | Type/Sub-Type          | WLM                   |
     And I open the first not locked alert from the search results list on All Alerts screen
@@ -1392,12 +1388,14 @@ Feature: 20 Alert Details Screen
       | single string name   |
       | country type         |
       | country              |
-      | doc_id_value         |
-      | doc_id_type          |
-      | doc_id_notes         |
+      | doc id value         |
+      | doc id               |
+      | doc id type          |
+      | doc id notes         |
       | address line         |
       | address city         |
       | address country      |
+      | address url          |
       | address_url          |
     And I am on Main Menu
     And I log out
@@ -1412,37 +1410,37 @@ Feature: 20 Alert Details Screen
   @Positive
   @EBE000320-1631
   Scenario: 20-31 Verify that all the necessary fields are available on Alert Details screen for the Location category
-    Given There is an alert with "WSR200715000000002377" ID in the database
+    Given There is an alert with "WSR200727000000008322" ID in the database
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value                 |
-      | Alert ID               | WSR200715000000002377 |
+      | Alert ID               | WSR200727000000008322 |
       | Created Between (From) | 01/01/2000            |
       | Type/Sub-Type          | WLM                   |
     And I open the first not locked alert from the search results list on All Alerts screen
     Then I assert that general data fields are visible in Watch Record Information Entry section on WLM SEPA Alert Details screen
-      | U Id                                     |
-      | Categorization                           |
-      | Sanctions Lists / Other, Official Lists: |
-      | Names:                                   |
-      | Country:                                 |
-      | Category2                                |
-      | Category3                                |
-      | Active Status                            |
-      | Id Information                           |
-      | Profile Notes                            |
-      | Last Updated Date                        |
+      | U Id:                                   |
+      | Categorization:                         |
+      | Sanctions Lists / Other Official Lists: |
+      | Names:                                  |
+      | Country:                                |
+      | Category2:                              |
+      | Category3:                              |
+      | Active Status:                          |
+      | Id Information:                         |
+      | Profile Notes:                          |
+      | Last Updated Date:                      |
     And I assert that specific data fields are visible in Watch Record Information Entry section on WLM SEPA Alert Details screen
-      | list_definition_name |
-      | since_date           |
-      | to_date              |
+      | list definition name |
+      | since date           |
+      | to date              |
       | type                 |
       | full name            |
-      | original_script_name |
-      | single_string_name   |
+      | original script name |
+      | single string name   |
       | country type         |
       | country              |
     And I am on Main Menu
@@ -1458,39 +1456,39 @@ Feature: 20 Alert Details Screen
   @Positive
   @EBE000320-1631
   Scenario: 20-32 Verify that all the necessary fields are available on Alert Details screen for the Ship category
-    Given There is an alert with "WSR200716000000004166" ID in the database
+    Given There is an alert with "WSR200727000000008423" ID in the database
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value                 |
-      | Alert ID               | WSR200716000000004166 |
+      | Alert ID               | WSR200727000000008423 |
       | Created Between (From) | 01/01/2000            |
       | Type/Sub-Type          | WLM                   |
     And I open the first not locked alert from the search results list on All Alerts screen
     Then I assert that general data fields are visible in Watch Record Information Entry section on WLM SEPA Alert Details screen
-      | U Id                                     |
-      | Categorization                           |
-      | Sanctions Lists / Other, Official Lists: |
-      | Names:                                   |
-      | Vessel Details:                          |
-      | Id Information:                          |
-      | Addresses:                               |
-      | Country:                                 |
-      | Category2:                               |
-      | Category3:                               |
-      | Active Status:                           |
-      | Id Information:                          |
-      | Profile Notes:                           |
-      | Last Updated Date:                       |
+      | U Id:                                   |
+      | Categorization:                         |
+      | Sanctions Lists / Other Official Lists: |
+      | Names:                                  |
+      | Vessel Details:                         |
+      | Id Information:                         |
+      | Addresses:                              |
+      | Country:                                |
+      | Category2:                              |
+      | Category3:                              |
+      | Active Status:                          |
+      | Id Information:                         |
+      | Profile Notes:                          |
+      | Last Updated Date:                      |
     And I assert that specific data fields are visible in Watch Record Information Entry section on WLM SEPA Alert Details screen
-      | list_definition_name |
-      | since_date           |
-      | to_date              |
+      | list definition name |
+      | since date           |
+      | to date              |
       | type                 |
       | full name            |
-      | original_script_name |
+      | original script name |
       | single_string_name   |
       | vessel call sign     |
       | vessel type          |
@@ -1498,15 +1496,21 @@ Feature: 20 Alert Details Screen
       | vessel grt           |
       | vessel owner         |
       | vessel flag          |
-      | doc_id_value         |
-      | doc_id_type          |
-      | doc_id_notes         |
+      | doc id value         |
+      | doc id type          |
+      | doc id notes         |
       | address line         |
       | address city         |
       | address country      |
-      | address_url          |
+      | address url          |
       | country type         |
       | country              |
+      | list_definition_name |
+      | since_date           |
+      | to_date              |
+      | single string name   |
+      | doc id               |
+      | address_url          |
     And I am on Main Menu
     And I log out
 
@@ -1520,47 +1524,52 @@ Feature: 20 Alert Details Screen
   @Positive
   @EBE000320-1631
   Scenario: 20-33 Verify that all the necessary fields are available on Alert Details screen for the Aircraft category
-    Given There is an alert with "WSR200715000000002412" ID in the database
+    Given There is an alert with "WSR200727000000008287" ID in the database
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value                 |
-      | Alert ID               | WSR200715000000002412 |
+      | Alert ID               | WSR200727000000008287 |
       | Created Between (From) | 01/01/2000            |
       | Type/Sub-Type          | WLM                   |
     And I open the first not locked alert from the search results list on All Alerts screen
     Then I assert that general data fields are visible in Watch Record Information Entry section on WLM SEPA Alert Details screen
-      | U Id                                     |
-      | Categorization                           |
-      | Sanctions Lists / Other, Official Lists: |
-      | Names:                                   |
-      | Id Information:                          |
-      | Country:                                 |
-      | Addresses:                               |
-      | Category2                                |
-      | Category3                                |
-      | Active Status                            |
-      | Id Information                           |
-      | Profile Notes                            |
-      | Last Updated Date                        |
+      | U Id:                                   |
+      | Categorization:                         |
+      | Sanctions Lists / Other Official Lists: |
+      | Names:                                  |
+      | Id Information:                         |
+      | Country:                                |
+      | Addresses:                              |
+      | Category2:                              |
+      | Category3:                              |
+      | Active Status:                          |
+      | Id Information:                         |
+      | Profile Notes:                          |
+      | Last Updated Date:                      |
     And I assert that specific data fields are visible in Watch Record Information Entry section on WLM SEPA Alert Details screen
-      | list_definition_name |
-      | since_date           |
-      | to_date              |
+      | list definition_name |
+      | since date           |
+      | to date              |
       | type                 |
       | full name            |
-      | original_script_name |
-      | single_string_name   |
-      | doc_id_value         |
-      | doc_id_type          |
-      | doc_id_notes         |
+      | original script name |
+      | single string name   |
+      | doc id value         |
+      | doc id type          |
+      | doc id notes         |
       | country type         |
       | country              |
       | address line         |
       | address city         |
       | address country      |
+      | address url          |
+      | list_definition_name |
+      | since_date           |
+      | to_date              |
+      | doc id               |
       | address_url          |
     And I am on Main Menu
     And I log out
@@ -1580,10 +1589,11 @@ Feature: 20 Alert Details Screen
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value      |
-      | Created Between (From) | 01/01/2018 |
-      | Data Source            | SWIFT_MX   |
-      | Type/Sub-Type          | WLM        |
+      | field                  | value                |
+      | Created Between (From) | 01/01/2018           |
+      | Data Source            | SWIFT_MX             |
+      | Type/Sub-Type          | WLM                  |
+      | Message ID             | 353z-MsgFieldsIN#p4 |
     And I open the first not locked alert from the search results list on All Alerts screen
     Then I assert that I can see "Parsed Fields" tab on Alert Details screen
     When I go to "Parsed Fields" tab on Alert Details screen
@@ -1598,12 +1608,14 @@ Feature: 20 Alert Details Screen
       | debtor_name                         |
       | debtor_address_line                 |
       | debtor_bic                          |
+      | debtor_bicorbei                     |
       | debtor_account                      |
       | debtor_agent_bic                    |
       | remittance_information_unstructured |
       | ultimate_debtor_name                |
       | ultimate_creditor_name              |
       | value_date                          |
+      | category_purpose_code               |
     And I am on Main Menu
     And I log out
 
