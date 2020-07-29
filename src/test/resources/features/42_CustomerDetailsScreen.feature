@@ -37,7 +37,7 @@ Feature: 42 Customer Details Screen
     And I provide and submit a search criteria on EIM Search Subjects screen:
       | field         | value    |
       | Customer Type | Personal |
-    And I select first matched customer and save its id on EIM Search Subjects screen
+    And I select first matched customer and save its name on EIM Search Subjects screen
     And I linked customer as "Main Subject" on Case Details screen
     And In Key Actions section I click on "Create Disclosure" button on Case Details screen
     And I click on link with text: "Continue"
@@ -45,7 +45,7 @@ Feature: 42 Customer Details Screen
       | field                     | value              |
       | Script                    | Case Narrative     |
       | Explanation / Description | AutoTestDisc[42-1] |
-    Then I can see saved customer id in Main Subject column on Case Details screen
+    Then I can see saved customer name in Customer Name column on Case Details screen
     When I click on link with text: "Subjects"
     And I open the first customer on Case Details screen
     And I click on link with text: "Disclosures"
@@ -53,10 +53,9 @@ Feature: 42 Customer Details Screen
       | Date Filed    |
       | Disclosure ID |
       | Form          |
-      | Main Subject  |
       | Status        |
     And I can see following data in disclosures section on Customer Details screen:
-      | Status         |
-      | Disclosure New |
+      | Status         | Form   |
+      | New Disclosure | NORDEA |
     And I am on Main Menu
     And I log out

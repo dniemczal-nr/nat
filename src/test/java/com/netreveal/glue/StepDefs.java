@@ -2250,11 +2250,11 @@ public class StepDefs {
         caseDetailsPage.linkFirstCustomerAs(linkedAs);
     }
 
-    @Then("^I can see saved customer id in Main Subject column on Case Details screen$")
-    public void iCanSeeSavedCustomerIdInMainSubjectColumnOnCaseDetailsScreen() throws Exception {
+    @Then("^I can see saved customer name in Customer Name column on Case Details screen$")
+    public void iCanSeeSavedCustomerNameInCustomerNameColumnOnCaseDetailsScreen() throws Exception {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.getMainSubjectsOfDisclosures())
-                .contains(caseDetailsPage.scenarioDataContainer.getValue(customerId));
+                .contains(caseDetailsPage.scenarioDataContainer.getValue(customerName));
     }
 
     @When("^I open the first customer on Case Details screen$")
@@ -2569,5 +2569,18 @@ public class StepDefs {
     public void iSeeThatDisclosuresAreInAscOrderByColumnOnMyPreviousDisclosuresScreen(String columnName) {
         eimMyDisclosuresPage = EimMyDisclosuresPage.initEimMyDisclosuresPage();
         assertThat(eimMyDisclosuresPage.isColumnAndValuesInAscOrder(columnName)).isTrue();
+    }
+
+    @Then("^I see the following values in the SAR types dropdown on Create Disclosure screen:$")
+    public void iSeeTheFollowingValuesInTheSARTypesDropdownOnCreateDisclosureScreen(DataTable dataTable) {
+        disclosureNarrativePage = DisclosureNarrativePage.initDisclosureNarrativePage();
+        assertThat(disclosureNarrativePage.getSarTypesOptions())
+                .containsExactlyElementsIn(dataTable.asList(String.class));
+    }
+
+    @When("^I select first matched customer and save its name on EIM Search Subjects screen$")
+    public void iSelectFirstMatchedCustomerAndSaveItsNameOnEIMSearchSubjectsScreen() {
+        eimSearchSubjectsPage = EimSearchSubjectsPage.initEimSearchSubjectsPage();
+        eimSearchSubjectsPage.selectFirstMatchedCustomer();
     }
 }

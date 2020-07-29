@@ -37,7 +37,7 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     @FindBy(xpath = "//table[contains(@id, 'Disclosure')]//tbody")
     private WebElement disclosuresTableBody;
 
-    @FindBy(xpath = "//table[contains(@id, 'Disclosure')]//thead")
+    @FindBy(xpath = "//table[contains(@id, 'Disclosure')]//tr[contains(@id, 'Header')]")
     private WebElement disclosuresTableHead;
 
     public static CustomersPage initCustomersPage() {

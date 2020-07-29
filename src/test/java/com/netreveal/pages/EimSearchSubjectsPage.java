@@ -5,22 +5,19 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
-import static com.netreveal.support.ScenarioDataContainer.Property.customerId;
 import static com.netreveal.support.ScenarioDataContainer.Property.customerName;
 
 public class EimSearchSubjectsPage extends CommonNetRevealPage<EimSearchSubjectsPage> {
-    public static EimSearchSubjectsPage initEimSearchSubjectsPage() {
-        return new EimSearchSubjectsPage().get();
-    }
-
+    @FindBy(xpath = "//table[contains(@id, 'SearchCustomer')]//tbody")
+    private WebElement customerSearchTableBody;
+    @FindBy(xpath = "//select[contains(@id, 'CUSTOMER_TYPE')]")
+    private WebElement customerTypeSelect;
     @FindBy(xpath = "//span[text()='Search']")
     private WebElement searchButton;
 
-    @FindBy(xpath = "//select[contains(@id, 'CUSTOMER_TYPE')]")
-    private WebElement customerTypeSelect;
-
-    @FindBy(xpath = "//table[contains(@id, 'SearchCustomer')]//tbody")
-    private WebElement customerSearchTableBody;
+    public static EimSearchSubjectsPage initEimSearchSubjectsPage() {
+        return new EimSearchSubjectsPage().get();
+    }
 
     public void fillSearchForSubject(EimSearchSubjects eimSearchSubjects) {
         waits.waitForElementVisibility(customerTypeSelect);
@@ -37,8 +34,9 @@ public class EimSearchSubjectsPage extends CommonNetRevealPage<EimSearchSubjects
 
     public void selectFirstMatchedCustomer() {
         waits.waitForElementVisibility(customerSearchTableBody.findElement(By.xpath(".//tr")));
-        scenarioDataContainer.putValue(customerId, customerSearchTableBody
-                .findElement(By.xpath("(//td[contains(@class, 'CUSTOMER_SOURCE')])[1]")).getText());
+        scenarioDataContainer.putValue(customerName, customerSearchTableBody
+                .findElement(By.xpath("(//td[contains(@class, 'SELECT_CUSTOMER')])[1]")).getText()
+                .replace("Select:", ""));
         customerSearchTableBody.findElement(By.xpath(".//tr[1]//a")).click();
     }
 }

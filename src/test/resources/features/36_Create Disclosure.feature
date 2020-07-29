@@ -34,7 +34,6 @@ Feature: 36 Create Disclosure
     Then I see "CFG-20009 - Workflow action completed" success message
     And I can see that case is in status "Under Investigation" on Case Details screen
     When In Key Actions section I click on "Create Disclosure" button on Case Details screen
-    And I click on link with text: "Continue"
     And I cancel creation of disclosure on Create Disclosure screen
     And I click on link with text: "Content"
     And I click on link with text: "Disclosures"
