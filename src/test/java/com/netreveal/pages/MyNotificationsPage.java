@@ -42,4 +42,9 @@ public class MyNotificationsPage extends CommonNetRevealPage<MyNotificationsPage
         waits.waitForElementVisibility(deleteButton);
         return utils.isElementPresent(xpath);
     }
+
+    public void openFirstNotificationThatContainsText(String text) {
+        By xpath = By.xpath("(//td[contains(@class, 'Notification')]/a[contains(text(), '" + text + "')])[1]");
+        waits.waitForElementToBeClickableAndClick(xpath);
+    }
 }

@@ -26,6 +26,9 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     @FindBy(xpath = "//span[text() = 'Mark as Done']")
     private WebElement markAsDoneButton;
 
+    @FindBy(xpath = "//span[text() = 'View All']")
+    private WebElement viewAllButton;
+
     public static HomePage initHomePage() {
         return new HomePage().get();
     }
@@ -36,7 +39,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     }
 
     public int getAmountOfListedNotifications() {
-        waits.waitForElementVisibility(markAsDoneButton);
+        waits.waitForElementVisibility(viewAllButton);
         return listedNotifications.size();
     }
 
@@ -51,5 +54,20 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
                 + "//a[contains(text(), '" + description + "')]");
         List<WebElement> listedTasks = driver.findElements(xpath);
         return listedTasks.size();
+    }
+
+    public int getAmountOfListedNotificationsWithDescription(String text) {
+        waits.waitForElementVisibility(viewAllButton);
+        By xpath = By.xpath("//table[contains(@id, 'CombinedNotificationSection')]//tr[not(contains(@class, 'Header'))]"
+                + "//a[contains(text(), '" + text + "')]");
+        List<WebElement> listedNotifications = driver.findElements(xpath);
+        return listedNotifications.size();
+    }
+
+    public void openNotificationContainsText(String text) {
+        waits.waitForElementVisibility(viewAllButton);
+        By xpath = By.xpath("//table[contains(@id, 'CombinedNotificationSection')]//tr[not(contains(@class, 'Header'))]"
+                + "//a[contains(text(), '" + text + "')]");
+        waits.waitForElementToBeClickableAndClick(xpath);
     }
 }

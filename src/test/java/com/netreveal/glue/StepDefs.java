@@ -28,6 +28,7 @@ import com.netreveal.support.*;
 import com.netreveal.support.pages.MatchExclusionRuleSet;
 import com.netreveal.support.pages.User;
 import cucumber.api.DataTable;
+import cucumber.api.PendingException;
 import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
@@ -119,6 +120,7 @@ public class StepDefs {
     private MyDisclosuresPage myDisclosuresPage;
     private MyNotificationsPage myNotificationsPage;
     private MyTasksDailyViewPage myTasksDailyViewPage;
+    private NotificationDetailsPage notificationDetailsPage;
     private ReloadMatchExclusionConfigurationPage reloadMatchExclusionConfigurationPage;
     private RolesPage rolesPage;
     private SearchEimUserPage searchEimUserPage;
@@ -3576,5 +3578,44 @@ public class StepDefs {
     @When("^I wait here for until new minute starts on Common NetReveal screen$")
     public void iWaitHereForUntilNewMinuteStartsOnCommonNetRevealScreen() throws InterruptedException {
         commonNetRevealPage.waitUntilNewMinuteStarts();
+    }
+
+    @Then("^I assert that notification with text \"(.*)\" is present on my Home Page screen$")
+    public void iAssertThatNotificationWithTextIsPresentOnMyHomePageScreen(String text) {
+        homePage = HomePage.initHomePage();
+        assertThat(homePage.getAmountOfListedNotificationsWithDescription(text)).isGreaterThan(0);
+    }
+
+    @When("^I go to details of notification with text \"(.*)\" on my Home Page screen$")
+    public void iGoToDetailsOfNotificationWithTextOnMyHomePageScreen(String text) {
+        homePage = HomePage.initHomePage();
+        homePage.openNotificationContainsText(text);
+    }
+
+    @Then("^I assert that status of the notification is \"(.*)\" on Notification Details screen$")
+    public void iAssertThatStatusOfTheNotificationIsNotificationStatusOnNotificationDetailsScreen() {
+        notificationDetailsPage = NotificationDetailsPage.initNotificationDetailsPage();
+        assertThat(notificationDetailsPage.getNotificationStatus()).isEqualTo("Unread");
+    }
+
+    @When("^I click on notification with text \"(.*)\" on My Notifications screen$")
+    public void iClickOnNotificationWithTextOnMyNotificationsScreen(String text) {
+        myNotificationsPage = MyNotificationsPage.initMyNotificationsPage();
+        myNotificationsPage.openFirstNotificationThatContainsText(text);
+    }
+
+    @Then("^I assert that status of notification with text \"(.*)\" is \"(.*)\" on Notification Details screen$")
+    public void iAssertThatStatusOfNotificationWithTextIsOnNotificationDetailsScreen(String text, String status) {
+        notificationDetailsPage = NotificationDetailsPage.initNotificationDetailsPage();
+        assertThat(notificationDetailsPage.getStatusOfFirstNotificationWithText(text)).isEqualTo(status);
+    }
+
+    @When("^I select all notifications and click on \"(.*)\" mass action button on My Notifications screen$")
+    public void iSelectAllNotificationsAndClickOnMassActionButtonOnMyNotificationsScreen(String arg0) {
+
+    }
+
+    @When("^I select all notifications and click on Delete button on My Notifications screen$")
+    public void iSelectAllNotificationsAndClickOnDeleteButtonOnMyNotificationsScreen() {
     }
 }
