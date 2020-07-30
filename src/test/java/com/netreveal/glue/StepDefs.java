@@ -3,9 +3,9 @@ package com.netreveal.glue;
 import com.netreveal.pages.*;
 import com.netreveal.pages.other.*;
 import com.netreveal.support.SimpleSupport;
-import cucumber.api.java.en.Given;
-import cucumber.api.java.en.Then;
-import cucumber.api.java.en.When;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.util.Config.getLoginURL;
@@ -26,8 +26,7 @@ public class StepDefs {
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
-        loginPage = LoginPage.initLoginPage();
-        loginPage = loginPage.get().open(getLoginURL());
+        loginPage = LoginPage.open(getLoginURL());
     }
 
     @Then("^I am on the NetReveal LoginPage$")

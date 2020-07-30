@@ -11,8 +11,8 @@ import com.netreveal.pages.other.CardDetailsPage;
 import com.netreveal.pages.other.CustomerDetailsPage;
 import com.netreveal.pages.other.EmployeeDetailsPage;
 import com.netreveal.pages.other.TransactionDetailsPage;
-import cucumber.api.java.en.Then;
-import cucumber.api.java.en.When;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
 
 import static com.google.common.truth.Truth.assertThat;
 

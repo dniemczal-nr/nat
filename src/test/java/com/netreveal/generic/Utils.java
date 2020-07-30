@@ -1,4 +1,4 @@
-package com.netreveal.generic.support;
+package com.netreveal.generic;
 
 import com.frameworkium.core.ui.pages.BasePage;
 import com.ibm.msg.client.jms.JmsConnectionFactory;

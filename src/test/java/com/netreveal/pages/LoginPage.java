@@ -58,11 +58,7 @@ public class LoginPage extends BasePage<LoginPage> {
         usernameFieldIsp.sendKeys(username);
     }
 
-    public static LoginPage initLoginPage() {
-        return new LoginPage();
-    }
-
-    public LoginPage open(String website) {
+    public static LoginPage open(String website) {
         return new LoginPage().get(website);
     }
 

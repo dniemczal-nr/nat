@@ -1,0 +1,115 @@
+[
+  {
+    "line": 7,
+    "elements": [
+      {
+        "line": 9,
+        "name": "",
+        "description": "",
+        "type": "background",
+        "keyword": "Background",
+        "steps": [
+          {
+            "result": {
+              "error_message": "java.lang.NullPointerException\r\n\tat com.frameworkium.core.ui.UITestLifecycle.getWebDriver(UITestLifecycle.java:138)\r\n\tat com.frameworkium.core.ui.pages.BasePage.\u003cinit\u003e(BasePage.java:28)\r\n\tat com.netreveal.pages.LoginPage.\u003cinit\u003e(LoginPage.java:10)\r\n\tat com.netreveal.pages.LoginPage.open(LoginPage.java:62)\r\n\tat com.netreveal.glue.StepDefs.iOpenNetRevealEnvironment(StepDefs.java:29)\r\n\tat ✽.I open NetReveal Environment(file:src/test/resources/features/sanityTests/CheckLogin.feature:10)\r\n",
+              "duration": 15182848,
+              "status": "failed"
+            },
+            "line": 10,
+            "name": "I open NetReveal Environment",
+            "match": {
+              "location": "StepDefs.iOpenNetRevealEnvironment()"
+            },
+            "keyword": "Given "
+          }
+        ]
+      },
+      {
+        "start_timestamp": "2020-07-29T14:43:24.991Z",
+        "line": 19,
+        "name": "A test for NetReveal Login and Logout",
+        "description": "",
+        "id": "netreveal-login-permission-procedure-tests-per-user;a-test-for-netreveal-login-and-logout;;2",
+        "type": "scenario",
+        "keyword": "Scenario Outline",
+        "steps": [
+          {
+            "result": {
+              "duration": 7384,
+              "status": "skipped"
+            },
+            "line": 14,
+            "name": "I log into NetReveal as \"admin\"",
+            "match": {
+              "arguments": [
+                {
+                  "val": "admin",
+                  "offset": 25
+                }
+              ],
+              "location": "StepDefs.iLogIntoNetRevealAs(String)"
+            },
+            "keyword": "When "
+          },
+          {
+            "result": {
+              "duration": 1641,
+              "status": "skipped"
+            },
+            "line": 15,
+            "name": "I am on Main Menu",
+            "match": {
+              "location": "StepDefs.iAmOnMainMenu()"
+            },
+            "keyword": "And "
+          }
+        ],
+        "tags": [
+          {
+            "name": "@NetReveal"
+          },
+          {
+            "name": "@NetRevealIsp"
+          },
+          {
+            "name": "@Sanity"
+          },
+          {
+            "name": "@LoginPermissionPerUserISP"
+          }
+        ]
+      }
+    ],
+    "name": "NetReveal login permission procedure tests per user",
+    "description": "",
+    "id": "netreveal-login-permission-procedure-tests-per-user",
+    "keyword": "Feature",
+    "uri": "file:src/test/resources/features/sanityTests/CheckLogin.feature",
+    "tags": [
+      {
+        "name": "@NetReveal",
+        "type": "Tag",
+        "location": {
+          "line": 3,
+          "column": 1
+        }
+      },
+      {
+        "name": "@NetRevealIsp",
+        "type": "Tag",
+        "location": {
+          "line": 4,
+          "column": 1
+        }
+      },
+      {
+        "name": "@Sanity",
+        "type": "Tag",
+        "location": {
+          "line": 5,
+          "column": 1
+        }
+      }
+    ]
+  }
+]

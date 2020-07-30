@@ -1,12 +1,11 @@
 package com.netreveal.generic;
 
 import com.frameworkium.core.ui.pages.BasePage;
-import cucumber.api.java.en.And;
+import io.cucumber.java.en.When;
 
 import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.List;
-
 
 public class ProjectWorklowActions extends BasePage<ProjectWorklowActions> {
 
@@ -31,9 +30,7 @@ public class ProjectWorklowActions extends BasePage<ProjectWorklowActions> {
         return projectActionsList.contains(actionName);
     }
 
-
-
-    @And("^I run Confirm action with reason: \"([^\"]*)\", PEP type: \"([^\"]*)\", on lists: \"([^\"]*)\" and comment: \"([^\"]*)\"$")
+    @When("^I run Confirm action with reason: \"([^\"]*)\", PEP type: \"([^\"]*)\", on lists: \"([^\"]*)\" and comment: \"([^\"]*)\"$")
     public void iRunConfirmWorkflowAction(String reason, String PEPType, String lists, String comment) throws Throwable {
         genericStep.iClickButtonWithLabel(ACTION_CONFIRM);
         genericStep.iSelectValueFromDropdownListWithName(reason,"REASON_CODE");
@@ -46,14 +43,13 @@ public class ProjectWorklowActions extends BasePage<ProjectWorklowActions> {
         genericStep.iClickButtonWithLabel("Save");
     }
 
-    @And("^I run Confirm action with reason: \"([^\"]*)\" and comment: \"([^\"]*)\"$")
+    @When("^I run Confirm action with reason: \"([^\"]*)\" and comment: \"([^\"]*)\"$")
     public void iRunConfirmWorkflowAction(String reason, String comment) throws Throwable {
         iRunConfirmWorkflowAction(reason,"","", comment);
 
     }
 
-
-    @And("^I run project action: \"([^\"]*)\" with reason: \"([^\"]*)\" and comment: \"([^\"]*)\"$")
+    @When("^I run project action: \"([^\"]*)\" with reason: \"([^\"]*)\" and comment: \"([^\"]*)\"$")
     public void iRunWorkflowActionWithReasonAndComment(String actionName, String reason, String comment) throws Throwable {
             switch (actionName) {
                 case ACTION_CONFIRM:
@@ -61,6 +57,4 @@ public class ProjectWorklowActions extends BasePage<ProjectWorklowActions> {
                     break;
             }
     }
-
-
 }
