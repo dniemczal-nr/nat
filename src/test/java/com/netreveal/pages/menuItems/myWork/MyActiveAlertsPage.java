@@ -162,6 +162,9 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
     @FindBys(@FindBy(xpath = "//td[contains(@class,'ORGUNIT')]"))
     private List<WebElement> orgUnitValuesInAlertsTable;
 
+    @FindBy(xpath = "//select[contains(@id, 'REASON_GROUP')]")
+    private WebElement checksDropdown;
+
     public static MyActiveAlertsPage initMyActiveAlertsPage() {
         return new MyActiveAlertsPage().get();
     }
@@ -469,5 +472,18 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
         openSupplementaryAttributesSection();
         waits.waitForElementVisibility(organizationUnitDropdown);
         return utils.getDropdownOptionsAsStrings(organizationUnitDropdown, (option) -> !option.isEmpty());
+    }
+
+    public List<String> getChecksDropdownOptions() {
+        utils.maximiseSection(searchMyAlertsSection);
+        openSupplementaryAttributesSection();
+        waits.waitForElementVisibility(checksDropdown);
+        return utils.getDropdownOptionsAsStrings(checksDropdown, (option) -> !option.isEmpty());
+    }
+
+    public boolean isAnyAlertDisplayed() {
+        utils.waitForTableProcessingToFinish();
+        waits.waitForElementVisibility(alertsTable);
+        return utils.isElementPresent(By.xpath("//tr[1]/td[contains(@class, 'ALERT_IDENTIFIER')]/a"));
     }
 }

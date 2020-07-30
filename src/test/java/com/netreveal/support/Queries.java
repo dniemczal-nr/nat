@@ -644,12 +644,31 @@ public class Queries {
                     + "AND TYPE like '%SWIFT-MX%" + queue + "%'\n"
                     + "order by ALERT_DATE DESC\n"
                     + "FETCH FIRST 1 ROWS ONLY";
-            System.out.println(selectStr);
             ResultSet resultSet = stmt.executeQuery(selectStr);
             if (resultSet.next()) {
-                content = resultSet.getString("CONTENT");
+                if (resultSet.getObject("CONTENT_LARGESTRING_ID") != null) {
+                    content = getContentFromLargeString(resultSet.getInt("CONTENT_LARGESTRING_ID"));
+                } else {
+                    content = resultSet.getString("CONTENT");
+                }
             }
             return content;
+        }
+    }
+
+    private static String getContentFromLargeString(int contentLargestringId) throws SQLException {
+        try (Connection connection = DatabaseConnection.getConnection()) {
+            String selectStr = "SELECT * FROM LARGESTRING_PART \n"
+                    + "WHERE LARGESTRING_PART.LARGESTRING_ID = " + contentLargestringId + "\n"
+                    + "ORDER BY LARGESTRING_PART.PART_NUMBER";
+            Statement stmt = connection.createStatement();
+            System.out.println(selectStr);
+            ResultSet resultSet = stmt.executeQuery(selectStr);
+            StringBuilder largeString = new StringBuilder();
+            while (resultSet.next()) {
+                largeString.append(resultSet.getString("PART_VALUE"));
+            }
+            return largeString.toString();
         }
     }
 
@@ -725,9 +744,26 @@ public class Queries {
                     + "ORDER BY bi.START_TIME\n";
             ResultSet resultSet = stmt.executeQuery(strSelect);
             while (resultSet.next()) {
-                contents.add(resultSet.getString("CONTENT"));
+                if (resultSet.getObject("CONTENT_LARGESTRING_ID") != null) {
+                    contents.add(getContentFromLargeString(resultSet.getInt("CONTENT_LARGESTRING_ID")));
+                } else {
+                    contents.add(resultSet.getString("CONTENT"));
+                }
             }
         }
         return contents;
     }
+
+    public static Map<String, String> getSwiftMxMessageMap(String messageId) throws SQLException {
+        try (Connection connection = DatabaseConnection.getConnection()) {
+            Statement stmt = connection.createStatement();
+            String strSelect = "SELECT * FROM DATA_SOURCE_SWIFT_MX\n"
+                    + "WHERE MESSAGE_ID like '" + messageId + "'\n"
+                    + "ORDER BY DATA_SOURCE_SWIFT_MX.UPDATE_DATE desc\n"
+                    + "FETCH FIRST 1 ROWS ONLY";
+            ResultSet resultSet = stmt.executeQuery(strSelect);
+            return resultSetToMaps(resultSet).get(0);
+        }
+    }
+
 }

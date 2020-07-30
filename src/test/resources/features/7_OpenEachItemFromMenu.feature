@@ -727,24 +727,24 @@ Feature: 7 Open each item from menu
   @SEPAL3FraudInvestigator
     Examples:
       | User                                       | Page                                      | Title                      |
-      | Fraud Investigations Investigator DK group | Change Password                           | Change Password            |
-      | Fraud Investigations Investigator DK group | My Work->Home                             | EIM                        |
-      | Fraud Investigations Investigator DK group | My Work->My Alerts->My Active Alerts      | EIM: My Alerts             |
-      | Fraud Investigations Investigator DK group | My Work->My Cases->My Active Cases        | EIM: My Cases              |
-      | Fraud Investigations Investigator DK group | My Work->My Cases->Create Case            | EIM: Create Case           |
-      | Fraud Investigations Investigator DK group | Group Work->All Alerts                    | EIM: Search Alerts         |
-      | Fraud Investigations Investigator DK group | Group Work->All Cases                     | EIM: Search All Cases      |
-      | Fraud Investigations Investigator DK group | Group Work->Transaction Worklist          | EIM: Transaction Worklist  |
-      | Fraud Investigations Investigator DK group | Group Work->All Screening Batches         | EIM: All Screening Batches |
-      | Fraud Investigations Investigator DK group | Group Work->All Cases                     | EIM: Search All Cases      |
-      | Fraud Investigations Investigator DK group | My Work->My Tasks->Daily View             | EIM: My Tasks              |
-      | Fraud Investigations Investigator DK group | My Work->My Tasks->Weekly View            | EIM: My Tasks              |
-      | Fraud Investigations Investigator DK group | My Work->My Tasks->Overdue                | EIM: My Tasks              |
-      | Fraud Investigations Investigator DK group | My Work->My Notifications->Inbox          | EIM: Notifications         |
-      | Fraud Investigations Investigator DK group | My Work->My Notifications->Sent Items     | EIM: Notifications         |
-      | Fraud Investigations Investigator DK group | My Work->My Notifications->Deleted Items  | EIM: Notifications         |
-      | Fraud Investigations Investigator DK group | Back Office->Subjects->Customers          | EIM: Search Subjects       |
-      | Fraud Investigations Investigator DK group | Back Office->Subjects->Associated Parties | EIM: Search Subjects       |
+      | Fraud Response Unit Investigator DK group | Change Password                           | Change Password            |
+      | Fraud Response Unit Investigator DK group | My Work->Home                             | EIM                        |
+      | Fraud Response Unit Investigator DK group | My Work->My Alerts->My Active Alerts      | EIM: My Alerts             |
+      | Fraud Response Unit Investigator DK group | My Work->My Cases->My Active Cases        | EIM: My Cases              |
+      | Fraud Response Unit Investigator DK group | My Work->My Cases->Create Case            | EIM: Create Case           |
+      | Fraud Response Unit Investigator DK group | Group Work->All Alerts                    | EIM: Search Alerts         |
+      | Fraud Response Unit Investigator DK group | Group Work->All Cases                     | EIM: Search All Cases      |
+      | Fraud Response Unit Investigator DK group | Group Work->Transaction Worklist          | EIM: Transaction Worklist  |
+      | Fraud Response Unit Investigator DK group | Group Work->All Screening Batches         | EIM: All Screening Batches |
+      | Fraud Response Unit Investigator DK group | Group Work->All Cases                     | EIM: Search All Cases      |
+      | Fraud Response Unit Investigator DK group | My Work->My Tasks->Daily View             | EIM: My Tasks              |
+      | Fraud Response Unit Investigator DK group | My Work->My Tasks->Weekly View            | EIM: My Tasks              |
+      | Fraud Response Unit Investigator DK group | My Work->My Tasks->Overdue                | EIM: My Tasks              |
+      | Fraud Response Unit Investigator DK group | My Work->My Notifications->Inbox          | EIM: Notifications         |
+      | Fraud Response Unit Investigator DK group | My Work->My Notifications->Sent Items     | EIM: Notifications         |
+      | Fraud Response Unit Investigator DK group | My Work->My Notifications->Deleted Items  | EIM: Notifications         |
+      | Fraud Response Unit Investigator DK group | Back Office->Subjects->Customers          | EIM: Search Subjects       |
+      | Fraud Response Unit Investigator DK group | Back Office->Subjects->Associated Parties | EIM: Search Subjects       |
 
   @EBE000320-1630
   @SEPAL3SanctionTrainee
@@ -968,7 +968,7 @@ Feature: 7 Open each item from menu
       | International Units Investigator CN group | My Work->Home                                | EIM                                           |
       | International Units Investigator CN group | My Work->My Alerts->My Active Alerts         | EIM: My Alerts                                |
       | International Units Investigator CN group | My Work->My Cases->My Active Cases           | EIM: My Cases                                 |
-      | International Units Investigator CN group | My Work->My Cases->Create Case               | EIM: Create Cases                             |
+      | International Units Investigator CN group | My Work->My Cases->Create Case               | EIM: Create Case                             |
       | International Units Investigator CN group | Group Work->All Alerts                       | EIM: Search Alerts                            |
       | International Units Investigator CN group | Group Work->All Cases                        | EIM: Search All Cases                         |
       | International Units Investigator CN group | Group Work->Transaction Worklist             | EIM: Transaction Worklist                     |
@@ -1002,7 +1002,7 @@ Feature: 7 Open each item from menu
       | International Units Investigator GB group | My Work->Home                                | EIM                                           |
       | International Units Investigator GB group | My Work->My Alerts->My Active Alerts         | EIM: My Alerts                                |
       | International Units Investigator GB group | My Work->My Cases->My Active Cases           | EIM: My Cases                                 |
-      | International Units Investigator GB group | My Work->My Cases->Create Case               | EIM: Create Cases                             |
+      | International Units Investigator GB group | My Work->My Cases->Create Case               | EIM: Create Case                             |
       | International Units Investigator GB group | Group Work->All Alerts                       | EIM: Search Alerts                            |
       | International Units Investigator GB group | Group Work->All Cases                        | EIM: Search All Cases                         |
       | International Units Investigator GB group | Group Work->Transaction Worklist             | EIM: Transaction Worklist                     |

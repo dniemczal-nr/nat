@@ -160,7 +160,7 @@ Feature: 49 All Cases Screen
       | TSS L2 Investigator           | Filtering Transactions |
       | TSS L2 Trainee                | Filtering Transactions |
       | TSS L3 Fraud Investigator     | Filtering Transactions |
-      | TSS L3 Sanctions Investigator | Filtering Transactions |
+      | TSS L3 Sanction Investigator | Filtering Transactions |
       | TSS L3 Fraud Trainee          | Filtering Transactions |
       | TSS L3 Sanctions Trainee      | Filtering Transactions |
 

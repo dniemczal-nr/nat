@@ -174,15 +174,15 @@ Feature: 51 Create Case Screen
 
   @EBE000320-1630
     Examples:
-      | User                         | Case Name                         | Type/Sub-Type |
-      | TSS L1 Investigator          | TSS L1 Investigator Case          | WLM           |
-      | TSS L1 Trainee               | TSS L1 Trainee Case               | WLM           |
-      | TSS L2 Investigator          | TSS L2 Investigator Case          | WLM           |
-      | TSS L2 Trainee               | TSS L2 Trainee Case               | WLM           |
-      | TSS L3 Sanction Investigator | TSS L3 Sanction Investigator Case | WLM           |
-      | TSS L3 Fraud Investigator    | TSS L3 Fraud Investigator Case    | WLM           |
-      | TSS L3 Sanction Trainee      | TSS L3 Sanction Trainee Case      | WLM           |
-      | TSS L3 Fraud Trainee         | TSS L3 Fraud Trainee Case         | WLM           |
+      | User                         | Case Name                         | Type/Sub-Type          |
+      | TSS L1 Investigator          | TSS L1 Investigator Case          | Filtering Transactions |
+      | TSS L1 Trainee               | TSS L1 Trainee Case               | Filtering Transactions |
+      | TSS L2 Investigator          | TSS L2 Investigator Case          | Filtering Transactions |
+      | TSS L2 Trainee               | TSS L2 Trainee Case               | Filtering Transactions |
+      | TSS L3 Sanction Investigator | TSS L3 Sanction Investigator Case | Filtering Transactions |
+      | TSS L3 Fraud Investigator    | TSS L3 Fraud Investigator Case    | Filtering Transactions |
+      | TSS L3 Sanction Trainee      | TSS L3 Sanction Trainee Case      | Filtering Transactions |
+      | TSS L3 Fraud Trainee         | TSS L3 Fraud Trainee Case         | Filtering Transactions |
 
   @EBE000320-1652
     Examples:

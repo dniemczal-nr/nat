@@ -145,7 +145,6 @@ Feature: 63 Transaction Worklist Screen
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Group Work->Transaction Worklist"
-    And I search transactions by alert date from: "01/01/2010" on the Transaction Worklist screen
     And I open the first not locked alert from the search results list on Transaction Worklist screen
     Then I assert that I do not see any error or warning message
     And I am on Main Menu
@@ -153,27 +152,27 @@ Feature: 63 Transaction Worklist Screen
 
   @EBE000320-1630
     Examples:
-      | User                            |
-      | TSS L1 Investigator             |
-      | TSS L1 Trainee                  |
-      | TSS L2 Investigator             |
-      | TSS L2 Trainee                  |
-      | TSS L3 Sanctions Investigator |
-      | TSS L3 Fraud Investigator       |
-      | TSS L3 Sanctions Trainee      |
-      | TSS L3 Fraud Trainee            |
+      | User                         |
+      | TSS L1 Investigator          |
+      | TSS L1 Trainee               |
+      | TSS L2 Investigator          |
+      | TSS L2 Trainee               |
+      | TSS L3 Sanction Investigator |
+      | TSS L3 Fraud Investigator    |
+      | TSS L3 Sanctions Trainee     |
+      | TSS L3 Fraud Trainee         |
 
   @EBE000320-1652
     Examples:
-      | User                                      |
-      | TSS L1 Investigator DK group            |
-      | TSS L1 Trainee DK group                 |
-      | TSS L2 Investigator DK group            |
-      | TSS L2 Trainee DK group                 |
+      | User                                          |
+      | TSS L1 Investigator DK group                  |
+      | TSS L1 Trainee DK group                       |
+      | TSS L2 Investigator DK group                  |
+      | TSS L2 Trainee DK group                       |
       | Sanctions Response Unit Investigator DK group |
-      | Fraud Response Unit Investigator DK group    |
-      | TSS L3 Sanction Trainee DK group        |
-      | TSS L3 Fraud Trainee DK group           |
+      | Fraud Response Unit Investigator DK group     |
+      | TSS L3 Sanction Trainee DK group              |
+      | TSS L3 Fraud Trainee DK group                 |
       | International Units Investigator GB group     |
       | International Units Investigator CN group     |
 
@@ -195,14 +194,14 @@ Feature: 63 Transaction Worklist Screen
 
   @EBE000320-1652
     Examples:
-      | User                                      |
-      | TSS L1 Investigator DK group            |
-      | TSS L1 Trainee DK group                 |
-      | TSS L2 Investigator DK group            |
-      | TSS L2 Trainee DK group                 |
+      | User                                          |
+      | TSS L1 Investigator DK group                  |
+      | TSS L1 Trainee DK group                       |
+      | TSS L2 Investigator DK group                  |
+      | TSS L2 Trainee DK group                       |
       | Sanctions Response Unit Investigator DK group |
-      | Fraud Response Unit Investigator DK group    |
-      | TSS L3 Sanction Trainee DK group        |
-      | TSS L3 Fraud Trainee DK group           |
+      | Fraud Response Unit Investigator DK group     |
+      | TSS L3 Sanction Trainee DK group              |
+      | TSS L3 Fraud Trainee DK group                 |
       | International Units Investigator GB group     |
       | International Units Investigator CN group     |

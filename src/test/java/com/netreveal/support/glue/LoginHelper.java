@@ -198,12 +198,12 @@ public class LoginHelper {
                         Config.getUserDataSepaL3FraudTraineeDkPassword(), 3);
                 break;
             case "international units investigator gb group":
-                loginPage.loginToNetReveal(Config.getUserDataSepaL3FraudTraineeDkUsername(),
-                        Config.getUserDataSepaL3FraudTraineeDkPassword(), 3);
+                loginPage.loginToNetReveal(Config.getUserDataInternationUnitsInvestigatorGbUsername(),
+                        Config.getUserDataInternationUnitsInvestigatorGbPassword(), 3);
                 break;
             case "international units investigator cn group":
-                loginPage.loginToNetReveal(Config.getUserDataSepaL3FraudTraineeDkUsername(),
-                        Config.getUserDataSepaL3FraudTraineeDkPassword(), 3);
+                loginPage.loginToNetReveal(Config.getUserDataInternationUnitsInvestigatorCnUsername(),
+                        Config.getUserDataInternationUnitsInvestigatorCnPassword(), 3);
                 break;
             default:
                 throw new IllegalArgumentException("Enter the correct user type: [admin, amlinvestigator]");

@@ -5,6 +5,7 @@ import java.util.Optional;
 public class AllAlerts {
     private String typeSubType;
     private String alertSource;
+    private String check;
     private String createdBetweenFrom;
     private String activeInactive;
     private String status;
@@ -34,9 +35,16 @@ public class AllAlerts {
             case "Message ID":
                 messageId = value;
                 break;
+            case "Check":
+                check = value;
+                break;
             default:
                 break;
         }
+    }
+
+    public String getCheck() {
+        return check;
     }
 
     public String getTypeSubType() {

@@ -33,6 +33,7 @@ import cucumber.api.DataTable;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
+import org.testng.asserts.SoftAssert;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -79,7 +80,7 @@ public class StepDefs {
     private CreateMyMinorGroupsPage createMyMinorGroupsPage;
     private CreateUserPage createUserPage;
     private CustomersPage customersPage;
-    private DataSourceManagerPage dataSourceManager;
+    private DataSourceManagerPage dataSourceManagerPage;
     private DisclosureNarrativePage disclosureNarrativePage;
     private DowJonesPFAPage dowJonesPFAPage;
     private EditChannelPage editChannelPage;
@@ -2853,7 +2854,6 @@ public class StepDefs {
         groupDetailsPage = GroupDetailsPage.initGroupDetailsPage();
         groupDetailsPage.goToRolesTab();
         List<Map<String, String>> expected = dataTable.asMaps(String.class, String.class);
-        assertThat(groupDetailsPage.getNumberOfRolesFromRolesTable()).isEqualTo(expected.size());
         assertThat(groupDetailsPage.getCommonRowsInRolesTable(expected)).containsAllIn(expected);
     }
 
@@ -3460,9 +3460,11 @@ public class StepDefs {
                 .pollInterval(1, TimeUnit.SECONDS)
                 .until(() -> !Queries.getTransactionContentByTxnIdAndQueue(txnId, queue).isEmpty());
         String content = Queries.getTransactionContentByTxnIdAndQueue(txnId, queue);
+        SoftAssert sa = new SoftAssert();
         for (String fieldValue : contentFields) {
-            assertThat(content).contains(fieldValue);
+            sa.assertTrue(content.contains(fieldValue), String.format("Expected to find '%s'", fieldValue));
         }
+        sa.assertAll();
     }
 
     @Given("^SEPA message with id \"(.*)\" was send and have create an alert$")
@@ -3484,8 +3486,8 @@ public class StepDefs {
     @Then("^I assert that I can not see following columns data source fields table on Data Source Manager screen:$")
     public void iAssertThatICanNotSeeFollowingColumnsDataSourceFieldsTableOnDataSourceManagerScreen(
             DataTable dataTable) {
-        dataSourceManager = DataSourceManagerPage.initDataSourceManagerPage();
-        assertThat(dataSourceManager.getListOfTableColumns()).doesNotContain(dataTable.asList(String.class));
+        dataSourceManagerPage = DataSourceManagerPage.initDataSourceManagerPage();
+        assertThat(dataSourceManagerPage.getListOfTableColumns()).doesNotContain(dataTable.asList(String.class));
     }
 
     @Then("^I assert that transaction in batch message named \"(.*)\" contains \"(.*)\"$")
@@ -3602,5 +3604,37 @@ public class StepDefs {
         simpleSupport.setEimCreateEmail(dataTable.asMaps(String.class, String.class));
         eimCreateEmailPage = EimCreateEmailPage.initEimCreateEmailPage();
         eimCreateEmailPage.fillCreateEmailForm(simpleSupport.getEimCreateEmail());
+    }
+
+    @When("^I add check on Detection Check Manager screen:$")
+    public void iAddCheckOnDetectionCheckManagerScreen(DataTable dataTable) {
+        dataSourceManagerPage = DataSourceManagerPage.initDataSourceManagerPage();
+        dataSourceManagerPage.clickAddCheckButton();
+        dataSourceManagerPage.addCheck(dataTable.asMaps(String.class, String.class));
+    }
+
+    @When("^I add data source condition on Detection Check Manager screen:$")
+    public void iAddDataSourceConditionOnDetectionCheckManagerScreen(DataTable dataTable) {
+        dataSourceManagerPage = DataSourceManagerPage.initDataSourceManagerPage();
+        dataSourceManagerPage.clickAddCheckButton();
+        dataSourceManagerPage.addSourceCondition(dataTable.asMaps(String.class, String.class));
+    }
+
+    @Then("^I assert that I can see following values in detection checks dropdown on All Alerts screen:$")
+    public void iAssertThatICanSeeFollowingValuesInDetectionChecksDropdownOnAllAlertsScreen(DataTable dataTable) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.getChecksDropdownOptions()).containsAllIn(dataTable.asList(String.class));
+    }
+
+    @Then("^I assert that I see at least one alert in Matching Alerts section on My Alerts screen$")
+    public void iAssertThatISeeAtLeastOneAlertInMatchingAlertsSectionOnMyAlertsScreen() {
+        myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
+        assertThat(myActiveAlertsPage.isAnyAlertDisplayed()).isTrue();
+    }
+
+    @Then("^I assert that I can see following values in detection checks dropdown on My Alerts screen:$")
+    public void iAssertThatICanSeeFollowingValuesInDetectionChecksDropdownOnMyAlertsScreen(DataTable dataTable) {
+        myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
+        assertThat(myActiveAlertsPage.getChecksDropdownOptions()).containsAllIn(dataTable.asList(String.class));
     }
 }

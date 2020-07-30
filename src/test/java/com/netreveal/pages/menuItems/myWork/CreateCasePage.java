@@ -70,11 +70,11 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
     }
 
     public List<String> getTypeSubtypeOptions() {
-        return utils.getDropdownOptionsAsStrings(typeSubTypeDropDown);
+        return utils.getDropdownOptionsAsStrings(typeSubTypeDropDown, (option) -> !option.isEmpty());
     }
 
     public List<String> getOrganizationUnitDropdownOptions() {
         waits.waitForElementVisibility(organizationUnitDropdown);
-        return utils.getDropdownOptionsAsStrings(organizationUnitDropdown);
+        return utils.getDropdownOptionsAsStrings(organizationUnitDropdown, (option) -> !option.isEmpty());
     }
 }

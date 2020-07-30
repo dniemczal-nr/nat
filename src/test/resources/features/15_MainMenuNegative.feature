@@ -499,30 +499,29 @@ Feature: 15 Main Menu Negative
   @EBE000320-1652
     Examples:
       | User Role                 | Menu Item                                  |
-      | [TSS L1 Trainee DK group] | My Work->My Alerts->Create Alert           |
-      | [TSS L1 Trainee DK group] | My Work->Get Next Alert                    |
-      | [TSS L1 Trainee DK group] | My Work->My Minor Groups                   |
-      | [TSS L1 Trainee DK group] | My Work->My Tasks                          |
-      | [TSS L1 Trainee DK group] | My Work->My Delegated Tasks                |
-      | [TSS L1 Trainee DK group] | My Work->My Notifications                  |
-      | [TSS L1 Trainee DK group] | My Work->My Disclosures                    |
-      | [TSS L1 Trainee DK group] | Group Work->Alerting Subjects              |
-      | [TSS L1 Trainee DK group] | Group Work->All Minor Groups               |
-      | [TSS L1 Trainee DK group] | Group Work->All Disclosures                |
-      | [TSS L1 Trainee DK group] | Back Office                                |
-      | [TSS L1 Trainee DK group] | Dashboards                                 |
-      | [TSS L1 Trainee DK group] | Administration                             |
-      | [TSS L1 Trainee DK group] | Application Builder                        |
-      | [TSS L1 Trainee DK group] | Workflow Configurator                      |
-      | [TSS L1 Trainee DK group] | Watchlist Manager                          |
-      | [TSS L1 Trainee DK group] | Scenario Manager                           |
-      | [TSS L1 Trainee DK group] | Scenario Manager - AML Suspicious Activity |
-      | [TSS L1 Trainee DK group] | Scenario Manager - CDD                     |
-      | [TSS L1 Trainee DK group] | Scenario Manager - Correspondent Banking   |
-      | [TSS L1 Trainee DK group] | Services Manager                           |
-      | [TSS L1 Trainee DK group] | Command And Control                        |
-      | [TSS L1 Trainee DK group] | Optimization                               |
-      | [TSS L1 Trainee DK group] | Performance procedures                     |
+      | TSS L1 Trainee DK group | My Work->My Alerts->Create Alert           |
+      | TSS L1 Trainee DK group | My Work->Get Next Alert                    |
+      | TSS L1 Trainee DK group | My Work->My Minor Groups                   |
+      | TSS L1 Trainee DK group | My Work->My Tasks                          |
+      | TSS L1 Trainee DK group | My Work->My Delegated Tasks                |
+      | TSS L1 Trainee DK group | My Work->My Notifications                  |
+      | TSS L1 Trainee DK group | My Work->My Disclosures                    |
+      | TSS L1 Trainee DK group | Group Work->Alerting Subjects              |
+      | TSS L1 Trainee DK group | Group Work->All Minor Groups               |
+      | TSS L1 Trainee DK group | Group Work->All Disclosures                |
+      | TSS L1 Trainee DK group | Back Office                                |
+      | TSS L1 Trainee DK group | Dashboards                                 |
+      | TSS L1 Trainee DK group | Administration                             |
+      | TSS L1 Trainee DK group | Application Builder                        |
+      | TSS L1 Trainee DK group | Workflow Configurator                      |
+      | TSS L1 Trainee DK group | Watchlist Manager                          |
+      | TSS L1 Trainee DK group | Scenario Manager                           |
+      | TSS L1 Trainee DK group | Scenario Manager - AML Suspicious Activity |
+      | TSS L1 Trainee DK group | Scenario Manager - CDD                     |
+      | TSS L1 Trainee DK group | Scenario Manager - Correspondent Banking   |
+      | TSS L1 Trainee DK group | Services Manager                           |
+      | TSS L1 Trainee DK group | Command And Control                        |
+      | TSS L1 Trainee DK group | Optimization                               |
 
   @SEPAL1Supervisor
   @EBE000320-1630

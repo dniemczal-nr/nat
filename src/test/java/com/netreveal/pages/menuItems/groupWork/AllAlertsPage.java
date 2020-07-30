@@ -159,6 +159,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBys(@FindBy(xpath = "//td[contains(@class,'ORGUNIT')]"))
     private List<WebElement> orgUnitValuesInAlertsTable;
 
+    @FindBy(xpath = "//select[contains(@id, 'REASON_GROUP')]")
+    private WebElement checksDropdown;
+
     private List<String> allMatchingAlertsDetectionChecks;
 
     private List<String> allMatchingAlertsStatuses;
@@ -195,6 +198,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         if (utils.isElementPresent(dataSourceDropDownWlm)) {
             utils.selectElementByVisibleText(dataSourceDropDownWlm, allAlerts.getDataSource());
             utils.fillTextField(messageIdTextBoxWlm, allAlerts.getMessageId());
+            utils.selectElementByVisibleText(checksDropdown, allAlerts.getCheck());
         }
     }
 
@@ -697,7 +701,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public List<String> getTypeSubtypeOptions() {
         openSupplementaryAttributesSection();
-        return utils.getDropdownOptionsAsStrings(typeSubTypeDropdown);
+        waits.waitForElementVisibility(typeSubTypeDropdown);
+        return utils.getDropdownOptionsAsStrings(typeSubTypeDropdown, (option) -> !option.isEmpty());
     }
 
     public List<String> getOrganizationUnitDropdownOptions() {
@@ -705,4 +710,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForElementVisibility(organizationUnitDropdown);
         return utils.getDropdownOptionsAsStrings(organizationUnitDropdown, (option) -> !option.isEmpty());
     }
+
+    public List<String> getChecksDropdownOptions() {
+        openSupplementaryAttributesSection();
+        waits.waitForElementVisibility(checksDropdown);
+        return utils.getDropdownOptionsAsStrings(checksDropdown, (option) -> !option.isEmpty());
+    }
+
 }

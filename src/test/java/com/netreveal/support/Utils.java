@@ -354,6 +354,7 @@ public class Utils extends BasePage<Utils> {
     }
 
     public void putMsgToQueue(String queueName, String msgText) throws Throwable {
+        System.out.println(msgText);
         JMSContext context = prepareJMSCF().createContext();
         Destination destination = context.createQueue("queue:///" + queueName);
         JMSProducer producer = context.createProducer();
