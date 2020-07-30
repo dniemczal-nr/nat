@@ -359,7 +359,6 @@ Feature: 7 Open each item from menu
   @EBE000320-1914
     Examples:
       | User Role     | Page                             | Title             |
-      | AML Read-Only | My Work->My Alerts->Create Alert | EIM: Create Alert |
 #      | AML Read-Only                          | My Work->My Minor Groups->My Minor Groups                    | EIM: My Minor Groups               |
 #      | AML Read-Only                          | My Work->My Minor Groups->Create Minor Group                 | EIM: Create Minor Group            |
 #      | AML Read-Only                          | My Work->My Tasks->Daily View                                | EIM: My Tasks                      |
@@ -378,8 +377,6 @@ Feature: 7 Open each item from menu
   @EBE000320-1908
     Examples:
       | User Role             | Page                             | Title             |
-      | AML Quality Assurance | My Work->My Cases->Create Case   | EIM: Create Case  |
-      | AML Quality Assurance | My Work->My Alerts->Create Alert | EIM: Create Alert |
 #      | AML Quality Assurance                  | My Work->My Minor Groups->My Minor Groups                    | EIM: My Minor Groups               |
 #      | AML Quality Assurance                  | My Work->My Minor Groups->Create Minor Group                 | EIM: Create Minor Group            |
 #      | AML Quality Assurance                  | My Work->My Tasks->Daily View                                | EIM: My Tasks                      |
