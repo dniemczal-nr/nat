@@ -433,14 +433,16 @@ public class Utils extends BasePage<Utils> {
         InputStream inputStream = null;
         try {
             Properties prop = new Properties();
-            String propFileName = new File(System.getProperty("workspace") + "/" + System.getProperty("projectName") + "/properties/mainParameters.properties").getCanonicalPath();
+            String propFileName = "mainParameters.properties";
+            inputStream = Utils.class.getClassLoader().getResourceAsStream(propFileName);
 
-            //inputStream = getClass().getClassLoader().getResourceAsStream(propFileName);
-            inputStream = new FileInputStream(propFileName);
             if (inputStream != null) {
                 prop.load(inputStream);
             } else {
-                throw new FileNotFoundException("property file '" + propFileName + "' not found in the path:" + propFileName);
+                throw new FileNotFoundException("property file '"
+                        + propFileName
+                        + "' not found in the path:"
+                        + propFileName);
             }
             result = prop.getProperty(propertyName);
 
@@ -535,26 +537,6 @@ public class Utils extends BasePage<Utils> {
                 loopAgain = false;
             }
         }
-    }
-
-    /**
-     * It sets the property with name and value into the file in WORKSPACE directory.
-     *
-     * @param propertyName e.g. propertName="P1_TOTAL"
-     * @param propertyValue e.g. propertyValue="6"
-     * @param fileName e.g. fileName="test_results.txt"
-     * @throws Throwable exception
-     */
-    public void putPropertyValue(String propertyName, String propertyValue, String fileName) throws Throwable {
-
-        String propFileName = new File(System.getProperty("workspace") + "/" + fileName).getCanonicalPath();
-        File propertyFile = new File(propFileName);
-        if (!propertyFile.exists()) {
-            propertyFile.createNewFile();
-        }
-        PropertiesConfiguration config = new PropertiesConfiguration(propFileName);
-        config.setProperty(propertyName, propertyValue);
-        config.save();
     }
 
     /**

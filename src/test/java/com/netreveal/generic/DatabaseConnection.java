@@ -22,12 +22,9 @@ public class DatabaseConnection {
         InputStream inputStream = null;
         try {
             Properties prop = new Properties();
-            String propFileName = new File(System.getProperty("workspace") + "/"
-                    + System.getProperty("projectName")
-                    + "/properties/mainParameters.properties").getCanonicalPath();
+            String propFileName = "mainParameters.properties";
+            inputStream = DatabaseConnection.class.getClassLoader().getResourceAsStream(propFileName);
 
-            //inputStream = getClass().getClassLoader().getResourceAsStream(propFileName);
-            inputStream = new FileInputStream(propFileName);
             if (inputStream != null) {
                 prop.load(inputStream);
             } else {
