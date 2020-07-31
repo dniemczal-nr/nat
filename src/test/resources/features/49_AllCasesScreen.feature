@@ -155,26 +155,26 @@ Feature: 49 All Cases Screen
   @EBE000320-1630
     Examples:
       | User                          | Options                |
-      | TSS L1 Investigator           | Filtering Transactions |
-      | TSS L1 Trainee                | Filtering Transactions |
-      | TSS L2 Investigator           | Filtering Transactions |
-      | TSS L2 Trainee                | Filtering Transactions |
-      | TSS L3 Fraud Investigator     | Filtering Transactions |
+#      | TSS L1 Investigator           | Filtering Transactions |
+#      | TSS L1 Trainee                | Filtering Transactions |
+#      | TSS L2 Investigator           | Filtering Transactions |
+#      | TSS L2 Trainee                | Filtering Transactions |
+#      | TSS L3 Fraud Investigator     | Filtering Transactions |
       | TSS L3 Sanction Investigator | Filtering Transactions |
-      | TSS L3 Fraud Trainee          | Filtering Transactions |
-      | TSS L3 Sanctions Trainee      | Filtering Transactions |
+#      | TSS L3 Fraud Trainee          | Filtering Transactions |
+      | TSS L3 Sanction Trainee      | Filtering Transactions |
 
   @EBE000320-1652
     Examples:
       | User                                          | Options                |
-      | TSS L1 Investigator DK group                  | Filtering Transactions |
-      | TSS L1 Trainee DK group                       | Filtering Transactions |
-      | TSS L2 Investigator DK group                  | Filtering Transactions |
-      | TSS L2 Trainee DK group                       | Filtering Transactions |
-      | Fraud Response Unit Investigator DK group     | Filtering Transactions |
-      | Sanctions Response Unit Investigator DK group | Filtering Transactions |
-      | TSS L3 Fraud Trainee                          | Filtering Transactions |
-      | TSS L3 Sanctions Trainee                      | Filtering Transactions |
+#      | TSS L1 Investigator DK group                  | Filtering Transactions |
+#      | TSS L1 Trainee DK group                       | Filtering Transactions |
+#      | TSS L2 Investigator DK group                  | Filtering Transactions |
+#      | TSS L2 Trainee DK group                       | Filtering Transactions |
+#      | Fraud Response Unit Investigator DK group     | Filtering Transactions |
+#      | Sanctions Response Unit Investigator DK group | Filtering Transactions |
+#      | TSS L3 Fraud Trainee                          | Filtering Transactions |
+      | TSS L3 Sanction Trainee                      | Filtering Transactions |
 
 
   @ignore
@@ -209,18 +209,17 @@ Feature: 49 All Cases Screen
       | TSS L3 Sanction Trainee      |
       | TSS L3 Fraud Trainee         |
 
-
   @EBE000320-1652
     Examples:
       | User                                          |
-      | TSS L1 Investigator DK group                  |
-      | TSS L1 Trainee DK group                       |
-      | TSS L2 Investigator DK group                  |
-      | TSS L2 Trainee DK group                       |
-      | Sanctions Response Unit Investigator DK group |
-      | Fraud Response Unit Investigator DK group     |
-      | TSS L3 Sanction Trainee DK group              |
-      | TSS L3 Fraud Trainee DK group                 |
+#      | TSS L1 Investigator DK group                  |
+#      | TSS L1 Trainee DK group                       |
+#      | TSS L2 Investigator DK group                  |
+#      | TSS L2 Trainee DK group                       |
+#      | Sanctions Response Unit Investigator DK group |
+#      | Fraud Response Unit Investigator DK group     |
+#      | TSS L3 Sanction Trainee DK group              |
+#      | TSS L3 Fraud Trainee DK group                 |
       | International Units Investigator GB group     |
       | International Units Investigator CN group     |
 
@@ -245,13 +244,13 @@ Feature: 49 All Cases Screen
   @EBE000320-1652
     Examples:
       | User                                          | Options             |
-      | TSS L1 Investigator DK group                  | Nordea Bank Denmark |
-      | TSS L1 Trainee DK group                       | Nordea Bank Denmark |
-      | TSS L2 Investigator DK group                  | Nordea Bank Denmark |
-      | TSS L2 Trainee DK group                       | Nordea Bank Denmark |
-      | Sanctions Response Unit Investigator DK group | Nordea Bank Denmark |
-      | Fraud Response Unit Investigator DK group     | Nordea Bank Denmark |
-      | TSS L3 Sanction Trainee DK group              | Nordea Bank Denmark |
-      | TSS L3 Fraud Trainee DK group                 | Nordea Bank Denmark |
-      | International Units Investigator GB group     | Nordea Bank Denmark |
-      | International Units Investigator CN group     | Nordea Bank Denmark |
+#      | TSS L1 Investigator DK group                  | Nordea Bank Denmark,Shared  |
+#      | TSS L1 Trainee DK group                       | Nordea Bank Denmark,Shared  |
+#      | TSS L2 Investigator DK group                  | Nordea Bank Denmark,Shared  |
+#      | TSS L2 Trainee DK group                       | Nordea Bank Denmark,Shared  |
+#      | Sanctions Response Unit Investigator DK group | Nordea Bank Denmark,Shared  |
+#      | Fraud Response Unit Investigator DK group     | Nordea Bank Denmark,Shared  |
+#      | TSS L3 Sanction Trainee DK group              | Nordea Bank Denmark,Shared  |
+#      | TSS L3 Fraud Trainee DK group                 | Nordea Bank Denmark,Shared  |
+      | International Units Investigator GB group     | Nordea Bank London,Nordea Bank London - Wholesale,Shared  |
+      | International Units Investigator CN group     | Nordea Bank Shanghai, Nordea Bank Shanghai - Wholesale,Shared  |

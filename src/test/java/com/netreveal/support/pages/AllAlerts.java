@@ -44,7 +44,7 @@ public class AllAlerts {
     }
 
     public String getCheck() {
-        return check;
+        return Optional.ofNullable(check).orElse("");
     }
 
     public String getTypeSubType() {

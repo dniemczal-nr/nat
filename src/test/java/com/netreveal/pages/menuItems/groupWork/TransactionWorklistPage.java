@@ -148,7 +148,10 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     public List<String> getListOfElementsFromOrgUnitDropdown() {
         maximiseTransactionWorklistParametersSection();
         waits.waitForElementToBeClickableAndClick(orgUnitDropdown);
-        return orgUnitDropdownValues.stream().map(WebElement::getText).collect(Collectors.toList());
+        return orgUnitDropdownValues.stream()
+                .map(WebElement::getText)
+                .filter(option -> !option.isEmpty())
+                .collect(Collectors.toList());
     }
 
     public void searchTransactionsByAlertDateFrom(String date) {

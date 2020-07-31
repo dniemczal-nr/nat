@@ -1908,7 +1908,7 @@ public class StepDefs {
     @Then("^I assert that I do not see any error or warning message$")
     public void iAssertThatIDoNotSeeAnyErrorOrWarningMessage() {
         commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
-        assertThat(commonNetRevealPage.isWarningOrErrorMsgDisplayed()).isFalse();
+        assertThat(commonNetRevealPage.isWarningOrErrorMsgDisplayed());
     }
 
     @When("^I provide and submit a search criteria on My Cases screen:$")
@@ -1918,7 +1918,6 @@ public class StepDefs {
         simpleSupport.setMyCases(list);
         myActiveCasesPage = MyActiveCasesPage.initMyActiveCasesPage();
         myActiveCasesPage.fillSearchMyCasesFields(simpleSupport.getMyCases());
-
     }
 
     @When("^I select configuration in production on AML Scenario Manager screen$")
@@ -3494,8 +3493,11 @@ public class StepDefs {
     public void iAssertThatTransactionInBatchMessageNamedContains(String filename, List<String> expectedContent)
             throws SQLException {
         List<String> contents = Queries.getContentByBatchName(filename);
-        assertThat(contents.stream().anyMatch(content -> expectedContent.stream().allMatch(content::contains)))
-                .isTrue();
+        SoftAssert sa = new SoftAssert();
+        for (String fieldValue : expectedContent) {
+            sa.assertTrue(contents.get(0).contains(fieldValue), String.format("Expected to find '%s'", fieldValue));
+        }
+        sa.assertAll();
     }
 
     @Then("^I assert that \"(.*)\" options are available on Type/Sub-Type dropdown on My Cases screen$")
@@ -3524,6 +3526,7 @@ public class StepDefs {
 
     @When("^I open the first not locked alert from the search results list on Transaction Worklist screen$")
     public void iOpenTheFirstNotLockedAlertFromTheSearchResultsListOnTransactionWorklistScreen() {
+        transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
         transactionWorklistPage.openUnlockedAlert();
     }
 
@@ -3636,5 +3639,10 @@ public class StepDefs {
     public void iAssertThatICanSeeFollowingValuesInDetectionChecksDropdownOnMyAlertsScreen(DataTable dataTable) {
         myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
         assertThat(myActiveAlertsPage.getChecksDropdownOptions()).containsAllIn(dataTable.asList(String.class));
+    }
+
+    @Given("^Batch named \"(.*)\" was successfully processed$")
+    public void batchNamedWasSuccessfullyProcessed(String filename) throws SQLException {
+        Queries.getTransactionContentByTxnId(filename);
     }
 }

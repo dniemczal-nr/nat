@@ -232,12 +232,12 @@ Feature: 22 All Alerts Screen
 
   @EBE000320-1652
     Examples:
-      | User Role                           | Status Before | View | Status After | Type/Sub-Type | Source |
-      | TSS L1 Supervisor DK group          | New           |      | New          | WLM           |        |
-      | TSS L2 Supervisor DK group          | New           |      | New          | WLM           |        |
-      | TSS L3 Supervisor DK group          | New           |      | New          | WLM           |        |
-      | International Units Investigator GB | New           |      | New          | WLM           |        |
-      | International Units Investigator CN | New           |      | New          | WLM           |        |
+      | User Role                                 | Status Before | View               | Status After | Type/Sub-Type          | Source |
+#      | TSS L1 Supervisor DK group                | L1 New        | Watch List Manager | L1 New       | Filtering Transactions |        |
+#      | TSS L2 Supervisor DK group                | L1 New        | Watch List Manager | L1 New       | Filtering Transactions |        |
+      | TSS L3 Supervisor DK group                | L1 New        | Watch List Manager | L1 New       | Filtering Transactions |        |
+      | International Units Investigator GB group | L1 New        | Watch List Manager | L1 New       | Filtering Transactions |        |
+#      | International Units Investigator CN group | L1 New        | Watch List Manager | L1 New       | Filtering Transactions |        |
 
 
   @ignore
@@ -727,20 +727,9 @@ Feature: 22 All Alerts Screen
       | TSS L3 Supervisor            | Filtering Transactions |
       | TSS L3 Sanction Investigator | Filtering Transactions |
       | TSS L3 Fraud Trainee         | Filtering Transactions |
-      | TSS L3 Sanctions Trainee     | Filtering Transactions |
+      | TSS L3 Sanction Trainee      | Filtering Transactions |
 
   @EBE000320-1652
-  @TSSL1Investigator
-  @TSSL1Supervisor
-  @TSSL1Trainee
-  @TSSL2Investigator
-  @TSSL2Supervisor
-  @TSSL2Trainee
-  @TSSL3FraudInvestigator
-  @TSSL3SanctionsInvestigator
-  @TSSL3Supervisor
-  @TSSL3FraudTrainee
-  @TSSL3SanctionsTrainee
     Examples:
       | User                                          | Options                |
       | TSS L1 Investigator DK group                  | Filtering Transactions |
@@ -776,14 +765,14 @@ Feature: 22 All Alerts Screen
   @EBE000320-1630
     Examples:
       | User                         |
-      | TSS L1 Investigator          |
-      | TSS L1 Trainee               |
-      | TSS L2 Investigator          |
-      | TSS L2 Trainee               |
+#      | TSS L1 Investigator          |
+#      | TSS L1 Trainee               |
+#      | TSS L2 Investigator          |
+#      | TSS L2 Trainee               |
       | TSS L3 Sanction Investigator |
-      | TSS L3 Fraud Investigator    |
-      | TSS L3 Sanctions Trainee     |
-      | TSS L3 Fraud Trainee         |
+#      | TSS L3 Fraud Investigator    |
+      | TSS L3 Sanction Trainee      |
+#      | TSS L3 Fraud Trainee         |
 
   @EBE000320-1652
     Examples:
@@ -818,17 +807,17 @@ Feature: 22 All Alerts Screen
 
   @EBE000320-1652
     Examples:
-      | User                                          | Options             |
-      | TSS L1 Investigator DK group                  | Nordea Bank Denmark |
-      | TSS L1 Trainee DK group                       | Nordea Bank Denmark |
-      | TSS L2 Investigator DK group                  | Nordea Bank Denmark |
-      | TSS L2 Trainee DK group                       | Nordea Bank Denmark |
-      | Sanctions Response Unit Investigator DK group | Nordea Bank Denmark |
-      | Fraud Response Unit Investigator DK group     | Nordea Bank Denmark |
-      | TSS L3 Sanction Trainee DK group              | Nordea Bank Denmark |
-      | TSS L3 Fraud Trainee DK group                 | Nordea Bank Denmark |
-      | International Units Investigator GB group     | Nordea Bank Denmark |
-      | International Units Investigator CN group     | Nordea Bank Denmark |
+      | User                                      | Options                                                      |
+#      | TSS L1 Investigator DK group                  | Nordea Bank Denmark,Shared |
+#      | TSS L1 Trainee DK group                       | Nordea Bank Denmark,Shared |
+#      | TSS L2 Investigator DK group                  | Nordea Bank Denmark,Shared |
+#      | TSS L2 Trainee DK group                       | Nordea Bank Denmark,Shared |
+#      | Sanctions Response Unit Investigator DK group | Nordea Bank Denmark,Shared |
+#      | Fraud Response Unit Investigator DK group     | Nordea Bank Denmark,Shared |
+#      | TSS L3 Sanction Trainee DK group              | Nordea Bank Denmark,Shared |
+#      | TSS L3 Fraud Trainee DK group                 | Nordea Bank Denmark,Shared |
+      | International Units Investigator GB group | Nordea Bank London,Nordea Bank London - Wholesale,Shared     |
+      | International Units Investigator CN group | Nordea Bank Shanghai,Nordea Bank Shanghai - Wholesale,Shared |
 
   @ignore
   @22-24
@@ -1042,7 +1031,7 @@ Feature: 22 All Alerts Screen
     And I provide and submit a search criteria on All Alerts screen:
       | field       | value    |
       | Data Source | SWIFT_MX |
-    Then I assert that I can see following values in detection checks dropdown on All Alerts screen:pro
+    Then I assert that I can see following values in detection checks dropdown on All Alerts screen:
       | Charges Information Party BIC against Global Sanctions Entity BIC6                |
       | Charges Information Party BIC against Local Sanctions Entity BIC6                 |
       | Charges Information Party BIC against Location ISO                                |

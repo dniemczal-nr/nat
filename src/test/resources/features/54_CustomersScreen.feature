@@ -86,12 +86,12 @@ Feature: 54 Customers Screen
     And I log out
 
     Examples:
-      | User                                      | Options             |
-      | TSS L2 Investigator DK group            | Nordea Bank Denmark |
-      | TSS L2 Trainee DK group                 | Nordea Bank Denmark |
-      | Sanctions Response Unit Investigator DK group | Nordea Bank Denmark |
-      | Fraud Response Unit Investigator DK group    | Nordea Bank Denmark |
-      | TSS L3 Sanction Trainee DK group       | Nordea Bank Denmark |
-      | TSS L3 Fraud Trainee DK group           | Nordea Bank Denmark |
-      | International Units Investigator GB group     | Nordea Bank Denmark |
-      | International Units Investigator CN group     | Nordea Bank Denmark |
+      | User                                          | Options                    |
+      | TSS L2 Investigator DK group                  | Nordea Bank Denmark,Shared |
+      | TSS L2 Trainee DK group                       | Nordea Bank Denmark,Shared |
+      | Sanctions Response Unit Investigator DK group | Nordea Bank Denmark,Shared |
+      | Fraud Response Unit Investigator DK group     | Nordea Bank Denmark,Shared |
+      | TSS L3 Sanction Trainee DK group              | Nordea Bank Denmark,Shared |
+      | TSS L3 Fraud Trainee DK group                 | Nordea Bank Denmark,Shared |
+      | International Units Investigator GB group     | Nordea Bank Denmark,Shared |
+      | International Units Investigator CN group     | Nordea Bank Denmark,Shared |

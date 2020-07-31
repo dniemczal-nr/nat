@@ -353,8 +353,13 @@ Feature: 21 My Alerts Screen
     And I select Assign to me option for an unlocked alert on All Alerts screen
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
+    And I provide and submit a search criteria on My Alerts screen:
+      | field                  | value      |
+      | Created Between (From) | 01/01/2000 |
     And I open the first not locked alert from the search results list on My Alerts screen
     Then I assert that I do not see any error or warning message
+    And I am on Main Menu
+    And I log out
 
   @EBE000320-1630
     Examples:
@@ -364,23 +369,23 @@ Feature: 21 My Alerts Screen
       | TSS L2 Investigator          |
       | TSS L2 Trainee               |
       | TSS L3 Sanction Investigator |
-      | TSS L3 Fraud Investigator     |
+      | TSS L3 Fraud Investigator    |
       | TSS L3 Sanction Trainee      |
-      | TSS L3 Fraud Trainee          |
+      | TSS L3 Fraud Trainee         |
 
   @EBE000320-1652
     Examples:
-      | User                                    |
-      | TSS L1 Investigator DK group            |
-      | TSS L1 Trainee DK group                 |
-      | TSS L2 Investigator DK group            |
-      | TSS L2 Trainee DK group                 |
-      | Sanctions Response Unit Investigator DK |
-      | Fraud Investigations Investigator DK    |
-      | TSS L3 Sanction Trainee DK group        |
-      | TSS L3 Fraud Trainee DK group           |
-      | International Units Investigator GB     |
-      | International Units Investigator CN     |
+      | User                                          |
+#      | TSS L1 Investigator DK group                  |
+#      | TSS L1 Trainee DK group                       |
+#      | TSS L2 Investigator DK group                  |
+#      | TSS L2 Trainee DK group                       |
+      | Sanctions Response Unit Investigator DK group |
+      | Fraud Response Unit Investigator DK group     |
+#      | TSS L3 Sanction Trainee DK group              |
+#      | TSS L3 Fraud Trainee DK group                 |
+      | International Units Investigator GB group     |
+      | International Units Investigator CN group     |
 
   @ignore
   @21-19
@@ -399,29 +404,19 @@ Feature: 21 My Alerts Screen
     And I am on Main Menu
     And I log out
 
-  @TSSL1Investigator
-  @TSSL1Trainee
-  @TSSL2Investigator
-  @TSSL2Trainee
-  @TSSL3SanctionsInvestigator
-  @TSSL3FraudInvestigator
-  @TSSL3SanctionsTrainee
-  @TSSL3FraudTrainee
-  @InternationalUnitsInvestigatorGB
-  @InternationalUnitsInvestigatorCN
   @EBE000320-1652
     Examples:
-      | User                                    | Options             |
-      | TSS L1 Investigator DK group            | Nordea Bank Denmark |
-      | TSS L1 Trainee DK group                 | Nordea Bank Denmark |
-      | TSS L2 Investigator DK group            | Nordea Bank Denmark |
-      | TSS L2 Trainee DK group                 | Nordea Bank Denmark |
-      | Sanctions Response Unit Investigator DK | Nordea Bank Denmark |
-      | Fraud Investigations Investigator DK    | Nordea Bank Denmark |
-      | TSS L3 Sanctions Trainee DK group       | Nordea Bank Denmark |
-      | TSS L3 Fraud Trainee DK group           | Nordea Bank Denmark |
-      | International Units Investigator GB     | Nordea Bank Denmark |
-      | International Units Investigator CN     | Nordea Bank Denmark |
+      | User                                          | Options                                                        |
+#      | TSS L1 Investigator DK group                  | Nordea Bank Denmark,Shared                                     |
+#      | TSS L1 Trainee DK group                       | Nordea Bank Denmark,Shared                                     |
+#      | TSS L2 Investigator DK group                  | Nordea Bank Denmark,Shared                                     |
+#      | TSS L2 Trainee DK group                       | Nordea Bank Denmark,Shared                                     |
+#      | Sanctions Response Unit Investigator DK group | Nordea Bank Denmark,Shared                                     |
+#      | Fraud Response Unit Investigator DK group     | Nordea Bank Denmark,Shared                                     |
+      | TSS L3 Sanction Trainee DK group              | Nordea Bank Denmark,Shared                                     |
+#      | TSS L3 Fraud Trainee DK group                 | Nordea Bank Denmark,Shared                                     |
+#      | International Units Investigator GB group     | Nordea Bank London,Nordea Bank London - Wholesale, Shared      |
+#      | International Units Investigator CN group     | Nordea Bank Shanghai, Nordea Bank Shanghai - Wholesale, Shared |
 
   @ignore
   @21-20
@@ -437,6 +432,7 @@ Feature: 21 My Alerts Screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
+    And I switch My Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on My Alerts screen:
       | field       | value    |
       | Data Source | SWIFT_MX |
@@ -869,6 +865,7 @@ Feature: 21 My Alerts Screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
       | field       | value        |
       | Data Source | SWIFT_MX     |

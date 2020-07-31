@@ -20,7 +20,7 @@ Feature: 69 Associated Parties Details Screen
     And I open menu item: "Back Office->Subjects->Associated Parties"
     And I provide and submit a search criteria on EIM Search Subjects screen:
       | field                 | value            |
-      | Associated Party Name | a%               |
+      | Associated Party Name | k%               |
       | Subject Type          | Associated Party |
     And I select first matched associated party on EIM Search Subjects screen
     Then I assert that I do not see any error or warning message
@@ -32,7 +32,7 @@ Feature: 69 Associated Parties Details Screen
       | TSS L2 Trainee               |
       | TSS L3 Sanction Investigator |
       | TSS L3 Fraud Investigator    |
-      | TSS L3 Sanctions Trainee     |
+      | TSS L3 Sanction Trainee     |
       | TSS L3 Fraud Trainee         |
 
   @EBE000320-1652

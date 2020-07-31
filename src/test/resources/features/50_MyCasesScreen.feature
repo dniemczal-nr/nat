@@ -184,7 +184,7 @@ Feature: 50 My Cases Screen
   @NetReveal
   @P2
   Scenario Outline: Verify that <User> can open case from My Cases screen
-    When I log into NetReveal as "admin"
+    When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->Create Case"
     And I create a new case with the following data:
@@ -192,14 +192,7 @@ Feature: 50 My Cases Screen
       | Name              | [Test Case]            |
       | Description       | Description            |
       | Type/Sub-Type     | Filtering Transactions |
-      | Organization Unit | Nordea Bank Denmark    |
-    And In Key Actions section I click on "Assign" button on Case Details screen
-    And I search for "<User>%" Name in Find User section on EIM Search User screen
-    And I choose first matched user on EIM Search User screen
-    Then I populate mandatory fields on Action Comment Section and click Save button
-    And I am on Main Menu
-    And I log out
-    When I log into NetReveal as "<User>"
+      | Organization Unit | <Org unit>             |
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->My Active Cases"
     And I open the first not locked case from the search results list on My Cases screen
@@ -209,26 +202,26 @@ Feature: 50 My Cases Screen
 
   @EBE000320-1630
     Examples:
-      | User                         |
-      | TSS L1 Investigator          |
-      | TSS L1 Trainee               |
-      | TSS L2 Investigator          |
-      | TSS L2 Trainee               |
-      | TSS L3 Sanction Investigator |
-      | TSS L3 Fraud Investigator    |
-      | TSS L3 Sanction Trainee      |
-      | TSS L3 Fraud Trainee         |
+      | User                         | Org unit            |
+      | TSS L1 Investigator          | Nordea Bank Denmark |
+      | TSS L1 Trainee               | Nordea Bank Denmark |
+      | TSS L2 Investigator          | Nordea Bank Denmark |
+      | TSS L2 Trainee               | Nordea Bank Denmark |
+      | TSS L3 Sanction Investigator | Nordea Bank Denmark |
+      | TSS L3 Fraud Investigator    | Nordea Bank Denmark |
+      | TSS L3 Sanction Trainee      | Nordea Bank Denmark |
+      | TSS L3 Fraud Trainee         | Nordea Bank Denmark |
 
   @EBE000320-1652
     Examples:
-      | User                                          |
-      | TSS L1 Investigator DK group                  |
-      | TSS L1 Trainee DK group                       |
-      | TSS L2 Investigator DK group                  |
-      | TSS L2 Trainee DK group                       |
-      | Sanctions Response Unit Investigator DK group |
-      | Fraud Response Unit Investigator DK group     |
-      | TSS L3 Sanction Trainee DK group              |
-      | TSS L3 Fraud Trainee DK group                 |
-      | International Units Investigator GB group     |
-      | International Units Investigator CN group     |
+      | User                                          | Org unit             |
+#      | TSS L1 Investigator DK group                  | Nordea Bank Denmark  |
+#      | TSS L1 Trainee DK group                       | Nordea Bank Denmark  |
+#      | TSS L2 Investigator DK group                  | Nordea Bank Denmark  |
+#      | TSS L2 Trainee DK group                       | Nordea Bank Denmark  |
+#      | Sanctions Response Unit Investigator DK group | Nordea Bank Denmark  |
+#      | Fraud Response Unit Investigator DK group     | Nordea Bank Denmark  |
+#      | TSS L3 Sanction Trainee DK group              | Nordea Bank Denmark  |
+#      | TSS L3 Fraud Trainee DK group                 | Nordea Bank Denmark  |
+      | International Units Investigator GB group     | Nordea Bank London   |
+      | International Units Investigator CN group     | Nordea Bank Shanghai |

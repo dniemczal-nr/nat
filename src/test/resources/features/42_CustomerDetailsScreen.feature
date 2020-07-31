@@ -75,7 +75,7 @@ Feature: 42 Customer Details Screen
     And I open menu item: "Back Office->Subjects->Customers"
     And I provide and submit a search criteria on EIM Search Subjects screen:
       | field         | value    |
-      | Customer Name | a%       |
+      | Customer Name | %a%      |
       | Subject Type  | Customer |
     And I select first matched customer and save its id on EIM Search Subjects screen
     Then I assert that I do not see any error or warning message
@@ -87,22 +87,22 @@ Feature: 42 Customer Details Screen
 
   @EBE000320-1630
     Examples:
-      | User                            |
-      | TSS L2 Investigator             |
-      | TSS L2 Trainee                  |
+      | User                         |
+      | TSS L2 Investigator          |
+      | TSS L2 Trainee               |
       | TSS L3 Sanction Investigator |
-      | TSS L3 Fraud Investigator       |
+      | TSS L3 Fraud Investigator    |
       | TSS L3 Sanction Trainee      |
-      | TSS L3 Fraud Trainee            |
+      | TSS L3 Fraud Trainee         |
 
   @EBE000320-1652
     Examples:
       | User                                      |
-      | TSS L2 Investigator DK group            |
-      | TSS L2 Trainee DK group                 |
-      | Sanctions Response Unit Investigator DK group |
-      | Fraud Response Unit Investigator DK group    |
-      | TSS L3 Sanction Trainee DK group        |
-      | TSS L3 Fraud Trainee DK group           |
-      | International Units Investigator GB group     |
-      | International Units Investigator CN group     |
+#      | TSS L2 Investigator DK group                  |
+#      | TSS L2 Trainee DK group                       |
+#      | Sanctions Response Unit Investigator DK group |
+#      | Fraud Response Unit Investigator DK group     |
+#      | TSS L3 Sanction Trainee DK group              |
+#      | TSS L3 Fraud Trainee DK group                 |
+#      | International Units Investigator GB group     |
+      | International Units Investigator CN group |

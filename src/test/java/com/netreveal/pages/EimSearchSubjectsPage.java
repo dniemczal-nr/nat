@@ -93,7 +93,7 @@ public class EimSearchSubjectsPage extends CommonNetRevealPage<EimSearchSubjects
     }
 
     public void selectFirstMatchedAssociatedParty() {
-        waits.waitForElementToBeClickableAndClick(associatedPartySearchTableBody.findElement(By.xpath(".//tr/a[1]")));
+        waits.waitForElementToBeClickableAndClick(associatedPartySearchTableBody.findElement(By.xpath(".//td/a[1]")));
     }
 
     private void openSupplementaryAttributesSection() {

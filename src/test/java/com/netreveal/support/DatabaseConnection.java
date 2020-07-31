@@ -20,10 +20,15 @@ public class DatabaseConnection {
         config.setUsername(getDBUserName());
         config.setPassword(getDBPassword());
         config.setDriverClassName("oracle.jdbc.OracleDriver");
+        config.setMaximumPoolSize(2);
         dataSource = new HikariDataSource(config);
     }
 
     static Connection getConnection() throws SQLException {
         return dataSource.getConnection();
+    }
+
+    public static HikariDataSource getDataSource() {
+        return dataSource;
     }
 }

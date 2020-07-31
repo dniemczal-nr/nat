@@ -741,7 +741,7 @@ public class Queries {
             String strSelect = "SELECT * FROM ALERTING_TRANSACTION at\n"
                     + "join BATCH_INFO bi on bi.ID = at.BATCH_INFO_ID\n"
                     + "WHERE bi.BATCH_NAME like '%" + filename + "%'\n"
-                    + "ORDER BY bi.START_TIME\n";
+                    + "ORDER BY bi.START_TIME DESC \n";
             ResultSet resultSet = stmt.executeQuery(strSelect);
             while (resultSet.next()) {
                 if (resultSet.getObject("CONTENT_LARGESTRING_ID") != null) {

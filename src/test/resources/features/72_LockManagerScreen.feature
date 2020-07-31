@@ -48,9 +48,9 @@ Feature: 72 Lock Manager Screen
 
   @EBE000320-1652
     Examples:
-      | User                                  |
-      | TSS L1 Supervisor DK group          |
-      | TSS L2 Supervisor DK group          |
-      | TSS L3 Supervisor DK group          |
+      | User                                      |
+      | TSS L1 Supervisor DK group                |
+      | TSS L2 Supervisor DK group                |
+      | TSS L3 Supervisor DK group                |
       | International Units Investigator CN group |
       | International Units Investigator GB group |
