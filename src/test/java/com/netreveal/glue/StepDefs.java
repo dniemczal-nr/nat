@@ -3482,8 +3482,8 @@ public class StepDefs {
         assertThat(Queries.getChecksWithIndexesByTxnId(txnId)).contains(expectedRow);
     }
 
-    @Then("^I assert that I can not see following columns data source fields table on Data Source Manager screen:$")
-    public void iAssertThatICanNotSeeFollowingColumnsDataSourceFieldsTableOnDataSourceManagerScreen(
+    @Then("^I assert that I can not see following columns in data source fields table on Data Source Manager screen:$")
+    public void iAssertThatICanNotSeeFollowingColumnsInDataSourceFieldsTableOnDataSourceManagerScreen(
             DataTable dataTable) {
         dataSourceManagerPage = DataSourceManagerPage.initDataSourceManagerPage();
         assertThat(dataSourceManagerPage.getListOfTableColumns()).doesNotContain(dataTable.asList(String.class));
