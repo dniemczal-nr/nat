@@ -101,11 +101,8 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
     @FindBy(xpath = "//div[contains(@id, 'AlertDetailsAllMatches')]//thead[2]//tr[@role='row']")
     private WebElement allMatchesTableHead;
 
-    @FindBy(xpath = "//div[contains(@id,'outerSection')][contains(@id,'KeyActions')][not(contains(@id,'1'))]")
-    private WebElement topKeyActionsSection;
-
-    @FindBy(xpath = "//a[contains(@id,'KeyActions_Sepatab')]")
-    private WebElement topKeyActionsSectionHeader;
+    @FindBy(xpath = "//a[contains(text(),'Confirm Review')]")
+    private WebElement confirmReviewButton;
 
     public static AlertDetailsWlmSwiftPage initAlertDetailsWlmSwiftPage() {
         return new AlertDetailsWlmSwiftPage().get();
@@ -379,13 +376,14 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
         return utils.getCommonRowsFromTwoMapLists(popupTableAsMaps, expected);
     }
 
-    public void performKeyAction(String actionName) {
-        waits.waitForElementVisibility(topKeyActionsSection);
-        topKeyActionsSection.findElement(By.xpath("(//span[text()='" + actionName + "'])[1]")).click();
-    }
-
     public String getKeyActionsSectionHeader() {
         waits.waitForElementVisibility(topKeyActionsSection);
-        return topKeyActionsSectionHeader.getText();
+        return getKeyActionsSection().findElement(By.xpath(".//a[contains(@id,'KeyActions_Sepa')]")).getText();
+    }
+
+    public void confirmReview() {
+        if (utils.isElementPresent(confirmReviewButton)) {
+            confirmReviewButton.click();
+        }
     }
 }

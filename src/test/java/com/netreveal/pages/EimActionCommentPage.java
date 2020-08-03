@@ -6,10 +6,13 @@ import org.openqa.selenium.support.FindBy;
 public class EimActionCommentPage extends CommonNetRevealPage<EimActionCommentPage> {
 
     @FindBy(xpath = "//label[contains(text(),'Stay on this alert')]")
-    private WebElement stayOnThisAlert;
+    private WebElement stayOnThisAlertLabel;
 
     @FindBy(xpath = "//label[contains(text(),'Get next alert')]")
-    private WebElement getNextAlert;
+    private WebElement getNextAlertLabel;
+
+    @FindBy(xpath = "//label[contains(text(),\"Don't Send Email\")]")
+    private WebElement dontSendEmailLabel;
 
     @FindBy(xpath = "//label[contains(text(),'Go to case details')]")
     private WebElement goToCaseDetails;
@@ -24,25 +27,49 @@ public class EimActionCommentPage extends CommonNetRevealPage<EimActionCommentPa
         return new EimActionCommentPage().get();
     }
 
-    public void workflowAddComment(String comment) {
+    private void fillInCommentField(String comment) {
         waits.waitForElementVisibility(commentField);
         commentField.sendKeys(comment);
-        if (utils.isElementPresent(stayOnThisAlert)) {
-            stayOnThisAlert.click();
+    }
+
+    private void selectStayOnThisAlertLabel() {
+        if (utils.isElementPresent(stayOnThisAlertLabel)) {
+            stayOnThisAlertLabel.click();
         }
+    }
+
+    private void selectDontSendEmailLabel() {
+        if (utils.isElementPresent(dontSendEmailLabel)) {
+            dontSendEmailLabel.click();
+        }
+    }
+
+    private void clickSaveButton() {
+        waits.waitForElementVisibility(saveButton);
         saveButton.click();
     }
 
-    public void workflowAddCommentDefaultOptions(String comment) {
-        waits.waitForElementVisibility(commentField);
-        commentField.sendKeys(comment);
-        saveButton.click();
+    public void addCommentAndSave(String comment) {
+        fillInCommentField(comment);
+        clickSaveButton();
     }
 
-    public void selectStayOnThisAlert() {
-        waits.waitForElementVisibility(stayOnThisAlert);
-        if (!stayOnThisAlert.isSelected()) {
-            stayOnThisAlert.click();
-        }
+    public void addCommentAndStayOnAlert(String comment) {
+        fillInCommentField(comment);
+        selectStayOnThisAlertLabel();
+        clickSaveButton();
+    }
+
+    public void addCommentAndDontSendEmail(String comment) {
+        fillInCommentField(comment);
+        selectDontSendEmailLabel();
+        clickSaveButton();
+    }
+
+    public void stayOnAlertAndDontSendEmail() {
+        fillInCommentField("AutoTest");
+        selectStayOnThisAlertLabel();
+        selectDontSendEmailLabel();
+        clickSaveButton();
     }
 }
