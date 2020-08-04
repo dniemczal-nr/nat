@@ -138,8 +138,7 @@ public class SshClient {
         String orgunit = workbook.getSheetAt(0).getRow(10).getCell(1).getStringCellValue();
         String modelId = workbook.getSheetAt(0).getRow(9)
                 .getCell(1, Row.MissingCellPolicy.CREATE_NULL_AS_BLANK).getStringCellValue();
-
-        List<String> timestampsList = (DataGeneration.getColumnFromExcelFile(workbook, 1, 12));
+        List<String> timestampsList = (DataGeneration.getColumnFromExcelFile(workbook, 1, 13));
         timestampsList.sort(Comparator.comparing(String::toString));
         Set<String> timestampUnique = new HashSet<String>(timestampsList);
         timestampUnique = timestampUnique.stream().sorted().collect(Collectors.toCollection(LinkedHashSet::new));
@@ -157,24 +156,20 @@ public class SshClient {
                     date.getMonth().length(date.isLeapYear()));
             System.out.println(date.toString().replace("-", ""));
             System.out.println(lastDayOfMonth.toString().replace("-", ""));
-
             if (!modelId.equals("")) {
                 runCommandOnRemoteServer(ssh, scriptsRemoteFolder, "run_profiling.sh -processing_date "
                         + date.toString().replace("-", "") + " -output_mode parquet "
                         + "-profile_period all -domain \"AML_CB\" -data_source Transaction "
                         + "-orgUnit " + orgunit + " -modelID " + modelId + " -appConfigFile ./application.conf ");
-
                 runCommandOnRemoteServer(ssh, scriptsRemoteFolder, "run_detection.sh "
                         + "-beginDate " + date.toString() + " "
                         + "-endDate " + date.toString() + " -domain \"AML_CB\" "
                         + "-orgUnit " + orgunit + " -modelID " + modelId + " -appConfigFile ./application.conf");
-
                 if (!(date == lastDayOfMonth)) {
                     runCommandOnRemoteServer(ssh, scriptsRemoteFolder, "run_profiling.sh -processing_date "
                             + lastDayOfMonth.toString().replace("-", "") + " -output_mode parquet "
                             + "-profile_period all -domain \"AML_CB\" -data_source Transaction "
                             + "-orgUnit " + orgunit + " -modelID " + modelId + " -appConfigFile ./application.conf");
-
                     runCommandOnRemoteServer(ssh, scriptsRemoteFolder, "run_detection.sh "
                             + "-beginDate " + lastDayOfMonth.toString() + " "
                             + "-endDate " + lastDayOfMonth.toString() + " -domain \"AML_CB\" "
@@ -185,18 +180,15 @@ public class SshClient {
                         + date.toString().replace("-", "") + " -output_mode parquet "
                         + "-profile_period all -domain \"AML_CB\" -data_source Transaction "
                         + "-orgUnit " + orgunit + " -appConfigFile ./application.conf ");
-
                 runCommandOnRemoteServer(ssh, scriptsRemoteFolder, "run_detection.sh "
                         + "-beginDate " + date.toString() + " "
                         + "-endDate " + date.toString() + " -domain \"AML_CB\" "
                         + "-orgUnit " + orgunit + " -appConfigFile ./application.conf");
-
                 if (!(date == lastDayOfMonth)) {
                     runCommandOnRemoteServer(ssh, scriptsRemoteFolder, "run_profiling.sh -processing_date "
                             + lastDayOfMonth.toString().replace("-", "") + " -output_mode parquet "
                             + "-profile_period all -domain \"AML_CB\" -data_source Transaction "
                             + "-orgUnit " + orgunit + " -appConfigFile ./application.conf");
-
                     runCommandOnRemoteServer(ssh, scriptsRemoteFolder, "run_detection.sh "
                             + "-beginDate " + lastDayOfMonth.toString() + " "
                             + "-endDate " + lastDayOfMonth.toString() + " -domain \"AML_CB\" "
@@ -206,7 +198,6 @@ public class SshClient {
         }
         runCommandOnRemoteServer(ssh, scriptsRemoteFolder,
                 "run_transaction_tagging.sh -orgUnit " + orgunit + " -appConfigFile ./application.conf ");
-
     }
 
 
@@ -216,8 +207,7 @@ public class SshClient {
         String orgunit = workbook.getSheetAt(0).getRow(10).getCell(1).getStringCellValue();
         String modelId = workbook.getSheetAt(0).getRow(9)
                 .getCell(1, Row.MissingCellPolicy.CREATE_NULL_AS_BLANK).getStringCellValue();
-
-        List<String> timestampsList = (DataGeneration.getColumnFromExcelFile(workbook, 1, 12));
+        List<String> timestampsList = (DataGeneration.getColumnFromExcelFile(workbook, 1, 13));
         timestampsList.sort(Comparator.comparing(String::toString));
         Set<String> timestampUnique = new HashSet<String>(timestampsList);
         timestampUnique = timestampUnique.stream().sorted().collect(Collectors.toCollection(LinkedHashSet::new));
@@ -240,18 +230,15 @@ public class SshClient {
                         + date.toString().replace("-", "") + " -output_mode parquet "
                         + "-profile_period all -domain \"SUSPICIOUS_ACTIVITY\" -data_source Transaction "
                         + "-orgUnit " + orgunit + " -modelID " + modelId + " -appConfigFile ./application.conf ");
-
                 runCommandOnRemoteServer(ssh, scriptsRemoteFolder, "run_detection.sh "
                         + "-beginDate " + date.toString() + " "
                         + "-endDate " + date.toString() + " -domain \"SUSPICIOUS_ACTIVITY\" "
                         + "-orgUnit " + orgunit + " -modelID " + modelId + " -appConfigFile ./application.conf");
-
                 if (!(date == lastDayOfMonth)) {
                     runCommandOnRemoteServer(ssh, scriptsRemoteFolder, "run_profiling.sh -processing_date "
                             + lastDayOfMonth.toString().replace("-", "") + " -output_mode parquet "
                             + "-profile_period all -domain \"SUSPICIOUS_ACTIVITY\" -data_source Transaction "
                             + "-orgUnit " + orgunit + " -modelID " + modelId + " -appConfigFile ./application.conf");
-
                     runCommandOnRemoteServer(ssh, scriptsRemoteFolder, "run_detection.sh "
                             + "-beginDate " + lastDayOfMonth.toString() + " "
                             + "-endDate " + lastDayOfMonth.toString() + " -domain \"SUSPICIOUS_ACTIVITY\" "
@@ -262,18 +249,15 @@ public class SshClient {
                         + date.toString().replace("-", "") + " -output_mode parquet "
                         + "-profile_period all -domain \"SUSPICIOUS_ACTIVITY\" -data_source Transaction "
                         + "-orgUnit " + orgunit + " -appConfigFile ./application.conf ");
-
                 runCommandOnRemoteServer(ssh, scriptsRemoteFolder, "run_detection.sh "
                         + "-beginDate " + date.toString() + " "
                         + "-endDate " + date.toString() + " -domain \"SUSPICIOUS_ACTIVITY\" "
                         + "-orgUnit " + orgunit + " -appConfigFile ./application.conf");
-
                 if (!(date == lastDayOfMonth)) {
                     runCommandOnRemoteServer(ssh, scriptsRemoteFolder, "run_profiling.sh -processing_date "
                             + lastDayOfMonth.toString().replace("-", "") + " -output_mode parquet "
                             + "-profile_period all -domain \"SUSPICIOUS_ACTIVITY\" -data_source Transaction "
                             + "-orgUnit " + orgunit + " -appConfigFile ./application.conf");
-
                     runCommandOnRemoteServer(ssh, scriptsRemoteFolder, "run_detection.sh "
                             + "-beginDate " + lastDayOfMonth.toString() + " "
                             + "-endDate " + lastDayOfMonth.toString() + " -domain \"SUSPICIOUS_ACTIVITY\" "
@@ -283,7 +267,6 @@ public class SshClient {
         }
         runCommandOnRemoteServer(ssh, scriptsRemoteFolder,
                 "run_transaction_tagging.sh -orgUnit " + orgunit + " -appConfigFile ./application.conf ");
-
     }
 
     String getFileContentFromSstp() throws Exception {
@@ -338,39 +321,6 @@ public class SshClient {
         return data;
     }
 
-    public void uploadFileToWaitingFolderAndWaitForProcessToFinish(String localDirectory,
-                                                                   String uploadDir) throws Exception {
-        FileInputStream inputStream = new FileInputStream(getInputExcelFile("CB"));
-        Workbook workbook = WorkbookFactory.create(inputStream);
-        final String orgunit = workbook.getSheetAt(0).getRow(10).getCell(1).getStringCellValue();
-        inputStream.close();
-        SSHClient ssh = new SSHClient();
-        ssh.addHostKeyVerifier(new PromiscuousVerifier());
-        ssh.connect(hostname);
-        ssh.authPublickey(username,
-                ssh.loadKeys(publicKey, PasswordUtils.createOneOff(password.toCharArray())));
-        SFTPClient sftp = (ssh.newSFTPClient());
-        sftp.getFileTransfer().setPreserveAttributes(false);
-        sftp.put(
-                localDirectory + "/" + scenarioDataContainer.getValue("CbTransactionsFileName"),
-                uploadDir + "/" + scenarioDataContainer.getValue("CbTransactionsFileName"));
-        sftp.put(
-                localDirectory + "/endofday" + orgunit + ".txt",
-                getIspSmbdAcquisitionFolder() + "/endofday" + orgunit + ".txt");
-        File fileInDoneFolder = new File(getDoneFolderPath() + "/"
-                + scenarioDataContainer.getValue("CbTransactionsFileName"));
-        waitForFileToExist(fileInDoneFolder, 120);
-        File fileInBadFolder = new File(getIspBadFolderPath() + "/"
-                + scenarioDataContainer.getValue("CbTransactionsFileName"));
-        if (fileInBadFolder.exists()) {
-            throw new Exception();
-        }
-        Files.deleteIfExists(Paths.get(
-                localDirectory + "/" + scenarioDataContainer.getValue("CbTransactionsFileName")));
-        ssh.disconnect();
-        ssh.close();
-    }
-
     private void waitForFileToExist(File file, int timeout) throws InterruptedException {
         int i = 0;
         while (!file.exists() && i < timeout) {
@@ -379,7 +329,7 @@ public class SshClient {
         }
     }
 
-    private String getInputExcelFile(String type){
+    public static String getInputExcelFile(String type) {
         String downloadDirectory = System.getProperty("user.dir")
                 + File.separator + "TestFiles\\DataAquisition\\temp\\" + type;
         File[] directory = new File(downloadDirectory).listFiles();
@@ -437,12 +387,9 @@ public class SshClient {
     }
 
     private List<String> getAllFilenamesFromFolder(String pathToFolder) {
-
         try (Stream<Path> walk = Files.walk(Paths.get(pathToFolder))) {
-
             return walk.map(Path::toString)
                     .filter(f -> f.endsWith(".txt")).collect(Collectors.toList());
-
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -485,7 +432,6 @@ public class SshClient {
         uploadDir = uploadDir + "/data_" + orgunit;
         inputStream.close();
         uploadAllFilesFromFolderToSsh((localPath), uploadDir);
-
         List<String> folder = getAllFilenamesFromFolder(localPath);
         assert folder != null;
         for (String file : folder) {
@@ -518,7 +464,6 @@ public class SshClient {
         uploadDir = uploadDir + "/data_" + orgunit;
         inputStream.close();
         uploadAllFilesFromFolderToSsh((localPath), uploadDir);
-
         List<String> folder = getAllFilenamesFromFolder(localPath);
         assert folder != null;
         for (String file : folder) {

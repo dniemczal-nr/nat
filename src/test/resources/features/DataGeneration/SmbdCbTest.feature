@@ -1,17 +1,14 @@
-#mvn clean verify -Dtags="@DataGeneration" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@CB" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @SMBD
 @CB
 
-
-
 Feature: Generate Transactions
 
-Scenario: Download excel file from Projectshare
-  When I open Projectshare
-  Then I open "01_ENIF D1->E.BE.000430 London Implementation->08 - Test cases and test data->ISP_AML_CB_SCENARIOS_TestData->Foreign Branches->CB_TestCases_ISP_2.9" Projectshare folder
-  And I download Projectshare "CB" file into "TestFiles\DataAquisition\temp\CB"
-
+  Scenario: Download excel file from Projectshare
+    When I open Projectshare
+    Then I open "01_ENIF D1->E.BE.000430 London Implementation->08 - Test cases and test data->ISP_AML_CB_SCENARIOS_TestData->Foreign Branches->CB_TestCases_ISP_2.9" Projectshare folder
+    And I download Projectshare "CB" file into "TestFiles\DataAquisition\temp\CB"
 
   @api
   Scenario: Generate CB Transactions

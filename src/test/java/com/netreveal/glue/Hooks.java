@@ -7,6 +7,11 @@ import io.qameta.allure.Attachment;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
 import static com.frameworkium.core.ui.UITestLifecycle.get;
 
 public class Hooks {
@@ -31,6 +36,30 @@ public class Hooks {
                 e.printStackTrace();
             }
         }
+    }
+
+    @After
+    public void embedDsExcellRaport(Scenario scenario) throws IOException {
+        if (scenario.getSourceTagNames().contains("@DS") && scenario.getSourceTagNames().contains("@api")) {
+            saveXlsAttachment(".\\TestFiles\\DataAquisition\\Newest\\DS_Scenarios_Result.xlsm");
+        }
+    }
+
+    @After
+    public void embedCbExcellRaport(Scenario scenario) throws IOException {
+        if (scenario.getSourceTagNames().contains("@CB") && scenario.getSourceTagNames().contains("@api")) {
+            saveXlsAttachment(".\\TestFiles\\DataAquisition\\Newest\\CB_Scenarios_Result.xlsx");
+        }
+    }
+
+    @Attachment(value = "Sample xlsx attachment")
+    private byte[] saveXlsAttachment(String filePath) throws IOException {
+        return getSampleFile(filePath);
+    }
+
+    private byte[] getSampleFile(String fileName) throws IOException {
+        File file = new File(fileName);
+        return Files.readAllBytes(Paths.get(file.getAbsolutePath()));
     }
 
     @Attachment(value = "Page screenshot", type = "image/png")

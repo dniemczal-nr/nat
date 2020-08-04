@@ -4,7 +4,6 @@
 @NetRevealIsp
 @Sanity
 
-
 @TestCaseId:ISPSYD-722
 Feature: NetReveal login permission procedure tests per user
 

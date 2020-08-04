@@ -5,10 +5,11 @@ import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.SshClient;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
+import org.apache.poi.ss.usermodel.Workbook;
+import org.apache.poi.ss.usermodel.WorkbookFactory;
 
+import java.io.FileInputStream;
 import java.io.IOException;
-import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.sql.SQLException;
 
 import static com.util.Config.*;
@@ -26,36 +27,12 @@ public class DataGenerationStepDefs {
         dataGeneration.modifyExistingWorkbookDs();
     }
 
-    @When("^I put \"(.*)\" from TestFiles/DataAquisition into \"(.*)\" on SMBD server$")
-    public void iPutFromSvnIntoOnSmbdServer(String filename, String uploadDir)
-            throws IOException {
-        uploadDir = SimpleSupport.setUploadDir(uploadDir);
-        Path localPath = Paths.get("./TestFiles/DataAquisition");
-        new SshClient(getIspSmbdHostname(), getIspSmbdUsername(), getIspSmbdPassword())
-                .uploadFileToTheServer(filename, localPath.toString(), uploadDir);
-    }
-
-    @When("I run remote script \"(.*)\" from \"(.*)\" on SMBD server$")
-    public void iRunRemoteScriptFromOnSMBDServer(String scriptName, String dir) throws IOException {
-        dir = SimpleSupport.setUploadDir(dir);
-        new SshClient(getIspSmbdHostname(), getIspSmbdUsername(), getIspSmbdPassword())
-                .loginToRemoteServerAndRunScript(scriptName, dir);
-    }
-
-    @Then("^I put generated files into BatchBridge waiting folder and wait for the processing to finish$")
-    public void iPutGeneratedFilesIntoBatchBridgeAndWaitForTheProcessingToFinish()
-            throws Exception {
-        String uploadDir = SimpleSupport.setUploadDir("ISP Waiting Folder");
-        System.out.println(uploadDir);
-        String localPath = ("./TestFiles/DataAquisition");
-        System.out.println(localPath);
-        new SshClient(getIspSmbdHostname(), getIspSmbdUsername(), getIspSmbdPassword(), getIspSmbdPublicKey())
-                .uploadFileToWaitingFolderAndWaitForProcessToFinish(localPath, uploadDir);
-    }
-
     @Then("^I put generated files into BatchBridge waiting folder$")
     public void iPutGeneratedFilesIntoBatchBridgeWaitingFolder() throws Exception {
-        String uploadDir = SimpleSupport.setUploadDir("ISP Waiting Folder");
+        FileInputStream inputStream = new FileInputStream(SshClient.getInputExcelFile("CB"));
+        Workbook workbook = WorkbookFactory.create(inputStream);
+        final String orgunit = workbook.getSheetAt(0).getRow(10).getCell(1).getStringCellValue();
+        String uploadDir = (SimpleSupport.setUploadDir("ISP Waiting Folder")).replace("[ORGUNIT]", orgunit);
         String localPath = ("./TestFiles/DataAquisition");
         new SshClient(getIspSmbdHostname(), getIspSmbdUsername(), getIspSmbdPassword(), getIspSmbdPublicKey())
                 .uploadFileToWaitingFolder(localPath, uploadDir);
@@ -63,7 +40,10 @@ public class DataGenerationStepDefs {
 
     @Then("^I put generated DS files into BatchBridge waiting folder$")
     public void iPutGeneratedDsFilesIntoBatchBridgeWaitingFolder() throws Exception {
-        String uploadDir = SimpleSupport.setUploadDir("ISP Waiting Folder");
+        FileInputStream inputStream = new FileInputStream(SshClient.getInputExcelFile("DS"));
+        Workbook workbook = WorkbookFactory.create(inputStream);
+        final String orgunit = workbook.getSheetAt(0).getRow(10).getCell(1).getStringCellValue();
+        String uploadDir = (SimpleSupport.setUploadDir("ISP Waiting Folder")).replace("[ORGUNIT]", orgunit);
         String localPath = ("./TestFiles/DataAquisition");
         new SshClient(getIspSmbdHostname(), getIspSmbdUsername(), getIspSmbdPassword(), getIspSmbdPublicKey())
                 .uploadDsFileToWaitingFolder(localPath, uploadDir);
@@ -87,7 +67,21 @@ public class DataGenerationStepDefs {
 
     @Then("^Wait for files to be processed$")
     public void waitForFilesToBeProcessed() throws IOException {
-        String batchDirectory = SimpleSupport.setUploadDir("ISP Waiting Folder");
+        FileInputStream inputStream = new FileInputStream(SshClient.getInputExcelFile("CB"));
+        Workbook workbook = WorkbookFactory.create(inputStream);
+        final String orgunit = workbook.getSheetAt(0).getRow(10).getCell(1).getStringCellValue();
+        String batchDirectory = (SimpleSupport.setUploadDir("ISP Waiting Folder")).replace("[ORGUNIT]", orgunit);
+        String localPath = ("./TestFiles/DataAquisition/temp/batch");
+        new SshClient(getIspSmbdHostname(), getIspSmbdUsername(), getIspSmbdPassword(), getIspSmbdPublicKey())
+                .waitForFilesToBeProcessed(localPath, batchDirectory);
+    }
+
+    @Then("^Wait for Ds files to be processed$")
+    public void waitForDsFilesToBeProcessed() throws IOException {
+        FileInputStream inputStream = new FileInputStream(SshClient.getInputExcelFile("DS"));
+        Workbook workbook = WorkbookFactory.create(inputStream);
+        final String orgunit = workbook.getSheetAt(0).getRow(10).getCell(1).getStringCellValue();
+        String batchDirectory = (SimpleSupport.setUploadDir("ISP Waiting Folder")).replace("[ORGUNIT]", orgunit);
         String localPath = ("./TestFiles/DataAquisition/temp/batch");
         new SshClient(getIspSmbdHostname(), getIspSmbdUsername(), getIspSmbdPassword(), getIspSmbdPublicKey())
                 .waitForFilesToBeProcessed(localPath, batchDirectory);

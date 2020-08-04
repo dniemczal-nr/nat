@@ -54,7 +54,6 @@ public class DatabaseOperations {
                         + "cbt.bene_cparty_id, cbt.bene_subcust_id)\n"
                         + "    and det.check_name like '" + scenarioName + "%'\n"
                         + "    and cbt.txn_id like '" + name + "_" + scenarioName + "%'\n";
-        System.out.println(selectQuery);
         Statement statement = connection.createStatement();
         ResultSet resultSet = statement.executeQuery(selectQuery);
         StringBuilder result = new StringBuilder();
@@ -101,7 +100,6 @@ public class DatabaseOperations {
                         + "    )\n"
                         + "    and det.check_name like '" + scenarioName + "%'\n"
                         + "    and txn.txn_id like '" + name + "_" + scenarioName + "%'\n";
-        System.out.println(selectQuery);
         Statement statement = connection.createStatement();
         ResultSet resultSet = statement.executeQuery(selectQuery);
         StringBuilder result = new StringBuilder();
