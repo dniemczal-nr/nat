@@ -179,8 +179,9 @@ Feature: 38 Pending Disclosures Screen
   @ignore
   @NetReveal
   @P2
+  @EBE000320-1936
   Scenario: Verify that default sort order is asc by 'CREATE_DATE' on My Pending Disclosures
     When I log into NetReveal as "mlro"
     And I am on Main Menu
     And I open menu item: "My Work->My Disclosures->Pending"
-    Then I see that disclosures are in asc order by "Create Date" column on My Pending Disclosures
+    Then I see that disclosures are in asc order by "Date Created" column on My Pending Disclosures

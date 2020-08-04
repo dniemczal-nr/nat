@@ -65,6 +65,7 @@ Feature: 44 Previous Disclosures Screen
   @ignore
   @NetReveal
   @P2
+  @EBE000320-1936
   Scenario: Verify that default sort order is asc by 'CREATE_DATE' on My Previous Disclosures
     When I log into NetReveal as "mlro"
     And I am on Main Menu

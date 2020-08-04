@@ -50,6 +50,7 @@ Feature: 36 Create Disclosure
   @ignore
   @NetReveal
   @P2
+  @EBE000320-1915
   Scenario: Verify that it is NOT possible to Save an empty disclosure
     When I open menu item: "My Work->My Cases->Create Case"
     And I create a new case with the following data:
@@ -65,7 +66,7 @@ Feature: 36 Create Disclosure
       | field                     | value          |
       | Script                    | Case Narrative |
       | Explanation / Description |                |
-    Then I can see error message "Explanation / Description is Mandatory"
+    Then I can see error message "Explanation / Description is mandatory"
     And I cancel creation of disclosure on Create Disclosure screen
     And I am on Main Menu
     And I log out
@@ -105,6 +106,7 @@ Feature: 36 Create Disclosure
   @ignore
   @NetReveal
   @P2
+  @EBE000320-1900
   Scenario: Verify that Create Disclosure screen contains expected elements
     When I open menu item: "My Work->My Cases->Create Case"
     And I create a new case with the following data:
