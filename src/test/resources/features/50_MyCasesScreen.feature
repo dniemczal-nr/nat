@@ -215,13 +215,13 @@ Feature: 50 My Cases Screen
   @EBE000320-1652
     Examples:
       | User                                          | Org unit             |
-#      | TSS L1 Investigator DK group                  | Nordea Bank Denmark  |
-#      | TSS L1 Trainee DK group                       | Nordea Bank Denmark  |
-#      | TSS L2 Investigator DK group                  | Nordea Bank Denmark  |
-#      | TSS L2 Trainee DK group                       | Nordea Bank Denmark  |
-#      | Sanctions Response Unit Investigator DK group | Nordea Bank Denmark  |
-#      | Fraud Response Unit Investigator DK group     | Nordea Bank Denmark  |
-#      | TSS L3 Sanction Trainee DK group              | Nordea Bank Denmark  |
-#      | TSS L3 Fraud Trainee DK group                 | Nordea Bank Denmark  |
+      | TSS L1 Investigator DK group                  | Nordea Bank Denmark  |
+      | TSS L1 Trainee DK group                       | Nordea Bank Denmark  |
+      | TSS L2 Investigator DK group                  | Nordea Bank Denmark  |
+      | TSS L2 Trainee DK group                       | Nordea Bank Denmark  |
+      | Sanctions Response Unit Investigator DK group | Nordea Bank Denmark  |
+      | Fraud Response Unit Investigator DK group     | Nordea Bank Denmark  |
+      | TSS L3 Sanction Trainee DK group              | Nordea Bank Denmark  |
+      | TSS L3 Fraud Trainee DK group                 | Nordea Bank Denmark  |
       | International Units Investigator GB group     | Nordea Bank London   |
       | International Units Investigator CN group     | Nordea Bank Shanghai |

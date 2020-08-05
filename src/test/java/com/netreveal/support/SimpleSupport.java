@@ -23,6 +23,8 @@ public class SimpleSupport {
     private CreateCase createCase;
     private CreateMinorGroup createMinorGroup;
     private CreateOrEditDisclosure createOrEditDisclosure;
+    private DataSourceManagerCheck dataSourceManagerCheck;
+    private DataSourceManagerCheckCondition dataSourceManagerCheckCondition;
     private EimAuditLogSearch eimAuditLogSearch;
     private EimCreateEmail eimCreateEmail;
     private EimSearchAccounts eimSearchAccounts;
@@ -471,5 +473,31 @@ public class SimpleSupport {
             String value = aList.get("value");
             eimCreateEmail.setValues(field, value);
         }
+    }
+
+    public void setDataSourceManagerCheck(List<Map<String, String>> list) {
+        dataSourceManagerCheck = new DataSourceManagerCheck();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            dataSourceManagerCheck.setValues(field, value);
+        }
+    }
+
+    public DataSourceManagerCheck getDataSourceManagerCheck() {
+        return dataSourceManagerCheck;
+    }
+
+    public void setDataSourceManagerCheckCondition(List<Map<String, String>> list) {
+        dataSourceManagerCheckCondition = new DataSourceManagerCheckCondition();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            dataSourceManagerCheckCondition.setValues(field, value);
+        }
+    }
+
+    public DataSourceManagerCheckCondition getDataSourceManagerCheckCondition() {
+        return dataSourceManagerCheckCondition;
     }
 }

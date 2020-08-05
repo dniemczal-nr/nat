@@ -3,13 +3,28 @@ package com.netreveal.glue;
 import com.netreveal.support.DatabaseConnection;
 import cucumber.api.Scenario;
 import cucumber.api.java.After;
+import cucumber.api.java.Before;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
-import org.testng.annotations.AfterSuite;
 
 import static com.frameworkium.core.ui.UITestLifecycle.get;
 
 public class Hooks {
+    private static boolean dunit = false;
+
+    @Before
+    public void afterAllThread() {
+        if (!dunit) {
+            Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+                // Close connection pool
+                if (!DatabaseConnection.getDataSource().isClosed()) {
+                    DatabaseConnection.getDataSource().close();
+                }
+            }));
+            dunit = true;
+            System.out.println("Before all :)");
+        }
+    }
 
     @After
     public void embedScreenshot(Scenario scenario) {
@@ -26,12 +41,4 @@ public class Hooks {
         }
     }
 
-    @AfterSuite
-    public void closePool() {
-        System.out.println("Prepare to close pool");
-        if (!DatabaseConnection.getDataSource().isClosed()) {
-            System.out.println("Closing pool!");
-            DatabaseConnection.getDataSource().close();
-        }
-    }
 }

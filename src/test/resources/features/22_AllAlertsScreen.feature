@@ -230,14 +230,21 @@ Feature: 22 All Alerts Screen
       | AML Investigator | Triage        |      | Triage       | AML           | SM     |
       | AML Investigator | Escalated     |      | Escalated    | AML           | SM     |
 
+  @EBE000320-1630
+    Examples:
+      | User Role         | Status Before | View               | Status After | Type/Sub-Type          | Source |
+      | TSS L1 Supervisor | L1 New        | Watch List Manager | L1 New       | Filtering Transactions |        |
+      | TSS L2 Supervisor | L1 New        | Watch List Manager | L1 New       | Filtering Transactions |        |
+      | TSS L3 Supervisor | L1 New        | Watch List Manager | L1 New       | Filtering Transactions |        |
+
   @EBE000320-1652
     Examples:
       | User Role                                 | Status Before | View               | Status After | Type/Sub-Type          | Source |
-#      | TSS L1 Supervisor DK group                | L1 New        | Watch List Manager | L1 New       | Filtering Transactions |        |
-#      | TSS L2 Supervisor DK group                | L1 New        | Watch List Manager | L1 New       | Filtering Transactions |        |
+      | TSS L1 Supervisor DK group                | L1 New        | Watch List Manager | L1 New       | Filtering Transactions |        |
+      | TSS L2 Supervisor DK group                | L1 New        | Watch List Manager | L1 New       | Filtering Transactions |        |
       | TSS L3 Supervisor DK group                | L1 New        | Watch List Manager | L1 New       | Filtering Transactions |        |
       | International Units Investigator GB group | L1 New        | Watch List Manager | L1 New       | Filtering Transactions |        |
-#      | International Units Investigator CN group | L1 New        | Watch List Manager | L1 New       | Filtering Transactions |        |
+      | International Units Investigator CN group | L1 New        | Watch List Manager | L1 New       | Filtering Transactions |        |
 
 
   @ignore
@@ -282,6 +289,14 @@ Feature: 22 All Alerts Screen
       | Group CRO Role        | Assign  |      |
       | AML Read-Only         | Assign  |      |
       | AML Quality Assurance | Assign  |      |
+
+  @EBE000320-1630
+    Examples:
+      | User Role           | Actions | View |
+      | TSS L1 Investigator | Assign  |      |
+      | TSS L2 Investigator | Assign  |      |
+      | TSS L1 Trainee      | Assign  |      |
+      | TSS L2 Trainee      | Assign  |      |
 
   @EBE000320-1652
     Examples:
@@ -765,14 +780,14 @@ Feature: 22 All Alerts Screen
   @EBE000320-1630
     Examples:
       | User                         |
-#      | TSS L1 Investigator          |
-#      | TSS L1 Trainee               |
-#      | TSS L2 Investigator          |
-#      | TSS L2 Trainee               |
+      | TSS L1 Investigator          |
+      | TSS L1 Trainee               |
+      | TSS L2 Investigator          |
+      | TSS L2 Trainee               |
       | TSS L3 Sanction Investigator |
-#      | TSS L3 Fraud Investigator    |
+      | TSS L3 Fraud Investigator    |
       | TSS L3 Sanction Trainee      |
-#      | TSS L3 Fraud Trainee         |
+      | TSS L3 Fraud Trainee         |
 
   @EBE000320-1652
     Examples:
@@ -807,51 +822,17 @@ Feature: 22 All Alerts Screen
 
   @EBE000320-1652
     Examples:
-      | User                                      | Options                                                      |
-#      | TSS L1 Investigator DK group                  | Nordea Bank Denmark,Shared |
-#      | TSS L1 Trainee DK group                       | Nordea Bank Denmark,Shared |
-#      | TSS L2 Investigator DK group                  | Nordea Bank Denmark,Shared |
-#      | TSS L2 Trainee DK group                       | Nordea Bank Denmark,Shared |
-#      | Sanctions Response Unit Investigator DK group | Nordea Bank Denmark,Shared |
-#      | Fraud Response Unit Investigator DK group     | Nordea Bank Denmark,Shared |
-#      | TSS L3 Sanction Trainee DK group              | Nordea Bank Denmark,Shared |
-#      | TSS L3 Fraud Trainee DK group                 | Nordea Bank Denmark,Shared |
-      | International Units Investigator GB group | Nordea Bank London,Nordea Bank London - Wholesale,Shared     |
-      | International Units Investigator CN group | Nordea Bank Shanghai,Nordea Bank Shanghai - Wholesale,Shared |
-
-  @ignore
-  @22-24
-  @P2
-  @WLM
-  @AML
-  @Screens
-  @Workflows
-  @Positive
-  @MassActionSendEmail
-  @NonChangingStatus
-  Scenario Outline: 22-24 Verify that logged user <User> can perform mass send email action on alerts in status <Status>
-    When I log into NetReveal as "<User>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value      |
-      | Created Between (From) | 01/01/2010 |
-      | Active/Inactive        | Active     |
-      | Type/Sub-Type          | WLM        |
-    And I select "1" unlocked alerts without "admin" value in Assigned to column on All Alerts screen
-    And I click on "Send Email" mass action button on All Alerts screen
-    And I populate mandatory fields on Action Comment Section and click Save button
-    And I populate compose email section with following data on EIM: Create Alert screen
-      | field | value  |
-      | To    | <To>   |
-      | Body  | <Body> |
-    Then I assert that I see "CFG-20009 - Workflow action completed." success message
-
-  @EBE000320-1652
-    Examples:
-      | User  | To     | Body          |
-      | Admin | a@a.aa | Body of email |
-
+      | User                                          | Options                                                      |
+      | TSS L1 Investigator DK group                  | Nordea Bank Denmark,Shared                                   |
+      | TSS L1 Trainee DK group                       | Nordea Bank Denmark,Shared                                   |
+      | TSS L2 Investigator DK group                  | Nordea Bank Denmark,Shared                                   |
+      | TSS L2 Trainee DK group                       | Nordea Bank Denmark,Shared                                   |
+      | Sanctions Response Unit Investigator DK group | Nordea Bank Denmark,Shared                                   |
+      | Fraud Response Unit Investigator DK group     | Nordea Bank Denmark,Shared                                   |
+      | TSS L3 Sanction Trainee DK group              | Nordea Bank Denmark,Shared                                   |
+      | TSS L3 Fraud Trainee DK group                 | Nordea Bank Denmark,Shared                                   |
+      | International Units Investigator GB group     | Nordea Bank London,Nordea Bank London - Wholesale,Shared     |
+      | International Units Investigator CN group     | Nordea Bank Shanghai,Nordea Bank Shanghai - Wholesale,Shared |
 
   @ignore
   @22-24

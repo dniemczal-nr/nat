@@ -14,7 +14,7 @@ Feature: 74 Data Source Manager Screen
   @74-1
   @EBE000320-1277
   @SEPA
-  Scenario: Verify that <Columns> do not exists on Data Source Manager screen
+  Scenario: Verify that columns do not exists on Data Source Manager screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Administration->Data Source Manager"

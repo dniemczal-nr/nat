@@ -1,21 +1,21 @@
-#mvn clean verify -Dtags="@72" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@75" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@72
+@75
 @BasePlat
 @NetReveal
 
-Feature: 72 Lock Manager Screen
+Feature: 75 Lock Manager Screen
 
   Background:
     Given I open NetReveal Environment
 
-  @72-1
+  @75-1
   @ignore
   @NetReveal
   @P1
   @Permissions
   @Positive
-  Scenario Outline: 72-1 Verify that "<User>" can unlock entity
+  Scenario Outline: 75-1 Verify that "<User>" can unlock entity
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"

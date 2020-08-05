@@ -3613,14 +3613,17 @@ public class StepDefs {
     public void iAddCheckOnDetectionCheckManagerScreen(DataTable dataTable) {
         dataSourceManagerPage = DataSourceManagerPage.initDataSourceManagerPage();
         dataSourceManagerPage.clickAddCheckButton();
-        dataSourceManagerPage.addCheck(dataTable.asMaps(String.class, String.class));
+        SimpleSupport simpleSupport = new SimpleSupport();
+        simpleSupport.setDataSourceManagerCheck(dataTable.asMaps(String.class, String.class));
+        dataSourceManagerPage.addCheck(simpleSupport.getDataSourceManagerCheck());
     }
 
     @When("^I add data source condition on Detection Check Manager screen:$")
     public void iAddDataSourceConditionOnDetectionCheckManagerScreen(DataTable dataTable) {
+        SimpleSupport simpleSupport = new SimpleSupport();
+        simpleSupport.setDataSourceManagerCheckCondition(dataTable.asMaps(String.class, String.class));
         dataSourceManagerPage = DataSourceManagerPage.initDataSourceManagerPage();
-        dataSourceManagerPage.clickAddCheckButton();
-        dataSourceManagerPage.addSourceCondition(dataTable.asMaps(String.class, String.class));
+        dataSourceManagerPage.addSourceCondition(simpleSupport.getDataSourceManagerCheckCondition());
     }
 
     @Then("^I assert that I can see following values in detection checks dropdown on All Alerts screen:$")
@@ -3643,6 +3646,30 @@ public class StepDefs {
 
     @Given("^Batch named \"(.*)\" was successfully processed$")
     public void batchNamedWasSuccessfullyProcessed(String filename) throws SQLException {
-        Queries.getTransactionContentByTxnId(filename);
+        assertThat(Queries.getContentByBatchName(filename)).isNotEmpty();
+    }
+
+    @When("^I save data source check on Detection Check Manager screen$")
+    public void iSaveDataSourceCheckOnDetectionCheckManagerScreen() {
+        dataSourceManagerPage = DataSourceManagerPage.initDataSourceManagerPage();
+        dataSourceManagerPage.save();
+    }
+
+    @When("^I search for \"(.*)\" check on Detection Check Manager screen$")
+    public void iSearchForCheckOnDetectionCheckManagerScreen(String searchCondition) {
+        dataSourceManagerPage = DataSourceManagerPage.initDataSourceManagerPage();
+        dataSourceManagerPage.filterByCheckName(searchCondition);
+    }
+
+    @When("^I delete first matched check$")
+    public void iDeleteFirstMatchedCheck() {
+        dataSourceManagerPage = DataSourceManagerPage.initDataSourceManagerPage();
+        dataSourceManagerPage.deleteFirstMatchedCheck();
+    }
+
+    @Then("^I see \"(.*)\" on Detection Check Manager screen$")
+    public void iSeeOnDetectionCheckManagerScreen(String expectedText) {
+        dataSourceManagerPage = DataSourceManagerPage.initDataSourceManagerPage();
+        assertThat(dataSourceManagerPage.isTableContainingText(expectedText)).isTrue();
     }
 }

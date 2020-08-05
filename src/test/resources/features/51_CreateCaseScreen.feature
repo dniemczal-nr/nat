@@ -186,17 +186,17 @@ Feature: 51 Create Case Screen
 
   @EBE000320-1652
     Examples:
-      | User                                      | Case Name                                | Type/Sub-Type          | Org Unit             |
-#      | TSS L1 Investigator DK group                  | TSS L1 Investigator Case                     | Filtering Transactions | Nordea Bank Denmark  |
-#      | TSS L1 Trainee DK group                       | TSS L1 Trainee DK group Case                 | Filtering Transactions | Nordea Bank Denmark  |
-#      | TSS L2 Investigator DK group                  | TSS L2 Investigator DK Case                  | Filtering Transactions | Nordea Bank Denmark  |
-#      | TSS L2 Trainee DK group                       | TSS L2 Trainee DK Case                       | Filtering Transactions | Nordea Bank Denmark  |
-#      | Sanctions Response Unit Investigator DK group | Sanctions Response Unit Investigator DK Case | Filtering Transactions | Nordea Bank Denmark  |
-#      | Fraud Response Unit Investigator DK group     | Fraud Response Unit Investigator DK Case     | Filtering Transactions | Nordea Bank Denmark  |
-#      | TSS L3 Sanction Trainee DK group              | TSS L3 Sanction Trainee DK Case              | Filtering Transactions | Nordea Bank Denmark  |
-#      | TSS L3 Fraud Trainee DK group                 | TSS L3 Fraud Trainee DK Case                 | Filtering Transactions | Nordea Bank Denmark  |
-      | International Units Investigator GB group | International Units Investigator GB Case | Filtering Transactions | Nordea Bank London   |
-      | International Units Investigator CN group | International Units Investigator CN Case | Filtering Transactions | Nordea Bank Shanghai |
+      | User                                          | Case Name                                    | Type/Sub-Type          | Org Unit             |
+      | TSS L1 Investigator DK group                  | TSS L1 Investigator Case                     | Filtering Transactions | Nordea Bank Denmark  |
+      | TSS L1 Trainee DK group                       | TSS L1 Trainee DK group Case                 | Filtering Transactions | Nordea Bank Denmark  |
+      | TSS L2 Investigator DK group                  | TSS L2 Investigator DK Case                  | Filtering Transactions | Nordea Bank Denmark  |
+      | TSS L2 Trainee DK group                       | TSS L2 Trainee DK Case                       | Filtering Transactions | Nordea Bank Denmark  |
+      | Sanctions Response Unit Investigator DK group | Sanctions Response Unit Investigator DK Case | Filtering Transactions | Nordea Bank Denmark  |
+      | Fraud Response Unit Investigator DK group     | Fraud Response Unit Investigator DK Case     | Filtering Transactions | Nordea Bank Denmark  |
+      | TSS L3 Sanction Trainee DK group              | TSS L3 Sanction Trainee DK Case              | Filtering Transactions | Nordea Bank Denmark  |
+      | TSS L3 Fraud Trainee DK group                 | TSS L3 Fraud Trainee DK Case                 | Filtering Transactions | Nordea Bank Denmark  |
+      | International Units Investigator GB group     | International Units Investigator GB Case     | Filtering Transactions | Nordea Bank London   |
+      | International Units Investigator CN group     | International Units Investigator CN Case     | Filtering Transactions | Nordea Bank Shanghai |
 
   @ignore
   @51-4
@@ -256,14 +256,14 @@ Feature: 51 Create Case Screen
 
   @EBE000320-1652
     Examples:
-      | User                                      | Options                                                      |
-#      | TSS L1 Investigator DK group                  | Nordea Bank Denmark,Shared |
-#      | TSS L1 Trainee DK group                       | Nordea Bank Denmark,Shared |
-#      | TSS L2 Investigator DK group                  | Nordea Bank Denmark,Shared |
-#      | TSS L2 Trainee DK group                       | Nordea Bank Denmark,Shared |
-#      | Sanctions Response Unit Investigator DK group | Nordea Bank Denmark,Shared |
-#      | Fraud Response Unit Investigator DK group     | Nordea Bank Denmark,Shared |
-#      | TSS L3 Sanction Trainee DK group              | Nordea Bank Denmark,Shared |
-#      | TSS L3 Fraud Trainee DK group                 | Nordea Bank Denmark,Shared |
-      | International Units Investigator GB group | Nordea Bank London,Nordea Bank London - Wholesale,Shared     |
-      | International Units Investigator CN group | Nordea Bank Shanghai,Nordea Bank Shanghai - Wholesale,Shared |
+      | User                                          | Options                                                      |
+      | TSS L1 Investigator DK group                  | Nordea Bank Denmark,Shared                                   |
+      | TSS L1 Trainee DK group                       | Nordea Bank Denmark,Shared                                   |
+      | TSS L2 Investigator DK group                  | Nordea Bank Denmark,Shared                                   |
+      | TSS L2 Trainee DK group                       | Nordea Bank Denmark,Shared                                   |
+      | Sanctions Response Unit Investigator DK group | Nordea Bank Denmark,Shared                                   |
+      | Fraud Response Unit Investigator DK group     | Nordea Bank Denmark,Shared                                   |
+      | TSS L3 Sanction Trainee DK group              | Nordea Bank Denmark,Shared                                   |
+      | TSS L3 Fraud Trainee DK group                 | Nordea Bank Denmark,Shared                                   |
+      | International Units Investigator GB group     | Nordea Bank London,Nordea Bank London - Wholesale,Shared     |
+      | International Units Investigator CN group     | Nordea Bank Shanghai,Nordea Bank Shanghai - Wholesale,Shared |

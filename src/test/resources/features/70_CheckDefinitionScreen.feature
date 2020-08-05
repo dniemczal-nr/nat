@@ -21,15 +21,15 @@ Feature: 70 Check Definition Screen
       | Check Name  | TestCheck |
       | Description | desc      |
     And I add data source condition on Detection Check Manager screen:
-      | field                 | value            |
-      | Associated Party Name | a%               |
-      | Subject Type          | Associated Party |
+      | field             | value      |
+      | Data Source Field | account_id |
+      | Is                | empty      |
     And I save data source check on Detection Check Manager screen
-    And I search for "" check on Datection Check Manager screen
+    And I search for "TestCheck" check on Detection Check Manager screen
     And I delete first matched check
     Then I see "No records found" on Detection Check Manager screen
 
   @EBE000320-1630
     Examples:
-      | User                        |
-      | wlm screening administrator |
+      | User  |
+      | admin |

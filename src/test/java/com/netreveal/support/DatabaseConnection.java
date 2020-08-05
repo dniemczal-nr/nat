@@ -21,6 +21,7 @@ public class DatabaseConnection {
         config.setPassword(getDBPassword());
         config.setDriverClassName("oracle.jdbc.OracleDriver");
         config.setMaximumPoolSize(2);
+        config.setIdleTimeout(10000);
         dataSource = new HikariDataSource(config);
     }
 
@@ -31,4 +32,5 @@ public class DatabaseConnection {
     public static HikariDataSource getDataSource() {
         return dataSource;
     }
+
 }

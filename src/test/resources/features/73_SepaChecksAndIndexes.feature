@@ -14,7 +14,11 @@ Feature: 73 SEPA Checks and Indexes
   @Functional
   @ignore
   @P2
+  @Checks
+  @Indexes
   @api
+  @EBE000320-1796
+  @EBE000320-1277
   Scenario Outline: Verify that SEPA message hit <Check> and <Index>
     Given SEPA message with id "<Message Id>" was send and have create an alert
     Then I assert that SEPA message "<Message Id>" hit "<Check>" check on "<Index>" index
