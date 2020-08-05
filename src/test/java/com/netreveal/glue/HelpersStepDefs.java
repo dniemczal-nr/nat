@@ -44,7 +44,7 @@ public class HelpersStepDefs extends BasePage<HelpersStepDefs> {
     private UserListPage userListPage;
 
     @Then("^I create \"(.*)\" cases with disclosure in status new disclosure:$")
-    public void iCreateCasesWithDisclosureInStatusNewDisclosure(int casesCount, DataTable dataTable) {
+    public void iCreateCasesWithDisclosureInStatusNewDisclosure(int casesCount, DataTable dataTable) throws Throwable {
         for (int i = 0; i < casesCount; i++) {
             // Create Case
             stepDefs.iAmOnMainMenu();
@@ -57,6 +57,7 @@ public class HelpersStepDefs extends BasePage<HelpersStepDefs> {
             caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
             caseDetailsPage.clickKeyActionButton("Create Disclosure");
             disclosureNarrativePage = DisclosureNarrativePage.initDisclosureNarrativePage();
+            genericStepDefs.iClickOnLinkWithText("Continue");
             disclosureNarrativePage.createDisclosure(20);
         }
     }
