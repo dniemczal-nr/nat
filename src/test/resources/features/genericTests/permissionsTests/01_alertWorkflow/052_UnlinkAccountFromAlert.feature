@@ -24,5 +24,8 @@ Feature: Permissions - 052 - Alert - Unlink Account from Alert
     Then I assert that remembered Account is not present in Accounts Tab on Alert Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                           |
+	  | aml_officer                    |
+	  | relationship_manager           |
+	  | assistant_relationship_manager |
+	  | general_manager                |

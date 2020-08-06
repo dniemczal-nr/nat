@@ -24,5 +24,8 @@ Feature: Permissions - 057 - Alert - Unlink Associated Party from Alert
     Then I assert that remembered Associated Party is not present in Associated Parties Tab on Alert Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                           |
+	  | aml_officer                    |
+	  | relationship_manager           |
+	  | assistant_relationship_manager |
+	  | general_manager                |

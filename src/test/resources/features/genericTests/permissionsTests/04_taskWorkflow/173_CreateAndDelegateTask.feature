@@ -32,5 +32,9 @@ Feature:  Permissions - 173 - Tasks - Create and Delegate Task
     Then I assert that Task is delegated to "admin lastname" on Delegated Task Overdue Page
 
     Examples:
-      | user        |
-      | aml_officer |
+      | user                           |
+	  | aml_analyst                    |
+	  | aml_officer                    |
+	  | relationship_manager           |
+	  | assistant_relationship_manager |
+	  | general_manager                |

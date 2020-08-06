@@ -21,5 +21,5 @@ Feature: Permissions - 146 - Case - Add Note
     Then I assert that correct note is present on Case Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user        |
+	  | aml_officer |

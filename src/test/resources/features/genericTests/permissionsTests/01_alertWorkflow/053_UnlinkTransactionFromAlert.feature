@@ -24,5 +24,8 @@ Feature: Permissions - 053 - Alert - Unlink Transaction from Alert
     Then I assert that remembered Transaction is not present in Transactions Tab on Alert Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                           |
+	  | aml_officer                    |
+	  | relationship_manager           |
+	  | assistant_relationship_manager |
+	  | general_manager                |

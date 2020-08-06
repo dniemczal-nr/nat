@@ -22,5 +22,9 @@ Feature: Permissions - 221 - Associated Party - Link Associated Party
     Then I assert that remembered Associated Party is present on Associated Party Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                           |
+	  | aml_analyst                    |
+	  | aml_officer                    |
+	  | relationship_manager           |
+	  | assistant_relationship_manager |
+	  | general_manager                |

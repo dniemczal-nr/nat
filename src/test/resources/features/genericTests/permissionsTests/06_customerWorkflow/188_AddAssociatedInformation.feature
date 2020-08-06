@@ -21,5 +21,9 @@ Feature: Permissions - 188 - Customer - Add Associated Information
     Then I assert that correct Associated Information about Arrest Details is present on Customer Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                           |
+	  | aml_analyst                    |
+	  | aml_officer                    |
+	  | relationship_manager           |
+	  | assistant_relationship_manager |
+	  | general_manager                |

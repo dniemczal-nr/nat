@@ -26,5 +26,5 @@ Feature: Permissions - 111 - Case - Link Card(s) To Existing Case
     Then I assert that Case with remembered Name is present on Card Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user        |
+	  | aml_officer |

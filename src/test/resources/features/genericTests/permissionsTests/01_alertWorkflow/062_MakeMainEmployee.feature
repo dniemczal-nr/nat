@@ -27,5 +27,8 @@ Feature: Permissions - 062 - Alert - Make Main Employee
     Then I assert that standard "Employee" became main on Alert Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                           |
+	  | aml_officer                    |
+	  | relationship_manager           |
+	  | assistant_relationship_manager |
+	  | general_manager                |

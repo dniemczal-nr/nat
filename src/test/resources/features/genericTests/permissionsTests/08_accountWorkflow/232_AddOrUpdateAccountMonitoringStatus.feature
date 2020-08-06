@@ -21,5 +21,5 @@ Feature: Permissions - 232 - Account - Add or Update Account Monitoring Status
     Then I assert that Monitors tab is updated with correct data
 
     Examples:
-      | user  |
-      | admin |
+      | user        |
+      | aml_officer |

@@ -21,5 +21,9 @@ Feature: Permissions - 230 - Associated Party - Update RCA
     Then I assert that remembered RCA factor is present on Associated Party Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                           |
+	  | aml_analyst                    |
+	  | aml_officer                    |
+	  | relationship_manager           |
+	  | assistant_relationship_manager |
+	  | general_manager                |

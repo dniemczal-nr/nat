@@ -29,5 +29,8 @@ Feature: Permissions - 014 - Alert - Link Customer To New Alert
     Then I assert that remembered alert description is present on Customer Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                           |
+	  | aml_officer                    |
+	  | relationship_manager           |
+	  | assistant_relationship_manager |
+	  | general_manager                |
