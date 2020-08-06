@@ -2,7 +2,11 @@
 #mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@TransactionWorklist" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.23
 
 @TransactionWorklist
+@TransactionWorklistScreen
 @NetReveal
+@ignore
+@P2
+@Positive
 
 Feature: Verify changes on the Transaction Worklist screen
 
@@ -13,6 +17,7 @@ Feature: Verify changes on the Transaction Worklist screen
     And I open menu item: "Group Work->Transaction Worklist"
     Then I assert that screen ID of the page contains: "TransactionWorklist"
 
+  @77-1
   Scenario: Check if added fields to the Transaction Worklist screen are present
     Then I assert that following fields are present on Transaction Worklist screen:
       | Local Instrument Code: |
@@ -23,6 +28,7 @@ Feature: Verify changes on the Transaction Worklist screen
     And I am on Main Menu
     And I log out
 
+  @77-2
   Scenario: Check if OOTB fields are present on the Transaction Worklist screen
     Then I assert that following fields are present on Transaction Worklist screen:
       | Message Type:                  |

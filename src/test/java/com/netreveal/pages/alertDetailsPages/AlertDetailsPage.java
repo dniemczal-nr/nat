@@ -41,13 +41,11 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
         AlertDetailsPage alertDetailsPage;
         switch (commonNetRevealPage.getFooter().getText()) {
             case "WLM__RTAlertDetails_Swift_EimInt_v46":
+            case "NORD_WLM__Base_AlertDetails_Swift_EimInt_v46":
                 alertDetailsPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
                 break;
             case "WLM__BatchAlertDetails_Swift_EimInt_v46":
                 alertDetailsPage = AlertDetailsWlmSwiftBatchPage.initAlertDetailsWlmSwiftBatchPage();
-                break;
-            case "NORD_WLM__Base_AlertDetails_Swift_EimInt_v46":
-                alertDetailsPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
                 break;
             case "AML__iAlertDetails_SM_v45":
                 alertDetailsPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();

@@ -22,9 +22,13 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
     @FindBy(xpath = "//a[contains(@id, 'CreateTaskButton')]")
     private WebElement createNewTaskButton;
 
-    @FindBy(xpath = "//div[@id = 'outerSectionNORDWLM_AlertDetailsAllMatches_EimInt_v46']"
+    @FindBy(xpath = "//div[contains(@id, 'outerSectionNORDWLM_AlertDetailsAllMatches_EimInt_v46')]"
             + "/ul/li/a[@title = 'Maximise']")
     private WebElement maximiseButton;
+
+    @FindBy(xpath = "//div[contains(@id, 'outerSectionNORDWLM_AlertDetailsAllMatches_EimInt_v46')]"
+            + "/ul/li/a[@title = 'Minimise']")
+    private WebElement minimiseButton;
 
     public static AlertDetailsWlmSepaPage initAlertDetailsWlmSepaPage() {
         return new AlertDetailsWlmSepaPage().get();
@@ -116,6 +120,8 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
     }
 
     private void maximiseAllMatchesSection() {
-        waits.waitForElementToBeClickableAndClick(maximiseButton);
+        if (!utils.isElementPresent(minimiseButton)) {
+            waits.waitForElementToBeClickableAndClick(maximiseButton);
+        }
     }
 }

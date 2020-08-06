@@ -153,7 +153,8 @@ public class AllScreeningBatchesPage extends CommonNetRevealPage<AllScreeningBat
     }
 
     private boolean doBatchesOnCurrentPageContainGivenOrgUnit(String orgUnit) {
-        return orgUnitValuesInBatchesTable.stream().map(WebElement::getText)
+        return orgUnitValuesInBatchesTable.stream().map(
+                WebElement::getText)
                 .allMatch(currentOrgUnit -> currentOrgUnit.contains(orgUnit));
     }
 

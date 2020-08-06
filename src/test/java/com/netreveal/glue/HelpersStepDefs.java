@@ -9,6 +9,7 @@ import com.netreveal.pages.menuItems.administration.UserListPage;
 import com.netreveal.pages.menuItems.myWork.CreateCasePage;
 import com.netreveal.pages.userPages.UserDetailsPage;
 import com.netreveal.support.SimpleSupport;
+import com.netreveal.support.Utils;
 import com.netreveal.support.Waits;
 import cucumber.api.DataTable;
 import cucumber.api.java.en.Then;
@@ -39,6 +40,7 @@ public class HelpersStepDefs extends BasePage<HelpersStepDefs> {
     private TaskDetailsPage taskDetailsPage;
     private UserDetailsPage userDetailsPage;
     private UserListPage userListPage;
+    public Utils utils = new Utils();
 
     @Then("^I create \"(.*)\" cases with disclosure in status new disclosure:$")
     public void iCreateCasesWithDisclosureInStatusNewDisclosure(int casesCount, DataTable dataTable) {
@@ -208,6 +210,7 @@ public class HelpersStepDefs extends BasePage<HelpersStepDefs> {
             for (int i = 1; i <= size; i++) {
                 By xpath = By.xpath("(//table[contains(@id, 'CombinedTasksSection')]"
                         + "//tr[not(contains(@class, 'Header'))])[" + i + "]//td[contains(@class, 'TaskDaily')]/a");
+                utils.moveToElement(driver.findElement(xpath));
                 waits.waitForElementToBeClickableAndClick(xpath);
                 taskDetailsPage = TaskDetailsPage.initTaskDetailsPage();
                 assertThat(taskDetailsPage.getTaskStatus()).isEqualTo("To Do");

@@ -11,7 +11,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     @FindBy(xpath = "//table[contains(@id, 'Tasks')]//tr[not(contains(@id, 'Header'))]")
     private List<WebElement> listedTasks;
 
-    @FindBy(xpath = "//table[contains(@id, 'Notifications')]//tr[not(contains(@id, 'Header'))]")
+    @FindBy(xpath = "//table[contains(@id, 'Notification')]//tr[not(contains(@id, 'Header'))]")
     private List<WebElement> listedNotifications;
 
     @FindBy(xpath = "//table[contains(@id, 'Tasks')]")
@@ -29,6 +29,12 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     @FindBy(xpath = "//span[text() = 'View All']")
     private WebElement viewAllButton;
 
+    @FindBy(xpath = "//div[text() = 'no rows found']")
+    private WebElement noRowsFoundMessage;
+
+    @FindBy(xpath = "(//td[contains(@class, 'FirstLineOfNotification')]/a)[1] | //div[text() = 'no rows found']")
+    private WebElement firstLinkFromNotificationsTableOrNoRowsFoundMessage;
+
     public static HomePage initHomePage() {
         return new HomePage().get();
     }
@@ -39,7 +45,8 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     }
 
     public int getAmountOfListedNotifications() {
-        waits.waitForElementVisibility(viewAllButton);
+        utils.waitForTableProcessingToFinish();
+        waits.waitForElementVisibility(firstLinkFromNotificationsTableOrNoRowsFoundMessage);
         return listedNotifications.size();
     }
 
@@ -57,7 +64,8 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     }
 
     public int getAmountOfListedNotificationsWithDescription(String text) {
-        waits.waitForElementVisibility(viewAllButton);
+        utils.waitForTableProcessingToFinish();
+        waits.waitForElementVisibility(firstLinkFromNotificationsTableOrNoRowsFoundMessage);
         By xpath = By.xpath("//table[contains(@id, 'CombinedNotificationSection')]//tr[not(contains(@class, 'Header'))]"
                 + "//a[contains(text(), '" + text + "')]");
         List<WebElement> listedNotifications = driver.findElements(xpath);
@@ -68,6 +76,16 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         waits.waitForElementVisibility(viewAllButton);
         By xpath = By.xpath("//table[contains(@id, 'CombinedNotificationSection')]//tr[not(contains(@class, 'Header'))]"
                 + "//a[contains(text(), '" + text + "')]");
+        waits.waitForElementToBeClickableAndClick(xpath);
+    }
+
+    public boolean isNoRowsFoundMessagePresent() {
+        return utils.isElementPresent(noRowsFoundMessage);
+    }
+
+    public void openFirstTaskWithDescription(String description) {
+        By xpath = By.xpath("(//table[contains(@id, 'CombinedTasksSection')]//tr[not(contains(@class, 'Header'))]"
+                + "//a[contains(text(), '" + description + "')])[1]");
         waits.waitForElementToBeClickableAndClick(xpath);
     }
 }

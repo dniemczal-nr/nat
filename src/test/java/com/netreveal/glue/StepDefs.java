@@ -28,8 +28,6 @@ import com.netreveal.support.*;
 import com.netreveal.support.pages.MatchExclusionRuleSet;
 import com.netreveal.support.pages.User;
 import cucumber.api.DataTable;
-import cucumber.api.PendingException;
-import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -80,6 +78,7 @@ public class StepDefs {
     private CreateMyMinorGroupsPage createMyMinorGroupsPage;
     private CreateUserPage createUserPage;
     private CustomersPage customersPage;
+    private DeletedNotificationsPage deletedNotificationsPage;
     private DisclosureNarrativePage disclosureNarrativePage;
     private DowJonesPFAPage dowJonesPFAPage;
     private EditChannelPage editChannelPage;
@@ -129,6 +128,7 @@ public class StepDefs {
     private SharedListManagementPage sharedListManagementPage;
     private SimpleSupport simpleSupport;
     private StandardListsPage standardListsPage;
+    private TaskDetailsPage taskDetailsPage;
     private TransactionWorklistPage transactionWorklistPage;
     private TransactionWorklistPreferencesPage transactionWorklistPreferencesPage;
     private UserDetailsPage userDetailsPage;
@@ -930,7 +930,7 @@ public class StepDefs {
         alertDetailsPage.saveAlertsStatus();
     }
 
-    @When("^I note down opened alertID on Alert Details screen$")
+    @When("^I note down opened alertId on Alert Details screen$")
     public void iNoteDownOpenedAlertIdOnAlertDetailsScreen() {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         alertDetailsPage.saveAlertsId();
@@ -3521,7 +3521,7 @@ public class StepDefs {
         assertThat(homePage.getAmountOfListedTasks()).isGreaterThan(5);
     }
 
-    @And("^I assert that workflow action is not completed successfully on Common NetReveal screen$")
+    @Then("^I assert that workflow action is not completed successfully on Common NetReveal screen$")
     public void iAssertThatWorkflowActionIsNotCompletedSuccessfullyOnCommonNetRevealScreen() {
         commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
         assertThat(commonNetRevealPage.getStatusOfWorkflowAction()).doesNotContainMatch("success");
@@ -3610,12 +3610,88 @@ public class StepDefs {
         assertThat(notificationDetailsPage.getStatusOfFirstNotificationWithText(text)).isEqualTo(status);
     }
 
-    @When("^I select all notifications and click on \"(.*)\" mass action button on My Notifications screen$")
-    public void iSelectAllNotificationsAndClickOnMassActionButtonOnMyNotificationsScreen(String arg0) {
-
-    }
-
     @When("^I select all notifications and click on Delete button on My Notifications screen$")
     public void iSelectAllNotificationsAndClickOnDeleteButtonOnMyNotificationsScreen() {
+        myNotificationsPage = MyNotificationsPage.initMyNotificationsPage();
+        myNotificationsPage.deleteAllNotifications();
+    }
+
+    @Then("^I assert that I do not see any notifications displayed on my Home Page screen$")
+    public void iAssertThatIDoNotSeeAnyNotificationsDisplayedOnMyHomePageScreen() {
+        homePage = HomePage.initHomePage();
+        assertThat(homePage.isNoRowsFoundMessagePresent()).isTrue();
+    }
+
+    @When("^I check all deleted notifications and click on button with label \"(.*)\" on Deleted Notifications screen$")
+    public void iCheckAllDeletedNotificationsAndClickOnButtonWithLabelOnDeletedNotificationsScreen(String label) {
+        deletedNotificationsPage = DeletedNotificationsPage.initDeletedNotificationsPage();
+        deletedNotificationsPage.selectAllDeletedNotificationsAndClickOnButtonWithLabel(label);
+    }
+
+    @Then("^I assert that I can see at least one notification on my Home Page screen$")
+    public void iAssertThatICanSeeAtLeastOneNotificationOnMyHomePageScreen() {
+        homePage = HomePage.initHomePage();
+        assertThat(homePage.getAmountOfListedNotifications()).isAtLeast(1);
+    }
+
+    @Then("^I assert that task with description \"(.*)\" is present on My Tasks screen$")
+    public void iAssertThatTaskWithDescriptionIsPresentOnMyTasksScreen(String description) {
+        myTasksDailyViewPage = MyTasksDailyViewPage.initMyTasksDailyViewPage();
+        myTasksDailyViewPage.isTaskWithDescriptionPresent(description);
+    }
+
+    @When("^I save alert ID on Alert Details WLM SEPA screen$")
+    public void iSaveAlertIDOnAlertDetailsWlmSepaScreen() {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        alertDetailsWlmSepaPage.saveAlertsId();
+    }
+
+    @Then("^I assert that column Alert Identifier contains saved alert ID on Task Details screen$")
+    public void iAssertThatColumnAlertIdentifierContainsSavedAlertIdOnTaskDetailsScreen() throws Exception {
+        taskDetailsPage = TaskDetailsPage.initTaskDetailsPage();
+        assertThat(taskDetailsPage.getLinkedAlerts()).contains(ScenarioDataContainer.getInstance().getValue(alertId));
+    }
+
+    @Then("^I assert that column Alert Identifier contains at least one linked alert on Tasks Details screen$")
+    public void iAssertThatColumnAlertIdentifierContainsAtLeastOneLinkedAlertOnTasksDetailsScreen() {
+        taskDetailsPage = TaskDetailsPage.initTaskDetailsPage();
+        assertThat(taskDetailsPage.getLinkedAlerts().size()).isAtLeast(1);
+    }
+
+    @When("^I open details of first task with description \"([^\"]*)\" on My Home Page screen$")
+    public void iOpenDetailsOfFirstTaskWithDescriptionOnMyHomePageScreen(String description) {
+        homePage = HomePage.initHomePage();
+        homePage.openFirstTaskWithDescription(description);
+    }
+
+    @When("^I save first alert ID on All Alerts screen$")
+    public void iSaveFirstAlertIdOnAllAlertsScreen() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.saveFirstAlertIdFromMatchingAlertsTable();
+    }
+
+    @When("^I open first alert from search results list on All Alerts screen$")
+    public void iOpenFirstAlertFromSearchResultsListOnAllAlertsScreen() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.clickOnTheFirstVisibleAlertIdentifierInMatchingAlertsSection();
+    }
+
+    @Then("^I assert that notification with text \"(.*)\" is not present on my Home Page screen$")
+    public void iAssertThatNotificationWithTextIsNotPresentOnMyHomePageScreen(String text) {
+        homePage = HomePage.initHomePage();
+        assertThat(homePage.getAmountOfListedNotificationsWithDescription(text)).isEqualTo(0);
+    }
+
+    @Then("^I assert that column Alert Identifier contains at least one linked alert on Notification Details screen$")
+    public void iAssertThatColumnAlertIdentifierContainsAtLeastOneLinkedAlertOnNotificationDetailsScreen() {
+        notificationDetailsPage = NotificationDetailsPage.initNotificationDetailsPage();
+        assertThat(notificationDetailsPage.getLinkedAlerts().size()).isAtLeast(1);
+    }
+
+    @Then("^I assert that column Alert Identifier contains saved alert ID on Notification Details screen$")
+    public void iAssertThatColumnAlertIdentifierContainsSavedAlertIDOnNotificationDetailsScreen() throws Exception {
+        notificationDetailsPage = NotificationDetailsPage.initNotificationDetailsPage();
+        assertThat(notificationDetailsPage.getLinkedAlerts())
+                .contains(ScenarioDataContainer.getInstance().getValue(alertId));
     }
 }

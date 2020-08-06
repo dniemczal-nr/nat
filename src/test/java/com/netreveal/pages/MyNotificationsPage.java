@@ -16,6 +16,9 @@ public class MyNotificationsPage extends CommonNetRevealPage<MyNotificationsPage
     @FindBy(xpath = "//span[text() = 'Delete']")
     private WebElement deleteButton;
 
+    @FindBy(name = "allbox")
+    private WebElement allbox;
+
     public static MyNotificationsPage initMyNotificationsPage() {
         return new MyNotificationsPage().get();
     }
@@ -46,5 +49,10 @@ public class MyNotificationsPage extends CommonNetRevealPage<MyNotificationsPage
     public void openFirstNotificationThatContainsText(String text) {
         By xpath = By.xpath("(//td[contains(@class, 'Notification')]/a[contains(text(), '" + text + "')])[1]");
         waits.waitForElementToBeClickableAndClick(xpath);
+    }
+
+    public void deleteAllNotifications() {
+        waits.waitForElementToBeClickableAndClick(allbox);
+        waits.waitForElementToBeClickableAndClick(deleteButton);
     }
 }

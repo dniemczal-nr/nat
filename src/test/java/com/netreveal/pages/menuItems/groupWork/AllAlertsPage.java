@@ -192,6 +192,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         utils.fillTextField(createdBetweenFromTextbox, allAlerts.getCreatedBetweenFrom());
         utils.selectElementByVisibleText(statusDropDown, allAlerts.getStatus());
         utils.selectElementByVisibleText(alertSourceDropDown, allAlerts.getAlertSource());
+        utils.selectElementByVisibleText(organizationUnitDropDown, allAlerts.getOrgUnit());
         if (utils.isElementPresent(dataSourceDropDownWlm)) {
             utils.selectElementByVisibleText(dataSourceDropDownWlm, allAlerts.getDataSource());
             utils.fillTextField(messageIdTextBoxWlm, allAlerts.getMessageId());
@@ -693,5 +694,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             }
         }
         return found;
+    }
+
+    public void saveFirstAlertIdFromMatchingAlertsTable() {
+        waits.waitForElementVisibility(firstAlertIdentifierInAlertsTable);
+        scenarioDataContainer.putValue(alertId, firstAlertIdentifierInAlertsTable.getText());
     }
 }
