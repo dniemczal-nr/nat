@@ -169,3 +169,19 @@ Feature: 38 Pending Disclosures Screen
     And I am on Main Menu
     Then I assert that I cannot open menu item: "My Work->My Disclosures"
     And I log out
+
+  @38-7
+  @Positive
+  @Disclosures
+  @DisclosureScreens
+  @EBE000320-1901
+  @Functional
+  @ignore
+  @NetReveal
+  @P2
+  @EBE000320-1936
+  Scenario: Verify that default sort order is asc by 'CREATE_DATE' on My Pending Disclosures
+    When I log into NetReveal as "mlro"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Disclosures->Pending"
+    Then I assert that I see that disclosures are in asc order by "Date Created" column on My Pending Disclosures

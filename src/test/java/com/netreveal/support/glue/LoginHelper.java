@@ -14,8 +14,7 @@ public class LoginHelper {
     public void loginAsUser(String userName, LoginPage loginPage) {
         switch (userName.toLowerCase()) {
             case "admin":
-                loginPage.loginToNetReveal(Config.getUserDataAdminUsername(),
-                        Config.getUserDataAdminPassword(), 3);
+                loginPage.loginToNetReveal(Config.getUserDataAdminUsername(), Config.getUserDataAdminPassword(), 3);
                 break;
             case "aml investigator":
                 loginPage.loginToNetReveal(Config.getUserDataAmlInvestigatorUsername(),
@@ -25,67 +24,67 @@ public class LoginHelper {
                 loginPage.loginToNetReveal(Config.getUserDataAmlSupervisorUsername(),
                         Config.getUserDataAmlSupervisorPassword(), 3);
                 break;
-            case "AML Read-Only":
+            case "aml read-only":
                 loginPage.loginToNetReveal(Config.getUserDataAmlReadOnlyUsername(),
                         Config.getUserDataAmlReadOnlyPassword(), 3);
                 break;
-            case "AML Quality Assurance":
+            case "aml quality assurance":
                 loginPage.loginToNetReveal(Config.getUserDataAmlQualityAssuranceUsername(),
                         Config.getUserDataAmlQualityAssurancePassword(), 3);
                 break;
-            case "System Administration":
+            case "system administration":
                 loginPage.loginToNetReveal(Config.getUserDataAmlSystemAdministrationUsername(),
                         Config.getUserDataAmlSystemAdministrationPassword(), 3);
                 break;
-            case "User Administration":
+            case "user administration":
                 loginPage.loginToNetReveal(Config.getUserDataAmlUserAdministrationUsername(),
                         Config.getUserDataAmlUserAdministrationPassword(), 3);
                 break;
-            case "Administration Role":
+            case "administration role":
                 loginPage.loginToNetReveal(Config.getUserDataAmlAdministrationRoleUsername(),
                         Config.getUserDataAmlAdministrationRolePassword(), 3);
                 break;
-            case "Enterprise Investigation Administrator":
+            case "enterprise investigation administrator":
                 loginPage.loginToNetReveal(Config.getUserDataAmlEnterpriseInvestigationAdministratorUsername(),
                         Config.getUserDataAmlEnterpriseInvestigationAdministratorPassword(), 3);
                 break;
-            case "AML Scenario Manager":
+            case "aml scenario manager":
                 loginPage.loginToNetReveal(Config.getUserDataAmlScenarioManagerUsername(),
                         Config.getUserDataAmlScenarioManagerPassword(), 3);
                 break;
-            case "Nordea Local Administrator":
+            case "nordea local administrator":
                 loginPage.loginToNetReveal(Config.getUserDataAmlNordeaLocalAdministratorUsername(),
                         Config.getUserDataAmlNordeaLocalAdministratorPassword(), 3);
                 break;
-            case "Group CRO Role":
+            case "group cro role":
                 loginPage.loginToNetReveal(Config.getUserDataAmlGroupCroRoleUsername(),
                         Config.getUserDataAmlGroupCroRolePassword(), 3);
                 break;
-            case "Command and Control Report Builder":
+            case "command and control report builder":
                 loginPage.loginToNetReveal(Config.getUserDataAmlCommandAndControlReportBuilderUsername(),
                         Config.getUserDataAmlCommandAndControlReportBuilderPassword(), 3);
                 break;
-            case "Command and Control Administrator":
+            case "command and control administrator":
                 loginPage.loginToNetReveal(Config.getUserDataAmlCommandAndControlAdministratorUsername(),
                         Config.getUserDataAmlCommandAndControlAdministratorPassword(), 3);
                 break;
-            case "Scenario Manager Lists - Denmark":
+            case "scenario manager lists - denmark":
                 loginPage.loginToNetReveal(Config.getUserDataAmlScenarioManagerListsDenmarkUsername(),
                         Config.getUserDataAmlScenarioManagerListsDenmarkPassword(), 3);
                 break;
-            case "WLM Real-Time L1 Investigator (4-eyes ON)":
+            case "wlm real-time l1 investigator (4-eyes on)":
                 loginPage.loginToNetReveal(Config.getUserDataWlmRtL1Investigator4EyesOnUsername(),
                         Config.getUserDataWlmRtL1Investigator4EyesOnPassword(), 3);
                 break;
-            case "WLM Real-Time L1 Investigator (4-eyes OFF)":
+            case "wlm real-time l1 investigator (4-eyes off)":
                 loginPage.loginToNetReveal(Config.getUserDataWlmRtL1Investigator4EyesOffUsername(),
                         Config.getUserDataWlmRtL1Investigator4EyesOffPassword(), 3);
                 break;
-            case "WLM Real-Time L1 Investigator 4-eyes Required":
+            case "wlm real-time l1 investigator 4-eyes required":
                 loginPage.loginToNetReveal(Config.getUserDataWlmRtL1Investigator4EyesRequiredUsername(),
                         Config.getUserDataWlmRtL1Investigator4EyesRequiredPassword(), 3);
                 break;
-            case "WLM Real-Time L1 Supervisor":
+            case "wlm real-time l1 supervisor":
                 loginPage.loginToNetReveal(Config.getUserDataWlmRtL1SupervisorUsername(),
                         Config.getUserDataWlmRtL1SupervisorPassword(), 3);
                 break;
@@ -204,6 +203,9 @@ public class LoginHelper {
             case "international units investigator cn group":
                 loginPage.loginToNetReveal(Config.getUserDataInternationUnitsInvestigatorCnUsername(),
                         Config.getUserDataInternationUnitsInvestigatorCnPassword(), 3);
+                break;
+            case "mlro":
+                loginPage.loginToNetReveal(Config.getUserDataMlroUsername(), Config.getUserDataMlroPassword(), 3);
                 break;
             default:
                 throw new IllegalArgumentException("Enter the correct user type: [admin, amlinvestigator]");

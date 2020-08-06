@@ -27,7 +27,7 @@ Feature: 70 Check Definition Screen
     And I save data source check on Detection Check Manager screen
     And I search for "TestCheck" check on Detection Check Manager screen
     And I delete first matched check
-    Then I see "No records found" on Detection Check Manager screen
+    Then I assert that I see "No records found" on Detection Check Manager screen
 
   @EBE000320-1630
     Examples:

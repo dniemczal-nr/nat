@@ -22,14 +22,6 @@ import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
-import java.io.*;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.time.LocalDate;
-import java.util.*;
-import java.util.NoSuchElementException;
-import java.util.stream.Collectors;
 import javax.jms.*;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
@@ -46,6 +38,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.NoSuchElementException;
 import java.util.function.Predicate;
@@ -57,9 +50,8 @@ import static java.lang.Thread.sleep;
 
 public class Utils extends BasePage<Utils> {
 
-    private Waits waits = new Waits();
-
     private Hashtable<String, String> replacementContainer = new Hashtable<>();
+    private Waits waits = new Waits();
 
     public static String prepareListToSqlInStatement(List<String> list) {
         return String.format("('%s')", String.join("','", list));
@@ -354,12 +346,11 @@ public class Utils extends BasePage<Utils> {
     }
 
     public void putMsgToQueue(String queueName, String msgText) throws Throwable {
-        System.out.println(msgText);
-        //JMSContext context = prepareJMSCF().createContext();
-        //Destination destination = context.createQueue("queue:///" + queueName);
-        //JMSProducer producer = context.createProducer();
-        //TextMessage message = context.createTextMessage(msgText);
-        //producer.send(destination, message);
+        JMSContext context = prepareJMSCF().createContext();
+        Destination destination = context.createQueue("queue:///" + queueName);
+        JMSProducer producer = context.createProducer();
+        TextMessage message = context.createTextMessage(msgText);
+        producer.send(destination, message);
     }
 
     public void clearAllMsgFromQueue(String queueName) throws Throwable {
@@ -655,5 +646,19 @@ public class Utils extends BasePage<Utils> {
 
     public void closeTab() {
         driver.close();
+    }
+
+    public List<String> getListOfWebElementText(List<WebElement> l) {
+        return l.stream().map(WebElement::getText).collect(Collectors.toList());
+    }
+
+    public List<String> getDatesInAscOrder(List<WebElement> dates, String pattern) {
+        waits.waitForElementVisibility(dates.get(0));
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern(pattern);
+        return dates.stream()
+                .map(x -> LocalDate.parse(x.getText(), formatter))
+                .sorted()
+                .map(formatter::format)
+                .collect(Collectors.toList());
     }
 }

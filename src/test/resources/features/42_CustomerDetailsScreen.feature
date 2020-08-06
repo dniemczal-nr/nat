@@ -41,6 +41,7 @@ Feature: 42 Customer Details Screen
     And I select first matched customer and save its id on EIM Search Subjects screen
     And I linked customer as "Main Subject" on Case Details screen
     And In Key Actions section I click on "Create Disclosure" button on Case Details screen
+    And I click on link with text: "Continue"
     And I create disclosure with following data on Create Disclosure screen:
       | field                     | value              |
       | Script                    | Case Narrative     |
@@ -53,11 +54,10 @@ Feature: 42 Customer Details Screen
       | Date Filed    |
       | Disclosure ID |
       | Form          |
-      | Main Subject  |
       | Status        |
     And I assert that I can see following data in disclosures section on Customer Details screen:
-      | Main Subject | Status         |
-      | Yes          | Disclosure New |
+      | Status         | Form   |
+      | New Disclosure | NORDEA |
     And I am on Main Menu
     And I log out
 

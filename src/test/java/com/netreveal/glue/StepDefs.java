@@ -2436,7 +2436,7 @@ public class StepDefs {
     public void iAssertThatICanSeeSavedCustomerIdInMainSubjectColumnOnCaseDetailsScreen() throws Exception {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.getMainSubjectsOfDisclosures())
-                .contains(caseDetailsPage.scenarioDataContainer.getValue(customerId));
+                .contains(caseDetailsPage.scenarioDataContainer.getValue(customerName));
     }
 
     @When("^I open the first customer on Case Details screen$")
@@ -3627,19 +3627,21 @@ public class StepDefs {
     }
 
     @Then("^I assert that I can see following values in detection checks dropdown on All Alerts screen:$")
-    public void iAssertThatICanSeeFollowingValuesInDetectionChecksDropdownOnAllAlertsScreen(DataTable dataTable) {
+    public void iAssertThatIAssertThatICanSeeFollowingValuesInDetectionChecksDropdownOnAllAlertsScreen(
+            DataTable dataTable) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         assertThat(allAlertsPage.getChecksDropdownOptions()).containsAllIn(dataTable.asList(String.class));
     }
 
     @Then("^I assert that I see at least one alert in Matching Alerts section on My Alerts screen$")
-    public void iAssertThatISeeAtLeastOneAlertInMatchingAlertsSectionOnMyAlertsScreen() {
+    public void iAssertThatIAssertThatISeeAtLeastOneAlertInMatchingAlertsSectionOnMyAlertsScreen() {
         myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
         assertThat(myActiveAlertsPage.isAnyAlertDisplayed()).isTrue();
     }
 
     @Then("^I assert that I can see following values in detection checks dropdown on My Alerts screen:$")
-    public void iAssertThatICanSeeFollowingValuesInDetectionChecksDropdownOnMyAlertsScreen(DataTable dataTable) {
+    public void iAssertThatIAssertThatICanSeeFollowingValuesInDetectionChecksDropdownOnMyAlertsScreen(
+            DataTable dataTable) {
         myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
         assertThat(myActiveAlertsPage.getChecksDropdownOptions()).containsAllIn(dataTable.asList(String.class));
     }
@@ -3667,9 +3669,46 @@ public class StepDefs {
         dataSourceManagerPage.deleteFirstMatchedCheck();
     }
 
-    @Then("^I see \"(.*)\" on Detection Check Manager screen$")
-    public void iSeeOnDetectionCheckManagerScreen(String expectedText) {
+    @Then("^I assert that I see \"(.*)\" on Detection Check Manager screen$")
+    public void iAssertThatISeeOnDetectionCheckManagerScreen(String expectedText) {
         dataSourceManagerPage = DataSourceManagerPage.initDataSourceManagerPage();
         assertThat(dataSourceManagerPage.isTableContainingText(expectedText)).isTrue();
+    }
+
+    @Then("^I assert that I can see all disclosures in matching disclosures are filled by \"(.*)\" "
+            + "on Eim Search Disclosures screen$")
+    public void iAssertThatICanSeeAllDisclosuresInMatchingDisclosuresAreFilledByOnEimSearchDisclosuresScreen(
+            String username) throws SQLException {
+        eimSearchDisclosuresPage = EimSearchDisclosuresPage.initEimSearchDisclosuresPage();
+        Queries queries = new Queries();
+        for (String disclosureId : eimSearchDisclosuresPage.getDisclosuresIds()) {
+            assertThat(queries.isDisclosureFilledByUser(disclosureId, username)).isTrue();
+        }
+    }
+
+    @Then("^I assert that I see that disclosures are in asc order by \"(.*)\" column on My Pending Disclosures$")
+    public void iAssertThatISeeThatDisclosuresAreInAscOrderByColumnOnMyPendingDisclosures(String columnName) {
+        eimMyDisclosuresPage = EimMyDisclosuresPage.initEimMyDisclosuresPage();
+        assertThat(eimMyDisclosuresPage.isColumnAndValuesInAscOrder(columnName)).isTrue();
+    }
+
+    @Then("^I assert that I see that disclosures are in asc order by \"(.*)\" "
+            + "column on My Previous Disclosures screen$")
+    public void iAssertThatISeeThatDisclosuresAreInAscOrderByColumnOnMyPreviousDisclosuresScreen(String columnName) {
+        eimMyDisclosuresPage = EimMyDisclosuresPage.initEimMyDisclosuresPage();
+        assertThat(eimMyDisclosuresPage.isColumnAndValuesInAscOrder(columnName)).isTrue();
+    }
+
+    @Then("^I assert that I see the following values in the SAR types dropdown on Create Disclosure screen:$")
+    public void iAssertThatISeeTheFollowingValuesInTheSARTypesDropdownOnCreateDisclosureScreen(DataTable dataTable) {
+        disclosureNarrativePage = DisclosureNarrativePage.initDisclosureNarrativePage();
+        assertThat(disclosureNarrativePage.getSarTypesOptions())
+                .containsExactlyElementsIn(dataTable.asList(String.class));
+    }
+
+    @When("^I select first matched customer and save its name on EIM Search Subjects screen$")
+    public void iSelectFirstMatchedCustomerAndSaveItsNameOnEIMSearchSubjectsScreen() {
+        eimSearchSubjectsPage = EimSearchSubjectsPage.initEimSearchSubjectsPage();
+        eimSearchSubjectsPage.selectFirstMatchedCustomer();
     }
 }

@@ -766,4 +766,23 @@ public class Queries {
         }
     }
 
+
+    public boolean isDisclosureFilledByUser(String disclosureId, String username) throws SQLException {
+        String strSelect = "SELECT COUNT(*) FROM WORKFLOW_ACTION_LOG wal\n"
+                + "JOIN WORKFLOW_STATUSES ws on wal.TOSTATUS_ID = ws.id\n"
+                + "JOIN V_USERS_LIST ul on ul.USER_ID = wal.USERID\n"
+                + "WHERE wal.ENTITY_NAME = 'Disclosure_NORD'\n"
+                + "AND ws.NAME = 'Disclosed'\n"
+                + "AND ul.USER_NAME like '" + username + " '\n"
+                + "AND wal.ENTITY_KEY = '" + disclosureId + "'";
+        int rows = 0;
+        try (Connection connection = DatabaseConnection.getConnection()) {
+            PreparedStatement stmt = connection.prepareStatement(strSelect);
+            ResultSet resultSet = stmt.executeQuery();
+            while (resultSet.next()) {
+                rows = resultSet.getInt("COUNT(*)");
+            }
+        }
+        return rows > 0;
+    }
 }

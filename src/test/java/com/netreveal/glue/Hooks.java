@@ -10,19 +10,19 @@ import org.openqa.selenium.TakesScreenshot;
 import static com.frameworkium.core.ui.UITestLifecycle.get;
 
 public class Hooks {
-    private static boolean dunit = false;
+    private static boolean beforeAll = false;
 
     @Before
     public void afterAllThread() {
-        if (!dunit) {
+        if (!beforeAll) {
             Runtime.getRuntime().addShutdownHook(new Thread(() -> {
                 // Close connection pool
                 if (!DatabaseConnection.getDataSource().isClosed()) {
                     DatabaseConnection.getDataSource().close();
                 }
             }));
-            dunit = true;
-            System.out.println("Before all :)");
+            beforeAll = true;
+            System.out.println("Before all");
         }
     }
 

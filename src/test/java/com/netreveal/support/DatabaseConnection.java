@@ -20,12 +20,11 @@ public class DatabaseConnection {
         config.setUsername(getDBUserName());
         config.setPassword(getDBPassword());
         config.setDriverClassName("oracle.jdbc.OracleDriver");
-        config.setMaximumPoolSize(2);
         config.setIdleTimeout(10000);
         dataSource = new HikariDataSource(config);
     }
 
-    static Connection getConnection() throws SQLException {
+    public static Connection getConnection() throws SQLException {
         return dataSource.getConnection();
     }
 
