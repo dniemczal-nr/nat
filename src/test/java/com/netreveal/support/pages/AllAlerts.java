@@ -11,6 +11,8 @@ public class AllAlerts {
     private String status;
     private String dataSource;
     private String messageId;
+    private String organizationUnit;
+    private String checkReason;
 
     public void setValues(String field, String value) {
         switch (field) {
@@ -34,6 +36,12 @@ public class AllAlerts {
                 break;
             case "Message ID":
                 messageId = value;
+                break;
+            case "Organization Unit":
+                organizationUnit = value;
+                break;
+            case "Check Reason":
+                checkReason = value;
                 break;
             case "Check":
                 check = value;
@@ -73,5 +81,13 @@ public class AllAlerts {
 
     public String getMessageId() {
         return Optional.ofNullable(messageId).orElse("");
+    }
+
+    public String getOrganizationUnit() {
+        return Optional.ofNullable(organizationUnit).orElse("");
+    }
+
+    public String getCheckReason() {
+        return Optional.ofNullable(checkReason).orElse("");
     }
 }

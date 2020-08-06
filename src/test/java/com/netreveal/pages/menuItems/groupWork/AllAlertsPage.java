@@ -21,7 +21,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "Search_spanicon")
     private WebElement searchButton;
 
-    @FindBy(xpath = "//select[contains(@id, 'AlertsSearch__DOMAIN_ID')]")
+    @FindBy(xpath = "//select[contains(@id, 'DOMAIN_ID')]")
     private WebElement typeSubTypeDropdown;
 
     @FindBy(xpath = "//select[contains(@id, 'AlertsSearch__SOURCE_SYSTEM')]")
@@ -162,6 +162,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//select[contains(@id, 'REASON_GROUP')]")
     private WebElement checksDropdown;
 
+    @FindBy(xpath = "//div[contains(@id,'CheckReason')][contains(@class,'controllerElement')]")
+    private WebElement checkReasonDropdown;
+
     private List<String> allMatchingAlertsDetectionChecks;
 
     private List<String> allMatchingAlertsStatuses;
@@ -195,9 +198,13 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         utils.fillTextField(createdBetweenFromTextbox, allAlerts.getCreatedBetweenFrom());
         utils.selectElementByVisibleText(statusDropDown, allAlerts.getStatus());
         utils.selectElementByVisibleText(alertSourceDropDown, allAlerts.getAlertSource());
+        utils.selectElementByVisibleText(organizationUnitDropdown, allAlerts.getOrganizationUnit());
         if (utils.isElementPresent(dataSourceDropDownWlm)) {
             utils.selectElementByVisibleText(dataSourceDropDownWlm, allAlerts.getDataSource());
             utils.fillTextField(messageIdTextBoxWlm, allAlerts.getMessageId());
+            checkReasonDropdown.click();
+            checkReasonDropdown.findElement(By.xpath("//div/ul/li[text()='" + allAlerts.getCheckReason() + "']"))
+                    .click();
             utils.selectElementByVisibleText(checksDropdown, allAlerts.getCheck());
         }
     }
