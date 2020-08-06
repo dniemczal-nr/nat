@@ -1126,13 +1126,13 @@ public class StepDefs {
     @When("^I add comment in Action Comment Section and click Save button$")
     public void iAddCommentInActionCommentSectionAndClickSaveButton() {
         eimActionCommentPage = EimActionCommentPage.initEimActionCommentPage();
-        eimActionCommentPage.workflowAddComment("AutoTest");
+        eimActionCommentPage.addCommentAndStayOnAlert("AutoTest");
     }
 
     @When("^I add comment in Action Comment Section without changing Action on Save and click Save button$")
     public void iAddCommentInActionCommentSectionWithoutChangingActionOnSaveAndClickSaveButton() {
         eimActionCommentPage = EimActionCommentPage.initEimActionCommentPage();
-        eimActionCommentPage.workflowAddCommentDefaultOptions("AutoTest");
+        eimActionCommentPage.addCommentAndSave("AutoTest");
     }
 
     @When("^I store alert identifier on Alert Details screen$")
@@ -3427,5 +3427,58 @@ public class StepDefs {
             String check) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         assertThat(allAlertsPage.isAnyAlertWithGivenDetectionCheckPresent(check)).isTrue();
+    }
+
+    @When("^I perform the \"(.*)\" key action on the WLM RT Alert Details screen$")
+    public void iPerformTheKeyActionOnTheWlmRtAlertDetailsScreen(String actionName) {
+        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        alertDetailsWlmSwiftPage.clickKeyActionButton(actionName);
+    }
+
+    @Then("^I assert that the alert workflow status is \"(.*)\" on the WLM RT Alert Details screen$")
+    public void iAssertThatTheAlertWorkflowStatusIsOnTheWlmRtAlertDetailsScreen(String status) {
+        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        assertThat(alertDetailsWlmSwiftPage.getKeyActionsSectionHeader()).contains(status);
+    }
+
+    @When("^I add a comment and save changes on the EIM Action Comment screen$")
+    public void iAddACommentAndSaveChangesOnTheEIMActionCommentScreen() {
+        eimActionCommentPage = EimActionCommentPage.initEimActionCommentPage();
+        eimActionCommentPage.addCommentAndSave("AutoTest");
+    }
+
+    @When("^I add a comment and select the Stay on this alert option on the EIM Action Comment screen$")
+    public void iAddACommentAndSelectTheStayOnThisAlertOptionOnTheEIMActionCommentScreen() {
+        eimActionCommentPage = EimActionCommentPage.initEimActionCommentPage();
+        eimActionCommentPage.addCommentAndStayOnAlert("AutoTest");
+    }
+
+    @When("^I add a comment and select the Don't Send Email option on the EIM Action Comment screen$")
+    public void iAddACommentAndSelectTheDontSendEmailOptionOnTheEimActionCommentScreen() {
+        eimActionCommentPage = EimActionCommentPage.initEimActionCommentPage();
+        eimActionCommentPage.addCommentAndDontSendEmail("AutoTest");
+    }
+
+    @When("^I add a comment and select the Stay on this alert and Don't Send Email options on the EIM Action Comment"
+            + " screen$")
+    public void iAddACommentAndSelectTheStayOnThisAlertAndDontSendEmailOptionsOnTheEimActionCommentScreen() {
+        eimActionCommentPage = EimActionCommentPage.initEimActionCommentPage();
+        eimActionCommentPage.stayOnAlertAndDontSendEmail();
+    }
+
+    @When("^I confirm the review if the alert is in the Review Requested status on the WLM RT Alert Details screen$")
+    public void iConfirmTheReviewIfTheAlertIsInTheReviewRequestedStatusOnTheWlmRtAlertDetailsScreen() {
+        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        if (alertDetailsWlmSwiftPage.getKeyActionsSectionHeader().contains("Review Requested")) {
+            alertDetailsWlmSwiftPage.confirmReview();
+        }
+    }
+
+    @Then("^I assert that the \"(.*)\" action button is not available in the Key Actions section on the WLM RT Alert"
+            + " Details screen$")
+    public void iAssertThatTheActionButtonIsNotAvailableInTheKeyActionsSectionOnTheWlmRtAlertDetailsScreen(
+            String actionButton) {
+        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        assertThat(alertDetailsWlmSwiftPage.isKeyActionButtonDisplayed(actionButton)).isFalse();
     }
 }
