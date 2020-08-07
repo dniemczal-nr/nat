@@ -199,8 +199,7 @@ public class SshClient {
         runCommandOnRemoteServer(ssh, scriptsRemoteFolder,
                 "run_transaction_tagging.sh -orgUnit " + orgunit + " -appConfigFile ./application.conf ");
     }
-
-
+    
     public void runAllGeneratedDsFiles(String scriptsRemoteFolder) throws Exception {
         FileInputStream inputStream = new FileInputStream(getInputExcelFile("DS"));
         Workbook workbook = WorkbookFactory.create(inputStream);
