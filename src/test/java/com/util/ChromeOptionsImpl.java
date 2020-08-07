@@ -5,11 +5,20 @@ import org.openqa.selenium.Capabilities;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 
+import java.io.File;
+import java.util.HashMap;
+
 public class ChromeOptionsImpl extends ChromeImpl {
 
     @Override
     public ChromeOptions getCapabilities() {
+        HashMap<String, Object> chromePrefs = new HashMap<String, Object>();
+        chromePrefs.put("profile.default_content_settings.popups", 0);
+        chromePrefs.put("download.default_directory", System.getProperty("user.dir") + File.separator
+                + "externalFiles" + File.separator + "downloadFiles");
+
         ChromeOptions chromeOptions = super.getCapabilities();
+        chromeOptions.setExperimentalOption("prefs", chromePrefs);
         chromeOptions.setExperimentalOption("useAutomationExtension", false);
         chromeOptions.addArguments("disable-infobars");
         chromeOptions.addArguments("force-device-scale-factor=0.5");
@@ -17,6 +26,8 @@ public class ChromeOptionsImpl extends ChromeImpl {
         chromeOptions.addArguments("window-size=1920,1080");
         return chromeOptions;
     }
+
+
 
     @Override
     public WebDriver getWebDriver(Capabilities capabilities) {

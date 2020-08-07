@@ -33,6 +33,8 @@ import javax.xml.transform.stream.StreamResult;
 import javax.xml.xpath.XPath;
 import javax.xml.xpath.XPathConstants;
 import javax.xml.xpath.XPathFactory;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 
 public class Utils extends BasePage<Utils> {
 
@@ -83,8 +85,8 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
-    private void clickActionForElement(WebElement element, String menuElementToWaitFor) {
-        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", element);
+    void clickActionForElement(WebElement element, String menuElementToWaitFor) {
+        ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();", element);
         Actions action = new Actions(driver);
         action.moveToElement(element).perform();
         waits.waitForElementToBeClickable(By.linkText(menuElementToWaitFor));
@@ -403,5 +405,12 @@ public class Utils extends BasePage<Utils> {
     public String getSampleDate() {
         String date = "30/04/2025 00:00:00";
         return date;
+    }
+
+    public static String readFileAsString(String fileName)throws Exception
+    {
+        String data = "";
+        data = new String(Files.readAllBytes(Paths.get(fileName)));
+        return data;
     }
 }
