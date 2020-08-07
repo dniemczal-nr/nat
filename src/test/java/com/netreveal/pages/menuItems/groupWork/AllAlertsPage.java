@@ -159,6 +159,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBys(@FindBy(xpath = "//td[contains(@class,'ORGUNIT')]"))
     private List<WebElement> orgUnitValuesInAlertsTable;
 
+    @FindBy(xpath = "//div[contains(@id,'CheckReason')][contains(@class,'controllerElement')]")
+    private WebElement checkReasonDropdown;
+
     private List<String> allMatchingAlertsDetectionChecks;
 
     private List<String> allMatchingAlertsStatuses;
@@ -192,10 +195,13 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         utils.fillTextField(createdBetweenFromTextbox, allAlerts.getCreatedBetweenFrom());
         utils.selectElementByVisibleText(statusDropDown, allAlerts.getStatus());
         utils.selectElementByVisibleText(alertSourceDropDown, allAlerts.getAlertSource());
-        utils.selectElementByVisibleText(organizationUnitDropDown, allAlerts.getOrgUnit());
+        utils.selectElementByVisibleText(organizationUnitDropDown, allAlerts.getOrganizationUnit());
         if (utils.isElementPresent(dataSourceDropDownWlm)) {
             utils.selectElementByVisibleText(dataSourceDropDownWlm, allAlerts.getDataSource());
             utils.fillTextField(messageIdTextBoxWlm, allAlerts.getMessageId());
+            checkReasonDropdown.click();
+            checkReasonDropdown.findElement(By.xpath("//div/ul/li[text()='" + allAlerts.getCheckReason() + "']"))
+                    .click();
         }
     }
 

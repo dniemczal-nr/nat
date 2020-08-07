@@ -65,7 +65,7 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
     @FindBy(id = "WLM_AllMatchesOutcome_Popup")
     private WebElement outcomeSection;
 
-    @FindBy(xpath = "//textarea[contains(@id,\"AllMatchesOutcome_Popup\")][contains(@id,\"Outcome_Description\")]")
+    @FindBy(xpath = "//textarea[contains(@id,'Outcome_Description')]")
     private WebElement outcomeTextBox;
 
     @FindBy(xpath = "//span[contains(@id,\"AllMatches\")][text()=\"Outcome\"]")
@@ -100,6 +100,9 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
 
     @FindBy(xpath = "//div[contains(@id, 'AlertDetailsAllMatches')]//thead[2]//tr[@role='row']")
     private WebElement allMatchesTableHead;
+
+    @FindBy(xpath = "//a[contains(text(),'Confirm Review')]")
+    private WebElement confirmReviewButton;
 
     public static AlertDetailsWlmSwiftPage initAlertDetailsWlmSwiftPage() {
         return new AlertDetailsWlmSwiftPage().get();
@@ -281,7 +284,6 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
     }
 
     public void setOutcome(String outcome, String comment) {
-        outcome = outcome.replace("-", "–");
         waits.waitForElementToBeClickable(outcomeDropdown);
         utils.selectElementByVisibleText(outcomeDropdown, outcome);
         utils.fillTextField(outcomeTextBox, comment);
@@ -372,5 +374,16 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
                 screenPopupContainer.findElement(By.xpath(".//table//tbody")),
                 screenPopupContainer.findElement(By.xpath(".//table//tr[contains(@id, 'Header')]")));
         return utils.getCommonRowsFromTwoMapLists(popupTableAsMaps, expected);
+    }
+
+    public String getKeyActionsSectionHeader() {
+        waits.waitForElementVisibility(topKeyActionsSection);
+        return getKeyActionsSection().findElement(By.xpath(".//a[contains(@id,'KeyActions_Sepa')]")).getText();
+    }
+
+    public void confirmReview() {
+        if (utils.isElementPresent(confirmReviewButton)) {
+            confirmReviewButton.click();
+        }
     }
 }
