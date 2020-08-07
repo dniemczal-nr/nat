@@ -836,8 +836,6 @@ Feature: 76 Tasks and notifications new features
       | qa_notifications_l1_supervisor_2   |
       | qa_notifications_l1_trainee_2      |
 
-#   ############ NOTIFICATIONS REGRESSION TESTS #################################
-
   @76-20-h
   @Notifications
   @helper
