@@ -21,5 +21,6 @@ Feature: Permissions - 168 - Minor Groups - Assign Minor Group (Mass Action)
     Then I assert that Minor Group is assigned to "ISP AML Analyst" on Minor Group Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user        |
+	  | aml_analyst |
+	  | aml_officer |

@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@NetRevealGenericPermissions" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@GEN_027_LinkCardToCurrentAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
@@ -31,5 +31,8 @@ Feature: Permissions - 027 - Alert - Link Card To Current Alert
     Then I assert that Alert with remembered id is present on Card Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                           |
+	  | aml_officer                    |
+	  | relationship_manager           |
+	  | assistant_relationship_manager |
+	  | general_manager                |

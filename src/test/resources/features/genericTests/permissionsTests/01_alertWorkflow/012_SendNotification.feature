@@ -38,5 +38,8 @@ Feature: Permissions - 012 - Alert - Send Notification
     Then I assert that Notification is sent on Sent Items Notification Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                           |
+	  | aml_officer                    |
+	  | relationship_manager           |
+	  | assistant_relationship_manager |
+	  | general_manager                |

@@ -29,5 +29,5 @@ Feature: Permissions - 082 - Case - Add Associated Party
     Then I assert that remembered Associated Party is present on Case Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user        |
+	  | aml_officer |

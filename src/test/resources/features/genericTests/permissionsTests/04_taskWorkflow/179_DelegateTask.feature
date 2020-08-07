@@ -32,5 +32,9 @@ Feature:  Permissions - 179 - Tasks - Delegate
     Then I assert that Overdue task is delegate to "admin lastname" on Overdue Tasks Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                           |
+	  | aml_analyst                    |
+	  | aml_officer                    |
+	  | relationship_manager           |
+	  | assistant_relationship_manager |
+	  | general_manager                |

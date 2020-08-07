@@ -26,5 +26,8 @@ Feature: Permissions - 061 - Alert - Make Main Customer
     Then I assert that standard "Customer" became main on Alert Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                           |
+	  | aml_officer                    |
+	  | relationship_manager           |
+	  | assistant_relationship_manager |
+	  | general_manager                |

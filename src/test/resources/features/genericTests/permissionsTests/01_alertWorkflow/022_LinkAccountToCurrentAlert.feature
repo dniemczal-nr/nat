@@ -31,5 +31,8 @@ Feature: Permissions - 022 - Alert - Link Account To Current Alert
     Then I assert that Alert with remembered id is present on Account Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                           |
+	  | aml_officer                    |
+	  | relationship_manager           |
+	  | assistant_relationship_manager |
+	  | general_manager                |

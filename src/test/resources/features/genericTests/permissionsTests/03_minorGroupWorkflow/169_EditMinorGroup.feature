@@ -20,5 +20,6 @@ Feature: Permissions - 169 - Minor Groups - Edit Minor Group
     Then I assert that description area contains text entered during the edition on Minor Group Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user        |
+	  | aml_analyst |
+	  | aml_officer |

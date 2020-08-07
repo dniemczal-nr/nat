@@ -24,5 +24,9 @@ Feature: Permissions - 217 - Associated Party - Remove Document
     Then I assert that remembered document is deleted on Associated Party Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                           |
+	  | aml_analyst                    |
+	  | aml_officer                    |
+	  | relationship_manager           |
+	  | assistant_relationship_manager |
+	  | general_manager                |

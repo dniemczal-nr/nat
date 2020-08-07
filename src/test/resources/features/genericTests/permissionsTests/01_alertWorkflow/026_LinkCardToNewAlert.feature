@@ -26,5 +26,8 @@ Feature: Permissions - 026 - Alert - Link Card To New Alert
     Then I assert that remembered alert description is present on Card Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                           |
+	  | aml_officer                    |
+	  | relationship_manager           |
+	  | assistant_relationship_manager |
+	  | general_manager                |

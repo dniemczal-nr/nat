@@ -23,5 +23,5 @@ Feature: Permissions - 155 - Case - Link Task
     Then I assert that selected Case is linked to Task on Case Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user        |
+	  | aml_officer |

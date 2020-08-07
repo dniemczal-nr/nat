@@ -20,5 +20,6 @@ Feature: Permissions - 170 - Minor Groups - Reopen Minor Group
     Then I assert that Minor Group status is "New"
 
     Examples:
-      | user  |
-      | admin |
+      | user        |
+	  | aml_analyst |
+	  | aml_officer |

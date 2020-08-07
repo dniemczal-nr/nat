@@ -26,5 +26,5 @@ Feature: Permissions - 089 - Case - Link Customer(s) To Existing Case
     Then I assert that Case with remembered Name is present on Customer Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user        |
+	  | aml_officer |

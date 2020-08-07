@@ -24,5 +24,9 @@ Feature: Permissions - 222 - Associated Party - Unlink Associated Party
     Then I assert that remembered Associated Party is not present on Associated Party Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                           |
+	  | aml_analyst                    |
+	  | aml_officer                    |
+	  | relationship_manager           |
+	  | assistant_relationship_manager |
+	  | general_manager                |

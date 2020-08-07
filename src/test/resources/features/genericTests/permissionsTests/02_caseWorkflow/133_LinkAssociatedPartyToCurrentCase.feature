@@ -30,5 +30,5 @@ Feature: Permissions - 133 - Case - Link Associated Party To Current Case
     Then I assert that Case is linked to Associated Party in Case tab on Associated Party Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user        |
+	  | aml_officer |

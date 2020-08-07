@@ -32,5 +32,8 @@ Feature: Permissions - 033 - Alert - Link Transaction To Current Alert
     Then I assert that Alert with remembered id is present on Transaction Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                           |
+	  | aml_officer                    |
+	  | relationship_manager           |
+	  | assistant_relationship_manager |
+	  | general_manager                |

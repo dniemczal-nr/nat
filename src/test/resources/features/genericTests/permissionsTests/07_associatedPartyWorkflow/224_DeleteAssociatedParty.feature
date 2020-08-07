@@ -36,5 +36,9 @@ Feature: Permissions - 224 - Associated Party - Delete Associated Party
     Then I assert that remembered Associated Party is not present on Associated Parties Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                           |
+	  | aml_analyst                    |
+	  | aml_officer                    |
+	  | relationship_manager           |
+	  | assistant_relationship_manager |
+	  | general_manager                |

@@ -24,5 +24,9 @@ Feature: Permissions - 190 - Customer - Delete Associated Information
     Then I assert that Associated Information about Arrest Details is deleted on Customer Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                           |
+	  | aml_analyst                    |
+	  | aml_officer                    |
+	  | relationship_manager           |
+	  | assistant_relationship_manager |
+	  | general_manager                |

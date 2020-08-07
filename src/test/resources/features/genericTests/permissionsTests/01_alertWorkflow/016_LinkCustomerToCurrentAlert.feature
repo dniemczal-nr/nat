@@ -32,5 +32,8 @@ Feature: Permissions - 016 - Alert - Link Customer To Current Alert
     Then I assert that Alert with remembered id is present on Customer Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                           |
+	  | aml_officer                    |
+	  | relationship_manager           |
+	  | assistant_relationship_manager |
+	  | general_manager                |

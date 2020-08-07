@@ -26,5 +26,9 @@ Feature:  Permissions - 172 - Tasks - Create Task
     Then I assert that new Overdue Task is created on Overdue Tasks Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                           |
+	  | aml_analyst                    |
+	  | aml_officer                    |
+	  | relationship_manager           |
+	  | assistant_relationship_manager |
+	  | general_manager                |

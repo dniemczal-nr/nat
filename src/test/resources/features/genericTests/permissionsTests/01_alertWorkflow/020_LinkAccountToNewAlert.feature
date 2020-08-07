@@ -27,5 +27,8 @@ Feature: Permissions - 020 - Alert - Link Account To New Alert
     Then I assert that remembered alert description is present on Account Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                           |
+	  | aml_officer                    |
+	  | relationship_manager           |
+	  | assistant_relationship_manager |
+	  | general_manager                |

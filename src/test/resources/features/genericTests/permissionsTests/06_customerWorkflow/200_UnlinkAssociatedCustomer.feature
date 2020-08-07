@@ -24,5 +24,9 @@ Feature: Permissions - 200 - Customer - Unlink Associated Customer
     Then I assert that selected Customer is unlinked on Customer Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                           |
+	  | aml_analyst                    |
+	  | aml_officer                    |
+	  | relationship_manager           |
+	  | assistant_relationship_manager |
+	  | general_manager                |

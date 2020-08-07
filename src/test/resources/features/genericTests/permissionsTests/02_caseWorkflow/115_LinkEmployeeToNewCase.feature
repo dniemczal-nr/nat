@@ -26,5 +26,5 @@ Feature:  Permissions - 115 - Case - Link An Employee to New Case
     Then I assert that Employee is linked to Case in Employee Tab on Case Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user        |
+	  | aml_officer |

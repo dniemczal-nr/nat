@@ -21,5 +21,5 @@ Feature: Permissions - 071 - Case - Add Document
     Then I assert that remembered document is present on Case Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user        |
+	  | aml_officer |

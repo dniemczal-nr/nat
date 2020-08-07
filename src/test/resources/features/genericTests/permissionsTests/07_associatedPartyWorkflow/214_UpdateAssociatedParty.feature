@@ -21,5 +21,9 @@ Feature: Permissions - 214 - Associated Party - Update Associated Party
     Then I assert that Associated Party is updated on Associated Party Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                           |
+	  | aml_analyst                    |
+	  | aml_officer                    |
+	  | relationship_manager           |
+	  | assistant_relationship_manager |
+	  | general_manager                |

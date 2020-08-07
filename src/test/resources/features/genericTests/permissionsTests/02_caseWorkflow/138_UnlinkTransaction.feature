@@ -23,5 +23,5 @@ Feature: Permissions - 138 - Case - Unlink a Transaction
     Then I assert that remembered Transaction is not present on Case Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user        |
+	  | aml_officer |

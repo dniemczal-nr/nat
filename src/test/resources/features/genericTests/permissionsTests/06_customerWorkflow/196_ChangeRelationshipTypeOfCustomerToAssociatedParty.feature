@@ -23,5 +23,9 @@ Feature: Permissions - 196 - Customer - Change Relationship Type of Customer to 
     Then I assert that first relationship type of customer to associated party is changed on Customer Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                           |
+	  | aml_analyst                    |
+	  | aml_officer                    |
+	  | relationship_manager           |
+	  | assistant_relationship_manager |
+	  | general_manager                |

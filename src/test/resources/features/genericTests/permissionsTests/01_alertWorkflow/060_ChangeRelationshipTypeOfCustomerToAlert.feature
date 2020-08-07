@@ -23,5 +23,8 @@ Feature: Permissions - 060 - Alert - Change relationship type of Customer to Ale
     Then I assert that remembered relationship type is present on Alert Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                           |
+	  | aml_officer                    |
+	  | relationship_manager           |
+	  | assistant_relationship_manager |
+	  | general_manager                |
