@@ -16,7 +16,6 @@ import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-
 public class ReportPlugin implements EventListener {
 
     private static ThreadLocal<Feature> featureTestThreadLocal = new InheritableThreadLocal<>();

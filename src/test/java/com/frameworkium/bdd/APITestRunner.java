@@ -1,6 +1,5 @@
 package com.frameworkium.bdd;
 
-import gherkin.events.PickleEvent;
 import io.cucumber.testng.*;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -11,9 +10,8 @@ import org.testng.annotations.*;
 import java.lang.reflect.Method;
 
 @CucumberOptions(
-        strict = true,
         features = {"src/test/resources/features/"},
-        tags = {"not @ignore and @api"},
+        tags = "@api and not @ignore",
         plugin = {
                 "pretty", // pretty console logging
                 "json:cucumber-results.json" // json results file
@@ -34,15 +32,15 @@ public class APITestRunner implements ITest {
 
     @BeforeMethod(alwaysRun = true)
     public void setTestName(Method method, Object[] testData) {
-        PickleEvent pickleEvent = ((PickleEventWrapper) testData[0]).getPickleEvent();
-        String scenarioName = pickleEvent.pickle.getName();
+        Pickle pickle = ((PickleWrapper) testData[0]).getPickle();
+        String scenarioName = pickle.getName();
         this.scenarioName.set(scenarioName);
         logger.info("START {}", scenarioName);
     }
 
     @Test(dataProvider = "scenarios")
-    public void scenario(PickleEventWrapper pickleEvent, CucumberFeatureWrapper cfw) throws Throwable {
-        testNGCucumberRunner.runScenario(pickleEvent.getPickleEvent());
+    public void scenario(PickleWrapper pickleEvent, FeatureWrapper fw) throws Throwable {
+        testNGCucumberRunner.runScenario(pickleEvent.getPickle());
     }
 
     @DataProvider(parallel = true)

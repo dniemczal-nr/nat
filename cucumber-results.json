@@ -11,32 +11,31 @@
         "steps": [
           {
             "result": {
-              "error_message": "java.lang.NullPointerException\r\n\tat com.frameworkium.core.ui.UITestLifecycle.getWebDriver(UITestLifecycle.java:138)\r\n\tat com.frameworkium.core.ui.pages.BasePage.\u003cinit\u003e(BasePage.java:28)\r\n\tat com.netreveal.pages.LoginPage.\u003cinit\u003e(LoginPage.java:10)\r\n\tat com.netreveal.pages.LoginPage.open(LoginPage.java:62)\r\n\tat com.netreveal.glue.StepDefs.iOpenNetRevealEnvironment(StepDefs.java:29)\r\n\tat ✽.I open NetReveal Environment(file:src/test/resources/features/sanityTests/CheckLogin.feature:10)\r\n",
-              "duration": 15182848,
-              "status": "failed"
+              "duration": 1958000000,
+              "status": "passed"
             },
             "line": 10,
             "name": "I open NetReveal Environment",
             "match": {
-              "location": "StepDefs.iOpenNetRevealEnvironment()"
+              "location": "com.netreveal.glue.StepDefs.iOpenNetRevealEnvironment()"
             },
             "keyword": "Given "
           }
         ]
       },
       {
-        "start_timestamp": "2020-07-29T14:43:24.991Z",
-        "line": 19,
+        "start_timestamp": "2020-08-06T10:40:54.842Z",
+        "line": 13,
         "name": "A test for NetReveal Login and Logout",
         "description": "",
-        "id": "netreveal-login-permission-procedure-tests-per-user;a-test-for-netreveal-login-and-logout;;2",
+        "id": "netreveal-login-permission-procedure-tests-per-user;a-test-for-netreveal-login-and-logout",
         "type": "scenario",
-        "keyword": "Scenario Outline",
+        "keyword": "Scenario",
         "steps": [
           {
             "result": {
-              "duration": 7384,
-              "status": "skipped"
+              "duration": 5423000000,
+              "status": "passed"
             },
             "line": 14,
             "name": "I log into NetReveal as \"admin\"",
@@ -47,19 +46,19 @@
                   "offset": 25
                 }
               ],
-              "location": "StepDefs.iLogIntoNetRevealAs(String)"
+              "location": "com.netreveal.glue.StepDefs.iLogIntoNetRevealAs(java.lang.String)"
             },
             "keyword": "When "
           },
           {
             "result": {
-              "duration": 1641,
-              "status": "skipped"
+              "duration": 86000000,
+              "status": "passed"
             },
             "line": 15,
             "name": "I am on Main Menu",
             "match": {
-              "location": "StepDefs.iAmOnMainMenu()"
+              "location": "com.netreveal.glue.StepDefs.iAmOnMainMenu()"
             },
             "keyword": "And "
           }

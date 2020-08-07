@@ -6,7 +6,6 @@ import com.ibm.msg.client.jms.JmsFactoryFactory;
 import com.ibm.msg.client.wmq.WMQConstants;
 import net.lingala.zip4j.core.ZipFile;
 import net.lingala.zip4j.exception.ZipException;
-import org.apache.commons.configuration.PropertiesConfiguration;
 import org.apache.commons.io.FileUtils;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
@@ -226,7 +225,7 @@ public class Utils extends BasePage<Utils> {
         InputStream inputStream = null;
         try {
             Properties prop = new Properties();
-            String propFileName = "mainParameters.properties";
+            String propFileName = "config/generic/mainParameters.properties";
             inputStream = Utils.class.getClassLoader().getResourceAsStream(propFileName);
 
             if (inputStream != null) {

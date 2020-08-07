@@ -3,13 +3,8 @@ package com.frameworkium.bdd;
 import com.frameworkium.core.ui.UITestLifecycle;
 import com.frameworkium.core.ui.listeners.CaptureListener;
 import com.frameworkium.core.ui.listeners.ScreenshotListener;
-import gherkin.events.PickleEvent;
-import io.cucumber.testng.CucumberFeatureWrapper;
-import io.cucumber.testng.CucumberOptions;
-import io.cucumber.testng.PickleEventWrapper;
-import io.cucumber.testng.TestNGCucumberRunner;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
+import io.cucumber.testng.*;
+import org.apache.logging.log4j.*;
 import org.testng.ITest;
 import org.testng.ITestResult;
 import org.testng.annotations.*;
@@ -18,13 +13,12 @@ import java.lang.reflect.Method;
 
 @Listeners({CaptureListener.class, ScreenshotListener.class})
 @CucumberOptions(
-        strict = true,
         features = {"src/test/resources/features/"},
-        tags = {"not @ignore and not @api"},
+        tags = "not @api and not @ignore",
+        monochrome = true,
         plugin = {
                 "pretty", // pretty console logging
                 "json:cucumber-results.json", // json results file
-                "com.frameworkium.bdd.zephyr.CucumberZephyrListener" // cucumber zephyr listener
         },
         // NB: change these to match your glue packages.
         glue = {"com.netreveal.glue"})
@@ -44,16 +38,16 @@ public class UITestRunner implements ITest {
 
     @BeforeMethod(alwaysRun = true)
     public void setTestName(Method method, Object[] testData) {
-        PickleEvent pickleEvent = ((PickleEventWrapper) testData[0]).getPickleEvent();
-        String scenarioName = pickleEvent.pickle.getName();
+        Pickle pickle = ((PickleWrapper) testData[0]).getPickle();
+        String scenarioName = pickle.getName();
         this.scenarioName.set(scenarioName);
         logger.info("START {}", scenarioName);
         UITestLifecycle.get().beforeTestMethod(scenarioName);
     }
 
     @Test(dataProvider = "scenarios")
-    public void scenario(PickleEventWrapper pickleEvent, CucumberFeatureWrapper cfw) throws Throwable {
-        testNGCucumberRunner.runScenario(pickleEvent.getPickleEvent());
+    public void scenario(PickleWrapper pickleEvent, FeatureWrapper featureWrapper) throws Throwable {
+        testNGCucumberRunner.runScenario(pickleEvent.getPickle());
     }
 
     @DataProvider(parallel = true)
