@@ -3,8 +3,6 @@ package com.netreveal.generic;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.io.File;
-import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.InputStream;
 import java.sql.Connection;
@@ -43,7 +41,7 @@ public class DatabaseConnection {
         return result;
     }
 
-    public static void setConnection()  {
+    public static void setConnection() {
         try {
             /* Database for test */
             String dbHost = getPropertyValue("QA_ORACLE_DB_HOST");

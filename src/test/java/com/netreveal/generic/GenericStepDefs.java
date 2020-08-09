@@ -1,7 +1,6 @@
 package com.netreveal.generic;
 
 import com.frameworkium.core.ui.pages.BasePage;
-import com.netreveal.generic.Utils;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -25,184 +24,24 @@ import java.util.regex.Pattern;
 
 import static com.google.common.truth.Truth.assertThat;
 
-/**
- * <h1>Handle all generic steps in BEAST</h1>
- * The GenericStepDefs implements all generic Gherkin steps
- * to build AT scenarios. Steps mimic the user-app interaction.
- *
- * <h2>List of steps </h2>
- * <table border="1">
- * <caption>
- * Implemented generic steps
- * </caption>
- * <thead>
- * <tr>
- * <th>Area</th>
- * <th>Test Steps</th>
- * </tr>
- * </thead>
- * <tbody style="text-align: left">
- * <tr>
- * <th>
- * Navigation
- * </th>
- * <th>
- * <ol>
- * <li>{@link #iAmOnLoginPage()                                                                                             I am on login page}
- * <li>{@link #iClearFiltersOnInteractiveSection()                                                                          I clear filters on interactive section}
- * <li>{@link #iClickArrowIconButtonWithHint(String hint)                                                                   I click arrow icon button with hint: "([^"]*)"$}
- * <li>{@link #iClickButtonToMoveFromLeftToRigth()                                                                          I click button to move from left to right}
- * <li>{@link #iClickKeyActionsButton()                                                                                     I hove over Key Actions button}
- * <li>{@link #iClickButtonWithLabel(String label)                                                                          I click button with label: "([^"]*)"}
- * <li>{@link #iClickButtonWithLabelInSectionName(String label, String sectionName)                                                           I click button with label: "([^\"]*)" in section with id: "([^\"]*)"}
- * <li>{@link #iClickBrowseButton(String myUploadElement, String absolutePathToMyFile)                                      I click browse button with id: "([^"]*)" and upload file: "([^"]*)"$}
- * <li>{@link #iClickCalendarIconButtonWithHint(String hint)                                                               I click calendar icon button with hint: \"([^\"]*)\"$}
- * <li>{@link #iClickElementWithLabel(String label)                                                                         I click button with label: "([^"]*)"}
- * <li>{@link #iClickIconButtonWithHint(String hint)                                                                        I click icon button with hint: "([^\"]*)"}
- * <li>{@link #iClickIconButtonWithHintInRowInFieldInSectionName(String hint, String rowNumber, String field, String sectionName) I click icon button with hint: \"([^\"]*)\", in row: \"([^\"]*)\" in field \"([^\"]*)\" in section: \"([^\"]*)\"$}
- * <li>{@link #iClickOnLinkInRowInFieldInSectionId(String rowNumber, String field, String sectionId)                         I click on link in row: "([^\"]*)" in field "([^\"]*)" in section: "([^\"]*)"}
- * <li>{@link #iClickOnLinkInRowInFieldInSectionName(String rowNumber, String field, String sectionName)                    I click on link in row: "([^\"]*)" in field "([^\"]*)" in section: "([^\"]*)"}
- * <li>{@link #iClickOnLinkWithText(String linkText)                                                                        I click on link with text: "([^\"]*)"}
- * <li>{@link #iClickOnSelectAllRowsCheckBoxInSectionId(String sectionId)                                                   I click on select all rows check box in section id: "([^\"]*)"}
- * <li>{@link #iClickOnSelectAllRowsCheckBoxInSectionName(String sectionName)                                                   I click on select all rows check box in section name: "([^\"]*)"}
- * <li>{@link #iClickOnSelectRowCheckBoXInRowInSectionId(String rowNumber, String sectionId)                                I click on select check box in row: "([^\"]*)" in section id: "([^\"]*)"}
- * <li>{@link #iClickOnSelectRowCheckBoXInRowInSectionName(String rowNumber, String sectionName)                                I click on select check box in row: "([^\"]*)" in section name: "([^\"]*)"}
- * <li>{@link #iClickOnTabWithLabel(String label)                                                                           I click on tab with label: "([^\"]*)"}
- * <li>{@link #iClickRadioButtonWithLabel(String label)                                                                     I click radio button with label: "([^\"]*)"}
- * <li>{@link #iClickRadioButtonWithValueOnFieldName(String value, String fieldName)                                        I click radio button with value : "([^\"]*)" on field name: "([^\"]*)"}
- * <li>{@link #iSeeSelectedRadioButtonWithId(String radioId)                                                                I see selected radio button with id: "([^"]*)"$
- * <li>{@link #iClickSectionWithLabel(String label)                                                                         I click section with label: "([^\"]*)"}
- * <li>{@link #iHoveOverElementWithTitle(String title)                                                                      I hove over element with title: "([^\"]*)"}
- * <li>{@link #iMaximiseSection(String sectionName)                                                                         I maximise section: "([^\"]*)"}
- * <li>{@link #iRunWorkflowAction(String actionName)                                                                        I run action: "([^\"]*)"}
- * <li>{@link #iRunWorkflowActionWithReason(String actionName, String reason)                                                I run action: "([^"]*)" with reason: "([^\"]*)"}
- * <li>{@link #iRunWorkflowActionWithReasonAndComment(String actionName, String reason, String comment)                     I run action: "([^"]*)" with reason: "([^\"]*)" and comment: "([^\"]*)"}
- * <li>{@link #iSelectFileClickingOnButtonWithName(String fileName, String buttonName)                                      I select file: "([^\"]*)" clicking on button with name: "([^\"]*)"}
- * <li>{@link #iSelectMenuOptionToCallPage(String menuItem)                                                                 I select menu option: "([^\"]*)" to call screen")}
- * <li>{@link #iSelectValueFromDropdownListWithName(String value, String listName)                                          I select value: "([^\"]*)" from dropdown list with name: "([^\"]*)"}
- * <li>{@link #iSelectValueFromMultiChoiceDropdownListWithName(String value, String ListName)                               I select value: "([^\"]*)" from multi-choice dropdown list with name: "([^\"]*)"}
- * <li>{@link #iSelectValuesFromListWithName(String values, String ListName)                                                I select values: "([^\"]*)" from multi-choice list with name: "([^\"]*)"}
- * <li>{@link #iClickFirstLinkInFieldId(String fieldId)                                                                     I click first link in field id: \"([^"]*)\"}
- * </ol>
- * </th>
- * </tr>
- * <tr>
- * <th>
- * Verification
- * </th>
- * <th>
- * <ol>
- * <li>{@link #iCompareTwoValues(String, String)                                                                            I compare value: \"([^\"]*)\" with: \"([^\"]*)\"}
- * <li>{@link #iSeeColumnNamed(String columnName, String sectionName)                                                       I see column: "([^\"]*)" in section: "([^\"]*)"}
- * <li>{@link #iSeeFollowingColumnsInSection(List)                                                                          I see following columns in section}
- * <li>{@link #iSearchFTSForText(String searchText)                                                                         I search FTS for text: "([^"]*)"}
- * <li>{@link #iSeeNoRowsInSectionWithName(String sectionName)                                                              I see at least: "([^\"]*)" rows in section name: "([^\"]*)")}
- * <li>{@link #iSearchValueInFieldInSectionAndStoreRowNumberInROW_NUMBER(String value, String field, String sectionName)    I search value: "([^\"]*)" in field "([^\"]*)" in section "([^\"]*)" and store row number in ROW_NUMBER}
- * <li>{@link #iSeeAnyValueInFieldInRowInSectionName(String fieldName, String rowNumber, String sectionName)                    I see any value in field: "([^"]*)" in row: "([^"]*)" in section name: "([^"]*)"}
- * <li>{@link #iSeeAtLeastRowsInSectionId(String rowNumber, String sectionId)                                               I see at least: "([^\"]*)" rows in section id: "([^\"]*)"}
- * <li>{@link #iSeeAtLeastRowsInSectionName(String rowNumber, String sectionName)                                            I see at least: "([^\"]*)" rows in section name: "([^\"]*)"}
- * <li>{@link #iSeeWarningInRowInColumnInSectionName(String rowNumber, String fieldName, String sectionName)                  I see warning background in row: "([^\"]*)" for field: "([^\"]*)" in section name: "([^\"]*)"}
- * <li>{@link #iSeeNoWarningInRowInColumnInSectionName(String rowNumber, String fieldName, String sectionName)                  I see no warning background in row: "([^\"]*)" for field: "([^\"]*)" in section name: "([^\"]*)"}
- * <li>{@link #iSeeValueInRowInFieldHeaderInSectionName(String expectedValue, String rowNumber, String fieldName, String sectionName)   I see value: "([^"]*)" in row: "([^"]*)" in field with header: "([^"]*)" in section name: "([^"]*)"}
- * <li>{@link #iSeeValueInRowInColumnWithTextInSectionName(String expectedValue, String rowNumber, String fieldName, String sectionName)   I see value: "([^"]*)" in row: "([^"]*)" in column with text: "([^"]*)" in section name: "([^"]*)"}
- * <li>{@link #iSeePageWithTitle(String title)                                                                              I see page with title: "([^\"]*)"}
- * <li>{@link #iSeeWarningInRowInColumnInSection(String rowNumber, String fieldName, String sectionName)                    I see warning background in row: "([^\"]*)" for field: "([^\"]*)" in section: "([^\"]*)"}
- * <li>{@link #iSeeNoWarningInRowInColumnInSection(String rowNumber, String fieldName, String sectionName)                  I see no warning background in row: "([^"]*)" for field: "([^"]*)" in section: "([^"]*)"}
- * <li>{@link #iSeeValueInCellInRowInSectionId(String expectedValue, String cell, String rowNumber, String sectionId)       I see value: "([^\"]*)" in cell: "([^\"]*)" in row: "([^\"]*)" in section: "([^\"]*)"}
- * <li>{@link #iSeeValueInFieldInRowInSection(String expectedValue, String field, String rowNumber, String sectionName)     I see value: "([^\"]*)" in field: "([^\"]*)" in row: "([^\"]*)" in section: "([^\"]*)"}
- * <li>{@link #iDoNotSeeValueInColumnNameInRowInSection(String columnName, String sectionName)                              I do not see any value in column name: \"([^\"]*)\" in section: \"([^\"]*)\"$")
- * <li>{@link #iDoNotSeeAnyElementWithId(String elementId, String sectionName)                                              I do not see any element with id: \"([^\"]*)\" in section: \"([^\"]*)\"$"
- * <li>{@link #iSeeTextInSection(String text, String sectionName)                                                           I see text: \"([^\"]*)\" in section: \"([^\"]*)\"$"
- * <li>{@link #iSeeValueInFieldWithLabel(String value, String fieldName)                                                    I see value: "([^\"]*)" in field: "([^\"]*)"$}
- * <li>{@link #iSeeValueInDropdownListWithName(String value, String dropdownName)                                           I see value: "([^"]*)" in dropdown list with name: "([^"]*)"$
- * <li>{@link #iSeeValueInRowInColumnWithTextInSection(String expectedValue, String rowNumber, String fieldName, String sectionName)    I see value: "([^"]*)" in row: "([^"]*)" in column with text: "([^"]*)" in section: "([^"]*)"}
- * <li>{@link #iSeeHtmlAttributeInField(String attribute, String fieldName)                                                 I see html attribute: "([^"]*)" in field: "([^"]*)"
- * <li>{@link #iSeeHtmlAttributeInButton(String label)                                                                      I see html attribute: disabledButton in button with label: "([^"]*)"}
- * <li>{@link #iSeeLastCharactersAsTextFromValueInSection(int numberOfCharacters, String text, String value, String fieldName)    I see last: "([^"]*)" characters as text: "([^"]*)" from value: "([^"]*)" in field with name: "([^"]*)"}
- * </ol>
- * </th>
- * </tr>
- * <tr>
- * <th>
- * Data management
- * </th>
- * <th>
- * <ol>
- * <li>{@link #iEnterValueToTextField(String value, String fieldName)                                                       I enter value: "([^\"]*)" to text fieled: "([^\"]*)"}
- * <li>{@link #iEnterValueToTextFieldViaTable(List)                                                                         I enter values to text fields via table}
- * <li>{@link #iEnterValuesToTheTextFields(String values)                                                                   I enter values to the text fields: \"([^"]*)\"}
- * <li>{@link #iEnterRangeValuesOnInteractiveFilterSectionName(String firstValue, String secondValue, String columnName, String sectionName) I enter range_from value: "([^"]*)" and range_to value: "([^"]*)" in column: "([^"]*)" in section name: "([^"]*)"}
- * <li>{@link #iEnterRangeFromValueToColumnInSectionName(String value, String columnName, String sectionName)               I enter RANGE_FROM value: "([^"]*)" to column: "([^"]*)" in section name: "([^"]*)"}
- * <li>{@link #iEnterRangeToValueToColumnInSectionName(String value, String columnName, String sectionName)                 I enter RANGE_TO value: "([^"]*)" to column: "([^"]*)" in section name: "([^"]*)"}
- * <li>{@link #iChooseOptionInColumnInTable(String option, String columnName, String sectionName)                           I choose option: "([^"]*)" in column: "([^"]*)" in section name: "([^"]*)"}
- * <li>{@link #iEnterTextInColumn(String value, String columnName, String sectionName)                                      I enter text: "([^"]*)" in column named: "([^"]*)" in section name: "([^\]*)"}
- * <li>{@link #iGenerateRandomValueInVariableWithPrefix(String variableName, String prefix)                                 I generate random value in variable: "([^\"]*)" with prefix: "([^\"]*)"}
- * <li>{@link #iReadMessageWithNumberFromFile(String messageNumber, String fileName)                                        I read message with number: "([^"]*)" from file: "([^"]*)"}
- * <li>{@link #iReadAllMessagesFromFile(String fileName)                                                                    I read all messages from file: "([^\"]*)"}
- * <li>{@link #iReadMessageWithIdFromFile(String messageId, String fileName)                                                I read message with Id: "([^"]*)" from file: "([^"]*)"}
- * <li>{@link #iReadMessageWithIdFromFileAndSendItToQueue(String messageId, String fileName, String queueName)              I read message with Id: "([^"]*)" from file: "([^"]*)" and send it to queue: "([^"]*)"}
- * <li>{@link #iReadMessageWithNumberFromFileAndSendItToQueue(String messageNumber, String fileName, String queueName)      I read message with number: "([^"]*)" from file: "([^"]*)" and send it to queue: "([^"]*)"}
- * <li>{@link #iSetVariableWithValue(String variable, String value)                                                         I set variable: "([^"]*)" with value: "([^"]*)"}
- * <li>{@link #iStoreValueInField(String variableName)                                                                      I store value in field: "([^"]*)"}
- * <li>{@link #iStoreValueInFieldInRowInSectionId(String variableName, String rowNumber, String sectionName)                  I store value in field: "([^\"]*)" in row: "([^\"]*)" in section id: "([^\"]*)"}
- * </ol>
- * </th>
- * </tr>
- * <tr>
- * <th>
- * Other
- * </th>
- * <th>
- * <ol>
- * <li>{@link #iClearAllMsgsFromQueue(String queueName)                                                                     I clear all msgs from queue: "([^"]*)"}
- * <li>{@link #iLogIntoApplicationByLoginAndPassword(String login, String password)                                         I log into application by login: \"(.*)\" and password: \"(.*)\"}
- * <li>{@link #iOpenEnvironment()                                                                                           I open environment}
- * <li>{@link #iWaitHereForSeconds(String time)                                                                             I wait here for: "([^"]*)" seconds}
- * <li>{@link #iSortByColumnInOrder(String columnLabel, String order)                                                       I sort by column: "([^\"]*)" in \"(Asc|Desc|asc|desc|ASC|DESC)\" order}
- * </ol>
- * </th>
- * </tr>
- * </tbody>
- * </table>
- *
- * <p>
- * The replacement container works in the same way as on screens or workflows. It allows to store and pass values between steps by variables. To refer to the variable, put its name into square brackets.
- * In all parameters where the value is used e.g alert identifier: <strong>CDD2018122400001</strong>, we can use the variable name <strong>[ALERT_IDENTIFIER]</strong>. It's name is stored in the replacement container.
- * The variable must be created/stored first in any previous step
- * </p>
- *
- * @author BAE Systems (Maciej Mizgajski)
- * @version 1.0 for APPS 4.8
- * @since 2018
- */
 public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public Utils utils;
     private Generic generic;
-    private ProjectWorklowActions projectWorkflowActions;
+    private ProjectWorkflowActions projectWorkflowActions;
 
     public GenericStepDefs(Utils utils) {
         this.utils = utils;
         this.generic = new Generic(utils);
-        this.projectWorkflowActions = new ProjectWorklowActions(this);
+        this.projectWorkflowActions = new ProjectWorkflowActions(this);
         driver.manage().timeouts().pageLoadTimeout(10, TimeUnit.MINUTES);
     }
 
-    /**
-     * It opens the application with the url passed as -Denv java command line parameter
-     */
     @Given("^I open environment$")
     public void iOpenEnvironment() {
         String environment = System.getProperty("env");
         driver.get(environment);
     }
 
-    /**
-     * It logs into the application with user name ans password
-     *
-     * @param login    e.g. login="admin"
-     * @param password e.g. password="password"
-     * @throws Throwable exception
-     */
     @When("^I log into application by login: \"(.*)\" and password: \"(.*)\"$")
     public void iLogIntoApplicationByLoginAndPassword(String login, String password) throws Throwable {
 
@@ -211,17 +50,20 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             loginAtempts++;
             iSetVariableWithValue("LOGGED_USER", utils.getOrConvertValue(login).toLowerCase());
 
-            PreparedStatement stm = DatabaseConnection.connection.prepareStatement(Queries.getQuery("SELECT_USER_FULLNAME"));
+            PreparedStatement stm = DatabaseConnection.connection
+                    .prepareStatement(Queries.getQuery("SELECT_USER_FULLNAME"));
             stm.setString(1, utils.getOrConvertValue("[LOGGED_USER]"));
-            // Execute the SQL Query. Store results in ResultSet
+
             ResultSet rs = stm.executeQuery();
             rs.next();
             iSetVariableWithValue("LOGGED_USER_FULLNAME", rs.getString(1));
 
             driver.findElement(By.xpath(utils.getLocatorPropValue("XPATH_LOGIN_USERNAME"))).clear();
-            driver.findElement(By.xpath(utils.getLocatorPropValue("XPATH_LOGIN_USERNAME"))).sendKeys(utils.getOrConvertValue(login));
+            driver.findElement(By.xpath(utils.getLocatorPropValue("XPATH_LOGIN_USERNAME")))
+                    .sendKeys(utils.getOrConvertValue(login));
             driver.findElement(By.xpath(utils.getLocatorPropValue("XPATH_LOGIN_PASSWORD"))).clear();
-            driver.findElement(By.xpath(utils.getLocatorPropValue("XPATH_LOGIN_PASSWORD"))).sendKeys(utils.getOrConvertValue(password));
+            driver.findElement(By.xpath(utils.getLocatorPropValue("XPATH_LOGIN_PASSWORD")))
+                    .sendKeys(utils.getOrConvertValue(password));
             driver.findElement(By.xpath(utils.getLocatorPropValue("TEXT_SUBMIT_LOGIN"))).click();
 
             String xpath = ".//div[contains(.,'Login authentication failed.')]";
@@ -229,17 +71,11 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 break;
             }
             iWaitHereForSeconds("2");
-        } while (loginAtempts < 5);
+        }
+        while (loginAtempts < 5);
         iWaitForProcessingEnd();
     }
 
-    /**
-     * It checks logs into the application with user name (disabled or deleted) ans password
-     *
-     * @param login    e.g. login="admin"
-     * @param password e.g. password="password"
-     * @throws Throwable exception
-     */
     @When("^I can not log into application by login: \"(.*)\" and password: \"(.*)\"$")
     public void iCanNotLogIntoApplicationByLoginAndPassword(String login, String password) throws Throwable {
 
@@ -247,23 +83,18 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         do {
             iSetVariableWithValue("LOGGED_USER", utils.getOrConvertValue(login));
             driver.findElement(By.xpath(utils.getLocatorPropValue("XPATH_LOGIN_USERNAME"))).clear();
-            driver.findElement(By.xpath(utils.getLocatorPropValue("XPATH_LOGIN_USERNAME"))).sendKeys(utils.getOrConvertValue(login));
+            driver.findElement(By.xpath(utils.getLocatorPropValue("XPATH_LOGIN_USERNAME")))
+                    .sendKeys(utils.getOrConvertValue(login));
             driver.findElement(By.xpath(utils.getLocatorPropValue("XPATH_LOGIN_PASSWORD"))).clear();
-            driver.findElement(By.xpath(utils.getLocatorPropValue("XPATH_LOGIN_PASSWORD"))).sendKeys(utils.getOrConvertValue(password));
+            driver.findElement(By.xpath(utils.getLocatorPropValue("XPATH_LOGIN_PASSWORD")))
+                    .sendKeys(utils.getOrConvertValue(password));
             driver.findElement(By.xpath(utils.getLocatorPropValue("TEXT_SUBMIT_LOGIN"))).click();
 
             iWaitHereForSeconds("2");
 
-        } while (driver.findElements(By.xpath(xpath)).size() == 0);
+        }
+        while (driver.findElements(By.xpath(xpath)).size() == 0);
     }
-
-
-    /**
-     * It searches for dropdown with given name
-     *
-     * @param field e.g. menuItem="DOMAIN_ID"
-     * @throws Throwable exception
-     */
 
     @When("^I search for dropdown called: \"([^\"]*)\"$")
     public void iSearchForDropdownField(String field) throws Throwable {
@@ -274,14 +105,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             throw new Exception("Dropdown called " + field + " was not found.");
         }
     }
-
-
-    /**
-     * It selects menu option and calls the given screen (link).
-     *
-     * @param menuItem e.g. menuItem="Group Work{@code -&gt}All Alerts" - this is a full path to the final menu option. {@code -&gt} is a separator
-     * @throws Throwable exception
-     */
 
     @When("^I select menu option: \"([^\"]*)\" to call screen$")
     public void iSelectMenuOptionToCallPage(String menuItem) throws Throwable {
@@ -295,12 +118,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         utils.putVariable("MESSAGE_CONTENT", utils.findMessage(fileName, messageToFind, "id"));
     }
 
-    /**
-     * It selects logout option in 8.0 version.
-     *
-     * @throws Throwable exception
-     */
-
     @When("^I logout$")
     public void iLogout() throws Throwable {
         iHoveOverElementWithTitle("userMenu");
@@ -308,12 +125,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
         iWaitForProcessingEnd();
     }
-
-    /**
-     * It selects logout option in 8.0 version.
-     *
-     * @throws Throwable exception
-     */
 
     @Then("^I logout from application$")
     public void iLogoutFromApplication() throws Throwable {
@@ -336,21 +147,11 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
-
-    /**
-     * It validates that we are on the login page
-     */
     @Then("^I am on login page$")
     public void iAmOnLoginPage() {
         utils.waitForElementVisibility(By.xpath(utils.getLocatorPropValue("XPATH_LOGINPAGE")));
     }
 
-    /**
-     * It validates that we are on the page with the name containing the title
-     * <p>HTML snippet to inspect: {@code <h1 id="main-content">EIM: Search Alerts</h1> }</p>
-     *
-     * @param title e.g. title="EIM: Sear", it doesn't have to be the whole screen
-     */
     @When("^I see page with title: \"([^\"]*)\"$")
     public void iSeePageWithTitle(String title) {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_SCREEN_TITLE"), title);
@@ -358,19 +159,10 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         assertThat(driver.findElement(By.xpath(xpath)).getText()).contains(title);
     }
 
-    /**
-     * It enters a value to the given text filed - this is a name of the database column from the field definition.
-     * <p>HTML snippet to inspect: {@code <input type="text" id="WLM_AlertsSearch__WLM_AlertsSearch_SubjectID" maxlength="32" value="" name="SUBJECT_SOURCE_REF_ID"> }</p>
-     *
-     * @param value     the value can be just a string or the variable from the replacement container e.g. value="Mizgajski" or value="[CUSTOMER_NAME]"
-     * @param fieldName e.g. fieldName="SUBJECT_SOURCE_REF_ID"
-     * @throws Throwable exception
-     */
+
     @When("^I enter value: \"([^\"]*)\" to text field: \"([^\"]*)\"$")
     public void iEnterValueToTextField(String value, String fieldName) throws Throwable {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_TEXT_FIELD"), fieldName);
-        //<textarea id="WLM_SelectReasonAndComment_GetNext__EIM_Comment" maxlength="3800" name="COMMENT" class=" defaultMemo extraWide"></textarea>
-        // <input type="text" id="WLM_AlertsSearch__WLM_AlertsSearch_MessageID" maxlength="255" value="" name="AT_MESSAGE_IDENTIFIER">
         WebElement element = utils.waitForElementVisibility(By.xpath(xpath));
         JavascriptExecutor executor = (JavascriptExecutor) driver;
         executor.executeScript("arguments[0].value='" + utils.getOrConvertValue(value)
@@ -379,14 +171,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 + "';", element);
     }
 
-    /**
-     * It enters a value to the given popup text filed - this is a name of the database column from the field definition.
-     * <p>HTML snippet to inspect: {@code <input type="text" id="WLM_AlertsSearch__WLM_AlertsSearch_SubjectID" maxlength="32" value="" name="SUBJECT_SOURCE_REF_ID"> }</p>
-     *
-     * @param value     the value can be just a string or the variable from the replacement container e.g. value="Mizgajski" or value="[CUSTOMER_NAME]"
-     * @param fieldName e.g. fieldName="SUBJECT_SOURCE_REF_ID"
-     * @throws Throwable exception
-     */
     @When("^I enter value: \"([^\"]*)\" to text field: \"([^\"]*)\" in popup section$")
     public void iEnterValueToPopUpTextField(String value, String fieldName) throws Throwable {
         WebElement section = utils.getPopupSectionByName("");
@@ -404,14 +188,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iAddComment(String value) throws Throwable {
     }
 
-    /**
-     * I enter value to filter field
-     * <p>HTML snippet to inspect: {@code <input type="text" id="WLM_AlertsSearch__WLM_AlertsSearch_SubjectID" maxlength="32" value="" name="SUBJECT_SOURCE_REF_ID"> }</p>
-     *
-     * @param value          the value can be just a string or the variable from the replacement container e.g. value="Mizgajski" or value="[CUSTOMER_NAME]"
-     * @param shortFieldName e.g. all fieldId="base_userSearchResults_interactiveListTable_base_Users_Login_RO_filterCell_0" and I select only text f.ex shortFieldId='Users_Login'
-     * @throws Throwable exception
-     */
     @When("^I enter value: \"([^\"]*)\" to filter field: \"([^\"]*)\"$")
     public void iEnterValueToFilterField(String value, String shortFieldName) throws Throwable {
         String xpath = ".//input[contains(@id,'" + shortFieldName + "') and @placeholder='Type a value']";
@@ -427,31 +203,19 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
-    /**
-     * I press ENTER
-     * <p>HTML snippet to inspect: {@code <input type="text" id="WLM_AlertsSearch__WLM_AlertsSearch_SubjectID" maxlength="32" value="" name="SUBJECT_SOURCE_REF_ID"> }</p>
-     *
-     * @param fieldName e.g. fieldName="SUBJECT_SOURCE_REF_ID"
-     * @throws Throwable exception
-     */
     @When("^I press ENTER in field: \"([^\"]*)\"$")
     public void iPressENTER(String fieldName) throws Throwable {
-        String xpath = ".//input[contains(@id,'" + fieldName + "') and @placeholder='Type a value'] | .//select[contains(@name,'" + fieldName + "')]/following-sibling::div/ul/li/input";
+        String xpath = ".//input[contains(@id,'" + fieldName + "') and @placeholder='Type a value'] | "
+                + ".//select[contains(@name,'" + fieldName + "')]/following-sibling::div/ul/li/input";
         WebElement textbox = driver.findElement(By.xpath(xpath));
         textbox.sendKeys(Keys.ENTER);
     }
 
-    /**
-     * It waits for the end of the processing.
-     * Step verifies style of the processing DIV in 3 seconds intervals.
-     * Maximum time: 30 seconds.
-     *
-     * @throws Throwable exception
-     */
     @When("^I wait for end of the processing$")
     public void iWaitForProcessingEnd() throws Throwable {
         iWaitHereForSeconds("2");
-        List<WebElement> xpathToCheck = driver.findElements(By.xpath(utils.getLocatorPropValue("XPATH_PROCESSING_BLOCK")));
+        List<WebElement> xpathToCheck = driver.findElements(By.xpath(
+                utils.getLocatorPropValue("XPATH_PROCESSING_BLOCK")));
         if (!xpathToCheck.isEmpty()) {
             int counter = 0;
             while (!xpathToCheck.get(0).getAttribute("style").contains("display: none")) {
@@ -468,31 +232,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
-    /**
-     * It enters a value to the given text filed identified by ID.
-     * <p>HTML snippet to inspect: {@code <input type="text" id="WLM_AlertsSearch__WLM_AlertsSearch_SubjectID" maxlength="32" value="" name="SUBJECT_SOURCE_REF_ID"> }</p>
-     *
-     * @param value   the value can be just a string or the variable from the replacement container e.g. value="Mizgajski" or value="[CUSTOMER_NAME]"
-     * @param fieldId e.g. fieldName="WLM_AlertsSearch__WLM_AlertsSearch_SubjectID"
-     * @throws Throwable exception
-     */
     @When("^I enter value: \"([^\"]*)\" to text field with Id: \"([^\"]*)\"$")
     public void iEnterValueToTextFieldWithId(String value, String fieldId) throws Throwable {
-
         utils.waitForElementVisibility(By.id(fieldId));
         driver.findElement(By.id(fieldId)).clear();
         driver.findElement(By.id(fieldId)).sendKeys(utils.getOrConvertValue(value));
-
-        // wait for end of the processing
         iWaitForProcessingEnd();
     }
 
-    /**
-     * It clicks a clickable element with id. It can be used when other more complicated navigating steps don't work
-     * <p>HTML snippet to inspect: {@code <a class="textbutton right" id="Search" onclick="cursorWait();abCommon.submitSectionForm('WLM_AlertsSearchForm');"><span id="Search_spanicon" style="">Search</span></a> }</p>
-     *
-     * @param elementId e.g. elementId="Search"
-     */
     @When("^I click element by id: \"([^\"]*)\"$")
     public void iClickElementById(String elementId) throws Throwable {
         utils.waitForElementVisibility(By.id(elementId));
@@ -500,13 +247,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
-    /**
-     * It clicks on the link containing linkText. It's not used very often
-     * <p>HTML snippet to inspect: {@code <a class="DTTT_button ui-button ui-state-default ui-button saveSettingsButton" id="ToolTables_WLM_AlertsSearchResults_interactiveListTable_0" title="Select to Save a new view" tabindex="1" aria-controls="WLM_AlertsSearchResults_interactiveListTable"><span>Save View</span></a> }</p>
-     *
-     * @param linkText, e.g. linkText="Save View"
-     * @throws Throwable exception
-     */
     @When("^I click on link with text: \"([^\"]*)\"$")
     public void iClickOnLinkWithText(String linkText) throws Throwable {
         utils.waitForElementVisibility(By.partialLinkText(utils.getOrConvertValue(linkText)));
@@ -526,19 +266,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
-    /**
-     * It select one value from the dropdown list having a list name listName - this is a name of the database column from the field definition. The value can be from the replacement container variable [STORED_VARIABLE]"
-     * <p>HTML snippet to inspect: {@code <select name="SUBJECT_SOURCE" id="WLM_AlertsSearch__SUBJECT_SOURCE">
-     * <option value="" selected="selected"></option>
-     * <option value="CONP">Connected Party</option>
-     * <option value="CUSTOMER">Customer</option>
-     * </select>
-     * }</p>
-     *
-     * @param value    e.g. value="Customer" or value="[SUBJECT]" : SUBJECT is a name of the variable and "[]" makes function to treat SUBJECT as variable and get it from replacement container.
-     * @param listName e.g. listName="SUBJECT_SOURCE"
-     * @throws Throwable exception
-     */
     @When("^I select value: \"([^\"]*)\" from dropdown list with name: \"([^\"]*)\"$")
     public void iSelectValueFromDropdownListWithName(String value, String listName) throws Throwable {
         if (value.isEmpty()) {
@@ -552,18 +279,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
-    /**
-     * It select first value from the dropdown list having a list name listName - this is a name of the database column from the field definition. The value can be from the replacement container variable [STORED_VARIABLE]"
-     * <p>HTML snippet to inspect: {@code <select name="SUBJECT_SOURCE" id="WLM_AlertsSearch__SUBJECT_SOURCE">
-     * <option value="" selected="selected"></option>
-     * <option value="CONP">Connected Party</option>
-     * <option value="CUSTOMER">Customer</option>
-     * </select>
-     * }</p>
-     *
-     * @param listName e.g. listName="SUBJECT_SOURCE"
-     * @throws Throwable exception
-     */
     @When("^I select first value from dropdown list with name: \"([^\"]*)\"$")
     public void iSelectFirstValueFromDropdownListWithName(String listName) throws Throwable {
         utils.waitForElementVisibility(By.name(listName));
@@ -581,16 +296,10 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iClearStepSpecificJiraStories() throws Throwable {
     }
 
-    /**
-     * It select one value from the tokenized list having a list name listName - this is a name of the database column from the field definition. The value can be from the replacement container variable [STORED_VARIABLE]"
-     *
-     * @param value    e.g. value="(BRANCH 0022)"
-     * @param listName e.g. listName="Branch No"
-     * @throws Throwable exception
-     */
     @When("^I select value: \"([^\"]*)\" from tokenized list with name: \"([^\"]*)\"$")
     public void iSelectValueFromTokenizedListWithName(String value, String listName) throws Throwable {
-        By xpath = By.xpath(".//span[label[contains(text(),'" + listName + "')]]/following-sibling::span/div | .//span/div[@id='" + listName + "']");
+        By xpath = By.xpath(".//span[label[contains(text(),'" + listName
+                + "')]]/following-sibling::span/div | .//span/div[@id='" + listName + "']");
         WebElement element = driver.findElement(xpath);
         element.click();
         xpath = By.xpath(".//li[text()='" + value + "']");
@@ -599,19 +308,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     }
 
-    /**
-     * It selects multi-values from the multi-choice list with the given name - this is a name of the database column from the field definition.
-     * <p>HTML snippet to inspect: {@code <select name="ORGUNIT_ID" id="WLM_AlertsSearch__ORGUNIT_ID">
-     * <option value="" selected="selected"></option>
-     * <option value="1032">DNB Bank Chile</option>
-     * <option value="1018">DNB Bank Denmark</option>
-     * </select>
-     * }</p>
-     *
-     * @param values   e.g. values="DNB Bank Chile" or values="DNB Bank Chile|DNB Bank Denmark" - multi-values is delimited by | (pipeline). Instead of value we can use a variable [STORED_VARIABLE]
-     * @param listName e.g. listName="ORGUNIT_ID"
-     * @throws Throwable exception
-     */
     @When("^I select values: \"([^\"]*)\" from multi-choice list with name: \"([^\"]*)\"$")
     public void iSelectValuesFromListWithName(String values, String listName) throws Throwable {
         utils.waitForElementVisibility(By.name(listName));
@@ -623,15 +319,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
-    /**
-     * It hoves over element to open e.g view menu
-     * <p>HTML snippet to inspect: {@code <a title="Select View" class="menuClickPoint" id="EIM_buttonSection_14_context_alertEIM_Toolbar_Item_ContextSwitch_Alert0_dd_icon">
-     * <img src="/netreveal/imgs/empty.gif" "="" border="0" alt="Select View">
-     * </a>}</p>
-     *
-     * @param title e.g. title="Select View" or title="[CASE_ID]"
-     * @throws Throwable exception
-     */
     @When("^I hove over element with title: \"([^\"]*)\"$")
     public void iHoveOverElementWithTitle(String title) throws Throwable {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_ELEMENT_TITLE"), title);
@@ -641,9 +328,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         action.moveToElement(element).pause(3000).perform();
     }
 
-    /**
-     * It hoves over element icon button called "Key Actions"
-     */
     @When("^I hove over Key Actions button$")
     public void iClickKeyActionsButton() {
         String xpath = utils.getLocatorPropValue("XPATH_KEY_ACTION_BUTTON");
@@ -653,63 +337,27 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         action.moveToElement(element).pause(3000).perform();
     }
 
-    /**
-     * It runs workflow action with given name
-     * <p>HTML snippet to inspect:
-     * {@code
-     * <a class="textbutton left">
-     * <span id="AML__uLinkAlerttoCurrentCase_spanicon" style="">Link to Current Case</span>
-     * </a>}
-     * </p>
-     *
-     * @param actionName e.g. actionName="Link to New Case"
-     * @throws Throwable exception
-     */
     @When("^I run action: \"([^\"]*)\"$")
     public void iRunWorkflowAction(String actionName) throws Throwable {
         iRunWorkflowActionWithReasonAndComment(actionName, "", "");
     }
 
-    /**
-     * It runs workflow action with given name and reason
-     * <p>HTML snippet to inspect:
-     * {@code
-     * <a class="textbutton left">
-     * <span id="AML__uLinkAlerttoCurrentCase_spanicon" style="">Link to Current Case</span>
-     * </a>}
-     * </p>
-     *
-     * @param actionName e.g. actionName="Link to New Case"
-     * @param reason     e.g. reason="Real hit, transaction frozen"
-     * @throws Throwable exception
-     */
     @When("^I run action: \"([^\"]*)\" with reason: \"([^\"]*)\"$")
     public void iRunWorkflowActionWithReason(String actionName, String reason) throws Throwable {
         iRunWorkflowActionWithReasonAndComment(actionName, reason, "");
     }
 
-    /**
-     * It checks list of possible workflow actions on any entity (Case/Alert)
-     * List of possible workflow actions has to be stored on configuration.parameters file
-     * Step make strict check:
-     * - All workflow actions added to parameter have to be visible
-     * - User cannot be able to launch any redundant workflow action that is not add to paramater
-     *
-     * @param statusParameterName e.g. statusParameterName="WORKFLOW.CDD.ACTIONS.STATUS.UNDER_INVERSTIGATION"
-     * @throws Throwable exception
-     */
     @When("^I see workflow actions specified by configuration parameter: \"([^\"]*)\"$")
     public void iSeeWorkflowActionSpecifiedByConfParam(String statusParameterName) throws Throwable {
         String expectedWorkflowActions = utils.getConfiguration(statusParameterName);
-
         List<String> expectedWWActionsList = new LinkedList<>(Arrays.asList(expectedWorkflowActions.split(",")));
-
 
         By xpath = By.xpath(".//div[contains(@id,'Action')]//a[contains(@onclick,'Action')]/span");
         List<String> redundantWWActions = new LinkedList<>();
         for (WebElement element : driver.findElements(xpath)) {
-            if (!expectedWWActionsList.contains(element.getText()))
+            if (!expectedWWActionsList.contains(element.getText())) {
                 redundantWWActions.add(element.getText());
+            }
             expectedWWActionsList.remove(element.getText());
         }
 
@@ -733,16 +381,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
-    /**
-     * It checks list of possible workflow actions reasons based on parameter
-     * List of possible workflow actions has to be stored on configuration.parameters file
-     * Step make strict check:
-     * - All workflow action reasons added to parameter have to be visible
-     * - User cannot by able to select any redundant workflow action reason that is not add to paramater
-     *
-     * @param statusParameterName e.g. statusParameterName="WORKFLOW.CDD.ALERT.ACTION.RECOMMEND_TO_ACCEPT.REASONS"
-     * @throws Throwable exception
-     */
     @When("^I see workflow action reasons specified by configuration parameter: \"([^\"]*)\"$")
     public void iSeeWorkflowActionReasonsSpecifiedByConfParam(String statusParameterName) throws Throwable {
         String expectedWorkflowActions = utils.getConfiguration(statusParameterName);
@@ -751,12 +389,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
         String listName = "REASON_CODE";
         utils.waitForElementVisibility(By.name(listName));
-        Select ddList = new Select(driver.findElement(By.cssSelector(String.format(utils.getLocatorPropValue("CSS_DROPDOWN_LIST"), listName))));
+        Select ddList = new Select(driver.findElement(By.cssSelector(String.format(
+                utils.getLocatorPropValue("CSS_DROPDOWN_LIST"), listName))));
         List<String> redundantWWActions = new LinkedList<>();
         for (WebElement element : ddList.getOptions()) {
             if (!element.getText().isEmpty()) {
-                if (!expectedWWActionsList.contains(element.getText()))
+                if (!expectedWWActionsList.contains(element.getText())) {
                     redundantWWActions.add(element.getText());
+                }
                 expectedWWActionsList.remove(element.getText());
             }
         }
@@ -781,33 +421,12 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
-    /**
-     * It runs workflow action with given name, reason and comment
-     * <p>HTML snippet to inspect:
-     * {@code
-     * <a class="textbutton left">
-     * <span id="AML__uLinkAlerttoCurrentCase_spanicon" style="">Link to Current Case</span>
-     * </a>}
-     * </p>
-     *
-     * @param actionName e.g. actionName="Link to New Case"
-     * @param reason     e.g. reason="Real hit, transaction frozen"
-     * @param comment    e.g. comment="AT comment text"
-     * @throws Throwable exception
-     */
     @When("^I run action: \"([^\"]*)\" with reason: \"([^\"]*)\" and comment: \"([^\"]*)\"$")
-    public void iRunWorkflowActionWithReasonAndComment(String actionName, String reason, String comment) throws Throwable {
+    public void iRunWorkflowActionWithReasonAndComment(String actionName, String reason, String comment)
+            throws Throwable {
         iRunWorkflowActionWithReasonAndCommentAndAssigment(actionName, "", reason, comment, "");
     }
 
-
-    /**
-     * It select current date (TODAY) in date field with given name
-     *
-     * @param fieldName e.g. label="Created Between To Calendar Contro"
-     * @throws Throwable exception
-     * @throws Throwable exception
-     */
     @When("^I select current date for field: \"([^\"]*)\"$")
     public void iSelectCurrentDateInField(String fieldName) throws Throwable {
         iClickCalendarIconButtonWithHint(fieldName);
@@ -821,12 +440,15 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         String currentStatus = element.getText().split(":")[0];
 
         if (!currentStatus.equals(status)) {
-            Assert.fail(String.format("Entity has wrong status. Current status: %s, expected: %s", currentStatus, status));
+            Assert.fail(String.format("Entity has wrong status. Current status: %s, expected: %s",
+                    currentStatus, status));
         }
     }
 
-    @When("^I run action: \"([^\"]*)\" with reason: \"([^\"]*)\" and comment: \"([^\"]*)\" and assign to: \"([^\"]*)\". I check list of reasons: \"([^\"]*)\"$")
-    public void iRunWorkflowActionWithReasonAndCommentAndAssigment(String actionName, String assignTo, String reason, String comment, String reasonList) throws Throwable {
+    @When("^I run action: \"([^\"]*)\" with reason: \"([^\"]*)\" and comment: \"([^\"]*)\" and assign "
+            + "to: \"([^\"]*)\". I check list of reasons: \"([^\"]*)\"$")
+    public void iRunWorkflowActionWithReasonAndCommentAndAssigment(String actionName, String assignTo, String reason,
+                                                                   String comment, String reasonList) throws Throwable {
         if (assignTo.isEmpty()) {
             assignTo = utils.getVariable("LOGGED_USER_FULLNAME");
         }
@@ -836,7 +458,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 comment = "AT Comment";
             }
 
-            if (driver.findElements(By.xpath(utils.getLocatorPropValue("XPATH_WORKFLOW_ACTION_SECTION_HORIZONTAL"))).size() > 0) {
+            if (driver.findElements(By.xpath(
+                    utils.getLocatorPropValue("XPATH_WORKFLOW_ACTION_SECTION_HORIZONTAL"))).size() > 0) {
                 iSelectValueFromDropdownListWithName(actionName, "workflowActionId");
                 if (!reason.isEmpty()) {
                     iSelectValueFromDropdownListWithName(reason, "workflowReasonCode");
@@ -866,7 +489,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                     iClickButtonWithLabel("Search");
                     iClickOnLinkWithText(utils.getOrConvertValue(assignTo));
                 }
-                if (driver.findElements(By.xpath(String.format(xpathSectionName, "Action Comment Section"))).size() > 0) {
+                if (driver.findElements(By.xpath(
+                        String.format(xpathSectionName, "Action Comment Section"))).size() > 0) {
                     if (!reasonList.isEmpty()) {
                         iSeeWorkflowActionReasonsSpecifiedByConfParam(reasonList);
                     }
@@ -884,36 +508,25 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
-    @When("^I run action: \"([^\"]*)\" with reason: \"([^\"]*)\" and comment: \"([^\"]*)\" and assign to: \"([^\"]*)\"$")
-    public void iRunWorkflowActionWithReasonAndCommentAndAssigment(String actionName, String assignTo, String reason, String comment) throws Throwable {
+    @When("^I run action: \"([^\"]*)\" with reason: \"([^\"]*)\" and comment: \"([^\"]*)\" and assign "
+            + "to: \"([^\"]*)\"$")
+    public void iRunWorkflowActionWithReasonAndCommentAndAssigment(String actionName, String assignTo, String reason,
+                                                                   String comment) throws Throwable {
         iRunWorkflowActionWithReasonAndCommentAndAssigment(actionName, assignTo, reason, comment, "");
     }
 
     @When("^I run action: \"([^\"]*)\". I check list of reasons: \"([^\"]*)\"$")
-    public void iRunWorkflowActionWithReasonAndCommentAndAssigment(String actionName, String reasonListParam) throws Throwable {
-        iRunWorkflowActionWithReasonAndCommentAndAssigment(actionName, "", "", "", reasonListParam);
+    public void iRunWorkflowActionWithReasonAndCommentAndAssigment(String actionName, String reasonListParam)
+            throws Throwable {
+        iRunWorkflowActionWithReasonAndCommentAndAssigment(actionName, "", "", "",
+                reasonListParam);
     }
 
-    /**
-     * It compares two value
-     *
-     * @param value1 e.g. value1="[REPLACEMENT_CONTAINER_VALUE]"
-     * @param value2 e.g. value2="ExpectedValue"
-     * @throws Throwable exception
-     */
     @When("^I compare value: \"([^\"]*)\" with: \"([^\"]*)\"$")
     public void iCompareTwoValues(String value1, String value2) throws Throwable {
         assertThat(utils.getOrConvertValue(value1)).isEqualTo(utils.getOrConvertValue(value2));
     }
 
-    /**
-     * It clicks on the button with the label.
-     * <p>HTML snippet to inspect: {@code <a class="textbutton right" id="Search" onclick="cursorWait();abCommon.submitSectionForm('WLM_AlertsSearchForm');"><span id="Search_spanicon" style="">Search</span></a>
-     * }</p>
-     *
-     * @param label e.g. label="Search"
-     * @throws Throwable exception
-     */
     @When("^I click button with label: \"([^\"]*)\"$")
     public void iClickButtonWithLabel(String label) throws Throwable {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_BUTTON_LABEL"), label);
@@ -928,14 +541,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
-    /**
-     * It clicks on the button with the label in popup section.
-     * <p>HTML snippet to inspect: {@code <a class="textbutton right" id="Search" onclick="cursorWait();abCommon.submitSectionForm('WLM_AlertsSearchForm');"><span id="Search_spanicon" style="">Search</span></a>
-     * }</p>
-     *
-     * @param label e.g. label="Search"
-     * @throws Throwable exception
-     */
     @When("^I click button with label: \"([^\"]*)\" in popup section$")
     public void iClickButtonWithLabelinPopup(String label) throws Throwable {
         WebElement section = utils.getPopupSectionByName("");
@@ -951,51 +556,25 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
-    /**
-     * It check if button with label is available. Expected result: False.
-     * <p>HTML snippet to inspect: {@code <a class="textbutton right" id="Search" onclick="cursorWait();abCommon.submitSectionForm('WLM_AlertsSearchForm');"><span id="Search_spanicon" style="">Search</span></a>
-     * }</p>
-     *
-     * @param label e.g. label="Search"
-     * @throws Throwable exception
-     */
     @When("^I do not see button with label: \"([^\"]*)\"$")
     public void iDoNotSeeButtonWithLabel(String label) throws Throwable {
-        String xpath = ".//input[@value='" + label + "'] | .//button[text()='" + label + "'] | .//a[@title='" + label + "']/span[text()='" + label + "']";
+        String xpath = ".//input[@value='" + label + "'] | .//button[text()='" + label + "'] | .//a[@title='"
+                + label + "']/span[text()='" + label + "']";
         if (!driver.findElements(By.xpath(xpath)).isEmpty()) {
             throw new Exception(label + " was found while it should not be available.");
         }
         iWaitForProcessingEnd();
     }
 
-    /**
-     * It check if button with label is available. Expected result: False.
-     * <p>HTML snippet to inspect: {@code <a class="textbutton right" id="Search" onclick="cursorWait();abCommon.submitSectionForm('WLM_AlertsSearchForm');"><span id="Search_spanicon" style="">Search</span></a>
-     * }</p>
-     *
-     * @param hint e.g. hint="Link Employee"
-     * @throws Throwable exception
-     */
     @When("^I do not see icon button with hint: \"([^\"]*)\"$")
     public void iDoNotSeeIconButtonWithHint(String hint) throws Throwable {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_ICON_BUTTON_HINT"), hint);
-//        String xpath = ".//input[@value='" + label + "'] | .//button[text()='" + label + "'] | .//a[@title='" + label + "']/span[text()='" + label + "']";
         if (!driver.findElements(By.xpath(xpath)).isEmpty()) {
             throw new Exception(hint + " was found while it should not be available.");
         }
         iWaitForProcessingEnd();
     }
 
-    /**
-     * It clicks on the browse button with the label. Keep in mind that the upload will work only If the element you send a file should be in the form <input type="file">
-     * <p>HTML snippet to inspect: {@code <a class="textbutton right" id="Search" onclick="cursorWait();abCommon.submitSectionForm('WLM_AlertsSearchForm');"><span id="Search_spanicon" style="">Search</span></a>
-     * }</p>
-     *
-     * @param fileName   e.g. fileName="test.txt"
-     * @param buttonName e.g. buttonName="Choose File"
-     *                   //     * @param absolutePathToMyFile e.g. absolutePathToMyFile="/src/res/test.pdf"
-     * @throws Throwable exception
-     */
     @When("^I click browse button with name: \"([^\"]*)\" and upload file: \"([^\"]*)\"$")
     public void iClickBrowseButton(String buttonName, String fileName) throws Throwable {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_BUTTON_LABEL"), buttonName);
@@ -1006,22 +585,17 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         fileElement.sendKeys(canonicalFileName);
     }
 
-    /**
-     * It clears filters on interactive section
-     *
-     * @throws Throwable exception
-     */
     @When("^I clear filters on interactive section$")
     public void iClearFiltersOnInteractiveSection() throws Throwable {
         iClickButtonWithLabel(utils.getLocatorPropValue("STATIC_OPEN_FILTER_POPUP"));
         int counter = 0;
-        while (driver.findElements(By.xpath(".//div[contains(@class,'DTTT_collection') " +
-                "and contains(@style,'display: block')]")).size() == 0 && counter < 10) {
+        while (driver.findElements(By.xpath(".//div[contains(@class,'DTTT_collection') "
+                + "and contains(@style,'display: block')]")).size() == 0 && counter < 10) {
             iWaitHereForSeconds("3");
             counter++;
         }
-        WebElement popup = driver.findElement(By.xpath(".//div[contains(@class,'DTTT_collection') " +
-                "and contains(@style,'display: block')]"));
+        WebElement popup = driver.findElement(By.xpath(".//div[contains(@class,'DTTT_collection') "
+                + "and contains(@style,'display: block')]"));
         iClickButtonWithLabel("Clear Filters");
 
         counter = 0;
@@ -1030,41 +604,22 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             counter++;
         }
         driver.switchTo();
-        // wait for end of the processing
         iWaitForProcessingEnd();
     }
 
-    /**
-     * I clicks on the section divider with label to open it. If the section is already open it will do nothing.
-     * <p>HTML snippet to inspect: {@code <div class="SectionDivider DividerSame"><a id="WLM_AlertsSearch_LinkedTo_Static" href="#" data-section-divider="WLM_AlertsSearch__WLM_AlertsSearch_LinkedTo_Static">
-     * <img class="SectionDivider" src="/netreveal/imgs/plus.gif"></a>
-     * <span class="SectionDivider ">Linked To</span>
-     * </div>}</p>
-     *
-     * @param label e.g. label="Linked To"
-     * @throws Throwable exception
-     */
     @When("^I click section with label: \"([^\"]*)\"$")
     public void iClickSectionWithLabel(String label) throws Throwable {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_ADD_INFO_SECTION"), label);
-        String xpath_cond = String.format(utils.getLocatorPropValue("XPATH_ADD_INFO_SECTION_CLICK_COND"), label);
+        String xpathCond = String.format(utils.getLocatorPropValue("XPATH_ADD_INFO_SECTION_CLICK_COND"),
+                label);
         utils.waitForElementVisibility(By.xpath(xpath));
-        //click only if the section is closed
-        if (driver.findElements(By.xpath(xpath_cond)).size() > 0) {
+        if (driver.findElements(By.xpath(xpathCond)).size() > 0) {
             driver.findElement(By.xpath(xpath)).click();
             iWaitHereForSeconds("2");
         }
         iWaitForProcessingEnd();
     }
 
-    /**
-     * It clicks element with label e.g menu item in the view
-     * <p>HTML snippet to inspect: {@code <a class="" id="EIM_buttonSection_14_context_alertEIM_ContextSwitch_Alert_GenEIM_Toolbar_Item_ContextSwitch_Alert1" title="Select Generic View" onclick="submitButton1820_2125_2434(this)">
-     * <span id="EIM_buttonSection_14_context_alertEIM_ContextSwitch_Alert_GenEIM_Toolbar_Item_ContextSwitch_Alert1_spanicon" style="">Generic</span>
-     * </a>}</p>
-     *
-     * @param label e.g. label="Generic"
-     */
     @When("^I click element with label: \"([^\"]*)\"$")
     public void iClickElementWithLabel(String label) throws Throwable {
         try {
@@ -1081,15 +636,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
-    /**
-     * It clicks element with label in section namee.g menu item in the view
-     * <p>HTML snippet to inspect: {@code <a class="" id="EIM_buttonSection_14_context_alertEIM_ContextSwitch_Alert_GenEIM_Toolbar_Item_ContextSwitch_Alert1" title="Select Generic View" onclick="submitButton1820_2125_2434(this)">
-     * <span id="EIM_buttonSection_14_context_alertEIM_ContextSwitch_Alert_GenEIM_Toolbar_Item_ContextSwitch_Alert1_spanicon" style="">Generic</span>
-     * </a>}</p>
-     *
-     * @param label       e.g. label="Generic"
-     * @param sectionName e.g. sectionName="Assemble and View Case Information"
-     */
     @When("^I click element with label: \"([^\"]*)\" in section name: \"([^\"]*)\"$")
     public void iClickElementWithLabelInSectionName(String label, String sectionName) throws Throwable {
         try {
@@ -1108,27 +654,16 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
-    /**
-     * It checks that table section with the section name, displays at least the given number of rows.
-     * There are two ways to find the section name used in the application builder.
-     *
-     * @param rowNumber   e.g. rowNumber=1, value 1 check if the table is not empty
-     * @param sectionName e.g. sectionName="WLM_AlertAuditLog_EimInt_v46"
-     */
     @Then("^I see at least: \"([^\"]*)\" rows in section: \"([^\"]*)\"$")
     public void iSeeAtLeastRowsInSection(String rowNumber, String sectionName) {
-        String xpath = ".//table//div[@id='" + sectionName + "']//tbody/tr[not(contains(@id,'HeaderRow'))][not(contains(@id,'Limiter'))] | .//table[@id='" + sectionName + "'] | .//table[@id='" + sectionName + "']//tbody/tr[not(contains(@id,'HeaderRow'))][not(contains(@id,'Limiter')) | .//h3/a[text()='" + sectionName + "']/ancestor::div";
+        String xpath = ".//table//div[@id='" + sectionName + "']//tbody/tr[not(contains(@id,'HeaderRow'))]"
+                + "[not(contains(@id,'Limiter'))] | .//table[@id='" + sectionName + "'] | .//table[@id='"
+                + sectionName + "']//tbody/tr[not(contains(@id,'HeaderRow'))][not(contains(@id,'Limiter')) "
+                + "| .//h3/a[text()='" + sectionName + "']/ancestor::div";
         utils.waitForElementVisibility(By.xpath(xpath));
         assertThat(driver.findElements(By.xpath(xpath)).size()).isAtLeast(Integer.parseInt(rowNumber));
     }
 
-    /**
-     * It checks that table section with the section name, displays at least the given number of rows.
-     * There are two ways to find the section name used in the application builder.
-     *
-     * @param rowNumber   e.g. rowNumber=1, value 1 check if the table is not empty
-     * @param sectionName e.g. sectionName="WLM_AlertAuditLog_EimInt_v46"
-     */
     @Then("^I see at least: \"([^\"]*)\" rows in section name: \"([^\"]*)\"$")
     public void iSeeAtLeastRowsInSectionName(String rowNumber, String sectionName) {
         WebElement section = utils.getSectionByName(sectionName);
@@ -1137,37 +672,23 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         assertThat(section.findElements(By.xpath(xpath)).size()).isAtLeast(Integer.parseInt(rowNumber));
     }
 
-    /**
-     * It search for warning background for given field in section in name.
-     * Warning background should be set - red background
-     *
-     * @param rowNumber   e.g. rowNumber="1"
-     * @param fieldName   e.g. fieldName="ALERT_IDENTIFIER"
-     * @param sectionName e.g. sectionName="Matching Alerts"
-     * @throws Throwable exception
-     */
     @Then("^I see warning background in row: \"([^\"]*)\" for field: \"([^\"]*)\" in section name: \"([^\"]*)\"$")
-    public void iSeeWarningInRowInColumnInSection(String rowNumber, String fieldName, String sectionName) throws Throwable {
+    public void iSeeWarningInRowInColumnInSection(String rowNumber, String fieldName, String sectionName)
+            throws Throwable {
         int finalRowNumber = utils.getRowNumber(rowNumber);
         WebElement section = utils.getSectionByName(sectionName);
         String xpath = utils.getLocatorPropValue("XPATH_TABLE_ROWS");
         utils.waitForElementVisibility(By.xpath(xpath));
         assertThat(section.findElements(By.xpath(xpath)).size()).isAtLeast(finalRowNumber);
         WebElement row = section.findElements(By.xpath(xpath)).get(finalRowNumber - 1);
-        // rgb(255, 117, 130) - red background
-        assertThat(row.findElement(By.xpath(String.format(utils.getLocatorPropValue("XPATH_TABLE_COLUMN_CELL"), fieldName))).getAttribute("style")).contains("rgb(255, 117, 130)");
+        assertThat(row.findElement(By.xpath(String.format(
+                utils.getLocatorPropValue("XPATH_TABLE_COLUMN_CELL"), fieldName)))
+                .getAttribute("style")).contains("rgb(255, 117, 130)");
     }
 
-    /**
-     * It search for warning background for given field in section in name.
-     * No warning background should be set - green background
-     *
-     * @param fieldName   e.g. fieldName="ALERT_IDENTIFIER"
-     * @param sectionName e.g. sectionName="Matching Alerts"
-     * @throws Throwable exception
-     */
     @Then("^I see no warning background in row: \"([^\"]*)\" for field: \"([^\"]*)\" in section name: \"([^\"]*)\"$")
-    public void iSeeNoWarningInRowInColumnInSection(String rowNumber, String fieldName, String sectionName) throws Throwable {
+    public void iSeeNoWarningInRowInColumnInSection(String rowNumber, String fieldName, String sectionName)
+            throws Throwable {
         int finalRowNumber = utils.getRowNumber(rowNumber);
         WebElement section = utils.getSectionByName(sectionName);
         String xpath = utils.getLocatorPropValue("XPATH_TABLE_ROWS");
@@ -1175,14 +696,11 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         assertThat(section.findElements(By.xpath(xpath)).size()).isAtLeast(finalRowNumber);
         WebElement row = section.findElements(By.xpath(xpath)).get(finalRowNumber - 1);
         // rgb(176, 255, 176) - green background
-        assertThat(row.findElement(By.xpath(String.format(utils.getLocatorPropValue("XPATH_TABLE_COLUMN_CELL"), fieldName))).getAttribute("style")).contains("rgb(176, 255, 176)");
+        assertThat(row.findElement(By.xpath(String.format(
+                utils.getLocatorPropValue("XPATH_TABLE_COLUMN_CELL"), fieldName)))
+                .getAttribute("style")).contains("rgb(176, 255, 176)");
     }
 
-    /**
-     * It checks that table section with the section name, displays no rows
-     *
-     * @param sectionName e.g. sectionName="Matching Alerts"
-     */
     @Then("^I see no rows in section name: \"([^\"]*)\"$")
     public void iSeeNoRowsInSectionWithName(String sectionName) {
         WebElement section = utils.getSectionByName(sectionName);
@@ -1190,219 +708,132 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         section.findElement(By.xpath(xpath));
     }
 
-    /**
-     * It checks that table section with the section name, displays row the given value in specific field.
-     * There are two ways to find the section name used in the application builder.
-     *
-     * @param rowNumber     e.g. rowNumber=1, value 1 check if the table is not empty
-     * @param expectedValue e.g. rowNumber=1, value 1 check if the table is not empty
-     * @param fieldName     e.g. rowNumber=1, value 1 check if the table is not empty
-     * @param sectionName   e.g. sectionName="WLM_AlertAuditLog_EimInt_v46"
-     * @throws Throwable exception
-     */
-    @Then("^I see value: \"([^\"]*)\" in row: \"([^\"]*)\" in field with header: \"([^\"]*)\" in section name: \"([^\"]*)\"$")
-    public void iSeeValueInRowInFieldHeaderInSectionName(String expectedValue, String rowNumber, String fieldName, String sectionName) throws Throwable {
+    @Then("^I see value: \"([^\"]*)\" in row: \"([^\"]*)\" in field with header: \"([^\"]*)\" in section "
+            + "name: \"([^\"]*)\"$")
+    public void iSeeValueInRowInFieldHeaderInSectionName(String expectedValue, String rowNumber, String fieldName,
+                                                         String sectionName) throws Throwable {
         int finalRowNumber = utils.getRowNumber(rowNumber);
         WebElement section = utils.getSectionByName(sectionName);
-        int position = section.findElements(By.xpath(".//th[contains(text(),'" + fieldName + "')]/preceding-sibling::* | .//th/a[contains(text(),'" + fieldName + "')]/preceding-sibling::* | .//th/div[contains(text(),'" + fieldName + "')]")).size();
+        int position = section.findElements(By.xpath(".//th[contains(text(),'" + fieldName + "')]/preceding-sibling::*"
+                + " | .//th/a[contains(text(),'" + fieldName + "')]/preceding-sibling::* | .//th/div[contains(text(),'"
+                + fieldName + "')]")).size();
         WebElement row = section.findElements(By.xpath(".//tr[not(contains(@id,'Header'))]")).get(finalRowNumber - 1);
-        assertThat(row.findElement(By.xpath(".//td[" + (position + 1) + "]")).getText().trim()).contains(utils.getOrConvertValue(expectedValue));
+        assertThat(row.findElement(By.xpath(".//td[" + (position + 1) + "]")).getText().trim()).contains(
+                utils.getOrConvertValue(expectedValue));
     }
 
-    /**
-     * Alternative to the method iSeeValueInRowInFieldHeaderInSection - if that method does not produce expected results you can use method below
-     *
-     * @param expectedValue e.g. expectedValue="AT-wlmAA AT-investigatorAA" as a username and password
-     * @param rowNumber     e.g. rowNumber="1" as a first row from table
-     * @param fieldName     e.g. fieldName="Assigned To" as a field that is labeled with text "Assigned To"
-     * @param sectionName   e.g. sectionName="Matching Alerts" as a name of a section
-     * @throws Throwable exception
-     */
-    @Then("^I see value: \"([^\"]*)\" in row: \"([^\"]*)\" in column with text: \"([^\"]*)\" in section name: \"([^\"]*)\"$")
-    public void iSeeValueInRowInColumnWithTextInSectionName(String expectedValue, String rowNumber, String fieldName, String sectionName) throws Throwable {
+    @Then("^I see value: \"([^\"]*)\" in row: \"([^\"]*)\" in column with text: \"([^\"]*)\" in section "
+            + "name: \"([^\"]*)\"$")
+    public void iSeeValueInRowInColumnWithTextInSectionName(String expectedValue, String rowNumber, String fieldName,
+                                                            String sectionName) throws Throwable {
         int finalRowNumber = utils.getRowNumber(rowNumber);
         WebElement section = utils.getSectionByName(sectionName);
         String xpath = utils.getLocatorPropValue("XPATH_COLUMN_NAME");
         String xpathNoHeader = utils.getLocatorPropValue("XPATH_COLUMN_NO_HEADER");
         int position = section.findElements(By.xpath(xpath)).size();
         WebElement row = section.findElements(By.xpath(xpathNoHeader)).get(finalRowNumber + 1);
-        assertThat(row.findElement(By.xpath(".//td[" + (position + 1) + "]")).getText().trim()).contains(utils.getOrConvertValue(expectedValue));
+        assertThat(row.findElement(By.xpath(".//td[" + (position + 1) + "]")).getText().trim())
+                .contains(utils.getOrConvertValue(expectedValue));
     }
 
-    /**
-     * Alternative to the method iSeeValueInRowInColumnWithTextInSection - if that method does not produce expected results you can use method below
-     * It's a step for table without headers and specific name of rows
-     *
-     * @param expectedValue e.g. expectedValue="AT-wlmAA AT-investigatorAA" as a username and password
-     * @param rowNumber     e.g. rowNumber="1" as a first row from table
-     * @param fieldName     e.g. fieldName="acctno" as value in column next to the right column
-     * @param sectionName   e.g. sectionName="Matching Alerts" as a name of a section
-     * @throws Throwable exception
-     */
-    @Then("^I see value: \"([^\"]*)\" in row: \"([^\"]*)\" with field name: \"([^\"]*)\" in specific table in section: \"([^\"]*)\"$")
-    public void iSeeValueInRowWithFieldNameInSpecificTableInSection(String expectedValue, String rowNumber, String fieldName, String sectionName) throws Throwable {
+    @Then("^I see value: \"([^\"]*)\" in row: \"([^\"]*)\" with field name: \"([^\"]*)\" in specific table in section: "
+            + "\"([^\"]*)\"$")
+    public void iSeeValueInRowWithFieldNameInSpecificTableInSection(String expectedValue, String rowNumber,
+                                                                    String fieldName, String sectionName)
+            throws Throwable {
         int finalRowNumber = utils.getRowNumber(rowNumber);
         WebElement section = utils.getSectionByName(sectionName);
         String xpath = utils.getLocatorPropValue("XPATH_SPECIFIC_COLUMN");
         String xpathNoHeader = utils.getLocatorPropValue("XPATH_COLUMN_NO_HEADER");
         int position = section.findElements(By.xpath(xpath)).size();
         WebElement row = section.findElements(By.xpath(xpathNoHeader)).get(finalRowNumber);
-        assertThat(row.findElement(By.xpath(".//td[" + position + "]")).getText().trim()).contains(utils.getOrConvertValue(expectedValue));
+        assertThat(row.findElement(By.xpath(".//td[" + position + "]")).getText().trim()).contains(
+                utils.getOrConvertValue(expectedValue));
     }
 
-
-    /**
-     * It clicks on the icon button with hint in the given field, row and section, e.g. link on the alert identifier to jump to its details
-     * There are two ways to find the section name used in the application builder. The field name  is a name of the database column from the field definition.
-     *
-     * @param rowNumber e.g. rowNumber="2" or rowNumber="[ROW_NUMBER]"
-     * @param hint      e.g. hint="Unlink"
-     * @param field     e.g. field="ALERT_IDENTIFIER"
-     * @param sectionId e.g. sectionId="WLM_AlertAuditLog_EimInt_v46"
-     * @throws Throwable exception
-     */
-    @Then("^I click icon button with hint: \"([^\"]*)\", in row: \"([^\"]*)\" in field \"([^\"]*)\" in section id: \"([^\"]*)\"$")
-    public void iClickIconButtonWithHintInRowInFieldInSectionId(String hint, String rowNumber, String field, String sectionId) throws Throwable {
+    @Then("^I click icon button with hint: \"([^\"]*)\", in row: \"([^\"]*)\" in field \"([^\"]*)\" in section "
+            + "id: \"([^\"]*)\"$")
+    public void iClickIconButtonWithHintInRowInFieldInSectionId(String hint, String rowNumber, String field,
+                                                                String sectionId) throws Throwable {
         int finalRowNumber = utils.getRowNumber(rowNumber);
-        // there are two types of lists with different header so need to handle both with xpath
         WebElement section = utils.getSectionById(sectionId);
         String xpathRows = utils.getLocatorPropValue("XPATH_TABLE_ROWS");
         utils.waitForElementVisibility(By.xpath(xpathRows));
         assertThat(section.findElements(By.xpath(xpathRows)).size()).isAtLeast(finalRowNumber);
-        WebElement cell = section.findElement((By.xpath(String.format(utils.getLocatorPropValue("XPATH_TABLE_COLUMN_CELL"), field))));
-        cell.findElement(By.xpath(String.format(utils.getLocatorPropValue("XPATH_ICON_BUTTON"), hint))).click();
+        WebElement cell = section.findElement((By.xpath(String.format(
+                utils.getLocatorPropValue("XPATH_TABLE_COLUMN_CELL"), field))));
+        cell.findElement(By.xpath(String.format(utils.getLocatorPropValue("XPATH_ICON_BUTTON"), hint)))
+                .click();
     }
 
-    /**
-     * It clicks on the icon button with hint in the given field, row and section, e.g. link on the alert identifier to jump to its details
-     * There are two ways to find the section name used in the application builder. The field name  is a name of the database column from the field definition.
-     *
-     * @param rowNumber   e.g. rowNumber="2" or rowNumber="[ROW_NUMBER]"
-     * @param hint        e.g. hint="Unlink"
-     * @param field       e.g. field="ALERT_IDENTIFIER"
-     * @param sectionName e.g. sectionName="WLM_AlertAuditLog_EimInt_v46"
-     * @throws Throwable exception
-     */
-    @When("^I click icon button with hint: \"([^\"]*)\", in row: \"([^\"]*)\" in field \"([^\"]*)\" in section name: \"([^\"]*)\"$")
-    public void iClickIconButtonWithHintInRowInFieldInSectionName(String hint, String rowNumber, String field, String sectionName) throws Throwable {
+    @When("^I click icon button with hint: \"([^\"]*)\", in row: \"([^\"]*)\" in field \"([^\"]*)\" in section "
+            + "name: \"([^\"]*)\"$")
+    public void iClickIconButtonWithHintInRowInFieldInSectionName(String hint, String rowNumber, String field,
+                                                                  String sectionName) throws Throwable {
         int finalRowNumber = utils.getRowNumber(rowNumber);
-        // there are two types of lists with different header so need to handle both with xpath
         WebElement section = utils.getSectionByName(sectionName);
         String xpathRows = utils.getLocatorPropValue("XPATH_TABLE_ROWS");
         utils.waitForElementVisibility(By.xpath(xpathRows));
         assertThat(section.findElements(By.xpath(xpathRows)).size()).isAtLeast(finalRowNumber);
-        WebElement cell = section.findElement((By.xpath(String.format(utils.getLocatorPropValue("XPATH_TABLE_COLUMN_CELL"), field))));
-        cell.findElement(By.xpath(String.format(utils.getLocatorPropValue("XPATH_ICON_BUTTON"), hint))).click();
+        WebElement cell = section.findElement((By.xpath(String.format(
+                utils.getLocatorPropValue("XPATH_TABLE_COLUMN_CELL"), field))));
+        cell.findElement(By.xpath(String.format(utils.getLocatorPropValue("XPATH_ICON_BUTTON"), hint)))
+                .click();
     }
 
-    /**
-     * It clicks on the link in the given field, row and section, e.g. link on the alert identifier to jump to its details
-     * There are two ways to find the section name used in the application builder. The field name  is a name of the database column from the field definition.
-     *
-     * @param rowNumber   e.g. rowNumber="2" or rowNumber="[ROW_NUMBER]"
-     * @param field       e.g. field="ALERT_IDENTIFIER"
-     * @param sectionName e.g. sectionName="Matching Alert"
-     * @throws Throwable exception
-     */
     @When("^I click on link in row: \"([^\"]*)\" in field \"([^\"]*)\" in section name: \"([^\"]*)\"$")
-    public void iClickOnLinkInRowInFieldInSectionName(String rowNumber, String field, String sectionName) throws Throwable {
+    public void iClickOnLinkInRowInFieldInSectionName(String rowNumber, String field, String sectionName)
+            throws Throwable {
         WebElement section = utils.getSectionByName(sectionName);
         int finalRowNumber = utils.getRowNumber(rowNumber);
-        // there are two types of lists with different header so need to handle both with xpath
         String xpathRows = utils.getLocatorPropValue("XPATH_TABLE_ROWS");
         utils.waitForElementVisibility(By.xpath(xpathRows));
         assertThat(section.findElements(By.xpath(xpathRows)).size()).isAtLeast(finalRowNumber);
         WebElement row = section.findElements(By.xpath(xpathRows)).get(finalRowNumber - 1);
-        row.findElement(By.xpath(String.format(utils.getLocatorPropValue("XPATH_TABLE_COLUMN_CELL_LINK"), field))).click();
+        row.findElement(By.xpath(String.format(utils.getLocatorPropValue("XPATH_TABLE_COLUMN_CELL_LINK"),
+                field))).click();
         iWaitForProcessingEnd();
     }
 
-    /**
-     * It clicks on the link in the given field, row and section, e.g. link on the alert identifier to jump to its details
-     * There are two ways to find the section name used in the application builder. The field name  is a name of the database column from the field definition.
-     *
-     * @param rowNumber e.g. rowNumber="2" or rowNumber="[ROW_NUMBER]"
-     * @param fieldName e.g. fieldName="ALERT_IDENTIFIER"
-     * @param sectionId e.g. sectionId="EIM_ListCaseSearchResults_1"
-     * @throws Throwable exception
-     */
     @When("^I click on link in row: \"([^\"]*)\" in field \"([^\"]*)\" in section id: \"([^\"]*)\"$")
-    public void iClickOnLinkInRowInFieldInSectionId(String rowNumber, String fieldName, String sectionId) throws Throwable {
+    public void iClickOnLinkInRowInFieldInSectionId(String rowNumber, String fieldName, String sectionId)
+            throws Throwable {
         WebElement section = utils.getSectionById(sectionId);
         generic.iClickOnLinkInRowInFieldInSection(section, fieldName, rowNumber);
         iWaitForProcessingEnd();
     }
 
-    /**
-     * It clicks on the link in the given field, row and section, e.g. link on the alert identifier to jump to its details
-     * There are two ways to find the section name used in the application builder. The field name  is a name of the database column from the field definition.
-     *
-     * @param rowNumber   e.g. rowNumber="2" or rowNumber="[ROW_NUMBER]"
-     * @param fieldName   e.g. fieldName="Edit"
-     * @param sectionName e.g. sectionName="Entity Links"
-     * @throws Throwable exception
-     */
     @When("^I click on icon button in row: \"([^\"]*)\" in field \"([^\"]*)\" in section name: \"([^\"]*)\"$")
-    public void iClickOnIconButtonInRowInFieldInSectionName(String rowNumber, String fieldName, String sectionName) throws Throwable {
+    public void iClickOnIconButtonInRowInFieldInSectionName(String rowNumber, String fieldName, String sectionName)
+            throws Throwable {
         WebElement section = utils.getSectionByName(sectionName);
         generic.iClickOnLinkInRowInFieldInSection(section, fieldName, rowNumber);
         iWaitForProcessingEnd();
     }
 
-    /**
-     * It clicks a radio button with the given label. Sometimes the radio baton is defined differently, than use {@link #iClickRadioButtonWithValueOnFieldName(String value, String fieldName) I click radio button with value : \"([^\"]*)\" on field name: \"([^\"]*)\"}
-     * <p>HTML snippet to inspect: {@code <input type="radio" name="ASSIGNMENT_STATUS" class=" radio" id="WLM_AlertsSearch__WLM_AlertsSearch_AssignmentStatus__1" value="U">
-     * <label for="WLM_AlertsSearch__WLM_AlertsSearch_AssignmentStatus__1">Unassigned</label>}</p>
-     *
-     * @param label e.g. label="Unassigned"
-     */
     @When("^I click radio button with label: \"([^\"]*)\"$")
     public void iClickRadioButtonWithLabel(String label) {
-        // sometimes it doesn't work due to the bad html format,if so use the step with field and value
         String xpath = String.format(utils.getLocatorPropValue("XPATH_RADIO_BUTTON_VALUE"), label);
         utils.waitForElementVisibility(By.xpath(xpath));
         driver.findElement(By.xpath(xpath)).click();
     }
 
-    /**
-     * It clicks on the icon button which has only a hint.
-     * <p>HTML snippet to inspect: {@code <a class="iconbutton right toolbar-right" onclick="return cursorWait(this);" href="/netreveal/screen/view.do?secure=l9QJ7LCm4HaG-J6Sf4Kk9bQ_ygTwoKO8CbpTqevRyNvVZby7gcAdU4TZAFHAmmcOgCPKP5DxSa2g7d4NQzHd3i3Q7K0*" id="back" accesskey="B" title="[Alt+B] Back">
-     * <img src="/netreveal/imgs/toolbar-back.png" alt="Back "></a>}</p>
-     *
-     * @param hint e.g. hint="[Alt+B] Back"
-     */
     @When("^I click icon button with hint: \"([^\"]*)\"$")
     public void iClickIconButtonWithHint(String hint) throws Throwable {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_ICON_BUTTON"), hint);
         utils.waitForElementVisibility(By.xpath(xpath));
         driver.findElement(By.xpath(xpath)).click();
-
         iWaitForProcessingEnd();
     }
 
-    /**
-     * It clicks on the arrow icon button which has only a hint.
-     * <p>HTML snippet to inspect: {@code <a class="iconbutton right toolbar-right" onclick="return cursorWait(this);" href="/netreveal/screen/view.do?secure=l9QJ7LCm4HaG-J6Sf4Kk9bQ_ygTwoKO8CbpTqevRyNvVZby7gcAdU4TZAFHAmmcOgCPKP5DxSa2g7d4NQzHd3i3Q7K0*" id="back" accesskey="B" title="[Alt+B] Back">
-     * <img src="/netreveal/imgs/toolbar-back.png" alt="Back "></a>}</p>
-     *
-     * @param hint e.g. hint="[Alt+B] Back"
-     */
     @When("^I click arrow icon button with hint: \"([^\"]*)\"$")
     public void iClickArrowIconButtonWithHint(String hint) throws Throwable {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_ARROW_BUTTON_HINT"), hint);
         utils.waitForElementVisibility(By.xpath(xpath));
         driver.findElement(By.xpath(xpath)).click();
-
         iWaitForProcessingEnd();
     }
 
-    /**
-     * It clicks on the icon button which has only a hint.
-     * <p>HTML snippet to inspect: {@code <a class="iconbutton right toolbar-right" onclick="return cursorWait(this);" href="/netreveal/screen/view.do?secure=l9QJ7LCm4HaG-J6Sf4Kk9bQ_ygTwoKO8CbpTqevRyNvVZby7gcAdU4TZAFHAmmcOgCPKP5DxSa2g7d4NQzHd3i3Q7K0*" id="back" accesskey="B" title="[Alt+B] Back">
-     * <img src="/netreveal/imgs/toolbar-back.png" alt="Back "></a>}</p>
-     *
-     * @param hint e.g. hint="[Alt+B] Back"
-     */
     @When("^I click calendar icon button with hint: \"([^\"]*)\"$")
     public void iClickCalendarIconButtonWithHint(String hint) throws Throwable {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_CALENDAR_BUTTON_HINT"), hint);
@@ -1412,12 +843,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
-    /**
-     * It clicks on the tab with the given label.
-     * <p>HTML snippet to inspect: {@code <a onclick="if (!abCommon.promptForUnsavedChanges(abTabs.getCurrentTabSectionName('WLM_AlertAuditLog_EimInt_v46')+'Form', null, null)) return false; return abTabs.getTabData(this.id);" id="WLM_AlertAuditLog_EimInt_v46tab" href="screen/view.do?screenId=2204&amp;secure=H5JVQ6DaIkF_BHmiaIW-VgcftGjCj-**">Audit Log</a>}</p>
-     *
-     * @param label e.g. label="Audit Log"
-     */
     @When("^I click on tab with label: \"([^\"]*)\"$")
     public void iClickOnTabWithLabel(String label) throws Throwable {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_TAB"), label);
@@ -1426,12 +851,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
-    /**
-     * It clicks on the tab with the given label.
-     * <p>HTML snippet to inspect: {@code <a onclick="if (!abCommon.promptForUnsavedChanges(abTabs.getCurrentTabSectionName('WLM_AlertAuditLog_EimInt_v46')+'Form', null, null)) return false; return abTabs.getTabData(this.id);" id="WLM_AlertAuditLog_EimInt_v46tab" href="screen/view.do?screenId=2204&amp;secure=H5JVQ6DaIkF_BHmiaIW-VgcftGjCj-**">Audit Log</a>}</p>
-     *
-     * @param name e.g. name="Force Change Password:"
-     */
     @When("^I click on checkbox with name: \"([^\"]*)\"$")
     public void iClickOnCheckBoxWithName(String name) throws Throwable {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_CHECKBOX"), name);
@@ -1440,12 +859,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
-    /**
-     * It see the tab with the given label.
-     * <p>HTML snippet to inspect: {@code <a onclick="if (!abCommon.promptForUnsavedChanges(abTabs.getCurrentTabSectionName('WLM_AlertAuditLog_EimInt_v46')+'Form', null, null)) return false; return abTabs.getTabData(this.id);" id="WLM_AlertAuditLog_EimInt_v46tab" href="screen/view.do?screenId=2204&amp;secure=H5JVQ6DaIkF_BHmiaIW-VgcftGjCj-**">Audit Log</a>}</p>
-     *
-     * @param label e.g. label="Case Details"
-     */
     @Then("^I see tab with label: \"([^\"]*)\"$")
     public void iSeeTabWithLabel(String label) {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_TAB"), label);
@@ -1453,17 +866,11 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         assertThat(driver.findElement(By.xpath(xpath)).getText()).contains(label);
     }
 
-    /**
-     * It looks for the section with the given name and counter within brackets.
-     * There should be no value in the brackets in order to look for section with any counter
-     *
-     * @param sectionName e.g. label="Case Details ()" or Matches () for Alert WCB200707000000002447
-     */
     @Then("^I see section with name: \"([^\"]*)\"$")
     public void iSeeSectionithLabelAndCounter(String sectionName) throws Throwable {
         String counter = "";
-        Pattern p_counter = Pattern.compile("\\((.*?)\\)");
-        Matcher m = p_counter.matcher(sectionName);
+        Pattern pCounter = Pattern.compile("\\((.*?)\\)");
+        Matcher m = pCounter.matcher(sectionName);
         if (m.find()) {
             counter = m.group(1);
             sectionName = m.replaceFirst("()");
@@ -1487,32 +894,27 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 String sectionFullName = section.getText();
                 String sectionExpectedName = name + "(" + counter + ")";
                 if (!sectionExpectedName.equals(sectionFullName)) {
-                    Assert.fail("Section with given counter was not found" +
-                            "\nExpected name: " + sectionExpectedName +
-                            "\nFound: " + sectionFullName);
+                    Assert.fail("Section with given counter was not found"
+                            + "\nExpected name: " + sectionExpectedName
+                            + "\nFound: " + sectionFullName);
                 }
             } else {
                 String firstPart = splittedNameArr[0];
                 String secondPart = splittedNameArr[1];
-                String xpath = ".//a[starts-with(text(), '" + firstPart + "')  and substring-after(text(), ')') = '" + secondPart + "']";
+                String xpath = ".//a[starts-with(text(), '" + firstPart + "')  and substring-after(text(), ')') = '"
+                        + secondPart + "']";
                 WebElement section = utils.waitForElementVisibility(By.xpath(xpath));
                 String sectionFullName = section.getText();
                 String sectionExpectedName = sectionName.replace("()", "(" + counter + ")");
                 if (!sectionExpectedName.equals(sectionFullName)) {
-                    Assert.fail("Section with given counter was not found:" +
-                            "\nExpected name: \t" + sectionExpectedName +
-                            "\nFound: \t\t" + sectionFullName);
+                    Assert.fail("Section with given counter was not found:"
+                            + "\nExpected name: \t" + sectionExpectedName
+                            + "\nFound: \t\t" + sectionFullName);
                 }
             }
         }
     }
 
-    /**
-     * It clicks check box to select all rows in the section for multi-records workflow actions.
-     * The section name is defined in the application builder.
-     *
-     * @param sectionId e.g. sectionId="WLM_AlertDetailsAllMatches_EimInt_v46"
-     */
     @When("^I click on select all rows check box in section id: \"([^\"]*)\"$")
     public void iClickOnSelectAllRowsCheckBoxInSectionId(String sectionId) {
         WebElement section = utils.getSectionById(sectionId);
@@ -1521,12 +923,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         section.findElement(By.xpath(xpath)).click();
     }
 
-    /**
-     * It clicks check box to select all rows in the section for multi-records workflow actions.
-     * The section name is defined in the application builder.
-     *
-     * @param sectionName e.g. sectionName="Matching Alerts"
-     */
     @When("^I click on select all rows check box in section name: \"([^\"]*)\"$")
     public void iClickOnSelectAllRowsCheckBoxInSectionName(String sectionName) {
         WebElement section = utils.getSectionByName(sectionName);
@@ -1535,13 +931,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         section.findElement(By.xpath(xpath)).click();
     }
 
-    /**
-     * It clicks on the check box in the given row and section to select it for multi-records workflow actions.
-     *
-     * @param rowNumber e.g. rowNumber="1" or rowNumber="[ROW_NUMBER]"
-     * @param sectionId e.g. sectionName="WLM_AlertDetailsAllMatches_EimInt_v46"
-     * @throws Throwable exception
-     */
     @When("^I click on select check box in row: \"([^\"]*)\" in section id: \"([^\"]*)\"$")
     public void iClickOnSelectRowCheckBoXInRowInSectionId(String rowNumber, String sectionId) throws Throwable {
         WebElement section = utils.getSectionById(sectionId);
@@ -1549,13 +938,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
-    /**
-     * It clicks on the check box in the given row and section to select it for multi-records workflow actions.
-     *
-     * @param rowNumber   e.g. rowNumber="1" or rowNumber="[ROW_NUMBER]"
-     * @param sectionName e.g. sectionName="Matching Alerts"
-     * @throws Throwable exception
-     */
     @When("^I click on select check box in row: \"([^\"]*)\" in section name: \"([^\"]*)\"$")
     public void iClickOnSelectRowCheckBoXInRowInSectionName(String rowNumber, String sectionName) throws Throwable {
         WebElement section = utils.getSectionByName(sectionName);
@@ -1563,39 +945,27 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
-    /**
-     * It checks if the given value is in the given field. If no the step (scenario) will fail.
-     * The field name  is a name of the database column from the field definition.
-     * <p>HTML snippet to inspect: {@code <input type="hidden" value="WSR181227000000001000" name="ALERT_IDENTIFIER">}</p>
-     * <p>HTML snippet to inspect: {@code <textarea id="DNB_WLM_RTAlertComment__DNB_WLM_RTAlertCommentBox" name="COMMENT" >Text area value</textarea>}</p>
-     *
-     * @param value     e.g. value="CDD2018122500002" or stored variable name value="[ALERT_IDENTIFIER]" or value between angle brackets {@code <textarea>Text area value</textarea>}
-     * @param fieldName e.g. fieldName="ALERT_IDENTIFIER" or "COMMENT"
-     * @throws Throwable exception
-     */
     @Then("^I see value: \"([^\"]*)\" in field: \"([^\"]*)\"$")
     public void iSeeValueInFieldWithLabel(String value, String fieldName) throws Throwable {
-        String xpath = ".//input[@name='" + fieldName + "'] | .//td/textarea[@name='" + fieldName + "'] | .//select[@name='" + fieldName + "'] | .//select[@id='" + fieldName + "'] | .//span/input[@name='" + fieldName + "'] | .//span/label[text()='" + fieldName + "'] | .//tbody//tr/td[@class='" + fieldName + "'] | .//span[@class='" + fieldName + "' and text()='" + value + "'] | .//span/label[text()='" + fieldName + "'] | .//span[contains(@class,'" + fieldName + "')] | .//span/textarea[contains(@name,'" + fieldName + "')] | .//div/a[@class='" + fieldName + "'] | .//div/a[@class='" + fieldName + "' and text()='" + value + "']";
+        String xpath = ".//input[@name='" + fieldName + "'] | .//td/textarea[@name='"
+                + fieldName + "'] | .//select[@name='" + fieldName + "'] | .//select[@id='"
+                + fieldName + "'] | .//span/input[@name='" + fieldName + "'] | .//span/label[text()='"
+                + fieldName + "'] | .//tbody//tr/td[@class='" + fieldName + "'] | .//span[@class='"
+                + fieldName + "' and text()='" + value + "'] | .//span/label[text()='"
+                + fieldName + "'] | .//span[contains(@class,'" + fieldName + "')] | .//span/textarea[contains(@name,'"
+                + fieldName + "')] | .//div/a[@class='" + fieldName + "'] | .//div/a[@class='"
+                + fieldName + "' and text()='" + value + "']";
         utils.waitForElementVisibility(By.xpath(xpath));
         String convertedValue = utils.getOrConvertValue(value);
-        // Verification of the textarea type element
         if (!driver.findElement(By.xpath(xpath)).getText().contains(convertedValue)) {
-            if (!driver.findElement(By.xpath(".//input[@name='" + fieldName + "']/ancestor::span | .//span[@class='" + fieldName + "' and text()='" + value + "'] ")).getText().contains(convertedValue)) {
+            if (!driver.findElement(By.xpath(".//input[@name='" + fieldName + "']/ancestor::span | .//span[@class='"
+                    + fieldName + "' and text()='" + value + "'] ")).getText().contains(convertedValue)) {
                 assertThat(driver.findElement(By.xpath(xpath)).getAttribute("value")).contains(convertedValue);
             }
         }
         iWaitForProcessingEnd();
     }
 
-    /**
-     * I do not see field on currently opened given screen
-     * The field name  is a name of the database column from the field definition.
-     * <p>HTML snippet to inspect: {@code <input type="hidden" value="WSR181227000000001000" name="ALERT_IDENTIFIER">}</p>
-     * <p>HTML snippet to inspect: {@code <textarea id="DNB_WLM_RTAlertComment__DNB_WLM_RTAlertCommentBox" name="COMMENT" >Text area value</textarea>}</p>
-     *
-     * @param fieldName e.g. fieldName="ALERT_IDENTIFIER" or "COMMENT"
-     * @throws Throwable exception
-     */
     @Then("^I do not see field: \"([^\"]*)\"$")
     public void iDoNotSeeFieldWithGivenName(String fieldName) throws Throwable {
         iDoNotSeeFieldWithGivenName(fieldName, "");
@@ -1603,113 +973,68 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @Then("^I do not see field with label: \"([^\"]*)\" in section: \"([^\"]*)\"$")
     public void iDoNotSeeFieldWithGivenName(String fieldName, String sectionName) throws Throwable {
-        By xpath = By.xpath(String.format(utils.getLocatorPropValue("XPATH_FIELD_BASED_ON_LABEL"), fieldName));
+        By xpath = By.xpath(String.format(utils.getLocatorPropValue("XPATH_FIELD_BASED_ON_LABEL"),
+                fieldName));
         List<WebElement> fields;
         if (sectionName.isEmpty()) {
             fields = driver.findElements(xpath);
-            if (!fields.isEmpty())
+            if (!fields.isEmpty()) {
                 Assert.fail("Field with name " + fieldName + " was found.");
+            }
         } else {
             WebElement section = utils.getSectionByName(sectionName);
             fields = section.findElements(xpath);
-            if (!fields.isEmpty())
+            if (!fields.isEmpty()) {
                 Assert.fail("Field with name " + fieldName + " was found in section with name " + sectionName);
+            }
         }
     }
 
-    /**
-     * It checks if the given value is in the given field. If no the step (scenario) will fail.
-     * The field name  is a name of the database column from the field definition.
-     * <p>HTML snippet to inspect: {@code <input type="hidden" value="WSR181227000000001000" name="ALERT_IDENTIFIER">}</p>
-     * <p>HTML snippet to inspect: {@code <textarea id="DNB_WLM_RTAlertComment__DNB_WLM_RTAlertCommentBox" name="COMMENT" >Text area value</textarea>}</p>
-     *
-     * @param value       e.g. value="CDD2018122500002" or stored variable name value="[ALERT_IDENTIFIER]" or value between angle brackets {@code <textarea>Text area value</textarea>}
-     * @param fieldName   e.g. fieldName="ALERT_IDENTIFIER" or "COMMENT"
-     * @param sectionName e.g. sectionName="Alert Management"
-     * @throws Throwable exception
-     */
     @Then("^I see value: \"([^\"]*)\" in field: \"([^\"]*)\" in section name: \"([^\"]*)\"$")
-    public void iSeeValueInFieldWithLabelInSection(String value, String fieldName, String sectionName) throws Throwable {
+    public void iSeeValueInFieldWithLabelInSection(String value, String fieldName, String sectionName)
+            throws Throwable {
         WebElement section = utils.getSectionByName(sectionName);
-        String xpath = ".//input[@name='" + fieldName + "'] | .//td/textarea[@name='" + fieldName + "'] | .//select[@name='" + fieldName + "'] | .//select[@id='" + fieldName + "'] | .//span/input[@name='" + fieldName + "'] | .//span/label[text()='" + fieldName + "'] | .//tbody//tr/td[@class='" + fieldName + "'] | .//span[@class='" + fieldName + "' and text()='" + value + "'] | .//span/label[text()='" + fieldName + "'] | .//span[contains(@class,'" + fieldName + "')] | .//span/textarea[contains(@name,'" + fieldName + "')] | .//div/a[@class='" + fieldName + "'] | .//div/a[@class='" + fieldName + "' and text()='" + value + "']";
+        String xpath = ".//input[@name='" + fieldName + "'] | .//td/textarea[@name='"
+                + fieldName + "'] | .//select[@name='" + fieldName + "'] | .//select[@id='"
+                + fieldName + "'] | .//span/input[@name='" + fieldName + "'] | .//span/label[text()='"
+                + fieldName + "'] | .//tbody//tr/td[@class='" + fieldName + "'] | .//span[@class='"
+                + fieldName + "' and text()='" + value + "'] | .//span/label[text()='"
+                + fieldName + "'] | .//span[contains(@class,'" + fieldName + "')] | .//span/textarea[contains(@name,'"
+                + fieldName + "')] | .//div/a[@class='" + fieldName + "'] | .//div/a[@class='"
+                + fieldName + "' and text()='" + value + "']";
         utils.waitForElementVisibility(By.xpath(xpath));
         section.findElements(By.xpath(xpath));
-
     }
 
-    /**
-     * It checks if the given value is in the given text field. If no the step (scenario) will fail.
-     * The field name  is a name of the database column from the field definition.
-     * <p>HTML snippet to inspect: {@code <input type="hidden" value="WSR181227000000001000" name="ALERT_IDENTIFIER">}</p>
-     * <p>HTML snippet to inspect: {@code <textarea id="DNB_WLM_RTAlertComment__DNB_WLM_RTAlertCommentBox" name="COMMENT" >Text area value</textarea>}</p>
-     *
-     * @param value     e.g. value="CDD2018122500002" or stored variable name value="[ALERT_IDENTIFIER]" or value between angle brackets {@code <textarea>Text area value</textarea>}
-     * @param fieldName e.g. fieldName="ALERT_IDENTIFIER" or "COMMENT"
-     * @throws Throwable exception
-     */
     @Then("^I see value: \"([^\"]*)\" in text field: \"([^\"]*)\"$")
     public void iSeeValueInTextFieldWithLabel(String value, String fieldName) throws Throwable {
-        String xpath = String.format(utils.getLocatorPropValue("XPATH_FIELD_WITH_VALUE"), fieldName, utils.getOrConvertValue(value));
+        String xpath = String.format(utils.getLocatorPropValue("XPATH_FIELD_WITH_VALUE"),
+                fieldName, utils.getOrConvertValue(value));
         utils.waitForElementVisibility(By.xpath(xpath));
-//        String convertedValue = utils.getOrConvertValue(value);
-        // Verification of the textarea type element
-//        if (!driver.findElement(By.xpath(xpath)).getText().contains(convertedValue)) {
-//            if (!driver.findElement(By.xpath(".//input[@name='" + fieldName + "']/ancestor::span | .//span[@class='" + fieldName + "' and text()='" + value + "'] ")).getText().contains(convertedValue)) {
-//                assertThat(driver.findElement(By.xpath(xpath)).getAttribute("value")).contains(convertedValue);
-//            }
-//        }
         iWaitForProcessingEnd();
     }
 
-    /**
-     * It checks if the given value is in the given dropdown field. If no the step (scenario) will fail.
-     * The field name  is a name of the database column from the field definition.
-     * <p>HTML snippet to inspect: {@code <input type="hidden" value="WSR181227000000001000" name="ALERT_IDENTIFIER">}</p>
-     * <p>HTML snippet to inspect: {@code <textarea id="DNB_WLM_RTAlertComment__DNB_WLM_RTAlertCommentBox" name="COMMENT" >Text area value</textarea>}</p>
-     *
-     * @param value     e.g. value="CDD2018122500002" or stored variable name value="[ALERT_IDENTIFIER]" or value between angle brackets {@code <textarea>Text area value</textarea>}
-     * @param fieldName e.g. fieldName="ALERT_IDENTIFIER" or "COMMENT"
-     * @throws Throwable exception
-     */
     @Then("^I see value: \"([^\"]*)\" in dropdown field: \"([^\"]*)\"$")
     public void iSeeValueInDropdownFieldWithLabel(String value, String fieldName) throws Throwable {
         String xpath = utils.getLocatorPropValue("XPATH_DROPDOWN_FIELD");
         utils.waitForElementVisibility(By.xpath(xpath));
         String convertedValue = utils.getOrConvertValue(value);
-        // Verification of the textarea type element
         if (!driver.findElement(By.xpath(xpath)).getText().contains(convertedValue)) {
-            if (!driver.findElement(By.xpath(".//input[@name='" + fieldName + "']/ancestor::span | .//span[@class='" + fieldName + "' and text()='" + value + "'] ")).getText().contains(convertedValue)) {
+            if (!driver.findElement(By.xpath(".//input[@name='" + fieldName + "']/ancestor::span | .//span[@class='"
+                    + fieldName + "' and text()='" + value + "'] ")).getText().contains(convertedValue)) {
                 assertThat(driver.findElement(By.xpath(xpath)).getAttribute("value")).contains(convertedValue);
             }
         }
         iWaitForProcessingEnd();
     }
 
-    /**
-     * It checks if the given value is in the given field in Altinn Form. If no the step (scenario) will fail.
-     * The field name  is a name of the database column from the field definition.
-     * <p>HTML snippet to inspect: {@code <input type="hidden" value="WSR181227000000001000" name="ALERT_IDENTIFIER">}</p>
-     * <p>HTML snippet to inspect: {@code <textarea id="DNB_WLM_RTAlertComment__DNB_WLM_RTAlertCommentBox" name="COMMENT" >Text area value</textarea>}</p>
-     *
-     * @param value e.g. value="CDD2018122500002" or stored variable name value="[ALERT_IDENTIFIER]" or value between angle brackets {@code <textarea>Text area value</textarea>}
-     * @throws Throwable exception
-     */
     @Then("^I see value: \"([^\"]*)\" in Altinn Form$")
     public void iSeeValueInAltinnForm(String value) throws Throwable {
-        String xpath = ".//span[@class='fieldvalue' and text()='" + value + "'] | .//tbody/tr[@class='columnvalue']/td[text()='" + value + "']";
+        String xpath = ".//span[@class='fieldvalue' and text()='"
+                + value + "'] | .//tbody/tr[@class='columnvalue']/td[text()='" + value + "']";
         utils.waitForElementVisibility(By.xpath(xpath));
     }
 
-    /**
-     * It checks if the given value is in the given date field. If no the step (scenario) will fail.
-     * The data field name  is a name of the database column from the field definition.
-     * <p>HTML snippet to inspect: {@code <input type="hidden" value="WSR181227000000001000" name="ALERT_IDENTIFIER">}</p>
-     * <p>HTML snippet to inspect: {@code <textarea id="DNB_WLM_RTAlertComment__DNB_WLM_RTAlertCommentBox" name="COMMENT" >Text area value</textarea>}</p>
-     *
-     * @param value     e.g. value="CDD2018122500002" or stored variable name value="[ALERT_IDENTIFIER]" or value between angle brackets {@code <textarea>Text area value</textarea>}
-     * @param dateField e.g. dateField="ALERT_IDENTIFIER" or "COMMENT"
-     * @throws Throwable exception
-     */
     @Then("^I see value: \"([^\"]*)\" in date field: \"([^\"]*)\"$")
     public void iSeeValueInDateFieldWithLabel(String value, String dateField) throws Throwable {
         String convertedValue = utils.getOrConvertValue(value);
@@ -1719,47 +1044,28 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
-    /**
-     * It checks if the given part of value is in the given field. If no the step (scenario) will fail.
-     * The field name  is a name of the database column from the field definition.
-     * <p>HTML snippet to inspect: {@code <input type="hidden" value="WSR181227000000001000" name="ALERT_IDENTIFIER">}</p>
-     * <p>HTML snippet to inspect: {@code <textarea id="DNB_WLM_RTAlertComment__DNB_WLM_RTAlertCommentBox" name="COMMENT" >Text area value</textarea>}</p>
-     *
-     * @param partOfValue e.g. partOfValue="CDD2018122500002" or stored variable name partOfValue="[ALERT_IDENTIFIER]" or partOfValue between angle brackets {@code <textarea>Text area partOfValue</textarea>}
-     * @param fieldName   e.g. fieldName="ALERT_IDENTIFIER" or "COMMENT"
-     * @throws Throwable exception
-     */
     @Then("^I see part of value: \"([^\"]*)\" in field: \"([^\"]*)\"$")
     public void iSeePartOfValueInFieldWithLabel(String partOfValue, String fieldName) throws Throwable {
-        String xpath = ".//input[@name='" + fieldName + "'] | .//textarea[@name='" + fieldName + "'] | .//select[@name='" + fieldName + "'] | .//select[@id='" + fieldName + "'] | .//span/input[@name='" + fieldName + "'] | .//span/label[text()='" + fieldName + "'] | .//td[contains(@class='" + fieldName + "')]";
+        String xpath = ".//input[@name='" + fieldName + "'] | .//textarea[@name='"
+                + fieldName + "'] | .//select[@name='" + fieldName + "'] | .//select[@id='"
+                + fieldName + "'] | .//span/input[@name='" + fieldName + "'] | .//span/label[text()='"
+                + fieldName + "'] | .//td[contains(@class='" + fieldName + "')]";
         utils.waitForElementVisibility(By.xpath(xpath));
-        String text = ".//span[contains(text(),'" + partOfValue + "')] | .//td/textarea[contains(text(),'" + partOfValue + "')]";
+        String text = ".//span[contains(text(),'" + partOfValue + "')] | .//td/textarea[contains(text(),'"
+                + partOfValue + "')]";
         String convertedValue = utils.getOrConvertValue(text);
-        // Verification of the textarea type element
         if (!driver.findElement(By.xpath(xpath)).getText().contains(convertedValue)) {
-            if (!driver.findElement(By.xpath(".//input[@name='" + fieldName + "']/ancestor::span | .//td[contains(@class='" + fieldName + "')]")).getText().contains(convertedValue)) {
+            if (!driver.findElement(By.xpath(".//input[@name='"
+                    + fieldName + "']/ancestor::span | .//td[contains(@class='"
+                    + fieldName + "')]")).getText().contains(convertedValue)) {
                 assertThat(driver.findElement(By.xpath(xpath)).getAttribute(partOfValue)).contains(convertedValue);
-//                if (driver.findElement(By.xpath(" .//(div[@id='" + fieldName + "']/ancestor::span")).getText().contains(convertedValue)) {
-//                    assertThat(driver.findElement(By.xpath(xpath)).getAttribute(value)).contains(convertedValue);
-//                }
             }
         }
     }
 
-    /**
-     * It checks if the given part of value is in the given field. If no the step (scenario) will fail.
-     * The field name  is a name of the database column from the field definition.
-     * <p>HTML snippet to inspect: {@code <input type="hidden" value="WSR181227000000001000" name="ALERT_IDENTIFIER">}</p>
-     * <p>HTML snippet to inspect: {@code <textarea id="DNB_WLM_RTAlertComment__DNB_WLM_RTAlertCommentBox" name="COMMENT" >Text area value</textarea>}</p>
-     *
-     * @param partOfValue e.g. partOfValue="CDD2018122500002" or stored variable name partOfValue="[ALERT_IDENTIFIER]" or partOfValue between angle brackets {@code <textarea>Text area partOfValue</textarea>}
-     * @param fieldName   e.g. fieldName="ALERT_IDENTIFIER" or "COMMENT"
-     * @param rowNumber   e.g. rowNumber="1"
-     * @param sectionName e.g. sectionName="Audit Log"
-     * @throws Throwable exception
-     */
     @Then("^I see part of value: \"([^\"]*)\" in field: \"([^\"]*)\" in row: \"([^\"]*)\" in section: \"([^\"]*)\"$")
-    public void iSeePartOfValueInTable(String partOfValue, String fieldName, String rowNumber, String sectionName) throws Throwable {
+    public void iSeePartOfValueInTable(String partOfValue, String fieldName, String rowNumber, String sectionName)
+            throws Throwable {
         String text = ".//td/textarea[contains(text(),'" + partOfValue + "')]";
         int finalRowNumber = utils.getRowNumber(rowNumber);
         String xpath = ".//h3/a[text()='" + sectionName + "']/ancestor::div";
@@ -1771,46 +1077,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         assertThat(value).contains(utils.getOrConvertValue(partOfValue));
     }
 
-    /**
-     * It checks if the given value is in the given header. If no the step (scenario) will fail.
-     * The header name  is a name of the database column from the field definition.
-     * <p>HTML snippet to inspect: {@code <input type="hidden" value="WSR181227000000001000" name="ALERT_IDENTIFIER">}</p>
-     * <p>HTML snippet to inspect: {@code <textarea id="DNB_WLM_RTAlertComment__DNB_WLM_RTAlertCommentBox" name="COMMENT" >Text area value</textarea>}</p>
-     *
-     * @param value      e.g. value="CDD2018122500002" {@code <textarea>Text area value</textarea>}
-     * @param headerName e.g. headerName="Transaction Id" or "Counterparty Name"
-     * @throws Throwable exception
-     */
     @Then("^I see header with name: \"([^\"]*)\" in field: \"([^\"]*)\"$")
     public void iSeeHeaderWithLabel(String value, String headerName) throws Throwable {
-        String xpath = ".//th/div[contains(text(),'" + headerName + "')] | .//th[@class='" + headerName + "'] | .//h3/a[text()='" + headerName + "']";
+        String xpath = ".//th/div[contains(text(),'" + headerName + "')] | .//th[@class='"
+                + headerName + "'] | .//h3/a[text()='" + headerName + "']";
         utils.waitForElementVisibility(By.xpath(xpath));
         String convertedValue = utils.getOrConvertValue(value);
-
-//        if (!driver.findElement(By.xpath(xpath)).getText().contains(convertedValue)) {
-//            if (!driver.findElement(By.xpath("..//th[@class='" + headerName + "']/ancestor::span")).getText().contains(convertedValue)) {
-//                assertThat(driver.findElement(By.xpath(xpath)).getAttribute(value)).contains(convertedValue);
-        // Verification of the textarea type element
-//        if (!driver.findElement(By.xpath(xpath)).getText().contains(convertedValue)) {
-//            if (!driver.findElement(By.xpath(".//input[@name='" + headerName + "']/ancestor::span")).getText().contains(convertedValue)) {
-//                assertThat(driver.findElement(By.xpath(xpath)).getAttribute(value)).contains(convertedValue);
-//                if (driver.findElement(By.xpath(" .//(div[@id='" + fieldName + "']/ancestor::span")).getText().contains(convertedValue)) {
-//                    assertThat(driver.findElement(By.xpath(xpath)).getAttribute(value)).contains(convertedValue);
-//                }
-//            }
-//        }
     }
-
-    /**
-     * It checks if the given value is in the given dropdown list. If no the step (scenario) will fail.
-     * The dropdown name  is a name of the database column from the dropdown definition.
-     * <p>HTML snippet to inspect: {@code <input type="hidden" value="WSR181227000000001000" name="ALERT_IDENTIFIER">}</p>
-     * <p>HTML snippet to inspect: {@code <textarea id="DNB_WLM_RTAlertComment__DNB_WLM_RTAlertCommentBox" name="COMMENT" >Text area value</textarea>}</p>
-     *
-     * @param value        e.g. value="CDD2018122500002" or stored variable name value="[ALERT_IDENTIFIER]" or value between angle brackets {@code <textarea>Text area value</textarea>}
-     * @param dropdownName e.g. fieldName="ALERT_IDENTIFIER" or "COMMENT"
-     * @throws Throwable exception
-     */
 
     @Then("^I see value: \"([^\"]*)\" in dropdown list with name: \"([^\"]*)\"$")
     public void iSeeValueInDropdownListWithName(String value, String dropdownName) throws Throwable {
@@ -1819,18 +1092,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         String defaultItem = option.getText();
     }
 
-    /**
-     * It stores a value (pure text or link text)  of the given field in the row on the section.
-     * There are two ways to find the section name used in the application builder. The field name  is a name of the database column from the field definition.
-     *
-     * @param variableName e.g. variableName="ALERT_IDENTIFIER", this is a name of the field and a new variable with the same name will be created in the replacement container
-     * @param rowNumber    e.g. rowNumber="1" or rowNumber="[ROW_NUMBER]"
-     * @param sectionName  e.g. sectionName="WLM_AlertDetailsAllMatches_EimInt_v46"
-     * @throws Throwable exception
-     */
     @When("^I store value in field: \"([^\"]*)\" in row: \"([^\"]*)\" in popup section name: \"([^\"]*)\"$")
-    public void iStoreValueInFieldInRowInPopSectionName(String variableName, String rowNumber, String sectionName) throws Throwable {
-        // there are two types of tables
+    public void iStoreValueInFieldInRowInPopSectionName(String variableName, String rowNumber, String sectionName)
+            throws Throwable {
         int finalRowNumber = utils.getRowNumber(rowNumber);
         WebElement section = utils.getPopupSectionByName(sectionName);
         String xpath = utils.getLocatorPropValue("XPATH_TABLE_ROWS");
@@ -1839,25 +1103,18 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         assertThat(section.findElements(By.xpath(xpath)).size()).isAtLeast(finalRowNumber);
         WebElement row = section.findElements(By.xpath(xpath)).get(finalRowNumber - 1);
 
-        String value = row.findElement(By.xpath(String.format(utils.getLocatorPropValue("XPATH_TABLE_COLUMN_CELL"), variableName))).getText();
-        if (value.isEmpty()) { //this is a link
-            value = row.findElement(By.xpath(String.format(utils.getLocatorPropValue("XPATH_TABLE_COLUMN_CELL_LINK"), variableName))).getText();
+        String value = row.findElement(By.xpath(String.format(
+                utils.getLocatorPropValue("XPATH_TABLE_COLUMN_CELL"), variableName))).getText();
+        if (value.isEmpty()) {
+            value = row.findElement(By.xpath(String.format(
+                    utils.getLocatorPropValue("XPATH_TABLE_COLUMN_CELL_LINK"), variableName))).getText();
         }
         utils.putVariable(variableName, value);
     }
 
-    /**
-     * It stores a value (pure text or link text)  of the given field in the row on the section.
-     * There are two ways to find the section name used in the application builder. The field name  is a name of the database column from the field definition.
-     *
-     * @param variableName e.g. variableName="ALERT_IDENTIFIER", this is a name of the field and a new variable with the same name will be created in the replacement container
-     * @param rowNumber    e.g. rowNumber="1" or rowNumber="[ROW_NUMBER]"
-     * @param sectionName  e.g. sectionName="Message Details"
-     * @throws Throwable exception
-     */
     @When("^I store value in field: \"([^\"]*)\" in row: \"([^\"]*)\" in section name: \"([^\"]*)\"$")
-    public void iStoreValueInFieldInRowInSectionName(String variableName, String rowNumber, String sectionName) throws Throwable {
-        // there are two types of tables
+    public void iStoreValueInFieldInRowInSectionName(String variableName, String rowNumber, String sectionName)
+            throws Throwable {
         int finalRowNumber = utils.getRowNumber(rowNumber);
         WebElement section = utils.getSectionByName(sectionName);
         String xpath = utils.getLocatorPropValue("XPATH_TABLE_ROWS");
@@ -1865,16 +1122,15 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
         assertThat(section.findElements(By.xpath(xpath)).size()).isAtLeast(finalRowNumber);
         WebElement row = section.findElements(By.xpath(xpath)).get(finalRowNumber - 1);
-        String value = row.findElement(By.xpath(String.format(utils.getLocatorPropValue("XPATH_TABLE_COLUMN_CELL"), variableName))).getText();
+        String value = row.findElement(By.xpath(String.format(
+                utils.getLocatorPropValue("XPATH_TABLE_COLUMN_CELL"), variableName))).getText();
         if (value.isEmpty()) { //this is a link
-            value = row.findElement(By.xpath(String.format(utils.getLocatorPropValue("XPATH_TABLE_COLUMN_CELL"), variableName))).getText();
+            value = row.findElement(By.xpath(String.format(
+                    utils.getLocatorPropValue("XPATH_TABLE_COLUMN_CELL"), variableName))).getText();
         }
         utils.putVariable(variableName, value);
     }
 
-    /**
-     * It clicks button to move selected values from the left side list to the right side list, e.g. when we assign groups to the user
-     */
     @When("^I click button to move from left to right$")
     public void iClickButtonToMoveFromLeftToRigth() {
         String css = utils.getLocatorPropValue("CSS_BUTTON_MOVE_TO_RIGHT");
@@ -1882,96 +1138,55 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         driver.findElement(By.cssSelector(css)).click();
     }
 
-    /**
-     * It checks if the field in the row on section contains the expected value. If no the step (scenario) will fail.
-     * There are two ways to find the section name used in the application builder. The field name  is a name of the database column from the fieldName definition.
-     *
-     * @param expectedValue e.g. expectedValue="CDD2018122500002" or variable name expectedValue="[ALERT_IDENTIFIER]"
-     * @param fieldName     e.g. fieldName="ALERT_IDENTIFIER"
-     * @param rowNumber     e.g. rowNumber="1" or rowNumber="[ROW_NUMBER]"
-     * @param sectionName   e.g. sectionName="WLM_AlertDetailsAllMatches_EimInt_v46"
-     * @throws Throwable exception
-     */
     @Then("^I see value: \"([^\"]*)\" in field: \"([^\"]*)\" in row: \"([^\"]*)\" in section id: \"([^\"]*)\"$")
-    public void iSeeValueInFieldInRowInSection(String expectedValue, String fieldName, String rowNumber, String sectionName) throws Throwable {
-        // there are two types of tables, need to handle both in xpath
-        //ROW_NUMBER is predefined variable to store row number in replacement container
+    public void iSeeValueInFieldInRowInSection(String expectedValue, String fieldName, String rowNumber,
+                                               String sectionName) throws Throwable {
         int finalRowNumber = utils.getRowNumber(rowNumber);
-        String xpath = ".//table//div[@id='" + sectionName + "']//tbody/tr[not(contains(@id,'HeaderRow'))][not(contains(@id,'Limiter'))] | .//table[@id='" + sectionName + "']//tbody/tr[not(contains(@id,'HeaderRow'))][not(contains(@id,'Limiter'))] | .//table//a[@id='" + sectionName + "']//tbody/tr[not(contains(@id,'HeaderRow'))][not(contains(@id,'Limiter'))] | .//h3/a[text()='" + sectionName + "']/ancestor::div | .//div[@id='" + sectionName + "'] | .//tr/td/form[@name='" + sectionName + "'] |  .//div[contains(@class,'" + sectionName + "')]/table";
+        String xpath = ".//table//div[@id='" + sectionName + "']//tbody/tr[not(contains(@id,'HeaderRow'))]"
+                + "[not(contains(@id,'Limiter'))] | .//table[@id='" + sectionName + "']"
+                + "//tbody/tr[not(contains(@id,'HeaderRow'))][not(contains(@id,'Limiter'))] | .//table//a[@id='"
+                + sectionName + "']//tbody/tr[not(contains(@id,'HeaderRow'))][not(contains(@id,'Limiter'))] | "
+                + ".//h3/a[text()='" + sectionName + "']/ancestor::div | .//div[@id='"
+                + sectionName + "'] | .//tr/td/form[@name='" + sectionName + "'] |  .//div[contains(@class,'"
+                + sectionName + "')]/table";
         utils.waitForElementVisibility(By.xpath(xpath));
         assertThat(driver.findElements(By.xpath(xpath)).size()).isAtLeast(finalRowNumber);
         WebElement row = driver.findElements(By.xpath(xpath)).get(finalRowNumber - 1);
         String value = row.findElement(By.xpath(".//td[contains(@class,'" + fieldName + "')]")).getText();
-//        String value = row.findElement(By.cssSelector("td[class='" + fieldName + "']")).getText();
         assertThat(value).contains(utils.getOrConvertValue(expectedValue));
-
     }
 
-    /**
-     * It checks if the field in the row on section contains the expected value. If no the step (scenario) will fail.
-     * There are two ways to find the section name used in the application builder. The field name  is a name of the database column from the fieldName definition.
-     *
-     * @param statusName e.g. statusName="Pending Approval Altinn"
-     * @throws Throwable exception
-     */
     @Then("^I see status: \"([^\"]*)\"$")
     public void iSeeStatus(String statusName) throws Throwable {
-//        String xpath = ".//h3/a[contains(text(),'" + statusName + "')]";
-//        utils.waitForElementVisibility(By.xpath(xpath));
-//        String convertedValue = utils.getOrConvertValue(xpath);
-//        assertThat(statusName).contains(utils.getOrConvertValue(convertedValue));
         String currentStatus = "";
         String xpath = ".//h3/a[@id='EIM_CaseKeyActiontab']";
         WebElement element = utils.waitForElementVisibility(By.xpath(xpath));
         currentStatus = element.getText().substring(0, element.getText().indexOf(":"));
         assertThat(currentStatus).matches(statusName);
-
     }
 
-    /**
-     * It checks if the cell from given column in the row on section contains the expected value. If no the step (scenario) will fail.
-     * There are two ways to find the section name used in the application builder. The field name  is a name of the database column from the fieldName definition.
-     *
-     * @param expectedValue e.g. expectedValue="CDD2018122500002" or variable name expectedValue="[ALERT_IDENTIFIER]"
-     * @param columnName    e.g. fieldName="Number of Matches"
-     * @param rowNumber     e.g. rowNumber="1" or rowNumber="[ROW_NUMBER]"
-     * @param sectionName   e.g. sectionName="WLM_AlertDetailsAllMatches_EimInt_v46"
-     * @throws Throwable exception
-     */
     @Then("^I see value: \"([^\"]*)\" in column: \"([^\"]*)\" in row: \"([^\"]*)\" in section name: \"([^\"]*)\"$")
-    public void iSeeValueInColumnWithHeaderInRowInSectionName(String expectedValue, String columnName, String rowNumber, String sectionName) throws Throwable {
+    public void iSeeValueInColumnWithHeaderInRowInSectionName(String expectedValue, String columnName,
+                                                              String rowNumber, String sectionName) throws Throwable {
         int finalRowNumber = utils.getRowNumber(rowNumber) - 1;
         WebElement section = utils.getSectionByName(sectionName);
-
         String value = "";
         WebElement element;
-        // Seach for column in interactive section
-        if (section.findElements(By.xpath(".//table/tbody/tr/td[count(//table/thead/tr/th[.='" + columnName + "']/preceding-sibling::th)+1]")).size() > 0) {
-            element = section.findElements(By.xpath(".//table/tbody/tr/td[count(//table/thead/tr/th[.='" + columnName + "']/preceding-sibling::th)+1]")).get(finalRowNumber);
-
+        if (section.findElements(By.xpath(".//table/tbody/tr/td[count(//table/thead/tr/th[.='"
+                + columnName + "']/preceding-sibling::th)+1]")).size() > 0) {
+            element = section.findElements(By.xpath(".//table/tbody/tr/td[count(//table/thead/tr/th[.='"
+                    + columnName + "']/preceding-sibling::th)+1]")).get(finalRowNumber);
         } else {
-            // Seach for column in generic section
-            element = section.findElements(By.xpath(".//table/tbody/tr/td[count(//table/tbody/tr/th/a[.='" + columnName + "']/../preceding-sibling::th)+1]")).get(finalRowNumber);
+            element = section.findElements(By.xpath(".//table/tbody/tr/td[count(//table/tbody/tr/th/a[.='"
+                    + columnName + "']/../preceding-sibling::th)+1]")).get(finalRowNumber);
         }
         value = element.getText();
-
         assertThat(value).contains(utils.getOrConvertValue(expectedValue));
     }
 
-    /**
-     * It checks if the field in the row on section contains the expected value. If no the step (scenario) will fail.
-     * There are two ways to find the section name used in the application builder. The field name  is a name of the database column from the fieldName definition.
-     *
-     * @param expectedValue e.g. expectedValue="CDD2018122500002" or variable name expectedValue="[ALERT_IDENTIFIER]"
-     * @param fieldName     e.g. fieldName="ALERT_IDENTIFIER"
-     * @param rowNumber     e.g. rowNumber="1" or rowNumber="[ROW_NUMBER]"
-     * @param sectionName   e.g. sectionName="WLM_AlertDetailsAllMatches_EimInt_v46"
-     * @throws Throwable exception
-     */
     @Then("^I see value: \"([^\"]*)\" in field: \"([^\"]*)\" in row: \"([^\"]*)\" in section name: \"([^\"]*)\"$")
-    public void iSeeValueInFieldInRowInSectionName(String expectedValue, String fieldName, String rowNumber, String sectionName) throws Throwable {
-        // there are two types of tables, need to handle both in xpath
-        //ROW_NUMBER is predefined variable to store row number in replacement container
+    public void iSeeValueInFieldInRowInSectionName(String expectedValue, String fieldName, String rowNumber,
+                                                   String sectionName) throws Throwable {
         int finalRowNumber = utils.getRowNumber(rowNumber);
         WebElement section = utils.getSectionByName(sectionName);
         String xpath = utils.getLocatorPropValue("XPATH_TABLE_ROWS");
@@ -1982,33 +1197,31 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         String value;
         try {
             try {
-                value = row.findElement(By.xpath(String.format(utils.getLocatorPropValue("XPATH_TABLE_COLUMN_CELL_EXACT"), fieldName))).getText();
+                value = row.findElement(By.xpath(String.format(
+                        utils.getLocatorPropValue("XPATH_TABLE_COLUMN_CELL_EXACT"), fieldName))).getText();
 
             } catch (NoSuchElementException e) {
-                value = row.findElement(By.xpath(String.format(utils.getLocatorPropValue("XPATH_TABLE_COLUMN_CELL"), fieldName))).getText();
+                value = row.findElement(By.xpath(String.format(
+                        utils.getLocatorPropValue("XPATH_TABLE_COLUMN_CELL"), fieldName))).getText();
             }
         } catch (Exception ex) {
             try {
-                value = row.findElement(By.xpath(String.format(utils.getLocatorPropValue("XPATH_TABLE_COLUMN_CELL_EXACT"), fieldName))).getText();
+                value = row.findElement(By.xpath(String.format(
+                        utils.getLocatorPropValue("XPATH_TABLE_COLUMN_CELL_EXACT"), fieldName))).getText();
 
             } catch (NoSuchElementException e) {
-                value = row.findElement(By.xpath(String.format(utils.getLocatorPropValue("XPATH_TABLE_COLUMN_CELL"), fieldName))).getText();
+                value = row.findElement(By.xpath(String.format(
+                        utils.getLocatorPropValue("XPATH_TABLE_COLUMN_CELL"), fieldName))).getText();
             }
         }
         assertThat(value).contains(utils.getOrConvertValue(expectedValue));
     }
 
-    /**
-     * It checks if the field in any row on section does not contain any value. If so the step (scenario) will fail.
-     * There are two ways to find the section name used in the application builder. The field name  is a name of the database column from the fieldName definition.
-     *
-     * @param fieldName   e.g. fieldName="ALERT_IDENTIFIER"
-     * @param sectionName e.g. sectionName="WLM_AlertDetailsAllMatches_EimInt_v46"
-     */
     @Then("^I do not see any value in field: \"([^\"]*)\" in section name: \"([^\"]*)\"$")
     public void iDoNotSeeValueInFieldInRowInSection(String fieldName, String sectionName) {
         WebElement section = utils.getSectionByName(sectionName);
-        int position = section.findElements(By.xpath(".//th[contains(text(),'" + fieldName + "')]/preceding-sibling::* | .//select[@name='" + fieldName + "']")).size();
+        int position = section.findElements(By.xpath(".//th[contains(text(),'"
+                + fieldName + "')]/preceding-sibling::* | .//select[@name='" + fieldName + "']")).size();
         int rownNo = section.findElements(By.xpath(".//tr[not(contains(@id,'Header'))]")).size();
         for (int i = 0; i < rownNo; i++) {
             WebElement row = section.findElements(By.xpath(".//tr[not(contains(@id,'Header'))]")).get(i);
@@ -2016,11 +1229,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
-    /**
-     * It checks if the radio button is selected by default . If no the step (scenario) will fail.
-     *
-     * @param radioId e.g. elementId="EIM_DNB_ReasonAndCommentEdit_GetNextAlert__EIM_DNB_ErrorInCustData__1"
-     */
     @Then("^I see selected radio button with id: \"([^\"]*)\"$")
     public void iSeeSelectedRadioButtonWithId(String radioId) {
         WebElement radiobutton = driver.findElement(By.id(radioId));
@@ -2029,35 +1237,24 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
-    /**
-     * It checks if the radio button is selected by default . If no the step (scenario) will fail.
-     *
-     * @param name  e.g. name="DNB_DOC_CLASSIFICATION"
-     * @param value e.g. value="External"
-     */
     @Then("^I see selected value: \"([^\"]*)\" in radio button with name: \"([^\"]*)\"$")
     public void iSeeSelectedRadioButtonWithTitle(String value, String name) {
         String xpath = ".//input[@type='radio' and @name='" + name + "' and @value='" + value + "']";
         WebElement radiobutton = driver.findElement(By.xpath(xpath));
-
         if (radiobutton.isSelected()) {
             radiobutton.click();
         }
     }
 
-    /**
-     * It checks if the column in any row on section does not contain any value. If so the step (scenario) will fail.
-     * There are two ways to find the section name used in the application builder. The field name  is a name of the database column from the fieldName definition.
-     *
-     * @param columnName  e.g. fieldName="ALERT_IDENTIFIER"
-     * @param sectionName e.g. sectionName="WLM_AlertDetailsAllMatches_EimInt_v46"
-     */
     @Then("^I do not see any value in column name: \"([^\"]*)\" in section: \"([^\"]*)\"$")
     public void iDoNotSeeValueInColumnNameInRowInSection(String columnName, String sectionName) {
         WebElement section = utils.getSectionByName(sectionName);
-        WebElement column = utils.waitForElementVisibility(By.xpath(".//th[@scope='col' and contains(.,'" + columnName + "')] | .//th[contains(.,'" + columnName + "')]"));
+        WebElement column = utils.waitForElementVisibility(By.xpath(".//th[@scope='col' and contains(.,'"
+                + columnName + "')] | .//th[contains(.,'" + columnName + "')]"));
 
-        int columnNo = section.findElements(By.xpath(".//th[@scope='col' and contains(.,'" + columnName + "')]/preceding-sibling::th | .//th[contains(.,'" + columnName + "')]/preceding-sibling::th")).size() + 1;
+        int columnNo = section.findElements(By.xpath(".//th[@scope='col' and contains(.,'"
+                + columnName + "')]/preceding-sibling::th | .//th[contains(.,'"
+                + columnName + "')]/preceding-sibling::th")).size() + 1;
         for (WebElement currentRow : column.findElements(By.xpath("./../following-sibling::tr"))) {
             String text = currentRow.findElement(By.xpath(".//td[" + columnNo + "]")).getText();
             assertThat(text.trim()).isEmpty();
@@ -2065,21 +1262,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
-    /**
-     * It checks if the field in the row on section is not empty. If it is empty then the step (scenario) will fail.
-     * There are two ways to find the section name used in the application builder. The field name  is a name of the database column from the fieldName definition.
-     *
-     * @param fieldName   e.g. fieldName="ALERT_IDENTIFIER"
-     * @param rowNumber   e.g. rowNumber="1" or rowNumber="[ROW_NUMBER]"
-     * @param sectionName e.g. sectionName="WLM_AlertDetailsAllMatches_EimInt_v46"
-     * @throws Throwable exception
-     */
     @Then("^I see any value in field: \"([^\"]*)\" in row: \"([^\"]*)\" in section: \"([^\"]*)\"$")
-    public void iSeeAnyValueInFieldInRowInSection(String fieldName, String rowNumber, String sectionName) throws Throwable {
-        // there are two types of tables, need to handle both in xpath
-        //ROW_NUMBER is predefined variable to store row number in replacement container
+    public void iSeeAnyValueInFieldInRowInSection(String fieldName, String rowNumber, String sectionName)
+            throws Throwable {
         int finalRowNumber = utils.getRowNumber(rowNumber);
-        String xpath = ".//table//div[@id='" + sectionName + "']//tbody/tr[not(contains(@id,'HeaderRow'))][not(contains(@id,'Limiter'))] | .//table[@id='" + sectionName + "']//tbody/tr[not(contains(@id,'HeaderRow'))][not(contains(@id,'Limiter'))]";
+        String xpath = ".//table//div[@id='" + sectionName + "']//tbody/tr[not(contains(@id,'HeaderRow'))]"
+                + "[not(contains(@id,'Limiter'))] | .//table[@id='"
+                + sectionName + "']//tbody/tr[not(contains(@id,'HeaderRow'))][not(contains(@id,'Limiter'))]";
         utils.waitForElementVisibility(By.xpath(xpath));
         assertThat(driver.findElements(By.xpath(xpath)).size()).isAtLeast(finalRowNumber);
         WebElement row = driver.findElements(By.xpath(xpath)).get(finalRowNumber - 1);
@@ -2087,12 +1276,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         assertThat(value).isNotEmpty();
     }
 
-    /**
-     * It checks if the warning message with given text appeared. in the row on section is not empty.
-     * If warning message did not appear then the step (scenario) will fail.
-     *
-     * @param warningMessage e.g. warningMessage="Dual Control is required. Reassign the alert for Dual Control."
-     */
     @Then("^I see warning containing message: \"([^\"]*)\"$")
     public void iSeeWarningMessageWithText(String warningMessage) {
         String xpath = ".//div[@class='warning'] | .//span[@class='validationError']";
@@ -2100,30 +1283,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         assertThat(driver.findElement(By.xpath(xpath)).getText()).contains(warningMessage);
     }
 
-    /**
-     * It waits for the given time in seconds. Useful, when scenario needs to wait for the app. to complete the previous step, e.g. workflow
-     *
-     * @param time e.g. time="10" seconds
-     * @throws Throwable exception
-     */
     @When("^I wait here for: \"([^\"]*)\" seconds$")
     public void iWaitHereForSeconds(String time) throws Throwable {
         Thread.sleep(1000 * Integer.parseInt(time));
     }
 
-    /**
-     * It checks if the cell (column) with number in the row on section contains the expected value. If no the step (scenario) will fail.
-     * There are two ways to find the section name used in the application builder.
-     * <p>Alternately use : {@link #iSeeValueInFieldInRowInSection(String expectedValue, String field, String rowNumber, String sectionName)     I see value: \"([^\"]*)\" in field: \"([^\"]*)\" in row: \"([^\"]*)\" in section \"([^\"]*)\"}</p>
-     *
-     * @param expectedValue e.g. expectedValue="CDD2018122500002" or variable name expectedValue="[ALERT_IDENTIFIER]"
-     * @param cellNumber    e.g. cellMumber=1, starts from 1
-     * @param rowNumber     e.g. rowNumber="1" or rowNumber="[ROW_NUMBER]"
-     * @param sectionId     e.g. sectionName="WLM_AlertDetailsAllMatches_EimInt_v46"
-     * @throws Throwable exception
-     */
     @Then("^I see value: \"([^\"]*)\" in cell: \"([^\"]*)\" in row: \"([^\"]*)\" in section id: \"([^\"]*)\"$")
-    public void iSeeValueInCellInRowInSectionId(String expectedValue, String cellNumber, String rowNumber, String sectionId) throws Throwable {
+    public void iSeeValueInCellInRowInSectionId(String expectedValue, String cellNumber,
+                                                String rowNumber, String sectionId) throws Throwable {
         int finalRowNumber = utils.getRowNumber(rowNumber);
         WebElement section = utils.getSectionById(sectionId);
         String xpath = utils.getLocatorPropValue("XPATH_TABLE_ROWS");
@@ -2131,7 +1298,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
         assertThat(section.findElements(By.xpath(xpath)).size()).isAtLeast(finalRowNumber);
         WebElement row = section.findElements(By.xpath(xpath)).get(finalRowNumber - 1);
-        String value = row.findElement(By.xpath(String.format(utils.getLocatorPropValue("XPATH_COLUMN_WITH_POSITION"), cellNumber))).getText();
+        String value = row.findElement(By.xpath(String.format(
+                utils.getLocatorPropValue("XPATH_COLUMN_WITH_POSITION"), cellNumber))).getText();
         if (expectedValue.contains("%")) {
             assertThat(value).contains(utils.getOrConvertValue(expectedValue));
         } else {
@@ -2139,18 +1307,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
-    /**
-     * It sets radio button base on its value and field name. The field name  is a name of the database column from the fieldName definition.
-     * <p>HTML snippet to inspect:  {@code <input type="radio" name="ASSIGNMENT_STATUS" class=" radio" id="WLM_AlertsSearch__WLM_AlertsSearch_AssignmentStatus__1" value="U"> }</p>
-     * <p>Alternately use : {@link #iClickRadioButtonWithLabel(String label) I click radio button with label: \"([^\"]*)\"}</p>
-     *
-     * @param value     e.g. value="U"
-     * @param fieldName e.g. fieldName="ASSIGNMENT_STATUS"
-     */
-
     @When("^I click radio button with value : \"([^\"]*)\" on field name: \"([^\"]*)\"$")
     public void iClickRadioButtonWithValueOnFieldName(String value, String fieldName) {
-        // it always works but need html inspection
         String xpath = String.format(utils.getLocatorPropValue("XPATH_RADIO_BUTTON_NAME"), fieldName);
         utils.waitForElementVisibility(By.xpath(xpath));
         for (WebElement element : driver.findElements(By.xpath(xpath))) {
@@ -2161,44 +1319,30 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
-    /**
-     * It searches all rows on the current page in the section (table) for the first occurrence of the given value.
-     * If found it, the row number is stored in the ROW_NUMBER variable in the replacement container. If not the step and scenario fail
-     * There are two ways to find the section name used in the application builder.
-     *
-     * @param value       e.g. value="John Brown" or value="[CUSTOMER_NAME]"
-     * @param fieldName   e.g. fieldName="CUSTOMER_NAME"
-     * @param sectionName e.g. sectionName="WLM_AlertDetailsAllMatches_EimInt_v46"
-     * @throws Throwable exception
-     */
-    @When("^I search value: \"([^\"]*)\" in field \"([^\"]*)\" in section \"([^\"]*)\" and store row number in ROW_NUMBER$")
-    public void iSearchValueInFieldInSectionAndStoreRowNumberInROW_NUMBER(String value, String fieldName, String sectionName) throws Throwable {
+    @When("^I search value: \"([^\"]*)\" in field \"([^\"]*)\" in section \"([^\"]*)\" and store row number "
+            + "in ROW_NUMBER$")
+    public void iSearchValueInFieldInSectionAndStoreRowNumberInRowNumber(String value, String fieldName,
+                                                                         String sectionName) throws Throwable {
 
-        String xpath = ".//table//div[@id='" + sectionName + "']//tbody/tr[not(contains(@id,'HeaderRow'))][not(contains(@id,'Limiter'))] | .//table[@id='" + sectionName + "']//tbody/tr[not(contains(@id,'HeaderRow'))][not(contains(@id,'Limiter'))]";
+        String xpath = ".//table//div[@id='" + sectionName + "']//tbody/tr[not(contains(@id,'HeaderRow'))]"
+                + "[not(contains(@id,'Limiter'))] | .//table[@id='"
+                + sectionName + "']//tbody/tr[not(contains(@id,'HeaderRow'))][not(contains(@id,'Limiter'))]";
         utils.waitForElementVisibility(By.xpath(xpath));
         List<WebElement> rowList = driver.findElements(By.xpath(xpath));
         int rowNumber = -1;
         for (int i = 0; i < rowList.size(); ++i) {
-            if (rowList.get(i).findElement(By.cssSelector("td[class*='" + fieldName + "']")).getText().contains(utils.getOrConvertValue(value))) {
+            if (rowList.get(i).findElement(By.cssSelector("td[class*='" + fieldName + "']"))
+                    .getText().contains(utils.getOrConvertValue(value))) {
                 rowNumber = i + 1;
                 utils.putVariable("ROW_NUMBER", Integer.toString(rowNumber));
                 break;
             }
         }
-        //if not found
-        if (rowNumber == -1) throw new NoSuchElementException("Value: [" + value + "] not found");
+        if (rowNumber == -1) {
+            throw new NoSuchElementException("Value: [" + value + "] not found");
+        }
     }
 
-    /**
-     * It clicks in a first link found in a field id that contains certain text (for example "popup_WLM_SingleLookupResults_EimInt_v"
-     * from below snippet). It does not have to be exact match. It was created to avoid using loops (efficiency improvement)
-     * to extract generated alert ID from the table in "Watchlist Manager -> Ad Hoc Lookup".
-     *
-     * @param fieldId e.g. fieldId="popup_WLM_SingleLookupResults_EimInt_v"
-     *                <p>HTML snippet to inspect:
-     *                <a id="popup_WLM_SingleLookupResults_EimInt_v46row27__WLM_SingleLookupResults_AlertID__WLM_SingleLookup_AlertsListPopUp">
-     *                <img src="/netreveal/imgs/popup-more.png" alt="Alert ID" class="popupImg"></a></p>
-     */
     @When("^I click first link in field id: \"([^\"]*)\"")
     public void iClickFirstLinkInFieldId(String fieldId) {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_LINK_CONTAINING_ID"), fieldId);
@@ -2206,35 +1350,12 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         driver.findElement(By.xpath(xpath)).click();
     }
 
-    /**
-     * It generates a random number from 1 to 100000 and adds it to the prefix. The final value is stored in the variable in the replacement container.
-     * It's useful e.g. when you need to create a new user and you want to have a unique login all the time.
-     *
-     * @param variableName e.g. variableName="LOGIN"
-     * @param prefix       e.g. prefix='at_user_"
-     */
     @When("^I generate random value in variable: \"([^\"]*)\" with prefix: \"([^\"]*)\"$")
     public void iGenerateRandomValueInVariableWithPrefix(String variableName, String prefix) {
         int random = (int) (Math.random() * 100000 + 1);
         utils.putVariable(variableName, prefix + Integer.toString(random));
     }
 
-    /**
-     * It enters values into the text field using Gherkin table, e.g.
-     * <p>    And I enter values to text fields via table</p>
-     * <p>      | VALUE       | FIELD            |</p>
-     * <p>      | [USER_NAME] | LOGIN            |</p>
-     * <p>      | Password1   | PASSWORD         |</p>
-     * <p>      | Password1   | CONFIRM_PASSWORD |</p>
-     * <p>      | Maciej      | FIRST_NAME       |</p>
-     * <p>      | Mizgajski   | LAST_NAME        |</p>
-     * Where:
-     * <p>VALUE column contains values to enter or variable name e.g.[USER_NAME] (USER_NAME can be generated by {@link #iGenerateRandomValueInVariableWithPrefix(String variableName, String prefix)  I generate random value in variable: \"([^\"]*)\" with prefix: \"([^\"]*)\"}</p>
-     * <p>FIELD column contains field names.</p>
-     *
-     * @param valueList dataTable variable is internal cucumber structure.
-     * @throws Throwable exception
-     */
     @When("^I enter values to text fields via table$")
     public void iEnterValueToTextFieldViaTable(List<Map<String, String>> valueList) throws Throwable {
         for (Map<String, String> valueRow : valueList) {
@@ -2246,17 +1367,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
-    /**
-     * It selects file with to be load, e.g. batch file. The file can contain the path which is relative to the BROWSER_CONTAINER_DIRECTORY parameter from mainParameters.properties.
-     * The browser validate the absolute file path on the server where the test (maven) is running.
-     * In our case browser is running as a docker container with maven on the same server. If these are not on the same VM it can't locate the file.
-     * As the browser runs as the container, the file must be copied before test to the mapped directory on VM, e.g. /tmp/downloads
-     * <p>HTML snippet to inspect: {@code <input type="file" id="sectionBatchProcessing_input__sys_wlm_field_entirefilepath" name="FILE_PATH">}</p>
-     *
-     * @param fileName   e.g. fileName="WLM_trx_20181325.txt"
-     * @param buttonName e.g. buttonName="FILE_PATH"
-     * @throws Throwable exception
-     */
     @When("^I select file: \"([^\"]*)\" clicking on button with name: \"([^\"]*)\"$")
     public void iSelectFileClickingOnButtonWithName(String fileName, String buttonName) throws Throwable {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_FILE_BUTTON_LABEL"), buttonName);
@@ -2267,143 +1377,68 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         fileElement.sendKeys(canonicalFileName);
     }
 
-    /**
-     * It select the given value on the multi-choice dropdown list, e.g. data source on the All Screening Batches screen.
-     * <p>HTML snippet to inspect: {@code <select class="chosen-select" id="WLM_batch_DataSource_EimInt_tokenised_dropdown_WLM_ActiveWLMBatchesFilter_EimInt_select_tokenised" multiple="" name="DATA_SOURCE_ID" style="display: none;">
-     * <option value=""></option>
-     * <option value="1003">DS_CN</option>
-     * <option value="1004">DS_DE</option>
-     * .............
-     * </select>}<p>
-     *
-     * @param value    e.g. value="DS_CN" or value="[DATASOURCE_NAME]
-     * @param listName e.g. listName="DATASOURCE"
-     * @throws Throwable exception
-     */
     @When("^I select value: \"([^\"]*)\" from multi-choice dropdown list with name: \"([^\"]*)\"$")
     public void iSelectValueFromMultiChoiceDropdownListWithName(String value, String listName) throws Throwable {
         WebDriverWait wait = new WebDriverWait(driver, 40);
-        utils.waitForElementVisibility(By.xpath(".//select[@name='" + listName + "']/following-sibling::div//input[@type='text']"));
+        utils.waitForElementVisibility(By.xpath(".//select[@name='"
+                + listName + "']/following-sibling::div//input[@type='text']"));
         // need to drop down list first
-        wait.until(ExpectedConditions.elementToBeClickable(driver.findElement(By.xpath(".//select[@name='" + listName + "']/following-sibling::div//input[@type='text']"))));
-        driver.findElement(By.xpath(".//select[@name='" + listName + "']/following-sibling::div//input[@type='text']")).click();
-        wait.until(ExpectedConditions.elementToBeClickable(driver.findElement(By.xpath(".//select[@name='" + listName + "']/..//div[@class='chosen-drop']//li[text()='" + utils.getOrConvertValue(value) + "']"))));
-        driver.findElement(By.xpath(".//select[@name='" + listName + "']/..//div[@class='chosen-drop']//li[text()='" + utils.getOrConvertValue(value) + "']")).click();
+        wait.until(ExpectedConditions.elementToBeClickable(driver.findElement(By.xpath(".//select[@name='"
+                + listName + "']/following-sibling::div//input[@type='text']"))));
+        driver.findElement(By.xpath(".//select[@name='" + listName + "']/following-sibling::div//input[@type='text']"))
+                .click();
+        wait.until(ExpectedConditions.elementToBeClickable(driver.findElement(By.xpath(".//select[@name='" + listName
+                + "']/..//div[@class='chosen-drop']//li[text()='" + utils.getOrConvertValue(value) + "']"))));
+        driver.findElement(By.xpath(".//select[@name='" + listName + "']/..//div[@class='chosen-drop']//li[text()='"
+                + utils.getOrConvertValue(value) + "']")).click();
     }
 
-    /**
-     * It sets the variable in the replacement container with the value.
-     *
-     * @param variable e.g. variable="MESSAGE_ID"
-     * @param value    e.g. value="IBOFE11E2DXX103WBK#0#367E2286FFFFE02E#MM"
-     */
     @When("^I set variable: \"([^\"]*)\" with value: \"([^\"]*)\"$")
     public void iSetVariableWithValue(String variable, String value) {
         utils.putVariable(variable, value);
     }
 
-    /**
-     * It reads all messages from the given file and store its content in the variable MESSAGE_CONTENT in the replacement container.
-     * <p>For more details read this: {@link Utils#getMessagesFileContent(String fileName) getMessagesFileContent(String fileName)}
-     *
-     * </p>
-     *
-     * @param fileName e.g. fileName="SWIFT_msg_20181228.txt"
-     * @throws Throwable exception
-     */
     @When("^I read all messages from file: \"([^\"]*)\"$")
     public void iReadAllMessagesFromFile(String fileName) throws Throwable {
         utils.putVariable("MESSAGE_CONTENT", utils.getMessagesFileContent(fileName));
     }
 
-    /**
-     * It reads a message with messageNumber position in the given file and store its content in the variable MESSAGE_CONTENT in the replacement container.
-     * <p>For more details read this: {@link Utils#findMessage(String fileName, String messageToFind, String searchType) findMessage(String fileName, String messageToFind, String searchType)}
-     * </p>
-     *
-     * @param messageNumber e.g. messageNumber="1"  or messageNumber="[MESSAGE_NUMBER]"
-     * @param fileName      e.g. fileName="DS_msg_20181228.txt"
-     * @throws Throwable exception
-     */
     @When("^I read message with number: \"([^\"]*)\" from file: \"([^\"]*)\"$")
     public void iReadMessageWithNumberFromFile(String messageNumber, String fileName) throws Throwable {
         utils.putVariable("MESSAGE_CONTENT", utils.findMessage(fileName, messageNumber, "number"));
     }
 
-    /**
-     * It reads a message with messageId position in the given file and store its content in the variable MESSAGE_CONTENT in the replacement container.
-     * <p>For more details read this: {@link Utils#findMessage(String fileName, String messageToFind, String searchType) findMessage(String fileName, String messageToFind, String searchType)}
-     * </p>
-     *
-     * @param messageId e.g. messageNumber="LON/00XXX9561941/2018-10-15-14.49.27.147417"  or messageId="[MESSAGE_ID]"
-     * @param fileName  e.g. fileName="DS_msg_20181228.txt"
-     * @throws Throwable exception
-     */
     @When("^I read message with id: \"([^\"]*)\" from file: \"([^\"]*)\"$")
     public void iReadMessageWithIdFromFile(String messageId, String fileName) throws Throwable {
         utils.putVariable("MESSAGE_CONTENT", utils.findMessage(fileName, messageId, "id"));
     }
 
-    /**
-     * It reads message from the queue and checks if the msg exists, next if it contains Id and next if it contains the given text (text can be reg expression.
-     *
-     * @param queueName    e.g. queueName="DNB_QA_UI.RESPONSEQUEUEDE"
-     * @param messageId    e.g. messageId="IBOFE11E2DXX103WBK#0#367E2286FFFFE02E#MM" or messageId="[MESSAGE_ID]"
-     * @param textToSearch e.g. textToSearch="HIT|HOLDING"
-     * @throws Throwable exception
-     */
     @When("^I read msg from queue: \"([^\"]*)\" with Id: \"([^\"]*)\" containing text: \"([^\"]*)\"$")
-    public void iReadMsgfromQueueWithIdContainingText(String queueName, String messageId, String textToSearch) throws Throwable {
+    public void iReadMsgfromQueueWithIdContainingText(String queueName, String messageId, String textToSearch)
+            throws Throwable {
         String msgText = utils.getMsgFromQueue(queueName);
-        assertThat(msgText).isNotNull(); // message does
+        assertThat(msgText).isNotNull();
         assertThat(msgText).contains(utils.getOrConvertValue(messageId));
-        //assertThat(msgText.toLowerCase()).contains(utils.getOrConvertValue(textToSearch).toLowerCase());
         assertThat(msgText.toLowerCase()).containsMatch(utils.getOrConvertValue(textToSearch).toLowerCase());
     }
 
-    /**
-     * It removes all messages from the queue
-     *
-     * @param queueName e.g. queueName="DNB_QA_UI.RESPONSEQUEUEDE"
-     * @throws Throwable exception
-     */
     @When("^I clear all msgs from queue: \"([^\"]*)\"$")
     public void iClearAllMsgsFromQueue(String queueName) throws Throwable {
         utils.clearAllMsgFromQueue(queueName);
     }
 
-    /**
-     * This is alternative to msg pump. It reads a msg with number from the file and sends it to the queue.
-     * When the message is sent, it creates the variable MESSAGE_ID in RC. It can be used in the next steps.
-     *
-     * @param messageNumber e.g. messageNumber="2"
-     * @param fileName      fileName="SWIFT_msg_20181228.txt"
-     * @param queueName     e.g. queueName="DNB_QA_UI.REALTIMEQUEUE"
-     * @throws Throwable exception
-     */
     @When("^I read message with number: \"([^\"]*)\" from file: \"([^\"]*)\" and send it to queue: \"([^\"]*)\"$")
-    public void iReadMessageWithNumberFromFileAndSendItToQueue(String messageNumber, String fileName, String queueName) throws Throwable {
+    public void iReadMessageWithNumberFromFileAndSendItToQueue(String messageNumber, String fileName, String queueName)
+            throws Throwable {
         utils.putMsgToQueue(queueName, utils.findMessage(fileName, messageNumber, "number"));
     }
 
-    /**
-     * This is alternative to msg pump. It reads a msg with Id from the file and sends it to the queue.
-     *
-     * @param messageId e.g. messageNumber="IBOFE11E2DXX103WBK#0#367E2286FFFFE02E#0"
-     * @param fileName  fileName="SWIFT_msg_20181228.txt"
-     * @param queueName e.g. queueName="DNB_QA_UI.REALTIMEQUEUE"
-     * @throws Throwable exception
-     */
     @When("^I read message with Id: \"([^\"]*)\" from file: \"([^\"]*)\" and send it to queue: \"([^\"]*)\"$")
-    public void iReadMessageWithIdFromFileAndSendItToQueue(String messageId, String fileName, String queueName) throws Throwable {
+    public void iReadMessageWithIdFromFileAndSendItToQueue(String messageId, String fileName, String queueName)
+            throws Throwable {
         utils.putMsgToQueue(queueName, utils.findMessage(fileName, messageId, "id"));
     }
 
-    /**
-     * It reads the value of the filed and stores it in the variable
-     *
-     * @param variableName e.g. variableName="ALERT_IDENTIFIER"
-     */
     @When("^I store value in field: \"([^\"]*)\"$")
     public void iStoreValueInField(String variableName) {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_ANY_FIELD"), variableName);
@@ -2412,40 +1447,23 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         utils.putVariable(variableName, value);
     }
 
-    /**
-     * It search for for the text using elastic search (FTS) functionality.
-     *
-     * @param searchText e.g. searchText="CUST"
-     * @throws Throwable Throwable
-     */
     @When("^I search FTS for text: \"([^\"]*)\"$")
     public void iSearchFTSForText(String searchText) throws Throwable {
-        //first search for button and click, magnifying glass
-
         String xpath = utils.getLocatorPropValue("XPATH_FTS_SEARCH_BUTTON");
         utils.waitForElementVisibility(By.xpath(xpath));
         driver.findElement(By.xpath(xpath)).click();
-        // reuse step method
         iEnterValueToTextField(searchText, utils.getLocatorPropValue("STATIC_FTS_SEARCH_FIELD"));
-        // and click again for search
         utils.waitForElementVisibility(By.xpath(xpath));
         driver.findElement(By.xpath(xpath)).click();
 
     }
 
-    /**
-     * It checks if the column is displayed in the given section. If no then try to display using +/- Columns button.
-     * Step (scenario) will fail if column is not displayed and cannot be added.
-     *
-     * @param columnName  e.g. columnName="Currency"
-     * @param sectionName e.g. sectionName="My Alerts"
-     * @throws Throwable exception
-     */
     @Then("^I see column: \"([^\"]*)\" in section: \"([^\"]*)\"$")
     public void iSeeColumnNamed(String columnName, String sectionName) throws Throwable {
         WebElement section = utils.getSectionByName(sectionName);
         try {
-            section.findElement(By.xpath(String.format(utils.getLocatorPropValue("XPATH_TABLE_COLUMN_NAME"), columnName)));
+            section.findElement(By.xpath(String.format(utils.getLocatorPropValue("XPATH_TABLE_COLUMN_NAME"),
+                    columnName)));
         } catch (NoSuchElementException ex) {
             String xpath = String.format(utils.getLocatorPropValue("XPATH_BUTTON_LABEL"), columnName);
             WebElement element = utils.waitForElementVisibility(By.xpath(xpath));
@@ -2454,13 +1472,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
-    /**
-     * It maximise section with given name.
-     * If section is already maximised nothing will be done.
-     *
-     * @param sectionName e.g. sectionName="My Alerts"
-     * @throws Throwable exception
-     */
     @When("^I maximise section: \"([^\"]*)\"$")
     public void iMaximiseSection(String sectionName) throws Throwable {
         WebElement section = utils.getSectionByName(sectionName);
@@ -2470,12 +1481,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
-    /**
-     * It maximise section with given name.
-     * If section is already maximised nothing will be done.
-     *
-     * @throws Throwable exception
-     */
     @When("^I maximise section$")
     public void iMaximiseSection2() throws Throwable {
         String xpath = ".//a[@title='Maximise' and @class='minMaxButton']";
@@ -2484,20 +1489,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
-    /**
-     * It checks if the column is displayed in the given section. If no then try to display using +/- Columns button.
-     * Step (scenario) will fail if column is not displayed and cannot be added.
-     * Step bases on dataTable so first row is treated as header and it is omitted, e.g.
-     * | COLUMN NAME   | SECTION NAME          | -- this row will be omitted
-     * | No. of Alerts | Selected Transactions |
-     * | Amount        | Selected Transactions |
-     *
-     * @param valueList e.g. single row= "|No. of Alerts | Selected Transactions |"
-     * @throws Throwable exception
-     */
     @When("^I see following columns in section$")
     public void iSeeFollowingColumnsInSection(List<Map<String, String>> valueList) throws Throwable {
-        //public void iSeeFollowingColumnsInSection(DataTable table) throws Throwable {
         for (Map<String, String> valueRow : valueList) {
             try {
                 iSeeColumnNamed(valueRow.get("COLUMN NAME"), valueRow.get("SECTION NAME"));
@@ -2508,20 +1501,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
-    /**
-     * It checks if the column is displayed in the given section. If no then try to display using +/- Columns button.
-     * Step (scenario) will fail if column is not displayed and cannot be added.
-     * Step bases on dataTable so first row is treated as header and it is omitted, e.g.
-     * | HEADER NAME   | SECTION NAME          | -- this row will be omitted
-     * | No. of Alerts | Selected Transactions |
-     * | Amount        | Selected Transactions |
-     *
-     * @param valueList e.g. single row= "|No. of Alerts | Selected Transactions |"
-     * @throws Throwable exception
-     */
     @Then("^I see following headers in table in section$")
     public void iSeeFollowingHeadersInTableInSection(List<Map<String, String>> valueList) throws Throwable {
-        //public void iSeeFollowingColumnsInSection(DataTable table) throws Throwable {
         for (Map<String, String> valueRow : valueList) {
             try {
                 iSeeHeaderWithLabel(valueRow.get("HEADER NAME"), valueRow.get("SECTION NAME"));
@@ -2532,17 +1513,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
-    /**
-     * It checks if the value is displayed in the given dropdown field.
-     * Step (scenario) will fail if value is not displayed.
-     * Step bases on dataTable so first row is treated as header and it is omitted, e.g.
-     * | VALUE          | DROPDOWN FIELD NAME   | -- this row will be omitted
-     * | New            | STATUS_ID             |
-     * | Triage         | STATUS_ID             |
-     *
-     * @param valueList e.g. single row= "|New | STATUS_ID |"
-     * @throws Throwable exception
-     */
     @Then("^I see following values in dropdown field$")
     public void iSeeFollowingValuesInDropdownField(List<Map<String, String>> valueList) throws Throwable {
         for (Map<String, String> valueRow : valueList) {
@@ -2555,62 +1525,33 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
-    /**
-     * It checks if the value is displayed in the given table.
-     * Step (scenario) will fail if value is not displayed.
-     * Step bases on dataTable so first row is treated as header and it is omitted, e.g.
-     * | VALUE          | FIELD NAME               | ROW NUMBER | SECTION NAME |-- this row will be omitted
-     * | Test           | cell_EIM_AuditComment    |     1      |    Audit Log |
-     * | Add Comment    | STATUS_ID                |     1      |    Audit Log |
-     *
-     * @param valueList e.g. single row= "|New | STATUS_ID |"
-     * @throws Throwable exception
-     */
     @Then("^I see following values in table$")
     public void iSeeFollowingValuesInTable(List<Map<String, String>> valueList) throws Throwable {
         for (Map<String, String> valueRow : valueList) {
             try {
-                iSeeValueInFieldInRowInSectionName(utils.getOrConvertValue(valueRow.get("VALUE")), valueRow.get("FIELD NAME"), valueRow.get("ROW NUMBER"), valueRow.get("SECTION NAME"));
+                iSeeValueInFieldInRowInSectionName(utils.getOrConvertValue(valueRow.get("VALUE")),
+                        valueRow.get("FIELD NAME"), valueRow.get("ROW NUMBER"), valueRow.get("SECTION NAME"));
             } catch (StaleElementReferenceException ex) {
-                iSeeValueInFieldInRowInSectionName(utils.getOrConvertValue(valueRow.get("VALUE")), valueRow.get("FIELD NAME"), valueRow.get("ROW NUMBER"), valueRow.get("SECTION NAME"));
+                iSeeValueInFieldInRowInSectionName(utils.getOrConvertValue(valueRow.get("VALUE")),
+                        valueRow.get("FIELD NAME"), valueRow.get("ROW NUMBER"), valueRow.get("SECTION NAME"));
             }
         }
     }
 
-    /**
-     * It checks if the value is displayed in the given specific table.
-     * Step (scenario) will fail if value is not displayed.
-     * Step bases on dataTable so first row is treated as header and it is omitted, e.g.
-     * | VALUE                 | FIELD NAME    | ROW NUMBER |   SECTION NAME  |-- this row will be omitted
-     * | 123456789             |  acctno       |     1      |  Parsed Fields  |
-     * | 317 Prospect Avenue   |   addr        |     1      |  Parsed Fields  |
-     *
-     * @param valueList e.g. single row= "|New | STATUS_ID |"
-     * @throws Throwable exception
-     */
     @Then("^I see following values in specific table without header$")
     public void iSeeFollowingValuesInSpecificTableWithoutHeader(List<Map<String, String>> valueList) throws Throwable {
         for (Map<String, String> valueRow : valueList) {
             try {
-                iSeeValueInRowWithFieldNameInSpecificTableInSection(valueRow.get("VALUE"), valueRow.get("FIELD NAME"), valueRow.get("ROW NUMBER"), valueRow.get("SECTION NAME"));
+                iSeeValueInRowWithFieldNameInSpecificTableInSection(valueRow.get("VALUE"),
+                        valueRow.get("FIELD NAME"), valueRow.get("ROW NUMBER"), valueRow.get("SECTION NAME"));
             } catch (StaleElementReferenceException ex) {
-                iSeeValueInFieldInRowInSection(valueRow.get("VALUE"), valueRow.get("FIELD NAME"), valueRow.get("ROW NUMBER"), valueRow.get("SECTION NAME"));
+                iSeeValueInFieldInRowInSection(valueRow.get("VALUE"), valueRow.get("FIELD NAME"),
+                        valueRow.get("ROW NUMBER"), valueRow.get("SECTION NAME"));
 
             }
         }
     }
 
-    /**
-     * It checks if the value is displayed in the given field.
-     * Step (scenario) will fail if value is not displayed.
-     * Step bases on dataTable so first row is treated as header and it is omitted, e.g.
-     * | VALUE          | FIELD NAME               |-- this row will be omitted
-     * | Test           | cell_EIM_AuditComment    |
-     * | Add Comment    | STATUS_ID                |
-     *
-     * @param valueList e.g. single row= "|New | STATUS_ID |"
-     * @throws Throwable exception
-     */
     @Then("^I see following values in field$")
     public void iSeeFollowingValuesInField(List<Map<String, String>> valueList) throws Throwable {
         for (Map<String, String> valueRow : valueList) {
@@ -2622,33 +1563,24 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
-    /**
-     * It checks if the value is displayed in the given field.
-     * Step (scenario) will fail if value is not displayed.
-     * Step bases on dataTable so first row is treated as header and it is omitted, e.g.
-     * | VALUE          | FIELD NAME               | SECTION_NAME     | -- this row will be omitted
-     * | Test           | cell_EIM_AuditComment    | Alert Management |
-     * | Add Comment    | STATUS_ID                | Alert Management |
-     *
-     * @param valueList e.g. single row= "|New | STATUS_ID |"
-     * @throws Throwable exception
-     */
     @Then("^I see following values in field in section with given name$")
     public void iSeeFollowingValuesInFieldInSectioName(List<Map<String, String>> valueList) throws Throwable {
         for (Map<String, String> valueRow : valueList) {
             try {
                 iClickOnTabWithLabel(valueRow.get("SECTION NAME"));
-                iSeeValueInFieldWithLabelInSection(valueRow.get("VALUE"), valueRow.get("FIELD NAME"), valueRow.get("SECTION NAME"));
+                iSeeValueInFieldWithLabelInSection(valueRow.get("VALUE"), valueRow.get("FIELD NAME"),
+                        valueRow.get("SECTION NAME"));
             } catch (StaleElementReferenceException ex) {
                 iClickOnTabWithLabel(valueRow.get("SECTION NAME"));
-                iSeeValueInFieldWithLabelInSection(valueRow.get("VALUE"), valueRow.get("FIELD NAME"), valueRow.get("SECTION NAME"));
+                iSeeValueInFieldWithLabelInSection(valueRow.get("VALUE"), valueRow.get("FIELD NAME"),
+                        valueRow.get("SECTION NAME"));
             }
         }
     }
 
     @Then("^I follow the path and see screen title according to data table$")
-    public void iFollowThePathAndSeeScreenTitleAccordingToDataTable(List<Map<String, String>> valueList) throws Throwable {
-        //public void iFollowThePathAndSeeScreenTitleAccordingToDataTable(DataTable table) throws Throwable {
+    public void iFollowThePathAndSeeScreenTitleAccordingToDataTable(List<Map<String, String>> valueList)
+            throws Throwable {
         for (Map<String, String> valueRow : valueList) {
             utils.goToMainMenuSection();
             utils.callScreen(valueRow.get("PATH"));
@@ -2676,23 +1608,16 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
-    /**
-     * It enters given data to the field in the interactive filter section.
-     * Applicable only for columns having possibility to enter single value in filter section.
-     *
-     * @param value       e.g. value=0
-     * @param columnName  e.g. columnName=ALERT_SCORE
-     * @param sectionName e.g. columnName=Matching Alerts
-     * @throws Throwable exception
-     */
     @When("^I enter text: \"([^\"]*)\" in column named: \"([^\"]*)\" in section name: \"([^\"]*)\"$")
     public void iEnterTextInColumn(String value, String columnName, String sectionName) throws Throwable {
         WebElement section = utils.getSectionByName(sectionName);
-        String xpath = String.format(utils.getLocatorPropValue("XPATH_COLUMN_PRECEDING_SIBLING"), columnName);
+        String xpath = String.format(
+                utils.getLocatorPropValue("XPATH_COLUMN_PRECEDING_SIBLING"), columnName);
         utils.waitForElementVisibility(By.xpath(xpath));
         int columnNo = section.findElements(By.xpath(xpath)).size() + 1;
 
-        String inputXPath = String.format(utils.getLocatorPropValue("XPATH_INTERACT_SECTION_FROM_SINGLE"), columnNo);
+        String inputXPath = String.format(
+                utils.getLocatorPropValue("XPATH_INTERACT_SECTION_FROM_SINGLE"), columnNo);
         utils.waitForElementVisibility(By.xpath(inputXPath));
         section.findElement(By.xpath(inputXPath)).clear();
         section.findElement(By.xpath(inputXPath)).sendKeys(utils.getOrConvertValue(value));
@@ -2704,139 +1629,80 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
-    /**
-     * It enters given data to the RANGE_FROM field in the interactive filter section
-     * Applicable only for columns having possibility to enter range of values.
-     *
-     * @param value       e.g. value=0
-     * @param columnName  e.g. columnName=ALERT_SCORE
-     * @param sectionName e.g. columnName=Matching Alerts
-     * @throws Throwable exception
-     */
     @When("^I enter RANGE_FROM value: \"([^\"]*)\" to column: \"([^\"]*)\" in section name: \"([^\"]*)\"$")
-    public void iEnterRangeFromValueToColumnInSectionName(String value, String columnName, String sectionName) throws Throwable {
+    public void iEnterRangeFromValueToColumnInSectionName(String value, String columnName, String sectionName)
+            throws Throwable {
         WebElement section = utils.getSectionByName(sectionName);
-        String xpath = String.format(utils.getLocatorPropValue("XPATH_COLUMN_PRECEDING_SIBLING"), columnName);
+        String xpath = String.format(utils.getLocatorPropValue("XPATH_COLUMN_PRECEDING_SIBLING"),
+                columnName);
         utils.waitForElementVisibility(By.xpath(xpath));
         int columnNo = section.findElements(By.xpath(xpath)).size() + 1;
 
-        String inputXPath = String.format(utils.getLocatorPropValue("XPATH_INTERACT_SECTION_FROM_RANGE"), columnNo);
+        String inputXPath = String.format(utils.getLocatorPropValue("XPATH_INTERACT_SECTION_FROM_RANGE"),
+                columnNo);
         utils.waitForElementVisibility(By.xpath(inputXPath));
         section.findElement(By.xpath(inputXPath)).clear();
         section.findElement(By.xpath(inputXPath)).sendKeys(utils.getOrConvertValue(value));
     }
 
-    /**
-     * It enters given data to the RANGE_TO field in the interactive filter section
-     * Applicable only for columns having possibility to enter range of values.
-     *
-     * @param value       e.g. value=100
-     * @param columnName  e.g. columnName=ALERT_SCORE
-     * @param sectionName e.g. columnName=Matching Alerts
-     * @throws Throwable exception
-     */
     @When("^I enter RANGE_TO value: \"([^\"]*)\" to column: \"([^\"]*)\" in section name: \"([^\"]*)\"$")
-    public void iEnterRangeToValueToColumnInSectionName(String value, String columnName, String sectionName) throws Throwable {
+    public void iEnterRangeToValueToColumnInSectionName(String value, String columnName, String sectionName)
+            throws Throwable {
         WebElement section = utils.getSectionByName(sectionName);
-        String xpath = String.format(utils.getLocatorPropValue("XPATH_COLUMN_PRECEDING_SIBLING"), columnName);
+        String xpath = String.format(utils.getLocatorPropValue("XPATH_COLUMN_PRECEDING_SIBLING"),
+                columnName);
         utils.waitForElementVisibility(By.xpath(xpath));
         int columnNo = section.findElements(By.xpath(xpath)).size() + 1;
 
-        String inputXPath = String.format(utils.getLocatorPropValue("XPATH_INTERACT_SECTION_TO_RANGE"), columnNo);
+        String inputXPath = String.format(utils.getLocatorPropValue("XPATH_INTERACT_SECTION_TO_RANGE"),
+                columnNo);
         utils.waitForElementVisibility(By.xpath(inputXPath));
         section.findElement(By.xpath(inputXPath)).clear();
         section.findElement(By.xpath(inputXPath)).sendKeys(utils.getOrConvertValue(value));
     }
 
-    /**
-     * It enters given data to the RANGE_FROM and RANGE_TO fields in the interactive filter in section
-     * Applicable only for columns having possibility to enter range of values.
-     *
-     * @param firstValue  e.g. value=0
-     * @param secondValue e.g. value=100
-     * @param columnName  e.g. columnName=ALERT_SCORE
-     * @param sectionName e.g. columnName=Matching Alerts
-     * @throws Throwable exception
-     */
-    @When("^I enter range_from value: \"([^\"]*)\" and range_to value: \"([^\"]*)\" in column: \"([^\"]*)\" in section name: \"([^\"]*)\"$")
-    public void iEnterRangeValuesOnInteractiveFilterSectionName(String firstValue, String secondValue, String columnName, String sectionName) throws Throwable {
+    @When("^I enter range_from value: \"([^\"]*)\" and range_to value: \"([^\"]*)\" in column: \"([^\"]*)\" "
+            + "in section name: \"([^\"]*)\"$")
+    public void iEnterRangeValuesOnInteractiveFilterSectionName(String firstValue, String secondValue,
+                                                                String columnName, String sectionName)
+            throws Throwable {
         iEnterRangeFromValueToColumnInSectionName(firstValue, columnName, sectionName);
         iEnterRangeToValueToColumnInSectionName(secondValue, columnName, sectionName);
     }
 
-    /**
-     * It selects given value from the dropdown field in the interactive filter section
-     * Applicable only for dropdown columns in the interactive filter section
-     *
-     * @param option      e.g. value=High
-     * @param columnName  e.g. columnName=PRIORITY
-     * @param sectionName e.g. columnName=Matching Alerts
-     * @throws Throwable exception
-     */
     @When("^I choose option: \"([^\"]*)\" in column: \"([^\"]*)\" in section name: \"([^\"]*)\"$")
-    public void iChooseOptionInColumnInTable(String option, String columnName, String sectionName) throws Throwable {
+    public void iChooseOptionInColumnInTable(String option, String columnName, String sectionName)
+            throws Throwable {
         WebElement section = utils.getSectionByName(sectionName);
-        String xpath = String.format(utils.getLocatorPropValue("XPATH_COLUMN_PRECEDING_SIBLING"), columnName);
+        String xpath = String.format(utils.getLocatorPropValue("XPATH_COLUMN_PRECEDING_SIBLING"),
+                columnName);
         utils.waitForElementVisibility(By.xpath(xpath));
         int columnNo = section.findElements(By.xpath(xpath)).size() + 1;
-
         iEnterTextInColumn(option, columnName, sectionName);
-
-        String buttonXpath = String.format(utils.getLocatorPropValue("XPATH_INTERACT_SECTION_DROPDOWN"), columnNo);
+        String buttonXpath = String.format(utils.getLocatorPropValue("XPATH_INTERACT_SECTION_DROPDOWN"),
+                columnNo);
         utils.waitForElementVisibility(By.xpath(buttonXpath));
         driver.findElement(By.xpath(buttonXpath)).click();
     }
 
-    /**
-     * It is alternative for 'I click button with label' where there are multiple buttons with the same name in a different sections.
-     * <p>HTML snippet to inspect: {@code <div id="bottomButtons-EIM__AlertsList_AddNote" class="cfgButtonRow">
-     * <a class="textbutton right" id="EIM__AlertsList_AddNoteEIM__AlertsList_AddNote_Save20" title="Add New Note"
-     * onclick="submitButton2154_2677(document.getElementById('EIM__AlertsList_AddNoteEIM__AlertsList_AddNote_Save20'))">
-     * <span id="EIM__AlertsList_AddNoteEIM__AlertsList_AddNote_Save20_spanicon" style="">Save</span></a>
-     * <div style="clear:both;"></div></div>}</p>
-     *
-     * @param label       e.g. label="Save"
-     * @param sectionName e.g. sectionId="Matching Alerts"
-     * @throws Throwable exception
-     */
     @When("^I click button with label: \"([^\"]*)\" in section name: \"([^\"]*)\"$")
     public void iClickButtonWithLabelInSectionName(String label, String sectionName) throws Throwable {
         WebElement section = utils.getSectionByName(sectionName);
         String xpath = String.format(utils.getLocatorPropValue("XPATH_BUTTON_LABEL"), label);
         utils.waitForElementVisibility(By.xpath(xpath));
         section.findElement(By.xpath(xpath)).click();
-        // wait for end of the processing
         iWaitForProcessingEnd();
     }
 
-    /**
-     * It is alternative for 'I click button with label' where there are multiple buttons with the same name in a different sections.
-     * <p>HTML snippet to inspect: {@code <div id="bottomButtons-EIM__AlertsList_AddNote" class="cfgButtonRow">
-     * <a class="textbutton right" id="EIM__AlertsList_AddNoteEIM__AlertsList_AddNote_Save20" title="Add New Note"
-     * onclick="submitButton2154_2677(document.getElementById('EIM__AlertsList_AddNoteEIM__AlertsList_AddNote_Save20'))">
-     * <span id="EIM__AlertsList_AddNoteEIM__AlertsList_AddNote_Save20_spanicon" style="">Save</span></a>
-     * <div style="clear:both;"></div></div>}</p>
-     *
-     * @param label       e.g. label="Save"
-     * @param sectionName e.g. sectionId="Matching Alerts"
-     * @throws Throwable exception
-     */
     @When("^I click button with label: \"([^\"]*)\" in popup section name: \"([^\"]*)\"$")
     public void iClickButtonWithLabelInPopupSectionName(String label, String sectionName) throws Throwable {
         WebElement section = utils.getPopupSectionByName(sectionName);
         String xpath = String.format(utils.getLocatorPropValue("XPATH_BUTTON_LABEL"), label);
         utils.waitForElementVisibility(By.xpath(xpath));
         section.findElement(By.xpath(xpath)).click();
-        // wait for end of the processing
         iWaitForProcessingEnd();
     }
 
-    /**
-     * It is used for Scenario Outline to split given arguments into values and corresponding text fields. The pattern is {value1##textField1},{value2##textField2}, etc.
-     *
-     * @param values e.g. values="{REVOLUTIONARY ORGANIZATION 17 NOVEMBER##50_na},{AL-JABBURI Sadi Tuma Abbas##51_na}"
-     * @throws Throwable exception
-     */
     @When("^I enter values to the text fields: \"([^\"]*)\"$")
     public void iEnterValuesToTheTextFields(String values) throws Throwable {
         String croppedValues = values.substring(1, values.length() - 1);
@@ -2860,13 +1726,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
-    /**
-     * It checks if the element with id in any row on section does not contain any value. If so the step (scenario) will fail.
-     * <p>Alternately use: {@element with id #iSeeValueInCellInRowInSection(String expectedValue, String cell, String rowNumber, String sectionName)       I see value: \"([^\"]*)\" in cell: \"([^\"]*)\" in row: \"([^\"]*)\" in section \"([^\"]*)\"}</p>
-     *
-     * @param elementId   e.g. elementId="Search"
-     * @param sectionName e.g. sectionName="WLM_AlertDetailsAllMatches_EimInt_v46"
-     */
     @Then("^I do not see any element with id: \"([^\"]*)\" in section: \"([^\"]*)\"$")
     public void iDoNotSeeAnyElementWithId(String elementId, String sectionName) throws Throwable {
         utils.waitForElementVisibility(By.id(elementId));
@@ -2879,53 +1738,33 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
-    /**
-     * It checks if the given text is in the given section. If no the step (scenario) will fail.
-     * The field name  is a name of the database column from the field definition.
-     * <p>HTML snippet to inspect: {@code <input type="hidden" value="WSR181227000000001000" name="ALERT_IDENTIFIER">}</p>
-     * <p>HTML snippet to inspect: {@code <textarea id="DNB_WLM_RTAlertComment__DNB_WLM_RTAlertCommentBox" name="COMMENT" >Text area value</textarea>}</p>
-     *
-     * @param text        e.g. text="AML - Suspicious Activity"
-     * @param sectionName e.g. sectionName="ALERT_IDENTIFIER" or "COMMENT"
-     * @throws Throwable exception
-     */
     @When("^I see text: \"([^\"]*)\" in section: \"([^\"]*)\"$")
     public void iSeeTextInSection(String text, String sectionName) throws Throwable {
-        String xpath = ".//tr/td/span[text()= '" + text + "'] | .//text()[.='" + text + "'] | .//span[contains(text()='" + text + "')] | .//table/tbody/tr/td/span[text()='" + text + "'] | .//span/label[contains(text(),'" + text + "')] | .//tr/td[@class='dataTables_empty' and text()='" + text + "'] | .//span[contains(text(),'" + text + "')]";
+        String xpath = ".//tr/td/span[text()= '" + text + "'] | .//text()[.='"
+                + text + "'] | .//span[contains(text()='" + text + "')] | .//table/tbody/tr/td/span[text()='"
+                + text + "'] | .//span/label[contains(text(),'"
+                + text + "')] | .//tr/td[@class='dataTables_empty' and text()='"
+                + text + "'] | .//span[contains(text(),'" + text + "')]";
         utils.waitForElementVisibility(By.xpath(xpath));
         String convertedValue = utils.getOrConvertValue(text);
         if (!driver.findElement(By.xpath(xpath)).getText().contains(convertedValue)) {
-            if (!driver.findElement(By.xpath(".//input[@name='" + sectionName + "']/ancestor::span | .//h3/a[text()='" + sectionName + "']/ancestor::div | .//tbody/tr/td[@class='" + sectionName + "] | .//div[@class='" + sectionName + "'] | .//div[contains(@id,'" + sectionName + "')]")).getText().contains(convertedValue)) {
+            if (!driver.findElement(By.xpath(".//input[@name='" + sectionName + "']/ancestor::span | .//h3/a[text()='"
+                    + sectionName + "']/ancestor::div | .//tbody/tr/td[@class='" + sectionName + "] | .//div[@class='"
+                    + sectionName + "'] | .//div[contains(@id,'" + sectionName + "')]")).getText()
+                    .contains(convertedValue)) {
                 assertThat(driver.findElement(By.xpath(xpath)).getAttribute(text)).contains(convertedValue);
             }
         }
     }
 
-    /**
-     * It checks if the given attribute is in the given field. If no the step (scenario) will fail.
-     * The field name  is a name of the database column from the field definition.
-     * <p>HTML snippet to inspect: {@code <input type="hidden" value="WSR181227000000001000" name="ALERT_IDENTIFIER">}</p>
-     * <p>HTML snippet to inspect: {@code <textarea id="DNB_WLM_RTAlertComment__DNB_WLM_RTAlertCommentBox" name="COMMENT" >Text area value</textarea>}</p>
-     *
-     * @param attribute e.g. text="disabled"
-     * @param fieldName e.g. sectionName="ALERT_IDENTIFIER" or "COMMENT"
-     * @throws Throwable exception
-     */
     @When("^I see html attribute: \"([^\"]*)\" in field: \"([^\"]*)\"$")
     public void iSeeHtmlAttributeInField(String attribute, String fieldName) throws Throwable {
-        String xpath = ".//input[@type='text' or @type='password'][@name='" + fieldName + "'] | .//textarea[@name='" + fieldName + "']";
+        String xpath = ".//input[@type='text' or @type='password'][@name='"
+                + fieldName + "'] | .//textarea[@name='" + fieldName + "']";
         WebElement element = utils.waitForElementVisibility(By.xpath(xpath));
         assertThat(utils.isAttribtuePresent(element, attribute)).isEqualTo(attribute);
     }
 
-    /**
-     * It checks if the given attribute is in the given button. If no the step (scenario) will fail.
-     * <p>HTML snippet to inspect: {@code <input type="hidden" value="WSR181227000000001000" name="ALERT_IDENTIFIER">}</p>
-     * <p>HTML snippet to inspect: {@code <textarea id="DNB_WLM_RTAlertComment__DNB_WLM_RTAlertCommentBox" name="COMMENT" >Text area value</textarea>}</p>
-     *
-     * @param label e.g. label="Update" or "Submit"
-     * @throws Throwable exception
-     */
     @Then("^I see html attribute: disabledButton in button with label: \"([^\"]*)\"$")
     public void iSeeHtmlAttributeInButton(String label) throws Throwable {
         String xpath = ".//a[contains(@class,'disabledButton') and @title='" + label + "']";
@@ -2934,20 +1773,10 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         assertThat(driver.findElement(By.xpath(xpath)).getText().contains(convertedValue));
     }
 
-    /**
-     * It checks if the given text is in the given section. If no the step (scenario) will fail.
-     * The field name  is a name of the database column from the field definition.
-     * <p>HTML snippet to inspect: {@code <input type="hidden" value="WSR181227000000001000" name="ALERT_IDENTIFIER">}</p>
-     * <p>HTML snippet to inspect: {@code <textarea id="DNB_WLM_RTAlertComment__DNB_WLM_RTAlertCommentBox" name="COMMENT" >Text area value</textarea>}</p>
-     *
-     * @param numberOfCharacters e.g. numberOfCharacters =4
-     * @param text               e.g. text="AGNO"
-     * @param value              e.g. value="C2020012901616AGNO"
-     * @param fieldName          e.g. fieldName="CASE_NAME"
-     * @throws Throwable exception
-     */
-    @Then("^I see last: \"([^\"]*)\" characters as text: \"([^\"]*)\" from value: \"([^\"]*)\" in field with name: \"([^\"]*)\"$")
-    public void iSeeLastCharactersAsTextFromValueInSection(int numberOfCharacters, String text, String value, String fieldName) throws Throwable {
+    @Then("^I see last: \"([^\"]*)\" characters as text: \"([^\"]*)\" from value: \"([^\"]*)\" in "
+            + "field with name: \"([^\"]*)\"$")
+    public void iSeeLastCharactersAsTextFromValueInSection(int numberOfCharacters, String text,
+                                                           String value, String fieldName) throws Throwable {
         String xpath = ".//input[@name='" + fieldName + "'] | .//span/input[@name='" + fieldName + "']";
         utils.waitForElementVisibility(By.xpath(xpath));
         String convertedValue = utils.getOrConvertValue(value);
@@ -2956,7 +1785,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         if (convertedValue.length() > numberOfCharacters) {
             lastCharacters = convertedValue.substring(convertedValue.length() - numberOfCharacters);
             if (!driver.findElement(By.xpath(xpath)).getText().contains(text)) {
-                if (!driver.findElement(By.xpath(".//input[@name='" + fieldName + "'] | .//span/input[@name='" + fieldName + "']")).getText().contains(text)) {
+                if (!driver.findElement(By.xpath(".//input[@name='"
+                        + fieldName + "'] | .//span/input[@name='" + fieldName + "']")).getText().contains(text)) {
                     String currentValue = driver.findElement(By.xpath(xpath)).getAttribute("value");
                     currentValue = currentValue.substring(currentValue.length() - numberOfCharacters);
                     assertThat(currentValue).contains(text);
@@ -2965,7 +1795,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         } else {
             lastCharacters = text;
             if (!driver.findElement(By.xpath(xpath)).getText().contains(text)) {
-                if (!driver.findElement(By.xpath(".//input[@name='" + fieldName + "'] | .//span/input[@name='" + fieldName + "']")).getText().contains(text)) {
+                if (!driver.findElement(By.xpath(".//input[@name='"
+                        + fieldName + "'] | .//span/input[@name='" + fieldName + "']")).getText().contains(text)) {
                     String currentValue = driver.findElement(By.xpath(xpath)).getAttribute("value");
                     currentValue = currentValue.substring(currentValue.length() - numberOfCharacters);
                     assertThat(currentValue).contains(text);
@@ -2974,13 +1805,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
-    /**
-     * It searches for WLM alert with given alert identifier.
-     * If no alert will be found then the step and scenario will fail
-     *
-     * @param alertIdentifier e.g. alertIdentifier="A202006021409"
-     * @throws Throwable exception
-     */
     @When("^I go to details of the alert with identifier: \"([^\"]*)\"$")
     public void iGoToAlertDetailsBasedOnAlertID(String alertIdentifier) throws Throwable {
         try {
@@ -3005,12 +1829,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iClickOnLinkInRowInFieldInSectionName("1", "ALERT_IDENTIFIER", "Matching Alerts");
     }
 
-    /**
-     * It searches for WLM alert related to the message with gien ID.
-     *
-     * @param messageID e.g. fieldName="IBOFE11E2DXX103WBK#0#367E2286FFFFE02E#0"
-     * @throws Throwable exception
-     */
     @When("^I search for alert details related to message \"([^\"]*)\"$")
     public void iSearchForPaymentAlertDetailsBasedOnMessageId(String messageID) throws Throwable {
         try {
@@ -3036,35 +1854,21 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
-    /**
-     * It searches for WLM alert related to the message with gien ID.
-     * If found it, the alert ID is stored in the ALERT_IDENTIFIER variable in the replacement container
-     * and open alert details.
-     * If no alert will be found then the step and scenario will fail
-     *
-     * @param messageID e.g. fieldName="IBOFE11E2DXX103WBK#0#367E2286FFFFE02E#0"
-     * @throws Throwable exception
-     */
     @When("^I go to alert details related to message \"([^\"]*)\" and store alert ID in ALERT_IDENTIFIER$")
     public void iGoToPaymentAlertDetailsBasedOnMessageId(String messageID) throws Throwable {
         iSearchForPaymentAlertDetailsBasedOnMessageId(messageID);
-        iStoreValueInFieldInRowInSectionName("ALERT_IDENTIFIER", "1", "Matching Alerts");
-        iClickOnLinkInRowInFieldInSectionName("1", "ALERT_IDENTIFIER", "Matching Alerts");
+        iStoreValueInFieldInRowInSectionName(
+                "ALERT_IDENTIFIER", "1", "Matching Alerts");
+        iClickOnLinkInRowInFieldInSectionName(
+                "1", "ALERT_IDENTIFIER", "Matching Alerts");
     }
 
-    /**
-     * It searches for WLM alert with given alert identifier.
-     * If no alert will be found then the step and scenario will fail
-     *
-     * @throws Throwable exception
-     */
     @When("^I check menu items access of logged user based on assigned roles based on file: \"([^\"]*)\"$")
     public void iCheckUserAccessToMenuBasedOnRole(String templateFile) throws Throwable {
-        PreparedStatement stm = DatabaseConnection.connection.prepareStatement(Queries.getQuery("SELECT_GET_USER_ROLES"));
+        PreparedStatement stm = DatabaseConnection.connection.prepareStatement(Queries
+                .getQuery("SELECT_GET_USER_ROLES"));
         stm.setString(1, utils.getOrConvertValue("[LOGGED_USER]"));
-        // Execute the SQL Query. Store results in ResultSet
         ResultSet rs = stm.executeQuery();
-        // Check if query returns any data
 
         List<String> roles = new ArrayList<String>();
         while (rs.next()) {
@@ -3084,11 +1888,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                     if (!column.equals("MENU_ITEM")) {
                         boolean roleFound = false;
                         for (String role : roles) {
-                            if (role.equals(column))
+                            if (role.equals(column)) {
                                 roleFound = true;
+                            }
                         }
-                        if (!roleFound)
+                        if (!roleFound) {
                             skippedColumns.add(i);
+                        }
                     }
                     i++;
                 }
@@ -3117,7 +1923,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
         String xPathMenuItemLvl1 = ".//ul[@class='dl-menu dd']/li/a";
         String xPathMenuItemLvl2 = "../ul/li/a";
-        //String xPathMenuItemLvl3 = ".//ul[@class='dl-menu dd']/li/a[text()='%1$s']/../ul/li/a";
 
         for (WebElement menuItemLvl1 : driver.findElements(By.xpath(xPathMenuItemLvl1))) {
             String menuItemLvl1Text = menuItemLvl1.getAttribute("textContent");
@@ -3170,7 +1975,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
 
         if (missingMenuItemFromTemplate.size() > 0) {
-            errorMessage += "\nFollowing menu items are not visibile while in template file they are marked as visible:\n";
+            errorMessage += "\nFollowing menu items are not visibile while in template file they are "
+                    + "marked as visible:\n";
             for (String menuItem : missingMenuItemFromTemplate) {
                 errorMessage += menuItem + "\n";
             }
@@ -3185,15 +1991,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         Assert.assertEquals(errorMessage, "");
     }
 
-    /**
-     * It reads all messages from the given file and store its content in the variable MESSAGE_CONTENT in the replacement container.
-     * <p>For more details read this: {@link Utils#getMessagesFileContent(String fileName) getMessagesFileContent(String fileName)}
-     *
-     * </p>
-     *
-     * @param templateFile e.g. fileName="SWIFT_msg_20181228.txt"
-     * @throws Throwable exception
-     */
     @When("^I check WLM RT Alert generation result based on template file: \"([^\"]*)\"$")
     public void iCheckWLMRTAlertGenerationResultBasedOnTemplateFile(String templateFile) throws Throwable {
         String csvFile = "../template_files/" + templateFile;
@@ -3215,7 +2012,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 iEnterValueToTextField("[MESSAGE_CONTENT]", "MESSAGE_TEXT");
                 iWaitHereForSeconds("5");
 
-                PreparedStatement stm = DatabaseConnection.connection.prepareStatement(Queries.getQuery("SELECT_CHECK_IF_ALERT_FOR_MESSAGE_ID_EXIST"));
+                PreparedStatement stm = DatabaseConnection.connection.prepareStatement(Queries
+                        .getQuery("SELECT_CHECK_IF_ALERT_FOR_MESSAGE_ID_EXIST"));
                 stm.setString(1, utils.getOrConvertValue(fileRow.get(1)));
                 // Execute the SQL Query. Store results in ResultSet
                 ResultSet rs = stm.executeQuery();

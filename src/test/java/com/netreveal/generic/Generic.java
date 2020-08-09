@@ -14,14 +14,15 @@ public class Generic {
 
     }
 
-    public void iClickOnLinkInRowInFieldInSection(WebElement section, String fieldName, String rowNumber) throws Throwable {
+    public void iClickOnLinkInRowInFieldInSection(WebElement section, String fieldName, String rowNumber)
+            throws Throwable {
         int finalRowNumber = utils.getRowNumber(rowNumber);
-        // there are two types of lists with different header so need to handle both with xpath
         String xpathRows = utils.getLocatorPropValue("XPATH_TABLE_ROWS");
         utils.waitForElementVisibility(By.xpath(xpathRows));
         assertThat(section.findElements(By.xpath(xpathRows)).size()).isAtLeast(finalRowNumber);
         WebElement row = section.findElements(By.xpath(xpathRows)).get(finalRowNumber - 1);
-        row.findElement(By.xpath(String.format(utils.getLocatorPropValue("XPATH_TABLE_COLUMN_CELL_LINK"),fieldName))).click();
+        row.findElement(By.xpath(String.format(
+                utils.getLocatorPropValue("XPATH_TABLE_COLUMN_CELL_LINK"), fieldName))).click();
     }
 
     public void iClickOnSelectRowCheckBoXInRowInSection(WebElement section, String rowNumber) throws Throwable {

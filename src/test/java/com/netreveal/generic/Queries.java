@@ -13,11 +13,11 @@ public class Queries {
     protected static final Logger log = LoggerFactory.getLogger(Queries.class);
     private static Properties props = new Properties();
 
-    public static Properties getQueries() throws SQLException,IOException {
+    public static Properties getQueries() throws SQLException, IOException {
 
         InputStream is = Queries.class.getClassLoader().getResourceAsStream("queries.properties");
 
-        if (is == null){
+        if (is == null) {
             throw new SQLException("Unable to load property file: queries.propertie");
         } else {
             props.load(is);
@@ -25,7 +25,7 @@ public class Queries {
 
         is = Queries.class.getClassLoader().getResourceAsStream("project_queries.properties");
 
-        if (is == null){
+        if (is == null) {
             log.info("File project_queries.properties was not found. Using only generic queries.");
         } else {
             props.load(is);
@@ -34,7 +34,7 @@ public class Queries {
         return props;
     }
 
-    public static String getQuery(String query) throws SQLException, IOException{
+    public static String getQuery(String query) throws SQLException, IOException {
         return getQueries().getProperty(query);
     }
 
