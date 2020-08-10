@@ -6,6 +6,7 @@ import com.google.common.collect.Maps;
 import com.ibm.msg.client.jms.JmsConnectionFactory;
 import com.ibm.msg.client.jms.JmsFactoryFactory;
 import com.ibm.msg.client.wmq.WMQConstants;
+import com.util.Config;
 import net.lingala.zip4j.core.ZipFile;
 import net.lingala.zip4j.exception.ZipException;
 import net.schmizz.sshj.SSHClient;
@@ -21,14 +22,6 @@ import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
-import java.io.*;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.time.LocalDate;
-import java.util.*;
-import java.util.NoSuchElementException;
-import java.util.stream.Collectors;
 import javax.jms.*;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
@@ -40,6 +33,16 @@ import javax.xml.transform.stream.StreamResult;
 import javax.xml.xpath.XPath;
 import javax.xml.xpath.XPathConstants;
 import javax.xml.xpath.XPathFactory;
+import java.io.*;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.*;
+import java.util.NoSuchElementException;
+import java.util.function.Predicate;
+import java.util.stream.Collectors;
 
 import static com.util.Config.getNordeaQaPassword;
 import static com.util.Config.getNordeaQaUsername;
@@ -47,9 +50,8 @@ import static java.lang.Thread.sleep;
 
 public class Utils extends BasePage<Utils> {
 
-    private Waits waits = new Waits();
-
     private Hashtable<String, String> replacementContainer = new Hashtable<>();
+    private Waits waits = new Waits();
 
     public static String prepareListToSqlInStatement(List<String> list) {
         return String.format("('%s')", String.join("','", list));
@@ -304,25 +306,19 @@ public class Utils extends BasePage<Utils> {
 
     private JmsConnectionFactory prepareJMSCF() throws Throwable {
         // Create variables for the connection to MQ
-        String HOST = getPropertyValue("MQ_HOST_NAME"); // Host name or IP address
-        int PORT = Integer.parseInt(getPropertyValue("MQ_PORT")); // Listener port for your queue manager
-        String channel = "SYSTEM.ADMIN.SVRCONN"; // Channel name
-        String qmgr = getPropertyValue("MQ_MANAGER_NAME"); // Queue manager name
-        String appUser = getPropertyValue("MQ_USER"); // User name that application uses to connect to MQ
-        String appPassword = getPropertyValue("MQ_PASSW"); // Password that the application uses
         // Create a connection factory
         JmsFactoryFactory ff = JmsFactoryFactory.getInstance(WMQConstants.WMQ_PROVIDER);
         JmsConnectionFactory cf = ff.createConnectionFactory();
         // Set the properties
-        cf.setStringProperty(WMQConstants.WMQ_HOST_NAME, HOST);
-        cf.setIntProperty(WMQConstants.WMQ_PORT, PORT);
-        cf.setStringProperty(WMQConstants.WMQ_CHANNEL, channel);
+        cf.setStringProperty(WMQConstants.WMQ_HOST_NAME, Config.getMqHostname());
+        cf.setIntProperty(WMQConstants.WMQ_PORT, Config.getMqPort());
+        cf.setStringProperty(WMQConstants.WMQ_CHANNEL, Config.getMqChannel());
         cf.setIntProperty(WMQConstants.WMQ_CONNECTION_MODE, WMQConstants.WMQ_CM_CLIENT);
-        cf.setStringProperty(WMQConstants.WMQ_QUEUE_MANAGER, qmgr);
+        cf.setStringProperty(WMQConstants.WMQ_QUEUE_MANAGER, Config.getMqManager());
         cf.setStringProperty(WMQConstants.WMQ_APPLICATIONNAME, "Simple BEAST(JMS)");
         cf.setBooleanProperty(WMQConstants.USER_AUTHENTICATION_MQCSP, true);
-        cf.setStringProperty(WMQConstants.USERID, appUser);
-        cf.setStringProperty(WMQConstants.PASSWORD, appPassword);
+        cf.setStringProperty(WMQConstants.USERID, Config.getMqUsername());
+        cf.setStringProperty(WMQConstants.PASSWORD, Config.getMqPassword());
         return cf;
     }
 
@@ -330,7 +326,23 @@ public class Utils extends BasePage<Utils> {
         JMSContext context = prepareJMSCF().createContext();
         Destination destination = context.createQueue("queue:///" + queueName);
         JMSConsumer consumer = context.createConsumer(destination); // autoclosable
-        return consumer.receiveBody(String.class, 5000);
+        return consumer.receiveBody(String.class, 50000);
+    }
+
+    public String getMsgFromQueue(String queueName, String messageId) throws Throwable {
+        JMSContext context = prepareJMSCF().createContext();
+        QueueBrowser qb = context.createBrowser(context.createQueue("queue:///" + queueName));
+        Enumeration e = qb.getEnumeration();
+        String msgContent = "";
+        while (e.hasMoreElements()) {
+            TextMessage message = (TextMessage) e.nextElement();
+            if (message.getText().contains(messageId)) {
+                msgContent = message.getText();
+                System.out.println(msgContent);
+                break;
+            }
+        }
+        return msgContent;
     }
 
     public void putMsgToQueue(String queueName, String msgText) throws Throwable {
@@ -603,5 +615,50 @@ public class Utils extends BasePage<Utils> {
 
     public boolean containsName(final List<WebElement> list, final String name) {
         return list.stream().anyMatch(o -> o.getText().contains(name));
+    }
+
+    public List<String> getDropdownOptionsAsStrings(WebElement dropdown, Predicate<String> predicate) {
+        waits.waitForElementToBeClickable(dropdown);
+        return new Select(dropdown).getOptions()
+                .stream()
+                .map(WebElement::getText)
+                .filter(predicate)
+                .collect(Collectors.toList());
+    }
+
+    public List<String> getDropdownOptionsAsStrings(WebElement dropdown) {
+        waits.waitForElementToBeClickable(dropdown);
+        return new Select(dropdown).getOptions()
+                .stream()
+                .map(WebElement::getText)
+                .collect(Collectors.toList());
+    }
+
+    public void openNewBrowserTab() {
+        JavascriptExecutor jse = (JavascriptExecutor) driver;
+        jse.executeScript("window.open()");
+    }
+
+    public void switchToTab(int tab) {
+        ArrayList<String> tabs = new ArrayList<>(driver.getWindowHandles());
+        driver.switchTo().window(tabs.get(tab));
+    }
+
+    public void closeTab() {
+        driver.close();
+    }
+
+    public List<String> getListOfWebElementText(List<WebElement> l) {
+        return l.stream().map(WebElement::getText).collect(Collectors.toList());
+    }
+
+    public List<String> getDatesInAscOrder(List<WebElement> dates, String pattern) {
+        waits.waitForElementVisibility(dates.get(0));
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern(pattern);
+        return dates.stream()
+                .map(x -> LocalDate.parse(x.getText(), formatter))
+                .sorted()
+                .map(formatter::format)
+                .collect(Collectors.toList());
     }
 }

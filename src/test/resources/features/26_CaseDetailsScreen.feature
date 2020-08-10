@@ -258,6 +258,7 @@ Feature: 26 Case Details Screen
     And I provide and submit a search criteria on EIM Search Subjects screen:
       | field         | value    |
       | Customer Type | Personal |
+      | Subject Type  | Customer |
     And I save first matched customer name on EIM Search Subjects screen
     And I select first matched customer and save its id on EIM Search Subjects screen
     Then I assert that the customer with saved name is linked to case on Case Details screen
@@ -351,6 +352,7 @@ Feature: 26 Case Details Screen
     Then I assert that I see "CFG-20009 - Workflow action completed" success message
     And I assert that the case is in status "Under Investigation" on Case Details screen
     When In Key Actions section I click on "Create Disclosure" button on Case Details screen
+    And I click on link with text: "Continue"
     And I create disclosure with following data on Create Disclosure screen:
       | field                     | value               |
       | Script                    | Case Narrative      |
@@ -457,10 +459,12 @@ Feature: 26 Case Details Screen
       | Disclosure ID |
       | Date Created  |
       | Date Filed    |
+      | Customer Name |
       | Created By    |
       | Status        |
       | Last Updated  |
       | Form          |
+      | Action        |
     And I am on Main Menu
     And I log out
 

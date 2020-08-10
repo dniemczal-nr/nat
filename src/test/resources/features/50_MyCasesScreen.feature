@@ -134,3 +134,93 @@ Feature: 50 My Cases Screen
       | Shared                             |
     And I am on Main Menu
     And I log out
+
+  @ignore
+  @50-3
+  @Positive
+  @TSSL1Investigator
+  @ignore
+  @NetReveal
+  @P1
+  Scenario Outline: 50-3 Verify that <User> can see only <Options> in Type/Subtype dropdown on My Cases screen
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Cases->My Active Cases"
+    Then I assert that "<Options>" options are available on Type/Sub-Type dropdown on My Cases screen
+    And I am on Main Menu
+    And I log out
+
+  @EBE000320-1630
+    Examples:
+      | User                         | Options                |
+      | TSS L1 Investigator          | Filtering Transactions |
+      | TSS L1 Trainee               | Filtering Transactions |
+      | TSS L2 Investigator          | Filtering Transactions |
+      | TSS L2 Trainee               | Filtering Transactions |
+      | TSS L3 Fraud Investigator    | Filtering Transactions |
+      | TSS L3 Sanction Investigator | Filtering Transactions |
+      | TSS L3 Fraud Trainee         | Filtering Transactions |
+      | TSS L3 Sanction Trainee      | Filtering Transactions |
+
+  @EBE000320-1652
+    Examples:
+      | User                                          | Options                |
+      | TSS L1 Investigator DK group                  | Filtering Transactions |
+      | TSS L1 Trainee DK group                       | Filtering Transactions |
+      | TSS L2 Investigator DK group                  | Filtering Transactions |
+      | TSS L2 Trainee DK group                       | Filtering Transactions |
+      | Fraud Response Unit Investigator DK group     | Filtering Transactions |
+      | Sanctions Response Unit Investigator DK group | Filtering Transactions |
+      | TSS L3 Fraud Trainee DK group                 | Filtering Transactions |
+      | TSS L3 Sanction Trainee DK group              | Filtering Transactions |
+
+  @ignore
+  @50-4
+  @Screens
+  @Visibility
+  @Positive
+  @Functional
+  @NetReveal
+  @P2
+  Scenario Outline: Verify that <User> can open case from My Cases screen
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Cases->Create Case"
+    And I create a new case with the following data:
+      | field             | value                  |
+      | Name              | [Test Case]            |
+      | Description       | Description            |
+      | Type/Sub-Type     | Filtering Transactions |
+      | Organization Unit | <Org unit>             |
+    And I am on Main Menu
+    And I open menu item: "My Work->My Cases->My Active Cases"
+    And I open the first not locked case from the search results list on My Cases screen
+    Then I assert that I do not see any error or warning message
+    And I am on Main Menu
+    And I log out
+
+  @EBE000320-1630
+    Examples:
+      | User                         | Org unit            |
+      | TSS L1 Investigator          | Nordea Bank Denmark |
+      | TSS L1 Trainee               | Nordea Bank Denmark |
+      | TSS L2 Investigator          | Nordea Bank Denmark |
+      | TSS L2 Trainee               | Nordea Bank Denmark |
+      | TSS L3 Sanction Investigator | Nordea Bank Denmark |
+      | TSS L3 Fraud Investigator    | Nordea Bank Denmark |
+      | TSS L3 Sanction Trainee      | Nordea Bank Denmark |
+      | TSS L3 Fraud Trainee         | Nordea Bank Denmark |
+
+  @EBE000320-1652
+    Examples:
+      | User                                          | Org unit             |
+      | TSS L1 Investigator DK group                  | Nordea Bank Denmark  |
+      | TSS L1 Trainee DK group                       | Nordea Bank Denmark  |
+      | TSS L2 Investigator DK group                  | Nordea Bank Denmark  |
+      | TSS L2 Trainee DK group                       | Nordea Bank Denmark  |
+      | Sanctions Response Unit Investigator DK group | Nordea Bank Denmark  |
+      | Fraud Response Unit Investigator DK group     | Nordea Bank Denmark  |
+      | TSS L3 Sanction Trainee DK group              | Nordea Bank Denmark  |
+      | TSS L3 Fraud Trainee DK group                 | Nordea Bank Denmark  |
+      | International Units Investigator GB group     | Nordea Bank London   |
+      | International Units Investigator CN group     | Nordea Bank Shanghai |

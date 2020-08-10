@@ -1,12 +1,28 @@
 package com.netreveal.support.pages;
 
 public class EimSearchSubjects {
+    private String associatedPartyName = "";
+    private String counterpartName = "";
+    private String customerName = "";
     private String customerType = "";
+    private SubjectType subjectType;
 
     public void setValues(String field, String value) {
         switch (field) {
             case "Customer Type":
                 customerType = value;
+                break;
+            case "Associated Party Name":
+                associatedPartyName = value;
+                break;
+            case "Customer Name":
+                customerName = value;
+                break;
+            case "Counterparty Name":
+                counterpartName = value;
+                break;
+            case "Subject Type":
+                setSubjectType(value);
                 break;
             default:
                 break;
@@ -15,5 +31,43 @@ public class EimSearchSubjects {
 
     public String getCustomerType() {
         return customerType;
+    }
+
+    public String getAssociatedPartyName() {
+        return associatedPartyName;
+    }
+
+    public String getCustomerName() {
+        return customerName;
+    }
+
+    public String getCounterpartName() {
+        return counterpartName;
+    }
+
+    public SubjectType getSubjectType() {
+        return subjectType;
+    }
+
+    private void setSubjectType(String type) {
+        switch (type) {
+            case "Customer":
+                subjectType = SubjectType.customer;
+                break;
+            case "Associated Party":
+                subjectType = SubjectType.associatedParty;
+                break;
+            case "Counter Party":
+                subjectType = SubjectType.counterparty;
+                break;
+            default:
+                break;
+        }
+    }
+
+    public enum SubjectType {
+        customer,
+        associatedParty,
+        counterparty
     }
 }

@@ -90,7 +90,8 @@ public class ManageSubscribersPage extends CommonNetRevealPage<ManageSubscribers
             } else {
                 if (driver.findElement(By.xpath(sCandidateQueuesTableXpath + "//tr[" + rowNum + "]//td[2]")).getText()
                         .equals(queueName)) {
-                    driver.findElement(By.xpath(sCandidateQueuesTableXpath + "//tr[" + rowNum + "]//td[1]")).click();
+                    driver.findElement(By.xpath(sCandidateQueuesTableXpath + "//tr[" + rowNum + "]//td[1]//input"))
+                            .click();
                     subscribeButton.click();
                     break;
                 } else {
@@ -111,7 +112,8 @@ public class ManageSubscribersPage extends CommonNetRevealPage<ManageSubscribers
             } else {
                 if (driver.findElement(By.xpath(sSubscribedQueuesTableXpath + "//tr[" + rowNum + "]//td[2]")).getText()
                         .equals(queueName)) {
-                    driver.findElement(By.xpath(sSubscribedQueuesTableXpath + "//tr[" + rowNum + "]//td[1]")).click();
+                    driver.findElement(By.xpath(sSubscribedQueuesTableXpath + "//tr[" + rowNum + "]//td[1]//input"))
+                            .click();
                     unsubscribeButton.click();
                     break;
                 } else {
