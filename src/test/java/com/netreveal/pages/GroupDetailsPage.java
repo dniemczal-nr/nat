@@ -99,7 +99,6 @@ public class GroupDetailsPage extends CommonNetRevealPage<GroupDetailsPage> {
     public List<Map<String, String>> getCommonRowsInRolesTable(List<Map<String, String>> expected) {
         waits.waitForElementVisibility(rolesTableBody);
         List<Map<String, String>> matchesTable = Utils.getMapsFromTable(rolesTableBody, rolesTableHeadRow);
-        System.out.println(matchesTable);
         return utils.getCommonRowsFromTwoMapLists(matchesTable, expected);
     }
 }

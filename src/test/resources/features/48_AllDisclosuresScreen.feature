@@ -78,7 +78,7 @@ Feature: 48 All Disclosures Screen
   @ignore
   @NetReveal
   @P2
-  Scenario Outline: 48-2 Verify that Filled By input field filters data in matching disclosures section on All Disclosures screen
+  Scenario Outline: 48-2 Verify that Filed By input field filters data in matching disclosures section on All Disclosures screen
     When I log into NetReveal as "<login>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Disclosures"

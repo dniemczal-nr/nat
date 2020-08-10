@@ -185,3 +185,5 @@ Feature: 38 Pending Disclosures Screen
     And I am on Main Menu
     And I open menu item: "My Work->My Disclosures->Pending"
     Then I assert that I see that disclosures are in asc order by "Date Created" column on My Pending Disclosures
+    And I am on Main Menu
+    And I log out

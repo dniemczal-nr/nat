@@ -118,55 +118,55 @@ public class Constants {
     public static final String sUserDataSepaL3SanctionTraineePassword = "userDataSepaL3SanctionTraineePassword";
     public static final String sUserDataSepaL3FraudTraineeUsername = "userDataSepaL3FraudTraineeUsername";
     public static final String sUserDataSepaL3FraudTraineePassword = "userDataSepaL3FraudTraineePassword";
-    public static final String sUserDataSepaL1InvestigatorDKUsername = "userDataSepaL1InvestigatorDKUsername";
-    public static final String sUserDataSepaL1InvestigatorDKPassword = "userDataSepaL1InvestigatorDKPassword";
-    public static final String sUserDataSepaL1SupervisorDKUsername = "userDataSepaL1SupervisorDKUsername";
-    public static final String sUserDataSepaL1SupervisorDKPassword = "userDataSepaL1SupervisorDKPassword";
-    public static final String sUserDataSepaL1TraineeDKUsername = "userDataSepaL1TraineeDKUsername";
-    public static final String sUserDataSepaL1TraineeDKPassword = "userDataSepaL1TraineeDKPassword";
-    public static final String sUserDataSepaL2InvestigatorDKUsername = "userDataSepaL2InvestigatorDKUsername";
-    public static final String sUserDataSepaL2InvestigatorDKPassword = "userDataSepaL2InvestigatorDKPassword";
-    public static final String sUserDataSepaL2SupervisorDKUsername = "userDataSepaL2SupervisorDKUsername";
-    public static final String sUserDataSepaL2SupervisorDKPassword = "userDataSepaL2SupervisorDKPassword";
-    public static final String sUserDataSepaL2TraineeDKUsername = "userDataSepaL2TraineeDKUsername";
-    public static final String sUserDataSepaL2TraineeDKPassword = "userDataSepaL2TraineeDKPassword";
-    public static final String sUserDataSepaL3SanctionInvestigatorDKUsername =
-            "userDataSepaL3SanctionInvestigatorDKUsername";
-    public static final String sUserDataSepaL3SanctionInvestigatorDKPassword =
-            "userDataSepaL3SanctionInvestigatorDKPassword";
-    public static final String sUserDataSepaL3FraudInvestigatorDKUsername = "userDataSepaL3FraudInvestigatorDKUsername";
-    public static final String sUserDataSepaL3FraudInvestigatorDKPassword = "userDataSepaL3FraudInvestigatorDKPassword";
-    public static final String sUserDataSepaL3SupervisorDKUsername = "userDataSepaL3SupervisorDKUsername";
-    public static final String sUserDataSepaL3SupervisorDKPassword = "userDataSepaL3SupervisorDKPassword";
-    public static final String sUserDataSepaL3SanctionTraineeDKUsername = "userDataSepaL3SanctionTraineeDKUsername";
-    public static final String sUserDataSepaL3SanctionTraineeDKPassword = "userDataSepaL3SanctionTraineeDKPassword";
-    public static final String sUserDataSepaL3FraudTraineeDKUsername = "userDataSepaL3FraudTraineeDKUsername";
-    public static final String sUserDataSepaL3FraudTraineeDKPassword = "userDataSepaL3FraudTraineeDKPassword";
-    public static final String sUserDataInternationUnitsInvestigatorGBUsername =
-            "userDataInternationUnitsInvestigatorGBUsername";
-    public static final String sUserDataInternationUnitsInvestigatorGBPassword =
-            "userDataInternationUnitsInvestigatorGBPassword";
-    public static final String sUserDataInternationUnitsInvestigatorCNUsername =
-            "userDataInternationUnitsInvestigatorCNUsername";
-    public static final String sUserDataInternationUnitsInvestigatorCNPassword =
-            "userDataInternationUnitsInvestigatorCNPassword";
+    public static final String sUserDataSepaL1InvestigatorDKUsername = "userDataSepaL1InvestigatorDkUsername";
+    public static final String sUserDataSepaL1InvestigatorDKPassword = "userDataSepaL1InvestigatorDkPassword";
+    public static final String sUserDataSepaL1SupervisorDKUsername = "userDataSepaL1SupervisorDkUsername";
+    public static final String sUserDataSepaL1SupervisorDKPassword = "userDataSepaL1SupervisorDkPassword";
+    public static final String sUserDataSepaL1TraineeDKUsername = "userDataSepaL1TraineeDkUsername";
+    public static final String sUserDataSepaL1TraineeDKPassword = "userDataSepaL1TraineeDkPassword";
+    public static final String sUserDataSepaL2InvestigatorDKUsername = "userDataSepaL2InvestigatorDkUsername";
+    public static final String sUserDataSepaL2InvestigatorDKPassword = "userDataSepaL2InvestigatorDkPassword";
+    public static final String sUserDataSepaL2SupervisorDKUsername = "userDataSepaL2SupervisorDkUsername";
+    public static final String sUserDataSepaL2SupervisorDKPassword = "userDataSepaL2SupervisorDkPassword";
+    public static final String sUserDataSepaL2TraineeDKUsername = "userDataSepaL2TraineeDkUsername";
+    public static final String sUserDataSepaL2TraineeDKPassword = "userDataSepaL2TraineeDkPassword";
+    public static final String sUserDataSepaL3SanctionInvestigatorDkUsername =
+            "userDataSepaL3SanctionInvestigatorDkUsername";
+    public static final String sUserDataSepaL3SanctionInvestigatorDkPassword =
+            "userDataSepaL3SanctionInvestigatorDkPassword";
+    public static final String sUserDataSepaL3FraudInvestigatorDkUsername = "userDataSepaL3FraudInvestigatorDkUsername";
+    public static final String sUserDataSepaL3FraudInvestigatorDkPassword = "userDataSepaL3FraudInvestigatorDkPassword";
+    public static final String sUserDataSepaL3SupervisorDkUsername = "userDataSepaL3SupervisorDkUsername";
+    public static final String sUserDataSepaL3SupervisorDkPassword = "userDataSepaL3SupervisorDkPassword";
+    public static final String sUserDataSepaL3SanctionTraineeDkUsername = "userDataSepaL3SanctionTraineeDkUsername";
+    public static final String sUserDataSepaL3SanctionTraineeDkPassword = "userDataSepaL3SanctionTraineeDkPassword";
+    public static final String sUserDataSepaL3FraudTraineeDkUsername = "userDataSepaL3FraudTraineeDkUsername";
+    public static final String sUserDataSepaL3FraudTraineeDkPassword = "userDataSepaL3FraudTraineeDkPassword";
+    public static final String sUserDataInternationUnitsInvestigatorGbUsername =
+            "userDataInternationUnitsInvestigatorGbUsername";
+    public static final String sUserDataInternationUnitsInvestigatorGbPassword =
+            "userDataInternationUnitsInvestigatorGbPassword";
+    public static final String sUserDataInternationUnitsInvestigatorCnUsername =
+            "userDataInternationUnitsInvestigatorCnUsername";
+    public static final String sUserDataInternationUnitsInvestigatorCnPassword =
+            "userDataInternationUnitsInvestigatorCnPassword";
 
     public static final String sUserDataWlmManualScreeningUsername = "userDataWlmManualScreeningUsername";
     public static final String sUserDataWlmManualScreeningPassword = "userDataWlmManualScreeningPassword";
-    public static final String sUserDataWachlistAdministratorUsername = "userDataWachlistAdministratorUsername";
-    public static final String sUserDataWachlistAdministratorPassword = "userDataWachlistAdministratorPassword";
+    public static final String sUserDataWatchlistAdministratorUsername = "userDataWatchlistAdministratorUsername";
+    public static final String sUserDataWatchlistAdministratorPassword = "userDataWatchlistAdministratorPassword";
     public static final String sUserDataMatchExclusionAdministratorUsername =
             "userDataMatchExclusionAdministratorUsername";
     public static final String sUserDataMatchExclusionAdministratorPassword =
             "userDataMatchExclusionAdministratorPassword";
-    public static final String sUserDataWLMScreeningAdministratorUsername =
-            "userDataWLMScreeningAdministratorUsername";
-    public static final String sUserDataWLMScreeningAdministratorPassword =
-            "userDataWLMScreeningAdministratorPassword";
-    public static final String sUserWLMAlertInvestigationAdministratorUsername =
-            "userWLMAlertInvestigationAdministratorUsername";
-    public static final String sUserWLMAlertInvestigationAdministratorPassword =
-            "userWLMAlertInvestigationAdministratorPassword";
+    public static final String sUserDataWlmScreeningAdministratorUsername =
+            "userDataWlmScreeningAdministratorUsername";
+    public static final String sUserDataWlmScreeningAdministratorPassword =
+            "userDataWlmScreeningAdministratorPassword";
+    public static final String sUserWlmAlertInvestigationAdministratorUsername =
+            "userWlmAlertInvestigationAdministratorUsername";
+    public static final String sUserWlmAlertInvestigationAdministratorPassword =
+            "userWlmAlertInvestigationAdministratorPassword";
 
     public static final String sQueriesPath = "/com/netreveal/support/queries/";
     public static final String sMqUsername = "MqUsername";

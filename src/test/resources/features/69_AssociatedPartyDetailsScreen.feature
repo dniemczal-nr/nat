@@ -24,6 +24,8 @@ Feature: 69 Associated Parties Details Screen
       | Subject Type          | Associated Party |
     And I select first matched associated party on EIM Search Subjects screen
     Then I assert that I do not see any error or warning message
+    And I am on Main Menu
+    And I log out
 
   @EBE000320-1630
     Examples:
@@ -32,7 +34,7 @@ Feature: 69 Associated Parties Details Screen
       | TSS L2 Trainee               |
       | TSS L3 Sanction Investigator |
       | TSS L3 Fraud Investigator    |
-      | TSS L3 Sanction Trainee     |
+      | TSS L3 Sanction Trainee      |
       | TSS L3 Fraud Trainee         |
 
   @EBE000320-1652

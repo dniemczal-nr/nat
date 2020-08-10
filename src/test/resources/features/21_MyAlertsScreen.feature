@@ -850,6 +850,8 @@ Feature: 21 My Alerts Screen
       | Ultimate Debtor Private Issuer against Location ISO                               |
       | Ultimate Debtor Private Issuer against Location Name                              |
       | Ultimate Debtor Town Name against Location Name                                   |
+    And I am on Main Menu
+    And I log out
 
   @ignore
   @22-21
@@ -876,6 +878,8 @@ Feature: 21 My Alerts Screen
     And I provide and submit a search criteria on My Alerts screen:
       | field | value |
     Then I assert that I see at least one alert in Matching Alerts section on My Alerts screen
+    And I am on Main Menu
+    And I log out
     Examples:
       | Check Name                                              |
       | Creditor Agent BIC against Global Sanctions Entity BIC6 |

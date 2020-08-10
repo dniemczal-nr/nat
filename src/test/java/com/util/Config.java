@@ -440,67 +440,67 @@ public class Config {
     }
 
     public static String getUserDataSepaL3SanctionInvestigatorDkUsername() {
-        return getProperty(sUserDataSepaL3SanctionInvestigatorDKUsername, false);
+        return getProperty(sUserDataSepaL3SanctionInvestigatorDkUsername, false);
     }
 
     public static String getUserDataSepaL3SanctionInvestigatorDkPassword() {
-        return getProperty(sUserDataSepaL3SanctionInvestigatorDKPassword, false);
+        return getProperty(sUserDataSepaL3SanctionInvestigatorDkPassword, false);
     }
 
     public static String getUserDataSepaL3FraudInvestigatorDkUsername() {
-        return getProperty(sUserDataSepaL3FraudInvestigatorDKUsername, false);
+        return getProperty(sUserDataSepaL3FraudInvestigatorDkUsername, false);
     }
 
     public static String getUserDataSepaL3FraudInvestigatorDkPassword() {
-        return getProperty(sUserDataSepaL3FraudInvestigatorDKPassword, false);
+        return getProperty(sUserDataSepaL3FraudInvestigatorDkPassword, false);
     }
 
     public static String getUserDataSepaL3SupervisorDkUsername() {
-        return getProperty(sUserDataSepaL3SupervisorDKUsername, false);
+        return getProperty(sUserDataSepaL3SupervisorDkUsername, false);
     }
 
     public static String getUserDataSepaL3SupervisorDkPassword() {
-        return getProperty(sUserDataSepaL3SupervisorDKPassword, false);
+        return getProperty(sUserDataSepaL3SupervisorDkPassword, false);
     }
 
     public static String getUserDataSepaL3SanctionTraineeDkUsername() {
-        return getProperty(sUserDataSepaL3SanctionTraineeDKUsername, false);
+        return getProperty(sUserDataSepaL3SanctionTraineeDkUsername, false);
     }
 
     public static String getUserDataSepaL3SanctionTraineeDkPassword() {
-        return getProperty(sUserDataSepaL3SanctionTraineeDKPassword, false);
+        return getProperty(sUserDataSepaL3SanctionTraineeDkPassword, false);
     }
 
     public static String getUserDataSepaL3FraudTraineeDkUsername() {
-        return getProperty(sUserDataSepaL3FraudTraineeDKUsername, false);
+        return getProperty(sUserDataSepaL3FraudTraineeDkUsername, false);
     }
 
     public static String getUserDataSepaL3FraudTraineeDkPassword() {
-        return getProperty(sUserDataSepaL3FraudTraineeDKPassword, false);
+        return getProperty(sUserDataSepaL3FraudTraineeDkPassword, false);
     }
 
     public static String getUserDataInternationUnitsInvestigatorGbUsername() {
-        return getProperty(sUserDataInternationUnitsInvestigatorGBUsername, false);
+        return getProperty(sUserDataInternationUnitsInvestigatorGbUsername, false);
     }
 
     public static String getUserDataInternationUnitsInvestigatorGbPassword() {
-        return getProperty(sUserDataInternationUnitsInvestigatorGBPassword, false);
+        return getProperty(sUserDataInternationUnitsInvestigatorGbPassword, false);
     }
 
     public static String getUserDataInternationUnitsInvestigatorCnUsername() {
-        return getProperty(sUserDataInternationUnitsInvestigatorCNUsername, false);
+        return getProperty(sUserDataInternationUnitsInvestigatorCnUsername, false);
     }
 
     public static String getUserDataInternationUnitsInvestigatorCnPassword() {
-        return getProperty(sUserDataInternationUnitsInvestigatorCNPassword, false);
+        return getProperty(sUserDataInternationUnitsInvestigatorCnPassword, false);
     }
 
-    public static String getUserDataWachlistAdministratorUsername() {
-        return getProperty(sUserDataWachlistAdministratorUsername, false);
+    public static String getUserDataWatchlistAdministratorUsername() {
+        return getProperty(sUserDataWatchlistAdministratorUsername, false);
     }
 
-    public static String getUserDataWachlistAdministratorPassword() {
-        return getProperty(sUserDataWachlistAdministratorPassword, false);
+    public static String getUserDataWatchlistAdministratorPassword() {
+        return getProperty(sUserDataWatchlistAdministratorPassword, false);
     }
 
     public static String getUserDataMatchExclusionAdministratorUsername() {
@@ -511,27 +511,27 @@ public class Config {
         return getProperty(sUserDataMatchExclusionAdministratorPassword, false);
     }
 
-    public static String getUserDataWLMScreeningAdministratorUsername() {
-        return getProperty(sUserDataWLMScreeningAdministratorUsername, false);
+    public static String getUserDataWlmScreeningAdministratorUsername() {
+        return getProperty(sUserDataWlmScreeningAdministratorUsername, false);
     }
 
-    public static String getUserDataWLMScreeningAdministratorPassword() {
-        return getProperty(sUserDataWLMScreeningAdministratorPassword, false);
+    public static String getUserDataWlmScreeningAdministratorPassword() {
+        return getProperty(sUserDataWlmScreeningAdministratorPassword, false);
     }
 
-    public static String getUserWLMAlertInvestigationAdministratorUsername() {
-        return getProperty(sUserWLMAlertInvestigationAdministratorUsername, false);
+    public static String getUserWlmAlertInvestigationAdministratorUsername() {
+        return getProperty(sUserWlmAlertInvestigationAdministratorUsername, false);
     }
 
-    public static String getUserWLMAlertInvestigationAdministratorPassword() {
-        return getProperty(sUserWLMAlertInvestigationAdministratorPassword, false);
+    public static String getUserWlmAlertInvestigationAdministratorPassword() {
+        return getProperty(sUserWlmAlertInvestigationAdministratorPassword, false);
     }
 
-    public static String getUserWLMManualScreeningUsername() {
+    public static String getUserWlmManualScreeningUsername() {
         return getProperty(sUserDataWlmManualScreeningUsername, false);
     }
 
-    public static String getUserWLMManualScreeningPassword() {
+    public static String getUserWlmManualScreeningPassword() {
         return getProperty(sUserDataWlmManualScreeningPassword, false);
     }
 

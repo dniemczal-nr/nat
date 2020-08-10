@@ -61,7 +61,6 @@ Feature: 42 Customer Details Screen
     And I am on Main Menu
     And I log out
 
-
   @ignore
   @42-2
   @Screens
@@ -79,6 +78,8 @@ Feature: 42 Customer Details Screen
       | Subject Type  | Customer |
     And I select first matched customer and save its id on EIM Search Subjects screen
     Then I assert that I do not see any error or warning message
+    And I am on Main Menu
+    And I log out
 
   @42-2-1
     Examples:

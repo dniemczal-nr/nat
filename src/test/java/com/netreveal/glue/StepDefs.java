@@ -3080,7 +3080,7 @@ public class StepDefs {
     }
 
     @When("^I choose first matched user on EIM Search User screen$")
-    public void iChooseFirstMatchedUserOnEIMSearchUserScreen() {
+    public void iChooseFirstMatchedUserOnEimSearchUserScreen() {
         searchEimUserPage = SearchEimUserPage.initSearchEimUser();
         searchEimUserPage.chooseFirstMatchedUser();
     }
@@ -3431,13 +3431,13 @@ public class StepDefs {
     }
 
     @When("^I send \"(.*)\" file from SVN to queue \"(.*)\"$")
-    public void iSendFileFromSVNToQueue(String filename, String qName)
+    public void iSendFileFromSvnToQueue(String filename, String qName)
             throws Throwable {
         SvnClient svnClient = new SvnClient();
         new Utils().putMsgToQueue(qName, svnClient.getMessageFromFileFromSvn(filename));
     }
 
-    @Then("^I assert that content of message with id \"(.*)\" contains \"([^\"]*)\"$")
+    @Then("^I assert that content of message with id \"(.*)\" contains \"(.*)\"$")
     public void iAssertThatContentOfMessageWithIdContains(String txnId, List<String> contentFields)
             throws SQLException {
         await().atMost(1, TimeUnit.MINUTES)
@@ -3466,8 +3466,8 @@ public class StepDefs {
         sa.assertAll();
     }
 
-    @Given("^SEPA message with id \"(.*)\" was send and have create an alert$")
-    public void sepaMessageWithIdWasSendAndHaveCreateAnAlert(String txnId) {
+    @Given("^SEPA message with id \"(.*)\" was sent and have created an alert$")
+    public void sepaMessageWithIdWasSentAndHaveCreatedAnAlert(String txnId) {
         await().atMost(1, TimeUnit.MINUTES)
                 .pollDelay(100, TimeUnit.MILLISECONDS)
                 .pollInterval(1, TimeUnit.SECONDS)
@@ -3475,7 +3475,7 @@ public class StepDefs {
     }
 
     @Then("^I assert that SEPA message \"(.*)\" hit \"(.*)\" check on \"(.*)\" index$")
-    public void iAssertThatSEPAMessageHitCheckOnIndex(String txnId, String check, String index) throws SQLException {
+    public void iAssertThatSepaMessageHitCheckOnIndex(String txnId, String check, String index) throws SQLException {
         Map<String, String> expectedRow = new HashMap<>();
         expectedRow.put("CHECK_NAME", check);
         expectedRow.put("INDEX_NAME", index);
@@ -3531,7 +3531,7 @@ public class StepDefs {
     }
 
     @When("^I select first matched associated party on EIM Search Subjects screen$")
-    public void iSelectFirstMatchedAssociatedPartyOnEIMSearchSubjectsScreen() {
+    public void iSelectFirstMatchedAssociatedPartyOnEimSearchSubjectsScreen() {
         eimSearchSubjectsPage = EimSearchSubjectsPage.initEimSearchSubjectsPage();
         eimSearchSubjectsPage.selectFirstMatchedAssociatedParty();
     }
@@ -3602,7 +3602,7 @@ public class StepDefs {
     }
 
     @When("^I populate compose email section with following data on EIM: Create Alert screen$")
-    public void iPopulateComposeEmailSectionWithFollowingDataOnEIMCreateAlertScreen(DataTable dataTable) {
+    public void iPopulateComposeEmailSectionWithFollowingDataOnEimCreateAlertScreen(DataTable dataTable) {
         simpleSupport = new SimpleSupport();
         simpleSupport.setEimCreateEmail(dataTable.asMaps(String.class, String.class));
         eimCreateEmailPage = EimCreateEmailPage.initEimCreateEmailPage();
@@ -3700,14 +3700,14 @@ public class StepDefs {
     }
 
     @Then("^I assert that I see the following values in the SAR types dropdown on Create Disclosure screen:$")
-    public void iAssertThatISeeTheFollowingValuesInTheSARTypesDropdownOnCreateDisclosureScreen(DataTable dataTable) {
+    public void iAssertThatISeeTheFollowingValuesInTheSarTypesDropdownOnCreateDisclosureScreen(DataTable dataTable) {
         disclosureNarrativePage = DisclosureNarrativePage.initDisclosureNarrativePage();
         assertThat(disclosureNarrativePage.getSarTypesOptions())
                 .containsExactlyElementsIn(dataTable.asList(String.class));
     }
 
     @When("^I select first matched customer and save its name on EIM Search Subjects screen$")
-    public void iSelectFirstMatchedCustomerAndSaveItsNameOnEIMSearchSubjectsScreen() {
+    public void iSelectFirstMatchedCustomerAndSaveItsNameOnEimSearchSubjectsScreen() {
         eimSearchSubjectsPage = EimSearchSubjectsPage.initEimSearchSubjectsPage();
         eimSearchSubjectsPage.selectFirstMatchedCustomer();
     }
@@ -3725,13 +3725,13 @@ public class StepDefs {
     }
 
     @When("^I add a comment and save changes on the EIM Action Comment screen$")
-    public void iAddACommentAndSaveChangesOnTheEIMActionCommentScreen() {
+    public void iAddACommentAndSaveChangesOnTheEimActionCommentScreen() {
         eimActionCommentPage = EimActionCommentPage.initEimActionCommentPage();
         eimActionCommentPage.addCommentAndSave("AutoTest");
     }
 
     @When("^I add a comment and select the Stay on this alert option on the EIM Action Comment screen$")
-    public void iAddACommentAndSelectTheStayOnThisAlertOptionOnTheEIMActionCommentScreen() {
+    public void iAddACommentAndSelectTheStayOnThisAlertOptionOnTheEimActionCommentScreen() {
         eimActionCommentPage = EimActionCommentPage.initEimActionCommentPage();
         eimActionCommentPage.addCommentAndStayOnAlert("AutoTest");
     }

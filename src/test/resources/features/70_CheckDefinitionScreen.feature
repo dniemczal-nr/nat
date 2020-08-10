@@ -28,8 +28,10 @@ Feature: 70 Check Definition Screen
     And I search for "TestCheck" check on Detection Check Manager screen
     And I delete first matched check
     Then I assert that I see "No records found" on Detection Check Manager screen
+    And I am on Main Menu
+    And I log out
 
   @EBE000320-1630
     Examples:
-      | User  |
-      | admin |
+      | User                        |
+      | WLM Screening Administrator |

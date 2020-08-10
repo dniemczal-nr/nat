@@ -133,24 +133,24 @@ public class LoginHelper {
                         Config.getUserDataSepaL3FraudTraineePassword(), 3);
                 break;
             case "watchlist administrator":
-                loginPage.loginToNetReveal(Config.getUserDataWachlistAdministratorUsername(),
-                        Config.getUserDataWachlistAdministratorPassword(), 3);
+                loginPage.loginToNetReveal(Config.getUserDataWatchlistAdministratorUsername(),
+                        Config.getUserDataWatchlistAdministratorPassword(), 3);
                 break;
             case "match exclusion administrator":
                 loginPage.loginToNetReveal(Config.getUserDataMatchExclusionAdministratorUsername(),
                         Config.getUserDataMatchExclusionAdministratorPassword(), 3);
                 break;
             case "wlm screening administrator":
-                loginPage.loginToNetReveal(Config.getUserDataWLMScreeningAdministratorUsername(),
-                        Config.getUserDataWLMScreeningAdministratorPassword(), 3);
+                loginPage.loginToNetReveal(Config.getUserDataWlmScreeningAdministratorUsername(),
+                        Config.getUserDataWlmScreeningAdministratorPassword(), 3);
                 break;
             case "wlm alert investigation administrator":
-                loginPage.loginToNetReveal(Config.getUserWLMAlertInvestigationAdministratorUsername(),
-                        Config.getUserWLMAlertInvestigationAdministratorPassword(), 3);
+                loginPage.loginToNetReveal(Config.getUserWlmAlertInvestigationAdministratorUsername(),
+                        Config.getUserWlmAlertInvestigationAdministratorPassword(), 3);
                 break;
             case "wlm manual screening":
-                loginPage.loginToNetReveal(Config.getUserWLMManualScreeningUsername(),
-                        Config.getUserWLMManualScreeningPassword(), 3);
+                loginPage.loginToNetReveal(Config.getUserWlmManualScreeningUsername(),
+                        Config.getUserWlmManualScreeningPassword(), 3);
                 break;
             case "tss l1 investigator dk group":
                 loginPage.loginToNetReveal(Config.getUserDataSepaL1InvestigatorDkUsername(),

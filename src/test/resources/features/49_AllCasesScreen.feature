@@ -175,8 +175,7 @@ Feature: 49 All Cases Screen
       | Sanctions Response Unit Investigator DK group | Filtering Transactions |
       | TSS L3 Fraud Trainee                          | Filtering Transactions |
       | TSS L3 Sanction Trainee                       | Filtering Transactions |
-
-
+    
   @ignore
   @49-4
   @Screens
@@ -222,8 +221,7 @@ Feature: 49 All Cases Screen
       | TSS L3 Fraud Trainee DK group                 |
       | International Units Investigator GB group     |
       | International Units Investigator CN group     |
-
-
+    
   @ignore
   @49-5
   @WLM

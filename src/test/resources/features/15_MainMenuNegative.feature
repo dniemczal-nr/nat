@@ -440,7 +440,7 @@ Feature: 15 Main Menu Negative
   @SEPAL1Investigator
   @EBE000320-1652
     Examples:
-      | User Role                      | Menu Item                                  |
+      | User Role                    | Menu Item                                  |
       | TSS L1 Investigator DK group | My Work->My Alerts->Create Alert           |
       | TSS L1 Investigator DK group | My Work->Get Next Alert                    |
       | TSS L1 Investigator DK group | My Work->My Minor Groups                   |
@@ -498,7 +498,7 @@ Feature: 15 Main Menu Negative
   @SEPAL1Trainee
   @EBE000320-1652
     Examples:
-      | User Role                 | Menu Item                                  |
+      | User Role               | Menu Item                                  |
       | TSS L1 Trainee DK group | My Work->My Alerts->Create Alert           |
       | TSS L1 Trainee DK group | My Work->Get Next Alert                    |
       | TSS L1 Trainee DK group | My Work->My Minor Groups                   |
@@ -526,116 +526,116 @@ Feature: 15 Main Menu Negative
   @SEPAL1Supervisor
   @EBE000320-1630
     Examples:
-      | User Role         | Menu Item                                                   |
-      | TSS L1 Supervisor | Back Office                                                 |
-      | TSS L1 Supervisor | Application Builder                                         |
-      | TSS L1 Supervisor | Workflow Configurator                                       |
-      | TSS L1 Supervisor | Watchlist Manager                                           |
-      | TSS L1 Supervisor | Scenario Manager                                            |
-      | TSS L1 Supervisor | Scenario Manager - AML Suspicious Activity                  |
-      | TSS L1 Supervisor | Scenario Manager - CDD                                      |
-      | TSS L1 Supervisor | Scenario Manager - Correspondent Banking                    |
-      | TSS L1 Supervisor | Services Manager                                            |
-      | TSS L1 Supervisor | Optimization                                                |
-      | TSS L1 Supervisor | Performance procedures                                      |
-      | TSS L1 Supervisor | My Work->My Alerts                                          |
-      | TSS L1 Supervisor | My Work->Get Next Alert                                     |
-      | TSS L1 Supervisor | My Work->Get Next TF Alert                                  |
-      | TSS L1 Supervisor | My Work->My Cases                                           |
-      | TSS L1 Supervisor | My Work->My Minor Groups                                    |
-      | TSS L1 Supervisor | My Work->My Tasks                                           |
-      | TSS L1 Supervisor | My Work->My Delegated Tasks                                 |
-      | TSS L1 Supervisor | My Work->My Notifications                                   |
-      | TSS L1 Supervisor | My Work->My Disclosures                                     |
-      | TSS L1 Supervisor | Group Work->Alerting Subjects                               |
-      | TSS L1 Supervisor | Group Work->All Minor Groups                                |
-      | TSS L1 Supervisor | Group Work->All Disclosures                                 |
-      | TSS L1 Supervisor | Group Work->All Cases                                       |
-      | TSS L1 Supervisor | Dashboards->Customer Risk Dashboard                         |
-      | TSS L1 Supervisor | Dashboards->Alerts Dashboard                                |
-      | TSS L1 Supervisor | Dashboards->Sanction & PEP MIS Alerts                       |
+      | User Role         | Menu Item                                                  |
+      | TSS L1 Supervisor | Back Office                                                |
+      | TSS L1 Supervisor | Application Builder                                        |
+      | TSS L1 Supervisor | Workflow Configurator                                      |
+      | TSS L1 Supervisor | Watchlist Manager                                          |
+      | TSS L1 Supervisor | Scenario Manager                                           |
+      | TSS L1 Supervisor | Scenario Manager - AML Suspicious Activity                 |
+      | TSS L1 Supervisor | Scenario Manager - CDD                                     |
+      | TSS L1 Supervisor | Scenario Manager - Correspondent Banking                   |
+      | TSS L1 Supervisor | Services Manager                                           |
+      | TSS L1 Supervisor | Optimization                                               |
+      | TSS L1 Supervisor | Performance procedures                                     |
+      | TSS L1 Supervisor | My Work->My Alerts                                         |
+      | TSS L1 Supervisor | My Work->Get Next Alert                                    |
+      | TSS L1 Supervisor | My Work->Get Next TF Alert                                 |
+      | TSS L1 Supervisor | My Work->My Cases                                          |
+      | TSS L1 Supervisor | My Work->My Minor Groups                                   |
+      | TSS L1 Supervisor | My Work->My Tasks                                          |
+      | TSS L1 Supervisor | My Work->My Delegated Tasks                                |
+      | TSS L1 Supervisor | My Work->My Notifications                                  |
+      | TSS L1 Supervisor | My Work->My Disclosures                                    |
+      | TSS L1 Supervisor | Group Work->Alerting Subjects                              |
+      | TSS L1 Supervisor | Group Work->All Minor Groups                               |
+      | TSS L1 Supervisor | Group Work->All Disclosures                                |
+      | TSS L1 Supervisor | Group Work->All Cases                                      |
+      | TSS L1 Supervisor | Dashboards->Customer Risk Dashboard                        |
+      | TSS L1 Supervisor | Dashboards->Alerts Dashboard                               |
+      | TSS L1 Supervisor | Dashboards->Sanction & PEP MIS Alerts                      |
       | TSS L1 Supervisor | Administration->Queuing and Routing->Manage Workflow Rules |
       | TSS L1 Supervisor | Administration->Queuing and Routing->Manage Expressions    |
       | TSS L1 Supervisor | Administration->Queuing and Routing->Import Configuration  |
       | TSS L1 Supervisor | Administration->Queuing and Routing->Export Configuration  |
-      | TSS L1 Supervisor | Administration->Auditing->Audit Configuration               |
-      | TSS L1 Supervisor | Administration->Auditing->User Summary                      |
-      | TSS L1 Supervisor | Administration->Auditing->Permission Analysis               |
-      | TSS L1 Supervisor | Administration->Auditing->Role Analysis                     |
-      | TSS L1 Supervisor | Administration->Operations->System Metrics                  |
-      | TSS L1 Supervisor | Administration->Operations->Server States                   |
-      | TSS L1 Supervisor | Administration->Operations->User Activity Traces            |
-      | TSS L1 Supervisor | Administration->Operations->Tracing Parameters              |
-      | TSS L1 Supervisor | Administration->Operations->Database Release History        |
-      | TSS L1 Supervisor | Administration->Operations->Login Notices                   |
-      | TSS L1 Supervisor | Administration->Authentication                              |
-      | TSS L1 Supervisor | Administration->User Monitoring                             |
-      | TSS L1 Supervisor | Administration->Authorisation                               |
-      | TSS L1 Supervisor | Administration->Security                                    |
-      | TSS L1 Supervisor | Administration->Session Management                          |
-      | TSS L1 Supervisor | Administration->Scheduler                                   |
-      | TSS L1 Supervisor | Administration->Connectivity                                |
-      | TSS L1 Supervisor | Administration->Maintenance                                 |
-      | TSS L1 Supervisor | Administration->System                                      |
-      | TSS L1 Supervisor | Administration->Config Management                           |
-      | TSS L1 Supervisor | Administration->Batch Process Monitor                       |
+      | TSS L1 Supervisor | Administration->Auditing->Audit Configuration              |
+      | TSS L1 Supervisor | Administration->Auditing->User Summary                     |
+      | TSS L1 Supervisor | Administration->Auditing->Permission Analysis              |
+      | TSS L1 Supervisor | Administration->Auditing->Role Analysis                    |
+      | TSS L1 Supervisor | Administration->Operations->System Metrics                 |
+      | TSS L1 Supervisor | Administration->Operations->Server States                  |
+      | TSS L1 Supervisor | Administration->Operations->User Activity Traces           |
+      | TSS L1 Supervisor | Administration->Operations->Tracing Parameters             |
+      | TSS L1 Supervisor | Administration->Operations->Database Release History       |
+      | TSS L1 Supervisor | Administration->Operations->Login Notices                  |
+      | TSS L1 Supervisor | Administration->Authentication                             |
+      | TSS L1 Supervisor | Administration->User Monitoring                            |
+      | TSS L1 Supervisor | Administration->Authorisation                              |
+      | TSS L1 Supervisor | Administration->Security                                   |
+      | TSS L1 Supervisor | Administration->Session Management                         |
+      | TSS L1 Supervisor | Administration->Scheduler                                  |
+      | TSS L1 Supervisor | Administration->Connectivity                               |
+      | TSS L1 Supervisor | Administration->Maintenance                                |
+      | TSS L1 Supervisor | Administration->System                                     |
+      | TSS L1 Supervisor | Administration->Config Management                          |
+      | TSS L1 Supervisor | Administration->Batch Process Monitor                      |
 
   @SEPAL1Supervisor
   @EBE000320-1652
     Examples:
-      | User Role                    | Menu Item                                                   |
-      | TSS L1 Supervisor DK group | Back Office                                                 |
-      | TSS L1 Supervisor DK group | Application Builder                                         |
-      | TSS L1 Supervisor DK group | Workflow Configurator                                       |
-      | TSS L1 Supervisor DK group | Watchlist Manager                                           |
-      | TSS L1 Supervisor DK group | Scenario Manager                                            |
-      | TSS L1 Supervisor DK group | Scenario Manager - AML Suspicious Activity                  |
-      | TSS L1 Supervisor DK group | Scenario Manager - CDD                                      |
-      | TSS L1 Supervisor DK group | Scenario Manager - Correspondent Banking                    |
-      | TSS L1 Supervisor DK group | Services Manager                                            |
-      | TSS L1 Supervisor DK group | Optimization                                                |
-      | TSS L1 Supervisor DK group | Performance procedures                                      |
-      | TSS L1 Supervisor DK group | My Work->My Alerts                                          |
-      | TSS L1 Supervisor DK group | My Work->Get Next Alert                                     |
-      | TSS L1 Supervisor DK group | My Work->Get Next TF Alert                                  |
-      | TSS L1 Supervisor DK group | My Work->My Cases                                           |
-      | TSS L1 Supervisor DK group | My Work->My Minor Groups                                    |
-      | TSS L1 Supervisor DK group | My Work->My Tasks                                           |
-      | TSS L1 Supervisor DK group | My Work->My Delegated Tasks                                 |
-      | TSS L1 Supervisor DK group | My Work->My Notifications                                   |
-      | TSS L1 Supervisor DK group | My Work->My Disclosures                                     |
-      | TSS L1 Supervisor DK group | Group Work->Alerting Subjects                               |
-      | TSS L1 Supervisor DK group | Group Work->All Minor Groups                                |
-      | TSS L1 Supervisor DK group | Group Work->All Disclosures                                 |
-      | TSS L1 Supervisor DK group | Group Work->All Cases                                       |
-      | TSS L1 Supervisor DK group | Dashboards->Customer Risk Dashboard                         |
-      | TSS L1 Supervisor DK group | Dashboards->Alerts Dashboard                                |
-      | TSS L1 Supervisor DK group | Dashboards->Sanction & PEP MIS Alerts                       |
+      | User Role                  | Menu Item                                                  |
+      | TSS L1 Supervisor DK group | Back Office                                                |
+      | TSS L1 Supervisor DK group | Application Builder                                        |
+      | TSS L1 Supervisor DK group | Workflow Configurator                                      |
+      | TSS L1 Supervisor DK group | Watchlist Manager                                          |
+      | TSS L1 Supervisor DK group | Scenario Manager                                           |
+      | TSS L1 Supervisor DK group | Scenario Manager - AML Suspicious Activity                 |
+      | TSS L1 Supervisor DK group | Scenario Manager - CDD                                     |
+      | TSS L1 Supervisor DK group | Scenario Manager - Correspondent Banking                   |
+      | TSS L1 Supervisor DK group | Services Manager                                           |
+      | TSS L1 Supervisor DK group | Optimization                                               |
+      | TSS L1 Supervisor DK group | Performance procedures                                     |
+      | TSS L1 Supervisor DK group | My Work->My Alerts                                         |
+      | TSS L1 Supervisor DK group | My Work->Get Next Alert                                    |
+      | TSS L1 Supervisor DK group | My Work->Get Next TF Alert                                 |
+      | TSS L1 Supervisor DK group | My Work->My Cases                                          |
+      | TSS L1 Supervisor DK group | My Work->My Minor Groups                                   |
+      | TSS L1 Supervisor DK group | My Work->My Tasks                                          |
+      | TSS L1 Supervisor DK group | My Work->My Delegated Tasks                                |
+      | TSS L1 Supervisor DK group | My Work->My Notifications                                  |
+      | TSS L1 Supervisor DK group | My Work->My Disclosures                                    |
+      | TSS L1 Supervisor DK group | Group Work->Alerting Subjects                              |
+      | TSS L1 Supervisor DK group | Group Work->All Minor Groups                               |
+      | TSS L1 Supervisor DK group | Group Work->All Disclosures                                |
+      | TSS L1 Supervisor DK group | Group Work->All Cases                                      |
+      | TSS L1 Supervisor DK group | Dashboards->Customer Risk Dashboard                        |
+      | TSS L1 Supervisor DK group | Dashboards->Alerts Dashboard                               |
+      | TSS L1 Supervisor DK group | Dashboards->Sanction & PEP MIS Alerts                      |
       | TSS L1 Supervisor DK group | Administration->Queuing and Routing->Manage Workflow Rules |
       | TSS L1 Supervisor DK group | Administration->Queuing and Routing->Manage Expressions    |
       | TSS L1 Supervisor DK group | Administration->Queuing and Routing->Import Configuration  |
       | TSS L1 Supervisor DK group | Administration->Queuing and Routing->Export Configuration  |
-      | TSS L1 Supervisor DK group | Administration->Auditing->Audit Configuration               |
-      | TSS L1 Supervisor DK group | Administration->Auditing->User Summary                      |
-      | TSS L1 Supervisor DK group | Administration->Auditing->Permission Analysis               |
-      | TSS L1 Supervisor DK group | Administration->Auditing->Role Analysis                     |
-      | TSS L1 Supervisor DK group | Administration->Operations->System Metrics                  |
-      | TSS L1 Supervisor DK group | Administration->Operations->Server States                   |
-      | TSS L1 Supervisor DK group | Administration->Operations->User Activity Traces            |
-      | TSS L1 Supervisor DK group | Administration->Operations->Tracing Parameters              |
-      | TSS L1 Supervisor DK group | Administration->Operations->Database Release History        |
-      | TSS L1 Supervisor DK group | Administration->Operations->Login Notices                   |
-      | TSS L1 Supervisor DK group | Administration->Authentication                              |
-      | TSS L1 Supervisor DK group | Administration->User Monitoring                             |
-      | TSS L1 Supervisor DK group | Administration->Authorisation                               |
-      | TSS L1 Supervisor DK group | Administration->Security                                    |
-      | TSS L1 Supervisor DK group | Administration->Session Management                          |
-      | TSS L1 Supervisor DK group | Administration->Scheduler                                   |
-      | TSS L1 Supervisor DK group | Administration->Connectivity                                |
-      | TSS L1 Supervisor DK group | Administration->Maintenance                                 |
-      | TSS L1 Supervisor DK group | Administration->System                                      |
-      | TSS L1 Supervisor DK group | Administration->Config Management                           |
-      | TSS L1 Supervisor DK group | Administration->Batch Process Monitor                       |
+      | TSS L1 Supervisor DK group | Administration->Auditing->Audit Configuration              |
+      | TSS L1 Supervisor DK group | Administration->Auditing->User Summary                     |
+      | TSS L1 Supervisor DK group | Administration->Auditing->Permission Analysis              |
+      | TSS L1 Supervisor DK group | Administration->Auditing->Role Analysis                    |
+      | TSS L1 Supervisor DK group | Administration->Operations->System Metrics                 |
+      | TSS L1 Supervisor DK group | Administration->Operations->Server States                  |
+      | TSS L1 Supervisor DK group | Administration->Operations->User Activity Traces           |
+      | TSS L1 Supervisor DK group | Administration->Operations->Tracing Parameters             |
+      | TSS L1 Supervisor DK group | Administration->Operations->Database Release History       |
+      | TSS L1 Supervisor DK group | Administration->Operations->Login Notices                  |
+      | TSS L1 Supervisor DK group | Administration->Authentication                             |
+      | TSS L1 Supervisor DK group | Administration->User Monitoring                            |
+      | TSS L1 Supervisor DK group | Administration->Authorisation                              |
+      | TSS L1 Supervisor DK group | Administration->Security                                   |
+      | TSS L1 Supervisor DK group | Administration->Session Management                         |
+      | TSS L1 Supervisor DK group | Administration->Scheduler                                  |
+      | TSS L1 Supervisor DK group | Administration->Connectivity                               |
+      | TSS L1 Supervisor DK group | Administration->Maintenance                                |
+      | TSS L1 Supervisor DK group | Administration->System                                     |
+      | TSS L1 Supervisor DK group | Administration->Config Management                          |
+      | TSS L1 Supervisor DK group | Administration->Batch Process Monitor                      |
 
   @SEPAL2Investigator
   @EBE000320-1630
@@ -673,7 +673,7 @@ Feature: 15 Main Menu Negative
   @SEPAL2Investigator
   @EBE000320-1652
     Examples:
-      | User Role                      | Menu Item                                  |
+      | User Role                    | Menu Item                                  |
       | TSS L2 Investigator DK group | Dashboards                                 |
       | TSS L2 Investigator DK group | Administration                             |
       | TSS L2 Investigator DK group | Application Builder                        |
@@ -739,7 +739,7 @@ Feature: 15 Main Menu Negative
   @SEPAL2Trainee
   @EBE000320-1652
     Examples:
-      | User Role                 | Menu Item                                  |
+      | User Role               | Menu Item                                  |
       | TSS L2 Trainee DK group | Dashboards                                 |
       | TSS L2 Trainee DK group | Administration                             |
       | TSS L2 Trainee DK group | Application Builder                        |
@@ -772,110 +772,110 @@ Feature: 15 Main Menu Negative
   @SEPAL2Supervisor
   @EBE000320-1630
     Examples:
-      | User Role         | Menu Item                                                   |
-      | TSS L2 Supervisor | Back Office                                                 |
-      | TSS L2 Supervisor | Application Builder                                         |
-      | TSS L2 Supervisor | Workflow Configurator                                       |
-      | TSS L2 Supervisor | Watchlist Manager                                           |
-      | TSS L2 Supervisor | Scenario Manager                                            |
-      | TSS L2 Supervisor | Scenario Manager - AML Suspicious Activity                  |
-      | TSS L2 Supervisor | Scenario Manager - CDD                                      |
-      | TSS L2 Supervisor | Scenario Manager - Correspondent Banking                    |
-      | TSS L2 Supervisor | Services Manager                                            |
-      | TSS L2 Supervisor | Optimization                                                |
-      | TSS L2 Supervisor | Performance procedures                                      |
-      | TSS L2 Supervisor | My Work->My Alerts                                          |
-      | TSS L2 Supervisor | My Work->Get Next Alert                                     |
-      | TSS L2 Supervisor | My Work->Get Next TF Alert                                  |
-      | TSS L2 Supervisor | My Work->My Cases                                           |
-      | TSS L2 Supervisor | My Work->My Minor Groups                                    |
-      | TSS L2 Supervisor | My Work->My Disclosures                                     |
-      | TSS L2 Supervisor | Group Work->Alerting Subjects                               |
-      | TSS L2 Supervisor | Group Work->All Minor Groups                                |
-      | TSS L2 Supervisor | Group Work->All Disclosures                                 |
-      | TSS L2 Supervisor | Group Work->All Cases                                       |
-      | TSS L2 Supervisor | Dashboards->Customer Risk Dashboard                         |
-      | TSS L2 Supervisor | Dashboards->Alerts Dashboard                                |
-      | TSS L2 Supervisor | Dashboards->Sanction & PEP MIS Alerts                       |
+      | User Role         | Menu Item                                                  |
+      | TSS L2 Supervisor | Back Office                                                |
+      | TSS L2 Supervisor | Application Builder                                        |
+      | TSS L2 Supervisor | Workflow Configurator                                      |
+      | TSS L2 Supervisor | Watchlist Manager                                          |
+      | TSS L2 Supervisor | Scenario Manager                                           |
+      | TSS L2 Supervisor | Scenario Manager - AML Suspicious Activity                 |
+      | TSS L2 Supervisor | Scenario Manager - CDD                                     |
+      | TSS L2 Supervisor | Scenario Manager - Correspondent Banking                   |
+      | TSS L2 Supervisor | Services Manager                                           |
+      | TSS L2 Supervisor | Optimization                                               |
+      | TSS L2 Supervisor | Performance procedures                                     |
+      | TSS L2 Supervisor | My Work->My Alerts                                         |
+      | TSS L2 Supervisor | My Work->Get Next Alert                                    |
+      | TSS L2 Supervisor | My Work->Get Next TF Alert                                 |
+      | TSS L2 Supervisor | My Work->My Cases                                          |
+      | TSS L2 Supervisor | My Work->My Minor Groups                                   |
+      | TSS L2 Supervisor | My Work->My Disclosures                                    |
+      | TSS L2 Supervisor | Group Work->Alerting Subjects                              |
+      | TSS L2 Supervisor | Group Work->All Minor Groups                               |
+      | TSS L2 Supervisor | Group Work->All Disclosures                                |
+      | TSS L2 Supervisor | Group Work->All Cases                                      |
+      | TSS L2 Supervisor | Dashboards->Customer Risk Dashboard                        |
+      | TSS L2 Supervisor | Dashboards->Alerts Dashboard                               |
+      | TSS L2 Supervisor | Dashboards->Sanction & PEP MIS Alerts                      |
       | TSS L2 Supervisor | Administration->Queuing and Routing->Manage Workflow Rules |
       | TSS L2 Supervisor | Administration->Queuing and Routing->Manage Expressions    |
       | TSS L2 Supervisor | Administration->Queuing and Routing->Import Configuration  |
       | TSS L2 Supervisor | Administration->Queuing and Routing->Export Configuration  |
-      | TSS L2 Supervisor | Administration->Auditing->Audit Configuration               |
-      | TSS L2 Supervisor | Administration->Auditing->User Summary                      |
-      | TSS L2 Supervisor | Administration->Auditing->Permission Analysis               |
-      | TSS L2 Supervisor | Administration->Auditing->Role Analysis                     |
-      | TSS L2 Supervisor | Administration->Operations->System Metrics                  |
-      | TSS L2 Supervisor | Administration->Operations->Server States                   |
-      | TSS L2 Supervisor | Administration->Operations->User Activity Traces            |
-      | TSS L2 Supervisor | Administration->Operations->Tracing Parameters              |
-      | TSS L2 Supervisor | Administration->Operations->Database Release History        |
-      | TSS L2 Supervisor | Administration->Operations->Login Notices                   |
-      | TSS L2 Supervisor | Administration->Authentication                              |
-      | TSS L2 Supervisor | Administration->User Monitoring                             |
-      | TSS L2 Supervisor | Administration->Authorisation                               |
-      | TSS L2 Supervisor | Administration->Security                                    |
-      | TSS L2 Supervisor | Administration->Session Management                          |
-      | TSS L2 Supervisor | Administration->Scheduler                                   |
-      | TSS L2 Supervisor | Administration->Connectivity                                |
-      | TSS L2 Supervisor | Administration->Maintenance                                 |
-      | TSS L2 Supervisor | Administration->System                                      |
-      | TSS L2 Supervisor | Administration->Config Management                           |
-      | TSS L2 Supervisor | Administration->Batch Process Monitor                       |
+      | TSS L2 Supervisor | Administration->Auditing->Audit Configuration              |
+      | TSS L2 Supervisor | Administration->Auditing->User Summary                     |
+      | TSS L2 Supervisor | Administration->Auditing->Permission Analysis              |
+      | TSS L2 Supervisor | Administration->Auditing->Role Analysis                    |
+      | TSS L2 Supervisor | Administration->Operations->System Metrics                 |
+      | TSS L2 Supervisor | Administration->Operations->Server States                  |
+      | TSS L2 Supervisor | Administration->Operations->User Activity Traces           |
+      | TSS L2 Supervisor | Administration->Operations->Tracing Parameters             |
+      | TSS L2 Supervisor | Administration->Operations->Database Release History       |
+      | TSS L2 Supervisor | Administration->Operations->Login Notices                  |
+      | TSS L2 Supervisor | Administration->Authentication                             |
+      | TSS L2 Supervisor | Administration->User Monitoring                            |
+      | TSS L2 Supervisor | Administration->Authorisation                              |
+      | TSS L2 Supervisor | Administration->Security                                   |
+      | TSS L2 Supervisor | Administration->Session Management                         |
+      | TSS L2 Supervisor | Administration->Scheduler                                  |
+      | TSS L2 Supervisor | Administration->Connectivity                               |
+      | TSS L2 Supervisor | Administration->Maintenance                                |
+      | TSS L2 Supervisor | Administration->System                                     |
+      | TSS L2 Supervisor | Administration->Config Management                          |
+      | TSS L2 Supervisor | Administration->Batch Process Monitor                      |
 
   @SEPAL2Supervisor
   @EBE000320-1652
     Examples:
-      | User Role                    | Menu Item                                                   |
-      | TSS L2 Supervisor DK group | Back Office                                                 |
-      | TSS L2 Supervisor DK group | Application Builder                                         |
-      | TSS L2 Supervisor DK group | Workflow Configurator                                       |
-      | TSS L2 Supervisor DK group | Watchlist Manager                                           |
-      | TSS L2 Supervisor DK group | Scenario Manager                                            |
-      | TSS L2 Supervisor DK group | Scenario Manager - AML Suspicious Activity                  |
-      | TSS L2 Supervisor DK group | Scenario Manager - CDD                                      |
-      | TSS L2 Supervisor DK group | Scenario Manager - Correspondent Banking                    |
-      | TSS L2 Supervisor DK group | Services Manager                                            |
-      | TSS L2 Supervisor DK group | Optimization                                                |
-      | TSS L2 Supervisor DK group | Performance procedures                                      |
-      | TSS L2 Supervisor DK group | My Work->My Alerts                                          |
-      | TSS L2 Supervisor DK group | My Work->Get Next Alert                                     |
-      | TSS L2 Supervisor DK group | My Work->Get Next TF Alert                                  |
-      | TSS L2 Supervisor DK group | My Work->My Cases                                           |
-      | TSS L2 Supervisor DK group | My Work->My Minor Groups                                    |
-      | TSS L2 Supervisor DK group | My Work->My Disclosures                                     |
-      | TSS L2 Supervisor DK group | Group Work->Alerting Subjects                               |
-      | TSS L2 Supervisor DK group | Group Work->All Minor Groups                                |
-      | TSS L2 Supervisor DK group | Group Work->All Disclosures                                 |
-      | TSS L2 Supervisor DK group | Group Work->All Cases                                       |
-      | TSS L2 Supervisor DK group | Dashboards->Customer Risk Dashboard                         |
-      | TSS L2 Supervisor DK group | Dashboards->Alerts Dashboard                                |
-      | TSS L2 Supervisor DK group | Dashboards->Sanction & PEP MIS Alerts                       |
+      | User Role                  | Menu Item                                                  |
+      | TSS L2 Supervisor DK group | Back Office                                                |
+      | TSS L2 Supervisor DK group | Application Builder                                        |
+      | TSS L2 Supervisor DK group | Workflow Configurator                                      |
+      | TSS L2 Supervisor DK group | Watchlist Manager                                          |
+      | TSS L2 Supervisor DK group | Scenario Manager                                           |
+      | TSS L2 Supervisor DK group | Scenario Manager - AML Suspicious Activity                 |
+      | TSS L2 Supervisor DK group | Scenario Manager - CDD                                     |
+      | TSS L2 Supervisor DK group | Scenario Manager - Correspondent Banking                   |
+      | TSS L2 Supervisor DK group | Services Manager                                           |
+      | TSS L2 Supervisor DK group | Optimization                                               |
+      | TSS L2 Supervisor DK group | Performance procedures                                     |
+      | TSS L2 Supervisor DK group | My Work->My Alerts                                         |
+      | TSS L2 Supervisor DK group | My Work->Get Next Alert                                    |
+      | TSS L2 Supervisor DK group | My Work->Get Next TF Alert                                 |
+      | TSS L2 Supervisor DK group | My Work->My Cases                                          |
+      | TSS L2 Supervisor DK group | My Work->My Minor Groups                                   |
+      | TSS L2 Supervisor DK group | My Work->My Disclosures                                    |
+      | TSS L2 Supervisor DK group | Group Work->Alerting Subjects                              |
+      | TSS L2 Supervisor DK group | Group Work->All Minor Groups                               |
+      | TSS L2 Supervisor DK group | Group Work->All Disclosures                                |
+      | TSS L2 Supervisor DK group | Group Work->All Cases                                      |
+      | TSS L2 Supervisor DK group | Dashboards->Customer Risk Dashboard                        |
+      | TSS L2 Supervisor DK group | Dashboards->Alerts Dashboard                               |
+      | TSS L2 Supervisor DK group | Dashboards->Sanction & PEP MIS Alerts                      |
       | TSS L2 Supervisor DK group | Administration->Queuing and Routing->Manage Workflow Rules |
       | TSS L2 Supervisor DK group | Administration->Queuing and Routing->Manage Expressions    |
       | TSS L2 Supervisor DK group | Administration->Queuing and Routing->Import Configuration  |
       | TSS L2 Supervisor DK group | Administration->Queuing and Routing->Export Configuration  |
-      | TSS L2 Supervisor DK group | Administration->Auditing->Audit Configuration               |
-      | TSS L2 Supervisor DK group | Administration->Auditing->User Summary                      |
-      | TSS L2 Supervisor DK group | Administration->Auditing->Permission Analysis               |
-      | TSS L2 Supervisor DK group | Administration->Auditing->Role Analysis                     |
-      | TSS L2 Supervisor DK group | Administration->Operations->System Metrics                  |
-      | TSS L2 Supervisor DK group | Administration->Operations->Server States                   |
-      | TSS L2 Supervisor DK group | Administration->Operations->User Activity Traces            |
-      | TSS L2 Supervisor DK group | Administration->Operations->Tracing Parameters              |
-      | TSS L2 Supervisor DK group | Administration->Operations->Database Release History        |
-      | TSS L2 Supervisor DK group | Administration->Operations->Login Notices                   |
-      | TSS L2 Supervisor DK group | Administration->Authentication                              |
-      | TSS L2 Supervisor DK group | Administration->User Monitoring                             |
-      | TSS L2 Supervisor DK group | Administration->Authorisation                               |
-      | TSS L2 Supervisor DK group | Administration->Security                                    |
-      | TSS L2 Supervisor DK group | Administration->Session Management                          |
-      | TSS L2 Supervisor DK group | Administration->Scheduler                                   |
-      | TSS L2 Supervisor DK group | Administration->Connectivity                                |
-      | TSS L2 Supervisor DK group | Administration->Maintenance                                 |
-      | TSS L2 Supervisor DK group | Administration->System                                      |
-      | TSS L2 Supervisor DK group | Administration->Config Management                           |
-      | TSS L2 Supervisor DK group | Administration->Batch Process Monitor                       |
+      | TSS L2 Supervisor DK group | Administration->Auditing->Audit Configuration              |
+      | TSS L2 Supervisor DK group | Administration->Auditing->User Summary                     |
+      | TSS L2 Supervisor DK group | Administration->Auditing->Permission Analysis              |
+      | TSS L2 Supervisor DK group | Administration->Auditing->Role Analysis                    |
+      | TSS L2 Supervisor DK group | Administration->Operations->System Metrics                 |
+      | TSS L2 Supervisor DK group | Administration->Operations->Server States                  |
+      | TSS L2 Supervisor DK group | Administration->Operations->User Activity Traces           |
+      | TSS L2 Supervisor DK group | Administration->Operations->Tracing Parameters             |
+      | TSS L2 Supervisor DK group | Administration->Operations->Database Release History       |
+      | TSS L2 Supervisor DK group | Administration->Operations->Login Notices                  |
+      | TSS L2 Supervisor DK group | Administration->Authentication                             |
+      | TSS L2 Supervisor DK group | Administration->User Monitoring                            |
+      | TSS L2 Supervisor DK group | Administration->Authorisation                              |
+      | TSS L2 Supervisor DK group | Administration->Security                                   |
+      | TSS L2 Supervisor DK group | Administration->Session Management                         |
+      | TSS L2 Supervisor DK group | Administration->Scheduler                                  |
+      | TSS L2 Supervisor DK group | Administration->Connectivity                               |
+      | TSS L2 Supervisor DK group | Administration->Maintenance                                |
+      | TSS L2 Supervisor DK group | Administration->System                                     |
+      | TSS L2 Supervisor DK group | Administration->Config Management                          |
+      | TSS L2 Supervisor DK group | Administration->Batch Process Monitor                      |
 
   @SEPAL3SanctionInvestigator
   @EBE000320-1630
@@ -914,7 +914,7 @@ Feature: 15 Main Menu Negative
   @SEPAL3SanctionInvestigator
   @EBE000320-1652
     Examples:
-      | User Role                                       | Menu Item                                  |
+      | User Role                                     | Menu Item                                  |
       | Sanctions Response Unit Investigator DK group | Dashboards                                 |
       | Sanctions Response Unit Investigator DK group | Administration                             |
       | Sanctions Response Unit Investigator DK group | Application Builder                        |
@@ -982,7 +982,7 @@ Feature: 15 Main Menu Negative
   @SEPAL3FraudInvestigator
   @EBE000320-1652
     Examples:
-      | User Role                                   | Menu Item                                  |
+      | User Role                                 | Menu Item                                  |
       | Fraud Response Unit Investigator DK group | Dashboards                                 |
       | Fraud Response Unit Investigator DK group | Administration                             |
       | Fraud Response Unit Investigator DK group | Application Builder                        |
@@ -1050,7 +1050,7 @@ Feature: 15 Main Menu Negative
   @SEPAL3SanctionTrainee
   @EBE000320-1652
     Examples:
-      | User Role                          | Menu Item                                  |
+      | User Role                        | Menu Item                                  |
       | TSS L3 Sanction Trainee DK group | Dashboards                                 |
       | TSS L3 Sanction Trainee DK group | Administration                             |
       | TSS L3 Sanction Trainee DK group | Application Builder                        |
@@ -1118,7 +1118,7 @@ Feature: 15 Main Menu Negative
   @SEPAL3FraudTrainee
   @EBE000320-1652
     Examples:
-      | User Role                       | Menu Item                                  |
+      | User Role                     | Menu Item                                  |
       | TSS L3 Fraud Trainee DK group | Dashboards                                 |
       | TSS L3 Fraud Trainee DK group | Administration                             |
       | TSS L3 Fraud Trainee DK group | Application Builder                        |
@@ -1152,115 +1152,115 @@ Feature: 15 Main Menu Negative
   @SEPAL3Supervisor
   @EBE000320-1630
     Examples:
-      | User Role         | Menu Item                                                   |
-      | TSS L3 Supervisor | Back Office                                                 |
-      | TSS L3 Supervisor | Application Builder                                         |
-      | TSS L3 Supervisor | Workflow Configurator                                       |
-      | TSS L3 Supervisor | Watchlist Manager                                           |
-      | TSS L3 Supervisor | Scenario Manager                                            |
-      | TSS L3 Supervisor | Scenario Manager - AML Suspicious Activity                  |
-      | TSS L3 Supervisor | Scenario Manager - CDD                                      |
-      | TSS L3 Supervisor | Scenario Manager - Correspondent Banking                    |
-      | TSS L3 Supervisor | Services Manager                                            |
-      | TSS L3 Supervisor | Optimization                                                |
-      | TSS L3 Supervisor | Performance procedures                                      |
-      | TSS L3 Supervisor | My Work->My Alerts                                          |
-      | TSS L3 Supervisor | My Work->Get Next Alert                                     |
-      | TSS L3 Supervisor | My Work->Get Next TF Alert                                  |
-      | TSS L3 Supervisor | My Work->My Cases                                           |
-      | TSS L3 Supervisor | My Work->My Minor Groups                                    |
-      | TSS L3 Supervisor | My Work->My Disclosures                                     |
-      | TSS L3 Supervisor | Group Work->Alerting Subjects                               |
-      | TSS L3 Supervisor | Group Work->All Minor Groups                                |
-      | TSS L3 Supervisor | Group Work->All Disclosures                                 |
-      | TSS L3 Supervisor | Group Work->All Cases                                       |
-      | TSS L3 Supervisor | Dashboards->Customer Risk Dashboard                         |
-      | TSS L3 Supervisor | Dashboards->Alerts Dashboard                                |
-      | TSS L3 Supervisor | Dashboards->Sanction & PEP MIS Alerts                       |
+      | User Role         | Menu Item                                                  |
+      | TSS L3 Supervisor | Back Office                                                |
+      | TSS L3 Supervisor | Application Builder                                        |
+      | TSS L3 Supervisor | Workflow Configurator                                      |
+      | TSS L3 Supervisor | Watchlist Manager                                          |
+      | TSS L3 Supervisor | Scenario Manager                                           |
+      | TSS L3 Supervisor | Scenario Manager - AML Suspicious Activity                 |
+      | TSS L3 Supervisor | Scenario Manager - CDD                                     |
+      | TSS L3 Supervisor | Scenario Manager - Correspondent Banking                   |
+      | TSS L3 Supervisor | Services Manager                                           |
+      | TSS L3 Supervisor | Optimization                                               |
+      | TSS L3 Supervisor | Performance procedures                                     |
+      | TSS L3 Supervisor | My Work->My Alerts                                         |
+      | TSS L3 Supervisor | My Work->Get Next Alert                                    |
+      | TSS L3 Supervisor | My Work->Get Next TF Alert                                 |
+      | TSS L3 Supervisor | My Work->My Cases                                          |
+      | TSS L3 Supervisor | My Work->My Minor Groups                                   |
+      | TSS L3 Supervisor | My Work->My Disclosures                                    |
+      | TSS L3 Supervisor | Group Work->Alerting Subjects                              |
+      | TSS L3 Supervisor | Group Work->All Minor Groups                               |
+      | TSS L3 Supervisor | Group Work->All Disclosures                                |
+      | TSS L3 Supervisor | Group Work->All Cases                                      |
+      | TSS L3 Supervisor | Dashboards->Customer Risk Dashboard                        |
+      | TSS L3 Supervisor | Dashboards->Alerts Dashboard                               |
+      | TSS L3 Supervisor | Dashboards->Sanction & PEP MIS Alerts                      |
       | TSS L3 Supervisor | Administration->Queuing and Routing->Manage Workflow Rules |
       | TSS L3 Supervisor | Administration->Queuing and Routing->Manage Expressions    |
       | TSS L3 Supervisor | Administration->Queuing and Routing->Import Configuration  |
       | TSS L3 Supervisor | Administration->Queuing and Routing->Export Configuration  |
-      | TSS L3 Supervisor | Administration->Auditing->Audit Configuration               |
-      | TSS L3 Supervisor | Administration->Auditing->User Summary                      |
-      | TSS L3 Supervisor | Administration->Auditing->Permission Analysis               |
-      | TSS L3 Supervisor | Administration->Auditing->Role Analysis                     |
-      | TSS L3 Supervisor | Administration->Operations->System Metrics                  |
-      | TSS L3 Supervisor | Administration->Operations->Server States                   |
-      | TSS L3 Supervisor | Administration->Operations->User Activity Traces            |
-      | TSS L3 Supervisor | Administration->Operations->Tracing Parameters              |
-      | TSS L3 Supervisor | Administration->Operations->Database Release History        |
-      | TSS L3 Supervisor | Administration->Operations->Login Notices                   |
-      | TSS L3 Supervisor | Administration->Authentication                              |
-      | TSS L3 Supervisor | Administration->User Monitoring                             |
-      | TSS L3 Supervisor | Administration->Authorisation                               |
-      | TSS L3 Supervisor | Administration->Security                                    |
-      | TSS L3 Supervisor | Administration->Session Management                          |
-      | TSS L3 Supervisor | Administration->Scheduler                                   |
-      | TSS L3 Supervisor | Administration->Connectivity                                |
-      | TSS L3 Supervisor | Administration->Maintenance                                 |
-      | TSS L3 Supervisor | Administration->System                                      |
-      | TSS L3 Supervisor | Administration->Config Management                           |
-      | TSS L3 Supervisor | Administration->Batch Process Monitor                       |
+      | TSS L3 Supervisor | Administration->Auditing->Audit Configuration              |
+      | TSS L3 Supervisor | Administration->Auditing->User Summary                     |
+      | TSS L3 Supervisor | Administration->Auditing->Permission Analysis              |
+      | TSS L3 Supervisor | Administration->Auditing->Role Analysis                    |
+      | TSS L3 Supervisor | Administration->Operations->System Metrics                 |
+      | TSS L3 Supervisor | Administration->Operations->Server States                  |
+      | TSS L3 Supervisor | Administration->Operations->User Activity Traces           |
+      | TSS L3 Supervisor | Administration->Operations->Tracing Parameters             |
+      | TSS L3 Supervisor | Administration->Operations->Database Release History       |
+      | TSS L3 Supervisor | Administration->Operations->Login Notices                  |
+      | TSS L3 Supervisor | Administration->Authentication                             |
+      | TSS L3 Supervisor | Administration->User Monitoring                            |
+      | TSS L3 Supervisor | Administration->Authorisation                              |
+      | TSS L3 Supervisor | Administration->Security                                   |
+      | TSS L3 Supervisor | Administration->Session Management                         |
+      | TSS L3 Supervisor | Administration->Scheduler                                  |
+      | TSS L3 Supervisor | Administration->Connectivity                               |
+      | TSS L3 Supervisor | Administration->Maintenance                                |
+      | TSS L3 Supervisor | Administration->System                                     |
+      | TSS L3 Supervisor | Administration->Config Management                          |
+      | TSS L3 Supervisor | Administration->Batch Process Monitor                      |
 
   @SEPAL3Supervisor
   @EBE000320-1652
     Examples:
-      | User Role                    | Menu Item                                                   |
-      | TSS L3 Supervisor DK group | Back Office                                                 |
-      | TSS L3 Supervisor DK group | Application Builder                                         |
-      | TSS L3 Supervisor DK group | Workflow Configurator                                       |
-      | TSS L3 Supervisor DK group | Watchlist Manager                                           |
-      | TSS L3 Supervisor DK group | Scenario Manager                                            |
-      | TSS L3 Supervisor DK group | Scenario Manager - AML Suspicious Activity                  |
-      | TSS L3 Supervisor DK group | Scenario Manager - CDD                                      |
-      | TSS L3 Supervisor DK group | Scenario Manager - Correspondent Banking                    |
-      | TSS L3 Supervisor DK group | Services Manager                                            |
-      | TSS L3 Supervisor DK group | Optimization                                                |
-      | TSS L3 Supervisor DK group | Performance procedures                                      |
-      | TSS L3 Supervisor DK group | My Work->My Alerts                                          |
-      | TSS L3 Supervisor DK group | My Work->Get Next Alert                                     |
-      | TSS L3 Supervisor DK group | My Work->Get Next TF Alert                                  |
-      | TSS L3 Supervisor DK group | My Work->My Cases                                           |
-      | TSS L3 Supervisor DK group | My Work->My Minor Groups                                    |
-      | TSS L3 Supervisor DK group | My Work->My Disclosures                                     |
-      | TSS L3 Supervisor DK group | Group Work->Alerting Subjects                               |
-      | TSS L3 Supervisor DK group | Group Work->All Minor Groups                                |
-      | TSS L3 Supervisor DK group | Group Work->All Disclosures                                 |
-      | TSS L3 Supervisor DK group | Group Work->All Cases                                       |
-      | TSS L3 Supervisor DK group | Dashboards->Customer Risk Dashboard                         |
-      | TSS L3 Supervisor DK group | Dashboards->Alerts Dashboard                                |
-      | TSS L3 Supervisor DK group | Dashboards->Sanction & PEP MIS Alerts                       |
+      | User Role                  | Menu Item                                                  |
+      | TSS L3 Supervisor DK group | Back Office                                                |
+      | TSS L3 Supervisor DK group | Application Builder                                        |
+      | TSS L3 Supervisor DK group | Workflow Configurator                                      |
+      | TSS L3 Supervisor DK group | Watchlist Manager                                          |
+      | TSS L3 Supervisor DK group | Scenario Manager                                           |
+      | TSS L3 Supervisor DK group | Scenario Manager - AML Suspicious Activity                 |
+      | TSS L3 Supervisor DK group | Scenario Manager - CDD                                     |
+      | TSS L3 Supervisor DK group | Scenario Manager - Correspondent Banking                   |
+      | TSS L3 Supervisor DK group | Services Manager                                           |
+      | TSS L3 Supervisor DK group | Optimization                                               |
+      | TSS L3 Supervisor DK group | Performance procedures                                     |
+      | TSS L3 Supervisor DK group | My Work->My Alerts                                         |
+      | TSS L3 Supervisor DK group | My Work->Get Next Alert                                    |
+      | TSS L3 Supervisor DK group | My Work->Get Next TF Alert                                 |
+      | TSS L3 Supervisor DK group | My Work->My Cases                                          |
+      | TSS L3 Supervisor DK group | My Work->My Minor Groups                                   |
+      | TSS L3 Supervisor DK group | My Work->My Disclosures                                    |
+      | TSS L3 Supervisor DK group | Group Work->Alerting Subjects                              |
+      | TSS L3 Supervisor DK group | Group Work->All Minor Groups                               |
+      | TSS L3 Supervisor DK group | Group Work->All Disclosures                                |
+      | TSS L3 Supervisor DK group | Group Work->All Cases                                      |
+      | TSS L3 Supervisor DK group | Dashboards->Customer Risk Dashboard                        |
+      | TSS L3 Supervisor DK group | Dashboards->Alerts Dashboard                               |
+      | TSS L3 Supervisor DK group | Dashboards->Sanction & PEP MIS Alerts                      |
       | TSS L3 Supervisor DK group | Administration->Queuing and Routing->Manage Workflow Rules |
       | TSS L3 Supervisor DK group | Administration->Queuing and Routing->Manage Expressions    |
       | TSS L3 Supervisor DK group | Administration->Queuing and Routing->Import Configuration  |
       | TSS L3 Supervisor DK group | Administration->Queuing and Routing->Export Configuration  |
-      | TSS L3 Supervisor DK group | Administration->Auditing->Audit Configuration               |
-      | TSS L3 Supervisor DK group | Administration->Auditing->User Summary                      |
-      | TSS L3 Supervisor DK group | Administration->Auditing->Permission Analysis               |
-      | TSS L3 Supervisor DK group | Administration->Auditing->Role Analysis                     |
-      | TSS L3 Supervisor DK group | Administration->Operations->System Metrics                  |
-      | TSS L3 Supervisor DK group | Administration->Operations->Server States                   |
-      | TSS L3 Supervisor DK group | Administration->Operations->User Activity Traces            |
-      | TSS L3 Supervisor DK group | Administration->Operations->Tracing Parameters              |
-      | TSS L3 Supervisor DK group | Administration->Operations->Database Release History        |
-      | TSS L3 Supervisor DK group | Administration->Operations->Login Notices                   |
-      | TSS L3 Supervisor DK group | Administration->Authentication                              |
-      | TSS L3 Supervisor DK group | Administration->User Monitoring                             |
-      | TSS L3 Supervisor DK group | Administration->Authorisation                               |
-      | TSS L3 Supervisor DK group | Administration->Security                                    |
-      | TSS L3 Supervisor DK group | Administration->Session Management                          |
-      | TSS L3 Supervisor DK group | Administration->Scheduler                                   |
-      | TSS L3 Supervisor DK group | Administration->Connectivity                                |
-      | TSS L3 Supervisor DK group | Administration->Maintenance                                 |
-      | TSS L3 Supervisor DK group | Administration->System                                      |
-      | TSS L3 Supervisor DK group | Administration->Config Management                           |
-      | TSS L3 Supervisor DK group | Administration->Batch Process Monitor                       |
+      | TSS L3 Supervisor DK group | Administration->Auditing->Audit Configuration              |
+      | TSS L3 Supervisor DK group | Administration->Auditing->User Summary                     |
+      | TSS L3 Supervisor DK group | Administration->Auditing->Permission Analysis              |
+      | TSS L3 Supervisor DK group | Administration->Auditing->Role Analysis                    |
+      | TSS L3 Supervisor DK group | Administration->Operations->System Metrics                 |
+      | TSS L3 Supervisor DK group | Administration->Operations->Server States                  |
+      | TSS L3 Supervisor DK group | Administration->Operations->User Activity Traces           |
+      | TSS L3 Supervisor DK group | Administration->Operations->Tracing Parameters             |
+      | TSS L3 Supervisor DK group | Administration->Operations->Database Release History       |
+      | TSS L3 Supervisor DK group | Administration->Operations->Login Notices                  |
+      | TSS L3 Supervisor DK group | Administration->Authentication                             |
+      | TSS L3 Supervisor DK group | Administration->User Monitoring                            |
+      | TSS L3 Supervisor DK group | Administration->Authorisation                              |
+      | TSS L3 Supervisor DK group | Administration->Security                                   |
+      | TSS L3 Supervisor DK group | Administration->Session Management                         |
+      | TSS L3 Supervisor DK group | Administration->Scheduler                                  |
+      | TSS L3 Supervisor DK group | Administration->Connectivity                               |
+      | TSS L3 Supervisor DK group | Administration->Maintenance                                |
+      | TSS L3 Supervisor DK group | Administration->System                                     |
+      | TSS L3 Supervisor DK group | Administration->Config Management                          |
+      | TSS L3 Supervisor DK group | Administration->Batch Process Monitor                      |
 
   @WLMManualScreening
   @EBE000320-1630
     Examples:
-      | User Role              | Menu Item                                  |
+      | User Role            | Menu Item                                  |
       | WLM Manual Screening | My Work                                    |
       | WLM Manual Screening | Group Work                                 |
       | WLM Manual Screening | Back Office                                |
@@ -1286,7 +1286,7 @@ Feature: 15 Main Menu Negative
   @WatchlistAdministrator
   @EBE000320-1630
     Examples:
-      | User Role                 | Menu Item                                                               |
+      | User Role               | Menu Item                                                               |
       | Watchlist Administrator | My Work                                                                 |
       | Watchlist Administrator | Group Work                                                              |
       | Watchlist Administrator | Back Office                                                             |
@@ -1327,7 +1327,7 @@ Feature: 15 Main Menu Negative
   @MatchExclusionAdministrator
   @EBE000320-1630
     Examples:
-      | User Role                       | Menu Item                                                        |
+      | User Role                     | Menu Item                                                        |
       | Match Exclusion Administrator | My Work                                                          |
       | Match Exclusion Administrator | Group Work                                                       |
       | Match Exclusion Administrator | Back Office                                                      |
@@ -1363,7 +1363,7 @@ Feature: 15 Main Menu Negative
   @WLMScreeningAdministrator
   @EBE000320-1630
     Examples:
-      | User Role                     | Menu Item                                                               |
+      | User Role                   | Menu Item                                                               |
       | WLM Screening Administrator | My Work                                                                 |
       | WLM Screening Administrator | Group Work                                                              |
       | WLM Screening Administrator | Back Office                                                             |
@@ -1391,7 +1391,7 @@ Feature: 15 Main Menu Negative
   @WLMAlertInvestigationAdministrator
   @EBE000320-1630
     Examples:
-      | User Role                               | Menu Item                                                |
+      | User Role                             | Menu Item                                                |
       | WLM Alert Investigation Administrator | My Work                                                  |
       | WLM Alert Investigation Administrator | Group Work                                               |
       | WLM Alert Investigation Administrator | Back Office                                              |
@@ -1438,7 +1438,7 @@ Feature: 15 Main Menu Negative
   @EBE000320-1652
   @SEPAInternationalUnitsInvestigatorCN
     Examples:
-      | User Role                                   | Menu Item                                            |
+      | User Role                                 | Menu Item                                            |
       | International Units Investigator CN group | Workflow Configurator                                |
       | International Units Investigator CN group | Watchlist Manager                                    |
       | International Units Investigator CN group | Scenario Manager                                     |
@@ -1460,7 +1460,7 @@ Feature: 15 Main Menu Negative
       | International Units Investigator CN group | Dashboards->Customer Risk Dashboard                  |
       | International Units Investigator CN group | Dashboards->Alert Dashboard                          |
       | International Units Investigator CN group | Dashboards->Sanction & PEP MIS Alerts                |
-      | International Units Investigator CN group | Administration->Queuing and Routing                 |
+      | International Units Investigator CN group | Administration->Queuing and Routing                  |
       | International Units Investigator CN group | Administration->Auditing->Audit Log Search           |
       | International Units Investigator CN group | Administration->Auditing->Audit Configuration        |
       | International Units Investigator CN group | Administration->Auditing->User Summary               |
@@ -1487,7 +1487,7 @@ Feature: 15 Main Menu Negative
   @EBE000320-1652
   @SEPAInternationalUnitsInvestigatorGB
     Examples:
-      | User Role                                   | Menu Item                                            |
+      | User Role                                 | Menu Item                                            |
       | International Units Investigator GB group | Workflow Configurator                                |
       | International Units Investigator GB group | Watchlist Manager                                    |
       | International Units Investigator GB group | Scenario Manager                                     |
@@ -1509,7 +1509,7 @@ Feature: 15 Main Menu Negative
       | International Units Investigator GB group | Dashboards->Customer Risk Dashboard                  |
       | International Units Investigator GB group | Dashboards->Alert Dashboard                          |
       | International Units Investigator GB group | Dashboards->Sanction & PEP MIS Alerts                |
-      | International Units Investigator GB group | Administration->Queuing and Routing                 |
+      | International Units Investigator GB group | Administration->Queuing and Routing                  |
       | International Units Investigator GB group | Administration->Auditing->Audit Log Search           |
       | International Units Investigator GB group | Administration->Auditing->Audit Configuration        |
       | International Units Investigator GB group | Administration->Auditing->User Summary               |

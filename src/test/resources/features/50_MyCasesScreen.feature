@@ -174,7 +174,6 @@ Feature: 50 My Cases Screen
       | TSS L3 Fraud Trainee DK group                 | Filtering Transactions |
       | TSS L3 Sanction Trainee DK group              | Filtering Transactions |
 
-
   @ignore
   @50-4
   @Screens

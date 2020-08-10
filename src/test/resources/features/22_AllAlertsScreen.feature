@@ -308,7 +308,6 @@ Feature: 22 All Alerts Screen
       | Sanctions Response Unit Investigator DK group | Assign  |      |
       | Fraud Response Unit Investigator DK group     | Assing  |      |
 
-
   @ignore
   @22-9
   @P2
@@ -1426,6 +1425,8 @@ Feature: 22 All Alerts Screen
       | Ultimate Debtor Private Issuer against Location ISO                               |
       | Ultimate Debtor Private Issuer against Location Name                              |
       | Ultimate Debtor Town Name against Location Name                                   |
+    And I am on Main Menu
+    And I log out
 
   @ignore
   @22-28
@@ -1446,6 +1447,8 @@ Feature: 22 All Alerts Screen
       | Data Source | SWIFT_MX     |
       | Check       | <Check Name> |
     Then I assert that I see at least one alert in Matching Alerts section on All Alerts screen
+    And I am on Main Menu
+    And I log out
     Examples:
       | Check Name                                              |
       | Creditor Agent BIC against Global Sanctions Entity BIC6 |

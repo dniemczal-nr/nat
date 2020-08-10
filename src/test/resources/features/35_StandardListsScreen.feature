@@ -6,9 +6,7 @@ Feature: Standard lists screen
 
   Background:
     Given I open NetReveal Environment
-    When I log into NetReveal as "admin"
-    And I am on Main Menu
-    And I open menu item: "Watchlist Manager->Lists->Standard Lists"
+
 
   @35-1
   @ignore
@@ -21,7 +19,10 @@ Feature: Standard lists screen
   @Functional
   @P2
   Scenario: Verify edit row action on a list
-    When I click on link with text: "EU Country list"
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Watchlist Manager->Lists->Standard Lists"
+    And I click on link with text: "EU Country list"
     And I add remarks "edit test" to first entry on Standard lists screen
     Then I assert that I can see "edit test" remarks on the first entry on Standard Lists screen
 
@@ -36,7 +37,10 @@ Feature: Standard lists screen
   @Functional
   @P2
   Scenario: Verify possibility of add and delete list row with message
-    When I click on link with text: "EU Country list"
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Watchlist Manager->Lists->Standard Lists"
+    And I click on link with text: "EU Country list"
     And I click add row icon on Standard Lists screen
     And I add row with following data on Standard Lists screen:
       | field        | value           |
@@ -89,7 +93,10 @@ Feature: Standard lists screen
   @Functional
   @P2
   Scenario Outline: Verify possibility of add and delete list row
-    When I click on link with text: "EU Country list"
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Watchlist Manager->Lists->Standard Lists"
+    And I click on link with text: "EU Country list"
     And I click add row icon on Standard Lists screen
     And I add row with following data on Standard Lists screen:
       | field        | value           |
@@ -97,9 +104,11 @@ Feature: Standard lists screen
     Then I assert that I can see row with Country Name "AutoTestCountry" on Standard Lists screen
     When I delete row with Country Name "AutoTestCountry" on Standard Lists screen
     Then I assert that I can't see row with Country Name "AutoTestCountry" on Standard Lists screen
+    And I am on Main Menu
+    And I log out
 
   @EBE000320-1630
   @WatchlistManager
     Examples:
-      | User                      |
+      | User                    |
       | Watchlist Administrator |

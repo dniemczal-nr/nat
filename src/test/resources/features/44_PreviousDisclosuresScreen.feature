@@ -57,7 +57,6 @@ Feature: 44 Previous Disclosures Screen
     Then I assert that I cannot open menu item: "My Work->My Disclosures"
     And I log out
 
-
   @44-3
   @Positive
   @Disclosures
@@ -73,3 +72,5 @@ Feature: 44 Previous Disclosures Screen
     And I am on Main Menu
     And I open menu item: "My Work->My Disclosures->Previous"
     Then I assert that I see that disclosures are in asc order by "Date Created" column on My Previous Disclosures screen
+    And I am on Main Menu
+    And I log out

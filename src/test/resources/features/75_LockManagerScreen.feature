@@ -24,8 +24,7 @@ Feature: 75 Lock Manager Screen
       | Created Between (From) | 01/01/2018 |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I open new browser tab
-    And I close browser tab
-    And I switch to "0" browser tab
+    And I switch to "1" browser tab
     And I open NetReveal Environment
     And I log into NetReveal as "<User>"
     And I am on Main Menu
@@ -38,6 +37,15 @@ Feature: 75 Lock Manager Screen
     Then I assert that I see "CFG-20009 - Workflow action completed." success message
     And I am on Main Menu
     And I log out
+    And I close browser tab
+    And I switch to "0" browser tab
+    And I am on Main Menu
+    And I log out
+
+  @75-1-1
+    Examples:
+      | User  |
+      | Admin |
 
   @EBE000320-1630
     Examples:

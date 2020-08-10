@@ -19,5 +19,7 @@ Feature: 74 Data Source Manager Screen
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Administration->Data Source Manager"
     And I click on link with text: "SWIFT_MX"
-    And I assert that I can not see following columns in data source fields table on Data Source Manager screen:
+    Then I assert that I can not see following columns in data source fields table on Data Source Manager screen:
       | SEPA Message | Edit Field | Delete Field |
+    And I am on Main Menu
+    And I log out
