@@ -37,9 +37,11 @@ Feature: 42 Customer Details Screen
     And I provide and submit a search criteria on EIM Search Subjects screen:
       | field         | value    |
       | Customer Type | Personal |
+      | Subject Type  | Customer |
     And I select first matched customer and save its id on EIM Search Subjects screen
     And I linked customer as "Main Subject" on Case Details screen
     And In Key Actions section I click on "Create Disclosure" button on Case Details screen
+    And I click on link with text: "Continue"
     And I create disclosure with following data on Create Disclosure screen:
       | field                     | value              |
       | Script                    | Case Narrative     |
@@ -52,10 +54,56 @@ Feature: 42 Customer Details Screen
       | Date Filed    |
       | Disclosure ID |
       | Form          |
-      | Main Subject  |
       | Status        |
     And I assert that I can see following data in disclosures section on Customer Details screen:
-      | Main Subject | Status         |
-      | Yes          | Disclosure New |
+      | Status         | Form   |
+      | New Disclosure | NORDEA |
     And I am on Main Menu
     And I log out
+
+  @ignore
+  @42-2
+  @Screens
+  @BasePlat
+  @Positive
+  @NetReveal
+  @P1
+  Scenario Outline: Verify that "<User>" can open customer details screen
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Back Office->Subjects->Customers"
+    And I provide and submit a search criteria on EIM Search Subjects screen:
+      | field         | value    |
+      | Customer Name | %a%      |
+      | Subject Type  | Customer |
+    And I select first matched customer and save its id on EIM Search Subjects screen
+    Then I assert that I do not see any error or warning message
+    And I am on Main Menu
+    And I log out
+
+  @42-2-1
+    Examples:
+      | User  |
+      | admin |
+
+  @EBE000320-1630
+    Examples:
+      | User                         |
+      | TSS L2 Investigator          |
+      | TSS L2 Trainee               |
+      | TSS L3 Sanction Investigator |
+      | TSS L3 Fraud Investigator    |
+      | TSS L3 Sanction Trainee      |
+      | TSS L3 Fraud Trainee         |
+
+  @EBE000320-1652
+    Examples:
+      | User                                          |
+      | TSS L2 Investigator DK group                  |
+      | TSS L2 Trainee DK group                       |
+      | Sanctions Response Unit Investigator DK group |
+      | Fraud Response Unit Investigator DK group     |
+      | TSS L3 Sanction Trainee DK group              |
+      | TSS L3 Fraud Trainee DK group                 |
+      | International Units Investigator GB group     |
+      | International Units Investigator CN group     |
