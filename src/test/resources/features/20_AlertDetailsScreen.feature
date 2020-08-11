@@ -1208,7 +1208,7 @@ Feature: 20 Alert Details Screen
     And I open the first not locked alert from the search results list on All Alerts screen
     Then I assert that "All Matches" section is minimized by default on Alert Details screen
     When I go to "All Matches" tab on Alert Details screen
-    Then I assert that "Reviewed" column is not visible in All Matches sections on WLM SEPA Alert Details screen
+    Then I assert that "Reviewed?" column is not visible in All Matches sections on WLM SEPA Alert Details screen
     And I am on Main Menu
     And I log out
 

@@ -3430,10 +3430,10 @@ public class StepDefs {
         assertThat(allAlertsPage.isAnyAlertWithGivenDetectionCheckPresent(check)).isTrue();
     }
 
-    @Then("^I assert that \"(.*)\" column is visible in All Matches section on Alert Details screen$")
-    public void iAssertThatColumnIsVisibleInAllMatchesSectionOnAlertDetailsScreen(String columnName) {
-        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
-        //to implement!!!!
+    @Then("^I assert that \"(.*)\" column is visible in All Matches sections on WLM SEPA Alert Details screen$")
+    public void iAssertThatColumnIsVisibleInAllMatchesSectionOnWlmSepaAlertDetailsScreen(String columnName) {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        assertThat(alertDetailsWlmSepaPage.isColumnPresentInAllMatchesTable(columnName)).isTrue();
     }
 
     @Then("^I assert that general data fields are visible in Watch Record Information Entry section on WLM SEPA Alert"
