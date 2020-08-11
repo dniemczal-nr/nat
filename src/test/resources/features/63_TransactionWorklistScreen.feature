@@ -134,3 +134,74 @@ Feature: 63 Transaction Worklist Screen
       | Shared                             |
     And I am on Main Menu
     And I log out
+
+  @ignore
+  @63-3
+  @Positive
+  @WLM
+  @Screens
+  @BasePlat
+  Scenario Outline: Verify that "<User>" can open alert from Transaction Worklist screen
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->Transaction Worklist"
+    And I open the first not locked alert from the search results list on Transaction Worklist screen
+    Then I assert that I do not see any error or warning message
+    And I am on Main Menu
+    And I log out
+
+  @EBE000320-1630
+    Examples:
+      | User                         |
+      | TSS L1 Investigator          |
+      | TSS L1 Trainee               |
+      | TSS L2 Investigator          |
+      | TSS L2 Trainee               |
+      | TSS L3 Sanction Investigator |
+      | TSS L3 Fraud Investigator    |
+      | TSS L3 Sanctions Trainee     |
+      | TSS L3 Fraud Trainee         |
+
+  @EBE000320-1652
+    Examples:
+      | User                                          |
+      | TSS L1 Investigator DK group                  |
+      | TSS L1 Trainee DK group                       |
+      | TSS L2 Investigator DK group                  |
+      | TSS L2 Trainee DK group                       |
+      | Sanctions Response Unit Investigator DK group |
+      | Fraud Response Unit Investigator DK group     |
+      | TSS L3 Sanction Trainee DK group              |
+      | TSS L3 Fraud Trainee DK group                 |
+      | International Units Investigator GB group     |
+      | International Units Investigator CN group     |
+
+  @ignore
+  @63-4
+  @Screens
+  @BasePlat
+  @Positive
+  @NetReveal
+  @Permissions
+  @P1
+  Scenario Outline: Verify that <User> see only <Options> org units options on Transaction Worklist screen
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->Transaction Worklist"
+    Then I assert that I see only "<Options>" options in org unit dropdown on Transaction Worklist screen
+    And I am on Main Menu
+    And I log out
+
+  @EBE000320-1652
+    Examples:
+      | User                                          | Options                                                      |
+      | TSS L1 Investigator DK group                  | Nordea Bank Denmark,Shared                                   |
+      | TSS L1 Trainee DK group                       | Nordea Bank Denmark,Shared                                   |
+      | TSS L2 Investigator DK group                  | Nordea Bank Denmark,Shared                                   |
+      | TSS L2 Trainee DK group                       | Nordea Bank Denmark,Shared                                   |
+      | Sanctions Response Unit Investigator DK group | Nordea Bank Denmark,Shared                                   |
+      | Fraud Response Unit Investigator DK group     | Nordea Bank Denmark,Shared                                   |
+      | TSS L3 Sanction Trainee DK group              | Nordea Bank Denmark,Shared                                   |
+      | TSS L3 Fraud Trainee DK group                 | Nordea Bank Denmark,Shared                                   |
+      | International Units Investigator GB group     | Nordea Bank London,Nordea Bank London - Wholesale,Shared     |
+      | International Units Investigator CN group     | Nordea Bank Shanghai,Nordea Bank Shanghai - Wholesale,Shared |

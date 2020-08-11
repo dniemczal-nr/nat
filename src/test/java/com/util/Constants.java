@@ -10,7 +10,7 @@ public class Constants {
 
     public static final String sDefaultAppHostname = "IEDC1NKMDEVV0732";
     public static final String sDefaultAppPort = "9090";
-    public static final String appsLoginURL = "/netreveal/login.do";
+    public static final String appsLoginURL = "/netreveal/loginPerform.do";
 
     public static final String sDefaultPropertyFilePath = "config/environment";
     public static final String sDBConnectionString = "DBConnectionString";
@@ -21,19 +21,19 @@ public class Constants {
     public static final String sSVNPassword = "svnPassword";
     public static final String sSVNMessageDirectory = "svnMessageDirectory";
     public static final String sSvnSmbdTestdataDirectory = "svnSmbdTestdataDirectory";
+    public static final String sSshAuthType = "SshAuthType";
+    public static final String sPpkPath = "PpkPath";
 
     public static final String sNordeaQaUsername = "nordeaQaUsername";
     public static final String sNordeaQaPassword = "nordeaQaPassword";
-    public static final String sNordeaQaBatchWatchlistDirectory = "nordeaQaBatchWatchlistDirectory";
-    public static final String sNordeaQaBatchHostname = "nordeaQaBatchHostname";
+    public static final String sNordeaBatchWatchlistDirectory = "nordeaBatchWatchlistDirectory";
+    public static final String sNordeaBatchHostname = "nordeaBatchHostname";
     public static final String sNordeaQaUiNorkomLogDirectory = "nordeaQaUiNorkomLogDirectory";
     public static final String sNordeaQaUiHostname = "nordeaQaUiHostname";
-    public static final String sNordeaQaBatchSwiftMessagesDirectory = "nordeaQaBatchSwiftMessagesDirectory";
-    public static final String sNordeaQaBatchSepaMessagesDirectory = "nordeaQaBatchSepaMessagesDirectory";
+    public static final String sNordeaBatchSwiftMessagesDirectory = "nordeaBatchSwiftMessagesDirectory";
+    public static final String sNordeaBatchSepaMessagesDirectory = "nordeaBatchSepaMessagesDirectory";
     public static final String sNordeaDevHostname = "NordeaDevHostname";
     public static final String sNordeaHostname = "nordeaHostname";
-    public static final String sNordeaDevBatchSwiftMessagesDirectory = "NordeaDevBatchSwiftMessagesDirectory";
-    public static final String sNordeaDevBatchSepaMessagesDirectory = "NordeaDevBatchSepaMessagesDirectory";
     public static final String sNordeaSmbdAcquisitionFolder = "nordeaSmbdAcquisitionFolder";
     public static final String sNordeaSmbdBinDirectory = "nordeaSmbdBinDirectory";
     public static final String sNordeaSmbdHostname = "nordeaSmbdHostname";
@@ -118,6 +118,61 @@ public class Constants {
     public static final String sUserDataSepaL3SanctionTraineePassword = "userDataSepaL3SanctionTraineePassword";
     public static final String sUserDataSepaL3FraudTraineeUsername = "userDataSepaL3FraudTraineeUsername";
     public static final String sUserDataSepaL3FraudTraineePassword = "userDataSepaL3FraudTraineePassword";
+    public static final String sUserDataSepaL1InvestigatorDKUsername = "userDataSepaL1InvestigatorDkUsername";
+    public static final String sUserDataSepaL1InvestigatorDKPassword = "userDataSepaL1InvestigatorDkPassword";
+    public static final String sUserDataSepaL1SupervisorDKUsername = "userDataSepaL1SupervisorDkUsername";
+    public static final String sUserDataSepaL1SupervisorDKPassword = "userDataSepaL1SupervisorDkPassword";
+    public static final String sUserDataSepaL1TraineeDKUsername = "userDataSepaL1TraineeDkUsername";
+    public static final String sUserDataSepaL1TraineeDKPassword = "userDataSepaL1TraineeDkPassword";
+    public static final String sUserDataSepaL2InvestigatorDKUsername = "userDataSepaL2InvestigatorDkUsername";
+    public static final String sUserDataSepaL2InvestigatorDKPassword = "userDataSepaL2InvestigatorDkPassword";
+    public static final String sUserDataSepaL2SupervisorDKUsername = "userDataSepaL2SupervisorDkUsername";
+    public static final String sUserDataSepaL2SupervisorDKPassword = "userDataSepaL2SupervisorDkPassword";
+    public static final String sUserDataSepaL2TraineeDKUsername = "userDataSepaL2TraineeDkUsername";
+    public static final String sUserDataSepaL2TraineeDKPassword = "userDataSepaL2TraineeDkPassword";
+    public static final String sUserDataSepaL3SanctionInvestigatorDkUsername =
+            "userDataSepaL3SanctionInvestigatorDkUsername";
+    public static final String sUserDataSepaL3SanctionInvestigatorDkPassword =
+            "userDataSepaL3SanctionInvestigatorDkPassword";
+    public static final String sUserDataSepaL3FraudInvestigatorDkUsername = "userDataSepaL3FraudInvestigatorDkUsername";
+    public static final String sUserDataSepaL3FraudInvestigatorDkPassword = "userDataSepaL3FraudInvestigatorDkPassword";
+    public static final String sUserDataSepaL3SupervisorDkUsername = "userDataSepaL3SupervisorDkUsername";
+    public static final String sUserDataSepaL3SupervisorDkPassword = "userDataSepaL3SupervisorDkPassword";
+    public static final String sUserDataSepaL3SanctionTraineeDkUsername = "userDataSepaL3SanctionTraineeDkUsername";
+    public static final String sUserDataSepaL3SanctionTraineeDkPassword = "userDataSepaL3SanctionTraineeDkPassword";
+    public static final String sUserDataSepaL3FraudTraineeDkUsername = "userDataSepaL3FraudTraineeDkUsername";
+    public static final String sUserDataSepaL3FraudTraineeDkPassword = "userDataSepaL3FraudTraineeDkPassword";
+    public static final String sUserDataInternationUnitsInvestigatorGbUsername =
+            "userDataInternationUnitsInvestigatorGbUsername";
+    public static final String sUserDataInternationUnitsInvestigatorGbPassword =
+            "userDataInternationUnitsInvestigatorGbPassword";
+    public static final String sUserDataInternationUnitsInvestigatorCnUsername =
+            "userDataInternationUnitsInvestigatorCnUsername";
+    public static final String sUserDataInternationUnitsInvestigatorCnPassword =
+            "userDataInternationUnitsInvestigatorCnPassword";
+
+    public static final String sUserDataWlmManualScreeningUsername = "userDataWlmManualScreeningUsername";
+    public static final String sUserDataWlmManualScreeningPassword = "userDataWlmManualScreeningPassword";
+    public static final String sUserDataWatchlistAdministratorUsername = "userDataWatchlistAdministratorUsername";
+    public static final String sUserDataWatchlistAdministratorPassword = "userDataWatchlistAdministratorPassword";
+    public static final String sUserDataMatchExclusionAdministratorUsername =
+            "userDataMatchExclusionAdministratorUsername";
+    public static final String sUserDataMatchExclusionAdministratorPassword =
+            "userDataMatchExclusionAdministratorPassword";
+    public static final String sUserDataWlmScreeningAdministratorUsername =
+            "userDataWlmScreeningAdministratorUsername";
+    public static final String sUserDataWlmScreeningAdministratorPassword =
+            "userDataWlmScreeningAdministratorPassword";
+    public static final String sUserWlmAlertInvestigationAdministratorUsername =
+            "userWlmAlertInvestigationAdministratorUsername";
+    public static final String sUserWlmAlertInvestigationAdministratorPassword =
+            "userWlmAlertInvestigationAdministratorPassword";
 
     public static final String sQueriesPath = "/com/netreveal/support/queries/";
+    public static final String sMqUsername = "MqUsername";
+    public static final String sMqHostname = "MqHostname";
+    public static final String sMqPassword = "MqPassword";
+    public static final String sMqChannel = "MqChannel";
+    public static final String sQueueManager = "QueueManager";
+    public static final String sQueuePort = "QueuePort";
 }

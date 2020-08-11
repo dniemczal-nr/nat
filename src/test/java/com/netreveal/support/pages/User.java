@@ -225,6 +225,45 @@ public class User {
                 userGroups.add("Wire Report Group");
                 userGroups.add("Wire Supervisors");
                 break;
+            case "QA_L1_Investigator_DK_group":
+                userGroups.add("L1 TSS Investigator DK");
+                break;
+            case "QA_L1_Trainee_DK_group":
+                userGroups.add("L1 TSS Trainee DK");
+                break;
+            case "QA_L1_Supervisor_DK_group":
+                userGroups.add("L1 TSS Supervisor DK");
+                break;
+            case "QA_L2_Investigator_DK_group":
+                userGroups.add("L2 TSS Investigator DK");
+                break;
+            case "QA_L2_Trainee_DK_group":
+                userGroups.add("L2 TSS Trainee DK");
+                break;
+            case "QA_L2_Supervisor_DK_group":
+                userGroups.add("L2 TSS Supervisor DK");
+                break;
+            case "QA_Sanctions_Response_Unit_Investigator_DK_group":
+                userGroups.add("L3 TSS Sanction Investigator DK");
+                break;
+            case "QA_Fraud_Investigations_Investigator_DK_group":
+                userGroups.add("L3 TSS Fraud Investigator DK");
+                break;
+            case "QA_L3_Sanction_Trainee_DK_group":
+                userGroups.add("L3 TSS Sanction Trainee DK");
+                break;
+            case "QA_L3_Fraud_Trainee_DK_group":
+                userGroups.add("L3 TSS Fraud Trainee DK");
+                break;
+            case "QA_L3_Supervisor_DK_group":
+                userGroups.add("L3 TSS Supervisor DK");
+                break;
+            case "QA_International_Units_Investigator_CN_group":
+                userGroups.add("International Units Investigator CN");
+                break;
+            case "QA_International_Units_Investigator_GB_group":
+                userGroups.add("International Units Investigator GB");
+                break;
             default:
                 throw new InvalidArgumentException("Passed user is not supported.");
         }

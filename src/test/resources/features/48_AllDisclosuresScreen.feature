@@ -68,3 +68,25 @@ Feature: 48 All Disclosures Screen
       | Shared                             |
     And I am on Main Menu
     And I log out
+
+  @48-2
+  @Positive
+  @Disclosures
+  @DisclosureScreens
+  @EBE000320-1893
+  @Functional
+  @ignore
+  @NetReveal
+  @P2
+  Scenario Outline: 48-2 Verify that Filed By input field filters data in matching disclosures section on All Disclosures screen
+    When I log into NetReveal as "<login>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Disclosures"
+    And I provide and submit a search criteria on EIM Search Disclosures screen:
+      | field    | value      |
+      | Filed by | <Username> |
+    Then I assert that I can see all disclosures in matching disclosures are filled by "<Username>" on Eim Search Disclosures screen
+
+    Examples:
+      | Username       | login |
+      | admin lastname | admin |

@@ -1,10 +1,7 @@
 package com.netreveal.support;
 
 import java.sql.*;
-import java.util.ArrayList;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.concurrent.TimeUnit;
 
 import static org.awaitility.Awaitility.await;
@@ -620,5 +617,172 @@ public class Queries {
             }
             return score;
         }
+    }
+
+    public static String getTransactionContentByTxnId(String txnId) throws SQLException {
+        try (Connection connection = DatabaseConnection.getConnection()) {
+            Statement stmt = connection.createStatement();
+            String content = "";
+            String selectStr = "SELECT CONTENT FROM ALERTING_TRANSACTION\n"
+                    + "WHERE TXN_ID = '" + txnId + "'\n"
+                    + "order by ALERT_DATE DESC\n"
+                    + "FETCH FIRST 1 ROWS ONLY";
+            ResultSet resultSet = stmt.executeQuery(selectStr);
+            if (resultSet.next()) {
+                content = resultSet.getString("CONTENT");
+            }
+            return content;
+        }
+    }
+
+    public static String getTransactionContentByTxnIdAndQueue(String txnId, String queue) throws SQLException {
+        try (Connection connection = DatabaseConnection.getConnection()) {
+            Statement stmt = connection.createStatement();
+            String content = "";
+            String selectStr = "SELECT * FROM ALERTING_TRANSACTION \n"
+                    + "WHERE TXN_ID = '" + txnId + "'\n"
+                    + "AND TYPE like '%SWIFT-MX%" + queue + "%'\n"
+                    + "order by ALERT_DATE DESC\n"
+                    + "FETCH FIRST 1 ROWS ONLY";
+            ResultSet resultSet = stmt.executeQuery(selectStr);
+            if (resultSet.next()) {
+                if (resultSet.getObject("CONTENT_LARGESTRING_ID") != null) {
+                    content = getContentFromLargeString(resultSet.getInt("CONTENT_LARGESTRING_ID"));
+                } else {
+                    content = resultSet.getString("CONTENT");
+                }
+            }
+            return content;
+        }
+    }
+
+    private static String getContentFromLargeString(int contentLargestringId) throws SQLException {
+        try (Connection connection = DatabaseConnection.getConnection()) {
+            String selectStr = "SELECT * FROM LARGESTRING_PART \n"
+                    + "WHERE LARGESTRING_PART.LARGESTRING_ID = " + contentLargestringId + "\n"
+                    + "ORDER BY LARGESTRING_PART.PART_NUMBER";
+            Statement stmt = connection.createStatement();
+            System.out.println(selectStr);
+            ResultSet resultSet = stmt.executeQuery(selectStr);
+            StringBuilder largeString = new StringBuilder();
+            while (resultSet.next()) {
+                largeString.append(resultSet.getString("PART_VALUE"));
+            }
+            return largeString.toString();
+        }
+    }
+
+    public static List<Map<String, String>> getChecksWithIndexesByTxnId(String txnId) throws SQLException {
+        try (Connection connection = DatabaseConnection.getConnection()) {
+            Statement stmt = connection.createStatement();
+            String selectStr = "SELECT DISTINCT cd.CHECK_NAME, cr.NAME as INDEX_NAME FROM \n"
+                    + "             check_definition cd, \n"
+                    + "             wlm_rule_alert wra, \n"
+                    + "             alerting_transaction at, \n"
+                    + "             alert_header ah, \n"
+                    + "             alert_match am, \n"
+                    + "             check_reason cr, \n"
+                    + "             list_check lc, \n"
+                    + "             LIST_WITH_DATA_SOURCE_CHECK lwdsc, \n"
+                    + "             LIST_INDEX li \n"
+                    + "             where \n"
+                    + "             cd.id = wra.check_definition_id \n"
+                    + "             and wra.transaction_id = at.id \n"
+                    + "             and at.id = ah.at_id \n"
+                    + "             and am.wlm_rule_alert_id = wra.id \n"
+                    + "             and am.check_reason_id = cr.id \n"
+                    + "             and cr.id = lc.check_reason_id \n"
+                    + "             and lc.id = lwdsc.list_check_id \n"
+                    + "             and lwdsc.list_index_id = li.id \n"
+                    + "             and lc.check_definition_id = cd.id\n"
+                    + "             and at.ID = (      SELECT ID FROM ALERTING_TRANSACTION \n"
+                    + "                                WHERE TXN_ID = '" + txnId + "'\n"
+                    + "                                ORDER BY ALERT_DATE DESC \n"
+                    + "                                FETCH FIRST 1 ROWS ONLY \n"
+                    + "             )";
+            ResultSet resultSet = stmt.executeQuery(selectStr);
+            return resultSetToMaps(resultSet);
+        }
+    }
+
+    private static List<Map<String, String>> resultSetToMaps(ResultSet resultSet) throws SQLException {
+        ResultSetMetaData metaData = resultSet.getMetaData();
+        int columns = metaData.getColumnCount();
+        ArrayList<Map<String, String>> list = new ArrayList<>();
+        while (resultSet.next()) {
+            Map<String, String> row = new HashMap<>();
+            for (int i = 1; i <= columns; ++i) {
+                row.put(metaData.getColumnLabel(i), resultSet.getString(i));
+            }
+            list.add(row);
+        }
+        return list;
+    }
+
+    public static boolean hasTheTransactionGeneratedAnAlerts(String txnId) throws SQLException {
+        String strSelect = "SELECT Count(*) FROM ALERT_HEADER ah \n"
+                + "JOIN ALERTING_TRANSACTION at on at.TXN_ID = ah.AT_TXN_IDENTIFIER \n"
+                + "WHERE ah.AT_TXN_IDENTIFIER = '" + txnId + "'\n";
+        int alerts = 0;
+        try (Connection connection = DatabaseConnection.getConnection()) {
+            PreparedStatement stmt = connection.prepareStatement(strSelect);
+            ResultSet resultSet = stmt.executeQuery();
+            while (resultSet.next()) {
+                alerts = resultSet.getInt("COUNT(*)");
+            }
+        }
+        return alerts > 0;
+    }
+
+    public static List<String> getContentByBatchName(String filename) throws SQLException {
+        List<String> contents = new LinkedList<>();
+        try (Connection connection = DatabaseConnection.getConnection()) {
+            Statement stmt = connection.createStatement();
+            String strSelect = "SELECT * FROM ALERTING_TRANSACTION at\n"
+                    + "join BATCH_INFO bi on bi.ID = at.BATCH_INFO_ID\n"
+                    + "WHERE bi.BATCH_NAME like '%" + filename + "%'\n"
+                    + "ORDER BY bi.START_TIME DESC \n";
+            ResultSet resultSet = stmt.executeQuery(strSelect);
+            while (resultSet.next()) {
+                if (resultSet.getObject("CONTENT_LARGESTRING_ID") != null) {
+                    contents.add(getContentFromLargeString(resultSet.getInt("CONTENT_LARGESTRING_ID")));
+                } else {
+                    contents.add(resultSet.getString("CONTENT"));
+                }
+            }
+        }
+        return contents;
+    }
+
+    public static Map<String, String> getSwiftMxMessageMap(String messageId) throws SQLException {
+        try (Connection connection = DatabaseConnection.getConnection()) {
+            Statement stmt = connection.createStatement();
+            String strSelect = "SELECT * FROM DATA_SOURCE_SWIFT_MX\n"
+                    + "WHERE MESSAGE_ID like '" + messageId + "'\n"
+                    + "ORDER BY DATA_SOURCE_SWIFT_MX.UPDATE_DATE desc\n"
+                    + "FETCH FIRST 1 ROWS ONLY";
+            ResultSet resultSet = stmt.executeQuery(strSelect);
+            return resultSetToMaps(resultSet).get(0);
+        }
+    }
+
+
+    public boolean isDisclosureFilledByUser(String disclosureId, String username) throws SQLException {
+        String strSelect = "SELECT COUNT(*) FROM WORKFLOW_ACTION_LOG wal\n"
+                + "JOIN WORKFLOW_STATUSES ws on wal.TOSTATUS_ID = ws.id\n"
+                + "JOIN V_USERS_LIST ul on ul.USER_ID = wal.USERID\n"
+                + "WHERE wal.ENTITY_NAME = 'Disclosure_NORD'\n"
+                + "AND ws.NAME = 'Disclosed'\n"
+                + "AND ul.USER_NAME like '" + username + " '\n"
+                + "AND wal.ENTITY_KEY = '" + disclosureId + "'";
+        int rows = 0;
+        try (Connection connection = DatabaseConnection.getConnection()) {
+            PreparedStatement stmt = connection.prepareStatement(strSelect);
+            ResultSet resultSet = stmt.executeQuery();
+            while (resultSet.next()) {
+                rows = resultSet.getInt("COUNT(*)");
+            }
+        }
+        return rows > 0;
     }
 }
