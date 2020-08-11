@@ -199,9 +199,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         if (utils.isElementPresent(dataSourceDropDownWlm)) {
             utils.selectElementByVisibleText(dataSourceDropDownWlm, allAlerts.getDataSource());
             utils.fillTextField(messageIdTextBoxWlm, allAlerts.getMessageId());
-            checkReasonDropdown.click();
-            checkReasonDropdown.findElement(By.xpath("//div/ul/li[text()='" + allAlerts.getCheckReason() + "']"))
-                    .click();
+            if (!allAlerts.getCheckReason().isEmpty()) {
+                checkReasonDropdown.click();
+                checkReasonDropdown.findElement(By.xpath("//div/ul/li[text()='" + allAlerts.getCheckReason() + "']"))
+                        .click();
+            }
         }
     }
 

@@ -2,10 +2,7 @@ package com.netreveal.glue;
 
 import com.netreveal.pages.*;
 import com.netreveal.pages.Other.CaseAuditLogPage;
-import com.netreveal.pages.alertDetailsPages.AlertDetailsAmlManualPage;
-import com.netreveal.pages.alertDetailsPages.AlertDetailsAmlPage;
-import com.netreveal.pages.alertDetailsPages.AlertDetailsPage;
-import com.netreveal.pages.alertDetailsPages.AlertDetailsWlmSwiftPage;
+import com.netreveal.pages.alertDetailsPages.*;
 import com.netreveal.pages.caseDetailsPages.CaseDetailsAmlPage;
 import com.netreveal.pages.caseDetailsPages.CaseDetailsPage;
 import com.netreveal.pages.menuItems.administration.*;
@@ -30,7 +27,6 @@ import com.netreveal.support.*;
 import com.netreveal.support.pages.MatchExclusionRuleSet;
 import com.netreveal.support.pages.User;
 import cucumber.api.DataTable;
-import cucumber.api.PendingException;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -45,6 +41,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
+import java.util.stream.Collectors;
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.netreveal.support.ScenarioDataContainer.Property.*;
@@ -57,6 +54,7 @@ public class StepDefs {
     private AlertDetailsAmlManualPage alertDetailsAmlManualPage;
     private AlertDetailsAmlPage alertDetailsAmlPage;
     private AlertDetailsPage alertDetailsPage;
+    private AlertDetailsWlmSepaPage alertDetailsWlmSepaPage;
     private AlertDetailsWlmSwiftPage alertDetailsWlmSwiftPage;
     private AlertingSubjectsPage alertingSubjectsPage;
     private AlertsDashboardPage alertsDashboardPage;
@@ -3483,8 +3481,39 @@ public class StepDefs {
         assertThat(alertDetailsWlmSwiftPage.isKeyActionButtonDisplayed(actionButton)).isFalse();
     }
 
-    @Then("^I assert that I see following highlighted matches in parsed fields section:$")
-    public void iAssertThatISeeFollowingHighlightedMatchesInParsedFieldsSection(String expectedFieldsValues) {
+    @Then("^I assert that I see following highlighted matches in parsed fields section "
+            + "on Alert Details SEPA RT screen:$")
+    public void iAssertThatISeeFollowingHighlightedMatchesInParsedFieldsSectionOnAlertDetailsSepaRtScreen(
+            DataTable dataTable) {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        Map<String, String> actualHighlightedMatches = alertDetailsWlmSepaPage.getHighlightedParsedFieldsAsMap();
+        Map<String, String> expectedFieldsAsMap = Arrays.stream(dataTable.asList(String.class).get(0).split(","))
+                .map(s -> s.split("=", 2))
+                .collect(Collectors.toMap(s -> s[0], s -> s[1]));
+        System.out.println(actualHighlightedMatches);
+        System.out.println(expectedFieldsAsMap);
+        assertThat(actualHighlightedMatches).containsExactlyEntriesIn(expectedFieldsAsMap);
+    }
 
+    @When("^I open \"(.*)\" tab on Alert Details screen$")
+    public void iOpenTabOnAlertDetailsScreen(String tabName) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        alertDetailsPage.openTab(tabName);
+    }
+
+    @Then("^I assert that I see following highlighted matches in all matches section on Alert Details SEPA RT screen:$")
+    public void iAssertThatISeeFollowingHighlightedMatchesInAllMatchesSectionOnAlertDetailsSEPARTScreen(
+            DataTable dataTable) {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        assertThat(alertDetailsWlmSepaPage.getHighlightedAllMatches())
+                .containsAllIn(dataTable.asList(String.class).get(0).split(","));
+    }
+
+    @Then("^I assert that I see following highlighted matches in complete SWIFT message section on Alert Details SEPA RT screen$")
+    public void iAssertThatISeeFollowingHighlightedMatchesInCompleteSWIFTMessageSectionOnAlertDetailsSEPARTScreen(
+            DataTable dataTable) {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        assertThat(alertDetailsWlmSepaPage.getHighlightedTextInCompleteSwiftMessage())
+                .containsAllIn(dataTable.asList(String.class).get(0).split(","));
     }
 }

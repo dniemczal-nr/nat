@@ -2315,9 +2315,10 @@ Feature: 20 Alert Details Screen
   @Positive
   @MatchHighlight
   @EBE000320-2323
-
-  Scenario Outline: Verify that match is highlighted in parsed fields section Alert Details RT screen
+  @20-47
+  Scenario Outline: Verify that match is highlighted in parsed fields section Alert Details SEPA RT screen
     When I log into NetReveal as "admin"
+    And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
@@ -2328,17 +2329,27 @@ Feature: 20 Alert Details Screen
       | Data Source            | <Data Source>          |
       | Message ID             | <Message ID>           |
     And I open the first not locked alert from the search results list on All Alerts screen
-    Then I assert that I see following highlighted matches in parsed fields section:
-      | Matches               |
+    And I open "Parsed Fields" tab on Alert Details screen
+    Then I assert that I see following highlighted matches in parsed fields section on Alert Details SEPA RT screen:
       | <Highlighted Matches> |
+    And I am on Main Menu
+    And I log out
 
     Examples:
-      | Data Source | Message ID                                        | Highlighted Matches                                    |
-      | SWIFT_MX    | 563-RemitInfUnstrctrd-tss_g_sanc_ind_ship_name#p8 | remittance_information_unstructured=Shiba, field=match |
+      | Data Source | Message ID                                        | Highlighted Matches                                   |
+      | SWIFT_MX    | 563-RemitInfUnstrctrd-tss_g_sanc_ind_ship_name#p8 | remittance_information_unstructured=Shiba,field=match |
 
-
-  Scenario Outline: Verify that match is highlighted in all matches section on Alert Details RT screen
+  @ignore
+  @P2
+  @WLM
+  @Sepa
+  @Positive
+  @MatchHighlight
+  @EBE000320-2323
+  @20-48
+  Scenario Outline: Verify that match is highlighted in all matches section on Alert Details SEPA RT screen
     When I log into NetReveal as "admin"
+    And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
@@ -2347,33 +2358,43 @@ Feature: 20 Alert Details Screen
       | Alert Source           | Real Time              |
       | Type/Sub-Type          | Filtering Transactions |
       | Data Source            | <Data Source>          |
+      | Message ID             | <Message ID>           |
     And I open the first not locked alert from the search results list on All Alerts screen
-    Then I assert that I see following highlighted matches in all matches section:
-      | Matches               |
+    Then I assert that I see following highlighted matches in all matches section on Alert Details SEPA RT screen:
       | <Highlighted Matches> |
+    And I am on Main Menu
+    And I log out
 
-    Examples:
-      | Data Source | Message ID                                        | Highlighted Matches                                    |
-      | SWIFT_MX    | 563-RemitInfUnstrctrd-tss_g_sanc_ind_ship_name#p8 | remittance_information_unstructured=Shiba, field=match |
-
-
-  Scenario Outline: Verify that matches are highlighted in all complete SWIFT message on Alert Details RT screen
-    When I log into NetReveal as "admin"
-    And I open menu item: "Group Work->All Alerts"
-    And I switch All Alerts screen view to "Watch List Manager"
-    And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value                  |
-      | Created Between (From) | 01/01/2018             |
-      | Alert Source           | Real Time              |
-      | Type/Sub-Type          | Filtering Transactions |
-      | Data Source            | <Data Source>          |
-    And I open the first not locked alert from the search results list on All Alerts screen
-    Then I assert that I see following highlighted matches in all matches section:
-      | Matches               |
-      | <Highlighted Matches> |
-  
     Examples:
       | Data Source | Message ID                                        | Highlighted Matches |
       | SWIFT_MX    | 563-RemitInfUnstrctrd-tss_g_sanc_ind_ship_name#p8 | Shiba               |
 
+  @ignore
+  @P2
+  @WLM
+  @Sepa
+  @Positive
+  @MatchHighlight
+  @EBE000320-2323
+  @20-49
+  Scenario Outline: Verify that matches are highlighted in complete SWIFT message on Alert Details SEPA RT screen
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                  |
+      | Created Between (From) | 01/01/2018             |
+      | Alert Source           | Real Time              |
+      | Type/Sub-Type          | Filtering Transactions |
+      | Data Source            | <Data Source>          |
+      | Message ID             | <Message ID>           |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that I see following highlighted matches in complete SWIFT message section on Alert Details SEPA RT screen
+      | <Highlighted Matches> |
+    And I am on Main Menu
+    And I log out
 
+    Examples:
+      | Data Source | Message ID                                        | Highlighted Matches |
+      | SWIFT_MX    | 563-RemitInfUnstrctrd-tss_g_sanc_ind_ship_name#p8 | Shiba               |
