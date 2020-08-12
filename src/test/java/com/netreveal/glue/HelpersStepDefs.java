@@ -17,6 +17,11 @@ import cucumber.api.java.en.When;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 
+import java.io.File;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.List;
 
 import static com.google.common.truth.Truth.assertThat;
@@ -25,9 +30,8 @@ public class HelpersStepDefs extends BasePage<HelpersStepDefs> {
     StepDefs stepDefs = new StepDefs();
     GenericStepDefs genericStepDefs = new GenericStepDefs();
     Waits waits = new Waits();
-
-    private CreateCasePage createCasePage;
     private CaseDetailsPage caseDetailsPage;
+    private CreateCasePage createCasePage;
     private CommonNetRevealPage commonNetRevealPage;
     private CreateUserPage createUserPage;
     private DisclosureNarrativePage disclosureNarrativePage;
@@ -43,7 +47,7 @@ public class HelpersStepDefs extends BasePage<HelpersStepDefs> {
     public Utils utils = new Utils();
 
     @Then("^I create \"(.*)\" cases with disclosure in status new disclosure:$")
-    public void iCreateCasesWithDisclosureInStatusNewDisclosure(int casesCount, DataTable dataTable) {
+    public void iCreateCasesWithDisclosureInStatusNewDisclosure(int casesCount, DataTable dataTable) throws Throwable {
         for (int i = 0; i < casesCount; i++) {
             // Create Case
             stepDefs.iAmOnMainMenu();
@@ -56,6 +60,7 @@ public class HelpersStepDefs extends BasePage<HelpersStepDefs> {
             caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
             caseDetailsPage.clickKeyActionButton("Create Disclosure");
             disclosureNarrativePage = DisclosureNarrativePage.initDisclosureNarrativePage();
+            genericStepDefs.iClickOnLinkWithText("Continue");
             disclosureNarrativePage.createDisclosure(20);
         }
     }
@@ -200,6 +205,24 @@ public class HelpersStepDefs extends BasePage<HelpersStepDefs> {
         mainMenuPage.goToMainMenuSection();
         commonNetRevealPage = mainMenuPage.goToPage(
                 "Administration->Queuing and Routing->Reload Configuration");
+    }
+
+    @Then("^I send all files from \"(.*)\" path to queue \"(.*)\"$")
+    public void iSendAllFilesFromPathToQueue(String localPath, String queue) {
+        File[] files = new File(localPath).listFiles();
+        for (File file : files) {
+            if (file.isFile()) {
+                try {
+                    byte[] encoded = Files.readAllBytes(Paths.get(file.getAbsolutePath()));
+                    String content = new String(encoded, StandardCharsets.US_ASCII);
+                    new Utils().putMsgToQueue(queue, content);
+                } catch (IOException e) {
+                    System.out.println("Could not read file" + file.getName());
+                } catch (Throwable throwable) {
+                    throwable.printStackTrace();
+                }
+            }
+        }
     }
 
     @When("^I go to details of each listed task and I assert that it has status To Do on My Home Page screen$")

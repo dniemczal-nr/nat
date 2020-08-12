@@ -15,7 +15,7 @@ public class SearchEimUserPage extends CommonNetRevealPage<SearchEimUserPage> {
     @FindBy(id = "EIM_MatchingUserResults_listTable_processing")
     private WebElement matchingUsersTableLoading;
 
-    @FindBy(xpath = "//div[@id=\"EIM_Results\"]")
+    @FindBy(xpath = "//table[contains(@id, 'Matching')]")
     private WebElement matchingUsersTable;
 
     @FindBy(id = "EIM_ReasonAndCommentEdit__EIM_Comment")
@@ -44,6 +44,7 @@ public class SearchEimUserPage extends CommonNetRevealPage<SearchEimUserPage> {
     }
 
     public void chooseUserToAssignAlert(String userName) {
+        waits.waitForElementVisibility(matchingUsersTable);
         WebElement user = driver.findElement(By.linkText(userName));
         waits.waitForElementToBeClickableAndClick(user);
     }

@@ -23,7 +23,10 @@ public class SimpleSupport {
     private CreateCase createCase;
     private CreateMinorGroup createMinorGroup;
     private CreateOrEditDisclosure createOrEditDisclosure;
+    private DataSourceManagerCheck dataSourceManagerCheck;
+    private DataSourceManagerCheckCondition dataSourceManagerCheckCondition;
     private EimAuditLogSearch eimAuditLogSearch;
+    private EimCreateEmail eimCreateEmail;
     private EimSearchAccounts eimSearchAccounts;
     private EimSearchAlerts eimSearchAlerts;
     private EimSearchCases eimSearchCases;
@@ -31,6 +34,7 @@ public class SimpleSupport {
     private EimSearchSubjects eimSearchSubjects;
     private EimSearchTransactions eimSearchTransactions;
     private EimSubmitDisclosure eimSubmitDisclosure;
+    private LockManager lockManager;
     private MatchExclusionRule matchExclusionRule;
     private MatchExclusionRuleSet matchExclusionRuleSet;
     private MyAlerts myAlerts;
@@ -47,9 +51,9 @@ public class SimpleSupport {
             case "SMBD bin directory":
                 return getNordeaSmbdBinDirectory();
             case "SWIFT":
-                return getNordeaQaBatchSwiftMessagesDirectory();
+                return getNordeaBatchSwiftMessagesDirectory();
             case "SEPA":
-                return getNordeaQaBatchSepaMessagesDirectory();
+                return getNordeaBatchSepaMessagesDirectory();
             default:
                 throw new IllegalArgumentException();
         }
@@ -455,5 +459,57 @@ public class SimpleSupport {
 
     public LoginHelper getLoginHelper() {
         return new LoginHelper();
+    }
+
+    public LockManager getLockManager() {
+        return lockManager;
+    }
+
+    public void setLockManager(List<Map<String, String>> list) {
+        lockManager = new LockManager();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            lockManager.setValues(field, value);
+        }
+    }
+
+    public EimCreateEmail getEimCreateEmail() {
+        return eimCreateEmail;
+    }
+
+    public void setEimCreateEmail(List<Map<String, String>> list) {
+        eimCreateEmail = new EimCreateEmail();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            eimCreateEmail.setValues(field, value);
+        }
+    }
+
+    public void setDataSourceManagerCheck(List<Map<String, String>> list) {
+        dataSourceManagerCheck = new DataSourceManagerCheck();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            dataSourceManagerCheck.setValues(field, value);
+        }
+    }
+
+    public DataSourceManagerCheck getDataSourceManagerCheck() {
+        return dataSourceManagerCheck;
+    }
+
+    public void setDataSourceManagerCheckCondition(List<Map<String, String>> list) {
+        dataSourceManagerCheckCondition = new DataSourceManagerCheckCondition();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            dataSourceManagerCheckCondition.setValues(field, value);
+        }
+    }
+
+    public DataSourceManagerCheckCondition getDataSourceManagerCheckCondition() {
+        return dataSourceManagerCheckCondition;
     }
 }

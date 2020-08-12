@@ -31,6 +31,7 @@ import cucumber.api.DataTable;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
+import org.testng.asserts.SoftAssert;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -79,6 +80,7 @@ public class StepDefs {
     private CreateUserPage createUserPage;
     private CustomersPage customersPage;
     private DeletedNotificationsPage deletedNotificationsPage;
+    private DataSourceManagerPage dataSourceManagerPage;
     private DisclosureNarrativePage disclosureNarrativePage;
     private DowJonesPFAPage dowJonesPFAPage;
     private EditChannelPage editChannelPage;
@@ -86,6 +88,7 @@ public class StepDefs {
     private EimActionEscalatePage eimActionEscalatePage;
     private EimApproveDisclosurePage eimApproveDisclosurePage;
     private EimAuditLogSearchPage eimAuditLogSearchPage;
+    private EimCreateEmailPage eimCreateEmailPage;
     private EimCreateNewTask eimCreateNewTask;
     private EimDeclineDisclosurePage eimDeclineDisclosurePage;
     private EimFileDisclosurePage eimFileDisclosurePage;
@@ -107,6 +110,7 @@ public class StepDefs {
     private GroupsPage groupsPage;
     private HomePage homePage;
     private InboxPage inboxPage;
+    private LockManagerPage lockManagerPage;
     private LoginPage loginPage;
     private MainMenuPage mainMenuPage;
     private ManageQueuesPage manageQueuesPage;
@@ -389,7 +393,7 @@ public class StepDefs {
         Path tempPath = Paths.get(savePath);
         Path path = Paths.get(tempPath.getParent() + "/" + LocalDate.now() + "/" + tempPath.getFileName());
         utils.deleteOldFiles(path.subpath(0, 1));
-        utils.scpDownload(getNordeaQaBatchWatchlistDirectory(), getNordeaQaBatchHostname(), path.toString());
+        utils.scpDownload(getNordeaBatchWatchlistDirectory(), getNordeaBatchHostname(), path.toString());
         utils.unzip(path.toString(), unzipPath);
     }
 
@@ -428,9 +432,8 @@ public class StepDefs {
 
     @Given("^I have file \"(.*)\" available in SVN directory \"(.*)\"$")
     public void iHaveFileAvailableInSvnDirectory(String filename, String directory) {
-        sendTestMessagePage = SendTestMessagePage.initSendTestMessagePage();
-        assertThat(sendTestMessagePage.getMessageFromFileFromSvn(filename,
-                getSvnMessageDirectory() + "/" + directory)).isNotEmpty();
+        assertThat(new SvnClient().getMessageFromFileFromSvn(filename, getSvnMessageDirectory() + directory))
+                .isNotEmpty();
     }
 
     @When("^I send this \"(.*)\" through NetReveal SVN$")
@@ -525,7 +528,7 @@ public class StepDefs {
     public void iPutBatchNamedFromSvnDirWithItsCorrespondingFlagFile(String messageType, String filename, String dir)
             throws IOException {
         String uploadDir = SimpleSupport.setUploadDir(messageType);
-        SshClient sshClient = new SshClient(getNordeaQaBatchHostname(), getNordeaQaUsername(), getNordeaQaPassword());
+        SshClient sshClient = new SshClient(getNordeaBatchHostname(), getNordeaQaUsername(), getNordeaQaPassword());
         Path localPath = Paths.get("TestFiles/" + messageType);
         new SvnClient()
                 .createTxtFileAndFillItFromSvn(filename, localPath, getSvnMessageDirectory() + dir);
@@ -1921,7 +1924,7 @@ public class StepDefs {
     @Then("^I assert that I do not see any error or warning message$")
     public void iAssertThatIDoNotSeeAnyErrorOrWarningMessage() {
         commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
-        assertThat(commonNetRevealPage.isWarningOrErrorMsgDisplayed()).isFalse();
+        assertThat(commonNetRevealPage.isWarningOrErrorMsgDisplayed());
     }
 
     @When("^I provide and submit a search criteria on My Cases screen:$")
@@ -1931,7 +1934,6 @@ public class StepDefs {
         simpleSupport.setMyCases(list);
         myActiveCasesPage = MyActiveCasesPage.initMyActiveCasesPage();
         myActiveCasesPage.fillSearchMyCasesFields(simpleSupport.getMyCases());
-
     }
 
     @When("^I select configuration in production on AML Scenario Manager screen$")
@@ -2450,7 +2452,7 @@ public class StepDefs {
     public void iAssertThatICanSeeSavedCustomerIdInMainSubjectColumnOnCaseDetailsScreen() throws Exception {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.getMainSubjectsOfDisclosures())
-                .contains(caseDetailsPage.scenarioDataContainer.getValue(customerId));
+                .contains(caseDetailsPage.scenarioDataContainer.getValue(customerName));
     }
 
     @When("^I open the first customer on Case Details screen$")
@@ -2867,7 +2869,6 @@ public class StepDefs {
         groupDetailsPage = GroupDetailsPage.initGroupDetailsPage();
         groupDetailsPage.goToRolesTab();
         List<Map<String, String>> expected = dataTable.asMaps(String.class, String.class);
-        assertThat(groupDetailsPage.getNumberOfRolesFromRolesTable()).isEqualTo(expected.size());
         assertThat(groupDetailsPage.getCommonRowsInRolesTable(expected)).containsAllIn(expected);
     }
 
@@ -3095,7 +3096,7 @@ public class StepDefs {
     }
 
     @When("^I choose first matched user on EIM Search User screen$")
-    public void iChooseFirstMatchedUserOnEIMSearchUserScreen() {
+    public void iChooseFirstMatchedUserOnEimSearchUserScreen() {
         searchEimUserPage = SearchEimUserPage.initSearchEimUser();
         searchEimUserPage.chooseFirstMatchedUser();
     }
@@ -3445,6 +3446,288 @@ public class StepDefs {
         assertThat(allAlertsPage.isAnyAlertWithGivenDetectionCheckPresent(check)).isTrue();
     }
 
+    @When("^I send \"(.*)\" file from SVN to queue \"(.*)\"$")
+    public void iSendFileFromSvnToQueue(String filename, String qName)
+            throws Throwable {
+        SvnClient svnClient = new SvnClient();
+        new Utils().putMsgToQueue(qName, svnClient.getMessageFromFileFromSvn(filename));
+    }
+
+    @Then("^I assert that content of message with id \"(.*)\" contains \"(.*)\"$")
+    public void iAssertThatContentOfMessageWithIdContains(String txnId, List<String> contentFields)
+            throws SQLException {
+        await().atMost(1, TimeUnit.MINUTES)
+                .pollDelay(100, TimeUnit.MILLISECONDS)
+                .pollInterval(1, TimeUnit.SECONDS)
+                .until(() -> !Queries.getTransactionContentByTxnId(txnId).isEmpty());
+        String content = Queries.getTransactionContentByTxnId(txnId);
+        for (String fieldValue : contentFields) {
+            assertThat(content).contains(fieldValue);
+        }
+    }
+
+    @Then("^I assert that content of message that was send via \"(.*)\" queue with id \"(.*)\" contains \"(.*)\"$")
+    public void iAssertThatContentOfMessageThatWasSendViaWithIdContains(String queue, String txnId,
+                                                                        List<String> contentFields)
+            throws SQLException {
+        await().atMost(1, TimeUnit.MINUTES)
+                .pollDelay(100, TimeUnit.MILLISECONDS)
+                .pollInterval(1, TimeUnit.SECONDS)
+                .until(() -> !Queries.getTransactionContentByTxnIdAndQueue(txnId, queue).isEmpty());
+        String content = Queries.getTransactionContentByTxnIdAndQueue(txnId, queue);
+        SoftAssert sa = new SoftAssert();
+        for (String fieldValue : contentFields) {
+            sa.assertTrue(content.contains(fieldValue), String.format("Expected to find '%s'", fieldValue));
+        }
+        sa.assertAll();
+    }
+
+    @Given("^SEPA message with id \"(.*)\" was sent and have created an alert$")
+    public void sepaMessageWithIdWasSentAndHaveCreatedAnAlert(String txnId) {
+        await().atMost(1, TimeUnit.MINUTES)
+                .pollDelay(100, TimeUnit.MILLISECONDS)
+                .pollInterval(1, TimeUnit.SECONDS)
+                .until(() -> Queries.hasTheTransactionGeneratedAnAlerts(txnId));
+    }
+
+    @Then("^I assert that SEPA message \"(.*)\" hit \"(.*)\" check on \"(.*)\" index$")
+    public void iAssertThatSepaMessageHitCheckOnIndex(String txnId, String check, String index) throws SQLException {
+        Map<String, String> expectedRow = new HashMap<>();
+        expectedRow.put("CHECK_NAME", check);
+        expectedRow.put("INDEX_NAME", index);
+        assertThat(Queries.getChecksWithIndexesByTxnId(txnId)).contains(expectedRow);
+    }
+
+    @Then("^I assert that I can not see following columns in data source fields table on Data Source Manager screen:$")
+    public void iAssertThatICanNotSeeFollowingColumnsInDataSourceFieldsTableOnDataSourceManagerScreen(
+            DataTable dataTable) {
+        dataSourceManagerPage = DataSourceManagerPage.initDataSourceManagerPage();
+        assertThat(dataSourceManagerPage.getListOfTableColumns()).doesNotContain(dataTable.asList(String.class));
+    }
+
+    @Then("^I assert that transaction in batch message named \"(.*)\" contains \"(.*)\"$")
+    public void iAssertThatTransactionInBatchMessageNamedContains(String filename, List<String> expectedContent)
+            throws SQLException {
+        List<String> contents = Queries.getContentByBatchName(filename);
+        SoftAssert sa = new SoftAssert();
+        for (String fieldValue : expectedContent) {
+            sa.assertTrue(contents.get(0).contains(fieldValue), String.format("Expected to find '%s'", fieldValue));
+        }
+        sa.assertAll();
+    }
+
+    @Then("^I assert that \"(.*)\" options are available on Type/Sub-Type dropdown on My Cases screen$")
+    public void iAssertThatOptionsAreAvailableOnTypeSubTypeDropdownOnMyCasesScreen(List<String> expectedOptions) {
+        myActiveCasesPage = MyActiveCasesPage.initMyActiveCasesPage();
+        assertThat(myActiveCasesPage.getTypeSubtypeOptions()).containsExactlyElementsIn(expectedOptions);
+    }
+
+    @Then("^I assert that \"(.*)\" options are available on Type/Sub-Type dropdown on Create Case screen$")
+    public void iAssertThatOptionsAreAvailableOnTypeSubTypeDropdownOnCreateCaseScreen(List<String> expectedOptions) {
+        createCasePage = CreateCasePage.initCreateCasePage();
+        assertThat(createCasePage.getTypeSubtypeOptions()).containsExactlyElementsIn(expectedOptions);
+    }
+
+    @Then("^I assert that \"(.*)\" options are available on Type/Sub-Type dropdown on All Alerts screen$")
+    public void iAssertThatOptionsAreAvailableOnTypeSubTypeDropdownOnAllAlertsScreen(List<String> expectedOptions) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.getTypeSubtypeOptions()).containsExactlyElementsIn(expectedOptions);
+    }
+
+    @Then("^I assert that \"(.*)\" options are available on Type/Sub-Type dropdown on All Cases screen$")
+    public void iAssertThatOptionsAreAvailableOnTypeSubTypeDropdownOnAllCasesScreen(List<String> expectedOptions) {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        assertThat(allCasesPage.getTypeSubtypeOptions()).containsExactlyElementsIn(expectedOptions);
+    }
+
+    @When("^I open the first not locked alert from the search results list on Transaction Worklist screen$")
+    public void iOpenTheFirstNotLockedAlertFromTheSearchResultsListOnTransactionWorklistScreen() {
+        transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
+        transactionWorklistPage.openUnlockedAlert();
+    }
+
+    @When("^I select first matched associated party on EIM Search Subjects screen$")
+    public void iSelectFirstMatchedAssociatedPartyOnEimSearchSubjectsScreen() {
+        eimSearchSubjectsPage = EimSearchSubjectsPage.initEimSearchSubjectsPage();
+        eimSearchSubjectsPage.selectFirstMatchedAssociatedParty();
+    }
+
+    @When("^I open new browser tab$")
+    public void iOpenNewBrowserTab() {
+        new Utils().openNewBrowserTab();
+    }
+
+    @When("^I switch to \"(.*)\" browser tab$")
+    public void iSwitchToBrowserTab(int tab) {
+        new Utils().switchToTab(tab);
+    }
+
+    @When("^I check first checkbox on Lock Manager screen$")
+    public void iCheckFirstCheckboxOnLockManagerScreen() {
+        lockManagerPage = LockManagerPage.initLockManagerPage();
+        lockManagerPage.checkFirstRow();
+    }
+
+    @When("^I provide and submit a workflow on Lock Manager screen:$")
+    public void iProvideAndSubmitAWorkflowOnLockManagerScreen(DataTable dataTable) {
+        lockManagerPage = LockManagerPage.initLockManagerPage();
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setLockManager(dataTable.asMaps(String.class, String.class));
+        lockManagerPage.fillWorkflowForm(simpleSupport.getLockManager());
+    }
+
+    @When("^I close browser tab$")
+    public void iCloseBrowserTab() {
+        new Utils().closeTab();
+    }
+
+    @Then("^I assert that I see only \"(.*)\" options in org unit dropdown on My Alerts screen$")
+    public void iAssertThatISeeOnlyOptionsInOrgUnitDropdownOnMyAlertsScreen(List<String> expected) {
+        myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
+        assertThat(myActiveAlertsPage.getOrganizationUnitDropdownOptions()).containsExactlyElementsIn(expected);
+    }
+
+    @Then("^I assert that I see only \"(.*)\" options in org unit dropdown on All Alerts screen$")
+    public void iAssertThatISeeOnlyOptionsInOrgUnitDropdownOnAllAlertsScreen(List<String> expected) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.getOrganizationUnitDropdownOptions()).containsExactlyElementsIn(expected);
+    }
+
+    @Then("^I assert that I see only \"(.*)\" options in org unit dropdown on All Cases screen$")
+    public void iAssertThatISeeOnlyOptionsInOrgUnitDropdownOnAllCasesScreen(List<String> expected) {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        assertThat(allCasesPage.getOrganizationUnitDropdownOptions()).containsExactlyElementsIn(expected);
+    }
+
+    @Then("^I assert that I see only \"(.*)\" options in org unit dropdown on Create Case screen$")
+    public void iAssertThatISeeOnlyOptionsInOrgUnitDropdownOnCreateCaseScreen(List<String> expected) {
+        createCasePage = CreateCasePage.initCreateCasePage();
+        assertThat(createCasePage.getOrganizationUnitDropdownOptions()).containsExactlyElementsIn(expected);
+    }
+
+    @Then("^I assert that I see only \"(.*)\" options in org unit dropdown on Customer search screen$")
+    public void iAssertThatISeeOnlyOptionsInOrgUnitDropdownOnCustomerSearchScreen(List<String> expected) {
+        eimSearchSubjectsPage = EimSearchSubjectsPage.initEimSearchSubjectsPage();
+        assertThat(eimSearchSubjectsPage.getOrganizationUnitDropdownOptions()).containsExactlyElementsIn(expected);
+    }
+
+    @Then("^I assert that I see only \"(.*)\" options in org unit dropdown on Transaction Worklist screen$")
+    public void iAssertThatISeeOnlyOptionsInOrgUnitDropdownOnTransactionWorklistScreen(List<String> expected) {
+        transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
+        assertThat(transactionWorklistPage.getListOfElementsFromOrgUnitDropdown()).containsExactlyElementsIn(expected);
+    }
+
+    @When("^I populate compose email section with following data on EIM: Create Alert screen$")
+    public void iPopulateComposeEmailSectionWithFollowingDataOnEimCreateAlertScreen(DataTable dataTable) {
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setEimCreateEmail(dataTable.asMaps(String.class, String.class));
+        eimCreateEmailPage = EimCreateEmailPage.initEimCreateEmailPage();
+        eimCreateEmailPage.fillCreateEmailForm(simpleSupport.getEimCreateEmail());
+    }
+
+    @When("^I add check on Detection Check Manager screen:$")
+    public void iAddCheckOnDetectionCheckManagerScreen(DataTable dataTable) {
+        dataSourceManagerPage = DataSourceManagerPage.initDataSourceManagerPage();
+        dataSourceManagerPage.clickAddCheckButton();
+        SimpleSupport simpleSupport = new SimpleSupport();
+        simpleSupport.setDataSourceManagerCheck(dataTable.asMaps(String.class, String.class));
+        dataSourceManagerPage.addCheck(simpleSupport.getDataSourceManagerCheck());
+    }
+
+    @When("^I add data source condition on Detection Check Manager screen:$")
+    public void iAddDataSourceConditionOnDetectionCheckManagerScreen(DataTable dataTable) {
+        SimpleSupport simpleSupport = new SimpleSupport();
+        simpleSupport.setDataSourceManagerCheckCondition(dataTable.asMaps(String.class, String.class));
+        dataSourceManagerPage = DataSourceManagerPage.initDataSourceManagerPage();
+        dataSourceManagerPage.addSourceCondition(simpleSupport.getDataSourceManagerCheckCondition());
+    }
+
+    @Then("^I assert that I can see following values in detection checks dropdown on All Alerts screen:$")
+    public void iAssertThatIAssertThatICanSeeFollowingValuesInDetectionChecksDropdownOnAllAlertsScreen(
+            DataTable dataTable) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.getChecksDropdownOptions()).containsAllIn(dataTable.asList(String.class));
+    }
+
+    @Then("^I assert that I see at least one alert in Matching Alerts section on My Alerts screen$")
+    public void iAssertThatIAssertThatISeeAtLeastOneAlertInMatchingAlertsSectionOnMyAlertsScreen() {
+        myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
+        assertThat(myActiveAlertsPage.isAnyAlertDisplayed()).isTrue();
+    }
+
+    @Then("^I assert that I can see following values in detection checks dropdown on My Alerts screen:$")
+    public void iAssertThatIAssertThatICanSeeFollowingValuesInDetectionChecksDropdownOnMyAlertsScreen(
+            DataTable dataTable) {
+        myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
+        assertThat(myActiveAlertsPage.getChecksDropdownOptions()).containsAllIn(dataTable.asList(String.class));
+    }
+
+    @Given("^Batch named \"(.*)\" was successfully processed$")
+    public void batchNamedWasSuccessfullyProcessed(String filename) throws SQLException {
+        assertThat(Queries.getContentByBatchName(filename)).isNotEmpty();
+    }
+
+    @When("^I save data source check on Detection Check Manager screen$")
+    public void iSaveDataSourceCheckOnDetectionCheckManagerScreen() {
+        dataSourceManagerPage = DataSourceManagerPage.initDataSourceManagerPage();
+        dataSourceManagerPage.save();
+    }
+
+    @When("^I search for \"(.*)\" check on Detection Check Manager screen$")
+    public void iSearchForCheckOnDetectionCheckManagerScreen(String searchCondition) {
+        dataSourceManagerPage = DataSourceManagerPage.initDataSourceManagerPage();
+        dataSourceManagerPage.filterByCheckName(searchCondition);
+    }
+
+    @When("^I delete first matched check$")
+    public void iDeleteFirstMatchedCheck() {
+        dataSourceManagerPage = DataSourceManagerPage.initDataSourceManagerPage();
+        dataSourceManagerPage.deleteFirstMatchedCheck();
+    }
+
+    @Then("^I assert that I see \"(.*)\" on Detection Check Manager screen$")
+    public void iAssertThatISeeOnDetectionCheckManagerScreen(String expectedText) {
+        dataSourceManagerPage = DataSourceManagerPage.initDataSourceManagerPage();
+        assertThat(dataSourceManagerPage.isTableContainingText(expectedText)).isTrue();
+    }
+
+    @Then("^I assert that I can see all disclosures in matching disclosures are filled by \"(.*)\" "
+            + "on Eim Search Disclosures screen$")
+    public void iAssertThatICanSeeAllDisclosuresInMatchingDisclosuresAreFilledByOnEimSearchDisclosuresScreen(
+            String username) throws SQLException {
+        eimSearchDisclosuresPage = EimSearchDisclosuresPage.initEimSearchDisclosuresPage();
+        Queries queries = new Queries();
+        for (String disclosureId : eimSearchDisclosuresPage.getDisclosuresIds()) {
+            assertThat(queries.isDisclosureFilledByUser(disclosureId, username)).isTrue();
+        }
+    }
+
+    @Then("^I assert that I see that disclosures are in asc order by \"(.*)\" column on My Pending Disclosures$")
+    public void iAssertThatISeeThatDisclosuresAreInAscOrderByColumnOnMyPendingDisclosures(String columnName) {
+        eimMyDisclosuresPage = EimMyDisclosuresPage.initEimMyDisclosuresPage();
+        assertThat(eimMyDisclosuresPage.isColumnAndValuesInAscOrder(columnName)).isTrue();
+    }
+
+    @Then("^I assert that I see that disclosures are in asc order by \"(.*)\" "
+            + "column on My Previous Disclosures screen$")
+    public void iAssertThatISeeThatDisclosuresAreInAscOrderByColumnOnMyPreviousDisclosuresScreen(String columnName) {
+        eimMyDisclosuresPage = EimMyDisclosuresPage.initEimMyDisclosuresPage();
+        assertThat(eimMyDisclosuresPage.isColumnAndValuesInAscOrder(columnName)).isTrue();
+    }
+
+    @Then("^I assert that I see the following values in the SAR types dropdown on Create Disclosure screen:$")
+    public void iAssertThatISeeTheFollowingValuesInTheSarTypesDropdownOnCreateDisclosureScreen(DataTable dataTable) {
+        disclosureNarrativePage = DisclosureNarrativePage.initDisclosureNarrativePage();
+        assertThat(disclosureNarrativePage.getSarTypesOptions())
+                .containsExactlyElementsIn(dataTable.asList(String.class));
+    }
+
+    @When("^I select first matched customer and save its name on EIM Search Subjects screen$")
+    public void iSelectFirstMatchedCustomerAndSaveItsNameOnEimSearchSubjectsScreen() {
+        eimSearchSubjectsPage = EimSearchSubjectsPage.initEimSearchSubjectsPage();
+        eimSearchSubjectsPage.selectFirstMatchedCustomer();
+    }
+
     @Then("^I assert that following fields are present on Transaction Worklist screen:$")
     public void iAssertThatFollowingFieldsArePresentOnTransactionWorklistScreen(DataTable dataTable) {
         transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
@@ -3708,13 +3991,13 @@ public class StepDefs {
     }
 
     @When("^I add a comment and save changes on the EIM Action Comment screen$")
-    public void iAddACommentAndSaveChangesOnTheEIMActionCommentScreen() {
+    public void iAddACommentAndSaveChangesOnTheEimActionCommentScreen() {
         eimActionCommentPage = EimActionCommentPage.initEimActionCommentPage();
         eimActionCommentPage.addCommentAndSave("AutoTest");
     }
 
     @When("^I add a comment and select the Stay on this alert option on the EIM Action Comment screen$")
-    public void iAddACommentAndSelectTheStayOnThisAlertOptionOnTheEIMActionCommentScreen() {
+    public void iAddACommentAndSelectTheStayOnThisAlertOptionOnTheEimActionCommentScreen() {
         eimActionCommentPage = EimActionCommentPage.initEimActionCommentPage();
         eimActionCommentPage.addCommentAndStayOnAlert("AutoTest");
     }

@@ -27,6 +27,9 @@ public class DisclosureNarrativePage extends CommonNetRevealPage<DisclosureNarra
     @FindBy(xpath = "//div[contains(@id, 'Disclosure_Key_Actions')]//div[contains(@id, 'section')]")
     private WebElement disclosureKeyActionsSection;
 
+    @FindBy(xpath = "//select[contains(@id, 'CreateDisclosure')]")
+    private WebElement sarTypes;
+
     public static DisclosureNarrativePage initDisclosureNarrativePage() {
         return new DisclosureNarrativePage().get();
     }
@@ -56,7 +59,6 @@ public class DisclosureNarrativePage extends CommonNetRevealPage<DisclosureNarra
         return new Select(editScript).getOptions()
                 .stream()
                 .map(WebElement::getText)
-                .filter(element -> !element.isEmpty())
                 .collect(Collectors.toList());
     }
 
@@ -76,5 +78,13 @@ public class DisclosureNarrativePage extends CommonNetRevealPage<DisclosureNarra
 
     public boolean isKeyActionSectionVisible() {
         return utils.isElementPresent(disclosureKeyActionsSection);
+    }
+
+    public List<String> getSarTypesOptions() {
+        waits.waitForElementVisibility(sarTypes);
+        return new Select(sarTypes).getOptions()
+                .stream()
+                .map(WebElement::getText)
+                .collect(Collectors.toList());
     }
 }
