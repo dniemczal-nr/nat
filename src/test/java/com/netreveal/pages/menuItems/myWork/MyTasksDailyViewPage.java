@@ -26,8 +26,6 @@ public class MyTasksDailyViewPage extends CommonNetRevealPage<MyTasksDailyViewPa
     }
 
     public void openFirstTaskWithDescription(String description) {
-        utils.fillTextField(tasksForInputField, "30/07/2020");
-        waits.waitForElementToBeClickableAndClick(showSelectedDayButton);
         By xpath = By.xpath("(//td[contains(@class, 'urlLink')]//a[text() = '" + description + "'])[1]");
         waits.waitForElementToBeClickableAndClick(xpath);
     }

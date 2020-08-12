@@ -263,6 +263,7 @@ public class User {
                 userGroups.add("Wire Supervisors");
                 break;
             case "qa_tasks_l2_supervisor_3_pl":
+            case "qa_notifications_l2_supervisor_3_pl":
                 userGroups.add("L2 TSS Supervisor PL");
                 break;
             case "qa_tasks_l2_investigator_3_pl":
@@ -275,6 +276,8 @@ public class User {
                 userGroups.add("L2 TSS Investigator DE");
                 break;
             case "qa_tasks_l3_supervisor_3_pl":
+            case "qa_tasks_l3_supervisor_8_pl":
+            case "qa_notifications_l3_supervisor_3_pl":
                 userGroups.add("L3 TSS Supervisor PL");
                 break;
             case "qa_tasks_l3_fraud_investigator_3_pl":
@@ -285,9 +288,6 @@ public class User {
                 break;
             case "qa_tasks_l3_fraud_investigator_3_de":
                 userGroups.add("L3 TSS Fraud Investigator DE");
-                break;
-            case "qa_tasks_l3_supervisor_8_pl":
-                userGroups.add("L3 TSS Supervisor PL");
                 break;
             case "qa_4eyesrules_l1_investigator_1":
                 userGroups.add("L1 TSS Investigator DE");

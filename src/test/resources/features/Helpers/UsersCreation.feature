@@ -30,22 +30,24 @@ Feature: Creates users and assign to them groups and queues
     And I am on Main Menu
     And I log out
     Examples:
-      | Username                                 | Password     | Confirm Password | First Name       | Last Name               | Home Page | Time Zone       |
-      | admin_AT                                 | Test1234%    | Test1234%        | admin_AT         | lastname_AT             | 02        | Poland, 1:0 GMT |
+      | Username                                 | Password     | Confirm Password | First Name          | Last Name               | Home Page | Time Zone       |
+      | admin_AT                                 | Test1234%    | Test1234%        | admin_AT            | lastname_AT             | 02        | Poland, 1:0 GMT |
       ### ITERATION 24 users ###
-      | qa_tasks_l2_supervisor_3_pl              | Password123! | Password123!     | qa_tasks_l2      | supervisor_3_pl         | 06        | Poland, 1:0 GMT |
-      | qa_tasks_l2_investigator_3_pl            | Password123! | Password123!     | qa_tasks_l2      | investigator_3_pl       | 06        | Poland, 1:0 GMT |
-      | qa_tasks_l3_supervisor_3_pl              | Password123! | Password123!     | qa_tasks_l3      | supervisor_3_pl         | 06        | Poland, 1:0 GMT |
-      | qa_tasks_l3_fraud_investigator_3_pl      | Password123! | Password123!     | qa_tasks_l3      | fraud_investigator_3_pl | 06        | Poland, 1:0 GMT |
-      | qa_tasks_l2_supervisor_3_de              | Password123! | Password123!     | qa_tasks_l2      | supervisor_3_de         | 06        | Poland, 1:0 GMT |
-      | qa_tasks_l2_investigator_3_de            | Password123! | Password123!     | qa_tasks_l2      | investigator_3_de       | 06        | Poland, 1:0 GMT |
-      | qa_tasks_l3_supervisor_3_de              | Password123! | Password123!     | qa_tasks_l3      | supervisor_3_de         | 06        | Poland, 1:0 GMT |
-      | qa_tasks_l3_fraud_investigator_3_de      | Password123! | Password123!     | qa_tasks_l3      | fraud_investigator_3_de | 06        | Poland, 1:0 GMT |
-      | qa_4eyesrules_l1_investigator_1          | Password123! | Password123!     | qa_4eyesrules_l1 | investigator_1          | 06        | Poland, 1:0 GMT |
-      | qa_4eyesrules_l2_investigator_1          | Password123! | Password123!     | qa_4eyesrules_l2 | investigator_1          | 06        | Poland, 1:0 GMT |
-      | qa_4eyesrules_l3_fraud_investigator_1    | Password123! | Password123!     | qa_4eyesrules_l3 | fraud_investigator_1    | 06        | Poland, 1:0 GMT |
-      | qa_4eyesrules_l3_sanction_investigator_1 | Password123! | Password123!     | qa_4eyesrules_l3 | sanction_investigator_1 | 06        | Poland, 1:0 GMT |
-      | qa_tasks_l3_supervisor_8_pl              | Password123! | Password123!     | qa_tasks_l3      | supervisor_8_pl         | 06        | Poland, 1:0 GMT |
+      | qa_tasks_l2_supervisor_3_pl              | Password123! | Password123!     | qa_tasks_l2         | supervisor_3_pl         | 06        | Poland, 1:0 GMT |
+      | qa_tasks_l2_investigator_3_pl            | Password123! | Password123!     | qa_tasks_l2         | investigator_3_pl       | 06        | Poland, 1:0 GMT |
+      | qa_tasks_l3_supervisor_3_pl              | Password123! | Password123!     | qa_tasks_l3         | supervisor_3_pl         | 06        | Poland, 1:0 GMT |
+      | qa_tasks_l3_fraud_investigator_3_pl      | Password123! | Password123!     | qa_tasks_l3         | fraud_investigator_3_pl | 06        | Poland, 1:0 GMT |
+      | qa_tasks_l2_supervisor_3_de              | Password123! | Password123!     | qa_tasks_l2         | supervisor_3_de         | 06        | Poland, 1:0 GMT |
+      | qa_tasks_l2_investigator_3_de            | Password123! | Password123!     | qa_tasks_l2         | investigator_3_de       | 06        | Poland, 1:0 GMT |
+      | qa_tasks_l3_supervisor_3_de              | Password123! | Password123!     | qa_tasks_l3         | supervisor_3_de         | 06        | Poland, 1:0 GMT |
+      | qa_tasks_l3_fraud_investigator_3_de      | Password123! | Password123!     | qa_tasks_l3         | fraud_investigator_3_de | 06        | Poland, 1:0 GMT |
+      | qa_4eyesrules_l1_investigator_1          | Password123! | Password123!     | qa_4eyesrules_l1    | investigator_1          | 06        | Poland, 1:0 GMT |
+      | qa_4eyesrules_l2_investigator_1          | Password123! | Password123!     | qa_4eyesrules_l2    | investigator_1          | 06        | Poland, 1:0 GMT |
+      | qa_4eyesrules_l3_fraud_investigator_1    | Password123! | Password123!     | qa_4eyesrules_l3    | fraud_investigator_1    | 06        | Poland, 1:0 GMT |
+      | qa_4eyesrules_l3_sanction_investigator_1 | Password123! | Password123!     | qa_4eyesrules_l3    | sanction_investigator_1 | 06        | Poland, 1:0 GMT |
+      | qa_tasks_l3_supervisor_8_pl              | Password123! | Password123!     | qa_tasks_l3         | supervisor_8_pl         | 06        | Poland, 1:0 GMT |
+      | qa_notifications_l2_supervisor_3_pl      | Password123! | Password123!     | qa_notifications_l2 | supervisor_3_pl         | 06        | Poland, 1:0 GMT |
+      | qa_notifications_l3_supervisor_3_pl      | Password123! | Password123!     | qa_notifications_l3 | supervisor_3_pl         | 06        | Poland, 1:0 GMT |
 
   @SubscribeForQueuesAndSetPriorities
   Scenario Outline: Assign appropriate queues for "<Username>" user

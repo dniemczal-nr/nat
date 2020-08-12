@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@XX-2" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=iedc1nkmdevv0732 -Dheadless=true
+#mvn clean verify -Dtags="@76-15-h-negative" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=iedc1nkmdevv0732 -Dheadless=true
 #mvn clean verify -Dtags="@YY-6" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.247 -Dheadless=true -Dthreads=2
 #mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@XX-11" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.247
 
@@ -664,17 +664,17 @@ Feature: 76 Tasks and notifications new features
     And I am on Main Menu
     And I log out
     Examples:
-      | User                                | Alert Status            | Credentials                      | Credentials 2                               | Description                                      |
-      | qa_notifications_l2_supervisor_3_de | L2 Pending              | %tif% l2_investigator_3_de       | qa_notifications l2_investigator_3_de       | L2 Pending notification DE                       |
-      | qa_notifications_l2_supervisor_3_de | L2 Awaiting Information | %tif% l2_investigator_3_de       | qa_notifications l2_investigator_3_de       | L2 Awaiting Information notification DE Negative |
-      | qa_notifications_l2_supervisor_3_de | L2 Information Received | %tif% l2_investigator_3_de       | qa_notifications l2_investigator_3_de       | L2 Information Received notification DE Negative |
-      | qa_notifications_l2_supervisor_3_de | L2 Review Requested     | %tif% l2_investigator_3_de       | qa_notifications l2_investigator_3_de       | L2 Review Requested notification DE Negative     |
-      | qa_notifications_l3_supervisor_3_de | L3 Pending              | %tif% l3_fraud_investigator_3_de | qa_notifications l3_fraud_investigator_3_de | L3 Pending notification DE Negative              |
-      | qa_notifications_l3_supervisor_3_de | L3 Awaiting Information | %tif% l3_fraud_investigator_3_de | qa_notifications l3_fraud_investigator_3_de | L3 Awaiting Information notification DE Negative |
-      | qa_notifications_l3_supervisor_3_de | L3 Information Received | %tif% l3_fraud_investigator_3_de | qa_notifications l3_fraud_investigator_3_de | L3 Information Received notification DE Negative |
-      | qa_notifications_l3_supervisor_3_de | L3 Awaiting Advice      | %tif% l3_fraud_investigator_3_de | qa_notifications l3_fraud_investigator_3_de | L3 Awaiting Advice notification DE Negative      |
-      | qa_notifications_l3_supervisor_3_de | L3 Advice Received      | %tif% l3_fraud_investigator_3_de | qa_notifications l3_fraud_investigator_3_de | L3 Advice Received notification DE Negative      |
-      | qa_notifications_l3_supervisor_3_de | L3 Review Requested     | %tif% l3_fraud_investigator_3_de | qa_notifications l3_fraud_investigator_3_de | L3 Review Requested notification DE Negative     |
+      | User                        | Alert Status            | Credentials                     | Credentials 2                       | Description                                      |
+      | qa_tasks_l2_supervisor_3_de | L2 Pending              | %tas%l2_investigator_3_de       | qa_tasks_l2 investigator_3_de       | L2 Pending notification DE                       |
+      | qa_tasks_l2_supervisor_3_de | L2 Awaiting Information | %tas%l2_investigator_3_de       | qa_tasks_l2 investigator_3_de       | L2 Awaiting Information notification DE Negative |
+      | qa_tasks_l2_supervisor_3_de | L2 Information Received | %tas%l2_investigator_3_de       | qa_tasks_l2 investigator_3_de       | L2 Information Received notification DE Negative |
+      | qa_tasks_l2_supervisor_3_de | L2 Review Requested     | %tas%l2_investigator_3_de       | qa_tasks_l2 investigator_3_de       | L2 Review Requested notification DE Negative     |
+      | qa_tasks_l3_supervisor_3_de | L3 Pending              | %tas%l3_fraud_investigator_3_de | qa_tasks_l3 fraud_investigator_3_de | L3 Pending notification DE Negative              |
+      | qa_tasks_l3_supervisor_3_de | L3 Awaiting Information | %tas%l3_fraud_investigator_3_de | qa_tasks_l3 fraud_investigator_3_de | L3 Awaiting Information notification DE Negative |
+      | qa_tasks_l3_supervisor_3_de | L3 Information Received | %tas%l3_fraud_investigator_3_de | qa_tasks_l3 fraud_investigator_3_de | L3 Information Received notification DE Negative |
+      | qa_tasks_l3_supervisor_3_de | L3 Awaiting Advice      | %tas%l3_fraud_investigator_3_de | qa_tasks_l3 fraud_investigator_3_de | L3 Awaiting Advice notification DE Negative      |
+      | qa_tasks_l3_supervisor_3_de | L3 Advice Received      | %tas%l3_fraud_investigator_3_de | qa_tasks_l3 fraud_investigator_3_de | L3 Advice Received notification DE Negative      |
+      | qa_tasks_l3_supervisor_3_de | L3 Review Requested     | %tas%l3_fraud_investigator_3_de | qa_tasks_l3 fraud_investigator_3_de | L3 Review Requested notification DE Negative     |
 
   @76-15
   @Negative
@@ -901,3 +901,27 @@ Feature: 76 Tasks and notifications new features
     And I assert that I see button with label: "My Notifications *"
     And I am on Main Menu
     And I log out
+
+  @76-22
+  @EBE000320-2268
+  @Tasks
+  @Notifications
+  @Positive
+  @HomePage
+  Scenario Outline: As a <User> I should see tabs with label <Label> and <Label 2> on my Home Page screen
+    When I log into NetReveal as "<User>"
+    Then I assert that screen ID of the page contains: "HomePage"
+    And I assert that the page contains "<Label>" tab
+    And I assert that the page contains "<Label 2>" tab
+    And I am on Main Menu
+    And I log out
+    Examples:
+      | User                                | Label    | Label 2          |
+      | qa_tasks_l1_investigator_2          | L1 Tasks | L1 Notifications |
+      | qa_tasks_l1_trainee_2               | L1 Tasks | L1 Notifications |
+      | qa_tasks_l2_investigator_1          | L2 Tasks | L2 Notifications |
+      | qa_tasks_l2_trainee_1               | L2 Tasks | L2 Notifications |
+      | qa_tasks_l3_sanction_investigator_1 | L3 Tasks | L3 Notifications |
+      | qa_tasks_l3_fraud_investigator_1    | L3 Tasks | L3 Notifications |
+      | qa_tasks_l3_sanction_trainee_1      | L3 Tasks | L3 Notifications |
+      | qa_tasks_l3_fraud_trainee_1         | L3 Tasks | L3 Notifications |
