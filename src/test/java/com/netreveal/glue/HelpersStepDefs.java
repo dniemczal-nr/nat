@@ -229,17 +229,14 @@ public class HelpersStepDefs extends BasePage<HelpersStepDefs> {
     public void iGoToDetailsOfEachListedTaskAndIAssertThatItHasStatusToDoOnMyHomePageScreen() {
         homePage = HomePage.initHomePage();
         int size = homePage.getAmountOfListedTasks();
-        if (size != 0) {
-            for (int i = 1; i <= size; i++) {
-                By xpath = By.xpath("(//table[contains(@id, 'CombinedTasksSection')]"
-                        + "//tr[not(contains(@class, 'Header'))])[" + i + "]//td[contains(@class, 'TaskDaily')]/a");
-                utils.moveToElement(driver.findElement(xpath));
-                waits.waitForElementToBeClickableAndClick(xpath);
-                taskDetailsPage = TaskDetailsPage.initTaskDetailsPage();
-                assertThat(taskDetailsPage.getTaskStatus()).isEqualTo("To Do");
-                taskDetailsPage.clickBackButton();
-                //i++;
-            }
+        for (int i = 1; i <= size; i++) {
+            By xpath = By.xpath("(//table[contains(@id, 'CombinedTasksSection')]"
+                    + "//tr[not(contains(@class, 'Header'))])[" + i + "]//td[contains(@class, 'TaskDaily')]/a");
+            utils.moveToElement(driver.findElement(xpath));
+            waits.waitForElementToBeClickableAndClick(xpath);
+            taskDetailsPage = TaskDetailsPage.initTaskDetailsPage();
+            assertThat(taskDetailsPage.getTaskStatus()).isEqualTo("To Do");
+            taskDetailsPage.clickBackButton();
         }
     }
 }
