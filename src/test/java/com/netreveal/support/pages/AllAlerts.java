@@ -5,12 +5,15 @@ import java.util.Optional;
 public class AllAlerts {
     private String typeSubType;
     private String alertSource;
+    private String check;
     private String createdBetweenFrom;
     private String activeInactive;
     private String status;
     private String dataSource;
     private String messageId;
     private String alertId;
+    private String organizationUnit;
+    private String checkReason;
 
     public void setValues(String field, String value) {
         switch (field) {
@@ -38,9 +41,22 @@ public class AllAlerts {
             case "Alert ID":
                 alertId = value;
                 break;
+            case "Organization Unit":
+                organizationUnit = value;
+                break;
+            case "Check Reason":
+                checkReason = value;
+                break;
+            case "Check":
+                check = value;
+                break;
             default:
                 break;
         }
+    }
+
+    public String getCheck() {
+        return Optional.ofNullable(check).orElse("");
     }
 
     public String getTypeSubType() {
@@ -73,5 +89,13 @@ public class AllAlerts {
 
     public String getAlertId() {
         return Optional.ofNullable(alertId).orElse("");
+    }
+
+    public String getOrganizationUnit() {
+        return Optional.ofNullable(organizationUnit).orElse("");
+    }
+
+    public String getCheckReason() {
+        return Optional.ofNullable(checkReason).orElse("");
     }
 }

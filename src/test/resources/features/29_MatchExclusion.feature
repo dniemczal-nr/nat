@@ -90,11 +90,10 @@ Feature: 29 Match Exclusion
 
   @29-3
   @ignore
-  @CFTMRegression
   @Positive
-  Scenario: 29-3 Verify that administrator is able to edit Match Exclusion rule
+  Scenario Outline: 29-3 Verify that <User> is able to edit Match Exclusion rule
     Given I open NetReveal Environment
-    When I log into NetReveal as "admin"
+    When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Match Exclusion->Match Exclusion Rules"
     And I create match exclusion rule set and save its name on Match Exclusion Rules screen:
@@ -132,6 +131,16 @@ Feature: 29 Match Exclusion
       | edited | edited      | SWIFT       | N       |
     And I am on Main Menu
     And I log out
+
+  @CFTMRegression
+    Examples:
+      | User  |
+      | admin |
+
+  @EBE000320-1630
+    Examples:
+      | User                            |
+      | Match Exclusion Administrator |
 
   @29-4
   @ignore

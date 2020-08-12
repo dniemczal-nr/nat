@@ -1,0 +1,31 @@
+package com.netreveal.pages;
+
+import com.netreveal.support.pages.EimCreateEmail;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+
+public class EimCreateEmailPage extends CommonNetRevealPage<EimCreateEmailPage> {
+    @FindBy(xpath = "//textarea[contains(@id, 'Body')]")
+    private WebElement bodyField;
+
+    @FindBy(xpath = "//span[text()='Send']")
+    private WebElement saveButton;
+
+    @FindBy(xpath = "//input[contains(@id, 'Subject')]")
+    private WebElement subjectField;
+
+    @FindBy(xpath = "//input[contains(@id, 'To')]")
+    private WebElement toField;
+
+    public static EimCreateEmailPage initEimCreateEmailPage() {
+        return new EimCreateEmailPage().get();
+    }
+
+    public void fillCreateEmailForm(EimCreateEmail eimCreateEmail) {
+        waits.waitForElementVisibility(bodyField);
+        utils.fillTextField(subjectField, eimCreateEmail.getSubject());
+        utils.fillTextField(toField, eimCreateEmail.getTo());
+        utils.fillTextField(bodyField, eimCreateEmail.getBody());
+        saveButton.click();
+    }
+}

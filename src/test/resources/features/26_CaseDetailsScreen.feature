@@ -178,7 +178,6 @@ Feature: 26 Case Details Screen
   @Aml
   @Positive
   @Workflows
-  @EBE000320-1036
   Scenario Outline: 26-5 Verify that logged user with <User Role> role is able to to see cases in status 'Case QA'
     And I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -192,6 +191,7 @@ Feature: 26 Case Details Screen
     And I am on Main Menu
     And I log out
 
+  @EBE000320-1036
     Examples:
       | User Role             | Type/Sub-Type             |
       | AML Quality Assurance | AML - Suspicious Activity |
@@ -203,8 +203,6 @@ Feature: 26 Case Details Screen
   @Negative
   @Workflows
   @KeyActionsSection
-  @EBE000320-1036
-  @EBE000320-1924
   Scenario Outline: 26-6 Verify that user logged with <User 2 Role> role can't perform any workflow action on cases
     When I log into NetReveal as "<User 1 Role>"
     And I am on Main Menu
@@ -230,6 +228,8 @@ Feature: 26 Case Details Screen
     And I am on Main Menu
     And I log out
 
+  @EBE000320-1036
+  @EBE000320-1924
     Examples:
       | User 1 Role | User 2 Role   | Case Name             | Type/Sub-Type             | Organization Unit   |
       | admin       | AML Read-Only | testAmlSaCaseReadOnly | AML - Suspicious Activity | Nordea Bank Finland |
@@ -259,6 +259,7 @@ Feature: 26 Case Details Screen
     And I provide and submit a search criteria on EIM Search Subjects screen:
       | field         | value    |
       | Customer Type | Personal |
+      | Subject Type  | Customer |
     And I save first matched customer name on EIM Search Subjects screen
     And I select first matched customer and save its id on EIM Search Subjects screen
     Then I assert that the customer with saved name is linked to case on Case Details screen
@@ -352,6 +353,7 @@ Feature: 26 Case Details Screen
     Then I assert that I see "CFG-20009 - Workflow action completed" success message
     And I assert that the case is in status "Under Investigation" on Case Details screen
     When In Key Actions section I click on "Create Disclosure" button on Case Details screen
+    And I click on link with text: "Continue"
     And I create disclosure with following data on Create Disclosure screen:
       | field                     | value               |
       | Script                    | Case Narrative      |
@@ -458,10 +460,12 @@ Feature: 26 Case Details Screen
       | Disclosure ID |
       | Date Created  |
       | Date Filed    |
+      | Customer Name |
       | Created By    |
       | Status        |
       | Last Updated  |
       | Form          |
+      | Action        |
     And I am on Main Menu
     And I log out
 
@@ -472,7 +476,6 @@ Feature: 26 Case Details Screen
   @Permissions
   @Functional
   @Positive
-  @EBE000320-1036
   Scenario Outline: 26-14 Verify that user logged with <User Role> role can access Case Details screen from My Active Cases screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -499,21 +502,28 @@ Feature: 26 Case Details Screen
     Then I assert that the title of the page contains: "AML - Suspicious Activity Case"
     And I am on Main Menu
     And I log out
+
+  @EBE000320-1036
+    Examples:
+      | User Role             | User Name                      |
+      | AML Investigator      | aml_investigator lastname      |
+      | AML Quality Assurance | aml_quality_assurance lastname |
+  @EBE000320-1036
   @EBE000320-1933
   @EBE000320-1924
     Examples:
       | User Role     | User Name                 |
       | AML Read-Only | qa_aml_read_only lastname |
+  @EBE000320-1036
   @EBE000320-1923
     Examples:
       | User Role      | User Name                  |
       | AML Supervisor | qa_aml_supervisor lastname |
+  @EBE000320-1036
   @EBE000320-1922
     Examples:
       | User Role      | User Name             |
       | Group CRO Role | qa_group_cro lastname |
-#      | AML Investigator      | aml_investigator lastname      |
-#      | AML Quality Assurance | aml_quality_assurance lastname |
 
   @ignore
   @26-15
@@ -522,7 +532,6 @@ Feature: 26 Case Details Screen
   @Permissions
   @Functional
   @Positive
-  @EBE000320-1036
   Scenario Outline: 26-15 Verify that user logged with <User Role> role can access Case Details screen from All Cases screen
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -536,21 +545,27 @@ Feature: 26 Case Details Screen
     And I am on Main Menu
     And I log out
 
+  @EBE000320-1036
+    Examples:
+      | User Role             |
+      | AML Investigator      |
+      | AML Quality Assurance |
+  @EBE000320-1036
   @EBE000320-1924
   @EBE000320-1933
     Examples:
       | User Role     |
       | AML Read-Only |
+  @EBE000320-1036
   @EBE000320-1923
     Examples:
       | User Role      |
       | AML Supervisor |
+  @EBE000320-1036
   @EBE000320-1922
     Examples:
       | User Role      |
       | Group CRO Role |
-#      | AML Investigator      |
-#      | AML Quality Assurance |
 
   @26-16
   @EBE000320-1218

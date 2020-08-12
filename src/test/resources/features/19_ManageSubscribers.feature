@@ -21,7 +21,6 @@ Feature: 19 Manage Subscribers
   @Positive
   @ManageSubscribers
   @Subscribe
-  @EBE000320-625
   Scenario Outline: 19-1 Verify that logged <User1> can search and subscribe <User2> in WLM Investigator Group to queue <Queue>
     When I log into NetReveal as "<User1>"
     And I am on Main Menu
@@ -30,13 +29,28 @@ Feature: 19 Manage Subscribers
     And I select "<User2>" from search results list in Matching Users section on EIM Search User screen
     Then I assert that "<Queue>" is not already subscribed on Manage Subscribers screen
     When I choose "<Queue>" from Candidate Queues section and click Subscribe button on Manage Subscribers screen
+    And I select "<User2>" from search results list in Matching Users section on EIM Search User screen
     Then I assert that "<Queue>" is now visible in Subscribed Queues section on Manage Subscribers screen
     And I am on Main Menu
     And I log out
 
+  @EBE000320-625
     Examples:
       | User1                       | User2            | Queue                            |
       | WLM Real-Time L1 Supervisor | wlm investigator | TF Real time Investigation Queue |
+
+  @EBE000320-1630
+    Examples:
+      | User1                                 | User2            | Queue                            |
+      | TSS L1 Supervisor                     | wlm investigator | TF Real time Investigation Queue |
+      | TSS L2 Supervisor                     | wlm investigator | TF Real time Investigation Queue |
+      | WLM Alert Investigation Administrator | wlm investigator | TF Real time Investigation Queue |
+
+  @EBE000320-1652
+    Examples:
+      | User1                      | User2            | Queue                            |
+      | TSS L1 Supervisor DK group | wlm investigator | TF Real time Investigation Queue |
+      | TSS L2 Supervisor DK group | wlm investigator | TF Real time Investigation Queue |
 
   @ignore
   @19-2
@@ -57,10 +71,25 @@ Feature: 19 Manage Subscribers
     And I select "<User2>" from search results list in Matching Users section on EIM Search User screen
     Then I assert that "<Queue>" is subscribed on Manage Subscribers screen
     When I choose "<Queue>" from Subscribed Queues section and click Unsubscribe button on Manage Subscribers screen
+    And I select "<User2>" from search results list in Matching Users section on EIM Search User screen
     Then I assert that "<Queue>" is now visible in Candidate Queues section on Manage Subscribers screen
     And I am on Main Menu
     And I log out
 
+  @EBE000320-625
     Examples:
       | User1                       | User2          | Queue                            |
       | WLM Real-Time L1 Supervisor | wlm supervisor | TF Real time Investigation Queue |
+
+  @EBE000320-1630
+    Examples:
+      | User1                                 | User2            | Queue                            |
+      | TSS L1 Supervisor                     | wlm investigator | TF Real time Investigation Queue |
+      | TSS L2 Supervisor                     | wlm investigator | TF Real time Investigation Queue |
+      | WLM Alert Investigation Administrator | wlm investigator | TF Real time Investigation Queue |
+
+  @EBE000320-1652
+    Examples:
+      | User1                      | User2            | Queue                            |
+      | TSS L1 Supervisor DK group | wlm investigator | TF Real time Investigation Queue |
+      | TSS L2 Supervisor DK group | wlm investigator | TF Real time Investigation Queue |

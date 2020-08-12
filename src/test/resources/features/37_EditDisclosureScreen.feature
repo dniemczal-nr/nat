@@ -88,6 +88,7 @@ Feature: 37 Edit Disclosure Screen
       | Organization Unit | Nordea Bank Finland |
     Then I assert that I see "CFG-20009 - Workflow action completed" success message
     When In Key Actions section I click on "Create Disclosure" button on Case Details screen
+    And I click on link with text: "Continue"
     And I create disclosure with following data on Create Disclosure screen:
       | field                     | value                    |
       | Script                    | Case Narrative           |

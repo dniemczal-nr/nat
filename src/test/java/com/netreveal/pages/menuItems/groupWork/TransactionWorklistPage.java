@@ -3,6 +3,7 @@ package com.netreveal.pages.menuItems.groupWork;
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.Queries;
 import org.openqa.selenium.By;
+import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.FindBys;
@@ -12,6 +13,26 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWorklistPage> {
+    @FindBy(xpath = "//input[contains(@id, \"AlertDateBetween_EimInt_v46__FROM\")]")
+    private WebElement alertDateFromField;
+
+    @FindBy(xpath = "//table[contains(@id, \"WLM_AlertDetailsAllMatches_EimInt\")][contains"
+            + "(@id, \"interactiveListTable\")]//td[contains(@class, \"CHECK_NAME\")]")
+    private WebElement alertDetailsCheckName;
+
+    @FindBy(xpath = "//table[contains(@id, \"WLM_AlertDetailsAllMatches_EimInt\")][contains"
+            + "(@id, \"interactiveListTable\")]")
+    private WebElement allMatchesSection;
+
+    @FindBy(xpath = "//tr[1]/td[contains(@class,'NO_OF_ALERTS')]/a")
+    private WebElement firstAlertsNumberInTransactionsTable;
+
+    @FindBy(xpath = "//div[contains(@id, \"outerSectionWLM_AlertDetailsAllMatches_EimInt\")]")
+    private WebElement getAllMatchesSection;
+
+    @FindBy(xpath = "//table[contains(@id, \"WLM_AlertDetailsAllMatches_EimInt\")][contains"
+            + "(@id, \"interactiveListTable\")]//span[@class=\"platformHighlighted\"]")
+    private WebElement highlightedText;
 
     @FindBy(xpath = "//a[@class=\"minMaxButton\"]")
     private WebElement maximiseAndMinimiseButton;
@@ -19,44 +40,17 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     @FindBy(xpath = "//div[contains(@id, \"outerSectionWLM_AlertDetailsMessageDetails_EimInt\")]")
     private WebElement messageDetailsSection;
 
-    @FindBy(xpath = "//div[contains(@id, \"outerSectionWLM_AlertDetailsAllMatches_EimInt\")]")
-    private WebElement getAllMatchesSection;
-
     @FindBy(id = "acq_send_realtime_message_section__acq_message_text")
     private WebElement messageTextField;
-
-    @FindBy(xpath = "//input[contains(@id, \"WLM_TransactionWorklist_Parameters__WLM_Work_TransRef_EimInt\")]")
-    private WebElement transactionReferenceField;
-
-    @FindBy(id = "Search_spanicon")
-    private WebElement searchButton;
-
-    @FindBy(xpath = "//table[contains(@id, \"WLM_AlertDetailsAllMatches_EimInt\")][contains"
-            + "(@id, \"interactiveListTable\")]//span[@class=\"platformHighlighted\"]")
-    private WebElement highlightedText;
-
-    @FindBy(xpath = "//table[contains(@id, \"WLM_AlertDetailsAllMatches_EimInt\")][contains"
-            + "(@id, \"interactiveListTable\")]//td[contains(@class, \"CHECK_NAME\")]")
-    private WebElement alertDetailsCheckName;
-
-    @FindBy(id = "WLM_TransactionWorklist_SelectedTransactions_interactiveListTable")
-    private WebElement transactionsTable;
-
-    @FindBy(id = "WLM_TransactionWorklist_SelectedTransactions_interactiveListTable_processing")
-    private WebElement transactionsTableProcessing;
 
     @FindBy(id = "WLM_TransactionWorklist_SelectedTransactions_interactiveListTable_next")
     private WebElement nextPage;
 
-    @FindBy(xpath = "//table[contains(@id, \"WLM_AlertDetailsAllMatches_EimInt\")][contains"
-            + "(@id, \"interactiveListTable\")]")
-    private WebElement allMatchesSection;
+    @FindBy(xpath = "//a[contains(@class, \"next ui-state-disabled\")]")
+    private WebElement nextPageDisabled;
 
-    @FindBy(id = "Send_spanicon")
-    private WebElement sendButton;
-
-    @FindBy(xpath = "//span[text()='Transaction Worklist Preferences']")
-    private WebElement transactionWorklistPreferencesButton;
+    @FindBy(xpath = "//a[contains(@id, \"interactiveListTable\")]/span[text()=\"OrganizOrganization Unit\"]")
+    private WebElement orgUnitButtonOnShowHideColumnsList;
 
     @FindBy(xpath = "//div[contains(@id, \"OrgUnit\") and contains(@class, \"controllerElement\")]")
     private WebElement orgUnitDropdown;
@@ -64,26 +58,32 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     @FindBys(@FindBy(xpath = "//div[contains(@id,'OrgUnit')]/div/div/ul/li"))
     private List<WebElement> orgUnitDropdownValues;
 
-    @FindBy(xpath = "//input[contains(@id, \"AlertDateBetween_EimInt_v46__FROM\")]")
-    private WebElement alertDateFromField;
-
-    @FindBy(xpath = "//a[contains(@class, \"next ui-state-disabled\")]")
-    private WebElement nextPageDisabled;
-
     @FindBy(xpath = "//input[contains(@class, \"ui-widget\") and contains(@title, \"Organization Unit\")]")
     private WebElement orgUnitTextField;
+
+    @FindBys(@FindBy(xpath = "//td[contains(@class,'ORG_UNIT_ID')]"))
+    private List<WebElement> orgUnitValuesInTransactionsTable;
+
+    @FindBy(id = "Search_spanicon")
+    private WebElement searchButton;
+
+    @FindBy(id = "Send_spanicon")
+    private WebElement sendButton;
 
     @FindBy(xpath = "//a[contains(@id, \"interactiveListTable\")]/span[text()=\"+/- Columns\"]")
     private WebElement showHideColumnsButton;
 
-    @FindBy(xpath = "//a[contains(@id, \"interactiveListTable\")]/span[text()=\"Organization Unit\"]")
-    private WebElement orgUnitButtonOnShowHideColumnsList;
+    @FindBy(xpath = "//input[contains(@id, \"WLM_TransactionWorklist_Parameters__WLM_Work_TransRef_EimInt\")]")
+    private WebElement transactionReferenceField;
 
-    @FindBy(xpath = "//tr[1]/td[contains(@class,'NO_OF_ALERTS')]/a")
-    private WebElement firstAlertsNumberInTransactionsTable;
+    @FindBy(xpath = "//span[text()='Transaction Worklist Preferences']")
+    private WebElement transactionWorklistPreferencesButton;
 
-    @FindBys(@FindBy(xpath = "//td[contains(@class,'ORG_UNIT_ID')]"))
-    private List<WebElement> orgUnitValuesInTransactionsTable;
+    @FindBy(xpath = "//table[contains(@id, 'SelectedTransactions')]/tbody")
+    private WebElement transactionsTable;
+
+    @FindBy(id = "WLM_TransactionWorklist_SelectedTransactions_interactiveListTable_processing")
+    private WebElement transactionsTableProcessing;
 
     public static TransactionWorklistPage initTransactionWorklistPage() {
         return new TransactionWorklistPage().get();
@@ -141,14 +141,17 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
                 .map(element -> element.getText()).collect(Collectors.toList());
     }
 
-    public  void goToTransactionWorklistPreferencesScreen() {
+    public void goToTransactionWorklistPreferencesScreen() {
         waits.waitForElementToBeClickableAndClick(transactionWorklistPreferencesButton);
     }
 
     public List<String> getListOfElementsFromOrgUnitDropdown() {
         maximiseTransactionWorklistParametersSection();
         waits.waitForElementToBeClickableAndClick(orgUnitDropdown);
-        return orgUnitDropdownValues.stream().map(WebElement::getText).collect(Collectors.toList());
+        return orgUnitDropdownValues.stream()
+                .map(WebElement::getText)
+                .filter(option -> !option.isEmpty())
+                .collect(Collectors.toList());
     }
 
     public void searchTransactionsByAlertDateFrom(String date) {
@@ -193,5 +196,36 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
             }
         }
         return orgUnitsMatch;
+    }
+
+    public void openUnlockedAlert() {
+        waits.waitForElementVisibility(transactionsTable);
+        try {
+            tryToOpenAlert();
+        } catch (NoSuchElementException exc) {
+            tryToGoToNextPage();
+            openUnlockedAlert();
+        } catch (IllegalStateException exc) {
+            clickBackButton();
+            openUnlockedAlert();
+        }
+    }
+
+    private void tryToOpenAlert() {
+        WebElement unlockedRow = transactionsTable.findElement(
+                By.xpath("./tr[td[contains(@class, 'ROW_LOCK') and not(descendant::img)]][1]"));
+        unlockedRow.findElement(By.xpath("./td[contains(@class,'ALERTS')]/a")).click();
+        if (isWarningOrErrorMsgDisplayed()) {
+            throw new IllegalStateException("Entity was locked by other user");
+        }
+    }
+
+    private void tryToGoToNextPage() {
+        if (utils.isElementPresent(nextPage)) {
+            nextPage.click();
+            utils.waitForTableProcessingToFinish();
+        } else {
+            throw new IllegalStateException("Cannot go to next page");
+        }
     }
 }
