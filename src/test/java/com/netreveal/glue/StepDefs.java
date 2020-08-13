@@ -3785,15 +3785,17 @@ public class StepDefs {
     }
 
     @Then("^I assert that I see following highlighted matches in all matches section on Alert Details SEPA RT screen:$")
-    public void iAssertThatISeeFollowingHighlightedMatchesInAllMatchesSectionOnAlertDetailsSEPARTScreen(
+    public void iAssertThatISeeFollowingHighlightedMatchesInAllMatchesSectionOnAlertDetailsSepaRtScreen(
             DataTable dataTable) {
         alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
-        assertThat(alertDetailsWlmSepaPage.getHighlightedAllMatches())
-                .containsAllIn(dataTable.asList(String.class).get(0).split(","));
+        System.out.println(alertDetailsWlmSepaPage.getHighlightedAllMatches());
+        assertThat(dataTable.asList(String.class).get(0).split(",")).asList()
+                .containsAllIn(alertDetailsWlmSepaPage.getHighlightedAllMatches().toArray());
     }
 
-    @Then("^I assert that I see following highlighted matches in complete SWIFT message section on Alert Details SEPA RT screen$")
-    public void iAssertThatISeeFollowingHighlightedMatchesInCompleteSWIFTMessageSectionOnAlertDetailsSEPARTScreen(
+    @Then("^I assert that I see following highlighted matches in complete SWIFT message section"
+            + " on Alert Details SEPA RT screen$")
+    public void iAssertThatISeeFollowingHighlightedMatchesInCompleteSwiftMessageSectionOnAlertDetailsSepaRtScreen(
             DataTable dataTable) {
         alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
         assertThat(alertDetailsWlmSepaPage.getHighlightedTextInCompleteSwiftMessage())

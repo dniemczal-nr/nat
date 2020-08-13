@@ -1,6 +1,5 @@
 package com.netreveal.pages.alertDetailsPages;
 
-import com.netreveal.support.Utils;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -12,15 +11,17 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSepaPage> {
-    @FindBy(xpath = "//div[contains(@id,'outerSectionW') and contains(@id,'WatchRecord')]")
-    private WebElement watchRecordInformationEntrySection;
+    @FindBy(xpath = "//div[contains(@id, 'AllMatches')]//table/tbody[1]")
+    private WebElement allMatchesTableBody;
 
-    @FindBy(xpath = "//div[contains(@id, 'outerSection') and contains(@id, 'KeyActions_Sepa')]"
-            + "[not(contains(@id, 'Sepa_1'))]")
-    private WebElement primaryKeyActionsSection;
+    @FindBy(xpath = "//div[contains(@id, 'AllMatches')]//table/thead[2]")
+    private WebElement allMatchesTableHead;
 
     @FindBy(xpath = "//div[contains(@id, 'outerSection') and contains(@id, 'KeyActions_Sepa_1')]")
     private WebElement bottomKeyActionsSection;
+
+    @FindBy(xpath = "//span[contains(@class, 'Complete')]")
+    private WebElement completeSwiftMessage;
 
     @FindBy(xpath = "//a[contains(@id, 'CreateTaskButton')]")
     private WebElement createNewTaskButton;
@@ -33,20 +34,18 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
             + "/ul/li/a[@title = 'Minimise']")
     private WebElement minimiseButton;
 
-    @FindBy(xpath = "//table[contains(@class, 'map-table')]/tbody")
-    private WebElement parsedFieldsTable;
-
     @FindBy(xpath = "//a[contains(text(), 'Parsed')]")
     private WebElement parsedFieldsTabLink;
 
-    @FindBy(xpath = "//div[contains(@id, 'AllMatches')]//table/thead[2]")
-    private WebElement allMatchesTableHead;
+    @FindBy(xpath = "//table[contains(@class, 'map-table')]/tbody")
+    private WebElement parsedFieldsTable;
 
-    @FindBy(xpath = "//div[contains(@id, 'AllMatches')]//table/tbody[1]")
-    private WebElement allMatchesTableBody;
+    @FindBy(xpath = "//div[contains(@id, 'outerSection') and contains(@id, 'KeyActions_Sepa')]"
+            + "[not(contains(@id, 'Sepa_1'))]")
+    private WebElement primaryKeyActionsSection;
 
-    @FindBy(xpath = "//span[contains(@class, 'Complete')]")
-    private WebElement completeSwiftMessage;
+    @FindBy(xpath = "//div[contains(@id,'outerSectionW') and contains(@id,'WatchRecord')]")
+    private WebElement watchRecordInformationEntrySection;
 
     public static AlertDetailsWlmSepaPage initAlertDetailsWlmSepaPage() {
         return new AlertDetailsWlmSepaPage().get();
@@ -156,9 +155,15 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
         List<WebElement> highlightedRows = getHighlightedRowsFromParsedFields();
         for (WebElement row : highlightedRows) {
             parsedFields.put(row.findElement(By.xpath(".//td[1]")).getText(),
-                    row.findElement(By.xpath(".//td[2]")).getText());
+                    getHighlightedValueFromParsedField(row.findElement(By.xpath(".//td[2]"))));
         }
         return parsedFields;
+    }
+
+    private String getHighlightedValueFromParsedField(WebElement cell) {
+        return cell.findElements(By.xpath(".//span[contains(@class, 'H')]")).stream()
+                .map(WebElement::getText)
+                .collect(Collectors.joining(" "));
     }
 
     private List<WebElement> getHighlightedRowsFromParsedFields() {
@@ -167,6 +172,7 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
     }
 
     public List<String> getHighlightedAllMatches() {
+        maximiseAllMatchesSection();
         waits.waitForElementVisibility(allMatchesTableBody);
         return allMatchesTableBody.findElements(By.xpath(".//td[contains(@class, 'MATCH_DATA')]/span"))
                 .stream()
