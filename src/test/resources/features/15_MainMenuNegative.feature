@@ -357,7 +357,7 @@ Feature: 15 Main Menu Negative
     And I log out
 
   @EBE000320-1520
-  @1036-Workflows
+  @EBE000320-1036
   @AllAlertsScreen
   @MyAlertsScreen
   @KeyActionsSection
@@ -408,12 +408,22 @@ Feature: 15 Main Menu Negative
       | AML Scenario Manager                   | My Work->My Alerts     |
       | AML Scenario Manager                   | My Work->My Cases      |
 
+  @EBE000320-1520
+  @EBE000320-1036
+  @AllAlertsScreen
+  @MyAlertsScreen
+  @KeyActionsSection
   @EBE000320-1908
     Examples:
       | User Role             | Menu Item                        |
       | AML Quality Assurance | My Work->My Cases->Create Case   |
       | AML Quality Assurance | My Work->My Alerts->Create Alert |
 
+  @EBE000320-1520
+  @EBE000320-1036
+  @AllAlertsScreen
+  @MyAlertsScreen
+  @KeyActionsSection
   @EBE000320-1914
     Examples:
       | User Role     | Menu Item                        |
@@ -1544,3 +1554,9 @@ Feature: 15 Main Menu Negative
       | International Units Investigator GB group | Administration->System                               |
       | International Units Investigator GB group | Administration->Config Management                    |
       | International Units Investigator GB group | Administration->Batch Process Monitor                |
+
+  @EBE000320-2355
+  @CplAdministrator
+    Examples:
+      | User Role         | Menu Item              |
+      | CPL Administrator | Group Work->All Alerts |

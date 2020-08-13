@@ -160,7 +160,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     private List<WebElement> orgUnitValuesInAlertsTable;
 
     @FindBy(xpath = "//select[contains(@id, 'REASON_GROUP')]")
-    private WebElement checksDropdown;
+    private WebElement detectionChecksDropdown;
 
     @FindBy(xpath = "//div[contains(@id,'CheckReason')][contains(@class,'controllerElement')]")
     private WebElement checkReasonDropdown;
@@ -203,14 +203,16 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         if (utils.isElementPresent(dataSourceDropDownWlm)) {
             utils.selectElementByVisibleText(dataSourceDropDownWlm, allAlerts.getDataSource());
             utils.fillTextField(messageIdTextBoxWlm, allAlerts.getMessageId());
+            utils.selectElementByVisibleText(detectionChecksDropdown, allAlerts.getDetectionCheck());
+        }
+        if (!allAlerts.getCheckReason().equals("")) {
             checkReasonDropdown.click();
             checkReasonDropdown.findElement(By.xpath("//div/ul/li[text()='" + allAlerts.getCheckReason() + "']"))
                     .click();
-            utils.selectElementByVisibleText(checksDropdown, allAlerts.getCheck());
         }
     }
 
-    public void openLinkedToSection() {
+    private void openLinkedToSection() {
         waits.waitForElementVisibility(By.xpath("//a[contains(@id, 'Linked')]//img"));
         if (utils.isElementPresent(By.xpath("//a[contains(@id, 'Linked')]//img[contains(@src, 'plus')]"))) {
             linkedToLabel.click();
@@ -710,10 +712,16 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         return utils.getDropdownOptionsAsStrings(organizationUnitDropdown, (option) -> !option.isEmpty());
     }
 
-    public List<String> getChecksDropdownOptions() {
+    public List<String> getDetectionChecksDropdownOptions() {
         openSupplementaryAttributesSection();
-        waits.waitForElementVisibility(checksDropdown);
-        return utils.getDropdownOptionsAsStrings(checksDropdown, (option) -> !option.isEmpty());
+        waits.waitForElementVisibility(detectionChecksDropdown);
+        return utils.getDropdownOptionsAsStrings(detectionChecksDropdown, (option) -> !option.isEmpty());
+    }
+
+    public List<String> getDataSourceDropdownOptions() {
+        openSupplementaryAttributesSection();
+        waits.waitForElementVisibility(dataSourceDropDownWlm);
+        return utils.getDropdownOptionsAsStrings(dataSourceDropDownWlm, (option) -> !option.isEmpty());
     }
 
 }

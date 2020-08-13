@@ -23,7 +23,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         return aboutNetRevealWindowTitle.getText();
     }
 
-    public boolean isPopupWindowVisible(){
+    public boolean isPopupWindowVisible() {
         return utils.isElementPresent(aboutNetRevealWindow);
     }
 

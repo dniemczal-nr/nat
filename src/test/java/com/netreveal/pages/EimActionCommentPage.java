@@ -1,5 +1,6 @@
 package com.netreveal.pages;
 
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
@@ -16,6 +17,9 @@ public class EimActionCommentPage extends CommonNetRevealPage<EimActionCommentPa
 
     @FindBy(xpath = "//label[contains(text(),'Go to case details')]")
     private WebElement goToCaseDetails;
+
+    @FindBy(xpath = "//label[contains(text(),'Request Adding to CPL')]")
+    private WebElement requestAddingTtoCplLabel;
 
     @FindBy(xpath = "//textarea[contains(@id,'Comment')]")
     private WebElement commentField;
@@ -38,6 +42,12 @@ public class EimActionCommentPage extends CommonNetRevealPage<EimActionCommentPa
         }
     }
 
+    private void selectRequestAddingTtoCplLabel() {
+        if (utils.isElementPresent(requestAddingTtoCplLabel)) {
+            requestAddingTtoCplLabel.click();
+        }
+    }
+
     private void selectDontSendEmailLabel() {
         if (utils.isElementPresent(dontSendEmailLabel)) {
             dontSendEmailLabel.click();
@@ -47,6 +57,11 @@ public class EimActionCommentPage extends CommonNetRevealPage<EimActionCommentPa
     private void clickSaveButton() {
         waits.waitForElementVisibility(saveButton);
         saveButton.click();
+    }
+
+    public void selectActionOnSave(String labelName) {
+        waits.waitForElementToBeClickableAndClick(driver.findElement(By.xpath("//label[contains(text(),'"
+                + labelName + "')]")));
     }
 
     public void addCommentAndSave(String comment) {
@@ -71,5 +86,9 @@ public class EimActionCommentPage extends CommonNetRevealPage<EimActionCommentPa
         selectStayOnThisAlertLabel();
         selectDontSendEmailLabel();
         clickSaveButton();
+    }
+
+    public boolean isActionLabelVisible(String labelName) {
+        return utils.isElementPresent(By.xpath("//label[contains(text(),'" + labelName + "')]"));
     }
 }

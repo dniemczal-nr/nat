@@ -848,8 +848,7 @@ Feature: 21 My Alerts Screen
       | Ultimate Debtor Private Issuer against Global Sanctions Entity Name               |
       | Ultimate Debtor Private Issuer against Local Sanctions Entity Name                |
       | Ultimate Debtor Private Issuer against Location ISO                               |
-      | Ultimate Debtor Private Issuer against Location Name                              |
-      | Ultimate Debtor Town Name against Location Name                                   |
+      | Ultimate Debtor Private Issuer against Location|
     And I am on Main Menu
     And I log out
 
@@ -884,3 +883,21 @@ Feature: 21 My Alerts Screen
       | Check Name                                              |
       | Creditor Agent BIC against Global Sanctions Entity BIC6 |
       | Original Debtor Account against Global Fraud BBAN       |
+
+  @EBE000320-2355
+  @CPL-Screens-7
+  Scenario Outline: Verify that the CPL data-source is not visible in the "Data Source" dropdown for <User role>
+    When I log into NetReveal as "<User role>"
+    And I am on Main Menu
+    Then I log out
+
+    Examples:
+      | User role                |
+      | L1 Investigator          |
+      | L1 Trainee               |
+      | L2 Investigator          |
+      | L2 Trainee               |
+      | L3 Sanction Investigator |
+      | L3 Fraud Investigator    |
+      | L3 Sanction Trainee      |
+      | L3 Fraud Trainee         |

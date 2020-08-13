@@ -87,6 +87,12 @@ Feature: 22 All Alerts Screen
       | User Role      | Actions                  | View |
       | AML Supervisor | Link to the current Case |      |
       | Group CRO Role | Link to the current Case |      |
+  @EBE000320-2355
+    Examples:
+      | User Role     | Actions                  | View |
+      | CPL Requestor | Link to a new Case       |      |
+      | CPL Requestor | Link to an existing Case |      |
+      | CPL Requestor | Link to the current Case |      |
 
   @ignore
   @22-2
@@ -136,6 +142,12 @@ Feature: 22 All Alerts Screen
       | Group CRO Role | New       |
       | Group CRO Role | Triage    |
       | Group CRO Role | Escalated |
+  @EBE000320-2355
+    Examples:
+      | User Role     | Status    |
+      | CPL Requestor | New       |
+      | CPL Requestor | Triage    |
+      | CPL Requestor | Escalated |
 
   @ignore
   @22-4
@@ -269,7 +281,6 @@ Feature: 22 All Alerts Screen
       | International Units Investigator GB group | L1 New        | Watch List Manager | L1 New       | Filtering Transactions |        |
       | International Units Investigator CN group | L1 New        | Watch List Manager | L1 New       | Filtering Transactions |        |
 
-
   @ignore
   @22-8
   @P2
@@ -333,6 +344,12 @@ Feature: 22 All Alerts Screen
       | TSS L2 Trainee DK group                       | Assign  |      |
       | Sanctions Response Unit Investigator DK group | Assign  |      |
       | Fraud Response Unit Investigator DK group     | Assing  |      |
+
+  @EBE000320-2355
+    Examples:
+      | User Role     | Actions     | View |
+      | CPL Requestor | Assign      |      |
+      | CPL Requestor | Key Actions |      |
 
   @ignore
   @22-9
@@ -1476,9 +1493,9 @@ Feature: 22 All Alerts Screen
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I provide and submit a search criteria on All Alerts screen:
-      | field       | value        |
-      | Data Source | SWIFT_MX     |
-      | Check       | <Check Name> |
+      | field           | value        |
+      | Data Source     | SWIFT_MX     |
+      | Detection Check | <Check Name> |
     Then I assert that I see at least one alert in Matching Alerts section on All Alerts screen
     And I am on Main Menu
     And I log out
@@ -1486,3 +1503,48 @@ Feature: 22 All Alerts Screen
       | Check Name                                              |
       | Creditor Agent BIC against Global Sanctions Entity BIC6 |
       | Original Debtor Account against Global Fraud BBAN       |
+
+  @EBE000320-2355
+  @CPL-Screens-7
+  Scenario Outline: Verify that <User role> does not see CPL data-source in the "Data Source" dropdown on All Alerts screen
+    When I log into NetReveal as "<User role>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I can't see following values in data source dropdown on All Alerts screen:
+      | CPL data-source |
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | User role |
+      | admin     |
+#      | L1 Investigator          |
+#      | L1 Trainee               |
+#      | L2 Investigator          |
+#      | L2 Trainee               |
+#      | L3 Sanction Investigator |
+#      | L3 Fraud Investigator    |
+#      | L3 Sanction Trainee      |
+#      | L3 Fraud Trainee         |
+#      | CPL Requestor            |
+
+  @EBE000320-2355
+  @CPL-Screens-5
+  Scenario Outline: Verify that a user with the CPL Requestor role can access the "All Alerts" screen and search for alerts on all levels
+    When I log into NetReveal as "CPL Requestor"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value      |
+      | Created Between (From) | 01/01/2018 |
+      | Active/Inactive        | Active     |
+      | Status                 | <Status>   |
+    Then I assert that I see at least one alert in Matching Alerts section on All Alerts screen
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | Status     |
+      | L1 New     |
+      | L2 Pending |
+      | L3 Pending |

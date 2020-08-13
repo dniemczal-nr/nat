@@ -1103,6 +1103,9 @@ public class StepDefs {
 
     @When("^I provide outcome \"(.*)\" for all matches$")
     public void iProvideOutcomeForAllMatches(String outcome) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        alertDetailsPage.maximizeSection("All Matches Section");
+
         alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
         alertDetailsWlmSwiftPage.maximizeSection("All Matches Section");
         new Utils().sortByColumnInOrder("Watchlist Entry ID", "asc");
@@ -3545,12 +3548,6 @@ public class StepDefs {
         assertThat(alertDetailsWlmSepaPage.isColumnPresentInAllMatchesTable(columnName)).isFalse();
     }
 
-    @Then("^I assert that \"(.*)\" column is visible in All Matches sections on WLM SEPA Alert Details screen$")
-    public void iAssertThatColumnIsVisibleInAllMatchesSectionsOnWlmSepaAlertDetailsScreen(String columnName) {
-        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
-        assertThat(alertDetailsWlmSepaPage.isColumnPresentInAllMatchesTable(columnName)).isTrue();
-    }
-
     @Then("^I assert that following fields are visible in Parsed Fields section on WLM SEPA Alert Details screen:$")
     public void iAssertThatFollowingFieldsAreVisibleInParsedFieldsSectionOnWlmSepaAlertDetailsScreen(
             DataTable dataTable) {
@@ -3761,7 +3758,7 @@ public class StepDefs {
     public void iAssertThatIAssertThatICanSeeFollowingValuesInDetectionChecksDropdownOnAllAlertsScreen(
             DataTable dataTable) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        assertThat(allAlertsPage.getChecksDropdownOptions()).containsAllIn(dataTable.asList(String.class));
+        assertThat(allAlertsPage.getDetectionChecksDropdownOptions()).containsAllIn(dataTable.asList(String.class));
     }
 
     @Then("^I assert that I see at least one alert in Matching Alerts section on My Alerts screen$")
@@ -3894,5 +3891,36 @@ public class StepDefs {
             String actionButton) {
         alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
         assertThat(alertDetailsWlmSwiftPage.isKeyActionButtonDisplayed(actionButton)).isFalse();
+    }
+
+    @Then("^I assert that I can't see following values in data source dropdown on All Alerts screen:$")
+    public void iAssertThatIAssertThatICantSeeFollowingValuesInDataSourceDropdownOnAllAlertsScreen(
+            DataTable dataTable) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.getDataSourceDropdownOptions()).doesNotContain(dataTable.asList(String.class));
+    }
+
+    @Then("^I assert that I see an error or warning message$")
+    public void iAssertThatISeeAnErrorOrWarningMessage() {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        assertThat(commonNetRevealPage.isWarningOrErrorMsgDisplayed()).isTrue();
+    }
+
+    @Then("^I assert that \"(.*)\" label is visible on EIM Action Comment screen$")
+    public void iAssertThatLabelIsVisibleOnEimActionCommentScreen(String labelName) {
+        eimActionCommentPage = EimActionCommentPage.initEimActionCommentPage();
+        assertThat(eimActionCommentPage.isActionLabelVisible(labelName)).isTrue();
+    }
+
+    @When("^I add \"(.*)\" and click Save on EIM Action Comment screen$")
+    public void iAddAndClickSaveOnEimActionCommentScreen(String comment) {
+        eimActionCommentPage = EimActionCommentPage.initEimActionCommentPage();
+        eimActionCommentPage.addCommentAndSave(comment);
+    }
+
+    @When("^I select \"(.*)\" action and click Save on EIM Action Comment screen$")
+    public void iSelectActionAndClickSaveOnEimActionCommentScreen(String labelName) {
+        eimActionCommentPage = EimActionCommentPage.initEimActionCommentPage();
+        eimActionCommentPage.selectActionOnSave(labelName);
     }
 }

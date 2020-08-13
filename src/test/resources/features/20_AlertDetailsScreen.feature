@@ -460,6 +460,11 @@ Feature: 20 Alert Details Screen
       | Group CRO Role | Inactive        | Closed Non Suspicious |
       | Group CRO Role | Inactive        | Linked Closed         |
 
+  @EBE000320-2355
+    Examples:
+      | User Role     | Active/Inactive | Status       |
+      | CPL Requestor | Both            | All statuses |
+
   @ignore
   @P2
   @20-11
@@ -608,7 +613,6 @@ Feature: 20 Alert Details Screen
   @ActionAssign
   @ChangingStatus
   @NonChangingStatus
-
   Scenario Outline: 20-14 Verify that logged user with <User Role> role cannot <Button> an alert in status <Status>
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -2901,3 +2905,58 @@ Feature: 20 Alert Details Screen
       | Inactive        | L3 Cancelled            |
       | Inactive        | L3 Frozen               |
       | Inactive        | L3 Seized               |
+
+  @20-58
+  @CPL-Workflows-1
+  @EBE000320-2355
+  Scenario Outline: Add alert to CPL
+    When I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "<View>"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value           |
+      | Created Between (From) | 01/01/2000      |
+      | Type/Sub-Type          | WLM             |
+      | Data Source            | SWIFT_MX        |
+      | Active/Inactive        | Active          |
+      | Status                 | <Status Before> |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I store alert identifier on Alert Details screen
+    And I provide outcome "<Outcome>" for all matches
+    And I go to EIM: screen by clicking on "<Action>" button on Alert Details screen
+    Then I assert that "Request Adding to CPL" label is visible on EIM Action Comment screen
+    When I select "Request Adding to CPL" action and click Save on EIM Action Comment screen
+    Then I assert that I see an error or warning message
+    When I add "<Comment>" and click Save on EIM Action Comment screen
+    Then I assert that I do not see any error or warning message
+#    When I am on Main Menu
+#    And I open menu item: "Watchlist Manager->CPL Requests"
+#    Then I assert that previously requested alert has "New" in "Status" column on the list on CPL Requests screen
+#    And I assert that previously requested alert has <Comment> in "Comment" column on the list on CPL Requests screen
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | User Role | View                          | Outcome                          | Action | Status Before | Comment           |
+      | admin     | Watch List Manager: Sanctions | Sanctions: Cancel - Other Reason | Cancel | L3 Pending    | L3 Pending Cancel |
+#      | L3 Sanction Investigator + CPL Requestor | Watch List Manager: Sanctions | Sanctions: Cancel - Other Reason                 | Cancel | L3 Pending              | L3 Pending Cancel              |
+#      | L3 Sanction Investigator + CPL Requestor | Watch List Manager: Sanctions | Sanctions: Cancel - Sanctions Concern            | Cancel | L3 Review Requested     | L3 Review Requested Cancel     |
+#      | L3 Sanction Investigator + CPL Requestor | Watch List Manager: Sanctions | Sanctions: Cancel - Lack of Information          | Cancel | L3 Awaiting Information | L3 Awaiting Information Cancel |
+#      | L3 Sanction Investigator + CPL Requestor | Watch List Manager: Sanctions | Sanctions: Cancel - Payment Cancellation Request | Cancel | L3 Information Received | L3 Information Received Cancel |
+#      | L3 Sanction Investigator + CPL Requestor | Watch List Manager: Sanctions | Sanctions: Cancel - AML Concern                  | Cancel | L3 Advice Received      | L3 Advice Received Cancel      |
+#      | L3 Sanction Investigator + CPL Requestor | Watch List Manager: Sanctions | Sanctions: Freeze                                | Freeze | L3 Pending              | L3 Pending Freeze              |
+#      | L3 Sanction Investigator + CPL Requestor | Watch List Manager: Sanctions | Sanctions: Freeze                                | Freeze | L3 Review Requested     | L3 Review Requested Freeze     |
+#      | L3 Sanction Investigator + CPL Requestor | Watch List Manager: Sanctions | Sanctions: Freeze                                | Freeze | L3 Awaiting Information | L3 Awaiting Information Freeze |
+#      | L3 Sanction Investigator + CPL Requestor | Watch List Manager: Sanctions | Sanctions: Freeze                                | Freeze | L3 Information Received | L3 Information Received Freeze |
+#      | L3 Sanction Investigator + CPL Requestor | Watch List Manager: Sanctions | Sanctions: Freeze                                | Freeze | L3 Advice Received      | L3 Advice Received Freeze      |
+#      | L3 Fraud Investigator + CPL Requestor    | Cancel                        | Fraud: Cancel                                    | Cancel | L3 Pending              | L3 Pending Cancel              |
+#      | L3 Fraud Investigator + CPL Requestor    | Cancel                        | Fraud: Cancel                                    | Cancel | L3 Review Requested     | L3 Review Requested Cancel     |
+#      | L3 Fraud Investigator + CPL Requestor    | Cancel                        | Fraud: Cancel                                    | Cancel | L3 Awaiting Information | L3 Awaiting Information Cancel |
+#      | L3 Fraud Investigator + CPL Requestor    | Cancel                        | Fraud: Cancel                                    | Cancel | L3 Information Received | L3 Information Received Cancel |
+#      | L3 Fraud Investigator + CPL Requestor    | Cancel                        | Fraud: Cancel                                    | Cancel | L3 Advice Received      | L3 Advice Received Cancel      |
+#      | L3 Fraud Investigator + CPL Requestor    | Seize                         | Fraud: Seize                                     | Seize  | L3 Pending              | L3 Pending Seize               |
+#      | L3 Fraud Investigator + CPL Requestor    | Seize                         | Fraud: Seize                                     | Seize  | L3 Review Requested     | L3 Review Requested Seize      |
+#      | L3 Fraud Investigator + CPL Requestor    | Seize                         | Fraud: Seize                                     | Seize  | L3 Awaiting Information | L3 Awaiting Information Seize  |
+#      | L3 Fraud Investigator + CPL Requestor    | Seize                         | Fraud: Seize                                     | Seize  | L3 Information Received | L3 Information Received Seize  |
+#      | L3 Fraud Investigator + CPL Requestor    | Seize                         | Fraud: Seize                                     | Seize  | L3 Advice Received      | L3 Advice Received Seize       |

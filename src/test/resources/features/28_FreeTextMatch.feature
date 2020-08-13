@@ -33,7 +33,7 @@ Feature: 28 Free Text Match
       | DUMMY_50_Free_Text_Match_90 | 50_na      | configuration.detection.check.match.type.free.text.match.90 |
       | DUMMY_50_Free_Text_Match_95 | 50_na      | configuration.detection.check.match.type.free.text.match.95 |
     And I rebuild FACTIVA PFA indexes
-    And I update wlm cache state
+#    And I update wlm cache state
     Then Following checks exist in database:
       | DUMMY_50_Free_Text_Match_70 |
       | DUMMY_50_Free_Text_Match_75 |

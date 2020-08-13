@@ -27,7 +27,7 @@ Feature: 29 Match Exclusion
       | DUMMY_59_Fuzzy_Match_85          | 59_na      | configuration.detection.check.match.type.fuzzy.match.85          |
       | DUMMY_59_Free_Text_Match_85      | 59_na      | configuration.detection.check.match.type.free.text.match.85      |
     And I rebuild FACTIVA PFA indexes
-    And I update wlm cache state
+#    And I update wlm cache state
     Then Following checks exist in database:
       | DUMMY_59_Restrictive_Exact_Match |
       | DUMMY_59_Exact_Free_Text_Match   |

@@ -1,6 +1,7 @@
 package com.netreveal.pages.alertDetailsPages;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.InvalidArgumentException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
@@ -11,6 +12,9 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
 
     @FindBy(xpath = "//div[contains(@id,'outerSectionW') and contains(@id,'WatchRecord')]")
     private WebElement watchRecordInformationEntrySection;
+
+    @FindBy(xpath = "//input[@name='ALERT_IDENTIFIER']")
+    private WebElement alertId;
 
     @FindBy(xpath = "//div[contains(@id, 'outerSection') and contains(@id, 'KeyActions_Sepa')]"
             + "[not(contains(@id, 'Sepa_1'))]")
@@ -110,7 +114,8 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
 
     @Override
     public String getAlertsId() {
-        return null;
+        openTab("Alert Details");
+        return alertId.getText();
     }
 
     @Override
@@ -132,6 +137,20 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
 
     @Override
     public void maximizeSection(String section) {
+        section = section.toLowerCase();
+        switch (section) {
+            case "all matches section":
+                utils.maximiseSection(allMatchesSection);
+                break;
+            case "top key section":
+                utils.maximiseSection(topKeyActionsSection);
+                break;
+            case "alert details section":
+                utils.maximiseSection(alertDetailsSection);
+                break;
+            default:
+                throw new InvalidArgumentException("Can't find section to maximize");
+        }
     }
 
     @Override
