@@ -3,7 +3,6 @@ package com.netreveal.pages.alertDetailsPages;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.ui.ExpectedConditions;
 
 import java.util.List;
 
@@ -104,6 +103,7 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
             case "All Matches":
                 if (!utils.isElementPresent(allMatchesSectionMinimiseButton)) {
                     waits.waitForElementToBeClickableAndClick(allMatchesSectionMaximiseButton);
+                    waits.waitForElementToBeClickable(allMatchesSectionMinimiseButton);
                 }
                 break;
             default:
@@ -117,14 +117,6 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
 
     public void clickNewTaskButton() {
         maximizeSection("All Matches");
-        wait.until(ExpectedConditions.visibilityOf(createNewTaskButton));
-
-        try {
-            Thread.sleep(500);
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
-
         waits.waitForElementToBeClickableAndClick(createNewTaskButton);
     }
 }

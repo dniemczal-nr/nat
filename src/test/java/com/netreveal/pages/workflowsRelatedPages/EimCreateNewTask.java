@@ -26,16 +26,13 @@ public class EimCreateNewTask extends CommonNetRevealPage<EimCreateNewTask> {
     public void performCreateNewTaskWorkflow(CreateTask task) {
         if (!task.getDescription().isEmpty()) {
             waits.waitForElementToBeClickable(description);
-            description.sendKeys(task.getDescription());
+            utils.fillTextField(description, task.getDescription());
         }
         if (!task.getDueDateTime().isEmpty()) {
             waits.waitForElementToBeClickable(dueDateTime);
-            dueDateTime.clear();
-            dueDateTime.sendKeys(task.getDueDateTime());
+            utils.fillTextField(dueDateTime, task.getDueDateTime());
         }
-        if (!task.getReminder().isEmpty()) {
-            utils.selectElementByVisibleText(reminder, task.getReminder());
-        }
+        utils.selectElementByVisibleText(reminder, task.getReminder());
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
 }

@@ -666,15 +666,15 @@ Feature: 76 Tasks and notifications new features
     Examples:
       | User                        | Alert Status            | Credentials                     | Credentials 2                       | Description                                      |
       | qa_tasks_l2_supervisor_3_de | L2 Pending              | %tas%l2_investigator_3_de       | qa_tasks_l2 investigator_3_de       | L2 Pending notification DE                       |
-#      | qa_tasks_l2_supervisor_3_de | L2 Awaiting Information | %tas%l2_investigator_3_de       | qa_tasks_l2 investigator_3_de       | L2 Awaiting Information notification DE Negative |
-#      | qa_tasks_l2_supervisor_3_de | L2 Information Received | %tas%l2_investigator_3_de       | qa_tasks_l2 investigator_3_de       | L2 Information Received notification DE Negative |
-#      | qa_tasks_l2_supervisor_3_de | L2 Review Requested     | %tas%l2_investigator_3_de       | qa_tasks_l2 investigator_3_de       | L2 Review Requested notification DE Negative     |
-#      | qa_tasks_l3_supervisor_3_de | L3 Pending              | %tas%l3_fraud_investigator_3_de | qa_tasks_l3 fraud_investigator_3_de | L3 Pending notification DE Negative              |
-#      | qa_tasks_l3_supervisor_3_de | L3 Awaiting Information | %tas%l3_fraud_investigator_3_de | qa_tasks_l3 fraud_investigator_3_de | L3 Awaiting Information notification DE Negative |
-#      | qa_tasks_l3_supervisor_3_de | L3 Information Received | %tas%l3_fraud_investigator_3_de | qa_tasks_l3 fraud_investigator_3_de | L3 Information Received notification DE Negative |
-#      | qa_tasks_l3_supervisor_3_de | L3 Awaiting Advice      | %tas%l3_fraud_investigator_3_de | qa_tasks_l3 fraud_investigator_3_de | L3 Awaiting Advice notification DE Negative      |
-#      | qa_tasks_l3_supervisor_3_de | L3 Advice Received      | %tas%l3_fraud_investigator_3_de | qa_tasks_l3 fraud_investigator_3_de | L3 Advice Received notification DE Negative      |
-#      | qa_tasks_l3_supervisor_3_de | L3 Review Requested     | %tas%l3_fraud_investigator_3_de | qa_tasks_l3 fraud_investigator_3_de | L3 Review Requested notification DE Negative     |
+      | qa_tasks_l2_supervisor_3_de | L2 Awaiting Information | %tas%l2_investigator_3_de       | qa_tasks_l2 investigator_3_de       | L2 Awaiting Information notification DE Negative |
+      | qa_tasks_l2_supervisor_3_de | L2 Information Received | %tas%l2_investigator_3_de       | qa_tasks_l2 investigator_3_de       | L2 Information Received notification DE Negative |
+      | qa_tasks_l2_supervisor_3_de | L2 Review Requested     | %tas%l2_investigator_3_de       | qa_tasks_l2 investigator_3_de       | L2 Review Requested notification DE Negative     |
+      | qa_tasks_l3_supervisor_3_de | L3 Pending              | %tas%l3_fraud_investigator_3_de | qa_tasks_l3 fraud_investigator_3_de | L3 Pending notification DE Negative              |
+      | qa_tasks_l3_supervisor_3_de | L3 Awaiting Information | %tas%l3_fraud_investigator_3_de | qa_tasks_l3 fraud_investigator_3_de | L3 Awaiting Information notification DE Negative |
+      | qa_tasks_l3_supervisor_3_de | L3 Information Received | %tas%l3_fraud_investigator_3_de | qa_tasks_l3 fraud_investigator_3_de | L3 Information Received notification DE Negative |
+      | qa_tasks_l3_supervisor_3_de | L3 Awaiting Advice      | %tas%l3_fraud_investigator_3_de | qa_tasks_l3 fraud_investigator_3_de | L3 Awaiting Advice notification DE Negative      |
+      | qa_tasks_l3_supervisor_3_de | L3 Advice Received      | %tas%l3_fraud_investigator_3_de | qa_tasks_l3 fraud_investigator_3_de | L3 Advice Received notification DE Negative      |
+      | qa_tasks_l3_supervisor_3_de | L3 Review Requested     | %tas%l3_fraud_investigator_3_de | qa_tasks_l3 fraud_investigator_3_de | L3 Review Requested notification DE Negative     |
 
   @76-15
   @Negative
