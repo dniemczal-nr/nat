@@ -3757,14 +3757,15 @@ public class StepDefs {
     @When("^I enter Description, Due Date Time and I set Reminder and submit on Create New Task screen:$")
     public void iEnterDescriptionDueDateTimeAndISetReminderAndSubmitOnCreateNewTaskScreen(DataTable dataTable) {
         eimCreateNewTask = EimCreateNewTask.initEimCreateNewTask();
-        Map<String, String> map = dataTable.asMap(String.class, String.class);
-        eimCreateNewTask.performCreateNewTaskWorkflow(map);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setCreateTask(dataTable.asMap(String.class, String.class));
+        eimCreateNewTask.performCreateNewTaskWorkflow(simpleSupport.getCreateTask());
     }
 
-    @Then("^I assert that amount of listed tasks is equal to five on Home Page screen$")
-    public void iAssertThatAmountOfListedTasksIsEqualToFiveOnHomePageScreen() {
+    @Then("^I assert that amount of listed tasks is equal to \"(.*)\" on Home Page screen$")
+    public void iAssertThatAmountOfListedTasksIsEqualToOnHomePageScreen(int number) {
         homePage = HomePage.initHomePage();
-        assertThat(homePage.getAmountOfListedTasks()).isEqualTo(5);
+        assertThat(homePage.getAmountOfListedTasks()).isEqualTo(number);
     }
 
     @Then("^I assert that toolbar does not contain My Tasks button on Common NetReveal screen$")
@@ -3780,10 +3781,10 @@ public class StepDefs {
         eimNotificationsNew.clickSendButton();
     }
 
-    @Then("^I assert that amount of listed notifications is equal to five on Home Page screen$")
-    public void iAssertThatAmountOfListedNotificationsIsEqualToFiveOnHomePageScreen() {
+    @Then("^I assert that amount of listed notifications is equal to \"(.*)\" on Home Page screen$")
+    public void iAssertThatAmountOfListedNotificationsIsEqualToOnHomePageScreen(int number) {
         homePage = HomePage.initHomePage();
-        assertThat(homePage.getAmountOfListedNotifications()).isEqualTo(5);
+        assertThat(homePage.getAmountOfListedNotifications()).isEqualTo(number);
     }
 
     @When("^I remove notifications with title \"(.*)\" if there are any on My Notifications screen$")
@@ -3798,10 +3799,10 @@ public class StepDefs {
         assertThat(myNotificationsPage.isNotificationPresent(text)).isTrue();
     }
 
-    @Then("^I assert that amount of listed tasks is greater than five on Home Page screen$")
-    public void iAssertThatAmountOfListedTasksIsGreaterThanFiveOnHomePageScreen() {
+    @Then("^I assert that amount of listed tasks is greater than \"(.*)\" on Home Page screen$")
+    public void iAssertThatAmountOfListedTasksIsGreaterThanOnHomePageScreen(int number) {
         homePage = HomePage.initHomePage();
-        assertThat(homePage.getAmountOfListedTasks()).isGreaterThan(5);
+        assertThat(homePage.getAmountOfListedTasks()).isGreaterThan(number);
     }
 
     @Then("^I assert that workflow action is not completed successfully on Common NetReveal screen$")
@@ -3810,10 +3811,10 @@ public class StepDefs {
         assertThat(commonNetRevealPage.getStatusOfWorkflowAction()).doesNotContainMatch("success");
     }
 
-    @Then("^I assert that amount of listed notifications is greater than five on Home Page screen$")
-    public void iAssertThatAmountOfListedNotificationsIsGreaterThanFiveOnHomePageScreen() {
+    @Then("^I assert that amount of listed notifications is greater than \"(.*)\" on Home Page screen$")
+    public void iAssertThatAmountOfListedNotificationsIsGreaterThanOnHomePageScreen(int number) {
         homePage = HomePage.initHomePage();
-        assertThat(homePage.getAmountOfListedNotifications()).isGreaterThan(5);
+        assertThat(homePage.getAmountOfListedNotifications()).isGreaterThan(number);
     }
 
     @When("^I click button with label New Task in All Matches section on Alert Details screen$")
@@ -3846,10 +3847,10 @@ public class StepDefs {
         myTasksDailyViewPage.markAllTasksAsDone();
     }
 
-    @Then("^I assert that tasks with status To Do are not present on My Tasks screen$")
-    public void iAssertThatTasksWithStatusToDoAreNotPresentOnMyTasksScreen() {
+    @Then("^I assert that tasks with status \"(.*)\" are not present on My Tasks screen$")
+    public void iAssertThatTasksWithStatusAreNotPresentOnMyTasksScreen(String status) {
         myTasksDailyViewPage = MyTasksDailyViewPage.initMyTasksDailyViewPage();
-        assertThat(myTasksDailyViewPage.getAmountOfToDoTasks()).isEqualTo(0);
+        assertThat(myTasksDailyViewPage.getAmountOfTasksWithStatus(status)).isEqualTo(0);
     }
 
     @Then("^I assert that tasks with description \"(.*)\" are not present on My Home Page screen$")
@@ -3924,7 +3925,7 @@ public class StepDefs {
     }
 
     @When("^I save alert ID on Alert Details WLM SEPA screen$")
-    public void iSaveAlertIDOnAlertDetailsWlmSepaScreen() {
+    public void iSaveAlertIdOnAlertDetailsWlmSepaScreen() {
         alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
         alertDetailsWlmSepaPage.saveAlertsId();
     }

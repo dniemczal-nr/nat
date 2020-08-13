@@ -8,8 +8,8 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
-import java.text.SimpleDateFormat;
-import java.util.Date;
+import java.time.LocalDateTime;
+import java.util.concurrent.TimeUnit;
 
 public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BasePage<T> {
 
@@ -161,12 +161,8 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     }
 
     public void waitUntilNewMinuteStarts() throws InterruptedException {
-        SimpleDateFormat formatter = new SimpleDateFormat("ss");
-        Date date = new Date();
-        int seconds = Integer.parseInt(formatter.format(date));
-        int timeTillNewMinuteAndOneSecond = 63 - seconds;
-        String timeToWait = Integer.toString(timeTillNewMinuteAndOneSecond);
+        int timeToWait = 63 - LocalDateTime.now().getSecond();
         System.out.println("Waiting here for " + timeToWait + " seconds before page will be refreshed.");
-        Thread.sleep(1000 * Integer.parseInt(timeToWait));
+        Thread.sleep(TimeUnit.SECONDS.toMillis(timeToWait));
     }
 }

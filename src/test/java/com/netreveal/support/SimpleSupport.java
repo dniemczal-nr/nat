@@ -23,6 +23,7 @@ public class SimpleSupport {
     private CreateCase createCase;
     private CreateMinorGroup createMinorGroup;
     private CreateOrEditDisclosure createOrEditDisclosure;
+    private CreateTask createTask;
     private DataSourceManagerCheck dataSourceManagerCheck;
     private DataSourceManagerCheckCondition dataSourceManagerCheckCondition;
     private EimAuditLogSearch eimAuditLogSearch;
@@ -511,5 +512,14 @@ public class SimpleSupport {
 
     public DataSourceManagerCheckCondition getDataSourceManagerCheckCondition() {
         return dataSourceManagerCheckCondition;
+    }
+
+    public void setCreateTask(Map<String, String> map) {
+        createTask = new CreateTask();
+        map.forEach((key, value) -> createTask.setValues(key, value));
+    }
+
+    public CreateTask getCreateTask() {
+        return createTask;
     }
 }

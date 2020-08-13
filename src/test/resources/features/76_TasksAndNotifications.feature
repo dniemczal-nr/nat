@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@76-15-h-negative" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=iedc1nkmdevv0732 -Dheadless=true
+#mvn clean verify -Dtags="@76-15-h-negative" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=iedc1nkmdevv0732 -Dheadless=true -Dresolution=1920x1080
 #mvn clean verify -Dtags="@YY-6" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.247 -Dheadless=true -Dthreads=2
 #mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@XX-11" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.247
 
@@ -245,7 +245,7 @@ Feature: 76 Tasks and notifications new features
     When I log into NetReveal as "<User>"
     Then I assert that screen ID of the page contains: "HomePage"
     When I click on tab with label: "Earliest Tasks due today"
-    Then I assert that amount of listed tasks is equal to five on Home Page screen
+    Then I assert that amount of listed tasks is equal to "5" on Home Page screen
     And I am on Main Menu
     And I log out
     Examples:
@@ -329,7 +329,7 @@ Feature: 76 Tasks and notifications new features
     When I click button with label: "My Tasks"
     And I set status of all listed tasks from To Do to Done on My Tasks screen
     Then I assert that workflow action is completed successfully on Common NetReveal screen
-    And I assert that tasks with status To Do are not present on My Tasks screen
+    And I assert that tasks with status "To Do" are not present on My Tasks screen
     And I am on Main Menu
     And I log out
     Examples:
@@ -396,7 +396,7 @@ Feature: 76 Tasks and notifications new features
     When I log into NetReveal as "<User>"
     Then I assert that screen ID of the page contains: "HomePage"
     When I click on tab with label: "<Label>"
-    Then I assert that amount of listed tasks is greater than five on Home Page screen
+    Then I assert that amount of listed tasks is greater than "5" on Home Page screen
     And I am on Main Menu
     And I log out
     Examples:
@@ -666,15 +666,15 @@ Feature: 76 Tasks and notifications new features
     Examples:
       | User                        | Alert Status            | Credentials                     | Credentials 2                       | Description                                      |
       | qa_tasks_l2_supervisor_3_de | L2 Pending              | %tas%l2_investigator_3_de       | qa_tasks_l2 investigator_3_de       | L2 Pending notification DE                       |
-      | qa_tasks_l2_supervisor_3_de | L2 Awaiting Information | %tas%l2_investigator_3_de       | qa_tasks_l2 investigator_3_de       | L2 Awaiting Information notification DE Negative |
-      | qa_tasks_l2_supervisor_3_de | L2 Information Received | %tas%l2_investigator_3_de       | qa_tasks_l2 investigator_3_de       | L2 Information Received notification DE Negative |
-      | qa_tasks_l2_supervisor_3_de | L2 Review Requested     | %tas%l2_investigator_3_de       | qa_tasks_l2 investigator_3_de       | L2 Review Requested notification DE Negative     |
-      | qa_tasks_l3_supervisor_3_de | L3 Pending              | %tas%l3_fraud_investigator_3_de | qa_tasks_l3 fraud_investigator_3_de | L3 Pending notification DE Negative              |
-      | qa_tasks_l3_supervisor_3_de | L3 Awaiting Information | %tas%l3_fraud_investigator_3_de | qa_tasks_l3 fraud_investigator_3_de | L3 Awaiting Information notification DE Negative |
-      | qa_tasks_l3_supervisor_3_de | L3 Information Received | %tas%l3_fraud_investigator_3_de | qa_tasks_l3 fraud_investigator_3_de | L3 Information Received notification DE Negative |
-      | qa_tasks_l3_supervisor_3_de | L3 Awaiting Advice      | %tas%l3_fraud_investigator_3_de | qa_tasks_l3 fraud_investigator_3_de | L3 Awaiting Advice notification DE Negative      |
-      | qa_tasks_l3_supervisor_3_de | L3 Advice Received      | %tas%l3_fraud_investigator_3_de | qa_tasks_l3 fraud_investigator_3_de | L3 Advice Received notification DE Negative      |
-      | qa_tasks_l3_supervisor_3_de | L3 Review Requested     | %tas%l3_fraud_investigator_3_de | qa_tasks_l3 fraud_investigator_3_de | L3 Review Requested notification DE Negative     |
+#      | qa_tasks_l2_supervisor_3_de | L2 Awaiting Information | %tas%l2_investigator_3_de       | qa_tasks_l2 investigator_3_de       | L2 Awaiting Information notification DE Negative |
+#      | qa_tasks_l2_supervisor_3_de | L2 Information Received | %tas%l2_investigator_3_de       | qa_tasks_l2 investigator_3_de       | L2 Information Received notification DE Negative |
+#      | qa_tasks_l2_supervisor_3_de | L2 Review Requested     | %tas%l2_investigator_3_de       | qa_tasks_l2 investigator_3_de       | L2 Review Requested notification DE Negative     |
+#      | qa_tasks_l3_supervisor_3_de | L3 Pending              | %tas%l3_fraud_investigator_3_de | qa_tasks_l3 fraud_investigator_3_de | L3 Pending notification DE Negative              |
+#      | qa_tasks_l3_supervisor_3_de | L3 Awaiting Information | %tas%l3_fraud_investigator_3_de | qa_tasks_l3 fraud_investigator_3_de | L3 Awaiting Information notification DE Negative |
+#      | qa_tasks_l3_supervisor_3_de | L3 Information Received | %tas%l3_fraud_investigator_3_de | qa_tasks_l3 fraud_investigator_3_de | L3 Information Received notification DE Negative |
+#      | qa_tasks_l3_supervisor_3_de | L3 Awaiting Advice      | %tas%l3_fraud_investigator_3_de | qa_tasks_l3 fraud_investigator_3_de | L3 Awaiting Advice notification DE Negative      |
+#      | qa_tasks_l3_supervisor_3_de | L3 Advice Received      | %tas%l3_fraud_investigator_3_de | qa_tasks_l3 fraud_investigator_3_de | L3 Advice Received notification DE Negative      |
+#      | qa_tasks_l3_supervisor_3_de | L3 Review Requested     | %tas%l3_fraud_investigator_3_de | qa_tasks_l3 fraud_investigator_3_de | L3 Review Requested notification DE Negative     |
 
   @76-15
   @Negative
@@ -811,7 +811,7 @@ Feature: 76 Tasks and notifications new features
     When I log into NetReveal as "<User>"
     Then I assert that screen ID of the page contains: "HomePage"
     When I click on tab with label: "<Label>"
-    Then I assert that amount of listed notifications is greater than five on Home Page screen
+    Then I assert that amount of listed notifications is greater than "5" on Home Page screen
     And I am on Main Menu
     And I log out
     Examples:
@@ -875,7 +875,7 @@ Feature: 76 Tasks and notifications new features
   Scenario Outline: As a <User> I should see maximum of 5 notifications on my Home Page in tab with label Latest Notifications
     When I log into NetReveal as "<User>"
     Then I assert that screen ID of the page contains: "HomePage"
-    And I assert that amount of listed notifications is equal to five on Home Page screen
+    And I assert that amount of listed notifications is equal to "5" on Home Page screen
     And I am on Main Menu
     And I log out
     Examples:

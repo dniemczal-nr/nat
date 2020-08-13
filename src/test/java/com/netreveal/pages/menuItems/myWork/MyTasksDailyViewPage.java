@@ -35,10 +35,10 @@ public class MyTasksDailyViewPage extends CommonNetRevealPage<MyTasksDailyViewPa
         waits.waitForElementToBeClickableAndClick(markAsDoneButton);
     }
 
-    public int getAmountOfToDoTasks() {
-        By xpath = By.xpath("//td[contains(@class, 'Status') and text() = 'To Do']");
-        List<WebElement> toDoTasks = driver.findElements(xpath);
-        return toDoTasks.size();
+    public int getAmountOfTasksWithStatus(String status) {
+        By xpath = By.xpath("//td[contains(@class, 'Status') and text() = '" + status + "']");
+        List<WebElement> tasks = driver.findElements(xpath);
+        return tasks.size();
     }
 
     public boolean isTaskWithDescriptionPresent(String description) {
