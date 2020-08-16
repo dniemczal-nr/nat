@@ -1,5 +1,6 @@
 package com.netreveal.support;
 
+import org.apache.poi.openxml4j.util.ZipSecureFile;
 import org.apache.poi.ss.usermodel.*;
 import org.junit.platform.commons.util.StringUtils;
 
@@ -23,6 +24,7 @@ public class DataGeneration {
         String dateFromServer = new SshClient(getIspSmbdHostname(), getIspSmbdUsername(),
                 getIspSmbdPassword(), getIspSmbdPublicKey())
                 .getFileContentFromSstp();
+        ZipSecureFile.setMinInflateRatio(0);
         FileInputStream inputStream = new FileInputStream(getInputExcelFile("CB"));
         Workbook workbook = WorkbookFactory.create(inputStream);
         fillTestSignature(workbook);
