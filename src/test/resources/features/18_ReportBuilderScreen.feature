@@ -31,5 +31,31 @@ Feature: 18 Report Builder screen
     And I log out
 
     Examples:
-      | User                                          |
-      | WLM Real-Time L1 Supervisor                   |
+      | User                        |
+      | WLM Real-Time L1 Supervisor |
+
+  @18-1
+  @Visibility
+  @Positive
+  @Functional
+  @ignore
+  @NetReveal
+  @P2
+  Scenario Outline: Verify that it is possible to configure a report based on given conditions - all drop downs need to contain correct options
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Command And Control->Report Builder"
+    Then I assert that I can see following options in Channel dropdown on Report Builder screen
+    When I provide following criteria on Report Builder screen
+      | field   | value |
+      | Channel | WLM   |
+    Then I assert that I can see following options in Data Source dropdown on Report Builder screen
+    And I assert that I can see following options in Data Source dropdown on Report Builder screen
+    And I am on Main Menu
+    And I log out
+
+  @EBE000320-2366
+    Examples:
+      | User  |
+      | admin |
+

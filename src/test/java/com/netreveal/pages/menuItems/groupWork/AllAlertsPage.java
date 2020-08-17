@@ -207,8 +207,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             checkReasonDropdown.click();
             checkReasonDropdown.findElement(By.xpath("//div/ul/li[text()='" + allAlerts.getCheckReason() + "']"))
                     .click();
-            utils.selectElementByVisibleText(checksDropdown, allAlerts.getCheck());
         }
+        utils.selectElementByVisibleText(checksDropdown, allAlerts.getCheck());
     }
 
     public void openLinkedToSection() {
