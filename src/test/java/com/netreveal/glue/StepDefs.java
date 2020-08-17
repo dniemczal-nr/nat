@@ -3773,8 +3773,6 @@ public class StepDefs {
         Map<String, String> expectedFieldsAsMap = Arrays.stream(dataTable.asList(String.class).get(0).split(","))
                 .map(s -> s.split("=", 2))
                 .collect(Collectors.toMap(s -> s[0], s -> s[1]));
-        System.out.println(actualHighlightedMatches);
-        System.out.println(expectedFieldsAsMap);
         assertThat(actualHighlightedMatches).containsExactlyEntriesIn(expectedFieldsAsMap);
     }
 
@@ -3788,9 +3786,8 @@ public class StepDefs {
     public void iAssertThatISeeFollowingHighlightedMatchesInAllMatchesSectionOnAlertDetailsSepaRtScreen(
             DataTable dataTable) {
         alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
-        System.out.println(alertDetailsWlmSepaPage.getHighlightedAllMatches());
         assertThat(dataTable.asList(String.class).get(0).split(",")).asList()
-                .containsAllIn(alertDetailsWlmSepaPage.getHighlightedAllMatches().toArray());
+                .containsExactlyElementsIn(alertDetailsWlmSepaPage.getHighlightedAllMatches());
     }
 
     @Then("^I assert that I see following highlighted matches in complete SWIFT message section"
@@ -3799,6 +3796,6 @@ public class StepDefs {
             DataTable dataTable) {
         alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
         assertThat(alertDetailsWlmSepaPage.getHighlightedTextInCompleteSwiftMessage())
-                .containsAllIn(dataTable.asList(String.class).get(0).split(","));
+                .containsExactlyElementsIn(dataTable.asList(String.class).get(0).split(","));
     }
 }
