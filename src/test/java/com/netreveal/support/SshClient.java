@@ -6,6 +6,7 @@ import net.schmizz.sshj.connection.channel.direct.Session;
 import net.schmizz.sshj.sftp.SFTPClient;
 import net.schmizz.sshj.transport.verification.PromiscuousVerifier;
 import net.schmizz.sshj.userauth.password.PasswordUtils;
+import org.apache.poi.openxml4j.util.ZipSecureFile;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Workbook;
 import org.apache.poi.ss.usermodel.WorkbookFactory;
@@ -24,7 +25,8 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import static com.netreveal.support.Utils.readFileAsString;
-import static com.util.Config.*;
+import static com.util.Config.getIspSmbdAcquisitionFolder;
+import static com.util.Config.getLocalDataGenerationPath;
 import static org.awaitility.Awaitility.await;
 
 public class SshClient {
@@ -199,7 +201,7 @@ public class SshClient {
         runCommandOnRemoteServer(ssh, scriptsRemoteFolder,
                 "run_transaction_tagging.sh -orgUnit " + orgunit + " -appConfigFile ./application.conf ");
     }
-    
+
     public void runAllGeneratedDsFiles(String scriptsRemoteFolder) throws Exception {
         FileInputStream inputStream = new FileInputStream(getInputExcelFile("DS"));
         Workbook workbook = WorkbookFactory.create(inputStream);
@@ -275,6 +277,7 @@ public class SshClient {
         ssh.authPublickey(username,
                 ssh.loadKeys(publicKey, PasswordUtils.createOneOff(password.toCharArray())));
         String localPath = getLocalDataGenerationPath();
+        ZipSecureFile.setMinInflateRatio(0);
         FileInputStream inputStream = new FileInputStream(getInputExcelFile("CB"));
         Workbook workbook = WorkbookFactory.create(inputStream);
         String orgunit = workbook.getSheetAt(0).getRow(10).getCell(1).getStringCellValue();

@@ -41,23 +41,28 @@ public class Hooks {
     @After
     public void embedDsExcellRaport(Scenario scenario) throws IOException {
         if (scenario.getSourceTagNames().contains("@DS") && scenario.getSourceTagNames().contains("@api")) {
-            saveXlsAttachment(".\\TestFiles\\DataAquisition\\Newest\\DS_Scenarios_Result.xlsm");
+            saveDsXlsAttachment(".\\TestFiles\\DataAquisition\\Newest\\DS_Scenarios_Result.xlsm");
         }
     }
 
     @After
     public void embedCbExcellRaport(Scenario scenario) throws IOException {
         if (scenario.getSourceTagNames().contains("@CB") && scenario.getSourceTagNames().contains("@api")) {
-            saveXlsAttachment(".\\TestFiles\\DataAquisition\\Newest\\CB_Scenarios_Result.xlsx");
+            saveCbXlsAttachment(".\\TestFiles\\DataAquisition\\Newest\\CB_Scenarios_Result.xlsx");
         }
     }
 
-    @Attachment(value = "Sample xlsx attachment")
-    private byte[] saveXlsAttachment(String filePath) throws IOException {
-        return getSampleFile(filePath);
+    @Attachment(value = "CB_Scenarios_Result.xlsx", fileExtension = "xlsx", type = "text/xlsx")
+    private byte[] saveCbXlsAttachment(String filePath) throws IOException {
+        return getFile(filePath);
     }
 
-    private byte[] getSampleFile(String fileName) throws IOException {
+    @Attachment(value = "DS_Scenarios_Result.xlsm", fileExtension = "xlsm", type = "text/xlsm")
+    private byte[] saveDsXlsAttachment(String filePath) throws IOException {
+        return getFile(filePath);
+    }
+
+    private byte[] getFile(String fileName) throws IOException {
         File file = new File(fileName);
         return Files.readAllBytes(Paths.get(file.getAbsolutePath()));
     }
