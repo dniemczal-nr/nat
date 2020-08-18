@@ -376,7 +376,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         utils.waitForTableProcessingToFinish();
         boolean found = false;
         while (!found) {
-            findUnlockedAlertWithoutOutcome(getActualViewName());
+            findUnlockedAlertWithoutOutcome();
             waits.waitForElementVisibility(By.xpath("//h1[contains(text(), 'EIM: Alert')]"));
             if (utils.isElementPresent(By.xpath("//div[@class='warning']"))) {
                 driver.findElement(By.xpath("//img[contains(@src, 'back.png')]")).click();
@@ -386,7 +386,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
     }
 
-    private void findUnlockedAlertWithoutOutcome(String viewName) {
+    private void findUnlockedAlertWithoutOutcome() {
         List<WebElement> tableRows = alertsTable.findElements(By.xpath(".//tr"));
         for (int i = 0; i < tableRows.size(); i++) {
             if (isAlertUnlocked(tableRows.get(i))) {

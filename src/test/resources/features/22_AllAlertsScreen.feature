@@ -87,7 +87,7 @@ Feature: 22 All Alerts Screen
       | User Role      | Actions                  | View |
       | AML Supervisor | Link to the current Case |      |
       | Group CRO Role | Link to the current Case |      |
-  @EBE000320-2355
+  @EBE000320-2288
     Examples:
       | User Role     | Actions                  | View |
       | CPL Requestor | Link to a new Case       |      |
@@ -142,7 +142,7 @@ Feature: 22 All Alerts Screen
       | Group CRO Role | New       |
       | Group CRO Role | Triage    |
       | Group CRO Role | Escalated |
-  @EBE000320-2355
+  @EBE000320-2288
     Examples:
       | User Role     | Status    |
       | CPL Requestor | New       |
@@ -345,7 +345,7 @@ Feature: 22 All Alerts Screen
       | Sanctions Response Unit Investigator DK group | Assign  |      |
       | Fraud Response Unit Investigator DK group     | Assing  |      |
 
-  @EBE000320-2355
+  @EBE000320-2288
     Examples:
       | User Role     | Actions     | View |
       | CPL Requestor | Assign      |      |
@@ -955,6 +955,13 @@ Feature: 22 All Alerts Screen
       | L3 Pending              | Fraud     | Watch List Manager Fraud     |
       | L3 Review Requested     | Fraud     | Watch List Manager Fraud     |
 
+      | L3 Awaiting Advice      | Sanctions | Watch List Manager           |
+      | L3 Advice Received      | Sanctions | Watch List Manager           |
+      | L3 Awaiting Information | Sanctions | Watch List Manager           |
+      | L3 Information Received | Sanctions | Watch List Manager           |
+      | L3 Pending              | Sanctions | Watch List Manager           |
+      | L3 Review Requested     | Sanctions | Watch List Manager           |
+
       | L3 Awaiting Advice      | Fraud     | Watch List Manager           |
       | L3 Advice Received      | Fraud     | Watch List Manager           |
       | L3 Awaiting Information | Fraud     | Watch List Manager           |
@@ -1479,7 +1486,7 @@ Feature: 22 All Alerts Screen
     And I log out
 
   @ignore
-  @22-28
+  @22-29
   @WLM
   @Screens
   @Positive
@@ -1488,7 +1495,7 @@ Feature: 22 All Alerts Screen
   @WLM
   @P2
   @EBE000320-1277
-  Scenario Outline: Verify that alert can be found with <Check> detection check on All Alerts screen
+  Scenario Outline: 22-29 Verify that alert can be found with <Check> detection check on All Alerts screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -1504,9 +1511,15 @@ Feature: 22 All Alerts Screen
       | Creditor Agent BIC against Global Sanctions Entity BIC6 |
       | Original Debtor Account against Global Fraud BBAN       |
 
-  @EBE000320-2355
-  @CPL-Screens-7
-  Scenario Outline: Verify that <User role> does not see CPL data-source in the "Data Source" dropdown on All Alerts screen
+  @ignore
+  @22-30
+  @P2
+  @Permissions
+  @Screens
+  @Visibility
+  @Negative
+  @EBE000320-2288
+  Scenario Outline: 22-30 Verify that <User role> does not see CPL data-source in the "Data Source" dropdown on All Alerts screen
     When I log into NetReveal as "<User role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -1528,23 +1541,42 @@ Feature: 22 All Alerts Screen
 #      | L3 Fraud Trainee         |
 #      | CPL Requestor            |
 
-  @EBE000320-2355
-  @CPL-Screens-5
-  Scenario Outline: Verify that a user with the CPL Requestor role can access the "All Alerts" screen and search for alerts on all levels
+  @ignore
+  @22-31
+  @P2
+  @Permissions
+  @Positive
+  @EBE000320-2288
+  Scenario Outline: 20-31 Verify that a user with the CPL Requestor role can access the "All Alerts" screen and search for <Status> alerts
     When I log into NetReveal as "CPL Requestor"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value      |
-      | Created Between (From) | 01/01/2018 |
-      | Active/Inactive        | Active     |
-      | Status                 | <Status>   |
+      | field                  | value             |
+      | Created Between (From) | 01/01/2018        |
+      | Active/Inactive        | <Active/Inactive> |
+      | Status                 | <Status>          |
     Then I assert that I see at least one alert in Matching Alerts section on All Alerts screen
     And I am on Main Menu
     And I log out
 
     Examples:
-      | Status     |
-      | L1 New     |
-      | L2 Pending |
-      | L3 Pending |
+      | Active/Inactive | Status                  |
+      | Active          | L1 New                  |
+      | Active          | L1 Review Requested     |
+      | Active          | L2 Pending              |
+      | Active          | L2 Awaiting Information |
+      | Active          | L2 Information Received |
+      | Active          | L2 Review Requested     |
+      | Active          | L3 Pending              |
+      | Active          | L3 Review Requested     |
+      | Active          | L3 Awaiting Information |
+      | Active          | L3 Information Received |
+      | Active          | L3 Awaiting Advice      |
+      | Active          | L3 Advice Received      |
+      | Inactive        | L1 Released             |
+      | Inactive        | L2 Released             |
+      | Inactive        | L3 Released             |
+      | Inactive        | L3 Cancelled            |
+      | Inactive        | L3 Frozen               |
+      | Inactive        | L3 Seized               |

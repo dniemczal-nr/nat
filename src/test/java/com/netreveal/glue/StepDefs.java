@@ -52,6 +52,7 @@ import static org.awaitility.Awaitility.await;
 public class StepDefs {
     private AccountsPage accountsPage;
     private AddChannelPage addChannelPage;
+    private AddPaymentToCplPage addPaymentToCplPage;
     private AlertDetailsAmlManualPage alertDetailsAmlManualPage;
     private AlertDetailsAmlPage alertDetailsAmlPage;
     private AlertDetailsPage alertDetailsPage;
@@ -73,6 +74,7 @@ public class StepDefs {
     private CommonNetRevealPage commonNetRevealPage;
     private ConfigurationPage configurationPage;
     private CounterpartiesPage counterpartiesPage;
+    private CplRequestsPage cplRequestsPage;
     private CreateAlertPage createAlertPage;
     private CreateCasePage createCasePage;
     private CreateGroupsPage createGroupsPage;
@@ -1105,7 +1107,6 @@ public class StepDefs {
     public void iProvideOutcomeForAllMatches(String outcome) {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         alertDetailsPage.maximizeSection("All Matches Section");
-
         alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
         alertDetailsWlmSwiftPage.maximizeSection("All Matches Section");
         new Utils().sortByColumnInOrder("Watchlist Entry ID", "asc");
@@ -3922,5 +3923,41 @@ public class StepDefs {
     public void iSelectActionAndClickSaveOnEimActionCommentScreen(String labelName) {
         eimActionCommentPage = EimActionCommentPage.initEimActionCommentPage();
         eimActionCommentPage.selectActionOnSave(labelName);
+    }
+
+    @When("^I insert \"(.*)\" into comment box on Add Payment to CPL screen$")
+    public void iInsertIntoCommentBoxOnAddPaymentToCPLScreen(String comment) {
+        addPaymentToCplPage = AddPaymentToCplPage.initAddPaymentToCplPage();
+        addPaymentToCplPage.addRequestComment(comment);
+    }
+
+    @When("^I click on \"(.*)\" button on Add Payment to CPL screen$")
+    public void iClickOnButtonOnAddPaymentToCPLScreen(String button) {
+        addPaymentToCplPage = AddPaymentToCplPage.initAddPaymentToCplPage();
+        addPaymentToCplPage.clickButton(button);
+    }
+
+    @When("^I insert \"(.*)\" to process into message box on Add Payment to CPL screen$")
+    public void iInsertToProcessIntoMessageBoxOnAddPaymentToCPLScreen(String message) {
+        addPaymentToCplPage = AddPaymentToCplPage.initAddPaymentToCplPage();
+        addPaymentToCplPage.addRequestMessage(message);
+    }
+
+    @When("^I search for requests with \"(.*)\" status on CPL Requests screen$")
+    public void iSearchForRequestsWithStatusOnCPLRequestsScreen(String status) {
+        cplRequestsPage = CplRequestsPage.initCplRequestsPage();
+        cplRequestsPage.searchCplRequestsByStatus(status);
+    }
+
+    @Then("^I assert that I see at least one request in Selected Requests table on CPL Requests screen$")
+    public void iAssertThatISeeAtLeastOneRequestInSelectedRequestsTableOnCPLRequestsScreen() {
+        cplRequestsPage = CplRequestsPage.initCplRequestsPage();
+        assertThat(cplRequestsPage.isAtLeastOneRequestVisible()).isTrue();
+    }
+
+    @When("^I filter requests by \"(.*)\" column with \"(.*)\" value on CPL Requests screen$")
+    public void iFilterRequestsByColumnWithValueOnCPLRequestsScreen(String columnName, String filterValue) {
+        cplRequestsPage = CplRequestsPage.initCplRequestsPage();
+        cplRequestsPage.filterRequestsByColumnAndValue(columnName, filterValue);
     }
 }

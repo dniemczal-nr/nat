@@ -884,9 +884,15 @@ Feature: 21 My Alerts Screen
       | Creditor Agent BIC against Global Sanctions Entity BIC6 |
       | Original Debtor Account against Global Fraud BBAN       |
 
-  @EBE000320-2355
-  @CPL-Screens-7
-  Scenario Outline: Verify that the CPL data-source is not visible in the "Data Source" dropdown for <User role>
+  @ignore
+  @21-22
+  @P2
+  @WLM
+  @Visibility
+  @Permissions
+  @Negative
+  @EBE000320-2288
+  Scenario Outline: 21-22 Verify that the CPL data-source is not visible in the "Data Source" dropdown for <User role> role
     When I log into NetReveal as "<User role>"
     And I am on Main Menu
     Then I log out

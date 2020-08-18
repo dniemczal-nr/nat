@@ -460,10 +460,27 @@ Feature: 20 Alert Details Screen
       | Group CRO Role | Inactive        | Closed Non Suspicious |
       | Group CRO Role | Inactive        | Linked Closed         |
 
-  @EBE000320-2355
+  @EBE000320-2288
     Examples:
-      | User Role     | Active/Inactive | Status       |
-      | CPL Requestor | Both            | All statuses |
+      | User Role     | Active/Inactive | Status                  |
+      | CPL Requestor | Active          | L1 New                  |
+      | CPL Requestor | Active          | L1 Review Requested     |
+      | CPL Requestor | Active          | L2 Pending              |
+      | CPL Requestor | Active          | L2 Awaiting Information |
+      | CPL Requestor | Active          | L2 Information Received |
+      | CPL Requestor | Active          | L2 Review Requested     |
+      | CPL Requestor | Active          | L3 Pending              |
+      | CPL Requestor | Active          | L3 Review Requested     |
+      | CPL Requestor | Active          | L3 Awaiting Information |
+      | CPL Requestor | Active          | L3 Information Received |
+      | CPL Requestor | Active          | L3 Awaiting Advice      |
+      | CPL Requestor | Active          | L3 Advice Received      |
+      | CPL Requestor | Inactive        | L1 Released             |
+      | CPL Requestor | Inactive        | L2 Released             |
+      | CPL Requestor | Inactive        | L3 Released             |
+      | CPL Requestor | Inactive        | L3 Cancelled            |
+      | CPL Requestor | Inactive        | L3 Frozen               |
+      | CPL Requestor | Inactive        | L3 Seized               |
 
   @ignore
   @P2
@@ -2339,13 +2356,13 @@ Feature: 20 Alert Details Screen
       | SEPA L3 Fraud Investigator    | Seize   | L3 Advice Received      | tss_g_fraud_iban    | On     |
 
   @ignore
-  @20-47
+  @20-50
   @P2
   @WLM
   @Permissions
   @Functional
   @Positive
-  Scenario Outline: 20-47 Verify that there is 'Reviewed' column visible in All Matches section in Alert Details screen for <User Role> for alerts in status <Status>
+  Scenario Outline: 20-50 Verify that there is 'Reviewed' column visible in All Matches section in Alert Details screen for <User Role> for alerts in status <Status>
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -2370,13 +2387,13 @@ Feature: 20 Alert Details Screen
       | qa_l3_sanctions_investigator | L3 Review Requested |
 
   @ignore
-  @20-48
+  @20-51
   @P2
   @WLM
   @Permissions
   @Functional
   @Negative
-  Scenario Outline: 20-48 Verify that there is 'Reviewed' column is not visible in All Matches section in Alert Details screen for <User Role> for alerts in status <Status>
+  Scenario Outline: 20-51 Verify that there is 'Reviewed' column is not visible in All Matches section in Alert Details screen for <User Role> for alerts in status <Status>
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -2469,15 +2486,15 @@ Feature: 20 Alert Details Screen
       | qa_l3_supervisor             | Inactive        | L3 Seized               |
 
   @ignore
-  @20-49
+  @20-52
   @P2
   @WLM
-  @Screen
+  @Screens
   @Visibility
   @Functional
   @Positive
   @EBE000320-1631
-  Scenario: 20-49 Verify that all the necessary fields are available on Alert Details screen for the Person category
+  Scenario: 20-52 Verify that all the necessary fields are available in Watch Record Information Entry section on Alert Details screen for the Person category
     Given There is an alert with "WSR200727000000008408" ID in the database
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -2529,15 +2546,15 @@ Feature: 20 Alert Details Screen
     And I log out
 
   @ignore
-  @20-50
+  @20-53
   @P2
   @WLM
-  @Screen
+  @Screens
   @Visibility
   @Functional
   @Positive
   @EBE000320-1631
-  Scenario: 20-50 Verify that all the necessary fields are available on Alert Details screen for the Entity category
+  Scenario: 20-53 Verify that all the necessary fields are available in Watch Record Information Entry section on Alert Details screen for the Entity category
     Given There is an alert with "WSR200727000000008181" ID in the database
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -2584,15 +2601,15 @@ Feature: 20 Alert Details Screen
     And I log out
 
   @ignore
-  @20-51
+  @20-54
   @P2
   @WLM
-  @Screen
+  @Screens
   @Visibility
   @Functional
   @Positive
   @EBE000320-1631
-  Scenario: 20-51 Verify that all the necessary fields are available on Alert Details screen for the Location category
+  Scenario: 20-54 Verify that all the necessary fields are available in Watch Record Information Entry section on Alert Details screen for the Location category
     Given There is an alert with "WSR200727000000008322" ID in the database
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -2630,15 +2647,15 @@ Feature: 20 Alert Details Screen
     And I log out
 
   @ignore
-  @20-52
+  @20-55
   @P2
   @WLM
-  @Screen
+  @Screens
   @Visibility
   @Functional
   @Positive
   @EBE000320-1631
-  Scenario: 20-52 Verify that all the necessary fields are available on Alert Details screen for the Ship category
+  Scenario: 20-55 Verify that all the necessary fields are available in Watch Record Information Entry section on Alert Details screen for the Ship category
     Given There is an alert with "WSR200727000000008423" ID in the database
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -2698,15 +2715,15 @@ Feature: 20 Alert Details Screen
     And I log out
 
   @ignore
-  @20-53
+  @20-56
   @P2
   @WLM
-  @Screen
+  @Screens
   @Visibility
   @Functional
   @Positive
   @EBE000320-1631
-  Scenario: 20-53 Verify that all the necessary fields are available on Alert Details screen for the Aircraft category
+  Scenario: 20-56 Verify that all the necessary fields are available in Watch Record Information Entry section on Alert Details screen for the Aircraft category
     Given There is an alert with "WSR200727000000008287" ID in the database
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -2758,15 +2775,15 @@ Feature: 20 Alert Details Screen
     And I log out
 
   @ignore
-  @20-54
+  @20-57
   @P2
   @WLM
-  @Screen
+  @Screens
   @Visibility
   @Functional
   @Positive
   @EBE000320-1629
-  Scenario: 20-54 Verify that Parsed Fields section contains data table on WLM SEPA Alert Details screen
+  Scenario: 20-57 Verify that Parsed Fields section contains data table on WLM SEPA Alert Details screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -2803,15 +2820,15 @@ Feature: 20 Alert Details Screen
     And I log out
 
   @ignore
-  @20-55
+  @20-58
   @P2
   @WLM
-  @Screen
+  @Screens
   @Visibility
   @Functional
   @Positive
   @EBE000320-1629
-  Scenario: 20-55 Verify that Complete SEPA Message section contains a message in XML format on WLM SEPA Alert Details screen
+  Scenario: 20-58 Verify that Complete SEPA Message section contains a message in XML format on WLM SEPA Alert Details screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -2830,15 +2847,15 @@ Feature: 20 Alert Details Screen
     And I log out
 
   @ignore
-  @20-56
+  @20-59
   @P2
   @WLM
-  @Screen
+  @Screens
   @Visibility
   @Functional
   @Positive
   @EBE000320-1629
-  Scenario: 20-56 Verify that Outcome section contains necessary elements on WLM SEPA Alert Details screen
+  Scenario: 20-59 Verify that Outcome section contains necessary elements on WLM SEPA Alert Details screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -2860,14 +2877,14 @@ Feature: 20 Alert Details Screen
     And I log out
 
   @ignore
-  @20-57
+  @20-60
   @P2
   @WLM
-  @Screen
+  @Screens
   @Visibility
   @Functional
   @Positive
-  Scenario Outline: 20-57 Verify that bottom Key Actions section contains the same elements as primary Key Actions section on WLM SEPA Alert Details screen
+  Scenario Outline: 20-60 Verify that bottom Key Actions section contains the same elements as primary Key Actions section on WLM SEPA Alert Details screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -2906,10 +2923,15 @@ Feature: 20 Alert Details Screen
       | Inactive        | L3 Frozen               |
       | Inactive        | L3 Seized               |
 
-  @20-58
-  @CPL-Workflows-1
-  @EBE000320-2355
-  Scenario Outline: Add alert to CPL
+  @ignore
+  @20-61
+  @P2
+  @WLM
+  @Permissions
+  @Functional
+  @Positive
+  @EBE000320-2288
+  Scenario Outline: 20-61 Verify that logged user with <User Role> role can add alert to CPL via workflow action on alert in <Status Before> status on WLM SEPA Alert Details screen
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -2950,13 +2972,31 @@ Feature: 20 Alert Details Screen
 #      | L3 Sanction Investigator + CPL Requestor | Watch List Manager: Sanctions | Sanctions: Freeze                                | Freeze | L3 Awaiting Information | L3 Awaiting Information Freeze |
 #      | L3 Sanction Investigator + CPL Requestor | Watch List Manager: Sanctions | Sanctions: Freeze                                | Freeze | L3 Information Received | L3 Information Received Freeze |
 #      | L3 Sanction Investigator + CPL Requestor | Watch List Manager: Sanctions | Sanctions: Freeze                                | Freeze | L3 Advice Received      | L3 Advice Received Freeze      |
-#      | L3 Fraud Investigator + CPL Requestor    | Cancel                        | Fraud: Cancel                                    | Cancel | L3 Pending              | L3 Pending Cancel              |
-#      | L3 Fraud Investigator + CPL Requestor    | Cancel                        | Fraud: Cancel                                    | Cancel | L3 Review Requested     | L3 Review Requested Cancel     |
-#      | L3 Fraud Investigator + CPL Requestor    | Cancel                        | Fraud: Cancel                                    | Cancel | L3 Awaiting Information | L3 Awaiting Information Cancel |
-#      | L3 Fraud Investigator + CPL Requestor    | Cancel                        | Fraud: Cancel                                    | Cancel | L3 Information Received | L3 Information Received Cancel |
-#      | L3 Fraud Investigator + CPL Requestor    | Cancel                        | Fraud: Cancel                                    | Cancel | L3 Advice Received      | L3 Advice Received Cancel      |
-#      | L3 Fraud Investigator + CPL Requestor    | Seize                         | Fraud: Seize                                     | Seize  | L3 Pending              | L3 Pending Seize               |
-#      | L3 Fraud Investigator + CPL Requestor    | Seize                         | Fraud: Seize                                     | Seize  | L3 Review Requested     | L3 Review Requested Seize      |
-#      | L3 Fraud Investigator + CPL Requestor    | Seize                         | Fraud: Seize                                     | Seize  | L3 Awaiting Information | L3 Awaiting Information Seize  |
-#      | L3 Fraud Investigator + CPL Requestor    | Seize                         | Fraud: Seize                                     | Seize  | L3 Information Received | L3 Information Received Seize  |
-#      | L3 Fraud Investigator + CPL Requestor    | Seize                         | Fraud: Seize                                     | Seize  | L3 Advice Received      | L3 Advice Received Seize       |
+#      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager: Fraud     | Fraud: Cancel                                    | Cancel | L3 Pending              | L3 Pending Cancel              |
+#      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager: Fraud     | Fraud: Cancel                                    | Cancel | L3 Review Requested     | L3 Review Requested Cancel     |
+#      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager: Fraud     | Fraud: Cancel                                    | Cancel | L3 Awaiting Information | L3 Awaiting Information Cancel |
+#      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager: Fraud     | Fraud: Cancel                                    | Cancel | L3 Information Received | L3 Information Received Cancel |
+#      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager: Fraud     | Fraud: Cancel                                    | Cancel | L3 Advice Received      | L3 Advice Received Cancel      |
+#      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager: Fraud     | Fraud: Seize                                     | Seize  | L3 Pending              | L3 Pending Seize               |
+#      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager: Fraud     | Fraud: Seize                                     | Seize  | L3 Review Requested     | L3 Review Requested Seize      |
+#      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager: Fraud     | Fraud: Seize                                     | Seize  | L3 Awaiting Information | L3 Awaiting Information Seize  |
+#      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager: Fraud     | Fraud: Seize                                     | Seize  | L3 Information Received | L3 Information Received Seize  |
+#      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager: Fraud     | Fraud: Seize                                     | Seize  | L3 Advice Received      | L3 Advice Received Seize       |
+
+  @ignore
+  @20-62
+  @P2
+  @WLM
+  @Screens
+  @Visibility
+  @Functional
+  @Positive
+  @EBE000320-2288
+  Scenario: 20-62 Verify that when a match is on the Cancelled Payments List, the Watch Record Information Entry section changes
+  into the Originally Cancelled Payment section that contains the original message in a parsed field format and the original comment
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+
+
+    And I am on Main Menu
+    And I log out
