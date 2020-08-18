@@ -3,7 +3,6 @@ package com.netreveal.pages.alertDetailsPages;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.ui.ExpectedConditions;
 
 import java.util.HashMap;
 import java.util.List;
@@ -27,10 +26,6 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
     private WebElement createNewTaskButton;
 
     @FindBy(xpath = "//div[contains(@id, 'outerSectionNORDWLM_AlertDetailsAllMatches_EimInt_v46')]"
-            + "/ul/li/a[@title = 'Maximise']")
-    private WebElement maximiseButton;
-
-    @FindBy(xpath = "//div[contains(@id, 'outerSectionNORDWLM_AlertDetailsAllMatches_EimInt_v46')]"
             + "/ul/li/a[@title = 'Minimise']")
     private WebElement minimiseButton;
 
@@ -46,6 +41,9 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
 
     @FindBy(xpath = "//div[contains(@id,'outerSectionW') and contains(@id,'WatchRecord')]")
     private WebElement watchRecordInformationEntrySection;
+
+    @FindBy(xpath = "//div[contains(@id, 'outerSectionNORDWLM_AlertDetailsAllMatches_EimInt_v46')]"
+            + "/ul/li/a[@title = 'Maximise']")
     private WebElement allMatchesSectionMaximiseButton;
 
     @FindBy(xpath = "//div[contains(@id, 'outerSectionNORDWLM_AlertDetailsAllMatches_EimInt_v46')]"
@@ -151,12 +149,6 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
         waits.waitForElementToBeClickableAndClick(createNewTaskButton);
     }
 
-    private void maximiseAllMatchesSection() {
-        if (!utils.isElementPresent(minimiseButton)) {
-            waits.waitForElementToBeClickableAndClick(maximiseButton);
-        }
-    }
-
     public Map<String, String> getHighlightedParsedFieldsAsMap() {
         Map<String, String> parsedFields = new HashMap<>();
         List<WebElement> highlightedRows = getHighlightedRowsFromParsedFields();
@@ -179,7 +171,7 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
     }
 
     public List<String> getHighlightedAllMatches() {
-        maximiseAllMatchesSection();
+        maximizeSection("All Matches");
         waits.waitForElementVisibility(allMatchesTableBody);
         return allMatchesTableBody.findElements(By.xpath(".//td[contains(@class, 'MATCH_DATA')]/span"))
                 .stream()
