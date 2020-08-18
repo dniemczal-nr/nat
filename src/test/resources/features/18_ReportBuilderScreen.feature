@@ -34,28 +34,125 @@ Feature: 18 Report Builder screen
       | User                        |
       | WLM Real-Time L1 Supervisor |
 
-  @18-1
+  @18-2
   @Visibility
   @Positive
   @Functional
   @ignore
   @NetReveal
   @P2
-  Scenario Outline: Verify that it is possible to configure a report based on given conditions - all drop downs need to contain correct options
+  Scenario Outline: Verify that it is possible to configure a report based on given conditions - (Category, X-axis, Y-axis, Series) drop downs need to contain correct options
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Command And Control->Report Builder"
-    Then I assert that I can see following options in Channel dropdown on Report Builder screen
-    When I provide following criteria on Report Builder screen
-      | field   | value |
-      | Channel | WLM   |
-    Then I assert that I can see following options in Data Source dropdown on Report Builder screen
-    And I assert that I can see following options in Data Source dropdown on Report Builder screen
+    And I provide following criteria on Report Builder screen:
+      | field       | value         |
+      | Channel     | <Channel>     |
+      | Data Source | <Data Source> |
+    Then I assert that I can see following options in Category dropdown on Report Builder screen:
+      | <Category Options> |
+    And I assert that I can see following options in X-axis dropdown on Report Builder screen:
+      | <X-axis Options> |
+    And I assert that I can see following options in Y-axis dropdown on Report Builder screen:
+      | <Y-axis Options> |
+    And I assert that I can see following options in Series dropdown on Report Builder screen:
+      | <Series Options> |
     And I am on Main Menu
     And I log out
 
   @EBE000320-2366
+  @EBE000320-2366UC1
     Examples:
-      | User  |
-      | admin |
+      | User  | Channel | Data Source                   | Category Options                                                          | X-axis Options                                                                                                                   | Y-axis Options      | Series Options                                                                                                              |
+      | admin | WLM     | Cases                         | Open WLM Cases,Previous 12 months closed cases,WLM Cases,WLM Closed Cases | Assigned By,Assigned To,Case Age,Case Priority,Case Risk,Case Status,Closed Date,Created By,Creation Date,Org Unit,Sub Type,Time | Count of Cases      | Assigned By,Assigned To,Case Age,Case Priority,Case Risk,Case Status,Closed Date,Created By,Creation Date,Org Unit,Sub Type |
+      | admin | WLM     | Alerted Subjects by Watchlist |                                                                           | Subject ID, Subject Name, Subject Type, Watchlist                                                                                | Count of Subject ID | Subject ID, Subject Name, Subject Type, Watchlist                                                                           |
 
+  @18-3
+  @Visibility
+  @Positive
+  @Functional
+  @ignore
+  @NetReveal
+  @P2
+  Scenario Outline: Verify that it is possible to configure a report based on given conditions - (Data Source and Channel) drop downs need to contain correct options
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Command And Control->Report Builder"
+    Then I assert that I can see following options in Channel dropdown on Report Builder screen:
+      | <Channel Options> |
+    When I provide following criteria on Report Builder screen:
+      | field   | value     |
+      | Channel | <Channel> |
+    Then I assert that I can see following options in Data Source dropdown on Report Builder screen
+      | <Data Source Options> |
+    And I am on Main Menu
+    And I log out
+
+  @EBE000320-2366
+  @EBE000320-2366UC1
+    Examples:
+      | User  | Channel | Channel Options                                                                                                   | Data Source Options                                                                                                                                                                                       |
+      | admin | WLM     | AML,AML - Detection Reports,AML BD - Detection Reports,CB - Detection Reports,CDD - Customer Acceptance,CDD - ODD | Alerted Subjects by Watchlist,Alerted Transactions,Alerted Transactions by Check,Alerted Transactions by Watchlist,Alerts,Cases,Detections,Matches,SSI CI Orgunits,SSU CI Alerts,Sanctions,Sanctions List |
+
+
+  @18-4
+  @Positive
+  @Functional
+  @ignore
+  @NetReveal
+  @P2
+  Scenario Outline: Verify that this report can be created (button Plot) and correct data is displayed on Summary and Detailed Views
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Command And Control->Report Builder"
+    And I provide following criteria on Report Builder screen:
+      | field       | value         |
+      | Channel     | <Channel>     |
+      | Data Source | <Data Source> |
+      | X-Axis      | <X-Axis>      |
+      | Y-Axis      | <Y-Axis>      |
+      | Series      | <Series>      |
+    And I save provided criterias on Report Builder screen
+    And I click on link with text: "Plot"
+    And I click on link with text: "Summary View"
+    Then I assert that Summary View table contains correct data on Report Builder screen
+    When I click on link with text: "Detailed View"
+    Then I assert that I can see following columns in table Detailed View on Report Builder screen:
+      | <Detailed View Columns> |
+
+  @EBE000320-2366
+  @EBE000320-2366UC3
+    Examples:
+      | User  | Channel | Data Source                   | X-Axis           | Y-Axis                | Series            | Detailed View Columns                                                                                                                                                                                                                         |
+      | admin | WLM     | Alerted Transactions          | Origin           | Count of Transactions | Origin            | Alerting Transaction Id,Message Type,Data Source,Org Unit,Org Unit Id,Last Alert Time,Response,Domain,Direction,Origin                                                                                                                        |
+      | admin | WLM     | Alerted Transactions by Check | Response         | Count of Transactions | Response          | Alerting Transaction Id,Message Group,Message Type,Data Source,Org Unit,Org Unit Id,Last Alert Time Watchlist,Check Name,Response                                                                                                             |
+
+      | admin | WLM     | Alerts                        | Group Name       | Count of Alerts       | Group Name        | Alert Identifier,Domain,Alert Date,Source System,Assigned By,Assigned To,Alert Status,Org Unit,Created By,Subject Name,Alert Age,Detection Check,Data Source,Batch Name,Group Name,Payment Category,Category Purpose,Outcome,Escalation Level |
+      | admin | WLM     | Alerts                        | Group Name       | Count of Alerts       | Payment Category  | Alert Identifier,Domain,Alert Date,Source System,Assigned By,Assigned To,Alert Status,Org Unit,Created By,Subject Name,Alert Age,Detection Check,Data Source,Batch Name,Group Name,Payment Category,Category Purpose,Outcome,Escalation Level |
+      | admin | WLM     | Alerts                        | Group Name       | Count of Alerts       | Category Purpose  | Alert Identifier,Domain,Alert Date,Source System,Assigned By,Assigned To,Alert Status,Org Unit,Created By,Subject Name,Alert Age,Detection Check,Data Source,Batch Name,Group Name,Payment Category,Category Purpose,Outcome,Escalation Level |
+      | admin | WLM     | Alerts                        | Group Name       | Count of Alerts       | Outcome           | Alert Identifier,Domain,Alert Date,Source System,Assigned By,Assigned To,Alert Status,Org Unit,Created By,Subject Name,Alert Age,Detection Check,Data Source,Batch Name,Group Name,Payment Category,Category Purpose,Outcome,Escalation Level |
+      | admin | WLM     | Alerts                        | Group Name       | Count of Alerts       | Escalation Level  | Alert Identifier,Domain,Alert Date,Source System,Assigned By,Assigned To,Alert Status,Org Unit,Created By,Subject Name,Alert Age,Detection Check,Data Source,Batch Name,Group Name,Payment Category,Category Purpose,Outcome,Escalation Level |
+      | admin | WLM     | Alerts                        | Payment Category | Count of Alerts       | Group Name        | Alert Identifier,Domain,Alert Date,Source System,Assigned By,Assigned To,Alert Status,Org Unit,Created By,Subject Name,Alert Age,Detection Check,Data Source,Batch Name,Group Name,Payment Category,Category Purpose,Outcome,Escalation Level |
+      | admin | WLM     | Alerts                        | Payment Category | Count of Alerts       | Payment Category  | Alert Identifier,Domain,Alert Date,Source System,Assigned By,Assigned To,Alert Status,Org Unit,Created By,Subject Name,Alert Age,Detection Check,Data Source,Batch Name,Group Name,Payment Category,Category Purpose,Outcome,Escalation Level |
+      | admin | WLM     | Alerts                        | Payment Category | Count of Alerts       | Category Purpose  | Alert Identifier,Domain,Alert Date,Source System,Assigned By,Assigned To,Alert Status,Org Unit,Created By,Subject Name,Alert Age,Detection Check,Data Source,Batch Name,Group Name,Payment Category,Category Purpose,Outcome,Escalation Level |
+      | admin | WLM     | Alerts                        | Payment Category | Count of Alerts       | Outcome           | Alert Identifier,Domain,Alert Date,Source System,Assigned By,Assigned To,Alert Status,Org Unit,Created By,Subject Name,Alert Age,Detection Check,Data Source,Batch Name,Group Name,Payment Category,Category Purpose,Outcome,Escalation Level |
+      | admin | WLM     | Alerts                        | Payment Category | Count of Alerts       | Escalation Level  | Alert Identifier,Domain,Alert Date,Source System,Assigned By,Assigned To,Alert Status,Org Unit,Created By,Subject Name,Alert Age,Detection Check,Data Source,Batch Name,Group Name,Payment Category,Category Purpose,Outcome,Escalation Level |
+      | admin | WLM     | Alerts                        | Category Purpose | Count of Alerts       | Group Name        | Alert Identifier,Domain,Alert Date,Source System,Assigned By,Assigned To,Alert Status,Org Unit,Created By,Subject Name,Alert Age,Detection Check,Data Source,Batch Name,Group Name,Payment Category,Category Purpose,Outcome,Escalation Level |
+      | admin | WLM     | Alerts                        | Category Purpose | Count of Alerts       | Payment Category  | Alert Identifier,Domain,Alert Date,Source System,Assigned By,Assigned To,Alert Status,Org Unit,Created By,Subject Name,Alert Age,Detection Check,Data Source,Batch Name,Group Name,Payment Category,Category Purpose,Outcome,Escalation Level |
+      | admin | WLM     | Alerts                        | Category Purpose | Count of Alerts       | Category Purpose  | Alert Identifier,Domain,Alert Date,Source System,Assigned By,Assigned To,Alert Status,Org Unit,Created By,Subject Name,Alert Age,Detection Check,Data Source,Batch Name,Group Name,Payment Category,Category Purpose,Outcome,Escalation Level |
+      | admin | WLM     | Alerts                        | Category Purpose | Count of Alerts       | Outcome           | Alert Identifier,Domain,Alert Date,Source System,Assigned By,Assigned To,Alert Status,Org Unit,Created By,Subject Name,Alert Age,Detection Check,Data Source,Batch Name,Group Name,Payment Category,Category Purpose,Outcome,Escalation Level |
+      | admin | WLM     | Alerts                        | Category Purpose | Count of Alerts       | Escalation Level  | Alert Identifier,Domain,Alert Date,Source System,Assigned By,Assigned To,Alert Status,Org Unit,Created By,Subject Name,Alert Age,Detection Check,Data Source,Batch Name,Group Name,Payment Category,Category Purpose,Outcome,Escalation Level |
+      | admin | WLM     | Alerts                        | Outcome          | Count of Alerts       | Group Name        | Alert Identifier,Domain,Alert Date,Source System,Assigned By,Assigned To,Alert Status,Org Unit,Created By,Subject Name,Alert Age,Detection Check,Data Source,Batch Name,Group Name,Payment Category,Category Purpose,Outcome,Escalation Level |
+      | admin | WLM     | Alerts                        | Outcome          | Count of Alerts       | Payment Category  | Alert Identifier,Domain,Alert Date,Source System,Assigned By,Assigned To,Alert Status,Org Unit,Created By,Subject Name,Alert Age,Detection Check,Data Source,Batch Name,Group Name,Payment Category,Category Purpose,Outcome,Escalation Level |
+      | admin | WLM     | Alerts                        | Outcome          | Count of Alerts       | Category Purpose  | Alert Identifier,Domain,Alert Date,Source System,Assigned By,Assigned To,Alert Status,Org Unit,Created By,Subject Name,Alert Age,Detection Check,Data Source,Batch Name,Group Name,Payment Category,Category Purpose,Outcome,Escalation Level |
+      | admin | WLM     | Alerts                        | Outcome          | Count of Alerts       | Outcome           | Alert Identifier,Domain,Alert Date,Source System,Assigned By,Assigned To,Alert Status,Org Unit,Created By,Subject Name,Alert Age,Detection Check,Data Source,Batch Name,Group Name,Payment Category,Category Purpose,Outcome,Escalation Level |
+      | admin | WLM     | Alerts                        | Outcome          | Count of Alerts       | Escalation Level  | Alert Identifier,Domain,Alert Date,Source System,Assigned By,Assigned To,Alert Status,Org Unit,Created By,Subject Name,Alert Age,Detection Check,Data Source,Batch Name,Group Name,Payment Category,Category Purpose,Outcome,Escalation Level |
+      | admin | WLM     | Alerts                        | Escalation Level | Count of Alerts       | Group Name        | Alert Identifier,Domain,Alert Date,Source System,Assigned By,Assigned To,Alert Status,Org Unit,Created By,Subject Name,Alert Age,Detection Check,Data Source,Batch Name,Group Name,Payment Category,Category Purpose,Outcome,Escalation Level |
+      | admin | WLM     | Alerts                        | Escalation Level | Count of Alerts       | Payment Category  | Alert Identifier,Domain,Alert Date,Source System,Assigned By,Assigned To,Alert Status,Org Unit,Created By,Subject Name,Alert Age,Detection Check,Data Source,Batch Name,Group Name,Payment Category,Category Purpose,Outcome,Escalation Level |
+      | admin | WLM     | Alerts                        | Escalation Level | Count of Alerts       | Category Purpose  | Alert Identifier,Domain,Alert Date,Source System,Assigned By,Assigned To,Alert Status,Org Unit,Created By,Subject Name,Alert Age,Detection Check,Data Source,Batch Name,Group Name,Payment Category,Category Purpose,Outcome,Escalation Level |
+      | admin | WLM     | Alerts                        | Escalation Level | Count of Alerts       | Outcome           | Alert Identifier,Domain,Alert Date,Source System,Assigned By,Assigned To,Alert Status,Org Unit,Created By,Subject Name,Alert Age,Detection Check,Data Source,Batch Name,Group Name,Payment Category,Category Purpose,Outcome,Escalation Level |
+      | admin | WLM     | Alerts                        | Escalation Level | Count of Alerts       | Escalation Level  | Alert Identifier,Domain,Alert Date,Source System,Assigned By,Assigned To,Alert Status,Org Unit,Created By,Subject Name,Alert Age,Detection Check,Data Source,Batch Name,Group Name,Payment Category,Category Purpose,Outcome,Escalation Level |
+
+      | admin | WLM     | Sanctions                     | Entity           | Count of Alerts       | Organization Unit | Blocked,Alerted Entities,Entity,Comments,Pending after cut-off,Screened,Reported to FIU,Date,Organization Unit,Domain,Mass Actioned,Alerts,Assigned MLRO,Category                                                                             |
+      | admin | WLM     | Sanctions List                | List             | Count of Alerts       | Organization Unit | Domain,Organization Unit,Single Hit Alerts,List,Direction/Check,Type,Alerts,Date,Entity,Category                                                                                                                                              |
+      | admin | WLM     | SSI CI Orgunits               |                  | ID                    |                   | Orgunit Code,ID                                                                                                                                                                                                                               |
