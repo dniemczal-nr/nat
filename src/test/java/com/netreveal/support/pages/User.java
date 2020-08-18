@@ -15,6 +15,7 @@ public class User {
     private String firstName;
     private String lastName;
     private String homePage;
+    private String timeZone;
 
     public String getLogin() {
         return login;
@@ -44,6 +45,14 @@ public class User {
         return homePage;
     }
 
+    public String getTimeZone() {
+        return timeZone;
+    }
+
+    public void setTimeZone(String timeZone) {
+        this.timeZone = timeZone;
+    }
+
     public void setUsername(String username) {
         this.login = username;
     }
@@ -69,6 +78,34 @@ public class User {
     }
 
     public void setValues(String field, String value) {
+        switch (field) {
+            case "Login":
+                login = value;
+                break;
+            case "Password":
+                password = value;
+                break;
+            case "Confirm Password":
+                confirmPassword = value;
+                break;
+            case "First Name":
+                firstName = value;
+                break;
+            case "Last Name":
+                lastName = value;
+                break;
+            case "Home Page":
+                homePage = value;
+                break;
+            case "Time Zone":
+                timeZone = value;
+                break;
+            default:
+                break;
+        }
+    }
+
+    public void setValuesWithUniqueLogin(String field, String value) {
         switch (field) {
             case "Login":
                 login = value + new Date().getTime();
@@ -224,6 +261,69 @@ public class User {
                 userGroups.add("Wire Report Administrator");
                 userGroups.add("Wire Report Group");
                 userGroups.add("Wire Supervisors");
+                break;
+            case "qa_tasks_l2_supervisor_3_pl":
+            case "qa_notifications_l2_supervisor_3_pl":
+                userGroups.add("L2 TSS Supervisor PL");
+                break;
+            case "qa_tasks_l2_investigator_3_pl":
+                userGroups.add("L2 TSS Investigator PL");
+                break;
+            case "qa_tasks_l2_supervisor_3_de":
+                userGroups.add("L2 TSS Supervisor DE");
+                break;
+            case "qa_tasks_l2_investigator_3_de":
+                userGroups.add("L2 TSS Investigator DE");
+                break;
+            case "qa_tasks_l3_supervisor_3_pl":
+            case "qa_tasks_l3_supervisor_8_pl":
+            case "qa_notifications_l3_supervisor_3_pl":
+                userGroups.add("L3 TSS Supervisor PL");
+                break;
+            case "qa_tasks_l3_fraud_investigator_3_pl":
+                userGroups.add("L3 TSS Fraud Investigator PL");
+                break;
+            case "qa_tasks_l3_supervisor_3_de":
+                userGroups.add("L3 TSS Supervisor DE");
+                break;
+            case "qa_tasks_l3_fraud_investigator_3_de":
+                userGroups.add("L3 TSS Fraud Investigator DE");
+                break;
+            case "qa_4eyesrules_l1_investigator_1":
+                userGroups.add("L1 TSS Investigator DE");
+                userGroups.add("L1 TSS Investigator DK");
+                userGroups.add("L1 TSS Investigator EE");
+                userGroups.add("L1 TSS Investigator FI");
+                userGroups.add("L1 TSS Investigator NO");
+                userGroups.add("L1 TSS Investigator PL");
+                userGroups.add("L1 TSS Investigator SE");
+                break;
+            case "qa_4eyesrules_l2_investigator_1":
+                userGroups.add("L2 TSS Investigator DE");
+                userGroups.add("L2 TSS Investigator DK");
+                userGroups.add("L2 TSS Investigator EE");
+                userGroups.add("L2 TSS Investigator FI");
+                userGroups.add("L2 TSS Investigator NO");
+                userGroups.add("L2 TSS Investigator PL");
+                userGroups.add("L2 TSS Investigator SE");
+                break;
+            case "qa_4eyesrules_l3_fraud_investigator_1":
+                userGroups.add("L3 TSS Fraud Investigator DE");
+                userGroups.add("L3 TSS Fraud Investigator DK");
+                userGroups.add("L3 TSS Fraud Investigator EE");
+                userGroups.add("L3 TSS Fraud Investigator FI");
+                userGroups.add("L3 TSS Fraud Investigator NO");
+                userGroups.add("L3 TSS Fraud Investigator PL");
+                userGroups.add("L3 TSS Fraud Investigator SE");
+                break;
+            case "qa_4eyesrules_l3_sanction_investigator_1":
+                userGroups.add("L3 TSS Sanction Investigator DE");
+                userGroups.add("L3 TSS Sanction Investigator DK");
+                userGroups.add("L3 TSS Sanction Investigator EE");
+                userGroups.add("L3 TSS Sanction Investigator FI");
+                userGroups.add("L3 TSS Sanction Investigator NO");
+                userGroups.add("L3 TSS Sanction Investigator PL");
+                userGroups.add("L3 TSS Sanction Investigator SE");
                 break;
             case "QA_L1_Investigator_DK_group":
                 userGroups.add("L1 TSS Investigator DK");

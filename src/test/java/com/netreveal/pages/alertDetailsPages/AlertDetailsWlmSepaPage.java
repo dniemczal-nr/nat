@@ -46,6 +46,11 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
 
     @FindBy(xpath = "//div[contains(@id,'outerSectionW') and contains(@id,'WatchRecord')]")
     private WebElement watchRecordInformationEntrySection;
+    private WebElement allMatchesSectionMaximiseButton;
+
+    @FindBy(xpath = "//div[contains(@id, 'outerSectionNORDWLM_AlertDetailsAllMatches_EimInt_v46')]"
+            + "/ul/li/a[@title = 'Minimise']")
+    private WebElement allMatchesSectionMinimiseButton;
 
     public static AlertDetailsWlmSepaPage initAlertDetailsWlmSepaPage() {
         return new AlertDetailsWlmSepaPage().get();
@@ -125,6 +130,16 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
 
     @Override
     public void maximizeSection(String section) {
+        switch (section) {
+            case "All Matches":
+                if (!utils.isElementPresent(allMatchesSectionMinimiseButton)) {
+                    waits.waitForElementToBeClickableAndClick(allMatchesSectionMaximiseButton);
+                    waits.waitForElementToBeClickable(allMatchesSectionMinimiseButton);
+                }
+                break;
+            default:
+                break;
+        }
     }
 
     @Override
@@ -132,15 +147,7 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
     }
 
     public void clickNewTaskButton() {
-        maximiseAllMatchesSection();
-        wait.until(ExpectedConditions.visibilityOf(createNewTaskButton));
-
-        try {
-            Thread.sleep(500);
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
-
+        maximizeSection("All Matches");
         waits.waitForElementToBeClickableAndClick(createNewTaskButton);
     }
 
