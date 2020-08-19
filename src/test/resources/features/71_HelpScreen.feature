@@ -38,7 +38,6 @@ Feature: 71 Help menu item
       | User Role            | Page                              | URL                                  |
       | AML Scenario Manager | Help->Scenario Manager User Guide | /Scenario%20Manager%20UI%20Guide.pdf |
 
-
   @ignore
   @71-2
   @P2

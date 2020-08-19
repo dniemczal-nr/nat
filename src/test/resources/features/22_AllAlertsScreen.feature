@@ -298,9 +298,9 @@ Feature: 22 All Alerts Screen
     And I am on Main Menu
     And I log out
 
-  @EBE000320-622
-    Examples:
-      | User Role | Actions | View |
+#  @EBE000320-622
+#    Examples:
+#      | User Role | Actions | View |
 #      | WLM Real-Time L1 Investigator (4-eyes ON)     | Key Actions | Generic            |
 #      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Key Actions | Generic            |
 #      | WLM Real-Time L1 Investigator 4-eyes Required | Key Actions | Generic            |
@@ -871,7 +871,7 @@ Feature: 22 All Alerts Screen
   @Functional
   @NetReveal
   @P2
-  Scenario Outline:  22-24 Verify that All Alerts <View> View displays only active L3 alerts with a match against <Check> checks
+  Scenario Outline:  22-24 Verify that All Alerts <View> view displays only active L3 alerts with a match against <Check> checks
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"

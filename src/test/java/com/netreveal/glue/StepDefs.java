@@ -31,6 +31,7 @@ import cucumber.api.DataTable;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
+import org.openqa.selenium.WebElement;
 import org.testng.asserts.SoftAssert;
 
 import java.io.IOException;
@@ -934,7 +935,7 @@ public class StepDefs {
         alertDetailsPage.saveAlertsStatus();
     }
 
-    @When("^I note down opened alertId on Alert Details screen$")
+    @When("^I note down opened alertID on Alert Details screen$")
     public void iNoteDownOpenedAlertIdOnAlertDetailsScreen() {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         alertDetailsPage.saveAlertsId();
@@ -962,12 +963,6 @@ public class StepDefs {
     public void iAssertThatICanSeeTabOnAlertDetailsScreen(String tabName) {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         assertThat(alertDetailsPage.isTabPresent(tabName)).isTrue();
-    }
-
-    @When("^I go to \"(.*)\" tab on Alert Details screen$")
-    public void iGoToRelatedAlertsTabOnAlertDetailsScreen(String tabName) {
-        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
-        alertDetailsPage.openTab(tabName);
     }
 
     @Then("^I assert that I can see related alerts in the related alerts tab on Alert Details screen$")
@@ -3447,12 +3442,6 @@ public class StepDefs {
         assertThat(allAlertsPage.isAnyAlertWithGivenDetectionCheckPresent(check)).isTrue();
     }
 
-    @Then("^I assert that \"(.*)\" column is visible in All Matches sections on WLM SEPA Alert Details screen$")
-    public void iAssertThatColumnIsVisibleInAllMatchesSectionOnWlmSepaAlertDetailsScreen(String columnName) {
-        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
-        assertThat(alertDetailsWlmSepaPage.isColumnPresentInAllMatchesTable(columnName)).isTrue();
-    }
-
     @Then("^I assert that general data fields are visible in Watch Record Information Entry section on WLM SEPA Alert"
             + " Details screen$")
     public void iAssertThatGeneralDataFieldsAreVisibleInWatchRecordInformationEntrySectionOnWlmSepaAlertDetailsScreen(
@@ -3485,12 +3474,9 @@ public class StepDefs {
         alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
         assertThat(alertDetailsWlmSepaPage.getListOfBottomKeyActions().size())
                 .isEqualTo(alertDetailsWlmSepaPage.getListOfPrimaryKeyActions().size());
-        SoftAssert sa = new SoftAssert();
-        for (int i = 0; i < alertDetailsWlmSepaPage.getListOfBottomKeyActions().size(); i++) {
-            sa.assertEquals(alertDetailsWlmSepaPage.getListOfBottomKeyActions().get(i).getText(),
-                    alertDetailsWlmSepaPage.getListOfPrimaryKeyActions().get(i).getText());
-        }
-        sa.assertAll();
+        List<WebElement> primary = alertDetailsWlmSepaPage.getListOfPrimaryKeyActions();
+        List<WebElement> bottom = alertDetailsWlmSepaPage.getListOfBottomKeyActions();
+        assertThat(bottom).containsAllIn(primary);
     }
 
     @Given("^There is an alert with \"(.*)\" ID in the database$")
@@ -3518,12 +3504,8 @@ public class StepDefs {
         alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
         assertThat(alertDetailsWlmSepaPage.getListOfOutcomeSectionButtons().size())
                 .isEqualTo(sectionButtonsList.size());
-        SoftAssert sa = new SoftAssert();
-        for (int i = 0; i < sectionButtonsList.size(); i++) {
-            sa.assertEquals(alertDetailsWlmSepaPage.getListOfOutcomeSectionButtons().get(i).getText(),
-                    sectionButtonsList.get(i));
-        }
-        sa.assertAll();
+        List<WebElement> buttons = alertDetailsWlmSepaPage.getListOfOutcomeSectionButtons();
+        assertThat(buttons).containsAllIn(sectionButtonsList);
     }
 
     @Then("^I assert that Outcome section contains \"(.*)\" dropdown on WLM SEPA Alert Details screen$")

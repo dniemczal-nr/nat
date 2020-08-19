@@ -188,7 +188,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         String xpath = ".//ul[@class='tabs multipleTabs']/li//a[text()='" + label + "']";
         waits.waitForElementVisibility(By.xpath(xpath));
         driver.findElement(By.xpath(xpath)).click();
-
     }
 
     @And("^I click on select all rows check box in section: \"(.*)\"$")

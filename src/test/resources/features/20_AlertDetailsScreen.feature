@@ -72,7 +72,7 @@ Feature: 20 Alert Details Screen
       | Message ID             | EBE000320-625#20-2     |
     And I open the first not locked alert from the search results list on All Alerts screen
     Then I assert that I can see "Related Alerts" tab on Alert Details screen
-    When I go to "Related Alerts" tab on Alert Details screen
+    When I click on tab with label: "Related Alerts"
     Then I assert that I can see related alerts in the related alerts tab on Alert Details screen
     And I am on Main Menu
     And I log out
@@ -608,7 +608,6 @@ Feature: 20 Alert Details Screen
   @ActionAssign
   @ChangingStatus
   @NonChangingStatus
-
   Scenario Outline: 20-14 Verify that logged user with <User Role> role cannot <Button> an alert in status <Status>
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -2385,7 +2384,7 @@ Feature: 20 Alert Details Screen
       | Status                 | <Status>          |
     And I open the first not locked alert from the search results list on All Alerts screen
     Then I assert that "All Matches" section is minimized by default on Alert Details screen
-    When I go to "All Matches" tab on Alert Details screen
+    When I click on tab with label: "All Matches"
     Then I assert that "Reviewed?" column is not visible in All Matches sections on WLM SEPA Alert Details screen
     And I am on Main Menu
     And I log out
@@ -2775,7 +2774,7 @@ Feature: 20 Alert Details Screen
       | Message ID             | 353z-MsgFieldsIN#p4 |
     And I open the first not locked alert from the search results list on All Alerts screen
     Then I assert that I can see "Parsed Fields" tab on Alert Details screen
-    When I go to "Parsed Fields" tab on Alert Details screen
+    When I click on tab with label: "Parsed Fields"
     Then I assert that following fields are visible in Parsed Fields section on WLM SEPA Alert Details screen:
       | transaction_identification          |
       | currency                            |
@@ -2820,7 +2819,7 @@ Feature: 20 Alert Details Screen
       | Active/Inactive        | Active     |
     And I open the first not locked alert from the search results list on All Alerts screen
     Then I assert that I can see "Complete SWIFT Message" tab on Alert Details screen
-    When I go to "Complete SWIFT Message" tab on Alert Details screen
+    When I click on tab with label: "Complete SWIFT Message"
     Then I assert that "Document xmlns" is visible in Complete SEPA Message section on WLM SEPA Alert Details screen
     And I am on Main Menu
     And I log out
