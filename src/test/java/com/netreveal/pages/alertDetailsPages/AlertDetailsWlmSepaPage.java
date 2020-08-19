@@ -116,13 +116,8 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
 
     @Override
     public void openTab(String tabName) {
-        switch (tabName) {
-            case "Parsed Fields":
-                waits.waitForElementToBeClickableAndClick(parsedFieldsTabLink);
-                break;
-            default:
-                throw new IllegalArgumentException();
-        }
+        waits.waitForElementToBeClickableAndClick(driver.findElement(By.xpath("//a[contains(text(), '"
+                + tabName + "')]")));
         waitForProcessingToFinish();
     }
 
