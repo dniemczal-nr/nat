@@ -17,12 +17,13 @@ Feature: 73 SEPA Checks and Indexes
   @Checks
   @Indexes
   @api
-  @EBE000320-1796
-  @EBE000320-1277
   Scenario Outline: Verify that SEPA message hit <Check> and <Index>
     Given SEPA message with id "<Message Id>" was sent and have created an alert
     Then I assert that SEPA message "<Message Id>" hit "<Check>" check on "<Index>" index
 
+  @EBE000320-1796
+  @EBE000320-1277
+  @EBE000320-2323Regression
     Examples:
       | Message Id                                                 | Check                                                                             | Index                         |
       | 105-CrdtrNm-tss_l_sanc_ind_alias#p4                        | Creditor Name against Local Sanctions Individual Name                             | tss_l_sanc_ind_alias          |

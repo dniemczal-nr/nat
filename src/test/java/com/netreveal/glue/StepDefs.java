@@ -20,10 +20,10 @@ import com.netreveal.pages.menuItems.watchlistManager.*;
 import com.netreveal.pages.userPages.UserDetailsPage;
 import com.netreveal.pages.userPages.UserGroupDetailsPage;
 import com.netreveal.pages.userPages.UserRoleDetailsPage;
+import com.netreveal.pages.workflowsRelatedPages.*;
 import com.netreveal.pages.workflowsRelatedPages.EimApproveDisclosurePage;
 import com.netreveal.pages.workflowsRelatedPages.EimDeclineDisclosurePage;
 import com.netreveal.pages.workflowsRelatedPages.EimSubmitDisclosureForReworkPage;
-import com.netreveal.pages.workflowsRelatedPages.*;
 import com.netreveal.support.*;
 import com.netreveal.support.pages.MatchExclusionRuleSet;
 import com.netreveal.support.pages.User;
@@ -43,6 +43,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
+import java.util.stream.Collectors;
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.netreveal.support.ScenarioDataContainer.Property.*;
@@ -4030,5 +4031,40 @@ public class StepDefs {
             String actionButton) {
         alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
         assertThat(alertDetailsWlmSwiftPage.isKeyActionButtonDisplayed(actionButton)).isFalse();
+    }
+
+    @Then("^I assert that I see following highlighted matches in parsed fields section "
+            + "on Alert Details SEPA RT screen:$")
+    public void iAssertThatISeeFollowingHighlightedMatchesInParsedFieldsSectionOnAlertDetailsSepaRtScreen(
+            DataTable dataTable) {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        Map<String, String> actualHighlightedMatches = alertDetailsWlmSepaPage.getHighlightedParsedFieldsAsMap();
+        Map<String, String> expectedFieldsAsMap = Arrays.stream(dataTable.asList(String.class).get(0).split(","))
+                .map(s -> s.split("=", 2))
+                .collect(Collectors.toMap(s -> s[0], s -> s[1]));
+        assertThat(actualHighlightedMatches).containsExactlyEntriesIn(expectedFieldsAsMap);
+    }
+
+    @When("^I open \"(.*)\" tab on Alert Details screen$")
+    public void iOpenTabOnAlertDetailsScreen(String tabName) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        alertDetailsPage.openTab(tabName);
+    }
+
+    @Then("^I assert that I see following highlighted matches in all matches section on Alert Details SEPA RT screen:$")
+    public void iAssertThatISeeFollowingHighlightedMatchesInAllMatchesSectionOnAlertDetailsSepaRtScreen(
+            DataTable dataTable) {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        assertThat(dataTable.asList(String.class).get(0).split(",")).asList()
+                .containsExactlyElementsIn(alertDetailsWlmSepaPage.getHighlightedAllMatches());
+    }
+
+    @Then("^I assert that I see following highlighted matches in complete SWIFT message section"
+            + " on Alert Details SEPA RT screen$")
+    public void iAssertThatISeeFollowingHighlightedMatchesInCompleteSwiftMessageSectionOnAlertDetailsSepaRtScreen(
+            DataTable dataTable) {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        assertThat(alertDetailsWlmSepaPage.getHighlightedTextInCompleteSwiftMessage())
+                .containsExactlyElementsIn(dataTable.asList(String.class).get(0).split(","));
     }
 }
