@@ -167,6 +167,7 @@ public class Constants {
             "userWlmAlertInvestigationAdministratorUsername";
     public static final String sUserWlmAlertInvestigationAdministratorPassword =
             "userWlmAlertInvestigationAdministratorPassword";
+    public static final String sUserDataDefaultPassword = "userDataDefaultPassword";
 
     public static final String sQueriesPath = "/com/netreveal/support/queries/";
     public static final String sMqUsername = "MqUsername";

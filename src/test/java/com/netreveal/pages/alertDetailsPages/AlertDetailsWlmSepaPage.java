@@ -19,6 +19,17 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
     @FindBy(xpath = "//div[contains(@id, 'outerSection') and contains(@id, 'KeyActions_Sepa_1')]")
     private WebElement bottomKeyActionsSection;
 
+    @FindBy(xpath = "//a[contains(@id, 'CreateTaskButton')]")
+    private WebElement createNewTaskButton;
+
+    @FindBy(xpath = "//div[contains(@id, 'outerSectionNORDWLM_AlertDetailsAllMatches_EimInt_v46')]"
+            + "/ul/li/a[@title = 'Maximise']")
+    private WebElement allMatchesSectionMaximiseButton;
+
+    @FindBy(xpath = "//div[contains(@id, 'outerSectionNORDWLM_AlertDetailsAllMatches_EimInt_v46')]"
+            + "/ul/li/a[@title = 'Minimise']")
+    private WebElement allMatchesSectionMinimiseButton;
+
     @FindBy(xpath = "//div[contains(@id, 'outerSection') and contains(@id, 'CompleteSWIFTMessage')]")
     private WebElement completeSwiftmessageSection;
 
@@ -43,6 +54,7 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
     public List<String> getListOfWatchRecordInformationEntrySectionSpecificDataFields() {
         return watchRecordInformationEntrySection.findElements(By.xpath(".//span[contains(@class, 'pairRight')]//th"))
                 .stream().map(WebElement::getText).collect(Collectors.toList());
+
     }
 
     public List<WebElement> getListOfPrimaryKeyActions() {
@@ -127,14 +139,29 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
     public void openTab(String tabName) {
         waits.waitForElementToBeClickableAndClick(driver.findElement(By.xpath("//a[contains(text(), '"
                 + tabName + "')]")));
-        waitForProcessingToFinish();
+        utils.waitForTableProcessingToFinish();
     }
 
     @Override
     public void maximizeSection(String section) {
+        switch (section) {
+            case "All Matches":
+                if (!utils.isElementPresent(allMatchesSectionMinimiseButton)) {
+                    waits.waitForElementToBeClickableAndClick(allMatchesSectionMaximiseButton);
+                    waits.waitForElementToBeClickable(allMatchesSectionMinimiseButton);
+                }
+                break;
+            default:
+                break;
+        }
     }
 
     @Override
     public void openAlertsCase() {
+    }
+
+    public void clickNewTaskButton() {
+        maximizeSection("All Matches");
+        waits.waitForElementToBeClickableAndClick(createNewTaskButton);
     }
 }

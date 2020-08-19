@@ -23,6 +23,7 @@ public class SimpleSupport {
     private CreateCase createCase;
     private CreateMinorGroup createMinorGroup;
     private CreateOrEditDisclosure createOrEditDisclosure;
+    private CreateTask createTask;
     private DataSourceManagerCheck dataSourceManagerCheck;
     private DataSourceManagerCheckCondition dataSourceManagerCheckCondition;
     private EimAuditLogSearch eimAuditLogSearch;
@@ -63,6 +64,15 @@ public class SimpleSupport {
         return user;
     }
 
+    public void setUserWithUniqueLogin(List<Map<String, String>> list) {
+        user = new User();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            user.setValuesWithUniqueLogin(field, value);
+        }
+    }
+
     public void setUser(List<Map<String, String>> list) {
         user = new User();
         for (Map<String, String> aList : list) {
@@ -93,6 +103,9 @@ public class SimpleSupport {
                     break;
                 case "Home Page":
                     user.setHomePage(entry.getValue());
+                    break;
+                case "Time Zone":
+                    user.setTimeZone(entry.getValue());
                     break;
                 default:
                     break;
@@ -499,5 +512,14 @@ public class SimpleSupport {
 
     public DataSourceManagerCheckCondition getDataSourceManagerCheckCondition() {
         return dataSourceManagerCheckCondition;
+    }
+
+    public void setCreateTask(Map<String, String> map) {
+        createTask = new CreateTask();
+        map.forEach((key, value) -> createTask.setValues(key, value));
+    }
+
+    public CreateTask getCreateTask() {
+        return createTask;
     }
 }

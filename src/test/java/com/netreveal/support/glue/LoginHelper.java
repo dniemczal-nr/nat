@@ -252,7 +252,9 @@ public class LoginHelper {
                 loginPage.loginToNetReveal(Config.getUserDataMlroUsername(), Config.getUserDataMlroPassword(), 3);
                 break;
             default:
-                throw new IllegalArgumentException("Enter the correct user type: [admin, amlinvestigator]");
+                loginPage.loginToNetReveal(userName.toLowerCase(),
+                        Config.getUserDataDefaultPassword(), 3);
+                break;
         }
     }
 }
