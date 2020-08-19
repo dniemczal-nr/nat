@@ -572,3 +572,34 @@ Feature: 60 Group Details Screen
       | International Units Investigator GB | L3 Fraud Investigator    | Filtering Transactions | Nordea Bank London    |
       | International Units Investigator GB | L3 Sanction Investigator | Filtering Transactions | Nordea Bank London    |
       | International Units Investigator GB | L3 Supervisor            | Filtering Transactions | Nordea Bank London    |
+
+  @ignore
+  @60-14
+  @BasePlat
+  @Groups
+  @Roles
+  @Positive
+  @Functional
+  @NetReveal
+  @P2
+  @EBE000320-2287
+  @EBE000320-2287UC5
+  Scenario Outline: 60-14 Verify that the SEPA related groups contains all required roles
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Administration->Authentication->Groups"
+    And I select a group with name: "<Group>" on the Groups screen
+    Then I assert that the following roles are present in the Roles tab on the Group Details screen:
+      | Role   | Domain   | Organization Unit   |
+      | <Role> | <Domain> | <Organization Unit> |
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | Group                                       | Role                        | Domain | Organization Unit   |
+      | WLM Reporting GB group                      | WLM Reporting Role          | WLM    | Nordea Bank London  |
+      | WLM Reporting Administration - Nordea Group | WLM Reporting Administrator | WLM    | Nordea Group        |
+      | WLM Reporting Administration - Nordic Group | WLM Reporting Administrator | WLM    | Nordea Bank Denmark |
+      | WLM Reporting Administration - Nordic Group | WLM Reporting Administrator | WLM    | Nordea Bank Norway  |
+      | WLM Reporting Administration - Nordic Group | WLM Reporting Administrator | WLM    | Nordea Bank Sweden  |
+      | WLM Reporting Administration - Nordic Group | WLM Reporting Administrator | WLM    | Nordea Bank Finland |

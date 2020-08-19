@@ -457,6 +457,7 @@ Feature: 7 Open each item from menu
 
   @EBE000320-1652
   @SEPAL1Supervisor
+  @EBE000320-2287Regression
     Examples:
       | User                       | Page                                                    | Title                                         |
       | TSS L1 Supervisor DK group | Change Password                                         | Change Password                               |
@@ -602,6 +603,7 @@ Feature: 7 Open each item from menu
 
   @EBE000320-1652
   @SEPAL2Supervisor
+  @EBE000320-2287Regression
     Examples:
       | User                       | Page                                                    | Title                                         |
       | TSS L2 Supervisor DK group | Change Password                                         | Change Password                               |
@@ -840,6 +842,7 @@ Feature: 7 Open each item from menu
 
   @EBE000320-1630
   @SEPAL3Supervisor
+  @EBE000320-2287Regression
     Examples:
       | User              | Page                                         | Title                                         |
       | TSS L3 Supervisor | Change Password                              | Change Password                               |
@@ -1027,6 +1030,55 @@ Feature: 7 Open each item from menu
       | International Units Investigator GB group | My Work->My Delegated Tasks->Daily View      | EIM: My Delegated Tasks                       |
       | International Units Investigator GB group | My Work->My Delegated Tasks->Weekly View     | EIM: My Delegated Tasks                       |
       | International Units Investigator GB group | My Work->My Delegated Tasks->Overdue         | EIM: My Delegated Tasks                       |
+
+  @EBE000320-2287
+  @EBE000320-2287UC4
+  @WLMReportingGB
+    Examples:
+      | User                   | Page                                         | Title                                         |
+      | WLM Reporting GB group | Change Password                              | Change Password                               |
+      | WLM Reporting GB group | Dashboards->Customer Risk Dashboard          | EIM: Customer Risk Dashboard                  |
+      | WLM Reporting GB group | Dashboards->Alerts Dashboard                 | EIM: Alerts Dashboard                         |
+      | WLM Reporting GB group | Dashboards->Transaction Filtering MIS        | EIM: MIS Report: Transaction Filtering        |
+      | WLM Reporting GB group | Dashboards->Transaction Filtering MIS Alerts | EIM: MIS Alerts Report: Transaction Filtering |
+      | WLM Reporting GB group | Dashboards->Sanction & PEP MIS Alerts        | EIM: Sanction & PEP MIS                       |
+      | WLM Reporting GB group | Command And Control->Report Builder          | Report Builder                                |
+
+  @EBE000320-2287
+  @EBE000320-2287UC4
+  @WLMReportingAdministrationNordeaGroup
+    Examples:
+      | User                                      | Page                                         | Title                                         |
+      | WLM Reporting Administration Nordea Group | Change Password                              | Change Password                               |
+      | WLM Reporting Administration Nordea Group | Dashboards->Customer Risk Dashboard          | EIM: Customer Risk Dashboard                  |
+      | WLM Reporting Administration Nordea Group | Dashboards->Alerts Dashboard                 | EIM: Alerts Dashboard                         |
+      | WLM Reporting Administration Nordea Group | Dashboards->Transaction Filtering MIS        | EIM: MIS Report: Transaction Filtering        |
+      | WLM Reporting Administration Nordea Group | Dashboards->Transaction Filtering MIS Alerts | EIM: MIS Alerts Report: Transaction Filtering |
+      | WLM Reporting Administration Nordea Group | Dashboards->Sanction & PEP MIS Alerts        | EIM: Sanction & PEP MIS                       |
+      | WLM Reporting Administration Nordea Group | Command And Control->Configuration           | Command And Control                           |
+      | WLM Reporting Administration Nordea Group | Command And Control->Export Configuration    | Command And Control                           |
+      | WLM Reporting Administration Nordea Group | Command And Control->Import Configuration    | Import Configuration                          |
+      | WLM Reporting Administration Nordea Group | Command And Control->Report Builder          | Report Builder                                |
+      | WLM Reporting Administration Nordea Group | Command And Control->Metric Jobs             | Metric Populator Jobs                         |
+      | WLM Reporting Administration Nordea Group | Command And Control->Reload Configuration    |                                               |
+
+  @EBE000320-2287
+  @EBE000320-2287UC4
+  @WLMReportingAdministrationNordicGroup
+    Examples:
+      | User                                      | Page                                         | Title                                         |
+      | WLM Reporting Administration Nordic Group | Change Password                              | Change Password                               |
+      | WLM Reporting Administration Nordic Group | Dashboards->Customer Risk Dashboard          | EIM: Customer Risk Dashboard                  |
+      | WLM Reporting Administration Nordic Group | Dashboards->Alerts Dashboard                 | EIM: Alerts Dashboard                         |
+      | WLM Reporting Administration Nordic Group | Dashboards->Transaction Filtering MIS        | EIM: MIS Report: Transaction Filtering        |
+      | WLM Reporting Administration Nordic Group | Dashboards->Transaction Filtering MIS Alerts | EIM: MIS Alerts Report: Transaction Filtering |
+      | WLM Reporting Administration Nordic Group | Dashboards->Sanction & PEP MIS Alerts        | EIM: Sanction & PEP MIS                       |
+      | WLM Reporting Administration Nordic Group | Command And Control->Configuration           | Command And Control                           |
+      | WLM Reporting Administration Nordic Group | Command And Control->Export Configuration    | Command And Control                           |
+      | WLM Reporting Administration Nordic Group | Command And Control->Import Configuration    | Import Configuration                          |
+      | WLM Reporting Administration Nordic Group | Command And Control->Report Builder          | Report Builder                                |
+      | WLM Reporting Administration Nordic Group | Command And Control->Metric Jobs             | Metric Populator Jobs                         |
+      | WLM Reporting Administration Nordic Group | Command And Control->Reload Configuration    |                                               |
 
   @ignore
   @7-3
