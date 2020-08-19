@@ -110,14 +110,6 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
         }
     }
 
-    public void waitForProcessingToFinish() {
-        try {
-            waits.waitForElementVisibility(tableProcessing, 5);
-            waits.waitForElementInvisibility(tableProcessing);
-        } catch (Exception ignored) {
-        }
-    }
-
     public boolean isKeyActionButtonDisplayed(String buttonText) {
         waits.waitForElementVisibility(topKeyActionsSection);
         try {

@@ -132,7 +132,7 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
     public void openTab(String tabName) {
         waits.waitForElementToBeClickableAndClick(driver.findElement(By.xpath("//a[contains(text(), '"
                 + tabName + "')]")));
-        waitForProcessingToFinish();
+        utils.waitForTableProcessingToFinish();
     }
 
     @Override
