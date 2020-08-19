@@ -417,7 +417,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @When("^I send files from SVN to queue \"(.*)\"$")
-    public void iSendFilesFromSVNToQueueManagerAndQueue(DataTable dataTable, String qName) throws Throwable {
+    public void iSendFilesFromSvnToQueueManagerAndQueue(DataTable dataTable, String qName) throws Throwable {
         List<String> fileNames = dataTable.asList(String.class);
         SvnClient svnClient = new SvnClient();
         Utils utils = new Utils();

@@ -150,7 +150,7 @@ Feature: 22 All Alerts Screen
   @AllAlertsScreenGeneric
   @AllAlertsScreenWLM
   @EBE000320-625
-  Scenario Outline: 22-4 Verify that logged <User Role> can see TSS alerts in status <Status> on <View> View
+  Scenario Outline: 22-4 Verify that logged <User Role> can see TSS alerts in status <Status> on <View> view
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -200,7 +200,7 @@ Feature: 22 All Alerts Screen
   @ChangingStatus
   @AllAlertsScreenGeneric
   @AllAlertsScreenWLM
-  Scenario Outline: 22-7 Verify that logged user with <User Role> role can perform Assign mass action on alerts in status <Status Before> on <View> View
+  Scenario Outline: 22-7 Verify that logged user with <User Role> role can perform Assign mass action on alerts in status <Status Before> on <View> view
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -289,7 +289,7 @@ Feature: 22 All Alerts Screen
   @MassActionAssign
   @AllAlertsScreenGeneric
   @AllAlertsScreenWLM
-  Scenario Outline: 22-8 Verify that logged user with <User Role> role cannot perform <Action> mass action on alerts on <View> View
+  Scenario Outline: 22-8 Verify that logged user with <User Role> role cannot perform <Action> mass action on alerts on <View> view
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -512,7 +512,7 @@ Feature: 22 All Alerts Screen
   @NonChangingStatus
   @AllAlertsScreenGeneric
   @AllAlertsScreenWLM
-  Scenario Outline: 22-17 Verify that logged user with <User Role> role cannot perform <Actions> mass action on alerts on <View> View
+  Scenario Outline: 22-17 Verify that logged user with <User Role> role cannot perform <Actions> mass action on alerts on <View> view
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -564,7 +564,7 @@ Feature: 22 All Alerts Screen
   @ChangingStatus
   @AllAlertsScreenGeneric
   @AllAlertsScreenWLM
-  Scenario Outline: 22-18 Verify that logged user with <User Role> role can perform Assign to me action on alerts on <View> View
+  Scenario Outline: 22-18 Verify that logged user with <User Role> role can perform Assign to me action on alerts on <View> view
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -905,7 +905,7 @@ Feature: 22 All Alerts Screen
   @Functional
   @NetReveal
   @P2
-  Scenario Outline: 22-25 Verify that All Alerts <View> displays active <Status> alerts with a match against <Check> checks
+  Scenario Outline: 22-25 Verify that All Alerts <View> view displays active <Status> alerts with a match against <Check> checks
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -957,7 +957,7 @@ Feature: 22 All Alerts Screen
   @Regression
   @NetReveal
   @P2
-  Scenario Outline: 22-26 Verify that All Alerts <View> View does not display inactive alerts
+  Scenario Outline: 22-26 Verify that All Alerts <View> view does not display inactive alerts
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
