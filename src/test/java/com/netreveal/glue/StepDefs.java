@@ -125,6 +125,7 @@ public class StepDefs {
     private MyTasksDailyViewPage myTasksDailyViewPage;
     private NotificationDetailsPage notificationDetailsPage;
     private ReloadMatchExclusionConfigurationPage reloadMatchExclusionConfigurationPage;
+    private RequestTransactionInfoWizardPage requestTransactionInfoWizardPage;
     private RolesPage rolesPage;
     private SearchEimUserPage searchEimUserPage;
     private SendTestMessagePage sendTestMessagePage;
@@ -4030,5 +4031,43 @@ public class StepDefs {
             String actionButton) {
         alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
         assertThat(alertDetailsWlmSwiftPage.isKeyActionButtonDisplayed(actionButton)).isFalse();
+    }
+
+    @When("^I set Outcome to \"(.*)\" with comment \"(.*)\" and click Save button on Alert Details WLM SEPA screen$")
+    public void iSetOutcomeToWithCommentAndClickSaveButtonOnAlertDetailsWlmSepaScreen(String option, String text) {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        alertDetailsWlmSepaPage.setOutcome(option);
+        alertDetailsWlmSepaPage.fillCommentField(text);
+        alertDetailsWlmSepaPage.clickSaveButtonInOutcomeSection();
+    }
+
+    @When("^I fill fields in Compose Mail section on Request Transaction Info wizard screen$")
+    public void iFillFieldsInComposeMailSectionOnRequestTransactionInfoWizardScreen(DataTable dataTable) {
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setEimCreateEmail(dataTable.asMaps(String.class, String.class));
+        requestTransactionInfoWizardPage = RequestTransactionInfoWizardPage.initRequestTransactionInfoWizardPage();
+        requestTransactionInfoWizardPage.fillCreateEmailForm(simpleSupport.getEimCreateEmail());
+    }
+
+    @When("^I set Include Match Information to \"(.*)\" on Request Transaction Info wizard screen$")
+    public void iSetIncludeMatchInformationToOnRequestTransactionInfoWizardScreen(String option) {
+        requestTransactionInfoWizardPage = RequestTransactionInfoWizardPage.initRequestTransactionInfoWizardPage();
+        requestTransactionInfoWizardPage.setIncludeMatchInformation(option);
+    }
+
+    @When("^I check and save status for saved alert ID in database$")
+    public void iCheckAndSaveStatusForSavedAlertIdOnDatabase() throws Exception {
+        Queries queries = new Queries();
+        ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
+        scenarioDataContainer.putValue(
+                alertStatus, queries.getAlertsStatusByAlertIdentifier(scenarioDataContainer.getValue(alertId)));
+    }
+
+    @Then("^I assert that saved alert status is unchanged in database$")
+    public void iAssertThatSavedAlertStatusIsUnchangedInDatabase() throws Exception {
+        Queries queries = new Queries();
+        ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
+        assertThat(scenarioDataContainer.getValue(alertStatus))
+                .isEqualTo(queries.getAlertsStatusByAlertIdentifier(scenarioDataContainer.getValue(alertId)));
     }
 }

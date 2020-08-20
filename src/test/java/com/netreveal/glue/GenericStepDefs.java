@@ -4,7 +4,10 @@ import com.frameworkium.core.ui.pages.BasePage;
 import com.netreveal.support.Utils;
 import com.netreveal.support.Waits;
 import cucumber.api.DataTable;
-import cucumber.api.java.en.*;
+import cucumber.api.java.en.And;
+import cucumber.api.java.en.Given;
+import cucumber.api.java.en.Then;
+import cucumber.api.java.en.When;
 import org.openqa.selenium.By;
 import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebElement;
@@ -419,5 +422,17 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         waits.waitForElementVisibility(By.xpath(xpath));
         String value = driver.findElement(By.xpath(xpath)).getAttribute("value");
         utils.putVariable(variableName, value);
+    }
+
+    @When("^I click button with description: \"(.*)\"$")
+    public void iClickButtonWithDescription(String buttonDescriptionOnMouseHover) {
+        By xpath = By.xpath("//a[@title = '" + buttonDescriptionOnMouseHover + "']");
+        waits.waitForElementToBeClickableAndClick(driver.findElement(xpath));
+    }
+
+    @When("^I assert that button with label \"(.*)\" is present on Common NetReveal screen$")
+    public void iAssertThatButtonWithLabelIsPresentOnCommonNetRevealScreen(String label) {
+        By xpath = By.xpath("//span[text()='" + label + "']");
+        assertThat(utils.isElementPresent(xpath)).isTrue();
     }
 }

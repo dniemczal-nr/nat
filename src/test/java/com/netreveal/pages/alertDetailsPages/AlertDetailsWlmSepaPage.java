@@ -29,6 +29,15 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
             + "/ul/li/a[@title = 'Minimise']")
     private WebElement allMatchesSectionMinimiseButton;
 
+    @FindBy(xpath = "//select[contains(@id, 'AllMatchesOutcome')]")
+    private WebElement outcomeDropdown;
+
+    @FindBy(xpath = "//textarea[contains(@id, 'Comment')]")
+    private WebElement commentField;
+
+    @FindBy(xpath = "//span[contains(@id, 'AllMatchesOutcome_Save')]")
+    private WebElement saveButtonFromOutcomeSectiton;
+
     public static AlertDetailsWlmSepaPage initAlertDetailsWlmSepaPage() {
         return new AlertDetailsWlmSepaPage().get();
     }
@@ -118,5 +127,19 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
     public void clickNewTaskButton() {
         maximizeSection("All Matches");
         waits.waitForElementToBeClickableAndClick(createNewTaskButton);
+    }
+
+    public void setOutcome(String option) {
+        waits.waitForElementToBeClickable(outcomeDropdown);
+        utils.selectElementByVisibleText(outcomeDropdown, option);
+    }
+
+    public void fillCommentField(String text) {
+        waits.waitForElementToBeClickable(commentField);
+        utils.fillTextField(commentField, text);
+    }
+
+    public void clickSaveButtonInOutcomeSection() {
+        waits.waitForElementToBeClickableAndClick(saveButtonFromOutcomeSectiton);
     }
 }

@@ -420,9 +420,9 @@ Feature: 76 Tasks and notifications new features
     Then I assert that screen ID of the page contains: "Task_DailyView"
     When I click on New Task button on My Tasks Daily View screen
     And I enter Description, Due Date Time and I set Reminder and submit on Create New Task screen:
-      | Description   | Reminder test 15 minutes Test 2 |
-      | Due Date Time | Today Now+15m05s                |
-      | Reminder      | 15 minutes                      |
+      | Description   | Reminder test 15 minutes |
+      | Due Date Time | Today Now+15m05s         |
+      | Reminder      | 15 minutes               |
     Then I assert that workflow action is completed successfully on Common NetReveal screen
     When I am on Main Menu
     And I open menu item: "My Work->My Notifications->Inbox"
