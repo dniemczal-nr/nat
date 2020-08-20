@@ -41,7 +41,7 @@ public class CplRequestsPage extends CommonNetRevealPage<CplRequestsPage> {
     public boolean isColumnPresentInSelectedRequestsTable(String columnName) {
         waits.waitForElementVisibility(selectedRequestsTable);
         return utils.isElementPresent(By.xpath("//div[contains(@id, 'SearchResults') and ('interactiveListTable')]"
-                + "//tbody//th//div[text()='" + columnName + "']"));
+                + "//th//div[text()='" + columnName + "']"));
     }
 
     public void searchCplRequestsByStatus(String status) {

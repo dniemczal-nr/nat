@@ -661,4 +661,11 @@ public class Utils extends BasePage<Utils> {
                 .map(formatter::format)
                 .collect(Collectors.toList());
     }
+
+    public List<String> getListOfTableColumns(WebElement table) {
+        return table.findElements(By.xpath(".//th"))
+                .stream()
+                .map(WebElement::getText)
+                .collect(Collectors.toList());
+    }
 }
