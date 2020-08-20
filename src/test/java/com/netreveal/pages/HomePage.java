@@ -35,6 +35,15 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     @FindBy(xpath = "(//td[contains(@class, 'FirstLineOfNotification')]/a)[1] | //div[text() = 'no rows found']")
     private WebElement firstLinkFromNotificationsTableOrNoRowsFoundMessage;
 
+    @FindBy(xpath = "//div[@class='dialog-title']")
+    private WebElement aboutNetRevealWindowTitle;
+
+    @FindBy(xpath = "//div[contains(@class,'dialog-box')][contains(@class,'container')]")
+    private WebElement aboutNetRevealWindow;
+
+    @FindBy(xpath = "//span[text()='OK']")
+    private WebElement okButton;
+
     public static HomePage initHomePage() {
         return new HomePage().get();
     }
@@ -87,5 +96,18 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         By xpath = By.xpath("(//table[contains(@id, 'CombinedTasksSection')]//tr[not(contains(@class, 'Header'))]"
                 + "//a[contains(text(), '" + description + "')])[1]");
         waits.waitForElementToBeClickableAndClick(xpath);
+    }
+
+    public String getPopupWindowTitle() {
+        waits.waitForElementInvisibility(aboutNetRevealWindow);
+        return aboutNetRevealWindowTitle.getText();
+    }
+
+    public boolean isPopupWindowVisible() {
+        return utils.isElementPresent(aboutNetRevealWindow);
+    }
+
+    public void clickOkButton() {
+        waits.waitForElementToBeClickableAndClick(okButton);
     }
 }

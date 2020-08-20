@@ -288,7 +288,6 @@ Feature: 4 Manually create an alert
   @ignore
   @4-5
   @negative
-  @EBE000320-1036
   Scenario Outline: 4-5 Logged user with <User Role> cannot manually create alert
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -297,9 +296,18 @@ Feature: 4 Manually create an alert
     And I am on Main Menu
     And I log out
 
+  @EBE000320-1036
+    Examples:
+      | User Role             |
+      | AML Read-Only         |
+      | AML Quality Assurance |
+  @EBE000320-1036
+  @EBE000320-1923
     Examples:
       | User Role             |
       | AML Supervisor        |
+  @EBE000320-1036
+  @EBE000320-1922
+    Examples:
+      | User Role             |
       | Group CRO Role        |
-      | AML Read-Only         |
-      | AML Quality Assurance |

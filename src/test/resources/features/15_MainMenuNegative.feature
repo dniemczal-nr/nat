@@ -408,6 +408,18 @@ Feature: 15 Main Menu Negative
       | AML Scenario Manager                   | My Work->My Alerts     |
       | AML Scenario Manager                   | My Work->My Cases      |
 
+  @EBE000320-1908
+    Examples:
+      | User Role             | Menu Item                        |
+      | AML Quality Assurance | My Work->My Cases->Create Case   |
+      | AML Quality Assurance | My Work->My Alerts->Create Alert |
+
+  @EBE000320-1914
+    Examples:
+      | User Role     | Menu Item                        |
+      | AML Read-Only | My Work->My Cases->Create Case   |
+      | AML Read-Only | My Work->My Alerts->Create Alert |
+
   @SEPAL1Investigator
   @EBE000320-1630
     Examples:

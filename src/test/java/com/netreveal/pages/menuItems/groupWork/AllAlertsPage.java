@@ -87,13 +87,13 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//a[contains(@id,'interactiveListTable_next')]")
     private WebElement nextPage;
 
-    @FindBy(xpath = "//span[contains(@id,'CreateNewCaseLinkAlert')]//img")
+    @FindBy(xpath = "//a[not(contains(@class, 'disabledButton'))]//span[contains(@id,'CreateNewCaseLinkAlert')]//img")
     private WebElement linkToANewCaseButton;
 
-    @FindBy(xpath = "//span[contains(@id,'LinkToExistingCase')]")
+    @FindBy(xpath = "//a[not(contains(@class, 'disabledButton'))]//span[contains(@id,'LinkToExistingCase')]//img")
     private WebElement linkToAnExistingCaseButton;
 
-    @FindBy(xpath = "//span[contains(@id,'LinkAlertToCurrentCase')]")
+    @FindBy(xpath = "//a[not(contains(@class, 'disabledButton'))]//span[contains(@id,'LinkToCurrentCase')]//img")
     private WebElement linkToTheCurrentCaseButton;
 
     @FindBy(xpath = "//span[contains(@id,'EIM__AlertsList_AddNote_Popup')]")
@@ -194,6 +194,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         openLinkedToSection();
         waits.waitForElementVisibility(typeSubTypeDropdown);
         utils.selectElementByVisibleText(activeInactiveDropDown, allAlerts.getActiveInactive());
+        utils.fillTextField(alertIdTextBox, allAlerts.getAlertId());
         utils.selectElementByVisibleText(typeSubTypeDropdown, allAlerts.getTypeSubType());
         utils.fillTextField(createdBetweenFromTextbox, allAlerts.getCreatedBetweenFrom());
         utils.selectElementByVisibleText(statusDropDown, allAlerts.getStatus());
@@ -444,17 +445,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public boolean canUserSeeAssignToMeActionLink() {
-        boolean can = true;
-        while (driver.findElements(By.linkText("Assign to me")).isEmpty()) {
-            if (!utils.isElementPresent(nextPageDisabled)) {
-                nextPage.click();
-                utils.waitForTableProcessingToFinish();
-            } else {
-                can = false;
-                break;
-            }
-        }
-        return can;
+        waits.waitForElementVisibility(alertsTable);
+        return utils.isElementPresent(By.xpath("//td//a[contains(text(),'Assign to')]"));
     }
 
     private boolean isAlertUnlocked(WebElement row) {

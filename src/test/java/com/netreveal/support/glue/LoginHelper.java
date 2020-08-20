@@ -20,7 +20,7 @@ public class LoginHelper {
                 loginPage.loginToNetReveal(Config.getUserDataAmlInvestigatorUsername(),
                         Config.getUserDataAmlInvestigatorPassword(), 3);
                 break;
-            case "aml Supervisor":
+            case "aml supervisor":
                 loginPage.loginToNetReveal(Config.getUserDataAmlSupervisorUsername(),
                         Config.getUserDataAmlSupervisorPassword(), 3);
                 break;
@@ -87,6 +87,50 @@ public class LoginHelper {
             case "wlm real-time l1 supervisor":
                 loginPage.loginToNetReveal(Config.getUserDataWlmRtL1SupervisorUsername(),
                         Config.getUserDataWlmRtL1SupervisorPassword(), 3);
+                break;
+            case "qa_l1_investigator":
+                loginPage.loginToNetReveal("qa_l1_investigator",
+                        "Password123!", 3);
+                break;
+            case "qa_l2_investigator":
+                loginPage.loginToNetReveal("qa_l2_investigator",
+                        "Password123!", 3);
+                break;
+            case "qa_l3_fraud_investigator":
+                loginPage.loginToNetReveal("qa_l3_fraud_investigator",
+                        "Password123!", 3);
+                break;
+            case "qa_l3_sanctions_investigator":
+                loginPage.loginToNetReveal("qa_l3_sanctions_investigator",
+                        "Password123!", 3);
+                break;
+            case "qa_l1_trainee":
+                loginPage.loginToNetReveal("qa_l1_trainee",
+                        "Password123!", 3);
+                break;
+            case "qa_l2_trainee":
+                loginPage.loginToNetReveal("qa_l2_trainee",
+                        "Password123!", 3);
+                break;
+            case "qa_l3_sanctions_trainee":
+                loginPage.loginToNetReveal("qa_l3_sanctions_trainee",
+                        "Password123!", 3);
+                break;
+            case "qa_l3_fraud_trainee":
+                loginPage.loginToNetReveal("qa_l3_fraud_trainee",
+                        "Password123!", 3);
+                break;
+            case "qa_l1_supervisor":
+                loginPage.loginToNetReveal("qa_l1_supervisor",
+                        "Password123!", 3);
+                break;
+            case "qa_l2_supervisor":
+                loginPage.loginToNetReveal("qa_l2_supervisor",
+                        "Password123!", 3);
+                break;
+            case "qa_l3_supervisor":
+                loginPage.loginToNetReveal("qa_l3_supervisor",
+                        "Password123!", 3);
                 break;
             case "tss l1 investigator":
                 loginPage.loginToNetReveal(Config.getUserDataSepaL1InvestigatorUsername(),
