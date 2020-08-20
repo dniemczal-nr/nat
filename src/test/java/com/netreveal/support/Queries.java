@@ -3,6 +3,8 @@ package com.netreveal.support;
 import java.sql.*;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import static org.awaitility.Awaitility.await;
 
@@ -784,5 +786,44 @@ public class Queries {
             }
         }
         return rows > 0;
+    }
+
+    public static List<Map<String, String>> getReportMaps(Map<String, String> parameters) {
+        String strSelect = getReportQuery(parameters);
+        System.out.println(strSelect);
+        return new LinkedList<>();
+    }
+
+    private static String getReportQuery(Map<String, String> parameters) {
+        String select;
+        String xAxis = parameters.get("X-Axis column name").isEmpty() ? "" : "," + parameters.get("X-Axis column name");
+        String measuredY = parameters.get("Measure") + "(" + parameters.get("Y-Axis column name") + ")" + xAxis;
+        switch (parameters.get("Measure").toLowerCase()) {
+            case "":
+                String joinedArgs = Stream.of(parameters.get("Y-Axis column name"), parameters.get("X-Axis column name"))
+                        .filter(s -> s != null && !s.isEmpty())
+                        .collect(Collectors.joining(", "));
+                select = "SELECT " + joinedArgs
+                        + " FROM " + parameters.get("View")
+                        + " GROUP BY " + joinedArgs;
+                break;
+            case "sum":
+                select = "SELECT " + measuredY
+                        + " FROM " + parameters.get("View");
+                if (!parameters.get("X-Axis column name").isEmpty()) {
+                    select += " GROUP BY " + parameters.get("X-Axis column name");
+                }
+                break;
+            case "count":
+                select = "SELECT " + measuredY
+                        + " FROM " + parameters.get("View");
+                if (!parameters.get("X-Axis column name").isEmpty()) {
+                    select += " GROUP BY " + parameters.get("X-Axis column name");
+                }
+                break;
+            default:
+                throw new IllegalArgumentException("Illegal argument for measure type in report builder query");
+        }
+        return select;
     }
 }

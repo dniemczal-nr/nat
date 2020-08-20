@@ -10,6 +10,7 @@ import com.netreveal.pages.menuItems.backOffice.AccountsPage;
 import com.netreveal.pages.menuItems.backOffice.CounterpartiesPage;
 import com.netreveal.pages.menuItems.backOffice.CustomersPage;
 import com.netreveal.pages.menuItems.commandAndControl.ConfigurationPage;
+import com.netreveal.pages.menuItems.commandAndControl.ReportBuilderPage;
 import com.netreveal.pages.menuItems.dashboards.AlertsDashboardPage;
 import com.netreveal.pages.menuItems.groupWork.*;
 import com.netreveal.pages.menuItems.myWork.*;
@@ -21,9 +22,9 @@ import com.netreveal.pages.userPages.UserDetailsPage;
 import com.netreveal.pages.userPages.UserGroupDetailsPage;
 import com.netreveal.pages.userPages.UserRoleDetailsPage;
 import com.netreveal.pages.workflowsRelatedPages.EimApproveDisclosurePage;
+import com.netreveal.pages.workflowsRelatedPages.*;
 import com.netreveal.pages.workflowsRelatedPages.EimDeclineDisclosurePage;
 import com.netreveal.pages.workflowsRelatedPages.EimSubmitDisclosureForReworkPage;
-import com.netreveal.pages.workflowsRelatedPages.*;
 import com.netreveal.support.*;
 import com.netreveal.support.pages.MatchExclusionRuleSet;
 import com.netreveal.support.pages.User;
@@ -79,8 +80,8 @@ public class StepDefs {
     private CreateMyMinorGroupsPage createMyMinorGroupsPage;
     private CreateUserPage createUserPage;
     private CustomersPage customersPage;
-    private DeletedNotificationsPage deletedNotificationsPage;
     private DataSourceManagerPage dataSourceManagerPage;
+    private DeletedNotificationsPage deletedNotificationsPage;
     private DisclosureNarrativePage disclosureNarrativePage;
     private DowJonesPFAPage dowJonesPFAPage;
     private EditChannelPage editChannelPage;
@@ -125,6 +126,7 @@ public class StepDefs {
     private MyTasksDailyViewPage myTasksDailyViewPage;
     private NotificationDetailsPage notificationDetailsPage;
     private ReloadMatchExclusionConfigurationPage reloadMatchExclusionConfigurationPage;
+    private ReportBuilderPage reportBuilderPage;
     private RolesPage rolesPage;
     private SearchEimUserPage searchEimUserPage;
     private SendTestMessagePage sendTestMessagePage;
@@ -4030,5 +4032,105 @@ public class StepDefs {
             String actionButton) {
         alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
         assertThat(alertDetailsWlmSwiftPage.isKeyActionButtonDisplayed(actionButton)).isFalse();
+    }
+
+    @When("^I provide following criteria on Report Builder screen:$")
+    public void iProvideFollowingCriteriaOnReportBuilderScreen(DataTable dataTable) {
+        SimpleSupport simpleSupport = new SimpleSupport();
+        simpleSupport.setReportBuilder(dataTable.asMaps(String.class, String.class));
+        reportBuilderPage = ReportBuilderPage.initReportBuilderPage();
+        reportBuilderPage.fillCurrentReportForm(simpleSupport.getReportBuilder());
+    }
+
+    @Then("^I assert that I can see following options in Category dropdown on Report Builder screen:$")
+    public void iAssertThatICanSeeFollowingOptionsInCategoryDropdownOnReportBuilderScreen(DataTable dataTable) {
+        reportBuilderPage = ReportBuilderPage.initReportBuilderPage();
+        assertThat(reportBuilderPage.getCategoryOptions()).containsExactlyElementsIn(dataTable.asList(String.class));
+    }
+
+    @Then("^I assert that I can see following options in X-axis dropdown on Report Builder screen:$")
+    public void iAssertThatICanSeeFollowingOptionsInXAxisDropdownOnReportBuilderScreen(DataTable dataTable) {
+        reportBuilderPage = ReportBuilderPage.initReportBuilderPage();
+        assertThat(reportBuilderPage.getXAxisOptions()).containsExactlyElementsIn(dataTable.asList(String.class));
+    }
+
+    @Then("^I assert that I can see following options in Y-axis dropdown on Report Builder screen:$")
+    public void iAssertThatICanSeeFollowingOptionsInYAxisDropdownOnReportBuilderScreen(DataTable dataTable) {
+        reportBuilderPage = ReportBuilderPage.initReportBuilderPage();
+        assertThat(reportBuilderPage.getYAxisOptions()).containsExactlyElementsIn(dataTable.asList(String.class));
+    }
+
+    @Then("^I assert that I can see following options in Series dropdown on Report Builder screen:$")
+    public void iAssertThatICanSeeFollowingOptionsInSeriesDropdownOnReportBuilderScreen(DataTable dataTable) {
+        reportBuilderPage = ReportBuilderPage.initReportBuilderPage();
+        assertThat(reportBuilderPage.getSeriesOptions()).containsExactlyElementsIn(dataTable.asList(String.class));
+    }
+
+    @Then("^I assert that I can see following options in Channel dropdown on Report Builder screen:$")
+    public void iAssertThatICanSeeFollowingOptionsInChannelDropdownOnReportBuilderScreen(DataTable dataTable) {
+        reportBuilderPage = ReportBuilderPage.initReportBuilderPage();
+        assertThat(reportBuilderPage.getChannelOptions()).containsExactlyElementsIn(dataTable.asList(String.class));
+    }
+
+    @Then("^I assert that I can see following options in Data Source dropdown on Report Builder screen$")
+    public void iAssertThatICanSeeFollowingOptionsInDataSourceDropdownOnReportBuilderScreen(DataTable dataTable) {
+        reportBuilderPage = ReportBuilderPage.initReportBuilderPage();
+        assertThat(reportBuilderPage.getDataSourceOptions()).containsExactlyElementsIn(dataTable.asList(String.class));
+    }
+
+    @When("^I provide and save following criteria on Report Builder screen:$")
+    public void iProvideAndSaveFollowingCriteriaOnReportBuilderScreen(DataTable dataTable) {
+        SimpleSupport simpleSupport = new SimpleSupport();
+        simpleSupport.setReportBuilder(dataTable.asMaps(String.class, String.class));
+        reportBuilderPage = ReportBuilderPage.initReportBuilderPage();
+        reportBuilderPage.fillCurrentReportForm(simpleSupport.getReportBuilder());
+        ScenarioDataContainer.getInstance().putValue(reportBuilder, simpleSupport.getReportBuilder());
+    }
+
+    @Then("^I assert that I can see following columns in table Detailed View on Report Builder screen:$")
+    public void iAssertThatICanSeeFollowingColumnsInTableDetailedViewOnReportBuilderScreen(DataTable dataTable) {
+        reportBuilderPage = ReportBuilderPage.initReportBuilderPage();
+        assertThat(reportBuilderPage.getDetailedViewColumns())
+                .containsExactlyElementsIn(dataTable.asList(String.class));
+    }
+
+    @When("^I provide and submit a search criteria on Report Builder saved reports screen:$")
+    public void iProvideAndSubmitASearchCriteriaOnReportBuilderSavedReportsScreen(DataTable dataTable) {
+        SimpleSupport simpleSupport = new SimpleSupport();
+        simpleSupport.setReportBuilder(dataTable.asMaps(String.class, String.class));
+        reportBuilderPage = ReportBuilderPage.initReportBuilderPage();
+        reportBuilderPage.fillSavedReportsForm(simpleSupport.getReportBuilder());
+    }
+
+    @Then("^I assert that I can open following saved reports:$")
+    public void iAssertThatICanOpenFollowingSavedReports(DataTable dataTable) {
+        reportBuilderPage = ReportBuilderPage.initReportBuilderPage();
+        String[] savedReportsToOpen = dataTable.asList(String.class).get(0).split(",");
+        for (String report : savedReportsToOpen) {
+            reportBuilderPage.openSavedReport(report);
+            assertThat(reportBuilderPage.isWarningOrErrorMsgDisplayed()).isFalse();
+            reportBuilderPage.openTab("Saved Reports");
+        }
+    }
+
+    @Then("^I assert that I can see following values in data sources table on Command and Control configuration screen:$")
+    public void iAssertThatICanSeeFollowingValuesInDataSourcesTableOnCommandAndControlConfigurationScreen(
+            DataTable dataTable) {
+        configurationPage = ConfigurationPage.initConfigurationPage();
+        List<Map<String, String>> expected = dataTable.asMaps(String.class, String.class);
+        assertThat(configurationPage.getCommonRowsInDataSourcesTable(expected)).containsAllIn(expected);
+    }
+
+    @Then("^I assert that I can see following fields as tabular view fields on Command and Control configuration screen:$")
+    public void iAssertThatICanSeeFollowingFieldsAsTabularViewFieldsOnCommandAndControlConfigurationScreen(
+            DataTable dataTable) {
+        configurationPage = ConfigurationPage.initConfigurationPage();
+        assertThat(configurationPage.getTabularViewFields())
+                .containsExactlyElementsIn(dataTable.asList(String.class).get(0).split(","));
+    }
+
+    @Then("^I assert that Summary View table contains correct data on Report Builder screen$")
+    public void iAssertThatSummaryViewTableContainsCorrectDataOnReportBuilderScreen(DataTable dataTable) {
+        Queries.getReportMaps(dataTable.asMap(String.class, String.class));
     }
 }
