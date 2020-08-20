@@ -11,6 +11,7 @@ public class AllAlerts {
     private String status;
     private String dataSource;
     private String messageId;
+    private String alertId;
     private String organizationUnit;
     private String checkReason;
 
@@ -36,6 +37,9 @@ public class AllAlerts {
                 break;
             case "Message ID":
                 messageId = value;
+                break;
+            case "Alert ID":
+                alertId = value;
                 break;
             case "Organization Unit":
                 organizationUnit = value;
@@ -81,6 +85,10 @@ public class AllAlerts {
 
     public String getMessageId() {
         return Optional.ofNullable(messageId).orElse("");
+    }
+
+    public String getAlertId() {
+        return Optional.ofNullable(alertId).orElse("");
     }
 
     public String getOrganizationUnit() {

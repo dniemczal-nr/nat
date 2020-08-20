@@ -13,7 +13,6 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSwiftPage> {
-
     @FindBy(xpath = "//div[contains(@id,\"outerSection\")][contains(@id,\"MessageDetails\")]")
     private WebElement alertDetailsSection;
 

@@ -173,6 +173,7 @@ Feature: 60 Group Details Screen
   @NetReveal
   @P2
   @EBE000320-1520
+  @EBE000320-1903
   Scenario Outline: 60-4 Verify that the AML Investigator - Nordea Bank <CountryCode> group contains all required roles
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -257,6 +258,7 @@ Feature: 60 Group Details Screen
   @NetReveal
   @P2
   @EBE000320-1520
+  @EBE000320-1903
   Scenario Outline: 60-6 Verify that the Local Administrator - Nordea Bank <CountryCode> group contains all required roles
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -294,6 +296,7 @@ Feature: 60 Group Details Screen
   @NetReveal
   @P2
   @EBE000320-1520
+  @EBE000320-1903
   Scenario Outline: 60-7 Verify that the AML Read-Only - Nordea Bank <CountryCode> group contains all required roles
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -572,3 +575,39 @@ Feature: 60 Group Details Screen
       | International Units Investigator GB | L3 Fraud Investigator    | Filtering Transactions | Nordea Bank London    |
       | International Units Investigator GB | L3 Sanction Investigator | Filtering Transactions | Nordea Bank London    |
       | International Units Investigator GB | L3 Supervisor            | Filtering Transactions | Nordea Bank London    |
+
+  @ignore
+  @60-14
+  @BasePlat
+  @Groups
+  @Roles
+  @Positive
+  @Functional
+  @NetReveal
+  @P2
+  Scenario Outline: 60-14 Verify that SEPA R1 admin related groups groups contains all required roles
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Administration->Authentication->Groups"
+    And I select a group with name: "<Group>" on the Groups screen
+    Then I assert that the following roles are present in the Roles tab on the Group Details screen:
+      | Role   | Domain   | Organization Unit   |
+      | <Role> | <Domain> | <Organization Unit> |
+    And I am on Main Menu
+    And I log out
+
+  @EBE000320-2389
+    Examples:
+      | Group                                 | Role                                  | Domain | Organization Unit    |
+      | WLM Manual Screening DK               | WLM Manual Screening Role             | WLM    | Nordea Bank Denmark  |
+      | WLM Manual Screening SE               | WLM Manual Screening Role             | WLM    | Nordea Bank Sweden   |
+      | WLM Manual Screening NO               | WLM Manual Screening Role             | WLM    | Nordea Bank Norway   |
+      | WLM Manual Screening FI               | WLM Manual Screening Role             | WLM    | Nordea Bank Finland  |
+      | WLM Manual Screening GB               | WLM Manual Screening Role             | WLM    | Nordea Bank London   |
+      | WLM Manual Screening CN               | WLM Manual Screening Role             | WLM    | Nordea Bank Shanghai |
+      | Watchlist Administrator               | Watchlist Administrator               | WLM    | Nordea Group         |
+      | Watchlist Administrator               | CPL Administrator                     | WLM    | Nordea Group         |
+      | Match Exclusion Administrator         | Match Exclusion Administrator         | WLM    | Nordea Group         |
+      | WLM Screening Administrator           | WLM Screening Administrator           | WLM    | Nordea Group         |
+      | WLM Alert Investigation Administrator | WLM Alert Investigation Administrator | WLM    | Nordea Group         |
+      | WLM User Administrator                | WLM User Administrator                | WLM    | Nordea Group         |

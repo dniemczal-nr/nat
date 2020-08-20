@@ -47,6 +47,7 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
             case "WLM__BatchAlertDetails_Swift_EimInt_v46":
                 alertDetailsPage = AlertDetailsWlmSwiftBatchPage.initAlertDetailsWlmSwiftBatchPage();
                 break;
+            case "AMLNORD__iAlertDetails_SM_v45":
             case "AML__iAlertDetails_SM_v45":
                 alertDetailsPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
                 break;
@@ -103,15 +104,8 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
         waits.waitForElementVisibility(topKeyActionsSection);
         if (utils.isElementPresent(bottomKeyActionsSection)) {
             return bottomKeyActionsSection;
-        }
-        return topKeyActionsSection;
-    }
-
-    public void waitForProcessingToFinish() {
-        try {
-            waits.waitForElementVisibility(tableProcessing, 5);
-            waits.waitForElementInvisibility(tableProcessing);
-        } catch (Exception ignored) {
+        } else {
+            return topKeyActionsSection;
         }
     }
 
@@ -134,10 +128,22 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
         waits.waitForElementVisibility(getKeyActionsSection());
         utils.maximiseSection(getKeyActionsSection());
         return getKeyActionsSection().findElements(By.xpath(".//span[contains(@id,'_spanicon')]")).stream()
-                .map(element -> element.getText()).collect(Collectors.toList());
+                .map(WebElement::getText).collect(Collectors.toList());
     }
 
     public Boolean isSaveButtonEnabled() {
         return utils.isElementPresent(saveButtonEnabled);
+    }
+
+    public boolean isSectionPresent(String sectionName) {
+        waits.waitForElementVisibility(getKeyActionsSection());
+        return utils.isElementPresent(By.xpath("//div[contains(@id, 'outerSection')]//a[contains(text(), "
+                + sectionName + ")]"));
+    }
+
+    public boolean isSectionMaximized(String sectionName) {
+        waits.waitForElementVisibility(getKeyActionsSection());
+        return utils.isElementPresent(By.xpath("//div[contains(@id, 'outerSection')]//a[contains(text(), '"
+                + sectionName + "')]/ancestor::div//a[@title='Minimise']"));
     }
 }

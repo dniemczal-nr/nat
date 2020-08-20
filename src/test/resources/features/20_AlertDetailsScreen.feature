@@ -23,7 +23,6 @@ Feature: 20 Alert Details Screen
   @WlmRtSwift
   @TssLevel1
   @Functional
-  @EBE000320-625
   Scenario Outline: 20-1 Verify that logged user can't see My Cases button in Alert Details screen toolbar
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -42,6 +41,7 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
+  @EBE000320-625
     Examples:
       | User Role                                     | Alert Source | Type/Sub-Type          | Data Source |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | Real Time    | Filtering Transactions | SWIFT       |
@@ -58,7 +58,6 @@ Feature: 20 Alert Details Screen
   @Visibility
   @Positive
   @TssLevel1
-  @EBE000320-625
   Scenario Outline: 20-2 Verify that logged user with <User Role> role can see the Related Alerts section
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -72,12 +71,13 @@ Feature: 20 Alert Details Screen
       | Active/Inactive        | Active                 |
       | Message ID             | EBE000320-625#20-2     |
     And I open the first not locked alert from the search results list on All Alerts screen
-    Then I assert that I can see Related Alerts tab on Alert Details screen
-    When I go to Related Alerts tab on Alert Details screen
+    Then I assert that I can see "Related Alerts" tab on Alert Details screen
+    When I click on tab with label: "Related Alerts"
     Then I assert that I can see related alerts in the related alerts tab on Alert Details screen
     And I am on Main Menu
     And I log out
 
+  @EBE000320-625
     Examples:
       | User Role                   |
       | WLM Real-Time L1 Supervisor |
@@ -95,8 +95,6 @@ Feature: 20 Alert Details Screen
   @Positive
   @Functional
   @ActionOnSave
-  @EBE000320-1219
-  @EBE000320-1036
   Scenario Outline: 20-3 Verify that logged user with <User Role> role can Link <Status Before> AML alert to Existing Case and that changes its status to <Status After>
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -119,6 +117,8 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
+  @EBE000320-1219
+  @EBE000320-1036
     Examples:
       | User Role        | Status Before | Status After |
       | AML Investigator | New           | Linked       |
@@ -137,8 +137,6 @@ Feature: 20 Alert Details Screen
   @Positive
   @Functional
   @ActionOnSave
-  @EBE000320-1219
-  @EBE000320-1036
   Scenario Outline: 20-4 Verify that logged user with <User Role> role can Link <Status Before> AML alert to New Case and that changes its status to <Status After>
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -165,6 +163,8 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
+  @EBE000320-1219
+  @EBE000320-1036
     Examples:
       | User Role        | Status Before | Status After | CaseName            | CaseDescription     |
       | AML Investigator | New           | Linked       | [AUTOTEST] amlCase1 | [AUTOTEST] amlCase1 |
@@ -183,8 +183,6 @@ Feature: 20 Alert Details Screen
   @Positive
   @Functional
   @ActionOnSave
-  @EBE000320-1219
-  @EBE000320-1036
   Scenario Outline: 20-5 Verify that logged user with <User Role> role can Link <Status Before> AML alert to Current Case and that changes its status to <Status After>
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -211,6 +209,8 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
+  @EBE000320-1219
+  @EBE000320-1036
     Examples:
       | User Role        | Status Before | Status After |
       | AML Investigator | New           | Linked       |
@@ -233,8 +233,6 @@ Feature: 20 Alert Details Screen
   @ChangingStatus
   @Positive
   @Functional
-  @EBE000320-1216
-  @EBE000320-1036
   Scenario Outline: 20-6 Verify that logged user with <User Role> role can <Action> <Status Before> AML Alert that changes its status to <Status After>
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -252,6 +250,7 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
+  @EBE000320-1036
     Examples:
       | User Role        | Active/Inactive | Status Before         | Action                  | Status After          |
       | AML Investigator | Active          | Linked                | Unlink                  | Triage                |
@@ -259,13 +258,16 @@ Feature: 20 Alert Details Screen
       | AML Investigator | Active          | New                   | Close as Non Suspicious | Closed Non Suspicious |
       | AML Investigator | Active          | Triage                | Close as Suspicious     | Closed Suspicious     |
       | AML Investigator | Active          | Triage                | Close as Non Suspicious | Closed Non Suspicious |
-      | AML Investigator | Active          | Escalated             | Revert to Triage        | Triage                |
       | AML Investigator | Inactive        | Closed Suspicious     | Reopen                  | Triage                |
       | AML Investigator | Inactive        | Closed Non Suspicious | Reopen                  | Triage                |
-      | AML Investigator | Active          | Triage                | Escalate                | Escalated             |
-
-      | AML Supervisor   | Active          | Triage                | Escalate                | Escalated             |
-      | AML Supervisor   | Active          | Escalated             | Revert to Triage        | Triage                |
+  @EBE000320-1036
+  @EBE000320-1216
+    Examples:
+      | User Role        | Active/Inactive | Status Before | Action           | Status After |
+      | AML Investigator | Active          | Escalated     | Revert to Triage | Triage       |
+      | AML Investigator | Active          | Triage        | Escalate         | Escalated    |
+      | AML Supervisor   | Active          | Triage        | Escalate         | Escalated    |
+      | AML Supervisor   | Active          | Escalated     | Revert to Triage | Triage       |
 
   @ignore
   @20-7
@@ -324,7 +326,6 @@ Feature: 20 Alert Details Screen
   @NotChangingStatus
   @Positive
   @Functional
-  @EBE000320-1036
   Scenario Outline: 20-8 Verify that logged user with <User Role> role can edit <Status> AML Alert and it does not change alert's status
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -343,19 +344,26 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
+  @EBE000320-1036
     Examples:
       | User Role        | Status    | Field       | NewValue |
       | AML Investigator | Triage    | Description | Test01   |
       | AML Investigator | Escalated | Description | Test01   |
       | AML Investigator | Linked    | Description | Test01   |
-
-      | AML Supervisor   | Triage    | Description | Test01   |
-      | AML Supervisor   | Escalated | Description | Test01   |
-      | AML Supervisor   | Linked    | Description | Test01   |
-
-      | Group CRO Role   | Triage    | Description | Test01   |
-      | Group CRO Role   | Escalated | Description | Test01   |
-      | Group CRO Role   | Linked    | Description | Test01   |
+  @EBE000320-1036
+  @EBE000320-1923
+    Examples:
+      | User Role      | Status    | Field       | NewValue |
+      | AML Supervisor | Triage    | Description | Test01   |
+      | AML Supervisor | Escalated | Description | Test01   |
+      | AML Supervisor | Linked    | Description | Test01   |
+  @EBE000320-1036
+  @EBE000320-1922
+    Examples:
+      | User Role      | Status    | Field       | NewValue |
+      | Group CRO Role | Triage    | Description | Test01   |
+      | Group CRO Role | Escalated | Description | Test01   |
+      | Group CRO Role | Linked    | Description | Test01   |
 
   @ignore
   @P2
@@ -370,8 +378,6 @@ Feature: 20 Alert Details Screen
   @WlmRtSwift
   @AllMatchesTab
   @Functional
-  @EBE000320-625
-  @EBE000320-624
   Scenario Outline: 20-9 Verify that logged <User Role> can't see <Button> button in All Matches section
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -389,6 +395,8 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
+  @EBE000320-625
+  @EBE000320-624
     Examples:
       | User Role                                     | Alert Source | Type/Sub-Type          | Data Source | Button  |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | Real Time    | Filtering Transactions | SWIFT       | Exclude |
@@ -406,7 +414,6 @@ Feature: 20 Alert Details Screen
   @Negative
   @Functional
   @KeyActionsSection
-  @EBE000320-1036
   Scenario Outline: 20-10 Verify that logged user with <User Role> role cannot perform any workflow action on <Status> AML Alert
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -422,16 +429,9 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
+  @EBE000320-1036
     Examples:
       | User Role             | Active/Inactive | Status                |
-      | Group CRO Role        | Active          | New                   |
-      | Group CRO Role        | Active          | Triage                |
-      | Group CRO Role        | Active          | Escalated             |
-      | Group CRO Role        | Active          | Linked                |
-      | Group CRO Role        | Inactive        | Closed Suspicious     |
-      | Group CRO Role        | Inactive        | Closed Non Suspicious |
-      | Group CRO Role        | Inactive        | Linked Closed         |
-
       | AML Read-Only         | Active          | New                   |
       | AML Read-Only         | Active          | Triage                |
       | AML Read-Only         | Active          | Escalated             |
@@ -448,6 +448,18 @@ Feature: 20 Alert Details Screen
       | AML Quality Assurance | Inactive        | Closed Non Suspicious |
       | AML Quality Assurance | Inactive        | Linked Closed         |
 
+  @EBE000320-1036
+  @EBE000320-1922
+    Examples:
+      | User Role      | Active/Inactive | Status                |
+      | Group CRO Role | Active          | New                   |
+      | Group CRO Role | Active          | Triage                |
+      | Group CRO Role | Active          | Escalated             |
+      | Group CRO Role | Active          | Linked                |
+      | Group CRO Role | Inactive        | Closed Suspicious     |
+      | Group CRO Role | Inactive        | Closed Non Suspicious |
+      | Group CRO Role | Inactive        | Linked Closed         |
+
   @ignore
   @P2
   @20-11
@@ -459,7 +471,6 @@ Feature: 20 Alert Details Screen
   @Positive
   @ActionEscalate
   @ChangingStatus
-  @EBE000320-622
   Scenario Outline: 20-11 Verify that logged user with <User Role> role can Escalate an alert (<Status Before> -> <Status After>)
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -482,6 +493,7 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
+  @EBE000320-622
     Examples:
       | User Role                                     | Status Before    | Status After |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | New              | Pending 2    |
@@ -504,9 +516,6 @@ Feature: 20 Alert Details Screen
   @ActionAssign
   @NonChangingStatus
   @ChangingStatus
-  @EBE000320-623
-  @EBE000320-1217
-  @EBE000320-1036
   Scenario Outline: 20-12 Verify that logged user with <User 1 Role> role can <Button> an alert to another user (<Status Before> -> <Status After>, Assigned)
     When I log into NetReveal as "<User 1 Role>"
     And I am on Main Menu
@@ -529,11 +538,15 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
+  @EBE000320-623
+    Examples:
+      | User 1 Role                 | Button | Status Before    | Type                   | Alert Source | Status After |
+      | WLM Real-Time L1 Supervisor | Assign | New              | Filtering Transactions | Real Time    | New          |
+      | WLM Real-Time L1 Supervisor | Assign | Review Requested | Filtering Transactions | Real Time    | New          |
+  @EBE000320-1217
+  @EBE000320-1036
     Examples:
       | User 1 Role      | Button | Status Before | Type | Alert Source | Status After |
-#      | WLM Real-Time L1 Supervisor | Assign   | New              | Filtering Transactions | Real Time    | New          |
-#      | WLM Real-Time L1 Supervisor | Assign   | Review Requested | Filtering Transactions | Real Time    | New          |
-
       | AML Investigator | Assign | New           | AML  | SM           | Triage       |
       | AML Investigator | Assign | Triage        | AML  | SM           | Triage       |
       | AML Investigator | Assign | Escalated     | AML  | SM           | Escalated    |
@@ -547,7 +560,6 @@ Feature: 20 Alert Details Screen
   @Positive
   @ActionRelease
   @ChangingStatus
-  @EBE000320-622
   Scenario Outline: 20-13 Verify that logged user with <User Role> role can Release an alert (<Status Before> -> <Status After>)
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -569,6 +581,7 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
+  @EBE000320-622
     Examples:
       | User Role                                     | Status Before    | Status After     |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | New              | Review Requested |
@@ -595,9 +608,6 @@ Feature: 20 Alert Details Screen
   @ActionAssign
   @ChangingStatus
   @NonChangingStatus
-  @EBE000320-622
-  @EBE000320-1036
-  @EBE000320-1216
   Scenario Outline: 20-14 Verify that logged user with <User Role> role cannot <Button> an alert in status <Status>
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -614,26 +624,30 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
+  @EBE000320-622
+    Examples:
+      | User Role                                     | Active/Inactive | Type/Sub-Type          | Source    | Status           | Button                          |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Active          | Filtering Transactions | Real Time | New              | Request Block                   |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Active          | Filtering Transactions | Real Time | New              | Request Transaction Information |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Active          | Filtering Transactions | Real Time | Review Requested | Block                           |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Active          | Filtering Transactions | Real Time | New              | Assign                          |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Active          | Filtering Transactions | Real Time | Review Requested | Assign                          |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Active          | Filtering Transactions | Real Time | New              | Request Block                   |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Active          | Filtering Transactions | Real Time | New              | Request Transaction Information |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Active          | Filtering Transactions | Real Time | Review Requested | Block                           |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Active          | Filtering Transactions | Real Time | New              | Assign                          |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Active          | Filtering Transactions | Real Time | Review Requested | Assign                          |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Active          | Filtering Transactions | Real Time | New              | Request Block                   |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Active          | Filtering Transactions | Real Time | New              | Request Transaction Information |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Active          | Filtering Transactions | Real Time | Review Requested | Block                           |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Active          | Filtering Transactions | Real Time | New              | Assign                          |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Active          | Filtering Transactions | Real Time | Review Requested | Assign                          |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Active          | Filtering Transactions | Real Time | Review Requested | Escalate                        |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Active          | Filtering Transactions | Real Time | Review Requested | Release                         |
+  @EBE000320-1036
+  @EBE000320-1216
     Examples:
       | User Role      | Active/Inactive | Type/Sub-Type | Source | Status                | Button                  |
-#      | WLM Real-Time L1 Investigator (4-eyes ON)     | Active          | Filtering Transactions | Real Time | New                   | Request Block                   |
-#      | WLM Real-Time L1 Investigator (4-eyes ON)     | Active          | Filtering Transactions | Real Time | New                   | Request Transaction Information |
-#      | WLM Real-Time L1 Investigator (4-eyes ON)     | Active          | Filtering Transactions | Real Time | Review Requested      | Block                           |
-#      | WLM Real-Time L1 Investigator (4-eyes ON)     | Active          | Filtering Transactions | Real Time | New                   | Assign                          |
-#      | WLM Real-Time L1 Investigator (4-eyes ON)     | Active          | Filtering Transactions | Real Time | Review Requested      | Assign                          |
-#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Active          | Filtering Transactions | Real Time | New                   | Request Block                   |
-#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Active          | Filtering Transactions | Real Time | New                   | Request Transaction Information |
-#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Active          | Filtering Transactions | Real Time | Review Requested      | Block                           |
-#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Active          | Filtering Transactions | Real Time | New                   | Assign                          |
-#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Active          | Filtering Transactions | Real Time | Review Requested      | Assign                          |
-#      | WLM Real-Time L1 Investigator 4-eyes Required | Active          | Filtering Transactions | Real Time | New                   | Request Block                   |
-#      | WLM Real-Time L1 Investigator 4-eyes Required | Active          | Filtering Transactions | Real Time | New                   | Request Transaction Information |
-#      | WLM Real-Time L1 Investigator 4-eyes Required | Active          | Filtering Transactions | Real Time | Review Requested      | Block                           |
-#      | WLM Real-Time L1 Investigator 4-eyes Required | Active          | Filtering Transactions | Real Time | New                   | Assign                          |
-#      | WLM Real-Time L1 Investigator 4-eyes Required | Active          | Filtering Transactions | Real Time | Review Requested      | Assign                          |
-#      | WLM Real-Time L1 Investigator 4-eyes Required | Active          | Filtering Transactions | Real Time | Review Requested      | Escalate                        |
-#      | WLM Real-Time L1 Investigator 4-eyes Required | Active          | Filtering Transactions | Real Time | Review Requested      | Release                         |
-
       | AML Supervisor | Active          | AML           |        | New                   | Close as Suspicious     |
       | AML Supervisor | Active          | AML           |        | New                   | Close as Non Suspicious |
       | AML Supervisor | Active          | AML           |        | New                   | Link to Existing Case   |
@@ -664,7 +678,6 @@ Feature: 20 Alert Details Screen
   @Positive
   @ActionAddNote
   @NonChangingStatus
-  @EBE000320-623
   Scenario Outline: 20-15 Verify that logged user with <User Role> role can Add Note to an alert
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -684,6 +697,7 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
+  @EBE000320-623
     Examples:
       | User Role                                     |
       | WLM Real-Time L1 Investigator (4-eyes ON)     |
@@ -702,7 +716,6 @@ Feature: 20 Alert Details Screen
   @RelatedAlertsTab
   @TssLevel1
   @Functional
-  @EBE000320-625
   Scenario Outline: 20-16 Verify that logged user with <User Role> role can't see the Related Alerts section
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -720,6 +733,7 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
+  @EBE000320-625
     Examples:
       | User Role                                     |
       | WLM Real-Time L1 Investigator (4-eyes ON)     |
@@ -843,7 +857,6 @@ Feature: 20 Alert Details Screen
   @Visibility
   @Negative
   @Functional
-  @EBE000320-1036
   Scenario Outline: 20-20 Verify that logged user with <User> role cannot edit details of <Active/Inactive> alert in <Status> status
     When I log into NetReveal as "<User>"
     And I am on Main Menu
@@ -860,6 +873,7 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
+  @EBE000320-1036
     Examples:
       | User                  | Active/Inactive | Status                      |
       | AML Investigator      | Inactive        | Linked Closed               |
@@ -902,7 +916,6 @@ Feature: 20 Alert Details Screen
   @Negative
   @Functional
   @EBE000320-1162
-  @EBE000320-1036
   Scenario Outline: 20-21 Verify that it is impossible to move an AML alert into 'Closed by Risk Event Triage' status by any workflow available for the user
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -918,6 +931,7 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
+  @EBE000320-1036
     Examples:
       | User Role        | Active/Inactive | Status                | NumberOfActions |
       | AML Investigator | Active          | New                   | 6               |
@@ -1070,7 +1084,6 @@ Feature: 20 Alert Details Screen
   @Permissions
   @Functional
   @Positive
-  @EBE000320-1036
   Scenario Outline: 20-25 Verify that user logged with <User Role> role can access Alert Details screen from My Active Alerts screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -1085,10 +1098,9 @@ Feature: 20 Alert Details Screen
     And I open the first not locked alert from the search results list on All Alerts screen
     And I go to EIM: screen by clicking on "Assign" button on Alert Details screen
     And I populate mandatory fields on Action Comment Section and click Save button
-    And I search for "<User Name>" Name in Find User section on EIM Search User screen
+    And I search for "<User Name>*" Name in Find User section on EIM Search User screen
     And I click on link with text: "<User Name>"
     Then I assert that I do not see any error or warning message
-    And I assert that alert is assigned to "<User Name>" on Case Details screen
     When I am on Main Menu
     And I log out
     And I log into NetReveal as "<User Role>"
@@ -1102,13 +1114,18 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
+  @EBE000320-1036
     Examples:
-      | User Role             | User Name                      |
-      | AML Investigator      | aml_investigator lastname      |
-      | AML Supervisor        | aml_supervisor lastname        |
-      | Group CRO Role        | group_cro lastname             |
-      | AML Read-Only         | aml_read_only lastname         |
-      | AML Quality Assurance | aml_quality_assurance lastname |
+      | User Role        | User Name           |
+      | AML Investigator | qa_aml_investigator |
+      | AML Supervisor   | qa_aml_supervisor   |
+      | Group CRO Role   | qa_group_cro        |
+      | AML Read-Only    | qa_aml_read_only    |
+  @EBE000320-1036
+  @EBE000320-1934
+    Examples:
+      | User Role             | User Name                |
+      | AML Quality Assurance | QA_aml_quality_assurance |
 
   @ignore
   @20-26
@@ -1117,7 +1134,6 @@ Feature: 20 Alert Details Screen
   @Permissions
   @Functional
   @Positive
-  @EBE000320-1036
   Scenario Outline: 20-26 Verify that user logged with <User Role> role can access Alert Details screen from All Alerts screen
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -1133,12 +1149,21 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
+  @EBE000320-1036
+    Examples:
+      | User Role        |
+      | AML Investigator |
+      | AML Supervisor   |
+      | Group CRO Role   |
+  @EBE000320-1036
+  @EBE000320-1933
+    Examples:
+      | User Role     |
+      | AML Read-Only |
+  @EBE000320-1036
+  @EBE000320-1934
     Examples:
       | User Role             |
-      | AML Investigator      |
-      | AML Supervisor        |
-      | Group CRO Role        |
-      | AML Read-Only         |
       | AML Quality Assurance |
 
   @ignore
@@ -2307,3 +2332,693 @@ Feature: 20 Alert Details Screen
       | SEPA L3 Fraud Investigator    | Seize   | L3 Awaiting Information | tss_g_fraud_iban    | On     |
       | SEPA L3 Fraud Investigator    | Seize   | L3 Information Received | tss_g_fraud_iban    | On     |
       | SEPA L3 Fraud Investigator    | Seize   | L3 Advice Received      | tss_g_fraud_iban    | On     |
+
+  @ignore
+  @P2
+  @WLM
+  @Sepa
+  @Positive
+  @MatchHighlight
+  @EBE000320-2323
+  @20-47
+  Scenario Outline: Verify that match is highlighted in parsed fields section Alert Details SEPA RT screen
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                  |
+      | Created Between (From) | 01/01/2018             |
+      | Alert Source           | Real Time              |
+      | Type/Sub-Type          | Filtering Transactions |
+      | Data Source            | <Data Source>          |
+      | Message ID             | <Message ID>           |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I open "Parsed Fields" tab on Alert Details screen
+    Then I assert that I see following highlighted matches in parsed fields section on Alert Details SEPA RT screen:
+      | <Highlighted Matches> |
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | Data Source | Message ID                                        | Highlighted Matches                                                                                                                                                                                |
+      | SWIFT_MX    | 80-CrdtrAddrssLn-tss_l_sanc_ent_name#p4           | creditor_name=Lombard Odier (Europe) SA UK Branch,creditor_address_line=Lombard Odier (Europe) SA UK Branch,debtor_name=Lombard Odier (Europe) SA UK Branch                                        |
+      | SWIFT_MX    | SEPA_Highlight_Addres_Line_2#p4                   | creditor_name=Lombard Odier (Europe) SA UK Branch,creditor_address_line=Lombard Odier (Europe) SA UK Branch,debtor_address_line=ROBERT MUGABE,debtor_name=ROBERT MUGABE                            |
+      | SWIFT_MX    | SEPA_Highlight_Addres_Line_1_2#p4                 | creditor_name=Lombard Odier (Europe) SA UK Branch,creditor_address_line=Bn Muhadjir Lombard Odier (Europe) SA UK Branch,debtor_name=ROBERT MUGABE,debtor_address_line=ROBERT MUGABE Del Toro Abbas |
+      | SWIFT_MX    | 166-CrdtrAcc-tss_l_sanc_ind_iban#p4               | creditor_account=ID99111101693656,debtor_account=ID99111101693656                                                                                                                                  |
+      | SWIFT_MX    | 112-DbtrAddrssLn-tss_l_sanc_ind_alias_fil#p4      | debtor_name=S Muhadjir,debtor_address_line=S Muhadjir                                                                                                                                              |
+      | SWIFT_MX    | 563-RemitInfUnstrctrd-tss_g_sanc_ind_ship_name#p8 | remittance_information_unstructured=Shiba                                                                                                                                                          |
+      | SWIFT_MX    | 132-UltmtDbtrNm-tss_l_sanc_ind_alias_mwl#p8       | ultimate_debtor_name=Bn Muhadjir                                                                                                                                                                   |
+      | SWIFT_MX    | 124-UltmtCrdtrNm-tss_l_sanc_ind_alias_fwl#p8      | ultimate_creditor_name=Son Muhadjir                                                                                                                                                                |
+
+  @ignore
+  @P2
+  @WLM
+  @Sepa
+  @Positive
+  @MatchHighlight
+  @EBE000320-2323
+  @20-48
+  Scenario Outline: Verify that match is highlighted in all matches section on Alert Details SEPA RT screen
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I sort by column: "Alert Identifier" in "DESC" order
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                  |
+      | Created Between (From) | 01/01/2018             |
+      | Alert Source           | Real Time              |
+      | Type/Sub-Type          | Filtering Transactions |
+      | Data Source            | <Data Source>          |
+      | Message ID             | <Message ID>           |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that I see following highlighted matches in all matches section on Alert Details SEPA RT screen:
+      | <Highlighted Matches> |
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | Data Source | Message ID                                        | Highlighted Matches                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+      | SWIFT_MX    | 80-CrdtrAddrssLn-tss_l_sanc_ent_name#p4           | GB,GB,GB,GB,GB,GB,GB,GB,GB,GB,GB,GB,GB,GB,GB,GB,GB,GB,GB,Lombard Odier (Europe) South America UK Branch,Lombard Odier (Europe) South America UK Branch,Lombard Odier (Europe) South America UK Branch,Lombard Odier (Europe) South America UK Branch,Lombard Odier (Europe) South America UK Branch,Lombard Odier (Europe) South America UK Branch,Lombard Odier (Europe) South America UK Branch,Lombard Odier (Europe) South America UK Branch,Lombard Odier (Europe) South America UK Branch,Lombard Odier (Europe) South America UK Branch,Lombard Odier (Europe) South America UK Branch,Lombard Odier (Europe) South America UK Branch,Lombard Odier (Europe) South America UK Branch,Lombard Odier (Europe) South America UK Branch,Lombard Odier (Europe) South America UK Branch,Lombard Odier (Europe) South America UK Branch,Lombard Odier (Europe) South America UK Branch,Lombard Odier (Europe) South America UK Branch,Lombard Odier (Europe) South America UK Branch,SA UK,SA UK,SA UK,SA UK,SA UK,SA UK,SA UK,SA UK,SA UK,SA UK,SA UK,SA UK,SA UK,SA UK,SA UK,SA UK,SA UK,SA UK,SA UK |
+      | SWIFT_MX    | SEPA_Highlight_Addres_Line_2#p4                   | GB,SA UK,ROBERT MUGABE,Lombard Odier (Europe) South America UK Branch,ROBERT MUGABE,GB,ROBERT MUGABE,SA UK,Lombard Odier (Europe) South America UK Branch,ROBERT MUGABE                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+      | SWIFT_MX    | SEPA_Highlight_Addres_Line_1_2#p4                 | GB,Del Toro Abbas,GB,SA UK,ROBERT MUGABE,Bn Muhadjir,Lombard Odier (Europe) South America UK Branch,ROBERT MUGABE,GB,GB,ROBERT MUGABE,SA UK,Lombard Odier (Europe) South America UK Branch,ROBERT MUGABE,GB,Del Toro Abbas                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+      | SWIFT_MX    | SEPA_Highlight_001#p4                             | ROBERT MUGABE,ROBERT MUGABE                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+      | SWIFT_MX    | SEPA_Highlight_002#p4                             | ROBERT MUGABE,ROBERT MUGABE                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+      | SWIFT_MX    | SEPA_Highlight_003#p4                             | ROBERT MUGABE,ROBERT MUGABE                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+      | SWIFT_MX    | SEPA_Highlight_004#p4                             | ROBERT MUGABE,ROBERT MUGABE                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+      | SWIFT_MX    | SEPA_Highlight_005#p4                             | ROBERT MUGABEX                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+      | SWIFT_MX    | SEPA_Highlight_006#p4                             | Guantánamo,USD,Guantánamo,USD,Guantánamo,USD,Guantánamo,USD,Guantánamo,USD,Guantánamo,USD,Guantánamo,USD,Guantánamo,USD,Guantánamo,USD,Guantánamo,USD,Guantánamo,USD,Guantánamo,USD                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+      | SWIFT_MX    | 166-CrdtrAcc-tss_l_sanc_ind_iban#p4               | GB,ID99111101693656,ID99111101693656,GB,ID99111101693656,GB,GB,ID99111101693656,ID99111101693656,GB,ID99111101693656,GB,GB,ID99111101693656,ID99111101693656,GB                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+      | SWIFT_MX    | 570-CrdtrAgntBIC-tss_loc_n_iso#p4                 | IR,IR,IR,IR,IR,IR,IR,IR,IR,IR,IR,IR,IR,IR,IR                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+      | SWIFT_MX    | 112-DbtrAddrssLn-tss_l_sanc_ind_alias_fil#p4      | GB,GB,S Muhadjir,GB,GB,S Muhadjir,S Muhadjir,S Muhadjir,S Muhadjir,S Muhadjir,GB,GB,S Muhadjir,S Muhadjir,S Muhadjir,S Muhadjir                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+      | SWIFT_MX    | 563-RemitInfUnstrctrd-tss_g_sanc_ind_ship_name#p8 | Shiba                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+      | SWIFT_MX    | 132-UltmtDbtrNm-tss_l_sanc_ind_alias_mwl#p8       | Bn Muhadjir,GB,                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+      | SWIFT_MX    | 124-UltmtCrdtrNm-tss_l_sanc_ind_alias_fwl#p8      | Son Muhadjir,Son Muhadjir,Son Muhadjir,GB,GB,Son Muhadjir,GB,GB,GB,Son Muhadjir,Son Muhadjir                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+
+  @ignore
+  @P2
+  @WLM
+  @Sepa
+  @Positive
+  @MatchHighlight
+  @EBE000320-2323
+  @20-49
+  Scenario Outline: Verify that matches are highlighted in complete SWIFT message on Alert Details SEPA RT screen
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                  |
+      | Created Between (From) | 01/01/2018             |
+      | Alert Source           | Real Time              |
+      | Type/Sub-Type          | Filtering Transactions |
+      | Data Source            | <Data Source>          |
+      | Message ID             | <Message ID>           |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that I see following highlighted matches in complete SWIFT message section on Alert Details SEPA RT screen
+      | <Highlighted Matches> |
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | Data Source | Message ID                              | Highlighted Matches                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+      | SWIFT_MX    | 80-CrdtrAddrssLn-tss_l_sanc_ent_name#p4 | Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,GB |
+      | SWIFT_MX    | SEPA_Highlight_Addres_Line_2#p4         | Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,ROBERT MUGABE,ROBERT MUGABE,GB                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+      | SWIFT_MX    | SEPA_Highlight_Addres_Line_1_2#p4       | Lombard Odier (Europe) SA UK Branch,Bn Muhadjir,Lombard Odier (Europe) SA UK Branch,ROBERT MUGABE,ROBERT MUGABE,Del Toro Abbas,GB                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+      | SWIFT_MX    | SEPA_Highlight_001#p4                   | ROBERT MUGABE                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+      | SWIFT_MX    | SEPA_Highlight_002#p4                   | ROBERT MUGABE                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+      | SWIFT_MX    | SEPA_Highlight_003#p4                   | ROBERT MUGABE                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+      | SWIFT_MX    | SEPA_Highlight_004#p4                   | ROBERT MUGABE                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+      | SWIFT_MX    | SEPA_Highlight_005#p4                   | ROBERT MUGABEX                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+      | SWIFT_MX    | SEPA_Highlight_006#p4                   | Guantánamo,USD                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+
+
+  @ignore
+  @20-47
+  @P2
+  @WLM
+  @Permissions
+  @Functional
+  @Positive
+  Scenario Outline: 20-47 Verify that there is 'Reviewed' column visible in All Matches section in Alert Details screen for <User Role> for alerts in status <Status>
+    When I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value      |
+      | Created Between (From) | 01/01/2000 |
+      | Data Source            | SWIFT_MX   |
+      | Active/Inactive        | Active     |
+      | Status                 | <Status>   |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that "All Matches" section is maximized is by default on Alert Details screen
+    And I assert that "Reviewed?" column is visible in All Matches sections on WLM SEPA Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+  @EBE000320-1629
+    Examples:
+      | User Role                    | Status              |
+      | qa_l1_investigator           | L1 Review Requested |
+      | qa_l3_fraud_investigator     | L3 Review Requested |
+      | qa_l3_sanctions_investigator | L3 Review Requested |
+
+  @ignore
+  @20-48
+  @P2
+  @WLM
+  @Permissions
+  @Functional
+  @Negative
+  Scenario Outline: 20-48 Verify that there is 'Reviewed' column is not visible in All Matches section in Alert Details screen for <User Role> for alerts in status <Status>
+    When I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value             |
+      | Created Between (From) | 01/01/2000        |
+      | Data Source            | SWIFT_MX          |
+      | Active/Inactive        | <Active/Inactive> |
+      | Status                 | <Status>          |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that "All Matches" section is minimized by default on Alert Details screen
+    When I click on tab with label: "All Matches"
+    Then I assert that "Reviewed?" column is not visible in All Matches sections on WLM SEPA Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+  @EBE000320-1631
+    Examples:
+      | User Role                    | Active/Inactive | Status                  |
+      | qa_l1_investigator           | Active          | L1 New                  |
+      | qa_l1_investigator           | Inactive        | L1 Released             |
+
+      | qa_l1_supervisor             | Active          | L1 New                  |
+      | qa_l1_supervisor             | Inactive        | L1 Released             |
+
+      | qa_l1_trainee                | Active          | L1 New                  |
+      | qa_l1_trainee                | Inactive        | L1 Released             |
+
+      | qa_l2_investigator           | Active          | L2 Pending              |
+      | qa_l2_investigator           | Active          | L2 Awaiting Information |
+      | qa_l2_investigator           | Active          | L2 Information Received |
+
+      | qa_l2_supervisor             | Active          | L2 Pending              |
+      | qa_l2_supervisor             | Active          | L2 Awaiting Information |
+      | qa_l2_supervisor             | Active          | L2 Information Received |
+
+      | qa_l2_trainee                | Active          | L2 Pending              |
+      | qa_l2_trainee                | Active          | L2 Awaiting Information |
+      | qa_l2_trainee                | Active          | L2 Information Received |
+
+      | qa_l3_sanctions_investigator | Active          | L3 Pending              |
+      | qa_l3_sanctions_investigator | Active          | L3 Awaiting Information |
+      | qa_l3_sanctions_investigator | Active          | L3 Information Received |
+      | qa_l3_sanctions_investigator | Active          | L3 Awaiting Advice      |
+      | qa_l3_sanctions_investigator | Active          | L3 Advice Received      |
+      | qa_l3_sanctions_investigator | Inactive        | L3 Released             |
+      | qa_l3_sanctions_investigator | Inactive        | L3 Cancelled            |
+      | qa_l3_sanctions_investigator | Inactive        | L3 Frozen               |
+      | qa_l3_sanctions_investigator | Inactive        | L3 Seized               |
+
+      | qa_l3_fraud_investigator     | Active          | L3 Pending              |
+      | qa_l3_fraud_investigator     | Active          | L3 Awaiting Information |
+      | qa_l3_fraud_investigator     | Active          | L3 Information Received |
+      | qa_l3_fraud_investigator     | Active          | L3 Awaiting Advice      |
+      | qa_l3_fraud_investigator     | Active          | L3 Advice Received      |
+      | qa_l3_fraud_investigator     | Inactive        | L3 Released             |
+      | qa_l3_fraud_investigator     | Inactive        | L3 Cancelled            |
+      | qa_l3_fraud_investigator     | Inactive        | L3 Frozen               |
+      | qa_l3_fraud_investigator     | Inactive        | L3 Seized               |
+
+      | qa_l3_sanctions_trainee      | Active          | L3 Pending              |
+      | qa_l3_sanctions_trainee      | Active          | L3 Awaiting Information |
+      | qa_l3_sanctions_trainee      | Active          | L3 Information Received |
+      | qa_l3_sanctions_trainee      | Active          | L3 Awaiting Advice      |
+      | qa_l3_sanctions_trainee      | Active          | L3 Advice Received      |
+      | qa_l3_sanctions_trainee      | Inactive        | L3 Released             |
+      | qa_l3_sanctions_trainee      | Inactive        | L3 Cancelled            |
+      | qa_l3_sanctions_trainee      | Inactive        | L3 Frozen               |
+      | qa_l3_sanctions_trainee      | Inactive        | L3 Seized               |
+
+      | qa_l3_fraud_trainee          | Active          | L3 Pending              |
+      | qa_l3_fraud_trainee          | Active          | L3 Awaiting Information |
+      | qa_l3_fraud_trainee          | Active          | L3 Information Received |
+      | qa_l3_fraud_trainee          | Active          | L3 Awaiting Advice      |
+      | qa_l3_fraud_trainee          | Active          | L3 Advice Received      |
+      | qa_l3_fraud_trainee          | Inactive        | L3 Released             |
+      | qa_l3_fraud_trainee          | Inactive        | L3 Cancelled            |
+      | qa_l3_fraud_trainee          | Inactive        | L3 Frozen               |
+      | qa_l3_fraud_trainee          | Inactive        | L3 Seized               |
+
+      | qa_l3_supervisor             | Active          | L3 Pending              |
+      | qa_l3_supervisor             | Active          | L3 Awaiting Information |
+      | qa_l3_supervisor             | Active          | L3 Information Received |
+      | qa_l3_supervisor             | Active          | L3 Awaiting Advice      |
+      | qa_l3_supervisor             | Active          | L3 Advice Received      |
+      | qa_l3_supervisor             | Inactive        | L3 Released             |
+      | qa_l3_supervisor             | Inactive        | L3 Cancelled            |
+      | qa_l3_supervisor             | Inactive        | L3 Frozen               |
+      | qa_l3_supervisor             | Inactive        | L3 Seized               |
+
+  @ignore
+  @20-49
+  @P2
+  @WLM
+  @Screen
+  @Visibility
+  @Functional
+  @Positive
+  @EBE000320-1631
+  Scenario: 20-49 Verify that all the necessary fields are available on Alert Details screen for the Person category
+    Given There is an alert with "WSR200727000000008408" ID in the database
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                 |
+      | Alert ID               | WSR200727000000008408 |
+      | Created Between (From) | 01/01/2000            |
+      | Type/Sub-Type          | WLM                   |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that general data fields are visible in Watch Record Information Entry section on WLM SEPA Alert Details screen
+      | U Id:              |
+      | Categorization:    |
+      | Record Type:       |
+      | Gender:            |
+      | Names:             |
+      | Country:           |
+      | Place Of Birth:    |
+      | Addresses:         |
+      | Date of Birth:     |
+      | Category1:         |
+      | Role Datas:        |
+      | Category2:         |
+      | Id Information:    |
+      | Category3:         |
+      | Profile Notes:     |
+      | Active Status:     |
+      | Last Updated Date: |
+    And I assert that specific data fields are visible in Watch Record Information Entry section on WLM SEPA Alert Details screen
+      | type                 |
+      | title                |
+      | first name           |
+      | middle name          |
+      | last name            |
+      | maiden name          |
+      | full name            |
+      | suffix               |
+      | original script name |
+      | single string name   |
+      | country type         |
+      | country              |
+      | country              |
+      | place of birth       |
+      | date of birth        |
+      | birth notes          |
+      | date notes           |
+    And I am on Main Menu
+    And I log out
+
+  @ignore
+  @20-50
+  @P2
+  @WLM
+  @Screen
+  @Visibility
+  @Functional
+  @Positive
+  @EBE000320-1631
+  Scenario: 20-50 Verify that all the necessary fields are available on Alert Details screen for the Entity category
+    Given There is an alert with "WSR200727000000008181" ID in the database
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                 |
+      | Alert ID               | WSR200727000000008181 |
+      | Created Between (From) | 01/01/2000            |
+      | Type/Sub-Type          | WLM                   |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that general data fields are visible in Watch Record Information Entry section on WLM SEPA Alert Details screen
+      | U Id:              |
+      | Categorization:    |
+      | Record Type:       |
+      | Names:             |
+      | Country:           |
+      | Id Information:    |
+      | Addresses:         |
+      | Category1:         |
+      | Category2:         |
+      | Id Information:    |
+      | Category3:         |
+      | Profile Notes:     |
+      | Active Status:     |
+      | Last Updated Date: |
+    And I assert that specific data fields are visible in Watch Record Information Entry section on WLM SEPA Alert Details screen
+      | type                 |
+      | full name            |
+      | original script name |
+      | single string name   |
+      | country type         |
+      | country              |
+      | doc id value         |
+      | doc id               |
+      | doc id type          |
+      | doc id notes         |
+      | address line         |
+      | address city         |
+      | address country      |
+      | address url          |
+      | address_url          |
+    And I am on Main Menu
+    And I log out
+
+  @ignore
+  @20-51
+  @P2
+  @WLM
+  @Screen
+  @Visibility
+  @Functional
+  @Positive
+  @EBE000320-1631
+  Scenario: 20-51 Verify that all the necessary fields are available on Alert Details screen for the Location category
+    Given There is an alert with "WSR200727000000008322" ID in the database
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                 |
+      | Alert ID               | WSR200727000000008322 |
+      | Created Between (From) | 01/01/2000            |
+      | Type/Sub-Type          | WLM                   |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that general data fields are visible in Watch Record Information Entry section on WLM SEPA Alert Details screen
+      | U Id:                                   |
+      | Categorization:                         |
+      | Sanctions Lists / Other Official Lists: |
+      | Names:                                  |
+      | Country:                                |
+      | Category2:                              |
+      | Category3:                              |
+      | Active Status:                          |
+      | Id Information:                         |
+      | Profile Notes:                          |
+      | Last Updated Date:                      |
+    And I assert that specific data fields are visible in Watch Record Information Entry section on WLM SEPA Alert Details screen
+      | list definition name |
+      | since date           |
+      | to date              |
+      | type                 |
+      | full name            |
+      | original script name |
+      | single string name   |
+      | country type         |
+      | country              |
+    And I am on Main Menu
+    And I log out
+
+  @ignore
+  @20-52
+  @P2
+  @WLM
+  @Screen
+  @Visibility
+  @Functional
+  @Positive
+  @EBE000320-1631
+  Scenario: 20-52 Verify that all the necessary fields are available on Alert Details screen for the Ship category
+    Given There is an alert with "WSR200727000000008423" ID in the database
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                 |
+      | Alert ID               | WSR200727000000008423 |
+      | Created Between (From) | 01/01/2000            |
+      | Type/Sub-Type          | WLM                   |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that general data fields are visible in Watch Record Information Entry section on WLM SEPA Alert Details screen
+      | U Id:                                   |
+      | Categorization:                         |
+      | Sanctions Lists / Other Official Lists: |
+      | Names:                                  |
+      | Vessel Details:                         |
+      | Id Information:                         |
+      | Addresses:                              |
+      | Country:                                |
+      | Category2:                              |
+      | Category3:                              |
+      | Active Status:                          |
+      | Id Information:                         |
+      | Profile Notes:                          |
+      | Last Updated Date:                      |
+    And I assert that specific data fields are visible in Watch Record Information Entry section on WLM SEPA Alert Details screen
+      | list definition name |
+      | since date           |
+      | to date              |
+      | type                 |
+      | full name            |
+      | original script name |
+      | single_string_name   |
+      | vessel call sign     |
+      | vessel type          |
+      | vessel tonnage       |
+      | vessel grt           |
+      | vessel owner         |
+      | vessel flag          |
+      | doc id value         |
+      | doc id type          |
+      | doc id notes         |
+      | address line         |
+      | address city         |
+      | address country      |
+      | address url          |
+      | country type         |
+      | country              |
+      | list_definition_name |
+      | since_date           |
+      | to_date              |
+      | single string name   |
+      | doc id               |
+      | address_url          |
+    And I am on Main Menu
+    And I log out
+
+  @ignore
+  @20-53
+  @P2
+  @WLM
+  @Screen
+  @Visibility
+  @Functional
+  @Positive
+  @EBE000320-1631
+  Scenario: 20-53 Verify that all the necessary fields are available on Alert Details screen for the Aircraft category
+    Given There is an alert with "WSR200727000000008287" ID in the database
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                 |
+      | Alert ID               | WSR200727000000008287 |
+      | Created Between (From) | 01/01/2000            |
+      | Type/Sub-Type          | WLM                   |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that general data fields are visible in Watch Record Information Entry section on WLM SEPA Alert Details screen
+      | U Id:                                   |
+      | Categorization:                         |
+      | Sanctions Lists / Other Official Lists: |
+      | Names:                                  |
+      | Id Information:                         |
+      | Country:                                |
+      | Addresses:                              |
+      | Category2:                              |
+      | Category3:                              |
+      | Active Status:                          |
+      | Id Information:                         |
+      | Profile Notes:                          |
+      | Last Updated Date:                      |
+    And I assert that specific data fields are visible in Watch Record Information Entry section on WLM SEPA Alert Details screen
+      | list definition_name |
+      | since date           |
+      | to date              |
+      | type                 |
+      | full name            |
+      | original script name |
+      | single string name   |
+      | doc id value         |
+      | doc id type          |
+      | doc id notes         |
+      | country type         |
+      | country              |
+      | address line         |
+      | address city         |
+      | address country      |
+      | address url          |
+      | list_definition_name |
+      | since_date           |
+      | to_date              |
+      | doc id               |
+      | address_url          |
+    And I am on Main Menu
+    And I log out
+
+  @ignore
+  @20-54
+  @P2
+  @WLM
+  @Screen
+  @Visibility
+  @Functional
+  @Positive
+  @EBE000320-1629
+  Scenario: 20-54 Verify that Parsed Fields section contains data table on WLM SEPA Alert Details screen
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value               |
+      | Created Between (From) | 01/01/2018          |
+      | Data Source            | SWIFT_MX            |
+      | Type/Sub-Type          | WLM                 |
+      | Message ID             | 353z-MsgFieldsIN#p4 |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that I can see "Parsed Fields" tab on Alert Details screen
+    When I click on tab with label: "Parsed Fields"
+    Then I assert that following fields are visible in Parsed Fields section on WLM SEPA Alert Details screen:
+      | transaction_identification          |
+      | currency                            |
+      | amount                              |
+      | creditor_name                       |
+      | creditor_address_line               |
+      | creditor_account                    |
+      | creditor_agent_bic                  |
+      | debtor_name                         |
+      | debtor_address_line                 |
+      | debtor_bic                          |
+      | debtor_bicorbei                     |
+      | debtor_account                      |
+      | debtor_agent_bic                    |
+      | remittance_information_unstructured |
+      | ultimate_debtor_name                |
+      | ultimate_creditor_name              |
+      | value_date                          |
+      | category_purpose_code               |
+    And I am on Main Menu
+    And I log out
+
+  @ignore
+  @20-55
+  @P2
+  @WLM
+  @Screen
+  @Visibility
+  @Functional
+  @Positive
+  @EBE000320-1629
+  Scenario: 20-55 Verify that Complete SEPA Message section contains a message in XML format on WLM SEPA Alert Details screen
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value      |
+      | Created Between (From) | 01/01/2000 |
+      | Type/Sub-Type          | WLM        |
+      | Data Source            | SWIFT_MX   |
+      | Active/Inactive        | Active     |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that I can see "Complete SWIFT Message" tab on Alert Details screen
+    When I click on tab with label: "Complete SWIFT Message"
+    Then I assert that "Document xmlns" is visible in Complete SEPA Message section on WLM SEPA Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+  @ignore
+  @20-56
+  @P2
+  @WLM
+  @Screen
+  @Visibility
+  @Functional
+  @Positive
+  @EBE000320-1629
+  Scenario: 20-56 Verify that Outcome section contains necessary elements on WLM SEPA Alert Details screen
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value      |
+      | Created Between (From) | 01/01/2000 |
+      | Type/Sub-Type          | WLM        |
+      | Data Source            | SWIFT_MX   |
+      | Active/Inactive        | Active     |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that "Outcome" section is present on Alert Details screen
+    And I assert that Outcome section contains following buttons on WLM SEPA Alert Details screen
+      | Cancel |
+      | Save   |
+    And I assert that Outcome section contains "1" dropdown on WLM SEPA Alert Details screen
+    And I assert that Outcome section contains "1" text area on WLM SEPA Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+  @ignore
+  @20-57
+  @P2
+  @WLM
+  @Screen
+  @Visibility
+  @Functional
+  @Positive
+  Scenario Outline: 20-57 Verify that bottom Key Actions section contains the same elements as primary Key Actions section on WLM SEPA Alert Details screen
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value             |
+      | Created Between (From) | 01/01/2000        |
+      | Type/Sub-Type          | WLM               |
+      | Data Source            | SWIFT_MX          |
+      | Active/Inactive        | <Active/Inactive> |
+      | Status                 | <Status>          |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that bottom Key Actions section is the same as primary Key Actions section on WLM SEPA Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+  @EBE000320-1629
+    Examples:
+      | Active/Inactive | Status                  |
+      | Active          | L1 New                  |
+      | Active          | L1 Review Requested     |
+      | Active          | L2 Pending              |
+      | Active          | L2 Awaiting Information |
+      | Active          | L2 Information Received |
+      | Active          | L2 Review Requested     |
+      | Active          | L3 Pending              |
+      | Active          | L3 Review Requested     |
+      | Active          | L3 Awaiting Information |
+      | Active          | L3 Information Received |
+      | Active          | L3 Awaiting Advice      |
+      | Active          | L3 Advice Received      |
+      | Inactive        | L1 Released             |
+      | Inactive        | L2 Released             |
+      | Inactive        | L3 Released             |
+      | Inactive        | L3 Cancelled            |
+      | Inactive        | L3 Frozen               |
+      | Inactive        | L3 Seized               |

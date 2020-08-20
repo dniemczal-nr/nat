@@ -1,6 +1,7 @@
 package com.netreveal.glue;
 
 import com.frameworkium.core.ui.pages.BasePage;
+import com.netreveal.support.SvnClient;
 import com.netreveal.support.Utils;
 import com.netreveal.support.Waits;
 import cucumber.api.DataTable;
@@ -187,7 +188,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         String xpath = ".//ul[@class='tabs multipleTabs']/li//a[text()='" + label + "']";
         waits.waitForElementVisibility(By.xpath(xpath));
         driver.findElement(By.xpath(xpath)).click();
-
     }
 
     @And("^I click on select all rows check box in section: \"(.*)\"$")
@@ -414,6 +414,16 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iReadMessageWithIdFromFileAndSendItToQueue(String messageId, String fileName,
                                                            String queueName) throws Throwable {
         utils.putMsgToQueue(queueName, utils.findMessage(fileName, messageId, "id"));
+    }
+
+    @When("^I send files from SVN to queue \"(.*)\"$")
+    public void iSendFilesFromSvnToQueueManagerAndQueue(DataTable dataTable, String qName) throws Throwable {
+        List<String> fileNames = dataTable.asList(String.class);
+        SvnClient svnClient = new SvnClient();
+        Utils utils = new Utils();
+        for (String filename: fileNames) {
+            utils.putMsgToQueue(qName, svnClient.getMessageFromFileFromSvn(filename));
+        }
     }
 
     @And("^I store value in field: \"(.*)\"$")
