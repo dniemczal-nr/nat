@@ -1258,6 +1258,7 @@ Feature: 15 Main Menu Negative
       | TSS L3 Supervisor DK group | Administration->Batch Process Monitor                      |
 
   @WLMManualScreening
+  @EBE000320-2389Regression
   @EBE000320-1630
     Examples:
       | User Role            | Menu Item                                  |
@@ -1284,6 +1285,7 @@ Feature: 15 Main Menu Negative
       | WLM Manual Screening | Watchlist Manager->Email Admin Table       |
 
   @WatchlistAdministrator
+  @EBE000320-2389Regression
   @EBE000320-1630
     Examples:
       | User Role               | Menu Item                                                               |
@@ -1326,6 +1328,7 @@ Feature: 15 Main Menu Negative
 
   @MatchExclusionAdministrator
   @EBE000320-1630
+  @EBE000320-2389Regression
     Examples:
       | User Role                     | Menu Item                                                        |
       | Match Exclusion Administrator | My Work                                                          |
@@ -1362,6 +1365,7 @@ Feature: 15 Main Menu Negative
 
   @WLMScreeningAdministrator
   @EBE000320-1630
+  @EBE000320-2389Regression
     Examples:
       | User Role                   | Menu Item                                                               |
       | WLM Screening Administrator | My Work                                                                 |
@@ -1390,6 +1394,7 @@ Feature: 15 Main Menu Negative
 
   @WLMAlertInvestigationAdministrator
   @EBE000320-1630
+  @EBE000320-2389Regression
     Examples:
       | User Role                             | Menu Item                                                |
       | WLM Alert Investigation Administrator | My Work                                                  |

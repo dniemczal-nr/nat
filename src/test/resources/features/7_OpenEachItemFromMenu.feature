@@ -895,6 +895,7 @@ Feature: 7 Open each item from menu
       | TSS L3 Supervisor DK group | My Work->My Delegated Tasks->Overdue         | EIM: My Delegated Tasks                       |
 
   @EBE000320-1630
+  @EBE000320-2389Regression
   @WLMManualScreening
     Examples:
       | User                 | Page                             | Title           |
@@ -902,6 +903,7 @@ Feature: 7 Open each item from menu
       | WLM Manual Screening | Watchlist Manager->Ad hoc Lookup | Ad hoc Lookup   |
 
   @EBE000320-1630
+  @EBE000320-2389Regression
   @WatchlistAdministrator
     Examples:
       | User                    | Page                                                    | Title                  |
@@ -912,6 +914,7 @@ Feature: 7 Open each item from menu
       | Watchlist Administrator | Watchlist Manager->Processing->Single Lookup            | Single Lookup          |
 
   @EBE000320-1630
+  @EBE000320-2389Regression
   @MatchExclusionAdministrator
     Examples:
       | User                          | Page                                                                     | Title                                |
@@ -930,6 +933,7 @@ Feature: 7 Open each item from menu
       | Match Exclusion Administrator | Watchlist Manager->Match Exclusion->Match Exclusion Rule Checker         | Match Exclusion Rule Checker         |
 
   @EBE000320-1630
+  @EBE000320-2389Regression
   @WLMScreeningAdministrator
     Examples:
       | User                        | Page                                                     | Title                    |
@@ -950,6 +954,7 @@ Feature: 7 Open each item from menu
       | WLM Screening Administrator | Watchlist Manager->Processing->Business Area processing  | Business Area Processing |
 
   @EBE000320-1630
+  @EBE000320-2389Regression
   @WLMAlertInvestigationAdministrator
     Examples:
       | User                                  | Page                                                    | Title                     |
