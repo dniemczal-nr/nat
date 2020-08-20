@@ -44,7 +44,6 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
-import java.util.stream.Collectors;
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.netreveal.support.ScenarioDataContainer.Property.*;
@@ -3450,7 +3449,6 @@ public class StepDefs {
         List<String> expectedSectionElements = dataTable.asList(String.class);
         List<String> sectionElements = alertDetailsWlmSepaPage
                 .getListOfWatchRecordInformationEntrySectionGeneralDataFields();
-        assertThat(sectionElements.size()).isEqualTo(expectedSectionElements.size());
         assertThat(sectionElements).containsAllIn(expectedSectionElements);
     }
 
@@ -3460,12 +3458,9 @@ public class StepDefs {
             DataTable dataTable) {
         List<String> sectionElementsList = dataTable.asList(String.class);
         alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
-        assertThat(sectionElementsList).containsAllIn(alertDetailsWlmSepaPage
-                .getListOfWatchRecordInformationEntrySectionSpecificDataFields()
-                .stream()
-                .map(String::toLowerCase)
-                .collect(Collectors.toList())
-        );
+        List<String> actualSectionElementsList = alertDetailsWlmSepaPage
+                .getListOfWatchRecordInformationEntrySectionSpecificDataFields();
+        assertThat(actualSectionElementsList).containsAllIn(sectionElementsList);
     }
 
     @Then("^I assert that bottom Key Actions section is the same as primary Key Actions section on WLM SEPA Alert "
@@ -3502,9 +3497,7 @@ public class StepDefs {
     public void iAssertThatOutcomeSectionContainsFollowingButtonsOnWlmSepaAlertDetailsScreen(DataTable dataTable) {
         List<String> sectionButtonsList = dataTable.asList(String.class);
         alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
-        assertThat(alertDetailsWlmSepaPage.getListOfOutcomeSectionButtons().size())
-                .isEqualTo(sectionButtonsList.size());
-        List<WebElement> buttons = alertDetailsWlmSepaPage.getListOfOutcomeSectionButtons();
+        List<String> buttons = alertDetailsWlmSepaPage.getListOfOutcomeSectionButtons();
         assertThat(buttons).containsAllIn(sectionButtonsList);
     }
 

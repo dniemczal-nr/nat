@@ -54,7 +54,6 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
     public List<String> getListOfWatchRecordInformationEntrySectionSpecificDataFields() {
         return watchRecordInformationEntrySection.findElements(By.xpath(".//span[contains(@class, 'pairRight')]//th"))
                 .stream().map(WebElement::getText).collect(Collectors.toList());
-
     }
 
     public List<WebElement> getListOfPrimaryKeyActions() {
@@ -78,8 +77,9 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
         return outcomeSection.findElements(By.xpath(".//select"));
     }
 
-    public List<WebElement> getListOfOutcomeSectionButtons() {
-        return outcomeSection.findElements(By.xpath(".//span[not(contains(@class, 'pair'))]"));
+    public List<String> getListOfOutcomeSectionButtons() {
+        return outcomeSection.findElements(By.xpath(".//span[not(contains(@class, 'pair'))]")).
+                stream().map(WebElement::getText).collect(Collectors.toList());
     }
 
     public List<WebElement> getListOfOutcomeSectionTextareas() {
