@@ -173,6 +173,7 @@ Feature: 60 Group Details Screen
   @NetReveal
   @P2
   @EBE000320-1520
+  @EBE000320-1903
   Scenario Outline: 60-4 Verify that the AML Investigator - Nordea Bank <CountryCode> group contains all required roles
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -257,6 +258,7 @@ Feature: 60 Group Details Screen
   @NetReveal
   @P2
   @EBE000320-1520
+  @EBE000320-1903
   Scenario Outline: 60-6 Verify that the Local Administrator - Nordea Bank <CountryCode> group contains all required roles
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -294,6 +296,7 @@ Feature: 60 Group Details Screen
   @NetReveal
   @P2
   @EBE000320-1520
+  @EBE000320-1903
   Scenario Outline: 60-7 Verify that the AML Read-Only - Nordea Bank <CountryCode> group contains all required roles
     When I log into NetReveal as "admin"
     And I am on Main Menu
