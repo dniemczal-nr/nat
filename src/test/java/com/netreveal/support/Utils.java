@@ -511,6 +511,31 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
+    public void maximiseSection(String sectionName) {
+        WebElement minMaxButton = driver.findElement(By.xpath("//a[text()='" + sectionName + "']//ancestor::div//"
+                + "a[@class='minMaxButton']"));
+        waits.waitForElementToBeClickable(minMaxButton);
+        if (minMaxButton.getAttribute("title").equals("Maximise")) {
+            minMaxButton.click();
+        }
+    }
+
+    public void maximiseParentSection(WebElement element){
+        WebElement minMaxButton = element.findElement(By.xpath(".//ancestor::div//a[@class='minMaxButton']"));
+        if (isElementPresent(minMaxButton) && minMaxButton.getAttribute("title").equals("Maximise")) {
+            minMaxButton.click();
+        }
+    }
+
+    public void minimiseSection(String sectionName) {
+        WebElement minMaxButton = driver.findElement(By.xpath("//a[text()='" + sectionName + "']//ancestor::div//"
+                + "a[@class='minMaxButton']"));
+        waits.waitForElementToBeClickable(minMaxButton);
+        if (minMaxButton.getAttribute("title").equals("Minimise")) {
+            minMaxButton.click();
+        }
+    }
+
     public void waitForTableProcessingToFinish() {
         String tableProcessing = ".//div[contains(@class, \"dataTables_processing\")]";
         try {
@@ -662,10 +687,15 @@ public class Utils extends BasePage<Utils> {
                 .collect(Collectors.toList());
     }
 
-    public List<String> getListOfTableColumns(WebElement table) {
-        return table.findElements(By.xpath(".//th"))
+    public List<String> getListOfTableColumns(WebElement tableWithoutBody) {
+        return tableWithoutBody.findElements(By.xpath(".//th"))
                 .stream()
                 .map(WebElement::getText)
                 .collect(Collectors.toList());
+    }
+
+    public boolean isButtonDisabled(String buttonName) {
+        return isElementPresent(By.xpath("//span[text()='" + buttonName + "']/ancestor::a[contains(@class,'disabled')] "
+                + "| //a[text()='" + buttonName + "'][contains(@class,'disabled')]"));
     }
 }

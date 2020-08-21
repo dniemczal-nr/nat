@@ -5,6 +5,8 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
+import static com.netreveal.support.ScenarioDataContainer.Property.*;
+
 public class CplRequestsPage extends CommonNetRevealPage<CplRequestsPage> {
 
     @FindBy(xpath = "//select[@name='STATUS_CODE']")
@@ -23,6 +25,9 @@ public class CplRequestsPage extends CommonNetRevealPage<CplRequestsPage> {
     private WebElement addButton;
 
     @FindBy(xpath = "//div[contains(@id, 'SearchResults') and ('interactiveListTable')]//tbody")
+    private WebElement selectedRequestsTableBody;
+
+    @FindBy(xpath = "//div[contains(@id, 'SearchResults') and ('interactiveListTable')]")
     private WebElement selectedRequestsTable;
 
     @FindBy(xpath = "//a[contains(@id,'interactiveListTable_next')][contains(@class,'disabled')]")
@@ -39,7 +44,7 @@ public class CplRequestsPage extends CommonNetRevealPage<CplRequestsPage> {
     }
 
     public boolean isColumnPresentInSelectedRequestsTable(String columnName) {
-        waits.waitForElementVisibility(selectedRequestsTable);
+        waits.waitForElementVisibility(selectedRequestsTableBody);
         return utils.isElementPresent(By.xpath("//div[contains(@id, 'SearchResults') and ('interactiveListTable')]"
                 + "//th//div[text()='" + columnName + "']"));
     }
@@ -51,15 +56,18 @@ public class CplRequestsPage extends CommonNetRevealPage<CplRequestsPage> {
     }
 
     public void filterRequestsByColumnAndValue(String columnName, String filterValue) {
-        waits.waitForElementVisibility(selectedRequestsTable);
+        waits.waitForElementVisibility(selectedRequestsTableBody);
         WebElement filter = driver.findElement(By.xpath("//input[@title='" + columnName + "']"));
         filter.sendKeys(filterValue);
         utils.waitForTableProcessingToFinish();
     }
 
+    /**
+    x
+     */
     public void sortRequests(String columnName, String ascOrDesc) {
-        waits.waitForElementVisibility(selectedRequestsTable);
-        WebElement column = selectedRequestsTable.findElement(By.xpath("//th//div[text()='" + columnName + "']"));
+        waits.waitForElementVisibility(selectedRequestsTableBody);
+        WebElement column = selectedRequestsTableBody.findElement(By.xpath("//th//div[text()='" + columnName + "']"));
         WebElement sortAscending = column.findElement(By.xpath("./ancestor::th[contains(@class,'desc')]"));
         WebElement sortDescending = column.findElement(By.xpath("./ancestor::th[contains(@class,'asc')]"));
         waits.waitForElementToBeClickableAndClick(column);
@@ -74,19 +82,44 @@ public class CplRequestsPage extends CommonNetRevealPage<CplRequestsPage> {
                 if (utils.isElementPresent(sortDescending)) {
                     sortDescending.click();
                 }
+                break;
+            default:
+                System.out.println("Choose direction: asc or desc");
+                break;
         }
         utils.waitForTableProcessingToFinish();
     }
 
-    public void selectFirstVisibleRequest() {
-        waits.waitForElementToBeClickableAndClick(selectedRequestsTable.findElement(By.xpath(".//tr[1]//td[1]")));
+    public void selectRequestInRow(int rowNumber) {
+        waits.waitForElementToBeClickableAndClick(selectedRequestsTableBody.findElement(By.xpath(".//tr[" + rowNumber
+                + "]//td[1]")));
     }
 
     public void selectAllVisibleRequests() {
         waits.waitForElementToBeClickableAndClick(checkAllRequests);
     }
 
-    public boolean isAtLeastOneRequestVisible(){
-       return utils.isElementPresent(selectedRequestsTable.findElement(By.xpath(".//tr[1]")));
+    public boolean isAtLeastOneRequestVisible() {
+        return utils.isElementPresent(selectedRequestsTableBody.findElement(By.xpath(".//tr[1]")));
+    }
+
+    public void saveRequestsIdInRow(int rowNumber) {
+        scenarioDataContainer.putValue(requestId,
+                selectedRequestsTableBody.findElement(By.xpath(".//tr[" + rowNumber + "]//td[3]")).getText());
+    }
+
+    public void perfomAction(String actionButton) {
+        waits.waitForElementToBeClickableAndClick(driver.findElement(By.xpath("//span[text()='"
+                + actionButton + "']")));
+    }
+
+    public String getValueFromColumn(int rowNumber, String columnName) {
+        String columnIndex = selectedRequestsTable.findElement(By.xpath(".//div[text()='" + columnName
+                + "']/ancestor::th")).getAttribute("data-column-index");
+        System.out.println(columnIndex);
+        WebElement cell = selectedRequestsTableBody.findElement(By.xpath(
+                ".//tr[" + rowNumber + "]//td[" + columnIndex + "]"));
+        System.out.println(cell.getText());
+        return cell.getText();
     }
 }

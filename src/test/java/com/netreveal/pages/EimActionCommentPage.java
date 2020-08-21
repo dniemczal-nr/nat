@@ -27,6 +27,9 @@ public class EimActionCommentPage extends CommonNetRevealPage<EimActionCommentPa
     @FindBy(xpath = "//span[contains(@id,'Save')]")
     private WebElement saveButton;
 
+    @FindBy(xpath = "//select[contains(@name,'REASON')]")
+    private WebElement reasonDropdown;
+
     public static EimActionCommentPage initEimActionCommentPage() {
         return new EimActionCommentPage().get();
     }
@@ -90,5 +93,9 @@ public class EimActionCommentPage extends CommonNetRevealPage<EimActionCommentPa
 
     public boolean isActionLabelVisible(String labelName) {
         return utils.isElementPresent(By.xpath("//label[contains(text(),'" + labelName + "')]"));
+    }
+
+    public void selectReason(String reason) {
+        utils.selectElementByVisibleText(reasonDropdown, reason);
     }
 }

@@ -434,4 +434,22 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         String value = driver.findElement(By.xpath(xpath)).getAttribute("value");
         utils.putVariable(variableName, value);
     }
+
+    @And("^I minimize \"(.*)\" section$")
+    public void iMinimizeSection(String sectionName) {
+        Utils utils = new Utils();
+        utils.minimiseSection(sectionName);
+    }
+
+    @And("^I maximize \"(.*)\" section$")
+    public void iMaximizeSection(String sectionName) {
+        Utils utils = new Utils();
+        utils.maximiseSection(sectionName);
+    }
+
+    @Then("^I assert that \"(.*)\" button is disabled$")
+    public void iAssertThatButtonIsDisabled(String buttonName) {
+        Utils utils = new Utils();
+        assertThat(utils.isButtonDisabled(buttonName)).isTrue();
+    }
 }

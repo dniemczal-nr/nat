@@ -3944,20 +3944,77 @@ public class StepDefs {
     }
 
     @When("^I search for requests with \"(.*)\" status on CPL Requests screen$")
-    public void iSearchForRequestsWithStatusOnCPLRequestsScreen(String status) {
+    public void iSearchForRequestsWithStatusOnCplRequestsScreen(String status) {
         cplRequestsPage = CplRequestsPage.initCplRequestsPage();
         cplRequestsPage.searchCplRequestsByStatus(status);
     }
 
     @Then("^I assert that I see at least one request in Selected Requests table on CPL Requests screen$")
-    public void iAssertThatISeeAtLeastOneRequestInSelectedRequestsTableOnCPLRequestsScreen() {
+    public void iAssertThatISeeAtLeastOneRequestInSelectedRequestsTableOnCplRequestsScreen() {
         cplRequestsPage = CplRequestsPage.initCplRequestsPage();
         assertThat(cplRequestsPage.isAtLeastOneRequestVisible()).isTrue();
     }
 
     @When("^I filter requests by \"(.*)\" column with \"(.*)\" value on CPL Requests screen$")
-    public void iFilterRequestsByColumnWithValueOnCPLRequestsScreen(String columnName, String filterValue) {
+    public void iFilterRequestsByColumnWithValueOnCplRequestsScreen(String columnName, String filterValue) {
         cplRequestsPage = CplRequestsPage.initCplRequestsPage();
         cplRequestsPage.filterRequestsByColumnAndValue(columnName, filterValue);
+    }
+
+    @When("^I select the \"(.*)\" visible request on CPL Requests screen and save its ID$")
+    public void iSelectTheVisibleRequestOnCplRequestsScreenAndSaveItsId(int rowNumber) {
+        cplRequestsPage = CplRequestsPage.initCplRequestsPage();
+        cplRequestsPage.selectRequestInRow(rowNumber);
+        cplRequestsPage.saveRequestsIdInRow(rowNumber);
+    }
+
+    @When("^I perform \"(.*)\" action on CPL Requests screen$")
+    public void iPerformActionOnCplRequestsScreen(String actionButton) {
+        cplRequestsPage = CplRequestsPage.initCplRequestsPage();
+        cplRequestsPage.perfomAction(actionButton);
+    }
+
+    @When("^I select \"(.*)\" from Reason dropdown on EIM Action Comment screen$")
+    public void iSelectFromReasonDropdownOnEIMActionCommentScreen(String reason) {
+        eimActionCommentPage = EimActionCommentPage.initEimActionCommentPage();
+        eimActionCommentPage.selectReason(reason);
+    }
+
+    @When("^I add \"(.*)\" comment and click save button on EIM Action Comment screen$")
+    public void iAddCommentAndClickSaveButtonOnEIMActionCommentScreen(String comment) {
+        eimActionCommentPage = EimActionCommentPage.initEimActionCommentPage();
+        eimActionCommentPage.addCommentAndSave(comment);
+    }
+
+    @When("^I filter requests by already stored ID on CPL Requests screen$")
+    public void iFilterRequestsByAlreadyStoredIdOnCplRequestsScreen() throws Exception {
+        cplRequestsPage = CplRequestsPage.initCplRequestsPage();
+        cplRequestsPage.filterRequestsByColumnAndValue("ID",
+                cplRequestsPage.scenarioDataContainer.getValue(requestId));
+    }
+
+    @When("^I select request in the \"(.*)\" row on CPL Requests screen and save its ID$")
+    public void iSelectRequestInTheRowOnCplRequestsScreenAndSaveItsId(int rowNumber) {
+        cplRequestsPage = CplRequestsPage.initCplRequestsPage();
+        cplRequestsPage.selectRequestInRow(rowNumber);
+        cplRequestsPage.saveRequestsIdInRow(rowNumber);
+    }
+
+    @When("^I select request in the \"(.*)\" row on CPL Requests screen$")
+    public void iSelectRequestInTheRowOnCplRequestsScreen(int rowNumber) {
+        cplRequestsPage = CplRequestsPage.initCplRequestsPage();
+        cplRequestsPage.selectRequestInRow(rowNumber);
+    }
+
+    @Then("^I assert that request in the \"(.*)\" row has \"(.*)\" in \"(.*)\" column on CPL Requests screen$")
+    public void iAssertThatRequestInTheRowHasInColumnOnCplRequestsScreen(int rowNumber, String columnValue,
+                                                                         String columnName) {
+        cplRequestsPage = CplRequestsPage.initCplRequestsPage();
+        assertThat(cplRequestsPage.getValueFromColumn(rowNumber, columnName)).isEqualTo(columnValue);
+    }
+
+    @Then("^Input Data box contains correctly processed \"(.*)\" on Add Payment to CPL screen$")
+    public void inputDataBoxContainsCorrectlyProcessedOnAddPaymentToCplScreen(String message) {
+        assertThat(addPaymentToCplPage.getInputDataBoxText().contains(message));
     }
 }

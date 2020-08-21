@@ -1,7 +1,6 @@
 package com.netreveal.pages.alertDetailsPages;
 
 import org.openqa.selenium.By;
-import org.openqa.selenium.InvalidArgumentException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
@@ -137,20 +136,7 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
 
     @Override
     public void maximizeSection(String section) {
-        section = section.toLowerCase();
-        switch (section) {
-            case "all matches section":
-                utils.maximiseSection(allMatchesSection);
-                break;
-            case "top key section":
-                utils.maximiseSection(topKeyActionsSection);
-                break;
-            case "alert details section":
-                utils.maximiseSection(alertDetailsSection);
-                break;
-            default:
-                throw new InvalidArgumentException("Can't find section to maximize");
-        }
+        utils.maximiseSection(section);
     }
 
     @Override

@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@78" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@79" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @79
 @NetReveal
@@ -15,7 +15,7 @@ Feature: 79 CPL Requests
   @Positive
   @Permissions
   @EBE000320-2288
-  Scenario: CPL Requests screen (Watchlist Manager -> CPL Requests):
+  Scenario: 79-1 CPL Requests screen (Watchlist Manager -> CPL Requests):
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->CPL Requests"
@@ -28,7 +28,8 @@ Feature: 79 CPL Requests
       | Comment      |
       | Status       |
       | Last Updated |
-    Then I assert that request can be opened by clicking on its ID on CPL Requests screen
+    When I open request in the "1" row on by clicking on its ID on CPL Requests screen
+    Then I assert that I do not see any error or warning message
     And I am on Main Menu
     And I log out
 
@@ -42,64 +43,44 @@ Feature: 79 CPL Requests
   @Positive
   @Permissions
   @EBE000320-2288
-  Scenario Outline: 79-2 Verify that logged user with <User role> role can perform "Add request to CPL" on requests in <Status before> status
-    When I log into NetReveal as "<User Role>"
+  Scenario Outline: 79-2 Verify that logged user with <User role> role can perform "Reject" action on requests in <Status before> status
+    When I log into NetReveal as "<User role>"
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->CPL Requests"
     And I search for requests with "<Status before>" status on CPL Requests screen
-    And I select the first visible request on CPL Requests screen
-
+    And I select request in the "1" row on CPL Requests screen and save its ID
+    And I perform "<Action>" action on CPL Requests screen
+    And I select "<Reason>" from Reason dropdown on EIM Action Comment screen
+    And I add "comment" comment and click save button on EIM Action Comment screen
+    Then I assert that I do not see any error or warning message
+    When I filter requests by already stored ID on CPL Requests screen
+    Then I assert that request in the "1" row has "<Status after>" in "<Status>" column on CPL Requests screen
     And I am on Main Menu
     And I log out
+
     Examples:
-      | User role         | Action     | Status before | Status after |
-      | CPL Administrator | Add to CPL | New           | Added to CPL |
+      | User role | Status before | Action | Reason | Status after |
+      | amin      | New           | Reject | reason | Rejected     |
+#      | CPL Administrator | New           | Reject | reason | Rejected     |
+
+#  "Reject" screen - verify a possibility of selecting an action reason and adding a comment. [can be covered by test no. 4 in WORKFLOWS]
+
+#  Perform the "Reject" action on a request in the "New" status on the "CPL Requests" screen.
+#  User role	Action	Request status before	Request status after
+#  CPL Administrator	Reject	New	Rejected
 
   @79-3
-  @P2
-  @Positive
-  @Permissions
-  @EBE000320-2288
-  Scenario Outline: Reject request to CPL Requests
-    When I log into NetReveal as "<User Role>"
-    And I am on Main Menu
-    And I open menu item: "Watchlist Manager->CPL Requests"
-    And I search for requests with "<Status before>" status on CPL Requests screen
-    And I select the first visible request on CPL Requests screen
-    And I perform <Action> on CPL Requests screen
-
-    And I am on Main Menu
-    And I log out
-
-    Examples:
-      | User role         | Action | Status before | Status after |
-      | CPL Administrator | Reject | New           | Rejected     |
-
-  "Reject" screen - verify a possibility of selecting an action reason and adding a comment. [can be covered by test no. 4 in WORKFLOWS]
-  "Add" screen - verify that the original message is present and that its values are correctly mapped into CPL list items.
-  "Add" screen - verify that a comment from a requestor is present.
-
-  3. Perform the "Add to CPL" action on a request in the "New" status on the "CPL Requests" screen.
-
-  User role	Action	Request status before	Request status after
-  CPL Administrator	Add to CPL	New	Added to CPL
-
-  Perform the "Reject" action on a request in the "New" status on the "CPL Requests" screen.
-  User role	Action	Request status before	Request status after
-  CPL Administrator	Reject	New	Rejected
-
-  @79
   @P2
   @Negative
   @Permissions
   @EBE000320-2288
-  Scenario Outline: Verify that logged user with <User role> role cannot perform <Action> actions are not available for requests in status <Status>
+  Scenario Outline: 79-3 Verify that logged user with <User role> role cannot perform <Action> actions are not available for requests in status <Status>
     When I log into NetReveal as "<User role>"
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->CPL Requests"
     And I search for requests with "<Status>" status on CPL Requests screen
-    And I select the first visible request on CPL Requests screen
-    Then I assert that "<Action>" button is disabled on CPL Requests screen
+    And I select request in the "1" row on CPL Requests screen
+    Then I assert that "<Action>" button is disabled
     And I am on Main Menu
     And I log out
 
@@ -117,16 +98,16 @@ Feature: 79 CPL Requests
       | CPL Requestor     | Rejected     | Reject     |
       | CPL Requestor     | New          | Reject     |
 
-  5. Cannot perform the "Add to CPL" and "Reject" actions on requests in statuses other than "New" on the "CPL Requests" screen.
+#  5. Cannot perform the "Add to CPL" and "Reject" actions on requests in statuses other than "New" on the "CPL Requests" screen.
+#
+#  User role	Action	Request status before
+##  CPL Administrator	Add to CPL	Added to CPL
+##  CPL Administrator	Add to CPL	Rejected
+##  CPL Administrator	Reject	Added to CPL
+##  CPL Administrator	Reject	Rejected
 
-  User role	Action	Request status before
-  CPL Administrator	Add to CPL	Added to CPL
-  CPL Administrator	Add to CPL	Rejected
-  CPL Administrator	Reject	Added to CPL
-  CPL Administrator	Reject	Rejected
-
-  6. The "Add to CPL" and "Reject" actions are not available for the CPL Requestor on the "CPL Requests" screen.
-
-  User role	Action NOT available
-  CPL Requestor	Add to CPL
-  CPL Requestor	Reject
+#  6. The "Add to CPL" and "Reject" actions are not available for the CPL Requestor on the "CPL Requests" screen.
+#
+#  User role	Action NOT available
+#  CPL Requestor	Add to CPL
+#  CPL Requestor	Reject
