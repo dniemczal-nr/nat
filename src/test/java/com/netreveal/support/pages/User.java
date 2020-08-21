@@ -364,6 +364,15 @@ public class User {
             case "QA_International_Units_Investigator_GB_group":
                 userGroups.add("International Units Investigator GB");
                 break;
+            case "qa_wlm_reporting_gb":
+                userGroups.add("WLM Reporting GB");
+                break;
+            case "qa_wlm_reporting_administration_nordea_group":
+                userGroups.add("WLM Reporting Administration - Nordea Group");
+                break;
+            case "qa_wlm_reporting_administration_nordic_group":
+                userGroups.add("WLM Reporting Administration - Nordic Group");
+                break;
             default:
                 throw new InvalidArgumentException("Passed user is not supported.");
         }

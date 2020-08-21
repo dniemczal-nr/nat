@@ -44,6 +44,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
+import java.util.stream.Collectors;
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.netreveal.support.ScenarioDataContainer.Property.*;
@@ -4045,37 +4046,45 @@ public class StepDefs {
     @Then("^I assert that I can see following options in Category dropdown on Report Builder screen:$")
     public void iAssertThatICanSeeFollowingOptionsInCategoryDropdownOnReportBuilderScreen(DataTable dataTable) {
         reportBuilderPage = ReportBuilderPage.initReportBuilderPage();
-        assertThat(reportBuilderPage.getCategoryOptions()).containsExactlyElementsIn(dataTable.asList(String.class));
+        assertThat(reportBuilderPage.getCategoryOptions())
+                .containsExactlyElementsIn(Arrays.stream(dataTable.asList(String.class).get(0).split(","))
+                        .filter(option -> !option.isEmpty())
+                        .collect(Collectors.toList()));
     }
 
     @Then("^I assert that I can see following options in X-axis dropdown on Report Builder screen:$")
     public void iAssertThatICanSeeFollowingOptionsInXAxisDropdownOnReportBuilderScreen(DataTable dataTable) {
         reportBuilderPage = ReportBuilderPage.initReportBuilderPage();
-        assertThat(reportBuilderPage.getXAxisOptions()).containsExactlyElementsIn(dataTable.asList(String.class));
+        assertThat(reportBuilderPage.getXAxisOptions())
+                .containsExactlyElementsIn(dataTable.asList(String.class).get(0).split(","));
     }
 
     @Then("^I assert that I can see following options in Y-axis dropdown on Report Builder screen:$")
     public void iAssertThatICanSeeFollowingOptionsInYAxisDropdownOnReportBuilderScreen(DataTable dataTable) {
         reportBuilderPage = ReportBuilderPage.initReportBuilderPage();
-        assertThat(reportBuilderPage.getYAxisOptions()).containsExactlyElementsIn(dataTable.asList(String.class));
+        assertThat(reportBuilderPage.getYAxisOptions())
+                .containsExactlyElementsIn(dataTable.asList(String.class).get(0).split(","));
     }
 
     @Then("^I assert that I can see following options in Series dropdown on Report Builder screen:$")
     public void iAssertThatICanSeeFollowingOptionsInSeriesDropdownOnReportBuilderScreen(DataTable dataTable) {
         reportBuilderPage = ReportBuilderPage.initReportBuilderPage();
-        assertThat(reportBuilderPage.getSeriesOptions()).containsExactlyElementsIn(dataTable.asList(String.class));
+        assertThat(reportBuilderPage.getSeriesOptions())
+                .containsExactlyElementsIn(dataTable.asList(String.class).get(0).split(","));
     }
 
     @Then("^I assert that I can see following options in Channel dropdown on Report Builder screen:$")
     public void iAssertThatICanSeeFollowingOptionsInChannelDropdownOnReportBuilderScreen(DataTable dataTable) {
         reportBuilderPage = ReportBuilderPage.initReportBuilderPage();
-        assertThat(reportBuilderPage.getChannelOptions()).containsExactlyElementsIn(dataTable.asList(String.class));
+        assertThat(reportBuilderPage.getChannelOptions())
+                .containsExactlyElementsIn(dataTable.asList(String.class).get(0).split(","));
     }
 
     @Then("^I assert that I can see following options in Data Source dropdown on Report Builder screen$")
     public void iAssertThatICanSeeFollowingOptionsInDataSourceDropdownOnReportBuilderScreen(DataTable dataTable) {
         reportBuilderPage = ReportBuilderPage.initReportBuilderPage();
-        assertThat(reportBuilderPage.getDataSourceOptions()).containsExactlyElementsIn(dataTable.asList(String.class));
+        assertThat(reportBuilderPage.getDataSourceOptions())
+                .containsExactlyElementsIn(dataTable.asList(String.class).get(0).split(","));
     }
 
     @When("^I provide and save following criteria on Report Builder screen:$")
@@ -4091,7 +4100,7 @@ public class StepDefs {
     public void iAssertThatICanSeeFollowingColumnsInTableDetailedViewOnReportBuilderScreen(DataTable dataTable) {
         reportBuilderPage = ReportBuilderPage.initReportBuilderPage();
         assertThat(reportBuilderPage.getDetailedViewColumns())
-                .containsExactlyElementsIn(dataTable.asList(String.class));
+                .containsExactlyElementsIn(dataTable.asList(String.class).get(0).split(","));
     }
 
     @When("^I provide and submit a search criteria on Report Builder saved reports screen:$")
@@ -4107,13 +4116,14 @@ public class StepDefs {
         reportBuilderPage = ReportBuilderPage.initReportBuilderPage();
         String[] savedReportsToOpen = dataTable.asList(String.class).get(0).split(",");
         for (String report : savedReportsToOpen) {
-            reportBuilderPage.openSavedReport(report);
+            reportBuilderPage.openSavedReport(report.trim());
             assertThat(reportBuilderPage.isWarningOrErrorMsgDisplayed()).isFalse();
-            reportBuilderPage.openTab("Saved Reports");
+            reportBuilderPage.openSavedReportSection();
         }
     }
 
-    @Then("^I assert that I can see following values in data sources table on Command and Control configuration screen:$")
+    @Then("^I assert that I can see following values in data sources table on Command and Control "
+            + "configuration screen:$")
     public void iAssertThatICanSeeFollowingValuesInDataSourcesTableOnCommandAndControlConfigurationScreen(
             DataTable dataTable) {
         configurationPage = ConfigurationPage.initConfigurationPage();
@@ -4121,7 +4131,8 @@ public class StepDefs {
         assertThat(configurationPage.getCommonRowsInDataSourcesTable(expected)).containsAllIn(expected);
     }
 
-    @Then("^I assert that I can see following fields as tabular view fields on Command and Control configuration screen:$")
+    @Then("^I assert that I can see following fields as tabular view fields on Command and Control "
+            + "configuration screen:$")
     public void iAssertThatICanSeeFollowingFieldsAsTabularViewFieldsOnCommandAndControlConfigurationScreen(
             DataTable dataTable) {
         configurationPage = ConfigurationPage.initConfigurationPage();
@@ -4130,7 +4141,9 @@ public class StepDefs {
     }
 
     @Then("^I assert that Summary View table contains correct data on Report Builder screen$")
-    public void iAssertThatSummaryViewTableContainsCorrectDataOnReportBuilderScreen(DataTable dataTable) {
-        Queries.getReportMaps(dataTable.asMap(String.class, String.class));
+    public void iAssertThatSummaryViewTableContainsCorrectDataOnReportBuilderScreen(DataTable dataTable)
+            throws Exception {
+        List<Map<String,String>> dbData = Queries.getReportMaps(dataTable.asMap(String.class, String.class));
+        reportBuilderPage.isSummaryViewTableContainingCorrectData(dbData);
     }
 }

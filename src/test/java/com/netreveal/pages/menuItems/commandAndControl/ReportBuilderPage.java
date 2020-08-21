@@ -6,8 +6,13 @@ import com.netreveal.support.pages.ReportBuilder;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+import org.testng.asserts.SoftAssert;
 
+import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
+
+import static com.netreveal.support.ScenarioDataContainer.Property.reportBuilder;
 
 public class ReportBuilderPage extends CommonNetRevealPage<ReportBuilderPage> {
     @FindBy(xpath = "//select[contains(@id, 'CATEGORY')]")
@@ -22,6 +27,10 @@ public class ReportBuilderPage extends CommonNetRevealPage<ReportBuilderPage> {
     private WebElement graphType;
     @FindBy(xpath = "//a[text()='Next']")
     private WebElement nextLink;
+    @FindBy(xpath = "//a[contains(@id, 'search_reports')]")
+    private WebElement openSavedReportSectionButton;
+    @FindBy(xpath = "//input[contains(@id, 'report_name')]")
+    private WebElement reportNameField;
     @FindBy(xpath = "//table[contains(@id, 'saved_reports')]")
     private WebElement savedReportsTable;
     @FindBy(xpath = "//span[text()='Search']")
@@ -30,6 +39,10 @@ public class ReportBuilderPage extends CommonNetRevealPage<ReportBuilderPage> {
     private WebElement sectionForm;
     @FindBy(xpath = "//select[contains(@id, 'SERIES')]")
     private WebElement seriesDropdown;
+    @FindBy(xpath = "//div[contains(@class, 'Content')]/table/tbody/tr[2]")
+    private WebElement summaryViewDataHeader;
+    @FindBy(xpath = "//div[contains(@class, 'Content')]/table/tbody")
+    private WebElement summaryViewTable;
     @FindBy(xpath = "//select[contains(@id, 'DIMENSION')]")
     private WebElement xAxisDropdown;
     @FindBy(xpath = "//select[contains(@id, 'METRIC')]")
@@ -46,7 +59,9 @@ public class ReportBuilderPage extends CommonNetRevealPage<ReportBuilderPage> {
         utils.selectElementByVisibleText(xAxisDropdown, reportBuilder.getXAxis());
         utils.selectElementByVisibleText(yAxisDropdown, reportBuilder.getYAxis());
         utils.selectElementByVisibleText(seriesDropdown, reportBuilder.getSeries());
-        utils.selectElementByVisibleText(graphType, reportBuilder.getGraphType());
+        if (!reportBuilder.getGraphType().isEmpty()) {
+            utils.selectElementByVisibleText(graphType, reportBuilder.getGraphType());
+        }
     }
 
     public void fillSavedReportsForm(ReportBuilder reportBuilder) {
@@ -91,18 +106,66 @@ public class ReportBuilderPage extends CommonNetRevealPage<ReportBuilderPage> {
     }
 
     public void openSavedReport(String reportName) {
+        utils.fillTextField(reportNameField, reportName + "%");
+        waits.waitForElementToBeClickableAndClick(searchButton);
         waits.waitForElementVisibility(savedReportsTable);
-        if (utils.isElementPresent(By.linkText(reportName))) {
-            savedReportsTable.findElement(By.linkText(reportName)).click();
-        } else {
-            waits.waitForElementToBeClickableAndClick(nextLink);
-            waitProcessingToFinish();
-            openSavedReport(reportName);
-        }
+        savedReportsTable.findElement(By.partialLinkText(reportName)).click();
     }
 
-    public void openTab(String tabName) {
-        waits.waitForElementToBeClickableAndClick(driver.findElement(By.xpath("//a[contains(text(), '"
-                + tabName + "')]")));
+    public void openSavedReportSection() {
+        waits.waitForElementToBeClickableAndClick(openSavedReportSectionButton);
+    }
+
+    public void isSummaryViewTableContainingCorrectData(List<Map<String, String>> dbData) throws Exception {
+        ReportBuilder rb = (ReportBuilder) scenarioDataContainer.getObject(reportBuilder);
+        SoftAssert sa;
+        waits.waitForElementVisibility(summaryViewTable);
+        if (!rb.getXAxis().isEmpty() && !rb.getYAxis().isEmpty() && !rb.getSeries().isEmpty()) {
+            List<Map<String, String>> summaryViewMaps = Utils.getMapsFromTable(summaryViewTable, summaryViewDataHeader);
+            sa = compareSummaryViewWithXAxisYAxisSeries(summaryViewMaps, dbData, rb);
+        } else if (rb.getXAxis().isEmpty() && rb.getSeries().isEmpty() && rb.getMeasure().isEmpty()) {
+            List<Map<String, String>> summaryViewMaps = Utils.getMapsFromTable(summaryViewTable,
+                    summaryViewTable.findElements(By.tagName("tr")).get(0));
+            sa = compareSummaryViewWithYAxis(summaryViewMaps, dbData, rb);
+        } else {
+            throw new Exception("Not supported summary view options");
+        }
+        sa.assertAll();
+    }
+
+    private SoftAssert compareSummaryViewWithYAxis(List<Map<String, String>> summaryViewMaps,
+                                                   List<Map<String, String>> dbData, ReportBuilder rb) {
+        SoftAssert sa = new SoftAssert();
+        List<String> values = Arrays.asList(summaryViewMaps.get(0).get(rb.getYAxis())
+                .replace(",", "").split(" \\| "));
+        for (Map<String, String> dbRow : dbData) {
+            sa.assertTrue(values.contains(dbRow.get(rb.getYAxis().toUpperCase())),
+                    "Assertion failed screen values do not contains" + dbRow.get(rb.getYAxis()));
+        }
+        return sa;
+    }
+
+    private SoftAssert compareSummaryViewWithXAxisYAxisSeries(List<Map<String, String>> summaryViewMaps,
+                                                              List<Map<String, String>> dbMaps, ReportBuilder rb) {
+        SoftAssert sa = new SoftAssert();
+        for (Map<String, String> row : summaryViewMaps) {
+            boolean found = false;
+            String currentSeries = row.get(rb.getSeries());
+            for (Map<String, String> dbRow : dbMaps) {
+                if (currentSeries.equalsIgnoreCase("Total")) {
+                    found = true;
+                    break;
+                }
+                if (dbRow.get(rb.getSeries().toUpperCase().replace(" ", "_")).equalsIgnoreCase(currentSeries)) {
+                    found = true;
+                    sa.assertEquals(row.get(dbRow.get(rb.getXAxis().toUpperCase())), dbRow.get("MEASURE"),
+                            String.format("Assertion failed on series:%s, xAxis: %s", currentSeries, rb.getXAxis()));
+                }
+            }
+            if (!found) {
+                sa.fail("Cannot find series in db " + currentSeries);
+            }
+        }
+        return sa;
     }
 }

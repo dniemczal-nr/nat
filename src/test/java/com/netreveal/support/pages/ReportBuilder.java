@@ -4,6 +4,7 @@ public class ReportBuilder {
     private String channel = "";
     private String dataSource = "";
     private String graphType = "";
+    private String measure = "";
     private String series = "";
     private String xAxis = "";
     private String yAxis = "";
@@ -27,6 +28,9 @@ public class ReportBuilder {
                 break;
             case "Y-Axis":
                 yAxis = value;
+                break;
+            case "Measure":
+                measure = value;
                 break;
             default:
                 break;
@@ -55,5 +59,9 @@ public class ReportBuilder {
 
     public String getYAxis() {
         return yAxis;
+    }
+
+    public String getMeasure() {
+        return measure;
     }
 }

@@ -539,6 +539,30 @@ public class Config {
         return getProperty(sUserDataWlmManualScreeningPassword, false);
     }
 
+    public static String getUserDataWlmReportingGbUsername() {
+        return getProperty(sUserDataWlmReportingGbUsername, false);
+    }
+
+    public static String getUserDataWlmReportingGbPassword() {
+        return getProperty(sUserDataWlmReportingGbPassword, false);
+    }
+
+    public static String getUserDataWlmReportingAdministrationNordeaGroupUsername() {
+        return getProperty(sUserDataWlmReportingAdministrationNordeaGroupUsername, false);
+    }
+
+    public static String getUserDataWlmReportingAdministrationNordeaGroupPassword() {
+        return getProperty(sUserDataWlmReportingAdministrationNordeaGroupPassword, false);
+    }
+
+    public static String getUserDataWlmReportingAdministrationNordicGroupUsername() {
+        return getProperty(sUserDataWlmReportingAdministrationNordicGroupUsername, false);
+    }
+
+    public static String getUserDataWlmReportingAdministrationNordicGroupPassword() {
+        return getProperty(sUserDataWlmReportingAdministrationNordicGroupPassword, false);
+    }
+
     public static String getNordeaDevHostname() {
         return getProperty(sNordeaDevHostname, true);
     }

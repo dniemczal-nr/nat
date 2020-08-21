@@ -788,41 +788,41 @@ public class Queries {
         return rows > 0;
     }
 
-    public static List<Map<String, String>> getReportMaps(Map<String, String> parameters) {
+    public static List<Map<String, String>> getReportMaps(Map<String, String> parameters) throws SQLException {
         String strSelect = getReportQuery(parameters);
         System.out.println(strSelect);
-        return new LinkedList<>();
+        try (Connection connection = DatabaseConnection.getConnection()) {
+            Statement stmt = connection.createStatement();
+            ResultSet resultSet = stmt.executeQuery(strSelect);
+            return resultSetToMaps(resultSet);
+        }
     }
 
     private static String getReportQuery(Map<String, String> parameters) {
+        String yAxis;
         String select;
-        String xAxis = parameters.get("X-Axis column name").isEmpty() ? "" : "," + parameters.get("X-Axis column name");
-        String measuredY = parameters.get("Measure") + "(" + parameters.get("Y-Axis column name") + ")" + xAxis;
-        switch (parameters.get("Measure").toLowerCase()) {
-            case "":
-                String joinedArgs = Stream.of(parameters.get("Y-Axis column name"), parameters.get("X-Axis column name"))
-                        .filter(s -> s != null && !s.isEmpty())
-                        .collect(Collectors.joining(", "));
-                select = "SELECT " + joinedArgs
-                        + " FROM " + parameters.get("View")
-                        + " GROUP BY " + joinedArgs;
-                break;
-            case "sum":
-                select = "SELECT " + measuredY
-                        + " FROM " + parameters.get("View");
-                if (!parameters.get("X-Axis column name").isEmpty()) {
-                    select += " GROUP BY " + parameters.get("X-Axis column name");
-                }
-                break;
-            case "count":
-                select = "SELECT " + measuredY
-                        + " FROM " + parameters.get("View");
-                if (!parameters.get("X-Axis column name").isEmpty()) {
-                    select += " GROUP BY " + parameters.get("X-Axis column name");
-                }
-                break;
-            default:
-                throw new IllegalArgumentException("Illegal argument for measure type in report builder query");
+        String joinedGroupBy;
+        if (!parameters.get("Measure").isEmpty()) {
+            yAxis = parameters.get("Measure") + "(" + parameters.get("Y-Axis column name") + ") AS MEASURE";
+            joinedGroupBy = Stream.of(parameters.get("X-Axis column name"), parameters.get("Series"))
+                    .filter(s -> s != null && !s.isEmpty())
+                    .map(s -> s.replace(" ", "_"))
+                    .collect(Collectors.joining(", "));
+        } else {
+            yAxis = parameters.get("Y-Axis column name");
+            joinedGroupBy = Stream.of(yAxis, parameters.get("X-Axis column name"), parameters.get("Series"))
+                    .filter(s -> s != null && !s.isEmpty())
+                    .map(s -> s.replace(" ", "_"))
+                    .collect(Collectors.joining(", "));
+        }
+        String joinedSelect = Stream.of(yAxis, parameters.get("X-Axis column name").replace(" ", "_"),
+                parameters.get("Series").replace(" ", "_"))
+                .filter(s -> s != null && !s.isEmpty())
+                .collect(Collectors.joining(", "));
+        select = "SELECT " + joinedSelect + "\n"
+                + " FROM " + parameters.get("View") + "\n";
+        if (!joinedGroupBy.isEmpty()) {
+            select += " GROUP BY " + joinedGroupBy;
         }
         return select;
     }

@@ -49,11 +49,16 @@ public class ConfigurationPage extends CommonNetRevealPage<ConfigurationPage> {
     public List<String> getTabularViewFields() {
         waits.waitForElementVisibility(dataSourcesTableBody);
         List<String> tabularViewFields = new LinkedList<>();
+        dataSourcesTableBody.findElements(By.xpath(".//tr[not(contains(@id, 'Header')) and "
+                + "td[contains(@class,'tabular_')]/input[@value='Y']]/td[contains(@class, 'field_name')]"))
+                .forEach(element -> tabularViewFields.add(element.getText()));
         while (utils.isElementPresent(nextButton)) {
+            nextButton.click();
+            waitProcessingToFinish();
+            waits.waitForElementVisibility(dataSourcesTableBody);
             dataSourcesTableBody.findElements(By.xpath(".//tr[not(contains(@id, 'Header')) and "
                     + "td[contains(@class,'tabular_')]/input[@value='Y']]/td[contains(@class, 'field_name')]"))
                     .forEach(element -> tabularViewFields.add(element.getText()));
-            nextButton.click();
         }
         return tabularViewFields;
     }

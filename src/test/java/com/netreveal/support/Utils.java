@@ -83,7 +83,7 @@ public class Utils extends BasePage<Utils> {
         int columnIndex = 0;
         HashMap<String, String> row = new HashMap<>();
         for (WebElement tableCell : tableRow.findElements(By.tagName("td"))) {
-            row.put(columnNames.get(columnIndex), tableCell.getText());
+            row.put(columnNames.get(columnIndex), tableCell.getText().trim());
             columnIndex += 1;
         }
         return row;

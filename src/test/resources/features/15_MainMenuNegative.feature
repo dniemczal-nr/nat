@@ -1544,7 +1544,6 @@ Feature: 15 Main Menu Negative
       | WLM Reporting GB group | My Work                                    |
       | WLM Reporting GB group | Group Work                                 |
       | WLM Reporting GB group | Back Office                                |
-      | WLM Reporting GB group | Dashboards                                 |
       | WLM Reporting GB group | Administration                             |
       | WLM Reporting GB group | Application Builder                        |
       | WLM Reporting GB group | Workflow Configurator                      |
@@ -1570,7 +1569,6 @@ Feature: 15 Main Menu Negative
       | WLM Reporting Administration Nordea Group | My Work                                    |
       | WLM Reporting Administration Nordea Group | Group Work                                 |
       | WLM Reporting Administration Nordea Group | Back Office                                |
-      | WLM Reporting Administration Nordea Group | Dashboards                                 |
       | WLM Reporting Administration Nordea Group | Administration                             |
       | WLM Reporting Administration Nordea Group | Application Builder                        |
       | WLM Reporting Administration Nordea Group | Workflow Configurator                      |
@@ -1591,7 +1589,6 @@ Feature: 15 Main Menu Negative
       | WLM Reporting Administration Nordic Group | My Work                                    |
       | WLM Reporting Administration Nordic Group | Group Work                                 |
       | WLM Reporting Administration Nordic Group | Back Office                                |
-      | WLM Reporting Administration Nordic Group | Dashboards                                 |
       | WLM Reporting Administration Nordic Group | Administration                             |
       | WLM Reporting Administration Nordic Group | Application Builder                        |
       | WLM Reporting Administration Nordic Group | Workflow Configurator                      |

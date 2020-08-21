@@ -1060,7 +1060,6 @@ Feature: 7 Open each item from menu
       | WLM Reporting Administration Nordea Group | Command And Control->Import Configuration    | Import Configuration                          |
       | WLM Reporting Administration Nordea Group | Command And Control->Report Builder          | Report Builder                                |
       | WLM Reporting Administration Nordea Group | Command And Control->Metric Jobs             | Metric Populator Jobs                         |
-      | WLM Reporting Administration Nordea Group | Command And Control->Reload Configuration    |                                               |
 
   @EBE000320-2287
   @EBE000320-2287UC4
@@ -1078,7 +1077,6 @@ Feature: 7 Open each item from menu
       | WLM Reporting Administration Nordic Group | Command And Control->Import Configuration    | Import Configuration                          |
       | WLM Reporting Administration Nordic Group | Command And Control->Report Builder          | Report Builder                                |
       | WLM Reporting Administration Nordic Group | Command And Control->Metric Jobs             | Metric Populator Jobs                         |
-      | WLM Reporting Administration Nordic Group | Command And Control->Reload Configuration    |                                               |
 
   @ignore
   @7-3

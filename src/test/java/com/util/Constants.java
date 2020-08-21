@@ -168,6 +168,16 @@ public class Constants {
     public static final String sUserWlmAlertInvestigationAdministratorPassword =
             "userWlmAlertInvestigationAdministratorPassword";
     public static final String sUserDataDefaultPassword = "userDataDefaultPassword";
+    public static final String sUserDataWlmReportingGbUsername = "userDataWlmReportingGbUsername";
+    public static final String sUserDataWlmReportingGbPassword = "userDataWlmReportingGbPassword";
+    public static final String sUserDataWlmReportingAdministrationNordeaGroupUsername
+            = "userDataWlmReportingAdministrationNordeaGroupUsername";
+    public static final String sUserDataWlmReportingAdministrationNordeaGroupPassword =
+            "userDataWlmReportingAdministrationNordeaGroupPassword";
+    public static final String sUserDataWlmReportingAdministrationNordicGroupUsername
+            = "userDataWlmReportingAdministrationNordicGroupUsername";
+    public static final String sUserDataWlmReportingAdministrationNordicGroupPassword =
+            "userDataWlmReportingAdministrationNordicGroupPassword";
 
     public static final String sQueriesPath = "/com/netreveal/support/queries/";
     public static final String sMqUsername = "MqUsername";
