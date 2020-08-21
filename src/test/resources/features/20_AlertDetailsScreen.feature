@@ -348,22 +348,22 @@ Feature: 20 Alert Details Screen
     Examples:
       | User Role        | Status    | Field       | NewValue |
       | AML Investigator | Triage    | Description | Test01   |
-#      | AML Investigator | Escalated | Description | Test01   |
-#      | AML Investigator | Linked    | Description | Test01   |
-#  @EBE000320-1036
-#  @EBE000320-1923
-#    Examples:
-#      | User Role      | Status    | Field       | NewValue |
-#      | AML Supervisor | Triage    | Description | Test01   |
-#      | AML Supervisor | Escalated | Description | Test01   |
-#      | AML Supervisor | Linked    | Description | Test01   |
-#  @EBE000320-1036
-#  @EBE000320-1922
-#    Examples:
-#      | User Role      | Status    | Field       | NewValue |
-#      | Group CRO Role | Triage    | Description | Test01   |
-#      | Group CRO Role | Escalated | Description | Test01   |
-#      | Group CRO Role | Linked    | Description | Test01   |
+      | AML Investigator | Escalated | Description | Test01   |
+      | AML Investigator | Linked    | Description | Test01   |
+  @EBE000320-1036
+  @EBE000320-1923
+    Examples:
+      | User Role      | Status    | Field       | NewValue |
+      | AML Supervisor | Triage    | Description | Test01   |
+      | AML Supervisor | Escalated | Description | Test01   |
+      | AML Supervisor | Linked    | Description | Test01   |
+  @EBE000320-1036
+  @EBE000320-1922
+    Examples:
+      | User Role      | Status    | Field       | NewValue |
+      | Group CRO Role | Triage    | Description | Test01   |
+      | Group CRO Role | Escalated | Description | Test01   |
+      | Group CRO Role | Linked    | Description | Test01   |
 
   @ignore
   @P2
