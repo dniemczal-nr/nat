@@ -791,11 +791,18 @@ public class Queries {
     public static List<Map<String, String>> getReportMaps(Map<String, String> parameters) throws SQLException {
         String strSelect = getReportQuery(parameters);
         System.out.println(strSelect);
+        List<Map<String, String>> result;
         try (Connection connection = DatabaseConnection.getConnection()) {
             Statement stmt = connection.createStatement();
             ResultSet resultSet = stmt.executeQuery(strSelect);
-            return resultSetToMaps(resultSet);
+            result = resultSetToMaps(resultSet);
         }
+        for (Map<String, String> row : result) {
+            if (row.get("ORIGIN") != null) {
+                row.put("ORIGIN", row.get("ORIGIN").replaceFirst(".*\\.origin\\.", "").replace("."," "));
+            }
+        }
+        return result;
     }
 
     private static String getReportQuery(Map<String, String> parameters) {

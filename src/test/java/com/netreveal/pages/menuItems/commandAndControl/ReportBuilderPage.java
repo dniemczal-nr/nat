@@ -11,6 +11,7 @@ import org.testng.asserts.SoftAssert;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 import static com.netreveal.support.ScenarioDataContainer.Property.reportBuilder;
 
@@ -152,13 +153,24 @@ public class ReportBuilderPage extends CommonNetRevealPage<ReportBuilderPage> {
             boolean found = false;
             String currentSeries = row.get(rb.getSeries());
             for (Map<String, String> dbRow : dbMaps) {
+                String rowValue = Optional.ofNullable(row.get(dbRow.get(rb.getXAxis().toUpperCase())))
+                        .orElse(row.get(rb.getYAxis()));
                 if (currentSeries.equalsIgnoreCase("Total")) {
                     found = true;
                     break;
                 }
-                if (dbRow.get(rb.getSeries().toUpperCase().replace(" ", "_")).equalsIgnoreCase(currentSeries)) {
+                if (currentSeries.equalsIgnoreCase("none") || currentSeries.contains("No")) {
+                    if (dbRow.get(rb.getSeries().toUpperCase().replace(" ", "_")) == null) {
+                        found = true;
+                        sa.assertEquals(rowValue, dbRow.get("MEASURE"), String
+                                .format("Assertion failed on series:%s, xAxis: %s", currentSeries, rb.getXAxis()));
+                    }
+                    continue;
+                }
+                if (Optional.ofNullable(dbRow.get(rb.getSeries().toUpperCase().replace(" ", "_")))
+                        .orElse("").equalsIgnoreCase(currentSeries)) {
                     found = true;
-                    sa.assertEquals(row.get(dbRow.get(rb.getXAxis().toUpperCase())), dbRow.get("MEASURE"),
+                    sa.assertEquals(rowValue, dbRow.get("MEASURE"),
                             String.format("Assertion failed on series:%s, xAxis: %s", currentSeries, rb.getXAxis()));
                 }
             }
