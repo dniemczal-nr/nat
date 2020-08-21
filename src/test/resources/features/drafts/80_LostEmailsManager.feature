@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@76-15-h-negative" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=iedc1nkmdevv0732 -Dheadless=true
+#mvn clean verify -Dtags="@80" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=iedc1nkmdevv0732 -Dheadless=true
 #mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@XX-11" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.247
 
 @LostEmailsManager
@@ -6,13 +6,14 @@
 @ignore
 @NetReveal
 @P2
+@80
 
 Feature: Tests for Lost Emails Manager - new feature
 
   Background:
     Given I open NetReveal Environment
 
-  @78-1
+  @80-1
   Scenario: Veryfing if user with correct permission can access Group Work -> Lost Email Manager screen
     When I log into NetReveal as "qa_lost_emails_manager_1"
     And I am on Main Menu
@@ -22,7 +23,7 @@ Feature: Tests for Lost Emails Manager - new feature
     And I am on Main Menu
     And I log out
 
-  @78-2
+  @80-2
   Scenario: Veryfing if user with incorrect permission cannot access Group Work -> Lost Email Manager screen
     When I log into NetReveal as "qa_lost_emails_l2_investigator_1a"
     And I am on Main Menu
@@ -30,9 +31,9 @@ Feature: Tests for Lost Emails Manager - new feature
     And I am on Main Menu
     And I log out
 
-  @78-3a-h
+  @80-3a-h
   Scenario: Sending e-mail by performing Request Transaction Information workflow
-    #dodac dla ponizszego uzytkownika jakis e-mail ktory mozna zweryfikowac w @78-1a, np. @78-1a@test.norkom
+    #dodac dla ponizszego uzytkownika jakis e-mail ktory mozna zweryfikowac w @80-1a, np. @80-1a@test.norkom
     When I log into NetReveal as "qa_lost_emails_l2_investigator_1a"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -65,7 +66,7 @@ Feature: Tests for Lost Emails Manager - new feature
     And I am on Main Menu
     And I log out
 
-  @78-3a
+  @80-3a
   Scenario: Linking lost e-mail without attachments to the alert in status Active
     When I log into NetReveal as "qa_lost_emails_manager_1"
     And I am on Main Menu
@@ -92,9 +93,9 @@ Feature: Tests for Lost Emails Manager - new feature
     And I am on Main Menu
     And I log out
 
-  @78-3b-h
+  @80-3b-h
   Scenario: Sending e-mail by performing Request Transaction Information workflow
-    #dodac dla ponizszego uzytkownika jakis e-mail ktory mozna zweryfikowac w @78-1b, np. @78-1b@test.norkom
+    #dodac dla ponizszego uzytkownika jakis e-mail ktory mozna zweryfikowac w @80-1b, np. @80-1b@test.norkom
     When I log into NetReveal as "qa_lost_emails_l2_investigator_1b"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -123,7 +124,7 @@ Feature: Tests for Lost Emails Manager - new feature
     And I am on Main Menu
     And I log out
 
-  @78-3b
+  @80-3b
   Scenario: Linking lost e-mail without attachments to the alert in status Inactive
     When I log into NetReveal as "qa_lost_emails_manager_1"
     And I am on Main Menu
@@ -150,7 +151,7 @@ Feature: Tests for Lost Emails Manager - new feature
     And I am on Main Menu
     And I log out
 
-  @78-4
+  @80-4
   Scenario: Linking lost e-mail with attachments to the alert in status Active
     When I log into NetReveal as "qa_lost_emails_manager_1"
     And I am on Main Menu
@@ -179,7 +180,7 @@ Feature: Tests for Lost Emails Manager - new feature
     And I am on Main Menu
     And I log out
 
-  @78-5
+  @80-5
   Scenario: Verifying the content of Lost Emails Manager screen
     When I log into NetReveal as "qa_lost_emails_manager_1"
     And I am on Main Menu
@@ -192,9 +193,9 @@ Feature: Tests for Lost Emails Manager - new feature
     And I am on Main Menu
     And I log out
 
-  @78-6
+  @80-6
   Scenario: Verifying if email form has not editable subject
-    #dodac dla ponizszego uzytkownika jakis e-mail ktory mozna zweryfikowac w @78-1a, np. @78-1a@test.norkom
+    #dodac dla ponizszego uzytkownika jakis e-mail ktory mozna zweryfikowac w @80-1a, np. @80-1a@test.norkom
     When I log into NetReveal as "qa_lost_emails_l2_investigator_1a"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -220,7 +221,7 @@ Feature: Tests for Lost Emails Manager - new feature
     And I am on Main Menu
     And I log out
 
-  @78-7
+  @80-7
   Scenario Outline: Verifying if user with correct permission can access only L2 and L3 alerts but with no permissions to actions on Alert Details screen
     When I log into NetReveal as "qa_lost_emails_manager_1"
     And I am on Main Menu
@@ -246,7 +247,7 @@ Feature: Tests for Lost Emails Manager - new feature
       | L2 Pending |
       | L3 Pending |
 
-  @78-8
+  @80-8
   Scenario Outline: 60-13 Verify that the Lost Emails Manager related groups contains all required roles
     When I log into NetReveal as "admin"
     And I am on Main Menu

@@ -428,7 +428,7 @@ Feature: 76 Tasks and notifications new features
     And I open menu item: "My Work->My Notifications->Inbox"
     And I wait here for until new minute starts on Common NetReveal screen
     And I refresh page
-    Then I assert that there is notification with title "Reminder test 15 minutes Test 2" on My Notifications screen
+    Then I assert that there is notification with title "Reminder test 15 minutes" on My Notifications screen
     And I am on Main Menu
     And I log out
 
