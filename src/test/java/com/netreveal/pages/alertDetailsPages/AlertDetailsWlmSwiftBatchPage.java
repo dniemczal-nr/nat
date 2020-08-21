@@ -171,7 +171,7 @@ public class AlertDetailsWlmSwiftBatchPage extends AlertDetailsPage<AlertDetails
             default:
                 throw new IllegalArgumentException();
         }
-        waitForProcessingToFinish();
+        utils.waitForTableProcessingToFinish();
     }
 
     @Override
