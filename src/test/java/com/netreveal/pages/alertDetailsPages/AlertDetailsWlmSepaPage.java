@@ -78,8 +78,8 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
     }
 
     public List<String> getListOfOutcomeSectionButtons() {
-        return outcomeSection.findElements(By.xpath(".//span[not(contains(@class, 'pair'))]")).
-                stream().map(WebElement::getText).collect(Collectors.toList());
+        return outcomeSection.findElements(By.xpath(".//span[not(contains(@class, 'pair'))]"))
+                .stream().map(WebElement::getText).collect(Collectors.toList());
     }
 
     public List<WebElement> getListOfOutcomeSectionTextareas() {

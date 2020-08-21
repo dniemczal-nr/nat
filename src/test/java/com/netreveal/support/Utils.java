@@ -512,7 +512,7 @@ public class Utils extends BasePage<Utils> {
     }
 
     public void waitForTableProcessingToFinish() {
-        String tableProcessing = ".//div[contains(@class, \"dataTables_processing\")]";
+        String tableProcessing = ".//div[contains(@class, 'dataTables_processing')]";
         try {
             waits.waitForElementVisibility(By.xpath(tableProcessing), 15);
             waits.waitForElementInvisibility(By.xpath(tableProcessing));

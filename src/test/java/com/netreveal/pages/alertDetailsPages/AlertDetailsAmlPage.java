@@ -117,13 +117,13 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
         waits.waitForElementVisibility(timePeriodFilter);
         timePeriodFilter.clear();
         timePeriodFilter.sendKeys(timePeriod);
-        waitForProcessingToFinish();
+        utils.waitForTableProcessingToFinish();
         scenarioNameFilter.clear();
         scenarioNameFilter.sendKeys(scenarioName);
-        waitForProcessingToFinish();
+        utils.waitForTableProcessingToFinish();
         accountIdFilter.clear();
         accountIdFilter.sendKeys(accountId);
-        waitForProcessingToFinish();
+        utils.waitForTableProcessingToFinish();
     }
 
     public void clickOnTheFirstContributingTransactionsView() {
@@ -256,7 +256,7 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
             default:
                 throw new IllegalArgumentException();
         }
-        waitForProcessingToFinish();
+        utils.waitForTableProcessingToFinish();
     }
 
     @Override
