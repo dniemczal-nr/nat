@@ -1555,7 +1555,7 @@ Feature: 15 Main Menu Negative
       | International Units Investigator GB group | Administration->Config Management                    |
       | International Units Investigator GB group | Administration->Batch Process Monitor                |
 
-  @EBE000320-2355
+  @EBE000320-2288
   @CplAdministrator
     Examples:
       | User Role         | Menu Item              |

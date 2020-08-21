@@ -20,6 +20,7 @@ import com.netreveal.pages.menuItems.watchlistManager.*;
 import com.netreveal.pages.userPages.UserDetailsPage;
 import com.netreveal.pages.userPages.UserGroupDetailsPage;
 import com.netreveal.pages.userPages.UserRoleDetailsPage;
+import com.netreveal.pages.workflowsRelatedPages.CancelledPaymentListEntry;
 import com.netreveal.pages.workflowsRelatedPages.EimApproveDisclosurePage;
 import com.netreveal.pages.workflowsRelatedPages.EimDeclineDisclosurePage;
 import com.netreveal.pages.workflowsRelatedPages.EimSubmitDisclosureForReworkPage;
@@ -67,6 +68,7 @@ public class StepDefs {
     private AllScreeningBatchesPage allScreeningBatchesPage;
     private AmlScenarioManagerPage amlScenarioManagerPage;
     private BatchProcessingPage batchProcessingPage;
+    private CancelledPaymentListEntry cancelledPaymentListEntry;
     private CaseAuditLogPage caseAuditLogPage;
     private CaseDetailsAmlPage caseDetailsAmlPage;
     private CaseDetailsPage caseDetailsPage;
@@ -3961,13 +3963,6 @@ public class StepDefs {
         cplRequestsPage.filterRequestsByColumnAndValue(columnName, filterValue);
     }
 
-    @When("^I select the \"(.*)\" visible request on CPL Requests screen and save its ID$")
-    public void iSelectTheVisibleRequestOnCplRequestsScreenAndSaveItsId(int rowNumber) {
-        cplRequestsPage = CplRequestsPage.initCplRequestsPage();
-        cplRequestsPage.selectRequestInRow(rowNumber);
-        cplRequestsPage.saveRequestsIdInRow(rowNumber);
-    }
-
     @When("^I perform \"(.*)\" action on CPL Requests screen$")
     public void iPerformActionOnCplRequestsScreen(String actionButton) {
         cplRequestsPage = CplRequestsPage.initCplRequestsPage();
@@ -3993,19 +3988,6 @@ public class StepDefs {
                 cplRequestsPage.scenarioDataContainer.getValue(requestId));
     }
 
-    @When("^I select request in the \"(.*)\" row on CPL Requests screen and save its ID$")
-    public void iSelectRequestInTheRowOnCplRequestsScreenAndSaveItsId(int rowNumber) {
-        cplRequestsPage = CplRequestsPage.initCplRequestsPage();
-        cplRequestsPage.selectRequestInRow(rowNumber);
-        cplRequestsPage.saveRequestsIdInRow(rowNumber);
-    }
-
-    @When("^I select request in the \"(.*)\" row on CPL Requests screen$")
-    public void iSelectRequestInTheRowOnCplRequestsScreen(int rowNumber) {
-        cplRequestsPage = CplRequestsPage.initCplRequestsPage();
-        cplRequestsPage.selectRequestInRow(rowNumber);
-    }
-
     @Then("^I assert that request in the \"(.*)\" row has \"(.*)\" in \"(.*)\" column on CPL Requests screen$")
     public void iAssertThatRequestInTheRowHasInColumnOnCplRequestsScreen(int rowNumber, String columnValue,
                                                                          String columnName) {
@@ -4016,5 +3998,36 @@ public class StepDefs {
     @Then("^Input Data box contains correctly processed \"(.*)\" on Add Payment to CPL screen$")
     public void inputDataBoxContainsCorrectlyProcessedOnAddPaymentToCplScreen(String message) {
         assertThat(addPaymentToCplPage.getInputDataBoxText().contains(message));
+    }
+
+    @Then("^I assert that the following values are present in the Status dropdown on CPL Requests screen:$")
+    public void iAssertThatTheFollowingValuesArePresentInTheStatusDropdownOnCplRequestsScreen(DataTable dataTable) {
+        List<String> statusList = dataTable.asList(String.class);
+        cplRequestsPage = CplRequestsPage.initCplRequestsPage();
+        assertThat(cplRequestsPage.getNumberOfElementsFromStatusDropdown()).isEqualTo(statusList.size());
+        for (String status : statusList) {
+            cplRequestsPage.chooseElementFromStatusDropdown(status);
+        }
+    }
+
+    @Then("^I assert that following columns are visible in the results table on CPL Requests screen:$")
+    public void iAssertThatFollowingColumnsAreVisibleInTheResultsTableOnCplRequestsScreen(DataTable dataTable) {
+        List<String> columnList = dataTable.asList(String.class);
+        cplRequestsPage = CplRequestsPage.initCplRequestsPage();
+        List<String> actualColumnList = cplRequestsPage.getListOfSelectedRequestsTableColumns();
+        assertThat(actualColumnList.size()).isEqualTo(columnList.size());
+        assertThat(actualColumnList).containsAllIn(columnList);
+    }
+
+    @When("^I open request in the \"(.*)\" row on by clicking on its ID on CPL Requests screen$")
+    public void iOpenRequestInTheRowOnByClickingOnItsIDOnCPLRequestsScreen(int rowNumber) {
+        cplRequestsPage = CplRequestsPage.initCplRequestsPage();
+        cplRequestsPage.openRequestInRow(rowNumber);
+    }
+
+    @When("^I perform \"(.*)\" key action on Cancelled Payment List Entry screen$")
+    public void iPerformKeyActionOnCancelledPaymentListEntryScreen(String actionButton) {
+        cancelledPaymentListEntry = CancelledPaymentListEntry.initCancelledPaymentListEntry();
+        cancelledPaymentListEntry.perfomAction(actionButton);
     }
 }

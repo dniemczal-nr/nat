@@ -520,7 +520,7 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
-    public void maximiseParentSection(WebElement element){
+    public void maximiseParentSection(WebElement element) {
         WebElement minMaxButton = element.findElement(By.xpath(".//ancestor::div//a[@class='minMaxButton']"));
         if (isElementPresent(minMaxButton) && minMaxButton.getAttribute("title").equals("Maximise")) {
             minMaxButton.click();
@@ -688,7 +688,7 @@ public class Utils extends BasePage<Utils> {
     }
 
     public List<String> getListOfTableColumns(WebElement tableWithoutBody) {
-        return tableWithoutBody.findElements(By.xpath(".//th"))
+        return tableWithoutBody.findElements(By.xpath(".//th//div"))
                 .stream()
                 .map(WebElement::getText)
                 .collect(Collectors.toList());
@@ -697,5 +697,11 @@ public class Utils extends BasePage<Utils> {
     public boolean isButtonDisabled(String buttonName) {
         return isElementPresent(By.xpath("//span[text()='" + buttonName + "']/ancestor::a[contains(@class,'disabled')] "
                 + "| //a[text()='" + buttonName + "'][contains(@class,'disabled')]"));
+    }
+
+    public boolean isColumnPresentInSelectedRequestsTable(WebElement table, String columnName) {
+        waits.waitForElementVisibility(table);
+        return isElementPresent(By.xpath("//div[contains(@id, 'interactiveListTable')]"
+                + "//th//div[text()='" + columnName + "']"));
     }
 }

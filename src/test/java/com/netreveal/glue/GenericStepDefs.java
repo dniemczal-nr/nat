@@ -44,8 +44,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("^I log into application by login: \"(.*)\" and password: \"(.*)\"$")
     public void iLogIntoApplicationByLoginAndPassword(String login, String password) throws Throwable {
-        driver.findElement(By.id("username")).sendKeys(utils.getOrConvertValue(login));
-        driver.findElement(By.id("password")).sendKeys(utils.getOrConvertValue(password));
+        driver.findElement(By.id("username")).sendKeys(login);
+        driver.findElement(By.id("password")).sendKeys(password);
         driver.findElement(By.id("loginButton")).click();
     }
 
@@ -422,7 +422,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         List<String> fileNames = dataTable.asList(String.class);
         SvnClient svnClient = new SvnClient();
         Utils utils = new Utils();
-        for (String filename: fileNames) {
+        for (String filename : fileNames) {
             utils.putMsgToQueue(qName, svnClient.getMessageFromFileFromSvn(filename));
         }
     }
@@ -451,5 +451,19 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iAssertThatButtonIsDisabled(String buttonName) {
         Utils utils = new Utils();
         assertThat(utils.isButtonDisabled(buttonName)).isTrue();
+    }
+
+    @Then("^I assert that \"(.*)\" button is not present in \"(.*)\" section$")
+    public void iAssertThatButtonIsNotPresent(String buttonCaption, String sectionCaption) {
+        WebElement section = driver.findElement(By.xpath("//a[text()=\"" + sectionCaption + "\"]//ancestor::div"));
+        String buttonXpath = ".//span[text()='" + buttonCaption + "'] | //a[text()='" + buttonCaption + "']";
+        assertThat(utils.isElementPresent(section.findElement(By.xpath(buttonXpath)))).isFalse();
+    }
+
+    @Then("^I assert that \"(.*)\" button is present in \"(.*)\" section$")
+    public void iAssertThatButtonIsPresent(String buttonCaption, String sectionCaption) {
+        WebElement section = driver.findElement(By.xpath("//a[text()=\"" + sectionCaption + "\"]//ancestor::div"));
+        String buttonXpath = ".//span[text()='" + buttonCaption + "'] | //a[text()='" + buttonCaption + "']";
+        assertThat(utils.isElementPresent(section.findElement(By.xpath(buttonXpath)))).isTrue();
     }
 }

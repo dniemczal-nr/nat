@@ -2952,10 +2952,11 @@ Feature: 20 Alert Details Screen
     Then I assert that I see an error or warning message
     When I add "<Comment>" and click Save on EIM Action Comment screen
     Then I assert that I do not see any error or warning message
-#    When I am on Main Menu
-#    And I open menu item: "Watchlist Manager->CPL Requests"
-#    Then I assert that previously requested alert has "New" in "Status" column on the list on CPL Requests screen
-#    And I assert that previously requested alert has <Comment> in "Comment" column on the list on CPL Requests screen
+    When I am on Main Menu
+    And I open menu item: "Watchlist Manager->CPL Requests"
+    And I search for requests with "New" status on CPL Requests screen
+    And I filter requests by "Comment" column with "<Comment>" value on CPL Requests screen
+    Then I assert that I see at least one request in Selected Requests table on CPL Requests screen
     And I am on Main Menu
     And I log out
 
@@ -2992,11 +2993,12 @@ Feature: 20 Alert Details Screen
   @Functional
   @Positive
   @EBE000320-2288
-  Scenario: 20-62 Verify that when a match is on the Cancelled Payments List, the Watch Record Information Entry section changes
-  into the Originally Cancelled Payment section that contains the original message in a parsed field format and the original comment
+  Scenario: 20-62 Verify that Originally Cancelled Payment section that contains the original message in a parsed field format and the original comment
     When I log into NetReveal as "admin"
     And I am on Main Menu
 
 
     And I am on Main Menu
     And I log out
+
+#  when a match is on the Cancelled Payments List, the Watch Record Information Entry section changes into the Cancelled Payment section

@@ -38,19 +38,19 @@ Feature: 78 Add Payment to CPL
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->CPL Requests"
     And I search for requests with "<Status before>" status on CPL Requests screen
-    And I select request in the "1" row on CPL Requests screen
-    And I perform "<Action>" action on CPL Requests screen
-    Then I assert that original message is present and that its values are correctly mapped into CPL list items on CPL Requests screen
-    And I assert that comment "<Request comment>" from a requestor is present on CPL Requests screen
+    And I open request in the "1" row on by clicking on its ID on CPL Requests screen
+    And I perform "<Action>" action on Cancelled Payment List Entry screen
+    Then I assert that original message is correctly mapped into CPL list items on Cancelled Payment List Entry screen
+    And I assert that comment "<Request comment>" from a requestor is present on Cancelled Payment List Entry screen
     And I assert that I see an error or warning message
     And I assert that request in the "1" row has "<Status after>" in "Status" column on CPL Requests screen
     And I am on Main Menu
     And I log out
 
     Examples:
-      | User role 1       | Request comment                 | Request message | User role 2       | Action     | Status before | Status after |
-      | CPL Requestor     | AutoTestCplRequestorComment     | message01       | CPL Administrator | Add to CPL | New           | Added to CPL |
-      | CPL Administrator | AutoTestCplAdministratorComment | message02       | CPL Administrator | Add to CPL | New           | Added to CPL |
+      | User role 1       | Request comment                 | Request message | User role 2       | Action | Status before | Status after |
+      | CPL Requestor     | AutoTestCplRequestorComment     | message01       | CPL Administrator | Add    | New           | Added to CPL |
+      | CPL Administrator | AutoTestCplAdministratorComment | message02       | CPL Administrator | Add    | New           | Added to CPL |
 
 #  "Add" screen - verify that the original message is present and that its values are correctly mapped into CPL list items.
 #  "Add" screen - verify that a comment from a requestor is present.

@@ -1163,20 +1163,21 @@ Feature: 7 Open each item from menu
       | International Units Investigator GB group | My Work->My Delegated Tasks->Weekly View     | EIM: My Delegated Tasks                       |
       | International Units Investigator GB group | My Work->My Delegated Tasks->Overdue         | EIM: My Delegated Tasks                       |
 
-  @EBE000320-2355
+  @EBE000320-2288
   @CplRequestor
     Examples:
-      | User          | Page                                  | Title              |
-      | CPL Requestor | Watchlist Manager->CPL Requests       |                    |
-      | CPL Requestor | Watchlist Manager->Add Payment to CPL |                    |
-      | CPL Requestor | Group Work->All Alerts                | EIM: Search Alerts |
+      | User          | Page                                  | Title                 |
+      | CPL Requestor | Watchlist Manager->CPL Requests       | CPL Requests          |
+      | CPL Requestor | Watchlist Manager->Add Payment to CPL | Request Adding to CPL |
+      | CPL Requestor | Group Work->All Alerts                | EIM: Search Alerts    |
 
-  @EBE000320-2355
+  @EBE000320-2288
   @CplAdministrator
     Examples:
-      | User              | Page                                  | Title |
-      | CPL Administrator | Watchlist Manager->CPL Requests       |       |
-      | CPL Administrator | Watchlist Manager->Add Payment to CPL |       |
+      | User              | Page                                  | Title                 |
+      | CPL Administrator | Watchlist Manager->CPL Requests       | CPL Requests          |
+      | CPL Administrator | Watchlist Manager->Add Payment to CPL | Request Adding to CPL |
+
 
   @ignore
   @7-3

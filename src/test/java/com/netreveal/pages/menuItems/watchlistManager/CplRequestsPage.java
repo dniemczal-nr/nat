@@ -5,7 +5,9 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
-import static com.netreveal.support.ScenarioDataContainer.Property.*;
+import java.util.List;
+
+import static com.netreveal.support.ScenarioDataContainer.Property.requestId;
 
 public class CplRequestsPage extends CommonNetRevealPage<CplRequestsPage> {
 
@@ -17,12 +19,6 @@ public class CplRequestsPage extends CommonNetRevealPage<CplRequestsPage> {
 
     @FindBy(xpath = "//span[text()='Clear']")
     private WebElement clearButton;
-
-    @FindBy(xpath = "//span[text()='Reject']")
-    private WebElement rejectButton;
-
-    @FindBy(xpath = "//span[text()='Add']")
-    private WebElement addButton;
 
     @FindBy(xpath = "//div[contains(@id, 'SearchResults') and ('interactiveListTable')]//tbody")
     private WebElement selectedRequestsTableBody;
@@ -43,10 +39,8 @@ public class CplRequestsPage extends CommonNetRevealPage<CplRequestsPage> {
         return new CplRequestsPage().get();
     }
 
-    public boolean isColumnPresentInSelectedRequestsTable(String columnName) {
-        waits.waitForElementVisibility(selectedRequestsTableBody);
-        return utils.isElementPresent(By.xpath("//div[contains(@id, 'SearchResults') and ('interactiveListTable')]"
-                + "//th//div[text()='" + columnName + "']"));
+    public List<String> getListOfSelectedRequestsTableColumns() {
+        return utils.getListOfTableColumns(selectedRequestsTable);
     }
 
     public void searchCplRequestsByStatus(String status) {
@@ -63,7 +57,7 @@ public class CplRequestsPage extends CommonNetRevealPage<CplRequestsPage> {
     }
 
     /**
-    x
+     * x
      */
     public void sortRequests(String columnName, String ascOrDesc) {
         waits.waitForElementVisibility(selectedRequestsTableBody);
@@ -90,13 +84,10 @@ public class CplRequestsPage extends CommonNetRevealPage<CplRequestsPage> {
         utils.waitForTableProcessingToFinish();
     }
 
-    public void selectRequestInRow(int rowNumber) {
+    public void openRequestInRow(int rowNumber) {
+        waits.waitForElementVisibility(selectedRequestsTableBody);
         waits.waitForElementToBeClickableAndClick(selectedRequestsTableBody.findElement(By.xpath(".//tr[" + rowNumber
-                + "]//td[1]")));
-    }
-
-    public void selectAllVisibleRequests() {
-        waits.waitForElementToBeClickableAndClick(checkAllRequests);
+                + "]//td[3]/a")));
     }
 
     public boolean isAtLeastOneRequestVisible() {
@@ -121,5 +112,13 @@ public class CplRequestsPage extends CommonNetRevealPage<CplRequestsPage> {
                 ".//tr[" + rowNumber + "]//td[" + columnIndex + "]"));
         System.out.println(cell.getText());
         return cell.getText();
+    }
+
+    public void chooseElementFromStatusDropdown(String value) {
+        utils.selectElementByVisibleText(statusDropdown, value);
+    }
+
+    public int getNumberOfElementsFromStatusDropdown() {
+        return utils.getNumberOfDropdownElements(statusDropdown);
     }
 }
