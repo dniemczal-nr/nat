@@ -87,11 +87,17 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
 
     public abstract String getAssignedToValue();
 
+    public abstract int getNumberOfMatches();
+
     public abstract void openTab(String tabName);
 
     public abstract void maximizeSection(String section);
 
     public abstract void openAlertsCase();
+
+    public abstract void pickWatchlistEntry(int rowNumber);
+
+    public abstract void setOutcome(String outcome, String comment);
 
     public void saveAlertsId() {
         scenarioDataContainer.putValue(alertId, getAlertsId());

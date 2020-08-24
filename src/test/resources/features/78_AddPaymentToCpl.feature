@@ -39,13 +39,14 @@ Feature: 78 Add Payment to CPL
     And I open menu item: "Watchlist Manager->CPL Requests"
     And I search for requests with "<Status before>" status on CPL Requests screen
     And I open request in the "1" row on by clicking on its ID on CPL Requests screen
-    And I perform "<Action>" action on Cancelled Payment List Entry screen
+    And I perform "<Action>" key action on Cancelled Payment List Entry screen
     Then I assert that original message is correctly mapped into CPL list items on Cancelled Payment List Entry screen
     And I assert that comment "<Request comment>" from a requestor is present on Cancelled Payment List Entry screen
     And I assert that I see an error or warning message
     And I assert that request in the "1" row has "<Status after>" in "Status" column on CPL Requests screen
     And I am on Main Menu
     And I log out
+    #not developed yet
 
     Examples:
       | User role 1       | Request comment                 | Request message | User role 2       | Action | Status before | Status after |

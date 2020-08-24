@@ -34,6 +34,24 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
     @FindBy(xpath = "//div[contains(@id, 'AllMatches') and contains(@id, 'interactiveListTable')]")
     private WebElement allMatchesTable;
 
+    @FindBy(xpath = "//div[contains(@id, 'AllMatches') and contains(@id, 'interactiveListTable')]//tbody")
+    private WebElement allMatchesTableBody;
+
+    @FindBy(id = "WLM_AllMatchesOutcome_Popup")
+    private WebElement outcomePopup;
+
+    @FindBy(xpath = "//textarea[contains(@id,'Outcome_Description')]")
+    private WebElement outcomeTextBox;
+
+    @FindBy(xpath = "//span[contains(@id,\"AllMatches\")][text()=\"Outcome\"]")
+    private WebElement outcomeButton;
+
+    @FindBy(xpath = "//select[@name =\"MATCH_OUTCOME\"]")
+    private WebElement outcomeDropdown;
+
+    @FindBy(xpath = "//span[contains(@id,\"AllMatches\")][text()=\"Save\"]")
+    private WebElement outcomeSaveButton;
+
     public static AlertDetailsWlmSepaPage initAlertDetailsWlmSepaPage() {
         return new AlertDetailsWlmSepaPage().get();
     }
@@ -141,5 +159,26 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
 
     @Override
     public void openAlertsCase() {
+    }
+
+    @Override
+    public void setOutcome(String outcome, String comment) {
+        waits.waitForElementToBeClickableAndClick(outcomeDropdown);
+        utils.selectElementByPartOfVisibleText(outcomeDropdown, outcome);
+        utils.fillTextField(outcomeTextBox, comment);
+        waits.waitForElementToBeClickableAndClick(outcomeSaveButton);
+    }
+
+    @Override
+    public void pickWatchlistEntry(int rowNumber) {
+        waits.waitForElementVisibility(allMatchesTableBody);
+        List<WebElement> watchlistEntriesIds = allMatchesTableBody.findElements(By.xpath(".//tr//td"
+                + "[contains(@class, \"MATCH_ROW_ID\")]/a"));
+        waits.waitForElementToBeClickableAndClick(watchlistEntriesIds.get(rowNumber));
+    }
+
+    @Override
+    public int getNumberOfMatches() {
+        return allMatchesTableBody.findElements(By.tagName("tr")).size();
     }
 }

@@ -24,11 +24,14 @@ public class EimActionCommentPage extends CommonNetRevealPage<EimActionCommentPa
     @FindBy(xpath = "//textarea[contains(@id,'Comment')]")
     private WebElement commentField;
 
-    @FindBy(xpath = "//span[contains(@id,'Save')]")
+    @FindBy(xpath = "//span[contains(text(),'Save')]")
     private WebElement saveButton;
 
     @FindBy(xpath = "//select[contains(@name,'REASON')]")
     private WebElement reasonDropdown;
+
+    @FindBy(xpath = "//input[@type='checkbox'][contains(@id,'AddToCPL')]")
+    private WebElement requestAddingToCplCheckBox;
 
     public static EimActionCommentPage initEimActionCommentPage() {
         return new EimActionCommentPage().get();
@@ -45,26 +48,23 @@ public class EimActionCommentPage extends CommonNetRevealPage<EimActionCommentPa
         }
     }
 
-    private void selectRequestAddingTtoCplLabel() {
-        if (utils.isElementPresent(requestAddingTtoCplLabel)) {
-            requestAddingTtoCplLabel.click();
-        }
-    }
-
     private void selectDontSendEmailLabel() {
         if (utils.isElementPresent(dontSendEmailLabel)) {
             dontSendEmailLabel.click();
         }
     }
 
-    private void clickSaveButton() {
-        waits.waitForElementVisibility(saveButton);
-        saveButton.click();
+    public void clickSaveButton() {
+        waits.waitForElementToBeClickableAndClick(saveButton);
     }
 
     public void selectActionOnSave(String labelName) {
         waits.waitForElementToBeClickableAndClick(driver.findElement(By.xpath("//label[contains(text(),'"
                 + labelName + "')]")));
+    }
+
+    public void selectRequestAddingToCpl() {
+        waits.waitForElementToBeClickableAndClick(requestAddingToCplCheckBox);
     }
 
     public void addCommentAndSave(String comment) {

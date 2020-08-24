@@ -455,15 +455,11 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @Then("^I assert that \"(.*)\" button is not present in \"(.*)\" section$")
     public void iAssertThatButtonIsNotPresent(String buttonCaption, String sectionCaption) {
-        WebElement section = driver.findElement(By.xpath("//a[text()=\"" + sectionCaption + "\"]//ancestor::div"));
-        String buttonXpath = ".//span[text()='" + buttonCaption + "'] | //a[text()='" + buttonCaption + "']";
-        assertThat(utils.isElementPresent(section.findElement(By.xpath(buttonXpath)))).isFalse();
+        assertThat(utils.isButtonPresentInSection(buttonCaption, sectionCaption)).isFalse();
     }
 
     @Then("^I assert that \"(.*)\" button is present in \"(.*)\" section$")
     public void iAssertThatButtonIsPresent(String buttonCaption, String sectionCaption) {
-        WebElement section = driver.findElement(By.xpath("//a[text()=\"" + sectionCaption + "\"]//ancestor::div"));
-        String buttonXpath = ".//span[text()='" + buttonCaption + "'] | //a[text()='" + buttonCaption + "']";
-        assertThat(utils.isElementPresent(section.findElement(By.xpath(buttonXpath)))).isTrue();
+        assertThat(utils.isButtonPresentInSection(buttonCaption, sectionCaption)).isTrue();
     }
 }

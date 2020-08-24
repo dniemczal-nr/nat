@@ -279,10 +279,12 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
         }
     }
 
+    @Override
     public int getNumberOfMatches() {
         return allMatchesTable.findElements(By.tagName("tr")).size();
     }
 
+    @Override
     public void setOutcome(String outcome, String comment) {
         waits.waitForElementToBeClickable(outcomeDropdown);
         utils.selectElementByVisibleText(outcomeDropdown, outcome);
@@ -290,6 +292,7 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
         waits.waitForElementToBeClickableAndClick(outcomeSaveButton);
     }
 
+    @Override
     public void pickWatchlistEntry(int rowNumber) {
         waits.waitForElementVisibility(allMatchesTable);
         List<WebElement> watchlistEntriesIds = allMatchesTable.findElements(By.xpath("./tr//td"

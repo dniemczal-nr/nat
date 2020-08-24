@@ -212,6 +212,14 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
     }
 
     @Override
+    public void pickWatchlistEntry(int rowNumber) {
+    }
+
+    @Override
+    public void setOutcome(String outcome, String comment) {
+    }
+
+    @Override
     public String getAlertsStatus() {
         openTab("Alert Management");
         waits.waitForElementVisibility(alertsStatus);
@@ -314,5 +322,10 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
         waits.waitForElementToBeClickableAndClick(alertManagementTab);
         waits.waitForElementVisibility(orgUnitValue);
         return orgUnitValue.getText();
+    }
+
+    @Override
+    public int getNumberOfMatches() {
+        return 0;
     }
 }

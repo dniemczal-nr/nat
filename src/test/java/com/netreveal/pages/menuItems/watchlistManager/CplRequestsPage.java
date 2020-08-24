@@ -56,34 +56,6 @@ public class CplRequestsPage extends CommonNetRevealPage<CplRequestsPage> {
         utils.waitForTableProcessingToFinish();
     }
 
-    /**
-     * x
-     */
-    public void sortRequests(String columnName, String ascOrDesc) {
-        waits.waitForElementVisibility(selectedRequestsTableBody);
-        WebElement column = selectedRequestsTableBody.findElement(By.xpath("//th//div[text()='" + columnName + "']"));
-        WebElement sortAscending = column.findElement(By.xpath("./ancestor::th[contains(@class,'desc')]"));
-        WebElement sortDescending = column.findElement(By.xpath("./ancestor::th[contains(@class,'asc')]"));
-        waits.waitForElementToBeClickableAndClick(column);
-        utils.waitForTableProcessingToFinish();
-        switch (ascOrDesc.toLowerCase()) {
-            case "asc":
-                if (utils.isElementPresent(sortAscending)) {
-                    sortAscending.click();
-                }
-                break;
-            case "desc":
-                if (utils.isElementPresent(sortDescending)) {
-                    sortDescending.click();
-                }
-                break;
-            default:
-                System.out.println("Choose direction: asc or desc");
-                break;
-        }
-        utils.waitForTableProcessingToFinish();
-    }
-
     public void openRequestInRow(int rowNumber) {
         waits.waitForElementVisibility(selectedRequestsTableBody);
         waits.waitForElementToBeClickableAndClick(selectedRequestsTableBody.findElement(By.xpath(".//tr[" + rowNumber
@@ -99,7 +71,7 @@ public class CplRequestsPage extends CommonNetRevealPage<CplRequestsPage> {
                 selectedRequestsTableBody.findElement(By.xpath(".//tr[" + rowNumber + "]//td[3]")).getText());
     }
 
-    public void perfomAction(String actionButton) {
+    public void perfomKeyAction(String actionButton) {
         waits.waitForElementToBeClickableAndClick(driver.findElement(By.xpath("//span[text()='"
                 + actionButton + "']")));
     }
@@ -107,10 +79,8 @@ public class CplRequestsPage extends CommonNetRevealPage<CplRequestsPage> {
     public String getValueFromColumn(int rowNumber, String columnName) {
         String columnIndex = selectedRequestsTable.findElement(By.xpath(".//div[text()='" + columnName
                 + "']/ancestor::th")).getAttribute("data-column-index");
-        System.out.println(columnIndex);
         WebElement cell = selectedRequestsTableBody.findElement(By.xpath(
                 ".//tr[" + rowNumber + "]//td[" + columnIndex + "]"));
-        System.out.println(cell.getText());
         return cell.getText();
     }
 

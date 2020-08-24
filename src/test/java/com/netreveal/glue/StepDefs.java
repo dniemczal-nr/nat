@@ -20,10 +20,10 @@ import com.netreveal.pages.menuItems.watchlistManager.*;
 import com.netreveal.pages.userPages.UserDetailsPage;
 import com.netreveal.pages.userPages.UserGroupDetailsPage;
 import com.netreveal.pages.userPages.UserRoleDetailsPage;
-import com.netreveal.pages.workflowsRelatedPages.CancelledPaymentListEntry;
 import com.netreveal.pages.workflowsRelatedPages.EimApproveDisclosurePage;
 import com.netreveal.pages.workflowsRelatedPages.EimDeclineDisclosurePage;
 import com.netreveal.pages.workflowsRelatedPages.EimSubmitDisclosureForReworkPage;
+import com.netreveal.pages.workflowsRelatedPages.*;
 import com.netreveal.support.*;
 import com.netreveal.support.pages.MatchExclusionRuleSet;
 import com.netreveal.support.pages.User;
@@ -76,6 +76,7 @@ public class StepDefs {
     private CommonNetRevealPage commonNetRevealPage;
     private ConfigurationPage configurationPage;
     private CounterpartiesPage counterpartiesPage;
+    private CplCommentPage cplCommentPage;
     private CplRequestsPage cplRequestsPage;
     private CreateAlertPage createAlertPage;
     private CreateCasePage createCasePage;
@@ -1108,14 +1109,12 @@ public class StepDefs {
     @When("^I provide outcome \"(.*)\" for all matches$")
     public void iProvideOutcomeForAllMatches(String outcome) {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
-        alertDetailsPage.maximizeSection("All Matches Section");
-        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
-        alertDetailsWlmSwiftPage.maximizeSection("All Matches Section");
+        alertDetailsPage.maximizeSection("All Matches");
         new Utils().sortByColumnInOrder("Watchlist Entry ID", "asc");
-        int numberOfMatches = alertDetailsWlmSwiftPage.getNumberOfMatches();
+        int numberOfMatches = alertDetailsPage.getNumberOfMatches();
         for (int i = 0; i < numberOfMatches; i++) {
-            alertDetailsWlmSwiftPage.pickWatchlistEntry(i);
-            alertDetailsWlmSwiftPage.setOutcome(outcome, "Comment");
+            alertDetailsPage.pickWatchlistEntry(i);
+            alertDetailsPage.setOutcome(outcome, "Comment");
         }
     }
 
@@ -3925,6 +3924,7 @@ public class StepDefs {
     public void iSelectActionAndClickSaveOnEimActionCommentScreen(String labelName) {
         eimActionCommentPage = EimActionCommentPage.initEimActionCommentPage();
         eimActionCommentPage.selectActionOnSave(labelName);
+        eimActionCommentPage.clickSaveButton();
     }
 
     @When("^I insert \"(.*)\" into comment box on Add Payment to CPL screen$")
@@ -3966,7 +3966,7 @@ public class StepDefs {
     @When("^I perform \"(.*)\" action on CPL Requests screen$")
     public void iPerformActionOnCplRequestsScreen(String actionButton) {
         cplRequestsPage = CplRequestsPage.initCplRequestsPage();
-        cplRequestsPage.perfomAction(actionButton);
+        cplRequestsPage.perfomKeyAction(actionButton);
     }
 
     @When("^I select \"(.*)\" from Reason dropdown on EIM Action Comment screen$")
@@ -4020,7 +4020,7 @@ public class StepDefs {
     }
 
     @When("^I open request in the \"(.*)\" row on by clicking on its ID on CPL Requests screen$")
-    public void iOpenRequestInTheRowOnByClickingOnItsIDOnCPLRequestsScreen(int rowNumber) {
+    public void iOpenRequestInTheRowOnByClickingOnItsIdOnCplRequestsScreen(int rowNumber) {
         cplRequestsPage = CplRequestsPage.initCplRequestsPage();
         cplRequestsPage.openRequestInRow(rowNumber);
     }
@@ -4029,5 +4029,25 @@ public class StepDefs {
     public void iPerformKeyActionOnCancelledPaymentListEntryScreen(String actionButton) {
         cancelledPaymentListEntry = CancelledPaymentListEntry.initCancelledPaymentListEntry();
         cancelledPaymentListEntry.perfomAction(actionButton);
+    }
+
+    @When("^I select Request Adding to CPL action and Click Save on EIM Action Comment screen$")
+    public void iSelectRequestAddingToCPLActionAndClickSaveOnEimActionCommentScreen() {
+        eimActionCommentPage = EimActionCommentPage.initEimActionCommentPage();
+        eimActionCommentPage.selectRequestAddingToCpl();
+        eimActionCommentPage.clickSaveButton();
+    }
+
+    @When("^I add \"(.*)\" and click Save and submit on CPL Comment screen$")
+    public void iAddAndClickSaveAndSubmitOnCplCommentScreen(String comment) {
+        cplCommentPage = CplCommentPage.initCplCommentPage();
+        cplCommentPage.addComment(comment);
+        cplCommentPage.clickSaveButton();
+    }
+
+    @When("^I click \"(.*)\" button on CPL Comment screen$")
+    public void iClickButtonOnCplCommentScreen(String buttonName) {
+        cplCommentPage = CplCommentPage.initCplCommentPage();
+        cplCommentPage.clickButton(buttonName);
     }
 }

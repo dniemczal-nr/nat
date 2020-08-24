@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@79" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=AWSDEV
+#mvn clean verify -Dtags="@79" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.247
 
 @79
 @NetReveal
@@ -34,6 +34,7 @@ Feature: 79 CPL Requests
     And I assert that I do not see any error or warning message
     And I am on Main Menu
     And I log out
+    #ok on dev
 
     #  Verify a possibility of searching requests by a given status using the "Status" drop-down (values: New, Rejected, Added to CPL).
 #    Verify that the results table contains the following columns: ID, Comment, Status, Last Updated.
@@ -59,10 +60,11 @@ Feature: 79 CPL Requests
     Then I assert that request in the "1" row has "<Status after>" in "<Status>" column on CPL Requests screen
     And I am on Main Menu
     And I log out
+    #not developed yet
 
     Examples:
       | User role | Status before | Action | Reason | Status after |
-      | amin      | New           | Reject | reason | Rejected     |
+      | admin      | New           | Reject | reason | Rejected     |
 #      | CPL Administrator | New           | Reject | reason | Rejected     |
 
 #  "Reject" screen - verify a possibility of selecting an action reason and adding a comment. [can be covered by test no. 4 in WORKFLOWS]
@@ -77,15 +79,15 @@ Feature: 79 CPL Requests
   @Permissions
   @EBE000320-2288
   Scenario: 79-3 Verify that logged user with <User role> role cannot perform <Action> actions are not available for requests in status <Status>
-    When I log into application by login: "pioz" and password: "password"
-#    When I log into NetReveal as "<User role>"
+    When I log into NetReveal as "<User role>"
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->CPL Requests"
-#    And I search for requests with "<Status>" status on CPL Requests screen
+    And I search for requests with "<Status>" status on CPL Requests screen
     And I open request in the "1" row on by clicking on its ID on CPL Requests screen
-    Then I assert that "Cance" button is not present in "Requestor's Comment" section
+    Then I assert that "<Action>" button is not present in "CPL Key Actions" section
     And I am on Main Menu
     And I log out
+    #ok on dev
 
 #    Examples:
 #      | User role         | Status       | Action |

@@ -391,6 +391,18 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
+    public boolean isButtonPresentInSection(String buttonCaption, String sectionCaption) {
+        WebElement section = driver.findElement(By.xpath("//a[text()=\"" + sectionCaption + "\"]//ancestor::div"));
+        waits.waitForElementVisibility(section);
+        String buttonXpath = ".//span[text()='" + buttonCaption + "'] | //a[text()='" + buttonCaption + "']";
+        try {
+            section.findElement(By.xpath(buttonXpath)).getText();
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
     public boolean isTabVisible(String tabName) {
         return isElementPresent(new By.ByLinkText(tabName));
     }
@@ -467,6 +479,10 @@ public class Utils extends BasePage<Utils> {
     public void selectElementByVisibleText(WebElement elementDropdown, String value) {
         Select dropdown = new Select(elementDropdown);
         dropdown.selectByVisibleText(value);
+    }
+
+    public void selectElementByPartOfVisibleText(WebElement elementDropdown, String value) {
+        elementDropdown.findElement(By.xpath(".//option[contains(text(), '" + value + "')]")).click();
     }
 
     /**
