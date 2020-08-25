@@ -69,8 +69,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//input[@name = 'ALERT_IDENTIFIER']")
     private WebElement alertIdTextBox;
 
-    @FindBy(xpath = "//select[@name = 'ACTIVE_FLAG']")
-    private WebElement activeInactiveDropDown;
+    @FindBy(xpath = "//select[contains(@name, 'ACTIVE_FLAG')]")
+    private WebElement activeInactiveDropdown;
 
     @FindBy(xpath = "//select[@name = 'STATUS_ID']")
     private WebElement statusDropDown;
@@ -193,9 +193,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         openSupplementaryAttributesSection();
         openLinkedToSection();
         waits.waitForElementVisibility(typeSubTypeDropdown);
-        utils.selectElementByVisibleText(activeInactiveDropDown, allAlerts.getActiveInactive());
-        utils.fillTextField(alertIdTextBox, allAlerts.getAlertId());
         utils.selectElementByVisibleText(typeSubTypeDropdown, allAlerts.getTypeSubType());
+        utils.selectElementByVisibleText(activeInactiveDropdown, allAlerts.getActiveInactive());
+        utils.fillTextField(alertIdTextBox, allAlerts.getAlertId());
         utils.fillTextField(createdBetweenFromTextbox, allAlerts.getCreatedBetweenFrom());
         utils.selectElementByVisibleText(statusDropDown, allAlerts.getStatus());
         utils.selectElementByVisibleText(alertSourceDropDown, allAlerts.getAlertSource());
@@ -595,7 +595,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public void searchForAnAlertByAlreadyStoredId() throws Exception {
         waits.waitForElementVisibility(typeSubTypeDropdown);
         alertIdTextBox.sendKeys(ScenarioDataContainer.getInstance().getValue(alertId));
-        utils.selectElementByVisibleText(activeInactiveDropDown, "");
+        utils.selectElementByVisibleText(activeInactiveDropdown, "");
         utils.selectElementByVisibleText(typeSubTypeDropdown, "");
         utils.selectElementByVisibleText(alertSourceDropDown, "");
         searchButton.click();
@@ -718,9 +718,35 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         return utils.getDropdownOptionsAsStrings(checksDropdown, (option) -> !option.isEmpty());
     }
 
-
     public void saveFirstAlertIdFromMatchingAlertsTable() {
         waits.waitForElementVisibility(firstAlertIdentifierInAlertsTable);
         scenarioDataContainer.putValue(alertId, firstAlertIdentifierInAlertsTable.getText());
+    }
+
+    public List<String> getDropdownOptions(String dropdown) {
+        openSupplementaryAttributesSection();
+        switch (dropdown.toLowerCase()) {
+            case "status":
+                waits.waitForElementVisibility(statusDropDown);
+                return utils.getDropdownOptionsAsStrings(statusDropDown, (option) -> !option.isEmpty());
+            case "active/inactive":
+                waits.waitForElementVisibility(activeInactiveDropdown);
+                return utils.getDropdownOptionsAsStrings(activeInactiveDropdown, (option) -> !option.isEmpty());
+            case "organization unit":
+            case "organisation unit":
+                waits.waitForElementVisibility(organizationUnitDropdown);
+                return utils.getDropdownOptionsAsStrings(organizationUnitDropdown, (option) -> !option.isEmpty());
+            case "type/sub-type":
+            case "type/subtype":
+                waits.waitForElementVisibility(typeSubTypeDropdown);
+                return utils.getDropdownOptionsAsStrings(typeSubTypeDropdown, (option) -> !option.isEmpty());
+            default:
+                System.out.println("\n");
+                System.out.println("\n");
+                System.out.println(
+                        "[ERROR getDropdownOptions()] "
+                        + "Incorrect dropdown or dropdown is not supported yet in the switch case statement");
+                return null;
+        }
     }
 }

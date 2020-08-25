@@ -20,10 +20,10 @@ import com.netreveal.pages.menuItems.watchlistManager.*;
 import com.netreveal.pages.userPages.UserDetailsPage;
 import com.netreveal.pages.userPages.UserGroupDetailsPage;
 import com.netreveal.pages.userPages.UserRoleDetailsPage;
-import com.netreveal.pages.workflowsRelatedPages.*;
 import com.netreveal.pages.workflowsRelatedPages.EimApproveDisclosurePage;
 import com.netreveal.pages.workflowsRelatedPages.EimDeclineDisclosurePage;
 import com.netreveal.pages.workflowsRelatedPages.EimSubmitDisclosureForReworkPage;
+import com.netreveal.pages.workflowsRelatedPages.*;
 import com.netreveal.support.*;
 import com.netreveal.support.pages.MatchExclusionRuleSet;
 import com.netreveal.support.pages.User;
@@ -4212,5 +4212,19 @@ public class StepDefs {
         ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
         assertThat(scenarioDataContainer.getValue(alertStatus))
                 .isEqualTo(queries.getAlertsStatusByAlertIdentifier(scenarioDataContainer.getValue(alertId)));
+    }
+
+    @Then("^I assert that \"(.*)\" dropdown does not contain any options on All Alerts screen$")
+    public void iAssertThatDropdownDoesNotContainAnyOptionsOnAllAlertsScreen(String dropdown) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.getDropdownOptions(dropdown)).isEmpty();
+    }
+
+    @Then("^I assert that \"(.*)\" dropdown contains only options: \"(.*)\" on All Alerts screen$")
+    public void iAssertThatDropdownContainsOnlyOptionsOnAllAlertsScreen(String dropdown, String options) {
+        Utils utils = new Utils();
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.getDropdownOptions(dropdown))
+                .containsExactlyElementsIn(utils.splitStringIntoListOfStrings(options, ", "));
     }
 }

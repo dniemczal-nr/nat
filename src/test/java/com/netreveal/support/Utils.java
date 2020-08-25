@@ -661,4 +661,8 @@ public class Utils extends BasePage<Utils> {
                 .map(formatter::format)
                 .collect(Collectors.toList());
     }
+
+    public List<String> splitStringIntoListOfStrings(String stringToSplit, String regex) {
+        return new ArrayList<>(Arrays.asList(stringToSplit.split(regex)));
+    }
 }
