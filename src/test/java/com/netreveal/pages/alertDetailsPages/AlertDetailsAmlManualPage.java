@@ -204,7 +204,7 @@ public class AlertDetailsAmlManualPage extends AlertDetailsPage<AlertDetailsAmlM
                 System.out.println("Choose field to edit");
         }
         saveButton.click();
-        waitForProcessingToFinish();
+        utils.waitForTableProcessingToFinish();
     }
 
     public String getAlertsDescription() {

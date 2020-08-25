@@ -196,7 +196,7 @@ public class AlertDetailsSaPepBatchPage extends AlertDetailsPage<AlertDetailsSaP
             default:
                 throw new IllegalArgumentException();
         }
-        waitForProcessingToFinish();
+        utils.waitForTableProcessingToFinish();
     }
 
     @Override
