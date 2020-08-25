@@ -2339,7 +2339,7 @@ Feature: 20 Alert Details Screen
   @Sepa
   @Positive
   @MatchHighlight
-  @EBE000320-2323
+  @EBE000320-2246
   @20-47
   Scenario Outline: Verify that match is highlighted in parsed fields section Alert Details SEPA RT screen
     When I log into NetReveal as "admin"
@@ -2377,7 +2377,7 @@ Feature: 20 Alert Details Screen
   @Sepa
   @Positive
   @MatchHighlight
-  @EBE000320-2323
+  @EBE000320-2246
   @20-48
   Scenario Outline: Verify that match is highlighted in all matches section on Alert Details SEPA RT screen
     When I log into NetReveal as "admin"
@@ -2422,7 +2422,7 @@ Feature: 20 Alert Details Screen
   @Sepa
   @Positive
   @MatchHighlight
-  @EBE000320-2323
+  @EBE000320-2246
   @20-49
   Scenario Outline: Verify that matches are highlighted in complete SWIFT message on Alert Details SEPA RT screen
     When I log into NetReveal as "admin"
