@@ -35,7 +35,8 @@ public class ScenarioDataContainer {
         disclosureId,
         meRuleSetName,
         configurationName,
-        requestId
+        requestId,
+        completeSwiftMessage
     }
 
     public void putValue(Property property, String value) {

@@ -3939,12 +3939,6 @@ public class StepDefs {
         addPaymentToCplPage.clickButton(button);
     }
 
-    @When("^I insert \"(.*)\" to process into message box on Add Payment to CPL screen$")
-    public void iInsertToProcessIntoMessageBoxOnAddPaymentToCPLScreen(String message) {
-        addPaymentToCplPage = AddPaymentToCplPage.initAddPaymentToCplPage();
-        addPaymentToCplPage.addRequestMessage(message);
-    }
-
     @When("^I search for requests with \"(.*)\" status on CPL Requests screen$")
     public void iSearchForRequestsWithStatusOnCplRequestsScreen(String status) {
         cplRequestsPage = CplRequestsPage.initCplRequestsPage();
@@ -3993,11 +3987,6 @@ public class StepDefs {
                                                                          String columnName) {
         cplRequestsPage = CplRequestsPage.initCplRequestsPage();
         assertThat(cplRequestsPage.getValueFromColumn(rowNumber, columnName)).isEqualTo(columnValue);
-    }
-
-    @Then("^Input Data box contains correctly processed \"(.*)\" on Add Payment to CPL screen$")
-    public void inputDataBoxContainsCorrectlyProcessedOnAddPaymentToCplScreen(String message) {
-        assertThat(addPaymentToCplPage.getInputDataBoxText().contains(message));
     }
 
     @Then("^I assert that the following values are present in the Status dropdown on CPL Requests screen:$")
@@ -4049,5 +4038,59 @@ public class StepDefs {
     public void iClickButtonOnCplCommentScreen(String buttonName) {
         cplCommentPage = CplCommentPage.initCplCommentPage();
         cplCommentPage.clickButton(buttonName);
+    }
+
+    @When("^I assert that comment \"(.*)\" from a requestor is present on Cancelled Payment List Entry screen$")
+    public void iAssertThatCommentFromARequestorIsPresentOnCancelledPaymentListEntryScreen(String comment) {
+        cancelledPaymentListEntry = CancelledPaymentListEntry.initCancelledPaymentListEntry();
+        assertThat(cancelledPaymentListEntry.getComment()).isEqualTo(comment);
+    }
+
+    @Then("^I assert that \"(.*)\" section is not present on Alert Details screen$")
+    public void iAssertThatSectionIsNotPresentOnAlertDetailsScreen(String sectionName) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        assertThat(alertDetailsPage.isSectionPresent(sectionName)).isFalse();
+    }
+
+    @Given("^I unlock all entities$")
+    public void iUnlockAllEntities() {
+        simpleSupport = new SimpleSupport();
+        simpleSupport.getLoginHelper().loginAsUser("admin", loginPage);
+        mainMenuPage = MainMenuPage.initMainMenuPage();
+        mainMenuPage.goToMainMenuSection();
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        commonNetRevealPage = mainMenuPage.goToPage("Administration->Operations->Lock Manager");
+        lockManagerPage = LockManagerPage.initLockManagerPage();
+        lockManagerPage.selectAllLocks();
+        lockManagerPage.unlockEntities();
+        mainMenuPage.goToMainMenuSection();
+        loginPage = LoginPage.initLoginPage();
+        loginPage = mainMenuPage.clickOnLogout();
+        assertThat(loginPage.isUserLoggedOut()).isTrue();
+    }
+
+    @When("^I note Complete SWIFT Message on Alert Details screen$")
+    public void iNoteCompleteSwiftMessageOnAlertDetailsScreen() {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        alertDetailsPage.saveCompleteSwiftMessage();
+    }
+
+    @When("^I insert request message from \"(.*)\" file into message box on Add Payment to CPL screen$")
+    public void iInsertRequestMessageFromFileIntoMessageBoxOnAddPaymentToCPLScreen(String filename) {
+        addPaymentToCplPage = AddPaymentToCplPage.initAddPaymentToCplPage();
+        addPaymentToCplPage.addRequestMessageFromSvnFile(filename);
+    }
+
+    @Then("^I assert that created alert with \"(.*)\" message ID is not visible in the database$")
+    public void iAssertThatCreatedAlertWithMessageIdIsNotVisibleInTheDatabase(String messageId) throws SQLException {
+        assertThat(new Queries().getNumberOfAlertsWithGivenMessageIdFromAlertHeaderTable(messageId))
+                .isEqualTo(0);
+    }
+
+    @When("^I note ID of the request in the \"(.*)\" row on CPL Requests screen$")
+    public void iNoteIDOfTheRequestInTheRowOnCPLRequestsScreen(int rowNumber) {
+        cplRequestsPage = CplRequestsPage.initCplRequestsPage();
+        cplRequestsPage.saveRequestsIdInRow(rowNumber);
+
     }
 }

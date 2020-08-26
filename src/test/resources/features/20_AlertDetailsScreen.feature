@@ -2932,6 +2932,7 @@ Feature: 20 Alert Details Screen
   @Positive
   @EBE000320-2288
   Scenario Outline: 20-61 Verify that logged user with <User Role> role can add alert to CPL via workflow action on alert in <Status Before> status on WLM SEPA Alert Details screen
+    Given I unlock all entities
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -2944,6 +2945,8 @@ Feature: 20 Alert Details Screen
       | Active/Inactive        | Active          |
       | Status                 | <Status Before> |
     And I open the first not locked alert from the search results list on All Alerts screen
+    And I go to "Complete SWIFT Message" tab on Alert Details screen
+    And I note Complete SWIFT Message on Alert Details screen
     And I provide outcome "<Outcome>" for all matches
     And I go to EIM: screen by clicking on "<Action>" button on Alert Details screen
     Then I assert that "Request Adding to CPL:" label is visible on EIM Action Comment screen
@@ -2952,6 +2955,10 @@ Feature: 20 Alert Details Screen
     Then I assert that I see an error or warning message
     When I add "<Comment>" and click Save and submit on CPL Comment screen
     Then I assert that I do not see any error or warning message
+    And I assert that "Watch Record Information Entry" section is not present on Alert Details screen
+    And I assert that "Originally Cancelled Payment" section is present on Alert Details screen
+    And I assert that Originally Cancelled Payment section contains the original message in a parsed field format on Alert Details screen
+    And I assert that Originally Cancelled Payment section contains the "<Comment>" comment on Alert Details screen
     When I am on Main Menu
     And I open menu item: "Watchlist Manager->CPL Requests"
     And I search for requests with "New" status on CPL Requests screen
@@ -2961,45 +2968,28 @@ Feature: 20 Alert Details Screen
     And I log out
     #ok on dev
 
+    #  when a match is on the Cancelled Payments List, the Watch Record Information Entry section changes into the Cancelled Payment section
+
     Examples:
-      | User Role | View                         | Outcome | Action | Status Before | Comment           |
-      | admin     | Watch List Manager Sanctions | Cancel  | Cancel | L3 Pending    | L3 Pending Cancel |
-#      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Sanctions: Cancel - Other Reason                 | Cancel | L3 Pending              | L3 Pending Cancel              |
-#      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Sanctions: Cancel - Sanctions Concern            | Cancel | L3 Review Requested     | L3 Review Requested Cancel     |
-#      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Sanctions: Cancel - Lack of Information          | Cancel | L3 Awaiting Information | L3 Awaiting Information Cancel |
-#      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Sanctions: Cancel - Payment Cancellation Request | Cancel | L3 Information Received | L3 Information Received Cancel |
-#      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Sanctions: Cancel - AML Concern                  | Cancel | L3 Advice Received      | L3 Advice Received Cancel      |
-#      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Sanctions: Freeze                                | Freeze | L3 Pending              | L3 Pending Freeze              |
-#      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Sanctions: Freeze                                | Freeze | L3 Review Requested     | L3 Review Requested Freeze     |
-#      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Sanctions: Freeze                                | Freeze | L3 Awaiting Information | L3 Awaiting Information Freeze |
-#      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Sanctions: Freeze                                | Freeze | L3 Information Received | L3 Information Received Freeze |
-#      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Sanctions: Freeze                                | Freeze | L3 Advice Received      | L3 Advice Received Freeze      |
-#      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Fraud: Cancel                                    | Cancel | L3 Pending              | L3 Pending Cancel              |
-#      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Fraud: Cancel                                    | Cancel | L3 Review Requested     | L3 Review Requested Cancel     |
-#      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Fraud: Cancel                                    | Cancel | L3 Awaiting Information | L3 Awaiting Information Cancel |
-#      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Fraud: Cancel                                    | Cancel | L3 Information Received | L3 Information Received Cancel |
-#      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Fraud: Cancel                                    | Cancel | L3 Advice Received      | L3 Advice Received Cancel      |
-#      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Fraud: Seize                                     | Seize  | L3 Pending              | L3 Pending Seize               |
-#      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Fraud: Seize                                     | Seize  | L3 Review Requested     | L3 Review Requested Seize      |
-#      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Fraud: Seize                                     | Seize  | L3 Awaiting Information | L3 Awaiting Information Seize  |
-#      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Fraud: Seize                                     | Seize  | L3 Information Received | L3 Information Received Seize  |
-#      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Fraud: Seize                                     | Seize  | L3 Advice Received      | L3 Advice Received Seize       |
-
-  @ignore
-  @20-62
-  @P2
-  @WLM
-  @Screens
-  @Visibility
-  @Functional
-  @Positive
-  @EBE000320-2288
-  Scenario: 20-62 Verify that Originally Cancelled Payment section that contains the original message in a parsed field format and the original comment
-    When I log into NetReveal as "admin"
-    And I am on Main Menu
-
-
-    And I am on Main Menu
-    And I log out
-
-#  when a match is on the Cancelled Payments List, the Watch Record Information Entry section changes into the Cancelled Payment section
+      | User Role                                | View                         | Outcome | Action | Status Before           | Comment                        |
+#      | admin                                    | Watch List Manager Sanctions | Cancel  | Cancel | L3 Pending              | L3 Pending Cancel              |
+      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Cancel  | Cancel | L3 Pending              | L3 Pending Cancel              |
+#      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Cancel  | Cancel | L3 Review Requested     | L3 Review Requested Cancel     |
+#      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Cancel  | Cancel | L3 Awaiting Information | L3 Awaiting Information Cancel |
+#      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Cancel  | Cancel | L3 Information Received | L3 Information Received Cancel |
+#      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Cancel  | Cancel | L3 Advice Received      | L3 Advice Received Cancel      |
+#      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Freeze  | Freeze | L3 Pending              | L3 Pending Freeze              |
+#      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Freeze  | Freeze | L3 Review Requested     | L3 Review Requested Freeze     |
+#      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Freeze  | Freeze | L3 Awaiting Information | L3 Awaiting Information Freeze |
+#      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Freeze  | Freeze | L3 Information Received | L3 Information Received Freeze |
+#      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Freeze  | Freeze | L3 Advice Received      | L3 Advice Received Freeze      |
+#      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Cancel  | Cancel | L3 Pending              | L3 Pending Cancel              |
+#      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Cancel  | Cancel | L3 Review Requested     | L3 Review Requested Cancel     |
+#      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Cancel  | Cancel | L3 Awaiting Information | L3 Awaiting Information Cancel |
+#      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Cancel  | Cancel | L3 Information Received | L3 Information Received Cancel |
+#      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Cancel  | Cancel | L3 Advice Received      | L3 Advice Received Cancel      |
+#      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Seize   | Seize  | L3 Pending              | L3 Pending Seize               |
+#      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Seize   | Seize  | L3 Review Requested     | L3 Review Requested Seize      |
+#      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Seize   | Seize  | L3 Awaiting Information | L3 Awaiting Information Seize  |
+#      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Seize   | Seize  | L3 Information Received | L3 Information Received Seize  |
+#      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Seize   | Seize  | L3 Advice Received      | L3 Advice Received Seize       |

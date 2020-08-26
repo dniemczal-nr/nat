@@ -1,9 +1,12 @@
 package com.netreveal.pages.menuItems.watchlistManager;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import com.netreveal.support.SvnClient;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+
+import static com.util.Config.getSvnMessageDirectory;
 
 public class AddPaymentToCplPage extends CommonNetRevealPage<AddPaymentToCplPage> {
 
@@ -33,9 +36,9 @@ public class AddPaymentToCplPage extends CommonNetRevealPage<AddPaymentToCplPage
         waits.waitForElementToBeClickableAndClick(driver.findElement(By.xpath("//span[text()='" + button + "']")));
     }
 
-    public void addRequestMessage(String message) {
+    public void addRequestMessageFromSvnFile(String filename) {
         waits.waitForElementVisibility(messageBox);
-        messageBox.sendKeys(message);
+        messageBox.sendKeys(new SvnClient().getMessageFromFileFromSvn(filename, getSvnMessageDirectory()));
         waits.waitForElementToBeClickableAndClick(processButton);
     }
 

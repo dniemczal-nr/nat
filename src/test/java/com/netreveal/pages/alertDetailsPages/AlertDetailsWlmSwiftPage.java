@@ -293,6 +293,11 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
     }
 
     @Override
+    public String getCompleteSwiftMessage() {
+        return null;
+    }
+
+    @Override
     public void pickWatchlistEntry(int rowNumber) {
         waits.waitForElementVisibility(allMatchesTable);
         List<WebElement> watchlistEntriesIds = allMatchesTable.findElements(By.xpath("./tr//td"

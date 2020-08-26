@@ -766,7 +766,6 @@ public class Queries {
         }
     }
 
-
     public boolean isDisclosureFilledByUser(String disclosureId, String username) throws SQLException {
         String strSelect = "SELECT COUNT(*) FROM WORKFLOW_ACTION_LOG wal\n"
                 + "JOIN WORKFLOW_STATUSES ws on wal.TOSTATUS_ID = ws.id\n"
@@ -798,5 +797,19 @@ public class Queries {
             }
             return dbAlertCount == 1;
         }
+    }
+
+    public int getNumberOfAlertsWithGivenMessageIdFromAlertHeaderTable(String messageId) throws SQLException {
+        int resultCount = 0;
+        try (Connection connection = DatabaseConnection.getConnection()) {
+            Statement stmt = connection.createStatement();
+            String strSelect = "SELECT COUNT(*) FROM alert_header ah, alerting_transaction at"
+                    + "where at.id = ah.at_id and at.header = '" + messageId + "'";
+            ResultSet rset = stmt.executeQuery(strSelect);
+            while (rset.next()) {
+                resultCount = rset.getInt("COUNT(*)");
+            }
+        }
+        return resultCount;
     }
 }

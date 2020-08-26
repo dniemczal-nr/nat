@@ -74,10 +74,6 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
         return bottomKeyActionsSection.findElements(By.xpath(".//span"));
     }
 
-    public String getCompleteSwiftMessage() {
-        return completeSwiftmessageSection.getText();
-    }
-
     public List<String> getListOfParsedFields() {
         return parsedFieldsSection.findElements(By.xpath(".//td[@class = 'map-table-key-cell']"))
                 .stream().map(WebElement::getText).collect(Collectors.toList());
@@ -98,6 +94,12 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
     public boolean isColumnPresentInAllMatchesTable(String columnName) {
         return utils.isElementPresent(By.xpath("//div[contains(@id, 'AllMatches') and contains(@id, "
                 + "'interactiveListTable')]//div[text()='" + columnName + "']"));
+    }
+
+    @Override
+    public String getCompleteSwiftMessage() {
+        waits.waitForElementVisibility(completeSwiftmessageSection);
+        return completeSwiftmessageSection.findElement(By.xpath(".//span")).getText();
     }
 
     @Override

@@ -3,6 +3,7 @@ package com.netreveal.pages;
 import com.frameworkium.core.ui.pages.BasePage;
 import com.netreveal.support.Utils;
 import com.netreveal.support.Waits;
+import com.util.Config;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -38,7 +39,6 @@ public class LoginPage extends BasePage<LoginPage> {
         waits.waitForElementToBeClickableAndClick(usernameField);
         usernameField.clear();
         usernameField.sendKeys(username);
-
         waits.waitForElementToBeClickableAndClick(passwordField);
         passwordField.clear();
         passwordField.sendKeys(password);
@@ -105,6 +105,33 @@ public class LoginPage extends BasePage<LoginPage> {
         boolean success = false;
         while (!success && tries > 0) {
             fillUsernameAndPassword(username, password);
+            loginButton.click();
+            success = wasLoginSuccessful();
+            tries -= 1;
+        }
+        if (!success) {
+            throw new IllegalStateException("Login Failed");
+        }
+    }
+
+    public void loginToNetReveal(String username, int tries) {
+        boolean success = false;
+        while (!success && tries > 0) {
+            fillUsernameAndPassword(username, Config.getCommonQaUserPassword());
+            loginButton.click();
+            success = wasLoginSuccessful();
+            tries -= 1;
+        }
+        if (!success) {
+            throw new IllegalStateException("Login Failed");
+        }
+    }
+
+    public void loginToNetReveal(String username) {
+        int tries = 3;
+        boolean success = false;
+        while (!success && tries > 0) {
+            fillUsernameAndPassword(username, Config.getCommonQaUserPassword());
             loginButton.click();
             success = wasLoginSuccessful();
             tries -= 1;

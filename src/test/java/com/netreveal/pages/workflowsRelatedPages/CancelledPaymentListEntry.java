@@ -34,4 +34,13 @@ public class CancelledPaymentListEntry extends CommonNetRevealPage<CancelledPaym
                 + actionButton + "']")));
     }
 
+    public String getComment() {
+        waits.waitForElementVisibility(requestorsCommentSection);
+        return requestorsCommentSection.findElement(By.xpath(".//span[contains(@class,'pairRight')")).getText();
+    }
+
+    public String getOriginalSwiftMessage() {
+        waits.waitForElementVisibility(originalSwiftMessageSection);
+        return originalSwiftMessageSection.findElement(By.xpath(".//span[contains(@class,'pairRight')")).getText();
+    }
 }

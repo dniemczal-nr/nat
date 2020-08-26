@@ -107,6 +107,12 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
         scenarioDataContainer.putValue(alertStatus, getAlertsStatus());
     }
 
+    public void saveCompleteSwiftMessage() {
+        scenarioDataContainer.putValue(completeSwiftMessage, getCompleteSwiftMessage());
+    }
+
+    public abstract String getCompleteSwiftMessage();
+
     WebElement getKeyActionsSection() {
         waits.waitForElementVisibility(topKeyActionsSection);
         if (utils.isElementPresent(bottomKeyActionsSection)) {

@@ -220,6 +220,11 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
     }
 
     @Override
+    public String getCompleteSwiftMessage() {
+        return null;
+    }
+
+    @Override
     public String getAlertsStatus() {
         openTab("Alert Management");
         waits.waitForElementVisibility(alertsStatus);

@@ -186,6 +186,11 @@ public class AlertDetailsAmlManualPage extends AlertDetailsPage<AlertDetailsAmlM
     }
 
     @Override
+    public String getCompleteSwiftMessage() {
+        return null;
+    }
+
+    @Override
     public void openTab(String tabName) {
     }
 

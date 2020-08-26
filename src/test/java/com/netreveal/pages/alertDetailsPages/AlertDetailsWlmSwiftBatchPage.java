@@ -270,6 +270,11 @@ public class AlertDetailsWlmSwiftBatchPage extends AlertDetailsPage<AlertDetails
         waits.waitForElementToBeClickableAndClick(outcomeSaveButton);
     }
 
+    @Override
+    public String getCompleteSwiftMessage() {
+        return null;
+    }
+
     public void pickWatchlistEntry(int rowNumber) {
         waits.waitForElementVisibility(allMatchesTable);
         List<WebElement> watchlistEntriesIds = allMatchesTable.findElements(By.xpath("./tr//td"

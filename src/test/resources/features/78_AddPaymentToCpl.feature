@@ -16,42 +16,35 @@ Feature: 78 Add Payment to CPL
   @Permissions
   @EBE000320-2288
   Scenario Outline: 78-1 Adding to CPL Request screen (Watchlist Manager -> Add Payment to CPL):
-    When I log into NetReveal as "<User role 1>"
+    When I log into NetReveal as "<User role>"
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Add Payment to CPL"
-    And I insert "<Request message>" to process into message box on Add Payment to CPL screen
-    Then Input Data box contains correctly processed "<Request message>" on Add Payment to CPL screen
+    And I insert request message from "<Request message>" file into message box on Add Payment to CPL screen
     When I click on "Submit" button on Add Payment to CPL screen
     Then I assert that I see an error or warning message
-    When I insert "comment" into comment box on Add Payment to CPL screen
+    When I insert "<Requestor's comment>" into comment box on Add Payment to CPL screen
     And I click on "Submit" button on Add Payment to CPL screen
     Then I assert that I do not see any error or warning message
     When I am on Main Menu
     And I open menu item: "Watchlist Manager->CPL Requests"
-    And I search for requests with "New" status on CPL Requests screen
-    And I filter requests by "Comment" column with "<Request comment>" value on CPL Requests screen
-    Then I assert that I see at least one request in Selected Requests table on CPL Requests screen
-    And I am on Main Menu
-    And I log out
-
-    When I log into NetReveal as "<User role 2>"
-    And I am on Main Menu
-    And I open menu item: "Watchlist Manager->CPL Requests"
     And I search for requests with "<Status before>" status on CPL Requests screen
-    And I open request in the "1" row on by clicking on its ID on CPL Requests screen
-    And I perform "<Action>" key action on Cancelled Payment List Entry screen
+    And I filter requests by "Comment" column with "<Requestor's comment>" value on CPL Requests screen
+    Then I assert that I see at least one request in Selected Requests table on CPL Requests screen
+    When I open request in the "1" row on by clicking on its ID on CPL Requests screen
     Then I assert that original message is correctly mapped into CPL list items on Cancelled Payment List Entry screen
-    And I assert that comment "<Request comment>" from a requestor is present on Cancelled Payment List Entry screen
-    And I assert that I see an error or warning message
-    And I assert that request in the "1" row has "<Status after>" in "Status" column on CPL Requests screen
+      | DATA_SOURCE_NAME: | SWIFT_MX       |
+      | MESSAGE_ID:       | Sanc-view-L3AR |
+      | BENEFICIARY_BIC:  | RAFBEGPYXXX    |
+      | VALID_TO_DATE:    | 26/02/2021     |
+    And I assert that comment "<Requestor's comment>" from a requestor is present on Cancelled Payment List Entry screen
+    And I assert that created alert with "Not-accessible-for-investigators" message ID is not visible in the database
     And I am on Main Menu
     And I log out
-    #not developed yet
 
     Examples:
-      | User role 1       | Request comment                 | Request message | User role 2       | Action | Status before | Status after |
-      | CPL Requestor     | AutoTestCplRequestorComment     | message01       | CPL Administrator | Add    | New           | Added to CPL |
-      | CPL Administrator | AutoTestCplAdministratorComment | message02       | CPL Administrator | Add    | New           | Added to CPL |
+      | User role                                | Requestor's comment             | Request message             | Status before |
+      | L3 Sanction Investigator + CPL Requestor | AutoTestCplRequestorComment     | cplReqestsTestMessage01.xml | New           |
+      | CPL Administrator                        | AutoTestCplAdministratorComment | cplReqestsTestMessage01.xml | New           |
 
-#  "Add" screen - verify that the original message is present and that its values are correctly mapped into CPL list items.
-#  "Add" screen - verify that a comment from a requestor is present.
+#  Verify that an 'external' alert generated through the "Add Payment to CPL" menu option is not available in the
+#  ALERT_HEADER table, and therefore not accessible for investigators. - FF not designed yet
