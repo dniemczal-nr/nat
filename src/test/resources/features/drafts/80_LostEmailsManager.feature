@@ -1,5 +1,6 @@
 #mvn clean verify -Dtags="@80" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=iedc1nkmdevv0732 -Dheadless=true
-#mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@XX-11" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.247
+#mvn clean verify -Dtags="@80-3a" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.247 -Dheadless=false
+#mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@80-3a" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.247
 
 @LostEmailsManager
 @EBE000320-2299
@@ -68,11 +69,12 @@ Feature: Tests for Lost Emails Manager - new feature
 
   @80-3a
   Scenario: Linking lost e-mail without attachments to the alert in status Active
-    When I log into NetReveal as "qa_lost_emails_manager_1"
+#    When I log into NetReveal as "qa_lost_emails_manager_1"
+    When I log into NetReveal as "jb"
     And I am on Main Menu
-    And I open menu item: "Group Work->Lost Emails Manager"
-    Then I assert that screen ID of the page contains: "XXX"
-    When I click button with label: "View"
+    And I open menu item: "Group Work->Lost Email Manager"
+    Then I assert that screen ID of the page contains: "NORD_Email_Manager"
+    When I search for alert ID in body of the emails without attachments and save it on Lost Email Manager screen
     And I save alert ID from Email Body popup on Lost Emails Manager screen
     And I check and save status for saved alert ID in database
     And I close Email Body popup on Lost Emails Manager screen

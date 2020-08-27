@@ -20,10 +20,10 @@ import com.netreveal.pages.menuItems.watchlistManager.*;
 import com.netreveal.pages.userPages.UserDetailsPage;
 import com.netreveal.pages.userPages.UserGroupDetailsPage;
 import com.netreveal.pages.userPages.UserRoleDetailsPage;
+import com.netreveal.pages.workflowsRelatedPages.*;
 import com.netreveal.pages.workflowsRelatedPages.EimApproveDisclosurePage;
 import com.netreveal.pages.workflowsRelatedPages.EimDeclineDisclosurePage;
 import com.netreveal.pages.workflowsRelatedPages.EimSubmitDisclosureForReworkPage;
-import com.netreveal.pages.workflowsRelatedPages.*;
 import com.netreveal.support.*;
 import com.netreveal.support.pages.MatchExclusionRuleSet;
 import com.netreveal.support.pages.User;
@@ -114,6 +114,7 @@ public class StepDefs {
     private InboxPage inboxPage;
     private LockManagerPage lockManagerPage;
     private LoginPage loginPage;
+    private LostEmailManagerPage lostEmailManagerPage;
     private MainMenuPage mainMenuPage;
     private ManageQueuesPage manageQueuesPage;
     private ManageSubscribersPage manageSubscribersPage;
@@ -4226,5 +4227,11 @@ public class StepDefs {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         assertThat(allAlertsPage.getDropdownOptions(dropdown))
                 .containsExactlyElementsIn(utils.splitStringIntoListOfStrings(options, ", "));
+    }
+
+    @When("^I search for alert ID in body of the emails without attachments and save it on Lost Email Manager screen$")
+    public void iSearchForAlertIdInBodyOfTheEmailsWithoutAttachmentsAndSaveItOnLostEmailManagerScreen() {
+        lostEmailManagerPage = LostEmailManagerPage.initLostEmailManagerPage();
+        lostEmailManagerPage.saveAlertIdOfFirstEmailWithoutAttachment();
     }
 }
