@@ -22,6 +22,17 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
     @FindBy(xpath = "//div[contains(@id, 'outerSection') and contains(@id, 'KeyActions_Sepa_1')]")
     private WebElement bottomKeyActionsSection;
 
+    @FindBy(xpath = "//a[contains(@id, 'CreateTaskButton')]")
+    private WebElement createNewTaskButton;
+
+    @FindBy(xpath = "//div[contains(@id, 'outerSectionNORDWLM_AlertDetailsAllMatches_EimInt_v46')]"
+            + "/ul/li/a[@title = 'Maximise']")
+    private WebElement allMatchesSectionMaximiseButton;
+
+    @FindBy(xpath = "//div[contains(@id, 'outerSectionNORDWLM_AlertDetailsAllMatches_EimInt_v46')]"
+            + "/ul/li/a[@title = 'Minimise']")
+    private WebElement allMatchesSectionMinimiseButton;
+
     @FindBy(xpath = "//div[contains(@id, 'outerSection') and contains(@id, 'CompleteSWIFTMessage')]")
     private WebElement completeSwiftmessageSection;
 
@@ -83,8 +94,9 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
         return outcomeSection.findElements(By.xpath(".//select"));
     }
 
-    public List<WebElement> getListOfOutcomeSectionButtons() {
-        return outcomeSection.findElements(By.xpath(".//span[not(contains(@class, 'pair'))]"));
+    public List<String> getListOfOutcomeSectionButtons() {
+        return outcomeSection.findElements(By.xpath(".//span[not(contains(@class, 'pair'))]"))
+                .stream().map(WebElement::getText).collect(Collectors.toList());
     }
 
     public List<WebElement> getListOfOutcomeSectionTextareas() {
@@ -155,12 +167,17 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
     }
 
     @Override
-    public void maximizeSection(String section) {
-        utils.maximiseSection(section);
+    public void maximizeSection(String sectionCaption) {
+        utils.maximiseSection(sectionCaption);
     }
 
     @Override
     public void openAlertsCase() {
+    }
+
+    public void clickNewTaskButton() {
+        maximizeSection("All Matches");
+        waits.waitForElementToBeClickableAndClick(createNewTaskButton);
     }
 
     @Override

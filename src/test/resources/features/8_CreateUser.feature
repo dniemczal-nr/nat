@@ -52,7 +52,7 @@ Feature: 8 Create user
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Administration->Authentication->Create User"
-    And I provide following values on Create User screen:
+    And I provide following values using unique login on Create User screen:
       | field            | value         |
       | Login            | test_user_8-2 |
       | Password         | Password1     |

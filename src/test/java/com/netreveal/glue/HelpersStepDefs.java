@@ -37,11 +37,14 @@ public class HelpersStepDefs extends BasePage<HelpersStepDefs> {
     private DisclosureNarrativePage disclosureNarrativePage;
     private EimApproveDisclosurePage eimApproveDisclosurePage;
     private EimDeclineDisclosurePage eimDeclineDisclosurePage;
+    private HomePage homePage;
     private ManageSubscribersPage manageSubscribersPage;
     private MainMenuPage mainMenuPage;
     private SimpleSupport simpleSupport;
+    private TaskDetailsPage taskDetailsPage;
     private UserDetailsPage userDetailsPage;
     private UserListPage userListPage;
+    public Utils utils = new Utils();
 
     @Then("^I create \"(.*)\" cases with disclosure in status new disclosure:$")
     public void iCreateCasesWithDisclosureInStatusNewDisclosure(int casesCount, DataTable dataTable) throws Throwable {
@@ -219,6 +222,21 @@ public class HelpersStepDefs extends BasePage<HelpersStepDefs> {
                     throwable.printStackTrace();
                 }
             }
+        }
+    }
+
+    @When("^I go to details of each listed task and I assert that it has status To Do on My Home Page screen$")
+    public void iGoToDetailsOfEachListedTaskAndIAssertThatItHasStatusToDoOnMyHomePageScreen() {
+        homePage = HomePage.initHomePage();
+        int size = homePage.getAmountOfListedTasks();
+        for (int i = 1; i <= size; i++) {
+            By xpath = By.xpath("(//table[contains(@id, 'CombinedTasksSection')]"
+                    + "//tr[not(contains(@class, 'Header'))])[" + i + "]//td[contains(@class, 'TaskDaily')]/a");
+            utils.moveToElement(driver.findElement(xpath));
+            waits.waitForElementToBeClickableAndClick(xpath);
+            taskDetailsPage = TaskDetailsPage.initTaskDetailsPage();
+            assertThat(taskDetailsPage.getTaskStatus()).isEqualTo("To Do");
+            taskDetailsPage.clickBackButton();
         }
     }
 }

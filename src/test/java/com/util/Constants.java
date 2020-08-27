@@ -44,7 +44,6 @@ public class Constants {
     public static final String sUserDataAdminPassword = "userDataAdminPassword";
     public static final String sCommonQaUserPassword = "commonQaUserPassword";
     public static final String sUserDataMlroUsername = "userDataMlroUsername";
-    public static final String sUserDataMlroPassword = "userDataMlroPassword";
     public static final String sUserDataWlmRtL1Investigator4EyesOnUsername
             = "userDataWlmRtL1Investigator4EyesOnUsername";
     public static final String sUserDataWlmRtL1Investigator4EyesOnPassword
@@ -69,7 +68,6 @@ public class Constants {
     public static final String sUserDataAmlEnterpriseInvestigationAdministratorUsername
             = "userDataAmlEnterpriseInvestigationAdministratorUsername";
     public static final String sUserDataAmlScenarioManagerUsername = "userDataAmlScenarioManagerUsername";
-    public static final String sUserDataAmlScenarioManagerPassword = "userDataAmlScenarioManagerPassword";
     public static final String sUserDataAmlNordeaLocalAdministratorUsername
             = "userDataAmlNordeaLocalAdministratorUsername";
     public static final String sUserDataAmlGroupCroRoleUsername = "userDataAmlGroupCroRoleUsername";

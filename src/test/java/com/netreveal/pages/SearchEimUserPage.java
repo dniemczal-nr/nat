@@ -15,7 +15,7 @@ public class SearchEimUserPage extends CommonNetRevealPage<SearchEimUserPage> {
     @FindBy(id = "EIM_MatchingUserResults_listTable_processing")
     private WebElement matchingUsersTableLoading;
 
-    @FindBy(xpath = "//table[contains(@id, 'Matching')]")
+    @FindBy(xpath = "//a[contains(text(), 'Matching Users')]")
     private WebElement matchingUsersTable;
 
     @FindBy(id = "EIM_ReasonAndCommentEdit__EIM_Comment")
@@ -50,7 +50,8 @@ public class SearchEimUserPage extends CommonNetRevealPage<SearchEimUserPage> {
     }
 
     public void chooseFirstMatchedUser() {
-        waits.waitForElementToBeClickableAndClick(By.xpath("//td[contains(@class, 'UserName')][1]/a"));
+        waits.waitForElementToBeClickableAndClick(By.xpath("//td[contains(@class, 'UserName')"
+                + " or contains(@class, 'userName')][1]/a"));
     }
 
     public void insertMandatoryComment() {
