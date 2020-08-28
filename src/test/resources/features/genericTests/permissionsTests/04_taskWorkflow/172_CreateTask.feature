@@ -24,6 +24,7 @@ Feature:  Permissions - 172 - Tasks - Create Task
     And I open menu item: "My Work->My Tasks->Overdue"
     And I create a new Overdue Task on Overdue Tasks Page
     Then I assert that new Overdue Task is created on Overdue Tasks Page
+    And I log out using browser
 
     Examples:
       | user                      |

@@ -36,6 +36,7 @@ Feature: Permissions - 012 - Alert - Send Notification
     And I am on Main Menu
     And I open menu item: "My Work->My Notifications->Sent Items"
     Then I assert that Notification is sent on Sent Items Notification Page
+    And I log out using browser
 
     Examples:
       | user                      |

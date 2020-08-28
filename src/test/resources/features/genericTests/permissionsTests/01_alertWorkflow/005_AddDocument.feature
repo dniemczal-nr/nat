@@ -20,6 +20,7 @@ Feature: Permissions - 005 - Alert - Add Document
     And I navigate to "Attached Files" Tab in Content Tab on Alert Details Page
     And I attach document on Alert Details Page
     Then I assert that remembered document is present on Alert Details Page
+    And I log out using browser
 
     Examples:
       | user                      |

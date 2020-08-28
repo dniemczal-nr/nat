@@ -20,6 +20,7 @@ Feature: Permissions - 189 - Customer - Update Associated Information
     And I navigate to Arrest Details editing section on Customer Details Page
     And I update Associated Information about Arrest Details on Customer Details Page
     Then I assert that correct Associated Information about Arrest Details is present on Customer Details Page
+    And I log out using browser
 
     Examples:
       | user                      |

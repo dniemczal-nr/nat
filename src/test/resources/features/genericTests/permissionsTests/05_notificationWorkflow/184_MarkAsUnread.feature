@@ -17,6 +17,7 @@ Feature:  Permissions - 184 - Notifications - Mark As Unread
     And I access first available Notification on Inbox Notification Page
     And I mark Notification as unread on Inbox Notification Page
     Then I assert that first Notification is in "Unread" status on Inbox Notification Page
+    And I log out using browser
 
     Examples:
       | user                      |

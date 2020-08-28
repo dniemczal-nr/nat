@@ -22,6 +22,7 @@ Feature: Permissions - 054 - Alert - Unlink Card from Alert
     And I get first available Card Number in Cards Tab on Alert Details Page
     And I unlink first available record on Alert Details Page
     Then I assert that remembered Card is not present in Cards Tab on Alert Details Page
+    And I log out using browser
 
     Examples:
       | user                      |

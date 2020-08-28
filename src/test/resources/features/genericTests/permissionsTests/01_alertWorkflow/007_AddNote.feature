@@ -20,6 +20,7 @@ Feature: Permissions - 007 - Alert - Add Note
     And I navigate to "Notes" Tab in Content Tab on Alert Details Page
     And I add a note on Alert Details Page
     Then I assert that new Note is created on Alert Details Page
+    And I log out using browser
 
     Examples:
       | user                      |

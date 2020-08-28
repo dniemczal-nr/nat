@@ -20,6 +20,7 @@ Feature: Permissions - 218 - Associated Party - Create Customer/Associated Party
     And I navigate to "Customers" tab on Associated Party Details Page
     And I link another Customer to Associated Party on Associated Party Details Page
     Then I assert that remembered Customer is present on Associated Party Details Page
+    And I log out using browser
 
     Examples:
       | user                      |

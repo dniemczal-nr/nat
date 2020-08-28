@@ -22,6 +22,7 @@ Feature: Permissions - 217 - Associated Party - Remove Document
     And I get first attached document name on Associated Party Details Page
     And I delete first attached document using trash icon on Associated Party Details Page
     Then I assert that remembered document is deleted on Associated Party Details Page
+    And I log out using browser
 
     Examples:
       | user                      |

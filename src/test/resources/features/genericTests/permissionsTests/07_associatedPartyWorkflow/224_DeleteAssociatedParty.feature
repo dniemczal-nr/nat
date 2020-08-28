@@ -34,6 +34,7 @@ Feature: Permissions - 224 - Associated Party - Delete Associated Party
     And I open menu item: "Back Office->Subjects->Associated Parties"
     And I search remembered Associated Party on Associated Parties Page
     Then I assert that remembered Associated Party is not present on Associated Parties Page
+    And I log out using browser
 
     Examples:
       | user                      |

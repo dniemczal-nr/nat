@@ -19,6 +19,7 @@ Feature: Permissions - 167 - Minor Groups - Assign Minor Group Single Action
     And I select key action type: "Assign" on Minor Groups Details Page
     And I select group "admin lastname" to whom the Minor Group will be assigned
     Then I assert that Minor Group is assigned to "admin" on Minor Group Details Page
+    And I log out using browser
 
     Examples:
       | user                      |

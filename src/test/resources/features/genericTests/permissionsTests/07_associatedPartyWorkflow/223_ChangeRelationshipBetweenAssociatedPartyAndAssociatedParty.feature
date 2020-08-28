@@ -21,6 +21,7 @@ Feature: Permissions - 223 - Associated Party - Change Relationship between Asso
     And I link Associated Party if there is no Associated Party linked on Associated Party Details Page
     And I change first relationship type in Subject "Other Associated Parties" tab on Associated Party Details Page
     Then I assert that first relationship type in Subjects tab is changed on Associated Party Details Page
+    And I log out using browser
 
     Examples:
       | user                      |

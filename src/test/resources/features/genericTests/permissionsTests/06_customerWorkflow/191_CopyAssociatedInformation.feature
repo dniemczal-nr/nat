@@ -23,6 +23,7 @@ Feature: Permissions - 191 - Customer - Copy Associated Information
     And I get data from Charged Offence Field on Customer Details Page
     And I copy Arrest Details Associated Information on Customer Details Page
     Then I assert that there is one more Arrest Details Associated Information after copy on Customer Details Page
+    And I log out using browser
 
     Examples:
       | user                      |

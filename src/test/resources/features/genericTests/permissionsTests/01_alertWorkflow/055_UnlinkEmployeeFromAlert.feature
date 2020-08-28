@@ -22,6 +22,7 @@ Feature: Permissions - 055 - Alert - Unlink Employee from Alert
     And I get first available Employee Name in Employees Tab on Alert Details Page
     And I unlink first available record on Alert Details Page
     Then I assert that remembered Employee is not present in Employees Tab on Alert Details Page
+    And I log out using browser
 
     Examples:
       | user                      |

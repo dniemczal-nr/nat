@@ -23,6 +23,7 @@ Feature: Create a Case - Workflow 01
       | Description   | BEAST-TEST TC03.001       |
       | Type/Sub-Type | AML - Suspicious Activity |
     Then I see successfully created Case on case Details Page
+    And I log out using browser
 
     Examples:
       | user        |
@@ -37,6 +38,7 @@ Feature: Create a Case - Workflow 01
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     Then I assert that case cannot be create
+    And I log out using browser
 
     Examples:
       | user                           |

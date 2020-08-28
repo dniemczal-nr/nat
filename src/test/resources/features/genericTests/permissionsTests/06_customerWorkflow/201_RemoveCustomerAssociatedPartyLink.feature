@@ -22,6 +22,7 @@ Feature: Permissions - 201 - Customer - Remove Customer Associated Party Link
     And I get first available Associated Party Name on Customer Details Page
     And I unlink first available record on Customer Details Page
     Then I assert that selected Associated Party is unlinked on Customer Details Page
+    And I log out using browser
 
     Examples:
       | user                      |

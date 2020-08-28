@@ -25,6 +25,7 @@ Feature: Edit an Alert - Workflow 03
     And I select the first not locked alert on All Alerts Page
     And I am updating description area with text on Alert Details Page
     Then I assert that description area contains text entered during the edition on Alert Details Page
+    And I log out using browser
 
     Examples:
       | user        | assignment      |
@@ -44,6 +45,7 @@ Feature: Edit an Alert - Workflow 03
     And I am searching default alerts
     And I select the first not locked alert on All Alerts Page
     Then I assert that I can not Update Alert on Alert Details Page
+    And I log out using browser
 
     Examples:
       | user                           |

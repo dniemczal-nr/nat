@@ -21,6 +21,7 @@ Feature: Permissions - 139 - Case - Unlink a Card
     And I get first Card Number on Case Details Page
     And I unlink first Entity on Case Details Page
     Then I assert that remembered Card is not present on Case Details Page
+    And I log out using browser
 
     Examples:
       | user                      |

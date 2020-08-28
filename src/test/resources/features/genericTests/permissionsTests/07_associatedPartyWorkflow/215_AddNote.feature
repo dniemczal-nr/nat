@@ -20,7 +20,7 @@ Feature: Permissions - 215 - Associated Party - Add Note
     And I navigate to "Notes" tab on Associated Party Details Page
     And I add note on Associated Party Details Page
     Then I assert that note is created on Associated Party Details Page
-
+    And I log out using browser
 
     Examples:
       | user                      |

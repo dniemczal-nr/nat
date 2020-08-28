@@ -21,6 +21,7 @@ Feature: Permissions - 137 - Case - Unlink an Account
     And I get first Account Id on Case Details Page
     And I unlink first Entity on Case Details Page
     Then I assert that remembered Account is not present on Case Details Page
+    And I log out using browser
 
     Examples:
       | user                      |

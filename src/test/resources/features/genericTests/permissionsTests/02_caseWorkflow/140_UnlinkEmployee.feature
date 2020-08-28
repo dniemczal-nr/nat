@@ -21,6 +21,7 @@ Feature: Permissions - 140 - Case - Unlink an Employee
     And I get first available Employee Name in Subjects Tab on Case Details Page
     And I unlink first Entity on Case Details Page
     Then I assert that remembered Employee is not present on Case Details Page
+    And I log out using browser
 
     Examples:
       | user                      |

@@ -19,6 +19,7 @@ Feature: Permissions - 168 - Minor Groups - Assign Minor Group (Mass Action)
     And I select group "admin lastname" to whom the Minor Group will be assigned
     And I select first available Minor Group
     Then I assert that Minor Group is assigned to "admin" on Minor Group Details Page
+    And I log out using browser
 
     Examples:
       | user                      |

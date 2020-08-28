@@ -29,6 +29,7 @@ Feature: Permissions - 028 - Alert - Link Card(s) To Current Alert
     When I select remembered Card on Alert Details Page
     And I navigate to "Alerts" tab on Card Details Page
     Then I assert that Alert with remembered id is present on Card Details Page
+    And I log out using browser
 
     Examples:
       | user                      |

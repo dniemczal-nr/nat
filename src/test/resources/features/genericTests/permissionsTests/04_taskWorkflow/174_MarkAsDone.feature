@@ -27,6 +27,7 @@ Feature:  Permissions - 174 - Tasks - Mark as Done
     And I create a new Overdue Task if there is no Overdue Task added on Overdue Tasks Page
     And I mark first overdue to do task as done on Overdue Tasks Page
     Then I assert that task is deleted on Overdue Task Page
+    And I log out using browser
 
     Examples:
       | user                      |

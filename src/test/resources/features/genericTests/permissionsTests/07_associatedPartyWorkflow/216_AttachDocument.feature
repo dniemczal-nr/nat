@@ -20,6 +20,7 @@ Feature: Permissions - 216 - Associated Party - Attach Document
     And I navigate to "Attached Files" tab on Associated Party Details Page
     And I attach document on Associated Party Details Page
     Then I assert that remembered document is present on Associated Party Details Page
+    And I log out using browser
 
     Examples:
       | user                      |

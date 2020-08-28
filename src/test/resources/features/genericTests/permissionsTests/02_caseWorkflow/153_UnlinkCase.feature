@@ -22,6 +22,7 @@ Feature: Permissions - 153 - Case - Unink Case
     And I get first Case Name on Case Details Page
     And I unlink first Entity on Case Details Page
     Then I assert that remembered Case is not present on Case Details Page
+    And I log out using browser
 
     Examples:
       | user                      |

@@ -22,6 +22,7 @@ Feature: Permissions - 057 - Alert - Unlink Associated Party from Alert
     And I get first available Associated Party Name in Associated Parties Tab on Alert Details Page
     And I unlink first available record on Alert Details Page
     Then I assert that remembered Associated Party is not present in Associated Parties Tab on Alert Details Page
+    And I log out using browser
 
     Examples:
       | user                      |

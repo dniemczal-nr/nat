@@ -21,6 +21,7 @@ Feature: Permissions - 058 - Alert - Change relationship type of Transaction to 
     And I link Transaction if there is no Transaction linked in Entities Tab on Alert Details Page
     And I change relationship type on Alert Details Page
     Then I assert that remembered relationship type is present on Alert Details Page
+    And I log out using browser
 
     Examples:
       | user                      |

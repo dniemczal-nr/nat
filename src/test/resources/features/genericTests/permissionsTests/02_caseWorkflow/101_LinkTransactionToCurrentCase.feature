@@ -28,6 +28,7 @@ Feature: Permissions - 101 - Case - Link Transaction(s) To Current Case
     When I select remembered Transaction on Case Details Page
     And I navigate to "Cases" tab on Transaction Details Page
     Then I assert that Case with remembered Name is present on Transaction Details Page
+    And I log out using browser
 
     Examples:
       | user                      |

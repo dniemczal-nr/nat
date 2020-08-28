@@ -19,6 +19,7 @@ Feature: Permissions - 209 - Associated Party - Add Associated Information
     And I navigate to "Associated Information" tab on Associated Party Details Page
     And I add Associated Information about Arrest Details on Associated Party Details Page
     Then I assert that correct Associated Information about Arrest Details is present on Associated Party Details Page
+    And I log out using browser
 
 
     Examples:

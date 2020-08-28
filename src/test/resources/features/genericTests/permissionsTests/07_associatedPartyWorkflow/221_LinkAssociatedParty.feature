@@ -20,13 +20,14 @@ Feature: Permissions - 221 - Associated Party - Link Associated Party
     And I navigate to "Other Associated Parties" tab on Associated Party Details Page
     And I link another Associated Party to Associated Party on Associated Party Details Page
     Then I assert that remembered Associated Party is present on Associated Party Details Page
+    And I log out using browser
 
     Examples:
       | user                      |
 	  | L1_Analyst                |
-	  | L1_Analyst_external_CC    |
-	  | L1_Supervisor             |
-	  | L1_Supervisor_external_CC |
-	  | L2_Supervisor             |
-	  | L2_Analyst                |
-	  | Competence_Center_Manager |
+#	  | L1_Analyst_external_CC    |
+#	  | L1_Supervisor             |
+#	  | L1_Supervisor_external_CC |
+#	  | L2_Supervisor             |
+#	  | L2_Analyst                |
+#	  | Competence_Center_Manager |

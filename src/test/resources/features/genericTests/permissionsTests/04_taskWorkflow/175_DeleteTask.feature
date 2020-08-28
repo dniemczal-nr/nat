@@ -30,6 +30,7 @@ Feature:  Permissions - 175 - Tasks - Delete Task
     And I get task description from first available task on Overdue Task Page
     And I delete first task using trash icon on Overdue Task Page
     Then I assert that task is deleted on Overdue Task Page
+    And I log out using browser
 
     Examples:
       | user                      |

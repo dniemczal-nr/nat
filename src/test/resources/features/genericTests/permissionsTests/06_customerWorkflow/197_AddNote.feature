@@ -20,6 +20,7 @@ Feature: Permissions - 197 - Customer - Add Note
     And I navigate to "Notes" tab in Content tab on Customer Details Page
     And I add a note on Customer Details Page
     Then I assert that note is added and contains appropriate information
+    And I log out using browser
 
     Examples:
       | user                      |

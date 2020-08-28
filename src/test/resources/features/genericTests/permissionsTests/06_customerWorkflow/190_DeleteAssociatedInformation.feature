@@ -22,6 +22,7 @@ Feature: Permissions - 190 - Customer - Delete Associated Information
     And I get data from Charged Offence Field on Customer Details Page
     And I delete Associated Information about Arrest Details on Customer Details Page
     Then I assert that Associated Information about Arrest Details is deleted on Customer Details Page
+    And I log out using browser
 
     Examples:
       | user                      |

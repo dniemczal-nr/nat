@@ -21,6 +21,7 @@ Feature: Permissions - 059 - Alert - Change relationship type of Account to Aler
     And I link Account if there is no Account linked in Entities Tab on Alert Details Page
     And I change relationship type on Alert Details Page
     Then I assert that remembered relationship type is present on Alert Details Page
+    And I log out using browser
 
     Examples:
       | user                      |

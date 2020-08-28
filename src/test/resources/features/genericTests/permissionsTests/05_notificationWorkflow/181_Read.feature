@@ -17,6 +17,7 @@ Feature:  Permissions - 181 - Notifications - Read
     And I get first available Notification text on Inbox Notification Page
     And I access first available Notification on Inbox Notification Page
     Then I assert that Notification can be read on Inbox Notification Page
+    And I log out using browser
 
     Examples:
       | user                      |

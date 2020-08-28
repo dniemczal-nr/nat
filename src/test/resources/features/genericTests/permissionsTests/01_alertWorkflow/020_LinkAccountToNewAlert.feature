@@ -25,6 +25,7 @@ Feature: Permissions - 020 - Alert - Link Account To New Alert
     When I select remembered Account on Alert Details Page
     And I navigate to "Alerts" tab on Account Details Page
     Then I assert that remembered alert description is present on Account Details Page
+    And I log out using browser
 
     Examples:
       | user                      |

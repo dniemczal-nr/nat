@@ -21,6 +21,7 @@ Feature:  Permissions - 078 - Case - Unlink Minor Group
     And I get first available Case Id on Minor Group Details Page
     And I unlink first available Case from Minor Group on Minor Group Details Page
     Then I assert that Case is unliked from Minor Group in Cases Tab on Minor Group Details Page
+    And I log out using browser
 
     Examples:
       | user                      |

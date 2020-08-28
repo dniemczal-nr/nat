@@ -19,6 +19,7 @@ Feature: Permissions - 188 - Customer - Add Associated Information
     And I access Associated Information tab on Customer Details Page
     And I Add Associated Information about Arrest Details on Customer Details Page
     Then I assert that correct Associated Information about Arrest Details is present on Customer Details Page
+    And I log out using browser
 
     Examples:
       | user                      |

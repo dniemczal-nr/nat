@@ -30,6 +30,7 @@ Feature: Permissions - 016 - Alert - Link Customer To Current Alert
     And I navigate to "Alerts" tab on Customer Details Page
     And I navigate to "All Alerts" tab in Alerts tab on Customer Details Page
     Then I assert that Alert with remembered id is present on Customer Details Page
+    And I log out using browser
 
     Examples:
       | user                      |
