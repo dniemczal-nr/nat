@@ -17,8 +17,8 @@ Feature: Permissions - 167 - Minor Groups - Assign Minor Group Single Action
     And I search all Minor Groups in status "New" on All Minor Groups Page
     And I select first available Minor Group
     And I select key action type: "Assign" on Minor Groups Details Page
-    And I select group "admin lastname" to whom the Minor Group will be assigned
-    Then I assert that Minor Group is assigned to "admin" on Minor Group Details Page
+    And I select group "ISP L2 Analyst" to whom the Minor Group will be assigned
+    Then I assert that Minor Group is assigned to "ISP L2 Analyst" on Minor Group Details Page
     And I log out using browser
 
     Examples:

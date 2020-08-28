@@ -107,13 +107,71 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
 
     public void accessFirstTaskDetailsOfTaskAssignedToUser(String user) {
         for (int i = 3; i < 14; i++) {
-            String userPath = "//table/tbody/tr[" + i + "]/td[6][contains(text(),'" + user + "')]";
+            String userPath = "//table/tbody/tr[" + i + "]/td[6][contains(text(),'"
+                    + replaceUserNameWitchAssignmentUserName(user) + "')]";
             waits.waitForElementVisibility(listOfTaskSection);
             if (utils.isElementPresent(By.xpath(userPath))) {
                 String descriptionPath = "//table/tbody/tr[" + i + "]/td[4]/a";
                 waits.waitForElementToBeClickableAndClick(By.xpath(descriptionPath));
                 break;
             }
+        }
+    }
+
+    private String replaceUserNameWitchAssignmentUserName(String user) {
+        switch (user) {
+            case "quality_assurance":
+                return "ISP Quality Assurance";
+            case "quality_assurance_local":
+                return "ISP Quality Assurance Local";
+            case "aml_governance":
+                return "ISP Governance Audit";
+            case "aml_governance2":
+                return "ISP Governance2";
+            case "group_delegate":
+                return "ISP Delegate";
+            case "reviewer":
+                return "ISP Reviewer";
+            case "assistant_relationship_manager":
+                return "ISP Assistant Relationship Manager";
+            case "relationship_manager":
+                return "ISP Relationship Manager";
+            case "general_manager":
+                return "ISP General Manager";
+            case "aml_analyst":
+                return "ISP AML Analyst";
+            case "aml_officer":
+                return "ISP AML Officer";
+            case "it_administrator_monitoring":
+                return "ISP IT Administrator Monitoring";
+            case "it_administrator_dispositive":
+                return "ISP IT Administrator Dispositive";
+            case "l1_analyst":
+                return "ISP L1 Analyst";
+            case "l1_analyst_external_cc":
+                return "ISP L1 Analyst - external CC";
+            case "l1_supervisor":
+                return "";
+            case "l1_supervisor_external_cc":
+                return "ISP L1 Supervisor - external CC";
+            case "l2_supervisor":
+                return "ISP L2 Supervisor";
+            case "l2_analyst":
+                return "ISP L2 Analyst";
+            case "competence_center_manager":
+                return "ISP Competence Center Manager";
+            case "aml_officer_head_office":
+                return "ISP AML Officer Head Office";
+            case "qa_team":
+                return "ISP QA Team";
+            case "first_level_controls":
+                return "ISP First level Controls";
+            case "compliance_audit":
+                return "Compliance Audit";
+            case "sars_head_office_function":
+                return "ISP SARs Head Office Function";
+            default:
+                return "";
         }
     }
 
@@ -178,7 +236,8 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
             waits.waitForElementToBeClickableAndClick(saveButton);
         } else {
             for (int i = 3; i < 14; i++) {
-                String userPath = "//table/tbody/tr[" + i + "]/td[6][contains(text(),'" + user + "')]";
+                String userPath = "//table/tbody/tr[" + i + "]/td[6][contains(text(),'"
+                        + replaceUserNameWitchAssignmentUserName(user) + "')]";
                 waits.waitForElementVisibility(listOfTaskSection);
                 if (utils.isElementPresent(By.xpath(userPath))) {
                     break;
