@@ -724,7 +724,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         return utils.getDropdownOptionsAsStrings(dataSourceDropDownWlm, (option) -> !option.isEmpty());
     }
 
-
     public void saveFirstAlertIdFromMatchingAlertsTable() {
         waits.waitForElementVisibility(firstAlertIdentifierInAlertsTable);
         scenarioDataContainer.putValue(alertId, firstAlertIdentifierInAlertsTable.getText());

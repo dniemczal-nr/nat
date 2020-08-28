@@ -88,8 +88,6 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
 
     public abstract int getNumberOfMatches();
 
-    public abstract void openTab(String tabName);
-
     public abstract void maximizeSection(String section);
 
     public abstract void openAlertsCase();
@@ -149,13 +147,20 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
 
     public boolean isSectionPresent(String sectionName) {
         waits.waitForElementVisibility(getKeyActionsSection());
-        return utils.isElementPresent(By.xpath("//div[contains(@id, 'outerSection')]//a[contains(text(), "
-                + sectionName + ")]"));
+        return utils.isElementPresent(By.xpath("//div[contains(@id, 'outerSection')]//a[contains(text(), '"
+                + sectionName + "')]"));
     }
 
     public boolean isSectionMaximized(String sectionName) {
         waits.waitForElementVisibility(getKeyActionsSection());
         return utils.isElementPresent(By.xpath("//div[contains(@id, 'outerSection')]//a[contains(text(), '"
                 + sectionName + "')]/ancestor::div//a[@title='Minimise']"));
+    }
+
+    public void openTab(String tabName) {
+        WebElement element = driver.findElement(By.linkText(tabName));
+        waits.waitForElementToBeClickableAndClick(element);
+        utils.maximiseParentSection(element);
+        utils.waitForTableProcessingToFinish();
     }
 }

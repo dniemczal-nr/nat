@@ -258,21 +258,6 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
     }
 
     @Override
-    public void openTab(String tabName) {
-        switch (tabName) {
-            case "Notes":
-                waits.waitForElementToBeClickableAndClick(notesTab);
-                break;
-            case "Alert Management":
-                waits.waitForElementToBeClickableAndClick(alertManagementTab);
-                break;
-            default:
-                throw new IllegalArgumentException();
-        }
-        utils.waitForTableProcessingToFinish();
-    }
-
-    @Override
     public boolean findProvidedNotesText(String text) {
         String sNotesTableXpath = "//table[contains(@id,\"AML__Notes\")][contains(@id,\"listTable\")]";
         waits.waitForElementVisibility(By.xpath(sNotesTableXpath));

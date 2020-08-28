@@ -33,23 +33,23 @@ public class AddPaymentToCplPage extends CommonNetRevealPage<AddPaymentToCplPage
     }
 
     public void clickButton(String button) {
-        waits.waitForElementToBeClickableAndClick(driver.findElement(By.xpath("//span[text()='" + button + "']")));
+        waits.waitForElementToBeClickableAndClick(driver.findElement(By.linkText(button)));
     }
 
     public void addRequestMessageFromSvnFile(String filename) {
-        waits.waitForElementVisibility(messageBox);
-        messageBox.sendKeys(new SvnClient().getMessageFromFileFromSvn(filename, getSvnMessageDirectory()));
+        waits.waitForElementToBeClickableAndClick(messageBox);
+        SvnClient svnClient = new SvnClient();
+        String message = svnClient.getMessageFromFileFromSvn(filename, getSvnMessageDirectory());
+
+        System.out.println(message);
+
+        messageBox.sendKeys(message);
         waits.waitForElementToBeClickableAndClick(processButton);
     }
 
     public void addRequestComment(String comment) {
-        waits.waitForElementInvisibility(commentBox);
+        waits.waitForElementVisibility(commentBox);
+        waits.waitForElementToBeClickableAndClick(commentBox);
         commentBox.sendKeys(comment);
-        waits.waitForElementToBeClickableAndClick(submitButton);
-    }
-
-    public String getInputDataBoxText() {
-        waits.waitForElementVisibility(inputDataBox);
-        return inputDataBox.getText();
     }
 }

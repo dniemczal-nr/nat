@@ -505,7 +505,7 @@ Feature: 20 Alert Details Screen
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
     And I open the first not locked alert from the search results list on All Alerts screen
-    And I go to Alert Details tab on Alert Details screen
+    And I go to "Alert Details" tab on Alert Details screen
     And I note down opened alertID on Alert Details screen
     And I provide outcome "Escalate to L2" for all matches
     Then I assert that I see "Escalate" button in Key Actions section on Alert Details screen
@@ -594,7 +594,7 @@ Feature: 20 Alert Details Screen
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
     And I open the first not locked alert from the search results list on All Alerts screen
-    And I go to Alert Details tab on Alert Details screen
+    And I go to "Alert Details" tab on Alert Details screen
     And I note down opened alertID on Alert Details screen
     Then I assert that I see "Release" button in Key Actions section on Alert Details screen
     When I click on link with text: "Release"
@@ -2945,8 +2945,6 @@ Feature: 20 Alert Details Screen
       | Active/Inactive        | Active          |
       | Status                 | <Status Before> |
     And I open the first not locked alert from the search results list on All Alerts screen
-    And I go to "Complete SWIFT Message" tab on Alert Details screen
-    And I note Complete SWIFT Message on Alert Details screen
     And I provide outcome "<Outcome>" for all matches
     And I go to EIM: screen by clicking on "<Action>" button on Alert Details screen
     Then I assert that "Request Adding to CPL:" label is visible on EIM Action Comment screen
@@ -2956,13 +2954,12 @@ Feature: 20 Alert Details Screen
     When I add "<Comment>" and click Save and submit on CPL Comment screen
     Then I assert that I do not see any error or warning message
     And I assert that "Watch Record Information Entry" section is not present on Alert Details screen
-    And I assert that "Originally Cancelled Payment" section is present on Alert Details screen
-    And I assert that Originally Cancelled Payment section contains the original message in a parsed field format on Alert Details screen
-    And I assert that Originally Cancelled Payment section contains the "<Comment>" comment on Alert Details screen
+    And I assert that "Originally blocked payment" section is present on Alert Details screen
+    And I assert that Originally blocked payment section contains "<Comment>" comment on WLM SEPA Alert Details screen
     When I am on Main Menu
     And I open menu item: "Watchlist Manager->CPL Requests"
     And I search for requests with "New" status on CPL Requests screen
-    And I filter requests by "Comment" column with "<Comment>" value on CPL Requests screen
+    And I filter results by "Comment" column with "<Comment>" value
     Then I assert that I see at least one request in Selected Requests table on CPL Requests screen
     And I am on Main Menu
     And I log out
@@ -2971,9 +2968,9 @@ Feature: 20 Alert Details Screen
     #  when a match is on the Cancelled Payments List, the Watch Record Information Entry section changes into the Cancelled Payment section
 
     Examples:
-      | User Role                                | View                         | Outcome | Action | Status Before           | Comment                        |
+      | User Role                                | View                         | Outcome | Action | Status Before | Comment           |
 #      | admin                                    | Watch List Manager Sanctions | Cancel  | Cancel | L3 Pending              | L3 Pending Cancel              |
-      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Cancel  | Cancel | L3 Pending              | L3 Pending Cancel              |
+      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Cancel  | Cancel | L3 Pending    | L3 Pending Cancel |
 #      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Cancel  | Cancel | L3 Review Requested     | L3 Review Requested Cancel     |
 #      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Cancel  | Cancel | L3 Awaiting Information | L3 Awaiting Information Cancel |
 #      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Cancel  | Cancel | L3 Information Received | L3 Information Received Cancel |
@@ -2993,3 +2990,61 @@ Feature: 20 Alert Details Screen
 #      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Seize   | Seize  | L3 Awaiting Information | L3 Awaiting Information Seize  |
 #      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Seize   | Seize  | L3 Information Received | L3 Information Received Seize  |
 #      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Seize   | Seize  | L3 Advice Received      | L3 Advice Received Seize       |
+
+  @ignore
+  @20-62
+  @P2
+  @WLM
+  @Screens
+  @Functional
+  @Positive
+  @EBE000320-2288
+  Scenario: 20-62 Verify that Originally blocked payment section is displayed properly for CPL alerts on WLM SEPA Alert Details screen
+#    Given I unlock all entities
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "<View>"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value      |
+      | Created Between (From) | 01/01/2000 |
+      | Type/Sub-Type          | WLM        |
+      | Data Source            | SWIFT_MX   |
+      | Active/Inactive        | Active     |
+    And I filter results by "Detection Check" column with "cpl" value
+    And I filter results by "Message ID" column with "SWIFT_MX_TRANSACTION_WORKLIST_TEST#0#0" value
+    Then I assert that I see at least one alert in Matching Alerts section on All Alerts screen
+    When I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that "Watch Record Information Entry" section is not present on Alert Details screen
+    And I assert that "Originally blocked payment" section is present on Alert Details screen
+    And I assert that Originally blocked payment section contains parsed message on WLM SEPA Alert Details screen
+      | account_out	US991111200000004         |
+      | agent_bic_out AAAACNXXXXX             |
+      | amount 100                            |
+      | beneficiary_account	US991111200000004 |
+      | beneficiary_agent_bic AAAACNXXXXX     |
+      | beneficiary_agent_bic_bic6 AAAACN     |
+      | beneficiary_agent_bic_iso2 CN         |
+      | beneficiary_bicorbei RAFBEGPYXXX      |
+      | beneficiary_bicorbei_bic6 RAFBEG      |
+      | beneficiary_bicorbei_iso2 EG          |
+      | category_purpose_code CASH            |
+      | creditor_account US991111200000004    |
+      | creditor_agent_bic AAAACNXXXXX        |
+      | creditor_agent_bic_bic6 AAAACN        |
+      | creditor_agent_bic_iso2 CN            |
+      | creditor_bicorbei RAFBEGPYXXX         |
+      | creditor_bicorbei_bic6 RAFBEG         |
+      | creditor_bicorbei_iso2 EG             |
+      | direction I                           |
+      | message_identification MM-test6       |
+      | mti FIToFICstmrCdtTrf                 |
+      | organisation_in AAAACNXXXXX           |
+      | organisation_in_bic6 AAAACN           |
+      | organisation_in_iso2 CN               |
+      | receiver_bic AAAACNXXXXX              |
+      | transaction_identification MM-test6   |
+      | value_date 2020-06-16                 |
+    And I am on Main Menu
+    And I log out
+    #ok on dev

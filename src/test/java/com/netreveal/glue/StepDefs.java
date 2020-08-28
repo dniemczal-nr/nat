@@ -876,10 +876,10 @@ public class StepDefs {
                 .getValue(alertId))).isEqualTo(status);
     }
 
-    @When("^I go to Alert Details tab on Alert Details screen$")
-    public void iGoToAlertDetailsTabOnAlertDetailsScreen() {
+    @When("^I go to \"(.*)\" tab on Alert Details screen$")
+    public void iGoToTabOnAlertDetailsScreen(String tabName) {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
-        alertDetailsPage.openTab("Alert Details");
+        alertDetailsPage.openTab(tabName);
     }
 
     @Then("^I assert that I see that \"(.*)\" is displayed in Assigned To field on Alert Details screen$")
@@ -3541,6 +3541,12 @@ public class StepDefs {
         assertThat(alertDetailsWlmSepaPage.isColumnPresentInAllMatchesTable(columnName)).isFalse();
     }
 
+    @Then("^I assert that \"(.*)\" column is visible in All Matches sections on WLM SEPA Alert Details screen$")
+    public void iAssertThatColumnIsVisibleInAllMatchesSectionsOnWlmSepaAlertDetailsScreen(String columnName) {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        assertThat(alertDetailsWlmSepaPage.isColumnPresentInAllMatchesTable(columnName)).isTrue();
+    }
+
     @Then("^I assert that following fields are visible in Parsed Fields section on WLM SEPA Alert Details screen:$")
     public void iAssertThatFollowingFieldsAreVisibleInParsedFieldsSectionOnWlmSepaAlertDetailsScreen(
             DataTable dataTable) {
@@ -4193,10 +4199,10 @@ public class StepDefs {
         assertThat(cplRequestsPage.isAtLeastOneRequestVisible()).isTrue();
     }
 
-    @When("^I filter requests by \"(.*)\" column with \"(.*)\" value on CPL Requests screen$")
-    public void iFilterRequestsByColumnWithValueOnCplRequestsScreen(String columnName, String filterValue) {
-        cplRequestsPage = CplRequestsPage.initCplRequestsPage();
-        cplRequestsPage.filterRequestsByColumnAndValue(columnName, filterValue);
+    @When("^I filter results by \"(.*)\" column with \"(.*)\" value$")
+    public void iFilterResultsByColumnWithValueOnCplRequestsScreen(String columnName, String filterValue) {
+        Utils utils = new Utils();
+        utils.filterResultsByColumnAndValue(columnName, filterValue);
     }
 
     @When("^I perform \"(.*)\" action on CPL Requests screen$")
@@ -4220,7 +4226,8 @@ public class StepDefs {
     @When("^I filter requests by already stored ID on CPL Requests screen$")
     public void iFilterRequestsByAlreadyStoredIdOnCplRequestsScreen() throws Exception {
         cplRequestsPage = CplRequestsPage.initCplRequestsPage();
-        cplRequestsPage.filterRequestsByColumnAndValue("ID",
+        Utils utils = new Utils();
+        utils.filterResultsByColumnAndValue("ID",
                 cplRequestsPage.scenarioDataContainer.getValue(requestId));
     }
 
@@ -4333,6 +4340,30 @@ public class StepDefs {
     public void iNoteIDOfTheRequestInTheRowOnCPLRequestsScreen(int rowNumber) {
         cplRequestsPage = CplRequestsPage.initCplRequestsPage();
         cplRequestsPage.saveRequestsIdInRow(rowNumber);
+
+    }
+
+    @Then("^I assert that Originally blocked payment section contains \"(.*)\" comment on WLM SEPA Alert Details "
+            + "screen$")
+    public void iAssertThatOriginallyBlockedPaymentSectionContainsCommentOnWlmSepaAlertDetailsScreen(String comment) {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        assertThat(alertDetailsWlmSepaPage.getOriginallyBlockedPaymentComment()).isEqualTo(comment);
+    }
+
+    @Then("^I assert that Originally blocked payment section contains parsed message on WLM SEPA Alert Details screen$")
+    public void iAssertThatOriginallyBlockedPaymentSectionContainsParsedMessageOnWlmSepaAlertDetailsScreen(
+            DataTable dataTable) {
+        String parsedMessage = dataTable.toString().replaceAll("|", "");
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        assertThat(alertDetailsWlmSepaPage.getOriginallyBlockedPaymentMessage()).containsMatch(parsedMessage);
+    }
+
+    @Then("^I assert that original message is correctly mapped into on Cancelled Payment List Entry screen$")
+    public void iAssertThatOriginalMessageIsCorrectlyMappedOnCancelledPaymentListEntryScreen(DataTable dataTable) {
+        List<Map<String,String>> expected = dataTable.asMaps(String.class,String.class);
+        System.out.println(expected);
+        cancelledPaymentListEntry = CancelledPaymentListEntry.initCancelledPaymentListEntry();
+        System.out.println(cancelledPaymentListEntry.getCancelledPaymentListEntryInfoMappedMessage());
 
     }
 }

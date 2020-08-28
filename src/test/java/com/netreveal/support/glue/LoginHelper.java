@@ -248,10 +248,10 @@ public class LoginHelper {
             case "l3 fraud investigator + cpl requestor":
                 loginPage.loginToNetReveal("QA_l3_f_i_cpl_requestor");
                 break;
-            case "cpl_requestor":
+            case "cpl requestor":
                 loginPage.loginToNetReveal("QA_cpl_requestor");
                 break;
-            case "cpl_administrator":
+            case "cpl administrator":
                 loginPage.loginToNetReveal("QA_cpl_administrator");
                 break;
             default:

@@ -5,6 +5,11 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+
 public class CancelledPaymentListEntry extends CommonNetRevealPage<CancelledPaymentListEntry> {
 
     @FindBy(xpath = "//div[contains(@id, 'outerSection') and contains(@id,'EntryKeyActions')]")
@@ -36,11 +41,30 @@ public class CancelledPaymentListEntry extends CommonNetRevealPage<CancelledPaym
 
     public String getComment() {
         waits.waitForElementVisibility(requestorsCommentSection);
-        return requestorsCommentSection.findElement(By.xpath(".//span[contains(@class,'pairRight')")).getText();
+        return requestorsCommentSection.findElement(By.xpath(".//span[contains(@class,'pairRight')]")).getText();
     }
 
     public String getOriginalSwiftMessage() {
         waits.waitForElementVisibility(originalSwiftMessageSection);
-        return originalSwiftMessageSection.findElement(By.xpath(".//span[contains(@class,'pairRight')")).getText();
+        return originalSwiftMessageSection.findElement(By.xpath(".//span[contains(@class,'pairRight')]")).getText();
+    }
+
+    public Map<String, String> getCancelledPaymentListEntryInfoMappedMessage() {
+
+        waits.waitForElementVisibility(cplEntryInfo);
+        List<WebElement> cplEntryInfoBody = cplEntryInfo.findElements(By.xpath("//tr"));
+
+
+//        List<String> leftSideValues = cplEntryInfo.findElements(By.xpath(".//span[contains(@class,'pairLeft')]"))
+//                .stream().map(WebElement::getText).collect(Collectors.toList());
+//        List<String> rightSideValues = cplEntryInfo.findElements(By.xpath(".//span[contains(@class,'pairRight')]"))
+//                .stream().map(WebElement::getText).collect(Collectors.toList());
+//
+//        Map<String,String> entryMap = new HashMap<>();
+//        for (int i = 0; i < cplEntryInfoBody.size(); i++) {
+//            entryMap.put(cplEntryInfoBody.get(i).getText(), rightSideValues.get(i));
+//        }
+
+        return entryMap;
     }
 }

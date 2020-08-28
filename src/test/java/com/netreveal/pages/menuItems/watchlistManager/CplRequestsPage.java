@@ -49,17 +49,10 @@ public class CplRequestsPage extends CommonNetRevealPage<CplRequestsPage> {
         waits.waitForElementToBeClickableAndClick(searchButton);
     }
 
-    public void filterRequestsByColumnAndValue(String columnName, String filterValue) {
-        waits.waitForElementVisibility(selectedRequestsTableBody);
-        WebElement filter = driver.findElement(By.xpath("//input[@title='" + columnName + "']"));
-        filter.sendKeys(filterValue);
-        utils.waitForTableProcessingToFinish();
-    }
-
     public void openRequestInRow(int rowNumber) {
         waits.waitForElementVisibility(selectedRequestsTableBody);
         waits.waitForElementToBeClickableAndClick(selectedRequestsTableBody.findElement(By.xpath(".//tr[" + rowNumber
-                + "]//td[3]/a")));
+                + "]//td[2]/a")));
     }
 
     public boolean isAtLeastOneRequestVisible() {
@@ -68,7 +61,7 @@ public class CplRequestsPage extends CommonNetRevealPage<CplRequestsPage> {
 
     public void saveRequestsIdInRow(int rowNumber) {
         scenarioDataContainer.putValue(requestId,
-                selectedRequestsTableBody.findElement(By.xpath(".//tr[" + rowNumber + "]//td[3]")).getText());
+                selectedRequestsTableBody.findElement(By.xpath(".//tr[" + rowNumber + "]//td[2]")).getText());
     }
 
     public void perfomKeyAction(String actionButton) {

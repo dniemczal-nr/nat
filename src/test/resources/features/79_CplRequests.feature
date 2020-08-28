@@ -133,7 +133,6 @@ Feature: 79 CPL Requests
     Then I assert that I see at least one request in Selected Requests table on CPL Requests screen
     And I am on Main Menu
     And I log out
-    #not developed yet
 
     Examples:
       | Status before | Status after |

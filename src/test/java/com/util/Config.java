@@ -195,10 +195,6 @@ public class Config {
         return getProperty(sUserDataAmlScenarioManagerUsername, false);
     }
 
-    public static String getUserDataAmlScenarioManagerPassword() {
-        return getProperty(sUserDataAmlScenarioManagerPassword, false);
-    }
-
     public static String getUserDataAmlNordeaLocalAdministratorUsername() {
         return getProperty(sUserDataAmlNordeaLocalAdministratorUsername, false);
     }

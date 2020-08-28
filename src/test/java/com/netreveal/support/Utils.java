@@ -379,7 +379,12 @@ public class Utils extends BasePage<Utils> {
     }
 
     public boolean isElementPresent(By by) {
-        return !driver.findElements(by).isEmpty();
+        try {
+            driver.findElement(by);
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
     }
 
     public boolean isElementPresent(WebElement webElement) {
@@ -715,9 +720,16 @@ public class Utils extends BasePage<Utils> {
                 + "| //a[text()='" + buttonName + "'][contains(@class,'disabled')]"));
     }
 
-    public boolean isColumnPresentInSelectedRequestsTable(WebElement table, String columnName) {
+    public boolean isColumnPresentInTable(WebElement table, String columnName) {
         waits.waitForElementVisibility(table);
         return isElementPresent(By.xpath("//div[contains(@id, 'interactiveListTable')]"
                 + "//th//div[text()='" + columnName + "']"));
+    }
+
+    public void filterResultsByColumnAndValue(String columnName, String filterValue) {
+        waitForTableProcessingToFinish();
+        WebElement filter = driver.findElement(By.xpath("//input[@title='" + columnName + "']"));
+        filter.sendKeys(filterValue);
+        waitForTableProcessingToFinish();
     }
 }

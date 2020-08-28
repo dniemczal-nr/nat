@@ -171,35 +171,6 @@ public class AlertDetailsSaPepBatchPage extends AlertDetailsPage<AlertDetailsSaP
     }
 
     @Override
-    public void openTab(String tabName) {
-        switch (tabName) {
-            case "Notes":
-                waits.waitForElementToBeClickableAndClick(notesTab);
-                maximizeSection("all matches section");
-                break;
-            case "BO Relationships":
-                waits.waitForElementToBeClickableAndClick(boRelationshipsTab);
-                maximizeSection("all matches section");
-                break;
-            case "Audit Log":
-                waits.waitForElementToBeClickableAndClick(auditLogTab);
-                maximizeSection("all matches section");
-                break;
-            case "Alert Management":
-                waits.waitForElementToBeClickableAndClick(alertManagementTab);
-                maximizeSection("alert details section");
-                break;
-            case "Subject Details":
-                waits.waitForElementToBeClickableAndClick(subjectDetailsTab);
-                maximizeSection("alert details section");
-                break;
-            default:
-                throw new IllegalArgumentException();
-        }
-        utils.waitForTableProcessingToFinish();
-    }
-
-    @Override
     public boolean isElementPresent(String element) {
         boolean isPresent = false;
         element = element.toLowerCase();

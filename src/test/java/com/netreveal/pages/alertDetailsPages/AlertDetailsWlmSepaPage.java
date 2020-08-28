@@ -63,6 +63,14 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
     @FindBy(xpath = "//span[contains(@id,\"AllMatches\")][text()=\"Save\"]")
     private WebElement outcomeSaveButton;
 
+    @FindBy(xpath = "//div[contains(@id,'outerSection') and contains (@id,'CPL_TransactionRecord')]"
+            + "//span[@class='pairRight fieldspan_NORDWLM_CPL_Comment ']")
+    private WebElement originallyBlockedPaymentComment;
+
+    @FindBy(xpath = "//div[contains(@id,'outerSection') and contains (@id,'CPL_TransactionRecord')]"
+            + "//span[@class='pairRight fieldspan_NORDWLM__CPL_InfoMassage noLabel ']")
+    private WebElement originallyBlockedPaymentMessage;
+
     public static AlertDetailsWlmSepaPage initAlertDetailsWlmSepaPage() {
         return new AlertDetailsWlmSepaPage().get();
     }
@@ -160,13 +168,6 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
     }
 
     @Override
-    public void openTab(String tabName) {
-        waits.waitForElementToBeClickableAndClick(driver.findElement(By.xpath("//a[contains(text(), '"
-                + tabName + "')]")));
-        utils.waitForTableProcessingToFinish();
-    }
-
-    @Override
     public void maximizeSection(String sectionCaption) {
         utils.maximiseSection(sectionCaption);
     }
@@ -199,5 +200,13 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
     @Override
     public int getNumberOfMatches() {
         return allMatchesTableBody.findElements(By.tagName("tr")).size();
+    }
+
+    public String getOriginallyBlockedPaymentComment() {
+        return originallyBlockedPaymentComment.getText();
+    }
+
+    public String getOriginallyBlockedPaymentMessage() {
+        return originallyBlockedPaymentMessage.getText();
     }
 }
