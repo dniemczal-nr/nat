@@ -24,6 +24,7 @@ public class DataGenerationStepDefs {
 
     @When("^I generate input files for DS transactions$")
     public void iGenerateInputFilesForDsTransactions() throws Exception {
+        dataGeneration.configureZipBombDetection();
         dataGeneration.modifyExistingWorkbookDs();
     }
 

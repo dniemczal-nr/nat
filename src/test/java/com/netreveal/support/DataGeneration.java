@@ -103,6 +103,10 @@ public class DataGeneration {
                 + File.separator + "TestFiles\\DataAquisition\\temp\\" + type + File.separator + filename);
     }
 
+    public static void configureZipBombDetection() {
+        ZipSecureFile.setMinInflateRatio(0.001);
+    }
+
     public void modifyExistingWorkbookDs() throws Exception {
         String dateFromServer = new SshClient(getIspSmbdHostname(), getIspSmbdUsername(),
                 getIspSmbdPassword(), getIspSmbdPublicKey())
@@ -405,6 +409,7 @@ public class DataGeneration {
 
     public void checkDsDetection() throws IOException, SQLException {
         FileInputStream inputStream = new FileInputStream(getInputExcelFile("DS"));
+        ZipSecureFile.setMinInflateRatio(0);
         Workbook workbook = WorkbookFactory.create(inputStream);
         List<String> scenarioList = getColumnFromExcelFile(workbook, 1, 0);
         Set<String> scenarioUnique = new HashSet<String>(scenarioList);
