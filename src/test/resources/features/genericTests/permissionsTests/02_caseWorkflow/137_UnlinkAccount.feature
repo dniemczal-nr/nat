@@ -23,5 +23,7 @@ Feature: Permissions - 137 - Case - Unlink an Account
     Then I assert that remembered Account is not present on Case Details Page
 
     Examples:
-      | user        |
-	  | aml_officer |
+      | user                      |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

@@ -21,6 +21,7 @@ Feature: Permissions - 167 - Minor Groups - Assign Minor Group Single Action
     Then I assert that Minor Group is assigned to "admin" on Minor Group Details Page
 
     Examples:
-      | user        |
-	  | aml_analyst |
-	  | aml_officer |
+      | user                      |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

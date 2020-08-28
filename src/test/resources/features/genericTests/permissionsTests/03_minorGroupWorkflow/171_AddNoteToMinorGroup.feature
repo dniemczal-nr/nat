@@ -21,6 +21,7 @@ Feature: Permissions - 171 - Minor Groups - Add Note to Minor Group
     Then I assert that Minor Group has added note with the specific text
 
     Examples:
-      | user        |
-	  | aml_analyst |
-	  | aml_officer |
+      | user                      |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

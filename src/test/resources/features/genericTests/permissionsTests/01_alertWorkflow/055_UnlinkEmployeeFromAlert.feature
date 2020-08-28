@@ -24,8 +24,9 @@ Feature: Permissions - 055 - Alert - Unlink Employee from Alert
     Then I assert that remembered Employee is not present in Employees Tab on Alert Details Page
 
     Examples:
-      | user                           |
-	  | aml_officer                    |
-	  | relationship_manager           |
-	  | assistant_relationship_manager |
-	  | general_manager                |
+      | user                      |
+	  | L1_Analyst                |
+	  | L1_Analyst_external_CC    |
+	  | L1_Supervisor             |
+	  | L1_Supervisor_external_CC |
+	  | Competence_Center_Manager |

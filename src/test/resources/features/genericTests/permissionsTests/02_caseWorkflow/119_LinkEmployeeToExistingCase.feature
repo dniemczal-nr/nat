@@ -26,5 +26,7 @@ Feature:  Permissions - 119 - Case - Link An Employee to Existing Case
     Then I assert that Employee is linked to Case in Employee Tab on Case Details Page
 
     Examples:
-      | user        |
-	  | aml_officer |
+      | user                      |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

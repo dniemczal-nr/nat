@@ -24,5 +24,7 @@ Feature: Permissions - 153 - Case - Unink Case
     Then I assert that remembered Case is not present on Case Details Page
 
     Examples:
-      | user        |
-	  | aml_officer |
+      | user                      |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

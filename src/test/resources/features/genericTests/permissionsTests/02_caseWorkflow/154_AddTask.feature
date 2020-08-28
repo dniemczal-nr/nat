@@ -20,5 +20,7 @@ Feature: Permissions - 154 - Case - Add Task
     Then I assert that remembered Task is present on Case Details Page
 
     Examples:
-      | user        |
-	  | aml_officer |
+      | user                      |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

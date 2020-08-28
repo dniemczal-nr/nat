@@ -21,5 +21,7 @@ Feature: Permissions - 150 - Case - Send Notification
     Then I assert that Notification is present on Case Details Page
 
     Examples:
-      | user        |
-	  | aml_officer |
+      | user                      |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

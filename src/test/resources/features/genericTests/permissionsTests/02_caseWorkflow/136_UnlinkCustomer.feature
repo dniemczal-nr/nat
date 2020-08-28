@@ -22,5 +22,7 @@ Feature: Permissions - 136 - Case - Unlink a Customer
     Then I assert that remembered Customer is not present on Case Details Page
 
     Examples:
-      | user        |
-	  | aml_officer |
+      | user                      |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

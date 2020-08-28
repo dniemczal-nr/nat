@@ -17,13 +17,16 @@ Feature: Permissions - 198 - Customer - Link To Another Customer
     And I am searching for all customers
     And I select the first available Customer on Customers Page
     And I navigate to "Subject" tab on Customer Details Page
+    And I navigate to "Customers" tab in Subject tab on Customer Details Page
     And I link another "Personal" Customer on Customer Details Page
     Then I assert that selected Customer is linked to Customer on Customer Details Page
 
     Examples:
-      | user                           |
-	  | aml_analyst                    |
-	  | aml_officer                    |
-	  | relationship_manager           |
-	  | assistant_relationship_manager |
-	  | general_manager                |
+      | user                      |
+	  | L1_Analyst                |
+	  | L1_Analyst_external_CC    |
+	  | L1_Supervisor             |
+	  | L1_Supervisor_external_CC |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

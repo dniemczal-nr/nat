@@ -23,5 +23,7 @@ Feature: Permissions - 140 - Case - Unlink an Employee
     Then I assert that remembered Employee is not present on Case Details Page
 
     Examples:
-      | user        |
-	  | aml_officer |
+      | user                      |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

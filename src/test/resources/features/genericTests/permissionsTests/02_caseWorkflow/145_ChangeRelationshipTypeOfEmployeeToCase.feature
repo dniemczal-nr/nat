@@ -23,5 +23,7 @@ Feature: Permissions - 145 - Case - Change relationship type of Employee to Case
     Then I assert that remembered relationship type is present on Case Details Page
 
     Examples:
-      | user        |
-	  | aml_officer |
+      | user                      |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

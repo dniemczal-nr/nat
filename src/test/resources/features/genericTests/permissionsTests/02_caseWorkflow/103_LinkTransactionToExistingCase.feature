@@ -26,5 +26,7 @@ Feature: Permissions - 103 - Case - Link Transaction(s) To Existing Case
     Then I assert that Case with remembered Name is present on Transaction Details Page
 
     Examples:
-      | user        |
-	  | aml_officer |
+      | user                      |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

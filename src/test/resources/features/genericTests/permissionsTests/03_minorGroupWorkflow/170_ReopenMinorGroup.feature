@@ -20,6 +20,7 @@ Feature: Permissions - 170 - Minor Groups - Reopen Minor Group
     Then I assert that Minor Group status is "New"
 
     Examples:
-      | user        |
-	  | aml_analyst |
-	  | aml_officer |
+      | user                      |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

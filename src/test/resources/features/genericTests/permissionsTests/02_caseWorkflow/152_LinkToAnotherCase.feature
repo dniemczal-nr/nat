@@ -27,5 +27,7 @@ Feature: Permissions - 152 - Case - Link to Another Case
     Then I assert that remembered Case is present on Case Details Page
 
     Examples:
-      | user        |
-	  | aml_officer |
+      | user                      |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

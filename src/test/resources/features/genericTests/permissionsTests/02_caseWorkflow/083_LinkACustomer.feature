@@ -32,5 +32,7 @@ Feature: Permissions - 083 - Case - Link a Customer
     Then I assert that remembered Customer is present on Case Details Page
 
     Examples:
-      | user        |
-	  | aml_officer |
+      | user                      |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

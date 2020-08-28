@@ -18,6 +18,7 @@ Feature: Permissions - 165 - Minor Groups - Create Minor Group
     Then I assert that Minor Group is created successfully and is in status: "New"
 
     Examples:
-      | user        |
-	  | aml_analyst |
-	  | aml_officer |
+      | user                      |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

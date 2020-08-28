@@ -23,5 +23,7 @@ Feature: Permissions - 147 - Case - Email
     Then I assert that remembered email is present on Case Details Page
 
     Examples:
-      | user        |
-	  | aml_officer |
+      | user                      |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

@@ -36,5 +36,7 @@ Feature: Permissions - 081 - Case - Change Case Type/Sub-Type
     Then I assert that Case has remembered Type/Sub-Type on Case Details Page
 
     Examples:
-      | user        |
-	  | aml_officer |
+      | user                      |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

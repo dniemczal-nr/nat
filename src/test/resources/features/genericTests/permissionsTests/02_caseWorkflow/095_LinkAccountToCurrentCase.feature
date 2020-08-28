@@ -30,5 +30,7 @@ Feature: Permissions - 095 - Case - Link An Account To Current Case
     Then I assert that Case with remembered Name is present on Account Details Page
 
     Examples:
-      | user        |
-	  | aml_officer |
+      | user                      |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

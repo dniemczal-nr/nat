@@ -26,5 +26,7 @@ Feature:  Permissions - 110 - Case - Link Card to Current Case
     Then I assert that Card is linked to Case in Cards Tab on Case Details Page
 
     Examples:
-      | user        |
-	  | aml_officer |
+      | user                      |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

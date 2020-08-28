@@ -16,11 +16,12 @@ Feature: Permissions - 168 - Minor Groups - Assign Minor Group (Mass Action)
     And I open menu item: "Group Work->All Minor Groups"
     And I search all Minor Groups in status "New" on All Minor Groups Page
     And I select first Minor Group checkbox and choose Assign icon (Mass Action)
-    And I select group "ISP AML Analyst" to whom the Minor Group will be assigned
+    And I select group "admin lastname" to whom the Minor Group will be assigned
     And I select first available Minor Group
-    Then I assert that Minor Group is assigned to "ISP AML Analyst" on Minor Group Details Page
+    Then I assert that Minor Group is assigned to "admin" on Minor Group Details Page
 
     Examples:
-      | user        |
-	  | aml_analyst |
-	  | aml_officer |
+      | user                      |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

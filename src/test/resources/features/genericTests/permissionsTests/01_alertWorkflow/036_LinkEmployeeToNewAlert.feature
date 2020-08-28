@@ -27,8 +27,6 @@ Feature: Permissions - 036 - Alert - Link Employee(s) To New Alert
     Then I assert that remembered Employee is present on Alert Details Page
 
     Examples:
-      | user                           |
-	  | aml_officer                    |
-	  | relationship_manager           |
-	  | assistant_relationship_manager |
-	  | general_manager                |
+      | user                      |
+	  | L1_Supervisor             |
+	  | L1_Supervisor_external_CC |

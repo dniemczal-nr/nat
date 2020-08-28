@@ -23,5 +23,7 @@ Feature: Permissions - 139 - Case - Unlink a Card
     Then I assert that remembered Card is not present on Case Details Page
 
     Examples:
-      | user        |
-	  | aml_officer |
+      | user                      |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

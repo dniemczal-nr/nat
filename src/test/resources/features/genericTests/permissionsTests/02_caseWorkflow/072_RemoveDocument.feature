@@ -23,5 +23,7 @@ Feature: Permissions - 072 - Case - Remove Document
     Then I assert that remembered document is deleted on Case Details Page
 
     Examples:
-      | user        |
-	  | aml_officer |
+      | user                      |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |
