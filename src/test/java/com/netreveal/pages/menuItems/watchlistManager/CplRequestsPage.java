@@ -56,7 +56,8 @@ public class CplRequestsPage extends CommonNetRevealPage<CplRequestsPage> {
     }
 
     public boolean isAtLeastOneRequestVisible() {
-        return utils.isElementPresent(selectedRequestsTableBody.findElement(By.xpath(".//tr[1]")));
+        waits.waitForElementVisibility(selectedRequestsTableBody);
+        return utils.isElementPresent(selectedRequestsTableBody.findElement(By.xpath(".//tr[1]//td[2]/a")));
     }
 
     public void saveRequestsIdInRow(int rowNumber) {

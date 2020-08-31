@@ -8,7 +8,6 @@ import org.openqa.selenium.support.FindBy;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
 
 public class CancelledPaymentListEntry extends CommonNetRevealPage<CancelledPaymentListEntry> {
 
@@ -50,21 +49,23 @@ public class CancelledPaymentListEntry extends CommonNetRevealPage<CancelledPaym
     }
 
     public Map<String, String> getCancelledPaymentListEntryInfoMappedMessage() {
-
         waits.waitForElementVisibility(cplEntryInfo);
-        List<WebElement> cplEntryInfoBody = cplEntryInfo.findElements(By.xpath("//tr"));
+
+        @FindBy(xpath = "//div[contains(@id, 'outerSection') and contains(@id,'CPL_EntryInfo')]")
+        private ;
+
+        @FindBy(xpath = "//div[contains(@id, 'outerSection') and contains(@id,'CPL_EntryInfo')]//span[contains("
+                + "//input")
+        private List<WebElement> cplEntryInfoValues;
+
+        List<WebElement> cplEntryInfoKeys = cplEntryInfo.findElements(By.xpath(".//span[contains(@class,'pairLeft')]"));
+        List<WebElement> cplEntryInfoValues = cplEntryInfo.findElements(By.xpath(".//span[contains(@class,'pairRight')]"));
 
 
-//        List<String> leftSideValues = cplEntryInfo.findElements(By.xpath(".//span[contains(@class,'pairLeft')]"))
-//                .stream().map(WebElement::getText).collect(Collectors.toList());
-//        List<String> rightSideValues = cplEntryInfo.findElements(By.xpath(".//span[contains(@class,'pairRight')]"))
-//                .stream().map(WebElement::getText).collect(Collectors.toList());
-//
-//        Map<String,String> entryMap = new HashMap<>();
-//        for (int i = 0; i < cplEntryInfoBody.size(); i++) {
-//            entryMap.put(cplEntryInfoBody.get(i).getText(), rightSideValues.get(i));
-//        }
-
-        return entryMap;
+        Map<String, String> mappedMessage = new HashMap<>();
+        for (int i = 0; i < cplEntryInfoKeys.size(); i++) {
+            mappedMessage.put(cplEntryInfoKeys.get(i).getText(), cplEntryInfoValues.get(i).getText());
+        }
+        return mappedMessage;
     }
 }

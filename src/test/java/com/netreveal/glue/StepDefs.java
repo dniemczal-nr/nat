@@ -4340,7 +4340,6 @@ public class StepDefs {
     public void iNoteIDOfTheRequestInTheRowOnCPLRequestsScreen(int rowNumber) {
         cplRequestsPage = CplRequestsPage.initCplRequestsPage();
         cplRequestsPage.saveRequestsIdInRow(rowNumber);
-
     }
 
     @Then("^I assert that Originally blocked payment section contains \"(.*)\" comment on WLM SEPA Alert Details "
@@ -4360,10 +4359,14 @@ public class StepDefs {
 
     @Then("^I assert that original message is correctly mapped into on Cancelled Payment List Entry screen$")
     public void iAssertThatOriginalMessageIsCorrectlyMappedOnCancelledPaymentListEntryScreen(DataTable dataTable) {
-        List<Map<String,String>> expected = dataTable.asMaps(String.class,String.class);
+        Map<String,String> expected = dataTable.asMap(String.class,String.class);
         System.out.println(expected);
+
         cancelledPaymentListEntry = CancelledPaymentListEntry.initCancelledPaymentListEntry();
         System.out.println(cancelledPaymentListEntry.getCancelledPaymentListEntryInfoMappedMessage());
+
+
+
 
     }
 }
