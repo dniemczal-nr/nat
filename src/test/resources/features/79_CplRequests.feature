@@ -33,7 +33,6 @@ Feature: 79 CPL Requests
     And I assert that I do not see any error or warning message
     And I am on Main Menu
     And I log out
-    #ok on dev
 
     #  Verify a possibility of searching requests by a given status using the "Status" drop-down (values: New, Rejected, Added to CPL).
 #    Verify that the results table contains the following columns: ID, Comment, Status, Last Updated.

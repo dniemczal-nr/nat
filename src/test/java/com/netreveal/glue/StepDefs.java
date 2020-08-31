@@ -4359,14 +4359,23 @@ public class StepDefs {
 
     @Then("^I assert that original message is correctly mapped into on Cancelled Payment List Entry screen$")
     public void iAssertThatOriginalMessageIsCorrectlyMappedOnCancelledPaymentListEntryScreen(DataTable dataTable) {
-        Map<String,String> expected = dataTable.asMap(String.class,String.class);
-        System.out.println(expected);
-
+        Map<String, String> expected = dataTable.asMap(String.class, String.class);
         cancelledPaymentListEntry = CancelledPaymentListEntry.initCancelledPaymentListEntry();
-        System.out.println(cancelledPaymentListEntry.getCancelledPaymentListEntryInfoMappedMessage());
+        Map<String, String> actual = cancelledPaymentListEntry.getCancelledPaymentListEntryInfoMappedMessageWithoutAtId();
+        assertThat(actual).containsExactlyEntriesIn(expected);
+    }
 
+    @Then("^I asser that \"(.*)\" value equals already stored ID on Cancelled Payment List Entry screen$")
+    public void iAsserThatValueEqualsAlreadyStoredIdOnCancelledPaymentListEntryScreen(String fieldName)
+            throws Exception {
+        cancelledPaymentListEntry = CancelledPaymentListEntry.initCancelledPaymentListEntry();
+        assertThat(cancelledPaymentListEntry.getValueFromFieldFromCplEntryInfoSection(fieldName))
+                .isEqualTo(cancelledPaymentListEntry.scenarioDataContainer.getValue(requestId));
+    }
 
-
-
+    @Then("^I assert that I can't see following values in data source dropdown on My Alerts screen:$")
+    public void iAssertThatICanTSeeFollowingValuesInDataSourceDropdownOnMyAlertsScreen(DataTable dataTable) {
+        myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
+        assertThat(myActiveAlertsPage.getDataSourceDropdownOptions()).doesNotContain(dataTable.asList(String.class));
     }
 }

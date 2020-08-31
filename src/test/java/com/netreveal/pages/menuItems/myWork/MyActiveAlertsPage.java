@@ -491,4 +491,11 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
         waits.waitForElementVisibility(alertsTable);
         return utils.isElementPresent(By.xpath("//tr[1]/td[contains(@class, 'ALERT_IDENTIFIER')]/a"));
     }
+
+    public List<String> getDataSourceDropdownOptions() {
+        utils.maximiseSection("Search My Alerts");
+        openSupplementaryAttributesSection();
+        waits.waitForElementVisibility(dataSourceDropDownWlm);
+        return utils.getDropdownOptionsAsStrings(dataSourceDropDownWlm, (option) -> !option.isEmpty());
+    }
 }

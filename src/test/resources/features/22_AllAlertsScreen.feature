@@ -73,26 +73,26 @@ Feature: 22 All Alerts Screen
   @EBE000320-1918
     Examples:
       | User Role      | Actions            | View |
-      | AML Supervisor | Link to a new Case |      |
+#      | AML Supervisor | Link to a new Case |      |
       | Group CRO Role | Link to a new Case |      |
   @EBE000320-1036
   @EBE000320-1919
     Examples:
       | User Role      | Actions                  | View |
-      | AML Supervisor | Link to an existing Case |      |
+#      | AML Supervisor | Link to an existing Case |      |
       | Group CRO Role | Link to an existing Case |      |
   @EBE000320-1036
   @EBE000320-1920
     Examples:
       | User Role      | Actions                  | View |
-      | AML Supervisor | Link to the current Case |      |
+#      | AML Supervisor | Link to the current Case |      |
       | Group CRO Role | Link to the current Case |      |
   @EBE000320-2288
     Examples:
-      | User Role     | Actions                  | View |
-      | CPL Requestor | Link to a new Case       |      |
-      | CPL Requestor | Link to an existing Case |      |
-      | CPL Requestor | Link to the current Case |      |
+      | User Role     | Actions                  | View               |
+      | CPL Requestor | Link to a new Case       | Watch List Manager |
+      | CPL Requestor | Link to an existing Case | Watch List Manager |
+      | CPL Requestor | Link to the current Case | Watch List Manager |
 
   @ignore
   @22-2
@@ -108,6 +108,7 @@ Feature: 22 All Alerts Screen
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "<View>"
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value      |
       | Created Between (From) | 01/01/2000 |
@@ -120,34 +121,34 @@ Feature: 22 All Alerts Screen
 
   @EBE000320-1036
     Examples:
-      | User Role             | Status    |
-      | AML Read-Only         | New       |
-      | AML Read-Only         | Triage    |
-      | AML Read-Only         | Escalated |
+      | User Role             | Status    | View |
+      | AML Read-Only         | New       |      |
+      | AML Read-Only         | Triage    |      |
+      | AML Read-Only         | Escalated |      |
 
-      | AML Quality Assurance | New       |
-      | AML Quality Assurance | Triage    |
-      | AML Quality Assurance | Escalated |
+      | AML Quality Assurance | New       | View |
+      | AML Quality Assurance | Triage    |      |
+      | AML Quality Assurance | Escalated |      |
   @EBE000320-1036
   @EBE000320-1923
     Examples:
-      | User Role      | Status    |
-      | AML Supervisor | New       |
-      | AML Supervisor | Triage    |
-      | AML Supervisor | Escalated |
+      | User Role      | Status    | View |
+      | AML Supervisor | New       |      |
+      | AML Supervisor | Triage    |      |
+      | AML Supervisor | Escalated |      |
   @EBE000320-1036
   @EBE000320-1922
     Examples:
-      | User Role      | Status    |
-      | Group CRO Role | New       |
-      | Group CRO Role | Triage    |
-      | Group CRO Role | Escalated |
+      | User Role      | Status    | View |
+      | Group CRO Role | New       |      |
+      | Group CRO Role | Triage    |      |
+      | Group CRO Role | Escalated |      |
   @EBE000320-2288
     Examples:
-      | User Role     | Status    |
-      | CPL Requestor | New       |
-      | CPL Requestor | Triage    |
-      | CPL Requestor | Escalated |
+      | User Role     | Status    | View               |
+      | CPL Requestor | New       | Watch List Manager |
+      | CPL Requestor | Triage    | Watch List Manager |
+      | CPL Requestor | Escalated | Watch List Manager |
 
   @ignore
   @22-4
@@ -323,11 +324,6 @@ Feature: 22 All Alerts Screen
       | User Role             | Actions | View |
       | AML Read-Only         | Assign  |      |
       | AML Quality Assurance | Assign  |      |
-  @EBE000320-1036
-  @EBE000320-1923
-    Examples:
-      | User Role      | Actions | View |
-      | AML Supervisor | Assign  |      |
   @EBE000320-1630
     Examples:
       | User Role           | Actions | View |
@@ -344,12 +340,11 @@ Feature: 22 All Alerts Screen
       | TSS L2 Trainee DK group                       | Assign  |      |
       | Sanctions Response Unit Investigator DK group | Assign  |      |
       | Fraud Response Unit Investigator DK group     | Assing  |      |
-
   @EBE000320-2288
     Examples:
-      | User Role     | Actions     | View |
-      | CPL Requestor | Assign      |      |
-      | CPL Requestor | Key Actions |      |
+      | User Role     | Actions     | View               |
+      | CPL Requestor | Assign      | Watch List Manager |
+      | CPL Requestor | Key Actions | Watch List Manager |
 
   @ignore
   @22-9
@@ -395,6 +390,13 @@ Feature: 22 All Alerts Screen
       | AML Investigator | New           | Linked       | newCaseLinkNew       |
       | AML Investigator | Triage        | Linked       | newCaseLinkTriage    |
       | AML Investigator | Escalated     | Linked       | newCaseLinkEscalated |
+
+  @EBE000320-1036
+    Examples:
+      | User Role      | Status Before | Status After | Case Name            |
+      | AML Supervisor | New           | Linked       | newCaseLinkNew       |
+      | AML Supervisor | Triage        | Linked       | newCaseLinkTriage    |
+      | AML Supervisor | Escalated     | Linked       | newCaseLinkEscalated |
 
   @ignore
   @22-10
@@ -443,6 +445,13 @@ Feature: 22 All Alerts Screen
       | AML Investigator | Triage        | Linked       | CurrentCaseLinkTriage    |
       | AML Investigator | Escalated     | Linked       | CurrentCaseLinkEscalated |
 
+  @EBE000320-1036
+    Examples:
+      | User Role      | Status Before | Status After | Case Name                |
+      | AML Supervisor | New           | Linked       | CurrentCaseLinkNew       |
+      | AML Supervisor | Triage        | Linked       | CurrentCaseLinkTriage    |
+      | AML Supervisor | Escalated     | Linked       | CurrentCaseLinkEscalated |
+
   @ignore
   @22-11
   @P2
@@ -485,6 +494,13 @@ Feature: 22 All Alerts Screen
       | AML Investigator | New           | Linked       |
       | AML Investigator | Triage        | Linked       |
       | AML Investigator | Escalated     | Linked       |
+
+  @EBE000320-1036
+    Examples:
+      | User Role      | Status Before | Status After |
+      | AML Supervisor | New           | Linked       |
+      | AML Supervisor | Triage        | Linked       |
+      | AML Supervisor | Escalated     | Linked       |
 
   @ignore
   @22-16
@@ -614,6 +630,12 @@ Feature: 22 All Alerts Screen
       | User Role        | User Name                 | View | Type/Sub-Type | Status Before | Source | Status After |
       | AML Investigator | aml_investigator lastname |      | AML           | New           | SM     | Triage       |
       | AML Investigator | aml_investigator lastname |      | AML           | Escalated     | SM     | Escalated    |
+
+  @EBE000320-1036
+    Examples:
+      | User Role      | User Name                 | View | Type/Sub-Type | Status Before | Source | Status After |
+      | AML Supervisor | aml_investigator lastname |      | AML           | New           | SM     | Triage       |
+      | AML Supervisor | aml_investigator lastname |      | AML           | Escalated     | SM     | Escalated    |
 
   @ignore
   @22-19
@@ -1523,23 +1545,23 @@ Feature: 22 All Alerts Screen
     When I log into NetReveal as "<User role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "<View>"
     Then I assert that I can't see following values in data source dropdown on All Alerts screen:
       | CPL data-source |
     And I am on Main Menu
     And I log out
 
     Examples:
-      | User role |
-      | admin     |
-#      | L1 Investigator          |
-#      | L1 Trainee               |
-#      | L2 Investigator          |
-#      | L2 Trainee               |
-#      | L3 Sanction Investigator |
-#      | L3 Fraud Investigator    |
-#      | L3 Sanction Trainee      |
-#      | L3 Fraud Trainee         |
-#      | CPL Requestor            |
+      | User role                    | View               |
+      | QA_L1_Investigator           | Watch List Manager |
+      | QA_L1_Trainee                | Watch List Manager |
+      | QA_L2_Investigator           | Watch List Manager |
+      | QA_L2_Trainee                | Watch List Manager |
+      | QA_L3_Sanctions_Investigator | Watch List Manager |
+      | QA_L3_Fraud_Investigator     | Watch List Manager |
+      | QA_L3_Sanctions_Trainee      | Watch List Manager |
+      | QA_L3_Fraud_Trainee          | Watch List Manager |
+      | CPL Requestor                | Watch List Manager |
 
   @ignore
   @22-31
@@ -1551,6 +1573,7 @@ Feature: 22 All Alerts Screen
     When I log into NetReveal as "CPL Requestor"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value             |
       | Created Between (From) | 01/01/2018        |

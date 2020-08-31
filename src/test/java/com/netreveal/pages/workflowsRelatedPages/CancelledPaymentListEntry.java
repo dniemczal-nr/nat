@@ -48,24 +48,25 @@ public class CancelledPaymentListEntry extends CommonNetRevealPage<CancelledPaym
         return originalSwiftMessageSection.findElement(By.xpath(".//span[contains(@class,'pairRight')]")).getText();
     }
 
-    public Map<String, String> getCancelledPaymentListEntryInfoMappedMessage() {
+    public Map<String, String> getCancelledPaymentListEntryInfoMappedMessageWithoutAtId() {
         waits.waitForElementVisibility(cplEntryInfo);
-
-        @FindBy(xpath = "//div[contains(@id, 'outerSection') and contains(@id,'CPL_EntryInfo')]")
-        private ;
-
-        @FindBy(xpath = "//div[contains(@id, 'outerSection') and contains(@id,'CPL_EntryInfo')]//span[contains("
-                + "//input")
-        private List<WebElement> cplEntryInfoValues;
-
-        List<WebElement> cplEntryInfoKeys = cplEntryInfo.findElements(By.xpath(".//span[contains(@class,'pairLeft')]"));
-        List<WebElement> cplEntryInfoValues = cplEntryInfo.findElements(By.xpath(".//span[contains(@class,'pairRight')]"));
-
-
+        List<WebElement> cplEntryInfoKeys = cplEntryInfo.findElements(By.xpath(".//span[contains("
+                + "@class,'pairLeft')]/label[not(contains(text(),'AT_ID:'))]"));
+        List<WebElement> cplEntryInfoValues = cplEntryInfo.findElements(By.xpath(".//span[contains("
+                + "@class,'pairRight')]/input[not(contains(@name,'AT_ID'))]"));
         Map<String, String> mappedMessage = new HashMap<>();
         for (int i = 0; i < cplEntryInfoKeys.size(); i++) {
-            mappedMessage.put(cplEntryInfoKeys.get(i).getText(), cplEntryInfoValues.get(i).getText());
+            if (!cplEntryInfoValues.get(i).getAttribute("value").isEmpty()) {
+                mappedMessage.put(cplEntryInfoKeys.get(i).getText(),
+                        cplEntryInfoValues.get(i).getAttribute("value"));
+            }
         }
         return mappedMessage;
+    }
+
+    public String getValueFromFieldFromCplEntryInfoSection(String fieldName) {
+        waits.waitForElementVisibility(cplEntryInfo);
+        return cplEntryInfo.findElement(By.xpath(".//span[contains(@class,'pairRight')]/input[@name='"
+                + fieldName + "']")).getAttribute("value");
     }
 }

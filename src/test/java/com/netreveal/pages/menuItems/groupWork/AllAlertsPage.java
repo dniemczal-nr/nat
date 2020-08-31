@@ -21,7 +21,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "Search_spanicon")
     private WebElement searchButton;
 
-    @FindBy(xpath = "//select[contains(@id, 'DOMAIN_ID')]")
+    @FindBy(xpath = "//select[contains(@name,'DOMAIN')]")
     private WebElement typeSubTypeDropdown;
 
     @FindBy(xpath = "//select[contains(@id, 'AlertsSearch__SOURCE_SYSTEM')]")
@@ -69,7 +69,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//input[@name = 'ALERT_IDENTIFIER']")
     private WebElement alertIdTextBox;
 
-    @FindBy(xpath = "//select[@name = 'ACTIVE_FLAG']")
+    @FindBy(xpath = "//select[contains(@name,'ACTIVE')]")
     private WebElement activeInactiveDropDown;
 
     @FindBy(xpath = "//select[@name = 'STATUS_ID']")
@@ -193,10 +193,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         openSupplementaryAttributesSection();
         openLinkedToSection();
         waits.waitForElementVisibility(typeSubTypeDropdown);
-        utils.selectElementByVisibleText(activeInactiveDropDown, allAlerts.getActiveInactive());
         utils.fillTextField(alertIdTextBox, allAlerts.getAlertId());
         utils.selectElementByVisibleText(typeSubTypeDropdown, allAlerts.getTypeSubType());
         utils.fillTextField(createdBetweenFromTextbox, allAlerts.getCreatedBetweenFrom());
+        utils.selectElementByVisibleText(activeInactiveDropDown, allAlerts.getActiveInactive());
         utils.selectElementByVisibleText(statusDropDown, allAlerts.getStatus());
         utils.selectElementByVisibleText(alertSourceDropDown, allAlerts.getAlertSource());
         utils.selectElementByVisibleText(organizationUnitDropdown, allAlerts.getOrganizationUnit());

@@ -803,7 +803,7 @@ public class Queries {
         int resultCount = 0;
         try (Connection connection = DatabaseConnection.getConnection()) {
             Statement stmt = connection.createStatement();
-            String strSelect = "SELECT COUNT(*) FROM alert_header ah, alerting_transaction at"
+            String strSelect = "SELECT COUNT(*) FROM alert_header ah, alerting_transaction at "
                     + "where at.id = ah.at_id and at.header = '" + messageId + "'";
             ResultSet rset = stmt.executeQuery(strSelect);
             while (rset.next()) {

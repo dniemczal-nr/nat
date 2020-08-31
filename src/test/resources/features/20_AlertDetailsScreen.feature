@@ -102,9 +102,9 @@ Feature: 20 Alert Details Screen
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value           |
       | Created Between (From) | 01/01/2000      |
+      | Type/Sub-Type          | AML             |
       | Active/Inactive        | Active          |
       | Status                 | <Status Before> |
-      | Type/Sub-Type          | AML             |
       | Alert Source           | SM              |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I go to EIM: screen by clicking on "Link to Existing Case" button on Alert Details screen
@@ -117,13 +117,20 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
-  @EBE000320-1219
   @EBE000320-1036
+  @EBE000320-1219
     Examples:
       | User Role        | Status Before | Status After |
-      | AML Investigator | New           | Linked       |
+#      | AML Investigator | New           | Linked       |
       | AML Investigator | Triage        | Linked       |
-      | AML Investigator | Escalated     | Linked       |
+#      | AML Investigator | Escalated     | Linked       |
+#
+#  @EBE000320-1036
+#    Examples:
+#      | User Role      | Status Before | Status After |
+#      | AML Supervisor | New           | Linked       |
+#      | AML Supervisor | Triage        | Linked       |
+#      | AML Supervisor | Escalated     | Linked       |
 
   @ignore
   @20-4
@@ -170,6 +177,12 @@ Feature: 20 Alert Details Screen
       | AML Investigator | New           | Linked       | [AUTOTEST] amlCase1 | [AUTOTEST] amlCase1 |
       | AML Investigator | Triage        | Linked       | [AUTOTEST] amlCase2 | [AUTOTEST] amlCase2 |
       | AML Investigator | Escalated     | Linked       | [AUTOTEST] amlCase3 | [AUTOTEST] amlCase3 |
+  @EBE000320-1036
+    Examples:
+      | User Role       | Status Before | Status After | CaseName            | CaseDescription     |
+      | AML Supervisor  | New           | Linked       | [AUTOTEST] amlCase1 | [AUTOTEST] amlCase1 |
+      | AML Supervisor  | Triage        | Linked       | [AUTOTEST] amlCase2 | [AUTOTEST] amlCase2 |
+      | AML Supervisorł | Escalated     | Linked       | [AUTOTEST] amlCase3 | [AUTOTEST] amlCase3 |
 
   @ignore
   @20-5
@@ -217,6 +230,13 @@ Feature: 20 Alert Details Screen
       | AML Investigator | Triage        | Linked       |
       | AML Investigator | Escalated     | Linked       |
 
+  @EBE000320-1036
+    Examples:
+      | User Role      | Status Before | Status After |
+      | AML Supervisor | New           | Linked       |
+      | AML Supervisor | Triage        | Linked       |
+      | AML Supervisor | Escalated     | Linked       |
+
   @ignore
   @20-6
   @P2
@@ -260,6 +280,14 @@ Feature: 20 Alert Details Screen
       | AML Investigator | Active          | Triage                | Close as Non Suspicious | Closed Non Suspicious |
       | AML Investigator | Inactive        | Closed Suspicious     | Reopen                  | Triage                |
       | AML Investigator | Inactive        | Closed Non Suspicious | Reopen                  | Triage                |
+
+      | AML Supervisor   | Active          | Linked                | Unlink                  | Triage                |
+      | AML Supervisor   | Active          | New                   | Close as Suspicious     | Closed Suspicious     |
+      | AML Supervisor   | Active          | New                   | Close as Non Suspicious | Closed Non Suspicious |
+      | AML Supervisor   | Active          | Triage                | Close as Suspicious     | Closed Suspicious     |
+      | AML Supervisor   | Active          | Triage                | Close as Non Suspicious | Closed Non Suspicious |
+      | AML Supervisor   | Inactive        | Closed Suspicious     | Reopen                  | Triage                |
+      | AML Supervisor   | Inactive        | Closed Non Suspicious | Reopen                  | Triage                |
   @EBE000320-1036
   @EBE000320-1216
     Examples:
@@ -268,6 +296,25 @@ Feature: 20 Alert Details Screen
       | AML Investigator | Active          | Triage        | Escalate         | Escalated    |
       | AML Supervisor   | Active          | Triage        | Escalate         | Escalated    |
       | AML Supervisor   | Active          | Escalated     | Revert to Triage | Triage       |
+
+  @EBE000320-1036
+  @EBE000320-1922
+    Examples:
+      | User Role      | Active/Inactive | Status Before         | Action                  | Status After          |
+      | Group CRO Role | Active          | Linked                | Unlink                  | Triage                |
+      | Group CRO Role | Active          | New                   | Close as Suspicious     | Closed Suspicious     |
+      | Group CRO Role | Active          | New                   | Close as Non Suspicious | Closed Non Suspicious |
+      | Group CRO Role | Active          | Triage                | Close as Suspicious     | Closed Suspicious     |
+      | Group CRO Role | Active          | Triage                | Close as Non Suspicious | Closed Non Suspicious |
+      | Group CRO Role | Inactive        | Closed Suspicious     | Reopen                  | Triage                |
+      | Group CRO Role | Inactive        | Closed Non Suspicious | Reopen                  | Triage                |
+  @EBE000320-1036
+  @EBE000320-1216
+  @EBE000320-1922
+    Examples:
+      | User Role      | Active/Inactive | Status Before         | Action                  | Status After          |
+      | Group CRO Role | Active          | Triage                | Escalate                | Escalated             |
+      | Group CRO Role | Active          | Escalated             | Revert to Triage        | Triage                |
 
   @ignore
   @20-7
@@ -448,18 +495,6 @@ Feature: 20 Alert Details Screen
       | AML Quality Assurance | Inactive        | Closed Non Suspicious |
       | AML Quality Assurance | Inactive        | Linked Closed         |
 
-  @EBE000320-1036
-  @EBE000320-1922
-    Examples:
-      | User Role      | Active/Inactive | Status                |
-      | Group CRO Role | Active          | New                   |
-      | Group CRO Role | Active          | Triage                |
-      | Group CRO Role | Active          | Escalated             |
-      | Group CRO Role | Active          | Linked                |
-      | Group CRO Role | Inactive        | Closed Suspicious     |
-      | Group CRO Role | Inactive        | Closed Non Suspicious |
-      | Group CRO Role | Inactive        | Linked Closed         |
-
   @EBE000320-2288
     Examples:
       | User Role     | Active/Inactive | Status                  |
@@ -573,6 +608,17 @@ Feature: 20 Alert Details Screen
       | AML Investigator | Assign | Triage        | AML  | SM           | Triage       |
       | AML Investigator | Assign | Escalated     | AML  | SM           | Escalated    |
 
+      | AML Supervisor   | Assign | New           | AML  | SM           | Triage       |
+      | AML Supervisor   | Assign | Triage        | AML  | SM           | Triage       |
+      | AML Supervisor   | Assign | Escalated     | AML  | SM           | Escalated    |
+  @EBE000320-1036
+  @EBE000320-1922
+    Examples:
+      | User 1 Role    | Button | Status Before | Type | Alert Source | Status After |
+      | Group CRO Role | Assign | New           | AML  | SM           | Triage       |
+      | Group CRO Role | Assign | Triage        | AML  | SM           | Triage       |
+      | Group CRO Role | Assign | Escalated     | AML  | SM           | Escalated    |
+
   @ignore
   @P2
   @20-13
@@ -667,27 +713,27 @@ Feature: 20 Alert Details Screen
       | WLM Real-Time L1 Investigator 4-eyes Required | Active          | Filtering Transactions | Real Time | Review Requested | Escalate                        |
       | WLM Real-Time L1 Investigator 4-eyes Required | Active          | Filtering Transactions | Real Time | Review Requested | Release                         |
   @EBE000320-1036
-  @EBE000320-1216
+  @EBE000320-1922
     Examples:
       | User Role      | Active/Inactive | Type/Sub-Type | Source | Status                | Button                  |
-      | AML Supervisor | Active          | AML           |        | New                   | Close as Suspicious     |
-      | AML Supervisor | Active          | AML           |        | New                   | Close as Non Suspicious |
-      | AML Supervisor | Active          | AML           |        | New                   | Link to Existing Case   |
-      | AML Supervisor | Active          | AML           |        | New                   | Link to Current Case    |
-      | AML Supervisor | Active          | AML           |        | New                   | Link to New Case        |
-      | AML Supervisor | Active          | AML           |        | Triage                | Close as Suspicious     |
-      | AML Supervisor | Active          | AML           |        | Triage                | Close as Non Suspicious |
-      | AML Supervisor | Active          | AML           |        | Triage                | Link to Existing Case   |
-      | AML Supervisor | Active          | AML           |        | Triage                | Link to Current Case    |
-      | AML Supervisor | Active          | AML           |        | Triage                | Link to New Case        |
-      | AML Supervisor | Active          | AML           |        | Escalated             | Close as Suspicious     |
-      | AML Supervisor | Active          | AML           |        | Escalated             | Close as Non Suspicious |
-      | AML Supervisor | Active          | AML           |        | Escalated             | Link to Existing Case   |
-      | AML Supervisor | Active          | AML           |        | Escalated             | Link to Current Case    |
-      | AML Supervisor | Active          | AML           |        | Escalated             | Link to New Case        |
-      | AML Supervisor | Active          | AML           |        | Linked                | Unlink                  |
-      | AML Supervisor | Inactive        | AML           |        | Closed Suspicious     | Re-open                 |
-      | AML Supervisor | Inactive        | AML           |        | Closed Non Suspicious | Re-open                 |
+      | Group CRO Role | Active          | AML           |        | New                   | Close as Suspicious     |
+      | Group CRO Role | Active          | AML           |        | New                   | Close as Non Suspicious |
+      | Group CRO Role | Active          | AML           |        | New                   | Link to Existing Case   |
+      | Group CRO Role | Active          | AML           |        | New                   | Link to Current Case    |
+      | Group CRO Role | Active          | AML           |        | New                   | Link to New Case        |
+      | Group CRO Role | Active          | AML           |        | Triage                | Close as Suspicious     |
+      | Group CRO Role | Active          | AML           |        | Triage                | Close as Non Suspicious |
+      | Group CRO Role | Active          | AML           |        | Triage                | Link to Existing Case   |
+      | Group CRO Role | Active          | AML           |        | Triage                | Link to Current Case    |
+      | Group CRO Role | Active          | AML           |        | Triage                | Link to New Case        |
+      | Group CRO Role | Active          | AML           |        | Escalated             | Close as Suspicious     |
+      | Group CRO Role | Active          | AML           |        | Escalated             | Close as Non Suspicious |
+      | Group CRO Role | Active          | AML           |        | Escalated             | Link to Existing Case   |
+      | Group CRO Role | Active          | AML           |        | Escalated             | Link to Current Case    |
+      | Group CRO Role | Active          | AML           |        | Escalated             | Link to New Case        |
+      | Group CRO Role | Active          | AML           |        | Linked                | Unlink                  |
+      | Group CRO Role | Inactive        | AML           |        | Closed Suspicious     | Re-open                 |
+      | Group CRO Role | Inactive        | AML           |        | Closed Non Suspicious | Re-open                 |
 
   @ignore
   @20-15
@@ -963,13 +1009,18 @@ Feature: 20 Alert Details Screen
       | AML Investigator | Active          | Escalated             | 7               |
       | AML Investigator | Inactive        | Closed Suspicious     | 1               |
       | AML Investigator | Inactive        | Closed Non Suspicious | 1               |
-      | AML Supervisor   | Active          | New                   | 1               |
-      | AML Supervisor   | Active          | Triage                | 2               |
-      | AML Supervisor   | Active          | Escalated             | 2               |
-      | AML Supervisor   | Active          | Linked                | 0               |
-      | AML Supervisor   | Inactive        | Linked Closed         | 0               |
-      | AML Supervisor   | Inactive        | Closed Suspicious     | 0               |
-      | AML Supervisor   | Inactive        | Closed Non Suspicious | 0               |
+
+  @EBE000320-1036
+  @EBE000320-1216
+    Examples:
+      | User Role      | Active/Inactive | Status                | NumberOfActions |
+      | AML Supervisor | Active          | New                   | 6               |
+      | AML Supervisor | Active          | Triage                | 7               |
+      | AML Supervisor | Active          | Linked                | 1               |
+      | AML Supervisor | Inactive        | Linked Closed         | 0               |
+      | AML Supervisor | Active          | Escalated             | 7               |
+      | AML Supervisor | Inactive        | Closed Suspicious     | 1               |
+      | AML Supervisor | Inactive        | Closed Non Suspicious | 1               |
 
   @ignore
   @20-22
