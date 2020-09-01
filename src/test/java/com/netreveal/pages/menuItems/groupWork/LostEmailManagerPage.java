@@ -10,7 +10,8 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
-import static com.netreveal.support.ScenarioDataContainer.Property.*;
+import static com.netreveal.support.ScenarioDataContainer.Property.alertId;
+import static com.netreveal.support.ScenarioDataContainer.Property.emailDate;
 
 public class LostEmailManagerPage extends CommonNetRevealPage<LostEmailManagerPage> {
 
@@ -18,49 +19,89 @@ public class LostEmailManagerPage extends CommonNetRevealPage<LostEmailManagerPa
         return new LostEmailManagerPage().get();
     }
 
-    public void saveAlertIdOfFirstEmailWithoutAttachment() {
-        scenarioDataContainer.putValue(alertId,findFirstEmailWithoutAttachemntThatContainsAlertId(getListOfEmailIds()));
+    public void saveActiveAlertIdOfFirstEmailWithoutAttachment() {
+        scenarioDataContainer.putValue(alertId,
+                findFirstEmailContainsAlertId(getListOfEmailDates(), "active alert test", "no"));
     }
 
-    public List<String> getListOfEmailIds() {
-        By xpath = By.xpath("//a[contains(@title, 'Email ID')]");
+    public void saveInactiveAlertIdOfFirstEmailWithoutAttachment() {
+        scenarioDataContainer.putValue(alertId,
+                findFirstEmailContainsAlertId(getListOfEmailDates(), "inactive alert test", "no"));
+    }
+
+    public void saveActiveAlertIdOfFirstEmailWithAttachment() {
+        scenarioDataContainer.putValue(alertId,
+                findFirstEmailContainsAlertId(getListOfEmailDates(), "active alert test", "yes"));
+    }
+
+    public List<String> getListOfEmailDates() {
+        By xpath = By.xpath("//td[contains(@class, 'STATUS_DATE')]");
         utils.waitForTableProcessingToFinish();
         List<WebElement> listOfWebElements = driver.findElements(xpath);
         return listOfWebElements.stream().map(WebElement::getText).collect(Collectors.toList());
     }
 
-    private String findFirstEmailWithoutAttachemntThatContainsAlertId(List<String> emailIdsList) {
-        By emailIdXpath;
+    private String findFirstEmailContainsAlertId(List<String> emailIdsList, String regex2, String areFilesAttached) {
         By viewEmailXpath;
-        By noAttachmentsMessageXpath = By.xpath("//div[@id = 'NORD_Attached_Files']//div[text() = 'no rows found']");
         By emailPopupXpath =
                 By.xpath("//div[@id = 'screenPopupContainer']//span[contains(@class, 'fieldspan_Email_Body')]");
         String emailContent;
         Iterator<String> emailListIterator = emailIdsList.iterator();
-        //String regex = "[A-Z]{3}\\d{17}";
-        String regex = "\\D\\d{9,}";
+        String regex = "[A-Z]{3}\\d{18}";
         Pattern pattern = Pattern.compile(regex);
         Matcher matcher;
 
-        while (emailListIterator.hasNext()) {
-            viewEmailXpath =
-                    By.xpath("//a[text()='" + emailListIterator.next() + "']/parent::td/following-sibling::td/a/img");
-            emailIdXpath = By.xpath("//a[text()='" + emailListIterator.next() + "']");
-            waits.waitForElementToBeClickableAndClick(emailIdXpath);
-            utils.waitForTableProcessingToFinish();
+        Pattern pattern2 = Pattern.compile(regex2);
+        Matcher matcher2;
 
-            if (utils.isElementPresent(noAttachmentsMessageXpath)) {
-                utils.moveToElement(driver.findElement(viewEmailXpath));
-                emailContent = driver.findElement(emailPopupXpath).getText();
-                matcher = pattern.matcher(emailContent);
-                if (matcher.find()) {
-                    System.out.println("\n\n\n     F O U N D  M A T C H E R: \n\n"
-                            + matcher.group() + "\n");
-                    return matcher.group();
+        while (emailListIterator.hasNext()) {
+            String currentEmailDate = emailListIterator.next();
+            viewEmailXpath =
+                    By.xpath("//td[text()='" + currentEmailDate + "']/following-sibling::td/a/img");
+            WebElement linkToCurrentEmailIfNoAttachments;
+            WebElement linkToCurrentEmailWithAttachments;
+
+            if (areFilesAttached.equals("no")) {
+                linkToCurrentEmailIfNoAttachments = driver.findElement(By.xpath(
+                        "//td[text()='" + currentEmailDate + "']/following-sibling::td/a[text() = 'Open email']"));
+                if (utils.isElementPresent(linkToCurrentEmailIfNoAttachments)) {
+                    utils.moveToElement(driver.findElement(viewEmailXpath));
+                    emailContent = driver.findElement(emailPopupXpath).getText();
+                    matcher = pattern.matcher(emailContent);
+                    matcher2 = pattern2.matcher(emailContent);
+                    if (matcher.find() && matcher2.find()) {
+                        System.out.println("\n\n\n     F O U N D  M A T C H E R: \n\n"
+                                + matcher.group() + "\nEmail Date: " + currentEmailDate + "\n");
+                        scenarioDataContainer.putValue(emailDate, currentEmailDate);
+                        return matcher.group();
+                    }
+                }
+
+            } else {
+                linkToCurrentEmailWithAttachments =
+                        driver.findElement(By.xpath("//td[text()='" + currentEmailDate + "']/following-sibling::td"
+                                + "/a[text() = 'Open email attached files']"));
+                if (utils.isElementPresent(linkToCurrentEmailWithAttachments)) {
+                    utils.moveToElement(driver.findElement(viewEmailXpath));
+                    emailContent = driver.findElement(emailPopupXpath).getText();
+                    matcher = pattern.matcher(emailContent);
+                    matcher2 = pattern2.matcher(emailContent);
+                    if (matcher.find() && matcher2.find()) {
+                        System.out.println("\n\n\n     F O U N D  M A T C H E R: \n\n"
+                                + matcher.group() + "\nEmail Date: " + currentEmailDate + "\n");
+                        scenarioDataContainer.putValue(emailDate, currentEmailDate);
+                        return matcher.group();
+                    }
+                } else {
+                    break;
                 }
             }
-
         }
         return null;
+    }
+
+    public void selectCheckboxForSavedEmailId(String emailDate) {
+        By xpath = By.xpath("//td[text()='" + emailDate + "']/preceding-sibling::td/input");
+        waits.waitForElementToBeClickableAndClick(xpath);
     }
 }

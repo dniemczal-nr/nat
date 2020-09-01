@@ -925,3 +925,27 @@ Feature: 76 Tasks and notifications new features
       | qa_tasks_l3_fraud_investigator_1    | L3 Tasks | L3 Notifications |
       | qa_tasks_l3_sanction_trainee_1      | L3 Tasks | L3 Notifications |
       | qa_tasks_l3_fraud_trainee_1         | L3 Tasks | L3 Notifications |
+
+  @76-23
+  @EBE000320-2384
+  @Notifications
+  @Positive
+  @HomePage
+  Scenario: Check if received notifications are also displayed on Home Page in 'Latest Notifications' tab
+    When I log into NetReveal as "qa_tasks_l2_supervisor_3_de"
+    Then I assert that screen ID of the page contains: "HomePage"
+    When I click on "My Notifications" button from toolbar on Home Page screen
+    Then I assert that screen ID of the page contains: "MyNotifications"
+    When I click on "Send Notification" button on My Notifications screen
+    Then I assert that screen ID of the page contains: "SelectUserGroup"
+    When I search for "qa_tasks_l2 supervisor_3_de" Name in Find User section on EIM Search User screen
+    And I choose first matched user on EIM Search User screen
+    Then I assert that screen ID of the page contains: "Notification_New"
+    When I enter "test for displaying notifications" in notification field and click Send button on EIM Notifications New screen
+    Then I assert that workflow action is completed successfully on Common NetReveal screen
+    When I am on Main Menu
+    And I open menu item: "My Work->Home"
+    And I click on tab with label: "Latest Notifications"
+    Then I assert that notification with text "test for displaying notifications" is present on my Home Page screen
+    And I am on Main Menu
+    And I log out

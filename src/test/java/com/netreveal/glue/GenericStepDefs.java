@@ -445,4 +445,12 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         By xpath = By.xpath("//span[text()='" + label + "']");
         assertThat(utils.isElementPresent(xpath)).isTrue();
     }
+
+    @When("^I enter a comment \"(.*)\" and submit on Common NetReveal screen$")
+    public void iEnterACommentAndSubmitOnCommonNetRevealScreen(String text) {
+        By commentFieldXpath = By.xpath("//textarea[@name = 'COMMENT' or @name = 'Comment' or @name = 'comment']");
+        By saveButtonXpath = By.xpath("//span[text() = 'Save']");
+        utils.fillTextField(driver.findElement(commentFieldXpath), text);
+        waits.waitForElementToBeClickableAndClick(saveButtonXpath);
+    }
 }

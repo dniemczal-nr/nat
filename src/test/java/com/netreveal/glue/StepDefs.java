@@ -20,10 +20,10 @@ import com.netreveal.pages.menuItems.watchlistManager.*;
 import com.netreveal.pages.userPages.UserDetailsPage;
 import com.netreveal.pages.userPages.UserGroupDetailsPage;
 import com.netreveal.pages.userPages.UserRoleDetailsPage;
-import com.netreveal.pages.workflowsRelatedPages.*;
 import com.netreveal.pages.workflowsRelatedPages.EimApproveDisclosurePage;
 import com.netreveal.pages.workflowsRelatedPages.EimDeclineDisclosurePage;
 import com.netreveal.pages.workflowsRelatedPages.EimSubmitDisclosureForReworkPage;
+import com.netreveal.pages.workflowsRelatedPages.*;
 import com.netreveal.support.*;
 import com.netreveal.support.pages.MatchExclusionRuleSet;
 import com.netreveal.support.pages.User;
@@ -115,6 +115,7 @@ public class StepDefs {
     private LockManagerPage lockManagerPage;
     private LoginPage loginPage;
     private LostEmailManagerPage lostEmailManagerPage;
+    private LostEmailManagerSearchAlertsPage lostEmailManagerSearchAlertsPage;
     private MainMenuPage mainMenuPage;
     private ManageQueuesPage manageQueuesPage;
     private ManageSubscribersPage manageSubscribersPage;
@@ -4229,9 +4230,68 @@ public class StepDefs {
                 .containsExactlyElementsIn(utils.splitStringIntoListOfStrings(options, ", "));
     }
 
-    @When("^I search for alert ID in body of the emails without attachments and save it on Lost Email Manager screen$")
-    public void iSearchForAlertIdInBodyOfTheEmailsWithoutAttachmentsAndSaveItOnLostEmailManagerScreen() {
+    @When("^I search for active alert ID in body of the emails without attachments and save it"
+            + " on Lost Email Manager screen$")
+    public void iSearchForActiveAlertIdInBodyOfTheEmailsWithoutAttachmentsAndSaveItOnLostEmailManagerScreen() {
         lostEmailManagerPage = LostEmailManagerPage.initLostEmailManagerPage();
-        lostEmailManagerPage.saveAlertIdOfFirstEmailWithoutAttachment();
+        lostEmailManagerPage.saveActiveAlertIdOfFirstEmailWithoutAttachment();
+    }
+
+    @When("^I search for inactive alert ID in body of the emails without attachments and save it"
+            + " on Lost Email Manager screen$")
+    public void iSearchForInactiveAlertIdInBodyOfTheEmailsWithoutAttachmentsAndSaveItOnLostEmailManagerScreen() {
+        lostEmailManagerPage = LostEmailManagerPage.initLostEmailManagerPage();
+        lostEmailManagerPage.saveInactiveAlertIdOfFirstEmailWithoutAttachment();
+    }
+
+    @When("^I search for active alert ID in body of the emails with attachments and save it"
+            + " on Lost Email Manager screen$")
+    public void iSearchForActiveAlertIdInBodyOfTheEmailsWithAttachmentsAndSaveItOnLostEmailManagerScreen() {
+        lostEmailManagerPage = LostEmailManagerPage.initLostEmailManagerPage();
+        lostEmailManagerPage.saveActiveAlertIdOfFirstEmailWithAttachment();
+    }
+
+    @When("^I select saved email from Email Manager table on Lost Emails Manager screen$")
+    public void iSelectSavedEmailFromEmailManagerTableOnLostEmailsManagerScreen() throws Exception {
+        lostEmailManagerPage = LostEmailManagerPage.initLostEmailManagerPage();
+        lostEmailManagerPage.selectCheckboxForSavedEmailId(ScenarioDataContainer.getInstance().getValue(emailDate));
+    }
+
+    @When("^I search for an alert by previously stored alert identifier on Lost Emails Manager Search Alerts screen$")
+    public void iSearchForAnAlertByPreviouslyStoredAlertIdentifierOnLostEmailsManagerSearchAlertsScreen()
+            throws Exception {
+        lostEmailManagerSearchAlertsPage = LostEmailManagerSearchAlertsPage.initLostEmailManagerSearchAlertsPage();
+        lostEmailManagerSearchAlertsPage.searchForAnAlertByAlreadyStoredId();
+    }
+
+    @When("^I open first alert from search results list on Lost Emails Manager Search Alerts screen$")
+    public void iOpenFirstAlertFromSearchResultsListOnLostEmailsManagerSearchAlertsScreen() {
+        lostEmailManagerSearchAlertsPage = LostEmailManagerSearchAlertsPage.initLostEmailManagerSearchAlertsPage();
+        lostEmailManagerSearchAlertsPage.clickOnTheFirstVisibleAlertIdentifierInMatchingAlertsSection();
+    }
+
+    @Then("^I assert that email with saved email date is present on Alert Details screen$")
+    public void iAssertThatEmailWithSavedEmailDateIsPresentOnAlertDetailsScreen() throws Exception {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        assertThat(alertDetailsPage.getListOfEmailDates())
+                .contains(ScenarioDataContainer.getInstance().getValue(emailDate));
+    }
+
+    @When("^I assert that there are no email attachments on Alert Details screen$")
+    public void iAssertThatThereAreNoEmailAttachmentsOnAlertDetailsScreen() {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        assertThat(alertDetailsPage.areEmailAttachmentsPresent()).isFalse();
+    }
+
+    @Then("^I assert there is an audit log entry that contains comment \"(.*)\" on Alert Details screen$")
+    public void iAssertThereIsAnAuditLogEntryThatContainsCommentOnAlertDetailsScreen(String text) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        assertThat(alertDetailsPage.getCommentsFromAuditLogEntries()).contains(text);
+    }
+
+    @Then("^I assert that there are email attachments on Alert Details screen$")
+    public void iAssertThatThereAreEmailAttachmentsOnAlertDetailsScreen() {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        assertThat(alertDetailsPage.getAttachmentsList().size()).isGreaterThan(0);
     }
 }
