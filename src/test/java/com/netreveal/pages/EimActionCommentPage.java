@@ -24,7 +24,7 @@ public class EimActionCommentPage extends CommonNetRevealPage<EimActionCommentPa
     @FindBy(xpath = "//textarea[contains(@id,'Comment')]")
     private WebElement commentField;
 
-    @FindBy(xpath = "//span[contains(text(),'Save')]")
+    @FindBy(xpath = "//span[contains(text(),'Save')][not(contains(@class,'pair'))]")
     private WebElement saveButton;
 
     @FindBy(xpath = "//select[contains(@name,'REASON')]")

@@ -99,13 +99,13 @@ Feature: 20 Alert Details Screen
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Generic"
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value           |
       | Created Between (From) | 01/01/2000      |
       | Type/Sub-Type          | AML             |
       | Active/Inactive        | Active          |
       | Status                 | <Status Before> |
-      | Alert Source           | SM              |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I go to EIM: screen by clicking on "Link to Existing Case" button on Alert Details screen
     And I search for cases with following data on Eim Search Cases screen:
@@ -121,16 +121,16 @@ Feature: 20 Alert Details Screen
   @EBE000320-1219
     Examples:
       | User Role        | Status Before | Status After |
-#      | AML Investigator | New           | Linked       |
+      | AML Investigator | New           | Linked       |
       | AML Investigator | Triage        | Linked       |
-#      | AML Investigator | Escalated     | Linked       |
+      | AML Investigator | Escalated     | Linked       |
 #
-#  @EBE000320-1036
-#    Examples:
-#      | User Role      | Status Before | Status After |
-#      | AML Supervisor | New           | Linked       |
-#      | AML Supervisor | Triage        | Linked       |
-#      | AML Supervisor | Escalated     | Linked       |
+  @EBE000320-1036
+    Examples:
+      | User Role      | Status Before | Status After |
+      | AML Supervisor | New           | Linked       |
+      | AML Supervisor | Triage        | Linked       |
+      | AML Supervisor | Escalated     | Linked       |
 
   @ignore
   @20-4
@@ -260,9 +260,9 @@ Feature: 20 Alert Details Screen
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value             |
       | Created Between (From) | 01/01/2000        |
+      | Type/Sub-Type          | AML               |
       | Active/Inactive        | <Active/Inactive> |
       | Status                 | <Status Before>   |
-      | Type/Sub-Type          | AML               |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I go to EIM: screen by clicking on "<Action>" button on Alert Details screen
     And I add comment in Action Comment Section and click Save button
@@ -296,7 +296,6 @@ Feature: 20 Alert Details Screen
       | AML Investigator | Active          | Triage        | Escalate         | Escalated    |
       | AML Supervisor   | Active          | Triage        | Escalate         | Escalated    |
       | AML Supervisor   | Active          | Escalated     | Revert to Triage | Triage       |
-
   @EBE000320-1036
   @EBE000320-1922
     Examples:
@@ -312,9 +311,9 @@ Feature: 20 Alert Details Screen
   @EBE000320-1216
   @EBE000320-1922
     Examples:
-      | User Role      | Active/Inactive | Status Before         | Action                  | Status After          |
-      | Group CRO Role | Active          | Triage                | Escalate                | Escalated             |
-      | Group CRO Role | Active          | Escalated             | Revert to Triage        | Triage                |
+      | User Role      | Active/Inactive | Status Before | Action           | Status After |
+      | Group CRO Role | Active          | Triage        | Escalate         | Escalated    |
+      | Group CRO Role | Active          | Escalated     | Revert to Triage | Triage       |
 
   @ignore
   @20-7
@@ -380,10 +379,10 @@ Feature: 20 Alert Details Screen
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value      |
       | Created Between (From) | 01/01/2000 |
+      | Type/Sub-Type          | AML        |
       | Alert Source           | MANUAL     |
       | Active/Inactive        | Active     |
       | Status                 | <Status>   |
-      | Type/Sub-Type          | AML        |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I edit alert by replacing "<Field>" field value with "<NewValue>" on Manual AML Alert Details screen
     Then I assert that I see alert in status "<Status>" on Alert Details screen
@@ -468,9 +467,9 @@ Feature: 20 Alert Details Screen
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value             |
       | Created Between (From) | 01/01/2000        |
+      | Type/Sub-Type          | <Type/Sub-Type>   |
       | Active/Inactive        | <Active/Inactive> |
       | Status                 | <Status>          |
-      | Type/Sub-Type          | AML               |
     And I open the first not locked alert from the search results list on All Alerts screen
     Then I assert that Key Actions section is empty on Alert Details screen
     And I am on Main Menu
@@ -478,44 +477,44 @@ Feature: 20 Alert Details Screen
 
   @EBE000320-1036
     Examples:
-      | User Role             | Active/Inactive | Status                |
-      | AML Read-Only         | Active          | New                   |
-      | AML Read-Only         | Active          | Triage                |
-      | AML Read-Only         | Active          | Escalated             |
-      | AML Read-Only         | Active          | Linked                |
-      | AML Read-Only         | Inactive        | Closed Suspicious     |
-      | AML Read-Only         | Inactive        | Closed Non Suspicious |
-      | AML Read-Only         | Inactive        | Linked Closed         |
+      | User Role             | Active/Inactive | Status                | Type/Sub-Type |
+      | AML Read-Only         | Active          | New                   | AML           |
+      | AML Read-Only         | Active          | Triage                | AML           |
+      | AML Read-Only         | Active          | Escalated             | AML           |
+      | AML Read-Only         | Active          | Linked                | AML           |
+      | AML Read-Only         | Inactive        | Closed Suspicious     | AML           |
+      | AML Read-Only         | Inactive        | Closed Non Suspicious | AML           |
+      | AML Read-Only         | Inactive        | Linked Closed         | AML           |
 
-      | AML Quality Assurance | Active          | New                   |
-      | AML Quality Assurance | Active          | Triage                |
-      | AML Quality Assurance | Active          | Escalated             |
-      | AML Quality Assurance | Active          | Linked                |
-      | AML Quality Assurance | Inactive        | Closed Suspicious     |
-      | AML Quality Assurance | Inactive        | Closed Non Suspicious |
-      | AML Quality Assurance | Inactive        | Linked Closed         |
+      | AML Quality Assurance | Active          | New                   | AML           |
+      | AML Quality Assurance | Active          | Triage                | AML           |
+      | AML Quality Assurance | Active          | Escalated             | AML           |
+      | AML Quality Assurance | Active          | Linked                | AML           |
+      | AML Quality Assurance | Inactive        | Closed Suspicious     | AML           |
+      | AML Quality Assurance | Inactive        | Closed Non Suspicious | AML           |
+      | AML Quality Assurance | Inactive        | Linked Closed         | AML           |
 
   @EBE000320-2288
     Examples:
-      | User Role     | Active/Inactive | Status                  |
-      | CPL Requestor | Active          | L1 New                  |
-      | CPL Requestor | Active          | L1 Review Requested     |
-      | CPL Requestor | Active          | L2 Pending              |
-      | CPL Requestor | Active          | L2 Awaiting Information |
-      | CPL Requestor | Active          | L2 Information Received |
-      | CPL Requestor | Active          | L2 Review Requested     |
-      | CPL Requestor | Active          | L3 Pending              |
-      | CPL Requestor | Active          | L3 Review Requested     |
-      | CPL Requestor | Active          | L3 Awaiting Information |
-      | CPL Requestor | Active          | L3 Information Received |
-      | CPL Requestor | Active          | L3 Awaiting Advice      |
-      | CPL Requestor | Active          | L3 Advice Received      |
-      | CPL Requestor | Inactive        | L1 Released             |
-      | CPL Requestor | Inactive        | L2 Released             |
-      | CPL Requestor | Inactive        | L3 Released             |
-      | CPL Requestor | Inactive        | L3 Cancelled            |
-      | CPL Requestor | Inactive        | L3 Frozen               |
-      | CPL Requestor | Inactive        | L3 Seized               |
+      | User Role     | Active/Inactive | Status                  | Type/Sub-Type |
+      | CPL Requestor | Active          | L1 New                  | WLM           |
+      | CPL Requestor | Active          | L1 Review Requested     | WLM           |
+      | CPL Requestor | Active          | L2 Pending              | WLM           |
+      | CPL Requestor | Active          | L2 Awaiting Information | WLM           |
+      | CPL Requestor | Active          | L2 Information Received | WLM           |
+      | CPL Requestor | Active          | L2 Review Requested     | WLM           |
+      | CPL Requestor | Active          | L3 Pending              | WLM           |
+      | CPL Requestor | Active          | L3 Review Requested     | WLM           |
+      | CPL Requestor | Active          | L3 Awaiting Information | WLM           |
+      | CPL Requestor | Active          | L3 Information Received | WLM           |
+      | CPL Requestor | Active          | L3 Awaiting Advice      | WLM           |
+      | CPL Requestor | Active          | L3 Advice Received      | WLM           |
+      | CPL Requestor | Inactive        | L1 Released             | WLM           |
+      | CPL Requestor | Inactive        | L2 Released             | WLM           |
+      | CPL Requestor | Inactive        | L3 Released             | WLM           |
+      | CPL Requestor | Inactive        | L3 Cancelled            | WLM           |
+      | CPL Requestor | Inactive        | L3 Frozen               | WLM           |
+      | CPL Requestor | Inactive        | L3 Seized               | WLM           |
 
   @ignore
   @P2
@@ -615,9 +614,9 @@ Feature: 20 Alert Details Screen
   @EBE000320-1922
     Examples:
       | User 1 Role    | Button | Status Before | Type | Alert Source | Status After |
-      | Group CRO Role | Assign | New           | AML  | SM           | Triage       |
-      | Group CRO Role | Assign | Triage        | AML  | SM           | Triage       |
-      | Group CRO Role | Assign | Escalated     | AML  | SM           | Escalated    |
+      | Group CRO Role | Assign | New           | AML  |              | Triage       |
+      | Group CRO Role | Assign | Triage        | AML  |              | Triage       |
+      | Group CRO Role | Assign | Escalated     | AML  |              | Escalated    |
 
   @ignore
   @P2

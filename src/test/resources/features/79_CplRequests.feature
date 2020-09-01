@@ -24,7 +24,7 @@ Feature: 79 CPL Requests
       | Rejected     |
       | Added to CPL |
     Then I assert that following columns are visible in the results table on CPL Requests screen:
-      | ID           |
+      | Request ID   |
       | Comment      |
       | Status       |
       | Last Updated |
@@ -53,27 +53,66 @@ Feature: 79 CPL Requests
     Then I assert that "<Action>" button is not present in "Cancelled Payment List Entry Info" section
     And I am on Main Menu
     And I log out
-    #ok on dev
-    Examples:
-      | User role         | Status       | Action |
-      | CPL Administrator | Added to CPL | Add    |
-      | CPL Administrator | Rejected     | Add    |
-      | CPL Administrator | Added to CPL | Reject |
-      | CPL Administrator | Rejected     | Reject |
 
-      | CPL Requestor     | Added to CPL | Add    |
-      | CPL Requestor     | Rejected     | Add    |
-      | CPL Requestor     | New          | Add    |
-      | CPL Requestor     | Added to CPL | Reject |
-      | CPL Requestor     | Rejected     | Reject |
-      | CPL Requestor     | New          | Reject |
+    Examples:
+      | User role     | Status       | Action |
+      | CPL Requestor | Added to CPL | Add    |
+      | CPL Requestor | Rejected     | Add    |
+      | CPL Requestor | New          | Add    |
+      | CPL Requestor | Added to CPL | Reject |
+      | CPL Requestor | Rejected     | Reject |
+      | CPL Requestor | New          | Reject |
 
   @79-3
+  @P2
+  @Negative
+  @Permissions
+  @EBE000320-2288
+  Scenario Outline: 79-3 Verify that logged user with 'CPL Administrator' role cannot perform 'Add' action are not available for requests in status <Status>
+    When I log into NetReveal as "CPL Administrator"
+    And I am on Main Menu
+    And I open menu item: "Watchlist Manager->CPL Requests"
+    And I search for requests with "<Status>" status on CPL Requests screen
+    And I open request in the "1" row on by clicking on its ID on CPL Requests screen
+    And I perform "Add" key action on Cancelled Payment List Entry screen
+    Then I assert that I see an error or warning message
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | Status       |
+      | Added to CPL |
+      | Rejected     |
+
+  @79-4
+  @P2
+  @Negative
+  @Permissions
+  @EBE000320-2288
+  Scenario Outline: 79-4 Verify that logged user with 'CPL Administrator' role cannot perform 'Reject' action are not available for requests in status <Status>
+    When I log into NetReveal as "CPL Administrator"
+    And I am on Main Menu
+    And I open menu item: "Watchlist Manager->CPL Requests"
+    And I search for requests with "<Status>" status on CPL Requests screen
+    And I open request in the "1" row on by clicking on its ID on CPL Requests screen
+    And I perform "Reject" key action on Cancelled Payment List Entry screen
+    And I select "Reject" from Reason dropdown on EIM Action Comment screen
+    And I add "<Administrator's comment>" and click Save on EIM Action Comment screen
+    Then I assert that I see an error or warning message
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | Status       | Administrator's comment  |
+      | Added to CPL | Administrator's comment1 |
+      | Rejected     | Administrator's comment2 |
+
+  @79-5
   @P2
   @Positive
   @Permissions
   @EBE000320-2288
-  Scenario Outline: 79-3 Verify that logged user with 'CPL Administrator' role can perform 'Reject' action on requests in <Status before> status
+  Scenario Outline: 79-5 Verify that logged user with 'CPL Administrator' role can perform 'Reject' action on requests in <Status before> status
     When I log into NetReveal as "CPL Administrator"
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->CPL Requests"
@@ -81,7 +120,7 @@ Feature: 79 CPL Requests
     And I note ID of the request in the "1" row on CPL Requests screen
     And I open request in the "1" row on by clicking on its ID on CPL Requests screen
     And I perform "Reject" key action on Cancelled Payment List Entry screen
-    And I select "<Reason>" from Reason dropdown on EIM Action Comment screen
+    And I select "Reject" from Reason dropdown on EIM Action Comment screen
     And I add "<Administrator's comment>" and click Save on EIM Action Comment screen
     Then I assert that I do not see any error or warning message
     And I search for requests with "<Status after>" status on CPL Requests screen
@@ -113,26 +152,22 @@ Feature: 79 CPL Requests
 #  User role	Action	Request status before	Request status after
 #  CPL Administrator	Reject	New	Rejected
 
-  @79-4
+  @79-6
   @P2
   @Positive
   @Permissions
   @EBE000320-2288
-  Scenario Outline: 79-4 Verify that logged user with 'CPL Administrator' role can perform 'Reject' action on requests in <Status before> status
+  Scenario: 79-6 Verify that logged user with 'CPL Administrator' role can perform 'Reject' action on requests in 'New' status
     When I log into NetReveal as "CPL Administrator"
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->CPL Requests"
-    And I search for requests with "<Status before>" status on CPL Requests screen
+    And I search for requests with "New" status on CPL Requests screen
     And I note ID of the request in the "1" row on CPL Requests screen
     And I open request in the "1" row on by clicking on its ID on CPL Requests screen
     And I perform "Add" key action on Cancelled Payment List Entry screen
-    And I assert that I do not see any error or warning message
-    And I search for requests with "<Status after>" status on CPL Requests screen
+    Then I assert that I do not see any error or warning message
+    When I search for requests with "Added to CPL" status on CPL Requests screen
     And I filter requests by already stored ID on CPL Requests screen
     Then I assert that I see at least one request in Selected Requests table on CPL Requests screen
     And I am on Main Menu
     And I log out
-
-    Examples:
-      | Status before | Status after |
-      | New           | Added to CPL |

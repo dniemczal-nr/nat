@@ -4227,7 +4227,7 @@ public class StepDefs {
     public void iFilterRequestsByAlreadyStoredIdOnCplRequestsScreen() throws Exception {
         cplRequestsPage = CplRequestsPage.initCplRequestsPage();
         Utils utils = new Utils();
-        utils.filterResultsByColumnAndValue("ID",
+        utils.filterResultsByColumnAndValue("Request ID",
                 cplRequestsPage.scenarioDataContainer.getValue(requestId));
     }
 
@@ -4337,7 +4337,7 @@ public class StepDefs {
     }
 
     @When("^I note ID of the request in the \"(.*)\" row on CPL Requests screen$")
-    public void iNoteIDOfTheRequestInTheRowOnCPLRequestsScreen(int rowNumber) {
+    public void iNoteIdOfTheRequestInTheRowOnCPLRequestsScreen(int rowNumber) {
         cplRequestsPage = CplRequestsPage.initCplRequestsPage();
         cplRequestsPage.saveRequestsIdInRow(rowNumber);
     }
@@ -4361,7 +4361,8 @@ public class StepDefs {
     public void iAssertThatOriginalMessageIsCorrectlyMappedOnCancelledPaymentListEntryScreen(DataTable dataTable) {
         Map<String, String> expected = dataTable.asMap(String.class, String.class);
         cancelledPaymentListEntry = CancelledPaymentListEntry.initCancelledPaymentListEntry();
-        Map<String, String> actual = cancelledPaymentListEntry.getCancelledPaymentListEntryInfoMappedMessageWithoutAtId();
+        Map<String, String> actual = cancelledPaymentListEntry
+                .getCancelledPaymentListEntryInfoMappedMessageWithoutAtId();
         assertThat(actual).containsExactlyEntriesIn(expected);
     }
 

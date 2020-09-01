@@ -21,7 +21,7 @@ public class CancelledPaymentListEntry extends CommonNetRevealPage<CancelledPaym
     private WebElement requestorsCommentSection;
 
     @FindBy(xpath = "//div[contains(@id, 'outerSection') and contains(@id,'CPL_EntryInfo')]")
-    private WebElement cplEntryInfo;
+    private WebElement cplEntryInfoSection;
 
     @FindBy(xpath = "//span[text()='Reject']")
     private WebElement rejectButton;
@@ -34,7 +34,7 @@ public class CancelledPaymentListEntry extends CommonNetRevealPage<CancelledPaym
     }
 
     public void perfomAction(String actionButton) {
-        waits.waitForElementToBeClickableAndClick(cplKeyActionsSection.findElement(By.xpath(".//span[text()='"
+        waits.waitForElementToBeClickableAndClick(cplEntryInfoSection.findElement(By.xpath(".//span[text()='"
                 + actionButton + "']")));
     }
 
@@ -49,10 +49,10 @@ public class CancelledPaymentListEntry extends CommonNetRevealPage<CancelledPaym
     }
 
     public Map<String, String> getCancelledPaymentListEntryInfoMappedMessageWithoutAtId() {
-        waits.waitForElementVisibility(cplEntryInfo);
-        List<WebElement> cplEntryInfoKeys = cplEntryInfo.findElements(By.xpath(".//span[contains("
+        waits.waitForElementVisibility(cplEntryInfoSection);
+        List<WebElement> cplEntryInfoKeys = cplEntryInfoSection.findElements(By.xpath(".//span[contains("
                 + "@class,'pairLeft')]/label[not(contains(text(),'AT_ID:'))]"));
-        List<WebElement> cplEntryInfoValues = cplEntryInfo.findElements(By.xpath(".//span[contains("
+        List<WebElement> cplEntryInfoValues = cplEntryInfoSection.findElements(By.xpath(".//span[contains("
                 + "@class,'pairRight')]/input[not(contains(@name,'AT_ID'))]"));
         Map<String, String> mappedMessage = new HashMap<>();
         for (int i = 0; i < cplEntryInfoKeys.size(); i++) {
@@ -65,8 +65,8 @@ public class CancelledPaymentListEntry extends CommonNetRevealPage<CancelledPaym
     }
 
     public String getValueFromFieldFromCplEntryInfoSection(String fieldName) {
-        waits.waitForElementVisibility(cplEntryInfo);
-        return cplEntryInfo.findElement(By.xpath(".//span[contains(@class,'pairRight')]/input[@name='"
+        waits.waitForElementVisibility(cplEntryInfoSection);
+        return cplEntryInfoSection.findElement(By.xpath(".//span[contains(@class,'pairRight')]/input[@name='"
                 + fieldName + "']")).getAttribute("value");
     }
 }

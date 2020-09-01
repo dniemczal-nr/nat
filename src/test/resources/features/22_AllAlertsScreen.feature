@@ -110,45 +110,45 @@ Feature: 22 All Alerts Screen
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "<View>"
     And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value      |
-      | Created Between (From) | 01/01/2000 |
-      | Active/Inactive        | Active     |
-      | Status                 | <Status>   |
-      | Type/Sub-Type          | AML        |
+      | field                  | value           |
+      | Created Between (From) | 01/01/2000      |
+      | Type/Sub-Type          | <Type/Sub-Type> |
+      | Active/Inactive        | Active          |
+      | Status                 | <Status>        |
     Then I assert that I cannot use 'Assign to me' on any alert on All Alerts screen
     And I am on Main Menu
     And I log out
 
   @EBE000320-1036
     Examples:
-      | User Role             | Status    | View |
-      | AML Read-Only         | New       |      |
-      | AML Read-Only         | Triage    |      |
-      | AML Read-Only         | Escalated |      |
+      | User Role             | Status    | View | Type/Sub-Type |
+      | AML Read-Only         | New       |      | AML           |
+      | AML Read-Only         | Triage    |      | AML           |
+      | AML Read-Only         | Escalated |      | AML           |
 
-      | AML Quality Assurance | New       | View |
-      | AML Quality Assurance | Triage    |      |
-      | AML Quality Assurance | Escalated |      |
+      | AML Quality Assurance | New       |      | AML           |
+      | AML Quality Assurance | Triage    |      | AML           |
+      | AML Quality Assurance | Escalated |      | AML           |
   @EBE000320-1036
   @EBE000320-1923
     Examples:
-      | User Role      | Status    | View |
-      | AML Supervisor | New       |      |
-      | AML Supervisor | Triage    |      |
-      | AML Supervisor | Escalated |      |
+      | User Role      | Status    | View | Type/Sub-Type |
+      | AML Supervisor | New       |      | AML           |
+      | AML Supervisor | Triage    |      | AML           |
+      | AML Supervisor | Escalated |      | AML           |
   @EBE000320-1036
   @EBE000320-1922
     Examples:
-      | User Role      | Status    | View |
-      | Group CRO Role | New       |      |
-      | Group CRO Role | Triage    |      |
-      | Group CRO Role | Escalated |      |
+      | User Role      | Status    | View | Type/Sub-Type |
+      | Group CRO Role | New       |      | AML           |
+      | Group CRO Role | Triage    |      | AML           |
+      | Group CRO Role | Escalated |      | AML           |
   @EBE000320-2288
     Examples:
-      | User Role     | Status    | View               |
-      | CPL Requestor | New       | Watch List Manager |
-      | CPL Requestor | Triage    | Watch List Manager |
-      | CPL Requestor | Escalated | Watch List Manager |
+      | User Role     | Status       | View               | Type/Sub-Type |
+      | CPL Requestor | L1 New       | Watch List Manager | WLM           |
+      | CPL Requestor | L2 Pending   | Watch List Manager | WLM           |
+      | CPL Requestor | L3 Pending   | Watch List Manager | WLM           |
 
   @ignore
   @22-4
@@ -238,9 +238,9 @@ Feature: 22 All Alerts Screen
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value           |
       | Created Between (From) | 01/01/2018      |
+      | Type/Sub-Type          | <Type/Sub-Type> |
       | Active/Inactive        | Active          |
       | Status                 | <Status After>  |
-      | Type/Sub-Type          | <Type/Sub-Type> |
       | Alert Source           | <Source>        |
     Then I assert that previously assigned alerts are assigned to "admin lastname" in Assigned to column and they are in status "<Status After>" on All Alerts screen
     And I am on Main Menu
@@ -310,15 +310,15 @@ Feature: 22 All Alerts Screen
     And I am on Main Menu
     And I log out
 
-#  @EBE000320-622
-#    Examples:
-#      | User Role | Actions | View |
-#      | WLM Real-Time L1 Investigator (4-eyes ON)     | Key Actions | Generic            |
-#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Key Actions | Generic            |
-#      | WLM Real-Time L1 Investigator 4-eyes Required | Key Actions | Generic            |
-#      | WLM Real-Time L1 Investigator (4-eyes ON)     | Key Actions | Watch List Manager |
-#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Key Actions | Watch List Manager |
-#      | WLM Real-Time L1 Investigator 4-eyes Required | Key Actions | Watch List Manager |
+  @EBE000320-622
+    Examples:
+      | User Role                                     | Actions     | View               |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Key Actions | Generic            |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Key Actions | Generic            |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Key Actions | Generic            |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Key Actions | Watch List Manager |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Key Actions | Watch List Manager |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Key Actions | Watch List Manager |
   @EBE000320-1036
     Examples:
       | User Role             | Actions | View |
@@ -364,9 +364,9 @@ Feature: 22 All Alerts Screen
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value           |
       | Created Between (From) | 01/01/2000      |
+      | Type/Sub-Type          | AML             |
       | Active/Inactive        | Active          |
       | Status                 | <Status Before> |
-      | Type/Sub-Type          | AML             |
       | Alert Source           | SM              |
     And I select "1" unlocked alerts on All Alerts screen
     And I note down selected Alerts IDs on All Alerts screen
@@ -470,9 +470,9 @@ Feature: 22 All Alerts Screen
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value           |
       | Created Between (From) | 01/01/2000      |
+      | Type/Sub-Type          | AML             |
       | Active/Inactive        | Active          |
       | Status                 | <Status Before> |
-      | Type/Sub-Type          | AML             |
       | Alert Source           | SM              |
     And I select "1" unlocked alerts on All Alerts screen
     And I note down selected Alerts IDs on All Alerts screen
@@ -605,9 +605,9 @@ Feature: 22 All Alerts Screen
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value           |
       | Created Between (From) | 01/01/2018      |
+      | Type/Sub-Type          | <Type/Sub-Type> |
       | Active/Inactive        | Active          |
       | Status                 | <Status Before> |
-      | Type/Sub-Type          | <Type/Sub-Type> |
       | Alert Source           | <Source>        |
     And I select Assign to me option for an unlocked alert on All Alerts screen
     Then I assert that I see that "<User Name>" is displayed in Assigned To field on Alert Details screen
@@ -1569,7 +1569,7 @@ Feature: 22 All Alerts Screen
   @Permissions
   @Positive
   @EBE000320-2288
-  Scenario Outline: 20-31 Verify that a user with the CPL Requestor role can access the "All Alerts" screen and search for <Status> alerts
+  Scenario Outline: 22-31 Verify that a user with the CPL Requestor role can access the "All Alerts" screen and search for <Status> alerts
     When I log into NetReveal as "CPL Requestor"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -1577,6 +1577,7 @@ Feature: 22 All Alerts Screen
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value             |
       | Created Between (From) | 01/01/2018        |
+      | Type/Sub-Type          | WLM               |
       | Active/Inactive        | <Active/Inactive> |
       | Status                 | <Status>          |
     Then I assert that I see at least one alert in Matching Alerts section on All Alerts screen

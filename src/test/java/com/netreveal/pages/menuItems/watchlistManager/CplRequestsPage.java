@@ -61,8 +61,9 @@ public class CplRequestsPage extends CommonNetRevealPage<CplRequestsPage> {
     }
 
     public void saveRequestsIdInRow(int rowNumber) {
+        waits.waitForElementVisibility(selectedRequestsTableBody);
         scenarioDataContainer.putValue(requestId,
-                selectedRequestsTableBody.findElement(By.xpath(".//tr[" + rowNumber + "]//td[2]")).getText());
+                selectedRequestsTableBody.findElement(By.xpath(".//tr[" + rowNumber + "]//td[2]/a")).getText());
     }
 
     public void perfomKeyAction(String actionButton) {
@@ -74,7 +75,7 @@ public class CplRequestsPage extends CommonNetRevealPage<CplRequestsPage> {
         String columnIndex = selectedRequestsTable.findElement(By.xpath(".//div[text()='" + columnName
                 + "']/ancestor::th")).getAttribute("data-column-index");
         WebElement cell = selectedRequestsTableBody.findElement(By.xpath(
-                ".//tr[" + rowNumber + "]//td[" + columnIndex + "]"));
+                ".//tr[" + rowNumber + "]//td[" + columnIndex + 1 + "]"));
         return cell.getText();
     }
 
