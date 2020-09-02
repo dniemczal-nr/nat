@@ -4174,4 +4174,26 @@ public class StepDefs {
         assertThat(alertDetailsWlmSepaPage.getHighlightedTextInCompleteSwiftMessage())
                 .containsExactlyElementsIn(dataTable.asList(String.class).get(0).split(","));
     }
+
+    @When("^I open the \"(.*)\" tab on the WLM RT Alert Details screen$")
+    public void iOpenTheTabOnTheWlmRtAlertDetailsScreen(String tabName) {
+        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        alertDetailsWlmSwiftPage.openTab(tabName);
+    }
+
+    @Then("^I assert that the latest entry in the Audit Log contains the following data on the WLM RT Alert Details"
+            + " screen:$")
+    public void iAssertThatTheLatestEntryInTheAuditLogContainsTheFollowingDataOnTheWlmRtAlertDetailsScreen(
+            DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        assertThat(list.get(0).get("Action")).isEqualTo(alertDetailsWlmSwiftPage
+                .getActionValueFromLatestAuditLogEntry());
+        assertThat(list.get(0).get("From Status")).isEqualTo(alertDetailsWlmSwiftPage
+                .getFromStatusValueFromLatestAuditLogEntry());
+        assertThat(list.get(0).get("To Status")).isEqualTo(alertDetailsWlmSwiftPage
+                .getToStatusValueFromLatestAuditLogEntry());
+        assertThat(list.get(0).get("Reason")).isEqualTo(alertDetailsWlmSwiftPage
+                .getReasonValueFromLatestAuditLogEntry());
+    }
 }

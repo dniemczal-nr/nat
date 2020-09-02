@@ -251,6 +251,38 @@ public class LoginHelper {
             case "mlro":
                 loginPage.loginToNetReveal(Config.getUserDataMlroUsername(), Config.getUserDataMlroPassword(), 3);
                 break;
+            case "sepa l1 investigator":
+                loginPage.loginToNetReveal("qa_wf_l1_investigator",
+                        "Password123!", 3);
+                break;
+            case "sepa l1 investigator rr":
+                loginPage.loginToNetReveal("qa_wf_l1_investigator_rr",
+                        "Password123!", 3);
+                break;
+            case "sepa l2 investigator":
+                loginPage.loginToNetReveal("qa_wf_l2_investigator",
+                        "Password123!", 3);
+                break;
+            case "sepa l2 investigator rr":
+                loginPage.loginToNetReveal("qa_wf_l2_investigator_rr",
+                        "Password123!", 3);
+                break;
+            case "sepa l3 sanction investigator":
+                loginPage.loginToNetReveal("qa_wf_l3_sanction_investigator",
+                        "Password123!", 3);
+                break;
+            case "sepa l3 sanction investigator rr":
+                loginPage.loginToNetReveal("qa_wf_l3_sanction_investigator_rr",
+                        "Password123!", 3);
+                break;
+            case "sepa l3 fraud investigator":
+                loginPage.loginToNetReveal("qa_wf_l3_fraud_investigator",
+                        "Password123!", 3);
+                break;
+            case "sepa l3 fraud investigator rr":
+                loginPage.loginToNetReveal("qa_wf_l3_fraud_investigator_rr",
+                        "Password123!", 3);
+                break;
             default:
                 loginPage.loginToNetReveal(userName.toLowerCase(),
                         Config.getUserDataDefaultPassword(), 3);
