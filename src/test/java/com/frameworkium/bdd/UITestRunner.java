@@ -3,6 +3,7 @@ package com.frameworkium.bdd;
 import com.frameworkium.core.ui.UITestLifecycle;
 import com.frameworkium.core.ui.listeners.CaptureListener;
 import com.frameworkium.core.ui.listeners.ScreenshotListener;
+import gherkin.events.PickleEvent;
 import io.cucumber.testng.*;
 import org.apache.logging.log4j.*;
 import org.testng.ITest;
@@ -18,7 +19,7 @@ import java.lang.reflect.Method;
         monochrome = true,
         plugin = {
                 "pretty", // pretty console logging
-                "json:cucumber-results.json", // json results file
+                "json:target/json/cucumber-results.json", // json results file
         },
         // NB: change these to match your glue packages.
         glue = {"com.netreveal.glue"})
@@ -38,16 +39,17 @@ public class UITestRunner implements ITest {
 
     @BeforeMethod(alwaysRun = true)
     public void setTestName(Method method, Object[] testData) {
-        Pickle pickle = ((PickleWrapper) testData[0]).getPickle();
-        String scenarioName = pickle.getName();
+        PickleEvent pickleEvent = ((PickleEventWrapper) testData[0]).getPickleEvent();
+        String scenarioName = pickleEvent.pickle.getName();
         this.scenarioName.set(scenarioName);
         logger.info("START {}", scenarioName);
         UITestLifecycle.get().beforeTestMethod(scenarioName);
+
     }
 
     @Test(dataProvider = "scenarios")
-    public void scenario(PickleWrapper pickleEvent, FeatureWrapper featureWrapper) throws Throwable {
-        testNGCucumberRunner.runScenario(pickleEvent.getPickle());
+    public void scenario(PickleEventWrapper pickleEvent, CucumberFeatureWrapper cfw) throws Throwable {
+        testNGCucumberRunner.runScenario(pickleEvent.getPickleEvent());
     }
 
     @DataProvider(parallel = true)
