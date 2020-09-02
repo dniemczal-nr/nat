@@ -542,6 +542,7 @@ public class Utils extends BasePage<Utils> {
     }
 
     public void maximiseParentSection(WebElement element) {
+        waits.waitForElementVisibility(element);
         WebElement minMaxButton = element.findElement(By.xpath(".//ancestor::div//a[@class='minMaxButton']"));
         if (isElementPresent(minMaxButton) && minMaxButton.getAttribute("title").equals("Maximise")) {
             minMaxButton.click();

@@ -379,7 +379,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             findUnlockedAlertWithoutOutcome();
             waits.waitForElementVisibility(By.xpath("//h1[contains(text(), 'EIM: Alert')]"));
             if (utils.isElementPresent(By.xpath("//div[@class='warning']"))) {
-                driver.findElement(By.xpath("//img[contains(@src, 'back.png')]")).click();
+                clickBackButton();
             } else {
                 found = true;
             }
@@ -387,6 +387,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     private void findUnlockedAlertWithoutOutcome() {
+        waits.waitForElementVisibility(alertsTable);
         List<WebElement> tableRows = alertsTable.findElements(By.xpath(".//tr"));
         for (int i = 0; i < tableRows.size(); i++) {
             if (isAlertUnlocked(tableRows.get(i))) {
@@ -394,7 +395,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 if (!AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage().isAnyOutcomeProvided()) {
                     break;
                 } else {
-                    driver.findElement(By.xpath("//img[contains(@src, 'back.png')]")).click();
+                    clickBackButton();
                     utils.waitForTableProcessingToFinish();
                     tableRows = alertsTable.findElements(By.xpath(".//tr"));
                 }
@@ -415,7 +416,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             findUnlockedAlert();
             waits.waitForElementVisibility(By.xpath("//h1[contains(text(), 'EIM:')]"));
             if (utils.isElementPresent(By.xpath("//div[@class='warning']"))) {
-                driver.findElement(By.xpath("//img[contains(@src, 'back.png')]")).click();
+                clickBackButton();
             } else {
                 found = true;
             }
@@ -429,6 +430,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     private void findUnlockedAlert() {
+        waits.waitForElementVisibility(alertsTable);
         List<WebElement> tableRows = alertsTable.findElements(By.xpath(".//tr"));
         for (int i = 0; i < tableRows.size(); i++) {
             if (isAlertUnlocked(tableRows.get(i))) {
@@ -557,6 +559,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     private void findUnlockedAlertWithAssignToMe() {
+        waits.waitForElementVisibility(alertsTable);
         List<WebElement> tableRows = alertsTable.findElements(By.xpath(".//tr"));
         for (int i = 0; i < tableRows.size(); i++) {
             if (isAlertUnlocked(tableRows.get(i)) && assignToMeActionIsVisible(i)) {

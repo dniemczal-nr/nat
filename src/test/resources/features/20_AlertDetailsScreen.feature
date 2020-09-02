@@ -297,17 +297,6 @@ Feature: 20 Alert Details Screen
       | AML Supervisor   | Active          | Triage        | Escalate         | Escalated    |
       | AML Supervisor   | Active          | Escalated     | Revert to Triage | Triage       |
   @EBE000320-1036
-  @EBE000320-1922
-    Examples:
-      | User Role      | Active/Inactive | Status Before         | Action                  | Status After          |
-      | Group CRO Role | Active          | Linked                | Unlink                  | Triage                |
-      | Group CRO Role | Active          | New                   | Close as Suspicious     | Closed Suspicious     |
-      | Group CRO Role | Active          | New                   | Close as Non Suspicious | Closed Non Suspicious |
-      | Group CRO Role | Active          | Triage                | Close as Suspicious     | Closed Suspicious     |
-      | Group CRO Role | Active          | Triage                | Close as Non Suspicious | Closed Non Suspicious |
-      | Group CRO Role | Inactive        | Closed Suspicious     | Reopen                  | Triage                |
-      | Group CRO Role | Inactive        | Closed Non Suspicious | Reopen                  | Triage                |
-  @EBE000320-1036
   @EBE000320-1216
   @EBE000320-1922
     Examples:
@@ -3003,9 +2992,6 @@ Feature: 20 Alert Details Screen
     Then I assert that I see an error or warning message
     When I add "<Comment>" and click Save and submit on CPL Comment screen
     Then I assert that I do not see any error or warning message
-    And I assert that "Watch Record Information Entry" section is not present on Alert Details screen
-    And I assert that "Originally blocked payment" section is present on Alert Details screen
-    And I assert that Originally blocked payment section contains "<Comment>" comment on WLM SEPA Alert Details screen
     When I am on Main Menu
     And I open menu item: "Watchlist Manager->CPL Requests"
     And I search for requests with "New" status on CPL Requests screen
@@ -3049,24 +3035,49 @@ Feature: 20 Alert Details Screen
   @Functional
   @Positive
   @EBE000320-2288
-  Scenario: 20-62 Verify that Originally blocked payment section is displayed properly for CPL alerts on WLM SEPA Alert Details screen
-#    Given I unlock all entities
+  Scenario Outline: 20-62 Verify that Originally blocked payment section is displayed properly for CPL alerts on WLM SEPA Alert Details screen
+    Given I have file "<Request message>" available in SVN
     When I log into NetReveal as "admin"
     And I am on Main Menu
+    And I open menu item: "Watchlist Manager->Add Payment to CPL"
+    And I insert request message from "<Alerting message>" file into message box on Add Payment to CPL screen
+    When I insert "<Requestor's comment>" into comment box on Add Payment to CPL screen
+    And I click on "Submit" button on Add Payment to CPL screen
+    Then I assert that I do not see any error or warning message
+
+    When I am on Main Menu
+    And I open menu item: "Watchlist Manager->CPL Requests"
+    And I search for requests with "New" status on CPL Requests screen
+    And I filter results by "Comment" column with "<Requestor's comment>" value
+    Then I assert that I see at least one request in Selected Requests table on CPL Requests screen
+    When I sort by column: "Last Updated" in "DESC" order
+    And I open request in the "1" row on by clicking on its ID on CPL Requests screen
+    And I perform "Add" key action on Cancelled Payment List Entry screen
+    Then I assert that I do not see any error or warning message
+
+#    When I am on Main Menu
+#    And I open menu item: "Services Manager->Send Test Message"
+#    And I send this "<Request message>" through NetReveal SVN
+#    Then The message gets successfully processed
+
+    When I send "<Request message>" file from SVN to queue "GPE2FACP.SCT.SCREENING.REQ.QL"
+
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "<View>"
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value      |
       | Created Between (From) | 01/01/2000 |
       | Type/Sub-Type          | WLM        |
-      | Data Source            | SWIFT_MX   |
       | Active/Inactive        | Active     |
+      | Status                 | New        |
     And I filter results by "Detection Check" column with "cpl" value
-    And I filter results by "Message ID" column with "SWIFT_MX_TRANSACTION_WORKLIST_TEST#0#0" value
+    And I filter results by "Message ID" column with "<Message ID>" value
     Then I assert that I see at least one alert in Matching Alerts section on All Alerts screen
-    When I open the first not locked alert from the search results list on All Alerts screen
+    When I sort by column: "Alert Identifier" in "DESC" order
+    And I open the first not locked alert from the search results list on All Alerts screen
     Then I assert that "Watch Record Information Entry" section is not present on Alert Details screen
     And I assert that "Originally blocked payment" section is present on Alert Details screen
+    And I assert that Originally blocked payment section contains "<Requestor's comment>" comment on WLM SEPA Alert Details screen
     And I assert that Originally blocked payment section contains parsed message on WLM SEPA Alert Details screen
       | account_out	US991111200000004         |
       | agent_bic_out AAAACNXXXXX             |
@@ -3098,3 +3109,7 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
     #ok on dev
+
+    Examples:
+      | Request message                       | Alerting message            | Requestor's comment | Message ID          | View               |
+      | cplReqestsTestMessage02CplRequest.xml | cplReqestsTestMessage02.xml | AutoTestCplAlert    | autoTest_cplAlert01 | Watch List Manager |

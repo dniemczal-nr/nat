@@ -158,9 +158,10 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
     }
 
     public void openTab(String tabName) {
-        WebElement element = driver.findElement(By.linkText(tabName));
-        waits.waitForElementToBeClickableAndClick(element);
-        utils.maximiseParentSection(element);
+        WebElement tab = driver.findElement(By.linkText(tabName));
+        waits.waitForElementToBeClickableAndClick(tab);
+        tab = driver.findElement(By.linkText(tabName));
+        utils.maximiseParentSection(tab);
         utils.waitForTableProcessingToFinish();
     }
 }

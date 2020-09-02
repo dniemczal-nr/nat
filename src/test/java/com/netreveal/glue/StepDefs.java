@@ -447,10 +447,10 @@ public class StepDefs {
         sendTestMessagePage.sendRealTimeMessageFromFileFromSvn(filename);
     }
 
-    @When("^The message gets successfully processed$")
+    @Then("^The message gets successfully processed$")
     public void theMessageGetsSuccessfullyProcessed() {
         sendTestMessagePage = SendTestMessagePage.initSendTestMessagePage();
-        sendTestMessagePage.checkIfMessageWasSuccessfullySent();
+        assertThat(sendTestMessagePage.checkIfMessageWasSuccessfullySent()).isTrue();
     }
 
     @When("^I search for an alert with the Transaction Reference: \"(.*)\"$")

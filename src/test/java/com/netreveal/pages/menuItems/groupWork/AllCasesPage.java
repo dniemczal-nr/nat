@@ -127,6 +127,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     }
 
     private void findUnlockedCase() {
+        waits.waitForElementVisibility(casesTable);
         List<WebElement> tableRows = casesTable.findElements(By.xpath(".//tr"));
         for (int i = 0; i < tableRows.size(); i++) {
             if (isCaseUnlocked(tableRows.get(i))) {
@@ -135,7 +136,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
             }
             if (i == tableRows.size() - 1) {
                 nextPage.click();
-                waitForProcessingToFinish();
+                utils.waitForTableProcessingToFinish();
                 tableRows = casesTable.findElements(By.xpath(".//tr"));
                 i = 0;
             }
@@ -143,24 +144,16 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     }
 
     public void openUnlockedCaseFromAllCasesScreen() {
-        waitForProcessingToFinish();
+        utils.waitForTableProcessingToFinish();
         boolean found = false;
         while (!found) {
             findUnlockedCase();
             waits.waitForElementVisibility(By.xpath("//h1[contains(text(), \"EIM:\")]"));
             if (utils.isElementPresent(By.xpath("//div[@class='warning']"))) {
-                driver.findElement(By.xpath("//img[contains(@src, \"back.png\")]")).click();
+                clickBackButton();
             } else {
                 found = true;
             }
-        }
-    }
-
-    private void waitForProcessingToFinish() {
-        try {
-            waits.waitForElementVisibility(processingField, 15);
-            waits.waitForElementInvisibility(processingField);
-        } catch (Exception ignored) {
         }
     }
 
@@ -169,7 +162,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     }
 
     public boolean isAnyCaseDisplayed() {
-        waitForProcessingToFinish();
+        utils.waitForTableProcessingToFinish();
         waits.waitForElementVisibility(casesTable);
         return utils.isElementPresent(By.xpath("//tr[1]/td[contains(@class, \"CASE_NAME\")]/a"));
     }
