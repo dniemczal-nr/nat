@@ -597,7 +597,7 @@ Feature: 60 Group Details Screen
 
     Examples:
       | Group                                       | Role                        | Domain | Organization Unit   |
-      | WLM Reporting GB group                      | WLM Reporting Role          | WLM    | Nordea Bank London  |
+      | WLM Reporting GB                            | WLM Reporting Role          | WLM    | Nordea Bank London  |
       | WLM Reporting Administration - Nordea Group | WLM Reporting Administrator | WLM    | Nordea Group        |
       | WLM Reporting Administration - Nordic Group | WLM Reporting Administrator | WLM    | Nordea Bank Denmark |
       | WLM Reporting Administration - Nordic Group | WLM Reporting Administrator | WLM    | Nordea Bank Norway  |

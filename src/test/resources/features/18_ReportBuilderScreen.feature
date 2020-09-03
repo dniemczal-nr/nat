@@ -189,6 +189,7 @@ Feature: 18 Report Builder screen
   @P2
   Scenario Outline: Verify that user can see saved reports <Reports>
     When I log into NetReveal as "<User>"
+    And I am on Main Menu
     And I open menu item: "Command And Control->Report Builder"
     And I click on link with text: "Saved Reports"
     When I provide and submit a search criteria on Report Builder saved reports screen:
