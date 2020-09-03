@@ -47,6 +47,7 @@ public class CplRequestsPage extends CommonNetRevealPage<CplRequestsPage> {
         waits.waitForElementVisibility(statusDropdown);
         utils.selectElementByVisibleText(statusDropdown, status);
         waits.waitForElementToBeClickableAndClick(searchButton);
+        utils.waitForTableProcessingToFinish();
     }
 
     public void openRequestInRow(int rowNumber) {
@@ -72,10 +73,10 @@ public class CplRequestsPage extends CommonNetRevealPage<CplRequestsPage> {
     }
 
     public String getValueFromColumn(int rowNumber, String columnName) {
-        String columnIndex = selectedRequestsTable.findElement(By.xpath(".//div[text()='" + columnName
-                + "']/ancestor::th")).getAttribute("data-column-index");
+        int columnIndex = Integer.parseInt(selectedRequestsTable.findElement(By.xpath(".//div[text()='" + columnName
+                + "']/ancestor::th")).getAttribute("data-column-index"));
         WebElement cell = selectedRequestsTableBody.findElement(By.xpath(
-                ".//tr[" + rowNumber + "]//td[" + columnIndex + 1 + "]"));
+                ".//tr[" + rowNumber + "]//td[" + (columnIndex + 1) + "]"));
         return cell.getText();
     }
 

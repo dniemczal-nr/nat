@@ -2971,7 +2971,6 @@ Feature: 20 Alert Details Screen
   @Positive
   @EBE000320-2288
   Scenario Outline: 20-61 Verify that logged user with <User Role> role can add alert to CPL via workflow action on alert in <Status Before> status on WLM SEPA Alert Details screen
-    Given I unlock all entities
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -2999,33 +2998,29 @@ Feature: 20 Alert Details Screen
     Then I assert that I see at least one request in Selected Requests table on CPL Requests screen
     And I am on Main Menu
     And I log out
-    #ok on dev
-
-    #  when a match is on the Cancelled Payments List, the Watch Record Information Entry section changes into the Cancelled Payment section
 
     Examples:
-      | User Role                                | View                         | Outcome | Action | Status Before | Comment           |
-#      | admin                                    | Watch List Manager Sanctions | Cancel  | Cancel | L3 Pending              | L3 Pending Cancel              |
-      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Cancel  | Cancel | L3 Pending    | L3 Pending Cancel |
-#      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Cancel  | Cancel | L3 Review Requested     | L3 Review Requested Cancel     |
-#      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Cancel  | Cancel | L3 Awaiting Information | L3 Awaiting Information Cancel |
-#      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Cancel  | Cancel | L3 Information Received | L3 Information Received Cancel |
-#      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Cancel  | Cancel | L3 Advice Received      | L3 Advice Received Cancel      |
-#      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Freeze  | Freeze | L3 Pending              | L3 Pending Freeze              |
-#      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Freeze  | Freeze | L3 Review Requested     | L3 Review Requested Freeze     |
-#      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Freeze  | Freeze | L3 Awaiting Information | L3 Awaiting Information Freeze |
-#      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Freeze  | Freeze | L3 Information Received | L3 Information Received Freeze |
-#      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Freeze  | Freeze | L3 Advice Received      | L3 Advice Received Freeze      |
-#      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Cancel  | Cancel | L3 Pending              | L3 Pending Cancel              |
-#      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Cancel  | Cancel | L3 Review Requested     | L3 Review Requested Cancel     |
-#      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Cancel  | Cancel | L3 Awaiting Information | L3 Awaiting Information Cancel |
-#      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Cancel  | Cancel | L3 Information Received | L3 Information Received Cancel |
-#      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Cancel  | Cancel | L3 Advice Received      | L3 Advice Received Cancel      |
-#      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Seize   | Seize  | L3 Pending              | L3 Pending Seize               |
-#      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Seize   | Seize  | L3 Review Requested     | L3 Review Requested Seize      |
-#      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Seize   | Seize  | L3 Awaiting Information | L3 Awaiting Information Seize  |
-#      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Seize   | Seize  | L3 Information Received | L3 Information Received Seize  |
-#      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Seize   | Seize  | L3 Advice Received      | L3 Advice Received Seize       |
+      | User Role                                | View                         | Outcome | Action | Status Before           | Comment                        |
+      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Cancel  | Cancel | L3 Pending              | L3 Pending Cancel              |
+      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Cancel  | Cancel | L3 Review Requested     | L3 Review Requested Cancel     |
+      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Cancel  | Cancel | L3 Awaiting Information | L3 Awaiting Information Cancel |
+      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Cancel  | Cancel | L3 Information Received | L3 Information Received Cancel |
+      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Cancel  | Cancel | L3 Advice Received      | L3 Advice Received Cancel      |
+      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Freeze  | Freeze | L3 Pending              | L3 Pending Freeze              |
+      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Freeze  | Freeze | L3 Review Requested     | L3 Review Requested Freeze     |
+      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Freeze  | Freeze | L3 Awaiting Information | L3 Awaiting Information Freeze |
+      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Freeze  | Freeze | L3 Information Received | L3 Information Received Freeze |
+      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Freeze  | Freeze | L3 Advice Received      | L3 Advice Received Freeze      |
+      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Cancel  | Cancel | L3 Pending              | L3 Pending Cancel              |
+      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Cancel  | Cancel | L3 Review Requested     | L3 Review Requested Cancel     |
+      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Cancel  | Cancel | L3 Awaiting Information | L3 Awaiting Information Cancel |
+      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Cancel  | Cancel | L3 Information Received | L3 Information Received Cancel |
+      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Cancel  | Cancel | L3 Advice Received      | L3 Advice Received Cancel      |
+      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Seize   | Seize  | L3 Pending              | L3 Pending Seize               |
+      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Seize   | Seize  | L3 Review Requested     | L3 Review Requested Seize      |
+      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Seize   | Seize  | L3 Awaiting Information | L3 Awaiting Information Seize  |
+      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Seize   | Seize  | L3 Information Received | L3 Information Received Seize  |
+      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Seize   | Seize  | L3 Advice Received      | L3 Advice Received Seize       |
 
   @ignore
   @20-62
@@ -3040,7 +3035,7 @@ Feature: 20 Alert Details Screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Add Payment to CPL"
-    And I insert request message from "<Alerting message>" file into message box on Add Payment to CPL screen
+    And I insert request message from "<Request message>" file into message box on Add Payment to CPL screen
     When I insert "<Requestor's comment>" into comment box on Add Payment to CPL screen
     And I click on "Submit" button on Add Payment to CPL screen
     Then I assert that I do not see any error or warning message
@@ -3055,13 +3050,22 @@ Feature: 20 Alert Details Screen
     And I perform "Add" key action on Cancelled Payment List Entry screen
     Then I assert that I do not see any error or warning message
 
-#    When I am on Main Menu
-#    And I open menu item: "Services Manager->Send Test Message"
-#    And I send this "<Request message>" through NetReveal SVN
-#    Then The message gets successfully processed
+    When I am on Main Menu
+    And I open menu item: "Watchlist Manager->Lists->Standard Lists"
+    And I open list "Cancelled Payments list" on Standard List Manager screen
+    And I rebuild all indexes on Standard Lists Manager screen
+    Then I assert that I do not see any error or warning message
 
-    When I send "<Request message>" file from SVN to queue "GPE2FACP.SCT.SCREENING.REQ.QL"
+    When I am on Main Menu
+    And I open menu item: "Watchlist Manager->Ad hoc Lookup"
+    And I change Data Source to "SWIFT_MX" on Ad hoc Lookup screen
+    And I provide following values to Datasource fields section on Ad hoc Lookup screen
+      | creditor_account | <IBAN> |
+      | debtor_account   | <IBAN> |
+    And I process values with storing alerts on Ad hoc Lookup screen
+    Then I assert that I do not see any error or warning message
 
+    When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "<View>"
     And I provide and submit a search criteria on All Alerts screen:
@@ -3069,47 +3073,72 @@ Feature: 20 Alert Details Screen
       | Created Between (From) | 01/01/2000 |
       | Type/Sub-Type          | WLM        |
       | Active/Inactive        | Active     |
-      | Status                 | New        |
+      | Status                 | L1 New     |
     And I filter results by "Detection Check" column with "cpl" value
-    And I filter results by "Message ID" column with "<Message ID>" value
-    Then I assert that I see at least one alert in Matching Alerts section on All Alerts screen
     When I sort by column: "Alert Identifier" in "DESC" order
+    Then I assert that I see at least one alert in Matching Alerts section on All Alerts screen
     And I open the first not locked alert from the search results list on All Alerts screen
     Then I assert that "Watch Record Information Entry" section is not present on Alert Details screen
     And I assert that "Originally blocked payment" section is present on Alert Details screen
     And I assert that Originally blocked payment section contains "<Requestor's comment>" comment on WLM SEPA Alert Details screen
     And I assert that Originally blocked payment section contains parsed message on WLM SEPA Alert Details screen
-      | account_out	US991111200000004         |
-      | agent_bic_out AAAACNXXXXX             |
-      | amount 100                            |
-      | beneficiary_account	US991111200000004 |
-      | beneficiary_agent_bic AAAACNXXXXX     |
-      | beneficiary_agent_bic_bic6 AAAACN     |
-      | beneficiary_agent_bic_iso2 CN         |
-      | beneficiary_bicorbei RAFBEGPYXXX      |
-      | beneficiary_bicorbei_bic6 RAFBEG      |
-      | beneficiary_bicorbei_iso2 EG          |
-      | category_purpose_code CASH            |
-      | creditor_account US991111200000004    |
-      | creditor_agent_bic AAAACNXXXXX        |
-      | creditor_agent_bic_bic6 AAAACN        |
-      | creditor_agent_bic_iso2 CN            |
-      | creditor_bicorbei RAFBEGPYXXX         |
-      | creditor_bicorbei_bic6 RAFBEG         |
-      | creditor_bicorbei_iso2 EG             |
-      | direction I                           |
-      | message_identification MM-test6       |
-      | mti FIToFICstmrCdtTrf                 |
-      | organisation_in AAAACNXXXXX           |
-      | organisation_in_bic6 AAAACN           |
-      | organisation_in_iso2 CN               |
-      | receiver_bic AAAACNXXXXX              |
-      | transaction_identification MM-test6   |
-      | value_date 2020-06-16                 |
+      | account_in XXXASDASDFG                        |
+      | account_out XXXASDASDFG                       |
+      | agent_bic_in DEUTDEF0                         |
+      | agent_bic_out NDEANOKKVPU                     |
+      | amount 40                                     |
+      | beneficiary_account XXXASDASDFG               |
+      | beneficiary_address_line Jana Nowaka          |
+      | beneficiary_address_line_l1 Jurek Odbieracz   |
+      | beneficiary_address_line_l2 Jana Nowaka       |
+      | beneficiary_agent_bic NDEANOKKVPU             |
+      | beneficiary_agent_bic_bic6 NDEANO             |
+      | beneficiary_agent_bic_iso2 NO                 |
+      | beneficiary_name Jurek Odbieracz              |
+      | creditor_account XXXASDASDFG                  |
+      | creditor_address_line Jana Nowaka             |
+      | creditor_address_line_l1 Jurek Odbieracz      |
+      | creditor_address_line_l2 Jana Nowaka          |
+      | creditor_agent_bic NDEANOKKVPU                |
+      | creditor_agent_bic_bic6 NDEANO                |
+      | creditor_agent_bic_iso2 NO                    |
+      | creditor_country CU                           |
+      | creditor_name Jurek Odbieracz                 |
+      | currency EUR                                  |
+      | debtor_account XXXASDASDFG                    |
+      | debtor_address_line Jerzy Wysylacz            |
+      | debtor_address_line_l1 8139 GOOD STREET       |
+      | debtor_address_line_l2 Jerzy Wysylacz         |
+      | debtor_agent_bic DEUTDEF0                     |
+      | debtor_agent_bic_bic6 DEUTDE                  |
+      | debtor_agent_bic_iso2 DE                      |
+      | debtor_country CU                             |
+      | debtor_name Jerzy Wysylacz                    |
+      | direction I                                   |
+      | interbank_settlement_amount_currency EUR      |
+      | message_identification autoTest_cplAlert02    |
+      | mti pacs.008.001.01                           |
+      | ordering_account XXXASDASDFG                  |
+      | ordering_address_line Jerzy Wysylacz          |
+      | ordering_address_line_l1 8139 GOOD STREET     |
+      | ordering_address_line_l2 Jerzy Wysylacz       |
+      | ordering_agent_bic DEUTDEF0                   |
+      | ordering_agent_bic_bic6 DEUTDE                |
+      | ordering_agent_bic_iso2 DE                    |
+      | ordering_name Jerzy Wysylacz                  |
+      | organisation_in NDEANOKKVPU                   |
+      | organisation_in_bic6 NDEANO                   |
+      | organisation_in_iso2 NO                       |
+      | organisation_out DEUTDEF0                     |
+      | organisation_out_bic6 DEUTDE                  |
+      | organisation_out_iso2 DE                      |
+      | receiver_bic NDEANOKKVPU                      |
+      | remittance_information_unstructured Jan Nowak |
+      | sender_bic DEUTDEF0                           |
+      | total_settlement_amount_currency E...         |
     And I am on Main Menu
     And I log out
-    #ok on dev
 
     Examples:
-      | Request message                       | Alerting message            | Requestor's comment | Message ID          | View               |
-      | cplReqestsTestMessage02CplRequest.xml | cplReqestsTestMessage02.xml | AutoTestCplAlert    | autoTest_cplAlert01 | Watch List Manager |
+      | Request message             | Requestor's comment | View               | IBAN        |
+      | cplReqestsTestMessage02.xml | autoTest_cplAlert02 | Watch List Manager | XXXASDASDFG |

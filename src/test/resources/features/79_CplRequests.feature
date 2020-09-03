@@ -130,7 +130,7 @@ Feature: 79 CPL Requests
     And I log out
     When I log into NetReveal as "<User role>"
     And I am on Main Menu
-    And I open menu item: "My Work->My Notifications"
+    And I open menu item: "My Work->My Notifications->Inbox"
     Then I assert that I can see notification with following data on Notifications screen:
       | First Line Of Notification Text | From             |
       | <Administrator's comment>       | <User role name> |
@@ -139,18 +139,7 @@ Feature: 79 CPL Requests
 
     Examples:
       | User role                                | User role name                | Status before | Administrator's comment | Status after |
-      | L3 Sanction Investigator + CPL Requestor | qa_cpl_administrator lastname | New           | Administrator's comment | Rejected     |
-
-#  NOTIFICATIONS:
-#
-#  1. Verify that when a request is rejected, a notification is sent to the requestor containing a comment added by the
-#  CPL Administrator during performing the "Reject" action. (FF planning) - FF not designed yet
-
-  #  "Reject" screen - verify a possibility of selecting an action reason and adding a comment. [can be covered by test no. 4 in WORKFLOWS]
-
-#  Perform the "Reject" action on a request in the "New" status on the "CPL Requests" screen.
-#  User role	Action	Request status before	Request status after
-#  CPL Administrator	Reject	New	Rejected
+      | L3 Sanction Investigator + CPL Requestor | QA_cpl_administrator lastname | New           | Administrator's comment | Rejected     |
 
   @79-6
   @P2

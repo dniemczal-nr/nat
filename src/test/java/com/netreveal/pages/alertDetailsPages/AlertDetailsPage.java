@@ -130,8 +130,14 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
 
     public void clickKeyActionButton(String buttonText) {
         waits.waitForElementVisibility(topKeyActionsSection);
-        utils.moveToElement(getKeyActionsSection().findElement(By.linkText(buttonText)));
-        getKeyActionsSection().findElement(By.linkText(buttonText)).click();
+        WebElement keyActionsSection = getKeyActionsSection();
+        if (utils.isElementPresent(By.xpath("//div[@class='collapsibleButtons full']"))) {
+            utils.moveToElement(keyActionsSection.findElement(By.xpath(
+                    ".//div[@class='collapsibleButtons full']")));
+        }
+        WebElement button = keyActionsSection.findElement(By.xpath(".//span[text()='" + buttonText + "']"));
+        utils.moveToElement(button);
+        waits.waitForElementToBeClickableAndClick(button);
     }
 
     public List<String> getListOfVisibleKeyActions() {

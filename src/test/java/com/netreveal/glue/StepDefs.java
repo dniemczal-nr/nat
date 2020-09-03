@@ -54,6 +54,7 @@ public class StepDefs {
     private AccountsPage accountsPage;
     private AddChannelPage addChannelPage;
     private AddPaymentToCplPage addPaymentToCplPage;
+    private AdHocLookupPage adHocLookupPage;
     private AlertDetailsAmlManualPage alertDetailsAmlManualPage;
     private AlertDetailsAmlPage alertDetailsAmlPage;
     private AlertDetailsPage alertDetailsPage;
@@ -4301,23 +4302,6 @@ public class StepDefs {
         assertThat(alertDetailsPage.isSectionPresent(sectionName)).isFalse();
     }
 
-    @Given("^I unlock all entities$")
-    public void iUnlockAllEntities() {
-        simpleSupport = new SimpleSupport();
-        simpleSupport.getLoginHelper().loginAsUser("admin", loginPage);
-        mainMenuPage = MainMenuPage.initMainMenuPage();
-        mainMenuPage.goToMainMenuSection();
-        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
-        commonNetRevealPage = mainMenuPage.goToPage("Administration->Operations->Lock Manager");
-        lockManagerPage = LockManagerPage.initLockManagerPage();
-        lockManagerPage.selectAllLocks();
-        lockManagerPage.unlockEntities();
-        mainMenuPage.goToMainMenuSection();
-        loginPage = LoginPage.initLoginPage();
-        loginPage = mainMenuPage.clickOnLogout();
-        assertThat(loginPage.isUserLoggedOut()).isTrue();
-    }
-
     @When("^I note Complete SWIFT Message on Alert Details screen$")
     public void iNoteCompleteSwiftMessageOnAlertDetailsScreen() {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
@@ -4378,5 +4362,43 @@ public class StepDefs {
     public void iAssertThatICanTSeeFollowingValuesInDataSourceDropdownOnMyAlertsScreen(DataTable dataTable) {
         myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
         assertThat(myActiveAlertsPage.getDataSourceDropdownOptions()).doesNotContain(dataTable.asList(String.class));
+    }
+
+    @When("^I open list \"(.*)\" on Standard List Manager screen$")
+    public void iOpenListOnStandardListManagerScreen(String listName) {
+        standardListsPage = StandardListsPage.initStandardListsPage();
+        standardListsPage.openListByName(listName);
+    }
+
+    @When("^I rebuild all indexes on Standard Lists Manager screen$")
+    public void iRebuildAllIndexesOnStandardListsManagerScreen() {
+        standardListsPage = StandardListsPage.initStandardListsPage();
+        standardListsPage.rebuildAllIndexes();
+    }
+
+    @When("^I change Data Source to \"(.*)\" on Ad hoc Lookup screen$")
+    public void iChangeDataSourceToOnAdHocLookupScreen(String dataSource) {
+        adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
+        adHocLookupPage.changeDataSourceTo(dataSource);
+    }
+
+    @When("^I provide following values to Datasource fields section on Ad hoc Lookup screen$")
+    public void iProvideFollowingValuesToDatasourceFieldsSectionOnAdHocLookupScreen(DataTable dataTable) {
+        Map<String, String> dataSourceFields = dataTable.asMap(String.class, String.class);
+        adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
+        dataSourceFields.forEach((k, v) -> System.out.println("Key: " + k + ", Value: " + v));
+        dataSourceFields.forEach((k, v) ->  adHocLookupPage.insertValuesIntoDataSourceFields(k, v));
+    }
+
+    @When("^I process values without storing alerts on Ad hoc Lookup screen$")
+    public void iProcessValuesWithoutStoringAlertsOnAdHocLookupScreen() {
+        adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
+        adHocLookupPage.selectNotToStoreAlertsAndPerform();
+    }
+
+    @When("^I process values with storing alerts on Ad hoc Lookup screen$")
+    public void iProcessValuesWithStoringAlertsOnAdHocLookupScreen() {
+        adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
+        adHocLookupPage.selectToStoreAlertsAndPerform();
     }
 }

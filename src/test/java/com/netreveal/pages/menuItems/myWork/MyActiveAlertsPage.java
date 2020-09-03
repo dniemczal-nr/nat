@@ -176,7 +176,7 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
 
     public void changeView(String viewName) {
         waits.waitForElementVisibility(alertsTable);
-        if (utils.isElementPresent(viewButton) && !getActualViewName().contains(viewName)) {
+        if (utils.isElementPresent(viewButton) && !getActualViewName().equals("View: " + viewName)) {
             showPossibleViewsButton.click();
             switch (viewName) {
                 case "Generic":
