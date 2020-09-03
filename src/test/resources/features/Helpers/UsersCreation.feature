@@ -103,7 +103,7 @@ Feature: Creates users and assign to them groups and queues
     And I am on Main Menu
     And I log out
     Examples:
-      | Login                            | Password     | Confirm Password | First Name     | Last Name         | Role               | Domain                 | Org_Unit     | Home Page | Time Zone       |
+      | Login                            | Password     | Confirm Password | First Name     | Last Name         | Role                  | Domain                 | Org_Unit     | Home Page | Time Zone       |
       ### ITERATION 24 users ###
 #      | qa_tasks_l1_investigator_2                  | Password123! | Password123!     | qa_tasks_l1        | investigator_2             | L1 Investigator                       | Filtering Transactions | Nordea Group | 06        | Poland, 1:0 GMT |
 #      | qa_tasks_l1_supervisor_2                    | Password123! | Password123!     | qa_tasks_l1        | supervisor_2               | L1 Supervisor                         | Filtering Transactions | Nordea Group | 06        | Poland, 1:0 GMT |
@@ -170,8 +170,9 @@ Feature: Creates users and assign to them groups and queues
 #      | QA_WLM_Screening_Administrator              | Wlm1234%     | Wlm1234%         | Screening          | Administrator              | WLM Screening Administrator           | WLM                    | Nordea Group |           |                 |
 #      | QA_WLM_Alert_Investigation_Administrator    | Wlm1234%     | Wlm1234%         | AlertInvestigation | Administrator              | WLM Alert Investigation Administrator | WLM                    | Nordea Group |           |                 |
     ### ITERATION 25 users ###
-      | qa_lost_emails_l2_investigator_1 | Password123! | Password123!     | qa_lost_emails | l2_investigator_1 | L2 Investigator    | Filtering Transactions | Nordea Group | 06        | Poland, 1:0 GMT |
-      | qa_lost_emails_manager_1         | Password123! | Password123!     | qa_lost_emails | manager_1         | Lost_Email_Manager | Top Level              | Nordea Group |           | Poland, 1:0 GMT |
+      | qa_lost_emails_l2_investigator_1 | Password123! | Password123!     | qa_lost_emails | l2_investigator_1 | L2 Investigator       | Filtering Transactions | Nordea Group | 06        | Poland, 1:0 GMT |
+      | qa_lost_emails_l3_investigator_1 | Password123! | Password123!     | qa_lost_emails | l3_investigator_1 | L3 Fraud Investigator | Filtering Transactions | Nordea Group | 06        | Poland, 1:0 GMT |
+      | qa_lost_emails_manager_1         | Password123! | Password123!     | qa_lost_emails | manager_1         | Lost_Email_Manager    | Top Level              | Nordea Group |           | Poland, 1:0 GMT |
 
 
   # only adding roles when users are already created

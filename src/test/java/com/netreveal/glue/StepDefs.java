@@ -4294,4 +4294,25 @@ public class StepDefs {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         assertThat(alertDetailsPage.getAttachmentsList().size()).isGreaterThan(0);
     }
+
+
+    @Then("^I assert that following columns are present on Lost Email Manager screen:$")
+    public void iAssertThatFollowingColumnsArePresentOnLostEmailManagerScreen(DataTable dataTable) {
+        lostEmailManagerPage = LostEmailManagerPage.initLostEmailManagerPage();
+        List<String> columns = dataTable.asList(String.class);
+        assertThat(lostEmailManagerPage.getListOfColumns()).containsExactlyElementsIn(columns);
+    }
+
+    @Then("^I assert that Email Body column contains button View as a hyperlink on Lost Emails Manager screen$")
+    public void iAssertThatEmailBodyColumnContainsButtonViewAsAHyperlinkOnLostEmailsManagerScreen() {
+        lostEmailManagerPage = LostEmailManagerPage.initLostEmailManagerPage();
+        assertThat(lostEmailManagerPage.doesEmailBodyColumnContainsHyperlink()).isTrue();
+    }
+
+    @Then("^I assert that Email Body column contains hyperlinks in Email URL column as a hyperlink"
+            + " on Lost Emails Manager screen$")
+    public void iAssertThatEmailBodyColumnContainsHyperlinksInEmailUrlColumnAsAHyperlinkOnLostEmailsManagerScreen() {
+        lostEmailManagerPage = LostEmailManagerPage.initLostEmailManagerPage();
+        assertThat(lostEmailManagerPage.isLinkVisible("Open email")).isTrue();
+    }
 }

@@ -18,24 +18,42 @@ Feature: Tests for Lost Emails Manager - new feature
   Scenario: Verifying if user with correct permission can access Group Work -> Lost Email Manager screen
     When I log into NetReveal as "qa_lost_emails_manager_1"
     And I am on Main Menu
-    Then I assert that I can open menu item: "Group Work->Lost Emails Manager"
-    And I assert I don't see
-    When I open menu item: "Group Work->Lost Emails Manager"
+    Then I assert that I can open menu item: "Group Work->Lost Email Manager"
+    When I am on Main Menu
+    Then I assert that I can open menu item: "Help->About"
+    When I click button with label: "OK"
+    And I wait here for: "2" seconds
+    And I am on Main Menu
+    Then I assert that I cannot open menu item: "My Work"
+    And I assert that I cannot open menu item: "Back Office"
+    And I assert that I cannot open menu item: "Dashboards"
+    And I assert that I cannot open menu item: "Administration"
+    And I assert that I cannot open menu item: "Application Builder"
+    And I assert that I cannot open menu item: "Workflow Configurator"
+    And I assert that I cannot open menu item: "Watchlist Manager"
+    And I assert that I cannot open menu item: "Scenario Manager"
+    And I assert that I cannot open menu item: "Scenario Manager - AML Suspicious Activity"
+    And I assert that I cannot open menu item: "Scenario Manager - CDD"
+    And I assert that I cannot open menu item: "Scenario Manager - Correspondent Banking"
+    And I assert that I cannot open menu item: "Services Manager"
+    And I assert that I cannot open menu item: "Command And Control"
+    And I assert that I cannot open menu item: "Optimization"
+    And I assert that I cannot open menu item: "Performance procedures"
+    When I open menu item: "Group Work->Lost Email Manager"
     Then I assert that screen ID of the page contains: "NORD_Email_Manager"
     And I am on Main Menu
     And I log out
 
   @80-2
   Scenario: Verifying if user with incorrect permission cannot access Group Work -> Lost Email Manager screen
-    When I log into NetReveal as "qa_lost_emails_l2_investigator_1a"
+    When I log into NetReveal as "qa_lost_emails_l2_investigator_1"
     And I am on Main Menu
-    Then I assert that I cannot open menu item: "Group Work->Lost Emails Manager"
-    And I am on Main Menu
+    Then I assert that I cannot open menu item: "Group Work->Lost Email Manager"
     And I log out
 
   @80-3a-h
-  Scenario: Sending e-mail by performing Request Transaction Information workflow
-    When I log into NetReveal as "qa_lost_emails_l2_investigator_1a"
+  Scenario Outline: Sending e-mail by performing Request Transaction Information workflow
+    When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
@@ -46,7 +64,7 @@ Feature: Tests for Lost Emails Manager - new feature
       | Alert Source           | Real Time              |
       | Type/Sub-Type          | Filtering Transactions |
       | Active/Inactive        | Active                 |
-      | Status                 | L2 Pending             |
+      | Status                 | <Status>               |
       | Organization Unit      | Nordea Bank Poland     |
     And I open first alert from search results list on All Alerts screen
     Then I assert that screen ID of the page contains: "RTAlertDetails"
@@ -57,15 +75,19 @@ Feature: Tests for Lost Emails Manager - new feature
     When I add a comment and select the Stay on this alert option on the EIM Action Comment screen
     When I click button with label: "Save"
     Then I assert that screen ID of the page contains: "EmailWizzard_RequestTxnInfo"
-    When I fill fields in Compose Mail section on Request Transaction Info wizard screen
+    When I set Include Match Information to "Yes" on Request Transaction Info wizard screen
+    And I fill fields in Compose Mail section on Request Transaction Info wizard screen
       | field | value                                                     |
-      | To    | investigator-dragondev@iedc1nkmdevv0519.dublin.norkom.com |
-      | Body  | automated test                                            |
-    And I set Include Match Information to "Yes" on Request Transaction Info wizard screen
-    And I click button with label: "Save"
+      | To    | jarek.burtnik@iedc1nkmdevv0519.dublin.norkom.com |
+      | Body  | active alert test                                         |
     Then I assert that workflow action is completed successfully on Common NetReveal screen
     And I am on Main Menu
     And I log out
+
+    Examples:
+      | Status     |
+      | L2 Pending |
+      | L3 Pending |
 
   @80-3a
   Scenario: Linking lost e-mail without attachments to the alert in status Active
@@ -84,6 +106,7 @@ Feature: Tests for Lost Emails Manager - new feature
     When I enter a comment "automated test for linking lost e-mail without attachment with active alert" and submit on Common NetReveal screen
     Then I assert that workflow action is completed successfully on Common NetReveal screen
     And I assert that screen ID of the page contains: "AlertDetails"
+    And I assert that Key Actions section is empty on Alert Details screen
     And I click on tab with label: "Email"
     Then I assert that email with saved email date is present on Alert Details screen
     When I click on tab with label: "Attached Files"
@@ -96,7 +119,7 @@ Feature: Tests for Lost Emails Manager - new feature
 
   @80-3b-h
   Scenario: Sending e-mail by performing Request Transaction Information workflow
-    When I log into NetReveal as "qa_lost_emails_l2_investigator_1b"
+    When I log into NetReveal as "qa_lost_emails_l3_investigator_1b"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
@@ -110,7 +133,7 @@ Feature: Tests for Lost Emails Manager - new feature
       | Status                 | L2 Released            |
       | Organization Unit      | Nordea Bank Poland     |
     And I open first alert from search results list on All Alerts screen
-    Then I assert that screen ID of the page contains: "RTAlertDetails"
+    Then I assert that screen ID of the page contains: "AlertDetails"
     When I click on tab with label: "Email"
     And I click button with description: "Send email via EIM Form"
 #    will be implemented in iteration 26:
@@ -119,7 +142,6 @@ Feature: Tests for Lost Emails Manager - new feature
       | field | value                                            |
       | To    | jarek.burtnik@iedc1nkmdevv0519.dublin.norkom.com |
       | Body  | inactive alert test                              |
-    And I click button with label: "Save"
     Then I assert that workflow action is completed successfully on Common NetReveal screen
     And I am on Main Menu
     And I log out
@@ -128,7 +150,7 @@ Feature: Tests for Lost Emails Manager - new feature
   Scenario: Linking lost e-mail without attachments to the alert in status Inactive
     When I log into NetReveal as "qa_lost_emails_manager_1"
     And I am on Main Menu
-    And I open menu item: "Group Work->Lost Emails Manager"
+    And I open menu item: "Group Work->Lost Email Manager"
     Then I assert that screen ID of the page contains: "NORD_Email_Manager"
     When I search for inactive alert ID in body of the emails without attachments and save it on Lost Email Manager screen
     And I check and save status for saved alert ID in database
@@ -141,6 +163,7 @@ Feature: Tests for Lost Emails Manager - new feature
     When I enter a comment "automated test for linking lost e-mail without attachment with inactive alert" and submit on Common NetReveal screen
     Then I assert that workflow action is completed successfully on Common NetReveal screen
     And I assert that screen ID of the page contains: "AlertDetails"
+    And I assert that Key Actions section is empty on Alert Details screen
     And I click on tab with label: "Email"
     Then I assert that email with saved email date is present on Alert Details screen
     When I click on tab with label: "Attached Files"
@@ -168,6 +191,7 @@ Feature: Tests for Lost Emails Manager - new feature
     When I enter a comment "automated test for linking lost e-mail with attachment(s) with active alert" and submit on Common NetReveal screen
     Then I assert that workflow action is completed successfully on Common NetReveal screen
     And I assert that screen ID of the page contains: "AlertDetails"
+    And I assert that Key Actions section is empty on Alert Details screen
     And I click on tab with label: "Email"
     Then I assert that email with saved email date is present on Alert Details screen
     When I click on tab with label: "Attached Files"
@@ -182,104 +206,69 @@ Feature: Tests for Lost Emails Manager - new feature
   Scenario: Verifying the content of Lost Emails Manager screen
     When I log into NetReveal as "qa_lost_emails_manager_1"
     And I am on Main Menu
-    And I open menu item: "Group Work->Lost Emails Manager"
-    Then I assert that screen ID of the page contains: "XXX"
-    And I assert that following columns are present on Lost Emails Manager screen:
+    And I open menu item: "Group Work->Lost Email Manager"
+    Then I assert that screen ID of the page contains: "NORD_Email_Manager"
+    And I assert that following columns are present on Lost Email Manager screen:
+      | Email Subject |
+      | Email Date    |
+      | Email From    |
+      | Email Body    |
+      | Email URL     |
     And I assert that Email Body column contains button View as a hyperlink on Lost Emails Manager screen
-      #And I assert that button with label "<any>" is not present on Common NetReveal screen
+    And I assert that Email Body column contains hyperlinks in Email URL column as a hyperlink on Lost Emails Manager screen
     And I assert that button with label "Add to alert" is present on Common NetReveal screen
     And I am on Main Menu
     And I log out
 
-  @80-6
-  Scenario: Verifying if email form has not editable subject
-    #dodac dla ponizszego uzytkownika jakis e-mail ktory mozna zweryfikowac w @80-1a, np. @80-1a@test.norkom
-    When I log into NetReveal as "qa_lost_emails_l2_investigator_1a"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I switch All Alerts screen view to "Watch List Manager"
-    And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value                  |
-      | Created Between (From) | 01/01/2000             |
-      | Data Source            | SWIFT_MX               |
-      | Alert Source           | Real Time              |
-      | Type/Sub-Type          | Filtering Transactions |
-      | Active/Inactive        | Active                 |
-      | Status                 | L2 Pending             |
-      | Organization Unit      | Nordea Bank Poland     |
-    And I open first alert from search results list on All Alerts screen
-    Then I assert that screen ID of the page contains: "RTAlertDetails"
-    When I set Outcome to "Request Transaction Information" with comment "test" and click Save button on Alert Details WLM SEPA screen
-    Then I assert that workflow action is completed successfully on Common NetReveal screen
-    When I click button with label: "Request Transaction Information"
-    Then I assert that screen ID of the page contains: "SelectReasonAndComment_Email"
-    When I click button with label: "Save"
-    Then I assert that screen ID of the page contains: "EmailWizzard_RequestTxnInfo"
-#    below step is not implemented because it was moved to iteration 26:
-#    And I assert that subject field is not editable in Compose Mail section on Request Transaction Info wizard screen
-    And I am on Main Menu
-    And I log out
+#  @80-6
+#  Scenario: Verifying if email form has not editable subject
+#    When I log into NetReveal as "qa_lost_emails_l2_investigator_1a"
+#    And I am on Main Menu
+#    And I open menu item: "Group Work->All Alerts"
+#    And I switch All Alerts screen view to "Watch List Manager"
+#    And I provide and submit a search criteria on All Alerts screen:
+#      | field                  | value                  |
+#      | Created Between (From) | 01/01/2000             |
+#      | Data Source            | SWIFT_MX               |
+#      | Alert Source           | Real Time              |
+#      | Type/Sub-Type          | Filtering Transactions |
+#      | Active/Inactive        | Active                 |
+#      | Status                 | L2 Pending             |
+#      | Organization Unit      | Nordea Bank Poland     |
+#    And I open first alert from search results list on All Alerts screen
+#    Then I assert that screen ID of the page contains: "RTAlertDetails"
+#    When I set Outcome to "Request Transaction Information" with comment "test" and click Save button on Alert Details WLM SEPA screen
+#    Then I assert that workflow action is completed successfully on Common NetReveal screen
+#    When I click button with label: "Request Transaction Information"
+#    Then I assert that screen ID of the page contains: "SelectReasonAndComment_Email"
+#    When I click button with label: "Save"
+#    Then I assert that screen ID of the page contains: "EmailWizzard_RequestTxnInfo"
+##    below step is not implemented because it was moved to iteration 26:
+##    And I assert that subject field is not editable in Compose Mail section on Request Transaction Info wizard screen
+#    And I am on Main Menu
+#    And I log out
 
-  @80-7
-  Scenario Outline: Verifying if user with correct permission can access only L2 and L3 alerts but with no permissions to actions on Alert Details screen
-    When I log into NetReveal as "qa_lost_emails_manager_1"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I switch All Alerts screen view to "Watch List Manager"
-    And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value                  |
-      | Created Between (From) | 01/01/2000             |
-      | Data Source            | SWIFT_MX               |
-      | Alert Source           | Real Time              |
-      | Type/Sub-Type          | Filtering Transactions |
-      | Active/Inactive        | Active                 |
-      | Status                 | <Status>               |
-      | Organization Unit      | Nordea Bank Poland     |
-    # sprawdzic czy trzeba tutaj dac first not locked alert (bo akcje moga byc wyszarzone i nieklikalne, gdy alert jest zablokowany przez kogos innego)
-    And I open first alert from search results list on All Alerts screen
-    Then I assert that screen ID of the page contains: "RTAlertDetails"
-    And I assert that Key Actions section is empty on Alert Details screen
-    And I am on Main Menu
-    And I log out
-    Examples:
-      | Status     |
-      | L2 Pending |
-      | L3 Pending |
+#  Lost email related group does not exists yet, we have only role
+#  @80-7
+#  Scenario Outline: Verify that Lost Emails Manager related group contains all required roles
+#    When I log into NetReveal as "admin"
+#    And I am on Main Menu
+#    And I open menu item: "Administration->Authentication->Groups"
+#    And I select a group with name: "<Group>" on the Groups screen
+#    Then I assert that the following roles are present in the Roles tab on the Group Details screen:
+#      | Role   | Domain   | Organization Unit   |
+#      | <Role> | <Domain> | <Organization Unit> |
+#    And I am on Main Menu
+#    And I log out
+#    Examples:
+#      | Group | Role | Domain | Organization Unit |
 
-  @80-8
-  Scenario Outline: Verify that the Lost Emails Manager related groups contains all required roles
-    When I log into NetReveal as "admin"
-    And I am on Main Menu
-    And I open menu item: "Administration->Authentication->Groups"
-    And I select a group with name: "<Group>" on the Groups screen
-    Then I assert that the following roles are present in the Roles tab on the Group Details screen:
-      | Role   | Domain   | Organization Unit   |
-      | <Role> | <Domain> | <Organization Unit> |
-    And I am on Main Menu
-    And I log out
-    Examples:
-      | Group | Role | Domain | Organization Unit |
-
-  @80-9
-  @Positive
-  Scenario Outline: Verify that user with Lost Emails Manager related role can access certain screens, and cannot see any other screens
-    #zrobic tez negative do tego scenariusza
-    When I log into NetReveal as "admin"
-    And I am on Main Menu
-    And I open menu item: "Administration->Authentication->Groups"
-    And I select a group with name: "<Group>" on the Groups screen
-    Then I assert that the following roles are present in the Roles tab on the Group Details screen:
-      | Role   | Domain   | Organization Unit   |
-      | <Role> | <Domain> | <Organization Unit> |
-    And I am on Main Menu
-    And I log out
-    Examples:
-      | Group | Role | Domain | Organization Unit |
 
 #    @80-10
 #    @Positive
 #    @Manual
 #     Scenario: sprawdzic czy mozna otworzyc zalaczniki z alert details page dla maila poprzez klikniecie Open i pobranie maila w formacie .eml
+#               sprawdzic czy mozna pobierac i otwierac zalaczniki bezposrednio z listy załączników
 
 #  @80-11 sprawdzic manualnie czy mozna otwierac zalaczniki z lost email manager screen
 

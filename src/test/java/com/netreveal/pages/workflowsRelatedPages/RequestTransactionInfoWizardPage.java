@@ -10,7 +10,7 @@ public class RequestTransactionInfoWizardPage extends CommonNetRevealPage<Reques
     @FindBy(xpath = "//textarea[contains(@id, 'Body')]")
     private WebElement bodyField;
 
-    @FindBy(xpath = "//span[text()='Send']")
+    @FindBy(xpath = "//span[text()='Send'] | //span[text()='Save']")
     private WebElement saveButton;
 
     @FindBy(xpath = "//input[contains(@id, 'Subject')]")
