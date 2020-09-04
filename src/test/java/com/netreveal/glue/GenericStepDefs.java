@@ -421,7 +421,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         List<String> fileNames = dataTable.asList(String.class);
         SvnClient svnClient = new SvnClient();
         Utils utils = new Utils();
-        for (String filename: fileNames) {
+        for (String filename : fileNames) {
             utils.putMsgToQueue(qName, svnClient.getMessageFromFileFromSvn(filename));
         }
     }
@@ -436,7 +436,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("^I click button with description: \"(.*)\"$")
     public void iClickButtonWithDescription(String buttonDescriptionOnMouseHover) {
-        By xpath = By.xpath("//a[@title = '" + buttonDescriptionOnMouseHover + "']");
+        By xpath = By.xpath("//a[@title = '" + buttonDescriptionOnMouseHover + "']"
+                + " | //img[@alt = '" + buttonDescriptionOnMouseHover + "']/parent::a");
         waits.waitForElementToBeClickableAndClick(driver.findElement(xpath));
     }
 

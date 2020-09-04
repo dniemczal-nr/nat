@@ -10,7 +10,7 @@ public class RequestTransactionInfoWizardPage extends CommonNetRevealPage<Reques
     @FindBy(xpath = "//textarea[contains(@id, 'Body')]")
     private WebElement bodyField;
 
-    @FindBy(xpath = "//span[text()='Send'] | //span[text()='Save']")
+    @FindBy(xpath = "//span[text()='Save']")
     private WebElement saveButton;
 
     @FindBy(xpath = "//input[contains(@id, 'Subject')]")
@@ -22,6 +22,9 @@ public class RequestTransactionInfoWizardPage extends CommonNetRevealPage<Reques
     @FindBy(name = "REPORT_INCLUDE_MATCH")
     private WebElement includeMatchInformationDropdown;
 
+    @FindBy(xpath = "//span[contains(@id, 'PopUp') and text() = 'Send']")
+    private WebElement popupSendButton;
+
     public static RequestTransactionInfoWizardPage initRequestTransactionInfoWizardPage() {
         return new RequestTransactionInfoWizardPage().get();
     }
@@ -31,7 +34,11 @@ public class RequestTransactionInfoWizardPage extends CommonNetRevealPage<Reques
         utils.fillTextField(subjectField, eimCreateEmail.getSubject());
         utils.fillTextField(toField, eimCreateEmail.getTo());
         utils.fillTextField(bodyField, eimCreateEmail.getBody());
-        saveButton.click();
+        if (utils.isElementPresent(popupSendButton)) {
+            waits.waitForElementToBeClickableAndClick(popupSendButton);
+        } else {
+            waits.waitForElementToBeClickableAndClick(saveButton);
+        }
     }
 
     public void setIncludeMatchInformation(String option) {

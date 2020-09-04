@@ -119,7 +119,7 @@ Feature: Tests for Lost Emails Manager - new feature
 
   @80-3b-h
   Scenario: Sending e-mail by performing Request Transaction Information workflow
-    When I log into NetReveal as "qa_lost_emails_l3_investigator_1b"
+    When I log into NetReveal as "qa_lost_emails_l3_investigator_1"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
@@ -132,9 +132,10 @@ Feature: Tests for Lost Emails Manager - new feature
       | Active/Inactive        | Inactive               |
       | Status                 | L2 Released            |
       | Organization Unit      | Nordea Bank Poland     |
-    And I open first alert from search results list on All Alerts screen
+    And I open first alert from search results list on Lost Emails Manager Search Alerts screen
     Then I assert that screen ID of the page contains: "AlertDetails"
     When I click on tab with label: "Email"
+    And I maximize All Matches section on WLM SEPA Alert Details screen
     And I click button with description: "Send email via EIM Form"
 #    will be implemented in iteration 26:
 #    Then I assert that subject field is not editable in Compose Mail section on Request Transaction Info wizard screen
@@ -219,58 +220,3 @@ Feature: Tests for Lost Emails Manager - new feature
     And I assert that button with label "Add to alert" is present on Common NetReveal screen
     And I am on Main Menu
     And I log out
-
-#  @80-6
-#  Scenario: Verifying if email form has not editable subject
-#    When I log into NetReveal as "qa_lost_emails_l2_investigator_1a"
-#    And I am on Main Menu
-#    And I open menu item: "Group Work->All Alerts"
-#    And I switch All Alerts screen view to "Watch List Manager"
-#    And I provide and submit a search criteria on All Alerts screen:
-#      | field                  | value                  |
-#      | Created Between (From) | 01/01/2000             |
-#      | Data Source            | SWIFT_MX               |
-#      | Alert Source           | Real Time              |
-#      | Type/Sub-Type          | Filtering Transactions |
-#      | Active/Inactive        | Active                 |
-#      | Status                 | L2 Pending             |
-#      | Organization Unit      | Nordea Bank Poland     |
-#    And I open first alert from search results list on All Alerts screen
-#    Then I assert that screen ID of the page contains: "RTAlertDetails"
-#    When I set Outcome to "Request Transaction Information" with comment "test" and click Save button on Alert Details WLM SEPA screen
-#    Then I assert that workflow action is completed successfully on Common NetReveal screen
-#    When I click button with label: "Request Transaction Information"
-#    Then I assert that screen ID of the page contains: "SelectReasonAndComment_Email"
-#    When I click button with label: "Save"
-#    Then I assert that screen ID of the page contains: "EmailWizzard_RequestTxnInfo"
-##    below step is not implemented because it was moved to iteration 26:
-##    And I assert that subject field is not editable in Compose Mail section on Request Transaction Info wizard screen
-#    And I am on Main Menu
-#    And I log out
-
-#  Lost email related group does not exists yet, we have only role
-#  @80-7
-#  Scenario Outline: Verify that Lost Emails Manager related group contains all required roles
-#    When I log into NetReveal as "admin"
-#    And I am on Main Menu
-#    And I open menu item: "Administration->Authentication->Groups"
-#    And I select a group with name: "<Group>" on the Groups screen
-#    Then I assert that the following roles are present in the Roles tab on the Group Details screen:
-#      | Role   | Domain   | Organization Unit   |
-#      | <Role> | <Domain> | <Organization Unit> |
-#    And I am on Main Menu
-#    And I log out
-#    Examples:
-#      | Group | Role | Domain | Organization Unit |
-
-
-#    @80-10
-#    @Positive
-#    @Manual
-#     Scenario: sprawdzic czy mozna otworzyc zalaczniki z alert details page dla maila poprzez klikniecie Open i pobranie maila w formacie .eml
-#               sprawdzic czy mozna pobierac i otwierac zalaczniki bezposrednio z listy załączników
-
-#  @80-11 sprawdzic manualnie czy mozna otwierac zalaczniki z lost email manager screen
-
-  # test sprawdzajacy czy mozna 10 zalacznikow przeslac?
-  # sprawdzic czy mozna usunac zalaczniki

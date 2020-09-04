@@ -4315,4 +4315,10 @@ public class StepDefs {
         lostEmailManagerPage = LostEmailManagerPage.initLostEmailManagerPage();
         assertThat(lostEmailManagerPage.isLinkVisible("Open email")).isTrue();
     }
+
+    @When("^I maximize All Matches section on WLM SEPA Alert Details screen$")
+    public void iMaximizeAllMatchesSectionOnWlmSepaAlertDetailsScreen() {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        alertDetailsWlmSepaPage.maximizeSection("All Matches");
+    }
 }
