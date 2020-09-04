@@ -36,10 +36,12 @@ Feature: Permissions - 012 - Alert - Send Notification
     And I am on Main Menu
     And I open menu item: "My Work->My Notifications->Sent Items"
     Then I assert that Notification is sent on Sent Items Notification Page
+    And I log out using browser
 
     Examples:
-      | user                           |
-	  | aml_officer                    |
-	  | relationship_manager           |
-	  | assistant_relationship_manager |
-	  | general_manager                |
+      | user                      |
+	  | L1_Analyst                |
+	  | L1_Analyst_external_CC    |
+	  | L1_Supervisor             |
+	  | L1_Supervisor_external_CC |
+	  | Competence_Center_Manager |

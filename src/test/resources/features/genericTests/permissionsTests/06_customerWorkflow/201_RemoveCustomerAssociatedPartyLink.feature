@@ -22,11 +22,14 @@ Feature: Permissions - 201 - Customer - Remove Customer Associated Party Link
     And I get first available Associated Party Name on Customer Details Page
     And I unlink first available record on Customer Details Page
     Then I assert that selected Associated Party is unlinked on Customer Details Page
+    And I log out using browser
 
     Examples:
-      | user                           |
-	  | aml_analyst                    |
-	  | aml_officer                    |
-	  | relationship_manager           |
-	  | assistant_relationship_manager |
-	  | general_manager                |
+      | user                      |
+	  | L1_Analyst                |
+	  | L1_Analyst_external_CC    |
+	  | L1_Supervisor             |
+	  | L1_Supervisor_external_CC |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

@@ -24,10 +24,9 @@ Feature: Permissions - 025 - Alert - Link Card(s) To New Alert
     When I select remembered Card on Alert Details Page
     And I navigate to "Alerts" tab on Card Details Page
     Then I assert that remembered alert description is present on Card Details Page
+    And I log out using browser
 
     Examples:
-      | user                           |
-	  | aml_officer                    |
-	  | relationship_manager           |
-	  | assistant_relationship_manager |
-	  | general_manager                |
+      | user                      |
+	  | L1_Supervisor             |
+	  | L1_Supervisor_external_CC |

@@ -20,7 +20,10 @@ Feature: Permissions - 156 - Case - Remove Task
     And I get task description from first available task on Case Details Page
     And I delete first task using trash icon on Case Details Page
     Then I assert that remembered task is not present on Case Details Page
+    And I log out using browser
 
     Examples:
-      | user        |
-	  | aml_officer |
+      | user                      |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

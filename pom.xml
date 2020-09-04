@@ -84,12 +84,6 @@
             <artifactId>allure-java-commons</artifactId>
             <version>${allure.version}</version>
         </dependency>
-        <!-- https://mvnrepository.com/artifact/org.tmatesoft.svnkit/svnkit -->
-        <dependency>
-            <groupId>org.tmatesoft.svnkit</groupId>
-            <artifactId>svnkit</artifactId>
-            <version>1.9.3</version>
-        </dependency>
         <dependency>
             <groupId>xml-apis</groupId>
             <artifactId>xml-apis</artifactId>
@@ -271,7 +265,7 @@
                     <usedDependencies>
                         <dependency>io.qameta.allure:allure-cucumber-jvm</dependency>
                         <dependency>info.cukes:cucumber-picocontainer</dependency>
-                        <dependency>org.apache.poi:poi-ooxml</dependency>
+<!--                        <dependency>org.apache.poi:poi-ooxml</dependency>-->
                     </usedDependencies>
                 </configuration>
             </plugin>

@@ -21,11 +21,14 @@ Feature: Permissions - 220 - Associated Party - Change Relationship between Asso
     And I link Customer if there is no Customer linked on Associated Party Details Page
     And I change first relationship type in Subject "Customers" tab on Associated Party Details Page
     Then I assert that first relationship type in Subjects tab is changed on Associated Party Details Page
+    And I log out using browser
 
     Examples:
-      | user                           |
-	  | aml_analyst                    |
-	  | aml_officer                    |
-	  | relationship_manager           |
-	  | assistant_relationship_manager |
-	  | general_manager                |
+      | user                      |
+	  | L1_Analyst                |
+	  | L1_Analyst_external_CC    |
+	  | L1_Supervisor             |
+	  | L1_Supervisor_external_CC |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

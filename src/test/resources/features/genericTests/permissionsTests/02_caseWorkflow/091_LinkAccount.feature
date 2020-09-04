@@ -24,7 +24,10 @@ Feature: Permissions - 091 - Case - Link An Account
     When I select remembered Account on Case Details Page
     And I navigate to "Summary" tab on Account Details Page
     Then I assert that Case with remembered Name is present on Account Details Page
+    And I log out using browser
 
     Examples:
-      | user        |
-	  | aml_officer |
+      | user                      |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

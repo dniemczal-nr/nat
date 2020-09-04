@@ -20,7 +20,10 @@ Feature:  Permissions - 075 - Case - Link to a Existing Minor Group
     And I navigate to "Entities" tab on Case Details Page
     And I navigate to "Minor Group" Tab in Entities Tab on Case Details Page
     Then I assert that Existing Minor Group is linked to Case in Entities Tab on Case Details Page
+    And I log out using browser
 
     Examples:
-      | user        |
-	  | aml_officer |
+      | user                      |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

@@ -1,8 +1,8 @@
-#mvn clean verify -Dtags="@GEN_198_UpdateAssociatedInformation" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@GEN_189_UpdateAssociatedInformation" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCustomer
-@GEN_198_UpdateAssociatedInformation
+@GEN_189_UpdateAssociatedInformation
 @ignore
 
 Feature: Permissions - 189 - Customer - Update Associated Information
@@ -20,11 +20,14 @@ Feature: Permissions - 189 - Customer - Update Associated Information
     And I navigate to Arrest Details editing section on Customer Details Page
     And I update Associated Information about Arrest Details on Customer Details Page
     Then I assert that correct Associated Information about Arrest Details is present on Customer Details Page
+    And I log out using browser
 
     Examples:
-      | user                           |
-	  | aml_analyst                    |
-	  | aml_officer                    |
-	  | relationship_manager           |
-	  | assistant_relationship_manager |
-	  | general_manager                |
+      | user                      |
+	  | L1_Analyst                |
+	  | L1_Analyst_external_CC    |
+	  | L1_Supervisor             |
+	  | L1_Supervisor_external_CC |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

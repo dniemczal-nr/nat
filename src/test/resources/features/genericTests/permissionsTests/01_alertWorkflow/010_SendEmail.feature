@@ -22,10 +22,12 @@ Feature: Permissions - 010 - Alert - Send Email
     And I navigate to "Content" tab on Alert Details Page
     And I navigate to "Email" Tab in Content Tab on Alert Details Page
     Then I assert that remembered email is present on Alert Details Page
+    And I log out using browser
 
     Examples:
-      | user                           |
-	  | aml_officer                    |
-	  | relationship_manager           |
-	  | assistant_relationship_manager |
-	  | general_manager                |
+      | user                      |
+	  | L1_Analyst                |
+	  | L1_Analyst_external_CC    |
+	  | L1_Supervisor             |
+	  | L1_Supervisor_external_CC |
+	  | Competence_Center_Manager |

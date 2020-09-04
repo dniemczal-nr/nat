@@ -16,8 +16,10 @@ Feature: Permissions - 165 - Minor Groups - Create Minor Group
     And I open menu item: "My Work->My Minor Groups->Create Minor Group"
     And I fill required fields and save to create a Minor Group
     Then I assert that Minor Group is created successfully and is in status: "New"
+    And I log out using browser
 
     Examples:
-      | user        |
-	  | aml_analyst |
-	  | aml_officer |
+      | user                      |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

@@ -24,7 +24,10 @@ Feature: Permissions - 086 - Case - Link Customer To New Case
     When I select remembered Customer on Case Details Page
     And I navigate to "Cases" tab on Customer Details Page
     Then I assert that Case with remembered Name is present on Customer Details Page
+    And I log out using browser
 
     Examples:
-      | user        |
-	  | aml_officer |
+      | user                      |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

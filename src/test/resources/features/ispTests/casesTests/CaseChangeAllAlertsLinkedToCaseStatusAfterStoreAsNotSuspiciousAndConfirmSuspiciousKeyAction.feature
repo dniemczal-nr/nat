@@ -32,6 +32,7 @@ Feature: Change Case Status - Store as Not Suspicious and Confirm Suspicious KA 
     And I enter the comment on Action Comment Section on Case Details Page
     And I assert that Case status is "<case status after action>" on Case Details Page
     Then I check if Case has appropriate Alert with correct status "Linked Closed" in Current Alerts tab on Case Details Page
+    And I log out using browser
 
     Examples:
       | user        | status                     | case status after action | key action              |
@@ -52,6 +53,7 @@ Feature: Change Case Status - Store as Not Suspicious and Confirm Suspicious KA 
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     Then I am not able to access all cases as business group accessed from a Home Page
+    And I log out using browser
 
     Examples:
       | user                           |
@@ -70,6 +72,7 @@ Feature: Change Case Status - Store as Not Suspicious and Confirm Suspicious KA 
     And I am searching for all Cases in status "<status>" on All Cases Page
     And I select the first not locked Case on All Cases Page
     Then I am not able to select key action type: "<key action>" on Case Details Page
+    And I log out using browser
 
     Examples:
       | user                    | status                     | key action              |

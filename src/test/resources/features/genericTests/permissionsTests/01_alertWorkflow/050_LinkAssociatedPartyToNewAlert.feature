@@ -25,10 +25,9 @@ Feature: Permissions - 050 - Alert - Link Associated Party(s) To New Alert
     When I select remembered Associated Party on Alert Details Page
     And I navigate to "Alerts" tab on Associated Party Details Page
     Then I assert that Alert with remembered id is present on Associated Party Details Page
+    And I log out using browser
 
     Examples:
-      | user                           |
-	  | aml_officer                    |
-	  | relationship_manager           |
-	  | assistant_relationship_manager |
-	  | general_manager                |
+      | user                      |
+	  | L1_Supervisor             |
+	  | L1_Supervisor_external_CC |

@@ -20,6 +20,7 @@ Feature: Change Case Status - Assign to Me - Workflow 04
     And I am searching for all Cases in status "<status>" on All Cases Page
     And I am clicking on Assign To Me text to assign Case on All Cases Page
     Then I assert that Case is Assigned to "<assignment>" on Case Details Page
+    And I log out using browser
 
     Examples:
       | user        | status                     | assignment      |
@@ -35,6 +36,7 @@ Feature: Change Case Status - Assign to Me - Workflow 04
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     Then I am not able to access all cases as business group accessed from a Home Page
+    And I log out using browser
 
     Examples:
       | user                           |
@@ -51,6 +53,7 @@ Feature: Change Case Status - Assign to Me - Workflow 04
     And I open menu item: "Group Work->All Cases"
     And I am searching for all Cases in status "<status>" on All Cases Page
     Then I am not able to assign cases to me accessed from a All Cases Page
+    And I log out using browser
 
     Examples:
       | user                    | status                     |

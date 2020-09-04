@@ -19,10 +19,12 @@ Feature: Permissions - 002 - Alert - Add Task
     And I navigate to "Task" tab on Alert Details Page
     And I create a new Task on Alert Details Page
     Then I assert that selected Task is linked on Alert Details Page
+    And I log out using browser
 
     Examples:
-      | user                           |
-	  | aml_officer                    |
-	  | relationship_manager           |
-	  | assistant_relationship_manager |
-	  | general_manager                |
+      | user                      |
+	  | L1_Analyst                |
+	  | L1_Analyst_external_CC    |
+	  | L1_Supervisor             |
+	  | L1_Supervisor_external_CC |
+	  | Competence_Center_Manager |

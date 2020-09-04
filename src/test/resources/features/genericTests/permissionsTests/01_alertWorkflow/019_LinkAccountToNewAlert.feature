@@ -24,10 +24,9 @@ Feature: Permissions - 019 - Alert - Link Account(s) To New Alert
     When I select remembered Account on Alert Details Page
     And I navigate to "Alerts" tab on Account Details Page
     Then I assert that remembered alert description is present on Account Details Page
+    And I log out using browser
 
     Examples:
-      | user                           |
-	  | aml_officer                    |
-	  | relationship_manager           |
-	  | assistant_relationship_manager |
-	  | general_manager                |
+      | user                      |
+	  | L1_Supervisor             |
+	  | L1_Supervisor_external_CC |
