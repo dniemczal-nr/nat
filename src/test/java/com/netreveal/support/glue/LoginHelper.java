@@ -259,12 +259,28 @@ public class LoginHelper {
                 loginPage.loginToNetReveal("qa_wf_l1_investigator_rr",
                         "Password123!", 3);
                 break;
+            case "sepa l1 trainee":
+                loginPage.loginToNetReveal("qa_wf_l1_trainee",
+                        "Password123!", 3);
+                break;
+            case "sepa l1 trainee rr":
+                loginPage.loginToNetReveal("qa_wf_l1_trainee_rr",
+                        "Password123!", 3);
+                break;
             case "sepa l2 investigator":
                 loginPage.loginToNetReveal("qa_wf_l2_investigator",
                         "Password123!", 3);
                 break;
             case "sepa l2 investigator rr":
                 loginPage.loginToNetReveal("qa_wf_l2_investigator_rr",
+                        "Password123!", 3);
+                break;
+            case "sepa l2 trainee":
+                loginPage.loginToNetReveal("qa_wf_l2_trainee",
+                        "Password123!", 3);
+                break;
+            case "sepa l2 trainee rr":
+                loginPage.loginToNetReveal("qa_wf_l2_trainee_rr",
                         "Password123!", 3);
                 break;
             case "sepa l3 sanction investigator":
@@ -275,12 +291,28 @@ public class LoginHelper {
                 loginPage.loginToNetReveal("qa_wf_l3_sanction_investigator_rr",
                         "Password123!", 3);
                 break;
+            case "sepa l3 sanction trainee":
+                loginPage.loginToNetReveal("qa_wf_l3_sanction_trainee",
+                        "Password123!", 3);
+                break;
+            case "sepa l3 sanction trainee rr":
+                loginPage.loginToNetReveal("qa_wf_l3_sanction_trainee_rr",
+                        "Password123!", 3);
+                break;
             case "sepa l3 fraud investigator":
                 loginPage.loginToNetReveal("qa_wf_l3_fraud_investigator",
                         "Password123!", 3);
                 break;
             case "sepa l3 fraud investigator rr":
                 loginPage.loginToNetReveal("qa_wf_l3_fraud_investigator_rr",
+                        "Password123!", 3);
+                break;
+            case "sepa l3 fraud trainee":
+                loginPage.loginToNetReveal("qa_wf_l3_fraud_trainee",
+                        "Password123!", 3);
+                break;
+            case "sepa l3 fraud trainee rr":
+                loginPage.loginToNetReveal("qa_wf_l3_fraud_trainee_rr",
                         "Password123!", 3);
                 break;
             default:

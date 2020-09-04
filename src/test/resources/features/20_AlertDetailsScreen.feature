@@ -1210,13 +1210,13 @@ Feature: 20 Alert Details Screen
 
     Examples:
       | User Role            | Status Before       | Status After | Outcome        | Check Reason        | Match Type | 4-eyes |
-#      | SEPA L1 Investigator | L1 New              | L2 Pending   | Escalate to L2 | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L1 Investigator | L1 New              | L2 Pending   | Escalate to L2 | tss_g_fraud_iban    | Fraud      | Off    |
-#      | SEPA L1 Investigator | L1 Review Requested | L2 Pending   | Escalate to L2 | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L1 Investigator | L1 New              | L2 Pending   | Escalate to L2 | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L1 Investigator | L1 New              | L2 Pending   | Escalate to L2 | tss_g_fraud_iban    | Fraud      | Off    |
+      | SEPA L1 Investigator | L1 Review Requested | L2 Pending   | Escalate to L2 | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
 
-#      | SEPA L1 Investigator | L1 New              | L2 Pending   | Escalate to L2 | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-#      | SEPA L1 Investigator | L1 New              | L2 Pending   | Escalate to L2 | tss_g_fraud_iban    | Fraud      | On     |
-#      | SEPA L1 Investigator | L1 Review Requested | L2 Pending   | Escalate to L2 | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L1 Investigator | L1 New              | L2 Pending   | Escalate to L2 | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L1 Investigator | L1 New              | L2 Pending   | Escalate to L2 | tss_g_fraud_iban    | Fraud      | On     |
+      | SEPA L1 Investigator | L1 Review Requested | L2 Pending   | Escalate to L2 | tss_g_sanc_ent_bic6 | Sanctions  | On     |
 
   @ignore
   @20-28
@@ -1262,17 +1262,17 @@ Feature: 20 Alert Details Screen
 
     Examples:
       | User Role            | Status Before           | Status After | Outcome        | Check Reason        | Match Type | 4-eyes |
-#      | SEPA L2 Investigator | L2 Pending              | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L2 Investigator | L2 Pending              | L3 Pending   | Escalate to L3 | tss_g_fraud_iban    | Fraud      | Off    |
-#      | SEPA L2 Investigator | L2 Review Requested     | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L2 Investigator | L2 Awaiting Information | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L2 Investigator | L2 Information Received | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#
-#      | SEPA L2 Investigator | L2 Pending              | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-#      | SEPA L2 Investigator | L2 Pending              | L3 Pending   | Escalate to L3 | tss_g_fraud_iban    | Fraud      | On     |
-#      | SEPA L2 Investigator | L2 Review Requested     | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-#      | SEPA L2 Investigator | L2 Awaiting Information | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-#      | SEPA L2 Investigator | L2 Information Received | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L2 Investigator | L2 Pending              | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L2 Investigator | L2 Pending              | L3 Pending   | Escalate to L3 | tss_g_fraud_iban    | Fraud      | Off    |
+      | SEPA L2 Investigator | L2 Review Requested     | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L2 Investigator | L2 Awaiting Information | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L2 Investigator | L2 Information Received | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+
+      | SEPA L2 Investigator | L2 Pending              | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L2 Investigator | L2 Pending              | L3 Pending   | Escalate to L3 | tss_g_fraud_iban    | Fraud      | On     |
+      | SEPA L2 Investigator | L2 Review Requested     | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L2 Investigator | L2 Awaiting Information | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L2 Investigator | L2 Information Received | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | On     |
 
   @ignore
   @20-29
@@ -1317,11 +1317,11 @@ Feature: 20 Alert Details Screen
 
     Examples:
       | User Role               | Status Before | Status After        | Outcome                     | Check Reason        | Match Type | 4-eyes |
-#      | SEPA L1 Investigator RR | L1 New        | L1 Review Requested | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L1 Trainee RR      | L1 New        | L1 Review Requested | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#
-#      | SEPA L1 Investigator RR | L1 New        | L1 Review Requested | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-#      | SEPA L1 Trainee RR      | L1 New        | L1 Review Requested | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L1 Investigator RR | L1 New        | L1 Review Requested | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L1 Trainee RR      | L1 New        | L1 Review Requested | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+
+      | SEPA L1 Investigator RR | L1 New        | L1 Review Requested | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L1 Trainee RR      | L1 New        | L1 Review Requested | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | On     |
 
   @ignore
   @20-30
@@ -1366,19 +1366,19 @@ Feature: 20 Alert Details Screen
 
     Examples:
       | User Role               | Status Before           | Status After        | Outcome                     | Check Reason        | Match Type | 4-eyes |
-#      | SEPA L2 Investigator RR | L2 Pending              | L2 Review Requested | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L2 Investigator RR | L2 Awaiting Information | L2 Review Requested | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L2 Investigator RR | L2 Information Received | L2 Review Requested | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L2 Trainee RR      | L2 Pending              | L2 Review Requested | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L2 Trainee RR      | L2 Awaiting Information | L2 Review Requested | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L2 Trainee RR      | L2 Information Received | L2 Review Requested | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#
-#      | SEPA L2 Investigator RR | L2 Pending              | L2 Review Requested | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-#      | SEPA L2 Investigator RR | L2 Awaiting Information | L2 Review Requested | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-#      | SEPA L2 Investigator RR | L2 Information Received | L2 Review Requested | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-#      | SEPA L2 Trainee RR      | L2 Pending              | L2 Review Requested | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-#      | SEPA L2 Trainee RR      | L2 Awaiting Information | L2 Review Requested | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-#      | SEPA L2 Trainee RR      | L2 Information Received | L2 Review Requested | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L2 Investigator RR | L2 Pending              | L2 Review Requested | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L2 Investigator RR | L2 Awaiting Information | L2 Review Requested | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L2 Investigator RR | L2 Information Received | L2 Review Requested | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L2 Trainee RR      | L2 Pending              | L2 Review Requested | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L2 Trainee RR      | L2 Awaiting Information | L2 Review Requested | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L2 Trainee RR      | L2 Information Received | L2 Review Requested | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+
+      | SEPA L2 Investigator RR | L2 Pending              | L2 Review Requested | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L2 Investigator RR | L2 Awaiting Information | L2 Review Requested | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L2 Investigator RR | L2 Information Received | L2 Review Requested | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L2 Trainee RR      | L2 Pending              | L2 Review Requested | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L2 Trainee RR      | L2 Awaiting Information | L2 Review Requested | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L2 Trainee RR      | L2 Information Received | L2 Review Requested | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | On     |
 
   @ignore
   @20-31
@@ -1423,39 +1423,39 @@ Feature: 20 Alert Details Screen
 
     Examples:
       | User Role                        | Status Before           | Status After        | Outcome                          | Check Reason        | Match Type | 4-eyes |
-#      | SEPA L3 Sanction Investigator RR | L3 Pending              | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L3 Sanction Investigator RR | L3 Awaiting Information | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L3 Sanction Investigator RR | L3 Advice Received      | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L3 Sanction Investigator RR | L3 Information Received | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L3 Fraud Investigator RR    | L3 Pending              | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
-#      | SEPA L3 Fraud Investigator RR    | L3 Awaiting Information | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
-#      | SEPA L3 Fraud Investigator RR    | L3 Advice Received      | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
-#      | SEPA L3 Fraud Investigator RR    | L3 Information Received | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
-#      | SEPA L3 Sanction Trainee RR      | L3 Pending              | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L3 Sanction Trainee RR      | L3 Awaiting Information | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L3 Sanction Trainee RR      | L3 Advice Received      | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L3 Sanction Trainee RR      | L3 Information Received | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L3 Fraud Trainee RR         | L3 Pending              | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
-#      | SEPA L3 Fraud Trainee RR         | L3 Awaiting Information | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
-#      | SEPA L3 Fraud Trainee RR         | L3 Advice Received      | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
-#      | SEPA L3 Fraud Trainee RR         | L3 Information Received | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
+      | SEPA L3 Sanction Investigator RR | L3 Pending              | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L3 Sanction Investigator RR | L3 Awaiting Information | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L3 Sanction Investigator RR | L3 Advice Received      | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L3 Sanction Investigator RR | L3 Information Received | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L3 Fraud Investigator RR    | L3 Pending              | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
+      | SEPA L3 Fraud Investigator RR    | L3 Awaiting Information | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
+      | SEPA L3 Fraud Investigator RR    | L3 Advice Received      | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
+      | SEPA L3 Fraud Investigator RR    | L3 Information Received | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
+      | SEPA L3 Sanction Trainee RR      | L3 Pending              | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L3 Sanction Trainee RR      | L3 Awaiting Information | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L3 Sanction Trainee RR      | L3 Advice Received      | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L3 Sanction Trainee RR      | L3 Information Received | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L3 Fraud Trainee RR         | L3 Pending              | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
+      | SEPA L3 Fraud Trainee RR         | L3 Awaiting Information | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
+      | SEPA L3 Fraud Trainee RR         | L3 Advice Received      | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
+      | SEPA L3 Fraud Trainee RR         | L3 Information Received | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
 
-#      | SEPA L3 Sanction Investigator RR | L3 Pending              | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-#      | SEPA L3 Sanction Investigator RR | L3 Awaiting Information | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-#      | SEPA L3 Sanction Investigator RR | L3 Advice Received      | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-#      | SEPA L3 Sanction Investigator RR | L3 Information Received | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-#      | SEPA L3 Fraud Investigator RR    | L3 Pending              | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On     |
-#      | SEPA L3 Fraud Investigator RR    | L3 Awaiting Information | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On     |
-#      | SEPA L3 Fraud Investigator RR    | L3 Advice Received      | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On     |
-#      | SEPA L3 Fraud Investigator RR    | L3 Information Received | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On     |
-#      | SEPA L3 Sanction Trainee RR      | L3 Pending              | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-#      | SEPA L3 Sanction Trainee RR      | L3 Awaiting Information | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-#      | SEPA L3 Sanction Trainee RR      | L3 Advice Received      | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-#      | SEPA L3 Sanction Trainee RR      | L3 Information Received | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-#      | SEPA L3 Fraud Trainee RR         | L3 Pending              | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On     |
-#      | SEPA L3 Fraud Trainee RR         | L3 Awaiting Information | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On     |
-#      | SEPA L3 Fraud Trainee RR         | L3 Advice Received      | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On     |
-#      | SEPA L3 Fraud Trainee RR         | L3 Information Received | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On     |
+      | SEPA L3 Sanction Investigator RR | L3 Pending              | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L3 Sanction Investigator RR | L3 Awaiting Information | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L3 Sanction Investigator RR | L3 Advice Received      | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L3 Sanction Investigator RR | L3 Information Received | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L3 Fraud Investigator RR    | L3 Pending              | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On     |
+      | SEPA L3 Fraud Investigator RR    | L3 Awaiting Information | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On     |
+      | SEPA L3 Fraud Investigator RR    | L3 Advice Received      | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On     |
+      | SEPA L3 Fraud Investigator RR    | L3 Information Received | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On     |
+      | SEPA L3 Sanction Trainee RR      | L3 Pending              | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L3 Sanction Trainee RR      | L3 Awaiting Information | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L3 Sanction Trainee RR      | L3 Advice Received      | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L3 Sanction Trainee RR      | L3 Information Received | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L3 Fraud Trainee RR         | L3 Pending              | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On     |
+      | SEPA L3 Fraud Trainee RR         | L3 Awaiting Information | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On     |
+      | SEPA L3 Fraud Trainee RR         | L3 Advice Received      | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On     |
+      | SEPA L3 Fraud Trainee RR         | L3 Information Received | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On     |
 
   @ignore
   @20-32
@@ -1501,10 +1501,10 @@ Feature: 20 Alert Details Screen
 
     Examples:
       | User Role            | Status Before       | Status After | Outcome                     | Check Reason        | Match Type | 4-eyes |
-#      | SEPA L1 Investigator | L1 New              | L1 Released  | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L1 Investigator | L1 Review Requested | L1 Released  | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#
-#      | SEPA L1 Investigator | L1 Review Requested | L1 Released  | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L1 Investigator | L1 New              | L1 Released  | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L1 Investigator | L1 Review Requested | L1 Released  | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+
+      | SEPA L1 Investigator | L1 Review Requested | L1 Released  | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | On     |
 
   @ignore
   @20-33
@@ -1550,12 +1550,12 @@ Feature: 20 Alert Details Screen
 
     Examples:
       | User Role            | Status Before           | Status After | Outcome                     | Check Reason        | Match Type | 4-eyes |
-#      | SEPA L2 Investigator | L2 Pending              | L2 Released  | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L2 Investigator | L2 Review Requested     | L2 Released  | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L2 Investigator | L2 Awaiting Information | L2 Released  | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L2 Investigator | L2 Information Received | L2 Released  | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#
-#      | SEPA L2 Investigator | L2 Review Requested     | L2 Released  | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L2 Investigator | L2 Pending              | L2 Released  | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L2 Investigator | L2 Review Requested     | L2 Released  | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L2 Investigator | L2 Awaiting Information | L2 Released  | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L2 Investigator | L2 Information Received | L2 Released  | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+
+      | SEPA L2 Investigator | L2 Review Requested     | L2 Released  | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | On     |
 
   @ignore
   @20-34
@@ -1601,19 +1601,19 @@ Feature: 20 Alert Details Screen
 
     Examples:
       | User Role                     | Status Before           | Status After | Outcome                          | Check Reason        | Match Type | 4-eyes |
-#      | SEPA L3 Sanction Investigator | L3 Pending              | L3 Released  | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L3 Sanction Investigator | L3 Review Requested     | L3 Released  | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L3 Sanction Investigator | L3 Awaiting Information | L3 Released  | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L3 Sanction Investigator | L3 Advice Received      | L3 Released  | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L3 Sanction Investigator | L3 Information Received | L3 Released  | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L3 Fraud Investigator    | L3 Pending              | L3 Released  | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
-#      | SEPA L3 Fraud Investigator    | L3 Review Requested     | L3 Released  | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
-#      | SEPA L3 Fraud Investigator    | L3 Awaiting Information | L3 Released  | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
-#      | SEPA L3 Fraud Investigator    | L3 Advice Received      | L3 Released  | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
-#      | SEPA L3 Fraud Investigator    | L3 Information Received | L3 Released  | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
+      | SEPA L3 Sanction Investigator | L3 Pending              | L3 Released  | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L3 Sanction Investigator | L3 Review Requested     | L3 Released  | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L3 Sanction Investigator | L3 Awaiting Information | L3 Released  | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L3 Sanction Investigator | L3 Advice Received      | L3 Released  | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L3 Sanction Investigator | L3 Information Received | L3 Released  | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L3 Fraud Investigator    | L3 Pending              | L3 Released  | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
+      | SEPA L3 Fraud Investigator    | L3 Review Requested     | L3 Released  | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
+      | SEPA L3 Fraud Investigator    | L3 Awaiting Information | L3 Released  | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
+      | SEPA L3 Fraud Investigator    | L3 Advice Received      | L3 Released  | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
+      | SEPA L3 Fraud Investigator    | L3 Information Received | L3 Released  | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
 
-#      | SEPA L3 Sanction Investigator | L3 Review Requested     | L3 Released  | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-#      | SEPA L3 Fraud Investigator    | L3 Review Requested     | L3 Released  | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On     |
+      | SEPA L3 Sanction Investigator | L3 Review Requested     | L3 Released  | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L3 Fraud Investigator    | L3 Review Requested     | L3 Released  | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On     |
 
   @ignore
   @20-35
@@ -1659,19 +1659,19 @@ Feature: 20 Alert Details Screen
 
     Examples:
       | User Role            | Status Before           | Status After            | Outcome             | Check Reason        | Match Type | 4-eyes |
-#      | SEPA L2 Investigator | L2 Pending              | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L2 Investigator | L2 Review Requested     | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L2 Investigator | L2 Information Received | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L2 Trainee      | L2 Pending              | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L2 Trainee      | L2 Review Requested     | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L2 Trainee      | L2 Information Received | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L2 Investigator | L2 Pending              | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L2 Investigator | L2 Review Requested     | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L2 Investigator | L2 Information Received | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L2 Trainee      | L2 Pending              | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L2 Trainee      | L2 Review Requested     | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L2 Trainee      | L2 Information Received | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
 
-#      | SEPA L2 Investigator | L2 Pending              | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-#      | SEPA L2 Investigator | L2 Review Requested     | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-#      | SEPA L2 Investigator | L2 Information Received | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-#      | SEPA L2 Trainee      | L2 Pending              | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-#      | SEPA L2 Trainee      | L2 Review Requested     | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-#      | SEPA L2 Trainee      | L2 Information Received | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L2 Investigator | L2 Pending              | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L2 Investigator | L2 Review Requested     | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L2 Investigator | L2 Information Received | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L2 Trainee      | L2 Pending              | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L2 Trainee      | L2 Review Requested     | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L2 Trainee      | L2 Information Received | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
 
   @ignore
   @20-36
@@ -1687,6 +1687,7 @@ Feature: 20 Alert Details Screen
   @ChangingStatus
   @EBE000320-1823
   @EBE000320-1619
+  @EBE000320-2269
   Scenario Outline: 20-36 Verify that a user with the <User Role> role can perform the Request Transaction Information action on level 3 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -1724,47 +1725,47 @@ Feature: 20 Alert Details Screen
       | SEPA L3 Sanction Investigator | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
       | SEPA L3 Sanction Investigator | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
       | SEPA L3 Sanction Investigator | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
-#      | SEPA L3 Fraud Investigator    | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L3 Fraud Investigator    | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
-#      | SEPA L3 Fraud Investigator    | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L3 Fraud Investigator    | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
-#      | SEPA L3 Fraud Investigator    | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L3 Fraud Investigator    | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
-#      | SEPA L3 Fraud Investigator    | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L3 Fraud Investigator    | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
-#      | SEPA L3 Sanction Trainee      | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L3 Sanction Trainee      | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L3 Sanction Trainee      | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L3 Sanction Trainee      | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L3 Fraud Trainee         | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
-#      | SEPA L3 Fraud Trainee         | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
-#      | SEPA L3 Fraud Trainee         | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
-#      | SEPA L3 Fraud Trainee         | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
+      | SEPA L3 Fraud Investigator    | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L3 Fraud Investigator    | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
+      | SEPA L3 Fraud Investigator    | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L3 Fraud Investigator    | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
+      | SEPA L3 Fraud Investigator    | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L3 Fraud Investigator    | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
+      | SEPA L3 Fraud Investigator    | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L3 Fraud Investigator    | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
+      | SEPA L3 Sanction Trainee      | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L3 Sanction Trainee      | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L3 Sanction Trainee      | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L3 Sanction Trainee      | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L3 Fraud Trainee         | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
+      | SEPA L3 Fraud Trainee         | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
+      | SEPA L3 Fraud Trainee         | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
+      | SEPA L3 Fraud Trainee         | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
 
-#      | SEPA L3 Sanction Investigator | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-#      | SEPA L3 Sanction Investigator | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | On     |
-#      | SEPA L3 Sanction Investigator | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-#      | SEPA L3 Sanction Investigator | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | On     |
-#      | SEPA L3 Sanction Investigator | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-#      | SEPA L3 Sanction Investigator | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | On     |
-#      | SEPA L3 Sanction Investigator | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-#      | SEPA L3 Sanction Investigator | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | On     |
-#      | SEPA L3 Fraud Investigator    | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-#      | SEPA L3 Fraud Investigator    | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | On     |
-#      | SEPA L3 Fraud Investigator    | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-#      | SEPA L3 Fraud Investigator    | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | On     |
-#      | SEPA L3 Fraud Investigator    | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-#      | SEPA L3 Fraud Investigator    | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | On     |
-#      | SEPA L3 Fraud Investigator    | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-#      | SEPA L3 Fraud Investigator    | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | On     |
-#      | SEPA L3 Sanction Trainee      | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-#      | SEPA L3 Sanction Trainee      | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-#      | SEPA L3 Sanction Trainee      | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-#      | SEPA L3 Sanction Trainee      | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-#      | SEPA L3 Fraud Trainee         | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | On     |
-#      | SEPA L3 Fraud Trainee         | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | On     |
-#      | SEPA L3 Fraud Trainee         | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | On     |
-#      | SEPA L3 Fraud Trainee         | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | On     |
+      | SEPA L3 Sanction Investigator | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L3 Sanction Investigator | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | On     |
+      | SEPA L3 Sanction Investigator | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L3 Sanction Investigator | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | On     |
+      | SEPA L3 Sanction Investigator | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L3 Sanction Investigator | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | On     |
+      | SEPA L3 Sanction Investigator | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L3 Sanction Investigator | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | On     |
+      | SEPA L3 Fraud Investigator    | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L3 Fraud Investigator    | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | On     |
+      | SEPA L3 Fraud Investigator    | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L3 Fraud Investigator    | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | On     |
+      | SEPA L3 Fraud Investigator    | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L3 Fraud Investigator    | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | On     |
+      | SEPA L3 Fraud Investigator    | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L3 Fraud Investigator    | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | On     |
+      | SEPA L3 Sanction Trainee      | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L3 Sanction Trainee      | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L3 Sanction Trainee      | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L3 Sanction Trainee      | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L3 Fraud Trainee         | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | On     |
+      | SEPA L3 Fraud Trainee         | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | On     |
+      | SEPA L3 Fraud Trainee         | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | On     |
+      | SEPA L3 Fraud Trainee         | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | On     |
 
   @ignore
   @20-37
@@ -1808,11 +1809,11 @@ Feature: 20 Alert Details Screen
 
     Examples:
       | User Role            | Status Before           | Status After            | Check Reason        | Match Type | 4-eyes |
-#      | SEPA L2 Investigator | L2 Awaiting Information | L2 Information Received | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L2 Trainee      | L2 Awaiting Information | L2 Information Received | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#
-#      | SEPA L2 Investigator | L2 Awaiting Information | L2 Information Received | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-#      | SEPA L2 Trainee      | L2 Awaiting Information | L2 Information Received | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L2 Investigator | L2 Awaiting Information | L2 Information Received | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L2 Trainee      | L2 Awaiting Information | L2 Information Received | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+
+      | SEPA L2 Investigator | L2 Awaiting Information | L2 Information Received | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L2 Trainee      | L2 Awaiting Information | L2 Information Received | tss_g_sanc_ent_bic6 | Sanctions  | On     |
 
   @ignore
   @20-38
@@ -1856,19 +1857,19 @@ Feature: 20 Alert Details Screen
 
     Examples:
       | User Role                     | Status Before           | Status After            | Check Reason        | Match Type | 4-eyes |
-#      | SEPA L3 Sanction Investigator | L3 Awaiting Information | L3 Information Received | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L3 Sanction Investigator | L3 Awaiting Information | L3 Information Received | tss_g_fraud_iban    | Fraud      | Off    |
-#      | SEPA L3 Fraud Investigator    | L3 Awaiting Information | L3 Information Received | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L3 Fraud Investigator    | L3 Awaiting Information | L3 Information Received | tss_g_fraud_iban    | Fraud      | Off    |
-#      | SEPA L3 Sanction Trainee      | L3 Awaiting Information | L3 Information Received | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L3 Fraud Trainee         | L3 Awaiting Information | L3 Information Received | tss_g_fraud_iban    | Fraud      | Off    |
-#
-#      | SEPA L3 Sanction Investigator | L3 Awaiting Information | L3 Information Received | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-#      | SEPA L3 Sanction Investigator | L3 Awaiting Information | L3 Information Received | tss_g_fraud_iban    | Fraud      | On     |
-#      | SEPA L3 Fraud Investigator    | L3 Awaiting Information | L3 Information Received | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-#      | SEPA L3 Fraud Investigator    | L3 Awaiting Information | L3 Information Received | tss_g_fraud_iban    | Fraud      | On     |
-#      | SEPA L3 Sanction Trainee      | L3 Awaiting Information | L3 Information Received | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-#      | SEPA L3 Fraud Trainee         | L3 Awaiting Information | L3 Information Received | tss_g_fraud_iban    | Fraud      | On     |
+      | SEPA L3 Sanction Investigator | L3 Awaiting Information | L3 Information Received | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L3 Sanction Investigator | L3 Awaiting Information | L3 Information Received | tss_g_fraud_iban    | Fraud      | Off    |
+      | SEPA L3 Fraud Investigator    | L3 Awaiting Information | L3 Information Received | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L3 Fraud Investigator    | L3 Awaiting Information | L3 Information Received | tss_g_fraud_iban    | Fraud      | Off    |
+      | SEPA L3 Sanction Trainee      | L3 Awaiting Information | L3 Information Received | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L3 Fraud Trainee         | L3 Awaiting Information | L3 Information Received | tss_g_fraud_iban    | Fraud      | Off    |
+
+      | SEPA L3 Sanction Investigator | L3 Awaiting Information | L3 Information Received | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L3 Sanction Investigator | L3 Awaiting Information | L3 Information Received | tss_g_fraud_iban    | Fraud      | On     |
+      | SEPA L3 Fraud Investigator    | L3 Awaiting Information | L3 Information Received | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L3 Fraud Investigator    | L3 Awaiting Information | L3 Information Received | tss_g_fraud_iban    | Fraud      | On     |
+      | SEPA L3 Sanction Trainee      | L3 Awaiting Information | L3 Information Received | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L3 Fraud Trainee         | L3 Awaiting Information | L3 Information Received | tss_g_fraud_iban    | Fraud      | On     |
 
   @ignore
   @20-39
@@ -1884,6 +1885,7 @@ Feature: 20 Alert Details Screen
   @ChangingStatus
   @EBE000320-1823
   @EBE000320-1619
+  @EBE000320-2269
   Scenario Outline: 20-39 Verify that a user with the <User Role> role can perform the Request Advice action on level 3 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -1906,8 +1908,8 @@ Feature: 20 Alert Details Screen
     Then I assert that the alert workflow status is "<Status After>" on the WLM RT Alert Details screen
     When I open the "Audit Log" tab on the WLM RT Alert Details screen
     Then I assert that the latest entry in the Audit Log contains the following data on the WLM RT Alert Details screen:
-      | Action         | From Status     | To Status      | Reason         |
-      | Request Advice | <Status Before> | <Status After> | Request Advice |
+      | Action         | From Status     | To Status      | Reason          |
+      | Request Advice | <Status Before> | <Status After> | Advice Required |
     And I am on Main Menu
     And I log out
 
@@ -1923,57 +1925,57 @@ Feature: 20 Alert Details Screen
       | SEPA L3 Sanction Investigator | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | Off    |
       | SEPA L3 Sanction Investigator | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
       | SEPA L3 Sanction Investigator | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | Off    |
-#      | SEPA L3 Fraud Investigator    | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L3 Fraud Investigator    | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | Off    |
-#      | SEPA L3 Fraud Investigator    | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L3 Fraud Investigator    | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | Off    |
-#      | SEPA L3 Fraud Investigator    | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L3 Fraud Investigator    | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | Off    |
-#      | SEPA L3 Fraud Investigator    | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L3 Fraud Investigator    | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | Off    |
-#      | SEPA L3 Fraud Investigator    | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L3 Fraud Investigator    | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | Off    |
-#      | SEPA L3 Sanction Trainee      | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L3 Sanction Trainee      | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L3 Sanction Trainee      | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L3 Sanction Trainee      | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L3 Sanction Trainee      | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L3 Fraud Trainee         | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | Off    |
-#      | SEPA L3 Fraud Trainee         | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | Off    |
-#      | SEPA L3 Fraud Trainee         | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | Off    |
-#      | SEPA L3 Fraud Trainee         | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | Off    |
-#      | SEPA L3 Fraud Trainee         | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | Off    |
+      | SEPA L3 Fraud Investigator    | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L3 Fraud Investigator    | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | Off    |
+      | SEPA L3 Fraud Investigator    | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L3 Fraud Investigator    | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | Off    |
+      | SEPA L3 Fraud Investigator    | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L3 Fraud Investigator    | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | Off    |
+      | SEPA L3 Fraud Investigator    | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L3 Fraud Investigator    | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | Off    |
+      | SEPA L3 Fraud Investigator    | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L3 Fraud Investigator    | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | Off    |
+      | SEPA L3 Sanction Trainee      | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L3 Sanction Trainee      | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L3 Sanction Trainee      | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L3 Sanction Trainee      | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L3 Sanction Trainee      | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L3 Fraud Trainee         | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | Off    |
+      | SEPA L3 Fraud Trainee         | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | Off    |
+      | SEPA L3 Fraud Trainee         | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | Off    |
+      | SEPA L3 Fraud Trainee         | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | Off    |
+      | SEPA L3 Fraud Trainee         | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | Off    |
 
-#      | SEPA L3 Sanction Investigator | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-#      | SEPA L3 Sanction Investigator | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | On     |
-#      | SEPA L3 Sanction Investigator | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-#      | SEPA L3 Sanction Investigator | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | On     |
-#      | SEPA L3 Sanction Investigator | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-#      | SEPA L3 Sanction Investigator | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | On     |
-#      | SEPA L3 Sanction Investigator | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-#      | SEPA L3 Sanction Investigator | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | On     |
-#      | SEPA L3 Sanction Investigator | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-#      | SEPA L3 Sanction Investigator | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | On     |
-#      | SEPA L3 Fraud Investigator    | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-#      | SEPA L3 Fraud Investigator    | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | On     |
-#      | SEPA L3 Fraud Investigator    | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-#      | SEPA L3 Fraud Investigator    | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | On     |
-#      | SEPA L3 Fraud Investigator    | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-#      | SEPA L3 Fraud Investigator    | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | On     |
-#      | SEPA L3 Fraud Investigator    | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-#      | SEPA L3 Fraud Investigator    | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | On     |
-#      | SEPA L3 Fraud Investigator    | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-#      | SEPA L3 Fraud Investigator    | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | On     |
-#      | SEPA L3 Sanction Trainee      | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-#      | SEPA L3 Sanction Trainee      | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-#      | SEPA L3 Sanction Trainee      | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-#      | SEPA L3 Sanction Trainee      | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-#      | SEPA L3 Sanction Trainee      | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-#      | SEPA L3 Fraud Trainee         | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | On     |
-#      | SEPA L3 Fraud Trainee         | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | On     |
-#      | SEPA L3 Fraud Trainee         | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | On     |
-#      | SEPA L3 Fraud Trainee         | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | On     |
-#      | SEPA L3 Fraud Trainee         | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | On     |
+      | SEPA L3 Sanction Investigator | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L3 Sanction Investigator | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | On     |
+      | SEPA L3 Sanction Investigator | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L3 Sanction Investigator | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | On     |
+      | SEPA L3 Sanction Investigator | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L3 Sanction Investigator | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | On     |
+      | SEPA L3 Sanction Investigator | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L3 Sanction Investigator | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | On     |
+      | SEPA L3 Sanction Investigator | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L3 Sanction Investigator | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | On     |
+      | SEPA L3 Fraud Investigator    | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L3 Fraud Investigator    | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | On     |
+      | SEPA L3 Fraud Investigator    | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L3 Fraud Investigator    | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | On     |
+      | SEPA L3 Fraud Investigator    | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L3 Fraud Investigator    | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | On     |
+      | SEPA L3 Fraud Investigator    | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L3 Fraud Investigator    | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | On     |
+      | SEPA L3 Fraud Investigator    | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L3 Fraud Investigator    | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | On     |
+      | SEPA L3 Sanction Trainee      | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L3 Sanction Trainee      | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L3 Sanction Trainee      | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L3 Sanction Trainee      | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L3 Sanction Trainee      | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L3 Fraud Trainee         | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | On     |
+      | SEPA L3 Fraud Trainee         | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | On     |
+      | SEPA L3 Fraud Trainee         | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | On     |
+      | SEPA L3 Fraud Trainee         | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | On     |
+      | SEPA L3 Fraud Trainee         | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | On     |
 
   @ignore
   @20-40
@@ -2017,19 +2019,19 @@ Feature: 20 Alert Details Screen
 
     Examples:
       | User Role                     | Status Before      | Status After       | Check Reason        | Match Type | 4-eyes |
-#      | SEPA L3 Sanction Investigator | L3 Awaiting Advice | L3 Advice Received | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L3 Sanction Investigator | L3 Awaiting Advice | L3 Advice Received | tss_g_fraud_iban    | Fraud      | Off    |
-#      | SEPA L3 Fraud Investigator    | L3 Awaiting Advice | L3 Advice Received | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L3 Fraud Investigator    | L3 Awaiting Advice | L3 Advice Received | tss_g_fraud_iban    | Fraud      | Off    |
-#      | SEPA L3 Sanction Trainee      | L3 Awaiting Advice | L3 Advice Received | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L3 Fraud Trainee         | L3 Awaiting Advice | L3 Advice Received | tss_g_fraud_iban    | Fraud      | Off    |
-#
-#      | SEPA L3 Sanction Investigator | L3 Awaiting Advice | L3 Advice Received | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-#      | SEPA L3 Sanction Investigator | L3 Awaiting Advice | L3 Advice Received | tss_g_fraud_iban    | Fraud      | On     |
-#      | SEPA L3 Fraud Investigator    | L3 Awaiting Advice | L3 Advice Received | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-#      | SEPA L3 Fraud Investigator    | L3 Awaiting Advice | L3 Advice Received | tss_g_fraud_iban    | Fraud      | On     |
-#      | SEPA L3 Sanction Trainee      | L3 Awaiting Advice | L3 Advice Received | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-#      | SEPA L3 Fraud Trainee         | L3 Awaiting Advice | L3 Advice Received | tss_g_fraud_iban    | Fraud      | On     |
+      | SEPA L3 Sanction Investigator | L3 Awaiting Advice | L3 Advice Received | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L3 Sanction Investigator | L3 Awaiting Advice | L3 Advice Received | tss_g_fraud_iban    | Fraud      | Off    |
+      | SEPA L3 Fraud Investigator    | L3 Awaiting Advice | L3 Advice Received | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L3 Fraud Investigator    | L3 Awaiting Advice | L3 Advice Received | tss_g_fraud_iban    | Fraud      | Off    |
+      | SEPA L3 Sanction Trainee      | L3 Awaiting Advice | L3 Advice Received | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L3 Fraud Trainee         | L3 Awaiting Advice | L3 Advice Received | tss_g_fraud_iban    | Fraud      | Off    |
+
+      | SEPA L3 Sanction Investigator | L3 Awaiting Advice | L3 Advice Received | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L3 Sanction Investigator | L3 Awaiting Advice | L3 Advice Received | tss_g_fraud_iban    | Fraud      | On     |
+      | SEPA L3 Fraud Investigator    | L3 Awaiting Advice | L3 Advice Received | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L3 Fraud Investigator    | L3 Awaiting Advice | L3 Advice Received | tss_g_fraud_iban    | Fraud      | On     |
+      | SEPA L3 Sanction Trainee      | L3 Awaiting Advice | L3 Advice Received | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L3 Fraud Trainee         | L3 Awaiting Advice | L3 Advice Received | tss_g_fraud_iban    | Fraud      | On     |
 
   @ignore
   @20-41
@@ -2075,19 +2077,19 @@ Feature: 20 Alert Details Screen
 
     Examples:
       | User Role                     | Status Before           | Status After | Outcome                            | Check Reason        | Match Type | 4-eyes |
-#      | SEPA L3 Sanction Investigator | L3 Pending              | L3 Cancelled | Sanctions: Cancel - Company Policy | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L3 Sanction Investigator | L3 Review Requested     | L3 Cancelled | Sanctions: Cancel - Company Policy | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L3 Sanction Investigator | L3 Awaiting Information | L3 Cancelled | Sanctions: Cancel - Company Policy | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L3 Sanction Investigator | L3 Advice Received      | L3 Cancelled | Sanctions: Cancel - Company Policy | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L3 Sanction Investigator | L3 Information Received | L3 Cancelled | Sanctions: Cancel - Company Policy | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L3 Fraud Investigator    | L3 Pending              | L3 Cancelled | Fraud: Cancel - Fraud Concern      | tss_g_fraud_iban    | Fraud      | Off    |
-#      | SEPA L3 Fraud Investigator    | L3 Review Requested     | L3 Cancelled | Fraud: Cancel - Fraud Concern      | tss_g_fraud_iban    | Fraud      | Off    |
-#      | SEPA L3 Fraud Investigator    | L3 Awaiting Information | L3 Cancelled | Fraud: Cancel - Fraud Concern      | tss_g_fraud_iban    | Fraud      | Off    |
-#      | SEPA L3 Fraud Investigator    | L3 Advice Received      | L3 Cancelled | Fraud: Cancel - Fraud Concern      | tss_g_fraud_iban    | Fraud      | Off    |
-#      | SEPA L3 Fraud Investigator    | L3 Information Received | L3 Cancelled | Fraud: Cancel - Fraud Concern      | tss_g_fraud_iban    | Fraud      | Off    |
-#
-#      | SEPA L3 Sanction Investigator | L3 Review Requested     | L3 Cancelled | Sanctions: Cancel - Company Policy | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-#      | SEPA L3 Fraud Investigator    | L3 Review Requested     | L3 Cancelled | Fraud: Cancel - Fraud Concern      | tss_g_fraud_iban    | Fraud      | On     |
+      | SEPA L3 Sanction Investigator | L3 Pending              | L3 Cancelled | Sanctions: Cancel - Company Policy | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L3 Sanction Investigator | L3 Review Requested     | L3 Cancelled | Sanctions: Cancel - Company Policy | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L3 Sanction Investigator | L3 Awaiting Information | L3 Cancelled | Sanctions: Cancel - Company Policy | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L3 Sanction Investigator | L3 Advice Received      | L3 Cancelled | Sanctions: Cancel - Company Policy | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L3 Sanction Investigator | L3 Information Received | L3 Cancelled | Sanctions: Cancel - Company Policy | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L3 Fraud Investigator    | L3 Pending              | L3 Cancelled | Fraud: Cancel - Fraud Concern      | tss_g_fraud_iban    | Fraud      | Off    |
+      | SEPA L3 Fraud Investigator    | L3 Review Requested     | L3 Cancelled | Fraud: Cancel - Fraud Concern      | tss_g_fraud_iban    | Fraud      | Off    |
+      | SEPA L3 Fraud Investigator    | L3 Awaiting Information | L3 Cancelled | Fraud: Cancel - Fraud Concern      | tss_g_fraud_iban    | Fraud      | Off    |
+      | SEPA L3 Fraud Investigator    | L3 Advice Received      | L3 Cancelled | Fraud: Cancel - Fraud Concern      | tss_g_fraud_iban    | Fraud      | Off    |
+      | SEPA L3 Fraud Investigator    | L3 Information Received | L3 Cancelled | Fraud: Cancel - Fraud Concern      | tss_g_fraud_iban    | Fraud      | Off    |
+
+      | SEPA L3 Sanction Investigator | L3 Review Requested     | L3 Cancelled | Sanctions: Cancel - Company Policy | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L3 Fraud Investigator    | L3 Review Requested     | L3 Cancelled | Fraud: Cancel - Fraud Concern      | tss_g_fraud_iban    | Fraud      | On     |
 
   @ignore
   @20-42
@@ -2133,13 +2135,13 @@ Feature: 20 Alert Details Screen
 
     Examples:
       | User Role                     | Status Before           | Status After | Outcome           | Check Reason        | Match Type | 4-eyes |
-#      | SEPA L3 Sanction Investigator | L3 Pending              | L3 Frozen    | Sanctions: Freeze | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L3 Sanction Investigator | L3 Review Requested     | L3 Frozen    | Sanctions: Freeze | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L3 Sanction Investigator | L3 Awaiting Information | L3 Frozen    | Sanctions: Freeze | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L3 Sanction Investigator | L3 Advice Received      | L3 Frozen    | Sanctions: Freeze | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-#      | SEPA L3 Sanction Investigator | L3 Information Received | L3 Frozen    | Sanctions: Freeze | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L3 Sanction Investigator | L3 Pending              | L3 Frozen    | Sanctions: Freeze | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L3 Sanction Investigator | L3 Review Requested     | L3 Frozen    | Sanctions: Freeze | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L3 Sanction Investigator | L3 Awaiting Information | L3 Frozen    | Sanctions: Freeze | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L3 Sanction Investigator | L3 Advice Received      | L3 Frozen    | Sanctions: Freeze | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | SEPA L3 Sanction Investigator | L3 Information Received | L3 Frozen    | Sanctions: Freeze | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
 
-#      | SEPA L3 Sanction Investigator | L3 Review Requested     | L3 Frozen    | Sanctions: Freeze | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | SEPA L3 Sanction Investigator | L3 Review Requested     | L3 Frozen    | Sanctions: Freeze | tss_g_sanc_ent_bic6 | Sanctions  | On     |
 
   @ignore
   @20-43
@@ -2185,13 +2187,13 @@ Feature: 20 Alert Details Screen
 
     Examples:
       | User Role                  | Status Before           | Status After | Outcome      | Check Reason     | Match Type | 4-eyes |
-#      | SEPA L3 Fraud Investigator | L3 Pending              | L3 Seized    | Fraud: Seize | tss_g_fraud_iban | Fraud      | Off    |
-#      | SEPA L3 Fraud Investigator | L3 Review Requested     | L3 Seized    | Fraud: Seize | tss_g_fraud_iban | Fraud      | Off    |
-#      | SEPA L3 Fraud Investigator | L3 Awaiting Information | L3 Seized    | Fraud: Seize | tss_g_fraud_iban | Fraud      | Off    |
-#      | SEPA L3 Fraud Investigator | L3 Advice Received      | L3 Seized    | Fraud: Seize | tss_g_fraud_iban | Fraud      | Off    |
-#      | SEPA L3 Fraud Investigator | L3 Information Received | L3 Seized    | Fraud: Seize | tss_g_fraud_iban | Fraud      | Off    |
+      | SEPA L3 Fraud Investigator | L3 Pending              | L3 Seized    | Fraud: Seize | tss_g_fraud_iban | Fraud      | Off    |
+      | SEPA L3 Fraud Investigator | L3 Review Requested     | L3 Seized    | Fraud: Seize | tss_g_fraud_iban | Fraud      | Off    |
+      | SEPA L3 Fraud Investigator | L3 Awaiting Information | L3 Seized    | Fraud: Seize | tss_g_fraud_iban | Fraud      | Off    |
+      | SEPA L3 Fraud Investigator | L3 Advice Received      | L3 Seized    | Fraud: Seize | tss_g_fraud_iban | Fraud      | Off    |
+      | SEPA L3 Fraud Investigator | L3 Information Received | L3 Seized    | Fraud: Seize | tss_g_fraud_iban | Fraud      | Off    |
 
-#      | SEPA L3 Fraud Investigator | L3 Review Requested     | L3 Seized    | Fraud: Seize | tss_g_fraud_iban | Fraud      | On     |
+      | SEPA L3 Fraud Investigator | L3 Review Requested     | L3 Seized    | Fraud: Seize | tss_g_fraud_iban | Fraud      | On     |
 
   @ignore
   @20-44
@@ -3142,7 +3144,7 @@ Feature: 20 Alert Details Screen
 
     Examples:
       | User Role                     | Status              | Outcome                          | Check Reason        | Match Type |
-#      | SEPA L1 Investigator          | L1 Review Requested | NSI - Vessel not Individual      | tss_g_sanc_ent_bic6 | Sanctions  |
-#      | SEPA L2 Investigator          | L2 Review Requested | Pass - Permissible Sectoral      | tss_g_sanc_ent_bic6 | Sanctions  |
-#      | SEPA L3 Sanction Investigator | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  |
-#      | SEPA L3 Fraud Investigator    | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      |
+      | SEPA L1 Investigator          | L1 Review Requested | NSI - Vessel not Individual      | tss_g_sanc_ent_bic6 | Sanctions  |
+      | SEPA L2 Investigator          | L2 Review Requested | Pass - Permissible Sectoral      | tss_g_sanc_ent_bic6 | Sanctions  |
+      | SEPA L3 Sanction Investigator | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  |
+      | SEPA L3 Fraud Investigator    | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      |
