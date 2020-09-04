@@ -289,6 +289,7 @@ public class StepDefs {
     public void iAssertThatTheTitleOfThePageContains(String title) {
         Utils utils = new Utils();
         commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        mainMenuPage = MainMenuPage.initMainMenuPage();
         if (!title.equals("")) {
             await()
                     .atMost(30, TimeUnit.SECONDS)
@@ -298,9 +299,10 @@ public class StepDefs {
             assertThat(commonNetRevealPage.getHeader().getText()).contains(title);
         } else if (utils.isElementPresent(commonNetRevealPage.getHeader())) {
             assertThat(commonNetRevealPage.getHeader().getText()).contains(title);
-        } else {
-            mainMenuPage = MainMenuPage.initMainMenuPage();
+        } else if (utils.isElementPresent(mainMenuPage.getCloseMenuButton())) {
             mainMenuPage.closeMenu();
+            assertThat(commonNetRevealPage.getFooter().getText()).contains("NRK-HOM");
+        } else {
             assertThat(commonNetRevealPage.getFooter().getText()).contains("NRK-HOM");
         }
         assertThat(utils.isElementPresent(commonNetRevealPage.getError())).isFalse();
@@ -4387,7 +4389,7 @@ public class StepDefs {
         Map<String, String> dataSourceFields = dataTable.asMap(String.class, String.class);
         adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
         dataSourceFields.forEach((k, v) -> System.out.println("Key: " + k + ", Value: " + v));
-        dataSourceFields.forEach((k, v) ->  adHocLookupPage.insertValuesIntoDataSourceFields(k, v));
+        dataSourceFields.forEach((k, v) -> adHocLookupPage.insertValuesIntoDataSourceFields(k, v));
     }
 
     @When("^I process values without storing alerts on Ad hoc Lookup screen$")
