@@ -72,7 +72,6 @@ public class LostEmailManagerPage extends CommonNetRevealPage<LostEmailManagerPa
                     By.xpath("//td[text()='" + currentEmailDate + "']/following-sibling::td/a/img");
             WebElement linkToCurrentEmail;
 
-
             linkToCurrentEmail = driver.findElement(By.xpath("//td[text()='" + currentEmailDate
                     + "']/following-sibling::td/a[contains(text(), 'Open email')]"));
 
