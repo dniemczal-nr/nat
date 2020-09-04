@@ -22,7 +22,7 @@ Feature: 78 Command And Control Configuration screen
   Scenario Outline: Verify that given report data source contain expected tabular view fields
     When I log into NetReveal as "<User>"
     And I am on Main Menu
-    And I open menu item: "Command and Control->Configuration"
+    And I open menu item: "Command And Control->Configuration"
     And I click on link with text: "WLM"
     And I click on link with text: "Data Sources"
     Then I assert that I can see following values in data sources table on Command and Control configuration screen:
