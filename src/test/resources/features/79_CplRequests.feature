@@ -34,17 +34,12 @@ Feature: 79 CPL Requests
     And I am on Main Menu
     And I log out
 
-    #  Verify a possibility of searching requests by a given status using the "Status" drop-down (values: New, Rejected, Added to CPL).
-#    Verify that the results table contains the following columns: ID, Comment, Status, Last Updated.
-#    Verify a possibility of filtering search results by a given status using the filtering text-box.
-#    Verify that a request's ID is a hyperlink to a message content. [exact destination needs to be clarified]
-
   @79-2
   @P2
   @Negative
   @Permissions
   @EBE000320-2288
-  Scenario Outline: 79-2 Verify that logged user with <User role> role cannot perform <Action> actions are not available for requests in status <Status>
+  Scenario Outline: 79-2 Verify that logged user with <User role> role cannot perform <Action> action for requests in status <Status>
     When I log into NetReveal as "<User role>"
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->CPL Requests"
@@ -68,7 +63,7 @@ Feature: 79 CPL Requests
   @Negative
   @Permissions
   @EBE000320-2288
-  Scenario Outline: 79-3 Verify that logged user with 'CPL Administrator' role cannot perform 'Add' action are not available for requests in status <Status>
+  Scenario Outline: 79-3 Verify that logged user with 'CPL Administrator' role cannot perform 'Add' action for requests in status <Status>
     When I log into NetReveal as "CPL Administrator"
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->CPL Requests"
@@ -146,7 +141,7 @@ Feature: 79 CPL Requests
   @Positive
   @Permissions
   @EBE000320-2288
-  Scenario: 79-6 Verify that logged user with 'CPL Administrator' role can perform 'Reject' action on requests in 'New' status
+  Scenario: 79-6 Verify that logged user with 'CPL Administrator' role can perform 'Add' action on requests in 'New' status
     When I log into NetReveal as "CPL Administrator"
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->CPL Requests"

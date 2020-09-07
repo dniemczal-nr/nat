@@ -3039,7 +3039,6 @@ Feature: 20 Alert Details Screen
     When I insert "<Requestor's comment>" into comment box on Add Payment to CPL screen
     And I click on "Submit" button on Add Payment to CPL screen
     Then I assert that I do not see any error or warning message
-
     When I am on Main Menu
     And I open menu item: "Watchlist Manager->CPL Requests"
     And I search for requests with "New" status on CPL Requests screen
@@ -3049,13 +3048,11 @@ Feature: 20 Alert Details Screen
     And I open request in the "1" row on by clicking on its ID on CPL Requests screen
     And I perform "Add" key action on Cancelled Payment List Entry screen
     Then I assert that I do not see any error or warning message
-
     When I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Standard Lists"
     And I open list "Cancelled Payments list" on Standard List Manager screen
     And I rebuild all indexes on Standard Lists Manager screen
     Then I assert that I do not see any error or warning message
-
     When I am on Main Menu
     And I open menu item: "Watchlist Manager->Ad hoc Lookup"
     And I change Data Source to "SWIFT_MX" on Ad hoc Lookup screen
@@ -3064,7 +3061,6 @@ Feature: 20 Alert Details Screen
       | debtor_account   | <IBAN> |
     And I process values with storing alerts on Ad hoc Lookup screen
     Then I assert that I do not see any error or warning message
-
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "<View>"
