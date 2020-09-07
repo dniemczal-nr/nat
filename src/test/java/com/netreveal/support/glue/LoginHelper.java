@@ -251,69 +251,69 @@ public class LoginHelper {
             case "mlro":
                 loginPage.loginToNetReveal(Config.getUserDataMlroUsername(), Config.getUserDataMlroPassword(), 3);
                 break;
-            case "sepa l1 investigator":
-                loginPage.loginToNetReveal("qa_wf_l1_investigator",
-                        "Password123!", 3);
+            case "tss l1 investigator ee group":
+                loginPage.loginToNetReveal(Config.getUserDataTssL1InvestigatorEeGroupUsername(),
+                        Config.getUserDataTssL1InvestigatorEeGroupPassword(), 3);
                 break;
-            case "sepa l1 investigator rr":
-                loginPage.loginToNetReveal("qa_wf_l1_investigator_rr",
-                        "Password123!", 3);
+            case "tss l1 investigator ee group rr":
+                loginPage.loginToNetReveal(Config.getUserDataTssL1InvestigatorEeGroupRrUsername(),
+                        Config.getUserDataTssL1InvestigatorEeGroupRrPassword(), 3);
                 break;
-            case "sepa l1 trainee":
-                loginPage.loginToNetReveal("qa_wf_l1_trainee",
-                        "Password123!", 3);
+            case "tss l1 trainee ee group":
+                loginPage.loginToNetReveal(Config.getUserDataTssL1TraineeEeGroupUsername(),
+                        Config.getUserDataTssL1TraineeEeGroupPassword(), 3);
                 break;
-            case "sepa l1 trainee rr":
-                loginPage.loginToNetReveal("qa_wf_l1_trainee_rr",
-                        "Password123!", 3);
+            case "tss l1 trainee ee group rr":
+                loginPage.loginToNetReveal(Config.getUserDataTssL1TraineeEeGroupRrUsername(),
+                        Config.getUserDataTssL1TraineeEeGroupRrPassword(), 3);
                 break;
-            case "sepa l2 investigator":
-                loginPage.loginToNetReveal("qa_wf_l2_investigator",
-                        "Password123!", 3);
+            case "tss l2 investigator ee group":
+                loginPage.loginToNetReveal(Config.getUserDataTssL2InvestigatorEeGroupUsername(),
+                        Config.getUserDataTssL2InvestigatorEeGroupPassword(), 3);
                 break;
-            case "sepa l2 investigator rr":
-                loginPage.loginToNetReveal("qa_wf_l2_investigator_rr",
-                        "Password123!", 3);
+            case "sepa l2 investigator ee group rr":
+                loginPage.loginToNetReveal(Config.getUserDataTssL2InvestigatorEeGroupRrUsername(),
+                        Config.getUserDataTssL2InvestigatorEeGroupRrPassword(), 3);
                 break;
-            case "sepa l2 trainee":
-                loginPage.loginToNetReveal("qa_wf_l2_trainee",
-                        "Password123!", 3);
+            case "tss l2 trainee ee group":
+                loginPage.loginToNetReveal(Config.getUserDataTssL2TraineeEeGroupUsername(),
+                        Config.getUserDataTssL2TraineeEeGroupPassword(), 3);
                 break;
-            case "sepa l2 trainee rr":
-                loginPage.loginToNetReveal("qa_wf_l2_trainee_rr",
-                        "Password123!", 3);
+            case "tss l2 trainee ee group rr":
+                loginPage.loginToNetReveal(Config.getUserDataTssL2TraineeEeGroupRrUsername(),
+                        Config.getUserDataTssL2TraineeEeGroupRrPassword(), 3);
                 break;
-            case "sepa l3 sanction investigator":
-                loginPage.loginToNetReveal("qa_wf_l3_sanction_investigator",
-                        "Password123!", 3);
+            case "tss l3 sanction investigator ee group":
+                loginPage.loginToNetReveal(Config.getUserDataTssL3SanctionInvestigatorEeGroupUsername(),
+                        Config.getUserDataTssL3SanctionInvestigatorEeGroupPassword(), 3);
                 break;
-            case "sepa l3 sanction investigator rr":
-                loginPage.loginToNetReveal("qa_wf_l3_sanction_investigator_rr",
-                        "Password123!", 3);
+            case "tss l3 sanction investigator ee group rr":
+                loginPage.loginToNetReveal(Config.getUserDataTssL3SanctionInvestigatorEeGroupRrUsername(),
+                        Config.getUserDataTssL3SanctionInvestigatorEeGroupRrPassword(), 3);
                 break;
-            case "sepa l3 sanction trainee":
-                loginPage.loginToNetReveal("qa_wf_l3_sanction_trainee",
-                        "Password123!", 3);
+            case "tss l3 sanction trainee ee group":
+                loginPage.loginToNetReveal(Config.getUserDataTssL3SanctionTraineeEeGroupUsername(),
+                        Config.getUserDataTssL3SanctionTraineeEeGroupPassword(), 3);
                 break;
-            case "sepa l3 sanction trainee rr":
-                loginPage.loginToNetReveal("qa_wf_l3_sanction_trainee_rr",
-                        "Password123!", 3);
+            case "tss l3 sanction trainee ee group rr":
+                loginPage.loginToNetReveal(Config.getUserDataTssL3SanctionTraineeEeGroupRrUsername(),
+                        Config.getUserDataTssL3SanctionTraineeEeGroupRrPassword(), 3);
                 break;
-            case "sepa l3 fraud investigator":
-                loginPage.loginToNetReveal("qa_wf_l3_fraud_investigator",
-                        "Password123!", 3);
+            case "tss l3 fraud investigator ee group":
+                loginPage.loginToNetReveal(Config.getUserDataTssL3FraudInvestigatorEeGroupUsername(),
+                        Config.getUserDataTssL3FraudInvestigatorEeGroupPassword(), 3);
                 break;
-            case "sepa l3 fraud investigator rr":
-                loginPage.loginToNetReveal("qa_wf_l3_fraud_investigator_rr",
-                        "Password123!", 3);
+            case "sepa l3 fraud investigator ee group rr":
+                loginPage.loginToNetReveal(Config.getUserDataTssL3FraudInvestigatorEeGroupRrUsername(),
+                        Config.getUserDataTssL3FraudInvestigatorEeGroupRrPassword(), 3);
                 break;
-            case "sepa l3 fraud trainee":
-                loginPage.loginToNetReveal("qa_wf_l3_fraud_trainee",
-                        "Password123!", 3);
+            case "tss l3 fraud trainee ee group":
+                loginPage.loginToNetReveal(Config.getUserDataTssL3FraudTraineeEeGroupUsername(),
+                        Config.getUserDataTssL3FraudTraineeEeGroupPassword(), 3);
                 break;
-            case "sepa l3 fraud trainee rr":
-                loginPage.loginToNetReveal("qa_wf_l3_fraud_trainee_rr",
-                        "Password123!", 3);
+            case "tss l3 fraud trainee ee group rr":
+                loginPage.loginToNetReveal(Config.getUserDataTssL3FraudTraineeEeGroupRrUsername(),
+                        Config.getUserDataTssL3FraudTraineeEeGroupRrPassword(), 3);
                 break;
             default:
                 loginPage.loginToNetReveal(userName.toLowerCase(),
