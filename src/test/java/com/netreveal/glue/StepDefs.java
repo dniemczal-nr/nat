@@ -4388,7 +4388,6 @@ public class StepDefs {
     public void iProvideFollowingValuesToDatasourceFieldsSectionOnAdHocLookupScreen(DataTable dataTable) {
         Map<String, String> dataSourceFields = dataTable.asMap(String.class, String.class);
         adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
-        dataSourceFields.forEach((k, v) -> System.out.println("Key: " + k + ", Value: " + v));
         dataSourceFields.forEach((k, v) -> adHocLookupPage.insertValuesIntoDataSourceFields(k, v));
     }
 
@@ -4402,5 +4401,14 @@ public class StepDefs {
     public void iProcessValuesWithStoringAlertsOnAdHocLookupScreen() {
         adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
         adHocLookupPage.selectToStoreAlertsAndPerform();
+    }
+
+    @Then("^I assert that alerts from following Units are available only in 'L3' statuses$")
+    public void iAssertThatAlertsFromFollowingUnitsAreAvailableOnlyInLStatuses(DataTable dataTable) {
+        Queries queries = new Queries();
+        List <String> units = dataTable.asList(String.class);
+        for (String unit : units) {
+            assertThat(queries.getNumberOfAlertsWithGivenUnitWithoutL3Status(unit)).isEqualTo(0);
+        }
     }
 }
