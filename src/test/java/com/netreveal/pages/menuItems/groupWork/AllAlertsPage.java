@@ -731,4 +731,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForElementVisibility(firstAlertIdentifierInAlertsTable);
         scenarioDataContainer.putValue(alertId, firstAlertIdentifierInAlertsTable.getText());
     }
+
+    public void openAlertInRow(int rowNumber) {
+        waits.waitForElementVisibility(alertsTable);
+        waits.waitForElementToBeClickableAndClick(alertsTable.findElement(By.xpath(".//tr[" + rowNumber
+                + "]//td[3]/a")));
+    }
 }

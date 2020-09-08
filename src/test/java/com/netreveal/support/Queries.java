@@ -378,7 +378,6 @@ public class Queries {
             ResultSet rset = stmt.executeQuery();
             while (rset.next()) {
                 alertStatus = rset.getString("NAME");
-                System.out.println("Alerts in desired status: " + alertStatus);
             }
         }
         return alertStatus;

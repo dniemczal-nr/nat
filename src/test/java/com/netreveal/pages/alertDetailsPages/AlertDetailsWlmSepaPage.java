@@ -209,4 +209,13 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
     public String getOriginallyBlockedPaymentMessage() {
         return originallyBlockedPaymentMessage.getText();
     }
+
+    public List<String> getListOfOutcomes() {
+        openTab("All Matches");
+        waits.waitForElementVisibility(allMatchesTable);
+        List<String> listOfOutcomes = allMatchesTable.findElements(
+                By.xpath(".//td[@class=' MATCH_OUTCOME'][text()=not(*)]"))
+                .stream().map(WebElement::getText).collect(Collectors.toList());
+        return listOfOutcomes;
+    }
 }

@@ -4406,9 +4406,55 @@ public class StepDefs {
     @Then("^I assert that alerts from following Units are available only in 'L3' statuses$")
     public void iAssertThatAlertsFromFollowingUnitsAreAvailableOnlyInLStatuses(DataTable dataTable) {
         Queries queries = new Queries();
-        List <String> units = dataTable.asList(String.class);
+        List<String> units = dataTable.asList(String.class);
         for (String unit : units) {
             assertThat(queries.getNumberOfAlertsWithGivenUnitWithoutL3Status(unit)).isEqualTo(0);
         }
+    }
+
+    @When("^I store ID of the \"(.*)\" st/nd/rd/th created alert on Ad hoc Lookup screen$")
+    public void iStoreIdOfTheStNdRdThCreatedAlertOnAdHocLookupScreen(int rowNum) {
+        adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
+        adHocLookupPage.storeIdOfCreatedAlertByListOrder(rowNum);
+    }
+
+    @Then("^I assert that at least one alert was created on Ad hoc Lookup screen$")
+    public void iAssertThatAtLeastOneAlertWasCreatedOnAdHocLookupScreen() {
+        adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
+        assertThat(adHocLookupPage.getNumberOfCreatedAlerts()).isGreaterThan(0);
+    }
+
+    @Then("^I assert that alert with already stored ID is in status \"(.*)\"$")
+    public void iAssertThatAlertWithAlreadyStoredIDIsInStatus(String status) throws Exception {
+        Queries queries = new Queries();
+        adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
+        await()
+                .atMost(60, TimeUnit.SECONDS)
+                .pollDelay(1, TimeUnit.SECONDS)
+                .pollInterval(5, TimeUnit.SECONDS)
+                .until(() -> queries.getAlertsStatusByAlertIdentifier(adHocLookupPage.scenarioDataContainer
+                        .getValue(alertId)).equals(status));
+        assertThat(queries.getAlertsStatusByAlertIdentifier(adHocLookupPage.scenarioDataContainer.getValue(alertId)))
+                .isEqualTo(status);
+    }
+
+    @When("^I filter the search results by stored alert ID on All Alerts screen$")
+    public void iFilterTheSearchResultsByStoredAlertIdOnAllAlertsScreen() throws Exception {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        Utils utils = new Utils();
+        utils.filterResultsByColumnAndValue("Alert Identifier",
+                allAlertsPage.scenarioDataContainer.getValue(alertId));
+    }
+
+    @When("^I open alert in the \"(.*)\" row on by clicking on its ID on All Alerts screen$")
+    public void iOpenAlertInTheRowOnByClickingOnItsIdOnAllAlertsScreen(int rowNumber) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.openAlertInRow(rowNumber);
+    }
+
+    @Then("^I assert that match outcomes are empty on WLM SEPA Alert Details screen$")
+    public void iAssertThatMatchOutcomesAreEmptyOnWlmSepaAlertDetailsScreen() {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        assertThat(alertDetailsWlmSepaPage.getListOfOutcomes()).isEmpty();
     }
 }
