@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@AML_ALERT_WORKFLOW_ACTION_02_WITHOUT_PERMISSION" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@AML_ALERT_WORKFLOW_ACTION_02" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity
@@ -18,7 +18,8 @@ Feature: Create an Alert - Workflow 02
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Alert"
     And I choose group: "Officer", fill description: "An alert description" and score: "1"
-    And I see successfully created or assigned Manual Alert with alert ID, status: "Assigned" and description on Manual Alert Details screen
+    Then I see successfully created or assigned Manual Alert with alert ID, status: "Assigned" and description on Manual Alert Details screen
+    And I click homepage button on Alert Details Page
 
     Examples:
       | user                           |

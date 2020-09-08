@@ -90,6 +90,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//img[contains(@alt,'Back')]")
     private WebElement backButton;
 
+    @FindBy(xpath = "//img[contains(@alt,'Home')]")
+    private WebElement homePageButton;
+
     @FindBy(xpath = "//span[contains(@id,'AlertTasks_NewTask')]")
     private WebElement newTaskButton;
 
@@ -542,6 +545,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void clickBackButton() {
         waits.waitForElementToBeClickableAndClick(backButton);
+    }
+
+    public void clickHomepageButton() {
+        waits.waitForElementToBeClickableAndClick(homePageButton);
     }
 
     public boolean isAppropriateAssignmentPresentInOpenAMLAlertsTab(String assignment) throws InterruptedException {

@@ -140,4 +140,10 @@ public class AlertStepDefs {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.clickLinkEmployeeToCurrentCaseIcon();
     }
+
+    @When("^I click homepage button on Alert Details Page$")
+    public void iClickHomepageButtonOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickHomepageButton();
+    }
 }
