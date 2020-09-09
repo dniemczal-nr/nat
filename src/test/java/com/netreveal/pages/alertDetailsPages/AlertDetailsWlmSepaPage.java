@@ -1,10 +1,12 @@
 package com.netreveal.pages.alertDetailsPages;
 
+import com.netreveal.support.Utils;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSepaPage> {
@@ -70,6 +72,9 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
     @FindBy(xpath = "//div[contains(@id,'outerSection') and contains (@id,'CPL_TransactionRecord')]"
             + "//span[@class='pairRight fieldspan_NORDWLM__CPL_InfoMassage noLabel ']")
     private WebElement originallyBlockedPaymentMessage;
+
+    @FindBy(xpath = "//table[contains(@id, 'AuditLog') and ('listTable')]/tbody")
+    private WebElement auditLogTableBody;
 
     public static AlertDetailsWlmSepaPage initAlertDetailsWlmSepaPage() {
         return new AlertDetailsWlmSepaPage().get();
@@ -213,9 +218,25 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
     public List<String> getListOfOutcomes() {
         openTab("All Matches");
         waits.waitForElementVisibility(allMatchesTable);
-        List<String> listOfOutcomes = allMatchesTable.findElements(
+        return allMatchesTable.findElements(
                 By.xpath(".//td[@class=' MATCH_OUTCOME'][text()=not(*)]"))
                 .stream().map(WebElement::getText).collect(Collectors.toList());
-        return listOfOutcomes;
+    }
+
+    public List<Map<String, String>> getCommonRowsInAuditLogTable(List<Map<String, String>> expected) {
+        openTab("Audit Log");
+        waitForTabContentToLoad();
+        waits.waitForElementVisibility(auditLogTableBody);
+        List<Map<String, String>> matchesTable = Utils.getMapsFromTable(auditLogTableBody,
+                auditLogTableBody.findElement(By.xpath(".//tr[contains(@id, 'Header')]")));
+        return utils.getCommonRowsFromTwoMapLists(matchesTable, expected);
+    }
+
+    private void waitForTabContentToLoad() {
+        String tableProcessing = "//div[contains(@class, 'screenCellContent') and @style ='opacity: 1;']";
+        try {
+            waits.waitForElementVisibility(By.xpath(tableProcessing), 5);
+        } catch (Exception ignored) {
+        }
     }
 }
