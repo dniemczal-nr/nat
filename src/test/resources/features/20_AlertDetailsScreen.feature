@@ -1881,7 +1881,7 @@ Feature: 20 Alert Details Screen
       | TSS L3 Fraud Investigator EE group    | L3 Awaiting Information | L3 Information Received | tss_g_sanc_ent_bic6 | Sanctions  | On     |
       | TSS L3 Fraud Investigator EE group    | L3 Awaiting Information | L3 Information Received | tss_g_fraud_iban    | Fraud      | On     |
       | TSS L3 Sanction Trainee EE group      | L3 Awaiting Information | L3 Information Received | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L3 Fraud Trainee EE group         | L3 Awaiting Information | L3 Information Received | tss_g_fraud_iban    | Fraud      | On     | ł
+      | TSS L3 Fraud Trainee EE group         | L3 Awaiting Information | L3 Information Received | tss_g_fraud_iban    | Fraud      | On     |
 
   @ignore
   @20-39
