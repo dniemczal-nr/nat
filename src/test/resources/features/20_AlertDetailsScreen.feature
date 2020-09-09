@@ -2285,8 +2285,6 @@ Feature: 20 Alert Details Screen
   @Negative
   @ActionBlock
   @NotChangingStatus
-  @EBE000320-1823
-  @EBE000320-1619
   Scenario Outline: 20-46 Verify that a user with the <User Role> role cannot perform the <Action> action from the <Status Before> status on level 3 (4-eyes: <4-eyes>)
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -2306,6 +2304,8 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
+  @EBE000320-1823
+  @EBE000320-1619
     Examples:
       | User Role                     | Action  | Status Before           | Check Reason        | 4-eyes |
       | SEPA L3 Sanction Trainee      | Release | L3 Pending              | tss_g_sanc_ent_bic6 | Off    |
@@ -3138,3 +3138,93 @@ Feature: 20 Alert Details Screen
     Examples:
       | Request message             | Requestor's comment | View               | IBAN        |
       | cplReqestsTestMessage02.xml | autoTest_cplAlert02 | Watch List Manager | XXXASDASDFG |
+
+  @ignore
+  @20-63
+  @P2
+  @WLM
+  @Sepa
+  @Permissions
+  @TssLevel3
+  @Workflows
+  @WorkflowLevel3
+  @Positive
+  @ChangingStatus
+  @EBE000320-1620
+  Scenario Outline: 20-63 Verify that a user with the <User Role> role can perform the <Action> action on level 3 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
+    When I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                  |
+      | Created Between (From) | 01/01/2018             |
+      | Type/Sub-Type          | Filtering Transactions |
+      | Data Source            | SWIFT_MX               |
+      | Active/Inactive        | Active                 |
+      | Status                 | <Status Before>        |
+    And I filter results by "Detection Check" column with "<Detection Check>" value
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I provide outcome "<Outcome>" for all matches
+    And I perform the "<Action>" key action on the WLM RT Alert Details screen
+    And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
+    Then I assert that the alert workflow status is "<Status After>" on the WLM RT Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | User Role                            | Detection Check | Status Before           | Action                          | Status After            | Outcome             |
+      | L3 Investigator Nordea Bank London   | sanction        | L3 Pending              | Request Transaction Information | L3 Awaiting Information | Request Information |
+      | L3 Investigator Nordea Bank London   | sanction        | L3 Pending              | Cancel                          | L3 Canceled             | Cancel              |
+      | L3 Investigator Nordea Bank London   | sanction        | L3 Pending              | Freeze                          | L3 Frozen               | Freeze              |
+      | L3 Investigator Nordea Bank London   | sanction        | L3 Awaiting Advice      | Advice Received                 | L3 Advice Received      | Request Advice      |
+      | L3 Investigator Nordea Bank London   | fraud           | L3 Pending              | Request Review                  | L3 Review Requested     | Cancel              |
+      | L3 Investigator Nordea Bank London   | fraud           | L3 Pending              | Request Advice                  | L3 Awaiting Advice      | Request Advice      |
+      | L3 Investigator Nordea Bank London   | fraud           | L3 Pending              | Release                         | L3 Released             | Pass                |
+      | L3 Investigator Nordea Bank London   | fraud           | L3 Pending              | Seize                           | L3 Seized               | Seize               |
+      | L3 Investigator Nordea Bank London   | fraud           | L3 Awaiting Information | Info Received                   | L3 Information Received | Request Information |
+
+      | L3 Investigator Nordea Bank Shanghai | sanction        | L3 Pending              | Freeze                          | L3 Frozen               | Freeze              |
+      | L3 Investigator Nordea Bank Shanghai | sanction        | L3 Pending              | Request Review                  | L3 Review Requested     | Cancel              |
+      | L3 Investigator Nordea Bank Shanghai | sanction        | L3 Pending              | Request Advice                  | L3 Awaiting Advice      | Request Advice      |
+      | L3 Investigator Nordea Bank Shanghai | sanction        | L3 Pending              | Release                         | L3 Released             | Pass                |
+      | L3 Investigator Nordea Bank Shanghai | sanction        | L3 Awaiting Information | Info Received                   | L3 Information Received | Request Information |
+      | L3 Investigator Nordea Bank Shanghai | fraud           | L3 Awaiting Advice      | Advice Received                 | L3 Advice Received      | Request Advice      |
+      | L3 Investigator Nordea Bank Shanghai | fraud           | L3 Pending              | Seize                           | L3 Seized               | Seize               |
+      | L3 Investigator Nordea Bank Shanghai | fraud           | L3 Pending              | Request Transaction Information | L3 Awaiting Information | Request Information |
+      | L3 Investigator Nordea Bank Shanghai | fraud           | L3 Pending              | Cancel                          | L3 Canceled             | Cancel              |
+
+  @ignore
+  @20-64
+  @P2
+  @WLM
+  @Sepa
+  @Permissions
+  @TssLevel3
+  @Workflows
+  @WorkflowLevel3
+  @Positive
+  @ChangingStatus
+  @EBE000320-1620
+  Scenario Outline: 20-64 Verify that a user with the <User Role> role can perform the Confirm Review action on level 3 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
+    When I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                  |
+      | Created Between (From) | 01/01/2018             |
+      | Type/Sub-Type          | Filtering Transactions |
+      | Data Source            | SWIFT_MX               |
+      | Active/Inactive        | Active                 |
+      | Status                 | L3 Review Requested    |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I confirm the review if the alert is in the Review Requested status on the WLM RT Alert Details screen
+    Then I assert that the alert workflow status is "<Status>" on the WLM RT Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | User Role                            |
+      | L3 Investigator Nordea Bank London   |
+      | L3 Investigator Nordea Bank Shanghai |

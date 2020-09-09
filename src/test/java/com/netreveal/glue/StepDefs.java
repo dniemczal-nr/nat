@@ -4424,8 +4424,8 @@ public class StepDefs {
         assertThat(adHocLookupPage.getNumberOfCreatedAlerts()).isGreaterThan(0);
     }
 
-    @Then("^I assert that alert with already stored ID is in status \"(.*)\"$")
-    public void iAssertThatAlertWithAlreadyStoredIDIsInStatus(String status) throws Exception {
+    @Then("^I assert that alert with already stored ID is in status \"(.*)\" in the database$")
+    public void iAssertThatAlertWithAlreadyStoredIDIsInStatusInTheDatabase(String status) throws Exception {
         Queries queries = new Queries();
         adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
         await()

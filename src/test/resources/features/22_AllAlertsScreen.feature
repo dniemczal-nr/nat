@@ -36,6 +36,8 @@ Feature: 22 All Alerts Screen
     And I am on Main Menu
     And I log out
 
+    And I assert that I can't see any alerts in Matching Alerts section on All Alerts screen
+
 #  @EBE000320-625
 #    Examples:
 #      | User Role             | Actions                  | View |
@@ -145,10 +147,10 @@ Feature: 22 All Alerts Screen
       | Group CRO Role | Escalated |      | AML           |
   @EBE000320-2288
     Examples:
-      | User Role     | Status       | View               | Type/Sub-Type |
-      | CPL Requestor | L1 New       | Watch List Manager | WLM           |
-      | CPL Requestor | L2 Pending   | Watch List Manager | WLM           |
-      | CPL Requestor | L3 Pending   | Watch List Manager | WLM           |
+      | User Role     | Status     | View               | Type/Sub-Type |
+      | CPL Requestor | L1 New     | Watch List Manager | WLM           |
+      | CPL Requestor | L2 Pending | Watch List Manager | WLM           |
+      | CPL Requestor | L3 Pending | Watch List Manager | WLM           |
 
   @ignore
   @22-4
@@ -1604,3 +1606,40 @@ Feature: 22 All Alerts Screen
       | Inactive        | L3 Cancelled            |
       | Inactive        | L3 Frozen               |
       | Inactive        | L3 Seized               |
+
+  @ignore
+  @22-32
+  @WLM
+  @Permissions
+  @Visibility
+  @SanctionsView
+  @FraudView
+  @Positive
+  @Functional
+  @Regression
+  @NetReveal
+  @P2
+  Scenario Outline: 22-32 Verify that logged user with <User Role> has access only to alerts in <Organization Unit> organization units
+    When I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "<Watch List Manager>"
+    Then I assert that the following values are present in the Organization Unit dropdown on the All Alerts screen:
+      | <Organization Unit> |
+    And I am on Main Menu
+    And I log out
+
+  @EBE000320-1628
+    Examples:
+      | User Role                                    | Organization Unit           |
+      | L3 Sanction Investigator Nordea Bank Sweden  | Nordea Bank Sweden, Shared  |
+      | L3 Fraud Investigator Nordea Bank Sweden     | Nordea Bank Sweden, Shared  |
+      | L3 Trainee Nordea Bank Sweden                | Nordea Bank Sweden, Shared  |
+
+      | L3 Sanction Investigator Nordea Bank Denmark | Nordea Bank Denmark, Shared |
+      | L3 Fraud Investigator Nordea Bank Denmark    | Nordea Bank Denmark, Shared |
+      | L3 Trainee Nordea Bank Denmark               | Nordea Bank Denmark, Shared |
+
+      | L3 Sanction Investigator Nordea Bank Finland | Nordea Bank Finland, Shared |
+      | L3 Fraud Investigator Nordea Bank Finland    | Nordea Bank Finland, Shared |
+      | L3 Trainee Nordea Bank Finland               | Nordea Bank Finland, Shared |
