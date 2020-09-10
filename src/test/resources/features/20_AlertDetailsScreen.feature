@@ -3167,7 +3167,7 @@ Feature: 20 Alert Details Screen
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide outcome "<Outcome>" for all matches
     And I perform the "<Action>" key action on the WLM RT Alert Details screen
-    And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
+    And I add a comment and select the Stay on this alert and Don't Send Email options on the EIM Action Comment screen
     Then I assert that the alert workflow status is "<Status After>" on the WLM RT Alert Details screen
     And I am on Main Menu
     And I log out

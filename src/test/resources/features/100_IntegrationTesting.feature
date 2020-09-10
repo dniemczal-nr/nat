@@ -24,7 +24,7 @@ Feature: 100 Integration Testing
     And I change Data Source to "SWIFT_MX" on Ad hoc Lookup screen
     And I provide following values to Datasource fields section on Ad hoc Lookup screen
       | organisation | <Organization Unit> |
-      | debtor_name  | Robert Mugabe       |
+      | <DS Field>   | <DS Value>          |
     And I process values with storing alerts on Ad hoc Lookup screen
     Then I assert that I do not see any error or warning message
     And I assert that at least one alert was created on Ad hoc Lookup screen
@@ -33,14 +33,15 @@ Feature: 100 Integration Testing
     And I am on Main Menu
     And I log out
     And I log into NetReveal as "<User Role>"
+    And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value      |
-      | Created Between (From) | 01/01/2018 |
-      | Type/Sub-Type          | WLM        |
-      | Data Source            | SWIFT_MX   |
-      | Active/Inactive        | Active     |
-      | Organization Unit      | <Org Unit> |
+      | field                  | value               |
+      | Created Between (From) | 01/01/2018          |
+      | Data Source            | SWIFT_MX            |
+      | Active/Inactive        | Active              |
+      | Organization Unit      | <Organization Unit> |
     And I filter the search results by stored alert ID on All Alerts screen
     And I open alert in the "1" row on by clicking on its ID on All Alerts screen
     Then I assert that match outcomes are empty on WLM SEPA Alert Details screen
@@ -51,8 +52,8 @@ Feature: 100 Integration Testing
     And I log out
 
     Examples:
-      | User Role                            | Organization Unit    |
-      | L3 Investigator Nordea Bank London   | Nordea Bank London   |
-      | L3 Trainee Nordea Bank London        | Nordea Bank London   |
-      | L3 Investigator Nordea Bank Shanghai | Nordea Bank Shanghai |
-      | L3 Trainee Nordea Bank Shanghai      | Nordea Bank Shanghai |
+      | User Role                            | Organization Unit    | DS Field         | DS Value          |
+      | L3 Investigator Nordea Bank London   | Nordea Bank London   | debtor_name      | Robert Mugabe     |
+      | L3 Trainee Nordea Bank London        | Nordea Bank London   | creditor_account | US991111200000001 |
+      | L3 Investigator Nordea Bank Shanghai | Nordea Bank Shanghai | debtor_name      | Robert Mugabe     |
+      | L3 Trainee Nordea Bank Shanghai      | Nordea Bank Shanghai | creditor_account | US991111200000001 |

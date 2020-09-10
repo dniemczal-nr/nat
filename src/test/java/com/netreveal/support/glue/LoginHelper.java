@@ -254,43 +254,43 @@ public class LoginHelper {
             case "cpl administrator":
                 loginPage.loginToNetReveal("QA_cpl_administrator");
                 break;
-            case "L3 Investigator Nordea Bank London":
+            case "l3 investigator nordea bank london":
                 loginPage.loginToNetReveal("qa_l3_investigator_gb");
                 break;
-            case "L3 Trainee Nordea Bank London":
+            case "l3 trainee nordea bank london":
                 loginPage.loginToNetReveal("qa_l3_trainee_gb");
                 break;
-            case "L3 Investigator Nordea Bank Shanghai":
+            case "l3 investigator nordea bank shanghai":
                 loginPage.loginToNetReveal("qa_l3_investigator_cn");
                 break;
-            case "L3 Trainee Nordea Bank Shanghai":
+            case "l3 trainee nordea bank shanghai":
                 loginPage.loginToNetReveal("qa_l3_trainee_cn");
                 break;
-            case "L3 Sanction Investigator Nordea Bank Sweden":
+            case "l3 sanction investigator nordea bank sweden":
                 loginPage.loginToNetReveal("qa_l3_s_investigator_se");
                 break;
-            case "L3 Fraud Investigator Nordea Bank Sweden":
+            case "l3 fraud investigator nordea bank sweden":
                 loginPage.loginToNetReveal("qa_l3_f_investigator_se");
                 break;
-            case "L3 Trainee Nordea Bank Sweden":
+            case "l3 trainee nordea bank sweden":
                 loginPage.loginToNetReveal("qa_l3_trainee_se");
                 break;
-            case "L3 Sanction Investigator Nordea Bank Denmark":
+            case "l3 sanction investigator nordea bank denmark":
                 loginPage.loginToNetReveal("qa_l3_s_investigator_dk");
                 break;
-            case "L3 Fraud Investigator Nordea Bank Denmark":
+            case "l3 fraud investigator nordea bank denmark":
                 loginPage.loginToNetReveal("qa_l3_f_investigator_dk");
                 break;
-            case "L3 Trainee Nordea Bank Denmark":
+            case "l3 trainee nordea bank denmark":
                 loginPage.loginToNetReveal("qa_l3_trainee_dk");
                 break;
-            case "L3 Sanction Investigator Nordea Bank Finland":
+            case "l3 sanction investigator nordea bank finland":
                 loginPage.loginToNetReveal("qa_l3_s_investigator_fi");
                 break;
-            case "L3 Fraud Investigator Nordea Bank Finland":
+            case "l3 fraud investigator nordea bank finland":
                 loginPage.loginToNetReveal("qa_l3_f_investigator_fi");
                 break;
-            case "L3 Trainee Nordea Bank Finland":
+            case "l3 trainee nordea bank finland":
                 loginPage.loginToNetReveal("qa_l3_trainee_fi");
                 break;
             default:
