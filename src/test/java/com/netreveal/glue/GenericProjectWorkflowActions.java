@@ -1,4 +1,4 @@
-package com.netreveal.generic;
+package com.netreveal.glue;
 
 import com.frameworkium.core.ui.pages.BasePage;
 import io.cucumber.java.en.When;
@@ -7,7 +7,7 @@ import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.List;
 
-public class ProjectWorkflowActions extends BasePage<ProjectWorkflowActions> {
+public class GenericProjectWorkflowActions extends BasePage<GenericProjectWorkflowActions> {
 
     private GenericStepDefs genericStep;
 
@@ -15,7 +15,7 @@ public class ProjectWorkflowActions extends BasePage<ProjectWorkflowActions> {
 
     private final List<String> projectActionsList = new LinkedList<>(Arrays.asList(confirm));
 
-    public ProjectWorkflowActions(GenericStepDefs genericStep) {
+    public GenericProjectWorkflowActions(GenericStepDefs genericStep) {
         this.genericStep = genericStep;
     }
 

@@ -1,6 +1,10 @@
-package com.netreveal.generic;
+package com.netreveal.glue;
 
 import com.frameworkium.core.ui.pages.BasePage;
+import com.netreveal.generic.Generic;
+import com.netreveal.generic.Utils;
+import com.netreveal.support.DatabaseConnection;
+import com.netreveal.support.Queries;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -27,12 +31,12 @@ import static com.google.common.truth.Truth.assertThat;
 public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public Utils utils;
     private Generic generic;
-    private ProjectWorkflowActions projectWorkflowActions;
+    private GenericProjectWorkflowActions genericProjectWorkflowActions;
 
     public GenericStepDefs(Utils utils) {
         this.utils = utils;
         this.generic = new Generic(utils);
-        this.projectWorkflowActions = new ProjectWorkflowActions(this);
+        this.genericProjectWorkflowActions = new GenericProjectWorkflowActions(this);
         driver.manage().timeouts().pageLoadTimeout(10, TimeUnit.MINUTES);
     }
 
@@ -453,7 +457,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             assignTo = utils.getVariable("LOGGED_USER_FULLNAME");
         }
 
-        if (!projectWorkflowActions.checkIfActionIsProjectSpecific(actionName)) {
+        if (!genericProjectWorkflowActions.checkIfActionIsProjectSpecific(actionName)) {
             if (comment.isEmpty()) {
                 comment = "AT Comment";
             }
@@ -504,7 +508,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 }
             }
         } else {
-            projectWorkflowActions.iRunWorkflowActionWithReasonAndComment(actionName, reason, comment);
+            genericProjectWorkflowActions.iRunWorkflowActionWithReasonAndComment(actionName, reason, comment);
         }
     }
 

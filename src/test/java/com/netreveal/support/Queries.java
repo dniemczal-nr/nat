@@ -1,23 +1,41 @@
 package com.netreveal.support;
 
-import org.apache.tika.io.IOUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.io.IOException;
 import java.io.InputStream;
-
-import static com.util.Constants.sQueriesPath;
+import java.sql.SQLException;
+import java.util.Properties;
 
 public class Queries {
 
-    public static String getQuery(String name) {
-        InputStream stream = null;
-        try {
-            stream = Queries.class.getResourceAsStream(sQueriesPath + name + ".sql");
-            return IOUtils.toString(stream);
-        } catch (IOException e) {
-            throw new IllegalStateException(e);
-        } finally {
-            IOUtils.closeQuietly(stream);
+    protected static final Logger log = LoggerFactory.getLogger(Queries.class);
+    private static Properties props = new Properties();
+
+    public static Properties getQueries() throws SQLException, IOException {
+
+        InputStream is = Queries.class.getClassLoader().getResourceAsStream("queries.properties");
+
+        if (is == null) {
+            throw new SQLException("Unable to load property file: queries.propertie");
+        } else {
+            props.load(is);
         }
+
+        is = Queries.class.getClassLoader().getResourceAsStream("project_queries.properties");
+
+        if (is == null) {
+            log.info("File project_queries.properties was not found. Using only generic queries.");
+        } else {
+            props.load(is);
+        }
+
+        return props;
     }
+
+    public static String getQuery(String query) throws SQLException, IOException {
+        return getQueries().getProperty(query);
+    }
+
 }
