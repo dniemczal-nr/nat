@@ -9,7 +9,6 @@ import cucumber.api.java.en.When;
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.util.Config.getLoginURL;
-import static com.util.Config.getLogoutURL;
 
 public class StepDefs {
     private CommonNetRevealPage commonNetRevealPage;
