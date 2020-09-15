@@ -27,6 +27,6 @@ Feature: Permissions - 025 - Alert - Link Card(s) To New Alert
     And I log out using browser
 
     Examples:
-      | user                      |
-	  | L1_Supervisor             |
-	  | L1_Supervisor_external_CC |
+      | user                        |
+	  | isp l1 supervisor           |
+	  | l1 supervisor - external cc |
