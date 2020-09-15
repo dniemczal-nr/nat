@@ -3140,7 +3140,7 @@ Feature: 20 Alert Details Screen
       | cplReqestsTestMessage02.xml | autoTest_cplAlert02 | Watch List Manager | XXXASDASDFG |
 
   @ignore
-  @20-63
+  @20-69
   @P2
   @WLM
   @Sepa
@@ -3151,7 +3151,7 @@ Feature: 20 Alert Details Screen
   @Positive
   @ChangingStatus
   @EBE000320-1620
-  Scenario Outline: 20-63 Verify that a user with the <User Role> role can perform the <Action> action on level 3 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
+  Scenario Outline: 20-69 Verify that a user with the <User Role> role can perform the <Action> action on WLM alerts (<Status Before> -> <Status After>, <Detection Check>)
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -3161,6 +3161,7 @@ Feature: 20 Alert Details Screen
       | Created Between (From) | 01/01/2018             |
       | Type/Sub-Type          | Filtering Transactions |
       | Data Source            | SWIFT_MX               |
+      | Alert Source           | Real Time              |
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
     And I filter results by "Detection Check" column with "<Detection Check>" value
@@ -3175,7 +3176,7 @@ Feature: 20 Alert Details Screen
     Examples:
       | User Role                            | Detection Check | Status Before           | Action                          | Status After            | Outcome             |
       | L3 Investigator Nordea Bank London   | sanction        | L3 Pending              | Request Transaction Information | L3 Awaiting Information | Request Information |
-      | L3 Investigator Nordea Bank London   | sanction        | L3 Pending              | Cancel                          | L3 Canceled             | Cancel              |
+      | L3 Investigator Nordea Bank London   | sanction        | L3 Pending              | Cancel                          | L3 Cancelled            | Cancel              |
       | L3 Investigator Nordea Bank London   | sanction        | L3 Pending              | Freeze                          | L3 Frozen               | Freeze              |
       | L3 Investigator Nordea Bank London   | sanction        | L3 Awaiting Advice      | Advice Received                 | L3 Advice Received      | Request Advice      |
       | L3 Investigator Nordea Bank London   | fraud           | L3 Pending              | Request Review                  | L3 Review Requested     | Cancel              |
@@ -3192,10 +3193,10 @@ Feature: 20 Alert Details Screen
       | L3 Investigator Nordea Bank Shanghai | fraud           | L3 Awaiting Advice      | Advice Received                 | L3 Advice Received      | Request Advice      |
       | L3 Investigator Nordea Bank Shanghai | fraud           | L3 Pending              | Seize                           | L3 Seized               | Seize               |
       | L3 Investigator Nordea Bank Shanghai | fraud           | L3 Pending              | Request Transaction Information | L3 Awaiting Information | Request Information |
-      | L3 Investigator Nordea Bank Shanghai | fraud           | L3 Pending              | Cancel                          | L3 Canceled             | Cancel              |
+      | L3 Investigator Nordea Bank Shanghai | fraud           | L3 Pending              | Cancel                          | L3 Cancelled            | Cancel              |
 
   @ignore
-  @20-64
+  @20-70
   @P2
   @WLM
   @Sepa
@@ -3206,7 +3207,7 @@ Feature: 20 Alert Details Screen
   @Positive
   @ChangingStatus
   @EBE000320-1620
-  Scenario Outline: 20-64 Verify that a user with the <User Role> role can perform the Confirm Review action on level 3 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
+  Scenario Outline: 20-70 Verify that a user with the <User Role> role can perform the Confirm Review action on level 3 alert
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -3220,7 +3221,7 @@ Feature: 20 Alert Details Screen
       | Status                 | L3 Review Requested    |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I confirm the review if the alert is in the Review Requested status on the WLM RT Alert Details screen
-    Then I assert that the alert workflow status is "<Status>" on the WLM RT Alert Details screen
+    Then I assert that the alert workflow status is "L3 Review Requested" on the WLM RT Alert Details screen
     And I am on Main Menu
     And I log out
 
@@ -3228,3 +3229,60 @@ Feature: 20 Alert Details Screen
       | User Role                            |
       | L3 Investigator Nordea Bank London   |
       | L3 Investigator Nordea Bank Shanghai |
+
+  @ignore
+  @20-71
+  @P2
+  @WLM
+  @Sepa
+  @Permissions
+  @TssLevel3
+  @Workflows
+  @WorkflowLevel3
+  @Positive
+  @ChangingStatus
+  @InternationalOrgUnits
+  @EBE000320-1620
+  Scenario Outline: 20-71 Verify that new alerts from International Units are always set to status L3 Pending
+    When I open NetReveal Environment
+    And I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Watchlist Manager->Ad hoc Lookup"
+    And I change Data Source to "SWIFT_MX" on Ad hoc Lookup screen
+    And I provide following values to Datasource fields section on Ad hoc Lookup screen
+      | organisation | <Organization Unit> |
+      | <DS Field>   | <DS Value>          |
+    And I process values with storing alerts on Ad hoc Lookup screen
+    Then I assert that I do not see any error or warning message
+    And I assert that at least one alert was created on Ad hoc Lookup screen
+    When I store ID of the "1" st/nd/rd/th created alert on Ad hoc Lookup screen
+    Then I assert that alert with already stored ID is in status "L3 Pending" in the database
+    And I am on Main Menu
+    And I log out
+    And I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value               |
+      | Created Between (From) | 01/01/2018          |
+      | Data Source            | SWIFT_MX            |
+      | Active/Inactive        | Active              |
+      | Organization Unit      | <Organization Unit> |
+    And I filter the search results by stored alert ID on All Alerts screen
+    And I open alert in the "1" row on by clicking on its ID on All Alerts screen
+    Then I assert that match outcomes are empty on WLM SEPA Alert Details screen
+    And I assert that audit log contains entry with following data on WLM SEPA Alert Details Screen
+      | Comment                              | Performed By   | From Status | To Status  | Reason   |
+      | 'Automatic escalation to L3 Pending' | admin lastname | L1 New      | L3 Pending | Escalate |
+    And I assert that alerts from following Units are available only in 'L3' statuses in the database
+      | <Organization Unit> |
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | User Role                            | Organization Unit    | DS Field         | DS Value          |
+      | L3 Investigator Nordea Bank London   | Nordea Bank London   | debtor_name      | Robert Mugabe     |
+      | L3 Trainee Nordea Bank London        | Nordea Bank London   | creditor_account | US991111200000001 |
+      | L3 Investigator Nordea Bank Shanghai | Nordea Bank Shanghai | debtor_name      | Robert Mugabe     |
+      | L3 Trainee Nordea Bank Shanghai      | Nordea Bank Shanghai | creditor_account | US991111200000001 |

@@ -879,7 +879,7 @@ Feature: 22 All Alerts Screen
   @NetReveal
   @Permissions
   @P1
-  Scenario Outline: 22-23 Verify that <User> see only <Options> org units options on My Alerts screen
+  Scenario Outline: 22-23 Verify that <User> see only <Options> org units options on All Alerts screen
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -896,10 +896,27 @@ Feature: 22 All Alerts Screen
       | TSS L2 Trainee DK group                       | Nordea Bank Denmark,Shared                                   |
       | Sanctions Response Unit Investigator DK group | Nordea Bank Denmark,Shared                                   |
       | Fraud Response Unit Investigator DK group     | Nordea Bank Denmark,Shared                                   |
+
+  @EBE000320-1652
+  @EBE000320-1620
+    Examples:
+      | User                                          | Options                                                      |
       | TSS L3 Sanction Trainee DK group              | Nordea Bank Denmark,Shared                                   |
       | TSS L3 Fraud Trainee DK group                 | Nordea Bank Denmark,Shared                                   |
       | International Units Investigator GB group     | Nordea Bank London,Nordea Bank London - Wholesale,Shared     |
       | International Units Investigator CN group     | Nordea Bank Shanghai,Nordea Bank Shanghai - Wholesale,Shared |
+
+  @EBE000320-1620
+    Examples:
+      | User                                         | Options                    |
+      | L3 Sanction Investigator Nordea Bank Sweden  | Nordea Bank Sweden,Shared  |
+      | L3 Fraud Investigator Nordea Bank Sweden     | Nordea Bank Sweden,Shared  |
+      | L3 Trainee Nordea Bank Sweden                | Nordea Bank Sweden,Shared  |
+      | L3 Sanction Investigator Nordea Bank Denmark | Nordea Bank Denmark,Shared |
+      | L3 Fraud Investigator Nordea Bank Denmark    | Nordea Bank Denmark,Shared |
+      | L3 Sanction Investigator Nordea Bank Finland | Nordea Bank Finland,Shared |
+      | L3 Fraud Investigator Nordea Bank Finland    | Nordea Bank Finland,Shared |
+      | L3 Trainee Nordea Bank Finland               | Nordea Bank Finland,Shared |
 
   @ignore
   @22-24
@@ -912,7 +929,7 @@ Feature: 22 All Alerts Screen
   @Functional
   @NetReveal
   @P2
-  Scenario Outline:  22-24 Verify that All Alerts <View> view displays only active L3 alerts with a match against <Check> checks
+  Scenario Outline: 22-24 Verify that All Alerts <View> view displays only active L3 alerts with a match against <Check> checks
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -1606,40 +1623,3 @@ Feature: 22 All Alerts Screen
       | Inactive        | L3 Cancelled            |
       | Inactive        | L3 Frozen               |
       | Inactive        | L3 Seized               |
-
-  @ignore
-  @22-32
-  @WLM
-  @Permissions
-  @Visibility
-  @SanctionsView
-  @FraudView
-  @Positive
-  @Functional
-  @Regression
-  @NetReveal
-  @P2
-  Scenario Outline: 22-32 Verify that logged user with <User Role> has access only to alerts in <Organization Unit> organization units
-    When I log into NetReveal as "<User Role>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I switch All Alerts screen view to "<Watch List Manager>"
-    Then I assert that the following values are present in the Organization Unit dropdown on the All Alerts screen:
-      | <Organization Unit> |
-    And I am on Main Menu
-    And I log out
-
-  @EBE000320-1628
-    Examples:
-      | User Role                                    | Organization Unit           |
-      | L3 Sanction Investigator Nordea Bank Sweden  | Nordea Bank Sweden, Shared  |
-      | L3 Fraud Investigator Nordea Bank Sweden     | Nordea Bank Sweden, Shared  |
-      | L3 Trainee Nordea Bank Sweden                | Nordea Bank Sweden, Shared  |
-
-      | L3 Sanction Investigator Nordea Bank Denmark | Nordea Bank Denmark, Shared |
-      | L3 Fraud Investigator Nordea Bank Denmark    | Nordea Bank Denmark, Shared |
-      | L3 Trainee Nordea Bank Denmark               | Nordea Bank Denmark, Shared |
-
-      | L3 Sanction Investigator Nordea Bank Finland | Nordea Bank Finland, Shared |
-      | L3 Fraud Investigator Nordea Bank Finland    | Nordea Bank Finland, Shared |
-      | L3 Trainee Nordea Bank Finland               | Nordea Bank Finland, Shared |

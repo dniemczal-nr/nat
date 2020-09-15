@@ -98,7 +98,12 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
         return bottomKeyActionsSection.findElements(By.xpath(".//span"));
     }
 
-    public List<String> getListOfParsedFields() {
+    public List<String> getListOfParsedFieldKeys() {
+        return parsedFieldsSection.findElements(By.xpath(".//td[@class = 'map-table-key-cell']"))
+                .stream().map(WebElement::getText).collect(Collectors.toList());
+    }
+
+    public List<String> getListOfParsedFieldValues() {
         return parsedFieldsSection.findElements(By.xpath(".//td[@class = 'map-table-key-cell']"))
                 .stream().map(WebElement::getText).collect(Collectors.toList());
     }

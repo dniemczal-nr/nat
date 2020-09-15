@@ -161,6 +161,8 @@ public class StepDefs {
     public void iLogIntoNetRevealAs(String userName) {
         simpleSupport = new SimpleSupport();
         simpleSupport.getLoginHelper().loginAsUser(userName, loginPage);
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        assertThat(commonNetRevealPage.isWarningOrErrorMsgDisplayed()).isFalse();
     }
 
     @When("^I am on Main Menu")
@@ -1123,7 +1125,9 @@ public class StepDefs {
     public void iProvideOutcomeForAllMatches(String outcome) {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         alertDetailsPage.maximizeSection("All Matches");
-        new Utils().sortByColumnInOrder("Watchlist Entry ID", "asc");
+        Utils utils = new Utils();
+        utils.sortByColumnInOrder("Watchlist Entry ID", "asc");
+        utils.waitForTableProcessingToFinish();
         int numberOfMatches = alertDetailsPage.getNumberOfMatches();
         for (int i = 0; i < numberOfMatches; i++) {
             alertDetailsPage.pickWatchlistEntry(i);
@@ -1926,7 +1930,7 @@ public class StepDefs {
     @Then("^I assert that I do not see any error or warning message$")
     public void iAssertThatIDoNotSeeAnyErrorOrWarningMessage() {
         commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
-        assertThat(commonNetRevealPage.isWarningOrErrorMsgDisplayed());
+        assertThat(commonNetRevealPage.isWarningOrErrorMsgDisplayed()).isFalse();
     }
 
     @When("^I provide and submit a search criteria on My Cases screen:$")
@@ -3555,7 +3559,7 @@ public class StepDefs {
             DataTable dataTable) {
         List<String> parsedFieldList = dataTable.asList(String.class);
         alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
-        for (String field : alertDetailsWlmSepaPage.getListOfParsedFields()) {
+        for (String field : alertDetailsWlmSepaPage.getListOfParsedFieldKeys()) {
             assertThat(field.toLowerCase()).isIn(parsedFieldList);
         }
     }
@@ -4403,8 +4407,8 @@ public class StepDefs {
         adHocLookupPage.selectToStoreAlertsAndPerform();
     }
 
-    @Then("^I assert that alerts from following Units are available only in 'L3' statuses$")
-    public void iAssertThatAlertsFromFollowingUnitsAreAvailableOnlyInLStatuses(DataTable dataTable) {
+    @Then("^I assert that alerts from following Units are available only in 'L3' statuses in the database$")
+    public void iAssertThatAlertsFromFollowingUnitsAreAvailableOnlyInLStatusesInTheDatabase(DataTable dataTable) {
         Queries queries = new Queries();
         List<String> units = dataTable.asList(String.class);
         for (String unit : units) {
