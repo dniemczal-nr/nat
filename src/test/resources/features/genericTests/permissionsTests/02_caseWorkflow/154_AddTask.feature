@@ -18,7 +18,6 @@ Feature: Permissions - 154 - Case - Add Task
     And I navigate to "Task" tab on Case Details Page
     And I create a new Task on Case Details Page
     Then I assert that remembered Task is present on Case Details Page
-    And I log out using browser
 
     Examples:
       | user                          |

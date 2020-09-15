@@ -23,7 +23,6 @@ Feature: Permissions - 212 - Associated Party - Copy Associated Information
     And I get data from Charged Offence Field on Associated Party Details Page
     And I copy Associated Information about Arrest Details on Associated Party Details Page
     Then I assert that there is one more Arrest Details Associated Information after copy on Associated Party Details Page
-    And I log out using browser
 
     Examples:
       | user                          |

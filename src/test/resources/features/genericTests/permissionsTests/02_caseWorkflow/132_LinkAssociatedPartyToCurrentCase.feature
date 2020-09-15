@@ -28,7 +28,6 @@ Feature: Permissions - 132 - Case - Link Associated Party(s) To Current Case
     Then I assert that remembered Associated Party is present on Case Details Page
     When I select remembered Associated Party on Case Details Page
     Then I assert that Case is linked to Associated Party in Case tab on Associated Party Details Page
-    And I log out using browser
 
     Examples:
       | user                          |

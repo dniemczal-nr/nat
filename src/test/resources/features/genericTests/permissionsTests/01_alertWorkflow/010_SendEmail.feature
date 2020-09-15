@@ -22,7 +22,6 @@ Feature: Permissions - 010 - Alert - Send Email
     And I navigate to "Content" tab on Alert Details Page
     And I navigate to "Email" Tab in Content Tab on Alert Details Page
     Then I assert that remembered email is present on Alert Details Page
-    And I log out using browser
 
     Examples:
       | user                          |

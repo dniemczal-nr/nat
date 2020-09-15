@@ -22,7 +22,6 @@ Feature: Permissions - 219 - Associated Party - Remove Customer/Associated Party
     And I get first Customer name on Associated Party Details Page
     And I remove first link in Subjects tab on Associated Party Details Page
     Then I assert that remembered Customer is not present on Associated Party Details Page
-    And I log out using browser
 
     Examples:
       | user                          |

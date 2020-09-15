@@ -24,7 +24,6 @@ Feature:  Permissions - 110 - Case - Link Card to Current Case
     And I navigate to "Entities" tab on Case Details Page
     And I navigate to "Cards" Tab in Entities Tab on Case Details Page
     Then I assert that Card is linked to Case in Cards Tab on Case Details Page
-    And I log out using browser
 
     Examples:
       | user                          |

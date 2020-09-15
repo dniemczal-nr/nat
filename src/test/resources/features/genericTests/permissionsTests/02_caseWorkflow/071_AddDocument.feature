@@ -19,7 +19,6 @@ Feature: Permissions - 071 - Case - Add Document
     And I navigate to "Attached Files" Tab in Content Tab on Case Details Page
     And I attach document on Case Details Page
     Then I assert that remembered document is present on Case Details Page
-    And I log out using browser
 
     Examples:
       | user                          |

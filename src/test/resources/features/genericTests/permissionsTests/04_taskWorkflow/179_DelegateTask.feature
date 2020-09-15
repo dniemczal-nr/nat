@@ -30,8 +30,6 @@ Feature:  Permissions - 179 - Tasks - Delegate
     And I access first Overdue Task by clicking Task description on Overdue Tasks Page
     And I delegate Overdue Task to "admin lastname" on Overdue Tasks Page
     Then I assert that Overdue task is delegate to "admin lastname" on Overdue Tasks Page
-    And I log out using browser
-
     Examples:
       | user                          |
 	  | isp l1 analyst                |

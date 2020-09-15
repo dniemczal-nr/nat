@@ -21,7 +21,6 @@ Feature: Permissions - 009 - Alert - Send Email
     And I navigate to "Email" Tab in Content Tab on Alert Details Page
     And I send Email to "user@baesystems.com" on Alert Details Page
     Then I assert that remembered email is present on Alert Details Page
-    And I log out using browser
 
     Examples:
       | user                          |

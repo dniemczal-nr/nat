@@ -22,7 +22,6 @@ Feature: Permissions - 003 - Alert - Link Task
     And I navigate to "Linked To Alert(s)" Tab in Task Tab on Alert Details Page
     And I link another Alert to Task on Alert Details Page
     Then I assert that selected Alert is linked to Task on Alert Details Page
-    And I log out using browser
 
     Examples:
       | user                          |

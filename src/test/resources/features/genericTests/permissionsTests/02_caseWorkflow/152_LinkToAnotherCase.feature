@@ -25,7 +25,6 @@ Feature: Permissions - 152 - Case - Link to Another Case
     And I navigate to "Related Cases" Tab in Entities Tab on Case Details Page
     And I search remembered Case using filter cell on Case Details Page
     Then I assert that remembered Case is present on Case Details Page
-    And I log out using browser
 
     Examples:
       | user                          |

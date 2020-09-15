@@ -20,7 +20,6 @@ Feature: Permissions - 221 - Associated Party - Link Associated Party
     And I navigate to "Other Associated Parties" tab on Associated Party Details Page
     And I link another Associated Party to Associated Party on Associated Party Details Page
     Then I assert that remembered Associated Party is present on Associated Party Details Page
-    And I log out using browser
 
     Examples:
       | user                          |

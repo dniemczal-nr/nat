@@ -20,7 +20,6 @@ Feature: Change Alert Status - Assign to Me - Workflow 04
     And I am searching for all alerts in status "New" on All Alerts Page
     And I assign one of alerts to me on All Alerts screen
     And I see successfully created or assigned Manual Alert with alert ID, status: "Assigned" and description on Manual Alert Details screen
-    And I log out using browser
 
     Examples:
       | user        |
@@ -37,7 +36,6 @@ Feature: Change Alert Status - Assign to Me - Workflow 04
     And I am searching for all alerts in status "New" on All Alerts Page
     And I am not able to assign one of alerts to me on All Alerts screen
     And I am on Main Menu
-    And I log out using browser
 
     Examples:
       | user                           |

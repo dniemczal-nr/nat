@@ -26,7 +26,6 @@ Feature: Permissions - 128 - Case - Link An Associated Party
     And I navigate to "Subjects" tab on Case Details Page
     And I navigate to "Other Associated Parties" Tab in Subjects Tab on Case Details Page
     Then I assert that remembered Associated Party is present on Case Details Page
-    And I log out using browser
 
     Examples:
       | user                          |

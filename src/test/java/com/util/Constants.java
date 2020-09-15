@@ -10,9 +10,10 @@ public class Constants {
     public static final String sDoneFolderPath = "doneFolderPath";
 
     //Todo
-    public static final String sDefaultAppHostname = "10.227.12.182";
+    public static final String sDefaultAppHostname = "10.227.12.31";
     public static final String sDefaultAppPort = "8080";
     public static final String appsLoginURL = "/netreveal/swa.do";
+    public static final String appsLogoutURL = "/netreveal/logout.do";
 
     public static final String sDefaultPropertyFilePath = "config/environment";
     public static final String sDBConnectionString = "DbConnectionString";

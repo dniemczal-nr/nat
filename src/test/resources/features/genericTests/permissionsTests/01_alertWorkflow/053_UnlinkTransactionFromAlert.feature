@@ -22,7 +22,6 @@ Feature: Permissions - 053 - Alert - Unlink Transaction from Alert
     And I get first available Transaction Id in Transactions Tab on Alert Details Page
     And I unlink first available record on Alert Details Page
     Then I assert that remembered Transaction is not present in Transactions Tab on Alert Details Page
-    And I log out using browser
 
     Examples:
       | user                          |

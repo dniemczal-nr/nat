@@ -26,7 +26,6 @@ Feature: Permissions - 035 - Alert - Link Transaction To Current Alert
     When I select remembered Transaction on Alert Details Page
     And I navigate to "Alerts" tab on Transaction Details Page
     Then I assert that Alert with remembered id is present on Transaction Details Page
-    And I log out using browser
 
     Examples:
       | user                          |

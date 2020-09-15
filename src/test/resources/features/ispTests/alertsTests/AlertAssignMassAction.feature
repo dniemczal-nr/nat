@@ -27,7 +27,6 @@ Feature: Change Alert Status - Assign MA - Workflow 07
     And I select group "admin lastname" to whom the alert will be assigned on Alert Details Page
     And I enter the comment on Action Comment Section on Alert Details Page
     Then I assert that Alert is assigned to "admin lastname" in Open AML Alerts Tab
-    And I log out using browser
 
     Examples:
       | user        |
@@ -59,7 +58,6 @@ Feature: Change Alert Status - Assign MA - Workflow 07
     And I select group "admin lastname" to whom the alert will be assigned on Alert Details Page
     And I enter the comment on Action Comment Section on Alert Details Page
     Then I assert that first Alert is assigned to user "admin lastname" on All Alerts Page
-    And I log out using browser
 
     Examples:
       | user        |
@@ -83,7 +81,6 @@ Feature: Change Alert Status - Assign MA - Workflow 07
     And I select the first not locked alert on All Alerts Page
     Then I assert that Alert is assigned to "admin lastname" on All Alerts Page
     Then I assert that Alert status is "Assigned"
-    And I log out using browser
 
     Examples:
       | user                           |
@@ -100,7 +97,6 @@ Feature: Change Alert Status - Assign MA - Workflow 07
     And I open menu item: "Group Work->All Alerts"
     And I am searching for all alerts in status "Assigned" on All Alerts Page
     Then I assert that I am not able to select icon type: "Assign" for Mass Action Alerts on All Alerts Page
-    And I log out using browser
 
     Examples:
       | user                    |

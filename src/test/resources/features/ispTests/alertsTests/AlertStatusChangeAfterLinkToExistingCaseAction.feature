@@ -31,7 +31,6 @@ Feature: Change Alert Status - Link To Existing Case - Workflow 18
     Then I assert that entities that are linked to the selected alert are also linked to the case
     When I am going back to current Alert
     Then I assert that Alert status is "Linked"
-    And I log out using browser
 
     Examples:
       | user        | assignment      |
@@ -49,7 +48,6 @@ Feature: Change Alert Status - Link To Existing Case - Workflow 18
     And I am searching for alerts in status "To be Escalated to Case", and type "AML" on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     Then I assert that I am not able to select key action type: "Link to Existing Case" for Alert
-    And I log out using browser
 
     Examples:
       | user                           |
@@ -73,7 +71,6 @@ Feature: Change Alert Status - Link To Existing Case - Workflow 18
       | Alert Source  | SM                        |
     And I am searching for all alerts in status "To be Escalated to Case" on All Alerts Page
     Then I assert that I can not go to Alert Details Page by clicking Alert Identifier
-    And I log out using browser
 
     Examples:
       | user                           |

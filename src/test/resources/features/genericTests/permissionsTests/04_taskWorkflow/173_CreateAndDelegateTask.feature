@@ -30,7 +30,6 @@ Feature:  Permissions - 173 - Tasks - Create and Delegate Task
     Then I assert that new Overdue Task is created on Delegated Task Overdue Page
     When I access specified Task by clicking Task description on Delegated Task Overdue Page
     Then I assert that Task is delegated to "admin lastname" on Delegated Task Overdue Page
-    And I log out using browser
 
     Examples:
       | user                          |

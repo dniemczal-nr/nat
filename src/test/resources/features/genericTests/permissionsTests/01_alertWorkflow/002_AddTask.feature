@@ -19,7 +19,6 @@ Feature: Permissions - 002 - Alert - Add Task
     And I navigate to "Task" tab on Alert Details Page
     And I create a new Task on Alert Details Page
     Then I assert that selected Task is linked on Alert Details Page
-    And I log out using browser
 
     Examples:
       | user                          |

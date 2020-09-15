@@ -63,7 +63,7 @@ public class Config {
     }
 
     public static String getLogoutURL() {
-        String logoutURL = "http://" + appHostName + ":" + getAppPort() + "/netreveal/logout.do";
+        String logoutURL = "http://" + appHostName + ":" + getAppPort() + appsLogoutURL;
         System.out.println("Logout URL: " + logoutURL);
         return logoutURL;
     }

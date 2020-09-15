@@ -1,5 +1,6 @@
 package com.netreveal.glue;
 
+import com.netreveal.pages.LoginPage;
 import cucumber.api.Scenario;
 import cucumber.api.java.After;
 import cucumber.api.java.Before;
@@ -13,8 +14,11 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 
 import static com.frameworkium.core.ui.UITestLifecycle.get;
+import static com.util.Config.getLogoutURL;
 
 public class Hooks {
+
+    private LoginPage loginPage;
 
     @Before
     public void before(Scenario scenario) {
@@ -36,6 +40,12 @@ public class Hooks {
                 e.printStackTrace();
             }
         }
+    }
+
+    @After
+    public void logOutUsingBrowser() {
+        loginPage = LoginPage.initLoginPage();
+        loginPage = loginPage.get().open(getLogoutURL());
     }
 
     @After

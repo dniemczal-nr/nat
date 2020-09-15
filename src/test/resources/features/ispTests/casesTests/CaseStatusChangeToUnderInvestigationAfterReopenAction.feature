@@ -22,7 +22,6 @@ Feature: Change Case Status - Reopen KA - Workflow 10
     And I click key action type: "Reopen" on Case Details Page
     And I enter the comment on Action Comment Section on Case Details Page
     Then I assert that Case status is "Under Investigation" on Case Details Page
-    And I log out using browser
 
     Examples:
       | user        | status                     | assignment      |
@@ -40,7 +39,6 @@ Feature: Change Case Status - Reopen KA - Workflow 10
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     Then I am not able to access all cases as business group accessed from a Home Page
-    And I log out using browser
 
     Examples:
       | user                           |
@@ -58,7 +56,6 @@ Feature: Change Case Status - Reopen KA - Workflow 10
     And I am searching for all Cases in status "<status>" on All Cases Page
     And I select the first not locked Case on All Cases Page
     Then I am not able to select key action type: "Reopen" on Case Details Page
-    And I log out using browser
 
     Examples:
       | user                    | status                     |

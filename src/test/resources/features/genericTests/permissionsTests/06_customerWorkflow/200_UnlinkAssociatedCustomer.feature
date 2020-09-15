@@ -22,7 +22,6 @@ Feature: Permissions - 200 - Customer - Unlink Associated Customer
     And I get first available Customer ID on Customer Details Page
     And I unlink first available record on Customer Details Page
     Then I assert that selected Customer is unlinked on Customer Details Page
-    And I log out using browser
 
     Examples:
       | user                          |

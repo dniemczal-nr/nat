@@ -18,7 +18,6 @@ Feature: Permissions - 170 - Minor Groups - Reopen Minor Group
     And I select first available Minor Group
     And I select key action type: "Reopen" on Minor Groups Details Page
     Then I assert that Minor Group status is "New"
-    And I log out using browser
 
     Examples:
       | user                          |

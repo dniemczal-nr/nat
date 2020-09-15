@@ -27,7 +27,6 @@ Feature:  Permissions - 177 - Tasks - Mark as To Do
     And I create a new Overdue Task if there is no Overdue Task added on Overdue Tasks Page
     And I mark first Overdue task as To Do on Overdue Tasks Page
     Then I assert that first Overdue Task is marked as "To Do" on Overdue Tasks Page
-    And I log out using browser
 
     Examples:
       | user                          |

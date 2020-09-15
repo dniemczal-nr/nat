@@ -31,12 +31,6 @@ public class StepDefs {
         loginPage = loginPage.get().open(getLoginURL());
     }
 
-    @When("^I log out using browser$")
-    public void iLogOutUsingBrowser() {
-        loginPage = LoginPage.initLoginPage();
-        loginPage = loginPage.get().open(getLogoutURL());
-    }
-
     @Then("^I am on the NetReveal LoginPage$")
     public void iAmOnTheNetRevealLoginPage() {
         assertThat(loginPage.getLoginFormTitle())

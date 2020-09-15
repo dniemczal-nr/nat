@@ -19,7 +19,6 @@ Feature: Permissions - 168 - Minor Groups - Assign Minor Group (Mass Action)
     And I select group "ISP L2 Analyst" to whom the Minor Group will be assigned
     And I select first available Minor Group
     Then I assert that Minor Group is assigned to "ISP L2 Analyst" on Minor Group Details Page
-    And I log out using browser
 
     Examples:
       | user                          |

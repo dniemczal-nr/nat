@@ -21,7 +21,6 @@ Feature: Permissions - 195 - Customer - Change Relationship Type of Customer to 
     And I link another "Personal" Customer if there is no customer linked on Customer Details Page
     And I change first relationship type in Subject Customers tab on Customer Details Page
     Then I assert that first relationship type of customer to customer is changed on Customer Details Page
-    And I log out using browser
 
     Examples:
       | user                          |

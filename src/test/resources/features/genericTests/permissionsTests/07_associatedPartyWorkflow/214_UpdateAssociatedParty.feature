@@ -19,7 +19,6 @@ Feature: Permissions - 214 - Associated Party - Update Associated Party
     And I navigate to "Associated Party" tab on Associated Party Details Page
     And I update Associated Party Name on Associated Party Details Page
     Then I assert that Associated Party is updated on Associated Party Details Page
-    And I log out using browser
 
     Examples:
       | user                          |

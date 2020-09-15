@@ -21,7 +21,6 @@ Feature: Permissions - 196 - Customer - Change Relationship Type of Customer to 
     And I link Associated Party if there is no Associated Party linked on Customer Details Page
     And I change first relationship type in Subject Associated Parties tab on Customer Details Page
     Then I assert that first relationship type of customer to associated party is changed on Customer Details Page
-    And I log out using browser
 
     Examples:
       | user                          |

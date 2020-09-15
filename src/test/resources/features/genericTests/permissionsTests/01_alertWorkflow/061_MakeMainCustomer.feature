@@ -24,7 +24,6 @@ Feature: Permissions - 061 - Alert - Make Main Customer
     And I link Customer if there is less than two Customers linked in Customers Tab on Alert Details Page
     And I make the first not main "Customer" the main one on Alert Details Page
     Then I assert that standard "Customer" became main on Alert Details Page
-    And I log out using browser
 
     Examples:
       | user                          |

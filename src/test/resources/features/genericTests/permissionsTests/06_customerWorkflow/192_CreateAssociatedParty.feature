@@ -21,7 +21,6 @@ Feature: Permissions - 192 - Customer - Create Associated Party
     And I create new Personal Associated Party in Subject tab on Customer Details Page
     And I fill required fields and save to create a new Personal Associated Party on Customer Details Page
     Then I assert that Associated Party is created and contains data entered during creation on Customer Details Page
-    And I log out using browser
 
     Examples:
       | user                          |

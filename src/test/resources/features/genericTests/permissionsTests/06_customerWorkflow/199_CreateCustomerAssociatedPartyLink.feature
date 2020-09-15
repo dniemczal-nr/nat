@@ -20,7 +20,6 @@ Feature: Permissions - 199 - Customer - Create Customer Associated Party Link
     And I navigate to "Associated Parties" tab in Subject tab on Customer Details Page
     And I link Associated Party to Customer on Customer Details Page
     Then I assert that selected Associated Party is linked to Customer on Customer Details Page
-    And I log out using browser
 
     Examples:
       | user                          |

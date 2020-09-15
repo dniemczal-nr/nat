@@ -24,7 +24,6 @@ Feature:  Permissions - 118 - Case - Link Employee(s) to Existing Case
     And I navigate to "Subjects" tab on Case Details Page
     And I navigate to "Employees" Tab in Subjects Tab on Case Details Page
     Then I assert that Employee is linked to Case in Employee Tab on Case Details Page
-    And I log out using browser
 
     Examples:
       | user                          |

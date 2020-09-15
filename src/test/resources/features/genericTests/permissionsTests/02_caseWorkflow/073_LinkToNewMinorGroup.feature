@@ -20,7 +20,6 @@ Feature:  Permissions - 073 - Case - Link to a New Minor Group
     And I navigate to "Entities" tab on Case Details Page
     And I navigate to "Minor Group" Tab in Entities Tab on Case Details Page
     Then I assert that new Minor Group is linked to Case in Entities Tab on Case Details Page
-    And I log out using browser
 
     Examples:
       | user                          |

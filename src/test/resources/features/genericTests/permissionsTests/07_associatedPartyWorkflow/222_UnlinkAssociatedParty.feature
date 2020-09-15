@@ -22,7 +22,6 @@ Feature: Permissions - 222 - Associated Party - Unlink Associated Party
     And I get first Associated Party name on Associated Party Details Page
     And I remove first link in Subjects tab on Associated Party Details Page
     Then I assert that remembered Associated Party is not present on Associated Party Details Page
-    And I log out using browser
 
     Examples:
       | user                          |

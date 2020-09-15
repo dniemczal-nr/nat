@@ -25,7 +25,6 @@ Feature: Permissions - 062 - Alert - Make Main Employee
     And I link Employee if there is less than two Employee linked in Entities Tab on Alert Details Page
     And I make the first not main "Employee" the main one on Alert Details Page
     Then I assert that standard "Employee" became main on Alert Details Page
-    And I log out using browser
 
     Examples:
       | user                          |

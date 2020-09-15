@@ -21,7 +21,6 @@ Feature: Permissions - 144 - Case - Change relationship type of Customer to Case
     And I get first Customer name on Case Details Page
     And I change relationship type on Case Details Page
     Then I assert that remembered relationship type is present on Case Details Page
-    And I log out using browser
 
     Examples:
       | user                          |

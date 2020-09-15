@@ -22,7 +22,6 @@ Feature: Permissions - 051 - Alert - Unlink Customer from Alert
     And I get first available Customer Name in Customers Tab on Alert Details Page
     And I unlink first available record on Alert Details Page
     Then I assert that remembered Customer is not present in Customers Tab on Alert Details Page
-    And I log out using browser
 
     Examples:
       | user                          |
