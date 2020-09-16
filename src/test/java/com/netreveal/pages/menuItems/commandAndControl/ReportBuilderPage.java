@@ -18,34 +18,49 @@ import static com.netreveal.support.ScenarioDataContainer.Property.reportBuilder
 public class ReportBuilderPage extends CommonNetRevealPage<ReportBuilderPage> {
     @FindBy(xpath = "//select[contains(@id, 'CATEGORY')]")
     private WebElement categoryDropdown;
+
     @FindBy(xpath = "//select[contains(@id, 'CHANNEL')]")
     private WebElement channelDropdown;
+
     @FindBy(xpath = "//select[contains(@id, 'DATASOURCE')]")
     private WebElement dataSourceDropdown;
+
     @FindBy(xpath = "//table[contains(@id, 'detailed')]/tbody/tr[contains(@id, 'Header')]")
     private WebElement detailedViewTableHeader;
+
     @FindBy(xpath = "//select[contains(@id, 'GRAPH')]")
     private WebElement graphType;
+
     @FindBy(xpath = "//a[text()='Next']")
     private WebElement nextLink;
+
     @FindBy(xpath = "//a[contains(@id, 'search_reports')]")
     private WebElement openSavedReportSectionButton;
+
     @FindBy(xpath = "//input[contains(@id, 'report_name')]")
     private WebElement reportNameField;
+
     @FindBy(xpath = "//table[contains(@id, 'saved_reports')]")
     private WebElement savedReportsTable;
+
     @FindBy(xpath = "//span[text()='Search']")
     private WebElement searchButton;
+
     @FindBy(xpath = "//form[contains(@name, 'sectionForm')]")
     private WebElement sectionForm;
+
     @FindBy(xpath = "//select[contains(@id, 'SERIES')]")
     private WebElement seriesDropdown;
+
     @FindBy(xpath = "//div[contains(@class, 'Content')]/table/tbody/tr[2]")
     private WebElement summaryViewDataHeader;
+
     @FindBy(xpath = "//div[contains(@class, 'Content')]/table/tbody")
     private WebElement summaryViewTable;
+
     @FindBy(xpath = "//select[contains(@id, 'DIMENSION')]")
     private WebElement xAxisDropdown;
+
     @FindBy(xpath = "//select[contains(@id, 'METRIC')]")
     private WebElement yAxisDropdown;
 
@@ -153,24 +168,18 @@ public class ReportBuilderPage extends CommonNetRevealPage<ReportBuilderPage> {
             boolean found = false;
             String currentSeries = row.get(rb.getSeries());
             for (Map<String, String> dbRow : dbMaps) {
-                String rowValue = Optional.ofNullable(row.get(dbRow.get(rb.getXAxis().toUpperCase())))
+                String rowValue = Optional.ofNullable(row.get(dbRow.get(rb.getXAxis().toUpperCase().replace(" ", "_"))))
                         .orElse(row.get(rb.getYAxis()));
-                if (currentSeries.equalsIgnoreCase("Total")) {
+                String dbValue = dbRow.get("MEASURE");
+                if (currentSeries.equalsIgnoreCase("Total") || currentSeries.contains("No /")
+                        || currentSeries.equalsIgnoreCase("None")) {
                     found = true;
                     break;
-                }
-                if (currentSeries.equalsIgnoreCase("none") || currentSeries.contains("No")) {
-                    if (dbRow.get(rb.getSeries().toUpperCase().replace(" ", "_")) == null) {
-                        found = true;
-                        sa.assertEquals(rowValue, dbRow.get("MEASURE"), String
-                                .format("Assertion failed on series:%s, xAxis: %s", currentSeries, rb.getXAxis()));
-                    }
-                    continue;
                 }
                 if (Optional.ofNullable(dbRow.get(rb.getSeries().toUpperCase().replace(" ", "_")))
                         .orElse("").equalsIgnoreCase(currentSeries)) {
                     found = true;
-                    sa.assertEquals(rowValue, dbRow.get("MEASURE"),
+                    sa.assertEquals(rowValue, dbValue,
                             String.format("Assertion failed on series:%s, xAxis: %s", currentSeries, rb.getXAxis()));
                 }
             }

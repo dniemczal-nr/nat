@@ -82,9 +82,13 @@ public class Utils extends BasePage<Utils> {
     private static HashMap<String, String> getRow(List<String> columnNames, WebElement tableRow) {
         int columnIndex = 0;
         HashMap<String, String> row = new HashMap<>();
-        for (WebElement tableCell : tableRow.findElements(By.tagName("td"))) {
-            row.put(columnNames.get(columnIndex), tableCell.getText().trim());
-            columnIndex += 1;
+        try {
+            for (WebElement tableCell : tableRow.findElements(By.tagName("td"))) {
+                row.put(columnNames.get(columnIndex), tableCell.getText().trim());
+                columnIndex += 1;
+            }
+        } catch (IndexOutOfBoundsException ex) {
+            throw new IndexOutOfBoundsException("Table on screen is malformed");
         }
         return row;
     }

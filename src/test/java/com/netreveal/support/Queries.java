@@ -831,6 +831,7 @@ public class Queries {
         if (!joinedGroupBy.isEmpty()) {
             select += " GROUP BY " + joinedGroupBy;
         }
+        System.out.println(select);
         return select;
     }
 }
