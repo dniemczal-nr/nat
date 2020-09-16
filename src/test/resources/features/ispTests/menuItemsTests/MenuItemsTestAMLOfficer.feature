@@ -11,7 +11,7 @@ Feature: NetReveal Menu Items test for AML Officer
 
   Background:
     Given I open NetReveal Environment
-    When I log into NetReveal as "aml_officer" - ISP
+    When I log into NetReveal as "isp aml officer" - ISP
 
   Scenario Outline: A test for asserting that all of the menu items are displayed correctly
     When I am on Main Menu
