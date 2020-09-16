@@ -1,0 +1,28 @@
+#mvn clean verify -Dtags="@GEN_167_AssignMinorGroup" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@NetRevealGenericPermissions
+@NetRevealGenericPermissionsMinorGroup
+@GEN_167_AssignMinorGroup
+@ignore
+
+Feature: Permissions - 167 - Minor Groups - Assign Minor Group Single Action
+
+  Background:
+    Given I open NetReveal Environment
+
+  Scenario Outline: Checking if user with permissions can execute assign key action on minor group
+    When I log into NetReveal as "<user>" - ISP
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Minor Groups"
+    And I search all Minor Groups in status "New" on All Minor Groups Page
+    And I select first available Minor Group
+    And I select key action type: "Assign" on Minor Groups Details Page
+    And I select group "ISP L2 Analyst" to whom the Minor Group will be assigned
+    Then I assert that Minor Group is assigned to "ISP L2 Analyst" on Minor Group Details Page
+    And I log out using browser
+
+    Examples:
+      | user                      |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

@@ -5,6 +5,7 @@
 @NetRevealIsp
 @NetRevealIspCases
 @P3
+@ignore
   
 Feature: Change Case Status - Automation Cron Process - Workflow 14
 
@@ -27,6 +28,7 @@ Feature: Change Case Status - Automation Cron Process - Workflow 14
     And I open menu item: "Group Work->All Cases"
     And I am searching for all Cases in status "Case QA" without open Supplementary Attributes Section on All Cases Page
     Then I assert that Case with correct ID is displayed on All Cases Page
+    And I log out using browser
 
     Examples:
       | user        | status                     |
@@ -42,6 +44,7 @@ Feature: Change Case Status - Automation Cron Process - Workflow 14
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     Then I am not able to access all cases as business group accessed from a Home Page
+    And I log out using browser
 
     Examples:
       | user                           |
@@ -59,6 +62,7 @@ Feature: Change Case Status - Automation Cron Process - Workflow 14
     And I am searching for all Cases in status "<status>" on All Cases Page
     And I select the first not locked Case on All Cases Page
     Then I am not able to select key action type: "Store as Not Suspicious" on Case Details Page
+    And I log out using browser
 
     Examples:
       | user                    | status                     |

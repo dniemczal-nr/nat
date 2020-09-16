@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_093_LinkAnAccountToNewCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsCase
 @GEN_093_LinkAnAccountToNewCase
 @ignore
 
@@ -23,7 +24,10 @@ Feature: Permissions - 093 - Case - Link An Account To New Case
     When I select remembered Account on Case Details Page
     And I navigate to "Summary" tab on Account Details Page
     Then I assert that Case with remembered Name is present on Account Details Page
+    And I log out using browser
 
     Examples:
-      | user  |
-      | admin |
+      | user                      |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

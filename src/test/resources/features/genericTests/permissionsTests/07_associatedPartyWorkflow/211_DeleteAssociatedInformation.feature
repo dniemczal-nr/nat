@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_211_DeleteAssociatedInformation" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsAssociatedParty
 @GEN_211_DeleteAssociatedInformation
 @ignore
 
@@ -21,7 +22,14 @@ Feature: Permissions - 211 - Associated Party - Delete Associated Information
     And I get data from Charged Offence Field on Associated Party Details Page
     And I delete Associated Information about Arrest Details on Associated Party Details Page
     Then I assert that Associated Information about Arrest Details is deleted on Associated Party Details Page
+    And I log out using browser
 
     Examples:
-      | user  |
-      | admin |
+      | user                      |
+	  | L1_Analyst                |
+	  | L1_Analyst_external_CC    |
+	  | L1_Supervisor             |
+	  | L1_Supervisor_external_CC |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

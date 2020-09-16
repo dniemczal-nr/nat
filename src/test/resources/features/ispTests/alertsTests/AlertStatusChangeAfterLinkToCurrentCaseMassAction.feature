@@ -42,6 +42,7 @@ Feature: Change Alert Status - Link To Current Case MA - Workflow 22
     Then I assert that entities that are linked to the selected alert are also linked to the case
     When I am going back to current Alert
     Then I assert that Alert status is "Linked"
+    And I log out using browser
 
     Examples:
       | user        | assignment      |
@@ -58,6 +59,7 @@ Feature: Change Alert Status - Link To Current Case MA - Workflow 22
     And I open menu item: "Group Work->All Alerts"
     And I am searching for alerts in status "To be Escalated to Case", and type "AML" on All Alerts Page
     Then I assert that I am not able to select icon type: "Link to Current Case" for Mass Action Alerts on All Alerts Page
+    And I log out using browser
 
     Examples:
       | user                           |
@@ -81,6 +83,7 @@ Feature: Change Alert Status - Link To Current Case MA - Workflow 22
       | Alert Source  | SM    |
     And I am searching for all alerts in status "To be Escalated to Case" on All Alerts Page
     Then I assert that I can not go to Alert Details Page by clicking Alert Identifier
+    And I log out using browser
 
     Examples:
       | user                           |

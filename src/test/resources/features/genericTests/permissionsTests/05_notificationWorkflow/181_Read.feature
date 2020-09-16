@@ -1,7 +1,8 @@
-#mvn clean verify -Dtags="@GEN_ReadNotification" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@GEN_181_ReadNotification" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
-@GEN_ReadNotification
+@NetRevealGenericPermissionsNotification
+@GEN_181_ReadNotification
 @ignore
 
 Feature:  Permissions - 181 - Notifications - Read
@@ -16,7 +17,10 @@ Feature:  Permissions - 181 - Notifications - Read
     And I get first available Notification text on Inbox Notification Page
     And I access first available Notification on Inbox Notification Page
     Then I assert that Notification can be read on Inbox Notification Page
+    And I log out using browser
 
     Examples:
-      | user  |
-      | admin |
+      | user                      |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

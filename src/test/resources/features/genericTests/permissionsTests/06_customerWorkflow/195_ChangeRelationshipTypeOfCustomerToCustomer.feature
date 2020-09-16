@@ -1,7 +1,8 @@
-#mvn clean verify -Dtags="@GEN_ChangeRelationshipTypeOfCustomerToCustomer" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@GEN_195_ChangeRelationshipTypeOfCustomerToCustomer" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
-@GEN_ChangeRelationshipTypeOfCustomerToCustomer
+@NetRevealGenericPermissionsCustomer
+@GEN_195_ChangeRelationshipTypeOfCustomerToCustomer
 @ignore
 
 Feature: Permissions - 195 - Customer - Change Relationship Type of Customer to Customer
@@ -20,7 +21,14 @@ Feature: Permissions - 195 - Customer - Change Relationship Type of Customer to 
     And I link another "Personal" Customer if there is no customer linked on Customer Details Page
     And I change first relationship type in Subject Customers tab on Customer Details Page
     Then I assert that first relationship type of customer to customer is changed on Customer Details Page
+    And I log out using browser
 
     Examples:
-      | user  |
-      | admin |
+      | user                      |
+	  | L1_Analyst                |
+	  | L1_Analyst_external_CC    |
+	  | L1_Supervisor             |
+	  | L1_Supervisor_external_CC |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

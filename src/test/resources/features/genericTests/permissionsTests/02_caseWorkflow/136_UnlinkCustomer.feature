@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_136_UnlinkCustomer" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsCase
 @GEN_136_UnlinkCustomer
 @ignore
 
@@ -19,7 +20,10 @@ Feature: Permissions - 136 - Case - Unlink a Customer
     And I get first Customer name on Case Details Page
     And I unlink first Entity on Case Details Page
     Then I assert that remembered Customer is not present on Case Details Page
+    And I log out using browser
 
     Examples:
-      | user  |
-      | admin |
+      | user                      |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

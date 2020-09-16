@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_023_LinkAccountsToCurrentAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsAlert
 @GEN_023_LinkAccountsToCurrentAlert
 @ignore
 
@@ -28,7 +29,12 @@ Feature: Permissions - 023 - Alert - Link Account(s) To Current Alert
     When I select remembered Account on Alert Details Page
     And I navigate to "Alerts" tab on Account Details Page
     Then I assert that Alert with remembered id is present on Account Details Page
+    And I log out using browser
 
     Examples:
-      | user  |
-      | admin |
+      | user                      |
+	  | L1_Analyst                |
+	  | L1_Analyst_external_CC    |
+	  | L1_Supervisor             |
+	  | L1_Supervisor_external_CC |
+	  | Competence_Center_Manager |

@@ -62,6 +62,30 @@ public class Config {
         return loginURL;
     }
 
+    public static String getLogoutURL() {
+        String logoutURL = "http://" + appHostName + ":" + getAppPort() + "/netreveal/logout.do";
+        System.out.println("Logout URL: " + logoutURL);
+        return logoutURL;
+    }
+
+    public static String getProjectsharePath() {
+        return getProperty(sProjectsharePath, false);
+    }
+
+    public static String getProjectsharePassword() {
+        return getProperty(sProjectsharePassword, false);
+    }
+
+    public static String getProjectshareUsername() {
+        return getProperty(sProjectshareUsername, false);
+    }
+
+    public static String getProjectshareURL() {
+        String loginURL = "http://" + getProjectshareUsername() + ":" + getProjectsharePassword() + "@" + getProjectsharePath();
+        System.out.println("Login URL: " + loginURL);
+        return loginURL;
+    }
+
     public static String getProjectName() {
         return getProperty(sProjectName, false);
     }
@@ -169,6 +193,58 @@ public class Config {
         return getProperty(sUserDataItAdministratorDispositiveUsername, false);
     }
 
+    public static String getUserDataL1AnalystUsername() {
+        return getProperty(sUserDataL1AnalystUsername, false);
+    }
+
+    public static String getUserDataL1AnalystExternalCcUsername() {
+        return getProperty(sUserDataL1AnalystExternalCcUsername, false);
+    }
+
+    public static String getUserDataL1SupervisorUsername() {
+        return getProperty(sUserDataL1SupervisorUsername, false);
+    }
+
+    public static String getUserDataL1SupervisorExternalCcUsername() {
+        return getProperty(sUserDataL1SupervisorExternalCcUsername, false);
+    }
+
+    public static String getUserDataL2SupervisorUsername() {
+        return getProperty(sUserDataL2SupervisorUsername, false);
+    }
+
+    public static String getUserDataL2AnalystUsername() {
+        return getProperty(sUserDataL2AnalystUsername, false);
+    }
+
+    public static String getUserDataCompetenceCenterManagerUsername() {
+        return getProperty(sUserDataCompetenceCenterManagerUsername, false);
+    }
+
+    public static String getUserDataAmlOfficerHeadOfficeUsername() {
+        return getProperty(sUserDataAmlOfficerHeadOfficeUsername, false);
+    }
+
+    public static String getUserDataQaTeamUsername() {
+        return getProperty(sUserDataQaTeamUsername, false);
+    }
+
+    public static String getUserDataFirstLevelControlsUsername() {
+        return getProperty(sUserDataFirstLevelControlsUsername, false);
+    }
+
+    public static String getUserDataComplianceAuditUsername() {
+        return getProperty(sUserDataComplianceAuditUsername, false);
+    }
+
+    public static String getUserDataSarsHeadOfficeFunctionUsername() {
+        return getProperty(sUserDataSarsHeadOfficeFunctionUsername, false);
+    }
+
+    public static String getUserDataFiAnalystUsername() {
+        return getProperty(sUserDataFiAnalystUsername, false);
+    }
+
     public static String getUserDataAmlAnalystPassword() {
         return getProperty(sUserDataAmlAnalystPassword, false);
     }
@@ -219,5 +295,69 @@ public class Config {
 
     public static String getUserDataItAdministratorDispositivePassword() {
         return getProperty(sUserDataItAdministratorDispositivePassword, false);
+    }
+
+    public static String getIspSmbdBinDirectory() {
+        return getProperty(sIspSmbdBinDirectory, false);
+    }
+
+    public static String getIspSmbdAcquisitionFolder() {
+        return getProperty(sIspSmbdAcquisitionFolder, false);
+    }
+
+    public static String getIspQaBatchSwiftMessagesDirectory() {
+        return getProperty(sIspQaBatchSwiftMessagesDirectory, false);
+    }
+
+    public static String getIspSmbdHostname() {
+        return getProperty(sIspSmbdHostname, false);
+    }
+
+    public static String getIspSmbdUsername() {
+        return getProperty(sIspSmbdUsername, false);
+    }
+
+    public static String getIspHortonworksHostname() {
+        return getProperty(sIspHortonworksHostname, false);
+    }
+
+    public static String getIspHortonworksCbTransactions() {
+        return getProperty(sIspHortonworksCbTransactions, false);
+    }
+
+    public static String getIspHortonworksDsTransactions() {
+        return getProperty(sIspHortonworksDsTransactions, false);
+    }
+
+    public static String getIspHortonworksScripts() {
+        return getProperty(sIspHortonworksScripts, false);
+    }
+
+    public static String getIspHortonworksDsScripts() {
+        return getProperty(sIspHortonworksDsScripts, false);
+    }
+
+    public static String getIspSmbdPassword() {
+        return getProperty(sIspSmbdPassword, false);
+    }
+
+    public static String getIspSmbdPublicKey() {
+        return getProperty(sIspSmbdPublicKey, false);
+    }
+
+    public static String getLocalDataGenerationPath() {
+        return getProperty(sLocalDataGenerationPath, false);
+    }
+
+    public static String getDoneFolderPath() {
+        return getProperty(sDoneFolderPath, false);
+    }
+
+    public static String getIspWaitingFolder() {
+        return getProperty(sIspWaitingFolder, false);
+    }
+
+    public static String getIspBadFolderPath() {
+        return getProperty(sIspBadFolderPath, false);
     }
 }

@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_219_RemoveCustomerAssociatedPartyLink" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsAssociatedParty
 @GEN_219_RemoveCustomerAssociatedPartyLink
 @ignore
 
@@ -21,7 +22,14 @@ Feature: Permissions - 219 - Associated Party - Remove Customer/Associated Party
     And I get first Customer name on Associated Party Details Page
     And I remove first link in Subjects tab on Associated Party Details Page
     Then I assert that remembered Customer is not present on Associated Party Details Page
+    And I log out using browser
 
     Examples:
-      | user  |
-      | admin |
+      | user                      |
+	  | L1_Analyst                |
+	  | L1_Analyst_external_CC    |
+	  | L1_Supervisor             |
+	  | L1_Supervisor_external_CC |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

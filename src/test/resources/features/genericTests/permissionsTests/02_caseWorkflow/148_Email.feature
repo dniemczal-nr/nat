@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_148_Email" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsCase
 @GEN_148_Email
 @ignore
 
@@ -18,7 +19,10 @@ Feature: Permissions - 148 - Case - Email
     And I navigate to "Email" Tab in Content Tab on Case Details Page
     And I send Email to "user@baesystems.com" on on Case Details Page
     Then I assert that remembered email is present on Case Details Page
+    And I log out using browser
 
     Examples:
-      | user  |
-      | admin |
+      | user                      |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

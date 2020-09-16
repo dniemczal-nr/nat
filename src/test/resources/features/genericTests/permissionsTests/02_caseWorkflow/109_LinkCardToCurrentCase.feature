@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_109_LinkCardsToCurrentCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsCase
 @GEN_109_LinkCardsToCurrentCase
 @ignore
 
@@ -23,7 +24,10 @@ Feature:  Permissions - 109 - Case - Link Card(s) to Current Case Mass Action
     And I navigate to "Entities" tab on Case Details Page
     And I navigate to "Cards" Tab in Entities Tab on Case Details Page
     Then I assert that Card is linked to Case in Cards Tab on Case Details Page
+    And I log out using browser
 
     Examples:
-      | user  |
-      | admin |
+      | user                      |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

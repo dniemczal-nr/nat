@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_061_MakeMainCustomer" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsAlert
 @GEN_061_MakeMainCustomer
 @ignore
 
@@ -23,7 +24,12 @@ Feature: Permissions - 061 - Alert - Make Main Customer
     And I link Customer if there is less than two Customers linked in Customers Tab on Alert Details Page
     And I make the first not main "Customer" the main one on Alert Details Page
     Then I assert that standard "Customer" became main on Alert Details Page
+    And I log out using browser
 
     Examples:
-      | user  |
-      | admin |
+      | user                      |
+	  | L1_Analyst                |
+	  | L1_Analyst_external_CC    |
+	  | L1_Supervisor             |
+	  | L1_Supervisor_external_CC |
+	  | Competence_Center_Manager |

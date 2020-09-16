@@ -121,6 +121,12 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
     @FindBy(xpath = "//tr[contains(@id,'ListTask')]")
     private WebElement taskRecord;
 
+    @FindBy(xpath = "//a[contains(@title,'Go To Next Page')]")
+    private WebElement nextResultPage;
+
+    @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'ListTask')]")
+    private WebElement listOfTaskSection;
+
     public void createNewWeeklyTask() {
         waits.waitForElementToBeClickableAndClick(newTaskButton);
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
@@ -234,6 +240,23 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
             waits.waitForElementToBeClickableAndClick(firstFridayTaskDescription);
         } else {
             System.out.println("Action not found.");
+        }
+    }
+
+
+    public void accessRememberedTaskDetails() {
+        Boolean found = false;
+        while (!found) {
+            waits.waitForElementVisibility(listOfTaskSection);
+            String path = "//td[contains(@class,'Task')]/a[contains(text(),'"
+                    + scenarioDataContainer.getValue("sampleText") + "')]";
+            found = utils.isElementPresent(By.xpath(path));
+            if (found) {
+                waits.waitForElementToBeClickableAndClick(By.xpath(path));
+            }
+            if (!found && utils.isElementPresent(nextResultPage)) {
+                waits.waitForElementToBeClickableAndClick(nextResultPage);
+            }
         }
     }
 

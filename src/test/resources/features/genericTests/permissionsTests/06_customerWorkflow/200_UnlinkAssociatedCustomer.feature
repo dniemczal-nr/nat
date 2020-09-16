@@ -1,7 +1,8 @@
-#mvn clean verify -Dtags="@GEN_UnlinkAssociatedCustomer" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@GEN_200_UnlinkAssociatedCustomer" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
-@GEN_UnlinkAssociatedCustomer
+@NetRevealGenericPermissionsCustomer
+@GEN_200_UnlinkAssociatedCustomer
 @ignore
 
 Feature: Permissions - 200 - Customer - Unlink Associated Customer
@@ -21,7 +22,14 @@ Feature: Permissions - 200 - Customer - Unlink Associated Customer
     And I get first available Customer ID on Customer Details Page
     And I unlink first available record on Customer Details Page
     Then I assert that selected Customer is unlinked on Customer Details Page
+    And I log out using browser
 
     Examples:
-      | user  |
-      | admin |
+      | user                      |
+	  | L1_Analyst                |
+	  | L1_Analyst_external_CC    |
+	  | L1_Supervisor             |
+	  | L1_Supervisor_external_CC |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

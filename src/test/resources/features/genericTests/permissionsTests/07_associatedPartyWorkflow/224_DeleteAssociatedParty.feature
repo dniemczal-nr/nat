@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_224_DeleteAssociatedParty" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsAssociatedParty
 @GEN_224_DeleteAssociatedParty
 @ignore
 
@@ -33,7 +34,14 @@ Feature: Permissions - 224 - Associated Party - Delete Associated Party
     And I open menu item: "Back Office->Subjects->Associated Parties"
     And I search remembered Associated Party on Associated Parties Page
     Then I assert that remembered Associated Party is not present on Associated Parties Page
+    And I log out using browser
 
     Examples:
-      | user  |
-      | admin |
+      | user                      |
+	  | L1_Analyst                |
+	  | L1_Analyst_external_CC    |
+	  | L1_Supervisor             |
+	  | L1_Supervisor_external_CC |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

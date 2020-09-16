@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_145_ChangeRelationshipTypeOfEmployeeToCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsCase
 @GEN_145_ChangeRelationshipTypeOfEmployeeToCase
 @ignore
 
@@ -20,7 +21,10 @@ Feature: Permissions - 145 - Case - Change relationship type of Employee to Case
     And I get first available Employee Name in Subjects Tab on Case Details Page
     And I change relationship type on Case Details Page
     Then I assert that remembered relationship type is present on Case Details Page
+    And I log out using browser
 
     Examples:
-      | user  |
-      | admin |
+      | user                      |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

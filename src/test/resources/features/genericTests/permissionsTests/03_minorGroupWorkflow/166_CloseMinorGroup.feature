@@ -1,7 +1,8 @@
-#mvn clean verify -Dtags="@GEN_CloseMinorGroup" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@GEN_166_CloseMinorGroup" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
-@GEN_CloseMinorGroup
+@NetRevealGenericPermissionsMinorGroup
+@GEN_166_CloseMinorGroup
 @ignore
 
 Feature: Permissions - 166 - Minor Groups - Close Minor Group
@@ -9,7 +10,7 @@ Feature: Permissions - 166 - Minor Groups - Close Minor Group
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Checking if user with permissions can execute Close Key Action on Minor Group
+  Scenario Outline: Checking if user with permissions can execute close key action on minor group
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Minor Groups"
@@ -17,7 +18,10 @@ Feature: Permissions - 166 - Minor Groups - Close Minor Group
     And I select first available Minor Group
     And I select key action type: "Close" on Minor Groups Details Page
     Then I assert that Minor Group status is "Closed"
+    And I log out using browser
 
     Examples:
-      | user  |
-      | admin |
+      | user                      |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_003_LinkTask" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsAlert
 @GEN_003_LinkTask
 @ignore
 
@@ -16,11 +17,17 @@ Feature: Permissions - 003 - Alert - Link Task
     And I am searching for all alerts on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     And I navigate to "Task" tab on Alert Details Page
+    And I create a new Task is there is no Task added on Alert Details Page
     And I access first Task by clicking Task description on Alert Details Page
     And I navigate to "Linked To Alert(s)" Tab in Task Tab on Alert Details Page
     And I link another Alert to Task on Alert Details Page
     Then I assert that selected Alert is linked to Task on Alert Details Page
+    And I log out using browser
 
     Examples:
-      | user  |
-      | admin |
+      | user                      |
+	  | L1_Analyst                |
+	  | L1_Analyst_external_CC    |
+	  | L1_Supervisor             |
+	  | L1_Supervisor_external_CC |
+	  | Competence_Center_Manager |

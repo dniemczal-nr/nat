@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_039_LinkEmployeeToAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsAlert
 @GEN_039_LinkEmployeeToAlert
 @ignore
 
@@ -19,7 +20,12 @@ Feature: Permissions - 039 - Alert - Link Employee To Alert
     And I navigate to "Employees" Tab in Subjects Tab on Alert Details Page
     And I link Employee to Alert in Employee Section on Alert Details Page
     Then I assert that remembered Employee is present on Alert Details Page
+    And I log out using browser
 
     Examples:
-      | user  |
-      | admin |
+      | user                      |
+	  | L1_Analyst                |
+	  | L1_Analyst_external_CC    |
+	  | L1_Supervisor             |
+	  | L1_Supervisor_external_CC |
+	  | Competence_Center_Manager |

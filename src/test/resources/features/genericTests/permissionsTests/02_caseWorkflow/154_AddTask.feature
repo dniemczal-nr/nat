@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_154_AddTask" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsCase
 @GEN_154_AddTask
 @ignore
 
@@ -17,7 +18,10 @@ Feature: Permissions - 154 - Case - Add Task
     And I navigate to "Task" tab on Case Details Page
     And I create a new Task on Case Details Page
     Then I assert that remembered Task is present on Case Details Page
+    And I log out using browser
 
     Examples:
-      | user  |
-      | admin |
+      | user                      |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

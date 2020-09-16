@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_004_RemoveTask" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsAlert
 @GEN_004_RemoveTask
 @ignore
 
@@ -20,7 +21,12 @@ Feature: Permissions - 004 - Alert - Remove Task
     And I get task description from first available task on Alert Details Page
     And I delete first task using trash icon on Alert Details Page
     Then I assert that task is deleted on Alert Details Page
+    And I log out using browser
 
     Examples:
-      | user  |
-      | admin |
+      | user                      |
+	  | L1_Analyst                |
+	  | L1_Analyst_external_CC    |
+	  | L1_Supervisor             |
+	  | L1_Supervisor_external_CC |
+	  | Competence_Center_Manager |

@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_155_LinkTask" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsCase
 @GEN_155_LinkTask
 @ignore
 
@@ -20,7 +21,10 @@ Feature: Permissions - 155 - Case - Link Task
     And I navigate to "Linked to Case(s)" Tab in Task Tab on Case Details Page
     And I link another Case to Task on Case Details Page
     Then I assert that selected Case is linked to Task on Case Details Page
+    And I log out using browser
 
     Examples:
-      | user  |
-      | admin |
+      | user                      |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

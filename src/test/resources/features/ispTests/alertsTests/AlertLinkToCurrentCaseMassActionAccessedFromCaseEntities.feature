@@ -28,6 +28,7 @@ Feature: Change Alert Status - Link To Current Case MA - Workflow 22
     And I enter the comment on Action Comment Section on Case Details Page
     And I navigate to Current Alerts tab on Case Details Page
     Then I assert that specific Alert is in Current Alerts tab on Case Details Page
+    And I log out using browser
 
     Examples:
       | user        |
@@ -45,6 +46,7 @@ Feature: Change Alert Status - Link To Current Case MA - Workflow 22
     And I select the first available case on All Cases Page
     And I navigate to Related Alerts tab on Case Details Page
     Then I assert that icon "link Alert to current Case" is not displayed on Case Details Page
+    And I log out using browser
 
     Examples:
       | user                    |
@@ -62,6 +64,7 @@ Feature: Change Alert Status - Link To Current Case MA - Workflow 22
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     Then I am not able to access all cases as business group accessed from a Home Page
+    And I log out using browser
 
     Examples:
       | user                           |

@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_134_LinkAssociatedPartyToExistingCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsCase
 @GEN_134_LinkAssociatedPartyToExistingCase
 @ignore
 
@@ -19,11 +20,14 @@ Feature: Permissions - 134 - Case - Link Associated Party(s) To Existing Case
     And I link Associated Party to existing Case on Associated Parties Page (Mass Action)
     And I navigate to "Subjects" tab on Case Details Page
     And I navigate to "Other Associated Parties" Tab in Subjects Tab on Case Details Page
-    And I select first Associated Party checkbox on Case Details Page
+    And I select first entity checkbox on Case Details Page
     Then I assert that remembered Associated Party is present on Case Details Page
     When I select remembered Associated Party on Case Details Page
     Then I assert that Case is linked to Associated Party in Case tab on Associated Party Details Page
+    And I log out using browser
 
     Examples:
-      | user  |
-      | admin |
+      | user                      |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

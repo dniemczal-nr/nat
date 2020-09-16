@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_138_UnlinkTransaction" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsCase
 @GEN_138_UnlinkTransaction
 @ignore
 
@@ -20,7 +21,10 @@ Feature: Permissions - 138 - Case - Unlink a Transaction
     And I get first Transaction Id on Case Details Page
     And I unlink first Entity on Case Details Page
     Then I assert that remembered Transaction is not present on Case Details Page
+    And I log out using browser
 
     Examples:
-      | user  |
-      | admin |
+      | user                      |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

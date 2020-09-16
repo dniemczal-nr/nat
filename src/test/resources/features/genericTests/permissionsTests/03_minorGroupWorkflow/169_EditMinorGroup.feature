@@ -1,7 +1,8 @@
-#mvn clean verify -Dtags="@GEN_EditMinorGroup" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@GEN_169_EditMinorGroup" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
-@GEN_EditMinorGroup
+@NetRevealGenericPermissionsMinorGroup
+@GEN_169_EditMinorGroup
 @ignore
 
 Feature: Permissions - 169 - Minor Groups - Edit Minor Group
@@ -9,7 +10,7 @@ Feature: Permissions - 169 - Minor Groups - Edit Minor Group
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Checking if user with permissions can Edit Minor Group
+  Scenario Outline: Checking if user with permissions can edit minor group
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Minor Groups"
@@ -17,7 +18,10 @@ Feature: Permissions - 169 - Minor Groups - Edit Minor Group
     And I select first available Minor Group
     And I am updating description area with text on Minor Group Details Page
     Then I assert that description area contains text entered during the edition on Minor Group Details Page
+    And I log out using browser
 
     Examples:
-      | user  |
-      | admin |
+      | user                      |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

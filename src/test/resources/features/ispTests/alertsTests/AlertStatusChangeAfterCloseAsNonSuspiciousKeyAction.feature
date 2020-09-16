@@ -27,6 +27,7 @@ Feature: Change Alert Status - Close as Non Suspicious KA - Workflow 11
     And I select key action type: "Close as Non Suspicious"
     And I enter the comment on Action Comment Section and choosing checkbox "Stay on this alert" on Alert Details Page
     Then I assert that Alert status is "Closed Non Suspicious"
+    And I log out using browser
 
     Examples:
       | user        | status   | assignment      |
@@ -51,6 +52,7 @@ Feature: Change Alert Status - Close as Non Suspicious KA - Workflow 11
     And I select the first not locked alert on All Alerts Page
     And I select key action type: "Close as Non Suspicious"
     Then I assert that warning is displayed and Alert status is still "Assigned"
+    And I log out using browser
 
     Examples:
       | user        |
@@ -68,6 +70,7 @@ Feature: Change Alert Status - Close as Non Suspicious KA - Workflow 11
     And I am searching for alerts in status "Assigned", and type "AML" on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     Then I assert that I am not able to select key action type: "Close as Non Suspicious" for Alert
+    And I log out using browser
 
     Examples:
       | user                    |
@@ -100,6 +103,7 @@ Feature: Change Alert Status - Close as Non Suspicious KA - Workflow 11
     And I am searching for all alerts in status "Assigned" on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     Then I assert that I am not able to select key action type: "Close as Non Suspicious" for Alert
+    And I log out using browser
 
     Examples:
       | user                           |

@@ -1,7 +1,8 @@
-#mvn clean verify -Dtags="@GEN_SendNotification" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@GEN_180_SendNotification" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
-@GEN_SendNotification
+@NetRevealGenericPermissionsNotification
+@GEN_180_SendNotification
 @ignore
 
 Feature:  Permissions - 180 - Notifications - Send
@@ -19,7 +20,10 @@ Feature:  Permissions - 180 - Notifications - Send
     And I am on Main Menu
     And I open menu item: "My Work->My Notifications->Inbox"
     Then I assert that Notification is sent on Inbox Notification Page
+    And I log out using browser
 
     Examples:
-      | user  |
-      | admin |
+      | user                      |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

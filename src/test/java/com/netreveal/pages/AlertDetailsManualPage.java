@@ -357,6 +357,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@class,'MessageBody')]/textarea[contains(@name,'MESSAGE_BODY')]")
     private WebElement messageBodyField;
 
+    @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'Task')]")
+    private WebElement tasksSection;
+
     private String succesLabelCorrect = "CFG-20009 - Workflow action completed.";
 
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
@@ -705,9 +708,26 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public boolean isCorrectTaskLinked() {
-        String path = "//td[contains(@class,'ALERT_IDENTIFIER')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("firstAlertId") + "')]";
-        return utils.isElementPresent(By.xpath(path));
+        int i = 2;
+        Boolean found = false;
+        while (!found) {
+            String nextPagePath = "//a[contains(@onclick,'GotoPage')][contains(text(),'" + i + "')]";
+            String path = "//td[contains(@class,'Task')]/a[contains(text(),'"
+                    + scenarioDataContainer.getValue("sampleText") + "')]";
+            waits.waitForElementVisibility(tasksSection);
+            found = utils.isElementPresent(By.xpath(path));
+            if (found) {
+                break;
+            } else if (utils.isElementPresent(By.xpath(nextPagePath))) {
+                waits.waitForElementToBeClickableAndClick(By.xpath(nextPagePath));
+                String currentPagePath = "//span[contains(@class,'currentPageNumber')][contains(text(),'" + i + "')]";
+                waits.waitForElementVisibility(By.xpath(currentPagePath));
+            } else {
+                break;
+            }
+            i++;
+        }
+        return found;
     }
 
     public void selectFirstAvailableTaskAssignToUser(String user) {
@@ -751,7 +771,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public boolean isAlertLinked() {
         waits.waitForElementVisibility(previousButton);
-        String path = "//td[contains(@class,' ALERT_IDENTIFIER')]/a[contains(text(),'"
+        String path = "//td[contains(@class,'ALERT_IDENTIFIER')]/a[contains(text(),'"
                 + scenarioDataContainer.getValue("firstAlertId") + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
@@ -760,29 +780,67 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(sendNotificationIcon);
     }
 
-    public void selectUserToWhomNotificationWillBeSent(String user) {
+    private String replaceUserNameWitchAssignmentUserName(String user) {
         switch (user) {
-            case "admin":
-                user = "admin lastname";
-                break;
-            case "relationship_manager":
-                user = "ISP Relationship Manager";
-                break;
+            case "quality_assurance":
+                return "ISP Quality Assurance";
+            case "quality_assurance_local":
+                return "ISP Quality Assurance Local";
             case "aml_governance":
-                user = "Governance Audit";
-                break;
+                return "ISP Governance Audit";
             case "aml_governance2":
-                user = "Governance2";
-                break;
+                return "ISP Governance2";
             case "group_delegate":
-                user = "delegate2";
-                break;
+                return "ISP Delegate";
+            case "reviewer":
+                return "ISP Reviewer";
+            case "assistant_relationship_manager":
+                return "ISP Assistant Relationship Manager";
+            case "relationship_manager":
+                return "ISP Relationship Manager";
+            case "general_manager":
+                return "ISP General Manager";
+            case "aml_analyst":
+                return "ISP AML Analyst";
+            case "aml_officer":
+                return "ISP AML Officer";
+            case "it_administrator_monitoring":
+                return "ISP IT Administrator Monitoring";
+            case "it_administrator_dispositive":
+                return "ISP IT Administrator Dispositive";
+            case "l1_analyst":
+                return "ISP L1 Analyst";
+            case "l1_analyst_external_cc":
+                return "ISP L1 Analyst - external CC";
+            case "l1_supervisor":
+                return "";
+            case "l1_supervisor_external_cc":
+                return "ISP L1 Supervisor - external CC";
+            case "l2_supervisor":
+                return "ISP L2 Supervisor";
+            case "l2_analyst":
+                return "ISP L2 Analyst";
+            case "competence_center_manager":
+                return "ISP Competence Center Manager";
+            case "aml_officer_head_office":
+                return "ISP AML Officer Head Office";
+            case "qa_team":
+                return "ISP QA Team";
+            case "first_level_controls":
+                return "ISP First level Controls";
+            case "compliance_audit":
+                return "Compliance Audit";
+            case "sars_head_office_function":
+                return "ISP SARs Head Office Function";
             default:
-                break;
+                return "";
         }
+    }
+
+    public void selectUserToWhomNotificationWillBeSent(String user) {
         waits.waitForElementVisibility(groupNameField);
         groupNameField.clear();
-        groupNameField.sendKeys("%" + user + "%");
+        groupNameField.sendKeys("%" + replaceUserNameWitchAssignmentUserName(user) + "%");
         waits.waitForElementToBeClickableAndClick(searchButton);
         waits.waitForElementToBeClickableAndClick(firstGroupNameButton);
     }
@@ -883,7 +941,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public void getFirstAvailableAccountNumber() {
         String firstAccountNumber = firstAvailableToSelectAccount.getText();
         String accountNumber = firstAccountNumber.substring(7);
-        scenarioDataContainer.putValue("accountNumber", accountNumber);
+        scenarioDataContainer.putValue("accountId", accountNumber);
     }
 
     public void selectFirstAvailableAccount() {
@@ -1220,6 +1278,20 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         }
     }
 
+    public void linkCustomerIfThereIsNoCustomerLinked(String customerId) {
+        waits.waitForElementVisibility(customersSection);
+        if (utils.isElementPresent(noRecordsFoundLabel)) {
+            JavascriptExecutor js = (JavascriptExecutor) driver;
+            js.executeScript("scroll(250, 0)");
+            waits.waitForElementToBeClickableAndClick(linkCustomerToAlertArrow);
+            waits.waitForElementVisibility(customerIdField);
+            customerIdField.clear();
+            customerIdField.sendKeys(customerId);
+            searchButton.click();
+            waits.waitForElementToBeClickableAndClick(firstAvailableToSelectCustomer);
+        }
+    }
+
     public void linkCustomerIfThereIsLessThanTwoCustomerLinked(String customerId) {
         String secondTableRowPath = "//form/div/table/tbody/tr[2]";
         if (!utils.isElementPresent(noRecordsFoundLabel)) {
@@ -1274,6 +1346,18 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             cardNameField.sendKeys(cardName);
             searchButton.click();
             waits.waitForElementToBeClickableAndClick(firstAvailableToSelectCard);
+        }
+    }
+
+    public void linkEmployeeIfThereIsNoEmployeeLinked(String id) {
+        waits.waitForElementVisibility(employeeSection);
+        if (utils.isElementPresent(noRecordsFoundLabel)) {
+            waits.waitForElementToBeClickableAndClick(linkEmployeeButton);
+            waits.waitForElementVisibility(noRecordsFoundLabel);
+            searchEmployeeId.clear();
+            searchEmployeeId.sendKeys(id);
+            waits.waitForElementToBeClickableAndClick(searchButton);
+            waits.waitForElementToBeClickableAndClick(firstSearchedEmployee);
         }
     }
 

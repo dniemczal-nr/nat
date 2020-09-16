@@ -1,7 +1,8 @@
-#mvn clean verify -Dtags="@GEN_RemoveCustomerAssociatedPartyLink" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@GEN_201_RemoveCustomerAssociatedPartyLink" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
-@GEN_RemoveCustomerAssociatedPartyLink
+@NetRevealGenericPermissionsCustomer
+@GEN_201_RemoveCustomerAssociatedPartyLink
 @ignore
 
 Feature: Permissions - 201 - Customer - Remove Customer Associated Party Link
@@ -21,7 +22,14 @@ Feature: Permissions - 201 - Customer - Remove Customer Associated Party Link
     And I get first available Associated Party Name on Customer Details Page
     And I unlink first available record on Customer Details Page
     Then I assert that selected Associated Party is unlinked on Customer Details Page
+    And I log out using browser
 
     Examples:
-      | user  |
-      | admin |
+      | user                      |
+	  | L1_Analyst                |
+	  | L1_Analyst_external_CC    |
+	  | L1_Supervisor             |
+	  | L1_Supervisor_external_CC |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

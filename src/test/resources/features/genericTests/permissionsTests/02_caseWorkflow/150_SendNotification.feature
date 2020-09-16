@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_150_SendNotification" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsCase
 @GEN_150_SendNotification
 @ignore
 
@@ -18,7 +19,10 @@ Feature: Permissions - 150 - Case - Send Notification
     And I navigate to "Commentary" Tab in Subjects Tab on Case Details Page
     And I send Notification to "<user>" on Case Details Page
     Then I assert that Notification is present on Case Details Page
+    And I log out using browser
 
     Examples:
-      | user  |
-      | admin |
+      | user                      |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

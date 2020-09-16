@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_139_UnlinkCard" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsCase
 @GEN_139_UnlinkCard
 @ignore
 
@@ -20,7 +21,10 @@ Feature: Permissions - 139 - Case - Unlink a Card
     And I get first Card Number on Case Details Page
     And I unlink first Entity on Case Details Page
     Then I assert that remembered Card is not present on Case Details Page
+    And I log out using browser
 
     Examples:
-      | user  |
-      | admin |
+      | user                      |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

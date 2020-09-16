@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_058_ChangeRelationshipTypeOfTransactionToAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsAlert
 @GEN_058_ChangeRelationshipTypeOfTransactionToAlert
 @ignore
 
@@ -20,7 +21,12 @@ Feature: Permissions - 058 - Alert - Change relationship type of Transaction to 
     And I link Transaction if there is no Transaction linked in Entities Tab on Alert Details Page
     And I change relationship type on Alert Details Page
     Then I assert that remembered relationship type is present on Alert Details Page
+    And I log out using browser
 
     Examples:
-      | user  |
-      | admin |
+      | user                      |
+	  | L1_Analyst                |
+	  | L1_Analyst_external_CC    |
+	  | L1_Supervisor             |
+	  | L1_Supervisor_external_CC |
+	  | Competence_Center_Manager |

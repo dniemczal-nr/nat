@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_076_LinkCaseToExistingMinorGroup" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsCase
 @GEN_076_LinkCaseToExistingMinorGroup
 @ignore
 
@@ -19,7 +20,10 @@ Feature:  Permissions - 076 - Case - Link to a Existing Minor Group
     And I navigate to "Entities" tab on Case Details Page
     And I navigate to "Minor Group" Tab in Entities Tab on Case Details Page
     Then I assert that Existing Minor Group is linked to Case in Entities Tab on Case Details Page
+    And I log out using browser
 
     Examples:
-      | user  |
-      | admin |
+      | user                      |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

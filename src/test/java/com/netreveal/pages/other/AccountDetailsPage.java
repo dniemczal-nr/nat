@@ -76,8 +76,9 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
         newExpiryDateTextFieldExemptions.clear();
         newExpiryDateTextFieldExemptions.sendKeys(utils.getSampleDate());
         commentsTextFieldExemptions.clear();
-        commentsTextFieldExemptions.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
-        scenarioDataContainer.putValue("sampleText", utils.getTextWithUniqueTimestamp("BEAST text"));
+        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        commentsTextFieldExemptions.sendKeys(uniqueText);
+        scenarioDataContainer.putValue("sampleText", uniqueText);
     }
 
     public void addOrUpdateChanges() {
@@ -94,8 +95,9 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
         newExpiryDateTextFieldMonitors.clear();
         newExpiryDateTextFieldMonitors.sendKeys(utils.getSampleDate());
         commentsTextFieldMonitors.clear();
-        commentsTextFieldMonitors.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
-        scenarioDataContainer.putValue("sampleText", utils.getTextWithUniqueTimestamp("BEAST text"));
+        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        commentsTextFieldMonitors.sendKeys(uniqueText);
+        scenarioDataContainer.putValue("sampleText", uniqueText);
     }
 
     public boolean isUpdatedMonitorsDataPresent() {

@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_071_AddDocument" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsCase
 @GEN_071_AddDocument
 @ignore
 
@@ -18,7 +19,10 @@ Feature: Permissions - 071 - Case - Add Document
     And I navigate to "Attached Files" Tab in Content Tab on Case Details Page
     And I attach document on Case Details Page
     Then I assert that remembered document is present on Case Details Page
+    And I log out using browser
 
     Examples:
-      | user  |
-      | admin |
+      | user                      |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

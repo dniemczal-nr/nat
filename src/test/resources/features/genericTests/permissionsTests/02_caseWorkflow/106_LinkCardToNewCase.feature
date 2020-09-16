@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_106_LinkCardToNewCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsCase
 @GEN_106_LinkCardToNewCase
 @ignore
 
@@ -25,7 +26,10 @@ Feature:  Permissions - 106 - Case - Link Card to New Case
     When I select remembered Card on Case Details Page
     And I navigate to "Summary" tab on Card Details Page
     Then I assert that Case with remembered Name is present on Card Details Page
+    And I log out using browser
 
     Examples:
-      | user  |
-      | admin |
+      | user                      |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

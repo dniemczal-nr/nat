@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_088_LinkCustomerToCurrentCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsCase
 @GEN_088_LinkCustomerToCurrentCase
 @ignore
 
@@ -27,7 +28,10 @@ Feature: Permissions - 088 - Case - Link Customer To Current Case
     When I select remembered Customer on Case Details Page
     And I navigate to "Cases" tab on Customer Details Page
     Then I assert that Case with remembered Name is present on Customer Details Page
+    And I log out using browser
 
     Examples:
-      | user  |
-      | admin |
+      | user                      |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

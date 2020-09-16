@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_146_AddNote" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsCase
 @GEN_146_AddNote
 @ignore
 
@@ -18,7 +19,10 @@ Feature: Permissions - 146 - Case - Add Note
     And I navigate to "Notes" Tab in Content Tab on Case Details Page
     And I add a note on Case Details Page
     Then I assert that correct note is present on Case Details Page
+    And I log out using browser
 
     Examples:
-      | user  |
-      | admin |
+      | user                      |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

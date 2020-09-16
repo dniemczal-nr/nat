@@ -17,6 +17,7 @@ Feature: NetReveal Menu Items test for IT admin monitoring/dispositive
     When I am on Main Menu
     And I open menu item: "<page>"
     Then I assert that the title of the page contains: "<title>"
+    And I log out using browser
 
     Examples:
       | user                         | page                                                   | title                         |

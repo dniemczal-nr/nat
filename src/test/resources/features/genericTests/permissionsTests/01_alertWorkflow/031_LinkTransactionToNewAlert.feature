@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_031_LinkTransactionToNewAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsAlert
 @GEN_031_LinkTransactionToNewAlert
 @ignore
 
@@ -25,7 +26,9 @@ Feature: Permissions - 031 - Alert - Link Transaction To New Alert
     When I select remembered Transaction on Alert Details Page
     And I navigate to "Alerts" tab on Transaction Details Page
     Then I assert that remembered alert description is present on Transaction Details Page
+    And I log out using browser
 
     Examples:
-      | user  |
-      | admin |
+      | user                      |
+	  | L1_Supervisor             |
+	  | L1_Supervisor_external_CC |

@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_020_LinkAccountToNewAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsAlert
 @GEN_020_LinkAccountToNewAlert
 @ignore
 
@@ -24,7 +25,9 @@ Feature: Permissions - 020 - Alert - Link Account To New Alert
     When I select remembered Account on Alert Details Page
     And I navigate to "Alerts" tab on Account Details Page
     Then I assert that remembered alert description is present on Account Details Page
+    And I log out using browser
 
     Examples:
-      | user  |
-      | admin |
+      | user                      |
+	  | L1_Supervisor             |
+	  | L1_Supervisor_external_CC |

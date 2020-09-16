@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_140_UnlinkEmployee" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsCase
 @GEN_140_UnlinkEmployee
 @ignore
 
@@ -20,7 +21,10 @@ Feature: Permissions - 140 - Case - Unlink an Employee
     And I get first available Employee Name in Subjects Tab on Case Details Page
     And I unlink first Entity on Case Details Page
     Then I assert that remembered Employee is not present on Case Details Page
+    And I log out using browser
 
     Examples:
-      | user  |
-      | admin |
+      | user                      |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

@@ -66,6 +66,9 @@ public class OverduePage extends CommonNetRevealPage<OverduePage> {
     @FindBy(xpath = "//div[contains(text(),'no rows found')]")
     private WebElement noRowsFoundLabel;
 
+    @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'OverdueTask')]")
+    private WebElement overdueTaskSection;
+
     public void createNewOverdueTask() {
         waits.waitForElementToBeClickableAndClick(newTaskButton);
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
@@ -127,6 +130,18 @@ public class OverduePage extends CommonNetRevealPage<OverduePage> {
         waits.waitForElementToBeClickableAndClick(firstAvailableOverdueTask);
     }
 
+    public void accessFirstTaskDetailsOfTaskAssignedToUser(String user) {
+        for (int i = 3; i < 14; i++) {
+            String userPath = "//table/tbody/tr[" + i + "]/td[8][contains(text(),'" + user + "')]";
+            waits.waitForElementVisibility(overdueTaskSection);
+            if (utils.isElementPresent(By.xpath(userPath))) {
+                String descriptionPath = "//table/tbody/tr[" + i + "]/td[6]/a";
+                waits.waitForElementToBeClickableAndClick(By.xpath(descriptionPath));
+                break;
+            }
+        }
+    }
+
     public boolean isToDoStatusPresent() {
         return utils.isElementPresent(toDoStatus);
     }
@@ -166,6 +181,31 @@ public class OverduePage extends CommonNetRevealPage<OverduePage> {
             descriptionField.sendKeys(uniqueText);
             scenarioDataContainer.putValue("sampleText", uniqueText);
             waits.waitForElementToBeClickableAndClick(saveButton);
+        }
+    }
+
+    public void createANewOverdueTaskIfThereIsNoOverdueTaskAssignedToUserAdded(String user) {
+        if (utils.isElementPresent(noRowsFoundLabel)) {
+            waits.waitForElementToBeClickableAndClick(newTaskButton);
+            String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+            descriptionField.sendKeys(uniqueText);
+            scenarioDataContainer.putValue("sampleText", uniqueText);
+            waits.waitForElementToBeClickableAndClick(saveButton);
+        } else {
+            for (int i = 3; i < 14; i++) {
+                String userPath = "//table/tbody/tr[" + i + "]/td[6][contains(text(),'" + user + "')]";
+                waits.waitForElementVisibility(overdueTaskSection);
+                if (utils.isElementPresent(By.xpath(userPath))) {
+                    break;
+                } else {
+                    waits.waitForElementToBeClickableAndClick(newTaskButton);
+                    String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+                    descriptionField.sendKeys(uniqueText);
+                    scenarioDataContainer.putValue("sampleText", uniqueText);
+                    waits.waitForElementToBeClickableAndClick(saveButton);
+                    break;
+                }
+            }
         }
     }
 }

@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_104_LinkTransactionToExistingCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsCase
 @GEN_104_LinkTransactionToExistingCase
 @ignore
 
@@ -23,7 +24,10 @@ Feature: Permissions - 104 - Case - Link Transaction To Existing Case
     When I select remembered Transaction on Case Details Page
     And I navigate to "Cases" tab on Transaction Details Page
     Then I assert that Case with remembered Name is present on Transaction Details Page
+    And I log out using browser
 
     Examples:
-      | user  |
-      | admin |
+      | user                      |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

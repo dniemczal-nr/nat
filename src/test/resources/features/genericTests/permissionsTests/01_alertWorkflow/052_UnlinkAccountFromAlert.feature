@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_052_UnlinkAccountFromAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsAlert
 @GEN_052_UnlinkAccountFromAlert
 @ignore
 
@@ -21,7 +22,12 @@ Feature: Permissions - 052 - Alert - Unlink Account from Alert
     And I get first available Account Number in Accounts Tab on Alert Details Page
     And I unlink first available record on Alert Details Page
     Then I assert that remembered Account is not present in Accounts Tab on Alert Details Page
+    And I log out using browser
 
     Examples:
-      | user  |
-      | admin |
+      | user                      |
+	  | L1_Analyst                |
+	  | L1_Analyst_external_CC    |
+	  | L1_Supervisor             |
+	  | L1_Supervisor_external_CC |
+	  | Competence_Center_Manager |

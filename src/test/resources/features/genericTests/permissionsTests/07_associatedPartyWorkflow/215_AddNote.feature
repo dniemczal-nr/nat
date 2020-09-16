@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_215_AddNote" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsAssociatedParty
 @GEN_215_AddNote
 @ignore
 
@@ -19,8 +20,14 @@ Feature: Permissions - 215 - Associated Party - Add Note
     And I navigate to "Notes" tab on Associated Party Details Page
     And I add note on Associated Party Details Page
     Then I assert that note is created on Associated Party Details Page
-
+    And I log out using browser
 
     Examples:
-      | user  |
-      | admin |
+      | user                      |
+	  | L1_Analyst                |
+	  | L1_Analyst_external_CC    |
+	  | L1_Supervisor             |
+	  | L1_Supervisor_external_CC |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_129_LinkAssociatedPartyToNewCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsCase
 @GEN_129_LinkAssociatedPartyToNewCase
 @ignore
 
@@ -21,9 +22,12 @@ Feature: Permissions - 129 - Case - Link Associated Party To New Case
     When I select remembered Case on Associated Party Details Page
     And I navigate to "Subjects" tab on Case Details Page
     And I navigate to "Other Associated Parties" Tab in Subjects Tab on Case Details Page
-    And I select first Associated Party checkbox on Case Details Page
+    And I select first entity checkbox on Case Details Page
     Then I assert that remembered Associated Party is present on Case Details Page
+    And I log out using browser
 
     Examples:
-      | user  |
-      | admin |
+      | user                      |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

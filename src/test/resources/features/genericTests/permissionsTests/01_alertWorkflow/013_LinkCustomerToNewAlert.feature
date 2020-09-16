@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_013_LinkCustomersToNewAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsAlert
 @GEN_013_LinkCustomersToNewAlert
 @ignore
 
@@ -24,7 +25,9 @@ Feature: Permissions - 013 - Alert - Link Customer(s) To New Alert
     And I navigate to "Alerts" tab on Customer Details Page
     And I navigate to "All Alerts" tab in Alerts tab on Customer Details Page
     Then I assert that remembered alert description is present on Customer Details Page
+    And I log out using browser
 
     Examples:
-      | user  |
-      | admin |
+      | user                      |
+	  | L1_Supervisor             |
+	  | L1_Supervisor_external_CC |

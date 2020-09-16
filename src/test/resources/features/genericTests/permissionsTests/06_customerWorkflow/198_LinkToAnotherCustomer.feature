@@ -1,7 +1,8 @@
-#mvn clean verify -Dtags="@GEN_LinkToAnotherCustomer" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@GEN_198_LinkToAnotherCustomer" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
-@GEN_LinkToAnotherCustomer
+@NetRevealGenericPermissionsCustomer
+@GEN_198_LinkToAnotherCustomer
 @ignore
 
 Feature: Permissions - 198 - Customer - Link To Another Customer
@@ -19,7 +20,14 @@ Feature: Permissions - 198 - Customer - Link To Another Customer
     And I navigate to "Customers" tab in Subject tab on Customer Details Page
     And I link another "Personal" Customer on Customer Details Page
     Then I assert that selected Customer is linked to Customer on Customer Details Page
+    And I log out using browser
 
     Examples:
-      | user  |
-      | admin |
+      | user                      |
+	  | L1_Analyst                |
+	  | L1_Analyst_external_CC    |
+	  | L1_Supervisor             |
+	  | L1_Supervisor_external_CC |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

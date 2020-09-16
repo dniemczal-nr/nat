@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_074_LinkCaseToNewMinorGroup" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsCase
 @GEN_074_LinkCaseToNewMinorGroup
 @ignore
 
@@ -19,7 +20,10 @@ Feature:  Permissions - 074 - Case - Link to a New Minor Group
     And I navigate to "Entities" tab on Case Details Page
     And I navigate to "Minor Group" Tab in Entities Tab on Case Details Page
     Then I assert that new Minor Group is linked to Case in Entities Tab on Case Details Page
+    And I log out using browser
 
     Examples:
-      | user  |
-      | admin |
+      | user                      |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

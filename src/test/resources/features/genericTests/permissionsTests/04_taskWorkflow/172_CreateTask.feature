@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_172_CreateTask" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsTask
 @GEN_172_CreateTask
 @ignore
 
@@ -23,7 +24,14 @@ Feature:  Permissions - 172 - Tasks - Create Task
     And I open menu item: "My Work->My Tasks->Overdue"
     And I create a new Overdue Task on Overdue Tasks Page
     Then I assert that new Overdue Task is created on Overdue Tasks Page
+    And I log out using browser
 
     Examples:
-      | user  |
-      | admin |
+      | user                      |
+	  | L1_Analyst                |
+	  | L1_Analyst_external_CC    |
+	  | L1_Supervisor             |
+	  | L1_Supervisor_external_CC |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

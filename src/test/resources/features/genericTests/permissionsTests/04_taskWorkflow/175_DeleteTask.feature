@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_175_DeleteTask" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsTask
 @GEN_175_DeleteTask
 @ignore
 
@@ -29,7 +30,14 @@ Feature:  Permissions - 175 - Tasks - Delete Task
     And I get task description from first available task on Overdue Task Page
     And I delete first task using trash icon on Overdue Task Page
     Then I assert that task is deleted on Overdue Task Page
+    And I log out using browser
 
     Examples:
-      | user  |
-      | admin |
+      | user                      |
+	  | L1_Analyst                |
+	  | L1_Analyst_external_CC    |
+	  | L1_Supervisor             |
+	  | L1_Supervisor_external_CC |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

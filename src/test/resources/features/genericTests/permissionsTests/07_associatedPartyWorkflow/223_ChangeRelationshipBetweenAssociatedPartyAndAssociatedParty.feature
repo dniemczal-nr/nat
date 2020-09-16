@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_223_ChangeRelationshipBetweenAssociatedPartyAndAssociatedParty" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsAssociatedParty
 @GEN_223_ChangeRelationshipBetweenAssociatedPartyAndAssociatedParty
 @ignore
 
@@ -20,7 +21,14 @@ Feature: Permissions - 223 - Associated Party - Change Relationship between Asso
     And I link Associated Party if there is no Associated Party linked on Associated Party Details Page
     And I change first relationship type in Subject "Other Associated Parties" tab on Associated Party Details Page
     Then I assert that first relationship type in Subjects tab is changed on Associated Party Details Page
+    And I log out using browser
 
     Examples:
-      | user  |
-      | admin |
+      | user                      |
+	  | L1_Analyst                |
+	  | L1_Analyst_external_CC    |
+	  | L1_Supervisor             |
+	  | L1_Supervisor_external_CC |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

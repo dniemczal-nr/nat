@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_046_LinkAssociatedPartyToCurrentAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsAlert
 @GEN_046_LinkAssociatedPartyToCurrentAlert
 @ignore
 
@@ -25,7 +26,12 @@ Feature: Permissions - 046 - Alert - Link Associated Party To Current Alert
     When I select remembered Associated Party on Alert Details Page
     And I navigate to "Alerts" tab on Associated Party Details Page
     Then I assert that Alert with remembered id is present on Associated Party Details Page
+    And I log out using browser
 
     Examples:
-      | user  |
-      | admin |
+      | user                      |
+	  | L1_Analyst                |
+	  | L1_Analyst_external_CC    |
+	  | L1_Supervisor             |
+	  | L1_Supervisor_external_CC |
+	  | Competence_Center_Manager |

@@ -368,6 +368,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'Email')]")
     private WebElement emailsSection;
 
+    @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'AttachedFile')]")
+    private WebElement attachedFileSection;
+
     @FindBy(xpath = "//img[contains(@alt,'Send email')]")
     private WebElement sendEmailIcon;
 
@@ -667,8 +670,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public void fillRequiredToAddPersonalAssociatedPartyField() {
         waits.waitForElementVisibility(associatedPartyLastNameField);
-        associatedPartyLastNameField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
-        scenarioDataContainer.putValue("associatedPartyName", utils.getTextWithUniqueTimestamp("BEAST text"));
+        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        associatedPartyLastNameField.sendKeys(uniqueText);
+        scenarioDataContainer.putValue("associatedPartyName", uniqueText);
     }
 
     public void clickSubmit() {
@@ -699,6 +703,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void clickLinkCustomerToCaseArrow() {
+        waits.waitForElementVisibility(customersSection);
         waits.waitForElementToBeClickableAndClick(linkCustomerToCaseArrow);
     }
 
@@ -1084,6 +1089,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public boolean isRememberedCasePresent() {
+        int i = 2;
+        Boolean found = false;
         waits.waitForElementVisibility(casesSection);
         if (utils.isElementPresent(noRecordsFoundLabel)) {
             return false;
@@ -1092,10 +1099,23 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             if (caseName.length() > 25) {
                 caseName = caseName.substring(0, 24);
             }
-            String path = "//td[contains(@class,'CASE_NAME')]/a[contains(text(),'"
-                    + caseName + "')]";
-            waits.waitForElementVisibility(firstEntitiesRow);
-            return utils.isElementPresent(By.xpath(path));
+            while (!found) {
+                waits.waitForElementVisibility(firstEntitiesRow);
+                String nextPagePath = "//a[contains(@aria-controls,'interactiveListTable')][contains(text(),'"
+                        + i + "')]";
+                String path = "//td[contains(@class,'CASE_NAME')]/a[contains(text(),'" + caseName + "')]";
+                waits.waitForElementVisibility(casesSection);
+                found = utils.isElementPresent(By.xpath(path));
+                if (!found && utils.isElementPresent(By.xpath(nextPagePath))) {
+                    waits.waitForElementToBeClickableAndClick(By.xpath(nextPagePath));
+                    String currentPagePath = "//a[contains(@class,'disabled')][contains(text(),'" + i + "')]";
+                    waits.waitForElementVisibility(By.xpath(currentPagePath));
+                } else {
+                    break;
+                }
+                i++;
+            }
+            return found;
         }
     }
 
@@ -1291,5 +1311,20 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         messageBodyField.clear();
         messageBodyField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("messageBody", uniqueText);
+    }
+
+    public void attachDocumentIfThereIsNoDocumentsAdded() {
+        waits.waitForElementVisibility(attachedFileSection);
+        if (utils.isElementPresent(noRowsFoundLabel)) {
+            waits.waitForElementToBeClickableAndClick(attachFileButton);
+            waits.waitForElementVisibility(documentNameField);
+            String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+            documentNameField.sendKeys(uniqueText);
+            scenarioDataContainer.putValue("documentName", uniqueText);
+            File file = new File(".\\TestFiles\\attachments\\BEAST.png");
+            String absolutePath = file.getAbsolutePath();
+            chooseFileButton.sendKeys(absolutePath);
+            waits.waitForElementToBeClickableAndClick(saveButton);
+        }
     }
 }

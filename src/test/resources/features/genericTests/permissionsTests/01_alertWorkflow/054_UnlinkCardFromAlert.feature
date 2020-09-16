@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_054_UnlinkCardFromAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsAlert
 @GEN_054_UnlinkCardFromAlert
 @ignore
 
@@ -21,7 +22,12 @@ Feature: Permissions - 054 - Alert - Unlink Card from Alert
     And I get first available Card Number in Cards Tab on Alert Details Page
     And I unlink first available record on Alert Details Page
     Then I assert that remembered Card is not present in Cards Tab on Alert Details Page
+    And I log out using browser
 
     Examples:
-      | user  |
-      | admin |
+      | user                      |
+	  | L1_Analyst                |
+	  | L1_Analyst_external_CC    |
+	  | L1_Supervisor             |
+	  | L1_Supervisor_external_CC |
+	  | Competence_Center_Manager |

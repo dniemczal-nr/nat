@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_151_LinkToAnotherCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsCase
 @GEN_151_LinkToAnotherCase
 @ignore
 
@@ -18,7 +19,10 @@ Feature: Permissions - 151 - Case - Link to Another Case
     And I navigate to "Related Cases" Tab in Entities Tab on Case Details Page
     And I link another Case to current Case in Related Cases tab on Case Details Page
     Then I assert that remembered Case is present on Case Details Page
+    And I log out using browser
 
     Examples:
-      | user  |
-      | admin |
+      | user                      |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

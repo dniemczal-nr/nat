@@ -23,6 +23,7 @@ Feature: Change Case Status - Propose As Suspicious or Not Suspicious KA - Workf
     And I click key action type: "<action type>" on Case Details Page
     And I enter the comment on Action Comment Section on Case Details Page
     Then I assert that Case status is "<status>" on Case Details Page
+    And I log out using browser
 
     Examples:
       | user        | action type               | status                     | assignment      |
@@ -43,6 +44,7 @@ Feature: Change Case Status - Propose As Suspicious or Not Suspicious KA - Workf
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     Then I am not able to access all cases as business group accessed from a Home Page
+    And I log out using browser
 
     Examples:
       | user                           |
@@ -61,6 +63,7 @@ Feature: Change Case Status - Propose As Suspicious or Not Suspicious KA - Workf
     And I am searching for all Cases in status "Under Investigation" on All Cases Page
     And I select the first not locked Case on All Cases Page
     Then I am not able to select key action type: "<action type>" on Case Details Page
+    And I log out using browser
 
     Examples:
       | user                    | action type                |

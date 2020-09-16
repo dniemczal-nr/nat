@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_153_UnlinkCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsCase
 @GEN_153_UnlinkCase
 @ignore
 
@@ -21,7 +22,10 @@ Feature: Permissions - 153 - Case - Unink Case
     And I get first Case Name on Case Details Page
     And I unlink first Entity on Case Details Page
     Then I assert that remembered Case is not present on Case Details Page
+    And I log out using browser
 
     Examples:
-      | user  |
-      | admin |
+      | user                      |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

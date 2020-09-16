@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_072_RemoveDocument" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsCase
 @GEN_072_RemoveDocument
 @ignore
 
@@ -16,10 +17,14 @@ Feature: Permissions - 072 - Case - Remove Document
     And I select the first not locked Case on All Cases Page
     And I navigate to "Content" tab on Case Details Page
     And I navigate to "Attached Files" Tab in Content Tab on Case Details Page
+    And I attach document if there is no documents attached on Case Details Page
     And I get first attached document name on Case Details Page
     And I delete first attached document using trash icon on Case Details Page
     Then I assert that remembered document is deleted on Case Details Page
+    And I log out using browser
 
     Examples:
-      | user  |
-      | admin |
+      | user                      |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

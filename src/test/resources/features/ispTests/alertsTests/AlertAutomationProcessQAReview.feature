@@ -44,6 +44,7 @@ Feature: Alert - Automation Cron Process - Workflow 24
     And I select the first not locked alert on All Alerts Page
     And I select key action type: "Close as Non Suspicious"
     Then I assert that warning with id "ISPEM-001" is displayed on Alert Details Page
+    And I log out using browser
 
     Examples:
       | user        |
@@ -65,6 +66,7 @@ Feature: Alert - Automation Cron Process - Workflow 24
     And I am searching for all alerts in status "Assigned" on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     Then I assert that I am not able to select key action type: "Close as Non Suspicious" for Alert
+    And I log out using browser
 
     Examples:
       | user                    |
@@ -88,6 +90,7 @@ Feature: Alert - Automation Cron Process - Workflow 24
       | Alert Source  | SM    |
     And I am searching for all alerts in status "Assigned" on All Alerts Page
     Then I assert that I can not go to Alert Details Page by clicking Alert Identifier
+    And I log out using browser
 
     Examples:
       | user                           |

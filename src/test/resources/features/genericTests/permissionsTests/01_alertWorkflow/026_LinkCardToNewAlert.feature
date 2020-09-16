@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_026_LinkCardToNewAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsAlert
 @GEN_026_LinkCardToNewAlert
 @ignore
 
@@ -23,7 +24,9 @@ Feature: Permissions - 026 - Alert - Link Card To New Alert
     When I select remembered Card on Alert Details Page
     And I navigate to "Alerts" tab on Card Details Page
     Then I assert that remembered alert description is present on Card Details Page
+    And I log out using browser
 
     Examples:
-      | user  |
-      | admin |
+      | user                      |
+	  | L1_Supervisor             |
+	  | L1_Supervisor_external_CC |

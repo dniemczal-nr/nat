@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_018_LinkCustomerToCurrentAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsAlert
 @GEN_018_LinkCustomerToCurrentAlert
 @ignore
 
@@ -17,14 +18,18 @@ Feature: Permissions - 018 - Alert - Link Customer To Current Alert
     And I select the first not locked alert on All Alerts Page
     And I am getting Alert ID from main content on Alert Details Page
     And I navigate to "Subjects" tab on Alert Details Page
-    And I navigate to "Customers" Tab in Subjects Tab on Alert Details Page
     And I link Customer To current Alert in Customers tab on Alert Details Page
     Then I assert that remembered Customer is present on Alert Details Page
     When I select remembered Customer on Alert Details Page
     And I navigate to "Alerts" tab on Customer Details Page
     And I navigate to "All Alerts" tab in Alerts tab on Customer Details Page
     Then I assert that Alert with remembered id is present on Customer Details Page
+    And I log out using browser
 
     Examples:
-      | user  |
-      | admin |
+      | user                      |
+	  | L1_Analyst                |
+	  | L1_Analyst_external_CC    |
+	  | L1_Supervisor             |
+	  | L1_Supervisor_external_CC |
+	  | Competence_Center_Manager |

@@ -22,6 +22,7 @@ Feature: Change Case Status - Close KA - Workflow 15
     And I click key action type: "Close" on Case Details Page
     And I enter the comment on Action Comment Section on Case Details Page
     Then I assert that Case status is "Stored as Not Suspicious" on Case Details Page
+    And I log out using browser
 
     Examples:
       | user              |
@@ -52,6 +53,7 @@ Feature: Change Case Status - Close KA - Workflow 15
     And I am searching for all Cases in status "Case QA" on All Cases Page
     And I select the first not locked Case on All Cases Page
     Then I am not able to select key action type: "Close" on Case Details Page
+    And I log out using browser
 
     Examples:
       | user                    |

@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_216_AttachDocument" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsAssociatedParty
 @GEN_216_AttachDocument
 @ignore
 
@@ -19,7 +20,14 @@ Feature: Permissions - 216 - Associated Party - Attach Document
     And I navigate to "Attached Files" tab on Associated Party Details Page
     And I attach document on Associated Party Details Page
     Then I assert that remembered document is present on Associated Party Details Page
+    And I log out using browser
 
     Examples:
-      | user  |
-      | admin |
+      | user                      |
+	  | L1_Analyst                |
+	  | L1_Analyst_external_CC    |
+	  | L1_Supervisor             |
+	  | L1_Supervisor_external_CC |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

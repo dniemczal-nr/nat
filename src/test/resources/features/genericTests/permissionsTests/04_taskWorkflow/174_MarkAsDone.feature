@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_174_MarkTaskAsDone" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsTask
 @GEN_174_MarkTaskAsDone
 @ignore
 
@@ -26,7 +27,14 @@ Feature:  Permissions - 174 - Tasks - Mark as Done
     And I create a new Overdue Task if there is no Overdue Task added on Overdue Tasks Page
     And I mark first overdue to do task as done on Overdue Tasks Page
     Then I assert that task is deleted on Overdue Task Page
+    And I log out using browser
 
     Examples:
-      | user  |
-      | admin |
+      | user                      |
+	  | L1_Analyst                |
+	  | L1_Analyst_external_CC    |
+	  | L1_Supervisor             |
+	  | L1_Supervisor_external_CC |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

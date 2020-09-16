@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@GEN_101_LinkTransactionToCurrentCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@NetRevealGenericPermissionsCase
 @GEN_101_LinkTransactionToCurrentCase
 @ignore
 
@@ -27,7 +28,10 @@ Feature: Permissions - 101 - Case - Link Transaction(s) To Current Case
     When I select remembered Transaction on Case Details Page
     And I navigate to "Cases" tab on Transaction Details Page
     Then I assert that Case with remembered Name is present on Transaction Details Page
+    And I log out using browser
 
     Examples:
-      | user  |
-      | admin |
+      | user                      |
+	  | L2_Supervisor             |
+	  | L2_Analyst                |
+	  | Competence_Center_Manager |

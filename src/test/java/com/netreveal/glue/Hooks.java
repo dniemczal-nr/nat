@@ -7,6 +7,11 @@ import io.qameta.allure.Attachment;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
 import static com.frameworkium.core.ui.UITestLifecycle.get;
 
 public class Hooks {
@@ -20,7 +25,7 @@ public class Hooks {
 
     @After
     public void embedScreenshot(Scenario scenario) {
-        if (scenario.isFailed()) {
+        if (scenario.isFailed() && !scenario.getSourceTagNames().contains("@api")) {
             try {
                 byte[] screenshot = ((TakesScreenshot) get().getWebDriver())
                         .getScreenshotAs(OutputType.BYTES);
@@ -31,6 +36,35 @@ public class Hooks {
                 e.printStackTrace();
             }
         }
+    }
+
+    @After
+    public void embedDsExcellRaport(Scenario scenario) throws IOException {
+        if (scenario.getSourceTagNames().contains("@DS") && scenario.getSourceTagNames().contains("@api")) {
+            saveDsXlsAttachment(".\\TestFiles\\DataAquisition\\Newest\\DS_Scenarios_Result.xlsm");
+        }
+    }
+
+    @After
+    public void embedCbExcellRaport(Scenario scenario) throws IOException {
+        if (scenario.getSourceTagNames().contains("@CB") && scenario.getSourceTagNames().contains("@api")) {
+            saveCbXlsAttachment(".\\TestFiles\\DataAquisition\\Newest\\CB_Scenarios_Result.xlsx");
+        }
+    }
+
+    @Attachment(value = "CB_Scenarios_Result.xlsx", fileExtension = "xlsx", type = "text/xlsx")
+    private byte[] saveCbXlsAttachment(String filePath) throws IOException {
+        return getFile(filePath);
+    }
+
+    @Attachment(value = "DS_Scenarios_Result.xlsm", fileExtension = "xlsm", type = "text/xlsm")
+    private byte[] saveDsXlsAttachment(String filePath) throws IOException {
+        return getFile(filePath);
+    }
+
+    private byte[] getFile(String fileName) throws IOException {
+        File file = new File(fileName);
+        return Files.readAllBytes(Paths.get(file.getAbsolutePath()));
     }
 
     @Attachment(value = "Page screenshot", type = "image/png")
