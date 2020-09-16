@@ -112,6 +112,7 @@ Feature: 79 CPL Requests
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->CPL Requests"
     And I search for requests with "<Status before>" status on CPL Requests screen
+    And I filter results by "Comment" column with "<Requestor's comment from 78-1>" value
     And I note ID of the request in the "1" row on CPL Requests screen
     And I open request in the "1" row on by clicking on its ID on CPL Requests screen
     And I perform "Reject" key action on Cancelled Payment List Entry screen
@@ -133,19 +134,20 @@ Feature: 79 CPL Requests
     And I log out
 
     Examples:
-      | User role                                | User role name                | Status before | Administrator's comment | Status after |
-      | L3 Sanction Investigator + CPL Requestor | QA_cpl_administrator lastname | New           | Administrator's comment | Rejected     |
+      | User role                                | User role name                | Status before | Administrator's comment | Status after | Requestor's comment from 78-1 |
+      | L3 Sanction Investigator + CPL Requestor | QA_cpl_administrator lastname | New           | Administrator's comment | Rejected     | AutoTestCplRequestorComment   |
 
   @79-6
   @P2
   @Positive
   @Permissions
   @EBE000320-2288
-  Scenario: 79-6 Verify that logged user with 'CPL Administrator' role can perform 'Add' action on requests in 'New' status
+  Scenario Outline: 79-6 Verify that logged user with 'CPL Administrator' role can perform 'Add' action on requests in 'New' status
     When I log into NetReveal as "CPL Administrator"
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->CPL Requests"
     And I search for requests with "New" status on CPL Requests screen
+    And I filter results by "Comment" column with "<Administrator's comment from 78-1>" value
     And I note ID of the request in the "1" row on CPL Requests screen
     And I open request in the "1" row on by clicking on its ID on CPL Requests screen
     And I perform "Add" key action on Cancelled Payment List Entry screen
@@ -155,3 +157,7 @@ Feature: 79 CPL Requests
     Then I assert that I see at least one request in Selected Requests table on CPL Requests screen
     And I am on Main Menu
     And I log out
+
+    Examples:
+      | Administrator's comment from 78-1 |
+      | AutoTestCplAdministratorComment   |

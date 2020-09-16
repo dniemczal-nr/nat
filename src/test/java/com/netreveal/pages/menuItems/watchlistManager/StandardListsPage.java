@@ -158,12 +158,12 @@ public class StandardListsPage extends CommonNetRevealPage<StandardListsPage> {
         }
     }
 
-    public void openListByName(String listName){
+    public void openListByName(String listName) {
         waits.waitForElementVisibility(listTable);
         waits.waitForElementToBeClickableAndClick(listTable.findElement(By.linkText(listName)));
     }
 
-    public void rebuildAllIndexes(){
+    public void rebuildAllIndexes() {
         waits.waitForElementToBeClickableAndClick(rebuildAllIndexesButton);
         waits.waitForElementToBeClickableAndClick(driver.findElement(By.linkText("Rebuild Indexes")));
     }

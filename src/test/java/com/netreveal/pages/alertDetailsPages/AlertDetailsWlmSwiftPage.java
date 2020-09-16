@@ -13,7 +13,6 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSwiftPage> {
-
     @FindBy(xpath = "//div[contains(@id,\"outerSection\")][contains(@id,\"MessageDetails\")]")
     private WebElement alertDetailsSection;
 
@@ -369,5 +368,29 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
         if (utils.isElementPresent(confirmReviewButton)) {
             confirmReviewButton.click();
         }
+    }
+
+    public String getActionValueFromLatestAuditLogEntry() {
+        waits.waitForElementVisibility(auditLogTable);
+        return auditLogTable.findElement(By.xpath("//tr[contains(@id,'row0')]/td[contains(@class,'Action')]"
+                + "[not(contains(@class,'Date'))]")).getText();
+    }
+
+    public String getFromStatusValueFromLatestAuditLogEntry() {
+        waits.waitForElementVisibility(auditLogTable);
+        return auditLogTable.findElement(By.xpath("//tr[contains(@id,'row0')]/td[contains(@class,'FromStatus')]"))
+                .getText();
+    }
+
+    public String getToStatusValueFromLatestAuditLogEntry() {
+        waits.waitForElementVisibility(auditLogTable);
+        return auditLogTable.findElement(By.xpath("//tr[contains(@id,'row0')]/td[contains(@class,'ToStatus')]"))
+                .getText();
+    }
+
+    public String getReasonValueFromLatestAuditLogEntry() {
+        waits.waitForElementVisibility(auditLogTable);
+        return auditLogTable.findElement(By.xpath("//tr[contains(@id,'row0')]/td[contains(@class,'Reason')]"))
+                .getText();
     }
 }

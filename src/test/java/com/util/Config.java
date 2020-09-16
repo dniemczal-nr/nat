@@ -363,6 +363,70 @@ public class Config {
         return getProperty(sUserDataWlmManualScreeningUsername, false);
     }
 
+    public static String getUserDataTssL1InvestigatorEeGroupUsername() {
+        return getProperty(sUserDataTssL1InvestigatorEeGroupUsername, false);
+    }
+
+    public static String getUserDataTssL1InvestigatorEeGroupRrUsername() {
+        return getProperty(sUserDataTssL1InvestigatorEeGroupRrUsername, false);
+    }
+
+    public static String getUserDataTssL1TraineeEeGroupUsername() {
+        return getProperty(sUserDataTssL1TraineeEeGroupUsername, false);
+    }
+
+    public static String getUserDataTssL1TraineeEeGroupRrUsername() {
+        return getProperty(sUserDataTssL1TraineeEeGroupRrUsername, false);
+    }
+
+    public static String getUserDataTssL2InvestigatorEeGroupUsername() {
+        return getProperty(sUserDataTssL2InvestigatorEeGroupUsername, false);
+    }
+
+    public static String getUserDataTssL2InvestigatorEeGroupRrUsername() {
+        return getProperty(sUserDataTssL2InvestigatorEeGroupRrUsername, false);
+    }
+
+    public static String getUserDataTssL2TraineeEeGroupUsername() {
+        return getProperty(sUserDataTssL2TraineeEeGroupUsername, false);
+    }
+
+    public static String getUserDataTssL2TraineeEeGroupRrUsername() {
+        return getProperty(sUserDataTssL2TraineeEeGroupRrUsername, false);
+    }
+
+    public static String getUserDataTssL3SanctionInvestigatorEeGroupUsername() {
+        return getProperty(sUserDataTssL3SanctionInvestigatorEeGroupUsername, false);
+    }
+
+    public static String getUserDataTssL3SanctionInvestigatorEeGroupRrUsername() {
+        return getProperty(sUserDataTssL3SanctionInvestigatorEeGroupRrUsername, false);
+    }
+
+    public static String getUserDataTssL3SanctionTraineeEeGroupUsername() {
+        return getProperty(sUserDataTssL3SanctionTraineeEeGroupUsername, false);
+    }
+
+    public static String getUserDataTssL3SanctionTraineeEeGroupRrUsername() {
+        return getProperty(sUserDataTssL3SanctionTraineeEeGroupRrUsername, false);
+    }
+
+    public static String getUserDataTssL3FraudInvestigatorEeGroupUsername() {
+        return getProperty(sUserDataTssL3FraudInvestigatorEeGroupUsername, false);
+    }
+
+    public static String getUserDataTssL3FraudInvestigatorEeGroupRrUsername() {
+        return getProperty(sUserDataTssL3FraudInvestigatorEeGroupRrUsername, false);
+    }
+
+    public static String getUserDataTssL3FraudTraineeEeGroupUsername() {
+        return getProperty(sUserDataTssL3FraudTraineeEeGroupUsername, false);
+    }
+
+    public static String getUserDataTssL3FraudTraineeEeGroupRrUsername() {
+        return getProperty(sUserDataTssL3FraudTraineeEeGroupRrUsername, false);
+    }
+
     public static String getNordeaDevHostname() {
         return getProperty(sNordeaDevHostname, true);
     }

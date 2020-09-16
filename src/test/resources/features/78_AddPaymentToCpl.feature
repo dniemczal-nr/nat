@@ -39,7 +39,7 @@ Feature: 78 Add Payment to CPL
       | MESSAGE_ID:               | Not-accessible-for-investigators |
       | BENEFICIARY_BIC:          | RAFBEGPYXXX                      |
       | BENEFICIARY_BANK_COUNTRY: | EG                               |
-      | VALID_TO_DATE:            | 03/03/2021                       |
+      | VALID_TO_DATE:            | 16/03/2021                       |
     And I asser that "AT_ID" value equals already stored ID on Cancelled Payment List Entry screen
     And I assert that comment "<Requestor's comment>" from a requestor is present on Cancelled Payment List Entry screen
     And I assert that created alert with "Not-accessible-for-investigators" message ID is not visible in the database

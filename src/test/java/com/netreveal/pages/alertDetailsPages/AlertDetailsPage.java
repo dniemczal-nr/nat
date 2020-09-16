@@ -144,7 +144,7 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
         waits.waitForElementVisibility(getKeyActionsSection());
         utils.maximiseSection(getKeyActionsSection());
         return getKeyActionsSection().findElements(By.xpath(".//span[contains(@id,'_spanicon')]")).stream()
-                .map(element -> element.getText()).collect(Collectors.toList());
+                .map(WebElement::getText).collect(Collectors.toList());
     }
 
     public Boolean isSaveButtonEnabled() {
