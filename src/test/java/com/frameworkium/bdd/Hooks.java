@@ -1,9 +1,9 @@
 package com.frameworkium.bdd;
 
 import io.cucumber.core.api.Scenario;
-import io.cucumber.java.After;
 import io.cucumber.java.Before;
 import io.qameta.allure.Attachment;
+import org.junit.jupiter.api.AfterAll;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 
@@ -18,7 +18,7 @@ public class Hooks {
         System.out.println("------------------------------");
     }
 
-    @After
+    @AfterAll
     public void embedScreenshot(Scenario scenario) {
         if (scenario.isFailed()) {
             try {
