@@ -315,6 +315,14 @@ public class LoginHelper {
                 loginPage.loginToNetReveal(Config.getUserDataTssL3FraudTraineeEeGroupRrUsername(),
                         Config.getUserDataTssL3FraudTraineeEeGroupRrPassword(), 3);
                 break;
+            case "international units investigator cn":
+                loginPage.loginToNetReveal("qa_international_units_investigator_cn",
+                        "Password123!", 3);
+                break;
+            case "international units investigator gb":
+                loginPage.loginToNetReveal("qa_international_units_investigator_gb",
+                        "Password123!", 3);
+                break;
             default:
                 loginPage.loginToNetReveal(userName.toLowerCase(),
                         Config.getUserDataDefaultPassword(), 3);

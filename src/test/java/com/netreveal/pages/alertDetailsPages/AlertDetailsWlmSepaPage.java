@@ -59,8 +59,20 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
     @FindBy(xpath = "//div[contains(@id, 'outerSection') and contains(@id, 'AllMatchesOutcome')]")
     private WebElement outcomeSection;
 
-    @FindBy(xpath = "//div[contains(@id, 'AllMatches') and contains(@id, 'interactiveListTable')]")
+    @FindBy(xpath = "//table[contains(@id,'AllMatches')]/tbody")
     private WebElement allMatchesTable;
+
+    @FindBy(xpath = "//textarea[contains(@id,'Outcome_Description')]")
+    private WebElement outcomeTextBox;
+
+    @FindBy(xpath = "//select[contains(@name,'MATCH_OUTCOME')]")
+    private WebElement outcomeDropdown;
+
+    @FindBy(xpath = "//span[contains(@id,'AllMatches')][text()='Save']")
+    private WebElement outcomeSaveButton;
+
+    @FindBy(xpath = "//div[contains(@class,'warning')]")
+    private WebElement warning;
 
     public static AlertDetailsWlmSepaPage initAlertDetailsWlmSepaPage() {
         return new AlertDetailsWlmSepaPage().get();
@@ -221,5 +233,23 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
                 .stream()
                 .map(WebElement::getText)
                 .collect(Collectors.toList());
+    }
+
+    public String getWarningText() {
+        waits.waitForElementVisibility(warning);
+        return warning.getText();
+    }
+
+    public void setOutcome(String outcome, String comment) {
+        waits.waitForElementToBeClickable(outcomeDropdown);
+        utils.selectElementByVisibleText(outcomeDropdown, outcome);
+        utils.fillTextField(outcomeTextBox, comment);
+        waits.waitForElementToBeClickableAndClick(outcomeSaveButton);
+    }
+
+    public void pickFirstMatchWithGivenWatchlistEntryId(int id) {
+        waits.waitForElementVisibility(allMatchesTable);
+        allMatchesTable.findElement(By.xpath("(.//td[contains(@class,'MATCH_ROW_ID')]/a[text()=" + id + "])[1]"))
+                .click();
     }
 }

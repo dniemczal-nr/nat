@@ -310,8 +310,8 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
 
     public boolean areOutcomesInAllMatches(List<String> outcomesList) {
         waits.waitForElementVisibility(allMatchesTable);
-        return allMatchesTable.findElements(By.xpath("//tr//td[@class"
-                + " = \" MATCH_OUTCOME\"]")).stream()
+        return allMatchesTable.findElements(By.xpath("//td[contains(@class,'MATCH_OUTCOME')]"
+                + "[not(contains(@class,'DESC'))]")).stream()
                 .map(WebElement::getText)
                 .map(outcome -> outcome.replace("–", "-").trim())
                 .collect(Collectors.toList())

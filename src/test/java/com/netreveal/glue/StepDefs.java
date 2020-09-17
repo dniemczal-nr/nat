@@ -1047,6 +1047,7 @@ public class StepDefs {
     @Then("^I assert that outcome content contains only following entries:$")
     public void iAssertThatOutcomeContentContainsOnlyFollowingEntries(DataTable dataTable) {
         alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        System.out.println("EXPECTED:" + dataTable.asList(String.class));
         assertThat(dataTable.asList(String.class).equals(alertDetailsWlmSwiftPage.getOutcomeOptions())).isTrue();
     }
 
@@ -1082,8 +1083,9 @@ public class StepDefs {
 
     @When("^I provide following outcomes: \"(.*)\" with comment \"(.*)\"$")
     public void iProvideFollowingOutcomesWithComment(String outcomes, String comment) {
+        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
         alertDetailsWlmSwiftPage.maximizeSection("All Matches Section");
-        new Utils().sortByColumnInOrder("Watchlist Entry ID", "asc");
+        new Utils().sortByColumnInOrder("Check Name", "asc");
         List<String> outcomesList = Arrays.asList(outcomes.split(", "));
         for (int i = 0; i < outcomesList.size(); i++) {
             alertDetailsWlmSwiftPage.pickWatchlistEntry(i);
@@ -4195,5 +4197,21 @@ public class StepDefs {
                 .getToStatusValueFromLatestAuditLogEntry());
         assertThat(list.get(0).get("Reason")).isEqualTo(alertDetailsWlmSwiftPage
                 .getReasonValueFromLatestAuditLogEntry());
+    }
+
+    @Then("^I assert that the \"(.*)\" warning is displayed on the WLM SEPA RT Alert Details screen$")
+    public void iAssertThatTheWarningIsDisplayedOnTheWlmSepaRtAlertDetailsScreen(String warning) {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        assertThat(alertDetailsWlmSepaPage.getWarningText()).contains(warning);
+    }
+
+    @When("^I provide the \"(.*)\" outcome for the first match with a given Watchlist Entry ID: \"(.*)\""
+            + " on the WLM SEPA RT Alert Details screen$")
+    public void iProvideTheOutcomeForTheFirstMatchWithAGivenWatchlistEntryIdOnTheWlmSepaRtAlertDetailsScreen(
+            String outcome, int id) {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        alertDetailsWlmSepaPage.maximizeSection("All Matches");
+        alertDetailsWlmSepaPage.pickFirstMatchWithGivenWatchlistEntryId(id);
+        alertDetailsWlmSepaPage.setOutcome(outcome, "AutoTest");
     }
 }

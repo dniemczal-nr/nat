@@ -3165,3 +3165,372 @@ Feature: 20 Alert Details Screen
       | TSS L2 Investigator EE group          | L2 Review Requested | Pass - Permissible Sectoral      | tss_g_sanc_ent_bic6 | Sanctions  |
       | TSS L3 Sanction Investigator EE group | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  |
       | TSS L3 Fraud Investigator EE group    | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      |
+
+  @ignore
+  @20-64
+  @P2
+  @WLM
+  @Sepa
+  @Outcomes
+  @Positive
+  @EBE000320-1623
+  @EBE000320-2264
+  Scenario Outline: 20-64 Verify that every possible outcome can be set in an alert with <Match Type> matches on the <Level> investigation level
+    When I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                  |
+      | Created Between (From) | 01/01/2018             |
+      | Alert Source           | Real Time              |
+      | Type/Sub-Type          | Filtering Transactions |
+      | Active/Inactive        | Active                 |
+      | Status                 | <Status>               |
+      | Message ID             | <Message ID>           |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I provide following outcomes: "<Outcomes>" with comment "AutoTest"
+    Then I assert that I can see Outcomes: "<Outcomes>" in all matches section on alert details screen
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | User Role                             | Status     | Message ID               | Outcomes                                                                                                                                                                                                                               | Level | Match Type |
+      | TSS L1 Investigator EE group          | L1 New     | VALID_L1-N_SANC-6_EE_01  | NSI - Vessel not Individual, NSI - Individual mismatch, NSI - Location not individual, NSI - Date of Birth Mismatch, NSL - Individual not Location, NSL - Location mismatch                                                            | L1    | Sanctions  |
+      | TSS L1 Investigator EE group          | L1 New     | VALID_L1-N_SANC-6_EE_02  | NSO - Full name mismatch, NSO - Vessel not entity, NSO - Individual not entity, NSO - Location not entity, NSO - Coincidental Match, Escalate to L2                                                                                    | L1    | Sanctions  |
+      | TSS L1 Investigator EE group          | L1 New     | VALID_L1-N_SANC-5_EE_01  | NSV - Individual not Vessel, NSV - Entity not Vessel, NSV - Location not Vessel, NSV - Vessel Mismatch, NSV - Coincidental Match                                                                                                       | L1    | Sanctions  |
+
+      | TSS L2 Investigator EE group          | L2 Pending | VALID_L2-P_SANC-4_EE_01  | Pass - Permissible Sectoral, Pass - False Positive, Escalate to L3, Request Information                                                                                                                                                | L2    | Sanctions  |
+
+      | TSS L3 Sanction Investigator EE group | L3 Pending | VALID_L3-P_SANC-6_EE_01  | Sanctions: Pass - False Positive, Sanctions: Pass - No US Nexus, Sanctions: Pass - Sectoral Sanction, Sanctions: Pass - GFCC Exemption in Place, Sanctions: Permissible - General Licence, Sanctions: Permissible - Specific Licence   | L3    | Sanctions  |
+      | TSS L3 Sanction Investigator EE group | L3 Pending | VALID_L3-P_SANC-6_EE_02  | Sanctions: Cancel - Company Policy, Sanctions: Cancel - Sanctions Concern, Sanctions: Cancel - Lack of Information, Sanctions: Cancel - Payment Cancelation Request, Sanctions: Cancel - AML Concern, Sanctions: Cancel - Other Reason | L3    | Sanctions  |
+      | TSS L3 Sanction Investigator EE group | L3 Pending | VALID_L3-P_SANC-3_EE_01  | Sanctions: Freeze, Request Advice, Request Information                                                                                                                                                                                 | L3    | Sanctions  |
+
+      | TSS L3 Fraud Investigator EE group    | L3 Pending | VALID_L3-P_FRAUD-4_EE_01 | Fraud: Pass - False Positive, Fraud: Cancel - Fraud Concern, Fraud: Cancel - AML Concern, Fraud: Cancel - Misuse of Account                                                                                                            | L3    | Fraud      |
+      | TSS L3 Fraud Investigator EE group    | L3 Pending | VALID_L3-P_FRAUD-3_EE_01 | Fraud: Seize, Request Advice, Request Information                                                                                                                                                                                      | L3    | Fraud      |
+
+  @ignore
+  @20-65
+  @P2
+  @WLM
+  @Sepa
+  @Outcomes
+  @Positive
+  @EBE000320-1623
+  @EBE000320-2264
+  Scenario Outline: 20-65 Verify that all required match outcomes are available in the Outcome dropdown on the L1 investigation level (status: <Status>)
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                  |
+      | Created Between (From) | 01/01/2018             |
+      | Alert Source           | Real Time              |
+      | Type/Sub-Type          | Filtering Transactions |
+      | Active/Inactive        | Active                 |
+      | Status                 | <Status>               |
+      | Message ID             | <Message ID>           |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that outcome content contains only following entries:
+      |                               |
+      | NSI - Vessel not Individual   |
+      | NSI - Individual mismatch     |
+      | NSI - Location not individual |
+      | NSI - Date of Birth Mismatch  |
+      | NSO - Full name mismatch      |
+      | NSO - Vessel not entity       |
+      | NSO - Individual not entity   |
+      | NSO - Location not entity     |
+      | NSO - Coincidental Match      |
+      | NSV - Individual not Vessel   |
+      | NSV - Entity not Vessel       |
+      | NSV - Location not Vessel     |
+      | NSV - Vessel Mismatch         |
+      | NSV - Coincidental Match      |
+      | NSL - Individual not Location |
+      | NSL - Location mismatch       |
+      | Escalate to L2                |
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | Status              | Message ID               |
+      | L1 New              | VALID_L1-N_SANC-1_EE_01  |
+      | L1 Review Requested | VALID_L1-RR_SANC-1_EE_01 |
+
+  @ignore
+  @20-66
+  @P2
+  @WLM
+  @Sepa
+  @Outcomes
+  @Positive
+  @EBE000320-1623
+  @EBE000320-2264
+  Scenario Outline: 20-66 Verify that all required match outcomes are available in the Outcome dropdown on the L2 investigation level (status: <Status>)
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                  |
+      | Created Between (From) | 01/01/2018             |
+      | Alert Source           | Real Time              |
+      | Type/Sub-Type          | Filtering Transactions |
+      | Active/Inactive        | Active                 |
+      | Status                 | <Status>               |
+      | Message ID             | <Message ID>           |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that outcome content contains only following entries:
+      |                             |
+      | Pass - Permissible Sectoral |
+      | Pass - False Positive       |
+      | Escalate to L3              |
+      | Request Information         |
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | Status                  | Message ID               |
+      | L2 Awaiting Information | VALID_L2-AI_SANC-1_EE_01 |
+      | L2 Information Received | VALID_L2-IR_SANC-1_EE_01 |
+      | L2 Pending              | VALID_L2-P_SANC-1_EE_01  |
+      | L2 Review Requested     | VALID_L2-RR_SANC-1_EE_01 |
+
+  @ignore
+  @20-67
+  @P2
+  @WLM
+  @Sepa
+  @Outcomes
+  @Positive
+  @EBE000320-1623
+  @EBE000320-2264
+  Scenario Outline: 20-67 Verify that all required match outcomes are available in the Outcome dropdown on the L3 sanction investigation level (status: <Status>)
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                  |
+      | Created Between (From) | 01/01/2018             |
+      | Alert Source           | Real Time              |
+      | Type/Sub-Type          | Filtering Transactions |
+      | Active/Inactive        | Active                 |
+      | Status                 | <Status>               |
+      | Message ID             | <Message ID>           |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that outcome content contains only following entries:
+      |                                                 |
+      | Sanctions: Pass - False Positive                |
+      | Sanctions: Pass - No US Nexus                   |
+      | Sanctions: Pass - Sectoral Sanction             |
+      | Sanctions: Pass - GFCC Exemption in Place       |
+      | Sanctions: Permissible - General Licence        |
+      | Sanctions: Permissible - Specific Licence       |
+      | Sanctions: Cancel - Company Policy              |
+      | Sanctions: Cancel - Sanctions Concern           |
+      | Sanctions: Cancel - Lack of Information         |
+      | Sanctions: Cancel - Payment Cancelation Request |
+      | Sanctions: Cancel - AML Concern                 |
+      | Sanctions: Cancel - Other Reason                |
+      | Sanctions: Freeze                               |
+      | Request Advice                                  |
+      | Request Information                             |
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | Status                  | Message ID               |
+      | L3 Advice Received      | VALID_L3-AR_SANC-1_EE_01 |
+      | L3 Awaiting Advice      | VALID_L3-AA_SANC-1_EE_01 |
+      | L3 Awaiting Information | VALID_L3-AI_SANC-1_EE_01 |
+      | L3 Information Received | VALID_L3-IR_SANC-1_EE_01 |
+      | L3 Pending              | VALID_L3-P_SANC-1_EE_01  |
+      | L3 Review Requested     | VALID_L3-RR_SANC-1_EE_01 |
+
+  @ignore
+  @20-68
+  @P2
+  @WLM
+  @Sepa
+  @Outcomes
+  @Positive
+  @EBE000320-1623
+  @EBE000320-2264
+  Scenario Outline: 20-68 Verify that all required match outcomes are available in the Outcome dropdown on the L3 fraud investigation level (status: <Status>)
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                  |
+      | Created Between (From) | 01/01/2018             |
+      | Alert Source           | Real Time              |
+      | Type/Sub-Type          | Filtering Transactions |
+      | Active/Inactive        | Active                 |
+      | Status                 | <Status>               |
+      | Message ID             | <Message ID>           |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that outcome content contains only following entries:
+      |                                   |
+      | Fraud: Pass - False Positive      |
+      | Fraud: Cancel - Fraud Concern     |
+      | Fraud: Cancel - AML Concern       |
+      | Fraud: Cancel - Misuse of Account |
+      | Fraud: Seize                      |
+      | Request Advice                    |
+      | Request Information               |
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | Status                  | Message ID                |
+      | L3 Advice Received      | VALID_L3-AR_FRAUD-1_EE_01 |
+      | L3 Awaiting Advice      | VALID_L3-AA_FRAUD-1_EE_01 |
+      | L3 Awaiting Information | VALID_L3-AI_FRAUD-1_EE_01 |
+      | L3 Information Received | VALID_L3-IR_FRAUD-1_EE_01 |
+      | L3 Pending              | VALID_L3-P_FRAUD-1_EE_01  |
+      | L3 Review Requested     | VALID_L3-RR_FRAUD-1_EE_01 |
+
+  @ignore
+  @20-69
+  @P2
+  @WLM
+  @Sepa
+  @Permissions
+  @Workflows
+  @Outcomes
+  @Validations
+  @Negative
+  @EBE000320-1623
+  @EBE000320-2264
+  Scenario Outline: 20-69 Verify that the <Action> action cannot be performed if none of the matches have the <Required Outcome> outcome (status: <Status>, matches: <Matches>, 4-eyes: Off)
+    When I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                  |
+      | Created Between (From) | 01/01/2018             |
+      | Alert Source           | Real Time              |
+      | Type/Sub-Type          | Filtering Transactions |
+      | Active/Inactive        | Active                 |
+      | Status                 | <Status>               |
+      | Message ID             | <Message ID>           |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I provide following outcomes: "<Selected Outcomes>" with comment "AutoTest"
+    And I perform the "<Action>" key action on the WLM RT Alert Details screen
+    Then I assert that the "<Warning>" warning is displayed on the WLM SEPA RT Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | Action                          | User Role                             | Status     | Message ID        | Selected Outcomes                                               | Required Outcome    | Warning                                                                                                       | Matches     |
+      | Escalate                        | TSS L1 Investigator EE group          | L1 New     | SEPA_TEST_SANC_01 | NSI - Vessel not Individual, NSI - Individual mismatch          | Escalate to L2      | NORDWLM004 - Action cannot be performed because none of Matches have 'Escalate to L2' Outcome added.          | 2 Sanctions |
+      | Escalate                        | TSS L2 Investigator EE group          | L2 Pending | SEPA_TEST_SANC_01 | Pass - Permissible Sectoral, Pass - False Positive              | Escalate to L3      | NORDWLM003 - Action cannot be performed because none of Matches have the 'Escalate to L3' Outcome added.      | 2 Sanctions |
+      | Request Transaction Information | TSS L2 Investigator EE group          | L2 Pending | SEPA_TEST_SANC_01 | Pass - Permissible Sectoral, Pass - False Positive              | Request Information | NORDWLM017 - Action cannot be performed because none of Matches have the 'Request Information' Outcome added. | 2 Sanctions |
+      | Request Transaction Information | TSS L3 Sanction Investigator EE group | L3 Pending | SEPA_TEST_SANC_01 | Sanctions: Pass - False Positive, Sanctions: Pass - No US Nexus | Request Information | NORDWLM017 - Action cannot be performed because none of Matches have the 'Request Information' Outcome added. | 2 Sanctions |
+      | Request Advice                  | TSS L3 Sanction Investigator EE group | L3 Pending | SEPA_TEST_SANC_01 | Sanctions: Pass - False Positive, Sanctions: Pass - No US Nexus | Request Advice      | NORDWLM018 - Action cannot be performed because none of Matches have the 'Request Advice' Outcome added.      | 2 Sanctions |
+      | Cancel                          | TSS L3 Sanction Investigator EE group | L3 Pending | SEPA_TEST_SANC_01 | Sanctions: Pass - False Positive, Sanctions: Pass - No US Nexus | Sanctions: Cancel   | NORDWLM008 - Action cannot be performed because none of Matches have the 'Cancel' Outcome added.              | 2 Sanctions |
+      | Freeze                          | TSS L3 Sanction Investigator EE group | L3 Pending | SEPA_TEST_SANC_01 | Sanctions: Pass - False Positive, Sanctions: Pass - No US Nexus | Sanctions: Freeze   | NORDWLM012 - Action cannot be performed because none of Matches have the 'Freeze' Outcome added.              | 2 Sanctions |
+      | Seize                           | TSS L3 Fraud Investigator EE group    | L3 Pending | SEPA_TEST_SANC_01 | Fraud: Pass - False Positive, Fraud: Cancel - Fraud Concern     | Fraud: Seize        | NORDWLM013 - Action cannot be performed because none of Matches have the 'Seize' Outcome added.               | 2 Fraud     |
+
+
+  @ignore
+  @20-70
+  @P2
+  @WLM
+  @Sepa
+  @Permissions
+  @Workflows
+  @Outcomes
+  @Validations
+  @Negative
+  @EBE000320-1623
+  @EBE000320-2264
+  Scenario Outline: 20-70 Verify that the <Action> action cannot be performed if one of the matches has no outcome (status: <Status>, matches: 2 Sanctions, 4-eyes: Off)
+    When I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                  |
+      | Created Between (From) | 01/01/2018             |
+      | Alert Source           | Real Time              |
+      | Type/Sub-Type          | Filtering Transactions |
+      | Active/Inactive        | Active                 |
+      | Status                 | <Status>               |
+      | Message ID             | <Message ID>           |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I provide the "<Outcome>" outcome for the first match with a given Watchlist Entry ID: "624689" on the WLM SEPA RT Alert Details screen
+    And I perform the "<Action>" key action on the WLM RT Alert Details screen
+    Then I assert that the "NORDWLM001 - Action cannot be performed because not all Matches have Outcomes added." warning is displayed on the WLM SEPA RT Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | Action         | User Role                           | Status     | Message ID           | Outcome                          |
+      | Escalate       | TSS L1 Investigator EE group        | L1 New     | SEPA_TEST_SANC_01    | Escalate to L2                   |
+      | Request Review | TSS L1 Investigator EE group        | L1 New     | SEPA_TEST_SANC_01    | NSI - Vessel not Individual      |
+      | Release        | TSS L1 Investigator EE group        | L1 New     | SEPA_TEST_SANC_01    | NSI - Vessel not Individual      |
+      | Release        | International Units Investigator CN | L3 Pending | SEPA_TEST_SANC_01    | Sanctions: Pass - False Positive |
+      | Release        | International Units Investigator GB | L3 Pending | SEPA_TEST_SANC_GB_01 | Sanctions: Pass - False Positive |
+
+  @ignore
+  @20-71
+  @P2
+  @WLM
+  @Sepa
+  @Permissions
+  @Workflows
+  @Outcomes
+  @Validations
+  @Negative
+  @EBE000320-1623
+  @EBE000320-2264
+  Scenario Outline: 20-72 Verify that the <Action> action cannot be performed if one of the matches has a blocking outcome (status: <Status>, matches: <Matches>, 4-eyes: Off)
+    When I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                  |
+      | Created Between (From) | 01/01/2018             |
+      | Alert Source           | Real Time              |
+      | Type/Sub-Type          | Filtering Transactions |
+      | Active/Inactive        | Active                 |
+      | Status                 | <Status>               |
+      | Message ID             | <Message ID>           |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I provide the "<Correct Outcome>" outcome for the first match with a given Watchlist Entry ID: "<1st Match ID>" on the WLM SEPA RT Alert Details screen
+    And I provide the "<Blocking Outcome>" outcome for the first match with a given Watchlist Entry ID: "<2nd Match ID>" on the WLM SEPA RT Alert Details screen
+    And I perform the "<Action>" key action on the WLM RT Alert Details screen
+    Then I assert that the "<Warning>" warning is displayed on the WLM SEPA RT Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | Action         | User Role                             | Status     | Message ID        | Correct Outcome                    | Blocking Outcome            | 1st Match ID | 2nd Match ID | Warning                                                                                               | Matches              |
+      | Release        | TSS L1 Investigator EE group          | L1 New     | SEPA_TEST_SF_01   | NSI - Vessel not Individual        | NSI - Vessel not Individual | 624689       | 200000001    | NORDWLM020 - Alerts with Fraud match can only be Escalated.                                           | 1 Sanctions, 1 Fraud |
+      | Release        | TSS L1 Investigator EE group          | L1 New     | SEPA_TEST_SANC_01 | NSI - Vessel not Individual        | Escalate to L2              | 624689       | 1016689      | NORDWLM005 - Action cannot be performed because at least one of Matches have Escalate Outcome added.  | 2 Sanctions          |
+      | Release        | TSS L2 Investigator EE group          | L2 Pending | SEPA_TEST_SF_01   | Pass - Permissible Sectoral        | Pass - Permissible Sectoral | 624689       | 200000001    | NORDWLM020 - Alerts with Fraud match can only be Escalated.                                           | 1 Sanctions, 1 Fraud |
+      | Release        | TSS L2 Investigator EE group          | L2 Pending | SEPA_TEST_SANC_01 | Pass - Permissible Sectoral        | Escalate to L3              | 624689       | 1016689      | NORDWLM002 - Action cannot be performed because at least one of Matches have blocking Outcome added.  | 2 Sanctions          |
+      | Release        | TSS L2 Investigator EE group          | L2 Pending | SEPA_TEST_SANC_01 | Pass - Permissible Sectoral        | Request Information         | 624689       | 1016689      | NORDWLM002 - Action cannot be performed because at least one of Matches have blocking Outcome added.  | 2 Sanctions          |
+      | Release        | TSS L3 Sanction Investigator EE group | L3 Pending | SEPA_TEST_SANC_01 | Sanctions: Pass - False Positive   | Request Information         | 624689       | 1016689      | NORDWLM002 - Action cannot be performed because at least one of Matches have blocking Outcome added.  | 2 Sanctions          |
+      | Release        | TSS L3 Sanction Investigator EE group | L3 Pending | SEPA_TEST_SANC_01 | Sanctions: Pass - False Positive   | Request Advice              | 624689       | 1016689      | NORDWLM002 - Action cannot be performed because at least one of Matches have blocking Outcome added.  | 2 Sanctions          |
+      | Escalate       | TSS L1 Investigator EE group          | L1 New     | SEPA_TEST_SANC_01 | Escalate to L2                     | NSI - Vessel not Individual | 624689       | 200000001    | NORDWLM020 - Alerts with Fraud match can only be Escalated.                                           | 1 Sanctions, 1 Fraud |
+      | Escalate       | TSS L2 Investigator EE group          | L2 Pending | SEPA_TEST_SANC_01 | Escalate to L3                     | Pass - Permissible Sectoral | 624689       | 200000001    | NORDWLM020 - Alerts with Fraud match can only be Escalated.                                           | 1 Sanctions, 1 Fraud |
+      | Escalate       | TSS L2 Investigator EE group          | L2 Pending | SEPA_TEST_SANC_01 | Escalate to L3                     | Request Information         | 624689       | 1016689      | NORDWLM015 - Action cannot be performed because at least one of Matches have Temporary Outcome added. | 2 Sanctions          |
+      | Request Review | TSS L1 Investigator EE group          | L1 New     | SEPA_TEST_SF_01   | NSI - Vessel not Individual        | NSI - Vessel not Individual | 624689       | 200000001    | NORDWLM020 - Alerts with Fraud match can only be Escalated.                                           | 1 Sanctions, 1 Fraud |
+      | Request Review | TSS L2 Investigator EE group          | L2 Pending | SEPA_TEST_SF_01   | Pass - Permissible Sectoral        | Pass - Permissible Sectoral | 624689       | 200000001    | NORDWLM020 - Alerts with Fraud match can only be Escalated.                                           | 1 Sanctions, 1 Fraud |
+      | Request Review | TSS L2 Investigator EE group          | L2 Pending | SEPA_TEST_SANC_01 | Pass - Permissible Sectoral        | Request Information         | 624689       | 1016689      | NORDWLM015 - Action cannot be performed because at least one of Matches have Temporary Outcome added. | 2 Sanctions          |
+      | Request Review | TSS L3 Sanction Investigator EE group | L3 Pending | SEPA_TEST_SANC_01 | Sanctions: Pass - False Positive   | Request Information         | 624689       | 1016689      | NORDWLM015 - Action cannot be performed because at least one of Matches have Temporary Outcome added. | 2 Sanctions          |
+      | Request Review | TSS L3 Sanction Investigator EE group | L3 Pending | SEPA_TEST_SANC_01 | Sanctions: Pass - False Positive   | Request Advice              | 624689       | 1016689      | NORDWLM015 - Action cannot be performed because at least one of Matches have Temporary Outcome added. | 2 Sanctions          |
+      | Cancel         | TSS L3 Sanction Investigator EE group | L3 Pending | SEPA_TEST_SANC_01 | Sanctions: Cancel - Company Policy | Request Information         | 624689       | 1016689      | NORDWLM015 - Action cannot be performed because at least one of Matches have Temporary Outcome added. | 2 Sanctions          |
+      | Cancel         | TSS L3 Sanction Investigator EE group | L3 Pending | SEPA_TEST_SANC_01 | Sanctions: Cancel - Company Policy | Request Advice              | 624689       | 1016689      | NORDWLM015 - Action cannot be performed because at least one of Matches have Temporary Outcome added. | 2 Sanctions          |
+      | Freeze         | TSS L3 Sanction Investigator EE group | L3 Pending | SEPA_TEST_SANC_01 | Sanctions: Freeze                  | Request Information         | 624689       | 1016689      | NORDWLM015 - Action cannot be performed because at least one of Matches have Temporary Outcome added. | 2 Sanctions          |
+      | Freeze         | TSS L3 Sanction Investigator EE group | L3 Pending | SEPA_TEST_SANC_01 | Sanctions: Freeze                  | Request Advice              | 624689       | 1016689      | NORDWLM015 - Action cannot be performed because at least one of Matches have Temporary Outcome added. | 2 Sanctions          |
+      | Seize          | TSS L3 Fraud Investigator EE group    | L3 Pending | SEPA_TEST_SANC_01 | Fraud: Seize                       | Request Information         | 624689       | 1016689      | NORDWLM015 - Action cannot be performed because at least one of Matches have Temporary Outcome added. | 2 Fraud              |
+      | Seize          | TSS L3 Fraud Investigator EE group    | L3 Pending | SEPA_TEST_SANC_01 | Fraud: Seize                       | Request Advice              | 624689       | 1016689      | NORDWLM015 - Action cannot be performed because at least one of Matches have Temporary Outcome added. | 2 Fraud              |
