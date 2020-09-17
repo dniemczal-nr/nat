@@ -478,7 +478,7 @@ Feature: 60 Group Details Screen
   @NetReveal
   @P2
   @EBE000320-1652
-  @EBE000320-2387
+  @EBE000320-2387Regression
   Scenario Outline: 60-13 Verify that the SEPA related groups contains all required roles
     When I log into NetReveal as "admin"
     And I am on Main Menu
