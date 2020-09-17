@@ -4461,4 +4461,12 @@ public class StepDefs {
         assertThat(list.get(0).get("Reason")).isEqualTo(alertDetailsWlmSwiftPage
                 .getReasonValueFromLatestAuditLogEntry());
     }
+
+    @Then("^I assert that the following groups are not present in the Groups table on Group screen:$")
+    public void iAssertThatTheFollowingGroupsAreNotPresentInTheGroupsTableOnGroupScreen(DataTable dataTable) {
+        List<String> notExpectedGroups = dataTable.asList(String.class);
+        groupsPage = GroupsPage.initGroupsPage();
+        List<String> actualGroups = groupsPage.getListOfNamesOfAvailableGroups();
+        assertThat(notExpectedGroups).containsNoneIn(actualGroups);
+    }
 }

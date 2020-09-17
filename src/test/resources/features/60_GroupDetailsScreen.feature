@@ -478,6 +478,7 @@ Feature: 60 Group Details Screen
   @NetReveal
   @P2
   @EBE000320-1652
+  @EBE000320-2387
   Scenario Outline: 60-13 Verify that the SEPA related groups contains all required roles
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -536,39 +537,39 @@ Feature: 60 Group Details Screen
       | L3 TSS Sanction Trainee SE          | L3 Sanction Trainee      | Filtering Transactions | Nordea Bank Sweden    |
       | L3 TSS Sanction Investigator SE     | L3 Sanction Investigator | Filtering Transactions | Nordea Bank Sweden    |
       | L3 TSS Fraud Investigator SE        | L3 Fraud Investigator    | Filtering Transactions | Nordea Bank Sweden    |
-      | L1 TSS Investigator EE              | L1 Investigator          | Filtering Transactions | Nordea Bank Estonia   |
-      | L1 TSS Supervisor EE                | L1 Supervisor            | Filtering Transactions | Nordea Bank Estonia   |
-      | L1 TSS Trainee EE                   | L1 Trainee               | Filtering Transactions | Nordea Bank Estonia   |
-      | L2 TSS Investigator EE              | L2 Investigator          | Filtering Transactions | Nordea Bank Estonia   |
-      | L2 TSS Supervisor EE                | L2 Supervisor            | Filtering Transactions | Nordea Bank Estonia   |
-      | L2 TSS Trainee EE                   | L2 Trainee               | Filtering Transactions | Nordea Bank Estonia   |
-      | L3 TSS Supervisor EE                | L3 Supervisor            | Filtering Transactions | Nordea Bank Estonia   |
-      | L3 TSS Fraud Trainee EE             | L3 Fraud Trainee         | Filtering Transactions | Nordea Bank Estonia   |
-      | L3 TSS Sanction Trainee EE          | L3 Sanction Trainee      | Filtering Transactions | Nordea Bank Estonia   |
-      | L3 TSS Sanction Investigator EE     | L3 Sanction Investigator | Filtering Transactions | Nordea Bank Estonia   |
-      | L3 TSS Fraud Investigator EE        | L3 Fraud Investigator    | Filtering Transactions | Nordea Bank Estonia   |
-      | L1 TSS Investigator DE              | L1 Investigator          | Filtering Transactions | Nordea Bank Frankfurt |
-      | L1 TSS Supervisor DE                | L1 Supervisor            | Filtering Transactions | Nordea Bank Frankfurt |
-      | L1 TSS Trainee DE                   | L1 Trainee               | Filtering Transactions | Nordea Bank Frankfurt |
-      | L2 TSS Investigator DE              | L2 Investigator          | Filtering Transactions | Nordea Bank Frankfurt |
-      | L2 TSS Supervisor DE                | L2 Supervisor            | Filtering Transactions | Nordea Bank Frankfurt |
-      | L2 TSS Trainee DE                   | L2 Trainee               | Filtering Transactions | Nordea Bank Frankfurt |
-      | L3 TSS Supervisor DE                | L3 Supervisor            | Filtering Transactions | Nordea Bank Frankfurt |
-      | L3 TSS Fraud Trainee DE             | L3 Fraud Trainee         | Filtering Transactions | Nordea Bank Frankfurt |
-      | L3 TSS Sanction Trainee DE          | L3 Sanction Trainee      | Filtering Transactions | Nordea Bank Frankfurt |
-      | L3 TSS Sanction Investigator DE     | L3 Sanction Investigator | Filtering Transactions | Nordea Bank Frankfurt |
-      | L3 TSS Fraud Investigator DE        | L3 Fraud Investigator    | Filtering Transactions | Nordea Bank Frankfurt |
-      | L1 TSS Investigator PL              | L1 Investigator          | Filtering Transactions | Nordea Bank Poland    |
-      | L1 TSS Supervisor PL                | L1 Supervisor            | Filtering Transactions | Nordea Bank Poland    |
-      | L1 TSS Trainee PL                   | L1 Trainee               | Filtering Transactions | Nordea Bank Poland    |
-      | L2 TSS Investigator PL              | L2 Investigator          | Filtering Transactions | Nordea Bank Poland    |
-      | L2 TSS Supervisor PL                | L2 Supervisor            | Filtering Transactions | Nordea Bank Poland    |
-      | L2 TSS Trainee PL                   | L2 Trainee               | Filtering Transactions | Nordea Bank Poland    |
-      | L3 TSS Supervisor PL                | L3 Supervisor            | Filtering Transactions | Nordea Bank Poland    |
-      | L3 TSS Fraud Trainee PL             | L3 Fraud Trainee         | Filtering Transactions | Nordea Bank Poland    |
-      | L3 TSS Sanction Trainee PL          | L3 Sanction Trainee      | Filtering Transactions | Nordea Bank Poland    |
-      | L3 TSS Sanction Investigator PL     | L3 Sanction Investigator | Filtering Transactions | Nordea Bank Poland    |
-      | L3 TSS Fraud Investigator PL        | L3 Fraud Investigator    | Filtering Transactions | Nordea Bank Poland    |
+#      | L1 TSS Investigator EE              | L1 Investigator          | Filtering Transactions | Nordea Bank Estonia   |
+#      | L1 TSS Supervisor EE                | L1 Supervisor            | Filtering Transactions | Nordea Bank Estonia   |
+#      | L1 TSS Trainee EE                   | L1 Trainee               | Filtering Transactions | Nordea Bank Estonia   |
+#      | L2 TSS Investigator EE              | L2 Investigator          | Filtering Transactions | Nordea Bank Estonia   |
+#      | L2 TSS Supervisor EE                | L2 Supervisor            | Filtering Transactions | Nordea Bank Estonia   |
+#      | L2 TSS Trainee EE                   | L2 Trainee               | Filtering Transactions | Nordea Bank Estonia   |
+#      | L3 TSS Supervisor EE                | L3 Supervisor            | Filtering Transactions | Nordea Bank Estonia   |
+#      | L3 TSS Fraud Trainee EE             | L3 Fraud Trainee         | Filtering Transactions | Nordea Bank Estonia   |
+#      | L3 TSS Sanction Trainee EE          | L3 Sanction Trainee      | Filtering Transactions | Nordea Bank Estonia   |
+#      | L3 TSS Sanction Investigator EE     | L3 Sanction Investigator | Filtering Transactions | Nordea Bank Estonia   |
+#      | L3 TSS Fraud Investigator EE        | L3 Fraud Investigator    | Filtering Transactions | Nordea Bank Estonia   |
+#      | L1 TSS Investigator DE              | L1 Investigator          | Filtering Transactions | Nordea Bank Frankfurt |
+#      | L1 TSS Supervisor DE                | L1 Supervisor            | Filtering Transactions | Nordea Bank Frankfurt |
+#      | L1 TSS Trainee DE                   | L1 Trainee               | Filtering Transactions | Nordea Bank Frankfurt |
+#      | L2 TSS Investigator DE              | L2 Investigator          | Filtering Transactions | Nordea Bank Frankfurt |
+#      | L2 TSS Supervisor DE                | L2 Supervisor            | Filtering Transactions | Nordea Bank Frankfurt |
+#      | L2 TSS Trainee DE                   | L2 Trainee               | Filtering Transactions | Nordea Bank Frankfurt |
+#      | L3 TSS Supervisor DE                | L3 Supervisor            | Filtering Transactions | Nordea Bank Frankfurt |
+#      | L3 TSS Fraud Trainee DE             | L3 Fraud Trainee         | Filtering Transactions | Nordea Bank Frankfurt |
+#      | L3 TSS Sanction Trainee DE          | L3 Sanction Trainee      | Filtering Transactions | Nordea Bank Frankfurt |
+#      | L3 TSS Sanction Investigator DE     | L3 Sanction Investigator | Filtering Transactions | Nordea Bank Frankfurt |
+#      | L3 TSS Fraud Investigator DE        | L3 Fraud Investigator    | Filtering Transactions | Nordea Bank Frankfurt |
+#      | L1 TSS Investigator PL              | L1 Investigator          | Filtering Transactions | Nordea Bank Poland    |
+#      | L1 TSS Supervisor PL                | L1 Supervisor            | Filtering Transactions | Nordea Bank Poland    |
+#      | L1 TSS Trainee PL                   | L1 Trainee               | Filtering Transactions | Nordea Bank Poland    |
+#      | L2 TSS Investigator PL              | L2 Investigator          | Filtering Transactions | Nordea Bank Poland    |
+#      | L2 TSS Supervisor PL                | L2 Supervisor            | Filtering Transactions | Nordea Bank Poland    |
+#      | L2 TSS Trainee PL                   | L2 Trainee               | Filtering Transactions | Nordea Bank Poland    |
+#      | L3 TSS Supervisor PL                | L3 Supervisor            | Filtering Transactions | Nordea Bank Poland    |
+#      | L3 TSS Fraud Trainee PL             | L3 Fraud Trainee         | Filtering Transactions | Nordea Bank Poland    |
+#      | L3 TSS Sanction Trainee PL          | L3 Sanction Trainee      | Filtering Transactions | Nordea Bank Poland    |
+#      | L3 TSS Sanction Investigator PL     | L3 Sanction Investigator | Filtering Transactions | Nordea Bank Poland    |
+#      | L3 TSS Fraud Investigator PL        | L3 Fraud Investigator    | Filtering Transactions | Nordea Bank Poland    |
       | International Units Investigator CN | L3 Fraud Investigator    | Filtering Transactions | Nordea Bank Shanghai  |
       | International Units Investigator CN | L3 Sanction Investigator | Filtering Transactions | Nordea Bank Shanghai  |
       | International Units Investigator CN | L3 Supervisor            | Filtering Transactions | Nordea Bank Shanghai  |
