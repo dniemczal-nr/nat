@@ -219,6 +219,14 @@ public class LoginHelper {
                 loginPage.loginToNetReveal(Config.getUserDataWlmReportingAdministrationNordicGroupUsername(),
                         Config.getUserDataWlmReportingAdministrationNordicGroupPassword(), 3);
                 break;
+            case "wlm investigator report group":
+                loginPage.loginToNetReveal("qa_wlm_investigator_report_group",
+                        "Password123!", 3);
+                break;
+            case "wlm supervisor report group":
+                loginPage.loginToNetReveal("qa_wlm_supervisor_report_group",
+                        "Password123!", 3);
+                break;
             default:
                 loginPage.loginToNetReveal(userName.toLowerCase(),
                         Config.getUserDataDefaultPassword(), 3);
