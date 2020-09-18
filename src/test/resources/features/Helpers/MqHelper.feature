@@ -6,4 +6,4 @@ Feature: MQ Helper
 
   @SendLocalMessages
   Scenario: Send all messages from local folder
-    Then I send all files from "TestFiles/SEPA" path to queue "GPE2FACP.SCT.SCREENI`NG.REQ.QL"
+    Then I send all files from "TestFiles/SEPA" path to queue "GPE2FACP.SCT.SCREENING.REQ.QL"
