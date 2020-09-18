@@ -19,10 +19,9 @@ Feature: Permissions - 146 - Case - Add Note
     And I navigate to "Notes" Tab in Content Tab on Case Details Page
     And I add a note on Case Details Page
     Then I assert that correct note is present on Case Details Page
-    And I log out using browser
 
     Examples:
-      | user                      |
-	  | L2_Supervisor             |
-	  | L2_Analyst                |
-	  | Competence_Center_Manager |
+      | user                          |
+	  | isp l2 supervisor             |
+	  | isp l2 analyst                |
+	  | isp competence center manager |

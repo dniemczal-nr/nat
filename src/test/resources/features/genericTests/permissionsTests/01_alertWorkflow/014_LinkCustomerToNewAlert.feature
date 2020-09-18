@@ -27,9 +27,8 @@ Feature: Permissions - 014 - Alert - Link Customer To New Alert
     And I navigate to "Alerts" tab on Customer Details Page
     And I navigate to "All Alerts" tab in Alerts tab on Customer Details Page
     Then I assert that remembered alert description is present on Customer Details Page
-    And I log out using browser
 
     Examples:
-      | user                      |
-	  | L1_Supervisor             |
-	  | L1_Supervisor_external_CC |
+      | user                        |
+	  | isp l1 supervisor           |
+	  | l1 supervisor - external cc |

@@ -23,7 +23,6 @@ Feature: Change Alert Status - Assign KA - Workflow 08
     And I select group "admin lastname" to whom the alert will be assigned on Alert Details Page
     And I enter the comment on Action Comment Section on Alert Details Page
     Then I assert that Alert status is "Assigned"
-    And I log out using browser
 
     Examples:
       | user        |
@@ -47,7 +46,6 @@ Feature: Change Alert Status - Assign KA - Workflow 08
     And I select group "admin lastname" to whom the alert will be assigned on Alert Details Page
     And I enter the comment on Action Comment Section on Alert Details Page
     Then I assert that Alert status is "Assigned"
-    And I log out using browser
 
     Examples:
       | user                           |
@@ -65,7 +63,6 @@ Feature: Change Alert Status - Assign KA - Workflow 08
     And I am searching for alerts in status "Assigned", and type "AML" on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     Then I assert that I am not able to select key action type: "Assign" for Alert
-    And I log out using browser
 
     Examples:
       | user                    |

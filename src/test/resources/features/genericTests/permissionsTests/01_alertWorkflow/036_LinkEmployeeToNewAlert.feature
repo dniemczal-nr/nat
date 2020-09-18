@@ -25,9 +25,8 @@ Feature: Permissions - 036 - Alert - Link Employee(s) To New Alert
     And I navigate to "Subjects" tab on Alert Details Page
     And I navigate to "Employees" Tab in Subjects Tab on Alert Details Page
     Then I assert that remembered Employee is present on Alert Details Page
-    And I log out using browser
 
     Examples:
-      | user                      |
-	  | L1_Supervisor             |
-	  | L1_Supervisor_external_CC |
+      | user                        |
+	  | isp l1 supervisor           |
+	  | l1 supervisor - external cc |

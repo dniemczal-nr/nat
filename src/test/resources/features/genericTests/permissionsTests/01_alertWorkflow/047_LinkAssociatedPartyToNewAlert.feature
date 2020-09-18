@@ -26,9 +26,8 @@ Feature: Permissions - 047 - Alert - Link Associated Party To New Alert
     When I select remembered Associated Party on Alert Details Page
     And I navigate to "Alerts" tab on Associated Party Details Page
     Then I assert that Alert with remembered id is present on Associated Party Details Page
-    And I log out using browser
 
     Examples:
-      | user                      |
-	  | L1_Supervisor             |
-	  | L1_Supervisor_external_CC |
+      | user                        |
+	  | isp l1 supervisor           |
+	  | l1 supervisor - external cc |

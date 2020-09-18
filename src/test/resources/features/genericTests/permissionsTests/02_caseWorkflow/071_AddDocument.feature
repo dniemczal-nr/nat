@@ -19,10 +19,9 @@ Feature: Permissions - 071 - Case - Add Document
     And I navigate to "Attached Files" Tab in Content Tab on Case Details Page
     And I attach document on Case Details Page
     Then I assert that remembered document is present on Case Details Page
-    And I log out using browser
 
     Examples:
-      | user                      |
-	  | L2_Supervisor             |
-	  | L2_Analyst                |
-	  | Competence_Center_Manager |
+      | user                          |
+	  | isp l2 supervisor             |
+	  | isp l2 analyst                |
+	  | isp competence center manager |

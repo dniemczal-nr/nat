@@ -18,10 +18,9 @@ Feature: Permissions - 169 - Minor Groups - Edit Minor Group
     And I select first available Minor Group
     And I am updating description area with text on Minor Group Details Page
     Then I assert that description area contains text entered during the edition on Minor Group Details Page
-    And I log out using browser
 
     Examples:
-      | user                      |
-	  | L2_Supervisor             |
-	  | L2_Analyst                |
-	  | Competence_Center_Manager |
+      | user                          |
+	  | isp l2 supervisor             |
+	  | isp l2 analyst                |
+	  | isp competence center manager |

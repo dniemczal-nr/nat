@@ -21,12 +21,11 @@ Feature: Permissions - 059 - Alert - Change relationship type of Account to Aler
     And I link Account if there is no Account linked in Entities Tab on Alert Details Page
     And I change relationship type on Alert Details Page
     Then I assert that remembered relationship type is present on Alert Details Page
-    And I log out using browser
 
     Examples:
-      | user                      |
-	  | L1_Analyst                |
-	  | L1_Analyst_external_CC    |
-	  | L1_Supervisor             |
-	  | L1_Supervisor_external_CC |
-	  | Competence_Center_Manager |
+      | user                          |
+	  | isp l1 analyst                |
+	  | l1 analyst - external cc      |
+	  | isp l1 supervisor             |
+	  | l1 supervisor - external cc   |
+	  | isp competence center manager |

@@ -19,10 +19,9 @@ Feature: Permissions - 171 - Minor Groups - Add Note to Minor Group
     And I select Notes button from Assemble and View Information section on Minor Groups Details Page
     And I am adding a note to Minor Group on Minor Groups Details Page
     Then I assert that Minor Group has added note with the specific text
-    And I log out using browser
 
     Examples:
-      | user                      |
-	  | L2_Supervisor             |
-	  | L2_Analyst                |
-	  | Competence_Center_Manager |
+      | user                          |
+	  | isp l2 supervisor             |
+	  | isp l2 analyst                |
+	  | isp competence center manager |

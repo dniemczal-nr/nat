@@ -17,10 +17,9 @@ Feature:  Permissions - 184 - Notifications - Mark As Unread
     And I access first available Notification on Inbox Notification Page
     And I mark Notification as unread on Inbox Notification Page
     Then I assert that first Notification is in "Unread" status on Inbox Notification Page
-    And I log out using browser
 
     Examples:
-      | user                      |
-	  | L2_Supervisor             |
-	  | L2_Analyst                |
-	  | Competence_Center_Manager |
+      | user                          |
+	  | isp l2 supervisor             |
+	  | isp l2 analyst                |
+	  | isp competence center manager |

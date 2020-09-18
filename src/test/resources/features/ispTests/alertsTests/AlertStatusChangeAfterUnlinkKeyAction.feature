@@ -27,7 +27,6 @@ Feature: Change Alert Status - Unlink KA - Workflow 23
     And I select key action type: "Unlink"
     And I enter the comment on Action Comment Section on Alert Details Page
     Then I assert that Alert status is "To be Escalated to Case"
-    And I log out using browser
 
     Examples:
       | user        | assignment      |
@@ -45,7 +44,6 @@ Feature: Change Alert Status - Unlink KA - Workflow 23
     And I am searching for alerts in status "Linked", and type "AML" on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     Then I assert that I am not able to select key action type: "To be Escalated to Case" for Alert
-    And I log out using browser
 
     Examples:
       | user                    |
@@ -78,7 +76,6 @@ Feature: Change Alert Status - Unlink KA - Workflow 23
     And I am searching for all alerts in status "Linked" on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     Then I assert that I am not able to select key action type: "To be Escalated to Case" for Alert
-    And I log out using browser
 
     Examples:
       | user                           |

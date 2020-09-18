@@ -26,9 +26,8 @@ Feature: Permissions - 031 - Alert - Link Transaction To New Alert
     When I select remembered Transaction on Alert Details Page
     And I navigate to "Alerts" tab on Transaction Details Page
     Then I assert that remembered alert description is present on Transaction Details Page
-    And I log out using browser
 
     Examples:
-      | user                      |
-	  | L1_Supervisor             |
-	  | L1_Supervisor_external_CC |
+      | user                        |
+	  | isp l1 supervisor           |
+	  | l1 supervisor - external cc |

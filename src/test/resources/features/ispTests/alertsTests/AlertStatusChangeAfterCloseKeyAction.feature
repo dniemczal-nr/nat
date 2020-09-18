@@ -26,7 +26,6 @@ Feature: Change Alert Status - Close KA - Workflow 25
     And I select key action type: "Close"
     And I enter the comment on Action Comment Section on Alert Details Page
     Then I assert that Alert status is "Closed Non Suspicious"
-    And I log out using browser
 
     Examples:
       | user                    |
@@ -44,7 +43,6 @@ Feature: Change Alert Status - Close KA - Workflow 25
     And I am searching for alerts in status "QA Review", and type "AML" on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     Then I assert that I am not able to select key action type: "Close" for Alert
-    And I log out using browser
 
     Examples:
       | user            |
@@ -67,7 +65,6 @@ Feature: Change Alert Status - Close KA - Workflow 25
       | Type/Sub-Type | AML   |
     And I am searching for all alerts in status "QA Review" on All Alerts Page
     Then I assert that I can not go to Alert Details Page by clicking Alert Identifier
-    And I log out using browser
 
     Examples:
       | user                           |

@@ -25,7 +25,6 @@ Feature: Change Alert Status - Reopen KA - Workflow 13
     And I select key action type: "Reopen"
     And I enter the comment on Action Comment Section and choosing checkbox "Stay on this alert" on Alert Details Page
     Then I assert that Alert status is "Assigned"
-    And I log out using browser
 
     Examples:
       | user        | status                  | assignment      |
@@ -46,7 +45,6 @@ Feature: Change Alert Status - Reopen KA - Workflow 13
     And I am searching for alerts in status "<status>", and type "AML" on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     Then I assert that I am not able to select key action type: "Reopen" for Alert
-    And I log out using browser
 
     Examples:
       | user                    | status                  |
@@ -76,7 +74,6 @@ Feature: Change Alert Status - Reopen KA - Workflow 13
       | Alert Source  | SM    |
     And I am searching for all alerts in status "<status>" on All Alerts Page
     Then I assert that I can not go to Alert Details Page by clicking Alert Identifier
-    And I log out using browser
 
     Examples:
       | user                           | status                  |

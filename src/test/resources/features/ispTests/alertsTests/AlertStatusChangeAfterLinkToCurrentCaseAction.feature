@@ -35,7 +35,6 @@ Feature: Change Alert Status - Link To Current Case - Workflow 19
     Then I assert that entities that are linked to the selected alert are also linked to the case
     When I am going back to current Alert
     Then I assert that Alert status is "Linked"
-    And I log out using browser
 
     Examples:
       | user        | assignment      |
@@ -52,7 +51,6 @@ Feature: Change Alert Status - Link To Current Case - Workflow 19
     And I open menu item: "Group Work->All Cases"
     And I select the first available case on All Cases Page
     Then I assert that icon "Link an Alert to the Case" is not displayed on Case Details Page
-    And I log out using browser
 
     Examples:
       | user                           |
@@ -70,7 +68,6 @@ Feature: Change Alert Status - Link To Current Case - Workflow 19
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     Then I am not able to access all cases as business group accessed from a Home Page
-    And I log out using browser
 
     Examples:
       | user                           |

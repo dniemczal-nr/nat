@@ -28,10 +28,9 @@ Feature: Permissions - 087 - Case - Link Customer(s) To Current Case
     When I select remembered Customer on Case Details Page
     And I navigate to "Cases" tab on Customer Details Page
     Then I assert that Case with remembered Name is present on Customer Details Page
-    And I log out using browser
 
     Examples:
-      | user                      |
-	  | L2_Supervisor             |
-	  | L2_Analyst                |
-	  | Competence_Center_Manager |
+      | user                          |
+	  | isp l2 supervisor             |
+	  | isp l2 analyst                |
+	  | isp competence center manager |

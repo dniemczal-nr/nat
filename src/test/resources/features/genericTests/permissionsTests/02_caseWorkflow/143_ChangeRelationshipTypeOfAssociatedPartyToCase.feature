@@ -21,10 +21,9 @@ Feature: Permissions - 143 - Case - Change relationship type of Associated Party
     And I get first Associated Party Name on Case Details Page
     And I change relationship type on Case Details Page
     Then I assert that remembered relationship type is present on Case Details Page
-    And I log out using browser
 
     Examples:
-      | user                      |
-	  | L2_Supervisor             |
-	  | L2_Analyst                |
-	  | Competence_Center_Manager |
+      | user                          |
+	  | isp l2 supervisor             |
+	  | isp l2 analyst                |
+	  | isp competence center manager |

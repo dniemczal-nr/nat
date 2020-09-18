@@ -11,13 +11,12 @@ Feature: NetReveal Menu Items test for Reviewer
 
   Background:
     Given I open NetReveal Environment
-    When I log into NetReveal as "reviewer" - ISP
+    When I log into NetReveal as "isp reviewer" - ISP
 
   Scenario Outline: A test for asserting that all of the menu items are displayed correctly
     When I am on Main Menu
     And I open menu item: "<page>"
     Then I assert that the title of the page contains: "<title>"
-    And I log out using browser
 
     Examples:
       | page                                                                      | title                                      |
