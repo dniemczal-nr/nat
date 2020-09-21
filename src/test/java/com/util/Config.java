@@ -245,6 +245,22 @@ public class Config {
         return getProperty(sUserDataFiAnalystUsername, false);
     }
 
+    public static String getUserDataKycFiL1AnalystUsername() {
+        return getProperty(sUserDataKycFiL1AnalystUsername, false);
+    }
+
+    public static String getUserDataKycFiCompetenceCenterManagerUsername() {
+        return getProperty(sUserDataKycFiCompetenceCenterManagerUsername, false);
+    }
+
+    public static String getUserDataOrganizzazioneUsername() {
+        return getProperty(sUserDataOrganizzazioneUsername, false);
+    }
+
+    public static String getUserDataKycFiQaTeamUsername() {
+        return getProperty(sUserDataKycFiQaTeamUsername, false);
+    }
+
     public static String getUserDataAmlAnalystPassword() {
         return getProperty(sUserDataAmlAnalystPassword, false);
     }
@@ -295,6 +311,22 @@ public class Config {
 
     public static String getUserDataItAdministratorDispositivePassword() {
         return getProperty(sUserDataItAdministratorDispositivePassword, false);
+    }
+
+    public static String getUserDataKycFiL1AnalystPassword() {
+        return getProperty(sUserDataKycFiL1AnalystPassword, false);
+    }
+
+    public static String getUserDataKycFiCompetenceCenterManagerPassword() {
+        return getProperty(sUserDataKycFiCompetenceCenterManagerPassword, false);
+    }
+
+    public static String getUserDataOrganizzazionePassword() {
+        return getProperty(sUserDataOrganizzazionePassword, false);
+    }
+
+    public static String getUserDataKycFiQaTeamPassword() {
+        return getProperty(sUserDataKycFiQaTeamPassword, false);
     }
 
     public static String getIspSmbdBinDirectory() {
