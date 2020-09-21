@@ -4469,4 +4469,20 @@ public class StepDefs {
         List<String> actualGroups = groupsPage.getListOfNamesOfAvailableGroups();
         assertThat(notExpectedGroups).containsNoneIn(actualGroups);
     }
+
+    @Then("^I assert that the following roles are not present in the Roles table on Roles screen:$")
+    public void iAssertThatTheFollowingRolesAreNotPresentInTheRolesTableOnRolesScreen(DataTable dataTable) {
+        List<String> notExpectedRoles = dataTable.asList(String.class);
+        rolesPage = RolesPage.initRolesPage();
+        List<String> actualRoles = rolesPage.getListOfNamesOAvailableRoles();
+        assertThat(actualRoles).containsNoneIn(notExpectedRoles);
+    }
+
+    @Then("^I assert that the following roles are present in the Roles table on Roles screen:$")
+    public void iAssertThatTheFollowingRolesArePresentInTheRolesTableOnRolesScreen(DataTable dataTable) {
+        List<String> expectedRoles = dataTable.asList(String.class);
+        rolesPage = RolesPage.initRolesPage();
+        List<String> actualRoles = rolesPage.getListOfNamesOAvailableRoles();
+        assertThat(actualRoles).containsAllIn(expectedRoles);
+    }
 }

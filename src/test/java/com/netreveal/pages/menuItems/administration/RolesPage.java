@@ -9,6 +9,7 @@ import org.openqa.selenium.support.FindBy;
 
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 public class RolesPage extends CommonNetRevealPage<RolesPage> {
 
@@ -58,5 +59,13 @@ public class RolesPage extends CommonNetRevealPage<RolesPage> {
         waits.waitForElementVisibility(rolesTableHead);
         List<Map<String, String>> allRoles = Utils.getMapsFromTable(rolesTableBody, rolesTableHead);
         return allRoles.stream().anyMatch(row -> row.get("Name").equals(roleName) && row.get("Disabled").equals("Y"));
+    }
+
+    public List<String> getListOfNamesOAvailableRoles() {
+        waits.waitForElementVisibility(rolesTableBody);
+        utils.waitForTableProcessingToFinish();
+        waits.waitForElementVisibility(rolesTableBody);
+        return rolesTableBody.findElements(By.xpath(".//tr/td[contains(@class,'NAME')]/a"))
+                .stream().map(WebElement::getText).collect(Collectors.toList());
     }
 }
