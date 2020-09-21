@@ -167,6 +167,56 @@ public class Constants {
             "userWlmAlertInvestigationAdministratorUsername";
     public static final String sUserWlmAlertInvestigationAdministratorPassword =
             "userWlmAlertInvestigationAdministratorPassword";
+    public static final String sUserDataTssL1InvestigatorEeGroupUsername = "userDataTssL1InvestigatorEeGroupUsername";
+    public static final String sUserDataTssL1InvestigatorEeGroupPassword = "userDataTssL1InvestigatorEeGroupPassword";
+    public static final String sUserDataTssL1InvestigatorEeGroupRrUsername =
+            "userDataTssL1InvestigatorEeGroupRrUsername";
+    public static final String sUserDataTssL1InvestigatorEeGroupRrPassword =
+            "userDataTssL1InvestigatorEeGroupRrPassword";
+    public static final String sUserDataTssL1TraineeEeGroupUsername = "userDataTssL1TraineeEeGroupUsername";
+    public static final String sUserDataTssL1TraineeEeGroupPassword = "userDataTssL1TraineeEeGroupPassword";
+    public static final String sUserDataTssL1TraineeEeGroupRrUsername = "userDataTssL1TraineeEeGroupRrUsername";
+    public static final String sUserDataTssL1TraineeEeGroupRrPassword = "userDataTssL1TraineeEeGroupRrPassword";
+    public static final String sUserDataTssL2InvestigatorEeGroupUsername = "userDataTssL2InvestigatorEeGroupUsername";
+    public static final String sUserDataTssL2InvestigatorEeGroupPassword = "userDataTssL2InvestigatorEeGroupPassword";
+    public static final String sUserDataTssL2InvestigatorEeGroupRrUsername =
+            "userDataTssL2InvestigatorEeGroupRrUsername";
+    public static final String sUserDataTssL2InvestigatorEeGroupRrPassword =
+            "userDataTssL2InvestigatorEeGroupRrPassword";
+    public static final String sUserDataTssL2TraineeEeGroupUsername = "userDataTssL2TraineeEeGroupUsername";
+    public static final String sUserDataTssL2TraineeEeGroupPassword = "userDataTssL2TraineeEeGroupPassword";
+    public static final String sUserDataTssL2TraineeEeGroupRrUsername = "userDataTssL2TraineeEeGroupRrUsername";
+    public static final String sUserDataTssL2TraineeEeGroupRrPassword = "userDataTssL2TraineeEeGroupRrPassword";
+    public static final String sUserDataTssL3SanctionInvestigatorEeGroupUsername =
+            "userDataTssL3SanctionInvestigatorEeGroupUsername";
+    public static final String sUserDataTssL3SanctionInvestigatorEeGroupPassword =
+            "userDataTssL3SanctionInvestigatorEeGroupPassword";
+    public static final String sUserDataTssL3SanctionInvestigatorEeGroupRrUsername =
+            "userDataTssL3SanctionInvestigatorEeGroupRrUsername";
+    public static final String sUserDataTssL3SanctionInvestigatorEeGroupRrPassword =
+            "userDataTssL3SanctionInvestigatorEeGroupRrPassword";
+    public static final String sUserDataTssL3SanctionTraineeEeGroupUsername =
+            "userDataTssL3SanctionTraineeEeGroupUsername";
+    public static final String sUserDataTssL3SanctionTraineeEeGroupPassword =
+            "userDataTssL3SanctionTraineeEeGroupPassword";
+    public static final String sUserDataTssL3SanctionTraineeEeGroupRrUsername =
+            "userDataTssL3SanctionTraineeEeGroupRrUsername";
+    public static final String sUserDataTssL3SanctionTraineeEeGroupRrPassword =
+            "userDataTssL3SanctionTraineeEeGroupRrPassword";
+    public static final String sUserDataTssL3FraudInvestigatorEeGroupUsername =
+            "userDataTssL3FraudInvestigatorEeGroupUsername";
+    public static final String sUserDataTssL3FraudInvestigatorEeGroupPassword =
+            "userDataTssL3FraudInvestigatorEeGroupPassword";
+    public static final String sUserDataTssL3FraudInvestigatorEeGroupRrUsername =
+            "userDataTssL3FraudInvestigatorEeGroupRrUsername";
+    public static final String sUserDataTssL3FraudInvestigatorEeGroupRrPassword =
+            "userDataTssL3FraudInvestigatorEeGroupRrPassword";
+    public static final String sUserDataTssL3FraudTraineeEeGroupUsername = "userDataTssL3FraudTraineeEeGroupUsername";
+    public static final String sUserDataTssL3FraudTraineeEeGroupPassword = "userDataTssL3FraudTraineeEeGroupPassword";
+    public static final String sUserDataTssL3FraudTraineeEeGroupRrUsername =
+            "userDataTssL3FraudTraineeEeGroupRrUsername";
+    public static final String sUserDataTssL3FraudTraineeEeGroupRrPassword =
+            "userDataTssL3FraudTraineeEeGroupRrPassword";
     public static final String sUserDataDefaultPassword = "userDataDefaultPassword";
 
     public static final String sQueriesPath = "/com/netreveal/support/queries/";

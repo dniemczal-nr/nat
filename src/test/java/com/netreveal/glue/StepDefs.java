@@ -20,10 +20,10 @@ import com.netreveal.pages.menuItems.watchlistManager.*;
 import com.netreveal.pages.userPages.UserDetailsPage;
 import com.netreveal.pages.userPages.UserGroupDetailsPage;
 import com.netreveal.pages.userPages.UserRoleDetailsPage;
+import com.netreveal.pages.workflowsRelatedPages.*;
 import com.netreveal.pages.workflowsRelatedPages.EimApproveDisclosurePage;
 import com.netreveal.pages.workflowsRelatedPages.EimDeclineDisclosurePage;
 import com.netreveal.pages.workflowsRelatedPages.EimSubmitDisclosureForReworkPage;
-import com.netreveal.pages.workflowsRelatedPages.*;
 import com.netreveal.support.*;
 import com.netreveal.support.pages.MatchExclusionRuleSet;
 import com.netreveal.support.pages.User;
@@ -4176,6 +4176,28 @@ public class StepDefs {
         alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
         assertThat(alertDetailsWlmSepaPage.getHighlightedTextInCompleteSwiftMessage())
                 .containsExactlyElementsIn(dataTable.asList(String.class).get(0).split(","));
+    }
+
+    @When("^I open the \"(.*)\" tab on the WLM RT Alert Details screen$")
+    public void iOpenTheTabOnTheWlmRtAlertDetailsScreen(String tabName) {
+        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        alertDetailsWlmSwiftPage.openTab(tabName);
+    }
+
+    @Then("^I assert that the latest entry in the Audit Log contains the following data on the WLM RT Alert Details"
+            + " screen:$")
+    public void iAssertThatTheLatestEntryInTheAuditLogContainsTheFollowingDataOnTheWlmRtAlertDetailsScreen(
+            DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        assertThat(list.get(0).get("Action")).isEqualTo(alertDetailsWlmSwiftPage
+                .getActionValueFromLatestAuditLogEntry());
+        assertThat(list.get(0).get("From Status")).isEqualTo(alertDetailsWlmSwiftPage
+                .getFromStatusValueFromLatestAuditLogEntry());
+        assertThat(list.get(0).get("To Status")).isEqualTo(alertDetailsWlmSwiftPage
+                .getToStatusValueFromLatestAuditLogEntry());
+        assertThat(list.get(0).get("Reason")).isEqualTo(alertDetailsWlmSwiftPage
+                .getReasonValueFromLatestAuditLogEntry());
     }
 
     @When("^I set Outcome to \"(.*)\" with comment \"(.*)\" and click Save button on Alert Details WLM SEPA screen$")
