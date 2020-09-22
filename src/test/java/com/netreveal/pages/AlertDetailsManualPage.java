@@ -564,6 +564,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void clickNewTaskButton() {
+        waits.waitForElementVisibility(newTaskButton);
         waits.waitForElementToBeClickableAndClick(newTaskButton);
     }
 

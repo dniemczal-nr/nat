@@ -6,6 +6,7 @@ import com.netreveal.support.SimpleSupport;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import io.qameta.allure.Step;
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.util.Config.getLoginURL;
@@ -35,12 +36,14 @@ public class StepDefs {
                 .contains("Login");
     }
 
+    @Step
     @When("^I log into NetReveal as \"(.*)\"$")
     public void iLogIntoNetRevealAs(String userType) {
         simpleSupport = new SimpleSupport();
         simpleSupport.getLoginHelper().iLogIntoNetRevealAs(userType, loginPage);
     }
 
+    @Step
     @When("^I am on Main Menu")
     public void iAmOnMainMenu() {
         mainMenuPage = MainMenuPage.initMainMenuPage();

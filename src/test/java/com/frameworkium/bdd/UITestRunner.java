@@ -4,7 +4,10 @@ import com.frameworkium.core.ui.UITestLifecycle;
 import com.frameworkium.core.ui.listeners.CaptureListener;
 import com.frameworkium.core.ui.listeners.ScreenshotListener;
 import gherkin.events.PickleEvent;
+import io.cucumber.core.api.Scenario;
+import io.cucumber.java.After;
 import io.cucumber.testng.*;
+import io.qameta.allure.Attachment;
 import org.apache.logging.log4j.*;
 import org.testng.ITest;
 import org.testng.ITestResult;
@@ -44,7 +47,6 @@ public class UITestRunner implements ITest {
         this.scenarioName.set(scenarioName);
         logger.info("START {}", scenarioName);
         UITestLifecycle.get().beforeTestMethod(scenarioName);
-
     }
 
     @Test(dataProvider = "scenarios")
@@ -83,6 +85,27 @@ public class UITestRunner implements ITest {
     public void tearDownClass() {
         testNGCucumberRunner.finish();
         UITestLifecycle.get().afterTestSuite();
+    }
+
+    @After
+    public void embedScreenshot(Scenario scenario) {
+        if (scenario.isFailed()) {
+            try {
+                UITestLifecycle.get().getCapture();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+    }
+
+    @Attachment(value = "Page screenshot", type = "image/png")
+    private byte[] saveScreenshot(byte[] screenShot) {
+        return screenShot;
+    }
+
+    @Attachment(value = "Page HTML", fileExtension = "html", type = "text/html")
+    private byte[] saveHtml(byte[] pageHtml) {
+        return pageHtml;
     }
 
     @Override
