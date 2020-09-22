@@ -9,8 +9,7 @@ public class Constants {
     public static final String sLocalDataGenerationPath = "localDataGenerationPath";
     public static final String sDoneFolderPath = "doneFolderPath";
 
-    //Todo
-    public static final String sDefaultAppHostname = "10.227.6.166";
+    public static final String sDefaultAppHostname = "10.227.12.31";
     public static final String sDefaultAppPort = "8080";
     public static final String appsLoginURL = "/netreveal/swa.do";
     public static final String appsLogoutURL = "/netreveal/logout.do";
@@ -85,6 +84,11 @@ public class Constants {
     public static final String sUserDataComplianceAuditUsername = "userDataComplianceAuditUsername";
     public static final String sUserDataSarsHeadOfficeFunctionUsername = "userDataSarsHeadOfficeFunctionUsername";
     public static final String sUserDataFiAnalystUsername = "userDataFiAnalystUsername";
+    public static final String sUserDataKycFiL1AnalystUsername = "userDataKycFiL1AnalystUsername";
+    public static final String sUserDataKycFiCompetenceCenterManagerUsername
+            = "userDataKycFiCompetenceCenterManagerUsername";
+    public static final String sUserDataOrganizzazioneUsername = "userDataOrganizzazioneUsername";
+    public static final String sUserDataKycFiQaTeamUsername = "userDataKycFiQaTeamUsername";
 
     public static final String sUserDataAmlAnalystPassword = "userDataAmlAnalystPassword";
     public static final String sUserDataAmlOfficerPassword = "userDataAmlOfficerPassword";
@@ -101,5 +105,9 @@ public class Constants {
     public static final String sUserDataItAdministratorMonitoringPassword = "userDataItAdministratorMonitoringPassword";
     public static final String sUserDataItAdministratorDispositivePassword
             = "userDataItAdministratorDispositivePassword";
-
+    public static final String sUserDataKycFiL1AnalystPassword = "userDataKycFiL1AnalystPassword";
+    public static final String sUserDataKycFiCompetenceCenterManagerPassword
+            = "userDataKycFiCompetenceCenterManagerPassword";
+    public static final String sUserDataOrganizzazionePassword = "userDataOrganizzazionePassword";
+    public static final String sUserDataKycFiQaTeamPassword = "userDataKycFiQaTeamPassword";
 }

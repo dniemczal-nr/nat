@@ -1,0 +1,31 @@
+#mvn clean verify -Dtags="@KYC_FI_QA_Team" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@NetReveal
+@NetRevealNonSanity
+@NetRevealIsp
+@NetRevealIspBasePlatform
+@NetRevealIspMenuItems
+@KYC_FI_QA_Team
+
+Feature: NetReveal Menu Items test for AML Analyst
+
+  Background:
+    Given I open NetReveal Environment
+    When I log into NetReveal as "isp aml officer" - ISP
+
+  Scenario Outline: A test for asserting that all of the menu items are displayed correctly
+    When I am on Main Menu
+    And I open menu item: "<page>"
+    Then I assert that the title of the page contains: "<title>"
+
+    Examples:
+      | page                                      | title                    |
+      | My Work->Home                             | ISP HomePage             |
+      | Back Office->Subjects->Customers          | EIM: Search Subjects     |
+      | Back Office->Subjects->Associated Parties | EIM: Search Subjects     |
+      | Back Office->Subjects->Counterparties     | EIM: Search Subjects     |
+      | Back Office->Accounts                     | EIM: Search Accounts     |
+      | Back Office->Transactions                 | EIM: Search Transactions |
+      | Back Office->Cards                        | EIM: Search Cards        |
+      | Command And Control->Configuration        | Command And Control      |
+      | Command And Control->Report Builder       | Report Builder           |
