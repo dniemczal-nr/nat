@@ -2,8 +2,8 @@ package com.netreveal.support;
 
 import com.frameworkium.core.ui.pages.BasePage;
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
@@ -71,18 +71,16 @@ public class Waits extends BasePage<Waits> {
 
     public void waitForElementToBeClickableAndClick(WebElement locator) {
         new WebDriverWait(driver, 30)
-                .until(ExpectedConditions.elementToBeClickable(locator)).isDisplayed();
-        Actions actions = new Actions(driver);
-        actions.moveToElement(locator)
-                .click().click().perform();
+                .until(ExpectedConditions.elementToBeClickable(locator));
+        JavascriptExecutor executor = (JavascriptExecutor)driver;
+        executor.executeScript("arguments[0].click()", locator);
     }
 
     public void waitForElementToBeClickableAndClick(By locator) {
         new WebDriverWait(driver, 30)
-                .until(ExpectedConditions.elementToBeClickable(locator)).isDisplayed();
-        Actions actions = new Actions(driver);
-        actions.moveToElement(driver.findElement(locator))
-                .click().click().perform();
+                .until(ExpectedConditions.elementToBeClickable(locator));
+        JavascriptExecutor executor = (JavascriptExecutor)driver;
+        executor.executeScript("arguments[0].click()", driver.findElement(locator));
     }
 
     public void waitForTextToBePresentInElement(WebElement locator, String text) {
