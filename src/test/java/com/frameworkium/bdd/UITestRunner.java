@@ -4,16 +4,18 @@ import com.frameworkium.core.ui.UITestLifecycle;
 import com.frameworkium.core.ui.listeners.CaptureListener;
 import com.frameworkium.core.ui.listeners.ScreenshotListener;
 import gherkin.events.PickleEvent;
-import io.cucumber.core.api.Scenario;
-import io.cucumber.java.After;
 import io.cucumber.testng.*;
 import io.qameta.allure.Attachment;
 import org.apache.logging.log4j.*;
+import org.openqa.selenium.OutputType;
+import org.openqa.selenium.TakesScreenshot;
 import org.testng.ITest;
 import org.testng.ITestResult;
 import org.testng.annotations.*;
 
 import java.lang.reflect.Method;
+
+import static com.frameworkium.core.ui.UITestLifecycle.get;
 
 @Listeners({CaptureListener.class, ScreenshotListener.class})
 @CucumberOptions(
@@ -45,6 +47,9 @@ public class UITestRunner implements ITest {
         PickleEvent pickleEvent = ((PickleEventWrapper) testData[0]).getPickleEvent();
         String scenarioName = pickleEvent.pickle.getName();
         this.scenarioName.set(scenarioName);
+        System.out.println("------------------------------");
+        System.out.println("Starting - " + scenarioName);
+        System.out.println("------------------------------");
         logger.info("START {}", scenarioName);
         UITestLifecycle.get().beforeTestMethod(scenarioName);
     }
@@ -61,6 +66,7 @@ public class UITestRunner implements ITest {
 
     @AfterMethod
     public void afterMethod(ITestResult result) {
+        embedScreenshot(result);
         UITestLifecycle.get().afterTestMethod();
         logResult(result);
     }
@@ -81,17 +87,15 @@ public class UITestRunner implements ITest {
         }
     }
 
-    @AfterClass(alwaysRun = true)
-    public void tearDownClass() {
-        testNGCucumberRunner.finish();
-        UITestLifecycle.get().afterTestSuite();
-    }
-
-    @After
-    public void embedScreenshot(Scenario scenario) {
-        if (scenario.isFailed()) {
+    public void embedScreenshot(ITestResult result) {
+        if (result.getStatus() == ITestResult.FAILURE) {
             try {
-                UITestLifecycle.get().getCapture();
+                byte[] screenshot = ((TakesScreenshot) get().getWebDriver())
+                        .getScreenshotAs(OutputType.BYTES);
+                saveScreenshot(screenshot);
+                get().getCapture();
+                byte[] source = get().getWebDriver().getPageSource().getBytes();
+                saveHtml(source);
             } catch (Exception e) {
                 e.printStackTrace();
             }
@@ -106,6 +110,12 @@ public class UITestRunner implements ITest {
     @Attachment(value = "Page HTML", fileExtension = "html", type = "text/html")
     private byte[] saveHtml(byte[] pageHtml) {
         return pageHtml;
+    }
+
+    @AfterClass(alwaysRun = true)
+    public void tearDownClass() {
+        testNGCucumberRunner.finish();
+        UITestLifecycle.get().afterTestSuite();
     }
 
     @Override

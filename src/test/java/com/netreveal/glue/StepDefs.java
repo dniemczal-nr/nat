@@ -50,6 +50,7 @@ public class StepDefs {
         mainMenuPage.goToMainMenuSection();
     }
 
+    @Step
     @When("^I \"(.*)\" able to create a manual alert on the home page")
     public void iAbleToCreateManualAlertOnHomePage(String ableToDoSo) {
         try {
