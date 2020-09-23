@@ -1,4 +1,4 @@
-#mvn clean verify -Dcucumber.options="--tags @Sanity" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify  -Dcucumber.options="--tags @Sanity" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealIsp
@@ -10,14 +10,14 @@ Feature: NetReveal login permission procedure tests per user
     Given I open NetReveal Environment
 
   @LoginPermissionPerUserISP
-  Scenario Outline: A test for NetReveal Login and Logout
-    When I log into NetReveal as "<user>"
+  Scenario: A test for NetReveal Login and Logout
+    When I log into NetReveal as "admin"
     And I am on Main Menu
 
-    Examples:
-      | user                           |
-      | admin                          |
-      | aml_analyst                    |
+#    Examples:
+#      | user                           |
+#      | admin                          |
+#      | aml_analyst                    |
 #      | aml_officer                    |
 #      | aml_governance                 |
 #      | reviewer                       |
