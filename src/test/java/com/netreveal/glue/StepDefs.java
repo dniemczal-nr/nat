@@ -4205,13 +4205,19 @@ public class StepDefs {
         assertThat(alertDetailsWlmSepaPage.getWarningText()).contains(warning);
     }
 
-    @When("^I provide the \"(.*)\" outcome for the first match with a given Watchlist Entry ID: \"(.*)\""
-            + " on the WLM SEPA RT Alert Details screen$")
-    public void iProvideTheOutcomeForTheFirstMatchWithAGivenWatchlistEntryIdOnTheWlmSepaRtAlertDetailsScreen(
-            String outcome, int id) {
+    @When("^I provide an outcome: \"(.*)\" and a comment: \"(.*)\" for the first match"
+            + " with a given Watchlist Entry ID: \"(.*)\" on the WLM SEPA RT Alert Details screen$")
+    public void iProvideAnOutcomeAndACommentForTheFirstMatchWithAGivenWatchlistEntryIdOnTheWlmSepaRtAlertDetailsScreen(
+            String outcome, String comment, int id) {
         alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
         alertDetailsWlmSepaPage.maximizeSection("All Matches");
         alertDetailsWlmSepaPage.pickFirstMatchWithGivenWatchlistEntryId(id);
-        alertDetailsWlmSepaPage.setOutcome(outcome, "AutoTest");
+        alertDetailsWlmSepaPage.setOutcome(outcome, comment);
+    }
+
+    @When("^I confirm the review for the first match in the All Matches table on the WLM SEPA RT Alert Details screen$")
+    public void iConfirmTheReviewForTheFirstMatchInTheAllMatchesTableOnTheWlmSepaRtAlertDetailsScreen() {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        alertDetailsWlmSepaPage.confirmReviewForFirstMatch();
     }
 }

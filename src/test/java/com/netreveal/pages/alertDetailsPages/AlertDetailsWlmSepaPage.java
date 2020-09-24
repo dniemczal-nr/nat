@@ -252,4 +252,9 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
         allMatchesTable.findElement(By.xpath("(.//td[contains(@class,'MATCH_ROW_ID')]/a[text()=" + id + "])[1]"))
                 .click();
     }
+
+    public void confirmReviewForFirstMatch() {
+        waits.waitForElementVisibility(allMatchesTable);
+        allMatchesTable.findElement(By.xpath("(.//a[contains(text(),'Confirm Review')])[1]")).click();
+    }
 }
