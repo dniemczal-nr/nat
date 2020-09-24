@@ -30,37 +30,41 @@ Feature: Creates users and assign to them groups and queues
     And I am on Main Menu
     And I log out
     Examples:
-      | Username                                         | Password     | Confirm Password | First Name          | Last Name               | Home Page | Time Zone       |
-      | admin_AT                                         | Test1234%    | Test1234%        | admin_AT            | lastname_AT             | 02        | Poland, 1:0 GMT |
-      ### ITERATION 24 users ###
-      | qa_tasks_l2_supervisor_3_pl                      | Password123! | Password123!     | qa_tasks_l2         | supervisor_3_pl         | 06        | Poland, 1:0 GMT |
-      | qa_tasks_l2_investigator_3_pl                    | Password123! | Password123!     | qa_tasks_l2         | investigator_3_pl       | 06        | Poland, 1:0 GMT |
-      | qa_tasks_l3_supervisor_3_pl                      | Password123! | Password123!     | qa_tasks_l3         | supervisor_3_pl         | 06        | Poland, 1:0 GMT |
-      | qa_tasks_l3_fraud_investigator_3_pl              | Password123! | Password123!     | qa_tasks_l3         | fraud_investigator_3_pl | 06        | Poland, 1:0 GMT |
-      | qa_tasks_l2_supervisor_3_de                      | Password123! | Password123!     | qa_tasks_l2         | supervisor_3_de         | 06        | Poland, 1:0 GMT |
-      | qa_tasks_l2_investigator_3_de                    | Password123! | Password123!     | qa_tasks_l2         | investigator_3_de       | 06        | Poland, 1:0 GMT |
-      | qa_tasks_l3_supervisor_3_de                      | Password123! | Password123!     | qa_tasks_l3         | supervisor_3_de         | 06        | Poland, 1:0 GMT |
-      | qa_tasks_l3_fraud_investigator_3_de              | Password123! | Password123!     | qa_tasks_l3         | fraud_investigator_3_de | 06        | Poland, 1:0 GMT |
-      | qa_4eyesrules_l1_investigator_1                  | Password123! | Password123!     | qa_4eyesrules_l1    | investigator_1          | 06        | Poland, 1:0 GMT |
-      | qa_4eyesrules_l2_investigator_1                  | Password123! | Password123!     | qa_4eyesrules_l2    | investigator_1          | 06        | Poland, 1:0 GMT |
-      | qa_4eyesrules_l3_fraud_investigator_1            | Password123! | Password123!     | qa_4eyesrules_l3    | fraud_investigator_1    | 06        | Poland, 1:0 GMT |
-      | qa_4eyesrules_l3_sanction_investigator_1         | Password123! | Password123!     | qa_4eyesrules_l3    | sanction_investigator_1 | 06        | Poland, 1:0 GMT |
-      | qa_tasks_l3_supervisor_8_pl                      | Password123! | Password123!     | qa_tasks_l3         | supervisor_8_pl         | 06        | Poland, 1:0 GMT |
-      | qa_notifications_l2_supervisor_3_pl              | Password123! | Password123!     | qa_notifications_l2 | supervisor_3_pl         | 06        | Poland, 1:0 GMT |
-      | qa_notifications_l3_supervisor_3_pl              | Password123! | Password123!     | qa_notifications_l3 | supervisor_3_pl         | 06        | Poland, 1:0 GMT |
-      | QA_L1_Investigator_DK_group                      | Wlm1234%     | Wlm1234%         | L1                  | Investigator            | 06        |                 |
-      | QA_L1_Trainee_DK_group                           | Wlm1234%     | Wlm1234%         | L1                  | Trainee                 | 06        |                 |
-      | QA_L1_Supervisor_DK_group                        | Wlm1234%     | Wlm1234%         | L1                  | Supervisor              | 06        |                 |
-      | QA_L2_Investigator_DK_group                      | Wlm1234%     | Wlm1234%         | L2                  | Investigator            | 06        |                 |
-      | QA_L2_Trainee_DK_group                           | Wlm1234%     | Wlm1234%         | L2                  | Trainee                 | 06        |                 |
-      | QA_L2_Supervisor_DK_group                        | Wlm1234%     | Wlm1234%         | L2                  | Supervisor              | 06        |                 |
-      | QA_Sanctions_Response_Unit_Investigator_DK_group | Wlm1234%     | Wlm1234%         | L3                  | SanctionsInvestigator   | 06        |                 |
-      | QA_Fraud_Investigations_Investigator_DK_group    | Wlm1234%     | Wlm1234%         | L3                  | FraudInvestigator       | 06        |                 |
-      | QA_L3_Sanction_Trainee_DK_group                  | Wlm1234%     | Wlm1234%         | L3                  | SanctionsTrainee        | 06        |                 |
-      | QA_L3_Fraud_Trainee_DK_group                     | Wlm1234%     | Wlm1234%         | L3                  | FraudTrainee            | 06        |                 |
-      | QA_L3_Supervisor_DK_group                        | Wlm1234%     | Wlm1234%         | L3                  | Supervisor              | 06        |                 |
-      | QA_International_Units_Investigator_CN_group     | Wlm1234%     | Wlm1234%         | L3                  | InternationalUnitCN     | 06        |                 |
-      | QA_International_Units_Investigator_GB_group     | Wlm1234%     | Wlm1234%         | L3                  | InternationalUnitGB     | 06        |                 |
+      | Username                            | Password     | Confirm Password | First Name       | Last Name          | Home Page | Time Zone       |
+#      | admin_AT                                         | Test1234%    | Test1234%        | admin_AT            | lastname_AT             | 02        | Poland, 1:0 GMT |
+#      ### ITERATION 24 users ###
+#      | qa_tasks_l2_supervisor_3_pl                      | Password123! | Password123!     | qa_tasks_l2         | supervisor_3_pl         | 06        | Poland, 1:0 GMT |
+#      | qa_tasks_l2_investigator_3_pl                    | Password123! | Password123!     | qa_tasks_l2         | investigator_3_pl       | 06        | Poland, 1:0 GMT |
+#      | qa_tasks_l3_supervisor_3_pl                      | Password123! | Password123!     | qa_tasks_l3         | supervisor_3_pl         | 06        | Poland, 1:0 GMT |
+#      | qa_tasks_l3_fraud_investigator_3_pl              | Password123! | Password123!     | qa_tasks_l3         | fraud_investigator_3_pl | 06        | Poland, 1:0 GMT |
+#      | qa_tasks_l2_supervisor_3_de                      | Password123! | Password123!     | qa_tasks_l2         | supervisor_3_de         | 06        | Poland, 1:0 GMT |
+#      | qa_tasks_l2_investigator_3_de                    | Password123! | Password123!     | qa_tasks_l2         | investigator_3_de       | 06        | Poland, 1:0 GMT |
+#      | qa_tasks_l3_supervisor_3_de                      | Password123! | Password123!     | qa_tasks_l3         | supervisor_3_de         | 06        | Poland, 1:0 GMT |
+#      | qa_tasks_l3_fraud_investigator_3_de              | Password123! | Password123!     | qa_tasks_l3         | fraud_investigator_3_de | 06        | Poland, 1:0 GMT |
+#      | qa_4eyesrules_l1_investigator_1                  | Password123! | Password123!     | qa_4eyesrules_l1    | investigator_1          | 06        | Poland, 1:0 GMT |
+#      | qa_4eyesrules_l2_investigator_1                  | Password123! | Password123!     | qa_4eyesrules_l2    | investigator_1          | 06        | Poland, 1:0 GMT |
+#      | qa_4eyesrules_l3_fraud_investigator_1            | Password123! | Password123!     | qa_4eyesrules_l3    | fraud_investigator_1    | 06        | Poland, 1:0 GMT |
+#      | qa_4eyesrules_l3_sanction_investigator_1         | Password123! | Password123!     | qa_4eyesrules_l3    | sanction_investigator_1 | 06        | Poland, 1:0 GMT |
+#      | qa_tasks_l3_supervisor_8_pl                      | Password123! | Password123!     | qa_tasks_l3         | supervisor_8_pl         | 06        | Poland, 1:0 GMT |
+#      | qa_notifications_l2_supervisor_3_pl              | Password123! | Password123!     | qa_notifications_l2 | supervisor_3_pl         | 06        | Poland, 1:0 GMT |
+#      | qa_notifications_l3_supervisor_3_pl              | Password123! | Password123!     | qa_notifications_l3 | supervisor_3_pl         | 06        | Poland, 1:0 GMT |
+#      | QA_L1_Investigator_DK_group                      | Wlm1234%     | Wlm1234%         | L1                  | Investigator            | 06        |                 |
+#      | QA_L1_Trainee_DK_group                           | Wlm1234%     | Wlm1234%         | L1                  | Trainee                 | 06        |                 |
+#      | QA_L1_Supervisor_DK_group                        | Wlm1234%     | Wlm1234%         | L1                  | Supervisor              | 06        |                 |
+#      | QA_L2_Investigator_DK_group                      | Wlm1234%     | Wlm1234%         | L2                  | Investigator            | 06        |                 |
+#      | QA_L2_Trainee_DK_group                           | Wlm1234%     | Wlm1234%         | L2                  | Trainee                 | 06        |                 |
+#      | QA_L2_Supervisor_DK_group                        | Wlm1234%     | Wlm1234%         | L2                  | Supervisor              | 06        |                 |
+#      | QA_Sanctions_Response_Unit_Investigator_DK_group | Wlm1234%     | Wlm1234%         | L3                  | SanctionsInvestigator   | 06        |                 |
+#      | QA_Fraud_Investigations_Investigator_DK_group    | Wlm1234%     | Wlm1234%         | L3                  | FraudInvestigator       | 06        |                 |
+#      | QA_L3_Sanction_Trainee_DK_group                  | Wlm1234%     | Wlm1234%         | L3                  | SanctionsTrainee        | 06        |                 |
+#      | QA_L3_Fraud_Trainee_DK_group                     | Wlm1234%     | Wlm1234%         | L3                  | FraudTrainee            | 06        |                 |
+#      | QA_L3_Supervisor_DK_group                        | Wlm1234%     | Wlm1234%         | L3                  | Supervisor              | 06        |                 |
+#      | QA_International_Units_Investigator_CN_group     | Wlm1234%     | Wlm1234%         | L3                  | InternationalUnitCN     | 06        |                 |
+#      | QA_International_Units_Investigator_GB_group     | Wlm1234%     | Wlm1234%         | L3                  | InternationalUnitGB     | 06        |                 |
+      ### ITERATION 26 users ###
+      | qa_queue_size_l1_supervisor_1_all   | Password123! | Password123!     | qa_queue_size_l1 | supervisor_1_all   | 06        | Poland, 1:0 GMT |
+      | qa_queue_size_l2_supervisor_1_all   | Password123! | Password123!     | qa_queue_size_l2 | supervisor_1_all   | 06        | Poland, 1:0 GMT |
+      | qa_queue_size_l1_investigator_2_all | Password123! | Password123!     | qa_queue_size_l1 | investigator_2_all | 06        | Poland, 1:0 GMT |
 
   @SubscribeForQueuesAndSetPriorities
   Scenario Outline: Assign appropriate queues for "<Username>" user
@@ -103,7 +107,7 @@ Feature: Creates users and assign to them groups and queues
     And I am on Main Menu
     And I log out
     Examples:
-      | Login                            | Password     | Confirm Password | First Name     | Last Name         | Role                  | Domain                 | Org_Unit     | Home Page | Time Zone       |
+      | Login                                       | Password     | Confirm Password | First Name         | Last Name                  | Role                                  | Domain                 | Org_Unit     | Home Page | Time Zone       |
       ### ITERATION 24 users ###
       | qa_tasks_l1_investigator_2                  | Password123! | Password123!     | qa_tasks_l1        | investigator_2             | L1 Investigator                       | Filtering Transactions | Nordea Group | 06        | Poland, 1:0 GMT |
       | qa_tasks_l1_supervisor_2                    | Password123! | Password123!     | qa_tasks_l1        | supervisor_2               | L1 Supervisor                         | Filtering Transactions | Nordea Group | 06        | Poland, 1:0 GMT |
@@ -170,9 +174,9 @@ Feature: Creates users and assign to them groups and queues
       | QA_WLM_Screening_Administrator              | Wlm1234%     | Wlm1234%         | Screening          | Administrator              | WLM Screening Administrator           | WLM                    | Nordea Group |           |                 |
       | QA_WLM_Alert_Investigation_Administrator    | Wlm1234%     | Wlm1234%         | AlertInvestigation | Administrator              | WLM Alert Investigation Administrator | WLM                    | Nordea Group |           |                 |
     ### ITERATION 25 users ###
-      | qa_lost_emails_l2_investigator_1 | Password123! | Password123!     | qa_lost_emails | l2_investigator_1 | L2 Investigator       | Filtering Transactions | Nordea Group | 06        | Poland, 1:0 GMT |
-      | qa_lost_emails_l3_investigator_1 | Password123! | Password123!     | qa_lost_emails | l3_investigator_1 | L3 Fraud Investigator | Filtering Transactions | Nordea Group | 06        | Poland, 1:0 GMT |
-      | qa_lost_emails_manager_1         | Password123! | Password123!     | qa_lost_emails | manager_1         | Lost_Email_Manager    | Top Level              | Nordea Group |           | Poland, 1:0 GMT |
+      | qa_lost_emails_l2_investigator_1            | Password123! | Password123!     | qa_lost_emails     | l2_investigator_1          | L2 Investigator                       | Filtering Transactions | Nordea Group | 06        | Poland, 1:0 GMT |
+      | qa_lost_emails_l3_investigator_1            | Password123! | Password123!     | qa_lost_emails     | l3_investigator_1          | L3 Fraud Investigator                 | Filtering Transactions | Nordea Group | 06        | Poland, 1:0 GMT |
+      | qa_lost_emails_manager_1                    | Password123! | Password123!     | qa_lost_emails     | manager_1                  | Lost_Email_Manager                    | Top Level              | Nordea Group |           | Poland, 1:0 GMT |
 
 
   # only adding roles when users are already created

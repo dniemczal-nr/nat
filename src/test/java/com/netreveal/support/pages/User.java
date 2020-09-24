@@ -262,6 +262,24 @@ public class User {
                 userGroups.add("Wire Report Group");
                 userGroups.add("Wire Supervisors");
                 break;
+            case "qa_queue_size_l1_supervisor_1_all":
+                userGroups.add("L1 TSS Supervisor DK");
+                userGroups.add("L1 TSS Supervisor FI");
+                userGroups.add("L1 TSS Supervisor NO");
+                userGroups.add("L1 TSS Supervisor SE");
+                break;
+            case "qa_queue_size_l2_supervisor_1_all":
+                userGroups.add("L2 TSS Supervisor DK");
+                userGroups.add("L2 TSS Supervisor FI");
+                userGroups.add("L2 TSS Supervisor NO");
+                userGroups.add("L2 TSS Supervisor SE");
+                break;
+            case "qa_queue_size_l1_investigator_2_all":
+                userGroups.add("L1 TSS Investigator DK");
+                userGroups.add("L1 TSS Investigator FI");
+                userGroups.add("L1 TSS Investigator NO");
+                userGroups.add("L1 TSS Investigator SE");
+                break;
             case "qa_tasks_l2_supervisor_3_pl":
             case "qa_notifications_l2_supervisor_3_pl":
                 userGroups.add("L2 TSS Supervisor PL");

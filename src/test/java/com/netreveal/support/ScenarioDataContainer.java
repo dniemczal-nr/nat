@@ -35,7 +35,9 @@ public class ScenarioDataContainer {
         meRuleSetName,
         numberOfAlertsUsed,
         transactionId,
-        userDetails
+        userDetails,
+        queueSize,
+        subscribersAmount
     }
 
     public void putValue(Property property, String value) {

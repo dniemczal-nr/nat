@@ -20,10 +20,10 @@ import com.netreveal.pages.menuItems.watchlistManager.*;
 import com.netreveal.pages.userPages.UserDetailsPage;
 import com.netreveal.pages.userPages.UserGroupDetailsPage;
 import com.netreveal.pages.userPages.UserRoleDetailsPage;
-import com.netreveal.pages.workflowsRelatedPages.*;
 import com.netreveal.pages.workflowsRelatedPages.EimApproveDisclosurePage;
 import com.netreveal.pages.workflowsRelatedPages.EimDeclineDisclosurePage;
 import com.netreveal.pages.workflowsRelatedPages.EimSubmitDisclosureForReworkPage;
+import com.netreveal.pages.workflowsRelatedPages.*;
 import com.netreveal.support.*;
 import com.netreveal.support.pages.MatchExclusionRuleSet;
 import com.netreveal.support.pages.User;
@@ -4342,5 +4342,105 @@ public class StepDefs {
     public void iMaximizeAllMatchesSectionOnWlmSepaAlertDetailsScreen() {
         alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
         alertDetailsWlmSepaPage.maximizeSection("All Matches");
+    }
+
+    @When("^I select \"(.*)\" from Entity dropdown on Manage Queues screen$")
+    public void iSelectFromEntityDropdownOnManageQueuesScreen(String option) {
+        manageQueuesPage = ManageQueuesPage.initManageQueuesPage();
+        manageQueuesPage.selectOptionFromEntityDropdown(option);
+    }
+
+    @When("^I enter \"(.*)\" in the Queue Name field on Manage Queues screen$")
+    public void iEnterInTheQueueNameFieldOnManageQueuesScreen(String text) {
+        manageQueuesPage = ManageQueuesPage.initManageQueuesPage();
+        manageQueuesPage.enterTextInQueueNameField(text);
+    }
+
+    @Then("^I assert that Matching Queues section contains \"(.*)\" entry on Manage Queues screen$")
+    public void iAssertThatMatchingQueuesSectionContainsOneEntryOnManageQueuesScreen(int number) {
+        manageQueuesPage = ManageQueuesPage.initManageQueuesPage();
+        assertThat(manageQueuesPage.getListOfMatchingQueues().size()).isEqualTo(number);
+    }
+
+
+    @When("^I click on Queue Size hyperlink for first matching queue on Manage Queues screen$")
+    public void iClickOnQueueSizeHyperlinkForFirstMatchingQueueOnManageQueuesScreen() {
+        manageQueuesPage = ManageQueuesPage.initManageQueuesPage();
+        manageQueuesPage.clickOnQueueSizeHyperlinkForFirstMatch();
+    }
+
+    @Then("^I assert that first matching queue size is not equal to \"(.*)\" on Manage Queues screen$")
+    public void iAssertThatFirstMatchingQueueSizeIsNotEqualToOnManageQueuesScreen(int number) {
+        manageQueuesPage = ManageQueuesPage.initManageQueuesPage();
+        assertThat(manageQueuesPage.getSizeOfFirstMatchingQueue()).isNotEqualTo(number);
+    }
+
+    @When("^I save queue size from popup on Manage Queues screen$")
+    public void iSaveQueueSizeFromPopupOnManageQueuesScreen() {
+        manageQueuesPage = ManageQueuesPage.initManageQueuesPage();
+        manageQueuesPage.saveFirstQueueSize();
+    }
+
+    @Then("^I assert that first matching queue size is equal to saved queue size on Manage Queues screen$")
+    public void iAssertThatFirstMatchingQueueSizeIsEqualToSavedQueueSizeOnManageQueuesScreen() throws Exception {
+        manageQueuesPage = ManageQueuesPage.initManageQueuesPage();
+        assertThat(manageQueuesPage.getSizeOfFirstMatchingQueue()).isEqualTo(Integer.parseInt(
+                manageQueuesPage.scenarioDataContainer.getValue(queueSize)));
+    }
+
+    @When("^I close queue size popup on Manage Queues screen$")
+    public void iCloseQueueSizePopupOnManageQueuesScreen() {
+        manageQueuesPage = ManageQueuesPage.initManageQueuesPage();
+        manageQueuesPage.closeQueueSizePopup();
+    }
+
+    @When("^I save amount of Logged On Subscribers to queue on Manage Queues screen$")
+    public void iSaveAmountOfLoggedOnSubscribersToQueueOnManageQueuesScreen() {
+        manageQueuesPage = ManageQueuesPage.initManageQueuesPage();
+        manageQueuesPage.saveAmountOfSubscribers();
+    }
+
+    @When("^I search for user \"(.*)\" on Manage Subscribers screen$")
+    public void iSearchForUserOnManageSubscribersScreen(String credentials) {
+        manageSubscribersPage = ManageSubscribersPage.initManageSubscribersPage();
+        manageSubscribersPage.searchForUsersCredentials(credentials);
+    }
+
+    @When("^I sort ascending Queue Name column on Manage Subscribers screen$")
+    public void iSortAscendingQueueNameColumnOnManageSubscribersScreen() {
+        manageSubscribersPage = ManageSubscribersPage.initManageSubscribersPage();
+        manageSubscribersPage.sortQueueNameColumnAscending();
+    }
+
+    @When("^I select \"(.*)\" from Candidate Queues on Manage Subscribers screen$")
+    public void iSelectFromCandidateQueuesOnManageSubscribersScreen(String queueName) {
+        manageSubscribersPage = ManageSubscribersPage.initManageSubscribersPage();
+        manageSubscribersPage.selectQueueToSubscribe(queueName);
+    }
+
+    @Then("^I assert that queue \"(.*)\" is subscribed to user on Manage Subscribers screen$")
+    public void iAssertThatQueueIsSubscribedToUserOnManageSubscribersScreen(String queueName) {
+        manageSubscribersPage = ManageSubscribersPage.initManageSubscribersPage();
+        assertThat(manageSubscribersPage.getSubscriptions()).contains(queueName);
+    }
+
+    @When("^I click on first hyperlink in Matching Users section on Manage Subscribers screen$")
+    public void iClickOnFirstHyperlinkInMatchingUsersSectionOnManageSubscribersScreen() {
+        manageSubscribersPage = ManageSubscribersPage.initManageSubscribersPage();
+        manageSubscribersPage.clickFirstLinkFromMatchingUsersSection();
+    }
+
+    @Then("^I assert that Logged on Subscribers value is more by one than saved value on Manage Queues screen$")
+    public void iAssertThatLoggedOnSubscribersValueIsMoreByOneThanSavedValueOnManageQueuesScreen() throws Exception {
+        manageQueuesPage = ManageQueuesPage.initManageQueuesPage();
+        assertThat(manageQueuesPage.getAmountOfSubscribersForFirstMatchingQueue()).isEqualTo(
+                Integer.parseInt(manageQueuesPage.scenarioDataContainer.getValue(subscribersAmount)) + 1);
+    }
+
+    @Then("^I assert that first matching queue size is reduced by \"(.*)\" on Manage Queues screen$")
+    public void iAssertThatFirstMatchingQueueSizeIsReducedByOnManageQueuesScreen(int number) throws Exception {
+        manageQueuesPage = ManageQueuesPage.initManageQueuesPage();
+        assertThat(manageQueuesPage.getSizeOfFirstMatchingQueue()).isEqualTo(
+                Integer.parseInt(manageQueuesPage.scenarioDataContainer.getValue(queueSize)) - number);
     }
 }
