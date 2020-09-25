@@ -705,6 +705,42 @@ public class Queries {
         }
     }
 
+    public static List<Map<String, String>> getChecksWithIndexesAndMatchDataByTxnId(String txnId) throws SQLException {
+        try (Connection connection = DatabaseConnection.getConnection()) {
+            Statement stmt = connection.createStatement();
+            String selectStr = "SELECT distinct cd.CHECK_NAME, cr.NAME, amd.MATCH_DATA as Match_data FROM \n"
+                    + "                   check_definition cd, \n"
+                    + "                   wlm_rule_alert wra,\n"
+                    + "                   alerting_transaction at, \n"
+                    + "                   alert_header ah, \n"
+                    + "                   alert_match am, \n"
+                    + "                   ALERT_MATCH_DATA amd,\n"
+                    + "                   check_reason cr, \n"
+                    + "                   list_check lc, \n"
+                    + "                   LIST_WITH_DATA_SOURCE_CHECK lwdsc,\n"
+                    + "                   LIST_INDEX li \n"
+                    + "                   where \n"
+                    + "                   cd.id = wra.check_definition_id \n"
+                    + "                   and wra.transaction_id = at.id \n"
+                    + "                   and at.id = ah.at_id \n"
+                    + "                   and am.wlm_rule_alert_id = wra.id \n"
+                    + "                   and am.check_reason_id = cr.id\n"
+                    + "                   and cr.id = lc.check_reason_id \n"
+                    + "                   and lc.id = lwdsc.list_check_id \n"
+                    + "                   and lwdsc.list_index_id = li.id \n"
+                    + "                   and lc.check_definition_id = cd.id\n"
+                    + "                   and at.ID = (        SELECT ID FROM ALERTING_TRANSACTION \n"
+                    + "                                        WHERE TXN_ID  = '" + txnId + "'\n"
+                    + "                                        ORDER BY ALERT_DATE DESC \n"
+                    + "                                        FETCH FIRST 1 ROWS ONLY \n"
+                    + "                    )\n"
+                    + "                   and amd.alert_match_id=am.id";
+            System.out.println(selectStr);
+            ResultSet resultSet = stmt.executeQuery(selectStr);
+            return resultSetToMaps(resultSet);
+        }
+    }
+
     private static List<Map<String, String>> resultSetToMaps(ResultSet resultSet) throws SQLException {
         ResultSetMetaData metaData = resultSet.getMetaData();
         int columns = metaData.getColumnCount();
