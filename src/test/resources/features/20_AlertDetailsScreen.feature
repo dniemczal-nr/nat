@@ -3165,3 +3165,56 @@ Feature: 20 Alert Details Screen
       | TSS L2 Investigator EE group          | L2 Review Requested | Pass - Permissible Sectoral      | tss_g_sanc_ent_bic6 | Sanctions  |
       | TSS L3 Sanction Investigator EE group | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  |
       | TSS L3 Fraud Investigator EE group    | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      |
+
+  @ignore
+  @20-64
+  @P2
+  @WLM
+  @Sepa
+  @EBE000320-2511
+  Scenario Outline: 20-64 Verify that matches present in alert details but they are suppressed:
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field         | value                  |
+      | Alert Source  | Real Time              |
+      | Type/Sub-Type | Filtering Transactions |
+    And I open the alert from the search results list on All Alerts screen
+    Then I assert that following data is in All Matches section on Alert Details screen:
+      | Check Name   | Match Data   | Outcome Comment   |
+      | <Check Name> | <Match Data> | <Outcome Comment> |
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | Msg Id | Check Name | Match Data | Outcome Comment |
+      |        |            |            |                 |
+
+
+  @ignore
+  @20-65
+  @P2
+  @WLM
+  @Sepa
+  @EBE000320-2511
+  Scenario Outline: 20-65 Verify that matches present in alert details and are not suppressed:
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field         | value                  |
+      | Alert Source  | Real Time              |
+      | Type/Sub-Type | Filtering Transactions |
+    And I open the first alert from the search results list on All Alerts screen
+    Then I assert that following data is in All Matches section on Alert Details screen:
+      | Check Name   | Match Data   | Outcome Comment |
+      | <Check Name> | <Match Data> |                 |
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | Msg Id | Check Name | Match Data |
+      |        |            |            |
