@@ -3592,7 +3592,7 @@ public class StepDefs {
 
     @Given("^SEPA message with id \"(.*)\" was sent and have created an alert$")
     public void sepaMessageWithIdWasSentAndHaveCreatedAnAlert(String txnId) {
-        await().atMost(1, TimeUnit.MINUTES)
+        await().atMost(10, TimeUnit.SECONDS)
                 .pollDelay(100, TimeUnit.MILLISECONDS)
                 .pollInterval(1, TimeUnit.SECONDS)
                 .until(() -> Queries.hasTheTransactionGeneratedAnAlerts(txnId));
