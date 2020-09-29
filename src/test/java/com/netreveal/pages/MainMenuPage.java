@@ -3,7 +3,7 @@ package com.netreveal.pages;
 import com.frameworkium.core.ui.pages.BasePage;
 import com.netreveal.support.Utils;
 import com.netreveal.support.Waits;
-import cucumber.api.DataTable;
+import io.cucumber.datatable.DataTable;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;

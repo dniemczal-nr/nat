@@ -1,6 +1,8 @@
 package com.frameworkium.bdd;
 
 import io.cucumber.core.api.Scenario;
+import io.cucumber.java.After;
+import io.cucumber.java.Before;
 import io.qameta.allure.Attachment;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
@@ -10,14 +12,16 @@ import static com.frameworkium.core.ui.UITestLifecycle.get;
 
 public class Hooks {
 
+    @Before
     public void before(Scenario scenario) {
         System.out.println("------------------------------");
         System.out.println("Starting - " + scenario.getName());
         System.out.println("------------------------------");
     }
 
-    public void embedScreenshot(ITestResult result) {
-        if (result.getStatus() == ITestResult.FAILURE) {
+    @After
+    public void embedScreenshot(Scenario scenario) {
+        if (scenario.getStatus() == ITestResult.FAILURE) {
             try {
                 byte[] screenshot = ((TakesScreenshot) get().getWebDriver())
                         .getScreenshotAs(OutputType.BYTES);
@@ -30,7 +34,7 @@ public class Hooks {
         }
     }
 
-    @Attachment(value = "Page screenshot", type = "image/png")
+    @Attachment(value = "Page screenshot", type = "image/png", )
     private byte[] saveScreenshot(byte[] screenShot) {
         return screenShot;
     }

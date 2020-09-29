@@ -1,35 +1,27 @@
 package com.frameworkium.bdd;
 
-import com.frameworkium.core.ui.UITestLifecycle;
-import com.frameworkium.core.ui.listeners.CaptureListener;
-import com.frameworkium.core.ui.listeners.ScreenshotListener;
-import gherkin.events.PickleEvent;
 import io.cucumber.testng.*;
-import io.qameta.allure.Attachment;
-import org.apache.logging.log4j.*;
-import org.openqa.selenium.OutputType;
-import org.openqa.selenium.TakesScreenshot;
-import org.testng.ITest;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.testng.ITestResult;
 import org.testng.annotations.*;
 
 import java.lang.reflect.Method;
-
 import static com.frameworkium.core.ui.UITestLifecycle.get;
 
-@Listeners({CaptureListener.class, ScreenshotListener.class})
 @CucumberOptions(
+        strict = true,
         features = {"src/test/resources/features/"},
-        tags = "not @api and not @ignore",
-        monochrome = true,
+        tags = "not @ignore and not @api",
         plugin = {
                 "pretty", // pretty console logging
                 "json:target/json/cucumber-results.json", // json results file
+                "com.frameworkium.bdd.AllureScreenshotListener",
+                "io.qameta.allure.cucumber5jvm.AllureCucumber5Jvm"
         },
         // NB: change these to match your glue packages.
         glue = {"com.netreveal.glue"})
-public class UITestRunner implements ITest {
-
+public class UITestRunner extends AbstractTestNGCucumberTests {
     private static final Logger logger = LogManager.getLogger();
 
     private TestNGCucumberRunner testNGCucumberRunner;
@@ -39,35 +31,32 @@ public class UITestRunner implements ITest {
     public void setUpClass() {
         testNGCucumberRunner = new TestNGCucumberRunner(this.getClass());
         // This is the only UI Test Class so no need for separate @BeforeSuite
-        UITestLifecycle.get().beforeSuite();
+        get().beforeSuite();
     }
 
     @BeforeMethod(alwaysRun = true)
     public void setTestName(Method method, Object[] testData) {
-        PickleEvent pickleEvent = ((PickleEventWrapper) testData[0]).getPickleEvent();
-        String scenarioName = pickleEvent.pickle.getName();
+        Pickle pickleEvent = ((PickleWrapper) testData[0]).getPickle();
+        String scenarioName = pickleEvent.getName();
         this.scenarioName.set(scenarioName);
-        System.out.println("------------------------------");
-        System.out.println("Starting - " + scenarioName);
-        System.out.println("------------------------------");
         logger.info("START {}", scenarioName);
-        UITestLifecycle.get().beforeTestMethod(scenarioName);
+        get().beforeTestMethod(scenarioName);
     }
 
     @Test(dataProvider = "scenarios")
-    public void scenario(PickleEventWrapper pickleEvent, CucumberFeatureWrapper cfw) throws Throwable {
-        testNGCucumberRunner.runScenario(pickleEvent.getPickleEvent());
+    public void runScenario(PickleWrapper pickleWrapper, FeatureWrapper featureWrapper) throws Throwable {
+        // the 'featureWrapper' parameter solely exists to display the feature file in a test report
+        testNGCucumberRunner.runScenario(pickleWrapper.getPickle());
     }
 
-    @DataProvider(parallel = true)
+    @DataProvider(parallel = false) //todo - test parallel true
     public Object[][] scenarios() {
         return testNGCucumberRunner.provideScenarios();
     }
 
-    @AfterMethod
+    @AfterMethod(alwaysRun = true)
     public void afterMethod(ITestResult result) {
-        embedScreenshot(result);
-        UITestLifecycle.get().afterTestMethod();
+        get().afterTestMethod();
         logResult(result);
     }
 
@@ -87,39 +76,15 @@ public class UITestRunner implements ITest {
         }
     }
 
-    public void embedScreenshot(ITestResult result) {
-        if (result.getStatus() == ITestResult.FAILURE) {
-            try {
-                byte[] screenshot = ((TakesScreenshot) get().getWebDriver())
-                        .getScreenshotAs(OutputType.BYTES);
-                saveScreenshot(screenshot);
-                get().getCapture();
-                byte[] source = get().getWebDriver().getPageSource().getBytes();
-                saveHtml(source);
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
-        }
-    }
-
-    @Attachment(value = "Page screenshot", type = "image/png")
-    private byte[] saveScreenshot(byte[] screenShot) {
-        return screenShot;
-    }
-
-    @Attachment(value = "Page HTML", fileExtension = "html", type = "text/html")
-    private byte[] saveHtml(byte[] pageHtml) {
-        return pageHtml;
-    }
-
     @AfterClass(alwaysRun = true)
     public void tearDownClass() {
         testNGCucumberRunner.finish();
-        UITestLifecycle.get().afterTestSuite();
+        get().afterTestSuite();
     }
 
-    @Override
-    public String getTestName() {
-        return scenarioName.get();
-    }
+    //@Override
+    //public String getTestName() {
+    //    return scenarioName.get();
+    //}
+
 }
