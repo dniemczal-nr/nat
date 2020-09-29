@@ -447,11 +447,32 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         assertThat(utils.isElementPresent(xpath)).isTrue();
     }
 
+    @Then("^I assert that buttons with following labels are present on Common NetReveal screen:$")
+    public void iAssertThatButtonsWithFollowingLabelsArePresentOnCommonNetRevealScreen(DataTable dataTable) {
+        List<String> buttonsList = dataTable.asList(String.class);
+        for (String buttonLabel : buttonsList) {
+            By xpath = By.xpath("//span[text()='" + buttonLabel + "']");
+            assertThat(utils.isElementPresent(xpath));
+        }
+    }
+
+    @Then("^I assert that \"(.*)\" buttons with label \"(.*)\" are present on Common NetReveal screen$")
+    public void iAssertThatButtonsWithLabelArePresentOnCommonNetRevealScreen(int amount, String label) {
+        By xpath = By.xpath("//span[text()='" + label + "']");
+        List<WebElement> webElements = driver.findElements(xpath);
+        assertThat(webElements.size()).isEqualTo(amount);
+    }
+
     @When("^I enter a comment \"(.*)\" and submit on Common NetReveal screen$")
     public void iEnterACommentAndSubmitOnCommonNetRevealScreen(String text) {
         By commentFieldXpath = By.xpath("//textarea[@name = 'COMMENT' or @name = 'Comment' or @name = 'comment']");
         By saveButtonXpath = By.xpath("//span[text() = 'Save']");
         utils.fillTextField(driver.findElement(commentFieldXpath), text);
         waits.waitForElementToBeClickableAndClick(saveButtonXpath);
+    }
+
+    @Then("^I assert that \"(.*)\" button is enabled and is displayed on Common NetReveal screen$")
+    public void iAssertThatButtonIsEnabledAndIsDisplayedOnCommonNetRevealScreen(String label) {
+        assertThat(utils.isButtonEnabledAndDisplayed(label)).isTrue();
     }
 }

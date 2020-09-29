@@ -131,6 +131,7 @@ public class StepDefs {
     private ReloadMatchExclusionConfigurationPage reloadMatchExclusionConfigurationPage;
     private RequestTransactionInfoWizardPage requestTransactionInfoWizardPage;
     private RolesPage rolesPage;
+    private RuleSetDetailsPage ruleSetDetailsPage;
     private SearchEimUserPage searchEimUserPage;
     private SendTestMessagePage sendTestMessagePage;
     private SentNotificationsPage sentNotificationsPage;
@@ -138,7 +139,9 @@ public class StepDefs {
     private SimpleSupport simpleSupport;
     private StandardListsPage standardListsPage;
     private TaskDetailsPage taskDetailsPage;
+    private TextNormalizationDataSourceRulesPage textNormalizationDataSourceRulesPage;
     private TransactionWorklistPage transactionWorklistPage;
+    private TextNormalizationWatchListRulesPage textNormalizationWatchListRulesPage;
     private TransactionWorklistPreferencesPage transactionWorklistPreferencesPage;
     private UserDetailsPage userDetailsPage;
     private UserGroupDetailsPage userGroupDetailsPage;
@@ -4442,5 +4445,38 @@ public class StepDefs {
         manageQueuesPage = ManageQueuesPage.initManageQueuesPage();
         assertThat(manageQueuesPage.getSizeOfFirstMatchingQueue()).isEqualTo(
                 Integer.parseInt(manageQueuesPage.scenarioDataContainer.getValue(queueSize)) - number);
+    }
+
+    @When("^I select \"(.*)\" from Watch List dropdown and submit on Text Normalization Watch List Rules screen$")
+    public void iSelectFromWatchListDropdownAndSubmitOnTextNormalizationWatchListRulesScreen(String option) {
+        textNormalizationWatchListRulesPage =
+                TextNormalizationWatchListRulesPage.initTextNormalizationWatchListRulesPage();
+        textNormalizationWatchListRulesPage.selectOptionFromWatchListDropdownAndSubmit(option);
+    }
+
+    @When("^I select \"(.*)\" from Select Data Source dropdown on Text Normalization Data Source Rules screen$")
+    public void iSelectFromSelectDataSourceDropdownOnTextNormalizationDataSourceRulesScreen(String option)  {
+        textNormalizationDataSourceRulesPage =
+                TextNormalizationDataSourceRulesPage.initTextNormalizationDataSourceRulesPage();
+        textNormalizationDataSourceRulesPage.selectOptionFromSelectDataSourceDropdown(option);
+
+    }
+
+    @When("^I select \"(.*)\" from Domain dropdown on Rule Set Details screen$")
+    public void iSelectFromDomainDropdownOnRuleSetDetailsScreen(String option) {
+        ruleSetDetailsPage = RuleSetDetailsPage.initRuleSetDetailsPage();
+        ruleSetDetailsPage.selectOptionFromDomainDropdown(option);
+    }
+
+    @Then("^I assert that Rule Name field is editable in Normalization Rules section on Rule Set Details screen$")
+    public void iAssertThatRuleNameFieldIsEditableInNormalizationRulesSectionOnRuleSetDetailsScreen() {
+        ruleSetDetailsPage = RuleSetDetailsPage.initRuleSetDetailsPage();
+        assertThat(ruleSetDetailsPage.isRuleNameFieldClickable()).isTrue();
+    }
+
+    @Then("^I assert that checkbox is present in a Normalization Rules table row on Rule Set Details screen$")
+    public void iAssertThatCheckboxIsPresentInANormalizationRulesTableRowOnRuleSetDetailsScreen() {
+        ruleSetDetailsPage = RuleSetDetailsPage.initRuleSetDetailsPage();
+        assertThat(ruleSetDetailsPage.isCheckboxPresentInNormalizationRulesTable()).isTrue();
     }
 }

@@ -142,6 +142,7 @@ public class User {
         List<String> userGroups = new ArrayList<>();
         switch (username) {
             case "admin_AT":
+            case "qa_match_exclusion_administrator_2":
                 userGroups.add("AAM Account Investigation");
                 userGroups.add("AAM Application Investigation");
                 userGroups.add("AAM Case Investigation");
@@ -233,6 +234,7 @@ public class User {
                 userGroups.add("Internal Fraud Loss Recovery");
                 userGroups.add("Internal Fraud Report Group");
                 userGroups.add("Internal Fraud Supervisors");
+                userGroups.add("Match Exclusion Administrator");
                 userGroups.add("Online Alert Investigation");
                 userGroups.add("Online Case Investigation");
                 userGroups.add("Online Loss Recovery");

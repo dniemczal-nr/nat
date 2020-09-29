@@ -5,7 +5,7 @@
 @ignore
 @NetReveal
 @P2
-@81
+@82
 @EBE000320-2662
 
 Feature: Verify that dedicated users see correct queue size and correct amount of subscribers

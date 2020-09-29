@@ -31,7 +31,7 @@ Feature: Creates users and assign to them groups and queues
     And I log out
     Examples:
       | Username                            | Password     | Confirm Password | First Name       | Last Name          | Home Page | Time Zone       |
-#      | admin_AT                                         | Test1234%    | Test1234%        | admin_AT            | lastname_AT             | 02        | Poland, 1:0 GMT |
+      | admin_AT                            | Test1234%    | Test1234%        | admin_AT         | lastname_AT        | 02        | Poland, 1:0 GMT |
 #      ### ITERATION 24 users ###
 #      | qa_tasks_l2_supervisor_3_pl                      | Password123! | Password123!     | qa_tasks_l2         | supervisor_3_pl         | 06        | Poland, 1:0 GMT |
 #      | qa_tasks_l2_investigator_3_pl                    | Password123! | Password123!     | qa_tasks_l2         | investigator_3_pl       | 06        | Poland, 1:0 GMT |
@@ -177,6 +177,7 @@ Feature: Creates users and assign to them groups and queues
       | qa_lost_emails_l2_investigator_1            | Password123! | Password123!     | qa_lost_emails     | l2_investigator_1          | L2 Investigator                       | Filtering Transactions | Nordea Group | 06        | Poland, 1:0 GMT |
       | qa_lost_emails_l3_investigator_1            | Password123! | Password123!     | qa_lost_emails     | l3_investigator_1          | L3 Fraud Investigator                 | Filtering Transactions | Nordea Group | 06        | Poland, 1:0 GMT |
       | qa_lost_emails_manager_1                    | Password123! | Password123!     | qa_lost_emails     | manager_1                  | Lost_Email_Manager                    | Top Level              | Nordea Group |           | Poland, 1:0 GMT |
+      | qa_match_exclusion_administrator_2          | Password123! | Password123!     | qa_match_exclusion | administrator_2            | Match Exclusion Administrator         | Filtering Transactions | Nordea Group | 06        | Poland, 1:0 GMT |
 
 
   # only adding roles when users are already created
