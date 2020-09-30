@@ -3602,7 +3602,13 @@ public class StepDefs {
         await().atMost(1, TimeUnit.MINUTES)
                 .pollDelay(100, TimeUnit.MILLISECONDS)
                 .pollInterval(1, TimeUnit.SECONDS)
-                .until(() -> Queries.hasTheTransactionGeneratedAnAlerts(txnId));
+                .until(() -> Queries.hasTheTransactionGeneratedAnAlert(txnId));
+    }
+
+    @Given("^SEPA message with id \"(.*)\" have created an alert$")
+    public void sepaMessageWithIdHaveCreatedAnAlert(String txnId) throws SQLException {
+        System.out.println("######## Message Id: " + txnId);
+        assertThat(Queries.hasTheBatchTransactionGeneratedAnAlert(txnId)).isTrue();
     }
 
     @Then("^I assert that SEPA message \"(.*)\" hit \"(.*)\" check on \"(.*)\" index$")
@@ -3611,6 +3617,15 @@ public class StepDefs {
         expectedRow.put("CHECK_NAME", check);
         expectedRow.put("INDEX_NAME", index);
         assertThat(Queries.getChecksWithIndexesByTxnId(txnId)).contains(expectedRow);
+    }
+
+    @Then("^I assert that batch SEPA message \"(.*)\" hit \"(.*)\" check on \"(.*)\" index$")
+    public void iAssertThatBatchSepaMessageHitCheckOnIndex(String msgId, String check, String index)
+            throws SQLException {
+        Map<String, String> expectedRow = new HashMap<>();
+        expectedRow.put("CHECK_NAME", check);
+        expectedRow.put("INDEX_NAME", index);
+        assertThat(Queries.getChecksWithIndexesByAlertContent(msgId)).contains(expectedRow);
     }
 
     @Then("^I assert that I can not see following columns in data source fields table on Data Source Manager screen:$")
@@ -4180,13 +4195,13 @@ public class StepDefs {
     }
 
     @When("^I insert \"(.*)\" into comment box on Add Payment to CPL screen$")
-    public void iInsertIntoCommentBoxOnAddPaymentToCPLScreen(String comment) {
+    public void iInsertIntoCommentBoxOnAddPaymentToCplScreen(String comment) {
         addPaymentToCplPage = AddPaymentToCplPage.initAddPaymentToCplPage();
         addPaymentToCplPage.addRequestComment(comment);
     }
 
     @When("^I click on \"(.*)\" button on Add Payment to CPL screen$")
-    public void iClickOnButtonOnAddPaymentToCPLScreen(String button) {
+    public void iClickOnButtonOnAddPaymentToCplScreen(String button) {
         addPaymentToCplPage = AddPaymentToCplPage.initAddPaymentToCplPage();
         addPaymentToCplPage.clickButton(button);
     }
@@ -4216,13 +4231,13 @@ public class StepDefs {
     }
 
     @When("^I select \"(.*)\" from Reason dropdown on EIM Action Comment screen$")
-    public void iSelectFromReasonDropdownOnEIMActionCommentScreen(String reason) {
+    public void iSelectFromReasonDropdownOnEimActionCommentScreen(String reason) {
         eimActionCommentPage = EimActionCommentPage.initEimActionCommentPage();
         eimActionCommentPage.selectReason(reason);
     }
 
     @When("^I add \"(.*)\" comment and click save button on EIM Action Comment screen$")
-    public void iAddCommentAndClickSaveButtonOnEIMActionCommentScreen(String comment) {
+    public void iAddCommentAndClickSaveButtonOnEimActionCommentScreen(String comment) {
         eimActionCommentPage = EimActionCommentPage.initEimActionCommentPage();
         eimActionCommentPage.addCommentAndSave(comment);
     }
@@ -4274,7 +4289,7 @@ public class StepDefs {
     }
 
     @When("^I select Request Adding to CPL action and Click Save on EIM Action Comment screen$")
-    public void iSelectRequestAddingToCPLActionAndClickSaveOnEimActionCommentScreen() {
+    public void iSelectRequestAddingToCplActionAndClickSaveOnEimActionCommentScreen() {
         eimActionCommentPage = EimActionCommentPage.initEimActionCommentPage();
         eimActionCommentPage.selectRequestAddingToCpl();
         eimActionCommentPage.clickSaveButton();
@@ -4324,7 +4339,7 @@ public class StepDefs {
     }
 
     @When("^I note ID of the request in the \"(.*)\" row on CPL Requests screen$")
-    public void iNoteIdOfTheRequestInTheRowOnCPLRequestsScreen(int rowNumber) {
+    public void iNoteIdOfTheRequestInTheRowOnCplRequestsScreen(int rowNumber) {
         cplRequestsPage = CplRequestsPage.initCplRequestsPage();
         cplRequestsPage.saveRequestsIdInRow(rowNumber);
     }
@@ -4344,7 +4359,7 @@ public class StepDefs {
         assertThat(alertDetailsWlmSepaPage.getOriginallyBlockedPaymentMessage()).containsMatch(parsedMessage);
     }
 
-    @Then("^I assert that original message is correctly mapped into on Cancelled Payment List Entry screen$")
+    @Then("^I assert that original message is correctly mapped on Cancelled Payment List Entry screen$")
     public void iAssertThatOriginalMessageIsCorrectlyMappedOnCancelledPaymentListEntryScreen(DataTable dataTable) {
         Map<String, String> expected = dataTable.asMap(String.class, String.class);
         cancelledPaymentListEntry = CancelledPaymentListEntry.initCancelledPaymentListEntry();
@@ -4353,8 +4368,8 @@ public class StepDefs {
         assertThat(actual).containsExactlyEntriesIn(expected);
     }
 
-    @Then("^I asser that \"(.*)\" value equals already stored ID on Cancelled Payment List Entry screen$")
-    public void iAsserThatValueEqualsAlreadyStoredIdOnCancelledPaymentListEntryScreen(String fieldName)
+    @Then("^I assert that \"(.*)\" value equals already stored ID on Cancelled Payment List Entry screen$")
+    public void iAssertThatValueEqualsAlreadyStoredIdOnCancelledPaymentListEntryScreen(String fieldName)
             throws Exception {
         cancelledPaymentListEntry = CancelledPaymentListEntry.initCancelledPaymentListEntry();
         assertThat(cancelledPaymentListEntry.getValueFromFieldFromCplEntryInfoSection(fieldName))
@@ -4362,7 +4377,7 @@ public class StepDefs {
     }
 
     @Then("^I assert that I can't see following values in data source dropdown on My Alerts screen:$")
-    public void iAssertThatICanTSeeFollowingValuesInDataSourceDropdownOnMyAlertsScreen(DataTable dataTable) {
+    public void iAssertThatICantSeeFollowingValuesInDataSourceDropdownOnMyAlertsScreen(DataTable dataTable) {
         myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
         assertThat(myActiveAlertsPage.getDataSourceDropdownOptions()).doesNotContain(dataTable.asList(String.class));
     }
@@ -4467,7 +4482,7 @@ public class StepDefs {
         List<String> notExpectedGroups = dataTable.asList(String.class);
         groupsPage = GroupsPage.initGroupsPage();
         List<String> actualGroups = groupsPage.getListOfNamesOfAvailableGroups();
-        assertThat(notExpectedGroups).containsNoneIn(actualGroups);
+        assertThat(actualGroups).containsNoneIn(notExpectedGroups);
     }
 
     @Then("^I assert that the following roles are not present in the Roles table on Roles screen:$")

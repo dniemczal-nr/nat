@@ -23,7 +23,7 @@ Feature: 79 CPL Requests
       | New          |
       | Rejected     |
       | Added to CPL |
-    Then I assert that following columns are visible in the results table on CPL Requests screen:
+    And I assert that following columns are visible in the results table on CPL Requests screen:
       | Request ID   |
       | Comment      |
       | Status       |
@@ -119,11 +119,11 @@ Feature: 79 CPL Requests
     And I select "Reject" from Reason dropdown on EIM Action Comment screen
     And I add "<Administrator's comment>" and click Save on EIM Action Comment screen
     Then I assert that I do not see any error or warning message
-    And I search for requests with "<Status after>" status on CPL Requests screen
+    When I search for requests with "<Status after>" status on CPL Requests screen
     When I filter requests by already stored ID on CPL Requests screen
     And I assert that request in the "1" row has "<Status after>" in "Status" column on CPL Requests screen
-    And I am on Main Menu
-    And I log out
+    When I am on Main Menu
+    Then I log out
     When I log into NetReveal as "<User role>"
     And I am on Main Menu
     And I open menu item: "My Work->My Notifications->Inbox"

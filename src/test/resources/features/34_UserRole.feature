@@ -44,20 +44,20 @@ Feature: 34 Users Roles
   @P2
   @EBE000320-2387
   Scenario: 34-2 Verify that roles is no longer available
-    And I open menu item: "Administration->Authorisation->Roles"
+    When I open menu item: "Administration->Authorisation->Roles"
     Then I assert that the following roles are not present in the Roles table on Roles screen:
       | L3 Trainee                                    |
       | L3 Investigator                               |
       | L3 International Units Investigator           |
       | L3 Sanctions Response Unit Investigator       |
       | L3 Fraud Investigations Investigator          |
-      | WLM Read Only                                 |
       | WLM Real Time Investigator                    |
       | WLM Real Time Senior Investigator             |
       | WLM Real-Time L1 Investigator (4-eyes OFF)    |
       | WLM Real-Time L1 Supervisor                   |
       | WLM Real-Time L1 Investigator (4-eyes ON)     |
       | WLM Real-Time L1 Investigator 4-eyes Required |
+      | WLM Read Only                                 |
     And I am on Main Menu
     And I log out
 
@@ -72,7 +72,7 @@ Feature: 34 Users Roles
   @P2
   @EBE000320-2387
   Scenario: 34-3 Verify that roles are available
-    And I open menu item: "Administration->Authorisation->Roles"
+    When I open menu item: "Administration->Authorisation->Roles"
     Then I assert that the following roles are present in the Roles table on Roles screen:
       | WLM Administration Role |
       | WLM Investigator        |

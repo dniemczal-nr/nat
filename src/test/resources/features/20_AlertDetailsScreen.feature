@@ -124,7 +124,6 @@ Feature: 20 Alert Details Screen
       | AML Investigator | New           | Linked       |
       | AML Investigator | Triage        | Linked       |
       | AML Investigator | Escalated     | Linked       |
-#
   @EBE000320-1036
     Examples:
       | User Role      | Status Before | Status After |
@@ -3260,7 +3259,7 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Add Payment to CPL"
     And I insert request message from "<Request message>" file into message box on Add Payment to CPL screen
-    When I insert "<Requestor's comment>" into comment box on Add Payment to CPL screen
+    And I insert "<Requestor's comment>" into comment box on Add Payment to CPL screen
     And I click on "Submit" button on Add Payment to CPL screen
     Then I assert that I do not see any error or warning message
     When I am on Main Menu
@@ -3295,9 +3294,9 @@ Feature: 20 Alert Details Screen
       | Active/Inactive        | Active     |
       | Status                 | L1 New     |
     And I filter results by "Detection Check" column with "cpl" value
-    When I sort by column: "Alert Identifier" in "DESC" order
+    And I sort by column: "Alert Identifier" in "DESC" order
     Then I assert that I see at least one alert in Matching Alerts section on All Alerts screen
-    And I open the first not locked alert from the search results list on All Alerts screen
+    When I open the first not locked alert from the search results list on All Alerts screen
     Then I assert that "Watch Record Information Entry" section is not present on Alert Details screen
     And I assert that "Originally blocked payment" section is present on Alert Details screen
     And I assert that Originally blocked payment section contains "<Requestor's comment>" comment on WLM SEPA Alert Details screen

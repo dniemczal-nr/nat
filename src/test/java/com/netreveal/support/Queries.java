@@ -705,6 +705,38 @@ public class Queries {
         }
     }
 
+    public static List<Map<String, String>> getChecksWithIndexesByAlertContent(String transactionIdentification)
+            throws SQLException {
+        try (Connection connection = DatabaseConnection.getConnection()) {
+            Statement stmt = connection.createStatement();
+            String selectStr = "SELECT DISTINCT cd.CHECK_NAME, cr.NAME as INDEX_NAME FROM "
+                    + "check_definition cd, "
+                    + "wlm_rule_alert wra, "
+                    + "alerting_transaction at, "
+                    + "alert_header ah, "
+                    + "alert_match am, "
+                    + "check_reason cr, "
+                    + "list_check lc, "
+                    + "LIST_WITH_DATA_SOURCE_CHECK lwdsc, "
+                    + "LIST_INDEX li "
+                    + "where "
+                    + "cd.id = wra.check_definition_id "
+                    + "and wra.transaction_id = at.id "
+                    + "and at.id = ah.at_id "
+                    + "and am.wlm_rule_alert_id = wra.id "
+                    + "and am.check_reason_id = cr.id "
+                    + "and cr.id = lc.check_reason_id "
+                    + "and lc.id = lwdsc.list_check_id "
+                    + "and lwdsc.list_index_id = li.id "
+                    + "and lc.check_definition_id = cd.id "
+                    + "and ah.at_id in "
+                    + "(select ID from alerting_transaction at where at.content like "
+                    + "'%transaction_identification = " + transactionIdentification + "%')";
+            ResultSet resultSet = stmt.executeQuery(selectStr);
+            return resultSetToMaps(resultSet);
+        }
+    }
+
     private static List<Map<String, String>> resultSetToMaps(ResultSet resultSet) throws SQLException {
         ResultSetMetaData metaData = resultSet.getMetaData();
         int columns = metaData.getColumnCount();
@@ -719,7 +751,10 @@ public class Queries {
         return list;
     }
 
-    public static boolean hasTheTransactionGeneratedAnAlerts(String txnId) throws SQLException {
+    /**
+     *
+     */
+    public static boolean hasTheTransactionGeneratedAnAlert(String txnId) throws SQLException {
         String strSelect = "SELECT Count(*) FROM ALERT_HEADER ah \n"
                 + "JOIN ALERTING_TRANSACTION at on at.TXN_ID = ah.AT_TXN_IDENTIFIER \n"
                 + "WHERE ah.AT_TXN_IDENTIFIER = '" + txnId + "'\n";
@@ -732,6 +767,22 @@ public class Queries {
             }
         }
         return alerts > 0;
+    }
+
+    public static boolean hasTheBatchTransactionGeneratedAnAlert(String txnId) throws SQLException {
+        String strSelect = "SELECT Count(*) FROM ALERT_HEADER ah \n"
+                + "WHERE ah.at_id in "
+                + "(select ID from alerting_transaction at where at.content like "
+                + "'%transaction_identification = " + txnId + "%')";
+        int alerts = 0;
+        try (Connection connection = DatabaseConnection.getConnection()) {
+            PreparedStatement stmt = connection.prepareStatement(strSelect);
+            ResultSet resultSet = stmt.executeQuery();
+            while (resultSet.next()) {
+                alerts = resultSet.getInt("COUNT(*)");
+            }
+            return alerts > 0;
+        }
     }
 
     public static List<String> getContentByBatchName(String filename) throws SQLException {

@@ -1175,14 +1175,12 @@ Feature: 7 Open each item from menu
       | CPL Requestor | Watchlist Manager->CPL Requests       | CPL Requests          |
       | CPL Requestor | Watchlist Manager->Add Payment to CPL | Request Adding to CPL |
       | CPL Requestor | Group Work->All Alerts                | EIM: Search Alerts    |
-
   @EBE000320-2288
   @CplAdministrator
     Examples:
       | User              | Page                                  | Title                 |
       | CPL Administrator | Watchlist Manager->CPL Requests       | CPL Requests          |
       | CPL Administrator | Watchlist Manager->Add Payment to CPL | Request Adding to CPL |
-
 
   @ignore
   @7-3
