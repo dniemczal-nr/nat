@@ -14,6 +14,7 @@ Feature: Verify that dedicated users see correct queue size and correct amount o
     Given I open NetReveal Environment
 
   @82-1
+  @Positive
   Scenario: Verify that business role L1 TSS Supervisor / L2 TSS Supervisor sees correct queue size
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -58,6 +59,7 @@ Feature: Verify that dedicated users see correct queue size and correct amount o
     And I log out
 
   @82-2
+  @Positive
   Scenario: Verify that modification to queue subscribers is reflected in what the supervisors see
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -122,7 +124,7 @@ Feature: Verify that dedicated users see correct queue size and correct amount o
     And I log out
 
   @82-3a
-  @SEPAL1Supervisor
+  @Positive
   Scenario Outline: Verify that <User> can open <Page> item from menu and verify that it is displayed correctly
     When I log into NetReveal as "<User>"
     And I am on Main Menu
@@ -176,7 +178,8 @@ Feature: Verify that dedicated users see correct queue size and correct amount o
       | qa_queue_size_l2_supervisor_1_all | My Work->My Delegated Tasks->Overdue                    | EIM: My Delegated Tasks                       |
 
   @82-3b
-  Scenario Outline:  Verify that <User> role can't see <Menu item> menu items
+  @Negative
+  Scenario Outline: Verify that <User> role can't see <Menu item> menu items
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     Then I assert that I cannot open menu item: "<Menu Item>"
@@ -285,4 +288,3 @@ Feature: Verify that dedicated users see correct queue size and correct amount o
       | qa_queue_size_l2_supervisor_1_all | Administration->System                                     |
       | qa_queue_size_l2_supervisor_1_all | Administration->Config Management                          |
       | qa_queue_size_l2_supervisor_1_all | Administration->Batch Process Monitor                      |
-

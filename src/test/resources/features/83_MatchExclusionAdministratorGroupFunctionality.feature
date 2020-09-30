@@ -47,6 +47,7 @@ Feature: Verify that Normalization and Match Exclusion functionality is working 
     And I log out
 
   @83-1
+  @Positive
   Scenario: Check if on the Normalization Rule Sets screen buttons to Add, Delete Global & Specific rule sets are visible
     When I log into NetReveal as "qa_match_exclusion_administrator_2"
     And I am on Main Menu
@@ -60,6 +61,7 @@ Feature: Verify that Normalization and Match Exclusion functionality is working 
     And I log out
 
   @83-2
+  @Positive
   Scenario: Check if on the Rule Set Details page fields are editable
     When I log into NetReveal as "qa_match_exclusion_administrator_2"
     And I am on Main Menu
@@ -74,6 +76,7 @@ Feature: Verify that Normalization and Match Exclusion functionality is working 
     And I log out
 
   @83-3
+  @Positive
   Scenario: Check if on the Rule Set Details page icons Unlink, Delete are visible, check if Edit check box is visible for Normalization Rules
     When I log into NetReveal as "qa_match_exclusion_administrator_2"
     And I am on Main Menu
@@ -92,6 +95,7 @@ Feature: Verify that Normalization and Match Exclusion functionality is working 
     And I log out
 
   @83-4
+  @Positive
   Scenario: Check if on the Text Normalization Watch List Rules screen buttons Rebuild Indexes, Add Link, Add Variant Link, Add Filter are visible
     When I log into NetReveal as "qa_match_exclusion_administrator_2"
     And I am on Main Menu
@@ -107,6 +111,7 @@ Feature: Verify that Normalization and Match Exclusion functionality is working 
     And I log out
 
   @83-5
+  @Positive
   Scenario: Check if on the Text Normalization Data Source Rules screen buttons Add Link, Add Variant Link, Add Filter are visible
     When I log into NetReveal as "qa_match_exclusion_administrator_2"
     And I am on Main Menu
@@ -121,6 +126,7 @@ Feature: Verify that Normalization and Match Exclusion functionality is working 
     And I log out
 
   @83-6
+  @Positive
   Scenario: Check if on the Match Exclusion Rules Screen Add button is enabled
     When I log into NetReveal as "qa_match_exclusion_administrator_2"
     And I am on Main Menu
@@ -130,6 +136,7 @@ Feature: Verify that Normalization and Match Exclusion functionality is working 
     And I log out
 
   @83-7
+  @Positive
   Scenario: Check if on the Match Exclusion Groups page the Add button is enabled
     When I log into NetReveal as "qa_match_exclusion_administrator_2"
     And I am on Main Menu

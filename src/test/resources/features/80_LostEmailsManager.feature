@@ -2,7 +2,7 @@
 #mvn clean verify -Dtags="@80-3a" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.247 -Dheadless=false
 #mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@80-3a" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.247
 
-@LostEmailsManager
+@LostEmailsManagerScreen
 @EBE000320-2299
 @ignore
 @NetReveal
@@ -15,6 +15,7 @@ Feature: Tests for Lost Emails Manager - new feature
     Given I open NetReveal Environment
 
   @80-1
+  @Positive
   Scenario: Verifying if user with correct permission can access Group Work -> Lost Email Manager screen
     When I log into NetReveal as "qa_lost_emails_manager_1"
     And I am on Main Menu
@@ -45,6 +46,7 @@ Feature: Tests for Lost Emails Manager - new feature
     And I log out
 
   @80-2
+  @Negative
   Scenario: Verifying if user with incorrect permission cannot access Group Work -> Lost Email Manager screen
     When I log into NetReveal as "qa_lost_emails_l2_investigator_1"
     And I am on Main Menu
@@ -77,9 +79,9 @@ Feature: Tests for Lost Emails Manager - new feature
     Then I assert that screen ID of the page contains: "EmailWizzard_RequestTxnInfo"
     When I set Include Match Information to "Yes" on Request Transaction Info wizard screen
     And I fill fields in Compose Mail section on Request Transaction Info wizard screen
-      | field | value                                                     |
+      | field | value                                            |
       | To    | jarek.burtnik@iedc1nkmdevv0519.dublin.norkom.com |
-      | Body  | active alert test                                         |
+      | Body  | active alert test                                |
     Then I assert that workflow action is completed successfully on Common NetReveal screen
     And I am on Main Menu
     And I log out
@@ -90,6 +92,7 @@ Feature: Tests for Lost Emails Manager - new feature
       | L3 Pending |
 
   @80-3a
+  @Positive
   Scenario: Linking lost e-mail without attachments to the alert in status Active
     When I log into NetReveal as "qa_lost_emails_manager_1"
     And I am on Main Menu
@@ -148,6 +151,7 @@ Feature: Tests for Lost Emails Manager - new feature
     And I log out
 
   @80-3b
+  @Positive
   Scenario: Linking lost e-mail without attachments to the alert in status Inactive
     When I log into NetReveal as "qa_lost_emails_manager_1"
     And I am on Main Menu
@@ -176,6 +180,7 @@ Feature: Tests for Lost Emails Manager - new feature
     And I log out
 
   @80-4
+  @Positive
   Scenario: Linking lost e-mail with attachments to the alert in status Active
     When I log into NetReveal as "qa_lost_emails_manager_1"
     And I am on Main Menu
@@ -204,6 +209,7 @@ Feature: Tests for Lost Emails Manager - new feature
     And I log out
 
   @80-5
+  @Positive
   Scenario: Verifying the content of Lost Emails Manager screen
     When I log into NetReveal as "qa_lost_emails_manager_1"
     And I am on Main Menu

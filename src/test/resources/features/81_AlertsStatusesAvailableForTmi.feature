@@ -17,6 +17,7 @@ Feature: Check that alert statuses available on All Alerts screen are matching s
     And I open menu item: "Group Work->All Alerts"
 
   @81-1
+  @Positive
   Scenario Outline: Verify if admin user sees correctly active and inactive alert statuses in regards to chosen domain on All Alerts screen
     When I switch All Alerts screen view to "Generic"
     Then I assert that screen ID of the page contains: "iAlertsSearch"
@@ -50,6 +51,7 @@ Feature: Check that alert statuses available on All Alerts screen are matching s
       | WLM                         | Inactive        | L1 Close, L1 Released, L2 Released, L3 Cancelled, L3 Frozen, L3 Released, L3 Seized                                                                                                                                                       |
 
   @81-2
+  @Positive
   Scenario: Check if it not possible to choose option from Active/Inactive dropdown while Type/Sub-Type dropdown option is not selected
     When I switch All Alerts screen view to "Generic"
     Then I assert that screen ID of the page contains: "iAlertsSearch"
@@ -58,7 +60,8 @@ Feature: Check that alert statuses available on All Alerts screen are matching s
     And I log out
 
   @81-3
-  Scenario Outline:
+  @Positive
+  Scenario Outline: Regression tests for Watch List Manager views
     When I switch All Alerts screen view to "<View>"
     Then I assert that screen ID of the page contains: "<screen ID>"
     When I provide and submit a search criteria on All Alerts screen:
