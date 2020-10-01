@@ -3605,8 +3605,8 @@ public class StepDefs {
                 .until(() -> Queries.hasTheTransactionGeneratedAnAlert(txnId));
     }
 
-    @Given("^SEPA message with id \"(.*)\" have created an alert$")
-    public void sepaMessageWithIdHaveCreatedAnAlert(String txnId) throws SQLException {
+    @Given("^Batch SEPA message with id \"(.*)\" have created an alert$")
+    public void batchSepaMessageWithIdHaveCreatedAnAlert(String txnId) throws SQLException {
         System.out.println("######## Message Id: " + txnId);
         assertThat(Queries.hasTheBatchTransactionGeneratedAnAlert(txnId)).isTrue();
     }
@@ -3625,7 +3625,7 @@ public class StepDefs {
         Map<String, String> expectedRow = new HashMap<>();
         expectedRow.put("CHECK_NAME", check);
         expectedRow.put("INDEX_NAME", index);
-        assertThat(Queries.getChecksWithIndexesByAlertContent(msgId)).contains(expectedRow);
+        assertThat(Queries.getChecksWithIndexesByBatchMsgAlertContent(msgId)).contains(expectedRow);
     }
 
     @Then("^I assert that I can not see following columns in data source fields table on Data Source Manager screen:$")

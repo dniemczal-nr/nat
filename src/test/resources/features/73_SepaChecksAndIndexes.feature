@@ -620,7 +620,7 @@ Feature: 73 SEPA Checks and Indexes
   @Indexes
   @api
   Scenario Outline: Verify that SEPA batch message hit <Check> and <Index>
-    Given SEPA message with id "<Message Id>_batch" have created an alert
+    Given Batch SEPA message with id "<Message Id>_batch" have created an alert
     Then I assert that batch SEPA message "<Message Id>_batch" hit "<Check>" check on "<Index>" index
 
   @EBE000320-2544
