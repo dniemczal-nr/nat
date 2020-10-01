@@ -76,9 +76,14 @@ public class SimpleSupport {
     }
 
     private Transactions transactions;
+    private Accounts accounts;
 
     public Transactions getTransactions() {
         return transactions;
+    }
+
+    public Accounts getAccounts() {
+        return accounts;
     }
 
     public void setTransactions(List<Map<String, String>> list) {
@@ -106,9 +111,19 @@ public class SimpleSupport {
     }
 
     private MyAlerts myAlerts;
+    private Customers customers;
+    private ReportBuilder reportBuilder;
 
     public MyAlerts getMyAlerts() {
         return myAlerts;
+    }
+
+    public Customers getCustomers() {
+        return customers;
+    }
+
+    public ReportBuilder getReportBuilder() {
+        return reportBuilder;
     }
 
     public void setMyAlertsList(List<Map<String, String>> list) {
@@ -117,6 +132,24 @@ public class SimpleSupport {
             String field = aList.get("field");
             String value = aList.get("value");
             myAlerts.setValues(field, value);
+        }
+    }
+
+    public void setCustomersList(List<Map<String, String>> list) {
+        customers = new Customers();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            customers.setValues(field, value);
+        }
+    }
+
+    public void setReportBuilderList(List<Map<String, String>> list) {
+        reportBuilder = new ReportBuilder();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            reportBuilder.setValues(field, value);
         }
     }
 
@@ -198,5 +231,14 @@ public class SimpleSupport {
 
     public LoginHelper getLoginHelper() {
         return new LoginHelper();
+    }
+
+    public void setAccounts(List<Map<String, String>> list) {
+        accounts = new Accounts();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            accounts.setValues(field, value);
+        }
     }
 }

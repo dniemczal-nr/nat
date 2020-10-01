@@ -1,8 +1,12 @@
 package com.netreveal.pages.menuItems.backOffice;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import com.netreveal.support.Accounts;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+
+import java.util.List;
+import java.util.Map;
 
 public class AccountsPage extends CommonNetRevealPage<AccountsPage> {
 
@@ -56,6 +60,42 @@ public class AccountsPage extends CommonNetRevealPage<AccountsPage> {
 
     @FindBy(xpath = "(//td[contains(@class,'SELECT_CASE')]/a)[1]")
     private WebElement firstCaseName;
+
+    @FindBy(xpath = "//a[contains(@id,'Attributes')]/img[contains(@src,'minus')]")
+    private WebElement otherAccountAttributesMinusSign;
+
+    @FindBy(xpath = "//a[contains(@id,'Attributes')]")
+    private WebElement otherAccountAttributesSection;
+
+    @FindBy(xpath = "//input[contains(@name,'ACCOUNT_NAME')]")
+    private WebElement accountNameField;
+
+    @FindBy(xpath = "//input[contains(@name,'CUSTOMER_NAME')]")
+    private WebElement customerNameField;
+
+    @FindBy(xpath = "//input[contains(@name,'BRANCH_NAME')]")
+    private WebElement branchNameField;
+
+    @FindBy(xpath = "//input[contains(@name,'RELATIONSHIP_MANAGER')]")
+    private WebElement relationshipManagerField;
+
+    @FindBy(xpath = "//input[contains(@name,'ACCOUNT_SOURCE_REF_ID')]")
+    private WebElement accountNumberField;
+
+    @FindBy(xpath = "//input[contains(@name,'CUSTOMER_SOURCE_REF_ID')]")
+    private WebElement customerIdField;
+
+    @FindBy(xpath = "//input[contains(@name,'SORT_CODE')]")
+    private WebElement sortCodeField;
+
+    @FindBy(xpath = "//select[contains(@name,'ACCOUNT_TYPE_CODE')]")
+    private WebElement accountTypeDropdown;
+
+    @FindBy(xpath = "//select[contains(@name,'OPEN_FOR_RANGE')]")
+    private WebElement openForDropdown;
+
+    @FindBy(xpath = "//select[contains(@name,'ORGUNIT_ID')]")
+    private WebElement organizationUnitDropdown;
 
     public static AccountsPage initAccountsPage() {
         return new AccountsPage().get();
@@ -144,5 +184,71 @@ public class AccountsPage extends CommonNetRevealPage<AccountsPage> {
 
     public void selectFirstCase() {
         waits.waitForElementToBeClickableAndClick(firstCaseName);
+    }
+
+    public void maximiseOtherAccountAttributesSection() {
+        if (!utils.isElementPresent(otherAccountAttributesMinusSign)) {
+            waits.waitForElementToBeClickableAndClick(otherAccountAttributesSection);
+        }
+    }
+
+    public void fillAllAccountFields(Accounts accounts, List<Map<String, String>> mapList) {
+        for (Map<String, String> aList : mapList) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            if (value != null) {
+                switch (field) {
+                    case "Account Name":
+                        waits.waitForElementVisibility(accountNameField);
+                        accountNameField.clear();
+                        accountNameField.sendKeys(accounts.getAccountName());
+                        break;
+                    case "Customer Name":
+                        waits.waitForElementVisibility(customerNameField);
+                        customerNameField.clear();
+                        customerNameField.sendKeys(accounts.getCustomerName());
+                        break;
+                    case "Branch Name":
+                        waits.waitForElementVisibility(branchNameField);
+                        branchNameField.clear();
+                        branchNameField.sendKeys(accounts.getBranchName());
+                        break;
+                    case "Relationship Manager":
+                        waits.waitForElementVisibility(relationshipManagerField);
+                        relationshipManagerField.clear();
+                        relationshipManagerField.sendKeys(accounts.getRelationshipManager());
+                        break;
+                    case "Account Number":
+                        waits.waitForElementVisibility(accountNumberField);
+                        accountNumberField.clear();
+                        accountNumberField.sendKeys(accounts.getAccountNumber());
+                        break;
+                    case "Customer ID":
+                        waits.waitForElementVisibility(customerIdField);
+                        customerIdField.clear();
+                        customerIdField.sendKeys(accounts.getCustomerId());
+                        break;
+                    case "Sort Code":
+                        waits.waitForElementVisibility(sortCodeField);
+                        sortCodeField.clear();
+                        sortCodeField.sendKeys(accounts.getSortCode());
+                        break;
+                    case "Account Type":
+                        waits.waitForElementVisibility(accountTypeDropdown);
+                        utils.selectElementByVisibleText(accountTypeDropdown, accounts.getAccountType());
+                        break;
+                    case "Open for":
+                        waits.waitForElementVisibility(openForDropdown);
+                        utils.selectElementByVisibleText(openForDropdown, accounts.getOpenFor());
+                        break;
+                    case "Organization Unit":
+                        waits.waitForElementVisibility(organizationUnitDropdown);
+                        utils.selectElementByVisibleText(organizationUnitDropdown, accounts.getOrganizationUnit());
+                        break;
+                    default:
+                        break;
+                }
+            }
+        }
     }
 }

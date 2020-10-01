@@ -1,0 +1,30 @@
+#mvn clean verify -Dtags="@D3_02_ManualDecreaseCddRiskLevel" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@NetReveal
+@NetRevealIsp
+@NetRevealD3
+@D3_02_ManualDecreaseCddRiskLevel
+
+Feature: D3 - 02 - Manual Decrease CDD Risk Level
+
+  Background:
+    Given I open NetReveal Environment
+
+  Scenario Outline: Checking if user with permissions can manual decrease CDD Risk level
+    When I log into NetReveal as "<user>" - ISP
+    And I am on Main Menu
+    And I open menu item: "Back Office->Subjects->Customers"
+    And I am providing and submitting a search criteria on Customers Page:
+      | field       | value       |
+      | Customer ID | CUST-000061 |
+      | CDD Risk    | Medium      |
+    And I select the first available Customer on Customers Page
+    And I navigate to "CDD Risk" tab on Customer Details Page
+    And I click Change Risk button on Customer Details Page
+    And I set CDD Risk value to "Low" on Customer Details Page
+    Then I assert that success label is present on Customer Details Page
+    Then I assert that current CDD Risk level is "Low" on Customer Details Page
+
+    Examples:
+      | user           |
+      | kyc fi qa team |
