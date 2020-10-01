@@ -103,6 +103,9 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
     @FindBy(xpath = "//a[contains(text(),'Confirm Review')]")
     private WebElement confirmReviewButton;
 
+    @FindBy(xpath = "//a[text()='Next']")
+    private WebElement nextButton;
+
     public static AlertDetailsWlmSwiftPage initAlertDetailsWlmSwiftPage() {
         return new AlertDetailsWlmSwiftPage().get();
     }
@@ -332,6 +335,14 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
         }
     }
 
+    public void waitForProcessing() {
+        try {
+            waits.waitForElementVisibility(getProcessing(), 10);
+            waits.waitForElementInvisibility(getProcessing());
+        } catch (Exception ignored) {
+        }
+    }
+
     public List<WebElement> getListOfMatchDataFieldValue() {
         utils.maximiseSection(allMatchesSection);
         waits.waitForElementVisibility(allMatchesTable);
@@ -408,5 +419,18 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
         waits.waitForElementVisibility(auditLogTable);
         return auditLogTable.findElement(By.xpath("//tr[contains(@id,'row0')]/td[contains(@class,'Reason')]"))
                 .getText();
+    }
+
+    public List<String> getAuditLogComments() {
+        waits.waitForElementVisibility(auditLogTable);
+        List<String> audiLogComments = utils.getListOfWebElementText(
+                auditLogTable.findElements(By.xpath(".//td[contains(@class, 'AuditComment')]")));
+        while (utils.isElementPresent(nextButton)) {
+            nextButton.click();
+            waitForProcessing();
+            audiLogComments.addAll(utils.getListOfWebElementText(
+                    auditLogTable.findElements(By.xpath(".//td[contains(@class, 'AuditComment')]"))));
+        }
+        return audiLogComments;
     }
 }

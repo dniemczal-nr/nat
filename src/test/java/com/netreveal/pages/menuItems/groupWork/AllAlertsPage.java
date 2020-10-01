@@ -718,9 +718,14 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         return utils.getDropdownOptionsAsStrings(checksDropdown, (option) -> !option.isEmpty());
     }
 
-
     public void saveFirstAlertIdFromMatchingAlertsTable() {
         waits.waitForElementVisibility(firstAlertIdentifierInAlertsTable);
         scenarioDataContainer.putValue(alertId, firstAlertIdentifierInAlertsTable.getText());
+    }
+
+    public void openFirstAlert() {
+        utils.waitForTableProcessingToFinish();
+        alertsTable.findElement(By.xpath(".//td[3]/a")).click();
+        waits.waitForElementVisibility(By.xpath("//h1[contains(text(), 'EIM:')]"));
     }
 }
