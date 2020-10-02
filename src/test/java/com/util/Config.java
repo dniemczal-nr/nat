@@ -62,6 +62,12 @@ public class Config {
         return loginURL;
     }
 
+    public static String getLogoutURL() {
+        String logoutURL = "http://" + appHostName + ":" + getAppPort() + appsLogoutURL;
+        System.out.println("Logout URL: " + logoutURL);
+        return logoutURL;
+    }
+
     public static String getProjectName() {
         return getProperty(sProjectName, false);
     }

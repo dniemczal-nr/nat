@@ -7,20 +7,20 @@ import org.testng.ITestResult;
 import org.testng.annotations.*;
 
 import java.lang.reflect.Method;
+
 import static com.frameworkium.core.ui.UITestLifecycle.get;
 
 @CucumberOptions(
-        strict = true,
         features = {"src/test/resources/features/"},
         tags = "not @ignore and not @api",
         plugin = {
                 "pretty", // pretty console logging
                 "json:target/json/cucumber-results.json", // json results file
                 "com.frameworkium.bdd.AllureScreenshotListener",
-                "io.qameta.allure.cucumber5jvm.AllureCucumber5Jvm"
+                "io.qameta.allure.cucumber6jvm.AllureCucumber6Jvm"
         },
         // NB: change these to match your glue packages.
-        glue = {"com.netreveal.glue"})
+        glue = {"com.netreveal.glue", "com.hook"})
 public class UITestRunner extends AbstractTestNGCucumberTests {
     private static final Logger logger = LogManager.getLogger();
 
@@ -44,12 +44,12 @@ public class UITestRunner extends AbstractTestNGCucumberTests {
     }
 
     @Test(dataProvider = "scenarios")
-    public void runScenario(PickleWrapper pickleWrapper, FeatureWrapper featureWrapper) throws Throwable {
+    public void runScenario(PickleWrapper pickleWrapper, FeatureWrapper featureWrapper) {
         // the 'featureWrapper' parameter solely exists to display the feature file in a test report
         testNGCucumberRunner.runScenario(pickleWrapper.getPickle());
     }
 
-    @DataProvider(parallel = false) //todo - test parallel true
+    @DataProvider(parallel = true)
     public Object[][] scenarios() {
         return testNGCucumberRunner.provideScenarios();
     }
@@ -81,10 +81,4 @@ public class UITestRunner extends AbstractTestNGCucumberTests {
         testNGCucumberRunner.finish();
         get().afterTestSuite();
     }
-
-    //@Override
-    //public String getTestName() {
-    //    return scenarioName.get();
-    //}
-
 }
