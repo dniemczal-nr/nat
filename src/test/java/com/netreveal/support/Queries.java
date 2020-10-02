@@ -729,7 +729,6 @@ public class Queries {
                     + "and lc.id = lwdsc.list_check_id \n"
                     + "and lwdsc.list_index_id = li.id \n"
                     + "and lc.check_definition_id = cd.id \n"
-                    + "and ah.batch_name is not null \n"
                     + "and ah.at_id in \n"
                     + "(select ID from alerting_transaction at where at.content like \n"
                     + "'%transaction_identification = " + transactionIdentification + "%')\n";
@@ -767,11 +766,25 @@ public class Queries {
         return alerts > 0;
     }
 
+    public static String getBatchContentByTransactionId(String msgId) throws SQLException {
+        String content = "";
+        String strSelect = "select * from alerting_transaction at \n"
+                + "where at.content like '%transaction_identification = " + msgId + "%' \n"
+                + "order by txn_id desc\n";
+        try (Connection connection = DatabaseConnection.getConnection()) {
+            Statement stmt = connection.createStatement();
+            ResultSet resultSet = stmt.executeQuery(strSelect);
+            while (resultSet.next()) {
+                content = resultSet.getString("CONTENT");
+            }
+            return content;
+        }
+    }
+
     public static boolean hasTheBatchTransactionGeneratedAnAlert(String txnId) throws SQLException {
         String strSelect = "SELECT Count(*) FROM ALERT_HEADER ah \n"
                 + "WHERE \n"
-                + "and ah.batch_name is not null \n"
-                + "and ah.at_id in \n"
+                + "ah.at_id in \n"
                 + "(select ID from alerting_transaction at where at.content like \n"
                 + "'%transaction_identification = " + txnId + "%')\n";
         int alerts = 0;
@@ -783,26 +796,6 @@ public class Queries {
             }
             return alerts > 0;
         }
-    }
-
-    public static List<String> getContentByBatchName(String filename) throws SQLException {
-        List<String> contents = new LinkedList<>();
-        try (Connection connection = DatabaseConnection.getConnection()) {
-            Statement stmt = connection.createStatement();
-            String strSelect = "SELECT * FROM ALERTING_TRANSACTION at\n"
-                    + "join BATCH_INFO bi on bi.ID = at.BATCH_INFO_ID\n"
-                    + "WHERE bi.BATCH_NAME like '%" + filename + "%'\n"
-                    + "ORDER BY bi.START_TIME DESC \n";
-            ResultSet resultSet = stmt.executeQuery(strSelect);
-            while (resultSet.next()) {
-                if (resultSet.getObject("CONTENT_LARGESTRING_ID") != null) {
-                    contents.add(getContentFromLargeString(resultSet.getInt("CONTENT_LARGESTRING_ID")));
-                } else {
-                    contents.add(resultSet.getString("CONTENT"));
-                }
-            }
-        }
-        return contents;
     }
 
     public static Map<String, String> getSwiftMxMessageMap(String messageId) throws SQLException {

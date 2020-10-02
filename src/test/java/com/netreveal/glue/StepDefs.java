@@ -20,10 +20,10 @@ import com.netreveal.pages.menuItems.watchlistManager.*;
 import com.netreveal.pages.userPages.UserDetailsPage;
 import com.netreveal.pages.userPages.UserGroupDetailsPage;
 import com.netreveal.pages.userPages.UserRoleDetailsPage;
-import com.netreveal.pages.workflowsRelatedPages.*;
 import com.netreveal.pages.workflowsRelatedPages.EimApproveDisclosurePage;
 import com.netreveal.pages.workflowsRelatedPages.EimDeclineDisclosurePage;
 import com.netreveal.pages.workflowsRelatedPages.EimSubmitDisclosureForReworkPage;
+import com.netreveal.pages.workflowsRelatedPages.*;
 import com.netreveal.support.*;
 import com.netreveal.support.pages.MatchExclusionRuleSet;
 import com.netreveal.support.pages.User;
@@ -3582,8 +3582,8 @@ public class StepDefs {
     }
 
     @Then("^I assert that content of message that was send via \"(.*)\" queue with id \"(.*)\" contains \"(.*)\"$")
-    public void iAssertThatContentOfMessageThatWasSendViaWithIdContains(String queue, String txnId,
-                                                                        List<String> contentFields)
+    public void iAssertThatContentOfMessageThatWasSendViaQueueWithIdContains(String queue, String txnId,
+                                                                             List<String> contentFields)
             throws SQLException {
         await().atMost(1, TimeUnit.MINUTES)
                 .pollDelay(100, TimeUnit.MILLISECONDS)
@@ -3607,7 +3607,6 @@ public class StepDefs {
 
     @Given("^Batch SEPA message with id \"(.*)\" have created an alert$")
     public void batchSepaMessageWithIdHaveCreatedAnAlert(String txnId) throws SQLException {
-        System.out.println("######## Message Id: " + txnId);
         assertThat(Queries.hasTheBatchTransactionGeneratedAnAlert(txnId)).isTrue();
     }
 
@@ -3636,12 +3635,12 @@ public class StepDefs {
     }
 
     @Then("^I assert that transaction in batch message named \"(.*)\" contains \"(.*)\"$")
-    public void iAssertThatTransactionInBatchMessageNamedContains(String filename, List<String> expectedContent)
+    public void iAssertThatTransactionInBatchMessageNamedContains(String msgId, List<String> contentFields)
             throws SQLException {
-        List<String> contents = Queries.getContentByBatchName(filename);
+        String content = Queries.getBatchContentByTransactionId(msgId);
         SoftAssert sa = new SoftAssert();
-        for (String fieldValue : expectedContent) {
-            sa.assertTrue(contents.get(0).contains(fieldValue), String.format("Expected to find '%s'", fieldValue));
+        for (String fieldValue : contentFields) {
+            sa.assertTrue(content.contains(fieldValue));
         }
         sa.assertAll();
     }
@@ -3790,11 +3789,6 @@ public class StepDefs {
             DataTable dataTable) {
         myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
         assertThat(myActiveAlertsPage.getChecksDropdownOptions()).containsAllIn(dataTable.asList(String.class));
-    }
-
-    @Given("^Batch named \"(.*)\" was successfully processed$")
-    public void batchNamedWasSuccessfullyProcessed(String filename) throws SQLException {
-        assertThat(Queries.getContentByBatchName(filename)).isNotEmpty();
     }
 
     @When("^I save data source check on Detection Check Manager screen$")
@@ -4499,5 +4493,10 @@ public class StepDefs {
         rolesPage = RolesPage.initRolesPage();
         List<String> actualRoles = rolesPage.getListOfNamesOAvailableRoles();
         assertThat(actualRoles).containsAllIn(expectedRoles);
+    }
+
+    @Given("^Transaction with transaction id \"(.*)\" was successfully processed$")
+    public void transactionWithTransactionIdWasSuccessfullyProcessed(String msgId) throws SQLException {
+        assertThat(Queries.getBatchContentByTransactionId(msgId)).isNotEmpty();
     }
 }
