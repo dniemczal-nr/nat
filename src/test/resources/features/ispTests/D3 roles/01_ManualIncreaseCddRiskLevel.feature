@@ -23,7 +23,7 @@ Feature: D3 - 01 - Manual Increase CDD Risk Level
     And I click Change Risk button on Customer Details Page
     And I set CDD Risk value to "High" on Customer Details Page
     Then I assert that success label is present on Customer Details Page
-    Then I assert that current CDD Risk level is "High" on Customer Details Page
+    And I assert that current CDD Risk level is "High" on Customer Details Page
 
     Examples:
       | user                             |

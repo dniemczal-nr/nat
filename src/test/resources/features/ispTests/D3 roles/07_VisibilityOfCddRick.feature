@@ -19,7 +19,7 @@ Feature: D3 - 07 - Visibility of CDD risk (negative test case)
       | Customer ID | %C% |
     And I select the first available Customer on Customers Page
     Then I assert that "CDD Risk" tab is not present on Customer Details Page
-    Then I assert that CDD Risk information is not present on Customer Details Page
+    And I assert that CDD Risk information is not present on Customer Details Page
 
     Examples:
       | user           |
