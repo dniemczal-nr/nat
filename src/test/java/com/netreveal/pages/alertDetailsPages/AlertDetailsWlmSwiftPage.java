@@ -100,9 +100,6 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
     @FindBy(xpath = "//div[contains(@id, 'AlertDetailsAllMatches')]//thead[2]//tr[@role='row']")
     private WebElement allMatchesTableHead;
 
-    @FindBy(xpath = "//a[contains(text(),'Confirm Review')]")
-    private WebElement confirmReviewButton;
-
     public static AlertDetailsWlmSwiftPage initAlertDetailsWlmSwiftPage() {
         return new AlertDetailsWlmSwiftPage().get();
     }
@@ -373,40 +370,5 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
                 screenPopupContainer.findElement(By.xpath(".//table//tbody")),
                 screenPopupContainer.findElement(By.xpath(".//table//tr[contains(@id, 'Header')]")));
         return utils.getCommonRowsFromTwoMapLists(popupTableAsMaps, expected);
-    }
-
-    public String getKeyActionsSectionHeader() {
-        waits.waitForElementVisibility(topKeyActionsSection);
-        return getKeyActionsSection().findElement(By.xpath(".//a[contains(@id,'KeyActions_Sepa')]")).getText();
-    }
-
-    public void confirmReview() {
-        if (utils.isElementPresent(confirmReviewButton)) {
-            confirmReviewButton.click();
-        }
-    }
-
-    public String getActionValueFromLatestAuditLogEntry() {
-        waits.waitForElementVisibility(auditLogTable);
-        return auditLogTable.findElement(By.xpath("//tr[contains(@id,'row0')]/td[contains(@class,'Action')]"
-                + "[not(contains(@class,'Date'))]")).getText();
-    }
-
-    public String getFromStatusValueFromLatestAuditLogEntry() {
-        waits.waitForElementVisibility(auditLogTable);
-        return auditLogTable.findElement(By.xpath("//tr[contains(@id,'row0')]/td[contains(@class,'FromStatus')]"))
-                .getText();
-    }
-
-    public String getToStatusValueFromLatestAuditLogEntry() {
-        waits.waitForElementVisibility(auditLogTable);
-        return auditLogTable.findElement(By.xpath("//tr[contains(@id,'row0')]/td[contains(@class,'ToStatus')]"))
-                .getText();
-    }
-
-    public String getReasonValueFromLatestAuditLogEntry() {
-        waits.waitForElementVisibility(auditLogTable);
-        return auditLogTable.findElement(By.xpath("//tr[contains(@id,'row0')]/td[contains(@class,'Reason')]"))
-                .getText();
     }
 }

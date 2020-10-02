@@ -74,6 +74,9 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
     @FindBy(xpath = "//div[contains(@class,'warning')]")
     private WebElement warning;
 
+    @FindBy(xpath = "//table[contains(@id,\"AuditLog\")]//tbody")
+    private WebElement auditLogTable;
+
     public static AlertDetailsWlmSepaPage initAlertDetailsWlmSepaPage() {
         return new AlertDetailsWlmSepaPage().get();
     }
@@ -256,5 +259,34 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
     public void confirmReviewForFirstMatch() {
         waits.waitForElementVisibility(allMatchesTable);
         allMatchesTable.findElement(By.xpath("(.//a[contains(text(),'Confirm Review')])[1]")).click();
+    }
+
+    public String getKeyActionsSectionHeader() {
+        waits.waitForElementVisibility(topKeyActionsSection);
+        return getKeyActionsSection().findElement(By.xpath(".//a[contains(@id,'KeyActions_Sepa')]")).getText();
+    }
+
+    public String getActionValueFromLatestAuditLogEntry() {
+        waits.waitForElementVisibility(auditLogTable);
+        return auditLogTable.findElement(By.xpath("//tr[contains(@id,'row0')]/td[contains(@class,'Action')]"
+                + "[not(contains(@class,'Date'))]")).getText();
+    }
+
+    public String getFromStatusValueFromLatestAuditLogEntry() {
+        waits.waitForElementVisibility(auditLogTable);
+        return auditLogTable.findElement(By.xpath("//tr[contains(@id,'row0')]/td[contains(@class,'FromStatus')]"))
+                .getText();
+    }
+
+    public String getToStatusValueFromLatestAuditLogEntry() {
+        waits.waitForElementVisibility(auditLogTable);
+        return auditLogTable.findElement(By.xpath("//tr[contains(@id,'row0')]/td[contains(@class,'ToStatus')]"))
+                .getText();
+    }
+
+    public String getReasonValueFromLatestAuditLogEntry() {
+        waits.waitForElementVisibility(auditLogTable);
+        return auditLogTable.findElement(By.xpath("//tr[contains(@id,'row0')]/td[contains(@class,'Reason')]"))
+                .getText();
     }
 }

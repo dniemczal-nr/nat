@@ -1198,12 +1198,12 @@ Feature: 20 Alert Details Screen
       | Status                 | <Status Before>        |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide outcome "<Outcome>" for all matches
-    And I confirm the review if the alert is in the Review Requested status on the WLM RT Alert Details screen
-    And I perform the "Escalate" key action on the WLM RT Alert Details screen
+    And I confirm the review if the alert is in the Review Requested status on the WLM SEPA RT Alert Details screen
+    And I perform the "Escalate" key action on the WLM SEPA RT Alert Details screen
     And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
-    Then I assert that the alert workflow status is "<Status After>" on the WLM RT Alert Details screen
-    When I open the "Audit Log" tab on the WLM RT Alert Details screen
-    Then I assert that the latest entry in the Audit Log contains the following data on the WLM RT Alert Details screen:
+    Then I assert that the alert workflow status is "<Status After>" on the WLM SEPA RT Alert Details screen
+    When I open the "Audit Log" tab on the WLM SEPA RT Alert Details screen
+    Then I assert that the latest entry in the Audit Log contains the following data on the WLM SEPA RT Alert Details screen:
       | Action   | From Status     | To Status      | Reason   |
       | Escalate | <Status Before> | <Status After> | Escalate |
     And I am on Main Menu
@@ -1251,12 +1251,12 @@ Feature: 20 Alert Details Screen
       | Status                 | <Status Before>        |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide outcome "<Outcome>" for all matches
-    And I confirm the review if the alert is in the Review Requested status on the WLM RT Alert Details screen
-    And I perform the "Escalate" key action on the WLM RT Alert Details screen
+    And I confirm the review if the alert is in the Review Requested status on the WLM SEPA RT Alert Details screen
+    And I perform the "Escalate" key action on the WLM SEPA RT Alert Details screen
     And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
-    Then I assert that the alert workflow status is "<Status After>" on the WLM RT Alert Details screen
-    When I open the "Audit Log" tab on the WLM RT Alert Details screen
-    Then I assert that the latest entry in the Audit Log contains the following data on the WLM RT Alert Details screen:
+    Then I assert that the alert workflow status is "<Status After>" on the WLM SEPA RT Alert Details screen
+    When I open the "Audit Log" tab on the WLM SEPA RT Alert Details screen
+    Then I assert that the latest entry in the Audit Log contains the following data on the WLM SEPA RT Alert Details screen:
       | Action   | From Status     | To Status      | Reason   |
       | Escalate | <Status Before> | <Status After> | Escalate |
     And I am on Main Menu
@@ -1308,11 +1308,11 @@ Feature: 20 Alert Details Screen
       | Status                 | <Status Before>        |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide outcome "<Outcome>" for all matches
-    And I perform the "Request Review" key action on the WLM RT Alert Details screen
+    And I perform the "Request Review" key action on the WLM SEPA RT Alert Details screen
     And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
-    Then I assert that the alert workflow status is "<Status After>" on the WLM RT Alert Details screen
-    When I open the "Audit Log" tab on the WLM RT Alert Details screen
-    Then I assert that the latest entry in the Audit Log contains the following data on the WLM RT Alert Details screen:
+    Then I assert that the alert workflow status is "<Status After>" on the WLM SEPA RT Alert Details screen
+    When I open the "Audit Log" tab on the WLM SEPA RT Alert Details screen
+    Then I assert that the latest entry in the Audit Log contains the following data on the WLM SEPA RT Alert Details screen:
       | Action         | From Status     | To Status      | Reason         |
       | Request Review | <Status Before> | <Status After> | Request Review |
     And I am on Main Menu
@@ -1358,11 +1358,11 @@ Feature: 20 Alert Details Screen
       | Status                 | <Status Before>        |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide outcome "<Outcome>" for all matches
-    And I perform the "Request Review" key action on the WLM RT Alert Details screen
+    And I perform the "Request Review" key action on the WLM SEPA RT Alert Details screen
     And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
-    Then I assert that the alert workflow status is "<Status After>" on the WLM RT Alert Details screen
-    When I open the "Audit Log" tab on the WLM RT Alert Details screen
-    Then I assert that the latest entry in the Audit Log contains the following data on the WLM RT Alert Details screen:
+    Then I assert that the alert workflow status is "<Status After>" on the WLM SEPA RT Alert Details screen
+    When I open the "Audit Log" tab on the WLM SEPA RT Alert Details screen
+    Then I assert that the latest entry in the Audit Log contains the following data on the WLM SEPA RT Alert Details screen:
       | Action         | From Status     | To Status      | Reason         |
       | Request Review | <Status Before> | <Status After> | Request Review |
     And I am on Main Menu
@@ -1416,11 +1416,11 @@ Feature: 20 Alert Details Screen
       | Status                 | <Status Before>        |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide outcome "<Outcome>" for all matches
-    And I perform the "Request Review" key action on the WLM RT Alert Details screen
+    And I perform the "Request Review" key action on the WLM SEPA RT Alert Details screen
     And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
-    Then I assert that the alert workflow status is "<Status After>" on the WLM RT Alert Details screen
-    When I open the "Audit Log" tab on the WLM RT Alert Details screen
-    Then I assert that the latest entry in the Audit Log contains the following data on the WLM RT Alert Details screen:
+    Then I assert that the alert workflow status is "<Status After>" on the WLM SEPA RT Alert Details screen
+    When I open the "Audit Log" tab on the WLM SEPA RT Alert Details screen
+    Then I assert that the latest entry in the Audit Log contains the following data on the WLM SEPA RT Alert Details screen:
       | Action         | From Status     | To Status      | Reason         |
       | Request Review | <Status Before> | <Status After> | Request Review |
     And I am on Main Menu
@@ -1494,12 +1494,12 @@ Feature: 20 Alert Details Screen
       | Status                 | <Status Before>        |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide outcome "<Outcome>" for all matches
-    And I confirm the review if the alert is in the Review Requested status on the WLM RT Alert Details screen
-    And I perform the "Release" key action on the WLM RT Alert Details screen
+    And I confirm the review if the alert is in the Review Requested status on the WLM SEPA RT Alert Details screen
+    And I perform the "Release" key action on the WLM SEPA RT Alert Details screen
     And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
-    Then I assert that the alert workflow status is "<Status After>" on the WLM RT Alert Details screen
-    When I open the "Audit Log" tab on the WLM RT Alert Details screen
-    Then I assert that the latest entry in the Audit Log contains the following data on the WLM RT Alert Details screen:
+    Then I assert that the alert workflow status is "<Status After>" on the WLM SEPA RT Alert Details screen
+    When I open the "Audit Log" tab on the WLM SEPA RT Alert Details screen
+    Then I assert that the latest entry in the Audit Log contains the following data on the WLM SEPA RT Alert Details screen:
       | Action  | From Status     | To Status      | Reason  |
       | Release | <Status Before> | <Status After> | Release |
     And I am on Main Menu
@@ -1544,12 +1544,12 @@ Feature: 20 Alert Details Screen
       | Status                 | <Status Before>        |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide outcome "<Outcome>" for all matches
-    And I confirm the review if the alert is in the Review Requested status on the WLM RT Alert Details screen
-    And I perform the "Release" key action on the WLM RT Alert Details screen
+    And I confirm the review if the alert is in the Review Requested status on the WLM SEPA RT Alert Details screen
+    And I perform the "Release" key action on the WLM SEPA RT Alert Details screen
     And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
-    Then I assert that the alert workflow status is "<Status After>" on the WLM RT Alert Details screen
-    When I open the "Audit Log" tab on the WLM RT Alert Details screen
-    Then I assert that the latest entry in the Audit Log contains the following data on the WLM RT Alert Details screen:
+    Then I assert that the alert workflow status is "<Status After>" on the WLM SEPA RT Alert Details screen
+    When I open the "Audit Log" tab on the WLM SEPA RT Alert Details screen
+    Then I assert that the latest entry in the Audit Log contains the following data on the WLM SEPA RT Alert Details screen:
       | Action  | From Status     | To Status      | Reason  |
       | Release | <Status Before> | <Status After> | Release |
     And I am on Main Menu
@@ -1596,12 +1596,12 @@ Feature: 20 Alert Details Screen
       | Status                 | <Status Before>        |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide outcome "<Outcome>" for all matches
-    And I confirm the review if the alert is in the Review Requested status on the WLM RT Alert Details screen
-    And I perform the "Release" key action on the WLM RT Alert Details screen
+    And I confirm the review if the alert is in the Review Requested status on the WLM SEPA RT Alert Details screen
+    And I perform the "Release" key action on the WLM SEPA RT Alert Details screen
     And I add a comment and save changes on the EIM Action Comment screen
-    Then I assert that the alert workflow status is "<Status After>" on the WLM RT Alert Details screen
-    When I open the "Audit Log" tab on the WLM RT Alert Details screen
-    Then I assert that the latest entry in the Audit Log contains the following data on the WLM RT Alert Details screen:
+    Then I assert that the alert workflow status is "<Status After>" on the WLM SEPA RT Alert Details screen
+    When I open the "Audit Log" tab on the WLM SEPA RT Alert Details screen
+    Then I assert that the latest entry in the Audit Log contains the following data on the WLM SEPA RT Alert Details screen:
       | Action  | From Status     | To Status      | Reason  |
       | Release | <Status Before> | <Status After> | Release |
     And I am on Main Menu
@@ -1655,12 +1655,12 @@ Feature: 20 Alert Details Screen
       | Status                 | <Status Before>        |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide outcome "<Outcome>" for all matches
-    And I confirm the review if the alert is in the Review Requested status on the WLM RT Alert Details screen
-    And I perform the "Request Transaction Information" key action on the WLM RT Alert Details screen
+    And I confirm the review if the alert is in the Review Requested status on the WLM SEPA RT Alert Details screen
+    And I perform the "Request Transaction Information" key action on the WLM SEPA RT Alert Details screen
     And I add a comment and select the Stay on this alert and Don't Send Email options on the EIM Action Comment screen
-    Then I assert that the alert workflow status is "<Status After>" on the WLM RT Alert Details screen
-    When I open the "Audit Log" tab on the WLM RT Alert Details screen
-    Then I assert that the latest entry in the Audit Log contains the following data on the WLM RT Alert Details screen:
+    Then I assert that the alert workflow status is "<Status After>" on the WLM SEPA RT Alert Details screen
+    When I open the "Audit Log" tab on the WLM SEPA RT Alert Details screen
+    Then I assert that the latest entry in the Audit Log contains the following data on the WLM SEPA RT Alert Details screen:
       | Action                          | From Status     | To Status      | Reason                           |
       | Request Transaction Information | <Status Before> | <Status After> | Transaction Information Required |
     And I am on Main Menu
@@ -1714,12 +1714,12 @@ Feature: 20 Alert Details Screen
       | Status                 | <Status Before>        |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide outcome "<Outcome>" for all matches
-    And I confirm the review if the alert is in the Review Requested status on the WLM RT Alert Details screen
-    And I perform the "Request Transaction Information" key action on the WLM RT Alert Details screen
+    And I confirm the review if the alert is in the Review Requested status on the WLM SEPA RT Alert Details screen
+    And I perform the "Request Transaction Information" key action on the WLM SEPA RT Alert Details screen
     And I add a comment and select the Don't Send Email option on the EIM Action Comment screen
-    Then I assert that the alert workflow status is "<Status After>" on the WLM RT Alert Details screen
-    When I open the "Audit Log" tab on the WLM RT Alert Details screen
-    Then I assert that the latest entry in the Audit Log contains the following data on the WLM RT Alert Details screen:
+    Then I assert that the alert workflow status is "<Status After>" on the WLM SEPA RT Alert Details screen
+    When I open the "Audit Log" tab on the WLM SEPA RT Alert Details screen
+    Then I assert that the latest entry in the Audit Log contains the following data on the WLM SEPA RT Alert Details screen:
       | Action                          | From Status     | To Status      | Reason                           |
       | Request Transaction Information | <Status Before> | <Status After> | Transaction Information Required |
     And I am on Main Menu
@@ -1808,11 +1808,11 @@ Feature: 20 Alert Details Screen
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
     And I open the first not locked alert from the search results list on All Alerts screen
-    And I perform the "Info Received" key action on the WLM RT Alert Details screen
+    And I perform the "Info Received" key action on the WLM SEPA RT Alert Details screen
     And I add a comment and save changes on the EIM Action Comment screen
-    Then I assert that the alert workflow status is "<Status After>" on the WLM RT Alert Details screen
-    When I open the "Audit Log" tab on the WLM RT Alert Details screen
-    Then I assert that the latest entry in the Audit Log contains the following data on the WLM RT Alert Details screen:
+    Then I assert that the alert workflow status is "<Status After>" on the WLM SEPA RT Alert Details screen
+    When I open the "Audit Log" tab on the WLM SEPA RT Alert Details screen
+    Then I assert that the latest entry in the Audit Log contains the following data on the WLM SEPA RT Alert Details screen:
       | Action        | From Status     | To Status      | Reason        |
       | Info Received | <Status Before> | <Status After> | Info Received |
     And I am on Main Menu
@@ -1857,11 +1857,11 @@ Feature: 20 Alert Details Screen
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
     And I open the first not locked alert from the search results list on All Alerts screen
-    And I perform the "Info Received" key action on the WLM RT Alert Details screen
+    And I perform the "Info Received" key action on the WLM SEPA RT Alert Details screen
     And I add a comment and save changes on the EIM Action Comment screen
-    Then I assert that the alert workflow status is "<Status After>" on the WLM RT Alert Details screen
-    When I open the "Audit Log" tab on the WLM RT Alert Details screen
-    Then I assert that the latest entry in the Audit Log contains the following data on the WLM RT Alert Details screen:
+    Then I assert that the alert workflow status is "<Status After>" on the WLM SEPA RT Alert Details screen
+    When I open the "Audit Log" tab on the WLM SEPA RT Alert Details screen
+    Then I assert that the latest entry in the Audit Log contains the following data on the WLM SEPA RT Alert Details screen:
       | Action        | From Status     | To Status      | Reason        |
       | Info Received | <Status Before> | <Status After> | Info Received |
     And I am on Main Menu
@@ -1915,12 +1915,12 @@ Feature: 20 Alert Details Screen
       | Status                 | <Status Before>        |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide outcome "<Outcome>" for all matches
-    And I confirm the review if the alert is in the Review Requested status on the WLM RT Alert Details screen
-    And I perform the "Request Advice" key action on the WLM RT Alert Details screen
+    And I confirm the review if the alert is in the Review Requested status on the WLM SEPA RT Alert Details screen
+    And I perform the "Request Advice" key action on the WLM SEPA RT Alert Details screen
     And I add a comment and select the Don't Send Email option on the EIM Action Comment screen
-    Then I assert that the alert workflow status is "<Status After>" on the WLM RT Alert Details screen
-    When I open the "Audit Log" tab on the WLM RT Alert Details screen
-    Then I assert that the latest entry in the Audit Log contains the following data on the WLM RT Alert Details screen:
+    Then I assert that the alert workflow status is "<Status After>" on the WLM SEPA RT Alert Details screen
+    When I open the "Audit Log" tab on the WLM SEPA RT Alert Details screen
+    Then I assert that the latest entry in the Audit Log contains the following data on the WLM SEPA RT Alert Details screen:
       | Action         | From Status     | To Status      | Reason          |
       | Request Advice | <Status Before> | <Status After> | Advice Required |
     And I am on Main Menu
@@ -2021,11 +2021,11 @@ Feature: 20 Alert Details Screen
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
     And I open the first not locked alert from the search results list on All Alerts screen
-    And I perform the "Advice Received" key action on the WLM RT Alert Details screen
+    And I perform the "Advice Received" key action on the WLM SEPA RT Alert Details screen
     And I add a comment and save changes on the EIM Action Comment screen
-    Then I assert that the alert workflow status is "<Status After>" on the WLM RT Alert Details screen
-    When I open the "Audit Log" tab on the WLM RT Alert Details screen
-    Then I assert that the latest entry in the Audit Log contains the following data on the WLM RT Alert Details screen:
+    Then I assert that the alert workflow status is "<Status After>" on the WLM SEPA RT Alert Details screen
+    When I open the "Audit Log" tab on the WLM SEPA RT Alert Details screen
+    Then I assert that the latest entry in the Audit Log contains the following data on the WLM SEPA RT Alert Details screen:
       | Action          | From Status     | To Status      | Reason          |
       | Advice Received | <Status Before> | <Status After> | Advice Received |
     And I am on Main Menu
@@ -2079,12 +2079,12 @@ Feature: 20 Alert Details Screen
       | Status                 | <Status Before>        |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide outcome "<Outcome>" for all matches
-    And I confirm the review if the alert is in the Review Requested status on the WLM RT Alert Details screen
-    And I perform the "Cancel" key action on the WLM RT Alert Details screen
+    And I confirm the review if the alert is in the Review Requested status on the WLM SEPA RT Alert Details screen
+    And I perform the "Cancel" key action on the WLM SEPA RT Alert Details screen
     And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
-    Then I assert that the alert workflow status is "<Status After>" on the WLM RT Alert Details screen
-    When I open the "Audit Log" tab on the WLM RT Alert Details screen
-    Then I assert that the latest entry in the Audit Log contains the following data on the WLM RT Alert Details screen:
+    Then I assert that the alert workflow status is "<Status After>" on the WLM SEPA RT Alert Details screen
+    When I open the "Audit Log" tab on the WLM SEPA RT Alert Details screen
+    Then I assert that the latest entry in the Audit Log contains the following data on the WLM SEPA RT Alert Details screen:
       | Action | From Status     | To Status      | Reason |
       | Cancel | <Status Before> | <Status After> | Cancel |
     And I am on Main Menu
@@ -2138,12 +2138,12 @@ Feature: 20 Alert Details Screen
       | Status                 | <Status Before>        |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide outcome "<Outcome>" for all matches
-    And I confirm the review if the alert is in the Review Requested status on the WLM RT Alert Details screen
-    And I perform the "Freeze" key action on the WLM RT Alert Details screen
+    And I confirm the review if the alert is in the Review Requested status on the WLM SEPA RT Alert Details screen
+    And I perform the "Freeze" key action on the WLM SEPA RT Alert Details screen
     And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
-    Then I assert that the alert workflow status is "<Status After>" on the WLM RT Alert Details screen
-    When I open the "Audit Log" tab on the WLM RT Alert Details screen
-    Then I assert that the latest entry in the Audit Log contains the following data on the WLM RT Alert Details screen:
+    Then I assert that the alert workflow status is "<Status After>" on the WLM SEPA RT Alert Details screen
+    When I open the "Audit Log" tab on the WLM SEPA RT Alert Details screen
+    Then I assert that the latest entry in the Audit Log contains the following data on the WLM SEPA RT Alert Details screen:
       | Action | From Status     | To Status      | Reason |
       | Freeze | <Status Before> | <Status After> | Freeze |
     And I am on Main Menu
@@ -2191,12 +2191,12 @@ Feature: 20 Alert Details Screen
       | Status                 | <Status Before>        |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide outcome "<Outcome>" for all matches
-    And I confirm the review if the alert is in the Review Requested status on the WLM RT Alert Details screen
-    And I perform the "Seize" key action on the WLM RT Alert Details screen
+    And I confirm the review if the alert is in the Review Requested status on the WLM SEPA RT Alert Details screen
+    And I perform the "Seize" key action on the WLM SEPA RT Alert Details screen
     And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
-    Then I assert that the alert workflow status is "<Status After>" on the WLM RT Alert Details screen
-    When I open the "Audit Log" tab on the WLM RT Alert Details screen
-    Then I assert that the latest entry in the Audit Log contains the following data on the WLM RT Alert Details screen:
+    Then I assert that the alert workflow status is "<Status After>" on the WLM SEPA RT Alert Details screen
+    When I open the "Audit Log" tab on the WLM SEPA RT Alert Details screen
+    Then I assert that the latest entry in the Audit Log contains the following data on the WLM SEPA RT Alert Details screen:
       | Action | From Status     | To Status      | Reason |
       | Seize  | <Status Before> | <Status After> | Seize  |
     And I am on Main Menu
@@ -2241,7 +2241,7 @@ Feature: 20 Alert Details Screen
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
     And I open the first not locked alert from the search results list on All Alerts screen
-    Then I assert that the "<Action>" action button is not available in the Key Actions section on the WLM RT Alert Details screen
+    Then I assert that the "<Action>" action button is not available in the Key Actions section on the WLM SEPA RT Alert Details screen
     And I am on Main Menu
     And I log out
 
@@ -2287,7 +2287,7 @@ Feature: 20 Alert Details Screen
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
     And I open the first not locked alert from the search results list on All Alerts screen
-    Then I assert that the "<Action>" action button is not available in the Key Actions section on the WLM RT Alert Details screen
+    Then I assert that the "<Action>" action button is not available in the Key Actions section on the WLM SEPA RT Alert Details screen
     And I am on Main Menu
     And I log out
 
@@ -2343,7 +2343,7 @@ Feature: 20 Alert Details Screen
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
     And I open the first not locked alert from the search results list on All Alerts screen
-    Then I assert that the "<Action>" action button is not available in the Key Actions section on the WLM RT Alert Details screen
+    Then I assert that the "<Action>" action button is not available in the Key Actions section on the WLM SEPA RT Alert Details screen
     And I am on Main Menu
     And I log out
 
@@ -3151,9 +3151,9 @@ Feature: 20 Alert Details Screen
       | Status                 | <Status>               |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide outcome "<Outcome>" for all matches
-    And I confirm the review if the alert is in the Review Requested status on the WLM RT Alert Details screen
-    And I open the "Audit Log" tab on the WLM RT Alert Details screen
-    Then I assert that the latest entry in the Audit Log contains the following data on the WLM RT Alert Details screen:
+    And I confirm the review for the first match in the All Matches table on the WLM SEPA RT Alert Details screen
+    And I open the "Audit Log" tab on the WLM SEPA RT Alert Details screen
+    Then I assert that the latest entry in the Audit Log contains the following data on the WLM SEPA RT Alert Details screen:
       | Action         | From Status | To Status | Reason    |
       | Confirm Review | <Status>    | <Status>  | <Outcome> |
     And I am on Main Menu
@@ -3181,13 +3181,10 @@ Feature: 20 Alert Details Screen
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value                  |
-      | Created Between (From) | 01/01/2018             |
-      | Alert Source           | Real Time              |
-      | Type/Sub-Type          | Filtering Transactions |
-      | Active/Inactive        | Active                 |
-      | Status                 | <Status>               |
-      | Message ID             | <Message ID>           |
+      | field           | value        |
+      | Active/Inactive | Active       |
+      | Status          | <Status>     |
+      | Message ID      | <Message ID> |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide following outcomes: "<Outcomes>" with comment "AutoTest"
     Then I assert that I can see Outcomes: "<Outcomes>" in all matches section on alert details screen
@@ -3224,13 +3221,10 @@ Feature: 20 Alert Details Screen
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value                  |
-      | Created Between (From) | 01/01/2018             |
-      | Alert Source           | Real Time              |
-      | Type/Sub-Type          | Filtering Transactions |
-      | Active/Inactive        | Active                 |
-      | Status                 | <Status>               |
-      | Message ID             | <Message ID>           |
+      | field           | value        |
+      | Active/Inactive | Active       |
+      | Status          | <Status>     |
+      | Message ID      | <Message ID> |
     And I open the first not locked alert from the search results list on All Alerts screen
     Then I assert that outcome content contains only following entries:
       |                               |
@@ -3274,13 +3268,10 @@ Feature: 20 Alert Details Screen
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value                  |
-      | Created Between (From) | 01/01/2018             |
-      | Alert Source           | Real Time              |
-      | Type/Sub-Type          | Filtering Transactions |
-      | Active/Inactive        | Active                 |
-      | Status                 | <Status>               |
-      | Message ID             | <Message ID>           |
+      | field           | value        |
+      | Active/Inactive | Active       |
+      | Status          | <Status>     |
+      | Message ID      | <Message ID> |
     And I open the first not locked alert from the search results list on All Alerts screen
     Then I assert that outcome content contains only following entries:
       |                             |
@@ -3307,19 +3298,16 @@ Feature: 20 Alert Details Screen
   @Positive
   @EBE000320-1623
   @EBE000320-2264
-  Scenario Outline: 20-67 Verify that all required match outcomes are available in the Outcome dropdown on the L3 sanction investigation level (status: <Status>)
+  Scenario Outline: 20-67 Verify that all required Sanctions match outcomes are available in the Outcome dropdown on the L3 investigation level (status: <Status>)
     When I log into NetReveal as "TSS L3 Sanction Investigator NO group"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value                  |
-      | Created Between (From) | 01/01/2018             |
-      | Alert Source           | Real Time              |
-      | Type/Sub-Type          | Filtering Transactions |
-      | Active/Inactive        | Active                 |
-      | Status                 | <Status>               |
-      | Message ID             | <Message ID>           |
+      | field           | value        |
+      | Active/Inactive | Active       |
+      | Status          | <Status>     |
+      | Message ID      | <Message ID> |
     And I open the first not locked alert from the search results list on All Alerts screen
     Then I assert that outcome content contains only following entries:
       |                                                 |
@@ -3359,19 +3347,16 @@ Feature: 20 Alert Details Screen
   @Positive
   @EBE000320-1623
   @EBE000320-2264
-  Scenario Outline: 20-68 Verify that all required match outcomes are available in the Outcome dropdown on the L3 fraud investigation level (status: <Status>)
+  Scenario Outline: 20-68 Verify that all required Fraud match outcomes are available in the Outcome dropdown on the L3 investigation level (status: <Status>)
     When I log into NetReveal as "TSS L3 Fraud Investigator NO group"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value                  |
-      | Created Between (From) | 01/01/2018             |
-      | Alert Source           | Real Time              |
-      | Type/Sub-Type          | Filtering Transactions |
-      | Active/Inactive        | Active                 |
-      | Status                 | <Status>               |
-      | Message ID             | <Message ID>           |
+      | field           | value        |
+      | Active/Inactive | Active       |
+      | Status          | <Status>     |
+      | Message ID      | <Message ID> |
     And I open the first not locked alert from the search results list on All Alerts screen
     Then I assert that outcome content contains only following entries:
       |                                   |
@@ -3412,30 +3397,27 @@ Feature: 20 Alert Details Screen
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value                  |
-      | Created Between (From) | 01/01/2018             |
-      | Alert Source           | Real Time              |
-      | Type/Sub-Type          | Filtering Transactions |
-      | Active/Inactive        | Active                 |
-      | Status                 | <Status>               |
-      | Message ID             | <Message ID>           |
+      | field           | value        |
+      | Active/Inactive | Active       |
+      | Status          | <Status>     |
+      | Message ID      | <Message ID> |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide following outcomes: "<Selected Outcomes>" with comment "AutoTest"
-    And I perform the "<Action>" key action on the WLM RT Alert Details screen
+    And I perform the "<Action>" key action on the WLM SEPA RT Alert Details screen
     Then I assert that the "<Warning>" warning is displayed on the WLM SEPA RT Alert Details screen
     And I am on Main Menu
     And I log out
 
     Examples:
-      | Action                          | User Role                              | Status     | Message ID               | Selected Outcomes                                               | Required Outcome    | Warning                                                                                                       | Matches     |
-      | Escalate                        | TSS L1 Investigator NO group           | L1 New     | VALID_L1-N_SANC-2_NO_01  | NSI - Vessel not Individual, NSI - Individual mismatch          | Escalate to L2      | NORDWLM004 - Action cannot be performed because none of Matches have 'Escalate to L2' Outcome added.          | 2 Sanctions |
-      | Escalate                        | TSS L2 Investigator NO group           | L2 Pending | VALID_L2-P_SANC-2_NO_01  | Pass - Permissible Sectoral, Pass - False Positive              | Escalate to L3      | NORDWLM003 - Action cannot be performed because none of Matches have the 'Escalate to L3' Outcome added.      | 2 Sanctions |
-      | Request Transaction Information | TSS L2 Investigator NO group           | L2 Pending | VALID_L2-P_SANC-2_NO_02  | Pass - Permissible Sectoral, Pass - False Positive              | Request Information | NORDWLM017 - Action cannot be performed because none of Matches have the 'Request Information' Outcome added. | 2 Sanctions |
-      | Request Transaction Information | TSS L3 Sanction Investigator NO group  | L3 Pending | VALID_L3-P_SANC-2_NO_01  | Sanctions: Pass - False Positive, Sanctions: Pass - No US Nexus | Request Information | NORDWLM017 - Action cannot be performed because none of Matches have the 'Request Information' Outcome added. | 2 Sanctions |
-      | Request Advice                  | TSS L3 Sanction InvestigatorN NO group | L3 Pending | VALID_L3-P_SANC-2_NO_02  | Sanctions: Pass - False Positive, Sanctions: Pass - No US Nexus | Request Advice      | NORDWLM018 - Action cannot be performed because none of Matches have the 'Request Advice' Outcome added.      | 2 Sanctions |
-      | Cancel                          | TSS L3 Sanction Investigator NO group  | L3 Pending | VALID_L3-P_SANC-2_NO_03  | Sanctions: Pass - False Positive, Sanctions: Pass - No US Nexus | Sanctions: Cancel   | NORDWLM008 - Action cannot be performed because none of Matches have the 'Cancel' Outcome added.              | 2 Sanctions |
-      | Freeze                          | TSS L3 Sanction Investigator NO group  | L3 Pending | VALID_L3-P_SANC-2_NO_04  | Sanctions: Pass - False Positive, Sanctions: Pass - No US Nexus | Sanctions: Freeze   | NORDWLM012 - Action cannot be performed because none of Matches have the 'Freeze' Outcome added.              | 2 Sanctions |
-      | Seize                           | TSS L3 Fraud Investigator NO group     | L3 Pending | VALID_L3-P_FRAUD-2_NO_01 | Fraud: Pass - False Positive, Fraud: Cancel - Fraud Concern     | Fraud: Seize        | NORDWLM013 - Action cannot be performed because none of Matches have the 'Seize' Outcome added.               | 2 Fraud     |
+      | Action                          | User Role                             | Status     | Message ID               | Selected Outcomes                                               | Required Outcome    | Warning                                                                                                       | Matches     |
+      | Escalate                        | TSS L1 Investigator NO group          | L1 New     | VALID_L1-N_SANC-2_NO_01  | NSI - Vessel not Individual, NSI - Individual mismatch          | Escalate to L2      | NORDWLM004 - Action cannot be performed because none of Matches have 'Escalate to L2' Outcome added.          | 2 Sanctions |
+      | Escalate                        | TSS L2 Investigator NO group          | L2 Pending | VALID_L2-P_SANC-2_NO_01  | Pass - Permissible Sectoral, Pass - False Positive              | Escalate to L3      | NORDWLM003 - Action cannot be performed because none of Matches have the 'Escalate to L3' Outcome added.      | 2 Sanctions |
+      | Request Transaction Information | TSS L2 Investigator NO group          | L2 Pending | VALID_L2-P_SANC-2_NO_02  | Pass - Permissible Sectoral, Pass - False Positive              | Request Information | NORDWLM017 - Action cannot be performed because none of Matches have the 'Request Information' Outcome added. | 2 Sanctions |
+      | Request Transaction Information | TSS L3 Sanction Investigator NO group | L3 Pending | VALID_L3-P_SANC-2_NO_01  | Sanctions: Pass - False Positive, Sanctions: Pass - No US Nexus | Request Information | NORDWLM017 - Action cannot be performed because none of Matches have the 'Request Information' Outcome added. | 2 Sanctions |
+      | Request Advice                  | TSS L3 Sanction Investigator NO group | L3 Pending | VALID_L3-P_SANC-2_NO_02  | Sanctions: Pass - False Positive, Sanctions: Pass - No US Nexus | Request Advice      | NORDWLM018 - Action cannot be performed because none of Matches have the 'Request Advice' Outcome added.      | 2 Sanctions |
+      | Cancel                          | TSS L3 Sanction Investigator NO group | L3 Pending | VALID_L3-P_SANC-2_NO_03  | Sanctions: Pass - False Positive, Sanctions: Pass - No US Nexus | Sanctions: Cancel   | NORDWLM008 - Action cannot be performed because none of Matches have the 'Cancel' Outcome added.              | 2 Sanctions |
+      | Freeze                          | TSS L3 Sanction Investigator NO group | L3 Pending | VALID_L3-P_SANC-2_NO_04  | Sanctions: Pass - False Positive, Sanctions: Pass - No US Nexus | Sanctions: Freeze   | NORDWLM012 - Action cannot be performed because none of Matches have the 'Freeze' Outcome added.              | 2 Sanctions |
+      | Seize                           | TSS L3 Fraud Investigator NO group    | L3 Pending | VALID_L3-P_FRAUD-2_NO_01 | Fraud: Pass - False Positive, Fraud: Cancel - Fraud Concern     | Fraud: Seize        | NORDWLM013 - Action cannot be performed because none of Matches have the 'Seize' Outcome added.               | 2 Fraud     |
 
 
   @ignore
@@ -3456,27 +3438,24 @@ Feature: 20 Alert Details Screen
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value                  |
-      | Created Between (From) | 01/01/2018             |
-      | Alert Source           | Real Time              |
-      | Type/Sub-Type          | Filtering Transactions |
-      | Active/Inactive        | Active                 |
-      | Status                 | <Status>               |
-      | Message ID             | <Message ID>           |
+      | field           | value        |
+      | Active/Inactive | Active       |
+      | Status          | <Status>     |
+      | Message ID      | <Message ID> |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide an outcome: "<Outcome>" and a comment: "AutoTest" for the first match with a given Watchlist Entry ID: "624689" on the WLM SEPA RT Alert Details screen
-    And I perform the "<Action>" key action on the WLM RT Alert Details screen
+    And I perform the "<Action>" key action on the WLM SEPA RT Alert Details screen
     Then I assert that the "NORDWLM001 - Action cannot be performed because not all Matches have Outcomes added." warning is displayed on the WLM SEPA RT Alert Details screen
     And I am on Main Menu
     And I log out
 
     Examples:
-      | Action         | User Role                           | Status     | Message ID              | Outcome                          |
-      | Escalate       | TSS L1 Investigator NO group        | L1 New     | VALID_L1-N_SANC-2_NO_02 | Escalate to L2                   |
-      | Request Review | TSS L1 Investigator NO group        | L1 New     | VALID_L1-N_SANC-2_NO_03 | NSI - Vessel not Individual      |
-      | Release        | TSS L1 Investigator NO group        | L1 New     | VALID_L1-N_SANC-2_NO_04 | NSI - Vessel not Individual      |
-      | Release        | International Units Investigator CN | L3 Pending | VALID_L3-P_SANC-2_CN_01 | Sanctions: Pass - False Positive |
-      | Release        | International Units Investigator GB | L3 Pending | VALID_L3-P_SANC-2_GB_01 | Sanctions: Pass - False Positive |
+      | Action         | User Role                                 | Status     | Message ID              | Outcome                          |
+      | Escalate       | TSS L1 Investigator NO group              | L1 New     | VALID_L1-N_SANC-2_NO_02 | Escalate to L2                   |
+      | Request Review | TSS L1 Investigator NO group              | L1 New     | VALID_L1-N_SANC-2_NO_03 | NSI - Vessel not Individual      |
+      | Release        | TSS L1 Investigator NO group              | L1 New     | VALID_L1-N_SANC-2_NO_04 | NSI - Vessel not Individual      |
+      | Release        | International Units Investigator CN group | L3 Pending | VALID_L3-P_SANC-2_CN_01 | Sanctions: Pass - False Positive |
+      | Release        | International Units Investigator GB group | L3 Pending | VALID_L3-P_SANC-2_GB_01 | Sanctions: Pass - False Positive |
 
   @ignore
   @20-74
@@ -3496,17 +3475,14 @@ Feature: 20 Alert Details Screen
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value                  |
-      | Created Between (From) | 01/01/2018             |
-      | Alert Source           | Real Time              |
-      | Type/Sub-Type          | Filtering Transactions |
-      | Active/Inactive        | Active                 |
-      | Status                 | <Status>               |
-      | Message ID             | <Message ID>           |
+      | field           | value        |
+      | Active/Inactive | Active       |
+      | Status          | <Status>     |
+      | Message ID      | <Message ID> |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide an outcome: "<Correct Outcome>" and a comment: "AutoTest" for the first match with a given Watchlist Entry ID: "<ID 1>" on the WLM SEPA RT Alert Details screen
     And I provide an outcome: "<Blocking Outcome>" and a comment: "AutoTest" for the first match with a given Watchlist Entry ID: "<ID 2>" on the WLM SEPA RT Alert Details screen
-    And I perform the "<Action>" key action on the WLM RT Alert Details screen
+    And I perform the "<Action>" key action on the WLM SEPA RT Alert Details screen
     Then I assert that the "<Warning>" warning is displayed on the WLM SEPA RT Alert Details screen
     And I am on Main Menu
     And I log out
@@ -3553,17 +3529,14 @@ Feature: 20 Alert Details Screen
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value                  |
-      | Created Between (From) | 01/01/2018             |
-      | Alert Source           | Real Time              |
-      | Type/Sub-Type          | Filtering Transactions |
-      | Active/Inactive        | Active                 |
-      | Status                 | <Status>               |
-      | Message ID             | <Message ID>           |
+      | field           | value        |
+      | Active/Inactive | Active       |
+      | Status          | <Status>     |
+      | Message ID      | <Message ID> |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide an outcome: "<Outcome>" and a comment: "AutoTest" for the first match with a given Watchlist Entry ID: "<ID>" on the WLM SEPA RT Alert Details screen
     And I confirm the review for the first match in the All Matches table on the WLM SEPA RT Alert Details screen
-    And I perform the "<Action>" key action on the WLM RT Alert Details screen
+    And I perform the "<Action>" key action on the WLM SEPA RT Alert Details screen
     Then I assert that the "NORDWLM016 - Action cannot be performed because at least one of Matches is not Confirmed." warning is displayed on the WLM SEPA RT Alert Details screen
     And I am on Main Menu
     And I log out
@@ -3602,17 +3575,15 @@ Feature: 20 Alert Details Screen
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value                  |
-      | Created Between (From) | 01/01/2018             |
-      | Alert Source           | Real Time              |
-      | Type/Sub-Type          | Filtering Transactions |
-      | Active/Inactive        | Active                 |
-      | Status                 | <Initial Status>       |
-      | Message ID             | <Message ID>           |
+      | field           | value            |
+      | Active/Inactive | Active           |
+      | Status          | <Initial Status> |
+      | Message ID      | <Message ID>     |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide following outcomes: "<1st Inv Outcomes>" with comment "AutoTest"
-    And I perform the "<1st Inv Action>" key action on the WLM RT Alert Details screen
-    Then I assert that the alert workflow status is "<Final Status>" on the WLM RT Alert Details screen
+    And I perform the "<1st Inv Action>" key action on the WLM SEPA RT Alert Details screen
+    And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
+    Then I assert that the alert workflow status is "<Final Status>" on the WLM SEPA RT Alert Details screen
     And I am on Main Menu
     And I log out
     When I log into NetReveal as "<2nd Investigator>"
@@ -3620,16 +3591,13 @@ Feature: 20 Alert Details Screen
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value                  |
-      | Created Between (From) | 01/01/2018             |
-      | Alert Source           | Real Time              |
-      | Type/Sub-Type          | Filtering Transactions |
-      | Active/Inactive        | Active                 |
-      | Status                 | <Final Status>         |
-      | Message ID             | <Message ID>           |
+      | field           | value          |
+      | Active/Inactive | Active         |
+      | Status          | <Final Status> |
+      | Message ID      | <Message ID>   |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide an outcome: "<2nd Inv Outcome>" and a comment: "AutoTest" for the first match with a given Watchlist Entry ID: "624689" on the WLM SEPA RT Alert Details screen
-    And I perform the "<2nd Inv Action>" key action on the WLM RT Alert Details screen
+    And I perform the "<2nd Inv Action>" key action on the WLM SEPA RT Alert Details screen
     Then I assert that the "NORDWLM002 - Action cannot be performed because at least one of Matches have blocking Outcome added." warning is displayed on the WLM SEPA RT Alert Details screen
     And I am on Main Menu
     And I log out
@@ -3658,18 +3626,15 @@ Feature: 20 Alert Details Screen
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value                  |
-      | Created Between (From) | 01/01/2018             |
-      | Alert Source           | Real Time              |
-      | Type/Sub-Type          | Filtering Transactions |
-      | Active/Inactive        | Active                 |
-      | Status                 | <Status>               |
-      | Message ID             | <Message ID>           |
+      | field           | value        |
+      | Active/Inactive | Active       |
+      | Status          | <Status>     |
+      | Message ID      | <Message ID> |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide an outcome: "<1st Outcome>" and a comment: "AutoTest" for the first match with a given Watchlist Entry ID: "<ID 1>" on the WLM SEPA RT Alert Details screen
     And I provide an outcome: "<2nd Outcome>" and a comment: "AutoTest" for the first match with a given Watchlist Entry ID: "<ID 2>" on the WLM SEPA RT Alert Details screen
     Then I assert that the "NORDWLM007 - You are not a member of the group related to chosen outcome type (Sanctions/Fraud)" warning is displayed on the WLM SEPA RT Alert Details screen
-    When I perform the "<Action>" key action on the WLM RT Alert Details screen
+    When I perform the "<Action>" key action on the WLM SEPA RT Alert Details screen
     Then I assert that the "NORDWLM002 - Action cannot be performed because at least one of Matches have blocking Outcome added." warning is displayed on the WLM SEPA RT Alert Details screen
     And I am on Main Menu
     And I log out
@@ -3695,7 +3660,7 @@ Feature: 20 Alert Details Screen
   @Negative
   @EBE000320-1623
   @EBE000320-2264
-  Scenario Outline: 20-78 Verify that the <Action> action cannot be performed if a Sanctions match has a "<Sanctions Outcome>" outcome and a Fraud match has a "<Fraud Outcome>" outcome (status: <Status>, matches: 1 Sanctions and 1 Fraud, 4-eyes: Off)
+  Scenario Outline: 20-78 Verify that the <Action> action cannot be performed if a Sanctions match has a <Sanctions Outcome> outcome and a Fraud match has a <Fraud Outcome> outcome (status: <Status>, matches: 1 Sanctions and 1 Fraud, 4-eyes: Off)
     When I log into NetReveal as "<1st Investigator>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -3720,7 +3685,7 @@ Feature: 20 Alert Details Screen
       | Message ID      | <Message ID> |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide an outcome: "<2nd Inv Outcome>" and a comment: "AutoTest" for the first match with a given Watchlist Entry ID: "<ID 2>" on the WLM SEPA RT Alert Details screen
-    And I perform the "<Action>" key action on the WLM RT Alert Details screen
+    And I perform the "<Action>" key action on the WLM SEPA RT Alert Details screen
     Then I assert that the "<Warning>" warning is displayed on the WLM SEPA RT Alert Details screen
     And I am on Main Menu
     And I log out
@@ -3747,7 +3712,7 @@ Feature: 20 Alert Details Screen
   @Positive
   @EBE000320-1623
   @EBE000320-2264
-  Scenario Outline: 20-79 Verify that the <Action> action can be performed if a Sanctions match has a "<Sanctions Outcome>" outcome and a Fraud match has a "<Fraud Outcome>" outcome (<Status Before> -> <Status After>, matches: 1 Sanctions and 1 Fraud, 4-eyes: Off)
+  Scenario Outline: 20-79 Verify that the <Action> action can be performed if a Sanctions match has a <Sanctions Outcome> outcome and a Fraud match has a <Fraud Outcome> outcome (<Status Before> -> <Status After>, matches: 1 Sanctions and 1 Fraud, 4-eyes: Off)
     When I log into NetReveal as "<1st Investigator>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -3772,9 +3737,9 @@ Feature: 20 Alert Details Screen
       | Message ID      | <Message ID>    |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide an outcome: "<2nd Inv Outcome>" and a comment: "AutoTest" for the first match with a given Watchlist Entry ID: "<ID 2>" on the WLM SEPA RT Alert Details screen
-    And I perform the "<Action>" key action on the WLM RT Alert Details screen
+    And I perform the "<Action>" key action on the WLM SEPA RT Alert Details screen
     And I add a comment and save changes on the EIM Action Comment screen
-    Then I assert that the alert workflow status is "<Status After>" on the WLM RT Alert Details screen
+    Then I assert that the alert workflow status is "<Status After>" on the WLM SEPA RT Alert Details screen
     And I am on Main Menu
     And I log out
 
@@ -3816,9 +3781,9 @@ Feature: 20 Alert Details Screen
       | Message ID      | VALID_L1-N_SANC-2_NO_08 |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide following outcomes: "NSI - Vessel not Individual, Escalate to L2" with comment ""
-    And I perform the "Escalate" key action on the WLM RT Alert Details screen
+    And I perform the "Escalate" key action on the WLM SEPA RT Alert Details screen
     And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
-    Then I assert that the alert workflow status is "L2 Pending" on the WLM RT Alert Details screen
+    Then I assert that the alert workflow status is "L2 Pending" on the WLM SEPA RT Alert Details screen
     And I am on Main Menu
     And I log out
     When I log into NetReveal as "TSS L2 Investigator NO group"
@@ -3832,9 +3797,9 @@ Feature: 20 Alert Details Screen
       | Message ID      | VALID_L1-N_SANC-2_NO_08 |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide following outcomes: "Pass - Permissible Sectoral, Pass - Permissible Sectoral" with comment "AutoTest"
-    And I perform the "Release" key action on the WLM RT Alert Details screen
+    And I perform the "Release" key action on the WLM SEPA RT Alert Details screen
     And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
-    Then I assert that the alert workflow status is "L2 Released" on the WLM RT Alert Details screen
+    Then I assert that the alert workflow status is "L2 Released" on the WLM SEPA RT Alert Details screen
     And I am on Main Menu
     And I log out
 
@@ -3862,9 +3827,9 @@ Feature: 20 Alert Details Screen
       | Message ID      | VALID_L2-P_SANC-2_NO_08 |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide following outcomes: "Pass - Permissible Sectoral, Escalate to L3" with comment "AutoTest"
-    And I perform the "Escalate" key action on the WLM RT Alert Details screen
+    And I perform the "Escalate" key action on the WLM SEPA RT Alert Details screen
     And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
-    Then I assert that the alert workflow status is "L3 Pending" on the WLM RT Alert Details screen
+    Then I assert that the alert workflow status is "L3 Pending" on the WLM SEPA RT Alert Details screen
     And I am on Main Menu
     And I log out
     When I log into NetReveal as "TSS L3 Sanction Investigator NO group"
@@ -3878,9 +3843,9 @@ Feature: 20 Alert Details Screen
       | Message ID      | VALID_L2-P_SANC-2_NO_08 |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide following outcomes: "Sanctions: Pass - False Positive, Sanctions: Pass - False Positive" with comment "AutoTest"
-    And I perform the "Release" key action on the WLM RT Alert Details screen
+    And I perform the "Release" key action on the WLM SEPA RT Alert Details screen
     And I add a comment and save changes on the EIM Action Comment screen
-    Then I assert that the alert workflow status is "L3 Released" on the WLM RT Alert Details screen
+    Then I assert that the alert workflow status is "L3 Released" on the WLM SEPA RT Alert Details screen
     And I am on Main Menu
     And I log out
 
@@ -3909,9 +3874,9 @@ Feature: 20 Alert Details Screen
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide an outcome: "NSI - Vessel not Individual" and a comment: "" for the first match with a given Watchlist Entry ID: "624689" on the WLM SEPA RT Alert Details screen
     And I provide an outcome: "Escalate to L2" and a comment: "" for the first match with a given Watchlist Entry ID: "1016689" on the WLM SEPA RT Alert Details screen
-    And I perform the "Escalate" key action on the WLM RT Alert Details screen
+    And I perform the "Escalate" key action on the WLM SEPA RT Alert Details screen
     And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
-    Then I assert that the alert workflow status is "L2 Pending" on the WLM RT Alert Details screen
+    Then I assert that the alert workflow status is "L2 Pending" on the WLM SEPA RT Alert Details screen
     And I am on Main Menu
     And I log out
     When I log into NetReveal as "TSS L2 Investigator NO group"
@@ -3925,9 +3890,9 @@ Feature: 20 Alert Details Screen
       | Message ID      | VALID_L1-N_SANC-2_NO_09 |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide an outcome: "Escalate to L3" and a comment: "AutoTest" for the first match with a given Watchlist Entry ID: "1016689" on the WLM SEPA RT Alert Details screen
-    And I perform the "Escalate" key action on the WLM RT Alert Details screen
+    And I perform the "Escalate" key action on the WLM SEPA RT Alert Details screen
     And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
-    Then I assert that the alert workflow status is "L3 Pending" on the WLM RT Alert Details screen
+    Then I assert that the alert workflow status is "L3 Pending" on the WLM SEPA RT Alert Details screen
     And I am on Main Menu
     And I log out
     When I log into NetReveal as "TSS L3 Sanction Investigator NO group"
@@ -3941,9 +3906,9 @@ Feature: 20 Alert Details Screen
       | Message ID      | VALID_L1-N_SANC-2_NO_09 |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide following outcomes: "Sanctions: Pass - False Positive, Sanctions: Pass - False Positive" with comment "AutoTest"
-    And I perform the "Release" key action on the WLM RT Alert Details screen
+    And I perform the "Release" key action on the WLM SEPA RT Alert Details screen
     And I add a comment and save changes on the EIM Action Comment screen
-    Then I assert that the alert workflow status is "L3 Released" on the WLM RT Alert Details screen
+    Then I assert that the alert workflow status is "L3 Released" on the WLM SEPA RT Alert Details screen
     And I am on Main Menu
     And I log out
 
@@ -3972,9 +3937,9 @@ Feature: 20 Alert Details Screen
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide an outcome: "NSI - Vessel not Individual" and a comment: "" for the first match with a given Watchlist Entry ID: "624689" on the WLM SEPA RT Alert Details screen
     And I provide an outcome: "Escalate to L2" and a comment: "" for the first match with a given Watchlist Entry ID: "1016689" on the WLM SEPA RT Alert Details screen
-    And I perform the "Escalate" key action on the WLM RT Alert Details screen
+    And I perform the "Escalate" key action on the WLM SEPA RT Alert Details screen
     And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
-    Then I assert that the alert workflow status is "L2 Pending" on the WLM RT Alert Details screen
+    Then I assert that the alert workflow status is "L2 Pending" on the WLM SEPA RT Alert Details screen
     And I am on Main Menu
     And I log out
     When I log into NetReveal as "TSS L2 Investigator NO group"
@@ -3988,9 +3953,9 @@ Feature: 20 Alert Details Screen
       | Message ID      | VALID_L1-N_SANC-2_NO_10 |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide an outcome: "Pass - Permissible Sectoral" and a comment: "AutoTest" for the first match with a given Watchlist Entry ID: "1016689" on the WLM SEPA RT Alert Details screen
-    And I perform the "Release" key action on the WLM RT Alert Details screen
+    And I perform the "Release" key action on the WLM SEPA RT Alert Details screen
     And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
-    Then I assert that the alert workflow status is "L2 Released" on the WLM RT Alert Details screen
+    Then I assert that the alert workflow status is "L2 Released" on the WLM SEPA RT Alert Details screen
     And I am on Main Menu
     And I log out
 
@@ -4020,9 +3985,9 @@ Feature: 20 Alert Details Screen
     And I provide an outcome: "NSI - Vessel not Individual" and a comment: "" for the first match with a given Watchlist Entry ID: "624689" on the WLM SEPA RT Alert Details screen
     And I provide an outcome: "Escalate to L2" and a comment: "" for the first match with a given Watchlist Entry ID: "1016689" on the WLM SEPA RT Alert Details screen
     And I provide an outcome: "Escalate to L2" and a comment: "" for the first match with a given Watchlist Entry ID: "1752925" on the WLM SEPA RT Alert Details screen
-    And I perform the "Escalate" key action on the WLM RT Alert Details screen
+    And I perform the "Escalate" key action on the WLM SEPA RT Alert Details screen
     And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
-    Then I assert that the alert workflow status is "L2 Pending" on the WLM RT Alert Details screen
+    Then I assert that the alert workflow status is "L2 Pending" on the WLM SEPA RT Alert Details screen
     And I am on Main Menu
     And I log out
     When I log into NetReveal as "TSS L2 Investigator NO group"
@@ -4037,9 +4002,9 @@ Feature: 20 Alert Details Screen
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide an outcome: "Pass - Permissible Sectoral" and a comment: "AutoTest" for the first match with a given Watchlist Entry ID: "1016689" on the WLM SEPA RT Alert Details screen
     And I provide an outcome: "Escalate to L3" and a comment: "AutoTest" for the first match with a given Watchlist Entry ID: "1752925" on the WLM SEPA RT Alert Details screen
-    And I perform the "Escalate" key action on the WLM RT Alert Details screen
+    And I perform the "Escalate" key action on the WLM SEPA RT Alert Details screen
     And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
-    Then I assert that the alert workflow status is "L3 Pending" on the WLM RT Alert Details screen
+    Then I assert that the alert workflow status is "L3 Pending" on the WLM SEPA RT Alert Details screen
     And I am on Main Menu
     And I log out
     When I log into NetReveal as "TSS L3 Sanction Investigator NO group"
@@ -4053,8 +4018,8 @@ Feature: 20 Alert Details Screen
       | Message ID      | VALID_L1-N_SANC-3_NO_01 |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide an outcome: "Sanctions: Pass - False Positive" and a comment: "AutoTest" for the first match with a given Watchlist Entry ID: "1752925" on the WLM SEPA RT Alert Details screen
-    And I perform the "Release" key action on the WLM RT Alert Details screen
+    And I perform the "Release" key action on the WLM SEPA RT Alert Details screen
     And I add a comment and save changes on the EIM Action Comment screen
-    Then I assert that the alert workflow status is "L3 Released" on the WLM RT Alert Details screen
+    Then I assert that the alert workflow status is "L3 Released" on the WLM SEPA RT Alert Details screen
     And I am on Main Menu
     And I log out

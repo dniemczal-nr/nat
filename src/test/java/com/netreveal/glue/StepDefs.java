@@ -4089,16 +4089,16 @@ public class StepDefs {
                 .contains(ScenarioDataContainer.getInstance().getValue(alertId));
     }
 
-    @When("^I perform the \"(.*)\" key action on the WLM RT Alert Details screen$")
-    public void iPerformTheKeyActionOnTheWlmRtAlertDetailsScreen(String actionName) {
-        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
-        alertDetailsWlmSwiftPage.clickKeyActionButton(actionName);
+    @When("^I perform the \"(.*)\" key action on the WLM SEPA RT Alert Details screen$")
+    public void iPerformTheKeyActionOnTheWlmSepaRtAlertDetailsScreen(String actionName) {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        alertDetailsWlmSepaPage.clickKeyActionButton(actionName);
     }
 
-    @Then("^I assert that the alert workflow status is \"(.*)\" on the WLM RT Alert Details screen$")
-    public void iAssertThatTheAlertWorkflowStatusIsOnTheWlmRtAlertDetailsScreen(String status) {
-        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
-        assertThat(alertDetailsWlmSwiftPage.getKeyActionsSectionHeader()).contains(status);
+    @Then("^I assert that the alert workflow status is \"(.*)\" on the WLM SEPA RT Alert Details screen$")
+    public void iAssertThatTheAlertWorkflowStatusIsOnTheWlmSepaRtAlertDetailsScreen(String status) {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        assertThat(alertDetailsWlmSepaPage.getKeyActionsSectionHeader()).contains(status);
     }
 
     @When("^I add a comment and save changes on the EIM Action Comment screen$")
@@ -4126,20 +4126,21 @@ public class StepDefs {
         eimActionCommentPage.stayOnAlertAndDontSendEmail();
     }
 
-    @When("^I confirm the review if the alert is in the Review Requested status on the WLM RT Alert Details screen$")
-    public void iConfirmTheReviewIfTheAlertIsInTheReviewRequestedStatusOnTheWlmRtAlertDetailsScreen() {
-        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
-        if (alertDetailsWlmSwiftPage.getKeyActionsSectionHeader().contains("Review Requested")) {
-            alertDetailsWlmSwiftPage.confirmReview();
+    @When("^I confirm the review if the alert is in the Review Requested status"
+            + " on the WLM SEPA RT Alert Details screen$")
+    public void iConfirmTheReviewIfTheAlertIsInTheReviewRequestedStatusOnTheWlmSepaRtAlertDetailsScreen() {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        if (alertDetailsWlmSepaPage.getKeyActionsSectionHeader().contains("Review Requested")) {
+            alertDetailsWlmSepaPage.confirmReviewForFirstMatch();
         }
     }
 
-    @Then("^I assert that the \"(.*)\" action button is not available in the Key Actions section on the WLM RT Alert"
-            + " Details screen$")
-    public void iAssertThatTheActionButtonIsNotAvailableInTheKeyActionsSectionOnTheWlmRtAlertDetailsScreen(
+    @Then("^I assert that the \"(.*)\" action button is not available in the Key Actions section"
+            + " on the WLM SEPA RT Alert Details screen$")
+    public void iAssertThatTheActionButtonIsNotAvailableInTheKeyActionsSectionOnTheWlmSepaRtAlertDetailsScreen(
             String actionButton) {
-        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
-        assertThat(alertDetailsWlmSwiftPage.isKeyActionButtonDisplayed(actionButton)).isFalse();
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        assertThat(alertDetailsWlmSepaPage.isKeyActionButtonDisplayed(actionButton)).isFalse();
     }
 
     @Then("^I assert that I see following highlighted matches in parsed fields section "
@@ -4177,25 +4178,25 @@ public class StepDefs {
                 .containsExactlyElementsIn(dataTable.asList(String.class).get(0).split(","));
     }
 
-    @When("^I open the \"(.*)\" tab on the WLM RT Alert Details screen$")
-    public void iOpenTheTabOnTheWlmRtAlertDetailsScreen(String tabName) {
-        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
-        alertDetailsWlmSwiftPage.openTab(tabName);
+    @When("^I open the \"(.*)\" tab on the WLM SEPA RT Alert Details screen$")
+    public void iOpenTheTabOnTheWlmSepaRtAlertDetailsScreen(String tabName) {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        alertDetailsWlmSepaPage.openTab(tabName);
     }
 
-    @Then("^I assert that the latest entry in the Audit Log contains the following data on the WLM RT Alert Details"
-            + " screen:$")
-    public void iAssertThatTheLatestEntryInTheAuditLogContainsTheFollowingDataOnTheWlmRtAlertDetailsScreen(
+    @Then("^I assert that the latest entry in the Audit Log contains the following data"
+            + " on the WLM SEPA RT Alert Details screen:$")
+    public void iAssertThatTheLatestEntryInTheAuditLogContainsTheFollowingDataOnTheWlmSepaRtAlertDetailsScreen(
             DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
-        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
-        assertThat(list.get(0).get("Action")).isEqualTo(alertDetailsWlmSwiftPage
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        assertThat(list.get(0).get("Action")).isEqualTo(alertDetailsWlmSepaPage
                 .getActionValueFromLatestAuditLogEntry());
-        assertThat(list.get(0).get("From Status")).isEqualTo(alertDetailsWlmSwiftPage
+        assertThat(list.get(0).get("From Status")).isEqualTo(alertDetailsWlmSepaPage
                 .getFromStatusValueFromLatestAuditLogEntry());
-        assertThat(list.get(0).get("To Status")).isEqualTo(alertDetailsWlmSwiftPage
+        assertThat(list.get(0).get("To Status")).isEqualTo(alertDetailsWlmSepaPage
                 .getToStatusValueFromLatestAuditLogEntry());
-        assertThat(list.get(0).get("Reason")).isEqualTo(alertDetailsWlmSwiftPage
+        assertThat(list.get(0).get("Reason")).isEqualTo(alertDetailsWlmSepaPage
                 .getReasonValueFromLatestAuditLogEntry());
     }
 
