@@ -1,6 +1,7 @@
 package com.netreveal.support;
 
 import java.sql.*;
+import java.util.ArrayList;
 
 import static com.util.Config.*;
 
@@ -109,5 +110,105 @@ public class DatabaseOperations {
         }
         closeConnection();
         return result.toString();
+    }
+
+    public String getDsAlert(String transactionId, String scenarioName) throws SQLException {
+        openConnection();
+        String selectQuery =
+                "select * from (\n"
+                        + "    SELECT\n"
+                        + "    a.alert_identifier\n"
+                        + "from\n"
+                        + "    alert_header    a\n"
+                        + "    JOIN\n"
+                        + "    alert_reasons   ar\n"
+                        + "    ON\n"
+                        + "    a.alert_key = ar.alert_key\n"
+                        + "    WHERE\n"
+                        + "    ar.datasource_name = 'Transaction'\n"
+                        + "    AND\n"
+                        + "    ar.datasource_record_id = '\n"
+                        + transactionId + "'\n"
+                        + "    AND\n"
+                        + "    a.first_reason Like '" + scenarioName + "%'\n"
+                        + "    ORDER BY last_updated_timestamp ASC\n"
+                        + "    ) WHERE ROWNUM = 1\n";
+
+        Statement statement = connection.createStatement();
+        ResultSet resultSet = statement.executeQuery(selectQuery);
+        StringBuilder result = new StringBuilder();
+        while (resultSet.next()) {
+            result.append(resultSet.getString(0));
+            result.append("\n");
+        }
+        closeConnection();
+        return result.toString();
+    }
+
+    public ArrayList<String> getDsTransactionsAlert(String alertId, String scenarioName) throws SQLException {
+        openConnection();
+        String selectQuery =
+                "select"
+                        + "   ar.datasource_record_id\n"
+                        + "from\n"
+                        + "    alert_header    a\n"
+                        + "    JOIN\n"
+                        + "    alert_reasons   ar\n"
+                        + "    ON\n"
+                        + "    a.alert_key = ar.alert_key\n"
+                        + "    WHERE\n"
+                        + "    a.alert_identifier = '\n"
+                        + alertId + "'\n"
+                        + "    AND\n"
+                        + "    a.first_reason Like '" + scenarioName + "%'\n";
+        Statement statement = connection.createStatement();
+        ResultSet resultSet = statement.executeQuery(selectQuery);
+        ArrayList<String> matchedTransactionsArrayList = new ArrayList<String>();
+        int columnCount = resultSet.getMetaData().getColumnCount();
+        while (resultSet.next()) {
+            matchedTransactionsArrayList.add(resultSet.getString(columnCount));
+            columnCount--;
+        }
+        closeConnection();
+        return matchedTransactionsArrayList;
+    }
+
+    public String getDsCustomerId(String transactionId) throws SQLException {
+        openConnection();
+        String selectQuery =
+                "select"
+                        + "    primary_customer_id\n"
+                        + "    FROM\n"
+                        + "    transactions\n"
+                        + "    WHERE\n"
+                        + "    source_txn_unique_id ='\n"
+                        + transactionId + "'\n";
+        Statement statement = connection.createStatement();
+        ResultSet resultSet = statement.executeQuery(selectQuery);
+        closeConnection();
+        return resultSet.getString(0);
+    }
+
+    public String getDsAlertReasonDescription(String alertId, String transactionId) throws SQLException {
+        openConnection();
+        String selectQuery =
+                "select"
+                        + "    ar.reason_description\n"
+                        + "    from\n"
+                        + "    alert_header    a\n"
+                        + "    JOIN\n"
+                        + "    alert_reasons   ar\n"
+                        + "    ON\n"
+                        + "    a.alert_key = ar.alert_key\n"
+                        + "    WHERE\n"
+                        + "    ar.datasource_record_id = '\n"
+                        + transactionId + "'\n"
+                        + "    AND\n"
+                        + "    a.alert_identifier = '\n"
+                        + alertId + "'\n";
+        Statement statement = connection.createStatement();
+        ResultSet resultSet = statement.executeQuery(selectQuery);
+        closeConnection();
+        return resultSet.getString(0);
     }
 }

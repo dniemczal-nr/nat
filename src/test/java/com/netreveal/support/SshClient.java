@@ -81,14 +81,23 @@ public class SshClient {
             System.out.println(name);
             SFTPClient sftpClient = ssh.newSFTPClient();
             System.out.println(sftpClient.ls(batchDirectory));
-            await()
-                    .atMost(10, TimeUnit.MINUTES)
-                    .pollDelay(30, TimeUnit.SECONDS)
-                    .until(() -> sftpClient.ls(batchDirectory, (resource) -> resource.getName().contains(name))
-                            .isEmpty());
+            try {
+                awaitUntilFileIsTransfered(sftpClient, batchDirectory, name);
+            } catch (Exception e) {
+                //restart batch server
+                awaitUntilFileIsTransfered(sftpClient, batchDirectory, name);
+            }
         }
         ssh.disconnect();
         ssh.close();
+    }
+
+    private void awaitUntilFileIsTransfered(SFTPClient sftpClient, String batchDirectory,String name) {
+        await()
+                .atMost(5, TimeUnit.MINUTES)
+                .pollDelay(30, TimeUnit.SECONDS)
+                .until(() -> sftpClient.ls(batchDirectory, (resource) -> resource.getName().contains(name))
+                        .isEmpty());
     }
 
     private void makeFileExecutable(SSHClient ssh, String dir, String scriptName) throws IOException {
@@ -411,6 +420,11 @@ public class SshClient {
         System.out.println("Upload Start");
         for (String file : folder) {
             String filename = file.substring(file.lastIndexOf("\\"));
+            try {
+                sftp.rm((uploadDir + filename).replace("\\", "/"));
+            } catch (Exception e) {
+                //
+            }
             System.out.println((uploadDir + filename).replace("\\", "/"));
             sftp.put((file),
                     (uploadDir + filename).replace("\\", "/"));

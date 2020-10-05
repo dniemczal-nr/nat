@@ -111,4 +111,10 @@ public class DataGenerationStepDefs {
     public void iCheckDsDetectionUsingSQL() throws IOException, SQLException {
         dataGeneration.checkDsDetection();
     }
+
+    @Then("^I check Ds alert properties on database$")
+    public void iCheckDsAlertPropertiesOnDatabase() throws IOException, SQLException {
+        dataGeneration.checkDsAlertPropertiesOnDatabase();
+    }
+
 }

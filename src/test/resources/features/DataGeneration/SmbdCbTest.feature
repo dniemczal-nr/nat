@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@CB" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@apiCB" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @SMBD
 @CB
@@ -10,7 +10,7 @@ Feature: Generate Transactions
     Then I open "01_ENIF D1->E.BE.000430 London Implementation->08 - Test cases and test data->ISP_AML_CB_SCENARIOS_TestData->Foreign Branches->CB_TestCases_ISP_2.9" Projectshare folder
     And I download Projectshare "CB" file into "TestFiles\DataAquisition\temp\CB"
 
-  @api
+  @apiCB
   Scenario: Generate CB Transactions
     When I generate input files for CB transactions
     Then I put generated files into BatchBridge waiting folder
