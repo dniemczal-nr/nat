@@ -163,16 +163,16 @@ Feature: 76 Tasks and notifications new features
     And I log out
     Examples:
       | User                        | Label    | Description PL                              | Description DE                              |
-      | qa_tasks_l2_supervisor_3_pl | L2 Tasks | Delegated task 1 PL L2 Pending              | Delegated task 1 DE L2 Pending              |
-      | qa_tasks_l2_supervisor_3_pl | L2 Tasks | Delegated task 2 PL L2 Awaiting Information | Delegated task 2 DE L2 Awaiting Information |
-      | qa_tasks_l2_supervisor_3_pl | L2 Tasks | Delegated task 3 PL L2 Information Received | Delegated task 3 DE L2 Information Received |
-      | qa_tasks_l2_supervisor_3_pl | L2 Tasks | Delegated task 4 PL L2 Review Requested     | Delegated task 4 DE L2 Review Requested     |
-      | qa_tasks_l3_supervisor_3_pl | L3 Tasks | Delegated task 5 PL L3 Pending              | Delegated task 5 DE L3 Pending              |
-      | qa_tasks_l3_supervisor_3_pl | L3 Tasks | Delegated task 6 PL L3 Awaiting Information | Delegated task 6 DE L3 Awaiting Information |
-      | qa_tasks_l3_supervisor_3_pl | L3 Tasks | Delegated task 7 PL L3 Information Received | Delegated task 7 DE L3 Information Received |
-      | qa_tasks_l3_supervisor_3_pl | L3 Tasks | Delegated task 8 PL L3 Awaiting Advice      | Delegated task 8 DE L3 Awaiting Advice      |
-      | qa_tasks_l3_supervisor_3_pl | L3 Tasks | Delegated task 9 PL L3 Advice Received      | Delegated task 9 DE L3 Advice Received      |
-      | qa_tasks_l3_supervisor_3_pl | L3 Tasks | Delegated task 10 PL L3 Review Requested    | Delegated task 10 DE L3 Review Requested    |
+      | qa_tasks_l2_supervisor_3_no | L2 Tasks | Delegated task 1 PL L2 Pending              | Delegated task 1 DE L2 Pending              |
+      | qa_tasks_l2_supervisor_3_no | L2 Tasks | Delegated task 2 PL L2 Awaiting Information | Delegated task 2 DE L2 Awaiting Information |
+      | qa_tasks_l2_supervisor_3_no | L2 Tasks | Delegated task 3 PL L2 Information Received | Delegated task 3 DE L2 Information Received |
+      | qa_tasks_l2_supervisor_3_no | L2 Tasks | Delegated task 4 PL L2 Review Requested     | Delegated task 4 DE L2 Review Requested     |
+      | qa_tasks_l3_supervisor_3_no | L3 Tasks | Delegated task 5 PL L3 Pending              | Delegated task 5 DE L3 Pending              |
+      | qa_tasks_l3_supervisor_3_no | L3 Tasks | Delegated task 6 PL L3 Awaiting Information | Delegated task 6 DE L3 Awaiting Information |
+      | qa_tasks_l3_supervisor_3_no | L3 Tasks | Delegated task 7 PL L3 Information Received | Delegated task 7 DE L3 Information Received |
+      | qa_tasks_l3_supervisor_3_no | L3 Tasks | Delegated task 8 PL L3 Awaiting Advice      | Delegated task 8 DE L3 Awaiting Advice      |
+      | qa_tasks_l3_supervisor_3_no | L3 Tasks | Delegated task 9 PL L3 Advice Received      | Delegated task 9 DE L3 Advice Received      |
+      | qa_tasks_l3_supervisor_3_no | L3 Tasks | Delegated task 10 PL L3 Review Requested    | Delegated task 10 DE L3 Review Requested    |
 
   @76-4-h
   @Tasks
@@ -186,8 +186,8 @@ Feature: 76 Tasks and notifications new features
     And I log out
     Examples:
       | User                                |
-      | qa_tasks_l2_investigator_3_pl       |
-      | qa_tasks_l3_fraud_investigator_3_pl |
+      | qa_tasks_l2_investigator_3_no       |
+      | qa_tasks_l3_fraud_investigator_3_no |
 
   @76-4
   @Tasks
@@ -204,8 +204,8 @@ Feature: 76 Tasks and notifications new features
     And I log out
     Examples:
       | User                        | Label    | Description    |
-      | qa_tasks_l2_supervisor_3_pl | L2 Tasks | Delegated task |
-      | qa_tasks_l3_supervisor_3_pl | L3 Tasks | Delegated task |
+      | qa_tasks_l2_supervisor_3_no | L2 Tasks | Delegated task |
+      | qa_tasks_l3_supervisor_3_no | L3 Tasks | Delegated task |
 
   @76-5-h
   @Tasks
@@ -409,7 +409,7 @@ Feature: 76 Tasks and notifications new features
   @Positive
   @Reminders
   Scenario: As a L3 Supervisor I want to receive reminder in form of notification sent by system for task I created
-    When I log into NetReveal as "qa_tasks_l3_supervisor_8_pl"
+    When I log into NetReveal as "qa_tasks_l3_supervisor_8_no"
     And I am on Main Menu
     And I open menu item: "My Work->My Notifications->Inbox"
     And I remove notifications with title "Reminder test 15 minutes" if there are any on My Notifications screen
