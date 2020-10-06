@@ -19,6 +19,9 @@ public class StandardListsPage extends CommonNetRevealPage<StandardListsPage> {
     @FindBy(xpath = "//table[contains(@id, 'StdList_listTable')]/tbody")
     private WebElement listDataTableBody;
 
+    @FindBy(xpath = "//table[contains(@id, 'interactiveListTable')]")
+    private WebElement listTable;
+
     @FindBy(xpath = "//table[contains(@id, 'StdList_listTable')]//tbody//tr[contains(@id, 'HeaderRow')]")
     private WebElement listDataTableHead;
 
@@ -60,6 +63,9 @@ public class StandardListsPage extends CommonNetRevealPage<StandardListsPage> {
 
     @FindBy(xpath = "//span[text()='Build Index']")
     private WebElement confirmRebuildButton;
+
+    @FindBy(xpath = "//img[@alt='Rebuild Indexes']")
+    private WebElement rebuildAllIndexesButton;
 
     public static StandardListsPage initStandardListsPage() {
         return new StandardListsPage().get();
@@ -150,5 +156,15 @@ public class StandardListsPage extends CommonNetRevealPage<StandardListsPage> {
             waits.waitForElementInvisibility(processing, 20);
         } catch (Exception ignored) {
         }
+    }
+
+    public void openListByName(String listName) {
+        waits.waitForElementVisibility(listTable);
+        waits.waitForElementToBeClickableAndClick(listTable.findElement(By.linkText(listName)));
+    }
+
+    public void rebuildAllIndexes() {
+        waits.waitForElementToBeClickableAndClick(rebuildAllIndexesButton);
+        waits.waitForElementToBeClickableAndClick(driver.findElement(By.linkText("Rebuild Indexes")));
     }
 }

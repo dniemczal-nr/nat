@@ -99,13 +99,13 @@ Feature: 20 Alert Details Screen
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Generic"
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value           |
       | Created Between (From) | 01/01/2000      |
+      | Type/Sub-Type          | AML             |
       | Active/Inactive        | Active          |
       | Status                 | <Status Before> |
-      | Type/Sub-Type          | AML             |
-      | Alert Source           | SM              |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I go to EIM: screen by clicking on "Link to Existing Case" button on Alert Details screen
     And I search for cases with following data on Eim Search Cases screen:
@@ -117,13 +117,19 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
-  @EBE000320-1219
   @EBE000320-1036
+  @EBE000320-1219
     Examples:
       | User Role        | Status Before | Status After |
       | AML Investigator | New           | Linked       |
       | AML Investigator | Triage        | Linked       |
       | AML Investigator | Escalated     | Linked       |
+  @EBE000320-1036
+    Examples:
+      | User Role      | Status Before | Status After |
+      | AML Supervisor | New           | Linked       |
+      | AML Supervisor | Triage        | Linked       |
+      | AML Supervisor | Escalated     | Linked       |
 
   @ignore
   @20-4
@@ -170,6 +176,12 @@ Feature: 20 Alert Details Screen
       | AML Investigator | New           | Linked       | [AUTOTEST] amlCase1 | [AUTOTEST] amlCase1 |
       | AML Investigator | Triage        | Linked       | [AUTOTEST] amlCase2 | [AUTOTEST] amlCase2 |
       | AML Investigator | Escalated     | Linked       | [AUTOTEST] amlCase3 | [AUTOTEST] amlCase3 |
+  @EBE000320-1036
+    Examples:
+      | User Role       | Status Before | Status After | CaseName            | CaseDescription     |
+      | AML Supervisor  | New           | Linked       | [AUTOTEST] amlCase1 | [AUTOTEST] amlCase1 |
+      | AML Supervisor  | Triage        | Linked       | [AUTOTEST] amlCase2 | [AUTOTEST] amlCase2 |
+      | AML Supervisor | Escalated     | Linked       | [AUTOTEST] amlCase3 | [AUTOTEST] amlCase3 |
 
   @ignore
   @20-5
@@ -217,6 +229,13 @@ Feature: 20 Alert Details Screen
       | AML Investigator | Triage        | Linked       |
       | AML Investigator | Escalated     | Linked       |
 
+  @EBE000320-1036
+    Examples:
+      | User Role      | Status Before | Status After |
+      | AML Supervisor | New           | Linked       |
+      | AML Supervisor | Triage        | Linked       |
+      | AML Supervisor | Escalated     | Linked       |
+
   @ignore
   @20-6
   @P2
@@ -240,9 +259,9 @@ Feature: 20 Alert Details Screen
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value             |
       | Created Between (From) | 01/01/2000        |
+      | Type/Sub-Type          | AML               |
       | Active/Inactive        | <Active/Inactive> |
       | Status                 | <Status Before>   |
-      | Type/Sub-Type          | AML               |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I go to EIM: screen by clicking on "<Action>" button on Alert Details screen
     And I add comment in Action Comment Section and click Save button
@@ -260,6 +279,14 @@ Feature: 20 Alert Details Screen
       | AML Investigator | Active          | Triage                | Close as Non Suspicious | Closed Non Suspicious |
       | AML Investigator | Inactive        | Closed Suspicious     | Reopen                  | Triage                |
       | AML Investigator | Inactive        | Closed Non Suspicious | Reopen                  | Triage                |
+
+      | AML Supervisor   | Active          | Linked                | Unlink                  | Triage                |
+      | AML Supervisor   | Active          | New                   | Close as Suspicious     | Closed Suspicious     |
+      | AML Supervisor   | Active          | New                   | Close as Non Suspicious | Closed Non Suspicious |
+      | AML Supervisor   | Active          | Triage                | Close as Suspicious     | Closed Suspicious     |
+      | AML Supervisor   | Active          | Triage                | Close as Non Suspicious | Closed Non Suspicious |
+      | AML Supervisor   | Inactive        | Closed Suspicious     | Reopen                  | Triage                |
+      | AML Supervisor   | Inactive        | Closed Non Suspicious | Reopen                  | Triage                |
   @EBE000320-1036
   @EBE000320-1216
     Examples:
@@ -268,6 +295,13 @@ Feature: 20 Alert Details Screen
       | AML Investigator | Active          | Triage        | Escalate         | Escalated    |
       | AML Supervisor   | Active          | Triage        | Escalate         | Escalated    |
       | AML Supervisor   | Active          | Escalated     | Revert to Triage | Triage       |
+  @EBE000320-1036
+  @EBE000320-1216
+  @EBE000320-1922
+    Examples:
+      | User Role      | Active/Inactive | Status Before | Action           | Status After |
+      | Group CRO Role | Active          | Triage        | Escalate         | Escalated    |
+      | Group CRO Role | Active          | Escalated     | Revert to Triage | Triage       |
 
   @ignore
   @20-7
@@ -333,10 +367,10 @@ Feature: 20 Alert Details Screen
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value      |
       | Created Between (From) | 01/01/2000 |
+      | Type/Sub-Type          | AML        |
       | Alert Source           | MANUAL     |
       | Active/Inactive        | Active     |
       | Status                 | <Status>   |
-      | Type/Sub-Type          | AML        |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I edit alert by replacing "<Field>" field value with "<NewValue>" on Manual AML Alert Details screen
     Then I assert that I see alert in status "<Status>" on Alert Details screen
@@ -421,9 +455,9 @@ Feature: 20 Alert Details Screen
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value             |
       | Created Between (From) | 01/01/2000        |
+      | Type/Sub-Type          | <Type/Sub-Type>   |
       | Active/Inactive        | <Active/Inactive> |
       | Status                 | <Status>          |
-      | Type/Sub-Type          | AML               |
     And I open the first not locked alert from the search results list on All Alerts screen
     Then I assert that Key Actions section is empty on Alert Details screen
     And I am on Main Menu
@@ -431,34 +465,44 @@ Feature: 20 Alert Details Screen
 
   @EBE000320-1036
     Examples:
-      | User Role             | Active/Inactive | Status                |
-      | AML Read-Only         | Active          | New                   |
-      | AML Read-Only         | Active          | Triage                |
-      | AML Read-Only         | Active          | Escalated             |
-      | AML Read-Only         | Active          | Linked                |
-      | AML Read-Only         | Inactive        | Closed Suspicious     |
-      | AML Read-Only         | Inactive        | Closed Non Suspicious |
-      | AML Read-Only         | Inactive        | Linked Closed         |
+      | User Role             | Active/Inactive | Status                | Type/Sub-Type |
+      | AML Read-Only         | Active          | New                   | AML           |
+      | AML Read-Only         | Active          | Triage                | AML           |
+      | AML Read-Only         | Active          | Escalated             | AML           |
+      | AML Read-Only         | Active          | Linked                | AML           |
+      | AML Read-Only         | Inactive        | Closed Suspicious     | AML           |
+      | AML Read-Only         | Inactive        | Closed Non Suspicious | AML           |
+      | AML Read-Only         | Inactive        | Linked Closed         | AML           |
 
-      | AML Quality Assurance | Active          | New                   |
-      | AML Quality Assurance | Active          | Triage                |
-      | AML Quality Assurance | Active          | Escalated             |
-      | AML Quality Assurance | Active          | Linked                |
-      | AML Quality Assurance | Inactive        | Closed Suspicious     |
-      | AML Quality Assurance | Inactive        | Closed Non Suspicious |
-      | AML Quality Assurance | Inactive        | Linked Closed         |
+      | AML Quality Assurance | Active          | New                   | AML           |
+      | AML Quality Assurance | Active          | Triage                | AML           |
+      | AML Quality Assurance | Active          | Escalated             | AML           |
+      | AML Quality Assurance | Active          | Linked                | AML           |
+      | AML Quality Assurance | Inactive        | Closed Suspicious     | AML           |
+      | AML Quality Assurance | Inactive        | Closed Non Suspicious | AML           |
+      | AML Quality Assurance | Inactive        | Linked Closed         | AML           |
 
-  @EBE000320-1036
-  @EBE000320-1922
+  @EBE000320-2288
     Examples:
-      | User Role      | Active/Inactive | Status                |
-      | Group CRO Role | Active          | New                   |
-      | Group CRO Role | Active          | Triage                |
-      | Group CRO Role | Active          | Escalated             |
-      | Group CRO Role | Active          | Linked                |
-      | Group CRO Role | Inactive        | Closed Suspicious     |
-      | Group CRO Role | Inactive        | Closed Non Suspicious |
-      | Group CRO Role | Inactive        | Linked Closed         |
+      | User Role     | Active/Inactive | Status                  | Type/Sub-Type |
+      | CPL Requestor | Active          | L1 New                  | WLM           |
+      | CPL Requestor | Active          | L1 Review Requested     | WLM           |
+      | CPL Requestor | Active          | L2 Pending              | WLM           |
+      | CPL Requestor | Active          | L2 Awaiting Information | WLM           |
+      | CPL Requestor | Active          | L2 Information Received | WLM           |
+      | CPL Requestor | Active          | L2 Review Requested     | WLM           |
+      | CPL Requestor | Active          | L3 Pending              | WLM           |
+      | CPL Requestor | Active          | L3 Review Requested     | WLM           |
+      | CPL Requestor | Active          | L3 Awaiting Information | WLM           |
+      | CPL Requestor | Active          | L3 Information Received | WLM           |
+      | CPL Requestor | Active          | L3 Awaiting Advice      | WLM           |
+      | CPL Requestor | Active          | L3 Advice Received      | WLM           |
+      | CPL Requestor | Inactive        | L1 Released             | WLM           |
+      | CPL Requestor | Inactive        | L2 Released             | WLM           |
+      | CPL Requestor | Inactive        | L3 Released             | WLM           |
+      | CPL Requestor | Inactive        | L3 Cancelled            | WLM           |
+      | CPL Requestor | Inactive        | L3 Frozen               | WLM           |
+      | CPL Requestor | Inactive        | L3 Seized               | WLM           |
 
   @ignore
   @P2
@@ -483,7 +527,7 @@ Feature: 20 Alert Details Screen
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
     And I open the first not locked alert from the search results list on All Alerts screen
-    And I go to Alert Details tab on Alert Details screen
+    And I go to "Alert Details" tab on Alert Details screen
     And I note down opened alertID on Alert Details screen
     And I provide outcome "Escalate to L2" for all matches
     Then I assert that I see "Escalate" button in Key Actions section on Alert Details screen
@@ -551,6 +595,17 @@ Feature: 20 Alert Details Screen
       | AML Investigator | Assign | Triage        | AML  | SM           | Triage       |
       | AML Investigator | Assign | Escalated     | AML  | SM           | Escalated    |
 
+      | AML Supervisor   | Assign | New           | AML  | SM           | Triage       |
+      | AML Supervisor   | Assign | Triage        | AML  | SM           | Triage       |
+      | AML Supervisor   | Assign | Escalated     | AML  | SM           | Escalated    |
+  @EBE000320-1036
+  @EBE000320-1922
+    Examples:
+      | User 1 Role    | Button | Status Before | Type | Alert Source | Status After |
+      | Group CRO Role | Assign | New           | AML  |              | Triage       |
+      | Group CRO Role | Assign | Triage        | AML  |              | Triage       |
+      | Group CRO Role | Assign | Escalated     | AML  |              | Escalated    |
+
   @ignore
   @P2
   @20-13
@@ -572,7 +627,7 @@ Feature: 20 Alert Details Screen
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
     And I open the first not locked alert from the search results list on All Alerts screen
-    And I go to Alert Details tab on Alert Details screen
+    And I go to "Alert Details" tab on Alert Details screen
     And I note down opened alertID on Alert Details screen
     Then I assert that I see "Release" button in Key Actions section on Alert Details screen
     When I click on link with text: "Release"
@@ -645,27 +700,27 @@ Feature: 20 Alert Details Screen
       | WLM Real-Time L1 Investigator 4-eyes Required | Active          | Filtering Transactions | Real Time | Review Requested | Escalate                        |
       | WLM Real-Time L1 Investigator 4-eyes Required | Active          | Filtering Transactions | Real Time | Review Requested | Release                         |
   @EBE000320-1036
-  @EBE000320-1216
+  @EBE000320-1922
     Examples:
       | User Role      | Active/Inactive | Type/Sub-Type | Source | Status                | Button                  |
-      | AML Supervisor | Active          | AML           |        | New                   | Close as Suspicious     |
-      | AML Supervisor | Active          | AML           |        | New                   | Close as Non Suspicious |
-      | AML Supervisor | Active          | AML           |        | New                   | Link to Existing Case   |
-      | AML Supervisor | Active          | AML           |        | New                   | Link to Current Case    |
-      | AML Supervisor | Active          | AML           |        | New                   | Link to New Case        |
-      | AML Supervisor | Active          | AML           |        | Triage                | Close as Suspicious     |
-      | AML Supervisor | Active          | AML           |        | Triage                | Close as Non Suspicious |
-      | AML Supervisor | Active          | AML           |        | Triage                | Link to Existing Case   |
-      | AML Supervisor | Active          | AML           |        | Triage                | Link to Current Case    |
-      | AML Supervisor | Active          | AML           |        | Triage                | Link to New Case        |
-      | AML Supervisor | Active          | AML           |        | Escalated             | Close as Suspicious     |
-      | AML Supervisor | Active          | AML           |        | Escalated             | Close as Non Suspicious |
-      | AML Supervisor | Active          | AML           |        | Escalated             | Link to Existing Case   |
-      | AML Supervisor | Active          | AML           |        | Escalated             | Link to Current Case    |
-      | AML Supervisor | Active          | AML           |        | Escalated             | Link to New Case        |
-      | AML Supervisor | Active          | AML           |        | Linked                | Unlink                  |
-      | AML Supervisor | Inactive        | AML           |        | Closed Suspicious     | Re-open                 |
-      | AML Supervisor | Inactive        | AML           |        | Closed Non Suspicious | Re-open                 |
+      | Group CRO Role | Active          | AML           |        | New                   | Close as Suspicious     |
+      | Group CRO Role | Active          | AML           |        | New                   | Close as Non Suspicious |
+      | Group CRO Role | Active          | AML           |        | New                   | Link to Existing Case   |
+      | Group CRO Role | Active          | AML           |        | New                   | Link to Current Case    |
+      | Group CRO Role | Active          | AML           |        | New                   | Link to New Case        |
+      | Group CRO Role | Active          | AML           |        | Triage                | Close as Suspicious     |
+      | Group CRO Role | Active          | AML           |        | Triage                | Close as Non Suspicious |
+      | Group CRO Role | Active          | AML           |        | Triage                | Link to Existing Case   |
+      | Group CRO Role | Active          | AML           |        | Triage                | Link to Current Case    |
+      | Group CRO Role | Active          | AML           |        | Triage                | Link to New Case        |
+      | Group CRO Role | Active          | AML           |        | Escalated             | Close as Suspicious     |
+      | Group CRO Role | Active          | AML           |        | Escalated             | Close as Non Suspicious |
+      | Group CRO Role | Active          | AML           |        | Escalated             | Link to Existing Case   |
+      | Group CRO Role | Active          | AML           |        | Escalated             | Link to Current Case    |
+      | Group CRO Role | Active          | AML           |        | Escalated             | Link to New Case        |
+      | Group CRO Role | Active          | AML           |        | Linked                | Unlink                  |
+      | Group CRO Role | Inactive        | AML           |        | Closed Suspicious     | Re-open                 |
+      | Group CRO Role | Inactive        | AML           |        | Closed Non Suspicious | Re-open                 |
 
   @ignore
   @20-15
@@ -941,13 +996,18 @@ Feature: 20 Alert Details Screen
       | AML Investigator | Active          | Escalated             | 7               |
       | AML Investigator | Inactive        | Closed Suspicious     | 1               |
       | AML Investigator | Inactive        | Closed Non Suspicious | 1               |
-      | AML Supervisor   | Active          | New                   | 1               |
-      | AML Supervisor   | Active          | Triage                | 2               |
-      | AML Supervisor   | Active          | Escalated             | 2               |
-      | AML Supervisor   | Active          | Linked                | 0               |
-      | AML Supervisor   | Inactive        | Linked Closed         | 0               |
-      | AML Supervisor   | Inactive        | Closed Suspicious     | 0               |
-      | AML Supervisor   | Inactive        | Closed Non Suspicious | 0               |
+
+  @EBE000320-1036
+  @EBE000320-1216
+    Examples:
+      | User Role      | Active/Inactive | Status                | NumberOfActions |
+      | AML Supervisor | Active          | New                   | 6               |
+      | AML Supervisor | Active          | Triage                | 7               |
+      | AML Supervisor | Active          | Linked                | 1               |
+      | AML Supervisor | Inactive        | Linked Closed         | 0               |
+      | AML Supervisor | Active          | Escalated             | 7               |
+      | AML Supervisor | Inactive        | Closed Suspicious     | 1               |
+      | AML Supervisor | Inactive        | Closed Non Suspicious | 1               |
 
   @ignore
   @20-22
@@ -2558,13 +2618,13 @@ Feature: 20 Alert Details Screen
 
 
   @ignore
-  @20-47
+  @20-50
   @P2
   @WLM
   @Permissions
   @Functional
   @Positive
-  Scenario Outline: 20-47 Verify that there is 'Reviewed' column visible in All Matches section in Alert Details screen for <User Role> for alerts in status <Status>
+  Scenario Outline: 20-50 Verify that there is 'Reviewed' column visible in All Matches section in Alert Details screen for <User Role> for alerts in status <Status>
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -2589,13 +2649,13 @@ Feature: 20 Alert Details Screen
       | qa_l3_sanctions_investigator | L3 Review Requested |
 
   @ignore
-  @20-48
+  @20-51
   @P2
   @WLM
   @Permissions
   @Functional
   @Negative
-  Scenario Outline: 20-48 Verify that there is 'Reviewed' column is not visible in All Matches section in Alert Details screen for <User Role> for alerts in status <Status>
+  Scenario Outline: 20-51 Verify that there is 'Reviewed' column is not visible in All Matches section in Alert Details screen for <User Role> for alerts in status <Status>
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -2688,15 +2748,15 @@ Feature: 20 Alert Details Screen
       | qa_l3_supervisor             | Inactive        | L3 Seized               |
 
   @ignore
-  @20-49
+  @20-52
   @P2
   @WLM
-  @Screen
+  @Screens
   @Visibility
   @Functional
   @Positive
   @EBE000320-1631
-  Scenario: 20-49 Verify that all the necessary fields are available on Alert Details screen for the Person category
+  Scenario: 20-52 Verify that all the necessary fields are available in Watch Record Information Entry section on Alert Details screen for the Person category
     Given There is an alert with "WSR200727000000008408" ID in the database
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -2748,15 +2808,15 @@ Feature: 20 Alert Details Screen
     And I log out
 
   @ignore
-  @20-50
+  @20-53
   @P2
   @WLM
-  @Screen
+  @Screens
   @Visibility
   @Functional
   @Positive
   @EBE000320-1631
-  Scenario: 20-50 Verify that all the necessary fields are available on Alert Details screen for the Entity category
+  Scenario: 20-53 Verify that all the necessary fields are available in Watch Record Information Entry section on Alert Details screen for the Entity category
     Given There is an alert with "WSR200727000000008181" ID in the database
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -2803,15 +2863,15 @@ Feature: 20 Alert Details Screen
     And I log out
 
   @ignore
-  @20-51
+  @20-54
   @P2
   @WLM
-  @Screen
+  @Screens
   @Visibility
   @Functional
   @Positive
   @EBE000320-1631
-  Scenario: 20-51 Verify that all the necessary fields are available on Alert Details screen for the Location category
+  Scenario: 20-54 Verify that all the necessary fields are available in Watch Record Information Entry section on Alert Details screen for the Location category
     Given There is an alert with "WSR200727000000008322" ID in the database
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -2849,15 +2909,15 @@ Feature: 20 Alert Details Screen
     And I log out
 
   @ignore
-  @20-52
+  @20-55
   @P2
   @WLM
-  @Screen
+  @Screens
   @Visibility
   @Functional
   @Positive
   @EBE000320-1631
-  Scenario: 20-52 Verify that all the necessary fields are available on Alert Details screen for the Ship category
+  Scenario: 20-55 Verify that all the necessary fields are available in Watch Record Information Entry section on Alert Details screen for the Ship category
     Given There is an alert with "WSR200727000000008423" ID in the database
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -2917,15 +2977,15 @@ Feature: 20 Alert Details Screen
     And I log out
 
   @ignore
-  @20-53
+  @20-56
   @P2
   @WLM
-  @Screen
+  @Screens
   @Visibility
   @Functional
   @Positive
   @EBE000320-1631
-  Scenario: 20-53 Verify that all the necessary fields are available on Alert Details screen for the Aircraft category
+  Scenario: 20-56 Verify that all the necessary fields are available in Watch Record Information Entry section on Alert Details screen for the Aircraft category
     Given There is an alert with "WSR200727000000008287" ID in the database
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -2977,15 +3037,15 @@ Feature: 20 Alert Details Screen
     And I log out
 
   @ignore
-  @20-54
+  @20-57
   @P2
   @WLM
-  @Screen
+  @Screens
   @Visibility
   @Functional
   @Positive
   @EBE000320-1629
-  Scenario: 20-54 Verify that Parsed Fields section contains data table on WLM SEPA Alert Details screen
+  Scenario: 20-57 Verify that Parsed Fields section contains data table on WLM SEPA Alert Details screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -3022,15 +3082,15 @@ Feature: 20 Alert Details Screen
     And I log out
 
   @ignore
-  @20-55
+  @20-58
   @P2
   @WLM
-  @Screen
+  @Screens
   @Visibility
   @Functional
   @Positive
   @EBE000320-1629
-  Scenario: 20-55 Verify that Complete SEPA Message section contains a message in XML format on WLM SEPA Alert Details screen
+  Scenario: 20-58 Verify that Complete SEPA Message section contains a message in XML format on WLM SEPA Alert Details screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -3049,15 +3109,15 @@ Feature: 20 Alert Details Screen
     And I log out
 
   @ignore
-  @20-56
+  @20-59
   @P2
   @WLM
-  @Screen
+  @Screens
   @Visibility
   @Functional
   @Positive
   @EBE000320-1629
-  Scenario: 20-56 Verify that Outcome section contains necessary elements on WLM SEPA Alert Details screen
+  Scenario: 20-59 Verify that Outcome section contains necessary elements on WLM SEPA Alert Details screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -3079,14 +3139,14 @@ Feature: 20 Alert Details Screen
     And I log out
 
   @ignore
-  @20-57
+  @20-60
   @P2
   @WLM
-  @Screen
+  @Screens
   @Visibility
   @Functional
   @Positive
-  Scenario Outline: 20-57 Verify that bottom Key Actions section contains the same elements as primary Key Actions section on WLM SEPA Alert Details screen
+  Scenario Outline: 20-60 Verify that bottom Key Actions section contains the same elements as primary Key Actions section on WLM SEPA Alert Details screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -3124,6 +3184,183 @@ Feature: 20 Alert Details Screen
       | Inactive        | L3 Cancelled            |
       | Inactive        | L3 Frozen               |
       | Inactive        | L3 Seized               |
+
+  @ignore
+  @20-61
+  @P2
+  @WLM
+  @Permissions
+  @Functional
+  @Positive
+  @EBE000320-2288
+  Scenario Outline: 20-61 Verify that logged user with <User Role> role can add alert to CPL via workflow action on alert in <Status Before> status on WLM SEPA Alert Details screen
+    When I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "<View>"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value           |
+      | Created Between (From) | 01/01/2000      |
+      | Type/Sub-Type          | WLM             |
+      | Data Source            | SWIFT_MX        |
+      | Active/Inactive        | Active          |
+      | Status                 | <Status Before> |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I provide outcome "<Outcome>" for all matches
+    And I go to EIM: screen by clicking on "<Action>" button on Alert Details screen
+    Then I assert that "Request Adding to CPL:" label is visible on EIM Action Comment screen
+    When I select Request Adding to CPL action and Click Save on EIM Action Comment screen
+    And I click "Save and submit" button on CPL Comment screen
+    Then I assert that I see an error or warning message
+    When I add "<Comment>" and click Save and submit on CPL Comment screen
+    Then I assert that I do not see any error or warning message
+    When I am on Main Menu
+    And I open menu item: "Watchlist Manager->CPL Requests"
+    And I search for requests with "New" status on CPL Requests screen
+    And I filter results by "Comment" column with "<Comment>" value
+    Then I assert that I see at least one request in Selected Requests table on CPL Requests screen
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | User Role                                | View                         | Outcome | Action | Status Before           | Comment                        |
+      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Cancel  | Cancel | L3 Pending              | L3 Pending Cancel              |
+      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Cancel  | Cancel | L3 Review Requested     | L3 Review Requested Cancel     |
+      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Cancel  | Cancel | L3 Awaiting Information | L3 Awaiting Information Cancel |
+      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Cancel  | Cancel | L3 Information Received | L3 Information Received Cancel |
+      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Cancel  | Cancel | L3 Advice Received      | L3 Advice Received Cancel      |
+      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Freeze  | Freeze | L3 Pending              | L3 Pending Freeze              |
+      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Freeze  | Freeze | L3 Review Requested     | L3 Review Requested Freeze     |
+      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Freeze  | Freeze | L3 Awaiting Information | L3 Awaiting Information Freeze |
+      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Freeze  | Freeze | L3 Information Received | L3 Information Received Freeze |
+      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Freeze  | Freeze | L3 Advice Received      | L3 Advice Received Freeze      |
+      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Cancel  | Cancel | L3 Pending              | L3 Pending Cancel              |
+      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Cancel  | Cancel | L3 Review Requested     | L3 Review Requested Cancel     |
+      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Cancel  | Cancel | L3 Awaiting Information | L3 Awaiting Information Cancel |
+      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Cancel  | Cancel | L3 Information Received | L3 Information Received Cancel |
+      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Cancel  | Cancel | L3 Advice Received      | L3 Advice Received Cancel      |
+      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Seize   | Seize  | L3 Pending              | L3 Pending Seize               |
+      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Seize   | Seize  | L3 Review Requested     | L3 Review Requested Seize      |
+      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Seize   | Seize  | L3 Awaiting Information | L3 Awaiting Information Seize  |
+      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Seize   | Seize  | L3 Information Received | L3 Information Received Seize  |
+      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Seize   | Seize  | L3 Advice Received      | L3 Advice Received Seize       |
+
+  @ignore
+  @20-62
+  @P2
+  @WLM
+  @Screens
+  @Functional
+  @Positive
+  @EBE000320-2288
+  Scenario Outline: 20-62 Verify that Originally blocked payment section is displayed properly for CPL alerts on WLM SEPA Alert Details screen
+    Given I have file "<Request message>" available in SVN
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Watchlist Manager->Add Payment to CPL"
+    And I insert request message from "<Request message>" file into message box on Add Payment to CPL screen
+    And I insert "<Requestor's comment>" into comment box on Add Payment to CPL screen
+    And I click on "Submit" button on Add Payment to CPL screen
+    Then I assert that I do not see any error or warning message
+    When I am on Main Menu
+    And I open menu item: "Watchlist Manager->CPL Requests"
+    And I search for requests with "New" status on CPL Requests screen
+    And I filter results by "Comment" column with "<Requestor's comment>" value
+    Then I assert that I see at least one request in Selected Requests table on CPL Requests screen
+    When I sort by column: "Last Updated" in "DESC" order
+    And I open request in the "1" row on by clicking on its ID on CPL Requests screen
+    And I perform "Add" key action on Cancelled Payment List Entry screen
+    Then I assert that I do not see any error or warning message
+    When I am on Main Menu
+    And I open menu item: "Watchlist Manager->Lists->Standard Lists"
+    And I open list "Cancelled Payments list" on Standard List Manager screen
+    And I rebuild all indexes on Standard Lists Manager screen
+    Then I assert that I do not see any error or warning message
+    When I am on Main Menu
+    And I open menu item: "Watchlist Manager->Ad hoc Lookup"
+    And I change Data Source to "SWIFT_MX" on Ad hoc Lookup screen
+    And I provide following values to Datasource fields section on Ad hoc Lookup screen
+      | creditor_account | <IBAN> |
+      | debtor_account   | <IBAN> |
+    And I process values with storing alerts on Ad hoc Lookup screen
+    Then I assert that I do not see any error or warning message
+    When I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "<View>"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value      |
+      | Created Between (From) | 01/01/2000 |
+      | Type/Sub-Type          | WLM        |
+      | Active/Inactive        | Active     |
+      | Status                 | L1 New     |
+    And I filter results by "Detection Check" column with "cpl" value
+    And I sort by column: "Alert Identifier" in "DESC" order
+    Then I assert that I see at least one alert in Matching Alerts section on All Alerts screen
+    When I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that "Watch Record Information Entry" section is not present on Alert Details screen
+    And I assert that "Originally blocked payment" section is present on Alert Details screen
+    And I assert that Originally blocked payment section contains "<Requestor's comment>" comment on WLM SEPA Alert Details screen
+    And I assert that Originally blocked payment section contains parsed message on WLM SEPA Alert Details screen
+      | account_in XXXASDASDFG                        |
+      | account_out XXXASDASDFG                       |
+      | agent_bic_in DEUTDEF0                         |
+      | agent_bic_out NDEANOKKVPU                     |
+      | amount 40                                     |
+      | beneficiary_account XXXASDASDFG               |
+      | beneficiary_address_line Jana Nowaka          |
+      | beneficiary_address_line_l1 Jurek Odbieracz   |
+      | beneficiary_address_line_l2 Jana Nowaka       |
+      | beneficiary_agent_bic NDEANOKKVPU             |
+      | beneficiary_agent_bic_bic6 NDEANO             |
+      | beneficiary_agent_bic_iso2 NO                 |
+      | beneficiary_name Jurek Odbieracz              |
+      | creditor_account XXXASDASDFG                  |
+      | creditor_address_line Jana Nowaka             |
+      | creditor_address_line_l1 Jurek Odbieracz      |
+      | creditor_address_line_l2 Jana Nowaka          |
+      | creditor_agent_bic NDEANOKKVPU                |
+      | creditor_agent_bic_bic6 NDEANO                |
+      | creditor_agent_bic_iso2 NO                    |
+      | creditor_country CU                           |
+      | creditor_name Jurek Odbieracz                 |
+      | currency EUR                                  |
+      | debtor_account XXXASDASDFG                    |
+      | debtor_address_line Jerzy Wysylacz            |
+      | debtor_address_line_l1 8139 GOOD STREET       |
+      | debtor_address_line_l2 Jerzy Wysylacz         |
+      | debtor_agent_bic DEUTDEF0                     |
+      | debtor_agent_bic_bic6 DEUTDE                  |
+      | debtor_agent_bic_iso2 DE                      |
+      | debtor_country CU                             |
+      | debtor_name Jerzy Wysylacz                    |
+      | direction I                                   |
+      | interbank_settlement_amount_currency EUR      |
+      | message_identification autoTest_cplAlert02    |
+      | mti pacs.008.001.01                           |
+      | ordering_account XXXASDASDFG                  |
+      | ordering_address_line Jerzy Wysylacz          |
+      | ordering_address_line_l1 8139 GOOD STREET     |
+      | ordering_address_line_l2 Jerzy Wysylacz       |
+      | ordering_agent_bic DEUTDEF0                   |
+      | ordering_agent_bic_bic6 DEUTDE                |
+      | ordering_agent_bic_iso2 DE                    |
+      | ordering_name Jerzy Wysylacz                  |
+      | organisation_in NDEANOKKVPU                   |
+      | organisation_in_bic6 NDEANO                   |
+      | organisation_in_iso2 NO                       |
+      | organisation_out DEUTDEF0                     |
+      | organisation_out_bic6 DEUTDE                  |
+      | organisation_out_iso2 DE                      |
+      | receiver_bic NDEANOKKVPU                      |
+      | remittance_information_unstructured Jan Nowak |
+      | sender_bic DEUTDEF0                           |
+      | total_settlement_amount_currency E...         |
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | Request message             | Requestor's comment | View               | IBAN        |
+      | cplReqestsTestMessage02.xml | autoTest_cplAlert02 | Watch List Manager | XXXASDASDFG |
 
   @ignore
   @20-63

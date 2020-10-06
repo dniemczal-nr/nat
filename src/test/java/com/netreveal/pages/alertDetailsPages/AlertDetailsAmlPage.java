@@ -212,6 +212,19 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
     }
 
     @Override
+    public void pickWatchlistEntry(int rowNumber) {
+    }
+
+    @Override
+    public void setOutcome(String outcome, String comment) {
+    }
+
+    @Override
+    public String getCompleteSwiftMessage() {
+        return null;
+    }
+
+    @Override
     public String getAlertsStatus() {
         openTab("Alert Management");
         waits.waitForElementVisibility(alertsStatus);
@@ -242,21 +255,6 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
             default:
                 throw new InvalidArgumentException("Can't find section to maximize");
         }
-    }
-
-    @Override
-    public void openTab(String tabName) {
-        switch (tabName) {
-            case "Notes":
-                waits.waitForElementToBeClickableAndClick(notesTab);
-                break;
-            case "Alert Management":
-                waits.waitForElementToBeClickableAndClick(alertManagementTab);
-                break;
-            default:
-                throw new IllegalArgumentException();
-        }
-        utils.waitForTableProcessingToFinish();
     }
 
     @Override
@@ -314,5 +312,10 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
         waits.waitForElementToBeClickableAndClick(alertManagementTab);
         waits.waitForElementVisibility(orgUnitValue);
         return orgUnitValue.getText();
+    }
+
+    @Override
+    public int getNumberOfMatches() {
+        return 0;
     }
 }

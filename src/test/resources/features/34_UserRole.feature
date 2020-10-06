@@ -32,3 +32,52 @@ Feature: 34 Users Roles
     Then I assert that I see that role with name "Test User Role 34-1" is disabled
     And I am on Main Menu
     And I log out
+
+  @ignore
+  @34-2
+  @BasePlat
+  @Roles
+  @Negative
+  @Functional
+  @NetReveal
+  @Sepa
+  @P2
+  @EBE000320-2387
+  Scenario: 34-2 Verify that roles is no longer available
+    When I open menu item: "Administration->Authorisation->Roles"
+    Then I assert that the following roles are not present in the Roles table on Roles screen:
+      | L3 Trainee                                    |
+      | L3 Investigator                               |
+      | L3 International Units Investigator           |
+      | L3 Sanctions Response Unit Investigator       |
+      | L3 Fraud Investigations Investigator          |
+      | WLM Real Time Investigator                    |
+      | WLM Real Time Senior Investigator             |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    |
+      | WLM Real-Time L1 Supervisor                   |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     |
+      | WLM Real-Time L1 Investigator 4-eyes Required |
+      | WLM Read Only                                 |
+    And I am on Main Menu
+    And I log out
+
+  @ignore
+  @34-3
+  @BasePlat
+  @Roles
+  @Positive
+  @Functional
+  @NetReveal
+  @Sepa
+  @P2
+  @EBE000320-2387
+  Scenario: 34-3 Verify that roles are available
+    When I open menu item: "Administration->Authorisation->Roles"
+    Then I assert that the following roles are present in the Roles table on Roles screen:
+      | WLM Administration Role |
+      | WLM Investigator        |
+      | WLM Quality Assurance   |
+      | WLMDummy                |
+      | WLM_temp                |
+    And I am on Main Menu
+    And I log out

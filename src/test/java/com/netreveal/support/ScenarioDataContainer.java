@@ -36,6 +36,8 @@ public class ScenarioDataContainer {
         numberOfAlertsUsed,
         transactionId,
         userDetails,
+        requestId,
+        completeSwiftMessage,
         queueSize,
         subscribersAmount
     }

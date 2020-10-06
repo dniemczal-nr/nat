@@ -848,8 +848,7 @@ Feature: 21 My Alerts Screen
       | Ultimate Debtor Private Issuer against Global Sanctions Entity Name               |
       | Ultimate Debtor Private Issuer against Local Sanctions Entity Name                |
       | Ultimate Debtor Private Issuer against Location ISO                               |
-      | Ultimate Debtor Private Issuer against Location Name                              |
-      | Ultimate Debtor Town Name against Location Name                                   |
+      | Ultimate Debtor Private Issuer against Location                                   |
     And I am on Main Menu
     And I log out
 
@@ -884,3 +883,32 @@ Feature: 21 My Alerts Screen
       | Check Name                                              |
       | Creditor Agent BIC against Global Sanctions Entity BIC6 |
       | Original Debtor Account against Global Fraud BBAN       |
+
+  @ignore
+  @21-22
+  @P2
+  @WLM
+  @Visibility
+  @Permissions
+  @Negative
+  @EBE000320-2288
+  Scenario Outline: 21-22 Verify that the CPL data-source is not visible in the "Data Source" dropdown for <User role> role
+    When I log into NetReveal as "<User role>"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Alerts->My Active Alerts"
+    And I switch My Alerts screen view to "<View>"
+    Then I assert that I can't see following values in data source dropdown on My Alerts screen:
+      | CPL data-source |
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | User role                    | View               |
+      | QA_L1_Investigator           | Watch List Manager |
+      | QA_L1_Trainee                | Watch List Manager |
+      | QA_L2_Investigator           | Watch List Manager |
+      | QA_L2_Trainee                | Watch List Manager |
+      | QA_L3_Sanctions_Investigator | Watch List Manager |
+      | QA_L3_Fraud_Investigator     | Watch List Manager |
+      | QA_L3_Sanctions_Trainee      | Watch List Manager |
+      | QA_L3_Fraud_Trainee          | Watch List Manager |
