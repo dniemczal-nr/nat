@@ -83,9 +83,6 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
     @FindBy(xpath = "//span[contains(@id,\"AllMatches\")][text()=\"Outcome\"]")
     private WebElement outcomeButton;
 
-    @FindBy(xpath = "//select[@name =\"MATCH_OUTCOME\"]")
-    private WebElement outcomeDropdown;
-
     @FindBy(xpath = "//span[contains(@id,\"AllMatches\")][text()=\"Save\"]")
     private WebElement outcomeSaveButton;
 
@@ -215,6 +212,11 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
         waits.waitForElementToBeClickableAndClick(outcomeSaveButton);
     }
 
+    public void setOutcome(String option) {
+        waits.waitForElementToBeClickable(outcomeDropdown);
+        utils.selectElementByVisibleText(outcomeDropdown, option);
+    }
+
     @Override
     public void pickWatchlistEntry(int rowNumber) {
         waits.waitForElementVisibility(allMatchesTableBody);
@@ -255,11 +257,6 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
     private List<WebElement> getHighlightedRowsFromParsedFields() {
         waits.waitForElementVisibility(parsedFieldsTable);
         return parsedFieldsTable.findElements(By.xpath(".//tr[td/span[contains(@class, 'H')]]"));
-    }
-
-    public void setOutcome(String option) {
-        waits.waitForElementToBeClickable(outcomeDropdown);
-        utils.selectElementByVisibleText(outcomeDropdown, option);
     }
 
     public void fillCommentField(String text) {

@@ -207,7 +207,7 @@ public class LostEmailManagerSearchAlertsPage extends CommonNetRevealPage<LostEm
                 checkReasonDropdown.findElement(By.xpath("//div/ul/li[text()='" + allAlerts.getCheckReason() + "']"))
                         .click();
             }
-            utils.selectElementByVisibleText(checksDropdown, allAlerts.getCheck());
+            utils.selectElementByVisibleText(checksDropdown, allAlerts.getCheckReason());
         }
     }
 
