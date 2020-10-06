@@ -5,13 +5,13 @@
 @NetRevealIsp
 @NetRevealIspCases
 @P3
+@AML_CASE_WORKFLOW_ACTION_1
 
 Feature: Create a Case - Workflow 01
 
   Background:
     Given I open NetReveal Environment
 
-  @AML_CASE_WORKFLOW_ACTION_1
   @AML_CASE_WORKFLOW_ACTION_1_WITH_PERMISSION
   Scenario Outline: Checking if user can create case depending on the permissions
     When I log into NetReveal as "<user>" - ISP
@@ -24,13 +24,12 @@ Feature: Create a Case - Workflow 01
       | Type/Sub-Type | AML - Suspicious Activity |
     Then I see successfully created Case on case Details Page
     Examples:
-      | user        |
-      | admin       |
-      | aml_analyst |
-      | aml_officer |
+      | user            |
+      | admin           |
+      | isp aml analyst |
+      | isp aml officer |
 
 
-  @AML_CASE_WORKFLOW_ACTION_1
   @AML_CASE_WORKFLOW_ACTION_1_WITHOUT_PERMISSION
   Scenario Outline: Checking if user can not create case depending on the permissions
     When I log into NetReveal as "<user>" - ISP
@@ -39,12 +38,12 @@ Feature: Create a Case - Workflow 01
 
     Examples:
       | user                           |
-      | aml_governance                 |
-      | reviewer                       |
-      | relationship_manager           |
-      | assistant_relationship_manager |
-      | general_manager                |
-      | aml_governance2                |
-      | group_delegate                 |
-      | quality_assurance              |
-      | quality_assurance_local        |
+      | isp governance audit           |
+      | isp reviewer                   |
+      | assistant relationship manager |
+      | isp relationship manager       |
+      | isp general manager            |
+      | isp governance2                |
+      | isp delegate                   |
+      | isp quality assurance          |
+      | isp quality assurance local    |

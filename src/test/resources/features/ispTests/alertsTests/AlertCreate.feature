@@ -5,13 +5,13 @@
 @NetRevealIsp
 @NetRevealIspAlerts
 @P3
+@AML_ALERT_WORKFLOW_ACTION_02
 
 Feature: Create an Alert - Workflow 02
 
   Background:
     Given I open NetReveal Environment
 
-  @AML_ALERT_WORKFLOW_ACTION_02
   @AML_ALERT_WORKFLOW_ACTION_02_WITH_PERMISSION
   Scenario Outline: Check if specified user is allowed to create an alert
     When I log into NetReveal as "<user>" - ISP
@@ -23,13 +23,13 @@ Feature: Create an Alert - Workflow 02
     Examples:
       | user                           |
       | admin                          |
-      | aml_analyst                    |
-      | aml_officer                    |
-      | relationship_manager           |
-      | assistant_relationship_manager |
-      | general_manager                |
+      | isp aml officer                |
+      | isp aml analyst                |
+      | assistant relationship manager |
+      | isp relationship manager       |
+      | isp general manager            |
 
-  @AML_ALERT_WORKFLOW_ACTION_02
+
   @AML_ALERT_WORKFLOW_ACTION_02_WITHOUT_PERMISSION
   Scenario Outline: Check if specified user is not allowed to create an alert
     When I log into NetReveal as "<user>" - ISP
@@ -38,10 +38,10 @@ Feature: Create an Alert - Workflow 02
 
     Examples:
       | user                         |
-      | aml_governance               |
-      | reviewer                     |
-      | aml_governance2              |
-      | group_delegate               |
-      | quality_assurance            |
-      | it_administrator_monitoring  |
-      | it_administrator_dispositive |
+      | isp governance audit         |
+      | isp governance2              |
+      | isp delegate                 |
+      | isp reviewer                 |
+      | isp quality assurance        |
+      | it administrator monitoring  |
+      | it administrator dispositive |

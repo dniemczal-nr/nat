@@ -5,13 +5,13 @@
 @NetRevealIsp
 @NetRevealIspCases
 @P3
+@AML_CASE_WORKFLOW_ACTION_15
 
 Feature: Change Case Status - Close KA - Workflow 15
 
   Background:
     Given I open NetReveal Environment
 
-  @AML_CASE_WORKFLOW_ACTION_15
   @AML_CASE_WORKFLOW_ACTION_15_WITH_PERMISSION
   Scenario Outline: Checking if user with permissions can properly perform 'Close' Key Action
     When I log into NetReveal as "<user>" - ISP
@@ -24,12 +24,11 @@ Feature: Change Case Status - Close KA - Workflow 15
     Then I assert that Case status is "Stored as Not Suspicious" on Case Details Page
 
     Examples:
-      | user              |
-      | admin             |
-      | quality_assurance |
+      | user                  |
+      | admin                 |
+      | isp quality assurance |
 
 
-  @AML_CASE_WORKFLOW_ACTION_15
   @AML_CASE_WORKFLOW_ACTION_15_WITHOUT_PERMISSION_BUSINESS_GROUP
   Scenario Outline: Checking if user without permissions can properly perform 'Close' Key Action - business group
     When I log into NetReveal as "<user>" - ISP
@@ -38,12 +37,11 @@ Feature: Change Case Status - Close KA - Workflow 15
 
     Examples:
       | user                           |
-      | relationship_manager           |
-      | assistant_relationship_manager |
-      | general_manager                |
+      | assistant relationship manager |
+      | isp relationship manager       |
+      | isp general manager            |
 
 
-  @AML_CASE_WORKFLOW_ACTION_15
   @AML_CASE_WORKFLOW_ACTION_15_WITHOUT_PERMISSION_OTHER_GROUP
   Scenario Outline: Checking if user without permissions can properly perform 'Close' Key Action - other group
     When I log into NetReveal as "<user>" - ISP
@@ -54,11 +52,11 @@ Feature: Change Case Status - Close KA - Workflow 15
     Then I am not able to select key action type: "Close" on Case Details Page
 
     Examples:
-      | user                    |
-      | aml_governance          |
-      | aml_governance2         |
-      | group_delegate          |
-      | reviewer                |
-      | quality_assurance_local |
-      | aml_analyst             |
-      | aml_officer             |
+      | user                        |
+      | isp governance audit        |
+      | isp governance2             |
+      | isp delegate                |
+      | isp reviewer                |
+      | isp quality assurance local |
+      | isp aml analyst             |
+      | isp aml officer             |

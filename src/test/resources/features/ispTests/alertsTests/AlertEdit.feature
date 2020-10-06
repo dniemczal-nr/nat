@@ -5,13 +5,13 @@
 @NetRevealIsp
 @NetRevealIspAlerts
 @P3
+@AML_ALERT_WORKFLOW_ACTION_03
 
 Feature: Edit an Alert - Workflow 03
 
   Background:
     Given I open NetReveal Environment
 
-  @AML_ALERT_WORKFLOW_ACTION_03
   @AML_ALERT_WORKFLOW_ACTION_03_WITH_PERMISSION
   Scenario Outline: Check if specified user is allowed to Edit an alert
     When I log into NetReveal as "<user>" - ISP
@@ -27,12 +27,12 @@ Feature: Edit an Alert - Workflow 03
     Then I assert that description area contains text entered during the edition on Alert Details Page
 
     Examples:
-      | user        | assignment      |
-      | admin       |                 |
-      | aml_analyst | ISP AML Analyst |
-      | aml_officer |                 |
+      | user            | assignment      |
+      | admin           |                 |
+      | isp aml officer |                 |
+      | isp aml analyst | ISP AML Analyst |
 
-  @AML_ALERT_WORKFLOW_ACTION_03
+
   @AML_ALERT_WORKFLOW_ACTION_03_WITHOUT_PERMISSION
   Scenario Outline: Check if specified user is not allowed to Edit an alert
     When I log into NetReveal as "<user>" - ISP
@@ -47,11 +47,11 @@ Feature: Edit an Alert - Workflow 03
 
     Examples:
       | user                           |
-      | relationship_manager           |
-      | assistant_relationship_manager |
-      | general_manager                |
-      | aml_governance                 |
-      | reviewer                       |
-      | aml_governance2                |
-      | group_delegate                 |
-      | quality_assurance              |
+      | assistant relationship manager |
+      | isp relationship manager       |
+      | isp general manager            |
+      | isp governance audit           |
+      | isp governance2                |
+      | isp delegate                   |
+      | isp reviewer                   |
+      | isp quality assurance          |

@@ -5,13 +5,13 @@
 @NetRevealIsp
 @NetRevealIspAlerts
 @P3
+@AML_ALERT_WORKFLOW_ACTION_11
 
 Feature: Change Alert Status - Close as Non Suspicious KA - Workflow 11
 
   Background:
     Given I open NetReveal Environment
 
-  @AML_ALERT_WORKFLOW_ACTION_11
   @AML_ALERT_WORKFLOW_ACTION_11_WITH_PERMISSION
   Scenario Outline: Checking if Alert status change after Close As Non Suspicious Key Action for user with permissions
     When I log into NetReveal as "<user>" - ISP
@@ -29,15 +29,14 @@ Feature: Change Alert Status - Close as Non Suspicious KA - Workflow 11
     Then I assert that Alert status is "Closed Non Suspicious"
 
     Examples:
-      | user        | status   | assignment      |
-      | admin       | New      |                 |
-      | admin       | Assigned |                 |
-      | aml_analyst | Assigned | ISP AML Analyst |
-      | aml_officer | New      |                 |
-      | aml_officer | Assigned |                 |
+      | user            | status   | assignment      |
+      | admin           | New      |                 |
+      | admin           | Assigned |                 |
+      | isp aml analyst | Assigned | ISP AML Analyst |
+      | isp aml officer | New      |                 |
+      | isp aml officer | Assigned |                 |
 
 
-  @AML_ALERT_WORKFLOW_ACTION_11
   @AML_ALERT_WORKFLOW_ACTION_11_WITHOUT_PERMISSION_MANUAL_ALERTS
   Scenario Outline: Checking if Alert status change after Close As Non Suspicious Key Action for user without permissions - manual alerts
     When I log into NetReveal as "<user>" - ISP
@@ -53,13 +52,12 @@ Feature: Change Alert Status - Close as Non Suspicious KA - Workflow 11
     Then I assert that warning is displayed and Alert status is still "Assigned"
 
     Examples:
-      | user        |
-      | admin       |
-      | aml_analyst |
-      | aml_officer |
+      | user            |
+      | admin           |
+      | isp aml analyst |
+      | isp aml officer |
 
 
-  @AML_ALERT_WORKFLOW_ACTION_11
   @AML_ALERT_WORKFLOW_ACTION_11_WITHOUT_PERMISSION
   Scenario Outline: Checking if Alert status change after Close As Non Suspicious Key Action for user without permissions
     When I log into NetReveal as "<user>" - ISP
@@ -70,16 +68,15 @@ Feature: Change Alert Status - Close as Non Suspicious KA - Workflow 11
     Then I assert that I am not able to select key action type: "Close as Non Suspicious" for Alert
 
     Examples:
-      | user                    |
-      | aml_governance          |
-      | aml_governance2         |
-      | group_delegate          |
-      | reviewer                |
-      | quality_assurance       |
-      | quality_assurance_local |
+      | user                        |
+      | isp governance audit        |
+      | isp governance2             |
+      | isp delegate                |
+      | isp reviewer                |
+      | isp quality assurance       |
+      | isp quality assurance local |
 
 
-  @AML_ALERT_WORKFLOW_ACTION_11
   @AML_ALERT_WORKFLOW_ACTION_11_WITHOUT_PERMISSION_BUSINESS_GROUP
   Scenario Outline: Checking if Alert status change after Close As Non Suspicious Key Action for user without permissions - business group
     When I log into NetReveal as "<user>" - ISP
@@ -103,6 +100,6 @@ Feature: Change Alert Status - Close as Non Suspicious KA - Workflow 11
 
     Examples:
       | user                           |
-      | relationship_manager           |
-      | assistant_relationship_manager |
-      | general_manager                |
+      | assistant relationship manager |
+      | isp relationship manager       |
+      | isp general manager            |

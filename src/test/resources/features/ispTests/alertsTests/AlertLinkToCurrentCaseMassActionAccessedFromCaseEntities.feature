@@ -5,15 +5,15 @@
 @NetRevealIsp
 @NetRevealIspAlerts
 @P3
+@AML_ALERT_WORKFLOW_ACTION_21
 
 Feature: Change Alert Status - Link To Current Case MA - Workflow 22
 
   Background:
     Given I open NetReveal Environment
 
-  @AML_ALERT_WORKFLOW_ACTION_21
   @AML_ALERT_WORKFLOW_ACTION_21_WITH_PERMISSION
-  @ignore
+    @ignore
   Scenario Outline: Checking if Alert move from Related to Current Alerts tab after Link to Current Case Mass Action for user with permissions
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
@@ -30,13 +30,12 @@ Feature: Change Alert Status - Link To Current Case MA - Workflow 22
     Then I assert that specific Alert is in Current Alerts tab on Case Details Page
 
     Examples:
-      | user        |
-      | admin       |
-      | aml_officer |
-      | aml_analyst |
+      | user            |
+      | admin           |
+      | isp aml officer |
+      | isp aml analyst |
 
 
-  @AML_ALERT_WORKFLOW_ACTION_21
   @AML_ALERT_WORKFLOW_ACTION_21_WITHOUT_PERMISSION
   Scenario Outline: Checking if Alert move from Related to Current Alerts tab after Link to Current Case Mass Action for user without permissions
     When I log into NetReveal as "<user>" - ISP
@@ -47,16 +46,15 @@ Feature: Change Alert Status - Link To Current Case MA - Workflow 22
     Then I assert that icon "link Alert to current Case" is not displayed on Case Details Page
 
     Examples:
-      | user                    |
-      | aml_governance          |
-      | aml_governance2         |
-      | reviewer                |
-      | group_delegate          |
-      | quality_assurance       |
-      | quality_assurance_local |
+      | user                        |
+      | isp governance audit        |
+      | isp governance2             |
+      | isp delegate                |
+      | isp reviewer                |
+      | isp quality assurance       |
+      | isp quality assurance local |
 
 
-  @AML_ALERT_WORKFLOW_ACTION_21
   @AML_ALERT_WORKFLOW_ACTION_21_WITHOUT_PERMISSION_BUSINESS_GROUP
   Scenario Outline: Checking if Alert move from Related to Current Alerts tab after Link to Current Case Mass Action for user without permissions - business group
     When I log into NetReveal as "<user>" - ISP
@@ -65,6 +63,6 @@ Feature: Change Alert Status - Link To Current Case MA - Workflow 22
 
     Examples:
       | user                           |
-      | relationship_manager           |
-      | assistant_relationship_manager |
-      | general_manager                |
+      | assistant relationship manager |
+      | isp relationship manager       |
+      | isp general manager            |

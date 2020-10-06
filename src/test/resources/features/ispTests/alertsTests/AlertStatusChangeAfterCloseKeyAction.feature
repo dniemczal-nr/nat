@@ -5,13 +5,13 @@
 @NetRevealIsp
 @NetRevealIspAlerts
 @P3
+@AML_ALERT_WORKFLOW_ACTION_25
 
 Feature: Change Alert Status - Close KA - Workflow 25
 
   Background:
     Given I open NetReveal Environment
 
-  @AML_ALERT_WORKFLOW_ACTION_25
   @AML_ALERT_WORKFLOW_ACTION_25_WITH_PERMISSION
   Scenario Outline: Checking if Alert status change after Close Key Action for user with permissions
     When I log into NetReveal as "<user>" - ISP
@@ -28,13 +28,13 @@ Feature: Change Alert Status - Close KA - Workflow 25
     Then I assert that Alert status is "Closed Non Suspicious"
 
     Examples:
-      | user                    |
-      | admin                   |
-      | aml_officer             |
-      | quality_assurance       |
-      | quality_assurance_local |
+      | user                        |
+      | admin                       |
+      | isp aml officer             |
+      | isp quality assurance       |
+      | isp quality assurance local |
 
-  @AML_ALERT_WORKFLOW_ACTION_25
+
   @AML_ALERT_WORKFLOW_ACTION_25_WITHOUT_PERMISSION
   Scenario Outline: Checking if Alert status change after Close Key Action for user without permissions
     When I log into NetReveal as "<user>" - ISP
@@ -45,15 +45,14 @@ Feature: Change Alert Status - Close KA - Workflow 25
     Then I assert that I am not able to select key action type: "Close" for Alert
 
     Examples:
-      | user            |
-      | aml_governance  |
-      | aml_governance2 |
-      | group_delegate  |
-      | reviewer        |
-      | aml_analyst     |
+      | user                 |
+      | isp aml analyst      |
+      | isp governance audit |
+      | isp governance2      |
+      | isp delegate         |
+      | isp reviewer         |
 
 
-  @AML_ALERT_WORKFLOW_ACTION_25
   @AML_ALERT_WORKFLOW_ACTION_25_WITHOUT_PERMISSION_BUSINESS_GROUP
   Scenario Outline: Checking if Alert status change after Close Key Action for user without permissions - business group
     When I log into NetReveal as "<user>" - ISP
@@ -68,6 +67,6 @@ Feature: Change Alert Status - Close KA - Workflow 25
 
     Examples:
       | user                           |
-      | relationship_manager           |
-      | assistant_relationship_manager |
-      | general_manager                |
+      | assistant relationship manager |
+      | isp relationship manager       |
+      | isp general manager            |

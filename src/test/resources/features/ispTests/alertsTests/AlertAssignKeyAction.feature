@@ -5,13 +5,13 @@
 @NetRevealIsp
 @NetRevealIspAlerts
 @P3
+@AML_ALERT_WORKFLOW_ACTION_08
 
 Feature: Change Alert Status - Assign KA - Workflow 08
 
   Background:
     Given I open NetReveal Environment
 
-  @AML_ALERT_WORKFLOW_ACTION_08
   @AML_ALERT_WORKFLOW_ACTION_08_WITH_PERMISSION
   Scenario Outline: Checking if Alert status change after Assign Key Action for user with permissions
     When I log into NetReveal as "<user>" - ISP
@@ -25,12 +25,11 @@ Feature: Change Alert Status - Assign KA - Workflow 08
     Then I assert that Alert status is "Assigned"
 
     Examples:
-      | user        |
-      | admin       |
-      | aml_officer |
+      | user            |
+      | admin           |
+      | isp aml officer |
 
 
-  @AML_ALERT_WORKFLOW_ACTION_08
   @AML_ALERT_WORKFLOW_ACTION_08_WITH_PERMISSION_BUSINESS_GROUP
   Scenario Outline: Checking if Alert status change after Assign Key Action for user with permissions - business group
     When I log into NetReveal as "<user>" - ISP
@@ -49,12 +48,11 @@ Feature: Change Alert Status - Assign KA - Workflow 08
 
     Examples:
       | user                           |
-      | relationship_manager           |
-      | assistant_relationship_manager |
-      | general_manager                |
+      | assistant relationship manager |
+      | isp relationship manager       |
+      | isp general manager            |
 
 
-  @AML_ALERT_WORKFLOW_ACTION_08
   @AML_ALERT_WORKFLOW_ACTION_08_WITHOUT_PERMISSION
   Scenario Outline: Checking if Alert status change after Assign Key Action for user without permissions
     When I log into NetReveal as "<user>" - ISP
@@ -65,11 +63,11 @@ Feature: Change Alert Status - Assign KA - Workflow 08
     Then I assert that I am not able to select key action type: "Assign" for Alert
 
     Examples:
-      | user                    |
-      | aml_governance          |
-      | aml_governance2         |
-      | group_delegate          |
-      | reviewer                |
-      | aml_analyst             |
-      | quality_assurance       |
-      | quality_assurance_local |
+      | user                        |
+      | isp governance audit        |
+      | isp governance2             |
+      | isp delegate                |
+      | isp reviewer                |
+      | isp aml analyst             |
+      | isp quality assurance       |
+      | isp quality assurance local |

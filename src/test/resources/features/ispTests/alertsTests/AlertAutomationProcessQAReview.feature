@@ -5,15 +5,15 @@
 @NetRevealIsp
 @NetRevealIspAlerts
 @P3
+@AML_ALERT_WORKFLOW_ACTION_24
 
 Feature: Alert - Automation Cron Process - Workflow 24
 
   Background:
     Given I open NetReveal Environment
 
-  @AML_ALERT_WORKFLOW_ACTION_24
   @AML_ALERT_WORKFLOW_ACTION_24_WITH_PERMISSION
-  @ignore
+    @ignore
   Scenario Outline: Checking if alert can update status after automatic cron action for users with permissions
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
@@ -46,13 +46,12 @@ Feature: Alert - Automation Cron Process - Workflow 24
     Then I assert that warning with id "ISPEM-001" is displayed on Alert Details Page
 
     Examples:
-      | user        |
-      | admin       |
-      | aml_officer |
-      | aml_analyst |
+      | user            |
+      | admin           |
+      | isp aml officer |
+      | isp aml analyst |
 
 
-  @AML_ALERT_WORKFLOW_ACTION_24
   @AML_ALERT_WORKFLOW_ACTION_24_WITHOUT_PERMISSION
   Scenario Outline: Checking if alert can update status after automatic cron action for users without permissions
     When I log into NetReveal as "<user>" - ISP
@@ -67,16 +66,15 @@ Feature: Alert - Automation Cron Process - Workflow 24
     Then I assert that I am not able to select key action type: "Close as Non Suspicious" for Alert
 
     Examples:
-      | user                    |
-      | aml_governance          |
-      | aml_governance2         |
-      | group_delegate          |
-      | reviewer                |
-      | quality_assurance       |
-      | quality_assurance_local |
+      | user                        |
+      | isp governance audit        |
+      | isp governance2             |
+      | isp delegate                |
+      | isp reviewer                |
+      | isp quality assurance       |
+      | isp quality assurance local |
 
 
-  @AML_ALERT_WORKFLOW_ACTION_24
   @AML_ALERT_WORKFLOW_ACTION_24_WITHOUT_PERMISSION_BUSINESS_GROUP
   Scenario Outline: Checking if alert can update status after automatic cron action for users without permissions - business group
     When I log into NetReveal as "<user>" - ISP
@@ -91,6 +89,6 @@ Feature: Alert - Automation Cron Process - Workflow 24
 
     Examples:
       | user                           |
-      | relationship_manager           |
-      | assistant_relationship_manager |
-      | general_manager                |
+      | assistant relationship manager |
+      | isp relationship manager       |
+      | isp general manager            |
