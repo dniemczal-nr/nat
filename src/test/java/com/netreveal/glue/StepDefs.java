@@ -119,6 +119,8 @@ public class StepDefs {
     private InboxPage inboxPage;
     private LockManagerPage lockManagerPage;
     private LoginPage loginPage;
+    private LostEmailManagerPage lostEmailManagerPage;
+    private LostEmailManagerSearchAlertsPage lostEmailManagerSearchAlertsPage;
     private MainMenuPage mainMenuPage;
     private ManageQueuesPage manageQueuesPage;
     private ManageSubscribersPage manageSubscribersPage;
@@ -132,7 +134,9 @@ public class StepDefs {
     private MyTasksDailyViewPage myTasksDailyViewPage;
     private NotificationDetailsPage notificationDetailsPage;
     private ReloadMatchExclusionConfigurationPage reloadMatchExclusionConfigurationPage;
+    private RequestTransactionInfoWizardPage requestTransactionInfoWizardPage;
     private RolesPage rolesPage;
+    private RuleSetDetailsPage ruleSetDetailsPage;
     private SearchEimUserPage searchEimUserPage;
     private SendTestMessagePage sendTestMessagePage;
     private SentNotificationsPage sentNotificationsPage;
@@ -140,7 +144,9 @@ public class StepDefs {
     private SimpleSupport simpleSupport;
     private StandardListsPage standardListsPage;
     private TaskDetailsPage taskDetailsPage;
+    private TextNormalizationDataSourceRulesPage textNormalizationDataSourceRulesPage;
     private TransactionWorklistPage transactionWorklistPage;
+    private TextNormalizationWatchListRulesPage textNormalizationWatchListRulesPage;
     private TransactionWorklistPreferencesPage transactionWorklistPreferencesPage;
     private UserDetailsPage userDetailsPage;
     private UserGroupDetailsPage userGroupDetailsPage;
@@ -4498,5 +4504,282 @@ public class StepDefs {
     @Given("^Transaction with transaction id \"(.*)\" was successfully processed$")
     public void transactionWithTransactionIdWasSuccessfullyProcessed(String msgId) throws SQLException {
         assertThat(Queries.getBatchContentByTransactionId(msgId)).isNotEmpty();
+    }
+
+    @When("^I set Outcome to \"(.*)\" with comment \"(.*)\" and click Save button on Alert Details WLM SEPA screen$")
+    public void iSetOutcomeToWithCommentAndClickSaveButtonOnAlertDetailsWlmSepaScreen(String option, String text) {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        alertDetailsWlmSepaPage.setOutcome(option);
+        alertDetailsWlmSepaPage.fillCommentField(text);
+        alertDetailsWlmSepaPage.clickSaveButtonInOutcomeSection();
+    }
+
+    @When("^I fill fields in Compose Mail section on Request Transaction Info wizard screen$")
+    public void iFillFieldsInComposeMailSectionOnRequestTransactionInfoWizardScreen(DataTable dataTable) {
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setEimCreateEmail(dataTable.asMaps(String.class, String.class));
+        requestTransactionInfoWizardPage = RequestTransactionInfoWizardPage.initRequestTransactionInfoWizardPage();
+        requestTransactionInfoWizardPage.fillCreateEmailForm(simpleSupport.getEimCreateEmail());
+    }
+
+    @When("^I set Include Match Information to \"(.*)\" on Request Transaction Info wizard screen$")
+    public void iSetIncludeMatchInformationToOnRequestTransactionInfoWizardScreen(String option) {
+        requestTransactionInfoWizardPage = RequestTransactionInfoWizardPage.initRequestTransactionInfoWizardPage();
+        requestTransactionInfoWizardPage.setIncludeMatchInformation(option);
+    }
+
+    @When("^I check and save status for saved alert ID in database$")
+    public void iCheckAndSaveStatusForSavedAlertIdOnDatabase() throws Exception {
+        Queries queries = new Queries();
+        ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
+        scenarioDataContainer.putValue(
+                alertStatus, queries.getAlertsStatusByAlertIdentifier(scenarioDataContainer.getValue(alertId)));
+    }
+
+    @Then("^I assert that saved alert status is unchanged in database$")
+    public void iAssertThatSavedAlertStatusIsUnchangedInDatabase() throws Exception {
+        Queries queries = new Queries();
+        ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
+        assertThat(scenarioDataContainer.getValue(alertStatus))
+                .isEqualTo(queries.getAlertsStatusByAlertIdentifier(scenarioDataContainer.getValue(alertId)));
+    }
+
+    @Then("^I assert that \"(.*)\" dropdown does not contain any options on All Alerts screen$")
+    public void iAssertThatDropdownDoesNotContainAnyOptionsOnAllAlertsScreen(String dropdown) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.getDropdownOptions(dropdown)).isEmpty();
+    }
+
+    @Then("^I assert that \"(.*)\" dropdown contains only options: \"(.*)\" on All Alerts screen$")
+    public void iAssertThatDropdownContainsOnlyOptionsOnAllAlertsScreen(String dropdown, String options) {
+        Utils utils = new Utils();
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.getDropdownOptions(dropdown))
+                .containsExactlyElementsIn(utils.splitStringIntoListOfStrings(options, ", "));
+    }
+
+    @When("^I search for active alert ID in body of the emails without attachments and save it"
+            + " on Lost Email Manager screen$")
+    public void iSearchForActiveAlertIdInBodyOfTheEmailsWithoutAttachmentsAndSaveItOnLostEmailManagerScreen() {
+        lostEmailManagerPage = LostEmailManagerPage.initLostEmailManagerPage();
+        lostEmailManagerPage.saveActiveAlertIdOfFirstEmailWithoutAttachment();
+    }
+
+    @When("^I search for inactive alert ID in body of the emails without attachments and save it"
+            + " on Lost Email Manager screen$")
+    public void iSearchForInactiveAlertIdInBodyOfTheEmailsWithoutAttachmentsAndSaveItOnLostEmailManagerScreen() {
+        lostEmailManagerPage = LostEmailManagerPage.initLostEmailManagerPage();
+        lostEmailManagerPage.saveInactiveAlertIdOfFirstEmailWithoutAttachment();
+    }
+
+    @When("^I search for active alert ID in body of the emails with attachments and save it"
+            + " on Lost Email Manager screen$")
+    public void iSearchForActiveAlertIdInBodyOfTheEmailsWithAttachmentsAndSaveItOnLostEmailManagerScreen() {
+        lostEmailManagerPage = LostEmailManagerPage.initLostEmailManagerPage();
+        lostEmailManagerPage.saveActiveAlertIdOfFirstEmailWithAttachment();
+    }
+
+    @When("^I select saved email from Email Manager table on Lost Emails Manager screen$")
+    public void iSelectSavedEmailFromEmailManagerTableOnLostEmailsManagerScreen() throws Exception {
+        lostEmailManagerPage = LostEmailManagerPage.initLostEmailManagerPage();
+        lostEmailManagerPage.selectCheckboxForSavedEmailId(ScenarioDataContainer.getInstance().getValue(emailDate));
+    }
+
+    @When("^I search for an alert by previously stored alert identifier on Lost Emails Manager Search Alerts screen$")
+    public void iSearchForAnAlertByPreviouslyStoredAlertIdentifierOnLostEmailsManagerSearchAlertsScreen()
+            throws Exception {
+        lostEmailManagerSearchAlertsPage = LostEmailManagerSearchAlertsPage.initLostEmailManagerSearchAlertsPage();
+        lostEmailManagerSearchAlertsPage.searchForAnAlertByAlreadyStoredId();
+    }
+
+    @When("^I open first alert from search results list on Lost Emails Manager Search Alerts screen$")
+    public void iOpenFirstAlertFromSearchResultsListOnLostEmailsManagerSearchAlertsScreen() {
+        lostEmailManagerSearchAlertsPage = LostEmailManagerSearchAlertsPage.initLostEmailManagerSearchAlertsPage();
+        lostEmailManagerSearchAlertsPage.clickOnTheFirstVisibleAlertIdentifierInMatchingAlertsSection();
+    }
+
+    @Then("^I assert that email with saved email date is present on Alert Details screen$")
+    public void iAssertThatEmailWithSavedEmailDateIsPresentOnAlertDetailsScreen() throws Exception {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        assertThat(alertDetailsPage.getListOfEmailDates())
+                .contains(ScenarioDataContainer.getInstance().getValue(emailDate));
+    }
+
+    @When("^I assert that there are no email attachments on Alert Details screen$")
+    public void iAssertThatThereAreNoEmailAttachmentsOnAlertDetailsScreen() {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        assertThat(alertDetailsPage.areEmailAttachmentsPresent()).isFalse();
+    }
+
+    @Then("^I assert there is an audit log entry that contains comment \"(.*)\" on Alert Details screen$")
+    public void iAssertThereIsAnAuditLogEntryThatContainsCommentOnAlertDetailsScreen(String text) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        assertThat(alertDetailsPage.getCommentsFromAuditLogEntries()).contains(text);
+    }
+
+    @Then("^I assert that there are email attachments on Alert Details screen$")
+    public void iAssertThatThereAreEmailAttachmentsOnAlertDetailsScreen() {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        assertThat(alertDetailsPage.getAttachmentsList().size()).isGreaterThan(0);
+    }
+
+
+    @Then("^I assert that following columns are present on Lost Email Manager screen:$")
+    public void iAssertThatFollowingColumnsArePresentOnLostEmailManagerScreen(DataTable dataTable) {
+        lostEmailManagerPage = LostEmailManagerPage.initLostEmailManagerPage();
+        List<String> columns = dataTable.asList(String.class);
+        assertThat(lostEmailManagerPage.getListOfColumns()).containsExactlyElementsIn(columns);
+    }
+
+    @Then("^I assert that Email Body column contains button View as a hyperlink on Lost Emails Manager screen$")
+    public void iAssertThatEmailBodyColumnContainsButtonViewAsAHyperlinkOnLostEmailsManagerScreen() {
+        lostEmailManagerPage = LostEmailManagerPage.initLostEmailManagerPage();
+        assertThat(lostEmailManagerPage.doesEmailBodyColumnContainsHyperlink()).isTrue();
+    }
+
+    @Then("^I assert that Email Body column contains hyperlinks in Email URL column as a hyperlink"
+            + " on Lost Emails Manager screen$")
+    public void iAssertThatEmailBodyColumnContainsHyperlinksInEmailUrlColumnAsAHyperlinkOnLostEmailsManagerScreen() {
+        lostEmailManagerPage = LostEmailManagerPage.initLostEmailManagerPage();
+        assertThat(lostEmailManagerPage.isLinkVisible("Open email")).isTrue();
+    }
+
+    @When("^I maximize All Matches section on WLM SEPA Alert Details screen$")
+    public void iMaximizeAllMatchesSectionOnWlmSepaAlertDetailsScreen() {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        alertDetailsWlmSepaPage.maximizeSection("All Matches");
+    }
+
+    @When("^I select \"(.*)\" from Entity dropdown on Manage Queues screen$")
+    public void iSelectFromEntityDropdownOnManageQueuesScreen(String option) {
+        manageQueuesPage = ManageQueuesPage.initManageQueuesPage();
+        manageQueuesPage.selectOptionFromEntityDropdown(option);
+    }
+
+    @When("^I enter \"(.*)\" in the Queue Name field on Manage Queues screen$")
+    public void iEnterInTheQueueNameFieldOnManageQueuesScreen(String text) {
+        manageQueuesPage = ManageQueuesPage.initManageQueuesPage();
+        manageQueuesPage.enterTextInQueueNameField(text);
+    }
+
+    @Then("^I assert that Matching Queues section contains \"(.*)\" entry on Manage Queues screen$")
+    public void iAssertThatMatchingQueuesSectionContainsOneEntryOnManageQueuesScreen(int number) {
+        manageQueuesPage = ManageQueuesPage.initManageQueuesPage();
+        assertThat(manageQueuesPage.getListOfMatchingQueues().size()).isEqualTo(number);
+    }
+
+
+    @When("^I click on Queue Size hyperlink for first matching queue on Manage Queues screen$")
+    public void iClickOnQueueSizeHyperlinkForFirstMatchingQueueOnManageQueuesScreen() {
+        manageQueuesPage = ManageQueuesPage.initManageQueuesPage();
+        manageQueuesPage.clickOnQueueSizeHyperlinkForFirstMatch();
+    }
+
+    @Then("^I assert that first matching queue size is not equal to \"(.*)\" on Manage Queues screen$")
+    public void iAssertThatFirstMatchingQueueSizeIsNotEqualToOnManageQueuesScreen(int number) {
+        manageQueuesPage = ManageQueuesPage.initManageQueuesPage();
+        assertThat(manageQueuesPage.getSizeOfFirstMatchingQueue()).isNotEqualTo(number);
+    }
+
+    @When("^I save queue size from popup on Manage Queues screen$")
+    public void iSaveQueueSizeFromPopupOnManageQueuesScreen() {
+        manageQueuesPage = ManageQueuesPage.initManageQueuesPage();
+        manageQueuesPage.saveFirstQueueSize();
+    }
+
+    @Then("^I assert that first matching queue size is equal to saved queue size on Manage Queues screen$")
+    public void iAssertThatFirstMatchingQueueSizeIsEqualToSavedQueueSizeOnManageQueuesScreen() throws Exception {
+        manageQueuesPage = ManageQueuesPage.initManageQueuesPage();
+        assertThat(manageQueuesPage.getSizeOfFirstMatchingQueue()).isEqualTo(Integer.parseInt(
+                manageQueuesPage.scenarioDataContainer.getValue(queueSize)));
+    }
+
+    @When("^I close queue size popup on Manage Queues screen$")
+    public void iCloseQueueSizePopupOnManageQueuesScreen() {
+        manageQueuesPage = ManageQueuesPage.initManageQueuesPage();
+        manageQueuesPage.closeQueueSizePopup();
+    }
+
+    @When("^I save amount of Logged On Subscribers to queue on Manage Queues screen$")
+    public void iSaveAmountOfLoggedOnSubscribersToQueueOnManageQueuesScreen() {
+        manageQueuesPage = ManageQueuesPage.initManageQueuesPage();
+        manageQueuesPage.saveAmountOfSubscribers();
+    }
+
+    @When("^I search for user \"(.*)\" on Manage Subscribers screen$")
+    public void iSearchForUserOnManageSubscribersScreen(String credentials) {
+        manageSubscribersPage = ManageSubscribersPage.initManageSubscribersPage();
+        manageSubscribersPage.searchForUsersCredentials(credentials);
+    }
+
+    @When("^I sort ascending Queue Name column on Manage Subscribers screen$")
+    public void iSortAscendingQueueNameColumnOnManageSubscribersScreen() {
+        manageSubscribersPage = ManageSubscribersPage.initManageSubscribersPage();
+        manageSubscribersPage.sortQueueNameColumnAscending();
+    }
+
+    @When("^I select \"(.*)\" from Candidate Queues on Manage Subscribers screen$")
+    public void iSelectFromCandidateQueuesOnManageSubscribersScreen(String queueName) {
+        manageSubscribersPage = ManageSubscribersPage.initManageSubscribersPage();
+        manageSubscribersPage.selectQueueToSubscribe(queueName);
+    }
+
+    @Then("^I assert that queue \"(.*)\" is subscribed to user on Manage Subscribers screen$")
+    public void iAssertThatQueueIsSubscribedToUserOnManageSubscribersScreen(String queueName) {
+        manageSubscribersPage = ManageSubscribersPage.initManageSubscribersPage();
+        assertThat(manageSubscribersPage.getSubscriptions()).contains(queueName);
+    }
+
+    @When("^I click on first hyperlink in Matching Users section on Manage Subscribers screen$")
+    public void iClickOnFirstHyperlinkInMatchingUsersSectionOnManageSubscribersScreen() {
+        manageSubscribersPage = ManageSubscribersPage.initManageSubscribersPage();
+        manageSubscribersPage.clickFirstLinkFromMatchingUsersSection();
+    }
+
+    @Then("^I assert that Logged on Subscribers value is more by one than saved value on Manage Queues screen$")
+    public void iAssertThatLoggedOnSubscribersValueIsMoreByOneThanSavedValueOnManageQueuesScreen() throws Exception {
+        manageQueuesPage = ManageQueuesPage.initManageQueuesPage();
+        assertThat(manageQueuesPage.getAmountOfSubscribersForFirstMatchingQueue()).isEqualTo(
+                Integer.parseInt(manageQueuesPage.scenarioDataContainer.getValue(subscribersAmount)) + 1);
+    }
+
+    @Then("^I assert that first matching queue size is reduced by \"(.*)\" on Manage Queues screen$")
+    public void iAssertThatFirstMatchingQueueSizeIsReducedByOnManageQueuesScreen(int number) throws Exception {
+        manageQueuesPage = ManageQueuesPage.initManageQueuesPage();
+        assertThat(manageQueuesPage.getSizeOfFirstMatchingQueue()).isEqualTo(
+                Integer.parseInt(manageQueuesPage.scenarioDataContainer.getValue(queueSize)) - number);
+    }
+
+    @When("^I select \"(.*)\" from Watch List dropdown and submit on Text Normalization Watch List Rules screen$")
+    public void iSelectFromWatchListDropdownAndSubmitOnTextNormalizationWatchListRulesScreen(String option) {
+        textNormalizationWatchListRulesPage =
+                TextNormalizationWatchListRulesPage.initTextNormalizationWatchListRulesPage();
+        textNormalizationWatchListRulesPage.selectOptionFromWatchListDropdownAndSubmit(option);
+    }
+
+    @When("^I select \"(.*)\" from Select Data Source dropdown on Text Normalization Data Source Rules screen$")
+    public void iSelectFromSelectDataSourceDropdownOnTextNormalizationDataSourceRulesScreen(String option)  {
+        textNormalizationDataSourceRulesPage =
+                TextNormalizationDataSourceRulesPage.initTextNormalizationDataSourceRulesPage();
+        textNormalizationDataSourceRulesPage.selectOptionFromSelectDataSourceDropdown(option);
+
+    }
+
+    @When("^I select \"(.*)\" from Domain dropdown on Rule Set Details screen$")
+    public void iSelectFromDomainDropdownOnRuleSetDetailsScreen(String option) {
+        ruleSetDetailsPage = RuleSetDetailsPage.initRuleSetDetailsPage();
+        ruleSetDetailsPage.selectOptionFromDomainDropdown(option);
+    }
+
+    @Then("^I assert that Rule Name field is editable in Normalization Rules section on Rule Set Details screen$")
+    public void iAssertThatRuleNameFieldIsEditableInNormalizationRulesSectionOnRuleSetDetailsScreen() {
+        ruleSetDetailsPage = RuleSetDetailsPage.initRuleSetDetailsPage();
+        assertThat(ruleSetDetailsPage.isRuleNameFieldClickable()).isTrue();
+    }
+
+    @Then("^I assert that checkbox is present in a Normalization Rules table row on Rule Set Details screen$")
+    public void iAssertThatCheckboxIsPresentInANormalizationRulesTableRowOnRuleSetDetailsScreen() {
+        ruleSetDetailsPage = RuleSetDetailsPage.initRuleSetDetailsPage();
+        assertThat(ruleSetDetailsPage.isCheckboxPresentInNormalizationRulesTable()).isTrue();
     }
 }

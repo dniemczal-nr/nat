@@ -53,6 +53,15 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
             + "/ul/li/a[@title = 'Minimise']")
     private WebElement allMatchesSectionMinimiseButton;
 
+    @FindBy(xpath = "//select[contains(@id, 'AllMatchesOutcome')]")
+    private WebElement outcomeDropdown;
+
+    @FindBy(xpath = "//textarea[contains(@id, 'Comment')]")
+    private WebElement commentField;
+
+    @FindBy(xpath = "//span[contains(@id, 'AllMatchesOutcome_Save')]")
+    private WebElement saveButtonFromOutcomeSectiton;
+
     @FindBy(xpath = "//div[contains(@id, 'outerSection') and contains(@id, 'CompleteSWIFTMessage')]")
     private WebElement completeSwiftmessageSection;
 
@@ -73,9 +82,6 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
 
     @FindBy(xpath = "//span[contains(@id,\"AllMatches\")][text()=\"Outcome\"]")
     private WebElement outcomeButton;
-
-    @FindBy(xpath = "//select[@name =\"MATCH_OUTCOME\"]")
-    private WebElement outcomeDropdown;
 
     @FindBy(xpath = "//span[contains(@id,\"AllMatches\")][text()=\"Save\"]")
     private WebElement outcomeSaveButton;
@@ -206,6 +212,11 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
         waits.waitForElementToBeClickableAndClick(outcomeSaveButton);
     }
 
+    public void setOutcome(String option) {
+        waits.waitForElementToBeClickable(outcomeDropdown);
+        utils.selectElementByVisibleText(outcomeDropdown, option);
+    }
+
     @Override
     public void pickWatchlistEntry(int rowNumber) {
         waits.waitForElementVisibility(allMatchesTableBody);
@@ -246,6 +257,15 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
     private List<WebElement> getHighlightedRowsFromParsedFields() {
         waits.waitForElementVisibility(parsedFieldsTable);
         return parsedFieldsTable.findElements(By.xpath(".//tr[td/span[contains(@class, 'H')]]"));
+    }
+
+    public void fillCommentField(String text) {
+        waits.waitForElementToBeClickable(commentField);
+        utils.fillTextField(commentField, text);
+    }
+
+    public void clickSaveButtonInOutcomeSection() {
+        waits.waitForElementToBeClickableAndClick(saveButtonFromOutcomeSectiton);
     }
 
     public List<String> getHighlightedAllMatches() {

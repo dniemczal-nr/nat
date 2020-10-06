@@ -733,4 +733,15 @@ public class Utils extends BasePage<Utils> {
         filter.sendKeys(filterValue);
         waitForTableProcessingToFinish();
     }
+
+    public List<String> splitStringIntoListOfStrings(String stringToSplit, String regex) {
+        return new ArrayList<>(Arrays.asList(stringToSplit.split(regex)));
+    }
+
+    public boolean isButtonEnabledAndDisplayed(String label) {
+        By xpath = By.xpath("//span[text()='" + label + "'] | //span/img[@alt = '" + label + "']");
+        WebElement button = driver.findElement(xpath);
+        boolean isNotDisabled = !button.getAttribute("class").contains("disabled");
+        return button.isEnabled() && button.isDisplayed() && isNotDisabled;
+    }
 }

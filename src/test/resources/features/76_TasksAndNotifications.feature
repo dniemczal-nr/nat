@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@76-15-h-negative" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=iedc1nkmdevv0732 -Dheadless=true -Dresolution=1920x1080
+#mvn clean verify -Dtags="@76-15-h-negative" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=IEDC1NKMDEVV0732 -Dheadless=true -Dresolution=1920x1080
 #mvn clean verify -Dtags="@YY-6" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.247 -Dheadless=true -Dthreads=2
 #mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@XX-11" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.247
 
@@ -134,16 +134,16 @@ Feature: 76 Tasks and notifications new features
       | qa_tasks_l3_supervisor_3_pl | L3 Awaiting Advice      | Today 23:59:00 | qa_ta%l3 fraud_investigator_3_pl | qa_tasks_l3 fraud_investigator_3_pl | Delegated task 8 PL L3 Awaiting Advice      | Nordea Bank Poland    |
       | qa_tasks_l3_supervisor_3_pl | L3 Advice Received      | Today 23:59:00 | qa_ta%l3 fraud_investigator_3_pl | qa_tasks_l3 fraud_investigator_3_pl | Delegated task 9 PL L3 Advice Received      | Nordea Bank Poland    |
       | qa_tasks_l3_supervisor_3_pl | L3 Review Requested     | Today 23:59:00 | qa_ta%l3 fraud_investigator_3_pl | qa_tasks_l3 fraud_investigator_3_pl | Delegated task 10 PL L3 Review Requested    | Nordea Bank Poland    |
-      | qa_tasks_l2_supervisor_3_de | L2 Pending              | Today 23:59:00 | qa_ta%l2 investigator_3_de       | qa_tasks_l2 investigator_3_de       | Delegated task 1 DE L2 Pending              | Nordea Bank Frankfurt |
-      | qa_tasks_l2_supervisor_3_de | L2 Awaiting Information | Today 23:59:00 | qa_ta%l2 investigator_3_de       | qa_tasks_l2 investigator_3_de       | Delegated task 2 DE L2 Awaiting Information | Nordea Bank Frankfurt |
-      | qa_tasks_l2_supervisor_3_de | L2 Information Received | Today 23:59:00 | qa_ta%l2 investigator_3_de       | qa_tasks_l2 investigator_3_de       | Delegated task 3 DE L2 Information Received | Nordea Bank Frankfurt |
-      | qa_tasks_l2_supervisor_3_de | L2 Review Requested     | Today 23:59:00 | qa_ta%l2 investigator_3_de       | qa_tasks_l2 investigator_3_de       | Delegated task 4 DE L2 Review Requested     | Nordea Bank Frankfurt |
-      | qa_tasks_l3_supervisor_3_de | L3 Pending              | Today 23:59:00 | qa_ta%l3 fraud_investigator_3_de | qa_tasks_l3 fraud_investigator_3_de | Delegated task 5 DE L3 Pending              | Nordea Bank Frankfurt |
-      | qa_tasks_l3_supervisor_3_de | L3 Awaiting Information | Today 23:59:00 | qa_ta%l3 fraud_investigator_3_de | qa_tasks_l3 fraud_investigator_3_de | Delegated task 6 DE L3 Awaiting Information | Nordea Bank Frankfurt |
-      | qa_tasks_l3_supervisor_3_de | L3 Information Received | Today 23:59:00 | qa_ta%l3 fraud_investigator_3_de | qa_tasks_l3 fraud_investigator_3_de | Delegated task 7 DE L3 Information Received | Nordea Bank Frankfurt |
-      | qa_tasks_l3_supervisor_3_de | L3 Awaiting Advice      | Today 23:59:00 | qa_ta%l3 fraud_investigator_3_de | qa_tasks_l3 fraud_investigator_3_de | Delegated task 8 DE L3 Awaiting Advice      | Nordea Bank Frankfurt |
-      | qa_tasks_l3_supervisor_3_de | L3 Advice Received      | Today 23:59:00 | qa_ta%l3 fraud_investigator_3_de | qa_tasks_l3 fraud_investigator_3_de | Delegated task 9 DE L3 Advice Received      | Nordea Bank Frankfurt |
-      | qa_tasks_l3_supervisor_3_de | L3 Review Requested     | Today 23:59:00 | qa_ta%l3 fraud_investigator_3_de | qa_tasks_l3 fraud_investigator_3_de | Delegated task 10 DE L3 Review Requested    | Nordea Bank Frankfurt |
+      | qa_tasks_l2_supervisor_3_se | L2 Pending              | Today 23:59:00 | qa_ta%l2 investigator_3_se       | qa_tasks_l2 investigator_3_se       | Delegated task 1 DE L2 Pending              | Nordea Bank Frankfurt |
+      | qa_tasks_l2_supervisor_3_se | L2 Awaiting Information | Today 23:59:00 | qa_ta%l2 investigator_3_se       | qa_tasks_l2 investigator_3_se       | Delegated task 2 DE L2 Awaiting Information | Nordea Bank Frankfurt |
+      | qa_tasks_l2_supervisor_3_se | L2 Information Received | Today 23:59:00 | qa_ta%l2 investigator_3_se       | qa_tasks_l2 investigator_3_se       | Delegated task 3 DE L2 Information Received | Nordea Bank Frankfurt |
+      | qa_tasks_l2_supervisor_3_se | L2 Review Requested     | Today 23:59:00 | qa_ta%l2 investigator_3_se       | qa_tasks_l2 investigator_3_se       | Delegated task 4 DE L2 Review Requested     | Nordea Bank Frankfurt |
+      | qa_tasks_l3_supervisor_3_se | L3 Pending              | Today 23:59:00 | qa_ta%l3 fraud_investigator_3_se | qa_tasks_l3 fraud_investigator_3_se | Delegated task 5 DE L3 Pending              | Nordea Bank Frankfurt |
+      | qa_tasks_l3_supervisor_3_se | L3 Awaiting Information | Today 23:59:00 | qa_ta%l3 fraud_investigator_3_se | qa_tasks_l3 fraud_investigator_3_se | Delegated task 6 DE L3 Awaiting Information | Nordea Bank Frankfurt |
+      | qa_tasks_l3_supervisor_3_se | L3 Information Received | Today 23:59:00 | qa_ta%l3 fraud_investigator_3_se | qa_tasks_l3 fraud_investigator_3_se | Delegated task 7 DE L3 Information Received | Nordea Bank Frankfurt |
+      | qa_tasks_l3_supervisor_3_se | L3 Awaiting Advice      | Today 23:59:00 | qa_ta%l3 fraud_investigator_3_se | qa_tasks_l3 fraud_investigator_3_se | Delegated task 8 DE L3 Awaiting Advice      | Nordea Bank Frankfurt |
+      | qa_tasks_l3_supervisor_3_se | L3 Advice Received      | Today 23:59:00 | qa_ta%l3 fraud_investigator_3_se | qa_tasks_l3 fraud_investigator_3_se | Delegated task 9 DE L3 Advice Received      | Nordea Bank Frankfurt |
+      | qa_tasks_l3_supervisor_3_se | L3 Review Requested     | Today 23:59:00 | qa_ta%l3 fraud_investigator_3_se | qa_tasks_l3 fraud_investigator_3_se | Delegated task 10 DE L3 Review Requested    | Nordea Bank Frankfurt |
 
   @76-3
   @Tasks
@@ -420,15 +420,15 @@ Feature: 76 Tasks and notifications new features
     Then I assert that screen ID of the page contains: "Task_DailyView"
     When I click on New Task button on My Tasks Daily View screen
     And I enter Description, Due Date Time and I set Reminder and submit on Create New Task screen:
-      | Description   | Reminder test 15 minutes Test 2 |
-      | Due Date Time | Today Now+15m05s                |
-      | Reminder      | 15 minutes                      |
+      | Description   | Reminder test 15 minutes |
+      | Due Date Time | Today Now+15m05s         |
+      | Reminder      | 15 minutes               |
     Then I assert that workflow action is completed successfully on Common NetReveal screen
     When I am on Main Menu
     And I open menu item: "My Work->My Notifications->Inbox"
     And I wait here for until new minute starts on Common NetReveal screen
     And I refresh page
-    Then I assert that there is notification with title "Reminder test 15 minutes Test 2" on My Notifications screen
+    Then I assert that there is notification with title "Reminder test 15 minutes" on My Notifications screen
     And I am on Main Menu
     And I log out
 
@@ -545,16 +545,16 @@ Feature: 76 Tasks and notifications new features
     And I log out
     Examples:
       | User                                | Alert Status            | Credentials                      | Credentials 2                               | Description                          | Label            |
-      | qa_notifications_l2_supervisor_3_pl | L2 Pending              | %tif% l2_investigator_3_pl       | qa_notifications l2_investigator_3_pl       | L2 Pending notification              | L2 Notifications |
-      | qa_notifications_l2_supervisor_3_pl | L2 Awaiting Information | %tif% l2_investigator_3_pl       | qa_notifications l2_investigator_3_pl       | L2 Awaiting Information notification | L2 Notifications |
-      | qa_notifications_l2_supervisor_3_pl | L2 Information Received | %tif% l2_investigator_3_pl       | qa_notifications l2_investigator_3_pl       | L2 Information Received notification | L2 Notifications |
-      | qa_notifications_l2_supervisor_3_pl | L2 Review Requested     | %tif% l2_investigator_3_pl       | qa_notifications l2_investigator_3_pl       | L2 Review Requested notification     | L2 Notifications |
-      | qa_notifications_l3_supervisor_3_pl | L3 Pending              | %tif% l3_fraud_investigator_3_pl | qa_notifications l3_fraud_investigator_3_pl | L3 Pending notification              | L3 Notifications |
-      | qa_notifications_l3_supervisor_3_pl | L3 Awaiting Information | %tif% l3_fraud_investigator_3_pl | qa_notifications l3_fraud_investigator_3_pl | L3 Awaiting Information notification | L3 Notifications |
-      | qa_notifications_l3_supervisor_3_pl | L3 Information Received | %tif% l3_fraud_investigator_3_pl | qa_notifications l3_fraud_investigator_3_pl | L3 Information Received notification | L3 Notifications |
-      | qa_notifications_l3_supervisor_3_pl | L3 Awaiting Advice      | %tif% l3_fraud_investigator_3_pl | qa_notifications l3_fraud_investigator_3_pl | L3 Awaiting Advice notification      | L3 Notifications |
-      | qa_notifications_l3_supervisor_3_pl | L3 Advice Received      | %tif% l3_fraud_investigator_3_pl | qa_notifications l3_fraud_investigator_3_pl | L3 Advice Received notification      | L3 Notifications |
-      | qa_notifications_l3_supervisor_3_pl | L3 Review Requested     | %tif% l3_fraud_investigator_3_pl | qa_notifications l3_fraud_investigator_3_pl | L3 Review Requested notification     | L3 Notifications |
+      | qa_notifications_l2_supervisor_3_no | L2 Pending              | %tif% l2_investigator_3_no       | qa_notifications l2_investigator_3_no       | L2 Pending notification              | L2 Notifications |
+      | qa_notifications_l2_supervisor_3_no | L2 Awaiting Information | %tif% l2_investigator_3_no       | qa_notifications l2_investigator_3_no       | L2 Awaiting Information notification | L2 Notifications |
+      | qa_notifications_l2_supervisor_3_no | L2 Information Received | %tif% l2_investigator_3_no       | qa_notifications l2_investigator_3_no       | L2 Information Received notification | L2 Notifications |
+      | qa_notifications_l2_supervisor_3_no | L2 Review Requested     | %tif% l2_investigator_3_no       | qa_notifications l2_investigator_3_no       | L2 Review Requested notification     | L2 Notifications |
+      | qa_notifications_l3_supervisor_3_no | L3 Pending              | %tif% l3_fraud_investigator_3_no | qa_notifications l3_fraud_investigator_3_no | L3 Pending notification              | L3 Notifications |
+      | qa_notifications_l3_supervisor_3_no | L3 Awaiting Information | %tif% l3_fraud_investigator_3_no | qa_notifications l3_fraud_investigator_3_no | L3 Awaiting Information notification | L3 Notifications |
+      | qa_notifications_l3_supervisor_3_no | L3 Information Received | %tif% l3_fraud_investigator_3_no | qa_notifications l3_fraud_investigator_3_no | L3 Information Received notification | L3 Notifications |
+      | qa_notifications_l3_supervisor_3_no | L3 Awaiting Advice      | %tif% l3_fraud_investigator_3_no | qa_notifications l3_fraud_investigator_3_no | L3 Awaiting Advice notification      | L3 Notifications |
+      | qa_notifications_l3_supervisor_3_no | L3 Advice Received      | %tif% l3_fraud_investigator_3_no | qa_notifications l3_fraud_investigator_3_no | L3 Advice Received notification      | L3 Notifications |
+      | qa_notifications_l3_supervisor_3_no | L3 Review Requested     | %tif% l3_fraud_investigator_3_no | qa_notifications l3_fraud_investigator_3_no | L3 Review Requested notification     | L3 Notifications |
 
   @76-13
   @Notifications
@@ -570,16 +570,16 @@ Feature: 76 Tasks and notifications new features
     And I log out
     Examples:
       | User                                | Tab              | Text                                 |
-      | qa_notifications_l2_supervisor_3_pl | L2 Notifications | L2 Pending notification              |
-      | qa_notifications_l2_supervisor_3_pl | L2 Notifications | L2 Awaiting Information notification |
-      | qa_notifications_l2_supervisor_3_pl | L2 Notifications | L2 Information Received notification |
-      | qa_notifications_l2_supervisor_3_pl | L2 Notifications | L2 Review Requested notification     |
-      | qa_notifications_l3_supervisor_3_pl | L3 Notifications | L3 Pending notification              |
-      | qa_notifications_l3_supervisor_3_pl | L3 Notifications | L3 Awaiting Information notification |
-      | qa_notifications_l3_supervisor_3_pl | L3 Notifications | L3 Information Received notification |
-      | qa_notifications_l3_supervisor_3_pl | L3 Notifications | L3 Awaiting Advice notification      |
-      | qa_notifications_l3_supervisor_3_pl | L3 Notifications | L3 Advice Received notification      |
-      | qa_notifications_l3_supervisor_3_pl | L3 Notifications | L3 Review Requested notification     |
+      | qa_notifications_l2_supervisor_3_no | L2 Notifications | L2 Pending notification              |
+      | qa_notifications_l2_supervisor_3_no | L2 Notifications | L2 Awaiting Information notification |
+      | qa_notifications_l2_supervisor_3_no | L2 Notifications | L2 Information Received notification |
+      | qa_notifications_l2_supervisor_3_no | L2 Notifications | L2 Review Requested notification     |
+      | qa_notifications_l3_supervisor_3_no | L3 Notifications | L3 Pending notification              |
+      | qa_notifications_l3_supervisor_3_no | L3 Notifications | L3 Awaiting Information notification |
+      | qa_notifications_l3_supervisor_3_no | L3 Notifications | L3 Information Received notification |
+      | qa_notifications_l3_supervisor_3_no | L3 Notifications | L3 Awaiting Advice notification      |
+      | qa_notifications_l3_supervisor_3_no | L3 Notifications | L3 Advice Received notification      |
+      | qa_notifications_l3_supervisor_3_no | L3 Notifications | L3 Review Requested notification     |
 
   @76-14-h
   @helper
@@ -593,16 +593,16 @@ Feature: 76 Tasks and notifications new features
     And I log out
     Examples:
       | User                                        | Notification Status | Text                                 |
-      | qa_notifications_l2_investigator_3_pl       | Read                | L2 Pending notification              |
-      | qa_notifications_l2_investigator_3_pl       | Read                | L2 Awaiting Information notification |
-      | qa_notifications_l2_investigator_3_pl       | Read                | L2 Information Received notification |
-      | qa_notifications_l2_investigator_3_pl       | Read                | L2 Review Requested notification     |
-      | qa_notifications_l3_fraud_investigator_3_pl | Read                | L3 Pending notification              |
-      | qa_notifications_l3_fraud_investigator_3_pl | Read                | L3 Awaiting Information notification |
-      | qa_notifications_l3_fraud_investigator_3_pl | Read                | L3 Information Received notification |
-      | qa_notifications_l3_fraud_investigator_3_pl | Read                | L3 Awaiting Advice notification      |
-      | qa_notifications_l3_fraud_investigator_3_pl | Read                | L3 Advice Received notification      |
-      | qa_notifications_l3_fraud_investigator_3_pl | Read                | L3 Review Requested notification     |
+      | qa_notifications_l2_investigator_3_no       | Read                | L2 Pending notification              |
+      | qa_notifications_l2_investigator_3_no       | Read                | L2 Awaiting Information notification |
+      | qa_notifications_l2_investigator_3_no       | Read                | L2 Information Received notification |
+      | qa_notifications_l2_investigator_3_no       | Read                | L2 Review Requested notification     |
+      | qa_notifications_l3_fraud_investigator_3_no | Read                | L3 Pending notification              |
+      | qa_notifications_l3_fraud_investigator_3_no | Read                | L3 Awaiting Information notification |
+      | qa_notifications_l3_fraud_investigator_3_no | Read                | L3 Information Received notification |
+      | qa_notifications_l3_fraud_investigator_3_no | Read                | L3 Awaiting Advice notification      |
+      | qa_notifications_l3_fraud_investigator_3_no | Read                | L3 Advice Received notification      |
+      | qa_notifications_l3_fraud_investigator_3_no | Read                | L3 Review Requested notification     |
 
   @76-14
   @Notifications
@@ -617,15 +617,15 @@ Feature: 76 Tasks and notifications new features
     And I log out
     Examples:
       | User                                | Tab              | Text                                 |
-      | qa_notifications_l2_supervisor_3_pl | L2 Notifications | L2 Pending notification              |
-      | qa_notifications_l2_supervisor_3_pl | L2 Notifications | L2 Awaiting Information notification |
-      | qa_notifications_l2_supervisor_3_pl | L2 Notifications | L2 Information Received notification |
-      | qa_notifications_l2_supervisor_3_pl | L2 Notifications | L2 Review Requested notification     |
-      | qa_notifications_l3_supervisor_3_pl | L3 Notifications | L3 Pending notification              |
-      | qa_notifications_l3_supervisor_3_pl | L3 Notifications | L3 Awaiting Information notification |
-      | qa_notifications_l3_supervisor_3_pl | L3 Notifications | L3 Information Received notification |
-      | qa_notifications_l3_supervisor_3_pl | L3 Notifications | L3 Awaiting Advice notification      |
-      | qa_notifications_l3_supervisor_3_pl | L3 Notifications | L3 Advice Received notification      |
+      | qa_notifications_l2_supervisor_3_no | L2 Notifications | L2 Pending notification              |
+      | qa_notifications_l2_supervisor_3_no | L2 Notifications | L2 Awaiting Information notification |
+      | qa_notifications_l2_supervisor_3_no | L2 Notifications | L2 Information Received notification |
+      | qa_notifications_l2_supervisor_3_no | L2 Notifications | L2 Review Requested notification     |
+      | qa_notifications_l3_supervisor_3_no | L3 Notifications | L3 Pending notification              |
+      | qa_notifications_l3_supervisor_3_no | L3 Notifications | L3 Awaiting Information notification |
+      | qa_notifications_l3_supervisor_3_no | L3 Notifications | L3 Information Received notification |
+      | qa_notifications_l3_supervisor_3_no | L3 Notifications | L3 Awaiting Advice notification      |
+      | qa_notifications_l3_supervisor_3_no | L3 Notifications | L3 Advice Received notification      |
 
   @76-15-h-negative
   @helper
@@ -665,16 +665,16 @@ Feature: 76 Tasks and notifications new features
     And I log out
     Examples:
       | User                        | Alert Status            | Credentials                     | Credentials 2                       | Description                                      |
-      | qa_tasks_l2_supervisor_3_de | L2 Pending              | %tas%l2_investigator_3_de       | qa_tasks_l2 investigator_3_de       | L2 Pending notification DE                       |
-      | qa_tasks_l2_supervisor_3_de | L2 Awaiting Information | %tas%l2_investigator_3_de       | qa_tasks_l2 investigator_3_de       | L2 Awaiting Information notification DE Negative |
-      | qa_tasks_l2_supervisor_3_de | L2 Information Received | %tas%l2_investigator_3_de       | qa_tasks_l2 investigator_3_de       | L2 Information Received notification DE Negative |
-      | qa_tasks_l2_supervisor_3_de | L2 Review Requested     | %tas%l2_investigator_3_de       | qa_tasks_l2 investigator_3_de       | L2 Review Requested notification DE Negative     |
-      | qa_tasks_l3_supervisor_3_de | L3 Pending              | %tas%l3_fraud_investigator_3_de | qa_tasks_l3 fraud_investigator_3_de | L3 Pending notification DE Negative              |
-      | qa_tasks_l3_supervisor_3_de | L3 Awaiting Information | %tas%l3_fraud_investigator_3_de | qa_tasks_l3 fraud_investigator_3_de | L3 Awaiting Information notification DE Negative |
-      | qa_tasks_l3_supervisor_3_de | L3 Information Received | %tas%l3_fraud_investigator_3_de | qa_tasks_l3 fraud_investigator_3_de | L3 Information Received notification DE Negative |
-      | qa_tasks_l3_supervisor_3_de | L3 Awaiting Advice      | %tas%l3_fraud_investigator_3_de | qa_tasks_l3 fraud_investigator_3_de | L3 Awaiting Advice notification DE Negative      |
-      | qa_tasks_l3_supervisor_3_de | L3 Advice Received      | %tas%l3_fraud_investigator_3_de | qa_tasks_l3 fraud_investigator_3_de | L3 Advice Received notification DE Negative      |
-      | qa_tasks_l3_supervisor_3_de | L3 Review Requested     | %tas%l3_fraud_investigator_3_de | qa_tasks_l3 fraud_investigator_3_de | L3 Review Requested notification DE Negative     |
+      | qa_tasks_l2_supervisor_3_se | L2 Pending              | %tas%l2_investigator_3_se       | qa_tasks_l2 investigator_3_se       | L2 Pending notification DE                       |
+      | qa_tasks_l2_supervisor_3_se | L2 Awaiting Information | %tas%l2_investigator_3_se       | qa_tasks_l2 investigator_3_se       | L2 Awaiting Information notification DE Negative |
+      | qa_tasks_l2_supervisor_3_se | L2 Information Received | %tas%l2_investigator_3_se       | qa_tasks_l2 investigator_3_se       | L2 Information Received notification DE Negative |
+      | qa_tasks_l2_supervisor_3_se | L2 Review Requested     | %tas%l2_investigator_3_se       | qa_tasks_l2 investigator_3_se       | L2 Review Requested notification DE Negative     |
+      | qa_tasks_l3_supervisor_3_se | L3 Pending              | %tas%l3_fraud_investigator_3_se | qa_tasks_l3 fraud_investigator_3_se | L3 Pending notification DE Negative              |
+      | qa_tasks_l3_supervisor_3_se | L3 Awaiting Information | %tas%l3_fraud_investigator_3_se | qa_tasks_l3 fraud_investigator_3_se | L3 Awaiting Information notification DE Negative |
+      | qa_tasks_l3_supervisor_3_se | L3 Information Received | %tas%l3_fraud_investigator_3_se | qa_tasks_l3 fraud_investigator_3_se | L3 Information Received notification DE Negative |
+      | qa_tasks_l3_supervisor_3_se | L3 Awaiting Advice      | %tas%l3_fraud_investigator_3_se | qa_tasks_l3 fraud_investigator_3_se | L3 Awaiting Advice notification DE Negative      |
+      | qa_tasks_l3_supervisor_3_se | L3 Advice Received      | %tas%l3_fraud_investigator_3_se | qa_tasks_l3 fraud_investigator_3_se | L3 Advice Received notification DE Negative      |
+      | qa_tasks_l3_supervisor_3_se | L3 Review Requested     | %tas%l3_fraud_investigator_3_se | qa_tasks_l3 fraud_investigator_3_se | L3 Review Requested notification DE Negative     |
 
   @76-15
   @Negative
@@ -689,15 +689,15 @@ Feature: 76 Tasks and notifications new features
     And I log out
     Examples:
       | User                                | Tab              | Text                                             |
-      | qa_notifications_l2_supervisor_3_pl | L2 Notifications | L2 Pending notification DE Negative              |
-      | qa_notifications_l2_supervisor_3_pl | L2 Notifications | L2 Awaiting Information notification DE Negative |
-      | qa_notifications_l2_supervisor_3_pl | L2 Notifications | L2 Information Received notification DE Negative |
-      | qa_notifications_l2_supervisor_3_pl | L2 Notifications | L2 Review Requested notification DE Negative     |
-      | qa_notifications_l3_supervisor_3_pl | L3 Notifications | L3 Pending notification DE Negative              |
-      | qa_notifications_l3_supervisor_3_pl | L3 Notifications | L3 Awaiting Information notification DE Negative |
-      | qa_notifications_l3_supervisor_3_pl | L3 Notifications | L3 Information Received notification DE Negative |
-      | qa_notifications_l3_supervisor_3_pl | L3 Notifications | L3 Awaiting Advice notification DE Negative      |
-      | qa_notifications_l3_supervisor_3_pl | L3 Notifications | L3 Advice Received notification DE Negative      |
+      | qa_notifications_l2_supervisor_3_no | L2 Notifications | L2 Pending notification DE Negative              |
+      | qa_notifications_l2_supervisor_3_no | L2 Notifications | L2 Awaiting Information notification DE Negative |
+      | qa_notifications_l2_supervisor_3_no | L2 Notifications | L2 Information Received notification DE Negative |
+      | qa_notifications_l2_supervisor_3_no | L2 Notifications | L2 Review Requested notification DE Negative     |
+      | qa_notifications_l3_supervisor_3_no | L3 Notifications | L3 Pending notification DE Negative              |
+      | qa_notifications_l3_supervisor_3_no | L3 Notifications | L3 Awaiting Information notification DE Negative |
+      | qa_notifications_l3_supervisor_3_no | L3 Notifications | L3 Information Received notification DE Negative |
+      | qa_notifications_l3_supervisor_3_no | L3 Notifications | L3 Awaiting Advice notification DE Negative      |
+      | qa_notifications_l3_supervisor_3_no | L3 Notifications | L3 Advice Received notification DE Negative      |
 
   @76-16
   @Notifications
@@ -720,8 +720,8 @@ Feature: 76 Tasks and notifications new features
     And I log out
     Examples:
       | User                                | User2                                       | Label            |
-      | qa_notifications_l2_supervisor_3_pl | qa_notifications_l2_investigator_3_pl       | L2 Notifications |
-      | qa_notifications_l3_supervisor_3_pl | qa_notifications_l3_fraud_investigator_3_pl | L3 Notifications |
+      | qa_notifications_l2_supervisor_3_no | qa_notifications_l2_investigator_3_no       | L2 Notifications |
+      | qa_notifications_l3_supervisor_3_no | qa_notifications_l3_fraud_investigator_3_no | L3 Notifications |
 
   @76-17
   @Notifications
@@ -744,8 +744,8 @@ Feature: 76 Tasks and notifications new features
     And I log out
     Examples:
       | User                                | User2                                       | Label            |
-      | qa_notifications_l2_supervisor_3_pl | qa_notifications_l2_investigator_3_pl       | L2 Notifications |
-      | qa_notifications_l3_supervisor_3_pl | qa_notifications_l3_fraud_investigator_3_pl | L3 Notifications |
+      | qa_notifications_l2_supervisor_3_no | qa_notifications_l2_investigator_3_no       | L2 Notifications |
+      | qa_notifications_l3_supervisor_3_no | qa_notifications_l3_fraud_investigator_3_no | L3 Notifications |
 
   @76-18-h
   @Notifications
@@ -925,3 +925,27 @@ Feature: 76 Tasks and notifications new features
       | qa_tasks_l3_fraud_investigator_1    | L3 Tasks | L3 Notifications |
       | qa_tasks_l3_sanction_trainee_1      | L3 Tasks | L3 Notifications |
       | qa_tasks_l3_fraud_trainee_1         | L3 Tasks | L3 Notifications |
+
+  @76-23
+  @EBE000320-2384
+  @Notifications
+  @Positive
+  @HomePage
+  Scenario: Check if received notifications are also displayed on Home Page in 'Latest Notifications' tab
+    When I log into NetReveal as "qa_tasks_l2_supervisor_3_se"
+    Then I assert that screen ID of the page contains: "HomePage"
+    When I click on "My Notifications" button from toolbar on Home Page screen
+    Then I assert that screen ID of the page contains: "MyNotifications"
+    When I click on "Send Notification" button on My Notifications screen
+    Then I assert that screen ID of the page contains: "SelectUserGroup"
+    When I search for "qa_tasks_l2 supervisor_3_se" Name in Find User section on EIM Search User screen
+    And I choose first matched user on EIM Search User screen
+    Then I assert that screen ID of the page contains: "Notification_New"
+    When I enter "test for displaying notifications" in notification field and click Send button on EIM Notifications New screen
+    Then I assert that workflow action is completed successfully on Common NetReveal screen
+    When I am on Main Menu
+    And I open menu item: "My Work->Home"
+    And I click on tab with label: "Latest Notifications"
+    Then I assert that notification with text "test for displaying notifications" is present on my Home Page screen
+    And I am on Main Menu
+    And I log out
