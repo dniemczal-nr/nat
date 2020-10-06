@@ -70,9 +70,6 @@ public class ManageQueuesPage extends CommonNetRevealPage<ManageQueuesPage> {
 
     public int getSizeOfFirstMatchingQueue() {
         waits.waitForElementVisibility(queueSizeInsidePopup);
-        System.out.println("\n");
-        System.out.println("Queue size is: " + queueSizeInsidePopup.getText());
-        System.out.println("\n");
         return Integer.parseInt(queueSizeInsidePopup.getText());
     }
 
