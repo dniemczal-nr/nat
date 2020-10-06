@@ -11,8 +11,13 @@ import com.netreveal.pages.other.CardDetailsPage;
 import com.netreveal.pages.other.CustomerDetailsPage;
 import com.netreveal.pages.other.EmployeeDetailsPage;
 import com.netreveal.pages.other.TransactionDetailsPage;
+import com.netreveal.support.SimpleSupport;
+import cucumber.api.DataTable;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
+
+import java.util.List;
+import java.util.Map;
 
 import static com.google.common.truth.Truth.assertThat;
 
@@ -26,6 +31,7 @@ public class BackOfficeStepDefs {
     private CustomerDetailsPage customerDetailsPage;
     private CustomersPage customersPage;
     private EmployeeDetailsPage employeeDetailsPage;
+    private SimpleSupport simpleSupport;
     private TransactionDetailsPage transactionDetailsPage;
     private TransactionsPage transactionsPage;
 
@@ -1373,7 +1379,7 @@ public class BackOfficeStepDefs {
     @Then("^I assert that remembered CDD Risk factor is present on Associated Party Details Page$")
     public void iAssertThatRememberedCddRiskFactorIsPresentOnAssociatedPartyDetailsPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
-        assertThat(associatedPartyDetailsPage.isRememberedCDDRiskFactorIsPresent()).isTrue();
+        assertThat(associatedPartyDetailsPage.isRememberedCddRiskFactorIsPresent()).isTrue();
     }
 
     @When("^I update PEP factor on Associated Party Details Page$")
@@ -1504,5 +1510,94 @@ public class BackOfficeStepDefs {
     public void iAssertThatRememberedAssociatedPartyIsNotPresentOnAssociatedPartiesPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
         assertThat(associatedPartiesPage.isRememberedAssociatedPartyPresent()).isFalse();
+    }
+
+    @When("^I am providing and submitting a search criteria on Customers Page:$")
+    public void iAmProvidingAndSubmittingASearchCriteriaOnCustomersPage(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setCustomersList(list);
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.maximiseSupplementaryAttributesSection();
+        customersPage.fillAllCustomerFields(simpleSupport.getCustomers(), list);
+        customersPage.clickSearch();
+    }
+
+    @When("^I click Change Risk button on Customer Details Page$")
+    public void iClickChangeRiskButtonOnCustomerDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.clickChangeRiskButton();
+    }
+
+    @When("^I set CDD Risk value to \"(.*)\" on Customer Details Page$")
+    public void iSetCddRiskValueToOnCustomerDetailsPage(String cddRiskLevel) {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.setCddRiskValueTo(cddRiskLevel);
+        customerDetailsPage.fillCommentField();
+        customerDetailsPage.clickSave();
+    }
+
+    @Then("^I assert that success label is present on Customer Details Page$")
+    public void iAssertThatSuccessLabelIsPresentOnCustomerDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        assertThat(customerDetailsPage.isWorkflowActionCompletedLabelPresent()).isTrue();
+    }
+
+    @Then("^I assert that current CDD Risk level is \"(.*)\" on Customer Details Page$")
+    public void iAssertThatCurrentCddRiskLevelIsOnCustomerDetailsPage(String cddRiskLevel) {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        assertThat(customerDetailsPage.isCddRiskLevelPresent(cddRiskLevel)).isTrue();
+    }
+
+    @Then("^I assert that FI Questionnaire Page is displayed correctly on Customer Details Page$")
+    public void iAssertThatFiQuestionnairePageIsDisplayedCorrectlyOnCustomerDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        assertThat(customerDetailsPage.isFIQuestionnairePageDisplayedCorrectly()).isTrue();
+    }
+
+    @Then("^I assert that information about Legal Proceedings is not present on Customer Details Page$")
+    public void iAssertThatInformationAboutLegalProceedingsIsNotPresentOnCustomerDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        assertThat(customerDetailsPage.isInformationAboutLegalProceedingsPresent()).isFalse();
+    }
+
+    @Then("^I assert that \"(.*)\" tab is not present on Customer Details Page$")
+    public void iAssertThatTabIsNotPresentOnCustomerDetailsPage(String tabName) {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        assertThat(customerDetailsPage.isTabPresent(tabName)).isFalse();
+    }
+
+    @When("^I am providing and submitting a search criteria on Transactions Page:$")
+    public void iAmProvidingAndSubmittingASearchCriteriaOnTransactionsPage(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setTransactions(list);
+        transactionsPage = TransactionsPage.initTransactionsPage();
+        transactionsPage.maximiseOtherTransactionAttributesSection();
+        transactionsPage.fillAllTransactionFields(simpleSupport.getTransactions(), list);
+        transactionsPage.clickSearch();
+    }
+
+    @When("^I select the first available alert on Transaction Details Page$")
+    public void iSelectTheFirstAvailableAlertOnTransactionDetailsPage() {
+        transactionDetailsPage = TransactionDetailsPage.initTransactionDetailsPage();
+        transactionDetailsPage.selectFirstAvailableAlert();
+    }
+
+    @When("^I am providing and submitting a search criteria on Accounts Page:$")
+    public void iAmProvidingAndSubmittingASearchCriteriaOnAccountsPage(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setAccounts(list);
+        accountsPage = AccountsPage.initAccountsPage();
+        accountsPage.maximiseOtherAccountAttributesSection();
+        accountsPage.fillAllAccountFields(simpleSupport.getAccounts(), list);
+        accountsPage.clickSearch();
+    }
+
+    @Then("^I assert that CDD Risk information is not present on Customer Details Page$")
+    public void iAssertThatCddRiskInformationIsNotPresentOnCustomerDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        assertThat(customerDetailsPage.isCddRiskInformationPresent()).isFalse();
     }
 }

@@ -357,6 +357,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'Task')]")
     private WebElement tasksSection;
 
+    @FindBy(xpath = "//div[contains(@class,'collapsibleButtons full')]/a[contains(@onclick,'KeyAction')]")
+    private WebElement keyActionSectionContainsButtons;
+
+    @FindBy(xpath = "//span[contains(@id,'NewTask')]")
+    private WebElement addTaskButton;
+
     private String succesLabelCorrect = "CFG-20009 - Workflow action completed.";
 
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
@@ -1341,5 +1347,74 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         messageBodyField.clear();
         messageBodyField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("messageBody", uniqueText);
+    }
+
+    public boolean isKeyActionsSectionEmpty() {
+        return !utils.isElementPresent(keyActionSectionContainsButtons);
+    }
+
+    public boolean isSaveButtonPresent() {
+        return utils.isElementPresent(saveButton);
+    }
+
+    public boolean isAddNoteButtonPresent() {
+        return utils.isElementPresent(addNoteToAlertButton);
+    }
+
+    public boolean isAddTaskButtonPresent() {
+        return utils.isElementPresent(addTaskButton);
+    }
+
+    public boolean isLinkEntityToAlertButtonPresentInEntityTab(String entity) {
+        String buttonPath = "";
+        String sectionPath = "";
+        if (entity.equals("CB Transaction")) {
+            buttonPath = "//span[contains(@id,'Link')]/img[contains(@alt,'" + entity + "')]";
+            sectionPath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'"
+                    + entity.replaceAll("\\s","") + "')]";
+        } else {
+            String lowerEntity = entity.toLowerCase();
+            buttonPath = "//span[contains(@id,'Link')][contains(@id,'ToAlert')]/img[contains(@alt,'"
+                    + lowerEntity + "')]";
+            sectionPath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'" + entity + "')]";
+        }
+        waits.waitForElementVisibility(By.xpath(sectionPath));
+        return utils.isElementPresent(By.xpath(buttonPath));
+    }
+
+    public boolean isLinkEntityToAlertButtonPresentInSubjectsTab(String entity) {
+        if (entity.equals("Associated Party")) {
+            entity = "AssociatedParties";
+        } else if (entity.equals("Counterparty")) {
+            entity = "Counterparties";
+        }
+        String sectionPath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'" + entity + "')]";
+        waits.waitForElementVisibility(By.xpath(sectionPath));
+        String buttonPath = "//img[contains(@src,'imgs/Link.png')][contains(@alt,'" + entity + "')]";
+        return utils.isElementPresent(By.xpath(buttonPath));
+    }
+
+    public boolean isLinkEntityToAlertButtonPresentInContentTab(String entity) {
+        String path = "";
+        if (entity.equals("File")) {
+            path = "//span[contains(@id,'Alert')]/img[contains(@alt,'" + entity + "')]";
+        } else if (entity.equals("Note") || entity.equals("Email")) {
+            String lowerEntity = entity.toLowerCase();
+            path = "//span[contains(@id,'Alert')]/img[contains(@alt,'" + lowerEntity + "')]";
+        }
+
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public boolean isAddFileToAlertButtonPresentInContentTab() {
+        return utils.isElementPresent(attachFileButton);
+    }
+
+    public boolean isSendEmailButtonPresentInContentTab() {
+        return utils.isElementPresent(sendEmailIcon);
+    }
+
+    public boolean isSendNotificationButtonPresentInContentTab() {
+        return utils.isElementPresent(sendNotificationIcon);
     }
 }
