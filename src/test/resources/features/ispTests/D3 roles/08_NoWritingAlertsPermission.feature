@@ -15,8 +15,8 @@ Feature: D3 - 08 - No writing Alerts Permission
     And I am on Main Menu
     And I open menu item: "Back Office->Transactions"
     And I am providing and submitting a search criteria on Transactions Page:
-      | field          | value                   |
-      | Transaction Id | AT003_DS70_P01_SA_TXN_3 |
+      | field          | value              |
+      | Transaction Id | TXN-NUM-1-20090105 |
     And I select the first available Transaction on Transactions Page
     And I navigate to "Alerts" tab on Transaction Details Page
     And I select the first available alert on Transaction Details Page
