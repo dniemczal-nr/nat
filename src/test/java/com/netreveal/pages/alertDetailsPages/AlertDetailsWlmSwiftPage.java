@@ -179,30 +179,6 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
     }
 
     @Override
-    public void openTab(String tabName) {
-        switch (tabName) {
-            case "Notes":
-                waits.waitForElementToBeClickableAndClick(notesTab);
-                break;
-            case "Alert Details":
-                waits.waitForElementToBeClickableAndClick(alertDetailsTab);
-                maximizeSection("Alert Details Section");
-                break;
-            case "Related Alerts":
-                waits.waitForElementToBeClickableAndClick(relatedAlertsTab);
-                maximizeSection("All Matches Section");
-                break;
-            case "Audit Log":
-                waits.waitForElementToBeClickableAndClick(auditLogTab);
-                maximizeSection("All Matches Section");
-                break;
-            default:
-                throw new IllegalArgumentException();
-        }
-        utils.waitForTableProcessingToFinish();
-    }
-
-    @Override
     public boolean isElementPresent(String element) {
         boolean isPresent = false;
         element = element.toLowerCase();
@@ -278,10 +254,12 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
         }
     }
 
+    @Override
     public int getNumberOfMatches() {
         return allMatchesTable.findElements(By.tagName("tr")).size();
     }
 
+    @Override
     public void setOutcome(String outcome, String comment) {
         waits.waitForElementToBeClickable(outcomeDropdown);
         utils.selectElementByVisibleText(outcomeDropdown, outcome);
@@ -289,6 +267,12 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
         waits.waitForElementToBeClickableAndClick(outcomeSaveButton);
     }
 
+    @Override
+    public String getCompleteSwiftMessage() {
+        return null;
+    }
+
+    @Override
     public void pickWatchlistEntry(int rowNumber) {
         waits.waitForElementVisibility(allMatchesTable);
         List<WebElement> watchlistEntriesIds = allMatchesTable.findElements(By.xpath("./tr//td"

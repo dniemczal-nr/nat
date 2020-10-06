@@ -176,7 +176,7 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
 
     public void changeView(String viewName) {
         waits.waitForElementVisibility(alertsTable);
-        if (utils.isElementPresent(viewButton) && !getActualViewName().contains(viewName)) {
+        if (utils.isElementPresent(viewButton) && !getActualViewName().equals("View: " + viewName)) {
             showPossibleViewsButton.click();
             switch (viewName) {
                 case "Generic":
@@ -490,5 +490,12 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
         utils.waitForTableProcessingToFinish();
         waits.waitForElementVisibility(alertsTable);
         return utils.isElementPresent(By.xpath("//tr[1]/td[contains(@class, 'ALERT_IDENTIFIER')]/a"));
+    }
+
+    public List<String> getDataSourceDropdownOptions() {
+        utils.maximiseSection("Search My Alerts");
+        openSupplementaryAttributesSection();
+        waits.waitForElementVisibility(dataSourceDropDownWlm);
+        return utils.getDropdownOptionsAsStrings(dataSourceDropDownWlm, (option) -> !option.isEmpty());
     }
 }

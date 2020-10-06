@@ -86,11 +86,15 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
 
     public abstract String getAssignedToValue();
 
-    public abstract void openTab(String tabName);
+    public abstract int getNumberOfMatches();
 
     public abstract void maximizeSection(String section);
 
     public abstract void openAlertsCase();
+
+    public abstract void pickWatchlistEntry(int rowNumber);
+
+    public abstract void setOutcome(String outcome, String comment);
 
     public void saveAlertsId() {
         scenarioDataContainer.putValue(alertId, getAlertsId());
@@ -99,6 +103,12 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
     public void saveAlertsStatus() {
         scenarioDataContainer.putValue(alertStatus, getAlertsStatus());
     }
+
+    public void saveCompleteSwiftMessage() {
+        scenarioDataContainer.putValue(completeSwiftMessage, getCompleteSwiftMessage());
+    }
+
+    public abstract String getCompleteSwiftMessage();
 
     WebElement getKeyActionsSection() {
         waits.waitForElementVisibility(topKeyActionsSection);
@@ -120,8 +130,14 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
 
     public void clickKeyActionButton(String buttonText) {
         waits.waitForElementVisibility(topKeyActionsSection);
-        utils.moveToElement(getKeyActionsSection().findElement(By.linkText(buttonText)));
-        getKeyActionsSection().findElement(By.linkText(buttonText)).click();
+        WebElement keyActionsSection = getKeyActionsSection();
+        if (utils.isElementPresent(By.xpath("//div[@class='collapsibleButtons full']"))) {
+            utils.moveToElement(keyActionsSection.findElement(By.xpath(
+                    ".//div[@class='collapsibleButtons full']")));
+        }
+        WebElement button = keyActionsSection.findElement(By.xpath(".//span[text()='" + buttonText + "']"));
+        utils.moveToElement(button);
+        waits.waitForElementToBeClickableAndClick(button);
     }
 
     public List<String> getListOfVisibleKeyActions() {
@@ -137,13 +153,21 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
 
     public boolean isSectionPresent(String sectionName) {
         waits.waitForElementVisibility(getKeyActionsSection());
-        return utils.isElementPresent(By.xpath("//div[contains(@id, 'outerSection')]//a[contains(text(), "
-                + sectionName + ")]"));
+        return utils.isElementPresent(By.xpath("//div[contains(@id, 'outerSection')]//a[contains(text(), '"
+                + sectionName + "')]"));
     }
 
     public boolean isSectionMaximized(String sectionName) {
         waits.waitForElementVisibility(getKeyActionsSection());
         return utils.isElementPresent(By.xpath("//div[contains(@id, 'outerSection')]//a[contains(text(), '"
                 + sectionName + "')]/ancestor::div//a[@title='Minimise']"));
+    }
+
+    public void openTab(String tabName) {
+        WebElement tab = driver.findElement(By.linkText(tabName));
+        waits.waitForElementToBeClickableAndClick(tab);
+        tab = driver.findElement(By.linkText(tabName));
+        utils.maximiseParentSection(tab);
+        utils.waitForTableProcessingToFinish();
     }
 }
