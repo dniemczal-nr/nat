@@ -191,11 +191,7 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
 
     public boolean areEmailAttachmentsPresent() {
         utils.maximiseSection(alertDetailsAllMatchesSection);
-        if (utils.isElementPresent(emailAttachmentsNotFound)) {
-            return false;
-        } else {
-            return true;
-        }
+        return !utils.isElementPresent(emailAttachmentsNotFound);
     }
 
     public List<Map<String, String>> getAuditLogEntries() {
