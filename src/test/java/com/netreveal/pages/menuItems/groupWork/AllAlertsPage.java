@@ -165,6 +165,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//div[contains(@id,'CheckReason')][contains(@class,'controllerElement')]")
     private WebElement checkReasonDropdown;
 
+    @FindBy(xpath = "//input[@title = 'Status']")
+    private WebElement matchesFilteringByStatusDropdown;
+
     private List<String> allMatchingAlertsDetectionChecks;
 
     private List<String> allMatchingAlertsStatuses;
@@ -749,6 +752,16 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             case "type/subtype":
                 waits.waitForElementVisibility(typeSubTypeDropdown);
                 return utils.getDropdownOptionsAsStrings(typeSubTypeDropdown, (option) -> !option.isEmpty());
+            case "status filtering column":
+                By xpathTemp = By.xpath("//input[@title = 'Status']/parent::span/ul/li/a[text() = 'L1 Close']");
+                //waits.waitForElementVisibility(matchesFilteringByStatusDropdown);
+                if (utils.isElementPresent(xpathTemp)) {
+                    By xpath = By.xpath("//input[@title = 'Status']/parent::span/ul/li/a");
+                    List<WebElement> webElements = driver.findElements(xpath);
+                    return webElements.stream().map(WebElement::getText).collect(Collectors.toList());
+                } else {
+                    return null;
+                }
             default:
                 System.out.println("\n");
                 System.out.println("\n");

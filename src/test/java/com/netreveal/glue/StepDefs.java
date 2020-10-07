@@ -4782,4 +4782,16 @@ public class StepDefs {
         ruleSetDetailsPage = RuleSetDetailsPage.initRuleSetDetailsPage();
         assertThat(ruleSetDetailsPage.isCheckboxPresentInNormalizationRulesTable()).isTrue();
     }
+
+    @Then("^I assert that dropdown for Status column contains only following options on All Alerts screen:$")
+    public void iAssertThatDropdownForStatusColumnContainsOnlyFollowingOptionsOnAllAlertsScreen(DataTable dataTable) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        List<String> listOfOptions = dataTable.asList(String.class);
+        assertThat(allAlertsPage.getDropdownOptions("status filtering column"))
+                .containsExactlyElementsIn(listOfOptions);
+    }
+
+    @Then("^I assert that dropdown for Status column contains only following options on My Alerts screen:$")
+    public void iAssertThatDropdownForStatusColumnContainsOnlyFollowingOptionsOnMyAlertsScreen(DataTable dataTable) {
+    }
 }

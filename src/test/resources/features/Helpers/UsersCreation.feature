@@ -65,6 +65,8 @@ Feature: Creates users and assign to them groups and queues
       | qa_tasks_l2_investigator_3_se       | Password123! | Password123!     | qa_tasks_l2         | investigator_3_se       | 06        | Poland, 1:0 GMT |
       | qa_tasks_l3_supervisor_3_se         | Password123! | Password123!     | qa_tasks_l3         | supervisor_3_se         | 06        | Poland, 1:0 GMT |
       | qa_tasks_l3_fraud_investigator_3_se | Password123! | Password123!     | qa_tasks_l3         | fraud_investigator_3_se | 06        | Poland, 1:0 GMT |
+    ### ITERATION 27 users ###
+      | qa_ | Password123! | Password123!     | qa_tasks_l3         | fraud_investigator_3_se | 06        | Poland, 1:0 GMT |
 
   @SubscribeForQueuesAndSetPriorities
   Scenario Outline: Assign appropriate queues for "<Username>" user
