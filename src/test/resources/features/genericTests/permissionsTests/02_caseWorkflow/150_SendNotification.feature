@@ -19,10 +19,9 @@ Feature: Permissions - 150 - Case - Send Notification
     And I navigate to "Commentary" Tab in Subjects Tab on Case Details Page
     And I send Notification to "<user>" on Case Details Page
     Then I assert that Notification is present on Case Details Page
-    And I log out using browser
 
     Examples:
-      | user                      |
-	  | L2_Supervisor             |
-	  | L2_Analyst                |
-	  | Competence_Center_Manager |
+      | user                          |
+	  | isp l2 supervisor             |
+	  | isp l2 analyst                |
+	  | isp competence center manager |

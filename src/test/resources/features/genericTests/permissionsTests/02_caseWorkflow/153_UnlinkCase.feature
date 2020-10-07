@@ -22,10 +22,9 @@ Feature: Permissions - 153 - Case - Unink Case
     And I get first Case Name on Case Details Page
     And I unlink first Entity on Case Details Page
     Then I assert that remembered Case is not present on Case Details Page
-    And I log out using browser
 
     Examples:
-      | user                      |
-	  | L2_Supervisor             |
-	  | L2_Analyst                |
-	  | Competence_Center_Manager |
+      | user                          |
+	  | isp l2 supervisor             |
+	  | isp l2 analyst                |
+	  | isp competence center manager |

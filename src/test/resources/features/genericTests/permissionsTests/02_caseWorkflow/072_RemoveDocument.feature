@@ -21,10 +21,9 @@ Feature: Permissions - 072 - Case - Remove Document
     And I get first attached document name on Case Details Page
     And I delete first attached document using trash icon on Case Details Page
     Then I assert that remembered document is deleted on Case Details Page
-    And I log out using browser
 
     Examples:
-      | user                      |
-	  | L2_Supervisor             |
-	  | L2_Analyst                |
-	  | Competence_Center_Manager |
+      | user                          |
+	  | isp l2 supervisor             |
+	  | isp l2 analyst                |
+	  | isp competence center manager |

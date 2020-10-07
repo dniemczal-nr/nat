@@ -2,184 +2,168 @@ package com.netreveal.support;
 
 public class Transactions {
 
-    private String transactionId = "";
-    private String accountingDateFrom = "";
-    private String accountingDateTo = "";
-    private String amountInOperationCurrencyFrom = "";
-    private String amountInOperationCurrencyTo = "";
-    private String orginator = "";
-    private String mainAccountId = "";
-    private String valueDateFrom = "";
-    private String valueDateTo = "";
-    private String beneficiary = "";
-    private String counterpartsFsgId = "";
-    private String originatorBank = "";
-    private String transactionTypeDropdown = "";
-    private String debitCreditDropdown = "";
+    private String transactionId;
+    private String transactionDateFrom;
+    private String transactionDateTo = "";
+    private String valueFrom = "";
+    private String valueTo = "";
+    private String originatingCustomer = "";
+    private String accountId = "";
+    private String originationDateFrom = "";
+    private String originationDateTo = "";
+    private String beneficiaryCustomer = "";
+    private String tellerId = "";
+    private String originatingBank = "";
+    private String transactionType = "";
+    private String originalCurrency = "";
+    private String debitCredit = "";
+    private String branchId = "";
     private String beneficiaryBank = "";
-    private String instrumentDropdown = "";
-    private String transactionChannelDropdown = "";
-    private String organizationUnitDropdown = "";
-    private String internalGsfFlagDropdown = "";
-    private String desCardRequiredDropdown = "";
-    private String securityCountryOfIssuanceDropdown = "";
-    private String domesticFlagDropdown = "";
+    private String scope = "";
+    private String instrument = "";
+    private String transactionChannel = "";
 
     public String getTransactionId() {
         return transactionId;
     }
 
-    public String getAccountingDateFrom() {
-        return accountingDateFrom;
+    public String getTransactionDateFrom() {
+        return transactionDateFrom;
     }
 
-    public String getAccountingDateTo() {
-        return accountingDateTo;
+    public String getTransactionDateTo() {
+        return transactionDateTo;
     }
 
-    public String getAmountInOperationCurrencyFrom() {
-        return amountInOperationCurrencyFrom;
+    public String getValueFrom() {
+        return valueFrom;
     }
 
-    public String getAmountInOperationCurrencyTo() {
-        return amountInOperationCurrencyTo;
+    public String getValueTo() {
+        return valueTo;
     }
 
-    public String getOrginator() {
-        return orginator;
+    public String getOriginatingCustomer() {
+        return originatingCustomer;
     }
 
-    public String getMainAccountId() {
-        return mainAccountId;
+    public String getAccountId() {
+        return accountId;
     }
 
-    public String getValueDateFrom() {
-        return valueDateFrom;
+    public String getOriginationDateFrom() {
+        return originationDateFrom;
     }
 
-    public String getValueDateTo() {
-        return valueDateTo;
+    public String getOriginationDateTo() {
+        return originationDateTo;
     }
 
-    public String getBeneficiary() {
-        return beneficiary;
+    public String getBeneficiaryCustomer() {
+        return beneficiaryCustomer;
     }
 
-    public String getCounterpartsFsgId() {
-        return counterpartsFsgId;
+    public String getTellerId() {
+        return tellerId;
     }
 
     public String getOriginatorBank() {
-        return originatorBank;
+        return originatingBank;
     }
 
-    public String getTransactionTypeDropdown() {
-        return transactionTypeDropdown;
+    public String getTransactionType() {
+        return transactionType;
     }
 
-    public String getDebitCreditDropdown() {
-        return debitCreditDropdown;
+    public String getOriginalCurrency() {
+        return originalCurrency;
+    }
+
+    public String getDebitCredit() {
+        return debitCredit;
+    }
+
+    public String getBranchId() {
+        return branchId;
     }
 
     public String getBeneficiaryBank() {
         return beneficiaryBank;
     }
 
-    public String getInstrumentDropdown() {
-        return instrumentDropdown;
+    public String getScope() {
+        return scope;
     }
 
-    public String getTransactionChannelDropdown() {
-        return transactionChannelDropdown;
+    public String getInstrument() {
+        return instrument;
     }
 
-    public String getOrganizationUnitDropdown() {
-        return organizationUnitDropdown;
-    }
-
-    public String getInternalGsfFlagDropdown() {
-        return internalGsfFlagDropdown;
-    }
-
-    public String getDesCardRequiredDropdown() {
-        return desCardRequiredDropdown;
-    }
-
-    public String getSecurityCountryOfIssuanceDropdown() {
-        return securityCountryOfIssuanceDropdown;
-    }
-
-    public String getDomesticFlagDropdown() {
-        return domesticFlagDropdown;
+    public String getTransactionChannel() {
+        return transactionChannel;
     }
 
     public void setValues(String field, String value) {
         switch (field) {
-            case "Transaction ID":
+            case "Transaction Id":
                 transactionId = value;
                 break;
-            case "Accounting Date From":
-                accountingDateFrom = value;
+            case "Transaction Date From":
+                transactionDateFrom = value;
                 break;
-            case "Accounting Date To":
-                accountingDateTo = value;
+            case "Transaction Date To":
+                transactionDateTo = value;
                 break;
-            case "Amount In Operation Currency From":
-                amountInOperationCurrencyFrom = value;
+            case "Value From":
+                valueFrom = value;
                 break;
-            case "Amount In Operation Currency To":
-                amountInOperationCurrencyTo = value;
+            case "Value To":
+                valueTo = value;
                 break;
-            case "Orginator":
-                orginator = value;
+            case "Originating Customer":
+                originatingCustomer = value;
                 break;
-            case "Main Account Id":
-                mainAccountId = value;
+            case "Account ID":
+                accountId = value;
                 break;
-            case "Value Date From":
-                valueDateFrom = value;
+            case "Origination Date From":
+                originationDateFrom = value;
                 break;
-            case "Value Date To":
-                valueDateTo = value;
+            case "Origination Date To":
+                originationDateTo = value;
                 break;
-            case "Beneficiary":
-                beneficiary = value;
+            case "Beneficiary Customer":
+                beneficiaryCustomer = value;
                 break;
-            case "Counterparts FSG Id":
-                counterpartsFsgId = value;
+            case "Teller ID":
+                tellerId = value;
                 break;
-            case "Originator Bank":
-                originatorBank = value;
+            case "Originating Bank":
+                originatingBank = value;
                 break;
             case "Transaction Type":
-                transactionTypeDropdown = value;
+                transactionType = value;
+                break;
+            case "Original Currency":
+                originalCurrency = value;
                 break;
             case "Debit Credit":
-                debitCreditDropdown = value;
+                debitCredit = value;
+                break;
+            case "Branch ID":
+                branchId = value;
                 break;
             case "Beneficiary Bank":
                 beneficiaryBank = value;
                 break;
+            case "Scope":
+                scope = value;
+                break;
             case "Instrument":
-                instrumentDropdown = value;
+                instrument = value;
                 break;
             case "Transaction Channel":
-                transactionChannelDropdown = value;
-                break;
-            case "Organization Unit":
-                organizationUnitDropdown = value;
-                break;
-            case "InternalGsfFlag":
-                internalGsfFlagDropdown = value;
-                break;
-            case "DES Card Required":
-                desCardRequiredDropdown = value;
-                break;
-            case "Security Country Of Issuance":
-                securityCountryOfIssuanceDropdown = value;
-                break;
-            case "Domestic Flag":
-                domesticFlagDropdown = value;
+                transactionChannel = value;
                 break;
             default:
                 break;

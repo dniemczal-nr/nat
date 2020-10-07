@@ -25,12 +25,11 @@ Feature: Permissions - 062 - Alert - Make Main Employee
     And I link Employee if there is less than two Employee linked in Entities Tab on Alert Details Page
     And I make the first not main "Employee" the main one on Alert Details Page
     Then I assert that standard "Employee" became main on Alert Details Page
-    And I log out using browser
 
     Examples:
-      | user                      |
-	  | L1_Analyst                |
-	  | L1_Analyst_external_CC    |
-	  | L1_Supervisor             |
-	  | L1_Supervisor_external_CC |
-	  | Competence_Center_Manager |
+      | user                          |
+	  | isp l1 analyst                |
+	  | l1 analyst - external cc      |
+	  | isp l1 supervisor             |
+	  | l1 supervisor - external cc   |
+	  | isp competence center manager |

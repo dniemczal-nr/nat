@@ -19,10 +19,9 @@ Feature:  Permissions - 077 - Case - Link to a Existing Minor Group
     And I navigate to "Cases" tab on Minor Group Details Page
     And I link Case to Existing Minor Group (single action) on Minor Group Details Page
     Then I assert that Existing Minor Group is linked to Case in Cases Tab on Minor Group Details Page
-    And I log out using browser
 
     Examples:
-      | user                      |
-	  | L2_Supervisor             |
-	  | L2_Analyst                |
-	  | Competence_Center_Manager |
+      | user                          |
+	  | isp l2 supervisor             |
+	  | isp l2 analyst                |
+	  | isp competence center manager |

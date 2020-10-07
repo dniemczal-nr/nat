@@ -20,12 +20,11 @@ Feature: Permissions - 039 - Alert - Link Employee To Alert
     And I navigate to "Employees" Tab in Subjects Tab on Alert Details Page
     And I link Employee to Alert in Employee Section on Alert Details Page
     Then I assert that remembered Employee is present on Alert Details Page
-    And I log out using browser
 
     Examples:
-      | user                      |
-	  | L1_Analyst                |
-	  | L1_Analyst_external_CC    |
-	  | L1_Supervisor             |
-	  | L1_Supervisor_external_CC |
-	  | Competence_Center_Manager |
+      | user                          |
+	  | isp l1 analyst                |
+	  | l1 analyst - external cc      |
+	  | isp l1 supervisor             |
+	  | l1 supervisor - external cc   |
+	  | isp competence center manager |

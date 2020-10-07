@@ -17,22 +17,21 @@ Feature: NetReveal Menu Items test for IT admin monitoring/dispositive
     When I am on Main Menu
     And I open menu item: "<page>"
     Then I assert that the title of the page contains: "<title>"
-    And I log out using browser
 
     Examples:
       | user                         | page                                                   | title                         |
-      #it_administrator_monitoring
-      #| it_administrator_monitoring  | My Work->Home                                          | ISP HomePage                  |
-      | it_administrator_monitoring  | Services Manager->Error Log                            | Services Manager Error Log    |
-      | it_administrator_monitoring  | Services Manager->Operations->Monitoring Configuration | Operations Monitoring Details |
-      | it_administrator_monitoring  | Services Manager->Operations->Monitoring               |                               |
-      | it_administrator_monitoring  | Services Manager->Acquisition Progress                 | Acquisition Progress          |
-      | it_administrator_monitoring  | Services Manager->Acquisition Results                  | Acquisition Results           |
+      #it administrator monitoring
+      #| it administrator monitoring  | My Work->Home                                          | ISP HomePage                  |
+      | it administrator monitoring  | Services Manager->Error Log                            | Services Manager Error Log    |
+      | it administrator monitoring  | Services Manager->Operations->Monitoring Configuration | Operations Monitoring Details |
+      | it administrator monitoring  | Services Manager->Operations->Monitoring               |                               |
+      | it administrator monitoring  | Services Manager->Acquisition Progress                 | Acquisition Progress          |
+      | it administrator monitoring  | Services Manager->Acquisition Results                  | Acquisition Results           |
 
-      #it_administrator_dispositive
-      #| it_administrator_dispositive | My Work->Home                                          | EIM                           |
-      | it_administrator_dispositive | Services Manager->Error Log                            | Services Manager Error Log    |
-      | it_administrator_dispositive | Services Manager->Operations->Monitoring Configuration | Operations Monitoring Details |
-      | it_administrator_dispositive | Services Manager->Operations->Monitoring               |                               |
-      | it_administrator_dispositive | Services Manager->Acquisition Progress                 | Acquisition Progress          |
-      | it_administrator_dispositive | Services Manager->Acquisition Results                  | Acquisition Results           |
+      #it administrator dispositive
+      #| it administrator dispositive | My Work->Home                                          | EIM                           |
+      | it administrator dispositive | Services Manager->Error Log                            | Services Manager Error Log    |
+      | it administrator dispositive | Services Manager->Operations->Monitoring Configuration | Operations Monitoring Details |
+      | it administrator dispositive | Services Manager->Operations->Monitoring               |                               |
+      | it administrator dispositive | Services Manager->Acquisition Progress                 | Acquisition Progress          |
+      | it administrator dispositive | Services Manager->Acquisition Results                  | Acquisition Results           |

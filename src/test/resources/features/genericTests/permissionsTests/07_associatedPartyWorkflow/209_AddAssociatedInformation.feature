@@ -19,15 +19,13 @@ Feature: Permissions - 209 - Associated Party - Add Associated Information
     And I navigate to "Associated Information" tab on Associated Party Details Page
     And I add Associated Information about Arrest Details on Associated Party Details Page
     Then I assert that correct Associated Information about Arrest Details is present on Associated Party Details Page
-    And I log out using browser
-
 
     Examples:
-      | user                      |
-	  | L1_Analyst                |
-	  | L1_Analyst_external_CC    |
-	  | L1_Supervisor             |
-	  | L1_Supervisor_external_CC |
-	  | L2_Supervisor             |
-	  | L2_Analyst                |
-	  | Competence_Center_Manager |
+      | user                          |
+	  | isp l1 analyst                |
+	  | l1 analyst - external cc      |
+	  | isp l1 supervisor             |
+	  | l1 supervisor - external cc   |
+	  | isp l2 supervisor             |
+	  | isp l2 analyst                |
+	  | isp competence center manager |

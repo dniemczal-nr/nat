@@ -19,7 +19,6 @@ Feature: Create an Alert - Workflow 02
     And I open menu item: "My Work->My Alerts->Create Alert"
     And I choose group: "Officer", fill description: "An alert description" and score: "1"
     And I see successfully created or assigned Manual Alert with alert ID, status: "Assigned" and description on Manual Alert Details screen
-    And I log out using browser
 
     Examples:
       | user                           |
@@ -36,7 +35,6 @@ Feature: Create an Alert - Workflow 02
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I "am not" able to create a manual alert on the home page
-    And I log out using browser
 
     Examples:
       | user                         |

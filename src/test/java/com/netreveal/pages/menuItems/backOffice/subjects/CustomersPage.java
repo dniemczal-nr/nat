@@ -1,9 +1,13 @@
 package com.netreveal.pages.menuItems.backOffice.subjects;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import com.netreveal.support.Customers;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+
+import java.util.List;
+import java.util.Map;
 
 public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     public static CustomersPage initCustomersPage() {
@@ -90,6 +94,21 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
 
     @FindBy(xpath = "(//td[contains(@class,'SELECT_CASE')]/a)[1]")
     private WebElement firstCaseName;
+
+    @FindBy(xpath = "//a[contains(@id,'OtherCustAttributesPartition')]")
+    private WebElement supplementaryAttributesSection;
+
+    @FindBy(xpath = "//select[contains(@name,'RISK_SCORE_NAME')]")
+    private WebElement cddRiskNameDropdown;
+
+    @FindBy(xpath = "//input[contains(@id,'CustomerName')]")
+    private WebElement customerNameField;
+
+    @FindBy(xpath = "//select[contains(@name,'CUSTOMER_TYPE_CODE')]")
+    private WebElement customerTypeDropdown;
+
+    @FindBy(xpath = "//a[contains(@id,'Attributes')]/img[contains(@src,'minus')]")
+    private WebElement supplementaryAttributesMinusSign;
 
     public void findCustomerById(String customerId) {
         waits.waitForElementVisibility(customerIdField);
@@ -244,5 +263,46 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
 
     public void selectFirstCase() {
         waits.waitForElementToBeClickableAndClick(firstCaseName);
+    }
+
+    public void maximiseSupplementaryAttributesSection() {
+        if (!utils.isElementPresent(supplementaryAttributesMinusSign)) {
+            waits.waitForElementToBeClickableAndClick(supplementaryAttributesSection);
+        }
+    }
+
+    public void fillAllCustomerFields(Customers customers, List<Map<String, String>> mapList) {
+        for (Map<String, String> aList : mapList) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            if (value != null) {
+                switch (field) {
+                    case "Customer ID":
+                        waits.waitForElementVisibility(customerIdField);
+                        customerIdField.clear();
+                        customerIdField.sendKeys(customers.getCustomerId());
+                        break;
+                    case "Customer Name":
+                        waits.waitForElementVisibility(customerNameField);
+                        customerNameField.clear();
+                        customerNameField.sendKeys(customers.getCustomerName());
+                        break;
+                    case "Customer Type":
+                        waits.waitForElementVisibility(customerTypeDropdown);
+                        utils.selectElementByVisibleText(customerTypeDropdown, customers.getCustomerType());
+                        break;
+                    case "CDD Risk":
+                        waits.waitForElementVisibility(cddRiskNameDropdown);
+                        utils.selectElementByVisibleText(cddRiskNameDropdown, customers.getCddRisk());
+                        break;
+                    default:
+                        break;
+                }
+            }
+        }
+    }
+
+    public void clickSearch() {
+        waits.waitForElementToBeClickableAndClick(searchButton);
     }
 }

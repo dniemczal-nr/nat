@@ -18,10 +18,9 @@ Feature: Permissions - 166 - Minor Groups - Close Minor Group
     And I select first available Minor Group
     And I select key action type: "Close" on Minor Groups Details Page
     Then I assert that Minor Group status is "Closed"
-    And I log out using browser
 
     Examples:
-      | user                      |
-	  | L2_Supervisor             |
-	  | L2_Analyst                |
-	  | Competence_Center_Manager |
+      | user                          |
+	  | isp l2 supervisor             |
+	  | isp l2 analyst                |
+	  | isp competence center manager |

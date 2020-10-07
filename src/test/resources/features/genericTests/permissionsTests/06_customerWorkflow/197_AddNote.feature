@@ -20,14 +20,13 @@ Feature: Permissions - 197 - Customer - Add Note
     And I navigate to "Notes" tab in Content tab on Customer Details Page
     And I add a note on Customer Details Page
     Then I assert that note is added and contains appropriate information
-    And I log out using browser
 
     Examples:
-      | user                      |
-	  | L1_Analyst                |
-	  | L1_Analyst_external_CC    |
-	  | L1_Supervisor             |
-	  | L1_Supervisor_external_CC |
-	  | L2_Supervisor             |
-	  | L2_Analyst                |
-	  | Competence_Center_Manager |
+      | user                          |
+	  | isp l1 analyst                |
+	  | l1 analyst - external cc      |
+	  | isp l1 supervisor             |
+	  | l1 supervisor - external cc   |
+	  | isp l2 supervisor             |
+	  | isp l2 analyst                |
+	  | isp competence center manager |

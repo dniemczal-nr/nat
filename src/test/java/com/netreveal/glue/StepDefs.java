@@ -9,7 +9,6 @@ import cucumber.api.java.en.When;
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.util.Config.getLoginURL;
-import static com.util.Config.getLogoutURL;
 
 public class StepDefs {
     private CommonNetRevealPage commonNetRevealPage;
@@ -29,12 +28,6 @@ public class StepDefs {
     public void iOpenNetRevealEnvironment() {
         loginPage = LoginPage.initLoginPage();
         loginPage = loginPage.get().open(getLoginURL());
-    }
-
-    @When("^I log out using browser$")
-    public void iLogOutUsingBrowser() {
-        loginPage = LoginPage.initLoginPage();
-        loginPage = loginPage.get().open(getLogoutURL());
     }
 
     @Then("^I am on the NetReveal LoginPage$")

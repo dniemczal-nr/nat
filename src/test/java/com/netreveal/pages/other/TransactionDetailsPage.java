@@ -53,6 +53,9 @@ public class TransactionDetailsPage extends CommonNetRevealPage<TransactionDetai
     @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
     private WebElement searchButton;
 
+    @FindBy(xpath = "(//td[contains(@class,'ALERT_IDENTIFIER')]/a[contains(text(),'A')])[1]")
+    private WebElement firstAvailableAlert;
+
     public void clickLinkTransactionToNewAlertButton() {
         waits.waitForElementToBeClickableAndClick(linkTransactionToNewAlertButton);
     }
@@ -127,5 +130,9 @@ public class TransactionDetailsPage extends CommonNetRevealPage<TransactionDetai
 
     public void selectFirstCase() {
         waits.waitForElementToBeClickableAndClick(firstCaseName);
+    }
+
+    public void selectFirstAvailableAlert() {
+        waits.waitForElementToBeClickableAndClick(firstAvailableAlert);
     }
 }

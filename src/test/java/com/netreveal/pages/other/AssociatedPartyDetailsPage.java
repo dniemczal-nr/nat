@@ -767,7 +767,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         waits.waitForElementToBeClickableAndClick(saveCddRiskButton);
     }
 
-    public boolean isRememberedCDDRiskFactorIsPresent() {
+    public boolean isRememberedCddRiskFactorIsPresent() {
         String path = "//select[contains(@id,'CDDRiskFactor')]/option[contains(@selected,'selected')][contains(text(),'"
                 + scenarioDataContainer.getValue("cddRiskSelectedOption") + "')]";
         return utils.isElementPresent(By.xpath(path));

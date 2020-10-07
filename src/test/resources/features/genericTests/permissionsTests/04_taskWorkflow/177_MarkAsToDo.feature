@@ -27,14 +27,13 @@ Feature:  Permissions - 177 - Tasks - Mark as To Do
     And I create a new Overdue Task if there is no Overdue Task added on Overdue Tasks Page
     And I mark first Overdue task as To Do on Overdue Tasks Page
     Then I assert that first Overdue Task is marked as "To Do" on Overdue Tasks Page
-    And I log out using browser
 
     Examples:
-      | user                      |
-	  | L1_Analyst                |
-	  | L1_Analyst_external_CC    |
-	  | L1_Supervisor             |
-	  | L1_Supervisor_external_CC |
-	  | L2_Supervisor             |
-	  | L2_Analyst                |
-	  | Competence_Center_Manager |
+      | user                          |
+	  | isp l1 analyst                |
+	  | l1 analyst - external cc      |
+	  | isp l1 supervisor             |
+	  | l1 supervisor - external cc   |
+	  | isp l2 supervisor             |
+	  | isp l2 analyst                |
+	  | isp competence center manager |

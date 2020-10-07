@@ -140,7 +140,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//input[contains(@name,'NEW_EXPIRY_DATE')]")
     private WebElement newExpiryDateField;
 
-    @FindBy(xpath = "//textarea[contains(@id,'CustomerComments')]")
+    @FindBy(xpath = "//textarea[contains(@id,'Comment')]")
     private WebElement commentField;
 
     @FindBy(xpath = "//span[contains(@id,'AddOrUpdate')]")
@@ -184,6 +184,63 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
 
     @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'CustCurrentMonitors')]")
     private WebElement customersCurrentMonitorsSection;
+
+    @FindBy(xpath = "//span[contains(@id,'ChangeRisk')]")
+    private WebElement changeRiskButton;
+
+    @FindBy(xpath = "//select[contains(@name,'NEW_ASSIGNED_RISK_LEVEL_ID')]")
+    private WebElement cddRiskValueDropdown;
+
+    @FindBy(xpath = "//div[contains(@id,'SectionCDD_CustRiskHead')]")
+    private WebElement cddRiskSection;
+
+    @FindBy(xpath = "//label[contains(text(),'FI Questionnaire for:')]")
+    private WebElement fiQuestionnaireForField;
+
+    @FindBy(xpath = "//label[contains(text(),'Reason KYC:')]")
+    private WebElement reasonKycField;
+
+    @FindBy(xpath = "//label[contains(text(),'Customer Category:')]")
+    private WebElement customerCategoryField;
+
+    @FindBy(xpath = "//label[contains(text(),'ID Checklist Number:')]")
+    private WebElement idChecklistNumberField;
+
+    @FindBy(xpath = "//label[contains(text(),'Checklist Status:')]")
+    private WebElement checklistStatusField;
+
+    @FindBy(xpath = "//span[contains(@class,'Right')][contains(@class,'QuestHeadForCust')]")
+    private WebElement fiQuestionnaireForValue;
+
+    @FindBy(xpath = "//span[contains(@class,'Right')][contains(@class,'ReasonKYC')]")
+    private WebElement reasonKycValue;
+
+    @FindBy(xpath = "//span[contains(@class,'Right')][contains(@class,'CustomerCategory')]")
+    private WebElement customerCategoryValue;
+
+    @FindBy(xpath = "//span[contains(@class,'Right')][contains(@class,'IDChecklistNum')]")
+    private WebElement idChecklistNumberValue;
+
+    @FindBy(xpath = "//span[contains(@class,'Right')][contains(@class,'ChecklistStatus')]")
+    private WebElement checklistStatusValue;
+
+    @FindBy(xpath = "//a[contains(@id,'interactiveListTable_next')]")
+    private WebElement nextButton;
+
+    @FindBy(xpath = "(//tr/td[contains(@class,'FI_QUESTION')])[1]")
+    private WebElement fiQuestionnaireTablefirstRow;
+
+    @FindBy(xpath = "//label[contains(@for,'LegalProceedings')]")
+    private WebElement legalProceedingsLabel;
+
+    @FindBy(xpath = "//span[contains(@class,'LegalProceedings')][contains(text(),'Permission denied')]")
+    private WebElement legalProceedingsInfoPermissionDenied;
+
+    @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'CDDRiskFactors')]")
+    private WebElement cddRiskFactorsSection;
+
+    @FindBy(xpath = "//span[contains(@class,'CDDRisk')][contains(text(),'Permission denied')]")
+    private WebElement cddRiskInfoPermissionDenied;
 
     public void accessAssociatedInformationTab() {
         waits.waitForElementToBeClickableAndClick(associatedInformationTab);
@@ -584,5 +641,103 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
             chargedOffenceField.sendKeys(uniqueText);
             waits.waitForElementToBeClickableAndClick(saveAssociatedInformationButton);
         }
+    }
+
+    public void clickChangeRiskButton() {
+        waits.waitForElementToBeClickableAndClick(changeRiskButton);
+    }
+
+    public void setCddRiskValueTo(String cddRiskLevel) {
+        keepCddRiskLevelStartsCapitalLetter(cddRiskLevel);
+        String path = "//select[contains(@name,'NEW_ASSIGNED_RISK_LEVEL_ID')]/option[contains(text(),'"
+                + cddRiskLevel + "')]";
+        waits.waitForElementVisibility(cddRiskValueDropdown);
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+
+    private void keepCddRiskLevelStartsCapitalLetter(String cddRiskValue) {
+        switch (cddRiskValue) {
+            case "high":
+                cddRiskValue = "High";
+                break;
+            case "medium":
+                cddRiskValue = "Medium";
+                break;
+            case "low":
+                cddRiskValue = "Low";
+                break;
+            default:
+                break;
+        }
+    }
+
+    public void fillCommentField() {
+        waits.waitForElementVisibility(commentField);
+        commentField.sendKeys("BEAST comment");
+    }
+
+    public boolean isCddRiskLevelPresent(String cddRiskLevel) {
+        keepCddRiskLevelStartsCapitalLetter(cddRiskLevel);
+        String path = "//input[contains(@name,'ASSIGNED_RISK_LEVEL')][contains(@value,'" + cddRiskLevel + "')]";
+        waits.waitForElementVisibility(cddRiskSection);
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public boolean isFIQuestionnairePageDisplayedCorrectly() {
+        return isFIQuestionnaireSummaryDisplayedCorrectly() && isFIQuestionnaireTableDisplayedCorrectly();
+    }
+
+    public boolean isFIQuestionnaireTableDisplayedCorrectly() {
+        Boolean found = true;
+        Integer counter = 0;
+        for (int i = 1; i < 66; i++) {
+            String path = "//td[contains(@class,'FI_QUESTION')][contains(text(),'R"
+                    + printNumberWithZerosIfIsOneDigit(i) + "')]";
+            if (!utils.isElementPresent(noRecordsFound)) {
+                waits.waitForElementVisibility(fiQuestionnaireTablefirstRow);
+            }
+            if (utils.isElementPresent(By.xpath(path))) {
+                counter++;
+            }
+            if (utils.isElementPresent(nextButton) && (i == 20 || i == 40 || i == 60)) {
+                waits.waitForElementToBeClickableAndClick(nextButton);
+            }
+        }
+        return (counter == 65);
+    }
+
+    private String printNumberWithZerosIfIsOneDigit(int number) {
+        String stringNumber = "";
+        if (number < 10) {
+            stringNumber = "0" + String.valueOf(number);
+        } else {
+            stringNumber = String.valueOf(number);
+        }
+        return stringNumber;
+    }
+
+    public boolean isFIQuestionnaireSummaryDisplayedCorrectly() {
+        Boolean isFIQuestionnaireSummaryDisplayedCorrectly = utils.isElementPresent(fiQuestionnaireForField)
+                && utils.isElementPresent(reasonKycField) && utils.isElementPresent(customerCategoryField)
+                && utils.isElementPresent(idChecklistNumberField) && utils.isElementPresent(checklistStatusField);
+        Boolean isFIQuestionnaireSummaryNotEmpty = !fiQuestionnaireForValue.getText().contains("null")
+                && !reasonKycValue.getText().isEmpty() && !customerCategoryValue.getText().isEmpty()
+                && !idChecklistNumberValue.getText().isEmpty() && !checklistStatusValue.getText().isEmpty();
+        return isFIQuestionnaireSummaryDisplayedCorrectly && isFIQuestionnaireSummaryNotEmpty;
+    }
+
+    public boolean isInformationAboutLegalProceedingsPresent() {
+        waits.waitForElementVisibility(legalProceedingsLabel);
+        return !utils.isElementPresent(legalProceedingsInfoPermissionDenied);
+    }
+
+    public boolean isTabPresent(String tabName) {
+        String path = "//li/a[contains(@id,'tab')][contains(text(),'" + tabName + "')]";
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public boolean isCddRiskInformationPresent() {
+        waits.waitForElementVisibility(cddRiskFactorsSection);
+        return !utils.isElementPresent(cddRiskInfoPermissionDenied);
     }
 }

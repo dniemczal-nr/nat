@@ -10,7 +10,7 @@ Feature: Permissions - 133 - Case - Link Associated Party To Current Case
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Checking if user with permissions can link associated party to current case (from main transaction details page)
+  Scenario Outline: Checking if user with permissions can link associated party to current case (from main associated party details page)
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
@@ -28,10 +28,9 @@ Feature: Permissions - 133 - Case - Link Associated Party To Current Case
     Then I assert that remembered Associated Party is present on Case Details Page
     When I select remembered Associated Party on Case Details Page
     Then I assert that Case is linked to Associated Party in Case tab on Associated Party Details Page
-    And I log out using browser
 
     Examples:
-      | user                      |
-	  | L2_Supervisor             |
-	  | L2_Analyst                |
-	  | Competence_Center_Manager |
+      | user                          |
+	  | isp l2 supervisor             |
+	  | isp l2 analyst                |
+	  | isp competence center manager |

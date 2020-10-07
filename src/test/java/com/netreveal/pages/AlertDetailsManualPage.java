@@ -360,6 +360,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'Task')]")
     private WebElement tasksSection;
 
+    @FindBy(xpath = "//div[contains(@class,'collapsibleButtons full')]/a[contains(@onclick,'KeyAction')]")
+    private WebElement keyActionSectionContainsButtons;
+
+    @FindBy(xpath = "//span[contains(@id,'NewTask')]")
+    private WebElement addTaskButton;
+
     private String succesLabelCorrect = "CFG-20009 - Workflow action completed.";
 
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
@@ -780,67 +786,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(sendNotificationIcon);
     }
 
-    private String replaceUserNameWitchAssignmentUserName(String user) {
-        switch (user) {
-            case "quality_assurance":
-                return "ISP Quality Assurance";
-            case "quality_assurance_local":
-                return "ISP Quality Assurance Local";
-            case "aml_governance":
-                return "ISP Governance Audit";
-            case "aml_governance2":
-                return "ISP Governance2";
-            case "group_delegate":
-                return "ISP Delegate";
-            case "reviewer":
-                return "ISP Reviewer";
-            case "assistant_relationship_manager":
-                return "ISP Assistant Relationship Manager";
-            case "relationship_manager":
-                return "ISP Relationship Manager";
-            case "general_manager":
-                return "ISP General Manager";
-            case "aml_analyst":
-                return "ISP AML Analyst";
-            case "aml_officer":
-                return "ISP AML Officer";
-            case "it_administrator_monitoring":
-                return "ISP IT Administrator Monitoring";
-            case "it_administrator_dispositive":
-                return "ISP IT Administrator Dispositive";
-            case "l1_analyst":
-                return "ISP L1 Analyst";
-            case "l1_analyst_external_cc":
-                return "ISP L1 Analyst - external CC";
-            case "l1_supervisor":
-                return "";
-            case "l1_supervisor_external_cc":
-                return "ISP L1 Supervisor - external CC";
-            case "l2_supervisor":
-                return "ISP L2 Supervisor";
-            case "l2_analyst":
-                return "ISP L2 Analyst";
-            case "competence_center_manager":
-                return "ISP Competence Center Manager";
-            case "aml_officer_head_office":
-                return "ISP AML Officer Head Office";
-            case "qa_team":
-                return "ISP QA Team";
-            case "first_level_controls":
-                return "ISP First level Controls";
-            case "compliance_audit":
-                return "Compliance Audit";
-            case "sars_head_office_function":
-                return "ISP SARs Head Office Function";
-            default:
-                return "";
-        }
-    }
-
     public void selectUserToWhomNotificationWillBeSent(String user) {
         waits.waitForElementVisibility(groupNameField);
         groupNameField.clear();
-        groupNameField.sendKeys("%" + replaceUserNameWitchAssignmentUserName(user) + "%");
+        groupNameField.sendKeys("%" + user + "%");
         waits.waitForElementToBeClickableAndClick(searchButton);
         waits.waitForElementToBeClickableAndClick(firstGroupNameButton);
     }
@@ -1405,5 +1354,74 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         messageBodyField.clear();
         messageBodyField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("messageBody", uniqueText);
+    }
+
+    public boolean isKeyActionsSectionEmpty() {
+        return !utils.isElementPresent(keyActionSectionContainsButtons);
+    }
+
+    public boolean isSaveButtonPresent() {
+        return utils.isElementPresent(saveButton);
+    }
+
+    public boolean isAddNoteButtonPresent() {
+        return utils.isElementPresent(addNoteToAlertButton);
+    }
+
+    public boolean isAddTaskButtonPresent() {
+        return utils.isElementPresent(addTaskButton);
+    }
+
+    public boolean isLinkEntityToAlertButtonPresentInEntityTab(String entity) {
+        String buttonPath = "";
+        String sectionPath = "";
+        if (entity.equals("CB Transaction")) {
+            buttonPath = "//span[contains(@id,'Link')]/img[contains(@alt,'" + entity + "')]";
+            sectionPath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'"
+                    + entity.replaceAll("\\s","") + "')]";
+        } else {
+            String lowerEntity = entity.toLowerCase();
+            buttonPath = "//span[contains(@id,'Link')][contains(@id,'ToAlert')]/img[contains(@alt,'"
+                    + lowerEntity + "')]";
+            sectionPath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'" + entity + "')]";
+        }
+        waits.waitForElementVisibility(By.xpath(sectionPath));
+        return utils.isElementPresent(By.xpath(buttonPath));
+    }
+
+    public boolean isLinkEntityToAlertButtonPresentInSubjectsTab(String entity) {
+        if (entity.equals("Associated Party")) {
+            entity = "AssociatedParties";
+        } else if (entity.equals("Counterparty")) {
+            entity = "Counterparties";
+        }
+        String sectionPath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'" + entity + "')]";
+        waits.waitForElementVisibility(By.xpath(sectionPath));
+        String buttonPath = "//img[contains(@src,'imgs/Link.png')][contains(@alt,'" + entity + "')]";
+        return utils.isElementPresent(By.xpath(buttonPath));
+    }
+
+    public boolean isLinkEntityToAlertButtonPresentInContentTab(String entity) {
+        String path = "";
+        if (entity.equals("File")) {
+            path = "//span[contains(@id,'Alert')]/img[contains(@alt,'" + entity + "')]";
+        } else if (entity.equals("Note") || entity.equals("Email")) {
+            String lowerEntity = entity.toLowerCase();
+            path = "//span[contains(@id,'Alert')]/img[contains(@alt,'" + lowerEntity + "')]";
+        }
+
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public boolean isAddFileToAlertButtonPresentInContentTab() {
+        return utils.isElementPresent(attachFileButton);
+    }
+
+    public boolean isSendEmailButtonPresentInContentTab() {
+        return utils.isElementPresent(sendEmailIcon);
+    }
+
+    public boolean isSendNotificationButtonPresentInContentTab() {
+        return utils.isElementPresent(sendNotificationIcon);
     }
 }

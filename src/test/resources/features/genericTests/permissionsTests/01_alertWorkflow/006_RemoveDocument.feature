@@ -22,12 +22,11 @@ Feature: Permissions - 006 - Alert - Remove Document
     And I get first attached document name on Alert Details Page
     And I delete first attached document using trash icon on Alert Details Page
     Then I assert that remembered document is deleted on Alert Details Page
-    And I log out using browser
 
     Examples:
-      | user                      |
-	  | L1_Analyst                |
-	  | L1_Analyst_external_CC    |
-	  | L1_Supervisor             |
-	  | L1_Supervisor_external_CC |
-	  | Competence_Center_Manager |
+      | user                          |
+	  | isp l1 analyst                |
+	  | l1 analyst - external cc      |
+	  | isp l1 supervisor             |
+	  | l1 supervisor - external cc   |
+	  | isp competence center manager |
