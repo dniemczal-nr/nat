@@ -4364,15 +4364,15 @@ public class StepDefs {
         Map<String, String> expected = dataTable.asMap(String.class, String.class);
         cancelledPaymentListEntry = CancelledPaymentListEntry.initCancelledPaymentListEntry();
         Map<String, String> actual = cancelledPaymentListEntry
-                .getCancelledPaymentListEntryInfoMappedMessageWithoutAtId();
+                .getCancelledPaymentListEntryInfoMappedMessageWithoutAtIdAndValidToDate();
         assertThat(actual).containsExactlyEntriesIn(expected);
     }
 
-    @Then("^I assert that \"(.*)\" value equals already stored ID on Cancelled Payment List Entry screen$")
-    public void iAssertThatValueEqualsAlreadyStoredIdOnCancelledPaymentListEntryScreen(String fieldName)
+    @Then("^I assert that 'AT_ID' value equals already stored ID on Cancelled Payment List Entry screen$")
+    public void iAssertThatAtIDValueEqualsAlreadyStoredIdOnCancelledPaymentListEntryScreen()
             throws Exception {
         cancelledPaymentListEntry = CancelledPaymentListEntry.initCancelledPaymentListEntry();
-        assertThat(cancelledPaymentListEntry.getValueFromFieldFromCplEntryInfoSection(fieldName))
+        assertThat(cancelledPaymentListEntry.getValueFromFieldFromCplEntryInfoSection("AT_ID"))
                 .isEqualTo(cancelledPaymentListEntry.scenarioDataContainer.getValue(requestId));
     }
 
@@ -4623,7 +4623,6 @@ public class StepDefs {
         assertThat(alertDetailsPage.getAttachmentsList().size()).isGreaterThan(0);
     }
 
-
     @Then("^I assert that following columns are present on Lost Email Manager screen:$")
     public void iAssertThatFollowingColumnsArePresentOnLostEmailManagerScreen(DataTable dataTable) {
         lostEmailManagerPage = LostEmailManagerPage.initLostEmailManagerPage();
@@ -4667,7 +4666,6 @@ public class StepDefs {
         manageQueuesPage = ManageQueuesPage.initManageQueuesPage();
         assertThat(manageQueuesPage.getListOfMatchingQueues().size()).isEqualTo(number);
     }
-
 
     @When("^I click on Queue Size hyperlink for first matching queue on Manage Queues screen$")
     public void iClickOnQueueSizeHyperlinkForFirstMatchingQueueOnManageQueuesScreen() {
@@ -4758,7 +4756,7 @@ public class StepDefs {
     }
 
     @When("^I select \"(.*)\" from Select Data Source dropdown on Text Normalization Data Source Rules screen$")
-    public void iSelectFromSelectDataSourceDropdownOnTextNormalizationDataSourceRulesScreen(String option)  {
+    public void iSelectFromSelectDataSourceDropdownOnTextNormalizationDataSourceRulesScreen(String option) {
         textNormalizationDataSourceRulesPage =
                 TextNormalizationDataSourceRulesPage.initTextNormalizationDataSourceRulesPage();
         textNormalizationDataSourceRulesPage.selectOptionFromSelectDataSourceDropdown(option);
@@ -4781,5 +4779,15 @@ public class StepDefs {
     public void iAssertThatCheckboxIsPresentInANormalizationRulesTableRowOnRuleSetDetailsScreen() {
         ruleSetDetailsPage = RuleSetDetailsPage.initRuleSetDetailsPage();
         assertThat(ruleSetDetailsPage.isCheckboxPresentInNormalizationRulesTable()).isTrue();
+    }
+
+    @Then("^I assert that 'VALID_TO_DATE' value equals today's date plus six months on Cancelled Payment List Entry "
+            + "screen$")
+    public void iAssertThatValidToDateValueEqualsTodaySDatePlusSixMonthsOnCancelledPaymentListEntryScreen() {
+        cancelledPaymentListEntry = CancelledPaymentListEntry.initCancelledPaymentListEntry();
+        SimpleSupport simpleSupport = new SimpleSupport();
+        String dateAfterSixMonths = simpleSupport.getDateString(simpleSupport.dateTodayAfterMonths(6));
+        assertThat(cancelledPaymentListEntry.getValueFromFieldFromCplEntryInfoSection("VALID_TO_DATE"))
+                .isEqualTo(dateAfterSixMonths);
     }
 }

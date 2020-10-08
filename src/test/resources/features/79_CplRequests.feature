@@ -84,7 +84,7 @@ Feature: 79 CPL Requests
   @Negative
   @Permissions
   @EBE000320-2288
-  Scenario Outline: 79-4 Verify that logged user with 'CPL Administrator' role cannot perform 'Reject' action are not available for requests in status <Status>
+  Scenario Outline: 79-4 Verify that logged user with 'CPL Administrator' role cannot perform 'Reject' action for requests in status <Status>
     When I log into NetReveal as "CPL Administrator"
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->CPL Requests"
@@ -107,6 +107,7 @@ Feature: 79 CPL Requests
   @Positive
   @Permissions
   @EBE000320-2288
+  @EBE000320-2873Regression
   Scenario Outline: 79-5 Verify that logged user with 'CPL Administrator' role can perform 'Reject' action on requests in <Status before> status
     When I log into NetReveal as "CPL Administrator"
     And I am on Main Menu
@@ -142,12 +143,13 @@ Feature: 79 CPL Requests
   @Positive
   @Permissions
   @EBE000320-2288
+  @EBE000320-2873Regression
   Scenario Outline: 79-6 Verify that logged user with 'CPL Administrator' role can perform 'Add' action on requests in 'New' status
     When I log into NetReveal as "CPL Administrator"
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->CPL Requests"
     And I search for requests with "New" status on CPL Requests screen
-    And I filter results by "Comment" column with "<Administrator's comment from 78-1>" value
+    And I filter results by "Comment" column with "<Requestor's comment from 78-1>" value
     And I note ID of the request in the "1" row on CPL Requests screen
     And I open request in the "1" row on by clicking on its ID on CPL Requests screen
     And I perform "Add" key action on Cancelled Payment List Entry screen
@@ -159,5 +161,40 @@ Feature: 79 CPL Requests
     And I log out
 
     Examples:
-      | Administrator's comment from 78-1 |
-      | AutoTestCplAdministratorComment   |
+      | Requestor's comment from 78-1 |
+      | AutoTestCplRequestorComment   |
+
+
+  @ignore
+  @79-7
+  @P2
+  @Positive
+  @EBE000320-2525
+  Scenario Outline: 79-7 Verify that new range type check <Check> work as described in Detection Manager
+    Given I have file "<Request message>" available in SVN
+    When I log into NetReveal as "L3 Sanction Investigator + CPL Requestor"
+    And I am on Main Menu
+    And I open menu item: "Watchlist Manager->Add Payment to CPL"
+    And I insert request message from "<Request message>" file into message box on Add Payment to CPL screen
+    When I insert "<Requestor's comment>" into comment box on Add Payment to CPL screen
+    And I click on "Submit" button on Add Payment to CPL screen
+    Then I assert that I do not see any error or warning message
+    And I am on Main Menu
+    And I log out
+    When I log into NetReveal as "CPL Administrator"
+    And I am on Main Menu
+    And I open menu item: "Watchlist Manager->CPL Requests"
+    And I search for requests with "New" status on CPL Requests screen
+    And I filter results by "Comment" column with "<Requestor's comment>" value
+    And I open request in the "1" row on by clicking on its ID on CPL Requests screen
+    And I perform "Add" key action on Cancelled Payment List Entry screen
+    Then I assert that I do not see any error or warning message
+    When I send "<Request message>" file from SVN to queue "GPE2FACP.SCT.SCREENING.REQ.QL"
+    Then I assert that there is an alert created against "<Check>" check in the database
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | Requestor's comment         | Request message      | Check                                  |
+      | AutoTestcplChecksRange25    | cplChecksRange25.xml | CPL C Debtor Name and Amount range 2.5 |
+      | AutoTestCplcplChecksRange05 | cplChecksRange05.xml | CPL C Debtor Name and Amount range 0.5 |

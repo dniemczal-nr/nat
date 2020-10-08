@@ -39,14 +39,14 @@ Feature: 78 Add Payment to CPL
       | MESSAGE_ID:               | Not-accessible-for-investigators |
       | BENEFICIARY_BIC:          | RAFBEGPYXXX                      |
       | BENEFICIARY_BANK_COUNTRY: | EG                               |
-      | VALID_TO_DATE:            | 16/03/2021                       |
-    And I assert that "AT_ID" value equals already stored ID on Cancelled Payment List Entry screen
+    And I assert that 'AT_ID' value equals already stored ID on Cancelled Payment List Entry screen
+    And I assert that 'VALID_TO_DATE' value equals today's date plus six months on Cancelled Payment List Entry screen
     And I assert that comment "<Requestor's comment>" from a requestor is present on Cancelled Payment List Entry screen
     And I assert that created alert with "Not-accessible-for-investigators" message ID is not visible in the database
     And I am on Main Menu
     And I log out
 
+    @EBE000320-2873Regression
     Examples:
       | User role                                | Requestor's comment             | Request message             | Status before |
       | L3 Sanction Investigator + CPL Requestor | AutoTestCplRequestorComment     | cplReqestsTestMessage01.xml | New           |
-      | CPL Administrator                        | AutoTestCplAdministratorComment | cplReqestsTestMessage01.xml | New           |

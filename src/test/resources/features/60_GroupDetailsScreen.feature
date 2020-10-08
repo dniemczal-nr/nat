@@ -586,7 +586,7 @@ Feature: 60 Group Details Screen
   @Functional
   @NetReveal
   @P2
-  Scenario Outline: 60-14 Verify that SEPA R1 admin related groups groups contains all required roles
+  Scenario Outline: 60-14 Verify that SEPA R1 admin related groups contains all required roles
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Administration->Authentication->Groups"

@@ -3253,15 +3253,19 @@ Feature: 20 Alert Details Screen
   @Functional
   @Positive
   @EBE000320-2288
+  @EBE000320-2873Regression
   Scenario Outline: 20-62 Verify that Originally blocked payment section is displayed properly for CPL alerts on WLM SEPA Alert Details screen
     Given I have file "<Request message>" available in SVN
-    When I log into NetReveal as "admin"
+    When I log into NetReveal as "L3 Sanction Investigator + CPL Requestor"
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Add Payment to CPL"
     And I insert request message from "<Request message>" file into message box on Add Payment to CPL screen
     And I insert "<Requestor's comment>" into comment box on Add Payment to CPL screen
     And I click on "Submit" button on Add Payment to CPL screen
     Then I assert that I do not see any error or warning message
+    And I am on Main Menu
+    And I log out
+    When I log into NetReveal as "admin"
     When I am on Main Menu
     And I open menu item: "Watchlist Manager->CPL Requests"
     And I search for requests with "New" status on CPL Requests screen
