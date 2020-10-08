@@ -27,6 +27,5 @@ Feature: Permissions - 104 - Case - Link Transaction To Existing Case
 
     Examples:
       | user                          |
-	  | isp l2 supervisor             |
 	  | isp l2 analyst                |
 	  | isp competence center manager |

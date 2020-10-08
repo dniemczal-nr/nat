@@ -23,6 +23,5 @@ Feature: Permissions - 156 - Case - Remove Task
 
     Examples:
       | user                          |
-	  | isp l2 supervisor             |
 	  | isp l2 analyst                |
 	  | isp competence center manager |

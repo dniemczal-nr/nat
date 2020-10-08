@@ -37,6 +37,5 @@ Feature: Permissions - 081 - Case - Change Case Type/Sub-Type
 
     Examples:
       | user                          |
-	  | isp l2 supervisor             |
 	  | isp l2 analyst                |
 	  | isp competence center manager |

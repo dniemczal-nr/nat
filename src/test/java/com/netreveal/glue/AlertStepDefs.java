@@ -201,4 +201,22 @@ public class AlertStepDefs {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isSendNotificationButtonPresentInContentTab()).isFalse();
     }
+
+    @When("^I create a new Task if there is no Task assigned to \"(.*)\" added on Alert Details Page$")
+    public void iCreateANewTaskIfThereIsNoTaskAssignedToAddedOnAlertDetailsPage(String user) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.createNewTaskIfThereIsNoTaskAssignedToUserAdded(user);
+    }
+
+    @When("^I get task description from first available task assigned to \"(.*)\" on Alert Details Page$")
+    public void iGetTaskDescriptionFromFirstAvailableTaskAssignedToOnAlertDetailsPage(String user) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.getTaskDescriptionFromFirstAvailableTaskAssignedToUser(user);
+    }
+
+    @When("^I delete remembered task using trash icon on Alert Details Page$")
+    public void iDeleteRememberedTaskUsingTrashIconOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.deleteRememberedTaskUsingTrashIcon();
+    }
 }

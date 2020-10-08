@@ -29,6 +29,5 @@ Feature:  Permissions - 106 - Case - Link Card to New Case
 
     Examples:
       | user                          |
-	  | isp l2 supervisor             |
 	  | isp l2 analyst                |
 	  | isp competence center manager |

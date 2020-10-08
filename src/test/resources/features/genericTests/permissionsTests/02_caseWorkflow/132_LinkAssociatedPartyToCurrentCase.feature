@@ -31,6 +31,5 @@ Feature: Permissions - 132 - Case - Link Associated Party(s) To Current Case
 
     Examples:
       | user                          |
-	  | isp l2 supervisor             |
 	  | isp l2 analyst                |
 	  | isp competence center manager |

@@ -26,6 +26,5 @@ Feature: Permissions - 026 - Alert - Link Card To New Alert
     Then I assert that remembered alert description is present on Card Details Page
 
     Examples:
-      | user                        |
-	  | isp l1 supervisor           |
-	  | l1 supervisor - external cc |
+      | user              |
+	  | isp l1 supervisor |

@@ -24,6 +24,5 @@ Feature: Permissions - 072 - Case - Remove Document
 
     Examples:
       | user                          |
-	  | isp l2 supervisor             |
 	  | isp l2 analyst                |
 	  | isp competence center manager |

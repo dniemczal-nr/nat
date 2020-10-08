@@ -27,6 +27,5 @@ Feature: Permissions - 037 - Alert - Link Employee To New Alert
     Then I assert that remembered Employee is present on Alert Details Page
 
     Examples:
-      | user                        |
-	  | isp l1 supervisor           |
-	  | l1 supervisor - external cc |
+      | user              |
+	  | isp l1 supervisor |

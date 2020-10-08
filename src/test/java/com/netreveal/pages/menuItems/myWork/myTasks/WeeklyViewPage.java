@@ -5,6 +5,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
+
 public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
     public static WeeklyViewPage initMyTasksWeeklyViewPage() {
         return new WeeklyViewPage().get();
@@ -246,17 +247,27 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
 
     public void accessRememberedTaskDetails() {
         Boolean found = false;
-        while (!found) {
-            waits.waitForElementVisibility(listOfTaskSection);
-            String path = "//td[contains(@class,'Task')]/a[contains(text(),'"
-                    + scenarioDataContainer.getValue("sampleText") + "')]";
-            found = utils.isElementPresent(By.xpath(path));
-            if (found) {
-                waits.waitForElementToBeClickableAndClick(By.xpath(path));
+        int counter = 1;
+        try {
+            while (!found) {
+                if (utils.isElementPresent(nextResultPage)) {
+                    String currentPage = "//span[contains(@class,'currentPageNumber')][contains(text(),'"
+                            + counter + "')]";
+                    waits.waitForElementVisibility(By.xpath(currentPage));
+                }
+                String path = "//td[contains(@class,'Task')]/a[contains(text(),'"
+                        + scenarioDataContainer.getValue("sampleText") + "')]";
+                found = utils.isElementPresent(By.xpath(path));
+                counter++;
+                if (found) {
+                    waits.waitForElementToBeClickableAndClick(By.xpath(path));
+                }
+                if (!found && utils.isElementPresent(nextResultPage)) {
+                    waits.waitForElementToBeClickableAndClick(nextResultPage);
+                }
             }
-            if (!found && utils.isElementPresent(nextResultPage)) {
-                waits.waitForElementToBeClickableAndClick(nextResultPage);
-            }
+        } catch (Exception e) {
+            System.out.println(e);
         }
     }
 

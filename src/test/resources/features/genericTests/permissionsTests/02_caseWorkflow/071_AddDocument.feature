@@ -22,6 +22,5 @@ Feature: Permissions - 071 - Case - Add Document
 
     Examples:
       | user                          |
-	  | isp l2 supervisor             |
 	  | isp l2 analyst                |
 	  | isp competence center manager |

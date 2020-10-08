@@ -23,8 +23,5 @@ Feature: Permissions - 007 - Alert - Add Note
 
     Examples:
       | user                          |
-	  | isp l1 analyst                |
-	  | l1 analyst - external cc      |
 	  | isp l1 supervisor             |
-	  | l1 supervisor - external cc   |
 	  | isp competence center manager |

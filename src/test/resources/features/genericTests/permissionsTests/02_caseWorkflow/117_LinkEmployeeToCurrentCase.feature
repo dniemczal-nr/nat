@@ -32,6 +32,5 @@ Feature:  Permissions - 117 - Case - Link An Employee to Current Case
 
     Examples:
       | user                          |
-	  | isp l2 supervisor             |
 	  | isp l2 analyst                |
 	  | isp competence center manager |

@@ -23,6 +23,5 @@ Feature:  Permissions - 073 - Case - Link to a New Minor Group
 
     Examples:
       | user                          |
-	  | isp l2 supervisor             |
 	  | isp l2 analyst                |
 	  | isp competence center manager |

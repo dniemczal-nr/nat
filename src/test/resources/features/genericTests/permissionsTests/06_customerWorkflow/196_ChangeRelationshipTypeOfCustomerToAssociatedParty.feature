@@ -24,10 +24,6 @@ Feature: Permissions - 196 - Customer - Change Relationship Type of Customer to 
 
     Examples:
       | user                          |
-	  | isp l1 analyst                |
-	  | l1 analyst - external cc      |
 	  | isp l1 supervisor             |
-	  | l1 supervisor - external cc   |
-	  | isp l2 supervisor             |
 	  | isp l2 analyst                |
 	  | isp competence center manager |

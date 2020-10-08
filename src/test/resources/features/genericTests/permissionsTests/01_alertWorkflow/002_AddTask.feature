@@ -22,4 +22,5 @@ Feature: Permissions - 002 - Alert - Add Task
 
     Examples:
       | user                          |
+	  | isp l1 supervisor             |
 	  | isp competence center manager |

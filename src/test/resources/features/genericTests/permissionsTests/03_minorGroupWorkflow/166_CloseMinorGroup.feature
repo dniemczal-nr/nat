@@ -21,6 +21,5 @@ Feature: Permissions - 166 - Minor Groups - Close Minor Group
 
     Examples:
       | user                          |
-	  | isp l2 supervisor             |
 	  | isp l2 analyst                |
 	  | isp competence center manager |
