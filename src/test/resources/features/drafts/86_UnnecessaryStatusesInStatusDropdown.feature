@@ -22,7 +22,7 @@ Feature: Verify that on All Alerts and My Alerts screens the statuses dropdowns 
     And I switch All Alerts screen view to "Watch List Manager"
     Then I assert that screen ID of the page contains: "AlertSearch"
     And I assert that dropdown for Status column contains only following options on All Alerts screen:
-      | L1 Close                |
+#      | L1 Close                |
       | L1 New                  |
       | L1 Released             |
       | L1 Review Requested     |
@@ -51,7 +51,7 @@ Feature: Verify that on All Alerts and My Alerts screens the statuses dropdowns 
     And I switch My Alerts screen view to "Watch List Manager"
     Then I assert that screen ID of the page contains: "WLM__MyAlertsSearch"
     And I assert that dropdown for Status column contains only following options on My Alerts screen:
-      | L1 Close                |
+#      | L1 Close                |
       | L1 New                  |
       | L1 Released             |
       | L1 Review Requested     |

@@ -753,21 +753,17 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 waits.waitForElementVisibility(typeSubTypeDropdown);
                 return utils.getDropdownOptionsAsStrings(typeSubTypeDropdown, (option) -> !option.isEmpty());
             case "status filtering column":
-                By xpathTemp = By.xpath("//input[@title = 'Status']/parent::span/ul/li/a[text() = 'L1 Close']");
-                //waits.waitForElementVisibility(matchesFilteringByStatusDropdown);
-                if (utils.isElementPresent(xpathTemp)) {
-                    By xpath = By.xpath("//input[@title = 'Status']/parent::span/ul/li/a");
-                    List<WebElement> webElements = driver.findElements(xpath);
-                    return webElements.stream().map(WebElement::getText).collect(Collectors.toList());
-                } else {
-                    return null;
-                }
+                By filteringStatusDropdownExpander = By.xpath("//input[@title = 'Status']/parent::span/button/span[1]");
+                waits.waitForElementToBeClickableAndClick(filteringStatusDropdownExpander);
+                By xpath = By.xpath("//input[@title = 'Status']/parent::span/ul/li/a");
+                List<WebElement> webElements = driver.findElements(xpath);
+                return webElements.stream().map(WebElement::getText).collect(Collectors.toList());
             default:
                 System.out.println("\n");
                 System.out.println("\n");
                 System.out.println(
                         "[ERROR getDropdownOptions()] "
-                        + "Incorrect dropdown or dropdown is not supported yet in the switch case statement");
+                                + "Incorrect dropdown or dropdown is not supported yet in the switch case statement");
                 return null;
         }
     }
