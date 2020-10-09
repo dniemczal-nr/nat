@@ -28,7 +28,7 @@ Feature: Verify that on Transaction Filtering MIS Report and on Transaction Filt
 
   @85-2
   @Positive
-  Scenario: Check that on Transaction Filtering MIS Report Date Source column is present and Currency column is not present
+  Scenario: Check that on Transaction Filtering MIS Alerts report Transaction ID column is present
     When I open menu item: "Dashboards->Transaction Filtering MIS Alerts"
     Then I assert that screen ID of the page contains: "WLM__TransactionFilteringMISAlertsReport"
     When I click button with label: "Submit"
