@@ -3593,7 +3593,7 @@ public class StepDefs {
 
     @Given("^SEPA message with id \"(.*)\" was sent and have created an alert$")
     public void sepaMessageWithIdWasSentAndHaveCreatedAnAlert(String txnId) {
-        await().atMost(1, TimeUnit.MINUTES)
+        await().atMost(10, TimeUnit.SECONDS)
                 .pollDelay(100, TimeUnit.MILLISECONDS)
                 .pollInterval(1, TimeUnit.SECONDS)
                 .until(() -> Queries.hasTheTransactionGeneratedAnAlerts(txnId));
@@ -4196,6 +4196,16 @@ public class StepDefs {
                 .getToStatusValueFromLatestAuditLogEntry());
         assertThat(list.get(0).get("Reason")).isEqualTo(alertDetailsWlmSwiftPage
                 .getReasonValueFromLatestAuditLogEntry());
+    }
+
+    @Then("^I assert that SEPA message \"(.*)\" hit \"(.*)\" check on \"(.*)\" on \"(.*)\" data$")
+    public void iAssertThatSEPAMessageHitCheckOnOnData(String txnId, String check, String index, String matchData)
+            throws SQLException {
+        Map<String, String> expectedRow = new HashMap<>();
+        expectedRow.put("CHECK_NAME", check);
+        expectedRow.put("INDEX_NAME", index);
+        expectedRow.put("MATCH_DATA", matchData);
+        assertThat(Queries.getChecksWithIndexesAndMatchDataByTxnId(txnId)).contains(expectedRow);
     }
 
     @When("^I open the first alert from the search results list on All Alerts screen$")
