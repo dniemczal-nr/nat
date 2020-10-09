@@ -13,6 +13,7 @@ Feature: Verify that Set Outcome column is not present under All Matches section
   Background:
     Given I open NetReveal Environment
 
+  @84-1
   @Positive
   Scenario: Verify that Set Outcome column is not present under All Matches section on Alert Details screen
     When I log into NetReveal as "qa_queue_size_l1_supervisor_1_all"
