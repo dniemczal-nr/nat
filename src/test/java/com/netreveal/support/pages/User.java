@@ -141,7 +141,7 @@ public class User {
     public static List<String> getGroupsList(String username) {
         List<String> userGroups = new ArrayList<>();
         switch (username) {
-            case "admin_AT":
+            case "qa_admin_at":
             case "qa_match_exclusion_administrator_2":
                 userGroups.add("AAM Account Investigation");
                 userGroups.add("AAM Application Investigation");
@@ -288,6 +288,7 @@ public class User {
                 userGroups.add("L2 TSS Supervisor NO");
                 break;
             case "qa_tasks_l2_investigator_3_no":
+            case "qa_notifications_l2_investigator_3_no":
                 userGroups.add("L2 TSS Investigator NO");
                 break;
             case "qa_tasks_l2_supervisor_3_se":
@@ -302,6 +303,7 @@ public class User {
                 userGroups.add("L3 TSS Supervisor NO");
                 break;
             case "qa_tasks_l3_fraud_investigator_3_no":
+            case "qa_notifications_l3_fraud_investigator_3_no":
                 userGroups.add("L3 TSS Fraud Investigator NO");
                 break;
             case "qa_tasks_l3_supervisor_3_se":
@@ -376,7 +378,7 @@ public class User {
     public static List<String> getQueuesList(String username) {
         List<String> queues = new ArrayList<>();
         switch (username) {
-            case "admin_AT":
+            case "qa_admin_at":
                 queues.add("High-Risk AML Alerts");
                 queues.add("TF Real time Supervisor Queue");
                 break;
