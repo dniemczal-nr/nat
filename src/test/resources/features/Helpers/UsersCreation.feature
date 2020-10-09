@@ -30,37 +30,41 @@ Feature: Creates users and assign to them groups and queues
     And I am on Main Menu
     And I log out
     Examples:
-      | Username                                         | Password     | Confirm Password | First Name          | Last Name               | Home Page | Time Zone       |
-      | admin_AT                                         | Test1234%    | Test1234%        | admin_AT            | lastname_AT             | 02        | Poland, 1:0 GMT |
-      ### ITERATION 24 users ###
-      | qa_tasks_l2_supervisor_3_pl                      | Password123! | Password123!     | qa_tasks_l2         | supervisor_3_pl         | 06        | Poland, 1:0 GMT |
-      | qa_tasks_l2_investigator_3_pl                    | Password123! | Password123!     | qa_tasks_l2         | investigator_3_pl       | 06        | Poland, 1:0 GMT |
-      | qa_tasks_l3_supervisor_3_pl                      | Password123! | Password123!     | qa_tasks_l3         | supervisor_3_pl         | 06        | Poland, 1:0 GMT |
-      | qa_tasks_l3_fraud_investigator_3_pl              | Password123! | Password123!     | qa_tasks_l3         | fraud_investigator_3_pl | 06        | Poland, 1:0 GMT |
-      | qa_tasks_l2_supervisor_3_de                      | Password123! | Password123!     | qa_tasks_l2         | supervisor_3_de         | 06        | Poland, 1:0 GMT |
-      | qa_tasks_l2_investigator_3_de                    | Password123! | Password123!     | qa_tasks_l2         | investigator_3_de       | 06        | Poland, 1:0 GMT |
-      | qa_tasks_l3_supervisor_3_de                      | Password123! | Password123!     | qa_tasks_l3         | supervisor_3_de         | 06        | Poland, 1:0 GMT |
-      | qa_tasks_l3_fraud_investigator_3_de              | Password123! | Password123!     | qa_tasks_l3         | fraud_investigator_3_de | 06        | Poland, 1:0 GMT |
-      | qa_4eyesrules_l1_investigator_1                  | Password123! | Password123!     | qa_4eyesrules_l1    | investigator_1          | 06        | Poland, 1:0 GMT |
-      | qa_4eyesrules_l2_investigator_1                  | Password123! | Password123!     | qa_4eyesrules_l2    | investigator_1          | 06        | Poland, 1:0 GMT |
-      | qa_4eyesrules_l3_fraud_investigator_1            | Password123! | Password123!     | qa_4eyesrules_l3    | fraud_investigator_1    | 06        | Poland, 1:0 GMT |
-      | qa_4eyesrules_l3_sanction_investigator_1         | Password123! | Password123!     | qa_4eyesrules_l3    | sanction_investigator_1 | 06        | Poland, 1:0 GMT |
-      | qa_tasks_l3_supervisor_8_pl                      | Password123! | Password123!     | qa_tasks_l3         | supervisor_8_pl         | 06        | Poland, 1:0 GMT |
-      | qa_notifications_l2_supervisor_3_pl              | Password123! | Password123!     | qa_notifications_l2 | supervisor_3_pl         | 06        | Poland, 1:0 GMT |
-      | qa_notifications_l3_supervisor_3_pl              | Password123! | Password123!     | qa_notifications_l3 | supervisor_3_pl         | 06        | Poland, 1:0 GMT |
-      | QA_L1_Investigator_DK_group                      | Wlm1234%     | Wlm1234%         | L1                  | Investigator            | 06        |                 |
-      | QA_L1_Trainee_DK_group                           | Wlm1234%     | Wlm1234%         | L1                  | Trainee                 | 06        |                 |
-      | QA_L1_Supervisor_DK_group                        | Wlm1234%     | Wlm1234%         | L1                  | Supervisor              | 06        |                 |
-      | QA_L2_Investigator_DK_group                      | Wlm1234%     | Wlm1234%         | L2                  | Investigator            | 06        |                 |
-      | QA_L2_Trainee_DK_group                           | Wlm1234%     | Wlm1234%         | L2                  | Trainee                 | 06        |                 |
-      | QA_L2_Supervisor_DK_group                        | Wlm1234%     | Wlm1234%         | L2                  | Supervisor              | 06        |                 |
-      | QA_Sanctions_Response_Unit_Investigator_DK_group | Wlm1234%     | Wlm1234%         | L3                  | SanctionsInvestigator   | 06        |                 |
-      | QA_Fraud_Investigations_Investigator_DK_group    | Wlm1234%     | Wlm1234%         | L3                  | FraudInvestigator       | 06        |                 |
-      | QA_L3_Sanction_Trainee_DK_group                  | Wlm1234%     | Wlm1234%         | L3                  | SanctionsTrainee        | 06        |                 |
-      | QA_L3_Fraud_Trainee_DK_group                     | Wlm1234%     | Wlm1234%         | L3                  | FraudTrainee            | 06        |                 |
-      | QA_L3_Supervisor_DK_group                        | Wlm1234%     | Wlm1234%         | L3                  | Supervisor              | 06        |                 |
-      | QA_International_Units_Investigator_CN_group     | Wlm1234%     | Wlm1234%         | L3                  | InternationalUnitCN     | 06        |                 |
-      | QA_International_Units_Investigator_GB_group     | Wlm1234%     | Wlm1234%         | L3                  | InternationalUnitGB     | 06        |                 |
+      | Username                            | Password     | Confirm Password | First Name          | Last Name               | Home Page | Time Zone       |
+      | admin_AT                            | Test1234%    | Test1234%        | admin_AT            | lastname_AT             | 02        | Poland, 1:0 GMT |
+#      ### ITERATION 24 users ###
+#      | qa_4eyesrules_l1_investigator_1                  | Password123! | Password123!     | qa_4eyesrules_l1    | investigator_1          | 06        | Poland, 1:0 GMT |
+#      | qa_4eyesrules_l2_investigator_1                  | Password123! | Password123!     | qa_4eyesrules_l2    | investigator_1          | 06        | Poland, 1:0 GMT |
+#      | qa_4eyesrules_l3_fraud_investigator_1            | Password123! | Password123!     | qa_4eyesrules_l3    | fraud_investigator_1    | 06        | Poland, 1:0 GMT |
+#      | qa_4eyesrules_l3_sanction_investigator_1         | Password123! | Password123!     | qa_4eyesrules_l3    | sanction_investigator_1 | 06        | Poland, 1:0 GMT |
+#      | QA_L1_Investigator_DK_group                      | Wlm1234%     | Wlm1234%         | L1                  | Investigator            | 06        |                 |
+#      | QA_L1_Trainee_DK_group                           | Wlm1234%     | Wlm1234%         | L1                  | Trainee                 | 06        |                 |
+#      | QA_L1_Supervisor_DK_group                        | Wlm1234%     | Wlm1234%         | L1                  | Supervisor              | 06        |                 |
+#      | QA_L2_Investigator_DK_group                      | Wlm1234%     | Wlm1234%         | L2                  | Investigator            | 06        |                 |
+#      | QA_L2_Trainee_DK_group                           | Wlm1234%     | Wlm1234%         | L2                  | Trainee                 | 06        |                 |
+#      | QA_L2_Supervisor_DK_group                        | Wlm1234%     | Wlm1234%         | L2                  | Supervisor              | 06        |                 |
+#      | QA_Sanctions_Response_Unit_Investigator_DK_group | Wlm1234%     | Wlm1234%         | L3                  | SanctionsInvestigator   | 06        |                 |
+#      | QA_Fraud_Investigations_Investigator_DK_group    | Wlm1234%     | Wlm1234%         | L3                  | FraudInvestigator       | 06        |                 |
+#      | QA_L3_Sanction_Trainee_DK_group                  | Wlm1234%     | Wlm1234%         | L3                  | SanctionsTrainee        | 06        |                 |
+#      | QA_L3_Fraud_Trainee_DK_group                     | Wlm1234%     | Wlm1234%         | L3                  | FraudTrainee            | 06        |                 |
+#      | QA_L3_Supervisor_DK_group                        | Wlm1234%     | Wlm1234%         | L3                  | Supervisor              | 06        |                 |
+#      | QA_International_Units_Investigator_CN_group     | Wlm1234%     | Wlm1234%         | L3                  | InternationalUnitCN     | 06        |                 |
+#      | QA_International_Units_Investigator_GB_group     | Wlm1234%     | Wlm1234%         | L3                  | InternationalUnitGB     | 06        |                 |
+      ### ITERATION 26 users ###
+      | qa_queue_size_l1_supervisor_1_all   | Password123! | Password123!     | qa_queue_size_l1    | supervisor_1_all        | 06        | Poland, 1:0 GMT |
+      | qa_queue_size_l2_supervisor_1_all   | Password123! | Password123!     | qa_queue_size_l2    | supervisor_1_all        | 06        | Poland, 1:0 GMT |
+      | qa_queue_size_l1_investigator_2_all | Password123! | Password123!     | qa_queue_size_l1    | investigator_2_all      | 06        | Poland, 1:0 GMT |
+      | qa_tasks_l2_supervisor_3_no         | Password123! | Password123!     | qa_tasks_l2         | supervisor_3_no         | 06        | Poland, 1:0 GMT |
+      | qa_tasks_l2_investigator_3_no       | Password123! | Password123!     | qa_tasks_l2         | investigator_3_no       | 06        | Poland, 1:0 GMT |
+      | qa_tasks_l3_supervisor_3_no         | Password123! | Password123!     | qa_tasks_l3         | supervisor_3_no         | 06        | Poland, 1:0 GMT |
+      | qa_tasks_l3_fraud_investigator_3_no | Password123! | Password123!     | qa_tasks_l3         | fraud_investigator_3_no | 06        | Poland, 1:0 GMT |
+      | qa_tasks_l3_supervisor_8_no         | Password123! | Password123!     | qa_tasks_l3         | supervisor_8_no         | 06        | Poland, 1:0 GMT |
+      | qa_notifications_l2_supervisor_3_no | Password123! | Password123!     | qa_notifications_l2 | supervisor_3_no         | 06        | Poland, 1:0 GMT |
+      | qa_notifications_l3_supervisor_3_no | Password123! | Password123!     | qa_notifications_l3 | supervisor_3_no         | 06        | Poland, 1:0 GMT |
+      | qa_tasks_l2_supervisor_3_se         | Password123! | Password123!     | qa_tasks_l2         | supervisor_3_se         | 06        | Poland, 1:0 GMT |
+      | qa_tasks_l2_investigator_3_se       | Password123! | Password123!     | qa_tasks_l2         | investigator_3_se       | 06        | Poland, 1:0 GMT |
+      | qa_tasks_l3_supervisor_3_se         | Password123! | Password123!     | qa_tasks_l3         | supervisor_3_se         | 06        | Poland, 1:0 GMT |
+      | qa_tasks_l3_fraud_investigator_3_se | Password123! | Password123!     | qa_tasks_l3         | fraud_investigator_3_se | 06        | Poland, 1:0 GMT |
 
   @SubscribeForQueuesAndSetPriorities
   Scenario Outline: Assign appropriate queues for "<Username>" user
@@ -84,9 +88,7 @@ Feature: Creates users and assign to them groups and queues
 
   @CreateUserWithRole
   Scenario Outline: Create User with <Role> role
-    When I log into NetReveal as "admin"
-    And I am on Main Menu
-    And I open menu item: "Administration->Authentication->Create User"
+    When I open menu item: "Administration->Authentication->Create User"
     And I provide following values on Create User screen:
       | field            | value              |
       | Login            | <Login>            |
@@ -171,40 +173,25 @@ Feature: Creates users and assign to them groups and queues
       | QA_Match_Exclusion_Administrator            | Wlm1234%     | Wlm1234%         | Match Exclusion    | Administrator              | Match Exclusion Administrator         | WLM                    | Nordea Group |           |                 |
       | QA_WLM_Screening_Administrator              | Wlm1234%     | Wlm1234%         | Screening          | Administrator              | WLM Screening Administrator           | WLM                    | Nordea Group |           |                 |
       | QA_WLM_Alert_Investigation_Administrator    | Wlm1234%     | Wlm1234%         | AlertInvestigation | Administrator              | WLM Alert Investigation Administrator | WLM                    | Nordea Group |           |                 |
+    ### ITERATION 25 users ###
+      | qa_lost_emails_l2_investigator_1            | Password123! | Password123!     | qa_lost_emails     | l2_investigator_1          | L2 Investigator                       | Filtering Transactions | Nordea Group | 06        | Poland, 1:0 GMT |
+      | qa_lost_emails_l3_investigator_1            | Password123! | Password123!     | qa_lost_emails     | l3_investigator_1          | L3 Fraud Investigator                 | Filtering Transactions | Nordea Group | 06        | Poland, 1:0 GMT |
+      | qa_lost_emails_manager_1                    | Password123! | Password123!     | qa_lost_emails     | manager_1                  | Lost_Email_Manager                    | Top Level              | Nordea Group |           | Poland, 1:0 GMT |
+      | qa_match_exclusion_administrator_2          | Password123! | Password123!     | qa_match_exclusion | administrator_2            | Match Exclusion Administrator         | Filtering Transactions | Nordea Group | 06        | Poland, 1:0 GMT |
 
   # only adding roles when users are already created
   @AddRolesToUsers
   Scenario Outline: Create User with <Role> role
-    When I log into NetReveal as "admin"
-    And I am on Main Menu
-    And I open menu item: "Administration->Authentication->Users"
+    When I open menu item: "Administration->Authentication->Users"
     And I search and open user details for "<Login>" on User List page
     And I open the Roles tab
     And I add user role with values - Role: "<Role>", Domain: "<Domain>", Organization Unit: "<Org_Unit>"
     And I am on Main Menu
     And I log out
     Examples:
-      | Login                                          | Role                     | Domain                 | Org_Unit     |
+      | Login                                       | Role                  | Domain                 | Org_Unit     |
       ### ITERATION 24 users ###
-      | qa_notifications_l2_investigator_1_pl          | L2 Investigator          | Filtering Transactions | Nordea Group |
-      | qa_notifications_l2_supervisor_1_pl            | L2 Supervisor            | Filtering Transactions | Nordea Group |
-      | qa_notifications_l2_trainee_1_pl               | L2 Trainee               | Filtering Transactions | Nordea Group |
-      | qa_notifications_l3_sanction_investigator_1_pl | L3 Sanction Investigator | Filtering Transactions | Nordea Group |
-      | qa_notifications_l3_fraud_investigator_1_pl    | L3 Fraud Investigator    | Filtering Transactions | Nordea Group |
-      | qa_notifications_l3_supervisor_1_pl            | L3 Supervisor            | Filtering Transactions | Nordea Group |
-      | qa_notifications_l3_sanction_trainee_1_pl      | L3 Sanction Trainee      | Filtering Transactions | Nordea Group |
-      | qa_notifications_l3_fraud_trainee_1_pl         | L3 Fraud Trainee         | Filtering Transactions | Nordea Group |
-      | qa_notifications_l1_investigator_2_pl          | L1 Investigator          | Filtering Transactions | Nordea Group |
-      | qa_notifications_l1_supervisor_2_pl            | L1 Supervisor            | Filtering Transactions | Nordea Group |
-      | qa_notifications_l1_trainee_2_pl               | L1 Trainee               | Filtering Transactions | Nordea Group |
-      | qa_notifications_l2_supervisor_3_pl            | L2 Supervisor            | Filtering Transactions | Nordea Group |
-      | qa_notifications_l3_supervisor_3_pl            | L3 Supervisor            | Filtering Transactions | Nordea Group |
-      | qa_notifications_l2_investigator_3_pl          | L2 Investigator          | Filtering Transactions | Nordea Group |
-      | qa_notifications_l3_fraud_investigator_3_pl    | L3 Fraud Investigator    | Filtering Transactions | Nordea Group |
-      | qa_notifications_l2_supervisor_4_pl            | L2 Supervisor            | Filtering Transactions | Nordea Group |
-      | qa_notifications_l3_supervisor_4_pl            | L3 Supervisor            | Filtering Transactions | Nordea Group |
-      | qa_notifications_l2_investigator_4_pl          | L2 Investigator          | Filtering Transactions | Nordea Group |
-      | qa_notifications_l3_fraud_investigator_4_pl    | L3 Fraud Investigator    | Filtering Transactions | Nordea Group |
-      | qa_notifications_l2_supervisor_5_pl            | L2 Supervisor            | Filtering Transactions | Nordea Group |
-      | qa_notifications_l3_supervisor_5_pl            | L3 Supervisor            | Filtering Transactions | Nordea Group |
-      | qa_notifications_l3_supervisor_6_pl            | L3 Supervisor            | Filtering Transactions | Nordea Group |
+      | qa_notifications_l2_supervisor_3_no         | L2 Supervisor         | Filtering Transactions | Nordea Group |
+      | qa_notifications_l3_supervisor_3_no         | L3 Supervisor         | Filtering Transactions | Nordea Group |
+      | qa_notifications_l2_investigator_3_no       | L2 Investigator       | Filtering Transactions | Nordea Group |
+      | qa_notifications_l3_fraud_investigator_3_no | L3 Fraud Investigator | Filtering Transactions | Nordea Group |

@@ -110,8 +110,9 @@ public class SendTestMessagePage extends CommonNetRevealPage<SendTestMessagePage
         }
     }
 
-    public void checkIfMessageWasSuccessfullySent() {
-        waits.waitForElementVisibility(messageSentSuccessfullyNotification);
+    public boolean checkIfMessageWasSuccessfullySent() {
+        waits.waitForElementVisibility(messageTextField);
+        return utils.isElementPresent(messageSentSuccessfullyNotification);
     }
 
     private String getFileContentFromSvn(Collection entries, Map fileProperties,

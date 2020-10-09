@@ -25,16 +25,21 @@ public class ScenarioDataContainer {
         caseId,
         caseName,
         casesNames,
-        disclosureCreator,
-        disclosureIds,
+        configurationName,
+        customerId,
         customerName,
+        disclosureCreator,
+        disclosureId,
+        disclosureIds,
+        emailDate,
+        meRuleSetName,
         numberOfAlertsUsed,
         transactionId,
         userDetails,
-        customerId,
-        disclosureId,
-        meRuleSetName,
-        configurationName
+        requestId,
+        completeSwiftMessage,
+        queueSize,
+        subscribersAmount
     }
 
     public void putValue(Property property, String value) {
