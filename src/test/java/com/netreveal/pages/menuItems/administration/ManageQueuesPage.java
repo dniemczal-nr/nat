@@ -41,6 +41,9 @@ public class ManageQueuesPage extends CommonNetRevealPage<ManageQueuesPage> {
     @FindBy(xpath = "//td[contains(@class, 'queue_subscribers')]")
     private WebElement amountOfSubscribers;
 
+    @FindBy(xpath = "//table[contains(@id, 'match_queues')]//td[contains(@class, 'queue_name')]/a")
+    private WebElement matchingQueuesWithHyperlinks;
+
     public static ManageQueuesPage initManageQueuesPage() {
         return new ManageQueuesPage().get();
     }
@@ -95,5 +98,10 @@ public class ManageQueuesPage extends CommonNetRevealPage<ManageQueuesPage> {
     public int getAmountOfSubscribersForFirstMatchingQueue() {
         waits.waitForElementVisibility(amountOfSubscribers);
         return Integer.parseInt(amountOfSubscribers.getText());
+    }
+
+    public boolean areMatchingQueuesContainHyperlinks() {
+        waits.waitForElementVisibility(firstRow);
+        return utils.isElementPresent(matchingQueuesWithHyperlinks);
     }
 }
