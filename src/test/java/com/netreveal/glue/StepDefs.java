@@ -31,7 +31,6 @@ import cucumber.api.DataTable;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
-import org.openqa.selenium.WebElement;
 import org.testng.asserts.SoftAssert;
 
 import java.io.IOException;
@@ -3483,8 +3482,8 @@ public class StepDefs {
         alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
         assertThat(alertDetailsWlmSepaPage.getListOfBottomKeyActions().size())
                 .isEqualTo(alertDetailsWlmSepaPage.getListOfPrimaryKeyActions().size());
-        List<WebElement> primary = alertDetailsWlmSepaPage.getListOfPrimaryKeyActions();
-        List<WebElement> bottom = alertDetailsWlmSepaPage.getListOfBottomKeyActions();
+        List<String> primary = alertDetailsWlmSepaPage.getListOfPrimaryKeyActions();
+        List<String> bottom = alertDetailsWlmSepaPage.getListOfBottomKeyActions();
         assertThat(bottom).containsAllIn(primary);
     }
 
@@ -4789,5 +4788,11 @@ public class StepDefs {
         String dateAfterSixMonths = simpleSupport.getDateString(simpleSupport.dateTodayAfterMonths(6));
         assertThat(cancelledPaymentListEntry.getValueFromFieldFromCplEntryInfoSection("VALID_TO_DATE"))
                 .isEqualTo(dateAfterSixMonths);
+    }
+
+    @Then("^I assert that 'Parsed Fields' section is displayed by default on WLM SEPA Alert Details screen$")
+    public void iAssertThatParsedFieldsSectionIsDisplayedByDefaultOnWlmSepaAlertDetailsScreen() {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        assertThat(alertDetailsWlmSepaPage.isParsedFieldsSectionDisplayedAndMaximised()).isTrue();
     }
 }

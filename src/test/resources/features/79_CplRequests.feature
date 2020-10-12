@@ -3,6 +3,7 @@
 @79
 @NetReveal
 @CplRequestsScreen
+@CPL
 
 Feature: 79 CPL Requests
 

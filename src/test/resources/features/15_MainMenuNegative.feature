@@ -1610,6 +1610,7 @@ Feature: 15 Main Menu Negative
       | WLM Reporting Administration Nordic Group | Performance procedures                     |
 
   @EBE000320-2873
+  @CPL
     Examples:
       | User Role         | Menu Item                             |
       | CPL Administrator | Watchlist Manager->Add Payment to CPL |

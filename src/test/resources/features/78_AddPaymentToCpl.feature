@@ -3,6 +3,7 @@
 @78
 @NetReveal
 @AddPaymentToCplScreen
+@CPL
 
 Feature: 78 Add Payment to CPL
 
