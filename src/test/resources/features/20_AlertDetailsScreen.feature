@@ -3246,7 +3246,6 @@ Feature: 20 Alert Details Screen
 
   @EBE000320-2288
   @EBE000320-2873Regression
-  @20-611
     Examples:
       | User Role                                | View                         | Outcome | Action | Status Before | Comment           |
       | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Cancel  | Cancel | L3 Pending    | L3 Pending Cancel |
