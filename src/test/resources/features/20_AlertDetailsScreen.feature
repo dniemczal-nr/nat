@@ -3191,7 +3191,7 @@ Feature: 20 Alert Details Screen
   @Permissions
   @Functional
   @Positive
-  @EBE000320-2288
+  @CPL
   Scenario Outline: 20-61 Verify that logged user with <User Role> role can add alert to CPL via workflow action on alert in <Status Before> status on WLM SEPA Alert Details screen
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -3221,9 +3221,9 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
+  @EBE000320-2288
     Examples:
       | User Role                                | View                         | Outcome | Action | Status Before           | Comment                        |
-      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Cancel  | Cancel | L3 Pending              | L3 Pending Cancel              |
       | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Cancel  | Cancel | L3 Review Requested     | L3 Review Requested Cancel     |
       | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Cancel  | Cancel | L3 Awaiting Information | L3 Awaiting Information Cancel |
       | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Cancel  | Cancel | L3 Information Received | L3 Information Received Cancel |
@@ -3244,6 +3244,13 @@ Feature: 20 Alert Details Screen
       | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Seize   | Seize  | L3 Information Received | L3 Information Received Seize  |
       | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Seize   | Seize  | L3 Advice Received      | L3 Advice Received Seize       |
 
+  @EBE000320-2288
+  @EBE000320-2873Regression
+  @20-611
+    Examples:
+      | User Role                                | View                         | Outcome | Action | Status Before | Comment           |
+      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Cancel  | Cancel | L3 Pending    | L3 Pending Cancel |
+
   @ignore
   @20-62
   @P2
@@ -3252,7 +3259,6 @@ Feature: 20 Alert Details Screen
   @Functional
   @Positive
   @EBE000320-2288
-  @EBE000320-2873Regression
   @CPL
   Scenario Outline: 20-62 Verify that Originally blocked payment section is displayed properly for CPL alerts on WLM SEPA Alert Details screen
     Given I have file "<Request message>" available in SVN

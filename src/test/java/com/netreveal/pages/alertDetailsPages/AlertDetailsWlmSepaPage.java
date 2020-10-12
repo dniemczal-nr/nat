@@ -221,6 +221,7 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
 
     @Override
     public void pickWatchlistEntry(int rowNumber) {
+        utils.waitForTableProcessingToFinish();
         waits.waitForElementVisibility(allMatchesTableBody);
         List<WebElement> watchlistEntriesIds = allMatchesTableBody.findElements(By.xpath(".//tr//td"
                 + "[contains(@class, \"MATCH_ROW_ID\")]/a"));

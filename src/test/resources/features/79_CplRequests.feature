@@ -165,7 +165,6 @@ Feature: 79 CPL Requests
       | Requestor's comment from 78-1 |
       | AutoTestCplRequestorComment   |
 
-
   @ignore
   @79-7
   @P2
