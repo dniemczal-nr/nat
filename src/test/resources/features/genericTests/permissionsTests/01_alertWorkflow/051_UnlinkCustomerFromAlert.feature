@@ -25,5 +25,8 @@ Feature: Permissions - 051 - Alert - Unlink Customer from Alert
 
     Examples:
       | user                          |
+	  | isp l1 analyst                |
+	  | l1 analyst - external cc      |
 	  | isp l1 supervisor             |
+	  | l1 supervisor - external cc   |
 	  | isp competence center manager |

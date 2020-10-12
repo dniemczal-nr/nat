@@ -23,5 +23,6 @@ Feature: Permissions - 136 - Case - Unlink a Customer
 
     Examples:
       | user                          |
+	  | isp l2 supervisor             |
 	  | isp l2 analyst                |
 	  | isp competence center manager |

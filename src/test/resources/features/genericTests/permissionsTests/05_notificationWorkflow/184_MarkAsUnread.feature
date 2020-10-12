@@ -20,5 +20,6 @@ Feature:  Permissions - 184 - Notifications - Mark As Unread
 
     Examples:
       | user                          |
+	  | isp l2 supervisor             |
 	  | isp l2 analyst                |
 	  | isp competence center manager |

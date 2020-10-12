@@ -26,5 +26,6 @@ Feature:  Permissions - 113 - Case - Link An Employee
 
     Examples:
       | user                          |
+	  | isp l2 supervisor             |
 	  | isp l2 analyst                |
 	  | isp competence center manager |

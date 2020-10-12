@@ -22,5 +22,6 @@ Feature: Permissions - 167 - Minor Groups - Assign Minor Group Single Action
 
     Examples:
       | user                          |
+	  | isp l2 supervisor             |
 	  | isp l2 analyst                |
 	  | isp competence center manager |

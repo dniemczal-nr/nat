@@ -24,5 +24,6 @@ Feature: Permissions - 137 - Case - Unlink an Account
 
     Examples:
       | user                          |
+	  | isp l2 supervisor             |
 	  | isp l2 analyst                |
 	  | isp competence center manager |

@@ -27,5 +27,6 @@ Feature:  Permissions - 109 - Case - Link Card(s) to Current Case Mass Action
 
     Examples:
       | user                          |
+	  | isp l2 supervisor             |
 	  | isp l2 analyst                |
 	  | isp competence center manager |

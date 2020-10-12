@@ -24,5 +24,8 @@ Feature: Permissions - 058 - Alert - Change relationship type of Transaction to 
 
     Examples:
       | user                          |
+	  | isp l1 analyst                |
+	  | l1 analyst - external cc      |
 	  | isp l1 supervisor             |
+	  | l1 supervisor - external cc   |
 	  | isp competence center manager |

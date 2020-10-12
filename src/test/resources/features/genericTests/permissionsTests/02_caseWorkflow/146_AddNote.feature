@@ -22,5 +22,6 @@ Feature: Permissions - 146 - Case - Add Note
 
     Examples:
       | user                          |
+	  | isp l2 supervisor             |
 	  | isp l2 analyst                |
 	  | isp competence center manager |

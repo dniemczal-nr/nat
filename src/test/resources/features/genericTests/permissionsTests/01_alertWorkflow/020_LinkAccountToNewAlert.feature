@@ -27,5 +27,6 @@ Feature: Permissions - 020 - Alert - Link Account To New Alert
     Then I assert that remembered alert description is present on Account Details Page
 
     Examples:
-      | user              |
-	  | isp l1 supervisor |
+      | user                        |
+	  | isp l1 supervisor           |
+	  | l1 supervisor - external cc |

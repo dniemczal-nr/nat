@@ -24,5 +24,6 @@ Feature: Permissions - 139 - Case - Unlink a Card
 
     Examples:
       | user                          |
+	  | isp l2 supervisor             |
 	  | isp l2 analyst                |
 	  | isp competence center manager |

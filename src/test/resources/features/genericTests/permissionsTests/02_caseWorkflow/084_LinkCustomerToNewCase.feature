@@ -28,5 +28,6 @@ Feature: Permissions - 084 - Case - Link Customer To New Case
 
     Examples:
       | user                          |
+	  | isp l2 supervisor             |
 	  | isp l2 analyst                |
 	  | isp competence center manager |

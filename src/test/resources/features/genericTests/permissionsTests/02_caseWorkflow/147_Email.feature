@@ -24,5 +24,6 @@ Feature: Permissions - 147 - Case - Email
 
     Examples:
       | user                          |
+	  | isp l2 supervisor             |
 	  | isp l2 analyst                |
 	  | isp competence center manager |
