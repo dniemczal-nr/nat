@@ -4786,7 +4786,7 @@ public class StepDefs {
     }
 
     @Then("^I assert that SEPA message \"(.*)\" hit \"(.*)\" check on \"(.*)\" on \"(.*)\" data$")
-    public void iAssertThatSEPAMessageHitCheckOnOnData(String txnId, String check, String index, String matchData)
+    public void iAssertThatSepaMessageHitCheckOnOnData(String txnId, String check, String index, String matchData)
             throws SQLException {
         Map<String, String> expectedRow = new HashMap<>();
         expectedRow.put("CHECK_NAME", check);

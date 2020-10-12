@@ -1212,7 +1212,6 @@ Feature: 73 SEPA Checks and Indexes
       | 98-RtrnRsnOrigAddrssLn-tss_l_sanc_ent_name#p4             | Return Reason Originator Private Issuer against Local Sanctions Entity Name       | tss_l_sanc_ent_name          |
 #      | 244-RtrnRsnOrgntrAddrssLn-tss_loc_b_alias#p4               | Return Reason Originator Town Name against Location Name                          | tss_loc_b_alias               |
 
-
   @73-2
   @Positive
   @Functional
@@ -1368,4 +1367,3 @@ Feature: 73 SEPA Checks and Indexes
       | EBE000320-2625#p3#blank_space_global#030  | Remittance Creditor Reference against Local Sanctions Ship IMO         | tss_l_sanc_ship_imo | 9165786    |
       | EBE000320-2625#p3#blank_space_global#030  | Remittance Information Unstructured against Local Sanctions Ship IMO   | tss_l_sanc_ship_imo | 7406784    |
       | EBE000320-2625#p3#blank_space_global#030  | Remittance Information Unstructured against Local Sanctions Ship IMO   | tss_l_sanc_ship_imo | 9165786    |
-
