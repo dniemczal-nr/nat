@@ -86,8 +86,8 @@ public class StepDefs {
     private CreateMyMinorGroupsPage createMyMinorGroupsPage;
     private CreateUserPage createUserPage;
     private CustomersPage customersPage;
-    private DeletedNotificationsPage deletedNotificationsPage;
     private DataSourceManagerPage dataSourceManagerPage;
+    private DeletedNotificationsPage deletedNotificationsPage;
     private DisclosureNarrativePage disclosureNarrativePage;
     private DowJonesPFAPage dowJonesPFAPage;
     private EditChannelPage editChannelPage;
@@ -3279,6 +3279,7 @@ public class StepDefs {
     @Then("^I assert that following data is in All Matches section on Alert Details screen:$")
     public void iAssertThatFollowingDataIsInAllMatchesSectionOnAlertDetailsScreen(DataTable dataTable) {
         AlertDetailsWlmSwiftPage alertDetails = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        alertDetails.maximizeSection("all matches section");
         List<Map<String, String>> expected = dataTable.asMaps(String.class, String.class);
         assertThat(alertDetails.getCommonRowsInMatchTable(expected)).containsAllIn(expected);
     }
@@ -3605,7 +3606,7 @@ public class StepDefs {
 
     @Given("^SEPA message with id \"(.*)\" was sent and have created an alert$")
     public void sepaMessageWithIdWasSentAndHaveCreatedAnAlert(String txnId) {
-        await().atMost(1, TimeUnit.MINUTES)
+        await().atMost(10, TimeUnit.SECONDS)
                 .pollDelay(100, TimeUnit.MILLISECONDS)
                 .pollInterval(1, TimeUnit.SECONDS)
                 .until(() -> Queries.hasTheTransactionGeneratedAnAlert(txnId));
@@ -4793,5 +4794,27 @@ public class StepDefs {
 
     @Then("^I assert that dropdown for Status column contains only following options on My Alerts screen:$")
     public void iAssertThatDropdownForStatusColumnContainsOnlyFollowingOptionsOnMyAlertsScreen(DataTable dataTable) {
+    }
+
+    @Then("^I assert that SEPA message \"(.*)\" hit \"(.*)\" check on \"(.*)\" on \"(.*)\" data$")
+    public void iAssertThatSepaMessageHitCheckOnOnData(String txnId, String check, String index, String matchData)
+            throws SQLException {
+        Map<String, String> expectedRow = new HashMap<>();
+        expectedRow.put("CHECK_NAME", check);
+        expectedRow.put("INDEX_NAME", index);
+        expectedRow.put("MATCH_DATA", matchData);
+        assertThat(Queries.getChecksWithIndexesAndMatchDataByTxnId(txnId)).contains(expectedRow);
+    }
+
+    @When("^I open the first alert from the search results list on All Alerts screen$")
+    public void iOpenTheFirstAlertFromTheSearchResultsListOnAllAlertsScreen() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.openFirstAlert();
+    }
+
+    @Then("^I assert that there are following audit log comments: \"(.*)\"$")
+    public void iAssertThatThereAreFollowingAuditLogComments(List<String> expectedComments) {
+        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        assertThat(alertDetailsWlmSwiftPage.getAuditLogComments()).containsAllIn(expectedComments);
     }
 }
