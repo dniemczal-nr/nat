@@ -84,7 +84,7 @@ Feature: 25 Give Outcome
     And I open the first not locked alert without provided outcomes from the search results list on All Alerts screen
     Then I assert that I can see Outcome section on Alert Details screen
     When I provide following outcomes "<Outcomes>" and I assure that "<Action>" action cannot be performed for each outcome except the last
-    And I go to Alert Details tab on Alert Details screen
+    And I go to "Alert Details" tab on Alert Details screen
     Then I note down opened alertID on Alert Details screen
     When I go to EIM: screen by clicking on "<Action>" button on Alert Details screen
     And I select Get next alert Action on Save and save changes
@@ -176,7 +176,7 @@ Feature: 25 Give Outcome
       | NSI - Individual mismatch   |
       | NSV - Entity not Vessel     |
       | Escalate to L2              |
-    When I go to Alert Details tab on Alert Details screen
+    When I go to "Alert Details" tab on Alert Details screen
     Then I note down opened alertID on Alert Details screen
     When I go to EIM: screen by clicking on "Escalate" button on Alert Details screen
     And I select Get next alert Action on Save and save changes
