@@ -22,6 +22,6 @@ Feature: Permissions - 150 - Case - Send Notification
 
     Examples:
       | user                          |
-	  | isp l2 supervisor             |
-	  | isp l2 analyst                |
-	  | isp competence center manager |
+	  | ISP L2 Supervisor             |
+	  | ISP L2 Analyst                |
+	  | ISP Competence Center Manager |
