@@ -16,4 +16,3 @@ Feature: MQ Helper
     Examples:
       | Message                     |
       | cplReqestsTestMessage02.xml |
-      | 353z-MsgFieldsIN#p4.xml     |

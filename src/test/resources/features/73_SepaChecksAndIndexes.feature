@@ -25,6 +25,7 @@ Feature: 73 SEPA Checks and Indexes
   @EBE000320-1277
   @EBE000320-2246Regression
   @EBE000320-2544Regression
+  @EBE000320-2525Regression
     Examples:
       | Message Id                                                | Check                                                                             | Index                        |
       | 105-CrdtrNm-tss_l_sanc_ind_alias#p4                       | Creditor Name against Local Sanctions Individual Name                             | tss_l_sanc_ind_alias         |
@@ -1211,3 +1212,42 @@ Feature: 73 SEPA Checks and Indexes
       | 88-RemitInfUnstrctrd-tss_l_sanc_ent_name#p8               | Ultimate Debtor Name against Local Sanctions Entity Name                          | tss_l_sanc_ent_name          |
       | 98-RtrnRsnOrigAddrssLn-tss_l_sanc_ent_name#p4             | Return Reason Originator Private Issuer against Local Sanctions Entity Name       | tss_l_sanc_ent_name          |
 #      | 244-RtrnRsnOrgntrAddrssLn-tss_loc_b_alias#p4               | Return Reason Originator Town Name against Location Name                          | tss_loc_b_alias               |
+
+  @ignore
+  @73-4
+  @P2
+  @CPL
+  @Positive
+  @Checks
+  @Indexes
+  Scenario Outline: 73-4 Verify that range type check <Check> work as described in Detection Manager
+    Given I have file "<Message>" available in SVN
+    When I send "<Message>" file from SVN to queue "GPE2FACP.SCT.SCREENING.REQ.QL"
+    Then SEPA message with id "<Message Id>" was sent and have created an alert
+    And I assert that SEPA message "<Message Id>" hit "<Check>" check on "<Index>" index
+
+#   Before executing below test cases, please run tests with tag @AddRequestToCpl_EBE000320-2525
+  @EBE000320-2525
+    Examples:
+      | Message                  | Message Id           | Check                                  | Index |
+      | cplChecksRange25_1_T.xml | cplChecksRange25_1_T | CPL C Debtor Name and Amount range 2.5 |       |
+      | cplChecksRange05_1_T.xml | cplChecksRange05_1_T | CPL C Debtor Name and Amount range 0.5 |       |
+
+  @ignore
+  @73-5
+  @P2
+  @CPL
+  @Negative
+  Scenario Outline: 73-5
+    Given I have file "<Message>" available in SVN
+    When I send "<Message>" file from SVN to queue "GPE2FACP.SCT.SCREENING.REQ.QL"
+    Then SEPA message with id "<Message Id>" was sent and have not created an alert
+
+#   Before executing below test cases, please run tests with tag @AddRequestToCpl_EBE000320-2525
+  @EBE000320-2525
+    Examples:
+      | Message                  | Message Id           |
+      | cplChecksRange25_3_F.xml | cplChecksRange05_3_F |
+#      | cplChecksRange25_2_F.xml | cplChecksRange05_2_F |
+      | cplChecksRange05_2_F.xml | cplChecksRange25_3_F |
+#      | cplChecksRange05_3_F.xml | cplChecksRange25_2_F |

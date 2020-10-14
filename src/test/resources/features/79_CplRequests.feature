@@ -1,10 +1,14 @@
-#mvn clean verify -Dtags="@79" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.247
+#mvn clean verify -Dtags="@79" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.23
+
+#   Before executing scenarios from 79-2 to 79-6, please run test with tags (for more info visit CplHelper.feature):
+#     @CreateCplRequest_EBE000320-2288
+#     @AddRequestToCpl_EBE000320-2288
+#     @RejectCplRequest_EBE000320-2288
 
 @79
 @NetReveal
 @CplRequestsScreen
 @CPL
-
 Feature: 79 CPL Requests
 
   Background:
@@ -35,11 +39,11 @@ Feature: 79 CPL Requests
     And I am on Main Menu
     And I log out
 
+  @ignore
   @79-2
   @P2
   @Negative
   @Permissions
-  @EBE000320-2288
   Scenario Outline: 79-2 Verify that logged user with <User role> role cannot perform <Action> action for requests in status <Status>
     When I log into NetReveal as "<User role>"
     And I am on Main Menu
@@ -50,15 +54,17 @@ Feature: 79 CPL Requests
     And I am on Main Menu
     And I log out
 
+  @EBE000320-2288
     Examples:
-      | User role     | Status       | Action |
-      | CPL Requestor | Added to CPL | Add    |
-      | CPL Requestor | Rejected     | Add    |
-      | CPL Requestor | New          | Add    |
-      | CPL Requestor | Added to CPL | Reject |
-      | CPL Requestor | Rejected     | Reject |
-      | CPL Requestor | New          | Reject |
+      | User role                                | Status       | Action |
+      | L3 Sanction Investigator + CPL Requestor | Added to CPL | Add    |
+      | L3 Sanction Investigator + CPL Requestor | Rejected     | Add    |
+      | L3 Sanction Investigator + CPL Requestor | New          | Add    |
+      | L3 Sanction Investigator + CPL Requestor | Added to CPL | Reject |
+      | L3 Sanction Investigator + CPL Requestor | Rejected     | Reject |
+      | L3 Sanction Investigator + CPL Requestor | New          | Reject |
 
+  @ignore
   @79-3
   @P2
   @Negative
@@ -80,6 +86,7 @@ Feature: 79 CPL Requests
       | Added to CPL |
       | Rejected     |
 
+  @ignore
   @79-4
   @P2
   @Negative
@@ -103,6 +110,7 @@ Feature: 79 CPL Requests
       | Added to CPL | Administrator's comment1 |
       | Rejected     | Administrator's comment2 |
 
+  @ignore
   @79-5
   @P2
   @Positive
@@ -114,7 +122,7 @@ Feature: 79 CPL Requests
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->CPL Requests"
     And I search for requests with "<Status before>" status on CPL Requests screen
-    And I filter results by "Comment" column with "<Requestor's comment from 78-1>" value
+    And I filter results by "Comment" column with "<Requestor's comment>" value
     And I note ID of the request in the "1" row on CPL Requests screen
     And I open request in the "1" row on by clicking on its ID on CPL Requests screen
     And I perform "Reject" key action on Cancelled Payment List Entry screen
@@ -136,9 +144,10 @@ Feature: 79 CPL Requests
     And I log out
 
     Examples:
-      | User role                                | User role name                | Status before | Administrator's comment | Status after | Requestor's comment from 78-1 |
-      | L3 Sanction Investigator + CPL Requestor | QA_cpl_administrator lastname | New           | Administrator's comment | Rejected     | AutoTestCplRequestorComment   |
+      | User role                                | User role name                | Status before | Administrator's comment | Status after | Requestor's comment       |
+      | L3 Sanction Investigator + CPL Requestor | QA_cpl_administrator lastname | New           | Administrator's comment | Rejected     | CplRequestorsComment_79-5 |
 
+  @ignore
   @79-6
   @P2
   @Positive
@@ -150,7 +159,7 @@ Feature: 79 CPL Requests
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->CPL Requests"
     And I search for requests with "New" status on CPL Requests screen
-    And I filter results by "Comment" column with "<Requestor's comment from 78-1>" value
+    And I filter results by "Comment" column with "<Requestor's comment>" value
     And I note ID of the request in the "1" row on CPL Requests screen
     And I open request in the "1" row on by clicking on its ID on CPL Requests screen
     And I perform "Add" key action on Cancelled Payment List Entry screen
@@ -162,39 +171,5 @@ Feature: 79 CPL Requests
     And I log out
 
     Examples:
-      | Requestor's comment from 78-1 |
-      | AutoTestCplRequestorComment   |
-
-  @ignore
-  @79-7
-  @P2
-  @Positive
-  @EBE000320-2525
-  Scenario Outline: 79-7 Verify that new range type check <Check> work as described in Detection Manager
-    Given I have file "<Request message>" available in SVN
-    When I log into NetReveal as "L3 Sanction Investigator + CPL Requestor"
-    And I am on Main Menu
-    And I open menu item: "Watchlist Manager->Add Payment to CPL"
-    And I insert request message from "<Request message>" file into message box on Add Payment to CPL screen
-    When I insert "<Requestor's comment>" into comment box on Add Payment to CPL screen
-    And I click on "Submit" button on Add Payment to CPL screen
-    Then I assert that I do not see any error or warning message
-    And I am on Main Menu
-    And I log out
-    When I log into NetReveal as "CPL Administrator"
-    And I am on Main Menu
-    And I open menu item: "Watchlist Manager->CPL Requests"
-    And I search for requests with "New" status on CPL Requests screen
-    And I filter results by "Comment" column with "<Requestor's comment>" value
-    And I open request in the "1" row on by clicking on its ID on CPL Requests screen
-    And I perform "Add" key action on Cancelled Payment List Entry screen
-    Then I assert that I do not see any error or warning message
-    When I send "<Request message>" file from SVN to queue "GPE2FACP.SCT.SCREENING.REQ.QL"
-    Then I assert that there is an alert created against "<Check>" check in the database
-    And I am on Main Menu
-    And I log out
-
-    Examples:
-      | Requestor's comment         | Request message      | Check                                  |
-      | AutoTestcplChecksRange25    | cplChecksRange25.xml | CPL C Debtor Name and Amount range 2.5 |
-      | AutoTestCplcplChecksRange05 | cplChecksRange05.xml | CPL C Debtor Name and Amount range 0.5 |
+      | Requestor's comment       |
+      | CplRequestorsComment_79-6 |

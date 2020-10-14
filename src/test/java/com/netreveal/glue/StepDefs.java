@@ -4325,8 +4325,8 @@ public class StepDefs {
         alertDetailsPage.saveCompleteSwiftMessage();
     }
 
-    @When("^I insert request message from \"(.*)\" file into message box on Add Payment to CPL screen$")
-    public void iInsertRequestMessageFromFileIntoMessageBoxOnAddPaymentToCPLScreen(String filename) {
+    @When("^I insert request message from SVN \"(.*)\" file into message box on Add Payment to CPL screen$")
+    public void iInsertRequestMessageFromSvnFileIntoMessageBoxOnAddPaymentToCPLScreen(String filename) {
         addPaymentToCplPage = AddPaymentToCplPage.initAddPaymentToCplPage();
         addPaymentToCplPage.addRequestMessageFromSvnFile(filename);
     }
@@ -4794,5 +4794,18 @@ public class StepDefs {
     public void iAssertThatParsedFieldsSectionIsDisplayedByDefaultOnWlmSepaAlertDetailsScreen() {
         alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
         assertThat(alertDetailsWlmSepaPage.isParsedFieldsSectionDisplayedAndMaximised()).isTrue();
+    }
+
+    @Given("^SEPA message with id \"(.*)\" was sent and have not created an alert$")
+    public void sepaMessageWithIdWasSentAndHaveNotCreatedAnAlert(String txnId) throws SQLException {
+        try {
+            await().atMost(1, TimeUnit.MINUTES)
+                    .pollDelay(100, TimeUnit.MILLISECONDS)
+                    .pollInterval(1, TimeUnit.SECONDS)
+                    .until(() -> Queries.hasTheTransactionGeneratedAnAlert(txnId));
+        } catch (Exception e) {
+            System.out.println("Message with id '" + txnId + "' has not created any alerts");
+        }
+        assertThat(Queries.hasTheTransactionGeneratedAnAlert(txnId)).isFalse();
     }
 }
