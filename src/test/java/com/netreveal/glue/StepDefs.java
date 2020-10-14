@@ -11,6 +11,8 @@ import com.netreveal.pages.menuItems.backOffice.CounterpartiesPage;
 import com.netreveal.pages.menuItems.backOffice.CustomersPage;
 import com.netreveal.pages.menuItems.commandAndControl.ConfigurationPage;
 import com.netreveal.pages.menuItems.dashboards.AlertsDashboardPage;
+import com.netreveal.pages.menuItems.dashboards.TransactionFilteringMISAlertsPage;
+import com.netreveal.pages.menuItems.dashboards.TransactionFilteringMISPage;
 import com.netreveal.pages.menuItems.groupWork.*;
 import com.netreveal.pages.menuItems.myWork.*;
 import com.netreveal.pages.menuItems.scenarioManagerAmlSuspiciousActivity.AmlScenarioManagerPage;
@@ -145,6 +147,8 @@ public class StepDefs {
     private StandardListsPage standardListsPage;
     private TaskDetailsPage taskDetailsPage;
     private TextNormalizationDataSourceRulesPage textNormalizationDataSourceRulesPage;
+    private TransactionFilteringMISAlertsPage transactionFilteringMISAlertsPage;
+    private TransactionFilteringMISPage transactionFilteringMISPage;
     private TransactionWorklistPage transactionWorklistPage;
     private TextNormalizationWatchListRulesPage textNormalizationWatchListRulesPage;
     private TransactionWorklistPreferencesPage transactionWorklistPreferencesPage;
@@ -4832,5 +4836,23 @@ public class StepDefs {
     public void iAssertThatThereAreFollowingAuditLogComments(List<String> expectedComments) {
         alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
         assertThat(alertDetailsWlmSwiftPage.getAuditLogComments()).containsAllIn(expectedComments);
+    }
+
+    @Then("^I assert that \"(.*)\" column is present on Transaction Filtering MIS screen$")
+    public void iAssertThatColumnIsPresentOnTransactionFilteringMisScreen(String columnName) {
+        transactionFilteringMISPage = TransactionFilteringMISPage.initTransactionFilteringMISPage();
+        assertThat(transactionFilteringMISPage.isColumnPresent(columnName)).isTrue();
+    }
+
+    @Then("^I assert that \"(.*)\" column is not present on Transaction Filtering MIS screen$")
+    public void iAssertThatColumnIsNotPresentOnTransactionFilteringMisScreen(String columnName) {
+        transactionFilteringMISPage = TransactionFilteringMISPage.initTransactionFilteringMISPage();
+        assertThat(transactionFilteringMISPage.isColumnPresent(columnName)).isFalse();
+    }
+
+    @Then("^I assert that \"(.*)\" column is present on Transaction Filtering MIS Alerts screen$")
+    public void iAssertThatColumnIsPresentOnTransactionFilteringMisAlertsScreen(String columnName) {
+        transactionFilteringMISAlertsPage = TransactionFilteringMISAlertsPage.initTransactionFilteringMISAlertsPage();
+        assertThat(transactionFilteringMISAlertsPage.isColumnPresent(columnName)).isTrue();
     }
 }

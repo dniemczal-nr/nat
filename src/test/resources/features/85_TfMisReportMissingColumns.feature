@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@85" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=IEDC1NKMDEVV0732 -Dheadless=true
+#mvn clean verify -Dtags="@85" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
 #mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@85" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.247
 
 @EBE000320-2647
@@ -21,8 +21,8 @@ Feature: Verify that on Transaction Filtering MIS Report and on Transaction Filt
     When I open menu item: "Dashboards->Transaction Filtering MIS"
     Then I assert that screen ID of the page contains: "WLM__TransactionFilteringReportMIS_EimInt"
     When I click button with label: "Submit"
-    Then I assert that "Data Source" column is present on Common NetReveal screen
-    And I assert that "Currency" column is not present on Common NetReveal screen
+    Then I assert that "Data Source" column is present on Transaction Filtering MIS screen
+    And I assert that "Currency" column is not present on Transaction Filtering MIS screen
     And I am on Main Menu
     And I log out
 
@@ -32,6 +32,6 @@ Feature: Verify that on Transaction Filtering MIS Report and on Transaction Filt
     When I open menu item: "Dashboards->Transaction Filtering MIS Alerts"
     Then I assert that screen ID of the page contains: "WLM__TransactionFilteringMISAlertsReport"
     When I click button with label: "Submit"
-    Then I assert that "Transaction ID" column is present on Common NetReveal screen
+    Then I assert that "Transaction Id" column is present on Transaction Filtering MIS Alerts screen
     And I am on Main Menu
     And I log out

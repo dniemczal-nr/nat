@@ -506,17 +506,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @Then("^I assert that \"(.*)\" column is present on Common NetReveal screen$")
     public void iAssertThatColumnIsPresentOnCommonNetRevealScreen(String columnName) {
-        By loader = By.xpath("//div[@class = 'loader']");
         By xpath = By.xpath("//div[@class = 'DataTables_sort_wrapper'][text() = '" + columnName + "']");
-        waits.waitForElementInvisibility(loader);
         assertThat(utils.isElementPresent(xpath)).isTrue();
     }
 
     @Then("^I assert that \"(.*)\" column is not present on Common NetReveal screen$")
     public void iAssertThatColumnIsNotPresentOnCommonNetRevealScreen(String columnName) {
-        By loader = By.xpath("//div[@class = 'loader']");
         By xpath = By.xpath("//div[@class = 'DataTables_sort_wrapper'][text() = '" + columnName + "']");
-        waits.waitForElementInvisibility(loader);
         assertThat(utils.isElementPresent(xpath)).isFalse();
     }
 }
