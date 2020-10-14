@@ -4794,6 +4794,22 @@ public class StepDefs {
 
     @Then("^I assert that dropdown for Status column contains only following options on My Alerts screen:$")
     public void iAssertThatDropdownForStatusColumnContainsOnlyFollowingOptionsOnMyAlertsScreen(DataTable dataTable) {
+        myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
+        List<String> listOfOptions = dataTable.asList(String.class);
+        assertThat(myActiveAlertsPage.getDropdownOptions("status filtering column"))
+                .containsExactlyElementsIn(listOfOptions);
+    }
+
+    @Then("^I assert that listed queues in Matching Queues section do not contain hyperlinks on Manage Queues screen$")
+    public void iAssertThatListedQueuesInMatchingQueuesSectionDoNotContainHyperlinksOnManageQueuesScreen() {
+        manageQueuesPage = ManageQueuesPage.initManageQueuesPage();
+        assertThat(manageQueuesPage.areMatchingQueuesContainHyperlinks()).isFalse();
+    }
+
+    @When("^I click on first hyperlink from Candidate Queues section on Manage Subscribers screen$")
+    public void iClickOnFirstHyperlinkFromCandidateQueuesSectionOnManageSubscribersScreen() {
+        manageSubscribersPage = ManageSubscribersPage.initManageSubscribersPage();
+        manageSubscribersPage.clickFirstLinkFromCandidateQueuesSection();
     }
 
     @Then("^I assert that SEPA message \"(.*)\" hit \"(.*)\" check on \"(.*)\" on \"(.*)\" data$")

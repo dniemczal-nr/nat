@@ -9,6 +9,7 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.FindBys;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> {
     @FindBy(xpath = "//span[contains(@id,'EIM__AlertsList_AddNote_Popup')]")
@@ -497,5 +498,28 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
         openSupplementaryAttributesSection();
         waits.waitForElementVisibility(dataSourceDropDownWlm);
         return utils.getDropdownOptionsAsStrings(dataSourceDropDownWlm, (option) -> !option.isEmpty());
+    }
+
+    public List<String> getDropdownOptions(String dropdown) {
+        openSupplementaryAttributesSection();
+        switch (dropdown.toLowerCase()) {
+            case "organization unit":
+            case "organisation unit":
+                waits.waitForElementVisibility(organizationUnitDropdown);
+                return utils.getDropdownOptionsAsStrings(organizationUnitDropdown, (option) -> !option.isEmpty());
+            case "status filtering column":
+                By filteringStatusDropdownExpander = By.xpath("//input[@title = 'Status']/parent::span/button/span[1]");
+                waits.waitForElementToBeClickableAndClick(filteringStatusDropdownExpander);
+                By xpath = By.xpath("//input[@title = 'Status']/parent::span/ul/li/a");
+                List<WebElement> webElements = driver.findElements(xpath);
+                return webElements.stream().map(WebElement::getText).collect(Collectors.toList());
+            default:
+                System.out.println("\n");
+                System.out.println("\n");
+                System.out.println(
+                        "[ERROR getDropdownOptions()] "
+                                + "Incorrect dropdown or dropdown is not supported yet in the switch case statement");
+                return null;
+        }
     }
 }
