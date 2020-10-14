@@ -21,7 +21,6 @@ import com.netreveal.pages.userPages.UserDetailsPage;
 import com.netreveal.pages.userPages.UserGroupDetailsPage;
 import com.netreveal.pages.userPages.UserRoleDetailsPage;
 import com.netreveal.pages.workflowsRelatedPages.EimApproveDisclosurePage;
-import com.netreveal.pages.workflowsRelatedPages.*;
 import com.netreveal.pages.workflowsRelatedPages.EimDeclineDisclosurePage;
 import com.netreveal.pages.workflowsRelatedPages.EimSubmitDisclosureForReworkPage;
 import com.netreveal.pages.workflowsRelatedPages.*;
@@ -4783,6 +4782,18 @@ public class StepDefs {
     public void iAssertThatCheckboxIsPresentInANormalizationRulesTableRowOnRuleSetDetailsScreen() {
         ruleSetDetailsPage = RuleSetDetailsPage.initRuleSetDetailsPage();
         assertThat(ruleSetDetailsPage.isCheckboxPresentInNormalizationRulesTable()).isTrue();
+    }
+
+    @Then("^I assert that dropdown for Status column contains only following options on All Alerts screen:$")
+    public void iAssertThatDropdownForStatusColumnContainsOnlyFollowingOptionsOnAllAlertsScreen(DataTable dataTable) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        List<String> listOfOptions = dataTable.asList(String.class);
+        assertThat(allAlertsPage.getDropdownOptions("status filtering column"))
+                .containsExactlyElementsIn(listOfOptions);
+    }
+
+    @Then("^I assert that dropdown for Status column contains only following options on My Alerts screen:$")
+    public void iAssertThatDropdownForStatusColumnContainsOnlyFollowingOptionsOnMyAlertsScreen(DataTable dataTable) {
     }
 
     @Then("^I assert that SEPA message \"(.*)\" hit \"(.*)\" check on \"(.*)\" on \"(.*)\" data$")
