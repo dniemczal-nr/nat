@@ -12,9 +12,9 @@ Feature: Generate Transactions
 
   @apiCB
   Scenario: Generate CB Transactions
-    When I generate input files for CB transactions
-    Then I put generated files into BatchBridge waiting folder
-    And I put generated files into Hortonworks
-    And Wait for files to be processed
-    And I run detection and processing for all generated files
+    //When I generate input files for CB transactions
+    //Then I put generated files into BatchBridge waiting folder
+    //And I put generated files into Hortonworks
+    //And Wait for files to be processed
+    //And I run detection and processing for all generated files
     And I check detection using SQL

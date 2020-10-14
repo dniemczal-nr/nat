@@ -209,8 +209,8 @@ public class DataGeneration {
         while (!checkIfRowIsEmpty(row)) {
             cell = row.getCell(column);
             CellValue cellValue = evaluator.evaluate(cell);
-            cell.setCellValue(cellValue.getNumberValue());
-            list.add(String.valueOf((int) cell.getNumericCellValue()));
+            cell.setCellValue(cellValue.getStringValue());
+            list.add(cell.getStringCellValue());
             workingRow = workingRow + 1;
             row = workingSheet.getRow(workingRow);
         }
@@ -291,6 +291,7 @@ public class DataGeneration {
 
     public void checkDetection() throws IOException, SQLException {
         FileInputStream inputStream = new FileInputStream(getInputExcelFile("CB"));
+        ZipSecureFile.setMinInflateRatio(0);
         Workbook workbook = WorkbookFactory.create(inputStream);
         List<String> scenarioList = getColumnFromExcelFile(workbook, 1, 0);
         Set<String> scenarioUnique = new HashSet<String>(scenarioList);
@@ -437,6 +438,7 @@ public class DataGeneration {
         for (String unique : scenarioUnique) {
             raport.add(unique);
             String txnId = databaseOperations.getDsDetection(unique, signature, 13);
+            System.out.println(txnId);
             Sheet sheet2 = workbook.getSheetAt(1);
             Row row2 = sheet2.getRow(workingRow);
             CellStyle style;
