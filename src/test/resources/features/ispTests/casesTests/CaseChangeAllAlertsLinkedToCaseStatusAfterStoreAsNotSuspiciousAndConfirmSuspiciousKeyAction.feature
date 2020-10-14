@@ -5,14 +5,14 @@
 @NetRevealIsp
 @NetRevealIspCases
 @P3
+@AML_CASE_WORKFLOW_ACTION_12
+@AML_CASE_WORKFLOW_ACTION_13
 
 Feature: Change Case Status - Store as Not Suspicious and Confirm Suspicious KA - Workflow 12 and 13
 
   Background:
     Given I open NetReveal Environment
 
-  @AML_CASE_WORKFLOW_ACTION_12
-  @AML_CASE_WORKFLOW_ACTION_13
   @AML_CASE_WORKFLOW_ACTION_12_13_WITH_PERMISSION
   Scenario Outline: Checking if user with permissions can change case status depending on the permissions and all linked alerts statuses has changed
     When I log into NetReveal as "<user>" - ISP
@@ -34,19 +34,17 @@ Feature: Change Case Status - Store as Not Suspicious and Confirm Suspicious KA 
     Then I check if Case has appropriate Alert with correct status "Linked Closed" in Current Alerts tab on Case Details Page
 
     Examples:
-      | user        | status                     | case status after action | key action              |
+      | user            | status                     | case status after action | key action              |
      #AML_CASE_WORKFLOW_ACTION_12
-      | admin       | Proposed as Suspicious     | Stored as Not Suspicious | Store as Not Suspicious |
-      | admin       | Proposed as Not Suspicious | Stored as Not Suspicious | Store as Not Suspicious |
-      | aml_officer | Proposed as Suspicious     | Stored as Not Suspicious | Store as Not Suspicious |
-      | aml_officer | Proposed as Not Suspicious | Stored as Not Suspicious | Store as Not Suspicious |
+      | admin           | Proposed as Suspicious     | Stored as Not Suspicious | Store as Not Suspicious |
+      | admin           | Proposed as Not Suspicious | Stored as Not Suspicious | Store as Not Suspicious |
+      | isp aml officer | Proposed as Suspicious     | Stored as Not Suspicious | Store as Not Suspicious |
+      | isp aml officer | Proposed as Not Suspicious | Stored as Not Suspicious | Store as Not Suspicious |
 #     #AML_CASE_WORKFLOW_ACTION_13
-      | admin       | Proposed as Suspicious     | Confirmed Suspicious     | Confirm Suspicious      |
-      | aml_officer | Proposed as Suspicious     | Confirmed Suspicious     | Confirm Suspicious      |
+      | admin           | Proposed as Suspicious     | Confirmed Suspicious     | Confirm Suspicious      |
+      | isp aml officer | Proposed as Suspicious     | Confirmed Suspicious     | Confirm Suspicious      |
 
 
-  @AML_CASE_WORKFLOW_ACTION_12
-  @AML_CASE_WORKFLOW_ACTION_13
   @AML_CASE_WORKFLOW_ACTION_12_13_WITHOUT_PERMISSION_BUSINESS_GROUP
   Scenario Outline: Checking if user without permissions can change case status depending on the permissions and all linked alerts statuses has changed - business group
     When I log into NetReveal as "<user>" - ISP
@@ -55,13 +53,11 @@ Feature: Change Case Status - Store as Not Suspicious and Confirm Suspicious KA 
 
     Examples:
       | user                           |
-      | relationship_manager           |
-      | assistant_relationship_manager |
-      | general_manager                |
+      | assistant relationship manager |
+      | isp relationship manager       |
+      | isp general manager            |
 
 
-  @AML_CASE_WORKFLOW_ACTION_12
-  @AML_CASE_WORKFLOW_ACTION_13
   @AML_CASE_WORKFLOW_ACTION_12_13_WITHOUT_PERMISSION_OTHER_GROUP
   Scenario Outline: Checking if user without permissions can change case status depending on the permissions and all linked alerts statuses has changed - other group
     When I log into NetReveal as "<user>" - ISP
@@ -72,27 +68,27 @@ Feature: Change Case Status - Store as Not Suspicious and Confirm Suspicious KA 
     Then I am not able to select key action type: "<key action>" on Case Details Page
 
     Examples:
-      | user                    | status                     | key action              |
+      | user                        | status                     | key action              |
     #AML_CASE_WORKFLOW_ACTION_12
-      | aml_analyst             | Proposed as Suspicious     | Store as Not Suspicious |
-      | aml_analyst             | Proposed as Not Suspicious | Store as Not Suspicious |
-      | aml_governance          | Proposed as Suspicious     | Store as Not Suspicious |
-      | aml_governance          | Proposed as Not Suspicious | Store as Not Suspicious |
-      | reviewer                | Proposed as Suspicious     | Store as Not Suspicious |
-      | reviewer                | Proposed as Not Suspicious | Store as Not Suspicious |
-      | aml_governance2         | Proposed as Suspicious     | Store as Not Suspicious |
-      | aml_governance2         | Proposed as Not Suspicious | Store as Not Suspicious |
-      | group_delegate          | Proposed as Suspicious     | Store as Not Suspicious |
-      | group_delegate          | Proposed as Not Suspicious | Store as Not Suspicious |
-      | quality_assurance       | Proposed as Suspicious     | Store as Not Suspicious |
-      | quality_assurance       | Proposed as Not Suspicious | Store as Not Suspicious |
-      | quality_assurance_local | Proposed as Suspicious     | Store as Not Suspicious |
-      | quality_assurance_local | Proposed as Not Suspicious | Store as Not Suspicious |
+      | isp aml analyst             | Proposed as Suspicious     | Store as Not Suspicious |
+      | isp aml analyst             | Proposed as Not Suspicious | Store as Not Suspicious |
+      | isp governance audit        | Proposed as Suspicious     | Store as Not Suspicious |
+      | isp governance audit        | Proposed as Not Suspicious | Store as Not Suspicious |
+      | isp reviewer                | Proposed as Suspicious     | Store as Not Suspicious |
+      | isp reviewer                | Proposed as Not Suspicious | Store as Not Suspicious |
+      | isp governance2             | Proposed as Suspicious     | Store as Not Suspicious |
+      | isp governance2             | Proposed as Not Suspicious | Store as Not Suspicious |
+      | isp delegate                | Proposed as Suspicious     | Store as Not Suspicious |
+      | isp delegate                | Proposed as Not Suspicious | Store as Not Suspicious |
+      | isp quality assurance       | Proposed as Suspicious     | Store as Not Suspicious |
+      | isp quality assurance       | Proposed as Not Suspicious | Store as Not Suspicious |
+      | isp quality assurance local | Proposed as Suspicious     | Store as Not Suspicious |
+      | isp quality assurance local | Proposed as Not Suspicious | Store as Not Suspicious |
     #AML_CASE_WORKFLOW_ACTION_13
-      | aml_analyst             | Proposed as Suspicious     | Confirm Suspicious      |
-      | aml_governance          | Proposed as Suspicious     | Confirm Suspicious      |
-      | reviewer                | Proposed as Suspicious     | Confirm Suspicious      |
-      | aml_governance2         | Proposed as Suspicious     | Confirm Suspicious      |
-      | group_delegate          | Proposed as Suspicious     | Confirm Suspicious      |
-      | quality_assurance       | Proposed as Suspicious     | Confirm Suspicious      |
-      | quality_assurance_local | Proposed as Suspicious     | Confirm Suspicious      |
+      | isp aml analyst             | Proposed as Suspicious     | Confirm Suspicious      |
+      | isp governance audit        | Proposed as Suspicious     | Confirm Suspicious      |
+      | isp reviewer                | Proposed as Suspicious     | Confirm Suspicious      |
+      | isp governance2             | Proposed as Suspicious     | Confirm Suspicious      |
+      | isp delegate                | Proposed as Suspicious     | Confirm Suspicious      |
+      | isp quality assurance       | Proposed as Suspicious     | Confirm Suspicious      |
+      | isp quality assurance local | Proposed as Suspicious     | Confirm Suspicious      |

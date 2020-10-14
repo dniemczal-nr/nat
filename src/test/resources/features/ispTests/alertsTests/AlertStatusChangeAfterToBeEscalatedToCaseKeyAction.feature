@@ -5,13 +5,13 @@
 @NetRevealIsp
 @NetRevealIspAlerts
 @P3
+@AML_ALERT_WORKFLOW_ACTION_09
 
 Feature: Change Alert Status - To be Escalated To Case KA - Workflow 09
 
   Background:
     Given I open NetReveal Environment
 
-  @AML_ALERT_WORKFLOW_ACTION_09
   @AML_ALERT_WORKFLOW_ACTION_09_WITH_PERMISSION
   Scenario Outline: Checking if Alert status change after To Be Escalated To Case Key Action for user with permissions
     When I log into NetReveal as "<user>" - ISP
@@ -27,13 +27,12 @@ Feature: Change Alert Status - To be Escalated To Case KA - Workflow 09
     Then I assert that Alert status is "To be Escalated to Case"
 
     Examples:
-      | user        | assignment      |
-      | admin       |                 |
-      | aml_analyst | ISP AML Analyst |
-      | aml_officer |                 |
+      | user            | assignment      |
+      | admin           |                 |
+      | isp aml analyst | ISP AML Analyst |
+      | isp aml officer |                 |
 
 
-  @AML_ALERT_WORKFLOW_ACTION_09
   @AML_ALERT_WORKFLOW_ACTION_09_WITHOUT_PERMISSION
   Scenario Outline: Checking if Alert status change after To Be Escalated To Case Key Action for user without permissions
     When I log into NetReveal as "<user>" - ISP
@@ -45,16 +44,15 @@ Feature: Change Alert Status - To be Escalated To Case KA - Workflow 09
     Then I assert that I am not able to select key action type: "To be Escalated to Case" for Alert
 
     Examples:
-      | user                           |
-      | aml_governance                 |
-      | aml_governance2                |
-      | group_delegate                 |
-      | reviewer                       |
-      | quality_assurance              |
-      | quality_assurance_local        |
+      | user                        |
+      | isp governance audit        |
+      | isp governance2             |
+      | isp delegate                |
+      | isp reviewer                |
+      | isp quality assurance       |
+      | isp quality assurance local |
 
 
-  @AML_ALERT_WORKFLOW_ACTION_09
   @AML_ALERT_WORKFLOW_ACTION_09_WITHOUT_PERMISSION_BUSINESS_GROUP
   Scenario Outline: Checking if Alert status change after To Be Escalated To Case Key Action for user without permissions - business group
     When I log into NetReveal as "<user>" - ISP
@@ -69,6 +67,6 @@ Feature: Change Alert Status - To be Escalated To Case KA - Workflow 09
 
     Examples:
       | user                           |
-      | relationship_manager           |
-      | assistant_relationship_manager |
-      | general_manager                |
+      | assistant relationship manager |
+      | isp relationship manager       |
+      | isp general manager            |

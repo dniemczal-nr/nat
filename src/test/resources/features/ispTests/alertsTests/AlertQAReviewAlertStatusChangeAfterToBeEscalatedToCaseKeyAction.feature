@@ -5,13 +5,13 @@
 @NetRevealIsp
 @NetRevealIspAlerts
 @P3
+@AML_ALERT_WORKFLOW_ACTION_10
 
 Feature: Alert - To be Escalated To Case KA - Workflow 10
 
   Background:
     Given I open NetReveal Environment
 
-  @AML_ALERT_WORKFLOW_ACTION_10
   @AML_ALERT_WORKFLOW_ACTION_10_WITH_PERMISSION
   Scenario Outline: Checking if Alert status change after To Be Escalated To Case Kay Action for user with permissions
     When I log into NetReveal as "<user>" - ISP
@@ -28,14 +28,13 @@ Feature: Alert - To be Escalated To Case KA - Workflow 10
     Then I assert that Alert status is "To be Escalated to Case"
 
     Examples:
-      | user                    |
-      | admin                   |
-      | quality_assurance       |
-      | quality_assurance_local |
-      | aml_officer             |
+      | user                        |
+      | admin                       |
+      | isp aml officer             |
+      | isp quality assurance       |
+      | isp quality assurance local |
 
 
-  @AML_ALERT_WORKFLOW_ACTION_10
   @AML_ALERT_WORKFLOW_ACTION_10_WITHOUT_PERMISSION
   Scenario Outline: Checking if Alert status change after To Be Escalated To Case Kay Action for user without permissions
     When I log into NetReveal as "<user>" - ISP
@@ -50,15 +49,14 @@ Feature: Alert - To be Escalated To Case KA - Workflow 10
     Then I assert that I am not able to select key action type: "To be Escalated to Case" for Alert
 
     Examples:
-      | user            |
-      | aml_analyst     |
-      | aml_governance  |
-      | aml_governance2 |
-      | group_delegate  |
-      | reviewer        |
+      | user                 |
+      | isp aml analyst      |
+      | isp governance audit |
+      | isp governance2      |
+      | isp delegate         |
+      | isp reviewer         |
 
 
-  @AML_ALERT_WORKFLOW_ACTION_10
   @AML_ALERT_WORKFLOW_ACTION_10_WITHOUT_PERMISSION_BUSINESS_GROUP
   Scenario Outline: Checking if Alert status change after To Be Escalated To Case Kay Action for user without permissions - business role
     When I log into NetReveal as "<user>" - ISP
@@ -73,6 +71,6 @@ Feature: Alert - To be Escalated To Case KA - Workflow 10
 
     Examples:
       | user                           |
-      | relationship_manager           |
-      | assistant_relationship_manager |
-      | general_manager                |
+      | assistant relationship manager |
+      | isp relationship manager       |
+      | isp general manager            |

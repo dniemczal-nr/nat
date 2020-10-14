@@ -5,13 +5,13 @@
 @NetRevealIsp
 @NetRevealIspAlerts
 @P3
+@AML_ALERT_WORKFLOW_ACTION_18
 
 Feature: Change Alert Status - Link To Existing Case - Workflow 18
 
   Background:
     Given I open NetReveal Environment
 
-  @AML_ALERT_WORKFLOW_ACTION_18
   @AML_ALERT_WORKFLOW_ACTION_18_WITH_PERMISSION
   Scenario Outline: Checking if Alert linked entities status change after Link to Existing Case Action for user with permissions
     When I log into NetReveal as "<user>" - ISP
@@ -33,13 +33,12 @@ Feature: Change Alert Status - Link To Existing Case - Workflow 18
     Then I assert that Alert status is "Linked"
 
     Examples:
-      | user        | assignment      |
-      | admin       |                 |
-      | aml_analyst | ISP AML Analyst |
-      | aml_officer |                 |
+      | user            | assignment      |
+      | admin           |                 |
+      | isp aml analyst | ISP AML Analyst |
+      | isp aml officer |                 |
 
 
-  @AML_ALERT_WORKFLOW_ACTION_18
   @AML_ALERT_WORKFLOW_ACTION_18_WITHOUT_PERMISSION
   Scenario Outline: Checking if Alert linked entities status change after Link to Existing Case Action for user without permissions
     When I log into NetReveal as "<user>" - ISP
@@ -50,30 +49,29 @@ Feature: Change Alert Status - Link To Existing Case - Workflow 18
     Then I assert that I am not able to select key action type: "Link to Existing Case" for Alert
 
     Examples:
-      | user                           |
-      | aml_governance                 |
-      | aml_governance2                |
-      | group_delegate                 |
-      | reviewer                       |
-      | quality_assurance              |
-      | quality_assurance_local        |
+      | user                        |
+      | isp governance audit        |
+      | isp governance2             |
+      | isp delegate                |
+      | isp reviewer                |
+      | isp quality assurance       |
+      | isp quality assurance local |
 
 
-  @AML_ALERT_WORKFLOW_ACTION_18
   @AML_ALERT_WORKFLOW_ACTION_18_WITHOUT_PERMISSION_BUSINESS_GROUP
   Scenario Outline: Checking if Alert linked entities status change after Link to Existing Case Action for user without permissions - business group
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
-      | field         | value                     |
-      | Type/Sub-Type | AML                       |
-      | Alert Source  | SM                        |
+      | field         | value |
+      | Type/Sub-Type | AML   |
+      | Alert Source  | SM    |
     And I am searching for all alerts in status "To be Escalated to Case" on All Alerts Page
     Then I assert that I can not go to Alert Details Page by clicking Alert Identifier
 
     Examples:
       | user                           |
-      | relationship_manager           |
-      | assistant_relationship_manager |
-      | general_manager                |
+      | assistant relationship manager |
+      | isp relationship manager       |
+      | isp general manager            |

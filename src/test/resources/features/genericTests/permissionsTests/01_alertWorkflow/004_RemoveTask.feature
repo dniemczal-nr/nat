@@ -17,15 +17,15 @@ Feature: Permissions - 004 - Alert - Remove Task
     And I am searching for all alerts on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     And I navigate to "Task" tab on Alert Details Page
-    And I create a new Task is there is no Task added on Alert Details Page
-    And I get task description from first available task on Alert Details Page
-    And I delete first task using trash icon on Alert Details Page
+    And I create a new Task if there is no Task assigned to "<user>" added on Alert Details Page
+    And I get task description from first available task assigned to "<user>" on Alert Details Page
+    And I delete remembered task using trash icon on Alert Details Page
     Then I assert that task is deleted on Alert Details Page
 
     Examples:
       | user                          |
-	  | isp l1 analyst                |
-	  | l1 analyst - external cc      |
-	  | isp l1 supervisor             |
-	  | l1 supervisor - external cc   |
-	  | isp competence center manager |
+	  | ISP L1 Analyst                |
+	  | L1 Analyst - external CC      |
+	  | ISP L1 Supervisor             |
+	  | L1 Supervisor - external CC   |
+	  | ISP Competence Center Manager |

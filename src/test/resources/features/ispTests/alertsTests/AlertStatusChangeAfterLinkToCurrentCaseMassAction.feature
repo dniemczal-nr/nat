@@ -5,13 +5,13 @@
 @NetRevealIsp
 @NetRevealIspAlerts
 @P3
+@AML_ALERT_WORKFLOW_ACTION_22
 
 Feature: Change Alert Status - Link To Current Case MA - Workflow 22
 
   Background:
     Given I open NetReveal Environment
 
-  @AML_ALERT_WORKFLOW_ACTION_22
   @AML_ALERT_WORKFLOW_ACTION_22_WITH_PERMISSION
   Scenario Outline: Checking if Alert linked entities status change after Link to Current Case Mass Action for user with permissions
     When I log into NetReveal as "<user>" - ISP
@@ -44,13 +44,12 @@ Feature: Change Alert Status - Link To Current Case MA - Workflow 22
     Then I assert that Alert status is "Linked"
 
     Examples:
-      | user        | assignment      |
-      | admin       |                 |
-      | aml_analyst | ISP AML Analyst |
-      | aml_officer |                 |
+      | user            | assignment      |
+      | admin           |                 |
+      | isp aml analyst | ISP AML Analyst |
+      | isp aml officer |                 |
 
 
-  @AML_ALERT_WORKFLOW_ACTION_22
   @AML_ALERT_WORKFLOW_ACTION_22_WITHOUT_PERMISSION
   Scenario Outline: Checking if Alert linked entities status change after Link to Current Case Mass Action for user without permissions
     When I log into NetReveal as "<user>" - ISP
@@ -60,16 +59,15 @@ Feature: Change Alert Status - Link To Current Case MA - Workflow 22
     Then I assert that I am not able to select icon type: "Link to Current Case" for Mass Action Alerts on All Alerts Page
 
     Examples:
-      | user                           |
-      | aml_governance                 |
-      | aml_governance2                |
-      | group_delegate                 |
-      | reviewer                       |
-      | quality_assurance              |
-      | quality_assurance_local        |
+      | user                        |
+      | isp governance audit        |
+      | isp governance2             |
+      | isp delegate                |
+      | isp reviewer                |
+      | isp quality assurance       |
+      | isp quality assurance local |
 
 
-  @AML_ALERT_WORKFLOW_ACTION_22
   @AML_ALERT_WORKFLOW_ACTION_22_WITHOUT_PERMISSION_BUSINESS_GROUP
   Scenario Outline: Checking if Alert linked entities status change after Link to Current Case Action for user without permissions - business group
     When I log into NetReveal as "<user>" - ISP
@@ -84,6 +82,6 @@ Feature: Change Alert Status - Link To Current Case MA - Workflow 22
 
     Examples:
       | user                           |
-      | relationship_manager           |
-      | assistant_relationship_manager |
-      | general_manager                |
+      | assistant relationship manager |
+      | isp relationship manager       |
+      | isp general manager            |

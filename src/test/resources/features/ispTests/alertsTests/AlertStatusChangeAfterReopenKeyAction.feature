@@ -5,13 +5,13 @@
 @NetRevealIsp
 @NetRevealIspAlerts
 @P3
+@AML_ALERT_WORKFLOW_ACTION_13
 
 Feature: Change Alert Status - Reopen KA - Workflow 13
 
   Background:
     Given I open NetReveal Environment
 
-  @AML_ALERT_WORKFLOW_ACTION_13
   @AML_ALERT_WORKFLOW_ACTION_13_WITH_PERMISSION
   Scenario Outline: Checking if Alert status change after Reopen Key Action for user with permissions
     When I log into NetReveal as "<user>" - ISP
@@ -27,16 +27,15 @@ Feature: Change Alert Status - Reopen KA - Workflow 13
     Then I assert that Alert status is "Assigned"
 
     Examples:
-      | user        | status                  | assignment      |
-      | admin       | To be Escalated to Case |                 |
-      | admin       | Closed Non Suspicious   |                 |
-      | aml_analyst | To be Escalated to Case | ISP AML Analyst |
-      | aml_analyst | Closed Non Suspicious   | ISP AML Analyst |
-      | aml_officer | To be Escalated to Case |                 |
-      | aml_officer | Closed Non Suspicious   |                 |
+      | user            | status                  | assignment      |
+      | admin           | To be Escalated to Case |                 |
+      | admin           | Closed Non Suspicious   |                 |
+      | isp aml analyst | To be Escalated to Case | ISP AML Analyst |
+      | isp aml analyst | Closed Non Suspicious   | ISP AML Analyst |
+      | isp aml officer | To be Escalated to Case |                 |
+      | isp aml officer | Closed Non Suspicious   |                 |
 
 
-  @AML_ALERT_WORKFLOW_ACTION_13
   @AML_ALERT_WORKFLOW_ACTION_13_WITHOUT_PERMISSION
   Scenario Outline: Checking if Alert status change after Reopen Key Action for user without permissions
     When I log into NetReveal as "<user>" - ISP
@@ -47,22 +46,21 @@ Feature: Change Alert Status - Reopen KA - Workflow 13
     Then I assert that I am not able to select key action type: "Reopen" for Alert
 
     Examples:
-      | user                    | status                  |
-      | quality_assurance       | To be Escalated to Case |
-      | quality_assurance       | Closed Non Suspicious   |
-      | quality_assurance_local | To be Escalated to Case |
-      | quality_assurance_local | Closed Non Suspicious   |
-      | aml_governance          | To be Escalated to Case |
-      | aml_governance          | Closed Non Suspicious   |
-      | aml_governance2         | To be Escalated to Case |
-      | aml_governance2         | Closed Non Suspicious   |
-      | group_delegate          | To be Escalated to Case |
-      | group_delegate          | Closed Non Suspicious   |
-      | reviewer                | To be Escalated to Case |
-      | reviewer                | Closed Non Suspicious   |
+      | user                        | status                  |
+      | isp quality assurance       | To be Escalated to Case |
+      | isp quality assurance       | Closed Non Suspicious   |
+      | isp quality assurance local | To be Escalated to Case |
+      | isp quality assurance local | Closed Non Suspicious   |
+      | isp governance audit        | To be Escalated to Case |
+      | isp governance audit        | Closed Non Suspicious   |
+      | isp governance2             | To be Escalated to Case |
+      | isp governance2             | Closed Non Suspicious   |
+      | isp delegate                | To be Escalated to Case |
+      | isp delegate                | Closed Non Suspicious   |
+      | isp reviewer                | To be Escalated to Case |
+      | isp reviewer                | Closed Non Suspicious   |
 
 
-  @AML_ALERT_WORKFLOW_ACTION_13
   @AML_ALERT_WORKFLOW_ACTION_13_WITHOUT_PERMISSION_BUSINESS_GROUP
   Scenario Outline: Checking if Alert status change after Reopen Key Action for user without permissions - business group
     When I log into NetReveal as "<user>" - ISP
@@ -77,9 +75,9 @@ Feature: Change Alert Status - Reopen KA - Workflow 13
 
     Examples:
       | user                           | status                  |
-      | relationship_manager           | To be Escalated to Case |
-      | relationship_manager           | Closed Non Suspicious   |
-      | assistant_relationship_manager | To be Escalated to Case |
-      | assistant_relationship_manager | Closed Non Suspicious   |
-      | general_manager                | To be Escalated to Case |
-      | general_manager                | Closed Non Suspicious   |
+      | assistant relationship manager | To be Escalated to Case |
+      | isp relationship manager       | Closed Non Suspicious   |
+      | isp general manager            | To be Escalated to Case |
+      | assistant relationship manager | Closed Non Suspicious   |
+      | isp relationship manager       | To be Escalated to Case |
+      | isp general manager            | Closed Non Suspicious   |

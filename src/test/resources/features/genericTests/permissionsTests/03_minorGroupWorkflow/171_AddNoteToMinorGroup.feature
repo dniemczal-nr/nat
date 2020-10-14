@@ -22,6 +22,6 @@ Feature: Permissions - 171 - Minor Groups - Add Note to Minor Group
 
     Examples:
       | user                          |
-	  | isp l2 supervisor             |
-	  | isp l2 analyst                |
-	  | isp competence center manager |
+	  | ISP L2 Supervisor             |
+	  | ISP L2 Analyst                |
+	  | ISP Competence Center Manager |

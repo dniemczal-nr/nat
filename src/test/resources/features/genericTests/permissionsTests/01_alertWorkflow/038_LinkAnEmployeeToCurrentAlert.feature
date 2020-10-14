@@ -28,8 +28,8 @@ Feature: Permissions - 038 - Alert - Link Employee To Current Alert
 
     Examples:
       | user                          |
-	  | isp l1 analyst                |
-	  | l1 analyst - external cc      |
-	  | isp l1 supervisor             |
-	  | l1 supervisor - external cc   |
-	  | isp competence center manager |
+	  | ISP L1 Analyst                |
+	  | L1 Analyst - external CC      |
+	  | ISP L1 Supervisor             |
+	  | L1 Supervisor - external CC   |
+	  | ISP Competence Center Manager |

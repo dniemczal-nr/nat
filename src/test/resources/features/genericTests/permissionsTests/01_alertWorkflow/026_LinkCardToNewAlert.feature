@@ -27,5 +27,5 @@ Feature: Permissions - 026 - Alert - Link Card To New Alert
 
     Examples:
       | user                        |
-	  | isp l1 supervisor           |
-	  | l1 supervisor - external cc |
+	  | ISP L1 Supervisor           |
+	  | L1 Supervisor - external CC |

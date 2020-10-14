@@ -25,10 +25,10 @@ Feature: Permissions - 200 - Customer - Unlink Associated Customer
 
     Examples:
       | user                          |
-	  | isp l1 analyst                |
-	  | l1 analyst - external cc      |
-	  | isp l1 supervisor             |
-	  | l1 supervisor - external cc   |
-	  | isp l2 supervisor             |
-	  | isp l2 analyst                |
-	  | isp competence center manager |
+	  | ISP L1 Analyst                |
+	  | L1 Analyst - external CC      |
+	  | ISP L1 Supervisor             |
+	  | L1 Supervisor - external CC   |
+	  | ISP L2 Supervisor             |
+	  | ISP L2 Analyst                |
+	  | ISP Competence Center Manager |

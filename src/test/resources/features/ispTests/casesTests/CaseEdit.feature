@@ -5,13 +5,13 @@
 @NetRevealIsp
 @NetRevealIspCases
 @P3
+@AML_CASE_WORKFLOW_ACTION_7
 
 Feature: Edit a Case - Workflow 07
 
   Background:
     Given I open NetReveal Environment
 
-  @AML_CASE_WORKFLOW_ACTION_7
   @AML_CASE_WORKFLOW_ACTION_7_WITH_PERMISSION
   Scenario Outline: Checking if user with permissions can edit Case
     When I log into NetReveal as "<user>" - ISP
@@ -23,22 +23,21 @@ Feature: Edit a Case - Workflow 07
     Then I assert that description area contains text entered during the edition on Case Details Page
 
     Examples:
-      | user        | status                     | assignment      |
-      | admin       | Under Investigation        |                 |
-      | admin       | Proposed as Not Suspicious |                 |
-      | admin       | Proposed as Suspicious     |                 |
-      | admin       | Awaiting Information       |                 |
-      | aml_analyst | Under Investigation        | ISP AML Analyst |
-      | aml_analyst | Proposed as Not Suspicious | ISP AML Analyst |
-      | aml_analyst | Proposed as Suspicious     | ISP AML Analyst |
-      | aml_analyst | Awaiting Information       | ISP AML Analyst |
-      | aml_officer | Under Investigation        |                 |
-      | aml_officer | Proposed as Not Suspicious |                 |
-      | aml_officer | Proposed as Suspicious     |                 |
-      | aml_officer | Awaiting Information       |                 |
+      | user            | status                     | assignment      |
+      | admin           | Under Investigation        |                 |
+      | admin           | Proposed as Not Suspicious |                 |
+      | admin           | Proposed as Suspicious     |                 |
+      | admin           | Awaiting Information       |                 |
+      | isp aml analyst | Under Investigation        | ISP AML Analyst |
+      | isp aml analyst | Proposed as Not Suspicious | ISP AML Analyst |
+      | isp aml analyst | Proposed as Suspicious     | ISP AML Analyst |
+      | isp aml analyst | Awaiting Information       | ISP AML Analyst |
+      | isp aml officer | Under Investigation        |                 |
+      | isp aml officer | Proposed as Not Suspicious |                 |
+      | isp aml officer | Proposed as Suspicious     |                 |
+      | isp aml officer | Awaiting Information       |                 |
 
 
-  @AML_CASE_WORKFLOW_ACTION_7
   @AML_CASE_WORKFLOW_ACTION_7_WITHOUT_PERMISSION_BUSINESS_GROUP
   Scenario Outline: Checking if user without permissions can edit Case - business group
     When I log into NetReveal as "<user>" - ISP
@@ -47,12 +46,11 @@ Feature: Edit a Case - Workflow 07
 
     Examples:
       | user                           |
-      | relationship_manager           |
-      | assistant_relationship_manager |
-      | general_manager                |
+      | assistant relationship manager |
+      | isp relationship manager       |
+      | isp general manager            |
 
 
-  @AML_CASE_WORKFLOW_ACTION_7
   @AML_CASE_WORKFLOW_ACTION_7_WITHOUT_PERMISSION_OTHER_GROUP
   Scenario Outline: Checking if user without permissions can edit Case - other group
     When I log into NetReveal as "<user>" - ISP
@@ -63,28 +61,28 @@ Feature: Edit a Case - Workflow 07
     Then I assert that there is no Update Case Details Button on Case Details Page
 
     Examples:
-      | user                    | status                     |
-      | aml_governance          | Under Investigation        |
-      | aml_governance          | Proposed as Not Suspicious |
-      | aml_governance          | Proposed as Suspicious     |
-      | aml_governance          | Awaiting Information       |
-      | reviewer                | Under Investigation        |
-      | reviewer                | Proposed as Not Suspicious |
-      | reviewer                | Proposed as Suspicious     |
-      | reviewer                | Awaiting Information       |
-      | aml_governance2         | Under Investigation        |
-      | aml_governance2         | Proposed as Not Suspicious |
-      | aml_governance2         | Proposed as Suspicious     |
-      | aml_governance2         | Awaiting Information       |
-      | group_delegate          | Under Investigation        |
-      | group_delegate          | Proposed as Not Suspicious |
-      | group_delegate          | Proposed as Suspicious     |
-      | group_delegate          | Awaiting Information       |
-      | quality_assurance       | Under Investigation        |
-      | quality_assurance       | Proposed as Not Suspicious |
-      | quality_assurance       | Proposed as Suspicious     |
-      | quality_assurance       | Awaiting Information       |
-      | quality_assurance_local | Under Investigation        |
-      | quality_assurance_local | Proposed as Not Suspicious |
-      | quality_assurance_local | Proposed as Suspicious     |
-      | quality_assurance_local | Awaiting Information       |
+      | user                        | status                     |
+      | isp governance audit        | Under Investigation        |
+      | isp governance audit        | Proposed as Not Suspicious |
+      | isp governance audit        | Proposed as Suspicious     |
+      | isp governance audit        | Awaiting Information       |
+      | isp reviewer                | Under Investigation        |
+      | isp reviewer                | Proposed as Not Suspicious |
+      | isp reviewer                | Proposed as Suspicious     |
+      | isp reviewer                | Awaiting Information       |
+      | isp governance2             | Under Investigation        |
+      | isp governance2             | Proposed as Not Suspicious |
+      | isp governance2             | Proposed as Suspicious     |
+      | isp governance2             | Awaiting Information       |
+      | isp delegate                | Under Investigation        |
+      | isp delegate                | Proposed as Not Suspicious |
+      | isp delegate                | Proposed as Suspicious     |
+      | isp delegate                | Awaiting Information       |
+      | isp quality assurance       | Under Investigation        |
+      | isp quality assurance       | Proposed as Not Suspicious |
+      | isp quality assurance       | Proposed as Suspicious     |
+      | isp quality assurance       | Awaiting Information       |
+      | isp quality assurance local | Under Investigation        |
+      | isp quality assurance local | Proposed as Not Suspicious |
+      | isp quality assurance local | Proposed as Suspicious     |
+      | isp quality assurance local | Awaiting Information       |

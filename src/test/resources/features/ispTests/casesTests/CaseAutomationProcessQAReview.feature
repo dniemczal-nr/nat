@@ -5,14 +5,14 @@
 @NetRevealIsp
 @NetRevealIspCases
 @P3
+@AML_CASE_WORKFLOW_ACTION_14
 @ignore
-  
+
 Feature: Change Case Status - Automation Cron Process - Workflow 14
 
   Background:
     Given I open NetReveal Environment
 
-  @AML_CASE_WORKFLOW_ACTION_14
   @AML_CASE_WORKFLOW_ACTION_14_WITH_PERMISSION
   @ignore
   Scenario Outline: Checking if case can update status after automatic cron action for users with permissions
@@ -30,14 +30,13 @@ Feature: Change Case Status - Automation Cron Process - Workflow 14
     Then I assert that Case with correct ID is displayed on All Cases Page
 
     Examples:
-      | user        | status                     |
-      | admin       | Proposed as Not Suspicious |
-      | admin       | Proposed as Suspicious     |
-      | aml_officer | Proposed as Not Suspicious |
-      | aml_officer | Proposed as Suspicious     |
+      | user            | status                     |
+      | admin           | Proposed as Not Suspicious |
+      | admin           | Proposed as Suspicious     |
+      | isp aml officer | Proposed as Not Suspicious |
+      | isp aml officer | Proposed as Suspicious     |
 
 
-  @AML_CASE_WORKFLOW_ACTION_14
   @AML_CASE_WORKFLOW_ACTION_14_WITHOUT_PERMISSION_BUSINESS_GROUP
   Scenario Outline: Checking if case can update status after automatic cron action for users without permissions - business group
     When I log into NetReveal as "<user>" - ISP
@@ -46,12 +45,11 @@ Feature: Change Case Status - Automation Cron Process - Workflow 14
 
     Examples:
       | user                           |
-      | relationship_manager           |
-      | assistant_relationship_manager |
-      | general_manager                |
+      | assistant relationship manager |
+      | isp relationship manager       |
+      | isp general manager            |
 
 
-  @AML_CASE_WORKFLOW_ACTION_14
   @AML_CASE_WORKFLOW_ACTION_14_WITHOUT_PERMISSION_OTHER_GROUP
   Scenario Outline: Checking if case not update status after automatic cron action for users without permissions
     When I log into NetReveal as "<user>" - ISP
@@ -62,18 +60,18 @@ Feature: Change Case Status - Automation Cron Process - Workflow 14
     Then I am not able to select key action type: "Store as Not Suspicious" on Case Details Page
 
     Examples:
-      | user                    | status                     |
-      | aml_analyst             | Proposed as Suspicious     |
-      | aml_analyst             | Proposed as Not Suspicious |
-      | aml_governance          | Proposed as Suspicious     |
-      | aml_governance          | Proposed as Not Suspicious |
-      | reviewer                | Proposed as Suspicious     |
-      | reviewer                | Proposed as Not Suspicious |
-      | aml_governance2         | Proposed as Suspicious     |
-      | aml_governance2         | Proposed as Not Suspicious |
-      | group_delegate          | Proposed as Suspicious     |
-      | group_delegate          | Proposed as Not Suspicious |
-      | quality_assurance       | Proposed as Suspicious     |
-      | quality_assurance       | Proposed as Not Suspicious |
-      | quality_assurance_local | Proposed as Suspicious     |
-      | quality_assurance_local | Proposed as Not Suspicious |
+      | user                        | status                     |
+      | isp aml analyst             | Proposed as Suspicious     |
+      | isp aml analyst             | Proposed as Not Suspicious |
+      | isp governance audit        | Proposed as Suspicious     |
+      | isp governance audit        | Proposed as Not Suspicious |
+      | isp reviewer                | Proposed as Suspicious     |
+      | isp reviewer                | Proposed as Not Suspicious |
+      | isp governance2             | Proposed as Suspicious     |
+      | isp governance2             | Proposed as Not Suspicious |
+      | isp delegate                | Proposed as Suspicious     |
+      | isp delegate                | Proposed as Not Suspicious |
+      | isp quality assurance       | Proposed as Suspicious     |
+      | isp quality assurance       | Proposed as Not Suspicious |
+      | isp quality assurance local | Proposed as Suspicious     |
+      | isp quality assurance local | Proposed as Not Suspicious |

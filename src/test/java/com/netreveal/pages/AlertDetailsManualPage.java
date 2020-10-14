@@ -592,16 +592,16 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             for (int row = 0; row < 5; row++) {
                 String path = "//tr[contains(@id,'EIM_AlertTasksrow" + row + "')]"
                         + "/td[contains(@class,'AlertTasks_Description')]"
-                        + "/a[contains(text(),'" + scenarioDataContainer.getValue("sampleText") + "')]";
+                        + "/a[contains(text(),'" + scenarioDataContainer.getValue("taskDescription") + "')]";
                 found = utils.isElementPresent(By.xpath(path));
                 if (found) {
-                    return found;
+                    break;
                 }
             }
-            if (utils.isElementPresent(nextResultPage)) {
+            if (!found && utils.isElementPresent(nextResultPage)) {
                 nextResultPage.click();
             } else {
-                return found;
+                break;
             }
         }
         return found;
@@ -1197,14 +1197,18 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void createANewTaskIsThereIsNoTaskAdded() {
         if (utils.isElementPresent(noRowsFoundLabel)) {
-            waits.waitForElementToBeClickableAndClick(newTaskButton);
-            waits.waitForElementVisibility(taskDescriptionField);
-            String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
-            taskDescriptionField.sendKeys(uniqueText);
-            waits.waitForElementVisibility(taskDueDateTime);
-            taskDueDateTime.sendKeys(utils.getSampleDate());
-            waits.waitForElementToBeClickableAndClick(saveButton);
+            createNewTask();
         }
+    }
+
+    private void createNewTask() {
+        waits.waitForElementToBeClickableAndClick(newTaskButton);
+        waits.waitForElementVisibility(taskDescriptionField);
+        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        taskDescriptionField.sendKeys(uniqueText);
+        waits.waitForElementVisibility(taskDueDateTime);
+        taskDueDateTime.sendKeys(utils.getSampleDate());
+        waits.waitForElementToBeClickableAndClick(saveButton);
     }
 
     public void attachDocumentIfThereIsNoAttachmentAdded() {
@@ -1371,7 +1375,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         if (entity.equals("CB Transaction")) {
             buttonPath = "//span[contains(@id,'Link')]/img[contains(@alt,'" + entity + "')]";
             sectionPath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'"
-                    + entity.replaceAll("\\s","") + "')]";
+                    + entity.replaceAll("\\s", "") + "')]";
         } else {
             String lowerEntity = entity.toLowerCase();
             buttonPath = "//span[contains(@id,'Link')][contains(@id,'ToAlert')]/img[contains(@alt,'"
@@ -1416,5 +1420,90 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public boolean isSendNotificationButtonPresentInContentTab() {
         return utils.isElementPresent(sendNotificationIcon);
+    }
+
+    public void createNewTaskIfThereIsNoTaskAssignedToUserAdded(String user) {
+        Boolean found = false;
+        int counter = 1;
+        if (utils.isElementPresent(noRowsFoundLabel)) {
+            createNewTask();
+        } else {
+            while (!found) {
+                if (utils.isElementPresent(nextResultPage)) {
+                    String currentPage = "//span[contains(@class,'currentPageNumber')][contains(text(),'"
+                            + counter + "')]";
+                    waits.waitForElementVisibility(By.xpath(currentPage));
+                }
+                counter++;
+                for (int i = 2; i < 7; i++) {
+                    String userPath = "//table/tbody/tr[" + i + "]/td[7][contains(text(),'" + user + "')]";
+                    waits.waitForElementVisibility(firstTaskResultRow);
+                    found = utils.isElementPresent(By.xpath(userPath));
+                    if (found) {
+                        break;
+                    }
+                }
+                if (!found && utils.isElementPresent(nextResultPage)) {
+                    nextResultPage.click();
+                } else if (!found) {
+                    createNewTask();
+                    break;
+                }
+            }
+        }
+    }
+
+    public void getTaskDescriptionFromFirstAvailableTaskAssignedToUser(String user) {
+        Boolean found = false;
+        int counter = 1;
+        while (!found) {
+            if (utils.isElementPresent(nextResultPage)) {
+                String currentPage = "//span[contains(@class,'currentPageNumber')][contains(text(),'"
+                        + counter + "')]";
+                waits.waitForElementVisibility(By.xpath(currentPage));
+            }
+            for (int i = 2; i < 7; i++) {
+                String userPath = "//table/tbody/tr[" + i + "]/td[7][contains(text(),'" + user + "')]";
+                waits.waitForElementVisibility(firstTaskResultRow);
+                found = utils.isElementPresent(By.xpath(userPath));
+                if (found) {
+                    String taskDescriptionPath = "//tr[contains(@id,'AlertTask')][contains(@id,'"
+                            + (i - 2) + "')]/td[5]/a";
+                    WebElement taskDescription = driver.findElement(By.xpath(taskDescriptionPath));
+                    scenarioDataContainer.putValue("taskDescription", taskDescription.getText());
+                    break;
+                }
+            }
+            if (!found && utils.isElementPresent(nextResultPage)) {
+                waits.waitForElementToBeClickableAndClick(nextResultPage);
+            }
+        }
+    }
+
+    public void deleteRememberedTaskUsingTrashIcon() {
+        Boolean found = false;
+        int counter = 1;
+        while (!found) {
+            if (utils.isElementPresent(nextResultPage)) {
+                String currentPage = "//span[contains(@class,'currentPageNumber')][contains(text(),'"
+                        + counter + "')]";
+                waits.waitForElementVisibility(By.xpath(currentPage));
+            }
+            for (int i = 2; i < 7; i++) {
+                String userPath = "//table/tbody/tr[" + i + "]/td[5]/a[contains(text(),'"
+                        + scenarioDataContainer.getValue("taskDescription") + "')]";
+                waits.waitForElementVisibility(firstTaskResultRow);
+                found = utils.isElementPresent(By.xpath(userPath));
+                if (found) {
+                    String checkboxPath = "//form[1]/table/tbody/tr[" + i + "]/td[1]";
+                    waits.waitForElementToBeClickableAndClick(By.xpath(checkboxPath));
+                    clickTrashIcon();
+                    break;
+                }
+            }
+            if (!found && utils.isElementPresent(nextResultPage)) {
+                waits.waitForElementToBeClickableAndClick(nextResultPage);
+            }
+        }
     }
 }
