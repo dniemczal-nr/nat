@@ -571,9 +571,4 @@ public class MyWorkStepDefs {
         delegatedOverduePage = DelegatedOverduePage.initMyDelegatedTasksOverduePage();
         assertThat(delegatedOverduePage.isCorrectDelegationPresent(delegation)).isTrue();
     }
-
-    @When("^I access first Task assigned to \"([^\"]*)\" by clicking Task description on Weekly Tasks Page$")
-    public void iAccessFirstTaskAssignedToByClickingTaskDescriptionOnWeeklyTasksPage(String user) {
-
-    }
 }

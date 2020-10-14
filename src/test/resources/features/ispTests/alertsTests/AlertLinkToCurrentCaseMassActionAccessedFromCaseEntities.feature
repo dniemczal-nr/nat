@@ -13,7 +13,7 @@ Feature: Change Alert Status - Link To Current Case MA - Workflow 22
     Given I open NetReveal Environment
 
   @AML_ALERT_WORKFLOW_ACTION_21_WITH_PERMISSION
-    @ignore
+  @ignore
   Scenario Outline: Checking if Alert move from Related to Current Alerts tab after Link to Current Case Mass Action for user with permissions
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
