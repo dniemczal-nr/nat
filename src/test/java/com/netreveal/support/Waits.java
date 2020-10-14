@@ -84,4 +84,12 @@ public class Waits extends BasePage<Waits> {
         new WebDriverWait(driver, 10)
                 .until(ExpectedConditions.textToBePresentInElement(locator, text));
     }
+
+    public void waitForProcessingToFinish(WebElement processingField) {
+        try {
+            waitForElementVisibility(processingField, 5);
+            waitForElementInvisibility(processingField);
+        } catch (Exception ignored) {
+        }
+    }
 }

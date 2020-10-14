@@ -3,13 +3,14 @@ package com.netreveal.pages.other;
 import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 
 import java.io.File;
 
 public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPartyDetailsPage> {
 
-    @FindBy(xpath = "//a[contains(@title,'Add New Associated Information Item')]/img")
+    @FindBy(xpath = "//a[contains(@title,'Add New Associated Information Item')]//img")
     private WebElement addItemButton;
 
     @FindBy(xpath = "//span[contains(@id,'AddArrestDetailItem')]")
@@ -300,7 +301,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     @FindBy(xpath = "//input[contains(@id,'AssociatedParties_Name_filterCell')]")
     private WebElement searchAssociatedPartyByNameFilterCell;
 
-    @FindBy(xpath = "//img[contains(@alt,'Back')]")
+    @FindBy(xpath = "//a[contains(@title,'Back')]")
     private WebElement backButton;
 
     @FindBy(xpath = "//input[contains(@id,'AlertSubjectSearch_ID')]")
@@ -314,6 +315,9 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
 
     @FindBy(xpath = "//span[contains(text(),'Clear')]")
     private WebElement clearButton;
+
+    @FindBy(xpath = "//div[contains(@class, 'dataTables_processing')]")
+    private WebElement processingField;
 
     public static AssociatedPartyDetailsPage initAssociatedPartyDetailsPage() {
         return new AssociatedPartyDetailsPage().get();
@@ -401,11 +405,14 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
 
     public void clickUpdate() {
         waits.waitForElementToBeClickableAndClick(updateButton);
+        waits.waitForElementInvisibility(By.xpath("//input[contains(@id,'AssocPartyLastName')]"));
     }
 
     public boolean isCorrectAssociatedPartyNamePresent() {
-        String path = "//span[contains(@class,'AssocPartyName')][contains(text(),'"
+        String path = "//span[contains(@class,'AssocPartyName')]//span[contains(text(),'"
                 + scenarioDataContainer.getValue("sampleText") + "')]";
+        System.out.println(path);
+        waits.waitForElementToBeClickable(associatedPartySummary);
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -913,6 +920,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
             waits.waitForElementVisibility(firstEntitiesRow);
             searchAssociatedPartyByNameFilterCell.clear();
             searchAssociatedPartyByNameFilterCell.sendKeys(scenarioDataContainer.getValue("associatedPartyName"));
+            waits.waitForProcessingToFinish(processingField);
             waits.waitForElementVisibility(firstEntitiesRow);
             waits.waitForElementToBeClickableAndClick(unlinkFirstEntityButton);
             clickBackButton(2);
@@ -926,7 +934,6 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     }
 
     public void makeSureThereAreNoLinkedAlerts() {
-        searchAnyAlert("%A%");
         while (!utils.isElementPresent(noRecordsFoundLabel)) {
             waits.waitForElementToBeClickableAndClick(unlinkFirstEntityButton);
         }
