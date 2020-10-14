@@ -3,7 +3,6 @@ package com.netreveal.pages.other;
 import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 
 import java.io.File;
@@ -800,7 +799,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     }
 
     public boolean isRememberedPepFactorIsPresent() {
-        String path = "//span[contains(@class,'AssocPartyPEP')][contains(text(),'"
+        String path = "(//span[contains(@class,'AssocPartyPEP')])[2]//span[contains(text(),'"
                 + scenarioDataContainer.getValue("pepSelectedOption") + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
@@ -830,7 +829,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     }
 
     public boolean isRememberedPepTypeFactorPresent() {
-        String path = "//span[contains(@class,'AssocPartyPEP_TYPE')][contains(text(),'"
+        String path = "(//span[contains(@class,'AssocPartyPEP_TYPE')])[2]//span[contains(text(),'"
                 + scenarioDataContainer.getValue("pepSelectedOption") + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
@@ -855,7 +854,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     }
 
     public boolean isRememberedSanctionedFactorPresent() {
-        String path = "//span[contains(@class,'Sanctioned')][contains(text(),'"
+        String path = "//span[contains(@class,'Sanctioned')]//span[contains(text(),'"
                 + scenarioDataContainer.getValue("sanctionedOption") + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
@@ -880,7 +879,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     }
 
     public boolean isRememberedOnOtherWatchListFactorPresent() {
-        String path = "//span[contains(@class,'OnWatchList')][contains(text(),'"
+        String path = "//span[contains(@class,'OnWatchList')]//span[contains(text(),'"
                 + scenarioDataContainer.getValue("onOtherWatchListOption") + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
@@ -905,7 +904,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     }
 
     public boolean isRememberedRcaFactorPresent() {
-        String path = "//span[contains(@class,'RCA')][contains(text(),'"
+        String path = "//span[contains(@class,'RCA')]//span[contains(text(),'"
                 + scenarioDataContainer.getValue("rcaOption") + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
