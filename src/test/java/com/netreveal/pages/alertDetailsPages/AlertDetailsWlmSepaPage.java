@@ -284,4 +284,16 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
                 .map(WebElement::getText)
                 .collect(Collectors.toList());
     }
+
+    public void clickOnConfirmReviewForFirstSanctionMatch() {
+        By xpath = By.xpath("(//td[contains(@class, 'MATCH_REASON_NAME') and contains(text(), 'sanc')]"
+                + "/following-sibling::td/a[text() = 'Confirm Review'])[1]");
+        waits.waitForElementToBeClickableAndClick(xpath);
+    }
+
+    public void clickOnConfirmReviewForFirstFraudMatch() {
+        By xpath = By.xpath("(//td[contains(@class, 'MATCH_REASON_NAME') and contains(text(), 'fraud')]"
+                + "/following-sibling::td/a[text() = 'Confirm Review'])[1]");
+        waits.waitForElementToBeClickableAndClick(xpath);
+    }
 }

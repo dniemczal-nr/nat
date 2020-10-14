@@ -13,21 +13,198 @@ Feature: L3 Fraud Investigator and L3 Sanction Investigator can perform Confirm 
   Background:
     Given I open NetReveal Environment
 
-  @88-1
+  @88-1-NO
   @Positive
   Scenario: As a L3 Fraud Investigator I should be not able to perform Confirm Review action on Sanctions matches for L3 Review Requested alerts
-    When I log into NetReveal as "qa_tasks_l3_fraud_investigator_3_no"
+    When I log into NetReveal as "qa_l3_fraud_investigator_no"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
-    # byc moze dodac step szukajacy danego alertu na bazie danych i wyciagnac z tego transaction ID
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value                  |
       | Created Between (From) | 01/01/2000             |
       | Data Source            | SWIFT_MX               |
+      | Message ID             | %1Sanction1Fraud%      |
       | Alert Source           | Real Time              |
       | Type/Sub-Type          | Filtering Transactions |
       | Active/Inactive        | Active                 |
       | Status                 | L3 Review Requested    |
       | Organization Unit      | Nordea Bank Norway     |
-    
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I maximize All Matches section on WLM SEPA Alert Details screen
+    And I click on Confirm Review for sanction match on WLM SEPA Alert Details screen
+    Then I assert that I see following error or warning message on Common NetReveal screen:
+      | NORDWLM021 - You cannot operate on outcome for an alert on different level of investigation. |
+    And I am on Main Menu
+    And I log out
+
+  @88-1-FI
+  @Positive
+  Scenario: As a L3 Fraud Investigator I should be not able to perform Confirm Review action on Sanctions matches for L3 Review Requested alerts
+    When I log into NetReveal as "qa_l3_fraud_investigator_fi"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                  |
+      | Created Between (From) | 01/01/2000             |
+      | Data Source            | SWIFT_MX               |
+      | Message ID             | %1Sanction1Fraud%      |
+      | Alert Source           | Real Time              |
+      | Type/Sub-Type          | Filtering Transactions |
+      | Active/Inactive        | Active                 |
+      | Status                 | L3 Review Requested    |
+      | Organization Unit      | Nordea Bank Finland    |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I maximize All Matches section on WLM SEPA Alert Details screen
+    And I click on Confirm Review for sanction match on WLM SEPA Alert Details screen
+    Then I assert that I see following error or warning message on Common NetReveal screen:
+      | NORDWLM021 - You cannot operate on outcome for an alert on different level of investigation. |
+    And I am on Main Menu
+    And I log out
+
+  @88-1-DK
+  @Positive
+  Scenario: As a L3 Fraud Investigator I should be not able to perform Confirm Review action on Sanctions matches for L3 Review Requested alerts
+    When I log into NetReveal as "qa_l3_fraud_investigator_dk"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                  |
+      | Created Between (From) | 01/01/2000             |
+      | Data Source            | SWIFT_MX               |
+      | Message ID             | %1Sanction1Fraud%      |
+      | Alert Source           | Real Time              |
+      | Type/Sub-Type          | Filtering Transactions |
+      | Active/Inactive        | Active                 |
+      | Status                 | L3 Review Requested    |
+      | Organization Unit      | Nordea Bank Denmark    |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I maximize All Matches section on WLM SEPA Alert Details screen
+    And I click on Confirm Review for sanction match on WLM SEPA Alert Details screen
+    Then I assert that I see following error or warning message on Common NetReveal screen:
+      | NORDWLM021 - You cannot operate on outcome for an alert on different level of investigation. |
+    And I am on Main Menu
+    And I log out
+
+  @88-1-SE
+  @Positive
+  Scenario: As a L3 Fraud Investigator I should be not able to perform Confirm Review action on Sanctions matches for L3 Review Requested alerts
+    When I log into NetReveal as "qa_l3_fraud_investigator_se"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                  |
+      | Created Between (From) | 01/01/2000             |
+      | Data Source            | SWIFT_MX               |
+      | Message ID             | %1Sanction1Fraud%      |
+      | Alert Source           | Real Time              |
+      | Type/Sub-Type          | Filtering Transactions |
+      | Active/Inactive        | Active                 |
+      | Status                 | L3 Review Requested    |
+      | Organization Unit      | Nordea Bank Sweden     |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I maximize All Matches section on WLM SEPA Alert Details screen
+    And I click on Confirm Review for sanction match on WLM SEPA Alert Details screen
+    Then I assert that I see following error or warning message on Common NetReveal screen:
+      | NORDWLM021 - You cannot operate on outcome for an alert on different level of investigation. |
+    And I am on Main Menu
+    And I log out
+
+  @88-2-NO
+  Scenario: As a L3 Sanction Investigator I should be not able to perform Confirm Review action on Sanctions matches for L3 Review Requested alerts
+    When I log into NetReveal as "qa_l3_sanction_investigator_no"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                  |
+      | Created Between (From) | 01/01/2000             |
+      | Data Source            | SWIFT_MX               |
+      | Message ID             | %1Sanction1Fraud%      |
+      | Alert Source           | Real Time              |
+      | Type/Sub-Type          | Filtering Transactions |
+      | Active/Inactive        | Active                 |
+      | Status                 | L3 Review Requested    |
+      | Organization Unit      | Nordea Bank Norway     |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I maximize All Matches section on WLM SEPA Alert Details screen
+    And I click on Confirm Review for fraud match on WLM SEPA Alert Details screen
+    Then I assert that I see following error or warning message on Common NetReveal screen:
+      | NORDWLM021 - You cannot operate on outcome for an alert on different level of investigation. |
+    And I am on Main Menu
+    And I log out
+
+  @88-2-FI
+  Scenario: As a L3 Sanction Investigator I should be not able to perform Confirm Review action on Sanctions matches for L3 Review Requested alerts
+    When I log into NetReveal as "qa_l3_sanction_investigator_fi"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                  |
+      | Created Between (From) | 01/01/2000             |
+      | Data Source            | SWIFT_MX               |
+      | Message ID             | %1Sanction1Fraud%      |
+      | Alert Source           | Real Time              |
+      | Type/Sub-Type          | Filtering Transactions |
+      | Active/Inactive        | Active                 |
+      | Status                 | L3 Review Requested    |
+      | Organization Unit      | Nordea Bank Finland    |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I maximize All Matches section on WLM SEPA Alert Details screen
+    And I click on Confirm Review for fraud match on WLM SEPA Alert Details screen
+    Then I assert that I see following error or warning message on Common NetReveal screen:
+      | NORDWLM021 - You cannot operate on outcome for an alert on different level of investigation. |
+    And I am on Main Menu
+    And I log out
+
+  @88-2-DK
+  Scenario: As a L3 Sanction Investigator I should be not able to perform Confirm Review action on Sanctions matches for L3 Review Requested alerts
+    When I log into NetReveal as "qa_l3_sanction_investigator_dk"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                  |
+      | Created Between (From) | 01/01/2000             |
+      | Data Source            | SWIFT_MX               |
+      | Message ID             | %1Sanction1Fraud%      |
+      | Alert Source           | Real Time              |
+      | Type/Sub-Type          | Filtering Transactions |
+      | Active/Inactive        | Active                 |
+      | Status                 | L3 Review Requested    |
+      | Organization Unit      | Nordea Bank Denmark    |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I maximize All Matches section on WLM SEPA Alert Details screen
+    And I click on Confirm Review for fraud match on WLM SEPA Alert Details screen
+    Then I assert that I see following error or warning message on Common NetReveal screen:
+      | NORDWLM021 - You cannot operate on outcome for an alert on different level of investigation. |
+    And I am on Main Menu
+    And I log out
+
+  @88-2-SE
+  Scenario: As a L3 Sanction Investigator I should be not able to perform Confirm Review action on Sanctions matches for L3 Review Requested alerts
+    When I log into NetReveal as "qa_l3_sanction_investigator_se"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                  |
+      | Created Between (From) | 01/01/2000             |
+      | Data Source            | SWIFT_MX               |
+      | Message ID             | %1Sanction1Fraud%      |
+      | Alert Source           | Real Time              |
+      | Type/Sub-Type          | Filtering Transactions |
+      | Active/Inactive        | Active                 |
+      | Status                 | L3 Review Requested    |
+      | Organization Unit      | Nordea Bank Sweden     |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I maximize All Matches section on WLM SEPA Alert Details screen
+    And I click on Confirm Review for fraud match on WLM SEPA Alert Details screen
+    Then I assert that I see following error or warning message on Common NetReveal screen:
+      | NORDWLM021 - You cannot operate on outcome for an alert on different level of investigation. |
+    And I am on Main Menu
+    And I log out
