@@ -161,6 +161,54 @@ public class LoginHelper {
                 loginPage.loginToNetReveal(Config.getUserDataItAdministratorDispositiveUsername(),
                         Config.getUserDataItAdministratorDispositivePassword(),2);
                 break;
+            case "isp l1 analyst":
+                loginPage.loginToNetReveal(Config.getUserDataL1AnalystUsername(),
+                        Config.getUserDataL1AnalystPassword(),2);
+                break;
+            case "l1 analyst - external cc":
+                loginPage.loginToNetReveal(Config.getUserDataL1AnalystExternalCcUsername(),
+                        Config.getUserDataL1AnalystExternalCcPassword(),2);
+                break;
+            case "isp l1 supervisor":
+                loginPage.loginToNetReveal(Config.getUserDataL1SupervisorUsername(),
+                        Config.getUserDataL1SupervisorPassword(),2);
+                break;
+            case "l1 supervisor - external cc":
+                loginPage.loginToNetReveal(Config.getUserDataL1SupervisorExternalCcUsername(),
+                        Config.getUserDataL1SupervisorExternalCcPassword(),2);
+                break;
+            case "isp l2 supervisor":
+                loginPage.loginToNetReveal(Config.getUserDataL2SupervisorUsername(),
+                        Config.getUserDataL2SupervisorPassword(),2);
+                break;
+            case "isp l2 analyst":
+                loginPage.loginToNetReveal(Config.getUserDataL2AnalystUsername(),
+                        Config.getUserDataL2AnalystPassword(),2);
+                break;
+            case "isp competence center manager":
+                loginPage.loginToNetReveal(Config.getUserDataCompetenceCenterManagerUsername(),
+                        Config.getUserDataCompetenceCenterManagerPassword(),2);
+                break;
+            case "isp aml officer head office":
+                loginPage.loginToNetReveal(Config.getUserDataAmlOfficerHeadOfficeUsername(),
+                        Config.getUserDataAmlOfficerHeadOfficePassword(),2);
+                break;
+            case "isp qa team":
+                loginPage.loginToNetReveal(Config.getUserDataQaTeamUsername(),
+                        Config.getUserDataQaTeamPassword(),2);
+                break;
+            case "isp first level controls":
+                loginPage.loginToNetReveal(Config.getUserDataFirstLevelControlsUsername(),
+                        Config.getUserDataFirstLevelControlsPassword(),2);
+                break;
+            case "compliance audit":
+                loginPage.loginToNetReveal(Config.getUserDataComplianceAuditUsername(),
+                        Config.getUserDataComplianceAuditPassword(),2);
+                break;
+            case "isp sars head office function":
+                loginPage.loginToNetReveal(Config.getUserDataSarsHeadOfficeFunctionUsername(),
+                        Config.getUserDataSarsHeadOfficeFunctionPassword(),2);
+                break;
             case "kyc fi l1 analyst":
                 loginPage.loginToNetReveal(Config.getUserDataKycFiL1AnalystUsername(),
                         Config.getUserDataKycFiL1AnalystPassword(),2);

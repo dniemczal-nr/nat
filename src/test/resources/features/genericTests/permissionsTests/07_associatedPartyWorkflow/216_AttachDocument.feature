@@ -17,7 +17,6 @@ Feature: Permissions - 216 - Associated Party - Attach Document
     And I search any Associated Party on Associated Parties Page
     And I select the first available Associated Party on Associated Parties Page
     And I navigate to "Content" tab on Associated Party Details Page
-    And I navigate to "Attached Files" tab on Associated Party Details Page
     And I attach document on Associated Party Details Page
     Then I assert that remembered document is present on Associated Party Details Page
 

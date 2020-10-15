@@ -176,6 +176,9 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//td[contains(text(),'No records found')]")
     private WebElement noRecordsFound;
 
+    @FindBy(xpath = "//td[contains(text(),'No data available in table')]")
+    private WebElement noDataAvailableInTable;
+
     @FindBy(xpath = "(//tr[contains(@id,'CurrentExemptionsrow')])[1]")
     private WebElement firstCurrentExemptionsRow;
 
@@ -242,6 +245,9 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//span[contains(@class,'CDDRisk')][contains(text(),'Permission denied')]")
     private WebElement cddRiskInfoPermissionDenied;
 
+    @FindBy(xpath = "//div/div[contains(@id,'AssocInfo_TreeView')]")
+    private WebElement associatedInformationTreeView;
+
     public void accessAssociatedInformationTab() {
         waits.waitForElementToBeClickableAndClick(associatedInformationTab);
     }
@@ -271,7 +277,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     public boolean isCorrectAssociatedInformationAboutArrestDetailsPresent() {
         String path = "//div[contains(@id,'Arrest Details')]/div/a[contains(text(),'"
                 + scenarioDataContainer.getValue("sampleText") + "')]";
-        waits.waitForElementVisibility(getHeader());
+        waits.waitForElementVisibility(associatedInformationTreeView);
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -445,7 +451,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     public boolean isSelectedAssociatedPartyLinked() {
         String path = "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a[contains(text(),'"
                 + scenarioDataContainer.getValue("assoPartyName") + "')]";
-        waits.waitForElementVisibility(endOfAssoPartyTable);
+        waits.waitForElementVisibility(nextButton);
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -567,7 +573,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     }
 
     public void linkAnotherCustomerIfThereIsNoCustomerLinked(String customerType) {
-        if (utils.isElementPresent(noRecordsFound)) {
+        if (utils.isElementPresent(noRecordsFound) || utils.isElementPresent(noDataAvailableInTable)) {
             waits.waitForElementToBeClickableAndClick(linkAnotherCustomerButton);
             waits.waitForElementToBeClickableAndClick(customerTypeDropdown);
             String path = "//select[contains(@id,'CUSTOMER_TYPE')]/option[contains(text(),'" + customerType + "')]";

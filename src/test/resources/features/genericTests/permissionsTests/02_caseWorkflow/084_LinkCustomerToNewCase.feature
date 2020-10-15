@@ -20,7 +20,6 @@ Feature: Permissions - 084 - Case - Link Customer To New Case
     And I navigate to "Cases" tab on Customer Details Page
     And I link Customer To new Case in Cases tab on Customer Details Page
     And I navigate to "Subjects" tab on Case Details Page
-    And I navigate to "Customers" Tab in Subjects Tab on Case Details Page
     Then I assert that remembered Customer is present on Case Details Page
     When I select remembered Customer on Case Details Page
     And I navigate to "Cases" tab on Customer Details Page

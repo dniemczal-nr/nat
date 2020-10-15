@@ -313,6 +313,54 @@ public class Config {
         return getProperty(sUserDataItAdministratorDispositivePassword, false);
     }
 
+    public static String getUserDataL1AnalystPassword() {
+        return getProperty(sUserDataL1AnalystPassword, false);
+    }
+
+    public static String getUserDataL1AnalystExternalCcPassword() {
+        return getProperty(sUserDataL1AnalystExternalCcPassword, false);
+    }
+
+    public static String getUserDataL1SupervisorPassword() {
+        return getProperty(sUserDataL1SupervisorPassword, false);
+    }
+
+    public static String getUserDataL1SupervisorExternalCcPassword() {
+        return getProperty(sUserDataL1SupervisorExternalCcPassword, false);
+    }
+
+    public static String getUserDataL2SupervisorPassword() {
+        return getProperty(sUserDataL2SupervisorPassword, false);
+    }
+
+    public static String getUserDataL2AnalystPassword() {
+        return getProperty(sUserDataL2AnalystPassword, false);
+    }
+
+    public static String getUserDataCompetenceCenterManagerPassword() {
+        return getProperty(sUserDataCompetenceCenterManagerPassword, false);
+    }
+
+    public static String getUserDataAmlOfficerHeadOfficePassword() {
+        return getProperty(sUserDataAmlOfficerHeadOfficePassword, false);
+    }
+
+    public static String getUserDataQaTeamPassword() {
+        return getProperty(sUserDataQaTeamPassword, false);
+    }
+
+    public static String getUserDataFirstLevelControlsPassword() {
+        return getProperty(sUserDataFirstLevelControlsPassword, false);
+    }
+
+    public static String getUserDataComplianceAuditPassword() {
+        return getProperty(sUserDataComplianceAuditPassword, false);
+    }
+
+    public static String getUserDataSarsHeadOfficeFunctionPassword() {
+        return getProperty(sUserDataSarsHeadOfficeFunctionPassword, false);
+    }
+
     public static String getUserDataKycFiL1AnalystPassword() {
         return getProperty(sUserDataKycFiL1AnalystPassword, false);
     }

@@ -17,7 +17,6 @@ Feature: Permissions - 090 - Case - Link Account To New Case
     And I search all account on Accounts Page
     And I get first Account Id on Accounts Page
     And I select the first available account on Accounts Page
-    And I navigate to "Summary" tab on Account Details Page
     And I link Account To new Case in Summary tab on Account Details Page
     And I navigate to "Entities" tab on Case Details Page
     And I navigate to "Accounts" Tab in Entities Tab on Case Details Page
