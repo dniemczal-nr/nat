@@ -12,9 +12,11 @@ Feature: Generate Transactions
 
   @apiDS
   Scenario: Generate DS Transactions
-    //When I generate input files for DS transactions
-    //Then I put generated DS files into BatchBridge waiting folder
-    //And I put generated files into Hortonworks DS
-    //And Wait for Ds files to be processed
-    //And I run detection and processing for all generated Ds files
+    When I generate input files for DS transactions
+    Then I put generated DS files into BatchBridge waiting folder
+    And I put generated files into Hortonworks DS
+    And Wait for Ds files to be processed
+    And I run detection and processing for all generated Ds files
     And I check Ds detection using SQL
+    And I check Ds alert properties on database
+

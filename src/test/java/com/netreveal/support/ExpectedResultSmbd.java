@@ -22,9 +22,9 @@ public class ExpectedResultSmbd {
         System.out.println(scenarioName);
         this.caseNo = workbook.getSheetAt(1).getRow(row).getCell(8).getStringCellValue();
         System.out.println(caseNo);
-        this.customerId = workbook.getSheetAt(1).getRow(row).getCell(16).getStringCellValue();
+        this.customerId = workbook.getSheetAt(1).getRow(row).getCell(18).getStringCellValue();
         System.out.println(customerId);
-        this.detectionValidation = workbook.getSheetAt(1).getRow(row).getCell(11).getStringCellValue();
+        this.detectionValidation = workbook.getSheetAt(1).getRow(row).getCell(10).getStringCellValue();
         System.out.println(detectionValidation);
         if (workbook.getSheetAt(1).getRow(row).getCell(4).getStringCellValue().equals("DETECTION")) {
             this.isDetected = true;
@@ -32,7 +32,6 @@ public class ExpectedResultSmbd {
             this.isDetected = false;
         }
         System.out.println(isDetected);
-        System.out.println(workbook.getSheetAt(1).getRow(row).getCell(14).getStringCellValue());
         while (true) {
             this.allTransactionsId = new ArrayList<String>();
             this.matchedTransactionsId = new ArrayList<String>();

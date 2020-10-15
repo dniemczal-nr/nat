@@ -449,7 +449,7 @@ public class DataGeneration {
                 Cell txnCell = row2.getCell(14, Row.MissingCellPolicy.CREATE_NULL_AS_BLANK);
                 CellValue cellValue = evaluator.evaluate(txnCell);
                 txnCell.setCellValue(cellValue.getStringValue());
-                if (row2.getCell(5).getStringCellValue().equals("DOUBLE DETECTION")) {
+                if (row2.getCell(4).getStringCellValue().equals("DOUBLE DETECTION")) {
                     boolean results = false;
                     if (!row2.getCell(14,
                             Row.MissingCellPolicy.CREATE_NULL_AS_BLANK).getStringCellValue().equals("")) {
@@ -480,7 +480,7 @@ public class DataGeneration {
                     Cell cell = row2.getCell(11);
                     cell.setCellValue(resoultString);
                     cell.setCellStyle(style);
-                } else if (row2.getCell(5).getStringCellValue().equals("DETECTION")) {
+                } else if (row2.getCell(4).getStringCellValue().equals("DETECTION")) {
                     boolean results = false;
                     if (!row2.getCell(14,
                             Row.MissingCellPolicy.CREATE_NULL_AS_BLANK).getStringCellValue().equals("")) {
@@ -566,6 +566,7 @@ public class DataGeneration {
         Workbook workbook = WorkbookFactory.create(inputStream);
         ArrayList<ExpectedResultSmbd> expectedResultSmbdArrayList = null;
         int row = 1;
+        // take expected results from excel file
         for (String flag : getColumnFromExcelFile(workbook, 1, 9)) {
             System.out.println(flag);
             if (flag.equals("1")) {
@@ -573,6 +574,7 @@ public class DataGeneration {
             }
             row++;
         }
+        // Verify objects with database
         System.out.println("Number of objects" + expectedResultSmbdArrayList.size());
         ArrayList<String> alertValidation = new ArrayList<>();
         for (ExpectedResultSmbd expectedResultSmbd : expectedResultSmbdArrayList) {
@@ -598,6 +600,7 @@ public class DataGeneration {
                                 new DatabaseOperations().getDsAlertReasonDescription(
                                         expectedResultSmbd.getAlertId(),
                                         expectedResultSmbd.getMatchedTransactionsId().get(0)));
+                        // database queries has to be reviewed
                     } else {
                         workbook.getSheetAt(10).getRow(row).getCell(5).setCellValue("Failed");
                         alertValidation.add("Alert Id failed");
@@ -692,4 +695,5 @@ public class DataGeneration {
         workbook.close();
         fileOut.close();
     }
+
 }
