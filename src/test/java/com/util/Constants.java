@@ -105,6 +105,18 @@ public class Constants {
     public static final String sUserDataItAdministratorMonitoringPassword = "userDataItAdministratorMonitoringPassword";
     public static final String sUserDataItAdministratorDispositivePassword
             = "userDataItAdministratorDispositivePassword";
+    public static final String sUserDataL1AnalystPassword = "userDataL1AnalystPassword";
+    public static final String sUserDataL1AnalystExternalCcPassword = "userDataL1AnalystExternalCcPassword";
+    public static final String sUserDataL1SupervisorPassword = "userDataL1SupervisorPassword";
+    public static final String sUserDataL1SupervisorExternalCcPassword = "userDataL1SupervisorExternalCcPassword";
+    public static final String sUserDataL2SupervisorPassword = "userDataL2SupervisorPassword";
+    public static final String sUserDataL2AnalystPassword = "userDataL2AnalystPassword";
+    public static final String sUserDataCompetenceCenterManagerPassword = "userDataCompetenceCenterManagerPassword";
+    public static final String sUserDataAmlOfficerHeadOfficePassword = "userDataAmlOfficerHeadOfficePassword";
+    public static final String sUserDataQaTeamPassword = "userDataQaTeamPassword";
+    public static final String sUserDataFirstLevelControlsPassword = "userDataFirstLevelControlsPassword";
+    public static final String sUserDataComplianceAuditPassword = "userDataComplianceAuditPassword";
+    public static final String sUserDataSarsHeadOfficeFunctionPassword = "userDataSarsHeadOfficeFunctionPassword";
     public static final String sUserDataKycFiL1AnalystPassword = "userDataKycFiL1AnalystPassword";
     public static final String sUserDataKycFiCompetenceCenterManagerPassword
             = "userDataKycFiCompetenceCenterManagerPassword";

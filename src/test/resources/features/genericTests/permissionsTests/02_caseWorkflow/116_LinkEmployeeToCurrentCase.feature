@@ -33,5 +33,5 @@ Feature:  Permissions - 116 - Case - Link Employee(s) to Current Case
     Examples:
       | user                          |
 	  | ISP L2 Supervisor             |
-	  | ISP L2 Analyst                |
-	  | ISP Competence Center Manager |
+#	  | ISP L2 Analyst                |
+#	  | ISP Competence Center Manager |
