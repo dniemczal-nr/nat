@@ -1229,9 +1229,9 @@ Feature: 73 SEPA Checks and Indexes
 #   Before executing below test cases, please run tests with tag @AddRequestToCpl_EBE000320-2525
   @EBE000320-2525
     Examples:
-      | Message                  | Message Id           | Check                                  | Index |
-      | cplChecksRange25_1_T.xml | cplChecksRange25_1_T | CPL C Debtor Name and Amount range 2.5 |       |
-      | cplChecksRange05_1_T.xml | cplChecksRange05_1_T | CPL C Debtor Name and Amount range 0.5 |       |
+      | Message                | Message Id         | Check                                  | Index |
+      | cplChecksRange25_T.xml | cplChecksRange25_T | CPL C Debtor Name and Amount range 2.5 |       |
+      | cplChecksRange05_T.xml | cplChecksRange05_T | CPL C Debtor Name and Amount range 0.5 |       |
 
   @ignore
   @73-5
@@ -1246,8 +1246,6 @@ Feature: 73 SEPA Checks and Indexes
 #   Before executing below test cases, please run tests with tag @AddRequestToCpl_EBE000320-2525
   @EBE000320-2525
     Examples:
-      | Message                  | Message Id           |
-      | cplChecksRange25_3_F.xml | cplChecksRange05_3_F |
-#      | cplChecksRange25_2_F.xml | cplChecksRange05_2_F |
-      | cplChecksRange05_2_F.xml | cplChecksRange25_3_F |
-#      | cplChecksRange05_3_F.xml | cplChecksRange25_2_F |
+      | Message                | Message Id         |
+      | cplChecksRange25_F.xml | cplChecksRange05_F |
+      | cplChecksRange05_F.xml | cplChecksRange25_F |
