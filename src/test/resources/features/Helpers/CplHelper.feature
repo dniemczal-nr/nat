@@ -56,8 +56,9 @@ Feature: CPL Entry Creation
 
   @AddRequestToCpl_EBE000320-2525
     Examples:
-      | Request message            | Comment               |
-      | cplChecksRange_request.xml | cplChecksRangeComment |
+      | Request message              | Comment                 |
+      | cplChecksRange05_request.xml | cplChecksRange05Comment |
+      | cplChecksRange25_request.xml | cplChecksRange25Comment |
 
   @RejectCplRequest
   Scenario Outline: Create CPL request and reject

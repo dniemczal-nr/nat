@@ -612,6 +612,12 @@ Feature: 73 SEPA Checks and Indexes
       | 98-RtrnRsnOrigAddrssLn-tss_l_sanc_ent_name#p4             | Return Reason Originator Private Issuer against Local Sanctions Entity Name       | tss_l_sanc_ent_name          |
 #      | 244-RtrnRsnOrgntrAddrssLn-tss_loc_b_alias#p4               | Return Reason Originator Town Name against Location Name                          | tss_loc_b_alias               |
 
+  @EBE000320-2525Regression
+    Examples:
+      | Message Id                                                | Check                                                                             | Index                        |
+      | 105-CrdtrNm-tss_l_sanc_ind_alias#p4                       | Creditor Name against Local Sanctions Individual Name                             | tss_l_sanc_ind_alias         |
+      | 37-RemitInfUnstrctrd-tss_l_sanc_ent_bic6#p8               | Remittance Information Unstructured against Local Sanctions Entity BIC6           | tss_l_sanc_ent_bic6          |
+
   @73-3
   @Positive
   @Functional
