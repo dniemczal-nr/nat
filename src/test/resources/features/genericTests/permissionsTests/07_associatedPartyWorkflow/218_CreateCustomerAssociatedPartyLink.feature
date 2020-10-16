@@ -17,7 +17,6 @@ Feature: Permissions - 218 - Associated Party - Create Customer/Associated Party
     And I search any Associated Party on Associated Parties Page
     And I select the first available Associated Party on Associated Parties Page
     And I navigate to "Subjects" tab on Associated Party Details Page
-    And I navigate to "Customers" tab on Associated Party Details Page
     And I link another Customer to Associated Party on Associated Party Details Page
     Then I assert that remembered Customer is present on Associated Party Details Page
 
