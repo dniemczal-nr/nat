@@ -2,6 +2,7 @@ package com.netreveal.support;
 
 import com.frameworkium.core.ui.pages.BasePage;
 import org.openqa.selenium.By;
+import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -90,6 +91,34 @@ public class Waits extends BasePage<Waits> {
             waitForElementVisibility(processingField, 5);
             waitForElementInvisibility(processingField);
         } catch (Exception ignored) {
+        }
+    }
+
+    public WebElement getElementWithWaitForElementVisibility(By locator) {
+        try {
+            return new WebDriverWait(driver, 30).until(ExpectedConditions.presenceOfElementLocated(locator));
+        } catch (Exception e) {
+            if (e instanceof NoSuchElementException) {
+                // not found
+                throw new NoSuchElementException("[BEAST can't locate the element: " + locator.toString()
+                        + "]/n " + e.getMessage());
+            } else {
+                throw e;
+            }
+        }
+    }
+
+    public WebElement getElementWithWaitForElementVisibility(By locator, Integer timeOut) {
+        try {
+            return new WebDriverWait(driver, timeOut).until(ExpectedConditions.presenceOfElementLocated(locator));
+        } catch (Exception e) {
+            if (e instanceof NoSuchElementException) {
+                // not found
+                throw new NoSuchElementException("[BEAST can't locate the element: " + locator.toString() + "]/n "
+                        + e.getMessage());
+            } else {
+                throw e;
+            }
         }
     }
 }
