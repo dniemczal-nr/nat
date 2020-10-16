@@ -20,7 +20,8 @@ Feature: Verify that on Transaction Filtering MIS Report and on Transaction Filt
   Scenario: Check that on Transaction Filtering MIS Report Date Source column is present and Currency column is not present
     When I open menu item: "Dashboards->Transaction Filtering MIS"
     Then I assert that screen ID of the page contains: "WLM__TransactionFilteringReportMIS_EimInt"
-    When I click button with label: "Submit"
+    When I set alert date between fields to now and ten days in the past on Transaction Filtering MIS screen
+    And I click button with label: "Submit"
     Then I assert that "Data Source" column is present on Transaction Filtering MIS screen
     And I assert that "Currency" column is not present on Transaction Filtering MIS screen
     And I am on Main Menu

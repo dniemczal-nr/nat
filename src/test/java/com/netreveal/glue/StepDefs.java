@@ -42,6 +42,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardOpenOption;
 import java.sql.SQLException;
+import java.text.ParseException;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.*;
@@ -4763,7 +4764,7 @@ public class StepDefs {
     }
 
     @When("^I select \"(.*)\" from Select Data Source dropdown on Text Normalization Data Source Rules screen$")
-    public void iSelectFromSelectDataSourceDropdownOnTextNormalizationDataSourceRulesScreen(String option)  {
+    public void iSelectFromSelectDataSourceDropdownOnTextNormalizationDataSourceRulesScreen(String option) {
         textNormalizationDataSourceRulesPage =
                 TextNormalizationDataSourceRulesPage.initTextNormalizationDataSourceRulesPage();
         textNormalizationDataSourceRulesPage.selectOptionFromSelectDataSourceDropdown(option);
@@ -4854,5 +4855,12 @@ public class StepDefs {
     public void iAssertThatColumnIsPresentOnTransactionFilteringMisAlertsScreen(String columnName) {
         transactionFilteringMISAlertsPage = TransactionFilteringMISAlertsPage.initTransactionFilteringMISAlertsPage();
         assertThat(transactionFilteringMISAlertsPage.isColumnPresent(columnName)).isTrue();
+    }
+
+    @When("^I set alert date between fields to now and ten days in the past on Transaction Filtering MIS screen$")
+    public void iSetAlertDateBetweenFieldsToNowAndTenDaysInThePastOnTransactionFilteringMISScreen()
+            throws ParseException {
+        transactionFilteringMISPage = TransactionFilteringMISPage.initTransactionFilteringMISPage();
+        transactionFilteringMISPage.setAlertDateFieldToFetchDataFromLastTenDays();
     }
 }
