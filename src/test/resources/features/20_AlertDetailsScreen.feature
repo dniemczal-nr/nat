@@ -3264,7 +3264,7 @@ Feature: 20 Alert Details Screen
     When I log into NetReveal as "L3 Sanction Investigator + CPL Requestor"
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Add Payment to CPL"
-    And I insert request message from "<Request message>" file into message box on Add Payment to CPL screen
+    And I insert request message from SVN "<Request message>" file into message box on Add Payment to CPL screen
     And I insert "<Requestor's comment>" into comment box on Add Payment to CPL screen
     And I click on "Submit" button on Add Payment to CPL screen
     Then I assert that I do not see any error or warning message

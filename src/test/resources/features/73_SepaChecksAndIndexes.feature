@@ -614,9 +614,9 @@ Feature: 73 SEPA Checks and Indexes
 
   @EBE000320-2525Regression
     Examples:
-      | Message Id                                                | Check                                                                             | Index                        |
-      | 105-CrdtrNm-tss_l_sanc_ind_alias#p4                       | Creditor Name against Local Sanctions Individual Name                             | tss_l_sanc_ind_alias         |
-      | 37-RemitInfUnstrctrd-tss_l_sanc_ent_bic6#p8               | Remittance Information Unstructured against Local Sanctions Entity BIC6           | tss_l_sanc_ent_bic6          |
+      | Message Id                                  | Check                                                                   | Index                |
+      | 105-CrdtrNm-tss_l_sanc_ind_alias#p4         | Creditor Name against Local Sanctions Individual Name                   | tss_l_sanc_ind_alias |
+      | 37-RemitInfUnstrctrd-tss_l_sanc_ent_bic6#p8 | Remittance Information Unstructured against Local Sanctions Entity BIC6 | tss_l_sanc_ent_bic6  |
 
   @73-3
   @Positive
@@ -1235,9 +1235,11 @@ Feature: 73 SEPA Checks and Indexes
 #   Before executing below test cases, please run tests with tag @AddRequestToCpl_EBE000320-2525
   @EBE000320-2525
     Examples:
-      | Message                | Message Id         | Check                                  | Index |
-      | cplChecksRange25_T.xml | cplChecksRange25_T | CPL C Debtor Name and Amount range 2.5 |       |
-      | cplChecksRange05_T.xml | cplChecksRange05_T | CPL C Debtor Name and Amount range 0.5 |       |
+      | Message                      | Message Id               | Check                                  | Index |
+      | cplChecksRange25_9975_T.xml  | cplChecksRange25_9975_T  | CPL C Debtor Name and Amount range 2.5 | None  |
+      | cplChecksRange05_10025_T.xml | cplChecksRange05_10025_T | CPL C Debtor Name and Amount range 2.5 | None  |
+      | cplChecksRange05_995_T.xml   | cplChecksRange05_995_T   | CPL C Debtor Name and Amount range 0.5 | None  |
+      | cplChecksRange05_1005_T.xml  | cplChecksRange05_1005_T  | CPL C Debtor Name and Amount range 0.5 | None  |
 
   @ignore
   @73-5
@@ -1252,6 +1254,8 @@ Feature: 73 SEPA Checks and Indexes
 #   Before executing below test cases, please run tests with tag @AddRequestToCpl_EBE000320-2525
   @EBE000320-2525
     Examples:
-      | Message                | Message Id         |
-      | cplChecksRange25_F.xml | cplChecksRange05_F |
-      | cplChecksRange05_F.xml | cplChecksRange25_F |
+      | Message                      | Message Id               |
+      | cplChecksRange25_9974_F.xml  | cplChecksRange25_9974_F  |
+      | cplChecksRange25_10026_F.xml | cplChecksRange25_10026_F |
+      | cplChecksRange05_994_F.xml   | cplChecksRange05_994_F   |
+      | cplChecksRange05_1006_F.xml  | cplChecksRange05_1006_F  |

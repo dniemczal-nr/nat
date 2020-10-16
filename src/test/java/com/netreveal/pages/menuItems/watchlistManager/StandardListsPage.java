@@ -160,7 +160,9 @@ public class StandardListsPage extends CommonNetRevealPage<StandardListsPage> {
 
     public void openListByName(String listName) {
         waits.waitForElementVisibility(listTable);
-        waits.waitForElementToBeClickableAndClick(listTable.findElement(By.linkText(listName)));
+        utils.waitForTableProcessingToFinish();
+        WebElement list = listTable.findElement(By.xpath(".//a[text() = '" + listName + "']"));
+        waits.waitForElementToBeClickableAndClick(list);
     }
 
     public void rebuildAllIndexes() {
