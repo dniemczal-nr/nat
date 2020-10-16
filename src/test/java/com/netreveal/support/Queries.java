@@ -860,7 +860,8 @@ public class Queries {
     public static List<Map<String, String>> getChecksWithIndexesAndMatchDataByTxnId(String txnId) throws SQLException {
         try (Connection connection = DatabaseConnection.getConnection()) {
             Statement stmt = connection.createStatement();
-            String selectStr = "SELECT distinct cd.CHECK_NAME, cr.NAME, amd.MATCH_DATA as Match_data FROM \n"
+            String selectStr = "SELECT distinct cd.CHECK_NAME, cr.NAME as INDEX_NAME, amd.MATCH_DATA as Match_data \n"
+                    + "                   FROM \n"
                     + "                   check_definition cd, \n"
                     + "                   wlm_rule_alert wra,\n"
                     + "                   alerting_transaction at, \n"
