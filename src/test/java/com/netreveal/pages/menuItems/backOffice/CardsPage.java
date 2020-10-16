@@ -64,7 +64,8 @@ public class CardsPage extends CommonNetRevealPage<CardsPage> {
     }
 
     public void selectFirstCheckbox() {
-        waits.waitForElementToBeClickableAndClick(firstAvailableCheckbox);
+        waits.waitForElementToBeClickable(firstAvailableCheckbox);
+        firstAvailableCheckbox.click();
     }
 
     public void clickLinkCardToCurrentCaseMassActionButton() {

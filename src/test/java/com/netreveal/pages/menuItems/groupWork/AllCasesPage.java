@@ -180,7 +180,8 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     }
 
     public void selectFirstAvailableCaseCheckbox() {
-        waits.waitForElementToBeClickableAndClick(firstAvailableCheckbox);
+        waits.waitForElementToBeClickable(firstAvailableCheckbox);
+        firstAvailableCheckbox.click();
     }
 
     public void clickLinkCaseToNewMinorGroupButton() {

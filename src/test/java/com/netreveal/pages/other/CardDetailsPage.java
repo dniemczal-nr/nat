@@ -139,7 +139,8 @@ public class CardDetailsPage extends CommonNetRevealPage<CardDetailsPage> {
     }
 
     public void clickLinkCardToCaseButton() {
-        waits.waitForElementToBeClickableAndClick(linkCardToCaseButton);
+        waits.waitForElementToBeClickable(linkCardToCaseButton);
+        linkCardToCaseButton.click();
     }
 
     public void fillRequiredToCreateNewCaseFields() {

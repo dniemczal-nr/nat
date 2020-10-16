@@ -129,7 +129,8 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
 
     public void clickMainActionButtonWithOption(String option) {
         String path = "//span[contains(@id,'MainActionButton')][contains(text(),'" + option + "')]";
-        waits.waitForElementToBeClickableAndClick(mainActionButton);
+        waits.waitForElementToBeClickable(mainActionButton);
+        mainActionButton.click();
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
@@ -141,7 +142,8 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
     }
 
     public void clickLinkAccountToNewCaseButton() {
-        waits.waitForElementToBeClickableAndClick(linkAccountToNewCaseButton);
+        waits.waitForElementToBeClickable(linkAccountToNewCaseButton);
+        linkAccountToNewCaseButton.click();
     }
 
     public void fillRequiredToCreateNewCaseFields() {

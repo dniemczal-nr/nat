@@ -13,7 +13,7 @@ import com.netreveal.pages.menuItems.myWork.myTasks.DailyViewPage;
 import com.netreveal.pages.menuItems.myWork.myTasks.OverduePage;
 import com.netreveal.pages.menuItems.myWork.myTasks.WeeklyViewPage;
 import com.netreveal.support.SimpleSupport;
-import cucumber.api.DataTable;
+import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
