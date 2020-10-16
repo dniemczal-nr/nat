@@ -87,7 +87,8 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
     }
 
     public void selectFirstCheckbox() {
-        waits.waitForElementToBeClickableAndClick(firstAvailableCheckbox);
+        waits.waitForElementToBeClickable(firstAvailableCheckbox);
+        firstAvailableCheckbox.click();
     }
 
     public void getFirstAvailableTransactionId() {

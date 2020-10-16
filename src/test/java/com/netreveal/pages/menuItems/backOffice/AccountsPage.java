@@ -80,7 +80,8 @@ public class AccountsPage extends CommonNetRevealPage<AccountsPage> {
     }
 
     public void chooseFirstAccountCheckbox() {
-        waits.waitForElementToBeClickableAndClick(firstCheckboxButton);
+        waits.waitForElementToBeClickable(firstCheckboxButton);
+        firstCheckboxButton.click();
     }
 
     public void clickLinkAccountToNewAlertIcon() {

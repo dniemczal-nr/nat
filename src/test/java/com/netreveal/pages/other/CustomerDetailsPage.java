@@ -494,7 +494,8 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     }
 
     public void clickLinkCustomerToNewCaseButton() {
-        waits.waitForElementToBeClickableAndClick(linkCustomerToNewCaseButton);
+        waits.waitForElementToBeClickable(linkCustomerToNewCaseButton);
+        linkCustomerToNewCaseButton.click();
     }
 
     public void fillRequiredToCreateNewCaseFields() {

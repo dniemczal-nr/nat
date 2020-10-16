@@ -81,7 +81,8 @@ public class TransactionDetailsPage extends CommonNetRevealPage<TransactionDetai
     }
 
     public void clickLinkTransactionToNewCaseButton() {
-        waits.waitForElementToBeClickableAndClick(linkTransactionToNewCaseButton);
+        waits.waitForElementToBeClickable(linkTransactionToNewCaseButton);
+        linkTransactionToNewCaseButton.click();
     }
 
     public void fillRequiredToCreateNewCaseFields() {
