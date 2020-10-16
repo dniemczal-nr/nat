@@ -2,7 +2,7 @@ package com.netreveal.support;
 
 import com.frameworkium.core.ui.pages.BasePage;
 import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -72,19 +72,45 @@ public class Waits extends BasePage<Waits> {
     public void waitForElementToBeClickableAndClick(WebElement locator) {
         new WebDriverWait(driver, 30)
                 .until(ExpectedConditions.elementToBeClickable(locator));
-        JavascriptExecutor executor = (JavascriptExecutor)driver;
-        executor.executeScript("arguments[0].click()", locator);
+        locator.click();
     }
 
     public void waitForElementToBeClickableAndClick(By locator) {
         new WebDriverWait(driver, 30)
                 .until(ExpectedConditions.elementToBeClickable(locator));
-        JavascriptExecutor executor = (JavascriptExecutor)driver;
-        executor.executeScript("arguments[0].click()", driver.findElement(locator));
+        driver.findElement(locator).click();
     }
 
     public void waitForTextToBePresentInElement(WebElement locator, String text) {
         new WebDriverWait(driver, 10)
                 .until(ExpectedConditions.textToBePresentInElement(locator, text));
+    }
+
+    public WebElement getElementWithWaitForElementVisibility(By locator) {
+        try {
+            return new WebDriverWait(driver, 30).until(ExpectedConditions.presenceOfElementLocated(locator));
+        } catch (Exception e) {
+            if (e instanceof NoSuchElementException) {
+                // not found
+                throw new NoSuchElementException("[BEAST can't locate the element: " + locator.toString()
+                        + "]/n " + e.getMessage());
+            } else {
+                throw e;
+            }
+        }
+    }
+
+    public WebElement getElementWithWaitForElementVisibility(By locator, Integer timeOut) {
+        try {
+            return new WebDriverWait(driver, timeOut).until(ExpectedConditions.presenceOfElementLocated(locator));
+        } catch (Exception e) {
+            if (e instanceof NoSuchElementException) {
+                // not found
+                throw new NoSuchElementException("[BEAST can't locate the element: " + locator.toString() + "]/n "
+                        + e.getMessage());
+            } else {
+                throw e;
+            }
+        }
     }
 }

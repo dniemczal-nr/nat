@@ -1,10 +1,11 @@
 package com.netreveal.glue;
 
 import com.frameworkium.core.ui.pages.BasePage;
-import com.netreveal.generic.Generic;
-import com.netreveal.generic.Utils;
+import com.netreveal.support.glue.Generic;
+import com.netreveal.support.Utils;
 import com.netreveal.support.DatabaseConnection;
 import com.netreveal.support.Queries;
+import com.netreveal.support.Waits;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -31,6 +32,7 @@ import static com.google.common.truth.Truth.assertThat;
 public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public Utils utils;
     private Generic generic;
+    private Waits waits = new Waits();
     private GenericProjectWorkflowActions genericProjectWorkflowActions;
 
     public GenericStepDefs(Utils utils) {
@@ -103,7 +105,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @When("^I search for dropdown called: \"([^\"]*)\"$")
     public void iSearchForDropdownField(String field) throws Throwable {
         String xpath = ".//select[@name='" + field + "']";
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
 
         if (driver.findElements(By.xpath(xpath)).isEmpty()) {
             throw new Exception("Dropdown called " + field + " was not found.");
@@ -147,19 +149,19 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             iWaitForProcessingEnd();
         }
 
-        utils.waitForElementVisibility(By.xpath(utils.getLocatorPropValue("XPATH_LOGINPAGE")));
+        waits.waitForElementVisibility(By.xpath(utils.getLocatorPropValue("XPATH_LOGINPAGE")));
         iWaitForProcessingEnd();
     }
 
     @Then("^I am on login page$")
     public void iAmOnLoginPage() {
-        utils.waitForElementVisibility(By.xpath(utils.getLocatorPropValue("XPATH_LOGINPAGE")));
+        waits.waitForElementVisibility(By.xpath(utils.getLocatorPropValue("XPATH_LOGINPAGE")));
     }
 
     @When("^I see page with title: \"([^\"]*)\"$")
     public void iSeePageWithTitle(String title) {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_SCREEN_TITLE"), title);
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
         assertThat(driver.findElement(By.xpath(xpath)).getText()).contains(title);
     }
 
@@ -167,7 +169,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @When("^I enter value: \"([^\"]*)\" to text field: \"([^\"]*)\"$")
     public void iEnterValueToTextField(String value, String fieldName) throws Throwable {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_TEXT_FIELD"), fieldName);
-        WebElement element = utils.waitForElementVisibility(By.xpath(xpath));
+        WebElement element = waits.getElementWithWaitForElementVisibility(By.xpath(xpath));
         JavascriptExecutor executor = (JavascriptExecutor) driver;
         executor.executeScript("arguments[0].value='" + utils.getOrConvertValue(value)
                 .replace("\n", "\\n")
@@ -179,7 +181,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iEnterValueToPopUpTextField(String value, String fieldName) throws Throwable {
         WebElement section = utils.getPopupSectionByName("");
         By xpath = By.xpath(String.format(utils.getLocatorPropValue("XPATH_TEXT_FIELD"), fieldName));
-        utils.waitForElementVisibility(xpath);
+        waits.waitForElementVisibility(xpath);
         WebElement element = section.findElement(xpath);
         JavascriptExecutor executor = (JavascriptExecutor) driver;
         executor.executeScript("arguments[0].value='" + utils.getOrConvertValue(value)
@@ -195,7 +197,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @When("^I enter value: \"([^\"]*)\" to filter field: \"([^\"]*)\"$")
     public void iEnterValueToFilterField(String value, String shortFieldName) throws Throwable {
         String xpath = ".//input[contains(@id,'" + shortFieldName + "') and @placeholder='Type a value']";
-        WebElement element = utils.waitForElementVisibility(By.xpath(xpath));
+        WebElement element = waits.getElementWithWaitForElementVisibility(By.xpath(xpath));
         JavascriptExecutor executor = (JavascriptExecutor) driver;
         executor.executeScript("arguments[0].value='" + utils.getOrConvertValue(value)
                 .replace("\n", "\\n")
@@ -238,7 +240,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("^I enter value: \"([^\"]*)\" to text field with Id: \"([^\"]*)\"$")
     public void iEnterValueToTextFieldWithId(String value, String fieldId) throws Throwable {
-        utils.waitForElementVisibility(By.id(fieldId));
+        waits.waitForElementVisibility(By.id(fieldId));
         driver.findElement(By.id(fieldId)).clear();
         driver.findElement(By.id(fieldId)).sendKeys(utils.getOrConvertValue(value));
         iWaitForProcessingEnd();
@@ -246,14 +248,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("^I click element by id: \"([^\"]*)\"$")
     public void iClickElementById(String elementId) throws Throwable {
-        utils.waitForElementVisibility(By.id(elementId));
+        waits.waitForElementVisibility(By.id(elementId));
         driver.findElement(By.id(elementId)).click();
         iWaitForProcessingEnd();
     }
 
     @When("^I click on link with text: \"([^\"]*)\"$")
     public void iClickOnLinkWithText(String linkText) throws Throwable {
-        utils.waitForElementVisibility(By.partialLinkText(utils.getOrConvertValue(linkText)));
+        waits.waitForElementVisibility(By.partialLinkText(utils.getOrConvertValue(linkText)));
         try {
             try {
                 driver.findElement(By.linkText(utils.getOrConvertValue(linkText))).click();
@@ -275,7 +277,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         if (value.isEmpty()) {
             iSelectFirstValueFromDropdownListWithName(listName);
         } else {
-            utils.waitForElementVisibility(By.name(listName));
+            waits.waitForElementVisibility(By.name(listName));
             String xpath = String.format(utils.getLocatorPropValue("CSS_DROPDOWN_LIST"), listName);
             Select ddList = new Select(driver.findElement(By.cssSelector(xpath)));
             ddList.selectByVisibleText(utils.getOrConvertValue(value));
@@ -285,7 +287,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("^I select first value from dropdown list with name: \"([^\"]*)\"$")
     public void iSelectFirstValueFromDropdownListWithName(String listName) throws Throwable {
-        utils.waitForElementVisibility(By.name(listName));
+        waits.waitForElementVisibility(By.name(listName));
         String xpath = String.format(utils.getLocatorPropValue("CSS_DROPDOWN_LIST"), listName);
         Select ddList = new Select(driver.findElement(By.cssSelector(xpath)));
         ddList.selectByIndex(1);
@@ -307,14 +309,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         WebElement element = driver.findElement(xpath);
         element.click();
         xpath = By.xpath(".//li[text()='" + value + "']");
-        WebElement list = utils.waitForElementVisibility(xpath);
+        WebElement list = waits.getElementWithWaitForElementVisibility(xpath);
         list.click();
 
     }
 
     @When("^I select values: \"([^\"]*)\" from multi-choice list with name: \"([^\"]*)\"$")
     public void iSelectValuesFromListWithName(String values, String listName) throws Throwable {
-        utils.waitForElementVisibility(By.name(listName));
+        waits.waitForElementVisibility(By.name(listName));
         List<String> valueList = new ArrayList<>(Arrays.asList(values.split("\\|")));
         String xpath = String.format(utils.getLocatorPropValue("CSS_DROPDOWN_LIST"), listName);
         Select List = new Select(driver.findElement(By.cssSelector(xpath)));
@@ -326,7 +328,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @When("^I hove over element with title: \"([^\"]*)\"$")
     public void iHoveOverElementWithTitle(String title) throws Throwable {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_ELEMENT_TITLE"), title);
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
         WebElement element = driver.findElement(By.xpath(xpath));
         Actions action = new Actions(driver);
         action.moveToElement(element).pause(3000).perform();
@@ -335,7 +337,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @When("^I hove over Key Actions button$")
     public void iClickKeyActionsButton() {
         String xpath = utils.getLocatorPropValue("XPATH_KEY_ACTION_BUTTON");
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
         WebElement element = driver.findElement(By.xpath(xpath));
         Actions action = new Actions(driver);
         action.moveToElement(element).pause(3000).perform();
@@ -392,7 +394,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         List<String> expectedWWActionsList = new LinkedList<>(Arrays.asList(expectedWorkflowActions.split(",")));
 
         String listName = "REASON_CODE";
-        utils.waitForElementVisibility(By.name(listName));
+        waits.waitForElementVisibility(By.name(listName));
         Select ddList = new Select(driver.findElement(By.cssSelector(String.format(
                 utils.getLocatorPropValue("CSS_DROPDOWN_LIST"), listName))));
         List<String> redundantWWActions = new LinkedList<>();
@@ -473,7 +475,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             } else {
                 // Click button - may be collapsed
                 String xpath = String.format(utils.getLocatorPropValue("XPATH_BUTTON_LABEL"), actionName);
-                WebElement element = utils.waitForElementVisibility(By.xpath(xpath));
+                WebElement element = waits.getElementWithWaitForElementVisibility(By.xpath(xpath));
                 JavascriptExecutor executor = (JavascriptExecutor) driver;
                 executor.executeScript("arguments[0].click();", element);
 
@@ -534,7 +536,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @When("^I click button with label: \"([^\"]*)\"$")
     public void iClickButtonWithLabel(String label) throws Throwable {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_BUTTON_LABEL"), label);
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
         try {
             driver.findElement(By.xpath(xpath)).click();
             driver.switchTo();
@@ -549,7 +551,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iClickButtonWithLabelinPopup(String label) throws Throwable {
         WebElement section = utils.getPopupSectionByName("");
         String xpath = String.format(utils.getLocatorPropValue("XPATH_BUTTON_LABEL"), label);
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
         try {
             section.findElement(By.xpath(xpath)).click();
             driver.switchTo();
@@ -582,7 +584,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @When("^I click browse button with name: \"([^\"]*)\" and upload file: \"([^\"]*)\"$")
     public void iClickBrowseButton(String buttonName, String fileName) throws Throwable {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_BUTTON_LABEL"), buttonName);
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
         String atFilesDir = utils.getPropertyValue("BROWSER_CONTAINER_DIRECTORY");
         String canonicalFileName = new File(atFilesDir + "/" + fileName).getCanonicalPath();
         WebElement fileElement = driver.findElement(By.xpath(xpath));
@@ -616,7 +618,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_ADD_INFO_SECTION"), label);
         String xpathCond = String.format(utils.getLocatorPropValue("XPATH_ADD_INFO_SECTION_CLICK_COND"),
                 label);
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
         if (driver.findElements(By.xpath(xpathCond)).size() > 0) {
             driver.findElement(By.xpath(xpath)).click();
             iWaitHereForSeconds("2");
@@ -628,12 +630,12 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iClickElementWithLabel(String label) throws Throwable {
         try {
             String xpath = String.format(utils.getLocatorPropValue("XPATH_ELEMENT_LABEL"), label);
-            WebElement element = utils.waitForElementVisibility(By.xpath(xpath));
+            WebElement element = waits.getElementWithWaitForElementVisibility(By.xpath(xpath));
             JavascriptExecutor executor = (JavascriptExecutor) driver;
             executor.executeScript("arguments[0].click();", element);
         } catch (StaleElementReferenceException ex) {
             String xpath = String.format(utils.getLocatorPropValue("XPATH_ELEMENT_LABEL"), label);
-            WebElement element = utils.waitForElementVisibility(By.xpath(xpath));
+            WebElement element = waits.getElementWithWaitForElementVisibility(By.xpath(xpath));
             JavascriptExecutor executor = (JavascriptExecutor) driver;
             executor.executeScript("arguments[0].click();", element);
         }
@@ -664,7 +666,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 + "[not(contains(@id,'Limiter'))] | .//table[@id='" + sectionName + "'] | .//table[@id='"
                 + sectionName + "']//tbody/tr[not(contains(@id,'HeaderRow'))][not(contains(@id,'Limiter')) "
                 + "| .//h3/a[text()='" + sectionName + "']/ancestor::div";
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
         assertThat(driver.findElements(By.xpath(xpath)).size()).isAtLeast(Integer.parseInt(rowNumber));
     }
 
@@ -672,7 +674,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iSeeAtLeastRowsInSectionName(String rowNumber, String sectionName) {
         WebElement section = utils.getSectionByName(sectionName);
         String xpath = utils.getLocatorPropValue("XPATH_TABLE_ROWS");
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
         assertThat(section.findElements(By.xpath(xpath)).size()).isAtLeast(Integer.parseInt(rowNumber));
     }
 
@@ -682,7 +684,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         int finalRowNumber = utils.getRowNumber(rowNumber);
         WebElement section = utils.getSectionByName(sectionName);
         String xpath = utils.getLocatorPropValue("XPATH_TABLE_ROWS");
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
         assertThat(section.findElements(By.xpath(xpath)).size()).isAtLeast(finalRowNumber);
         WebElement row = section.findElements(By.xpath(xpath)).get(finalRowNumber - 1);
         assertThat(row.findElement(By.xpath(String.format(
@@ -696,7 +698,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         int finalRowNumber = utils.getRowNumber(rowNumber);
         WebElement section = utils.getSectionByName(sectionName);
         String xpath = utils.getLocatorPropValue("XPATH_TABLE_ROWS");
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
         assertThat(section.findElements(By.xpath(xpath)).size()).isAtLeast(finalRowNumber);
         WebElement row = section.findElements(By.xpath(xpath)).get(finalRowNumber - 1);
         // rgb(176, 255, 176) - green background
@@ -762,7 +764,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         int finalRowNumber = utils.getRowNumber(rowNumber);
         WebElement section = utils.getSectionById(sectionId);
         String xpathRows = utils.getLocatorPropValue("XPATH_TABLE_ROWS");
-        utils.waitForElementVisibility(By.xpath(xpathRows));
+        waits.waitForElementVisibility(By.xpath(xpathRows));
         assertThat(section.findElements(By.xpath(xpathRows)).size()).isAtLeast(finalRowNumber);
         WebElement cell = section.findElement((By.xpath(String.format(
                 utils.getLocatorPropValue("XPATH_TABLE_COLUMN_CELL"), field))));
@@ -777,7 +779,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         int finalRowNumber = utils.getRowNumber(rowNumber);
         WebElement section = utils.getSectionByName(sectionName);
         String xpathRows = utils.getLocatorPropValue("XPATH_TABLE_ROWS");
-        utils.waitForElementVisibility(By.xpath(xpathRows));
+        waits.waitForElementVisibility(By.xpath(xpathRows));
         assertThat(section.findElements(By.xpath(xpathRows)).size()).isAtLeast(finalRowNumber);
         WebElement cell = section.findElement((By.xpath(String.format(
                 utils.getLocatorPropValue("XPATH_TABLE_COLUMN_CELL"), field))));
@@ -791,7 +793,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         WebElement section = utils.getSectionByName(sectionName);
         int finalRowNumber = utils.getRowNumber(rowNumber);
         String xpathRows = utils.getLocatorPropValue("XPATH_TABLE_ROWS");
-        utils.waitForElementVisibility(By.xpath(xpathRows));
+        waits.waitForElementVisibility(By.xpath(xpathRows));
         assertThat(section.findElements(By.xpath(xpathRows)).size()).isAtLeast(finalRowNumber);
         WebElement row = section.findElements(By.xpath(xpathRows)).get(finalRowNumber - 1);
         row.findElement(By.xpath(String.format(utils.getLocatorPropValue("XPATH_TABLE_COLUMN_CELL_LINK"),
@@ -818,14 +820,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @When("^I click radio button with label: \"([^\"]*)\"$")
     public void iClickRadioButtonWithLabel(String label) {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_RADIO_BUTTON_VALUE"), label);
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
         driver.findElement(By.xpath(xpath)).click();
     }
 
     @When("^I click icon button with hint: \"([^\"]*)\"$")
     public void iClickIconButtonWithHint(String hint) throws Throwable {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_ICON_BUTTON"), hint);
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
         driver.findElement(By.xpath(xpath)).click();
         iWaitForProcessingEnd();
     }
@@ -833,7 +835,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @When("^I click arrow icon button with hint: \"([^\"]*)\"$")
     public void iClickArrowIconButtonWithHint(String hint) throws Throwable {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_ARROW_BUTTON_HINT"), hint);
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
         driver.findElement(By.xpath(xpath)).click();
         iWaitForProcessingEnd();
     }
@@ -841,7 +843,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @When("^I click calendar icon button with hint: \"([^\"]*)\"$")
     public void iClickCalendarIconButtonWithHint(String hint) throws Throwable {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_CALENDAR_BUTTON_HINT"), hint);
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
         driver.findElement(By.xpath(xpath)).click();
 
         iWaitForProcessingEnd();
@@ -850,7 +852,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @When("^I click on tab with label: \"([^\"]*)\"$")
     public void iClickOnTabWithLabel(String label) throws Throwable {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_TAB"), label);
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
         driver.findElement(By.xpath(xpath)).click();
         iWaitForProcessingEnd();
     }
@@ -858,7 +860,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @When("^I click on checkbox with name: \"([^\"]*)\"$")
     public void iClickOnCheckBoxWithName(String name) throws Throwable {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_CHECKBOX"), name);
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
         driver.findElement(By.xpath(xpath)).click();
         iWaitForProcessingEnd();
     }
@@ -866,7 +868,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @Then("^I see tab with label: \"([^\"]*)\"$")
     public void iSeeTabWithLabel(String label) {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_TAB"), label);
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
         assertThat(driver.findElement(By.xpath(xpath)).getText()).contains(label);
     }
 
@@ -894,7 +896,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             if (splittedNameArr.length == 1) {
                 String name = splittedNameArr[0].replace("()", "");
                 String xpath = String.format(utils.getLocatorPropValue("TAB_SECTION_NAME_LIKE"), name);
-                WebElement section = utils.waitForElementVisibility(By.xpath(xpath));
+                WebElement section = waits.getElementWithWaitForElementVisibility(By.xpath(xpath));
                 String sectionFullName = section.getText();
                 String sectionExpectedName = name + "(" + counter + ")";
                 if (!sectionExpectedName.equals(sectionFullName)) {
@@ -907,7 +909,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 String secondPart = splittedNameArr[1];
                 String xpath = ".//a[starts-with(text(), '" + firstPart + "')  and substring-after(text(), ')') = '"
                         + secondPart + "']";
-                WebElement section = utils.waitForElementVisibility(By.xpath(xpath));
+                WebElement section = waits.getElementWithWaitForElementVisibility(By.xpath(xpath));
                 String sectionFullName = section.getText();
                 String sectionExpectedName = sectionName.replace("()", "(" + counter + ")");
                 if (!sectionExpectedName.equals(sectionFullName)) {
@@ -923,7 +925,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iClickOnSelectAllRowsCheckBoxInSectionId(String sectionId) {
         WebElement section = utils.getSectionById(sectionId);
         String xpath = utils.getLocatorPropValue("XPATH_CHECKBOX_SELECT_ALL");
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
         section.findElement(By.xpath(xpath)).click();
     }
 
@@ -931,7 +933,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iClickOnSelectAllRowsCheckBoxInSectionName(String sectionName) {
         WebElement section = utils.getSectionByName(sectionName);
         String xpath = utils.getLocatorPropValue("XPATH_CHECKBOX_SELECT_ALL");
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
         section.findElement(By.xpath(xpath)).click();
     }
 
@@ -959,7 +961,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 + fieldName + "'] | .//span[contains(@class,'" + fieldName + "')] | .//span/textarea[contains(@name,'"
                 + fieldName + "')] | .//div/a[@class='" + fieldName + "'] | .//div/a[@class='"
                 + fieldName + "' and text()='" + value + "']";
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
         String convertedValue = utils.getOrConvertValue(value);
         if (!driver.findElement(By.xpath(xpath)).getText().contains(convertedValue)) {
             if (!driver.findElement(By.xpath(".//input[@name='" + fieldName + "']/ancestor::span | .//span[@class='"
@@ -1006,7 +1008,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 + fieldName + "'] | .//span[contains(@class,'" + fieldName + "')] | .//span/textarea[contains(@name,'"
                 + fieldName + "')] | .//div/a[@class='" + fieldName + "'] | .//div/a[@class='"
                 + fieldName + "' and text()='" + value + "']";
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
         section.findElements(By.xpath(xpath));
     }
 
@@ -1014,14 +1016,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iSeeValueInTextFieldWithLabel(String value, String fieldName) throws Throwable {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_FIELD_WITH_VALUE"),
                 fieldName, utils.getOrConvertValue(value));
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
         iWaitForProcessingEnd();
     }
 
     @Then("^I see value: \"([^\"]*)\" in dropdown field: \"([^\"]*)\"$")
     public void iSeeValueInDropdownFieldWithLabel(String value, String fieldName) throws Throwable {
         String xpath = utils.getLocatorPropValue("XPATH_DROPDOWN_FIELD");
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
         String convertedValue = utils.getOrConvertValue(value);
         if (!driver.findElement(By.xpath(xpath)).getText().contains(convertedValue)) {
             if (!driver.findElement(By.xpath(".//input[@name='" + fieldName + "']/ancestor::span | .//span[@class='"
@@ -1036,14 +1038,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iSeeValueInAltinnForm(String value) throws Throwable {
         String xpath = ".//span[@class='fieldvalue' and text()='"
                 + value + "'] | .//tbody/tr[@class='columnvalue']/td[text()='" + value + "']";
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
     }
 
     @Then("^I see value: \"([^\"]*)\" in date field: \"([^\"]*)\"$")
     public void iSeeValueInDateFieldWithLabel(String value, String dateField) throws Throwable {
         String convertedValue = utils.getOrConvertValue(value);
         String xpath = ".//span/input[@name='" + dateField + "']";
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
         assertThat(driver.findElement(By.xpath(xpath)).getAttribute("value")).contains(convertedValue);
         iWaitForProcessingEnd();
     }
@@ -1054,7 +1056,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 + fieldName + "'] | .//select[@name='" + fieldName + "'] | .//select[@id='"
                 + fieldName + "'] | .//span/input[@name='" + fieldName + "'] | .//span/label[text()='"
                 + fieldName + "'] | .//td[contains(@class='" + fieldName + "')]";
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
         String text = ".//span[contains(text(),'" + partOfValue + "')] | .//td/textarea[contains(text(),'"
                 + partOfValue + "')]";
         String convertedValue = utils.getOrConvertValue(text);
@@ -1073,7 +1075,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         String text = ".//td/textarea[contains(text(),'" + partOfValue + "')]";
         int finalRowNumber = utils.getRowNumber(rowNumber);
         String xpath = ".//h3/a[text()='" + sectionName + "']/ancestor::div";
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
         assertThat(driver.findElements(By.xpath(xpath)).size()).isAtLeast(finalRowNumber);
         WebElement row = driver.findElements(By.xpath(xpath)).get(finalRowNumber - 1);
         String value = row.findElement(By.xpath(".//td[contains(@class,'" + fieldName + "')]")).getText();
@@ -1085,7 +1087,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iSeeHeaderWithLabel(String value, String headerName) throws Throwable {
         String xpath = ".//th/div[contains(text(),'" + headerName + "')] | .//th[@class='"
                 + headerName + "'] | .//h3/a[text()='" + headerName + "']";
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
         String convertedValue = utils.getOrConvertValue(value);
     }
 
@@ -1102,7 +1104,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         int finalRowNumber = utils.getRowNumber(rowNumber);
         WebElement section = utils.getPopupSectionByName(sectionName);
         String xpath = utils.getLocatorPropValue("XPATH_TABLE_ROWS");
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
 
         assertThat(section.findElements(By.xpath(xpath)).size()).isAtLeast(finalRowNumber);
         WebElement row = section.findElements(By.xpath(xpath)).get(finalRowNumber - 1);
@@ -1122,7 +1124,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         int finalRowNumber = utils.getRowNumber(rowNumber);
         WebElement section = utils.getSectionByName(sectionName);
         String xpath = utils.getLocatorPropValue("XPATH_TABLE_ROWS");
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
 
         assertThat(section.findElements(By.xpath(xpath)).size()).isAtLeast(finalRowNumber);
         WebElement row = section.findElements(By.xpath(xpath)).get(finalRowNumber - 1);
@@ -1138,7 +1140,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @When("^I click button to move from left to right$")
     public void iClickButtonToMoveFromLeftToRigth() {
         String css = utils.getLocatorPropValue("CSS_BUTTON_MOVE_TO_RIGHT");
-        utils.waitForElementVisibility(By.cssSelector(css));
+        waits.waitForElementVisibility(By.cssSelector(css));
         driver.findElement(By.cssSelector(css)).click();
     }
 
@@ -1153,7 +1155,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 + ".//h3/a[text()='" + sectionName + "']/ancestor::div | .//div[@id='"
                 + sectionName + "'] | .//tr/td/form[@name='" + sectionName + "'] |  .//div[contains(@class,'"
                 + sectionName + "')]/table";
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
         assertThat(driver.findElements(By.xpath(xpath)).size()).isAtLeast(finalRowNumber);
         WebElement row = driver.findElements(By.xpath(xpath)).get(finalRowNumber - 1);
         String value = row.findElement(By.xpath(".//td[contains(@class,'" + fieldName + "')]")).getText();
@@ -1164,7 +1166,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iSeeStatus(String statusName) throws Throwable {
         String currentStatus = "";
         String xpath = ".//h3/a[@id='EIM_CaseKeyActiontab']";
-        WebElement element = utils.waitForElementVisibility(By.xpath(xpath));
+        WebElement element = waits.getElementWithWaitForElementVisibility(By.xpath(xpath));
         currentStatus = element.getText().substring(0, element.getText().indexOf(":"));
         assertThat(currentStatus).matches(statusName);
     }
@@ -1194,7 +1196,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         int finalRowNumber = utils.getRowNumber(rowNumber);
         WebElement section = utils.getSectionByName(sectionName);
         String xpath = utils.getLocatorPropValue("XPATH_TABLE_ROWS");
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
 
         assertThat(section.findElements(By.xpath(xpath)).size()).isAtLeast(finalRowNumber);
         WebElement row = section.findElements(By.xpath(xpath)).get(finalRowNumber - 1);
@@ -1253,7 +1255,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @Then("^I do not see any value in column name: \"([^\"]*)\" in section: \"([^\"]*)\"$")
     public void iDoNotSeeValueInColumnNameInRowInSection(String columnName, String sectionName) {
         WebElement section = utils.getSectionByName(sectionName);
-        WebElement column = utils.waitForElementVisibility(By.xpath(".//th[@scope='col' and contains(.,'"
+        WebElement column = waits.getElementWithWaitForElementVisibility(By.xpath(".//th[@scope='col' and contains(.,'"
                 + columnName + "')] | .//th[contains(.,'" + columnName + "')]"));
 
         int columnNo = section.findElements(By.xpath(".//th[@scope='col' and contains(.,'"
@@ -1273,7 +1275,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         String xpath = ".//table//div[@id='" + sectionName + "']//tbody/tr[not(contains(@id,'HeaderRow'))]"
                 + "[not(contains(@id,'Limiter'))] | .//table[@id='"
                 + sectionName + "']//tbody/tr[not(contains(@id,'HeaderRow'))][not(contains(@id,'Limiter'))]";
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
         assertThat(driver.findElements(By.xpath(xpath)).size()).isAtLeast(finalRowNumber);
         WebElement row = driver.findElements(By.xpath(xpath)).get(finalRowNumber - 1);
         String value = row.findElement(By.cssSelector("td[class*='" + fieldName + "']")).getText();
@@ -1283,7 +1285,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @Then("^I see warning containing message: \"([^\"]*)\"$")
     public void iSeeWarningMessageWithText(String warningMessage) {
         String xpath = ".//div[@class='warning'] | .//span[@class='validationError']";
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
         assertThat(driver.findElement(By.xpath(xpath)).getText()).contains(warningMessage);
     }
 
@@ -1298,7 +1300,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         int finalRowNumber = utils.getRowNumber(rowNumber);
         WebElement section = utils.getSectionById(sectionId);
         String xpath = utils.getLocatorPropValue("XPATH_TABLE_ROWS");
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
 
         assertThat(section.findElements(By.xpath(xpath)).size()).isAtLeast(finalRowNumber);
         WebElement row = section.findElements(By.xpath(xpath)).get(finalRowNumber - 1);
@@ -1314,7 +1316,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @When("^I click radio button with value : \"([^\"]*)\" on field name: \"([^\"]*)\"$")
     public void iClickRadioButtonWithValueOnFieldName(String value, String fieldName) {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_RADIO_BUTTON_NAME"), fieldName);
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
         for (WebElement element : driver.findElements(By.xpath(xpath))) {
             if (element.getAttribute("value").equals(value)) {
                 element.click();
@@ -1331,7 +1333,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         String xpath = ".//table//div[@id='" + sectionName + "']//tbody/tr[not(contains(@id,'HeaderRow'))]"
                 + "[not(contains(@id,'Limiter'))] | .//table[@id='"
                 + sectionName + "']//tbody/tr[not(contains(@id,'HeaderRow'))][not(contains(@id,'Limiter'))]";
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
         List<WebElement> rowList = driver.findElements(By.xpath(xpath));
         int rowNumber = -1;
         for (int i = 0; i < rowList.size(); ++i) {
@@ -1350,7 +1352,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @When("^I click first link in field id: \"([^\"]*)\"")
     public void iClickFirstLinkInFieldId(String fieldId) {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_LINK_CONTAINING_ID"), fieldId);
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
         driver.findElement(By.xpath(xpath)).click();
     }
 
@@ -1374,7 +1376,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @When("^I select file: \"([^\"]*)\" clicking on button with name: \"([^\"]*)\"$")
     public void iSelectFileClickingOnButtonWithName(String fileName, String buttonName) throws Throwable {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_FILE_BUTTON_LABEL"), buttonName);
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
         String atFilesDir = utils.getPropertyValue("BROWSER_CONTAINER_DIRECTORY");
         String canonicalFileName = new File(atFilesDir + "/" + fileName).getCanonicalPath();
         WebElement fileElement = driver.findElement(By.xpath(xpath));
@@ -1384,7 +1386,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @When("^I select value: \"([^\"]*)\" from multi-choice dropdown list with name: \"([^\"]*)\"$")
     public void iSelectValueFromMultiChoiceDropdownListWithName(String value, String listName) throws Throwable {
         WebDriverWait wait = new WebDriverWait(driver, 40);
-        utils.waitForElementVisibility(By.xpath(".//select[@name='"
+        waits.waitForElementVisibility(By.xpath(".//select[@name='"
                 + listName + "']/following-sibling::div//input[@type='text']"));
         // need to drop down list first
         wait.until(ExpectedConditions.elementToBeClickable(driver.findElement(By.xpath(".//select[@name='"
@@ -1446,7 +1448,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @When("^I store value in field: \"([^\"]*)\"$")
     public void iStoreValueInField(String variableName) {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_ANY_FIELD"), variableName);
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
         String value = driver.findElement(By.xpath(xpath)).getAttribute("value");
         utils.putVariable(variableName, value);
     }
@@ -1454,10 +1456,10 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @When("^I search FTS for text: \"([^\"]*)\"$")
     public void iSearchFTSForText(String searchText) throws Throwable {
         String xpath = utils.getLocatorPropValue("XPATH_FTS_SEARCH_BUTTON");
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
         driver.findElement(By.xpath(xpath)).click();
         iEnterValueToTextField(searchText, utils.getLocatorPropValue("STATIC_FTS_SEARCH_FIELD"));
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
         driver.findElement(By.xpath(xpath)).click();
 
     }
@@ -1470,7 +1472,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                     columnName)));
         } catch (NoSuchElementException ex) {
             String xpath = String.format(utils.getLocatorPropValue("XPATH_BUTTON_LABEL"), columnName);
-            WebElement element = utils.waitForElementVisibility(By.xpath(xpath));
+            WebElement element = waits.getElementWithWaitForElementVisibility(By.xpath(xpath));
             JavascriptExecutor executor = (JavascriptExecutor) driver;
             executor.executeScript("arguments[0].click();", element);
         }
@@ -1488,7 +1490,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @When("^I maximise section$")
     public void iMaximiseSection2() throws Throwable {
         String xpath = ".//a[@title='Maximise' and @class='minMaxButton']";
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
         driver.findElement(By.xpath(xpath)).click();
         iWaitForProcessingEnd();
     }
@@ -1589,7 +1591,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             utils.goToMainMenuSection();
             utils.callScreen(valueRow.get("PATH"));
             String xpath = ".//h1[contains(text(),'" + valueRow.get("PAGE_TITLE") + "')]";
-            utils.waitForElementVisibility(By.xpath(xpath));
+            waits.waitForElementVisibility(By.xpath(xpath));
             assertThat(driver.findElement(By.xpath(xpath)).getText()).contains(valueRow.get("PAGE_TITLE"));
         }
     }
@@ -1597,17 +1599,17 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @When("^I click button to move from right to left$")
     public void iClickButtonToMoveFromRightToLeft() {
         String css = utils.getLocatorPropValue("CSS_BUTTON_MOVE_TO_LEFT");
-        utils.waitForElementVisibility(By.cssSelector(css)).click();
+        waits.getElementWithWaitForElementVisibility(By.cssSelector(css)).click();
         driver.findElement(By.cssSelector(css)).click();
     }
 
     @When("^I clear group list with name: \"([^\"]*)\"$")
     public void iClearGroupListWithName(String listName) {
-        utils.waitForElementVisibility(By.name(listName));
+        waits.waitForElementVisibility(By.name(listName));
         String xpath = ".//select[@name='" + listName + "']/option";
         for (WebElement option : driver.findElements(By.xpath(xpath))) {
             driver.findElement(By.xpath(xpath)).click();
-            utils.waitForElementVisibility(By.cssSelector("input[alt='Move option to the left select list']"));
+            waits.waitForElementVisibility(By.cssSelector("input[alt='Move option to the left select list']"));
             driver.findElement(By.cssSelector("input[alt='Move option to the left select list']")).click();
         }
     }
@@ -1617,12 +1619,12 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         WebElement section = utils.getSectionByName(sectionName);
         String xpath = String.format(
                 utils.getLocatorPropValue("XPATH_COLUMN_PRECEDING_SIBLING"), columnName);
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
         int columnNo = section.findElements(By.xpath(xpath)).size() + 1;
 
         String inputXPath = String.format(
                 utils.getLocatorPropValue("XPATH_INTERACT_SECTION_FROM_SINGLE"), columnNo);
-        utils.waitForElementVisibility(By.xpath(inputXPath));
+        waits.waitForElementVisibility(By.xpath(inputXPath));
         section.findElement(By.xpath(inputXPath)).clear();
         section.findElement(By.xpath(inputXPath)).sendKeys(utils.getOrConvertValue(value));
         iWaitForProcessingEnd();
@@ -1639,12 +1641,12 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         WebElement section = utils.getSectionByName(sectionName);
         String xpath = String.format(utils.getLocatorPropValue("XPATH_COLUMN_PRECEDING_SIBLING"),
                 columnName);
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
         int columnNo = section.findElements(By.xpath(xpath)).size() + 1;
 
         String inputXPath = String.format(utils.getLocatorPropValue("XPATH_INTERACT_SECTION_FROM_RANGE"),
                 columnNo);
-        utils.waitForElementVisibility(By.xpath(inputXPath));
+        waits.waitForElementVisibility(By.xpath(inputXPath));
         section.findElement(By.xpath(inputXPath)).clear();
         section.findElement(By.xpath(inputXPath)).sendKeys(utils.getOrConvertValue(value));
     }
@@ -1655,12 +1657,12 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         WebElement section = utils.getSectionByName(sectionName);
         String xpath = String.format(utils.getLocatorPropValue("XPATH_COLUMN_PRECEDING_SIBLING"),
                 columnName);
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
         int columnNo = section.findElements(By.xpath(xpath)).size() + 1;
 
         String inputXPath = String.format(utils.getLocatorPropValue("XPATH_INTERACT_SECTION_TO_RANGE"),
                 columnNo);
-        utils.waitForElementVisibility(By.xpath(inputXPath));
+        waits.waitForElementVisibility(By.xpath(inputXPath));
         section.findElement(By.xpath(inputXPath)).clear();
         section.findElement(By.xpath(inputXPath)).sendKeys(utils.getOrConvertValue(value));
     }
@@ -1680,12 +1682,12 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         WebElement section = utils.getSectionByName(sectionName);
         String xpath = String.format(utils.getLocatorPropValue("XPATH_COLUMN_PRECEDING_SIBLING"),
                 columnName);
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
         int columnNo = section.findElements(By.xpath(xpath)).size() + 1;
         iEnterTextInColumn(option, columnName, sectionName);
         String buttonXpath = String.format(utils.getLocatorPropValue("XPATH_INTERACT_SECTION_DROPDOWN"),
                 columnNo);
-        utils.waitForElementVisibility(By.xpath(buttonXpath));
+        waits.waitForElementVisibility(By.xpath(buttonXpath));
         driver.findElement(By.xpath(buttonXpath)).click();
     }
 
@@ -1693,7 +1695,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iClickButtonWithLabelInSectionName(String label, String sectionName) throws Throwable {
         WebElement section = utils.getSectionByName(sectionName);
         String xpath = String.format(utils.getLocatorPropValue("XPATH_BUTTON_LABEL"), label);
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
         section.findElement(By.xpath(xpath)).click();
         iWaitForProcessingEnd();
     }
@@ -1702,7 +1704,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iClickButtonWithLabelInPopupSectionName(String label, String sectionName) throws Throwable {
         WebElement section = utils.getPopupSectionByName(sectionName);
         String xpath = String.format(utils.getLocatorPropValue("XPATH_BUTTON_LABEL"), label);
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
         section.findElement(By.xpath(xpath)).click();
         iWaitForProcessingEnd();
     }
@@ -1732,7 +1734,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @Then("^I do not see any element with id: \"([^\"]*)\" in section: \"([^\"]*)\"$")
     public void iDoNotSeeAnyElementWithId(String elementId, String sectionName) throws Throwable {
-        utils.waitForElementVisibility(By.id(elementId));
+        waits.waitForElementVisibility(By.id(elementId));
         WebElement section = utils.getSectionByName(sectionName);
         int position = section.findElements(By.xpath(".//div[contains(@id,'" + elementId + "')]")).size();
         int rownNo = section.findElements(By.xpath(".//tr[not(contains(@id,'Header'))]")).size();
@@ -1749,7 +1751,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 + text + "'] | .//span/label[contains(text(),'"
                 + text + "')] | .//tr/td[@class='dataTables_empty' and text()='"
                 + text + "'] | .//span[contains(text(),'" + text + "')]";
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
         String convertedValue = utils.getOrConvertValue(text);
         if (!driver.findElement(By.xpath(xpath)).getText().contains(convertedValue)) {
             if (!driver.findElement(By.xpath(".//input[@name='" + sectionName + "']/ancestor::span | .//h3/a[text()='"
@@ -1765,14 +1767,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iSeeHtmlAttributeInField(String attribute, String fieldName) throws Throwable {
         String xpath = ".//input[@type='text' or @type='password'][@name='"
                 + fieldName + "'] | .//textarea[@name='" + fieldName + "']";
-        WebElement element = utils.waitForElementVisibility(By.xpath(xpath));
+        WebElement element = waits.getElementWithWaitForElementVisibility(By.xpath(xpath));
         assertThat(utils.isAttribtuePresent(element, attribute)).isEqualTo(attribute);
     }
 
     @Then("^I see html attribute: disabledButton in button with label: \"([^\"]*)\"$")
     public void iSeeHtmlAttributeInButton(String label) throws Throwable {
         String xpath = ".//a[contains(@class,'disabledButton') and @title='" + label + "']";
-        WebElement element = utils.waitForElementVisibility(By.xpath(xpath));
+        WebElement element = waits.getElementWithWaitForElementVisibility(By.xpath(xpath));
         String convertedValue = utils.getOrConvertValue(label);
         assertThat(driver.findElement(By.xpath(xpath)).getText().contains(convertedValue));
     }
@@ -1782,7 +1784,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iSeeLastCharactersAsTextFromValueInSection(int numberOfCharacters, String text,
                                                            String value, String fieldName) throws Throwable {
         String xpath = ".//input[@name='" + fieldName + "'] | .//span/input[@name='" + fieldName + "']";
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
         String convertedValue = utils.getOrConvertValue(value);
         String lastCharacters = "";
 
@@ -1813,7 +1815,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iGoToAlertDetailsBasedOnAlertID(String alertIdentifier) throws Throwable {
         try {
             String xpath = ".//h1[@id='main-content']";
-            utils.waitForElementVisibility(By.xpath(xpath));
+            waits.waitForElementVisibility(By.xpath(xpath));
             String pageTitle = driver.findElement(By.xpath(xpath)).getText();
             if (!pageTitle.contains("EIM: Search Alerts")) {
                 utils.goToMainMenuSection();
@@ -1837,7 +1839,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iSearchForPaymentAlertDetailsBasedOnMessageId(String messageID) throws Throwable {
         try {
             String xpath = ".//h1[@id='main-content']";
-            utils.waitForElementVisibility(By.xpath(xpath));
+            waits.waitForElementVisibility(By.xpath(xpath));
             String pageTitle = driver.findElement(By.xpath(xpath)).getText();
             if (!pageTitle.contains("EIM: Search Alerts")) {
                 utils.goToMainMenuSection();

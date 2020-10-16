@@ -26,8 +26,8 @@ public class AllureScreenshotListener implements ConcurrentEventListener {
                 byte[] screenshot = ((TakesScreenshot) get().getWebDriver())
                         .getScreenshotAs(OutputType.BYTES);
                 byte[] source = get().getWebDriver().getPageSource().getBytes();
-                allureLifecycle.addAttachment("", "image/png", "png", screenshot);
-                allureLifecycle.addAttachment("htmlwhatever", "text/html", "html", source);
+                allureLifecycle.addAttachment("Screenshot_", "image/png", "png", screenshot);
+                allureLifecycle.addAttachment("PageSource_", "text/html", "html", source);
             } catch (Exception e) {
                 e.printStackTrace();
             }
