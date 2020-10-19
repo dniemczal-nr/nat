@@ -48,12 +48,12 @@ public class CancelledPaymentListEntry extends CommonNetRevealPage<CancelledPaym
         return originalSwiftMessageSection.findElement(By.xpath(".//span[contains(@class,'pairRight')]")).getText();
     }
 
-    public Map<String, String> getCancelledPaymentListEntryInfoMappedMessageWithoutAtId() {
+    public Map<String, String> getCancelledPaymentListEntryInfoMappedMessageWithoutAtIdAndValidToDate() {
         waits.waitForElementVisibility(cplEntryInfoSection);
-        List<WebElement> cplEntryInfoKeys = cplEntryInfoSection.findElements(By.xpath(".//span[contains("
-                + "@class,'pairLeft')]/label[not(contains(text(),'AT_ID:'))]"));
-        List<WebElement> cplEntryInfoValues = cplEntryInfoSection.findElements(By.xpath(".//span[contains("
-                + "@class,'pairRight')]/input[not(contains(@name,'AT_ID'))]"));
+        List<WebElement> cplEntryInfoKeys = cplEntryInfoSection.findElements(By.xpath(".//span[contains(@class,"
+                + "'pairLeft')]/label[not(contains(text(),'AT_ID')) and not(contains(text(),'VALID_TO_DATE'))]"));
+        List<WebElement> cplEntryInfoValues = cplEntryInfoSection.findElements(By.xpath(".//span[contains(@class,"
+                + "'pairRight')]/input[not(contains(@name,'AT_ID')) and not(contains(@name,'VALID_TO_DATE'))]"));
         Map<String, String> mappedMessage = new HashMap<>();
         for (int i = 0; i < cplEntryInfoKeys.size(); i++) {
             if (!cplEntryInfoValues.get(i).getAttribute("value").isEmpty()) {

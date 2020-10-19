@@ -33,7 +33,6 @@ import cucumber.api.DataTable;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
-import org.openqa.selenium.WebElement;
 import org.testng.asserts.SoftAssert;
 
 import java.io.IOException;
@@ -3489,8 +3488,8 @@ public class StepDefs {
         alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
         assertThat(alertDetailsWlmSepaPage.getListOfBottomKeyActions().size())
                 .isEqualTo(alertDetailsWlmSepaPage.getListOfPrimaryKeyActions().size());
-        List<WebElement> primary = alertDetailsWlmSepaPage.getListOfPrimaryKeyActions();
-        List<WebElement> bottom = alertDetailsWlmSepaPage.getListOfBottomKeyActions();
+        List<String> primary = alertDetailsWlmSepaPage.getListOfPrimaryKeyActions();
+        List<String> bottom = alertDetailsWlmSepaPage.getListOfBottomKeyActions();
         assertThat(bottom).containsAllIn(primary);
     }
 
@@ -4332,8 +4331,8 @@ public class StepDefs {
         alertDetailsPage.saveCompleteSwiftMessage();
     }
 
-    @When("^I insert request message from \"(.*)\" file into message box on Add Payment to CPL screen$")
-    public void iInsertRequestMessageFromFileIntoMessageBoxOnAddPaymentToCPLScreen(String filename) {
+    @When("^I insert request message from SVN \"(.*)\" file into message box on Add Payment to CPL screen$")
+    public void iInsertRequestMessageFromSvnFileIntoMessageBoxOnAddPaymentToCplScreen(String filename) {
         addPaymentToCplPage = AddPaymentToCplPage.initAddPaymentToCplPage();
         addPaymentToCplPage.addRequestMessageFromSvnFile(filename);
     }
@@ -4370,15 +4369,15 @@ public class StepDefs {
         Map<String, String> expected = dataTable.asMap(String.class, String.class);
         cancelledPaymentListEntry = CancelledPaymentListEntry.initCancelledPaymentListEntry();
         Map<String, String> actual = cancelledPaymentListEntry
-                .getCancelledPaymentListEntryInfoMappedMessageWithoutAtId();
+                .getCancelledPaymentListEntryInfoMappedMessageWithoutAtIdAndValidToDate();
         assertThat(actual).containsExactlyEntriesIn(expected);
     }
 
-    @Then("^I assert that \"(.*)\" value equals already stored ID on Cancelled Payment List Entry screen$")
-    public void iAssertThatValueEqualsAlreadyStoredIdOnCancelledPaymentListEntryScreen(String fieldName)
+    @Then("^I assert that 'AT_ID' value equals already stored ID on Cancelled Payment List Entry screen$")
+    public void iAssertThatAtIdValueEqualsAlreadyStoredIdOnCancelledPaymentListEntryScreen()
             throws Exception {
         cancelledPaymentListEntry = CancelledPaymentListEntry.initCancelledPaymentListEntry();
-        assertThat(cancelledPaymentListEntry.getValueFromFieldFromCplEntryInfoSection(fieldName))
+        assertThat(cancelledPaymentListEntry.getValueFromFieldFromCplEntryInfoSection("AT_ID"))
                 .isEqualTo(cancelledPaymentListEntry.scenarioDataContainer.getValue(requestId));
     }
 
@@ -4629,7 +4628,6 @@ public class StepDefs {
         assertThat(alertDetailsPage.getAttachmentsList().size()).isGreaterThan(0);
     }
 
-
     @Then("^I assert that following columns are present on Lost Email Manager screen:$")
     public void iAssertThatFollowingColumnsArePresentOnLostEmailManagerScreen(DataTable dataTable) {
         lostEmailManagerPage = LostEmailManagerPage.initLostEmailManagerPage();
@@ -4673,7 +4671,6 @@ public class StepDefs {
         manageQueuesPage = ManageQueuesPage.initManageQueuesPage();
         assertThat(manageQueuesPage.getListOfMatchingQueues().size()).isEqualTo(number);
     }
-
 
     @When("^I click on Queue Size hyperlink for first matching queue on Manage Queues screen$")
     public void iClickOnQueueSizeHyperlinkForFirstMatchingQueueOnManageQueuesScreen() {
@@ -4862,5 +4859,34 @@ public class StepDefs {
             throws ParseException {
         transactionFilteringMISPage = TransactionFilteringMISPage.initTransactionFilteringMISPage();
         transactionFilteringMISPage.setAlertDateFieldToFetchDataFromLastTenDays();
+    }
+
+    @Then("^I assert that 'VALID_TO_DATE' value equals today's date plus six months on Cancelled Payment List Entry "
+            + "screen$")
+    public void iAssertThatValidToDateValueEqualsTodaysDatePlusSixMonthsOnCancelledPaymentListEntryScreen() {
+        cancelledPaymentListEntry = CancelledPaymentListEntry.initCancelledPaymentListEntry();
+        SimpleSupport simpleSupport = new SimpleSupport();
+        String dateAfterSixMonths = simpleSupport.getDateString(simpleSupport.dateTodayAfterMonths(6));
+        assertThat(cancelledPaymentListEntry.getValueFromFieldFromCplEntryInfoSection("VALID_TO_DATE"))
+                .isEqualTo(dateAfterSixMonths);
+    }
+
+    @Then("^I assert that 'Parsed Fields' section is displayed by default on WLM SEPA Alert Details screen$")
+    public void iAssertThatParsedFieldsSectionIsDisplayedByDefaultOnWlmSepaAlertDetailsScreen() {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        assertThat(alertDetailsWlmSepaPage.isParsedFieldsSectionDisplayedAndMaximised()).isTrue();
+    }
+
+    @Given("^SEPA message with id \"(.*)\" was sent and have not created an alert$")
+    public void sepaMessageWithIdWasSentAndHaveNotCreatedAnAlert(String txnId) throws SQLException {
+        try {
+            await().atMost(1, TimeUnit.MINUTES)
+                    .pollDelay(100, TimeUnit.MILLISECONDS)
+                    .pollInterval(1, TimeUnit.SECONDS)
+                    .until(() -> Queries.hasTheTransactionGeneratedAnAlert(txnId));
+        } catch (Exception e) {
+            System.out.println("Message with id '" + txnId + "' has not created any alerts");
+        }
+        assertThat(Queries.hasTheTransactionGeneratedAnAlert(txnId)).isFalse();
     }
 }

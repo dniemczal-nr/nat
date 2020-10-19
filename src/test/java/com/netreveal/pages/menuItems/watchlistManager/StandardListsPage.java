@@ -113,7 +113,7 @@ public class StandardListsPage extends CommonNetRevealPage<StandardListsPage> {
                 "(//td[contains(text(),'%s')]/..//img[@title='Delete Row'])[1]", countryName);
         while (!utils.isElementPresent(By.xpath(deleteRowIcon))) {
             goToNextPageButton.click();
-            waitForProcessing();
+            utils.waitForTableProcessingToFinish();
         }
         driver.findElement(By.xpath(deleteRowIcon)).click();
         waits.waitForElementToBeClickableAndClick(confirmDeleteButton);
@@ -125,7 +125,7 @@ public class StandardListsPage extends CommonNetRevealPage<StandardListsPage> {
                 listDataTableBody, listDataTableHead));
         while (utils.isElementPresent(goToNextPageButton)) {
             goToNextPageButton.click();
-            waitForProcessing();
+            utils.waitForTableProcessingToFinish();
             waits.waitForElementVisibility(listDataTableBody);
             waits.waitForElementVisibility(By.xpath("//div[contains(@id, 'ListData_StdList') "
                     + "and @style ='opacity: 1;']"));
@@ -150,17 +150,11 @@ public class StandardListsPage extends CommonNetRevealPage<StandardListsPage> {
         return LocalDateTime.parse(indexesDataTableBody.findElement(By.xpath(xPath)).getText(), dateTimeFormatter);
     }
 
-    public void waitForProcessing() {
-        try {
-            waits.waitForElementVisibility(processing, 20);
-            waits.waitForElementInvisibility(processing, 20);
-        } catch (Exception ignored) {
-        }
-    }
-
     public void openListByName(String listName) {
         waits.waitForElementVisibility(listTable);
-        waits.waitForElementToBeClickableAndClick(listTable.findElement(By.linkText(listName)));
+        utils.waitForTableProcessingToFinish();
+        WebElement list = listTable.findElement(By.xpath(".//a[text() = '" + listName + "']"));
+        waits.waitForElementToBeClickableAndClick(list);
     }
 
     public void rebuildAllIndexes() {

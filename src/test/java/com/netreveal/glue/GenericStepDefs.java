@@ -185,7 +185,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("^I click on tab with label: \"(.*)\"$")
     public void iClickOnTabWithLabel(String label) {
-        String xpath = ".//ul[@class='tabs multipleTabs']/li//a[text()='" + label + "']";
+        String xpath = ".//a[contains(@id, 'tab')][contains(text(),'" + label + "')]";
         waits.waitForElementVisibility(By.xpath(xpath));
         driver.findElement(By.xpath(xpath)).click();
     }

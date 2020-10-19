@@ -108,12 +108,14 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
                 .stream().map(WebElement::getText).collect(Collectors.toList());
     }
 
-    public List<WebElement> getListOfPrimaryKeyActions() {
-        return primaryKeyActionsSection.findElements(By.xpath(".//span"));
+    public List<String> getListOfPrimaryKeyActions() {
+        return primaryKeyActionsSection.findElements(By.xpath(".//span"))
+                .stream().map(WebElement::getText).collect(Collectors.toList());
     }
 
-    public List<WebElement> getListOfBottomKeyActions() {
-        return bottomKeyActionsSection.findElements(By.xpath(".//span"));
+    public List<String> getListOfBottomKeyActions() {
+        return bottomKeyActionsSection.findElements(By.xpath(".//span"))
+                .stream().map(WebElement::getText).collect(Collectors.toList());
     }
 
     public List<String> getListOfParsedFields() {
@@ -219,6 +221,7 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
 
     @Override
     public void pickWatchlistEntry(int rowNumber) {
+        utils.waitForTableProcessingToFinish();
         waits.waitForElementVisibility(allMatchesTableBody);
         List<WebElement> watchlistEntriesIds = allMatchesTableBody.findElements(By.xpath(".//tr//td"
                 + "[contains(@class, \"MATCH_ROW_ID\")]/a"));
@@ -283,5 +286,12 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
                 .stream()
                 .map(WebElement::getText)
                 .collect(Collectors.toList());
+    }
+
+    public boolean isParsedFieldsSectionDisplayedAndMaximised() {
+        waits.waitForElementVisibility(primaryKeyActionsSection);
+        WebElement parsedFieldsSectionMaximised = parsedFieldsSection.findElement(By.xpath(
+                "./ancestor::div//a[@title='Minimise']"));
+        return utils.isElementPresent(parsedFieldsSectionMaximised);
     }
 }
