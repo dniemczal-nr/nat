@@ -3,7 +3,7 @@
 @78
 @NetReveal
 @AddPaymentToCplScreen
-
+@CPL
 Feature: 78 Add Payment to CPL
 
   Background:
@@ -20,7 +20,7 @@ Feature: 78 Add Payment to CPL
     When I log into NetReveal as "<User role>"
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Add Payment to CPL"
-    And I insert request message from "<Request message>" file into message box on Add Payment to CPL screen
+    And I insert request message from SVN "<Request message>" file into message box on Add Payment to CPL screen
     And I click on "Submit" button on Add Payment to CPL screen
     Then I assert that I see an error or warning message
     When I insert "<Requestor's comment>" into comment box on Add Payment to CPL screen
@@ -28,7 +28,7 @@ Feature: 78 Add Payment to CPL
     Then I assert that I do not see any error or warning message
     When I am on Main Menu
     And I open menu item: "Watchlist Manager->CPL Requests"
-    And I search for requests with "<Status before>" status on CPL Requests screen
+    And I search for requests with "<Status>" status on CPL Requests screen
     And I filter results by "Comment" column with "<Requestor's comment>" value
     And I sort by column: "Last Updated" in "DESC" order
     Then I assert that I see at least one request in Selected Requests table on CPL Requests screen
@@ -39,14 +39,14 @@ Feature: 78 Add Payment to CPL
       | MESSAGE_ID:               | Not-accessible-for-investigators |
       | BENEFICIARY_BIC:          | RAFBEGPYXXX                      |
       | BENEFICIARY_BANK_COUNTRY: | EG                               |
-      | VALID_TO_DATE:            | 16/03/2021                       |
-    And I assert that "AT_ID" value equals already stored ID on Cancelled Payment List Entry screen
+    And I assert that 'AT_ID' value equals already stored ID on Cancelled Payment List Entry screen
+    And I assert that 'VALID_TO_DATE' value equals today's date plus six months on Cancelled Payment List Entry screen
     And I assert that comment "<Requestor's comment>" from a requestor is present on Cancelled Payment List Entry screen
     And I assert that created alert with "Not-accessible-for-investigators" message ID is not visible in the database
     And I am on Main Menu
     And I log out
 
+  @EBE000320-2873Regression
     Examples:
-      | User role                                | Requestor's comment             | Request message             | Status before |
-      | L3 Sanction Investigator + CPL Requestor | AutoTestCplRequestorComment     | cplReqestsTestMessage01.xml | New           |
-      | CPL Administrator                        | AutoTestCplAdministratorComment | cplReqestsTestMessage01.xml | New           |
+      | User role                                | Requestor's comment | Request message              | Status |
+      | L3 Sanction Investigator + CPL Requestor | CplRequestorComment | cplRequestsTestMessage01.xml | New    |

@@ -178,9 +178,9 @@ Feature: 20 Alert Details Screen
       | AML Investigator | Escalated     | Linked       | [AUTOTEST] amlCase3 | [AUTOTEST] amlCase3 |
   @EBE000320-1036
     Examples:
-      | User Role       | Status Before | Status After | CaseName            | CaseDescription     |
-      | AML Supervisor  | New           | Linked       | [AUTOTEST] amlCase1 | [AUTOTEST] amlCase1 |
-      | AML Supervisor  | Triage        | Linked       | [AUTOTEST] amlCase2 | [AUTOTEST] amlCase2 |
+      | User Role      | Status Before | Status After | CaseName            | CaseDescription     |
+      | AML Supervisor | New           | Linked       | [AUTOTEST] amlCase1 | [AUTOTEST] amlCase1 |
+      | AML Supervisor | Triage        | Linked       | [AUTOTEST] amlCase2 | [AUTOTEST] amlCase2 |
       | AML Supervisor | Escalated     | Linked       | [AUTOTEST] amlCase3 | [AUTOTEST] amlCase3 |
 
   @ignore
@@ -2501,7 +2501,6 @@ Feature: 20 Alert Details Screen
   @Sepa
   @Positive
   @MatchHighlight
-  @EBE000320-2246
   @20-47
   Scenario Outline: Verify that match is highlighted in parsed fields section Alert Details SEPA RT screen
     When I log into NetReveal as "admin"
@@ -2522,21 +2521,23 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
+    @EBE000320-2246
+    @EBE000320-2577
     Examples:
-      | Data Source | Message ID                                        | Highlighted Matches                                                                                                                                                                                                                                                              |
-      | SWIFT_MX    | 80-CrdtrAddrssLn-tss_l_sanc_ent_name#p4           | creditor_name=Lombard Odier (Europe) SA UK Branch,creditor_address_line=Lombard Odier (Europe) SA UK Branch,debtor_name=Lombard Odier (Europe) SA UK Branch                                                                                                                      |
-      | SWIFT_MX    | SEPA_Highlight_Addres_Line_2#p4                   | creditor_name=Lombard Odier (Europe) SA UK Branch,creditor_address_line=Lombard Odier (Europe) SA UK Branch,debtor_address_line=ROBERT MUGABE,debtor_name=ROBERT MUGABE                                                                                                          |
-      | SWIFT_MX    | SEPA_Highlight_Addres_Line_1_2#p4                 | creditor_name=Lombard Odier (Europe) SA UK Branch,creditor_address_line=Bn Muhadjir Lombard Odier (Europe) SA UK Branch,debtor_name=ROBERT MUGABE,debtor_address_line=ROBERT MUGABE Del Toro Abbas                                                                               |
-#      | SWIFT_MX    | 166-CrdtrAcc-tss_l_sanc_ind_iban#p4               | creditor_account=ID99111101693656,debtor_account=ID99111101693656                                                                                                                                                                                                                |
-      | SWIFT_MX    | 112-DbtrAddrssLn-tss_l_sanc_ind_alias_fil#p4      | debtor_name=S Muhadjir,debtor_address_line=S Muhadjir                                                                                                                                                                                                                            |
-      | SWIFT_MX    | 563-RemitInfUnstrctrd-tss_g_sanc_ind_ship_name#p8 | remittance_information_unstructured=Shiba                                                                                                                                                                                                                                        |
-      | SWIFT_MX    | 132-UltmtDbtrNm-tss_l_sanc_ind_alias_mwl#p8       | ultimate_debtor_name=Bn Muhadjir                                                                                                                                                                                                                                                 |
-      | SWIFT_MX    | 124-UltmtCrdtrNm-tss_l_sanc_ind_alias_fwl#p8      | ultimate_creditor_name=Son Muhadjir                                                                                                                                                                                                                                              |
-#      | SWIFT_MX    | SEPA_Highlight_007#p4                             | creditor_name=SABIC (Saudi Arabian Basic Industries Corporation),debtor_name=SABIC (Saudi Arabian Basic Industries Corporation),ultimate_debtor_nameSABIC (Saudi Arabian Basic Industries Corporation),ultimate_creditor_name=SABIC (Saudi Arabian Basic Industries Corporation) |
-#      | SWIFT_MX    | SEPA_Highlight_008#p4                             | creditor_name=SABIC (Saudi Arabian Basic Industries Corporation),debtor_name=SABIC (Saudi Arabian Basic Industries Corporation),ultimate_debtor_nameSABIC (Saudi Arabian Basic Industries Corporation),ultimate_creditor_name=SABIC (Saudi Arabian Basic Industries Corporation) |
-#      | SWIFT_MX    | SEPA_Highlight_009#p4                             | creditor_name=Republic of Iraq Al Iraq,debtor_name=Republic of Iraq Al Iraq,ultimate_debtor_name=Republic of Iraq Al Iraq,ultimate_creditor_name=Republic of Iraq Al Iraq                                                                                                        |
-      | SWIFT_MX    | SEPA_Highlight_010#p4                             | creditor_name=Al Watan Al Masraf Al Zirae,debtor_name=Al Watan Al Masraf Al Zirae,ultimate_debtor_name=Al Watan Al Masraf Al Zirae,ultimate_creditor_name=Al Watan Al Masraf Al Zirae                                                                                            |
-      | SWIFT_MX    | SEPA_Highlight_011#p4                             | remittance_information_unstructured=620005000                                                                                                                                                                                                                                    |
+      | Data Source | Message ID                                        | Highlighted Matches                                                                                                                                                                                                                                                                                                   |
+      | SWIFT_MX    | 80-CrdtrAddrssLn-tss_l_sanc_ent_name#p4           | creditor_name=Lombard Odier (Europe) SA UK Branch,creditor_address_line=Lombard Odier (Europe) SA UK Branch,debtor_name=Lombard Odier (Europe) SA UK Branch                                                                                                                                                           |
+      | SWIFT_MX    | SEPA_Highlight_Addres_Line_2#p4                   | creditor_name=Lombard Odier (Europe) SA UK Branch,creditor_address_line=Lombard Odier (Europe) SA UK Branch,debtor_address_line=ROBERT MUGABE,debtor_name=ROBERT MUGABE                                                                                                                                               |
+      | SWIFT_MX    | SEPA_Highlight_Addres_Line_1_2#p4                 | creditor_name=Lombard Odier (Europe) SA UK Branch,creditor_address_line=Bn Muhadjir Lombard Odier (Europe) SA UK Branch,debtor_name=ROBERT MUGABE,debtor_address_line=ROBERT MUGABE Del Toro Abbas                                                                                                                    |
+      | SWIFT_MX    | 166-CrdtrAcc-tss_l_sanc_ind_iban#p4               | creditor_account=AE991111000307846,debtor_account=AE991111000307846                                                                                                                                                                                                                                                   |
+      | SWIFT_MX    | 112-DbtrAddrssLn-tss_l_sanc_ind_alias_fil#p4      | debtor_name=S Muhadjir,debtor_address_line=S Muhadjir                                                                                                                                                                                                                                                                 |
+      | SWIFT_MX    | 563-RemitInfUnstrctrd-tss_g_sanc_ind_ship_name#p8 | remittance_information_unstructured=Shiba                                                                                                                                                                                                                                                                             |
+      | SWIFT_MX    | 132-UltmtDbtrNm-tss_l_sanc_ind_alias_mwl#p8       | ultimate_debtor_name=Bn Muhadjir                                                                                                                                                                                                                                                                                      |
+      | SWIFT_MX    | 124-UltmtCrdtrNm-tss_l_sanc_ind_alias_fwl#p8      | ultimate_creditor_name=Son Muhadjir                                                                                                                                                                                                                                                                                   |
+      | SWIFT_MX    | SEPA_Highlight_007#p4                             | creditor_name=Bank Insinger de Beaufort NV (UK Branch),debtor_name=Bank Insinger de Beaufort NV (UK Branch),ultimate_debtor_name=Bank Insinger de Beaufort NV (UK Branch),ultimate_creditor_name=Bank Insinger de Beaufort NV (UK Branch)                                                                             |
+      | SWIFT_MX    | SEPA_Highlight_008#p4                             | creditor_name=International Union of Public Associations 'Great Don Army',debtor_name=International Union of Public Associations 'Great Don Army',ultimate_debtor_name=International Union of Public Associations 'Great Don Army',ultimate_creditor_name=International Union of Public Associations 'Great Don Army' |
+      | SWIFT_MX    | SEPA_Highlight_009#p4                             | creditor_name=Ammarah Al Amara Zona Economica Especial de Sarakhs,debtor_name=Ammarah Al Amara Zona Economica Especial de Sarakhs,ultimate_debtor_name=Ammarah Al Amara Zona Economica Especial de Sarakhs,ultimate_creditor_name=Ammarah Al Amara Zona Economica Especial de Sarakhs                                 |
+      | SWIFT_MX    | SEPA_Highlight_010#p4                             | creditor_name=Al Watan Al Masraf Al Zirae,debtor_name=Al Watan Al Masraf Al Zirae,ultimate_debtor_name=Al Watan Al Masraf Al Zirae,ultimate_creditor_name=Al Watan Al Masraf Al Zirae                                                                                                                                 |
+      | SWIFT_MX    | SEPA_Highlight_011#p4                             | remittance_information_unstructured=620005000                                                                                                                                                                                                                                                                         |
 
   @ignore
   @P2
@@ -2565,6 +2566,7 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
+  @EBE000320-2577Regression
     Examples:
       | Data Source | Message ID                                        | Highlighted Matches                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
       | SWIFT_MX    | 80-CrdtrAddrssLn-tss_l_sanc_ent_name#p4           | GB,GB,GB,GB,GB,GB,GB,GB,GB,GB,GB,GB,GB,GB,GB,GB,GB,GB,GB,Lombard Odier (Europe) South America UK Branch,Lombard Odier (Europe) South America UK Branch,Lombard Odier (Europe) South America UK Branch,Lombard Odier (Europe) South America UK Branch,Lombard Odier (Europe) South America UK Branch,Lombard Odier (Europe) South America UK Branch,Lombard Odier (Europe) South America UK Branch,Lombard Odier (Europe) South America UK Branch,Lombard Odier (Europe) South America UK Branch,Lombard Odier (Europe) South America UK Branch,Lombard Odier (Europe) South America UK Branch,Lombard Odier (Europe) South America UK Branch,Lombard Odier (Europe) South America UK Branch,Lombard Odier (Europe) South America UK Branch,Lombard Odier (Europe) South America UK Branch,Lombard Odier (Europe) South America UK Branch,Lombard Odier (Europe) South America UK Branch,Lombard Odier (Europe) South America UK Branch,Lombard Odier (Europe) South America UK Branch,SA UK,SA UK,SA UK,SA UK,SA UK,SA UK,SA UK,SA UK,SA UK,SA UK,SA UK,SA UK,SA UK,SA UK,SA UK,SA UK,SA UK,SA UK,SA UK |
@@ -2576,7 +2578,7 @@ Feature: 20 Alert Details Screen
       | SWIFT_MX    | SEPA_Highlight_004#p4                             | ROBERT MUGABE,ROBERT MUGABE                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
       | SWIFT_MX    | SEPA_Highlight_005#p4                             | ROBERT MUGABEX                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
       | SWIFT_MX    | SEPA_Highlight_006#p4                             | Guantánamo,USD,Guantánamo,USD,Guantánamo,USD,Guantánamo,USD,Guantánamo,USD,Guantánamo,USD,Guantánamo,USD,Guantánamo,USD,Guantánamo,USD,Guantánamo,USD,Guantánamo,USD,Guantánamo,USD                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-#      | SWIFT_MX    | 166-CrdtrAcc-tss_l_sanc_ind_iban#p4               | GB,ID99111101693656,ID99111101693656,GB,ID99111101693656,GB,GB,ID99111101693656,ID99111101693656,GB,ID99111101693656,GB,GB,ID99111101693656,ID99111101693656,GB                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+      | SWIFT_MX    | 166-CrdtrAcc-tss_l_sanc_ind_iban#p4               | GB,AE991111000307846,AE991111000307846,GB,AE991111000307846,GB,GB,AE991111000307846,AE991111000307846,GB,AE991111000307846,GB,GB,AE991111000307846,AE991111000307846,GB                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
       | SWIFT_MX    | 570-CrdtrAgntBIC-tss_loc_n_iso#p4                 | IR,IR,IR,IR                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
       | SWIFT_MX    | 112-DbtrAddrssLn-tss_l_sanc_ind_alias_fil#p4      | GB,GB,S Muhadjir,GB,GB,S Muhadjir,S Muhadjir,S Muhadjir,S Muhadjir,S Muhadjir,GB,GB,S Muhadjir,S Muhadjir,S Muhadjir,S Muhadjir                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
       | SWIFT_MX    | 563-RemitInfUnstrctrd-tss_g_sanc_ind_ship_name#p8 | Shiba                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
@@ -2609,6 +2611,7 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
+  @EBE000320-2577Regression
   @EBE000320-2800
     Examples:
       | Data Source | Message ID                                | Highlighted Matches                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
@@ -3074,39 +3077,32 @@ Feature: 20 Alert Details Screen
   @Functional
   @Positive
   @EBE000320-1629
+  @EBE000320-2713Regression
   Scenario: 20-57 Verify that Parsed Fields section contains data table on WLM SEPA Alert Details screen
-    When I log into NetReveal as "admin"
+    When I send "SEPA_TRANSFORMERS_Adress_001_I.xml" file from SVN to queue "GPE2FACP.SCT.SCREENING.REQ.QL"
+    And I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value               |
-      | Created Between (From) | 01/01/2018          |
-      | Data Source            | SWIFT_MX            |
-      | Type/Sub-Type          | WLM                 |
-      | Message ID             | 353z-MsgFieldsIN#p4 |
+      | field                  | value                          |
+      | Created Between (From) | 01/01/2018                     |
+      | Data Source            | SWIFT_MX                       |
+      | Type/Sub-Type          | WLM                            |
+      | Message ID             | SEPA_TRANSFORMERS_Adress_001_I |
     And I open the first not locked alert from the search results list on All Alerts screen
     Then I assert that I can see "Parsed Fields" tab on Alert Details screen
     When I click on tab with label: "Parsed Fields"
     Then I assert that following fields are visible in Parsed Fields section on WLM SEPA Alert Details screen:
       | transaction_identification          |
-      | currency                            |
-      | amount                              |
       | creditor_name                       |
       | creditor_address_line               |
       | creditor_account                    |
       | creditor_agent_bic                  |
-      | debtor_name                         |
       | debtor_address_line                 |
-      | debtor_bic                          |
-      | debtor_bicorbei                     |
-      | debtor_account                      |
       | debtor_agent_bic                    |
       | remittance_information_unstructured |
-      | ultimate_debtor_name                |
       | ultimate_creditor_name              |
-      | value_date                          |
-      | category_purpose_code               |
     And I am on Main Menu
     And I log out
 
@@ -3119,6 +3115,7 @@ Feature: 20 Alert Details Screen
   @Functional
   @Positive
   @EBE000320-1629
+  @EBE000320-2713Regression
   Scenario: 20-58 Verify that Complete SEPA Message section contains a message in XML format on WLM SEPA Alert Details screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -3128,6 +3125,7 @@ Feature: 20 Alert Details Screen
       | field                  | value      |
       | Created Between (From) | 01/01/2000 |
       | Type/Sub-Type          | WLM        |
+      | Source                 | Real Time  |
       | Data Source            | SWIFT_MX   |
       | Active/Inactive        | Active     |
     And I open the first not locked alert from the search results list on All Alerts screen
@@ -3155,6 +3153,7 @@ Feature: 20 Alert Details Screen
       | field                  | value      |
       | Created Between (From) | 01/01/2000 |
       | Type/Sub-Type          | WLM        |
+      | Source                 | Real Time  |
       | Data Source            | SWIFT_MX   |
       | Active/Inactive        | Active     |
     And I open the first not locked alert from the search results list on All Alerts screen
@@ -3184,35 +3183,38 @@ Feature: 20 Alert Details Screen
       | field                  | value             |
       | Created Between (From) | 01/01/2000        |
       | Type/Sub-Type          | WLM               |
+      | Source                 | <Source>          |
       | Data Source            | SWIFT_MX          |
       | Active/Inactive        | <Active/Inactive> |
       | Status                 | <Status>          |
     And I open the first not locked alert from the search results list on All Alerts screen
-    Then I assert that bottom Key Actions section is the same as primary Key Actions section on WLM SEPA Alert Details screen
+    Then I assert that 'Parsed Fields' section is displayed by default on WLM SEPA Alert Details screen
+    And I assert that bottom Key Actions section is the same as primary Key Actions section on WLM SEPA Alert Details screen
     And I am on Main Menu
     And I log out
 
   @EBE000320-1629
+  @EBE000320-2713
     Examples:
-      | Active/Inactive | Status                  |
-      | Active          | L1 New                  |
-      | Active          | L1 Review Requested     |
-      | Active          | L2 Pending              |
-      | Active          | L2 Awaiting Information |
-      | Active          | L2 Information Received |
-      | Active          | L2 Review Requested     |
-      | Active          | L3 Pending              |
-      | Active          | L3 Review Requested     |
-      | Active          | L3 Awaiting Information |
-      | Active          | L3 Information Received |
-      | Active          | L3 Awaiting Advice      |
-      | Active          | L3 Advice Received      |
-      | Inactive        | L1 Released             |
-      | Inactive        | L2 Released             |
-      | Inactive        | L3 Released             |
-      | Inactive        | L3 Cancelled            |
-      | Inactive        | L3 Frozen               |
-      | Inactive        | L3 Seized               |
+      | Active/Inactive | Status                  | Source    |
+      | Active          | L1 New                  | Real Time |
+      | Active          | L1 Review Requested     | Real Time |
+      | Active          | L2 Pending              | Real Time |
+      | Active          | L2 Awaiting Information | Real Time |
+      | Active          | L2 Information Received | Real Time |
+      | Active          | L2 Review Requested     | Real Time |
+      | Active          | L3 Pending              | Real Time |
+      | Active          | L3 Review Requested     | Real Time |
+      | Active          | L3 Awaiting Information | Real Time |
+      | Active          | L3 Information Received | Real Time |
+      | Active          | L3 Awaiting Advice      | Real Time |
+      | Active          | L3 Advice Received      | Real Time |
+      | Inactive        | L1 Released             | Real Time |
+      | Inactive        | L2 Released             | Real Time |
+      | Inactive        | L3 Released             | Real Time |
+      | Inactive        | L3 Cancelled            | Real Time |
+      | Inactive        | L3 Frozen               | Real Time |
+      | Inactive        | L3 Seized               | Real Time |
 
   @ignore
   @20-61
@@ -3221,7 +3223,7 @@ Feature: 20 Alert Details Screen
   @Permissions
   @Functional
   @Positive
-  @EBE000320-2288
+  @CPL
   Scenario Outline: 20-61 Verify that logged user with <User Role> role can add alert to CPL via workflow action on alert in <Status Before> status on WLM SEPA Alert Details screen
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -3251,9 +3253,9 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
+  @EBE000320-2288
     Examples:
       | User Role                                | View                         | Outcome | Action | Status Before           | Comment                        |
-      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Cancel  | Cancel | L3 Pending              | L3 Pending Cancel              |
       | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Cancel  | Cancel | L3 Review Requested     | L3 Review Requested Cancel     |
       | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Cancel  | Cancel | L3 Awaiting Information | L3 Awaiting Information Cancel |
       | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Cancel  | Cancel | L3 Information Received | L3 Information Received Cancel |
@@ -3274,6 +3276,12 @@ Feature: 20 Alert Details Screen
       | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Seize   | Seize  | L3 Information Received | L3 Information Received Seize  |
       | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Seize   | Seize  | L3 Advice Received      | L3 Advice Received Seize       |
 
+  @EBE000320-2288
+  @EBE000320-2873Regression
+    Examples:
+      | User Role                                | View                         | Outcome | Action | Status Before | Comment           |
+      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Cancel  | Cancel | L3 Pending    | L3 Pending Cancel |
+
   @ignore
   @20-62
   @P2
@@ -3282,16 +3290,20 @@ Feature: 20 Alert Details Screen
   @Functional
   @Positive
   @EBE000320-2288
+  @CPL
   Scenario Outline: 20-62 Verify that Originally blocked payment section is displayed properly for CPL alerts on WLM SEPA Alert Details screen
     Given I have file "<Request message>" available in SVN
-    When I log into NetReveal as "admin"
+    When I log into NetReveal as "L3 Sanction Investigator + CPL Requestor"
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Add Payment to CPL"
-    And I insert request message from "<Request message>" file into message box on Add Payment to CPL screen
+    And I insert request message from SVN "<Request message>" file into message box on Add Payment to CPL screen
     And I insert "<Requestor's comment>" into comment box on Add Payment to CPL screen
     And I click on "Submit" button on Add Payment to CPL screen
     Then I assert that I do not see any error or warning message
     When I am on Main Menu
+    And I log out
+    And I log into NetReveal as "admin"
+    And I am on Main Menu
     And I open menu item: "Watchlist Manager->CPL Requests"
     And I search for requests with "New" status on CPL Requests screen
     And I filter results by "Comment" column with "<Requestor's comment>" value
