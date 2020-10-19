@@ -30,22 +30,22 @@ Feature: CPL Entry Creation
 
   @AddRequestToCpl
   Scenario Outline: Create CPL request and add request to CPL
-#    Given I have file "<Request message>" available in SVN
-#    When I log into NetReveal as "L3 Sanction Investigator + CPL Requestor"
-#    And I am on Main Menu
-#    And I open menu item: "Watchlist Manager->Add Payment to CPL"
-#    And I insert request message from SVN "<Request message>" file into message box on Add Payment to CPL screen
-#    And I insert "<Comment>" into comment box on Add Payment to CPL screen
-#    And I click on "Submit" button on Add Payment to CPL screen
-#    And I am on Main Menu
-#    And I log out
+    Given I have file "<Request message>" available in SVN
+    When I log into NetReveal as "L3 Sanction Investigator + CPL Requestor"
+    And I am on Main Menu
+    And I open menu item: "Watchlist Manager->Add Payment to CPL"
+    And I insert request message from SVN "<Request message>" file into message box on Add Payment to CPL screen
+    And I insert "<Comment>" into comment box on Add Payment to CPL screen
+    And I click on "Submit" button on Add Payment to CPL screen
+    And I am on Main Menu
+    And I log out
     And I log into NetReveal as "admin"
-#    And I am on Main Menu
-#    And I open menu item: "Watchlist Manager->CPL Requests"
-#    And I search for requests with "New" status on CPL Requests screen
-#    And I filter results by "Comment" column with "<Comment>" value
-#    And I open request in the "1" row on by clicking on its ID on CPL Requests screen
-#    And I perform "Add" key action on Cancelled Payment List Entry screen
+    And I am on Main Menu
+    And I open menu item: "Watchlist Manager->CPL Requests"
+    And I search for requests with "New" status on CPL Requests screen
+    And I filter results by "Comment" column with "<Comment>" value
+    And I open request in the "1" row on by clicking on its ID on CPL Requests screen
+    And I perform "Add" key action on Cancelled Payment List Entry screen
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Standard Lists"
     And I open list "Cancelled Payments list" on Standard List Manager screen
