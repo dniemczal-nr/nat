@@ -848,7 +848,7 @@ Feature: 21 My Alerts Screen
       | Ultimate Debtor Private Issuer against Global Sanctions Entity Name               |
       | Ultimate Debtor Private Issuer against Local Sanctions Entity Name                |
       | Ultimate Debtor Private Issuer against Location ISO                               |
-      | Ultimate Debtor Private Issuer against Location                                   |
+      | Ultimate Debtor Private Issuer against Location Name                              |
     And I am on Main Menu
     And I log out
 
