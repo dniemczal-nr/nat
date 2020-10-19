@@ -503,4 +503,16 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iAssertThatButtonIsEnabledAndIsDisplayedOnCommonNetRevealScreen(String label) {
         assertThat(utils.isButtonEnabledAndDisplayed(label)).isTrue();
     }
+
+    @Then("^I assert that \"(.*)\" column is present on Common NetReveal screen$")
+    public void iAssertThatColumnIsPresentOnCommonNetRevealScreen(String columnName) {
+        By xpath = By.xpath("//div[@class = 'DataTables_sort_wrapper'][text() = '" + columnName + "']");
+        assertThat(utils.isElementPresent(xpath)).isTrue();
+    }
+
+    @Then("^I assert that \"(.*)\" column is not present on Common NetReveal screen$")
+    public void iAssertThatColumnIsNotPresentOnCommonNetRevealScreen(String columnName) {
+        By xpath = By.xpath("//div[@class = 'DataTables_sort_wrapper'][text() = '" + columnName + "']");
+        assertThat(utils.isElementPresent(xpath)).isFalse();
+    }
 }

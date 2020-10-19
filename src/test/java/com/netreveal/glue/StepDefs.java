@@ -11,6 +11,8 @@ import com.netreveal.pages.menuItems.backOffice.CounterpartiesPage;
 import com.netreveal.pages.menuItems.backOffice.CustomersPage;
 import com.netreveal.pages.menuItems.commandAndControl.ConfigurationPage;
 import com.netreveal.pages.menuItems.dashboards.AlertsDashboardPage;
+import com.netreveal.pages.menuItems.dashboards.TransactionFilteringMISAlertsPage;
+import com.netreveal.pages.menuItems.dashboards.TransactionFilteringMISPage;
 import com.netreveal.pages.menuItems.groupWork.*;
 import com.netreveal.pages.menuItems.myWork.*;
 import com.netreveal.pages.menuItems.scenarioManagerAmlSuspiciousActivity.AmlScenarioManagerPage;
@@ -39,6 +41,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardOpenOption;
 import java.sql.SQLException;
+import java.text.ParseException;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.*;
@@ -85,8 +88,8 @@ public class StepDefs {
     private CreateMyMinorGroupsPage createMyMinorGroupsPage;
     private CreateUserPage createUserPage;
     private CustomersPage customersPage;
-    private DeletedNotificationsPage deletedNotificationsPage;
     private DataSourceManagerPage dataSourceManagerPage;
+    private DeletedNotificationsPage deletedNotificationsPage;
     private DisclosureNarrativePage disclosureNarrativePage;
     private DowJonesPFAPage dowJonesPFAPage;
     private EditChannelPage editChannelPage;
@@ -144,6 +147,8 @@ public class StepDefs {
     private StandardListsPage standardListsPage;
     private TaskDetailsPage taskDetailsPage;
     private TextNormalizationDataSourceRulesPage textNormalizationDataSourceRulesPage;
+    private TransactionFilteringMISAlertsPage transactionFilteringMISAlertsPage;
+    private TransactionFilteringMISPage transactionFilteringMISPage;
     private TransactionWorklistPage transactionWorklistPage;
     private TextNormalizationWatchListRulesPage textNormalizationWatchListRulesPage;
     private TransactionWorklistPreferencesPage transactionWorklistPreferencesPage;
@@ -3278,6 +3283,7 @@ public class StepDefs {
     @Then("^I assert that following data is in All Matches section on Alert Details screen:$")
     public void iAssertThatFollowingDataIsInAllMatchesSectionOnAlertDetailsScreen(DataTable dataTable) {
         AlertDetailsWlmSwiftPage alertDetails = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        alertDetails.maximizeSection("all matches section");
         List<Map<String, String>> expected = dataTable.asMaps(String.class, String.class);
         assertThat(alertDetails.getCommonRowsInMatchTable(expected)).containsAllIn(expected);
     }
@@ -3604,7 +3610,7 @@ public class StepDefs {
 
     @Given("^SEPA message with id \"(.*)\" was sent and have created an alert$")
     public void sepaMessageWithIdWasSentAndHaveCreatedAnAlert(String txnId) {
-        await().atMost(1, TimeUnit.MINUTES)
+        await().atMost(10, TimeUnit.SECONDS)
                 .pollDelay(100, TimeUnit.MILLISECONDS)
                 .pollInterval(1, TimeUnit.SECONDS)
                 .until(() -> Queries.hasTheTransactionGeneratedAnAlert(txnId));
@@ -4778,6 +4784,81 @@ public class StepDefs {
     public void iAssertThatCheckboxIsPresentInANormalizationRulesTableRowOnRuleSetDetailsScreen() {
         ruleSetDetailsPage = RuleSetDetailsPage.initRuleSetDetailsPage();
         assertThat(ruleSetDetailsPage.isCheckboxPresentInNormalizationRulesTable()).isTrue();
+    }
+
+    @Then("^I assert that dropdown for Status column contains only following options on All Alerts screen:$")
+    public void iAssertThatDropdownForStatusColumnContainsOnlyFollowingOptionsOnAllAlertsScreen(DataTable dataTable) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        List<String> listOfOptions = dataTable.asList(String.class);
+        assertThat(allAlertsPage.getDropdownOptions("status filtering column"))
+                .containsExactlyElementsIn(listOfOptions);
+    }
+
+    @Then("^I assert that dropdown for Status column contains only following options on My Alerts screen:$")
+    public void iAssertThatDropdownForStatusColumnContainsOnlyFollowingOptionsOnMyAlertsScreen(DataTable dataTable) {
+        myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
+        List<String> listOfOptions = dataTable.asList(String.class);
+        assertThat(myActiveAlertsPage.getDropdownOptions("status filtering column"))
+                .containsExactlyElementsIn(listOfOptions);
+    }
+
+    @Then("^I assert that listed queues in Matching Queues section do not contain hyperlinks on Manage Queues screen$")
+    public void iAssertThatListedQueuesInMatchingQueuesSectionDoNotContainHyperlinksOnManageQueuesScreen() {
+        manageQueuesPage = ManageQueuesPage.initManageQueuesPage();
+        assertThat(manageQueuesPage.areMatchingQueuesContainHyperlinks()).isFalse();
+    }
+
+    @When("^I click on first hyperlink from Candidate Queues section on Manage Subscribers screen$")
+    public void iClickOnFirstHyperlinkFromCandidateQueuesSectionOnManageSubscribersScreen() {
+        manageSubscribersPage = ManageSubscribersPage.initManageSubscribersPage();
+        manageSubscribersPage.clickFirstLinkFromCandidateQueuesSection();
+    }
+
+    @Then("^I assert that SEPA message \"(.*)\" hit \"(.*)\" check on \"(.*)\" on \"(.*)\" data$")
+    public void iAssertThatSepaMessageHitCheckOnOnData(String txnId, String check, String index, String matchData)
+            throws SQLException {
+        Map<String, String> expectedRow = new HashMap<>();
+        expectedRow.put("CHECK_NAME", check);
+        expectedRow.put("INDEX_NAME", index);
+        expectedRow.put("MATCH_DATA", matchData);
+        assertThat(Queries.getChecksWithIndexesAndMatchDataByTxnId(txnId)).contains(expectedRow);
+    }
+
+    @When("^I open the first alert from the search results list on All Alerts screen$")
+    public void iOpenTheFirstAlertFromTheSearchResultsListOnAllAlertsScreen() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.openFirstAlert();
+    }
+
+    @Then("^I assert that there are following audit log comments: \"(.*)\"$")
+    public void iAssertThatThereAreFollowingAuditLogComments(List<String> expectedComments) {
+        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        assertThat(alertDetailsWlmSwiftPage.getAuditLogComments()).containsAllIn(expectedComments);
+    }
+
+    @Then("^I assert that \"(.*)\" column is present on Transaction Filtering MIS screen$")
+    public void iAssertThatColumnIsPresentOnTransactionFilteringMisScreen(String columnName) {
+        transactionFilteringMISPage = TransactionFilteringMISPage.initTransactionFilteringMISPage();
+        assertThat(transactionFilteringMISPage.isColumnPresent(columnName)).isTrue();
+    }
+
+    @Then("^I assert that \"(.*)\" column is not present on Transaction Filtering MIS screen$")
+    public void iAssertThatColumnIsNotPresentOnTransactionFilteringMisScreen(String columnName) {
+        transactionFilteringMISPage = TransactionFilteringMISPage.initTransactionFilteringMISPage();
+        assertThat(transactionFilteringMISPage.isColumnPresent(columnName)).isFalse();
+    }
+
+    @Then("^I assert that \"(.*)\" column is present on Transaction Filtering MIS Alerts screen$")
+    public void iAssertThatColumnIsPresentOnTransactionFilteringMisAlertsScreen(String columnName) {
+        transactionFilteringMISAlertsPage = TransactionFilteringMISAlertsPage.initTransactionFilteringMISAlertsPage();
+        assertThat(transactionFilteringMISAlertsPage.isColumnPresent(columnName)).isTrue();
+    }
+
+    @When("^I set alert date between fields to now and ten days in the past on Transaction Filtering MIS screen$")
+    public void iSetAlertDateBetweenFieldsToNowAndTenDaysInThePastOnTransactionFilteringMISScreen()
+            throws ParseException {
+        transactionFilteringMISPage = TransactionFilteringMISPage.initTransactionFilteringMISPage();
+        transactionFilteringMISPage.setAlertDateFieldToFetchDataFromLastTenDays();
     }
 
     @Then("^I assert that 'VALID_TO_DATE' value equals today's date plus six months on Cancelled Payment List Entry "

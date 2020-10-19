@@ -46,6 +46,9 @@ public class ManageSubscribersPage extends CommonNetRevealPage<ManageSubscribers
     @FindBy(xpath = "//div[@id = 'wqr_candidate_queues_section']//tr[contains(@id, 'HeaderRow')]")
     private WebElement candidateQueuesHeaderRow;
 
+    @FindBy(xpath = "(//table[contains(@id, 'candidate_queues')]//td[contains(@class, 'queue_name')]/a)[1]")
+    private WebElement firstCandidateQueueHyperlink;
+
     private static final String sSubscribedQueuesTableXpath = "//table[@id=\"wqr_user_is_subscribed_section_"
             + "listTable\"]//tbody";
 
@@ -283,5 +286,9 @@ public class ManageSubscribersPage extends CommonNetRevealPage<ManageSubscribers
     public void clickFirstLinkFromMatchingUsersSection() {
         By xpath = By.xpath("(//tr[contains(@id, 'wqr_matching_users_section')]//a)[1]");
         waits.waitForElementToBeClickableAndClick(xpath);
+    }
+
+    public void clickFirstLinkFromCandidateQueuesSection() {
+        waits.waitForElementToBeClickableAndClick(firstCandidateQueueHyperlink);
     }
 }
