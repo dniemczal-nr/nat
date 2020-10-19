@@ -3297,10 +3297,10 @@ Feature: 20 Alert Details Screen
     And I insert "<Requestor's comment>" into comment box on Add Payment to CPL screen
     And I click on "Submit" button on Add Payment to CPL screen
     Then I assert that I do not see any error or warning message
-    And I am on Main Menu
-    And I log out
-    When I log into NetReveal as "admin"
     When I am on Main Menu
+    And I log out
+    And I log into NetReveal as "admin"
+    And I am on Main Menu
     And I open menu item: "Watchlist Manager->CPL Requests"
     And I search for requests with "New" status on CPL Requests screen
     And I filter results by "Comment" column with "<Requestor's comment>" value

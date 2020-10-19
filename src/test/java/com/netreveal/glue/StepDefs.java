@@ -4332,7 +4332,7 @@ public class StepDefs {
     }
 
     @When("^I insert request message from SVN \"(.*)\" file into message box on Add Payment to CPL screen$")
-    public void iInsertRequestMessageFromSvnFileIntoMessageBoxOnAddPaymentToCPLScreen(String filename) {
+    public void iInsertRequestMessageFromSvnFileIntoMessageBoxOnAddPaymentToCplScreen(String filename) {
         addPaymentToCplPage = AddPaymentToCplPage.initAddPaymentToCplPage();
         addPaymentToCplPage.addRequestMessageFromSvnFile(filename);
     }
@@ -4374,7 +4374,7 @@ public class StepDefs {
     }
 
     @Then("^I assert that 'AT_ID' value equals already stored ID on Cancelled Payment List Entry screen$")
-    public void iAssertThatAtIDValueEqualsAlreadyStoredIdOnCancelledPaymentListEntryScreen()
+    public void iAssertThatAtIdValueEqualsAlreadyStoredIdOnCancelledPaymentListEntryScreen()
             throws Exception {
         cancelledPaymentListEntry = CancelledPaymentListEntry.initCancelledPaymentListEntry();
         assertThat(cancelledPaymentListEntry.getValueFromFieldFromCplEntryInfoSection("AT_ID"))
@@ -4863,7 +4863,7 @@ public class StepDefs {
 
     @Then("^I assert that 'VALID_TO_DATE' value equals today's date plus six months on Cancelled Payment List Entry "
             + "screen$")
-    public void iAssertThatValidToDateValueEqualsTodaySDatePlusSixMonthsOnCancelledPaymentListEntryScreen() {
+    public void iAssertThatValidToDateValueEqualsTodaysDatePlusSixMonthsOnCancelledPaymentListEntryScreen() {
         cancelledPaymentListEntry = CancelledPaymentListEntry.initCancelledPaymentListEntry();
         SimpleSupport simpleSupport = new SimpleSupport();
         String dateAfterSixMonths = simpleSupport.getDateString(simpleSupport.dateTodayAfterMonths(6));
