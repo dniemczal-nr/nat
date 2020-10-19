@@ -11,6 +11,8 @@ import com.netreveal.pages.menuItems.backOffice.CounterpartiesPage;
 import com.netreveal.pages.menuItems.backOffice.CustomersPage;
 import com.netreveal.pages.menuItems.commandAndControl.ConfigurationPage;
 import com.netreveal.pages.menuItems.dashboards.AlertsDashboardPage;
+import com.netreveal.pages.menuItems.dashboards.TransactionFilteringMISAlertsPage;
+import com.netreveal.pages.menuItems.dashboards.TransactionFilteringMISPage;
 import com.netreveal.pages.menuItems.groupWork.*;
 import com.netreveal.pages.menuItems.myWork.*;
 import com.netreveal.pages.menuItems.scenarioManagerAmlSuspiciousActivity.AmlScenarioManagerPage;
@@ -40,6 +42,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardOpenOption;
 import java.sql.SQLException;
+import java.text.ParseException;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.*;
@@ -145,6 +148,8 @@ public class StepDefs {
     private StandardListsPage standardListsPage;
     private TaskDetailsPage taskDetailsPage;
     private TextNormalizationDataSourceRulesPage textNormalizationDataSourceRulesPage;
+    private TransactionFilteringMISAlertsPage transactionFilteringMISAlertsPage;
+    private TransactionFilteringMISPage transactionFilteringMISPage;
     private TransactionWorklistPage transactionWorklistPage;
     private TextNormalizationWatchListRulesPage textNormalizationWatchListRulesPage;
     private TransactionWorklistPreferencesPage transactionWorklistPreferencesPage;
@@ -4759,7 +4764,7 @@ public class StepDefs {
     }
 
     @When("^I select \"(.*)\" from Select Data Source dropdown on Text Normalization Data Source Rules screen$")
-    public void iSelectFromSelectDataSourceDropdownOnTextNormalizationDataSourceRulesScreen(String option)  {
+    public void iSelectFromSelectDataSourceDropdownOnTextNormalizationDataSourceRulesScreen(String option) {
         textNormalizationDataSourceRulesPage =
                 TextNormalizationDataSourceRulesPage.initTextNormalizationDataSourceRulesPage();
         textNormalizationDataSourceRulesPage.selectOptionFromSelectDataSourceDropdown(option);
@@ -4832,5 +4837,30 @@ public class StepDefs {
     public void iAssertThatThereAreFollowingAuditLogComments(List<String> expectedComments) {
         alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
         assertThat(alertDetailsWlmSwiftPage.getAuditLogComments()).containsAllIn(expectedComments);
+    }
+
+    @Then("^I assert that \"(.*)\" column is present on Transaction Filtering MIS screen$")
+    public void iAssertThatColumnIsPresentOnTransactionFilteringMisScreen(String columnName) {
+        transactionFilteringMISPage = TransactionFilteringMISPage.initTransactionFilteringMISPage();
+        assertThat(transactionFilteringMISPage.isColumnPresent(columnName)).isTrue();
+    }
+
+    @Then("^I assert that \"(.*)\" column is not present on Transaction Filtering MIS screen$")
+    public void iAssertThatColumnIsNotPresentOnTransactionFilteringMisScreen(String columnName) {
+        transactionFilteringMISPage = TransactionFilteringMISPage.initTransactionFilteringMISPage();
+        assertThat(transactionFilteringMISPage.isColumnPresent(columnName)).isFalse();
+    }
+
+    @Then("^I assert that \"(.*)\" column is present on Transaction Filtering MIS Alerts screen$")
+    public void iAssertThatColumnIsPresentOnTransactionFilteringMisAlertsScreen(String columnName) {
+        transactionFilteringMISAlertsPage = TransactionFilteringMISAlertsPage.initTransactionFilteringMISAlertsPage();
+        assertThat(transactionFilteringMISAlertsPage.isColumnPresent(columnName)).isTrue();
+    }
+
+    @When("^I set alert date between fields to now and ten days in the past on Transaction Filtering MIS screen$")
+    public void iSetAlertDateBetweenFieldsToNowAndTenDaysInThePastOnTransactionFilteringMISScreen()
+            throws ParseException {
+        transactionFilteringMISPage = TransactionFilteringMISPage.initTransactionFilteringMISPage();
+        transactionFilteringMISPage.setAlertDateFieldToFetchDataFromLastTenDays();
     }
 }
