@@ -5,7 +5,7 @@ import java.util.Optional;
 public class AllAlerts {
     private String typeSubType;
     private String alertSource;
-    private String check;
+    private String detectionCheck;
     private String createdBetweenFrom;
     private String activeInactive;
     private String status;
@@ -47,16 +47,16 @@ public class AllAlerts {
             case "Check Reason":
                 checkReason = value;
                 break;
-            case "Check":
-                check = value;
+            case "Detection Check":
+                detectionCheck = value;
                 break;
             default:
                 break;
         }
     }
 
-    public String getCheck() {
-        return Optional.ofNullable(check).orElse("");
+    public String getDetectionCheck() {
+        return Optional.ofNullable(detectionCheck).orElse("");
     }
 
     public String getTypeSubType() {

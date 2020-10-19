@@ -22,16 +22,6 @@ import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
-import java.io.*;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
-import java.util.*;
-import java.util.NoSuchElementException;
-import java.util.function.Predicate;
-import java.util.stream.Collectors;
 import javax.jms.*;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
@@ -43,6 +33,16 @@ import javax.xml.transform.stream.StreamResult;
 import javax.xml.xpath.XPath;
 import javax.xml.xpath.XPathConstants;
 import javax.xml.xpath.XPathFactory;
+import java.io.*;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.NoSuchElementException;
+import java.util.*;
+import java.util.function.Predicate;
+import java.util.stream.Collectors;
 
 import static com.util.Config.getNordeaQaPassword;
 import static com.util.Config.getNordeaQaUsername;
@@ -379,12 +379,29 @@ public class Utils extends BasePage<Utils> {
     }
 
     public boolean isElementPresent(By by) {
-        return !driver.findElements(by).isEmpty();
+        try {
+            driver.findElement(by);
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
     }
 
     public boolean isElementPresent(WebElement webElement) {
         try {
             webElement.getText();
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    public boolean isButtonPresentInSection(String buttonCaption, String sectionCaption) {
+        WebElement section = driver.findElement(By.xpath("//a[text()=\"" + sectionCaption + "\"]//ancestor::div"));
+        waits.waitForElementVisibility(section);
+        String buttonXpath = ".//span[text()='" + buttonCaption + "'] | //a[text()='" + buttonCaption + "']";
+        try {
+            section.findElement(By.xpath(buttonXpath)).getText();
             return true;
         } catch (Exception e) {
             return false;
@@ -469,6 +486,10 @@ public class Utils extends BasePage<Utils> {
         dropdown.selectByVisibleText(value);
     }
 
+    public void selectElementByPartOfVisibleText(WebElement elementDropdown, String value) {
+        elementDropdown.findElement(By.xpath(".//option[contains(text(), '" + value + "')]")).click();
+    }
+
     /**
      * Moves cursor to element in parameter.
      * When using pageObject factory element is an instance of WrapsElement interface, this causes
@@ -511,10 +532,36 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
+    public void maximiseSection(String sectionName) {
+        WebElement minMaxButton = driver.findElement(By.xpath("//a[text()='" + sectionName + "']//ancestor::div//"
+                + "a[@class='minMaxButton']"));
+        waits.waitForElementToBeClickable(minMaxButton);
+        if (minMaxButton.getAttribute("title").equals("Maximise")) {
+            minMaxButton.click();
+        }
+    }
+
+    public void maximiseParentSection(WebElement element) {
+        waits.waitForElementVisibility(element);
+        WebElement minMaxButton = element.findElement(By.xpath(".//ancestor::div//a[@class='minMaxButton']"));
+        if (isElementPresent(minMaxButton) && minMaxButton.getAttribute("title").equals("Maximise")) {
+            minMaxButton.click();
+        }
+    }
+
+    public void minimiseSection(String sectionName) {
+        WebElement minMaxButton = driver.findElement(By.xpath("//a[text()='" + sectionName + "']//ancestor::div//"
+                + "a[@class='minMaxButton']"));
+        waits.waitForElementToBeClickable(minMaxButton);
+        if (minMaxButton.getAttribute("title").equals("Minimise")) {
+            minMaxButton.click();
+        }
+    }
+
     public void waitForTableProcessingToFinish() {
         String tableProcessing = ".//div[contains(@class, 'dataTables_processing')]";
         try {
-            waits.waitForElementVisibility(By.xpath(tableProcessing), 15);
+            waits.waitForElementVisibility(By.xpath(tableProcessing), 5);
             waits.waitForElementInvisibility(By.xpath(tableProcessing));
         } catch (Exception ignored) {
         }
@@ -660,5 +707,41 @@ public class Utils extends BasePage<Utils> {
                 .sorted()
                 .map(formatter::format)
                 .collect(Collectors.toList());
+    }
+
+    public List<String> getListOfTableColumns(WebElement tableWithoutBody) {
+        return tableWithoutBody.findElements(By.xpath(".//th//div"))
+                .stream()
+                .map(WebElement::getText)
+                .collect(Collectors.toList());
+    }
+
+    public boolean isButtonDisabled(String buttonName) {
+        return isElementPresent(By.xpath("//span[text()='" + buttonName + "']/ancestor::a[contains(@class,'disabled')] "
+                + "| //a[text()='" + buttonName + "'][contains(@class,'disabled')]"));
+    }
+
+    public boolean isColumnPresentInTable(WebElement table, String columnName) {
+        waits.waitForElementVisibility(table);
+        return isElementPresent(By.xpath("//div[contains(@id, 'interactiveListTable')]"
+                + "//th//div[text()='" + columnName + "']"));
+    }
+
+    public void filterResultsByColumnAndValue(String columnName, String filterValue) {
+        waitForTableProcessingToFinish();
+        WebElement filter = driver.findElement(By.xpath("//input[@title='" + columnName + "']"));
+        filter.sendKeys(filterValue);
+        waitForTableProcessingToFinish();
+    }
+
+    public List<String> splitStringIntoListOfStrings(String stringToSplit, String regex) {
+        return new ArrayList<>(Arrays.asList(stringToSplit.split(regex)));
+    }
+
+    public boolean isButtonEnabledAndDisplayed(String label) {
+        By xpath = By.xpath("//span[text()='" + label + "'] | //span/img[@alt = '" + label + "']");
+        WebElement button = driver.findElement(xpath);
+        boolean isNotDisabled = !button.getAttribute("class").contains("disabled");
+        return button.isEnabled() && button.isDisplayed() && isNotDisabled;
     }
 }

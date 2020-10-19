@@ -141,7 +141,8 @@ public class User {
     public static List<String> getGroupsList(String username) {
         List<String> userGroups = new ArrayList<>();
         switch (username) {
-            case "admin_AT":
+            case "qa_admin_at":
+            case "qa_match_exclusion_administrator_2":
                 userGroups.add("AAM Account Investigation");
                 userGroups.add("AAM Application Investigation");
                 userGroups.add("AAM Case Investigation");
@@ -233,6 +234,7 @@ public class User {
                 userGroups.add("Internal Fraud Loss Recovery");
                 userGroups.add("Internal Fraud Report Group");
                 userGroups.add("Internal Fraud Supervisors");
+                userGroups.add("Match Exclusion Administrator");
                 userGroups.add("Online Alert Investigation");
                 userGroups.add("Online Case Investigation");
                 userGroups.add("Online Loss Recovery");
@@ -262,67 +264,70 @@ public class User {
                 userGroups.add("Wire Report Group");
                 userGroups.add("Wire Supervisors");
                 break;
-            case "qa_tasks_l2_supervisor_3_pl":
-            case "qa_notifications_l2_supervisor_3_pl":
-                userGroups.add("L2 TSS Supervisor PL");
+            case "qa_queue_size_l1_supervisor_1_all":
+                userGroups.add("L1 TSS Supervisor DK");
+                userGroups.add("L1 TSS Supervisor FI");
+                userGroups.add("L1 TSS Supervisor NO");
+                userGroups.add("L1 TSS Supervisor SE");
                 break;
-            case "qa_tasks_l2_investigator_3_pl":
-                userGroups.add("L2 TSS Investigator PL");
+            case "qa_queue_size_l2_supervisor_1_all":
+                userGroups.add("L2 TSS Supervisor DK");
+                userGroups.add("L2 TSS Supervisor FI");
+                userGroups.add("L2 TSS Supervisor NO");
+                userGroups.add("L2 TSS Supervisor SE");
                 break;
-            case "qa_tasks_l2_supervisor_3_de":
-                userGroups.add("L2 TSS Supervisor DE");
-                break;
-            case "qa_tasks_l2_investigator_3_de":
-                userGroups.add("L2 TSS Investigator DE");
-                break;
-            case "qa_tasks_l3_supervisor_3_pl":
-            case "qa_tasks_l3_supervisor_8_pl":
-            case "qa_notifications_l3_supervisor_3_pl":
-                userGroups.add("L3 TSS Supervisor PL");
-                break;
-            case "qa_tasks_l3_fraud_investigator_3_pl":
-                userGroups.add("L3 TSS Fraud Investigator PL");
-                break;
-            case "qa_tasks_l3_supervisor_3_de":
-                userGroups.add("L3 TSS Supervisor DE");
-                break;
-            case "qa_tasks_l3_fraud_investigator_3_de":
-                userGroups.add("L3 TSS Fraud Investigator DE");
-                break;
+            case "qa_queue_size_l1_investigator_2_all":
             case "qa_4eyesrules_l1_investigator_1":
-                userGroups.add("L1 TSS Investigator DE");
                 userGroups.add("L1 TSS Investigator DK");
-                userGroups.add("L1 TSS Investigator EE");
                 userGroups.add("L1 TSS Investigator FI");
                 userGroups.add("L1 TSS Investigator NO");
-                userGroups.add("L1 TSS Investigator PL");
                 userGroups.add("L1 TSS Investigator SE");
                 break;
+            case "qa_tasks_l2_supervisor_3_no":
+            case "qa_notifications_l2_supervisor_3_no":
+                userGroups.add("L2 TSS Supervisor NO");
+                break;
+            case "qa_tasks_l2_investigator_3_no":
+            case "qa_notifications_l2_investigator_3_no":
+                userGroups.add("L2 TSS Investigator NO");
+                break;
+            case "qa_tasks_l2_supervisor_3_se":
+                userGroups.add("L2 TSS Supervisor SE");
+                break;
+            case "qa_tasks_l2_investigator_3_se":
+                userGroups.add("L2 TSS Investigator SE");
+                break;
+            case "qa_tasks_l3_supervisor_3_no":
+            case "qa_tasks_l3_supervisor_8_no":
+            case "qa_notifications_l3_supervisor_3_no":
+                userGroups.add("L3 TSS Supervisor NO");
+                break;
+            case "qa_tasks_l3_fraud_investigator_3_no":
+            case "qa_notifications_l3_fraud_investigator_3_no":
+                userGroups.add("L3 TSS Fraud Investigator NO");
+                break;
+            case "qa_tasks_l3_supervisor_3_se":
+                userGroups.add("L3 TSS Supervisor SE");
+                break;
+            case "qa_tasks_l3_fraud_investigator_3_se":
+                userGroups.add("L3 TSS Fraud Investigator SE");
+                break;
             case "qa_4eyesrules_l2_investigator_1":
-                userGroups.add("L2 TSS Investigator DE");
                 userGroups.add("L2 TSS Investigator DK");
-                userGroups.add("L2 TSS Investigator EE");
                 userGroups.add("L2 TSS Investigator FI");
                 userGroups.add("L2 TSS Investigator NO");
-                userGroups.add("L2 TSS Investigator PL");
                 userGroups.add("L2 TSS Investigator SE");
                 break;
             case "qa_4eyesrules_l3_fraud_investigator_1":
-                userGroups.add("L3 TSS Fraud Investigator DE");
                 userGroups.add("L3 TSS Fraud Investigator DK");
-                userGroups.add("L3 TSS Fraud Investigator EE");
                 userGroups.add("L3 TSS Fraud Investigator FI");
                 userGroups.add("L3 TSS Fraud Investigator NO");
-                userGroups.add("L3 TSS Fraud Investigator PL");
                 userGroups.add("L3 TSS Fraud Investigator SE");
                 break;
             case "qa_4eyesrules_l3_sanction_investigator_1":
-                userGroups.add("L3 TSS Sanction Investigator DE");
                 userGroups.add("L3 TSS Sanction Investigator DK");
-                userGroups.add("L3 TSS Sanction Investigator EE");
                 userGroups.add("L3 TSS Sanction Investigator FI");
                 userGroups.add("L3 TSS Sanction Investigator NO");
-                userGroups.add("L3 TSS Sanction Investigator PL");
                 userGroups.add("L3 TSS Sanction Investigator SE");
                 break;
             case "QA_L1_Investigator_DK_group":
@@ -373,7 +378,7 @@ public class User {
     public static List<String> getQueuesList(String username) {
         List<String> queues = new ArrayList<>();
         switch (username) {
-            case "admin_AT":
+            case "qa_admin_at":
                 queues.add("High-Risk AML Alerts");
                 queues.add("TF Real time Supervisor Queue");
                 break;

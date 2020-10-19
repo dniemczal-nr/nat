@@ -73,20 +73,26 @@ Feature: 22 All Alerts Screen
   @EBE000320-1918
     Examples:
       | User Role      | Actions            | View |
-      | AML Supervisor | Link to a new Case |      |
+#      | AML Supervisor | Link to a new Case |      |
       | Group CRO Role | Link to a new Case |      |
   @EBE000320-1036
   @EBE000320-1919
     Examples:
       | User Role      | Actions                  | View |
-      | AML Supervisor | Link to an existing Case |      |
+#      | AML Supervisor | Link to an existing Case |      |
       | Group CRO Role | Link to an existing Case |      |
   @EBE000320-1036
   @EBE000320-1920
     Examples:
       | User Role      | Actions                  | View |
-      | AML Supervisor | Link to the current Case |      |
+#      | AML Supervisor | Link to the current Case |      |
       | Group CRO Role | Link to the current Case |      |
+  @EBE000320-2288
+    Examples:
+      | User Role     | Actions                  | View               |
+      | CPL Requestor | Link to a new Case       | Watch List Manager |
+      | CPL Requestor | Link to an existing Case | Watch List Manager |
+      | CPL Requestor | Link to the current Case | Watch List Manager |
 
   @ignore
   @22-2
@@ -102,40 +108,47 @@ Feature: 22 All Alerts Screen
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "<View>"
     And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value      |
-      | Created Between (From) | 01/01/2000 |
-      | Active/Inactive        | Active     |
-      | Status                 | <Status>   |
-      | Type/Sub-Type          | AML        |
+      | field                  | value           |
+      | Created Between (From) | 01/01/2000      |
+      | Type/Sub-Type          | <Type/Sub-Type> |
+      | Active/Inactive        | Active          |
+      | Status                 | <Status>        |
     Then I assert that I cannot use 'Assign to me' on any alert on All Alerts screen
     And I am on Main Menu
     And I log out
 
   @EBE000320-1036
     Examples:
-      | User Role             | Status    |
-      | AML Read-Only         | New       |
-      | AML Read-Only         | Triage    |
-      | AML Read-Only         | Escalated |
+      | User Role             | Status    | View | Type/Sub-Type |
+      | AML Read-Only         | New       |      | AML           |
+      | AML Read-Only         | Triage    |      | AML           |
+      | AML Read-Only         | Escalated |      | AML           |
 
-      | AML Quality Assurance | New       |
-      | AML Quality Assurance | Triage    |
-      | AML Quality Assurance | Escalated |
+      | AML Quality Assurance | New       |      | AML           |
+      | AML Quality Assurance | Triage    |      | AML           |
+      | AML Quality Assurance | Escalated |      | AML           |
   @EBE000320-1036
   @EBE000320-1923
     Examples:
-      | User Role      | Status    |
-      | AML Supervisor | New       |
-      | AML Supervisor | Triage    |
-      | AML Supervisor | Escalated |
+      | User Role      | Status    | View | Type/Sub-Type |
+      | AML Supervisor | New       |      | AML           |
+      | AML Supervisor | Triage    |      | AML           |
+      | AML Supervisor | Escalated |      | AML           |
   @EBE000320-1036
   @EBE000320-1922
     Examples:
-      | User Role      | Status    |
-      | Group CRO Role | New       |
-      | Group CRO Role | Triage    |
-      | Group CRO Role | Escalated |
+      | User Role      | Status    | View | Type/Sub-Type |
+      | Group CRO Role | New       |      | AML           |
+      | Group CRO Role | Triage    |      | AML           |
+      | Group CRO Role | Escalated |      | AML           |
+  @EBE000320-2288
+    Examples:
+      | User Role     | Status       | View               | Type/Sub-Type |
+      | CPL Requestor | L1 New       | Watch List Manager | WLM           |
+      | CPL Requestor | L2 Pending   | Watch List Manager | WLM           |
+      | CPL Requestor | L3 Pending   | Watch List Manager | WLM           |
 
   @ignore
   @22-4
@@ -225,9 +238,9 @@ Feature: 22 All Alerts Screen
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value           |
       | Created Between (From) | 01/01/2018      |
+      | Type/Sub-Type          | <Type/Sub-Type> |
       | Active/Inactive        | Active          |
       | Status                 | <Status After>  |
-      | Type/Sub-Type          | <Type/Sub-Type> |
       | Alert Source           | <Source>        |
     Then I assert that previously assigned alerts are assigned to "admin lastname" in Assigned to column and they are in status "<Status After>" on All Alerts screen
     And I am on Main Menu
@@ -269,7 +282,6 @@ Feature: 22 All Alerts Screen
       | International Units Investigator GB group | L1 New        | Watch List Manager | L1 New       | Filtering Transactions |        |
       | International Units Investigator CN group | L1 New        | Watch List Manager | L1 New       | Filtering Transactions |        |
 
-
   @ignore
   @22-8
   @P2
@@ -298,25 +310,20 @@ Feature: 22 All Alerts Screen
     And I am on Main Menu
     And I log out
 
-#  @EBE000320-622
-#    Examples:
-#      | User Role | Actions | View |
-#      | WLM Real-Time L1 Investigator (4-eyes ON)     | Key Actions | Generic            |
-#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Key Actions | Generic            |
-#      | WLM Real-Time L1 Investigator 4-eyes Required | Key Actions | Generic            |
-#      | WLM Real-Time L1 Investigator (4-eyes ON)     | Key Actions | Watch List Manager |
-#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Key Actions | Watch List Manager |
-#      | WLM Real-Time L1 Investigator 4-eyes Required | Key Actions | Watch List Manager |
+  @EBE000320-622
+    Examples:
+      | User Role                                     | Actions     | View               |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Key Actions | Generic            |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Key Actions | Generic            |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Key Actions | Generic            |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Key Actions | Watch List Manager |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Key Actions | Watch List Manager |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Key Actions | Watch List Manager |
   @EBE000320-1036
     Examples:
       | User Role             | Actions | View |
       | AML Read-Only         | Assign  |      |
       | AML Quality Assurance | Assign  |      |
-  @EBE000320-1036
-  @EBE000320-1923
-    Examples:
-      | User Role      | Actions | View |
-      | AML Supervisor | Assign  |      |
   @EBE000320-1630
     Examples:
       | User Role           | Actions | View |
@@ -333,6 +340,11 @@ Feature: 22 All Alerts Screen
       | TSS L2 Trainee DK group                       | Assign  |      |
       | Sanctions Response Unit Investigator DK group | Assign  |      |
       | Fraud Response Unit Investigator DK group     | Assing  |      |
+  @EBE000320-2288
+    Examples:
+      | User Role     | Actions     | View               |
+      | CPL Requestor | Assign      | Watch List Manager |
+      | CPL Requestor | Key Actions | Watch List Manager |
 
   @ignore
   @22-9
@@ -352,9 +364,9 @@ Feature: 22 All Alerts Screen
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value           |
       | Created Between (From) | 01/01/2000      |
+      | Type/Sub-Type          | AML             |
       | Active/Inactive        | Active          |
       | Status                 | <Status Before> |
-      | Type/Sub-Type          | AML             |
       | Alert Source           | SM              |
     And I select "1" unlocked alerts on All Alerts screen
     And I note down selected Alerts IDs on All Alerts screen
@@ -378,6 +390,13 @@ Feature: 22 All Alerts Screen
       | AML Investigator | New           | Linked       | newCaseLinkNew       |
       | AML Investigator | Triage        | Linked       | newCaseLinkTriage    |
       | AML Investigator | Escalated     | Linked       | newCaseLinkEscalated |
+
+  @EBE000320-1036
+    Examples:
+      | User Role      | Status Before | Status After | Case Name            |
+      | AML Supervisor | New           | Linked       | newCaseLinkNew       |
+      | AML Supervisor | Triage        | Linked       | newCaseLinkTriage    |
+      | AML Supervisor | Escalated     | Linked       | newCaseLinkEscalated |
 
   @ignore
   @22-10
@@ -426,6 +445,13 @@ Feature: 22 All Alerts Screen
       | AML Investigator | Triage        | Linked       | CurrentCaseLinkTriage    |
       | AML Investigator | Escalated     | Linked       | CurrentCaseLinkEscalated |
 
+  @EBE000320-1036
+    Examples:
+      | User Role      | Status Before | Status After | Case Name                |
+      | AML Supervisor | New           | Linked       | CurrentCaseLinkNew       |
+      | AML Supervisor | Triage        | Linked       | CurrentCaseLinkTriage    |
+      | AML Supervisor | Escalated     | Linked       | CurrentCaseLinkEscalated |
+
   @ignore
   @22-11
   @P2
@@ -444,9 +470,9 @@ Feature: 22 All Alerts Screen
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value           |
       | Created Between (From) | 01/01/2000      |
+      | Type/Sub-Type          | AML             |
       | Active/Inactive        | Active          |
       | Status                 | <Status Before> |
-      | Type/Sub-Type          | AML             |
       | Alert Source           | SM              |
     And I select "1" unlocked alerts on All Alerts screen
     And I note down selected Alerts IDs on All Alerts screen
@@ -468,6 +494,13 @@ Feature: 22 All Alerts Screen
       | AML Investigator | New           | Linked       |
       | AML Investigator | Triage        | Linked       |
       | AML Investigator | Escalated     | Linked       |
+
+  @EBE000320-1036
+    Examples:
+      | User Role      | Status Before | Status After |
+      | AML Supervisor | New           | Linked       |
+      | AML Supervisor | Triage        | Linked       |
+      | AML Supervisor | Escalated     | Linked       |
 
   @ignore
   @22-16
@@ -572,9 +605,9 @@ Feature: 22 All Alerts Screen
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value           |
       | Created Between (From) | 01/01/2018      |
+      | Type/Sub-Type          | <Type/Sub-Type> |
       | Active/Inactive        | Active          |
       | Status                 | <Status Before> |
-      | Type/Sub-Type          | <Type/Sub-Type> |
       | Alert Source           | <Source>        |
     And I select Assign to me option for an unlocked alert on All Alerts screen
     Then I assert that I see that "<User Name>" is displayed in Assigned To field on Alert Details screen
@@ -597,6 +630,12 @@ Feature: 22 All Alerts Screen
       | User Role        | User Name                 | View | Type/Sub-Type | Status Before | Source | Status After |
       | AML Investigator | aml_investigator lastname |      | AML           | New           | SM     | Triage       |
       | AML Investigator | aml_investigator lastname |      | AML           | Escalated     | SM     | Escalated    |
+
+  @EBE000320-1036
+    Examples:
+      | User Role      | User Name                 | View | Type/Sub-Type | Status Before | Source | Status After |
+      | AML Supervisor | aml_investigator lastname |      | AML           | New           | SM     | Triage       |
+      | AML Supervisor | aml_investigator lastname |      | AML           | Escalated     | SM     | Escalated    |
 
   @ignore
   @22-19
@@ -937,6 +976,13 @@ Feature: 22 All Alerts Screen
       | L3 Information Received | Fraud     | Watch List Manager Fraud     |
       | L3 Pending              | Fraud     | Watch List Manager Fraud     |
       | L3 Review Requested     | Fraud     | Watch List Manager Fraud     |
+
+      | L3 Awaiting Advice      | Sanctions | Watch List Manager           |
+      | L3 Advice Received      | Sanctions | Watch List Manager           |
+      | L3 Awaiting Information | Sanctions | Watch List Manager           |
+      | L3 Information Received | Sanctions | Watch List Manager           |
+      | L3 Pending              | Sanctions | Watch List Manager           |
+      | L3 Review Requested     | Sanctions | Watch List Manager           |
 
       | L3 Awaiting Advice      | Fraud     | Watch List Manager           |
       | L3 Advice Received      | Fraud     | Watch List Manager           |
@@ -1462,7 +1508,7 @@ Feature: 22 All Alerts Screen
     And I log out
 
   @ignore
-  @22-28
+  @22-29
   @WLM
   @Screens
   @Positive
@@ -1471,14 +1517,14 @@ Feature: 22 All Alerts Screen
   @WLM
   @P2
   @EBE000320-1277
-  Scenario Outline: Verify that alert can be found with <Check> detection check on All Alerts screen
+  Scenario Outline: 22-29 Verify that alert can be found with <Check> detection check on All Alerts screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I provide and submit a search criteria on All Alerts screen:
-      | field       | value        |
-      | Data Source | SWIFT_MX     |
-      | Check       | <Check Name> |
+      | field           | value        |
+      | Data Source     | SWIFT_MX     |
+      | Detection Check | <Check Name> |
     Then I assert that I see at least one alert in Matching Alerts section on All Alerts screen
     And I am on Main Menu
     And I log out
@@ -1486,3 +1532,75 @@ Feature: 22 All Alerts Screen
       | Check Name                                              |
       | Creditor Agent BIC against Global Sanctions Entity BIC6 |
       | Original Debtor Account against Global Fraud BBAN       |
+
+  @ignore
+  @22-30
+  @P2
+  @Permissions
+  @Screens
+  @Visibility
+  @Negative
+  @EBE000320-2288
+  Scenario Outline: 22-30 Verify that <User role> does not see CPL data-source in the "Data Source" dropdown on All Alerts screen
+    When I log into NetReveal as "<User role>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "<View>"
+    Then I assert that I can't see following values in data source dropdown on All Alerts screen:
+      | CPL data-source |
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | User role                    | View               |
+      | QA_L1_Investigator           | Watch List Manager |
+      | QA_L1_Trainee                | Watch List Manager |
+      | QA_L2_Investigator           | Watch List Manager |
+      | QA_L2_Trainee                | Watch List Manager |
+      | QA_L3_Sanctions_Investigator | Watch List Manager |
+      | QA_L3_Fraud_Investigator     | Watch List Manager |
+      | QA_L3_Sanctions_Trainee      | Watch List Manager |
+      | QA_L3_Fraud_Trainee          | Watch List Manager |
+      | CPL Requestor                | Watch List Manager |
+
+  @ignore
+  @22-31
+  @P2
+  @Permissions
+  @Positive
+  @EBE000320-2288
+  Scenario Outline: 22-31 Verify that a user with the CPL Requestor role can access the "All Alerts" screen and search for <Status> alerts
+    When I log into NetReveal as "CPL Requestor"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value             |
+      | Created Between (From) | 01/01/2018        |
+      | Type/Sub-Type          | WLM               |
+      | Active/Inactive        | <Active/Inactive> |
+      | Status                 | <Status>          |
+    Then I assert that I see at least one alert in Matching Alerts section on All Alerts screen
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | Active/Inactive | Status                  |
+      | Active          | L1 New                  |
+      | Active          | L1 Review Requested     |
+      | Active          | L2 Pending              |
+      | Active          | L2 Awaiting Information |
+      | Active          | L2 Information Received |
+      | Active          | L2 Review Requested     |
+      | Active          | L3 Pending              |
+      | Active          | L3 Review Requested     |
+      | Active          | L3 Awaiting Information |
+      | Active          | L3 Information Received |
+      | Active          | L3 Awaiting Advice      |
+      | Active          | L3 Advice Received      |
+      | Inactive        | L1 Released             |
+      | Inactive        | L2 Released             |
+      | Inactive        | L3 Released             |
+      | Inactive        | L3 Cancelled            |
+      | Inactive        | L3 Frozen               |
+      | Inactive        | L3 Seized               |
