@@ -178,9 +178,9 @@ Feature: 20 Alert Details Screen
       | AML Investigator | Escalated     | Linked       | [AUTOTEST] amlCase3 | [AUTOTEST] amlCase3 |
   @EBE000320-1036
     Examples:
-      | User Role       | Status Before | Status After | CaseName            | CaseDescription     |
-      | AML Supervisor  | New           | Linked       | [AUTOTEST] amlCase1 | [AUTOTEST] amlCase1 |
-      | AML Supervisor  | Triage        | Linked       | [AUTOTEST] amlCase2 | [AUTOTEST] amlCase2 |
+      | User Role      | Status Before | Status After | CaseName            | CaseDescription     |
+      | AML Supervisor | New           | Linked       | [AUTOTEST] amlCase1 | [AUTOTEST] amlCase1 |
+      | AML Supervisor | Triage        | Linked       | [AUTOTEST] amlCase2 | [AUTOTEST] amlCase2 |
       | AML Supervisor | Escalated     | Linked       | [AUTOTEST] amlCase3 | [AUTOTEST] amlCase3 |
 
   @ignore
@@ -3077,39 +3077,32 @@ Feature: 20 Alert Details Screen
   @Functional
   @Positive
   @EBE000320-1629
+  @EBE000320-2713Regression
   Scenario: 20-57 Verify that Parsed Fields section contains data table on WLM SEPA Alert Details screen
-    When I log into NetReveal as "admin"
+    When I send "SEPA_TRANSFORMERS_Adress_001_I.xml" file from SVN to queue "GPE2FACP.SCT.SCREENING.REQ.QL"
+    And I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value               |
-      | Created Between (From) | 01/01/2018          |
-      | Data Source            | SWIFT_MX            |
-      | Type/Sub-Type          | WLM                 |
-      | Message ID             | 353z-MsgFieldsIN#p4 |
+      | field                  | value                          |
+      | Created Between (From) | 01/01/2018                     |
+      | Data Source            | SWIFT_MX                       |
+      | Type/Sub-Type          | WLM                            |
+      | Message ID             | SEPA_TRANSFORMERS_Adress_001_I |
     And I open the first not locked alert from the search results list on All Alerts screen
     Then I assert that I can see "Parsed Fields" tab on Alert Details screen
     When I click on tab with label: "Parsed Fields"
     Then I assert that following fields are visible in Parsed Fields section on WLM SEPA Alert Details screen:
       | transaction_identification          |
-      | currency                            |
-      | amount                              |
       | creditor_name                       |
       | creditor_address_line               |
       | creditor_account                    |
       | creditor_agent_bic                  |
-      | debtor_name                         |
       | debtor_address_line                 |
-      | debtor_bic                          |
-      | debtor_bicorbei                     |
-      | debtor_account                      |
       | debtor_agent_bic                    |
       | remittance_information_unstructured |
-      | ultimate_debtor_name                |
       | ultimate_creditor_name              |
-      | value_date                          |
-      | category_purpose_code               |
     And I am on Main Menu
     And I log out
 
@@ -3122,6 +3115,7 @@ Feature: 20 Alert Details Screen
   @Functional
   @Positive
   @EBE000320-1629
+  @EBE000320-2713Regression
   Scenario: 20-58 Verify that Complete SEPA Message section contains a message in XML format on WLM SEPA Alert Details screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -3131,6 +3125,7 @@ Feature: 20 Alert Details Screen
       | field                  | value      |
       | Created Between (From) | 01/01/2000 |
       | Type/Sub-Type          | WLM        |
+      | Source                 | Real Time  |
       | Data Source            | SWIFT_MX   |
       | Active/Inactive        | Active     |
     And I open the first not locked alert from the search results list on All Alerts screen
@@ -3158,6 +3153,7 @@ Feature: 20 Alert Details Screen
       | field                  | value      |
       | Created Between (From) | 01/01/2000 |
       | Type/Sub-Type          | WLM        |
+      | Source                 | Real Time  |
       | Data Source            | SWIFT_MX   |
       | Active/Inactive        | Active     |
     And I open the first not locked alert from the search results list on All Alerts screen
@@ -3187,35 +3183,38 @@ Feature: 20 Alert Details Screen
       | field                  | value             |
       | Created Between (From) | 01/01/2000        |
       | Type/Sub-Type          | WLM               |
+      | Source                 | <Source>          |
       | Data Source            | SWIFT_MX          |
       | Active/Inactive        | <Active/Inactive> |
       | Status                 | <Status>          |
     And I open the first not locked alert from the search results list on All Alerts screen
-    Then I assert that bottom Key Actions section is the same as primary Key Actions section on WLM SEPA Alert Details screen
+    Then I assert that 'Parsed Fields' section is displayed by default on WLM SEPA Alert Details screen
+    And I assert that bottom Key Actions section is the same as primary Key Actions section on WLM SEPA Alert Details screen
     And I am on Main Menu
     And I log out
 
   @EBE000320-1629
+  @EBE000320-2713
     Examples:
-      | Active/Inactive | Status                  |
-      | Active          | L1 New                  |
-      | Active          | L1 Review Requested     |
-      | Active          | L2 Pending              |
-      | Active          | L2 Awaiting Information |
-      | Active          | L2 Information Received |
-      | Active          | L2 Review Requested     |
-      | Active          | L3 Pending              |
-      | Active          | L3 Review Requested     |
-      | Active          | L3 Awaiting Information |
-      | Active          | L3 Information Received |
-      | Active          | L3 Awaiting Advice      |
-      | Active          | L3 Advice Received      |
-      | Inactive        | L1 Released             |
-      | Inactive        | L2 Released             |
-      | Inactive        | L3 Released             |
-      | Inactive        | L3 Cancelled            |
-      | Inactive        | L3 Frozen               |
-      | Inactive        | L3 Seized               |
+      | Active/Inactive | Status                  | Source    |
+      | Active          | L1 New                  | Real Time |
+      | Active          | L1 Review Requested     | Real Time |
+      | Active          | L2 Pending              | Real Time |
+      | Active          | L2 Awaiting Information | Real Time |
+      | Active          | L2 Information Received | Real Time |
+      | Active          | L2 Review Requested     | Real Time |
+      | Active          | L3 Pending              | Real Time |
+      | Active          | L3 Review Requested     | Real Time |
+      | Active          | L3 Awaiting Information | Real Time |
+      | Active          | L3 Information Received | Real Time |
+      | Active          | L3 Awaiting Advice      | Real Time |
+      | Active          | L3 Advice Received      | Real Time |
+      | Inactive        | L1 Released             | Real Time |
+      | Inactive        | L2 Released             | Real Time |
+      | Inactive        | L3 Released             | Real Time |
+      | Inactive        | L3 Cancelled            | Real Time |
+      | Inactive        | L3 Frozen               | Real Time |
+      | Inactive        | L3 Seized               | Real Time |
 
   @ignore
   @20-61
@@ -3224,7 +3223,7 @@ Feature: 20 Alert Details Screen
   @Permissions
   @Functional
   @Positive
-  @EBE000320-2288
+  @CPL
   Scenario Outline: 20-61 Verify that logged user with <User Role> role can add alert to CPL via workflow action on alert in <Status Before> status on WLM SEPA Alert Details screen
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -3254,9 +3253,9 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
+  @EBE000320-2288
     Examples:
       | User Role                                | View                         | Outcome | Action | Status Before           | Comment                        |
-      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Cancel  | Cancel | L3 Pending              | L3 Pending Cancel              |
       | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Cancel  | Cancel | L3 Review Requested     | L3 Review Requested Cancel     |
       | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Cancel  | Cancel | L3 Awaiting Information | L3 Awaiting Information Cancel |
       | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Cancel  | Cancel | L3 Information Received | L3 Information Received Cancel |
@@ -3277,6 +3276,12 @@ Feature: 20 Alert Details Screen
       | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Seize   | Seize  | L3 Information Received | L3 Information Received Seize  |
       | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Seize   | Seize  | L3 Advice Received      | L3 Advice Received Seize       |
 
+  @EBE000320-2288
+  @EBE000320-2873Regression
+    Examples:
+      | User Role                                | View                         | Outcome | Action | Status Before | Comment           |
+      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Cancel  | Cancel | L3 Pending    | L3 Pending Cancel |
+
   @ignore
   @20-62
   @P2
@@ -3285,16 +3290,20 @@ Feature: 20 Alert Details Screen
   @Functional
   @Positive
   @EBE000320-2288
+  @CPL
   Scenario Outline: 20-62 Verify that Originally blocked payment section is displayed properly for CPL alerts on WLM SEPA Alert Details screen
     Given I have file "<Request message>" available in SVN
-    When I log into NetReveal as "admin"
+    When I log into NetReveal as "L3 Sanction Investigator + CPL Requestor"
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Add Payment to CPL"
-    And I insert request message from "<Request message>" file into message box on Add Payment to CPL screen
+    And I insert request message from SVN "<Request message>" file into message box on Add Payment to CPL screen
     And I insert "<Requestor's comment>" into comment box on Add Payment to CPL screen
     And I click on "Submit" button on Add Payment to CPL screen
     Then I assert that I do not see any error or warning message
     When I am on Main Menu
+    And I log out
+    And I log into NetReveal as "admin"
+    And I am on Main Menu
     And I open menu item: "Watchlist Manager->CPL Requests"
     And I search for requests with "New" status on CPL Requests screen
     And I filter results by "Comment" column with "<Requestor's comment>" value
