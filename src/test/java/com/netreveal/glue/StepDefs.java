@@ -4889,4 +4889,28 @@ public class StepDefs {
         }
         assertThat(Queries.hasTheTransactionGeneratedAnAlert(txnId)).isFalse();
     }
+
+    @When("^I search for alerts from last \"(.*)\" days on MIS Report: Transaction Filtering screen$")
+    public void iSearchForAlertsFromLastDaysOnMISReportTransactionFilteringScreen(int numberOfDays)
+            throws ParseException {
+        transactionFilteringMISPage = TransactionFilteringMISPage.initTransactionFilteringMISPage();
+        transactionFilteringMISPage.setAlertDateFieldToFetchDataFromLastDaysAndSubmit(numberOfDays);
+    }
+
+    @Then("^I assert that values from following columns do not contain \"(.*)\" on MIS Report: Transaction Filtering "
+            + "screen$")
+    public void iAssertThatValuesFromFollowingColumnsDoNotContainOnMISReportTransactionFilteringScreen(
+            String expression, DataTable dataTable) {
+        List<String> columns = dataTable.asList(String.class);
+        transactionFilteringMISPage = TransactionFilteringMISPage.initTransactionFilteringMISPage();
+        SoftAssert sa = new SoftAssert();
+        for (String column : columns) {
+            List<String> values = transactionFilteringMISPage.getValuesFromColumn(column);
+            System.out.println(values);
+            for (String value : values) {
+                sa.assertFalse(value.contains(expression));
+            }
+        }
+        sa.assertAll();
+    }
 }

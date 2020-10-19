@@ -1,4 +1,5 @@
-#mvn clean verify -Dtags="@23" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@23" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123
+
 
 @23
 @DashboardsMenuItem
@@ -29,5 +30,19 @@ Feature: 23 Dashboards menu item
     And I log out
 
     Examples:
-      | User                                          |
-      | WLM Real-Time L1 Supervisor                   |
+      | User                        |
+      | WLM Real-Time L1 Supervisor |
+
+  @23-4
+  @EBE000320-2522
+  Scenario: 23-4 Verify that the values in the Transaction Id, No. of Matches and Message Id columns do not contain ".00"
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Dashboards->Transaction Filtering MIS"
+    And I search for alerts from last "1" days on MIS Report: Transaction Filtering screen
+    Then I assert that values from following columns do not contain ".00" on MIS Report: Transaction Filtering screen
+      | Transaction Id |
+      | No. of Matches |
+      | Message Id     |
+    And I am on Main Menu
+    And I log out
