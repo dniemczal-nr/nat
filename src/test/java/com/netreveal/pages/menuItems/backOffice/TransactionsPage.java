@@ -17,7 +17,7 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
     @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
     private WebElement searchButton;
 
-    @FindBy(xpath = "(//td[contains(@class,'check')]/input[contains(@type,'checkbox')])[1]")
+    @FindBy(xpath = "(//td[contains(@class,'check')]/label)[1]")
     private WebElement firstAvailableCheckbox;
 
     @FindBy(xpath = "(//td[contains(@class,'TXN_NUM')]/a)[1]")

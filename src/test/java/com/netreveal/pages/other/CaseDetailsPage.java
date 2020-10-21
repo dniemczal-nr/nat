@@ -3,6 +3,7 @@ package com.netreveal.pages.other;
 import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 
 import java.io.File;
@@ -26,6 +27,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     @FindBy(xpath = "//span[contains(@class,'AssignedTo')]/input")
     private WebElement assignedTo;
+
+    @FindBy(xpath = "//img[@src='/netreveal/imgs/AssociatedPartyAdd.png']")
+    private WebElement addAssociatedPartyHover;
 
     @FindBy(xpath = "//input[contains(@name,'CURRENT_CASE_IDENTIFIER')]")
     private WebElement caseIdentifier;
@@ -117,11 +121,19 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//img[contains(@alt,'Link another case to this case')]")
     private WebElement linkCaseToCaseArrow;
 
-    @FindBy(xpath = "//a[contains(@id,'LinkNewParty')]/img")
+    @FindBy(xpath = "//span[a/span/img[@src='/netreveal/imgs/CreateItem.png']]"
+            + "/following-sibling::ul//a[@title='Create Personal Associated Party']/span")
     private WebElement plusIconArrow;
 
-    @FindBy(xpath = "//a[contains(@id,'LinkAssocPartyButton')]/img")
-    private WebElement personIconAddAssoPartyArrow;
+    @FindBy(xpath = "//img[@title=\"EIM_CaseAssocParties_LinkNewParty\"]")
+    private WebElement plusIconHover;
+
+    @FindBy(xpath = "//img[@src=\"/netreveal/imgs/People.png\"]")
+    private WebElement subjectsHover;
+
+    @FindBy(xpath = "//span[a/span/img[@src='/netreveal/imgs/AssociatedPartyAdd.png']]"
+            + "/following-sibling::ul//a[@title='Create Personal Associated Party']")
+    private WebElement addAssoParty;
 
     @FindBy(xpath = "//a[contains(@title,'Link Customer To Case')]/span/img")
     private WebElement linkCustomerToCaseArrow;
@@ -138,7 +150,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//a[contains(@title,'Select View')]/img")
     private WebElement selectTransactionViewArrow;
 
-    @FindBy(xpath = "(//td/input[contains(@type,'checkbox')])[1]")
+    @FindBy(xpath = "(//td[@class=\" check\"]/label)[1]")
     private WebElement firstCheckbox;
 
     @FindBy(xpath = "//span[contains(@class,'AssignedTo')]")
@@ -581,7 +593,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         if (user.equals("admin")) {
             user = "admin lastname";
         }
-        String path = "//span[contains(@class,'AssignedTo')][contains(text(),'" + user + "')]";
+        String path = "//span[label[contains(text(),\"Assigned To\")]]"
+                + "/following-sibling::span/span[contains(text(),'" + user + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -658,12 +671,20 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void navigateToSpecifiedTabInSubjectsTab(String tabName) {
-        String path = "//a[contains(@id,'tab')][contains(text(),'" + tabName + "')]";
+        Actions action = new Actions(driver);
+        action.moveToElement(subjectsHover)
+                .build()
+                .perform();
+        String path = "//span[contains(text(),'" + tabName + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
     public void clickPlusIconToAddAssociatedParty(String option) {
         String path = "//span[contains(@id,'LinkNewParty')][contains(text(),'" + option + "')]";
+        Actions action = new Actions(driver);
+        action.moveToElement(plusIconHover)
+                .build()
+                .perform();
         waits.waitForElementToBeClickableAndClick(plusIconArrow);
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
@@ -692,9 +713,11 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void clickPersonIconToAddAssociatedParty(String option) {
-        String path = "//span[contains(@id,'LinkAssocPartyButton')][contains(text(),'" + option + "')]";
-        waits.waitForElementToBeClickableAndClick(personIconAddAssoPartyArrow);
-        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+        Actions action = new Actions(driver);
+        action.moveToElement(addAssociatedPartyHover)
+                .build()
+                .perform();
+        waits.waitForElementToBeClickableAndClick(addAssoParty);
     }
 
     public void navigateToTabInCaseDetailsTab(String tabName) {

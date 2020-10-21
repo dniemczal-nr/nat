@@ -2,6 +2,7 @@ package com.netreveal.pages.other;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
@@ -475,13 +476,16 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
 
     public boolean isRememberedCaseNamePresent() {
         String caseName = scenarioDataContainer.getValue("caseName");
+        System.out.println(caseName);
         if (caseName.length() > 25) {
             String displayedCaseName = caseName.substring(0, 25);
             String path = "//td[contains(@class,'CASE_NAME')]/a[contains(text(),'" + displayedCaseName + "')]";
+            System.out.println(path);
             waits.waitForElementVisibility(firstEntityRow);
             return utils.isElementPresent(By.xpath(path));
         } else {
             String path = "//td[contains(@class,'CASE_NAME')]/a[contains(text(),'" + caseName + "')]";
+            System.out.println(path);
             waits.waitForElementVisibility(firstEntityRow);
             return utils.isElementPresent(By.xpath(path));
         }
@@ -495,7 +499,8 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
 
     public void clickLinkCustomerToNewCaseButton() {
         waits.waitForElementToBeClickable(linkCustomerToNewCaseButton);
-        linkCustomerToNewCaseButton.click();
+        JavascriptExecutor executor = (JavascriptExecutor)driver;
+        executor.executeScript("arguments[0].click();", linkCustomerToNewCaseButton);
     }
 
     public void fillRequiredToCreateNewCaseFields() {

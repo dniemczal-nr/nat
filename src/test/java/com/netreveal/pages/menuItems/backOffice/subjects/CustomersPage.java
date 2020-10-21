@@ -61,7 +61,7 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     @FindBy(xpath = "(//td[contains(@class,'CUSTOMER_NAME')]/a)[1]")
     private WebElement firstCustomerName;
 
-    @FindBy(xpath = "(//td[contains(@class,'check')]/input[contains(@type,'checkbox')])[1]")
+    @FindBy(xpath = "(//td[contains(@class,'check')]/label)[1]")
     private WebElement firstCheckboxButton;
 
     @FindBy(xpath = "//span[contains(@id,'CustomerSearchCreateNewAlert')]/img")
