@@ -186,7 +186,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("^I click on tab with label: \"(.*)\"$")
     public void iClickOnTabWithLabel(String label) {
-        String xpath = ".//ul[@class='tabs multipleTabs']/li//a[text()='" + label + "']";
+        String xpath = ".//a[contains(@id, 'tab')][contains(text(),'" + label + "')]";
         waits.waitForElementVisibility(By.xpath(xpath));
         driver.findElement(By.xpath(xpath)).click();
     }
@@ -503,6 +503,18 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @Then("^I assert that \"(.*)\" button is enabled and is displayed on Common NetReveal screen$")
     public void iAssertThatButtonIsEnabledAndIsDisplayedOnCommonNetRevealScreen(String label) {
         assertThat(utils.isButtonEnabledAndDisplayed(label)).isTrue();
+    }
+
+    @Then("^I assert that \"(.*)\" column is present on Common NetReveal screen$")
+    public void iAssertThatColumnIsPresentOnCommonNetRevealScreen(String columnName) {
+        By xpath = By.xpath("//div[@class = 'DataTables_sort_wrapper'][text() = '" + columnName + "']");
+        assertThat(utils.isElementPresent(xpath)).isTrue();
+    }
+
+    @Then("^I assert that \"(.*)\" column is not present on Common NetReveal screen$")
+    public void iAssertThatColumnIsNotPresentOnCommonNetRevealScreen(String columnName) {
+        By xpath = By.xpath("//div[@class = 'DataTables_sort_wrapper'][text() = '" + columnName + "']");
+        assertThat(utils.isElementPresent(xpath)).isFalse();
     }
 
     @Then("^I assert that I see following error or warning message on Common NetReveal screen:$")

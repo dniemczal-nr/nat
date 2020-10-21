@@ -586,7 +586,7 @@ Feature: 60 Group Details Screen
   @Functional
   @NetReveal
   @P2
-  Scenario Outline: 60-14 Verify that SEPA R1 admin related groups groups contains all required roles
+  Scenario Outline: 60-14 Verify that SEPA R1 admin related groups contains all required roles
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Administration->Authentication->Groups"
@@ -612,3 +612,44 @@ Feature: 60 Group Details Screen
       | WLM Screening Administrator           | WLM Screening Administrator           | WLM    | Nordea Group         |
       | WLM Alert Investigation Administrator | WLM Alert Investigation Administrator | WLM    | Nordea Group         |
       | WLM User Administrator                | WLM User Administrator                | WLM    | Nordea Group         |
+
+  @ignore
+  @60-15
+  @BasePlat
+  @Groups
+  @Roles
+  @Positive
+  @Functional
+  @NetReveal
+  @P2
+  @EBE000320-2654
+  Scenario: 60-15 Verify that the FACP Applications Support group contains all required roles
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Administration->Authentication->Groups"
+    And I select a group with name: "FACP Applications Support" on the Groups screen
+    Then I assert that the following roles are present in the Roles tab on the Group Details screen:
+      | Role                                   | Domain    | Organization Unit      |
+      | WLM Reporting Role                     | WLM       | Nordea Group           |
+      | WLM Reporting Administrator            | WLM       | Nordea Group           |
+      | Scenario Manager Lists - Denmark       | AML       | Nordea Bank Denmark    |
+      | Scenario Manager Lists - Estonia       | AML       | Nordea Bank Estonia    |
+      | Scenario Manager Lists - Finland       | AML       | Nordea Bank Finland    |
+      | Scenario Manager Lists - Frankfurt     | AML       | Nordea Bank Frankfurt  |
+      | Scenario Manager Lists - Poland        | AML       | Nordea Bank Poland     |
+      | Scenario Manager Lists - Luxembourg    | AML       | Nordea Bank Luxembourg |
+      | Scenario Manager Lists - London        | AML       | Nordea Bank London     |
+      | Scenario Manager Lists - Norway        | AML       | Nordea Bank Norway     |
+      | Scenario Manager Lists - Shanghai      | AML       | Nordea Bank Shanghai   |
+      | Scenario Manager Lists - Singapore     | AML       | Nordea Bank Singapore  |
+      | Scenario Manager Lists - Sweden        | AML       | Nordea Bank Sweden     |
+      | Command And Control Administrator      | Top Level | Nordea Group           |
+      | Command And Control Report Builder     | Top Level | Nordea Group           |
+      | User Administration                    | Top Level | Nordea Group           |
+      | System Administration                  | Top Level | Nordea Group           |
+      | AML Scenario Manager                   | AML       | Nordea Group           |
+      | WLM Supervisor                         | WLM       | Nordea Group           |
+      | WLM Administration                     | WLM       | Nordea Group           |
+      | Enterprise Investigation Administrator | Top Level | Nordea Group           |
+    And I am on Main Menu
+    And I log out
