@@ -1,11 +1,11 @@
-#mvn clean verify -Dtags="@88" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
-#mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@88" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.247
+#mvn clean verify -Dtags="@89" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
+#mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@89" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.247
 
 @EBE000320-2548
 @ignore
 @NetReveal
 @P2
-@88
+@89
 @EBE000320-2651
 
 Feature: Verify that match data is displayed correctly in the All Matches Section of Message Details tab for Location ISO checks
@@ -13,12 +13,12 @@ Feature: Verify that match data is displayed correctly in the All Matches Sectio
   Background:
     Given I open NetReveal Environment
 
-  @88-1-helper
+  @89-1-helper
   Scenario: Send message from SVN
     Given I have file "EBE000320-2548.xml" available in SVN
     When I send "EBE000320-2548.xml" file from SVN to queue "GPE2FACP.SCT.SCREENING.REQ.QL"
 
-  @88-1
+  @89-1
   Scenario Outline: Verify that match data is displayed correctly in the All Matches Section of Message Details tab for Location ISO checks
     When I log into NetReveal as "qa_tasks_l1_supervisor_2"
     And I am on Main Menu
