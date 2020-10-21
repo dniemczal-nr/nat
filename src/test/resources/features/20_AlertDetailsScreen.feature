@@ -3697,7 +3697,6 @@ Feature: 20 Alert Details Screen
       | Freeze                          | TSS L3 Sanction Investigator NO group | L3 Pending | VALID_L3-P_SANC-2_NO_04  | Sanctions: Pass - False Positive, Sanctions: Pass - No US Nexus | Sanctions: Freeze   | NORDWLM012 - Action cannot be performed because none of Matches have the 'Freeze' Outcome added.              | 2 Sanctions |
       | Seize                           | TSS L3 Fraud Investigator NO group    | L3 Pending | VALID_L3-P_FRAUD-2_NO_01 | Fraud: Pass - False Positive, Fraud: Cancel - Fraud Concern     | Fraud: Seize        | NORDWLM013 - Action cannot be performed because none of Matches have the 'Seize' Outcome added.               | 2 Fraud     |
 
-
   @ignore
   @20-73
   @P2
@@ -3862,9 +3861,9 @@ Feature: 20 Alert Details Screen
     And I perform the "<1st Inv Action>" key action on the WLM SEPA RT Alert Details screen
     And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
     Then I assert that the alert workflow status is "<Final Status>" on the WLM SEPA RT Alert Details screen
-    And I am on Main Menu
+    When I am on Main Menu
     And I log out
-    When I log into NetReveal as "<2nd Investigator>"
+    And I log into NetReveal as "<2nd Investigator>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
@@ -4062,9 +4061,9 @@ Feature: 20 Alert Details Screen
     And I perform the "Escalate" key action on the WLM SEPA RT Alert Details screen
     And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
     Then I assert that the alert workflow status is "L2 Pending" on the WLM SEPA RT Alert Details screen
-    And I am on Main Menu
+    When I am on Main Menu
     And I log out
-    When I log into NetReveal as "TSS L2 Investigator NO group"
+    And I log into NetReveal as "TSS L2 Investigator NO group"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
@@ -4108,9 +4107,9 @@ Feature: 20 Alert Details Screen
     And I perform the "Escalate" key action on the WLM SEPA RT Alert Details screen
     And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
     Then I assert that the alert workflow status is "L3 Pending" on the WLM SEPA RT Alert Details screen
-    And I am on Main Menu
+    When I am on Main Menu
     And I log out
-    When I log into NetReveal as "TSS L3 Sanction Investigator NO group"
+    And I log into NetReveal as "TSS L3 Sanction Investigator NO group"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
@@ -4155,9 +4154,9 @@ Feature: 20 Alert Details Screen
     And I perform the "Escalate" key action on the WLM SEPA RT Alert Details screen
     And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
     Then I assert that the alert workflow status is "L2 Pending" on the WLM SEPA RT Alert Details screen
-    And I am on Main Menu
+    When I am on Main Menu
     And I log out
-    When I log into NetReveal as "TSS L2 Investigator NO group"
+    And I log into NetReveal as "TSS L2 Investigator NO group"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
@@ -4171,9 +4170,9 @@ Feature: 20 Alert Details Screen
     And I perform the "Escalate" key action on the WLM SEPA RT Alert Details screen
     And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
     Then I assert that the alert workflow status is "L3 Pending" on the WLM SEPA RT Alert Details screen
-    And I am on Main Menu
+    When I am on Main Menu
     And I log out
-    When I log into NetReveal as "TSS L3 Sanction Investigator NO group"
+    And I log into NetReveal as "TSS L3 Sanction Investigator NO group"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
@@ -4218,9 +4217,9 @@ Feature: 20 Alert Details Screen
     And I perform the "Escalate" key action on the WLM SEPA RT Alert Details screen
     And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
     Then I assert that the alert workflow status is "L2 Pending" on the WLM SEPA RT Alert Details screen
-    And I am on Main Menu
+    When I am on Main Menu
     And I log out
-    When I log into NetReveal as "TSS L2 Investigator NO group"
+    And I log into NetReveal as "TSS L2 Investigator NO group"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
@@ -4266,9 +4265,9 @@ Feature: 20 Alert Details Screen
     And I perform the "Escalate" key action on the WLM SEPA RT Alert Details screen
     And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
     Then I assert that the alert workflow status is "L2 Pending" on the WLM SEPA RT Alert Details screen
-    And I am on Main Menu
+    When I am on Main Menu
     And I log out
-    When I log into NetReveal as "TSS L2 Investigator NO group"
+    And I log into NetReveal as "TSS L2 Investigator NO group"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
@@ -4283,9 +4282,9 @@ Feature: 20 Alert Details Screen
     And I perform the "Escalate" key action on the WLM SEPA RT Alert Details screen
     And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
     Then I assert that the alert workflow status is "L3 Pending" on the WLM SEPA RT Alert Details screen
-    And I am on Main Menu
+    When I am on Main Menu
     And I log out
-    When I log into NetReveal as "TSS L3 Sanction Investigator NO group"
+    And I log into NetReveal as "TSS L3 Sanction Investigator NO group"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
