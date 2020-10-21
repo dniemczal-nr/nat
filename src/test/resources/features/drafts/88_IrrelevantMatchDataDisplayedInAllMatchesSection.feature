@@ -32,6 +32,7 @@ Feature: Verify that match data is displayed correctly in the All Matches Sectio
     And I assert that following data is in All Matches section on Alert Details screen:
       | Check Name   | Match Data   |
       | <Check Name> | <Match Data> |
+    And I don't see a match in All Matches section with Check Name "<Check Name>" that Match Data column contains "<Msg Id>" on Alert Details screen
     And I am on Main Menu
     And I log out
 
@@ -39,4 +40,4 @@ Feature: Verify that match data is displayed correctly in the All Matches Sectio
     Examples:
       | Msg Id              | Check Name                                       | Match Data                                                                                             |
       | EBE000320-2548#01#1 | Ultimate Creditor Country against Location ISO   | currency = USD Restrictive Exact Match USD ultimate_creditor_country = CU Restrictive Exact Match CU   |
-#      | EBE000320-2548#01#1 | Remittance Invoicer Country against Location ISO | currency = USD Restrictive Exact Match USD remittance_invoicer_country = CU Restrictive Exact Match CU |
+      | EBE000320-2548#01#1 | Remittance Invoicer Country against Location ISO | currency = USD Restrictive Exact Match USD remittance_invoicer_country = CU Restrictive Exact Match CU |
