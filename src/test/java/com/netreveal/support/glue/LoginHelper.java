@@ -210,53 +210,53 @@ public class LoginHelper {
             case "cpl administrator":
                 loginPage.loginToNetReveal("QA_cpl_administrator");
                 break;
-            case "tss l1 investigator ee group":
-                loginPage.loginToNetReveal(Config.getUserDataTssL1InvestigatorEeGroupUsername());
+            case "tss l1 investigator no group":
+                loginPage.loginToNetReveal(Config.getUserDataTssL1InvestigatorNoGroupUsername());
                 break;
-            case "tss l1 investigator ee group rr":
-                loginPage.loginToNetReveal(Config.getUserDataTssL1InvestigatorEeGroupRrUsername());
+            case "tss l1 investigator no group rr":
+                loginPage.loginToNetReveal(Config.getUserDataTssL1InvestigatorNoGroupRrUsername());
                 break;
-            case "tss l1 trainee ee group":
-                loginPage.loginToNetReveal(Config.getUserDataTssL1TraineeEeGroupUsername());
+            case "tss l1 trainee no group":
+                loginPage.loginToNetReveal(Config.getUserDataTssL1TraineeNoGroupUsername());
                 break;
-            case "tss l1 trainee ee group rr":
-                loginPage.loginToNetReveal(Config.getUserDataTssL1TraineeEeGroupRrUsername());
+            case "tss l1 trainee no group rr":
+                loginPage.loginToNetReveal(Config.getUserDataTssL1TraineeNoGroupRrUsername());
                 break;
-            case "tss l2 investigator ee group":
-                loginPage.loginToNetReveal(Config.getUserDataTssL2InvestigatorEeGroupUsername());
+            case "tss l2 investigator no group":
+                loginPage.loginToNetReveal(Config.getUserDataTssL2InvestigatorNoGroupUsername());
                 break;
-            case "sepa l2 investigator ee group rr":
-                loginPage.loginToNetReveal(Config.getUserDataTssL2InvestigatorEeGroupRrUsername());
+            case "sepa l2 investigator no group rr":
+                loginPage.loginToNetReveal(Config.getUserDataTssL2InvestigatorNoGroupRrUsername());
                 break;
-            case "tss l2 trainee ee group":
-                loginPage.loginToNetReveal(Config.getUserDataTssL2TraineeEeGroupUsername());
+            case "tss l2 trainee no group":
+                loginPage.loginToNetReveal(Config.getUserDataTssL2TraineeNoGroupUsername());
                 break;
-            case "tss l2 trainee ee group rr":
-                loginPage.loginToNetReveal(Config.getUserDataTssL2TraineeEeGroupRrUsername());
+            case "tss l2 trainee no group rr":
+                loginPage.loginToNetReveal(Config.getUserDataTssL2TraineeNoGroupRrUsername());
                 break;
-            case "tss l3 sanction investigator ee group":
-                loginPage.loginToNetReveal(Config.getUserDataTssL3SanctionInvestigatorEeGroupUsername());
+            case "tss l3 sanction investigator no group":
+                loginPage.loginToNetReveal(Config.getUserDataTssL3SanctionInvestigatorNoGroupUsername());
                 break;
-            case "tss l3 sanction investigator ee group rr":
-                loginPage.loginToNetReveal(Config.getUserDataTssL3SanctionInvestigatorEeGroupRrUsername());
+            case "tss l3 sanction investigator no group rr":
+                loginPage.loginToNetReveal(Config.getUserDataTssL3SanctionInvestigatorNoGroupRrUsername());
                 break;
-            case "tss l3 sanction trainee ee group":
-                loginPage.loginToNetReveal(Config.getUserDataTssL3SanctionTraineeEeGroupUsername());
+            case "tss l3 sanction trainee no group":
+                loginPage.loginToNetReveal(Config.getUserDataTssL3SanctionTraineeNoGroupUsername());
                 break;
-            case "tss l3 sanction trainee ee group rr":
-                loginPage.loginToNetReveal(Config.getUserDataTssL3SanctionTraineeEeGroupRrUsername());
+            case "tss l3 sanction trainee no group rr":
+                loginPage.loginToNetReveal(Config.getUserDataTssL3SanctionTraineeNoGroupRrUsername());
                 break;
-            case "tss l3 fraud investigator ee group":
-                loginPage.loginToNetReveal(Config.getUserDataTssL3FraudInvestigatorEeGroupUsername());
+            case "tss l3 fraud investigator no group":
+                loginPage.loginToNetReveal(Config.getUserDataTssL3FraudInvestigatorNoGroupUsername());
                 break;
-            case "sepa l3 fraud investigator ee group rr":
-                loginPage.loginToNetReveal(Config.getUserDataTssL3FraudInvestigatorEeGroupRrUsername());
+            case "sepa l3 fraud investigator no group rr":
+                loginPage.loginToNetReveal(Config.getUserDataTssL3FraudInvestigatorNoGroupRrUsername());
                 break;
-            case "tss l3 fraud trainee ee group":
-                loginPage.loginToNetReveal(Config.getUserDataTssL3FraudTraineeEeGroupUsername());
+            case "tss l3 fraud trainee no group":
+                loginPage.loginToNetReveal(Config.getUserDataTssL3FraudTraineeNoGroupUsername());
                 break;
-            case "tss l3 fraud trainee ee group rr":
-                loginPage.loginToNetReveal(Config.getUserDataTssL3FraudTraineeEeGroupRrUsername());
+            case "tss l3 fraud trainee no group rr":
+                loginPage.loginToNetReveal(Config.getUserDataTssL3FraudTraineeNoGroupRrUsername());
                 break;
             default:
                 loginPage.loginToNetReveal(userName.toLowerCase());

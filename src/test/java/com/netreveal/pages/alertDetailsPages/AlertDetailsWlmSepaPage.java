@@ -71,20 +71,26 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
     @FindBy(xpath = "//div[contains(@id, 'outerSection') and contains(@id, 'AllMatchesOutcome')]")
     private WebElement outcomeSection;
 
-    @FindBy(xpath = "//div[contains(@id, 'AllMatches') and contains(@id, 'interactiveListTable')]")
+    @FindBy(xpath = "//table[contains(@id,'AllMatches')]/tbody")
     private WebElement allMatchesTable;
-
-    @FindBy(id = "WLM_AllMatchesOutcome_Popup")
-    private WebElement outcomePopup;
 
     @FindBy(xpath = "//textarea[contains(@id,'Outcome_Description')]")
     private WebElement outcomeTextBox;
 
+    @FindBy(xpath = "//span[contains(@id,'AllMatches')][text()='Save']")
+    private WebElement outcomeSaveButton;
+
+    @FindBy(xpath = "//div[contains(@class,'warning')]")
+    private WebElement warning;
+
+    @FindBy(xpath = "//table[contains(@id,\"AuditLog\")]//tbody")
+    private WebElement auditLogTable;
+
+    @FindBy(id = "WLM_AllMatchesOutcome_Popup")
+    private WebElement outcomePopup;
+
     @FindBy(xpath = "//span[contains(@id,\"AllMatches\")][text()=\"Outcome\"]")
     private WebElement outcomeButton;
-
-    @FindBy(xpath = "//span[contains(@id,\"AllMatches\")][text()=\"Save\"]")
-    private WebElement outcomeSaveButton;
 
     @FindBy(xpath = "//div[contains(@id,'outerSection') and contains (@id,'CPL_TransactionRecord')]"
             + "//span[@class='pairRight fieldspan_NORDWLM_CPL_Comment ']")
@@ -286,6 +292,51 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
                 .stream()
                 .map(WebElement::getText)
                 .collect(Collectors.toList());
+    }
+
+    public String getWarningText() {
+        waits.waitForElementVisibility(warning);
+        return warning.getText();
+    }
+
+    public void pickFirstMatchWithGivenWatchlistEntryId(int id) {
+        waits.waitForElementVisibility(allMatchesTable);
+        allMatchesTable.findElement(By.xpath("(.//td[contains(@class,'MATCH_ROW_ID')]/a[text()=" + id + "])[1]"))
+                .click();
+    }
+
+    public void confirmReviewForFirstMatch() {
+        waits.waitForElementVisibility(allMatchesTable);
+        allMatchesTable.findElement(By.xpath("(.//a[contains(text(),'Confirm Review')])[1]")).click();
+    }
+
+    public String getKeyActionsSectionHeader() {
+        waits.waitForElementVisibility(topKeyActionsSection);
+        return getKeyActionsSection().findElement(By.xpath(".//a[contains(@id,'KeyActions_Sepa')]")).getText();
+    }
+
+    public String getActionValueFromLatestAuditLogEntry() {
+        waits.waitForElementVisibility(auditLogTable);
+        return auditLogTable.findElement(By.xpath("//tr[contains(@id,'row0')]/td[contains(@class,'Action')]"
+                + "[not(contains(@class,'Date'))]")).getText();
+    }
+
+    public String getFromStatusValueFromLatestAuditLogEntry() {
+        waits.waitForElementVisibility(auditLogTable);
+        return auditLogTable.findElement(By.xpath("//tr[contains(@id,'row0')]/td[contains(@class,'FromStatus')]"))
+                .getText();
+    }
+
+    public String getToStatusValueFromLatestAuditLogEntry() {
+        waits.waitForElementVisibility(auditLogTable);
+        return auditLogTable.findElement(By.xpath("//tr[contains(@id,'row0')]/td[contains(@class,'ToStatus')]"))
+                .getText();
+    }
+
+    public String getReasonValueFromLatestAuditLogEntry() {
+        waits.waitForElementVisibility(auditLogTable);
+        return auditLogTable.findElement(By.xpath("//tr[contains(@id,'row0')]/td[contains(@class,'Reason')]"))
+                .getText();
     }
 
     public boolean isParsedFieldsSectionDisplayedAndMaximised() {
