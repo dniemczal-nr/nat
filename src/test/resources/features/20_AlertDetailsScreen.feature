@@ -3712,3 +3712,39 @@ Feature: 20 Alert Details Screen
       | EBE000320-2511#001#p8 | Not presented for review - substring match: creditor_name = "<cm>Robert Mugabe</cm> Gabriel Mugabe" matched FACTIVA PFA UID 207763: Robert Mugabe (100.0 %),Not presented for review - substring match: creditor_name = "Robert <cm>Mugabe Gabriel Mugabe</cm>" matched FACTIVA PFA UID 207763: Gabriel Mugabe (100.0 %),Not presented for review - substring match: creditor_name = "<cm>Robert Mugabe</cm> Gabriel Mugabe" matched FACTIVA PFA UID 207763: Robert G Mugabe (92.3 %)                                                                |
       | EBE000320-2511#007#p4 | Not presented for review - duplicate match: creditor_name = "<cm>Sahib Hottak</cm>" matched FACTIVA PFA UID 40691: Sahib Hottak (100.0 %),Not presented for review - duplicate match: ultimate_creditor_name = "<cm>Sahib Hottak</cm>" matched FACTIVA PFA UID 40691: Sahib Hottak (100.0 %)                                                                                                                                                                                                                                                         |
       | EBE000320-2511#004#p3 | Not presented for review - lower percentage match: creditor_name = "<cm>Aleksandr Viktorovich Galkin</cm>" matched FACTIVA PFA UID 949637: Oleksander Viktorovych Galkin (88.9 %),Not presented for review - lower percentage match: creditor_name = "<cm>Aleksandr Viktorovich Galkin</cm>" matched FACTIVA PFA UID 949637: Oleksander Viktorovych Halkin (85.2 %),Not presented for review - lower percentage match: creditor_name = "<cm>Aleksandr Viktorovich Galkin</cm>" matched FACTIVA PFA UID 949637: Oleksandr Viktorovych Galkin (92.3 %) |
+
+    @ignore
+    @20-88
+    @P2
+    @WLM
+    @Sepa
+  Scenario Outline: 20-88 Verify that values in message details tab are correctly displayed in the respective fields on Alert Details screen
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I sort by column: "Alert Identifier" in "DESC" order
+    And I provide and submit a search criteria on All Alerts screen:
+      | field         | value                  |
+      | Alert Source  | Real Time              |
+      | Type/Sub-Type | Filtering Transactions |
+      | Message ID    | <Msg Id>               |
+    Then I assert that all matching alerts have "<Msg Id>" as message id on All Alerts screen
+    When I open the first alert from the search results list on All Alerts screen
+    Then I assert that I can see following data message details tab on SEPA Alert Details screen:
+      | Receiver BIC   | Sender BIC   | MT   | Value Date   | Amount   | Currency   | I/O   |
+      | <Receiver BIC> | <Sender BIC> | <MT> | <Value Date> | <Amount> | <Currency> | <I/O> |
+    When I click on tab with label: "Alert Details"
+    Then I assert that that message id is equal to "<Msg Id>" in Alert Details tab on SEPA Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+      @EBE000320-2431
+      Examples:
+        | Msg Id                | Receiver BIC | Sender BIC  | MT                | Value Date | Amount | Currency | I/O |
+        | EBE000320-2431#001#p3 | RECEGBXXXXX  | AAAAGBXXXXX | FIToFICstmrCdtTrf | 10/09/2020 | 100000 | EUR      | O   |
+        | EBE000320-2431#002#p4 | RECEGBXXXXX  | AAAAGBXXXXX | PmtRtr            | 10/09/2020 | 100000 | EUR      | O   |
+        | EBE000320-2431#003#p8 | RECEGBXXXXX  | AAAAGBXXXXX | FIToFICstmrCdtTrf | 10/09/2020 | 100000 | EUR      | O   |
+        | EBE000320-2431#004#p3 | AAAAGBXXXXX  | SENDGBXXXXX | FIToFICstmrCdtTrf | 10/09/2020 | 100000 | EUR      | I   |
+        | EBE000320-2431#005#p4 | AAAAGBXXXXX  | SENDGBXXXXX | PmtRtr            | 10/09/2020 | 100000 | EUR      | I   |
+        | EBE000320-2431#006#p8 | AAAAGBXXXXX  | SENDGBXXXXX | FIToFICstmrCdtTrf | 10/09/2020 | 100000 | EUR      | I   |

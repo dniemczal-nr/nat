@@ -1,5 +1,6 @@
 package com.netreveal.pages.alertDetailsPages;
 
+import com.netreveal.support.Utils;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -93,6 +94,12 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
     @FindBy(xpath = "//div[contains(@id,'outerSection') and contains (@id,'CPL_TransactionRecord')]"
             + "//span[@class='pairRight fieldspan_NORDWLM__CPL_InfoMassage noLabel ']")
     private WebElement originallyBlockedPaymentMessage;
+
+    @FindBy(xpath = "//table[contains(@id,'MessageDetails')]/tbody")
+    private WebElement messageDetailsTableBody;
+
+    @FindBy(xpath = "(//span[contains(@class, 'MessageID')])[2]")
+    private WebElement alertDetailsTabMessageId;
 
     public static AlertDetailsWlmSepaPage initAlertDetailsWlmSepaPage() {
         return new AlertDetailsWlmSepaPage().get();
@@ -293,5 +300,17 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
         WebElement parsedFieldsSectionMaximised = parsedFieldsSection.findElement(By.xpath(
                 "./ancestor::div//a[@title='Minimise']"));
         return utils.isElementPresent(parsedFieldsSectionMaximised);
+    }
+
+    public List<Map<String, String>> getCommonRowsInMessageDetails(List<Map<String, String>> expected) {
+        waits.waitForElementVisibility(messageDetailsTableBody);
+        List<Map<String, String>> msgDetailsTableRows = Utils.getMapsFromTable(messageDetailsTableBody,
+                messageDetailsTableBody.findElement(By.xpath(".//tr[contains(@id, 'Header')]")));
+        return utils.getCommonRowsFromTwoMapLists(msgDetailsTableRows, expected);
+    }
+
+    public String getAlertDetailsTabMessageId() {
+        waits.waitForElementVisibility(alertDetailsTabMessageId);
+        return alertDetailsTabMessageId.getText().trim();
     }
 }

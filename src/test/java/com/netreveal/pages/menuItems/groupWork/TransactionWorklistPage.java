@@ -2,6 +2,8 @@ package com.netreveal.pages.menuItems.groupWork;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.Queries;
+import com.netreveal.support.Utils;
+import com.netreveal.support.pages.TransactionWorklist;
 import org.openqa.selenium.By;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebElement;
@@ -10,6 +12,7 @@ import org.openqa.selenium.support.FindBys;
 
 import java.sql.SQLException;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWorklistPage> {
@@ -50,7 +53,7 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     @FindBy(id = "Search_spanicon")
     private WebElement searchButton;
 
-    @FindBy(id = "WLM_TransactionWorklist_SelectedTransactions_interactiveListTable")
+    @FindBy(xpath = "//table[contains(@id, 'TransactionWorklist')]")
     private WebElement transactionsTable;
 
     @FindBy(id = "WLM_TransactionWorklist_SelectedTransactions_interactiveListTable_processing")
@@ -251,5 +254,21 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     public List<String> getListOfColumns() {
         waits.waitForElementVisibility(columnsRow);
         return columnsList.stream().map(WebElement::getText).collect(Collectors.toList());
+    }
+
+    public void fillSearchForm(TransactionWorklist transactionWorklist) {
+        utils.maximiseSection("Transaction Worklist Parameters");
+        waits.waitForElementToBeClickable(transactionReferenceField);
+        transactionReferenceField.sendKeys(transactionWorklist.getTransactionReference());
+        alertDateFromField.sendKeys(transactionWorklist.getAlertDateBetweenFrom());
+        searchButton.click();
+    }
+
+    public List<Map<String, String>> getCommonRowsInSelectedTransactions(List<Map<String, String>> expected) {
+        waits.waitForElementVisibility(transactionsTable);
+        List<Map<String, String>> selectedTransactionsTableRows = Utils.getMapsFromTable(
+                transactionsTable.findElement(By.tagName("tbody")),
+                transactionsTable.findElement(By.tagName("thead")));
+        return utils.getCommonRowsFromTwoMapLists(selectedTransactionsTableRows, expected);
     }
 }
