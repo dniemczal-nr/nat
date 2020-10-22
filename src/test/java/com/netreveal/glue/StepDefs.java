@@ -3648,10 +3648,10 @@ public class StepDefs {
     @Then("^I assert that transaction in batch message named \"(.*)\" contains \"(.*)\"$")
     public void iAssertThatTransactionInBatchMessageNamedContains(String msgId, List<String> contentFields)
             throws SQLException {
-        String content = Queries.getBatchContentByTransactionId(msgId);
+        String content = Queries.getBatchContentByMsgId(msgId);
         SoftAssert sa = new SoftAssert();
         for (String fieldValue : contentFields) {
-            sa.assertTrue(content.contains(fieldValue));
+            sa.assertTrue(content.contains(fieldValue), String.format("Expected to find '%s'", fieldValue));
         }
         sa.assertAll();
     }
@@ -4508,7 +4508,7 @@ public class StepDefs {
 
     @Given("^Transaction with transaction id \"(.*)\" was successfully processed$")
     public void transactionWithTransactionIdWasSuccessfullyProcessed(String msgId) throws SQLException {
-        assertThat(Queries.getBatchContentByTransactionId(msgId)).isNotEmpty();
+        assertThat(Queries.getBatchContentByMsgId(msgId)).isNotEmpty();
     }
 
     @When("^I set Outcome to \"(.*)\" with comment \"(.*)\" and click Save button on Alert Details WLM SEPA screen$")

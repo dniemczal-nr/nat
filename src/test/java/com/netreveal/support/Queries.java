@@ -766,11 +766,13 @@ public class Queries {
         return alerts > 0;
     }
 
-    public static String getBatchContentByTransactionId(String msgId) throws SQLException {
+    public static String getBatchContentByMsgId(String msgId) throws SQLException {
         String content = "";
-        String strSelect = "select * from alerting_transaction at \n"
-                + "where at.content like '%transaction_identification = " + msgId + "%' \n"
-                + "order by txn_id desc\n";
+        String strSelect = "select content from alerting_transaction at \n"
+                + "where at.content like '%message_identification = " + msgId + "%' \n"
+                + "and at.type = 'SWIFT-MX|InputQueue|' \n"
+                + "order by alert_date desc \n"
+                + "FETCH FIRST 1 ROWS ONLY";
         try (Connection connection = DatabaseConnection.getConnection()) {
             Statement stmt = connection.createStatement();
             ResultSet resultSet = stmt.executeQuery(strSelect);
