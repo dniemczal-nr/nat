@@ -188,7 +188,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'CustCurrentMonitors')]")
     private WebElement customersCurrentMonitorsSection;
 
-    @FindBy(xpath = "//span[contains(@id,'ChangeRisk')]")
+    @FindBy(xpath = "//span[contains(@id,'ChangeRisk_210')]")
     private WebElement changeRiskButton;
 
     @FindBy(xpath = "//select[contains(@name,'NEW_ASSIGNED_RISK_LEVEL_ID')]")
@@ -230,8 +230,14 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//a[contains(@id,'interactiveListTable_next')]")
     private WebElement nextButton;
 
+    @FindBy(xpath = "//a[contains(@onclick,'ScoreContributionList')][contains(text(),'Next')]")
+    private WebElement cddRiskScoreContributionsNextButton;
+
     @FindBy(xpath = "(//tr/td[contains(@class,'FI_QUESTION')])[1]")
-    private WebElement fiQuestionnaireTablefirstRow;
+    private WebElement fiQuestionnaireTableFirstRow;
+
+    @FindBy(xpath = "(//tr/td[contains(@class,'ContributionCheckName')])[1]")
+    private WebElement scoreContributionsTableFirstRow;
 
     @FindBy(xpath = "//label[contains(@for,'LegalProceedings')]")
     private WebElement legalProceedingsLabel;
@@ -654,14 +660,13 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     }
 
     public void setCddRiskValueTo(String cddRiskLevel) {
-        keepCddRiskLevelStartsCapitalLetter(cddRiskLevel);
         String path = "//select[contains(@name,'NEW_ASSIGNED_RISK_LEVEL_ID')]/option[contains(text(),'"
-                + cddRiskLevel + "')]";
+                + keepCddRiskLevelStartsCapitalLetter(cddRiskLevel) + "')]";
         waits.waitForElementVisibility(cddRiskValueDropdown);
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
-    private void keepCddRiskLevelStartsCapitalLetter(String cddRiskValue) {
+    private String keepCddRiskLevelStartsCapitalLetter(String cddRiskValue) {
         switch (cddRiskValue) {
             case "high":
                 cddRiskValue = "High";
@@ -675,6 +680,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
             default:
                 break;
         }
+        return cddRiskValue;
     }
 
     public void fillCommentField() {
@@ -683,8 +689,8 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     }
 
     public boolean isCddRiskLevelPresent(String cddRiskLevel) {
-        keepCddRiskLevelStartsCapitalLetter(cddRiskLevel);
-        String path = "//input[contains(@name,'ASSIGNED_RISK_LEVEL')][contains(@value,'" + cddRiskLevel + "')]";
+        String path = "//input[contains(@name,'ASSIGNED_RISK_LEVEL')][contains(@value,'"
+                + keepCddRiskLevelStartsCapitalLetter(cddRiskLevel) + "')]";
         waits.waitForElementVisibility(cddRiskSection);
         return utils.isElementPresent(By.xpath(path));
     }
@@ -694,13 +700,12 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     }
 
     public boolean isFIQuestionnaireTableDisplayedCorrectly() {
-        Boolean found = true;
         Integer counter = 0;
         for (int i = 1; i < 66; i++) {
             String path = "//td[contains(@class,'FI_QUESTION')][contains(text(),'R"
                     + printNumberWithZerosIfIsOneDigit(i) + "')]";
             if (!utils.isElementPresent(noRecordsFound)) {
-                waits.waitForElementVisibility(fiQuestionnaireTablefirstRow);
+                waits.waitForElementVisibility(fiQuestionnaireTableFirstRow);
             }
             if (utils.isElementPresent(By.xpath(path))) {
                 counter++;
@@ -745,5 +750,23 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     public boolean isCddRiskInformationPresent() {
         waits.waitForElementVisibility(cddRiskFactorsSection);
         return !utils.isElementPresent(cddRiskInfoPermissionDenied);
+    }
+
+    public boolean isScoreContributionsTabIsDisplayedCorrectly() {
+        Integer counter = 0;
+        for (int i = 1; i < 66; i++) {
+            String path = "//td[contains(@class,'ContributionCheckName')][contains(text(),'R"
+                    + printNumberWithZerosIfIsOneDigit(i) + "')]";
+            if (!utils.isElementPresent(noRecordsFound)) {
+                waits.waitForElementVisibility(scoreContributionsTableFirstRow);
+            }
+            if (utils.isElementPresent(By.xpath(path))) {
+                counter++;
+            }
+            if (utils.isElementPresent(cddRiskScoreContributionsNextButton) && (i == 20 || i == 40 || i == 60)) {
+                waits.waitForElementToBeClickableAndClick(cddRiskScoreContributionsNextButton);
+            }
+        }
+        return (counter == 65);
     }
 }

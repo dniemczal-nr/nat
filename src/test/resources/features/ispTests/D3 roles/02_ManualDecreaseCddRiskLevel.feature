@@ -15,9 +15,10 @@ Feature: D3 - 02 - Manual Decrease CDD Risk Level
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
     And I am providing and submitting a search criteria on Customers Page:
-      | field       | value       |
-      | Customer ID | CUST-000061 |
-      | CDD Risk    | Medium      |
+      | field       | value |
+      | Customer ID | %C%   |
+      | CDD Risk    | High  |
+    And I make sure that the sort is Risk Source ascending on Customers Page
     And I select the first available Customer on Customers Page
     And I navigate to "CDD Risk" tab on Customer Details Page
     And I click Change Risk button on Customer Details Page

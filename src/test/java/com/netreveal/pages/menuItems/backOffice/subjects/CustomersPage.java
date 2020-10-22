@@ -110,6 +110,18 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     @FindBy(xpath = "//a[contains(@id,'Attributes')]/img[contains(@src,'minus')]")
     private WebElement supplementaryAttributesMinusSign;
 
+    @FindBy(xpath = "//th[contains(@class,'RISK_SOURCE')]/div/span[contains(@class,'1-n')]")
+    private WebElement riskSourceSortingAscending;
+
+    @FindBy(xpath = "//th[contains(@class,'RISK_SOURCE')]/div/span[contains(@class,'1-s')]")
+    private WebElement riskSourceSortingDescending;
+
+    @FindBy(xpath = "//th[contains(@class,'RISK_SOURCE')]")
+    private WebElement riskSourceSorting;
+
+    @FindBy(xpath = "//table[contains(@id,'CustomersMatching')]")
+    private WebElement matchingCustomersTable;
+
     public void findCustomerById(String customerId) {
         waits.waitForElementVisibility(customerIdField);
         customerIdField.clear();
@@ -304,5 +316,12 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
 
     public void clickSearch() {
         waits.waitForElementToBeClickableAndClick(searchButton);
+    }
+
+    public void makeSureThatTheSortIsRiskSourceAscending() {
+        waits.waitForElementVisibility(matchingCustomersTable);
+        if (!utils.isElementPresent(riskSourceSortingAscending)) {
+            waits.waitForElementToBeClickableAndClick(riskSourceSorting);
+        }
     }
 }

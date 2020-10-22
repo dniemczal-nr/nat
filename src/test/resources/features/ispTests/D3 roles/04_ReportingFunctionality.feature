@@ -24,7 +24,8 @@ Feature: D3 - 04 - Reporting Functionality
       | Graph Type         | Chart: Bar     |
     And I click plot on Report Builder Page
     Then I assert that Graph is present on Report Builder Page
-    When I navigate to "Saved Reports" tab on Report Builder Page
+    When I save a report on Report Builder Page
+    And I navigate to "Saved Reports" tab on Report Builder Page
     And I am providing and submitting a search criteria on Report Builder Page:
       | field   | value |
       | Channel | AML   |

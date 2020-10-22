@@ -1600,4 +1600,16 @@ public class BackOfficeStepDefs {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         assertThat(customerDetailsPage.isCddRiskInformationPresent()).isFalse();
     }
+
+    @Then("^I assert that Score Contributions tab is displayed correctly on Customer Details Page$")
+    public void iAssertThatScoreContributionsTabIsDisplayedCorrectlyOnCustomerDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        assertThat(customerDetailsPage.isScoreContributionsTabIsDisplayedCorrectly()).isTrue();
+    }
+
+    @When("^I make sure that the sort is Risk Source ascending on Customers Page$")
+    public void iMakeSureThatTheSortIsRiskSourceAscendingOnCustomersPage() {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.makeSureThatTheSortIsRiskSourceAscending();
+    }
 }
