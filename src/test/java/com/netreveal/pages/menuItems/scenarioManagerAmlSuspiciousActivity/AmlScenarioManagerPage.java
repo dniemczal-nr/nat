@@ -80,7 +80,7 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
         return new AmlScenarioManagerPage().get();
     }
 
-    private static final double forTheDataLabelLineSize = 20.5;
+    private static final double dataLabelLineSize = 20.5;
 
     public String getForTheDataLabel() {
         waits.waitForElementVisibility(forTheDataLabel);
@@ -316,6 +316,6 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
 
     public int getNumberOfLinesInForTheDataLabel() {
         waits.waitForElementVisibility(forTheDataLabel);
-        return (int) Math.ceil(forTheDataLabel.getSize().getHeight() / forTheDataLabelLineSize);
+        return (int) Math.ceil(forTheDataLabel.getSize().getHeight() / dataLabelLineSize);
     }
 }

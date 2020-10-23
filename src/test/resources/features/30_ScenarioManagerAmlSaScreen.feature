@@ -126,14 +126,14 @@ Feature: 30 Scenario Manager AML SA Screen
   @P2
   Scenario Outline: Verify that in the <Scenario Field> scenario, data label condition value field is not truncated.
     When I log into NetReveal as "admin"
-    And I am on Main Menu
+    And I am on Main Menu 
     And I open menu item: "Scenario Manager - AML Suspicious Activity->Scenario Manager"
     And I open production configuration on AML Scenario Manager screen
     Then I assert that "In Production" status message is present on AML Scenario Manager screen
     When I go to "Detection" tab on AML Scenario Manager screen
     And I open "For each Transaction record" panel on "Detection" tab on AML Scenario Manager screen
     And I select "<Scenario Field>" from "For each Transaction record" panel on "Detection" tab on AML Scenario Manager screen
-    Then I assert that I can see "<Data Label Condition>" in hovered for the data labels or full text in for the data label on Aml Sa Scenario Manager screen
+    Then I assert that I can see "<Data Label Condition>" in scenario applies to data labels on AML Sa Scenario Manager screen
     And I am on Main Menu
     And I log out
 
@@ -273,7 +273,7 @@ Feature: 30 Scenario Manager AML SA Screen
     When I go to "Detection" tab on AML Scenario Manager screen
     And I open "For each Transaction record" panel on "Detection" tab on AML Scenario Manager screen
     And I select "<Scenario Field>" from "For each Transaction record" panel on "Detection" tab on AML Scenario Manager screen
-    Then I assert that I can see "<Data Label Condition>" in hovered for the data labels or full text in for the data label on Aml Sa Scenario Manager screen
+    Then I assert that I can see "<Data Label Condition>" in scenario applies to data labels on AML Sa Scenario Manager screen
     And I am on Main Menu
     And I log out
 
