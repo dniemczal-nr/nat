@@ -28,7 +28,7 @@ public class CardDetailsPage extends CommonNetRevealPage<CardDetailsPage> {
     @FindBy(xpath = "//span[contains(@id,'Save')]")
     private WebElement saveButton;
 
-    @FindBy(xpath = "//img[@title=\"EIM_Toolbar_MainActionButton\"]")
+    @FindBy(xpath = "//img[@title='EIM_Toolbar_MainActionButton']")
     private WebElement mainActionHover;
 
     @FindBy(xpath = "//input[contains(@id,'AlertScore')]")
@@ -37,7 +37,7 @@ public class CardDetailsPage extends CommonNetRevealPage<CardDetailsPage> {
     @FindBy(xpath = "//span[contains(@id,'LinkCardToCurrentAlert')]/img")
     private WebElement linkAccountToCurrentAlertIcon;
 
-    @FindBy(xpath = "//img[@src=\"/netreveal/imgs/CreateItem.png\"]")
+    @FindBy(xpath = "//img[@src='/netreveal/imgs/CreateItem.png']")
     private WebElement linkCardToCaseButton;
 
     @FindBy(xpath = "//input[contains(@name,'CASE_NAME')]")

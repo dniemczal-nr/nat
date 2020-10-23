@@ -346,7 +346,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
 
     public void selectCheckbox(String rowNumber) {
         waits.waitForElementVisibility(firstEntitiesRow);
-        String path = "(//td[contains(@class,'check')]/input[contains(@type,'checkbox')])[" + rowNumber + "]";
+        String path = "(//td[contains(@class,'check')]/label)[" + rowNumber + "]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 

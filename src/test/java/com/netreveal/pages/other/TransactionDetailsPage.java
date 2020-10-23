@@ -27,7 +27,7 @@ public class TransactionDetailsPage extends CommonNetRevealPage<TransactionDetai
     @FindBy(xpath = "//span[contains(@id,'Save')]")
     private WebElement saveButton;
 
-    @FindBy(xpath = "//img[@title=\"EIM_Toolbar_MainActionButton\"]")
+    @FindBy(xpath = "//img[@title='EIM_Toolbar_MainActionButton']")
     private WebElement mainActionHover;
 
     @FindBy(xpath = "//a[contains(@id,'MainActionButton')]/img")
@@ -36,7 +36,7 @@ public class TransactionDetailsPage extends CommonNetRevealPage<TransactionDetai
     @FindBy(xpath = "(//tr[contains(@role,'row')][contains(@class,'odd')])[1]")
     private WebElement firstEntityRow;
 
-    @FindBy(xpath = "//img[@src=\"/netreveal/imgs/LinkNewCases.png\"]")
+    @FindBy(xpath = "//img[@src='/netreveal/imgs/LinkNewCases.png']")
     private WebElement linkTransactionToNewCaseButton;
 
     @FindBy(xpath = "//input[contains(@name,'CASE_NAME')]")

@@ -1103,13 +1103,13 @@ public class BackOfficeStepDefs {
     @When("^I link Employee to current Case on Employee Details Page$")
     public void iLinkEmployeeToCurrentCaseOnEmployeeDetailsPage() {
         employeeDetailsPage = EmployeeDetailsPage.initEmployeeDetailsPage();
-        employeeDetailsPage.clickMainActionButtonWithOption("Link to Current Case");
+        employeeDetailsPage.clickMainActionButtonWithOption("Link entity to current case");
     }
 
     @When("^I link Employee to existing Case on Employee Details Page$")
     public void iLinkEmployeeToExistingCaseOnEmployeeDetailsPage() {
         employeeDetailsPage = EmployeeDetailsPage.initEmployeeDetailsPage();
-        employeeDetailsPage.clickMainActionButtonWithOption("Link to Existing Case");
+        employeeDetailsPage.clickMainActionButtonWithOption("Link entity to existing case");
         employeeDetailsPage.findCaseById("%A%");
         employeeDetailsPage.getFirstCaseName();
         employeeDetailsPage.selectFirstCase();
@@ -1148,7 +1148,7 @@ public class BackOfficeStepDefs {
     @When("^I link Associated Party to new Case on Associated Party Details Page$")
     public void iLinkAssociatedPartyToNewCaseOnAssociatedPartyDetailsPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
-        associatedPartyDetailsPage.clickMainActionButtonWithOption("Link to New Case");
+        associatedPartyDetailsPage.clickMainActionButtonWithOption("Link entity to new case");
         associatedPartyDetailsPage.fillRequiredToCreateNewCaseFields();
         associatedPartyDetailsPage.clickContinue();
         associatedPartyDetailsPage.clickSave();
@@ -1163,7 +1163,7 @@ public class BackOfficeStepDefs {
     @When("^I link Associated Party to current Case on Associated Party Details Page$")
     public void iLinkAssociatedPartyToCurrentCaseOnAssociatedPartyDetailsPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
-        associatedPartyDetailsPage.clickMainActionButtonWithOption("Link to Current Case");
+        associatedPartyDetailsPage.clickMainActionButtonWithOption("Link entity to current case");
     }
 
     @When("^I link Associated Party to existing Case on Associated Parties Page \\(Mass Action\\)$")
@@ -1178,7 +1178,7 @@ public class BackOfficeStepDefs {
     @When("^I link Associated Party to existing Case on Associated Party Details Page$")
     public void iLinkAssociatedPartyToExistingCaseOnAssociatedPartyDetailsPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
-        associatedPartyDetailsPage.clickMainActionButtonWithOption("Link to Existing Case");
+        associatedPartyDetailsPage.clickMainActionButtonWithOption("Link entity to existing case");
         associatedPartyDetailsPage.findCaseById("%A%");
         associatedPartyDetailsPage.getFirstCaseName();
         associatedPartyDetailsPage.selectFirstCase();

@@ -28,10 +28,10 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     @FindBy(id = "screenId")
     private WebElement footer;
 
-    @FindBy(xpath = "//div[@class=\"pi-button-body\"]")
+    @FindBy(xpath = "//div[@class='pi-button-body']")
     private WebElement ftsSearchButton;
 
-    @FindBy(xpath = "//input[@class=\"nw-search-box-input pi-text-box\"]")
+    @FindBy(xpath = "//input[@class='nw-search-box-input pi-text-box']")
     private WebElement ftsSearchTextBox;
 
     @FindBy(id = "back")

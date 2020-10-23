@@ -10,10 +10,10 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         return new CustomersPage().get();
     }
 
-    @FindBy(xpath = "//td[contains(@class,\"CUSTOMER_NAME\")][1]/a")
+    @FindBy(xpath = "//td[contains(@class,'CUSTOMER_NAME')][1]/a")
     private WebElement firstMatchingCustomerName;
 
-    @FindBy(xpath = "//td[contains(@class,\"ALERT_IDENTIFIER\")][1]/a")
+    @FindBy(xpath = "//td[contains(@class,'ALERT_IDENTIFIER')][1]/a")
     private WebElement firstMatchingAlertIdentifier;
 
     @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")

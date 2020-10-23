@@ -12,7 +12,7 @@ public class LoginPage extends BasePage<LoginPage> {
     @FindBy(xpath = "//input[@name = 'username']")
     private WebElement usernameField;
 
-    @FindBy(xpath = "//input[@name=\"swauserid\"]")
+    @FindBy(xpath = "//input[@name='swauserid']")
     private WebElement usernameFieldIsp;
 
     @FindBy(xpath = "//input[@name = 'password']")
@@ -21,7 +21,7 @@ public class LoginPage extends BasePage<LoginPage> {
     @FindBy(xpath = "//button[@type = 'submit']")
     private WebElement loginButton;
 
-    @FindBy(xpath = "//input[@value=\"Login\"]")
+    @FindBy(xpath = "//input[@value='Login']")
     private WebElement loginButtonISP;
 
     @FindBy(xpath = "/html/body/h1")

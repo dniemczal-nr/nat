@@ -520,7 +520,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 user = "error";
                 break;
         }
-        String path = "//td[@class=\"sectionDetailRow  row-9 col-1  \"]/span[contains(text(),'" + user + "')]";
+        String path = "//td[@class='sectionDetailRow  row-9 col-1  ']/span[contains(text(),'" + user + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -549,7 +549,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public boolean isAppropriateAssignmentPresentInOpenAMLAlertsTab(String assignment) throws InterruptedException {
         waits.waitForElementVisibility(firstAvailableAlert);
-        String path = "(//td[@class=\" ASSIGNED_TO\"][contains(text(),'" + assignment + "')])[1]";
+        String path = "(//td[@class=' ASSIGNED_TO'][contains(text(),'" + assignment + "')])[1]";
         return utils.isElementPresent(By.xpath(path));
     }
 

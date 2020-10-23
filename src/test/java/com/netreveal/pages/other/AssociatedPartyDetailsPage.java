@@ -2,7 +2,9 @@ package com.netreveal.pages.other;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 
 import java.io.File;
@@ -279,6 +281,9 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     @FindBy(xpath = "//select[contains(@name,'ASSOC_PARTY_RCA_FLAG')]/option[contains(text(),'No')]")
     private WebElement rcaOptionNo;
 
+    @FindBy(xpath = "//img[@title='EIM_Toolbar_MainActionButton']")
+    private WebElement mainActionHover;
+
     @FindBy(xpath = "//span[contains(@id,'Sanction')][contains(text(),'Save')]")
     private WebElement saveSanctionButton;
 
@@ -436,8 +441,11 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     }
 
     public void clickMainActionButtonWithOption(String option) {
-        String path = "//span[contains(@id,'MainActionButton')][contains(text(),'" + option + "')]";
-        waits.waitForElementToBeClickableAndClick(mainActionButton);
+        Actions actions = new Actions(driver);
+        actions.moveToElement(mainActionHover)
+                .build()
+                .perform();
+        String path = "//img[@alt='" + option + "']";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
@@ -472,7 +480,9 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     }
 
     public void clickLinkAssociatedPartyToNewCaseButton() {
-        waits.waitForElementToBeClickableAndClick(linkAssociatedPartyToNewCaseButton);
+        waits.waitForElementToBeClickable(linkAssociatedPartyToNewCaseButton);
+        JavascriptExecutor executor = (JavascriptExecutor)driver;
+        executor.executeScript("arguments[0].click();", linkAssociatedPartyToNewCaseButton);
     }
 
     public void fillRequiredToCreateNewCaseFields() {
@@ -493,12 +503,15 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
 
     public boolean isRememberedCaseNamePresent() {
         String caseName = scenarioDataContainer.getValue("caseName");
+        System.out.println(caseName);
         if (caseName.length() > 25) {
             String displayedCaseName = caseName.substring(0, 25);
-            String path = "//td[contains(@class,'CaseName')]/a[contains(text(),'" + displayedCaseName + "')]";
+            String path = "//td[contains(@class,'CaseName')]//span[contains(text(),'" + displayedCaseName + "')]";
+            System.out.println(path);
             return utils.isElementPresent(By.xpath(path));
         } else {
-            String path = "//td[contains(@class,'CaseName')]/a[contains(text(),'" + caseName + "')]";
+            String path = "//td[contains(@class,'CaseName')]//span[contains(text(),'" + caseName + "')]";
+            System.out.println(path);
             return utils.isElementPresent(By.xpath(path));
         }
     }
@@ -507,10 +520,10 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         String caseName = scenarioDataContainer.getValue("caseName");
         if (caseName.length() > 25) {
             String displayedCaseName = caseName.substring(0, 25);
-            String path = "//td[contains(@class,'CaseName')]/a[contains(text(),'" + displayedCaseName + "')]";
+            String path = "//td[contains(@class,'CaseName')]//span[contains(text(),'" + displayedCaseName + "')]";
             waits.waitForElementToBeClickableAndClick(By.xpath(path));
         } else {
-            String path = "//td[contains(@class,'CaseName')]/a[contains(text(),'" + caseName + "')]";
+            String path = "//td[contains(@class,'CaseName')]//span[contains(text(),'" + caseName + "')]";
             waits.waitForElementToBeClickableAndClick(By.xpath(path));
         }
     }

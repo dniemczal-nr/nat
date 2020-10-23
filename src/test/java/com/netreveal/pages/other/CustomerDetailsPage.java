@@ -117,10 +117,10 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
     private WebElement searchButton;
 
-    @FindBy(xpath = "(//td[contains(@class,\"SELECT_CUSTOMER\")])[1]/a")
+    @FindBy(xpath = "(//td[contains(@class,'SELECT_CUSTOMER')])[1]/a")
     private WebElement firstAvailableCustomer;
 
-    @FindBy(xpath = "(//td[contains(@class,\"ID\")])[1]")
+    @FindBy(xpath = "(//td[contains(@class,'ID')])[1]")
     private WebElement firstCustomerId;
 
     @FindBy(xpath = "//div[contains(@id,'interactiveListTable')]/a[contains(@id,'previous')]")

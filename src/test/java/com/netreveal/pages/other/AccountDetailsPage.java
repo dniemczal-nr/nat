@@ -48,7 +48,7 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
     @FindBy(xpath = "//a[contains(@id,'MainActionButton')]/img")
     private WebElement mainActionButton;
 
-    @FindBy(xpath = "//img[@title=\"EIM_Toolbar_MainActionButton\"]")
+    @FindBy(xpath = "//img[@title='EIM_Toolbar_MainActionButton']")
     private WebElement mainActionButtonHover;
 
     @FindBy(xpath = "//span[contains(@id,'CreateCaseAndLink')]/img")
