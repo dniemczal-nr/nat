@@ -4563,7 +4563,7 @@ Feature: 20 Alert Details Screen
       | Type/Sub-Type | Filtering Transactions |
       | Message ID    | <Msg Id>               |
     And I open the first alert from the search results list on All Alerts screen
-    And I open the "Audit Log" tab on the WLM RT Alert Details screen
+    And I open the "Audit Log" tab on the WLM SEPA RT Alert Details screen
     Then I assert that there are following audit log comments: "<Comments>"
     And I am on Main Menu
     And I log out
