@@ -4915,7 +4915,7 @@ public class StepDefs {
     }
 
     @When("^I search for alerts from last \"(.*)\" days on MIS Report: Transaction Filtering screen$")
-    public void iSearchForAlertsFromLastDaysOnMISReportTransactionFilteringScreen(int numberOfDays)
+    public void iSearchForAlertsFromLastDaysOnMisReportTransactionFilteringScreen(int numberOfDays)
             throws ParseException {
         transactionFilteringMISPage = TransactionFilteringMISPage.initTransactionFilteringMISPage();
         transactionFilteringMISPage.setAlertDateFieldToFetchDataFromLastDaysAndSubmit(numberOfDays);
@@ -4923,7 +4923,7 @@ public class StepDefs {
 
     @Then("^I assert that values from following columns do not contain \"(.*)\" on MIS Report: Transaction Filtering "
             + "screen$")
-    public void iAssertThatValuesFromFollowingColumnsDoNotContainOnMISReportTransactionFilteringScreen(
+    public void iAssertThatValuesFromFollowingColumnsDoNotContainOnMisReportTransactionFilteringScreen(
             String expression, DataTable dataTable) {
         List<String> columns = dataTable.asList(String.class);
         transactionFilteringMISPage = TransactionFilteringMISPage.initTransactionFilteringMISPage();

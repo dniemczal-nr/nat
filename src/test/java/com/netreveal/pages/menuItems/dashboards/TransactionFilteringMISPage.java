@@ -13,13 +13,13 @@ import java.util.stream.Collectors;
 
 public class TransactionFilteringMISPage extends CommonNetRevealPage<TransactionFilteringMISPage> {
 
-    @FindBy(xpath = "//input[contains(@name, 'DATE_TO')]")
+    @FindBy(xpath = "//input[contains(@name,'DATE_TO')]")
     private WebElement alertDateToField;
 
-    @FindBy(xpath = "//input[contains(@name, 'DATE_FROM')]")
+    @FindBy(xpath = "//input[contains(@name,'DATE_FROM')]")
     private WebElement alertDateFromField;
 
-    @FindBy(xpath = "//table[@class= 'data medium dc-chart']/tbody")
+    @FindBy(xpath = "//table[@class = 'data medium dc-chart']/tbody")
     private WebElement alertsTable;
 
     @FindBy(xpath = "//span[text() = 'Submit']")
@@ -31,7 +31,7 @@ public class TransactionFilteringMISPage extends CommonNetRevealPage<Transaction
 
     public boolean isColumnPresent(String columnName) {
         By loader = By.xpath("//div[@class = 'loader']");
-        By xpath = By.xpath("//div[@class = 'DataTables_sort_wrapper'][text() = '" + columnName + "']");
+        By xpath = By.xpath("//div[@class = 'DataTables_sort_wrapper'][text()= '" + columnName + "']");
         By headerRow = By.xpath("//tr[@class = 'header']");
         waits.waitForElementInvisibility(loader);
         waits.waitForElementVisibility(headerRow);

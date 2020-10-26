@@ -1,6 +1,5 @@
 #mvn clean verify -Dtags="@23" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123
 
-
 @23
 @NetReveal
 @DashboardsMenuItem
