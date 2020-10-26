@@ -787,6 +787,8 @@ Feature: 73 SEPA Checks and Indexes
     Given Batch SEPA message with id "<Message Id>_batch" have created an alert
     Then I assert that batch SEPA message "<Message Id>_batch" hit "<Check>" check on "<Index>" index
 
+  # Before executing below test cases, you need to process all batch files from Project Share folder:
+  # PrivatePlus > Private Documents > Scoping > SEPA > SEPA Batch test data > FF 73-3 300 batch messages (EBE000320-2544)
   @EBE000320-2544
     Examples:
       | Message Id                                                | Check                                                                             | Index                        |

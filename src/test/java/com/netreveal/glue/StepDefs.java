@@ -3648,10 +3648,10 @@ public class StepDefs {
     @Then("^I assert that transaction in batch message named \"(.*)\" contains \"(.*)\"$")
     public void iAssertThatTransactionInBatchMessageNamedContains(String msgId, List<String> contentFields)
             throws SQLException {
-        String content = Queries.getBatchContentByTransactionId(msgId);
+        String content = Queries.getBatchContentByMsgId(msgId);
         SoftAssert sa = new SoftAssert();
         for (String fieldValue : contentFields) {
-            sa.assertTrue(content.contains(fieldValue));
+            sa.assertTrue(content.contains(fieldValue), String.format("Expected to find '%s'", fieldValue));
         }
         sa.assertAll();
     }
@@ -4531,7 +4531,7 @@ public class StepDefs {
 
     @Given("^Transaction with transaction id \"(.*)\" was successfully processed$")
     public void transactionWithTransactionIdWasSuccessfullyProcessed(String msgId) throws SQLException {
-        assertThat(Queries.getBatchContentByTransactionId(msgId)).isNotEmpty();
+        assertThat(Queries.getBatchContentByMsgId(msgId)).isNotEmpty();
     }
 
     @When("^I set Outcome to \"(.*)\" with comment \"(.*)\" and click Save button on Alert Details WLM SEPA screen$")
@@ -4923,5 +4923,29 @@ public class StepDefs {
     public void iClickOnConfirmReviewForFraudMatchOnWlmSepaAlertDetailsScreen() {
         alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
         alertDetailsWlmSepaPage.clickOnConfirmReviewForFirstFraudMatch();
+    }
+
+    @When("^I search for alerts from last \"(.*)\" days on MIS Report: Transaction Filtering screen$")
+    public void iSearchForAlertsFromLastDaysOnMisReportTransactionFilteringScreen(int numberOfDays)
+            throws ParseException {
+        transactionFilteringMISPage = TransactionFilteringMISPage.initTransactionFilteringMISPage();
+        transactionFilteringMISPage.setAlertDateFieldToFetchDataFromLastDaysAndSubmit(numberOfDays);
+    }
+
+    @Then("^I assert that values from following columns do not contain \"(.*)\" on MIS Report: Transaction Filtering "
+            + "screen$")
+    public void iAssertThatValuesFromFollowingColumnsDoNotContainOnMisReportTransactionFilteringScreen(
+            String expression, DataTable dataTable) {
+        List<String> columns = dataTable.asList(String.class);
+        transactionFilteringMISPage = TransactionFilteringMISPage.initTransactionFilteringMISPage();
+        SoftAssert sa = new SoftAssert();
+        for (String column : columns) {
+            List<String> values = transactionFilteringMISPage.getValuesFromColumn(column);
+            System.out.println(values);
+            for (String value : values) {
+                sa.assertFalse(value.contains(expression));
+            }
+        }
+        sa.assertAll();
     }
 }
