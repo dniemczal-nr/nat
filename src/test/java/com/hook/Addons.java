@@ -2,7 +2,6 @@ package com.hook;
 
 import com.netreveal.pages.LoginPage;
 import io.cucumber.java.After;
-import io.cucumber.java.AfterStep;
 import io.cucumber.java.Scenario;
 import io.qameta.allure.Attachment;
 import org.openqa.selenium.OutputType;
@@ -33,8 +32,7 @@ public class Addons {
             } finally {
                 logOutUsingBrowser();
             }
-        }
-        else {
+        } else {
             logOutUsingBrowser();
         }
     }
