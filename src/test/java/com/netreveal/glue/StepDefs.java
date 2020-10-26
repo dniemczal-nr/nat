@@ -4925,4 +4925,10 @@ public class StepDefs {
         alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
         alertDetailsWlmSepaPage.clickOnConfirmReviewForFirstFraudMatch();
     }
+
+    @Then("^I assert that hyperlinks in subscribed or candidate queues are not present on Manage Subscribers screen$")
+    public void iAssertThatHyperlinksInSubscribedOrCandidateQueuesAreNotPresentOnManageSubscribersScreen() {
+        manageSubscribersPage = ManageSubscribersPage.initManageSubscribersPage();
+        assertThat(manageSubscribersPage.doSubscribedOrCandidateQueuesContainHyperlinks()).isFalse();
+    }
 }
