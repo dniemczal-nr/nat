@@ -67,7 +67,7 @@ Feature: Tests for Lost Emails Manager - new feature
       | Type/Sub-Type          | Filtering Transactions |
       | Active/Inactive        | Active                 |
       | Status                 | <Status>               |
-      | Organization Unit      | Nordea Bank Poland     |
+      | Organization Unit      | Nordea Bank Norway     |
     And I open first alert from search results list on All Alerts screen
     Then I assert that screen ID of the page contains: "RTAlertDetails"
     When I set Outcome to "Request Information" with comment "test" and click Save button on Alert Details WLM SEPA screen
@@ -134,7 +134,7 @@ Feature: Tests for Lost Emails Manager - new feature
       | Type/Sub-Type          | Filtering Transactions |
       | Active/Inactive        | Inactive               |
       | Status                 | L2 Released            |
-      | Organization Unit      | Nordea Bank Poland     |
+      | Organization Unit      | Nordea Bank Norway     |
     And I open first alert from search results list on Lost Emails Manager Search Alerts screen
     Then I assert that screen ID of the page contains: "AlertDetails"
     When I click on tab with label: "Email"
