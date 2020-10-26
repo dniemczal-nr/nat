@@ -38,9 +38,7 @@ Feature: Queues definition page is accessible from Manage Subscribers option for
     And I open menu item: "Administration->Queuing and Routing->Manage Subscribers"
     Then I assert that screen ID of the page contains: "wqr_manage_subscribers_screen"
     When I search for user "<Search User>" on Manage Subscribers screen
-#    And I click on first hyperlink from Candidate Queues section on Manage Subscribers screen
     Then I assert that hyperlinks in subscribed or candidate queues are not present on Manage Subscribers screen
-    And I assert that I see an error or warning message
     And I am on Main Menu
     And I log out
     Examples:
