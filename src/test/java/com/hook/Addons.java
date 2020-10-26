@@ -30,11 +30,15 @@ public class Addons {
                 scenario.attach(source, "text/html", "PageSource_" + scenario.getName());
             } catch (Exception e) {
                 e.printStackTrace();
+            } finally {
+                logOutUsingBrowser();
             }
+        }
+        else {
+            logOutUsingBrowser();
         }
     }
 
-    @AfterStep
     public void logOutUsingBrowser() {
         loginPage = LoginPage.initLoginPage();
         loginPage = loginPage.get().open(getLogoutURL());
