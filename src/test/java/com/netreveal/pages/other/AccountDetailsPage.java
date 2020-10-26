@@ -2,7 +2,9 @@ package com.netreveal.pages.other;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 
 public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> {
@@ -45,6 +47,9 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
 
     @FindBy(xpath = "//a[contains(@id,'MainActionButton')]/img")
     private WebElement mainActionButton;
+
+    @FindBy(xpath = "//img[@title='EIM_Toolbar_MainActionButton']")
+    private WebElement mainActionButtonHover;
 
     @FindBy(xpath = "//span[contains(@id,'CreateCaseAndLink')]/img")
     private WebElement linkAccountToNewCaseButton;
@@ -128,9 +133,11 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
     }
 
     public void clickMainActionButtonWithOption(String option) {
-        String path = "//span[contains(@id,'MainActionButton')][contains(text(),'" + option + "')]";
-        waits.waitForElementToBeClickable(mainActionButton);
-        mainActionButton.click();
+        String path = "//img[@alt='" + option + "']";
+        Actions actions = new Actions(driver);
+        actions.moveToElement(mainActionButtonHover)
+                .build()
+                .perform();
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
@@ -143,7 +150,8 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
 
     public void clickLinkAccountToNewCaseButton() {
         waits.waitForElementToBeClickable(linkAccountToNewCaseButton);
-        linkAccountToNewCaseButton.click();
+        JavascriptExecutor executor = (JavascriptExecutor) driver;
+        executor.executeScript("arguments[0].click();", linkAccountToNewCaseButton);
     }
 
     public void fillRequiredToCreateNewCaseFields() {
@@ -156,13 +164,47 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
 
     public boolean isRememberedCaseNamePresent() {
         String caseName = scenarioDataContainer.getValue("caseName");
-        if (caseName.length() > 25) {
-            String displayedCaseName = caseName.substring(0, 25);
-            String path = "//td[contains(@class,'Case_Name')]/a[contains(text(),'" + displayedCaseName + "')]";
-            return utils.isElementPresent(By.xpath(path));
+        System.out.println(caseName);
+        String nextPage = "//span[@class=' cs-icon cs-icon-chevron-right']";
+        boolean isNextPagePresent = utils.isElementPresent(By.xpath(nextPage));
+        boolean nextPageTrigger = false;
+
+        if (isNextPagePresent) {
+            while (isNextPagePresent) {
+                if (nextPageTrigger) {
+                    driver.findElement(By.xpath(nextPage)).click();
+                    isNextPagePresent = utils.isElementPresent(By.xpath(nextPage));
+                    waits.waitForElementInvisibility(By.xpath(nextPage));
+                }
+                nextPageTrigger = true;
+                if (caseName.length() > 25) {
+                    String displayedCaseName = caseName.substring(0, 25);
+                    String path = "//td[contains(@class,'Case_Name')]//span[contains(text(),'"
+                            + displayedCaseName + "')]";
+                    System.out.println(path);
+                    if (utils.isElementPresent(By.xpath(path))) {
+                        return true;
+                    }
+                } else {
+                    String path = "//td[contains(@class,'Case_Name')]//span[contains(text(),'" + caseName + "')]";
+                    System.out.println(path);
+                    if (utils.isElementPresent(By.xpath(path))) {
+                        return true;
+                    }
+                }
+            }
+            return false;
         } else {
-            String path = "//td[contains(@class,'Case_Name')]/a[contains(text(),'" + caseName + "')]";
-            return utils.isElementPresent(By.xpath(path));
+            if (caseName.length() > 25) {
+                String displayedCaseName = caseName.substring(0, 25);
+                String path = "//td[contains(@class,'Case_Name')]//span[contains(text(),'" + displayedCaseName + "')]";
+                System.out.println(path);
+                return utils.isElementPresent(By.xpath(path));
+            } else {
+                String path = "//td[contains(@class,'Case_Name')]//span[contains(text(),'" + caseName + "')]";
+                System.out.println(path);
+                return utils.isElementPresent(By.xpath(path));
+            }
         }
     }
 

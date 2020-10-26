@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@GEN_150_SendNotification" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_150_SendNotification" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
@@ -16,10 +16,10 @@ Feature: Permissions - 150 - Case - Send Notification
     And I open menu item: "Group Work->All Cases"
     And I select the first not locked Case on All Cases Page
     And I navigate to "Content" tab on Case Details Page
-    And I navigate to "Commentary" Tab in Subjects Tab on Case Details Page
-    And I send Notification to "<user>" on Case Details Page
+    And I navigate to "Commentary" Tab in Content Tab on Case Details Page
+    And I send Notification to "<massActionUser>" on Case Details Page
     Then I assert that Notification is present on Case Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user  | massActionUser |
+      | admin | admin2 admin2|

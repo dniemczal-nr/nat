@@ -1,4 +1,6 @@
-#mvn clean verify -Dtags="@GEN_151_LinkToAnotherCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_151_LinkToAnotherCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+  #Functionality Not working as intednded
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase

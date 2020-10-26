@@ -45,7 +45,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     @FindBy(xpath = "//input[contains(@id,'SearchAssignedTo')]")
     private WebElement assignToTextArea;
 
-    @FindBy(xpath = "(//td[contains(@class,'check')]/input[contains(@type,'checkbox')])[1]")
+    @FindBy(xpath = "(//td[contains(@class,'check')][input[contains(@type,'checkbox')]])[1]")
     private WebElement firstAvailableCheckbox;
 
     @FindBy(xpath = "//span[contains(@id,'AddToMinorGroup')]/img")
@@ -215,7 +215,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     }
 
     public boolean isNewMinorGroupLinked() {
-        String path = "//td[contains(@class,'CaseEntities')]/a[contains(text(),'"
+        String path = "//td[contains(@class,'CaseEntities')]//span[contains(text(),'"
                 + scenarioDataContainer.getValue("sampleText") + "')]";
         waits.waitForElementVisibility(minorGroupNameColumn);
         return utils.isElementPresent(By.xpath(path));
@@ -235,7 +235,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     }
 
     public boolean isExistingMinorGroupLinked() {
-        String path = "//td[contains(@class,'CaseEntities')]/a[contains(text(),'"
+        String path = "//td[contains(@class,'CaseEntities')]//span[contains(text(),'"
                 + scenarioDataContainer.getValue("firstAvailableMinorGroupName") + "')]";
         waits.waitForElementVisibility(minorGroupNameColumn);
         return utils.isElementPresent(By.xpath(path));
@@ -346,7 +346,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
 
     public void selectCheckbox(String rowNumber) {
         waits.waitForElementVisibility(firstEntitiesRow);
-        String path = "(//td[contains(@class,'check')]/input[contains(@type,'checkbox')])[" + rowNumber + "]";
+        String path = "(//td[contains(@class,'check')]/label)[" + rowNumber + "]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 

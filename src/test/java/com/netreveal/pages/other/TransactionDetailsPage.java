@@ -3,6 +3,7 @@ package com.netreveal.pages.other;
 import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 
 public class TransactionDetailsPage extends CommonNetRevealPage<TransactionDetailsPage> {
@@ -26,13 +27,16 @@ public class TransactionDetailsPage extends CommonNetRevealPage<TransactionDetai
     @FindBy(xpath = "//span[contains(@id,'Save')]")
     private WebElement saveButton;
 
+    @FindBy(xpath = "//img[@title='EIM_Toolbar_MainActionButton']")
+    private WebElement mainActionHover;
+
     @FindBy(xpath = "//a[contains(@id,'MainActionButton')]/img")
     private WebElement mainActionButton;
 
     @FindBy(xpath = "(//tr[contains(@role,'row')][contains(@class,'odd')])[1]")
     private WebElement firstEntityRow;
 
-    @FindBy(xpath = "//span[contains(@id,'CreateCaseLinkTxn')]/img")
+    @FindBy(xpath = "//img[@src='/netreveal/imgs/LinkNewCases.png']")
     private WebElement linkTransactionToNewCaseButton;
 
     @FindBy(xpath = "//input[contains(@name,'CASE_NAME')]")
@@ -68,8 +72,11 @@ public class TransactionDetailsPage extends CommonNetRevealPage<TransactionDetai
     }
 
     public void clickMainActionButtonWithOption(String option) {
-        String path = "//span[contains(@id,'MainActionButton')][contains(text(),'" + option + "')]";
-        waits.waitForElementToBeClickableAndClick(mainActionButton);
+        Actions actions = new Actions(driver);
+        actions.moveToElement(mainActionHover)
+                .build()
+                .perform();
+        String path = "//img[@alt='" + option + "']";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
@@ -81,6 +88,10 @@ public class TransactionDetailsPage extends CommonNetRevealPage<TransactionDetai
     }
 
     public void clickLinkTransactionToNewCaseButton() {
+        Actions actions = new Actions(driver);
+        actions.moveToElement(mainActionHover)
+                .build()
+                .perform();
         waits.waitForElementToBeClickable(linkTransactionToNewCaseButton);
         linkTransactionToNewCaseButton.click();
     }
@@ -106,6 +117,7 @@ public class TransactionDetailsPage extends CommonNetRevealPage<TransactionDetai
         String path = "//td[contains(@class,'CASE_NAME')][contains(text(),'"
                 + scenarioDataContainer.getValue("caseName") + "')]";
         waits.waitForElementVisibility(firstEntityRow);
+        System.out.println(path);
         return utils.isElementPresent(By.xpath(path));
     }
 

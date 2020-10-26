@@ -61,14 +61,14 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
     @FindBy(id = "cbp_logout")
     private WebElement logoutButton;
 
-    @FindBy(css = "form[name=\'loginForm\'] button[type=\'submit\']")
+    @FindBy(css = "form[name='loginForm'] button[type='submit']")
     private WebElement submitButton;
 
     private static final String sMainMenuButtonCssString = "div#menu-trigger";
     @FindBy(css = sMainMenuButtonCssString)
     private WebElement mainMenuButton;
 
-    @FindBy(xpath = "//span[@class=\"headerMenuTitle\"]")
+    @FindBy(xpath = "//span[@class='headerMenuTitle']")
     private WebElement mainMenuHeader;
 
     @FindBy(xpath = "//li[@id = 'menu_0.li0']")
@@ -131,7 +131,7 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
             return true;
         }
         String nextElementText = stack.pop();
-        WebElement nextElement = currentElement.findElement(By.xpath("//li[contains(.,\"" + nextElementText + "\")]"));
+        WebElement nextElement = currentElement.findElement(By.xpath("//li[contains(.,'" + nextElementText + "')]"));
         if (!utils.isElementPresent(nextElement)) {
             return false;
         }

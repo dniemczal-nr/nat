@@ -1,4 +1,6 @@
-#mvn clean verify -Dtags="@GEN_081_ChangeCaseTypeSubType" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_081_ChangeCaseTypeSubType" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+#No DATA - Case - AML - Under Investigation
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase

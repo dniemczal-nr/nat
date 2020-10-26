@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@GEN_084_LinkACustomerToNewCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_084_LinkACustomerToNewCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
@@ -19,7 +19,6 @@ Feature: Permissions - 084 - Case - Link Customer To New Case
     And I select the first available Customer on Customers Page
     And I navigate to "Cases" tab on Customer Details Page
     And I link Customer To new Case in Cases tab on Customer Details Page
-    And I navigate to "Subjects" tab on Case Details Page
     And I navigate to "Customers" Tab in Subjects Tab on Case Details Page
     Then I assert that remembered Customer is present on Case Details Page
     When I select remembered Customer on Case Details Page
