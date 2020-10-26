@@ -207,12 +207,12 @@ Feature: 63 Transaction Worklist Screen
       | International Units Investigator CN group     | Nordea Bank Shanghai,Nordea Bank Shanghai - Wholesale,Shared |
 
   @ignore
-    @63-5
-    @Screens
-    @Positive
-    @SEPA
-    @NetReveal
-  Scenario Outline: 63-5 Verify that <User> see only <Options> org units options on Transaction Worklist screen
+  @63-5
+  @Screens
+  @Positive
+  @SEPA
+  @NetReveal
+  Scenario Outline: 63-5 Verify that values in Selected Transactions section are correctly displayed on Transaction Worklist screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->Transaction Worklist"
@@ -226,7 +226,7 @@ Feature: 63 Transaction Worklist Screen
     And I am on Main Menu
     And I log out
 
-    @EBE000320-1652
+    @EBE000320-2431
     Examples:
       | Transaction Reference      | Related Transaction Reference   | I/O | Sender BIC  | Receiver BIC | UETR | Value Date | Currency | Amount | Message ID            | Local Instrument Code | Category Purpose Code |
       | EBE000320-2431#TxID#001#p3 |                                 | O   | AAAAGBXXXXX | RECEGBXXXXX  |      | 10/09/2020 | EUR      | 100000 | EBE000320-2431#001#p3 | EDOC                  | CODE                  |
