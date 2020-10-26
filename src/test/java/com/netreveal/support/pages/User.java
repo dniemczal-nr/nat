@@ -302,6 +302,7 @@ public class User {
             case "qa_notifications_l3_supervisor_3_no":
                 userGroups.add("L3 TSS Supervisor NO");
                 break;
+            case "qa_l3_fraud_investigator_no":
             case "qa_tasks_l3_fraud_investigator_3_no":
             case "qa_notifications_l3_fraud_investigator_3_no":
                 userGroups.add("L3 TSS Fraud Investigator NO");
@@ -310,6 +311,7 @@ public class User {
                 userGroups.add("L3 TSS Supervisor SE");
                 break;
             case "qa_tasks_l3_fraud_investigator_3_se":
+            case "qa_l3_fraud_investigator_se":
                 userGroups.add("L3 TSS Fraud Investigator SE");
                 break;
             case "qa_4eyesrules_l2_investigator_1":
@@ -330,6 +332,18 @@ public class User {
                 userGroups.add("L3 TSS Sanction Investigator NO");
                 userGroups.add("L3 TSS Sanction Investigator SE");
                 break;
+            case "qa_l3_sanction_investigator_fi":
+                userGroups.add("L3 TSS Sanction Investigator FI");
+                break;
+            case "qa_l3_sanction_investigator_se":
+                userGroups.add("L3 TSS Sanction Investigator SE");
+                break;
+            case "qa_l3_fraud_investigator_fi":
+                userGroups.add("L3 TSS Fraud Investigator FI");
+                break;
+            case "qa_l3_sanction_investigator_no":
+                userGroups.add("L3 TSS Sanction Investigator NO");
+                break;
             case "QA_L1_Investigator_DK_group":
                 userGroups.add("L1 TSS Investigator DK");
                 break;
@@ -348,9 +362,11 @@ public class User {
             case "QA_L2_Supervisor_DK_group":
                 userGroups.add("L2 TSS Supervisor DK");
                 break;
+            case "qa_l3_sanction_investigator_dk":
             case "QA_Sanctions_Response_Unit_Investigator_DK_group":
                 userGroups.add("L3 TSS Sanction Investigator DK");
                 break;
+            case "qa_l3_fraud_investigator_dk":
             case "QA_Fraud_Investigations_Investigator_DK_group":
                 userGroups.add("L3 TSS Fraud Investigator DK");
                 break;

@@ -33,6 +33,6 @@ Feature: Verify that on Transaction Filtering MIS Report and on Transaction Filt
     When I open menu item: "Dashboards->Transaction Filtering MIS Alerts"
     Then I assert that screen ID of the page contains: "WLM__TransactionFilteringMISAlertsReport"
     When I click button with label: "Submit"
-    Then I assert that "Transaction Id" column is present on Transaction Filtering MIS Alerts screen
+    Then I assert that "Transaction ID" column is present on Transaction Filtering MIS Alerts screen
     And I am on Main Menu
     And I log out

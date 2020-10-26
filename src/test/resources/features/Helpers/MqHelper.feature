@@ -1,5 +1,4 @@
-#mvn clean verify -Dtags="@DisclosureHelper" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dheadless=true
-# Feature file to create disclosures in specified statuses
+#mvn clean verify -Dtags="@SendLocalMessages" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.23 -Dheadless=true
 
 @MqHelper
 Feature: MQ Helper
@@ -14,13 +13,5 @@ Feature: MQ Helper
     When I send "<Message>" file from SVN to queue "GPE2FACP.SCT.SCREENING.REQ.QL"
 
     Examples:
-      | Message                                     |
-      | Test-pacs.008-I#LostEmails#L2Pending#1.xml  |
-      | Test-pacs.008-I#LostEmails#L2Pending#2.xml  |
-      | Test-pacs.008-I#LostEmails#L2Pending#3.xml  |
-      | Test-pacs.008-I#LostEmails#L2Pending#4.xml  |
-      | Test-pacs.008-I#LostEmails#L2Released#1.xml |
-      | Test-pacs.008-I#LostEmails#L3Pending#1.xml  |
-      | Test-pacs.008-I#LostEmails#L3Pending#2.xml  |
-      | Test-pacs.008-I#LostEmails#L3Pending#3.xml  |
-      | Test-pacs.008-I#LostEmails#L3Pending#4.xml  |
+      | Message                     |
+      | cplReqestsTestMessage02.xml |
