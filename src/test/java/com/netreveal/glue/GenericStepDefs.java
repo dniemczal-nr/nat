@@ -1,6 +1,7 @@
 package com.netreveal.glue;
 
 import com.frameworkium.core.ui.pages.BasePage;
+import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.SvnClient;
 import com.netreveal.support.Utils;
 import com.netreveal.support.Waits;
@@ -28,8 +29,8 @@ import static com.google.common.truth.Truth.assertThat;
 
 public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
+    private CommonNetRevealPage commonNetRevealPage;
     private Waits waits = new Waits();
-
     private Utils utils;
 
     public GenericStepDefs() {
@@ -514,5 +515,12 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iAssertThatColumnIsNotPresentOnCommonNetRevealScreen(String columnName) {
         By xpath = By.xpath("//div[@class = 'DataTables_sort_wrapper'][text() = '" + columnName + "']");
         assertThat(utils.isElementPresent(xpath)).isFalse();
+    }
+
+    @Then("^I assert that I see following error or warning message on Common NetReveal screen:$")
+    public void iAssertThatISeeFollowingErrorOrWarningMessageOnCommonNetRevealScreen(DataTable dataTable) {
+        List<String> message = dataTable.asList(String.class);
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        assertThat(message.get(0)).isEqualTo(commonNetRevealPage.getWarning().getText());
     }
 }

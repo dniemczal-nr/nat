@@ -345,4 +345,16 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
                 "./ancestor::div//a[@title='Minimise']"));
         return utils.isElementPresent(parsedFieldsSectionMaximised);
     }
+
+    public void clickOnConfirmReviewForFirstSanctionMatch() {
+        By xpath = By.xpath("(//td[contains(@class, 'MATCH_REASON_NAME') and contains(text(), 'sanc')]"
+                + "/following-sibling::td/a[text() = 'Confirm Review'])[1]");
+        waits.waitForElementToBeClickableAndClick(xpath);
+    }
+
+    public void clickOnConfirmReviewForFirstFraudMatch() {
+        By xpath = By.xpath("(//td[contains(@class, 'MATCH_REASON_NAME') and contains(text(), 'fraud')]"
+                + "/following-sibling::td/a[text() = 'Confirm Review'])[1]");
+        waits.waitForElementToBeClickableAndClick(xpath);
+    }
 }

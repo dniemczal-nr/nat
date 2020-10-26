@@ -4912,4 +4912,16 @@ public class StepDefs {
         }
         assertThat(Queries.hasTheTransactionGeneratedAnAlert(txnId)).isFalse();
     }
+
+    @When("^I click on Confirm Review for sanction match on WLM SEPA Alert Details screen$")
+    public void iClickOnConfirmReviewForSanctionMatchOnWlmSepaAlertDetailsScreen() {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        alertDetailsWlmSepaPage.clickOnConfirmReviewForFirstSanctionMatch();
+    }
+
+    @When("^I click on Confirm Review for fraud match on WLM SEPA Alert Details screen$")
+    public void iClickOnConfirmReviewForFraudMatchOnWlmSepaAlertDetailsScreen() {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        alertDetailsWlmSepaPage.clickOnConfirmReviewForFirstFraudMatch();
+    }
 }
