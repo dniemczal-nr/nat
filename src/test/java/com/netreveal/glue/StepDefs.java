@@ -4948,4 +4948,13 @@ public class StepDefs {
         }
         sa.assertAll();
     }
+
+    @Then("^I assert that in \"(.*)\" column I can see \"(.*)\" values in All Matches tab"
+            + " on the WLM SEPA RT Alert Details screen$")
+    public void iAssertThatInColumnICanSeeValuesInAllMatchesTabOnTheWlmSepaRtAlertDetailsScreen(
+            String columnName, List<String> columnValues) {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        List <String> actualValues = alertDetailsWlmSepaPage.getListOfAllMatchesValuesFromColumn(columnName);
+        assertThat(actualValues).containsAllIn(columnValues);
+    }
 }
