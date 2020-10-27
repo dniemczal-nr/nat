@@ -4954,7 +4954,7 @@ public class StepDefs {
     public void iAssertThatInColumnICanSeeValuesInAllMatchesTabOnTheWlmSepaRtAlertDetailsScreen(
             String columnName, List<String> columnValues) {
         alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
-        List <String> actualValues = alertDetailsWlmSepaPage.getListOfAllMatchesValuesFromColumn(columnName);
+        List<String> actualValues = alertDetailsWlmSepaPage.getListOfAllMatchesValuesFromColumn(columnName);
         assertThat(actualValues).containsAllIn(columnValues);
     }
 }
