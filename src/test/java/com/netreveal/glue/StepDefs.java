@@ -4898,7 +4898,7 @@ public class StepDefs {
     }
 
     @Then("^I assert that that message id is equal to \"(.*)\" in Alert Details tab on SEPA Alert Details screen$")
-    public void iAssertThatThatMessageIdIsEqualToInAlertDetailsTabOnSEPAAlertDetailsScreen(String msgId) {
+    public void iAssertThatThatMessageIdIsEqualToInAlertDetailsTabOnSepaAlertDetailsScreen(String msgId) {
         alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
         assertThat(alertDetailsWlmSepaPage.getAlertDetailsTabMessageId()).isEqualTo(msgId);
     }
