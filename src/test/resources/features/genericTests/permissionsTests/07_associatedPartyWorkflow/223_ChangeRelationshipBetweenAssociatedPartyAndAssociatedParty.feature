@@ -3,7 +3,6 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAssociatedParty
 @GEN_223_ChangeRelationshipBetweenAssociatedPartyAndAssociatedParty
-@ignore
 
 Feature: Permissions - 223 - Associated Party - Change Relationship between Associated Party and Associated Party
 

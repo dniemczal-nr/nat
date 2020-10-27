@@ -1,9 +1,8 @@
-#mvn clean verify -Dtags="@GEN_218_CreateCustomerAssociatedPartyLink" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_218_CreateCustomerAssociatedPartyLink" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAssociatedParty
 @GEN_218_CreateCustomerAssociatedPartyLink
-@ignore
 
 Feature: Permissions - 218 - Associated Party - Create Customer/Associated Party Link
 

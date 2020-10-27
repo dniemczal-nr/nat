@@ -3,7 +3,6 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_129_LinkAssociatedPartyToNewCase
-@ignore
 
 Feature: Permissions - 129 - Case - Link Associated Party To New Case
 

@@ -1,9 +1,8 @@
-#mvn clean verify -Dtags="@GEN_166_CloseMinorGroup" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_166_CloseMinorGroup" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsMinorGroup
 @GEN_166_CloseMinorGroup
-@ignore
 
 Feature: Permissions - 166 - Minor Groups - Close Minor Group
 

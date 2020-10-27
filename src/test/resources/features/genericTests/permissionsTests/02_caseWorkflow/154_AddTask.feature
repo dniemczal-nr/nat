@@ -3,7 +3,6 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_154_AddTask
-@ignore
 
 Feature: Permissions - 154 - Case - Add Task
 

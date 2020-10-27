@@ -3,7 +3,6 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_109_LinkCardsToCurrentCase
-@ignore
 
 Feature:  Permissions - 109 - Case - Link Card(s) to Current Case Mass Action
 

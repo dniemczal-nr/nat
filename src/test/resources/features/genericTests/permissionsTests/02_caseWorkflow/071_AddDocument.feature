@@ -3,7 +3,6 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_071_AddDocument
-@ignore
 
 Feature: Permissions - 071 - Case - Add Document
 

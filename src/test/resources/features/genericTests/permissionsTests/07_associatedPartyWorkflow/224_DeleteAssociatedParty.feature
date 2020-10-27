@@ -3,7 +3,6 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAssociatedParty
 @GEN_224_DeleteAssociatedParty
-@ignore
 
 Feature: Permissions - 224 - Associated Party - Delete Associated Party
 

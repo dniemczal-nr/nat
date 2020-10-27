@@ -135,7 +135,6 @@ public class BackOfficeStepDefs {
     @When("^I Add Associated Information about Arrest Details on Customer Details Page$")
     public void iAddAssociatedInformationAboutArrestDetailsOnCustomerDetailsPage() {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
-        customerDetailsPage.clickAddItemButton();
         customerDetailsPage.selectArrestDetailsOption();
         customerDetailsPage.fillRequiredFields();
         customerDetailsPage.clickSaveInformationButton();
@@ -217,7 +216,6 @@ public class BackOfficeStepDefs {
     @When("^I create new Personal Associated Party in Subject tab on Customer Details Page$")
     public void iCreateNewPersonalAssociatedPartyInSubjectTabOnCustomerDetailsPage() {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
-        customerDetailsPage.clickCreateNewAssociatedPartyArrow();
         customerDetailsPage.choosePersonalOptionOfNewAssociatedParty();
     }
 
