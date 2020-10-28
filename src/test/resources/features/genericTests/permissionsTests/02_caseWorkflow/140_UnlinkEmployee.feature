@@ -3,7 +3,6 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_140_UnlinkEmployee
-@ignore
 
 Feature: Permissions - 140 - Case - Unlink an Employee
 

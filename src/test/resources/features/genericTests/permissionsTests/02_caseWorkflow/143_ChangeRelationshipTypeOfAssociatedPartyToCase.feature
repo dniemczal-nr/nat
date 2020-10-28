@@ -3,7 +3,6 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_143_ChangeRelationshipTypeOfAssociatedPartyToCase
-@ignore
 
 Feature: Permissions - 143 - Case - Change relationship type of Associated Party to Case
 

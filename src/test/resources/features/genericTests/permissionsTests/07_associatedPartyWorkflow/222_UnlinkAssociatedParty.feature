@@ -3,7 +3,6 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAssociatedParty
 @GEN_222_UnlinkAssociatedParty
-@ignore
 
 Feature: Permissions - 222 - Associated Party - Unlink Associated Party
 

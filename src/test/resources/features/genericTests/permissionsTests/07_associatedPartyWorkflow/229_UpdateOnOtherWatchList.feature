@@ -3,7 +3,6 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAssociatedParty
 @GEN_229_UpdateOnOtherWatchList
-@ignore
 
 Feature: Permissions - 229 - Associated Party - Update On Other Watch List
 

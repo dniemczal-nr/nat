@@ -3,7 +3,6 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_098_LinkTransactionToNewCase
-@ignore
 
 Feature: Permissions - 098 - Case - Link Transaction To New Case
 

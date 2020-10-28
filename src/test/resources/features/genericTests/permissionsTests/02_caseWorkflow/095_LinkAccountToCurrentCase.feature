@@ -3,7 +3,6 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_095_LinkAnAccountToCurrentCase
-@ignore
 
 Feature: Permissions - 095 - Case - Link An Account To Current Case
 

@@ -1,9 +1,8 @@
-#mvn clean verify -Dtags="@GEN_177_MarkTaskAsToDo" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_177_MarkTaskAsToDo" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsTask
 @GEN_177_MarkTaskAsToDo
-@ignore
 
 Feature:  Permissions - 177 - Tasks - Mark as To Do
 

@@ -43,7 +43,7 @@ public class InboxPage extends CommonNetRevealPage<InboxPage> {
 
     public boolean isFirstNotificationCorrectStatusPresent(String status) {
         String path = "//tr[contains(@id,'NotificationsInboxrow0')]/td[contains(@class,'Status')]"
-                + "[contains(text(),'" + status + "')]";
+                + "/span[contains(text(),'" + status + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
 }

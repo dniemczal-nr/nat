@@ -3,7 +3,6 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_113_LinkAnEmployee
-@ignore
 
 Feature:  Permissions - 113 - Case - Link An Employee
 

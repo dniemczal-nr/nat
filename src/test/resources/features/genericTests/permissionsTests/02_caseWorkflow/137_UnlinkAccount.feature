@@ -3,7 +3,6 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_137_UnlinkAccount
-@ignore
 
 Feature: Permissions - 137 - Case - Unlink an Account
 

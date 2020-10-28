@@ -3,7 +3,6 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_082_AddAssociatedParty
-@ignore
 
 Feature: Permissions - 082 - Case - Add Associated Party
 

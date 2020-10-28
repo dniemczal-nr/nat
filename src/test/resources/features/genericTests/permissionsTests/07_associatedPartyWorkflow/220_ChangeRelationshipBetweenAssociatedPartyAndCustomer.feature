@@ -3,7 +3,6 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAssociatedParty
 @GEN_220_ChangeRelationshipBetweenAssociatedPartyAndCustomer
-@ignore
 
 Feature: Permissions - 220 - Associated Party - Change Relationship between Associated Party and Customer
 

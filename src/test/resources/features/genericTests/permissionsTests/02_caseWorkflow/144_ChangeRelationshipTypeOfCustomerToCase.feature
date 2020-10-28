@@ -3,7 +3,6 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_144_ChangeRelationshipTypeOfCustomerToCase
-@ignore
 
 Feature: Permissions - 144 - Case - Change relationship type of Customer to Case
 

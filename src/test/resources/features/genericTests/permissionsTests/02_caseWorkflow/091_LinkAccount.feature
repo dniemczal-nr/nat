@@ -3,7 +3,6 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_091_LinkAnAccount
-@ignore
 
 Feature: Permissions - 091 - Case - Link An Account
 

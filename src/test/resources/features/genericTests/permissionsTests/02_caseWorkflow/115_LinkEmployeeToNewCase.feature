@@ -3,7 +3,6 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_115_LinkAnEmployeeToNewCase
-@ignore
 
 Feature:  Permissions - 115 - Case - Link An Employee to New Case
 
