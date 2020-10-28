@@ -4948,4 +4948,10 @@ public class StepDefs {
         }
         sa.assertAll();
     }
+
+    @When("^I assert that values of parsed fields do not contain the name of fields on WLM SEPA Alert Details screen$")
+    public void iAssertThatValuesOfParsedFieldsDoNotContainTheNameOfFieldsOnWlmSepaAlertDetailsScreen() {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        alertDetailsWlmSepaPage.getParsedFieldsAndValues().forEach((k, v) -> assertThat(v).doesNotContain(k));
+    }
 }
