@@ -652,14 +652,14 @@ public class BackOfficeStepDefs {
     @When("^I link Account to new Alert on Account Details Page$")
     public void iLinkAccountToNewAlertOnAccountDetailsPage() {
         accountDetailPage = AccountDetailsPage.initAccountDetailsPage();
-        accountDetailPage.clickMainActionButtonWithOption("Link to New Alert");
+        accountDetailPage.clickMainActionButtonWithOption("Link entity to new alert");
         accountDetailPage.fillRequiredToCreateNewAlertFields();
     }
 
     @When("^I link Account to current Alert on Account Details Page$")
     public void iLinkAccountToCurrentAlertOnAccountDetailsPage() {
         accountDetailPage = AccountDetailsPage.initAccountDetailsPage();
-        accountDetailPage.clickMainActionButtonWithOption("Link to Current Alert");
+        accountDetailPage.clickMainActionButtonWithOption("Link entity to current alert");
     }
 
     @Then("^I assert that Alert with remembered id is present on Account Details Page$")
@@ -696,14 +696,14 @@ public class BackOfficeStepDefs {
     @When("^I link Account to new Alert on Card Details Page$")
     public void iLinkAccountToNewAlertOnCardDetailsPage() {
         cardDetailsPage = CardDetailsPage.initCardDetailsPage();
-        cardDetailsPage.clickMainActionButtonWithOption("Link to New Alert");
+        cardDetailsPage.clickMainActionButtonWithOption("Link entity to new alert");
         cardDetailsPage.fillRequiredToCreateNewAlertFields();
     }
 
     @When("^I link Account to current Alert on Card Details Page$")
     public void iLinkAccountToCurrentAlertOnCardDetailsPage() {
         cardDetailsPage = CardDetailsPage.initCardDetailsPage();
-        cardDetailsPage.clickMainActionButtonWithOption("Link to Current Alert");
+        cardDetailsPage.clickMainActionButtonWithOption("Link entity to current alert");
     }
 
     @Then("^I assert that Alert with remembered id is present on Card Details Page$")
@@ -779,7 +779,7 @@ public class BackOfficeStepDefs {
     @When("^I link Transaction to current Alert on Transaction Details Page$")
     public void iLinkTransactionToCurrentAlertOnTransactionDetailsPage() {
         transactionDetailsPage = TransactionDetailsPage.initTransactionDetailsPage();
-        transactionDetailsPage.clickMainActionButtonWithOption("Link to Current Alert");
+        transactionDetailsPage.clickMainActionButtonWithOption("Link entity to current alert");
     }
 
     @Then("^I assert that Alert with remembered id is present on Transaction Details Page$")
@@ -797,20 +797,20 @@ public class BackOfficeStepDefs {
     @When("^I link Employee to new Alert on Employee Details Page$")
     public void iLinkEmployeeToNewAlertOnEmployeeDetailsPage() {
         employeeDetailsPage = EmployeeDetailsPage.initEmployeeDetailsPage();
-        employeeDetailsPage.clickMainActionButtonWithOption("Link to New Alert");
+        employeeDetailsPage.clickMainActionButtonWithOption("Link entity to new alert");
         employeeDetailsPage.fillRequiredToCreateNewAlertFields();
     }
 
     @When("^I link Employee to current Alert on Employee Details Page$")
     public void iLinkEmployeeToCurrentAlertOnEmployeeDetailsPage() {
         employeeDetailsPage = EmployeeDetailsPage.initEmployeeDetailsPage();
-        employeeDetailsPage.clickMainActionButtonWithOption("Link to Current Alert");
+        employeeDetailsPage.clickMainActionButtonWithOption("Link entity to current alert");
     }
 
     @When("^I link Associated Party to new Alert on Associated Party Details Page$")
     public void iLinkAssociatedPartyToNewAlertOnAssociatedPartyDetailsPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
-        associatedPartyDetailsPage.clickMainActionButtonWithOption("Link to New Alert");
+        associatedPartyDetailsPage.clickMainActionButtonWithOption("Link entity to new alert");
         associatedPartyDetailsPage.fillRequiredToCreateNewAlertFields();
     }
 
@@ -823,7 +823,7 @@ public class BackOfficeStepDefs {
     @When("^I link Associated Party to current Alert on Associated Party Details Page$")
     public void iLinkAssociatedPartyToCurrentAlertOnAssociatedPartyDetailsPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
-        associatedPartyDetailsPage.clickMainActionButtonWithOption("Link to Current Alert");
+        associatedPartyDetailsPage.clickMainActionButtonWithOption("Link entity to current alert");
     }
 
     @Then("^I assert that remembered alert description is present on Associated Party Details Page$")

@@ -840,7 +840,6 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.clickSearch();
         alertDetailsManualPage.getFirstEmployeeName();
         alertDetailsManualPage.selectFirstSearchedEmployee();
-
     }
 
     @Then("^I assert that remembered Employee is present on Alert Details Page$")

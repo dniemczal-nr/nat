@@ -68,7 +68,7 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
     @FindBy(xpath = "(//td[contains(@class,'SELECT_CASE')]/a)[1]")
     private WebElement firstCaseName;
 
-    @FindBy(xpath = "//a[contains(@title,'Select View')]/img")
+    @FindBy(xpath = "//a[contains(@title,'Select View')]/span")
     private WebElement selectTransactionViewArrow;
 
     @FindBy(xpath = "//a[contains(@title,'Select Transactions')]/span")

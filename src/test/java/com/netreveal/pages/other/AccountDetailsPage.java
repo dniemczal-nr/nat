@@ -30,7 +30,7 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
     @FindBy(xpath = "(//tr[contains(@role,'row')][contains(@class,'odd')])[1]")
     private WebElement firstAlertRow;
 
-    @FindBy(xpath = "//span[contains(@id,'AlertLinkToAccounts')]/img")
+    @FindBy(xpath = "//a[contains(@id,'AlertLinkToAccounts')]/span/img")
     private WebElement linkAccountToNewAlertButton;
 
     @FindBy(xpath = "//textarea[contains(@id,'DescriptionCreateAlert')]")

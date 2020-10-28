@@ -34,7 +34,7 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     @FindBy(xpath = "//span[contains(@id,'Save')]")
     private WebElement saveButton;
 
-    @FindBy(xpath = "//input[contains(@id,'AlertScore')]")
+    @FindBy(xpath = "//input[contains(@id,'Score')]")
     private WebElement scoreField;
 
     @FindBy(xpath = "//a[contains(@id,'back')]/img")

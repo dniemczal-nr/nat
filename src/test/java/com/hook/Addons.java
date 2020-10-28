@@ -19,6 +19,11 @@ public class Addons {
     private LoginPage loginPage;
 
     @After
+    public void afterProcess(Scenario scenario) {
+        embedScreenshot(scenario);
+        logOutUsingBrowser();
+    }
+
     public void embedScreenshot(Scenario scenario) {
         if (scenario.isFailed() && !scenario.getSourceTagNames().contains("@api")) {
             try {
@@ -29,11 +34,7 @@ public class Addons {
                 scenario.attach(source, "text/html", "PageSource_" + scenario.getName());
             } catch (Exception e) {
                 e.printStackTrace();
-            } finally {
-                logOutUsingBrowser();
             }
-        } else {
-            logOutUsingBrowser();
         }
     }
 

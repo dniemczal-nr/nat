@@ -31,7 +31,7 @@ public class CardDetailsPage extends CommonNetRevealPage<CardDetailsPage> {
     @FindBy(xpath = "//img[@title='EIM_Toolbar_MainActionButton']")
     private WebElement mainActionHover;
 
-    @FindBy(xpath = "//input[contains(@id,'AlertScore')]")
+    @FindBy(xpath = "//input[contains(@id,'Score')]")
     private WebElement scoreField;
 
     @FindBy(xpath = "//span[contains(@id,'LinkCardToCurrentAlert')]/img")
