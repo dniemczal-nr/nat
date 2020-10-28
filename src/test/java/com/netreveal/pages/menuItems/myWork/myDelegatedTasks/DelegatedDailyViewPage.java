@@ -53,7 +53,7 @@ public class DelegatedDailyViewPage extends CommonNetRevealPage<DelegatedDailyVi
     }
 
     public boolean isCorrectDelegationPresent(String delegation) {
-        String path = "//input[@name='DELEGATETO'][@value='" + delegation + "']";
+        String path = "//input[contains(@name,'DELEGATETO')][@value='" + delegation + "']";
         return utils.isElementPresent(By.xpath(path));
     }
 

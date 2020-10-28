@@ -16,7 +16,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//a[contains(@id,'AssocInfo')][contains(text(),'Associated Information')]")
     private WebElement associatedInformationTab;
 
-    @FindBy(xpath = "//img[@alt='Add New Associated Information Item']")
+    @FindBy(xpath = "//img[contains(@alt,'Add New Associated Information Item')]")
     private WebElement addItemButton;
 
     @FindBy(xpath = "//span[contains(@id,'AddArrestDetailItem')]")
@@ -58,7 +58,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//span[contains(@id,'ArrestDetailsCopy')]")
     private WebElement copyButton;
 
-    @FindBy(xpath = "//img[@title='EIM_CustomerOtherAssociatedParties_btnAddNew']")
+    @FindBy(xpath = "//img[contains(@title,'EIM_CustomerOtherAssociatedParties_btnAddNew')]")
     private WebElement createNewAssociatedPartyArrow;
 
     @FindBy(xpath = "//span[contains(@id,'AddNew')][contains(text(),'Personal')]")
@@ -70,7 +70,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//input[contains(@id,'CustomerAssociatedParty_LastName')]")
     private WebElement associatedPartyLastNameField;
 
-    @FindBy(xpath = "//div[@class='ab-notification success'][contains(text(),'Workflow action completed')]")
+    @FindBy(xpath = "//div[contains(@class,'success')][contains(text(),'Workflow action completed')]")
     private WebElement workflowActionCompletedLabel;
 
     @FindBy(xpath = "(//a[contains(@id,'Association')]/img)[1]")
