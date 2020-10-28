@@ -1,7 +1,7 @@
 #mvn clean verify -Dtags="@14" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=IEDC1NKMDEVV0531
 
 @ignore
-Feature: 14 Generate Swift alerts
+Feature: Generate Swift alerts
 
   Background:
     Given I open NetReveal Environment

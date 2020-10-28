@@ -358,6 +358,14 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
         waits.waitForElementToBeClickableAndClick(xpath);
     }
 
+    public List<String> getListOfAllMatchesValuesFromColumn(String columnName) {
+        waits.waitForElementVisibility(allMatchesTable);
+        int index = Integer.parseInt(driver.findElement(By.xpath("//th/div[contains(text(), '" + columnName
+                + "')]//ancestor::th")).getAttribute("data-column-index"));
+        return allMatchesTable.findElements(By.xpath("./tr/td[" + (index + 1) + "]"))
+                .stream().map(WebElement::getText).collect(Collectors.toList());
+    }
+
     public Map<String, String> getParsedFieldsAndValues() {
         Map<String, String> parsedFieldsAndValues = new HashMap<>();
         List<WebElement> rows = getParsedFieldsRows();
