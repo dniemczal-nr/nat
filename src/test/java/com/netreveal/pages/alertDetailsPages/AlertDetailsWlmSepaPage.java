@@ -357,4 +357,12 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
                 + "/following-sibling::td/a[text() = 'Confirm Review'])[1]");
         waits.waitForElementToBeClickableAndClick(xpath);
     }
+
+    public List<String> getListOfAllMatchesValuesFromColumn(String columnName) {
+        waits.waitForElementVisibility(allMatchesTable);
+        int index = Integer.parseInt(driver.findElement(By.xpath("//th/div[contains(text(), '" + columnName
+                + "')]//ancestor::th")).getAttribute("data-column-index"));
+        return allMatchesTable.findElements(By.xpath("./tr/td[" + (index + 1) + "]"))
+                .stream().map(WebElement::getText).collect(Collectors.toList());
+    }
 }

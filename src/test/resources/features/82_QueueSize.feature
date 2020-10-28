@@ -88,10 +88,10 @@ Feature: Verify that dedicated users see correct queue size and correct amount o
       | Status                 | L1 New                 |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide outcome "NSI - Vessel not Individual" for all matches
-    And I confirm the review if the alert is in the Review Requested status on the WLM RT Alert Details screen
-    And I perform the "Release" key action on the WLM RT Alert Details screen
+    And I confirm the review if the alert is in the Review Requested status on the WLM SEPA RT Alert Details screen
+    And I perform the "Release" key action on the WLM SEPA RT Alert Details screen
     And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
-    Then I assert that the alert workflow status is "L1 Released" on the WLM RT Alert Details screen
+    Then I assert that the alert workflow status is "L1 Released" on the WLM SEPA RT Alert Details screen
     And I am on Main Menu
     And I log out
     And I log into NetReveal as "qa_queue_size_l1_supervisor_1_all"
