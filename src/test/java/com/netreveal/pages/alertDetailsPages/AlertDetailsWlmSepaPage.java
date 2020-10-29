@@ -10,7 +10,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSepaPage> {
-    @FindBy(xpath = "//div[contains(@id, 'AllMatches')]//table/tbody[1]")
+    @FindBy(xpath = "(//div[contains(@id, 'AllMatches')]//table/tbody)[1]")
     private WebElement allMatchesTableBody;
 
     @FindBy(xpath = "//div[contains(@id,'outerSectionW') and contains(@id,'WatchRecord')]")
@@ -23,7 +23,7 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
             + "[not(contains(@id, 'Sepa_1'))]")
     private WebElement primaryKeyActionsSection;
 
-    @FindBy(xpath = "//div[contains(@id, 'AllMatches')]//table/thead[2]")
+    @FindBy(xpath = "(//div[contains(@id, 'AllMatches')]//table/thead)[2]")
     private WebElement allMatchesTableHead;
 
     @FindBy(xpath = "//div[contains(@id, 'outerSection') and contains(@id, 'KeyActions_Sepa_1')]")

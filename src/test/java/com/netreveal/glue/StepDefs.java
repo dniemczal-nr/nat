@@ -3495,7 +3495,7 @@ public class StepDefs {
 
     @Given("^There is an alert with \"(.*)\" ID in the database$")
     public void thereIsAnAlertWithIdInTheDatabase(String alertId) throws SQLException {
-        assertThat(new Queries().isAlertWithGivenIdPresent(alertId)).isTrue();
+        assertThat(Queries.isAlertWithGivenIdPresent(alertId)).isTrue();
     }
 
     @Then("^I assert that 'About NetReveal' window is displayed and I am able to close it by clicking 'Ok'$")
@@ -4956,5 +4956,27 @@ public class StepDefs {
         alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
         List<String> actualValues = alertDetailsWlmSepaPage.getListOfAllMatchesValuesFromColumn(columnName);
         assertThat(actualValues).containsAllIn(columnValues);
+    }
+
+    @Then("^I assert that following options are not displayed on the EIM Action Comment screen$")
+    public void iAssertThatFollowingOptionsAreNotDisplayedOnTheEimActionCommentScreen(DataTable dataTable) {
+        List<String> options = dataTable.asList(String.class);
+        eimActionCommentPage = EimActionCommentPage.initEimActionCommentPage();
+        SoftAssert sa = new SoftAssert();
+        for (String option : options) {
+            sa.assertFalse(eimActionCommentPage.isActionLabelVisible(option));
+        }
+        sa.assertAll();
+    }
+
+    @Then("^I assert that following options are displayed on the EIM Action Comment screen$")
+    public void iAssertThatFollowingOptionsAreDisplayedOnTheEimActionCommentScreen(DataTable dataTable) {
+        List<String> options = dataTable.asList(String.class);
+        eimActionCommentPage = EimActionCommentPage.initEimActionCommentPage();
+        SoftAssert sa = new SoftAssert();
+        for (String option : options) {
+            sa.assertTrue(eimActionCommentPage.isActionLabelVisible(option));
+        }
+        sa.assertAll();
     }
 }
