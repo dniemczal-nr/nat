@@ -249,7 +249,7 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
 
     public Map<String, String> getHighlightedParsedFieldsAsMap() {
         Map<String, String> parsedFields = new HashMap<>();
-        List<WebElement> highlightedRows = getHighlightedRowsFromParsedFields();
+        List<WebElement> highlightedRows = getParsedFieldsHighlightedRows();
         for (WebElement row : highlightedRows) {
             parsedFields.put(row.findElement(By.xpath(".//td[1]")).getText(),
                     getHighlightedValueFromParsedField(row.findElement(By.xpath(".//td[2]"))));
@@ -263,7 +263,7 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
                 .collect(Collectors.joining(" "));
     }
 
-    private List<WebElement> getHighlightedRowsFromParsedFields() {
+    private List<WebElement> getParsedFieldsHighlightedRows() {
         waits.waitForElementVisibility(parsedFieldsTable);
         return parsedFieldsTable.findElements(By.xpath(".//tr[td/span[contains(@class, 'H')]]"));
     }
@@ -364,5 +364,20 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
                 + "')]//ancestor::th")).getAttribute("data-column-index"));
         return allMatchesTable.findElements(By.xpath("./tr/td[" + (index + 1) + "]"))
                 .stream().map(WebElement::getText).collect(Collectors.toList());
+    }
+
+    public Map<String, String> getParsedFieldsAndValues() {
+        Map<String, String> parsedFieldsAndValues = new HashMap<>();
+        List<WebElement> rows = getParsedFieldsRows();
+        for (WebElement row : rows) {
+            parsedFieldsAndValues.put(row.findElement(By.xpath(".//td[1]")).getText(),
+                    row.findElement(By.xpath(".//td[2]")).getText());
+        }
+        return parsedFieldsAndValues;
+    }
+
+    private List<WebElement> getParsedFieldsRows() {
+        waits.waitForElementVisibility(parsedFieldsTable);
+        return parsedFieldsTable.findElements(By.xpath("./tr"));
     }
 }
