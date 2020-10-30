@@ -174,6 +174,12 @@ public class LoginHelper {
             case "tss l2 trainee dk group":
                 loginPage.loginToNetReveal(Config.getUserDataSepaL2TraineeDkUsername());
                 break;
+            case "tss l3 sanction investigator dk group":
+                loginPage.loginToNetReveal("qa_l3 sanction_investigator_dk");
+                break;
+            case "tss l3 fraud investigator dk group":
+                loginPage.loginToNetReveal("qa_l3_fraud_investigator_dk");
+                break;
             case "sanctions response unit investigator dk group":
                 loginPage.loginToNetReveal(Config.getUserDataSepaL3SanctionInvestigatorDkUsername());
                 break;
