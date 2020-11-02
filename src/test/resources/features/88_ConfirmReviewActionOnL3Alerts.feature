@@ -14,7 +14,7 @@ Feature: L3 Fraud Investigator and L3 Sanction Investigator can perform Confirm 
     Given I open NetReveal Environment
 
   @88-1-NO
-  @Positive
+  @Negative
   Scenario: As a L3 Fraud Investigator I should be not able to perform Confirm Review action on Sanctions matches for L3 Review Requested alerts
     When I log into NetReveal as "qa_l3_fraud_investigator_no"
     And I am on Main Menu
@@ -39,7 +39,7 @@ Feature: L3 Fraud Investigator and L3 Sanction Investigator can perform Confirm 
     And I log out
 
   @88-1-FI
-  @Positive
+  @Negative
   Scenario: As a L3 Fraud Investigator I should be not able to perform Confirm Review action on Sanctions matches for L3 Review Requested alerts
     When I log into NetReveal as "qa_l3_fraud_investigator_fi"
     And I am on Main Menu
@@ -64,7 +64,7 @@ Feature: L3 Fraud Investigator and L3 Sanction Investigator can perform Confirm 
     And I log out
 
   @88-1-DK
-  @Positive
+  @Negative
   Scenario: As a L3 Fraud Investigator I should be not able to perform Confirm Review action on Sanctions matches for L3 Review Requested alerts
     When I log into NetReveal as "qa_l3_fraud_investigator_dk"
     And I am on Main Menu
@@ -89,7 +89,7 @@ Feature: L3 Fraud Investigator and L3 Sanction Investigator can perform Confirm 
     And I log out
 
   @88-1-SE
-  @Positive
+  @Negative
   Scenario: As a L3 Fraud Investigator I should be not able to perform Confirm Review action on Sanctions matches for L3 Review Requested alerts
     When I log into NetReveal as "qa_l3_fraud_investigator_se"
     And I am on Main Menu
@@ -114,6 +114,7 @@ Feature: L3 Fraud Investigator and L3 Sanction Investigator can perform Confirm 
     And I log out
 
   @88-2-NO
+  @Negative
   Scenario: As a L3 Sanction Investigator I should be not able to perform Confirm Review action on Sanctions matches for L3 Review Requested alerts
     When I log into NetReveal as "qa_l3_sanction_investigator_no"
     And I am on Main Menu
@@ -138,6 +139,7 @@ Feature: L3 Fraud Investigator and L3 Sanction Investigator can perform Confirm 
     And I log out
 
   @88-2-FI
+  @Negative
   Scenario: As a L3 Sanction Investigator I should be not able to perform Confirm Review action on Sanctions matches for L3 Review Requested alerts
     When I log into NetReveal as "qa_l3_sanction_investigator_fi"
     And I am on Main Menu
@@ -162,6 +164,7 @@ Feature: L3 Fraud Investigator and L3 Sanction Investigator can perform Confirm 
     And I log out
 
   @88-2-DK
+  @Negative
   Scenario: As a L3 Sanction Investigator I should be not able to perform Confirm Review action on Sanctions matches for L3 Review Requested alerts
     When I log into NetReveal as "qa_l3_sanction_investigator_dk"
     And I am on Main Menu
@@ -186,6 +189,7 @@ Feature: L3 Fraud Investigator and L3 Sanction Investigator can perform Confirm 
     And I log out
 
   @88-2-SE
+  @Negative
   Scenario: As a L3 Sanction Investigator I should be not able to perform Confirm Review action on Sanctions matches for L3 Review Requested alerts
     When I log into NetReveal as "qa_l3_sanction_investigator_se"
     And I am on Main Menu
