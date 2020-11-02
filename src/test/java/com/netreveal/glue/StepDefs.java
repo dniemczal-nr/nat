@@ -4926,6 +4926,12 @@ public class StepDefs {
         alertDetailsWlmSepaPage.clickOnConfirmReviewForFirstFraudMatch();
     }
 
+    @Then("^I assert that hyperlinks in subscribed or candidate queues are not present on Manage Subscribers screen$")
+    public void iAssertThatHyperlinksInSubscribedOrCandidateQueuesAreNotPresentOnManageSubscribersScreen() {
+        manageSubscribersPage = ManageSubscribersPage.initManageSubscribersPage();
+        assertThat(manageSubscribersPage.doSubscribedOrCandidateQueuesContainHyperlinks()).isFalse();
+    }
+
     @When("^I search for alerts from last \"(.*)\" days on MIS Report: Transaction Filtering screen$")
     public void iSearchForAlertsFromLastDaysOnMisReportTransactionFilteringScreen(int numberOfDays)
             throws ParseException {
