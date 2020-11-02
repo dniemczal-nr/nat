@@ -4955,6 +4955,12 @@ public class StepDefs {
         sa.assertAll();
     }
 
+    @When("^I assert that values of parsed fields do not contain the name of fields on WLM SEPA Alert Details screen$")
+    public void iAssertThatValuesOfParsedFieldsDoNotContainTheNameOfFieldsOnWlmSepaAlertDetailsScreen() {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        alertDetailsWlmSepaPage.getParsedFieldsAndValues().forEach((k, v) -> assertThat(v).doesNotContain(k));
+    }
+
     @Then("^I assert that in \"(.*)\" column I can see \"(.*)\" values in All Matches tab"
             + " on the WLM SEPA RT Alert Details screen$")
     public void iAssertThatInColumnICanSeeValuesInAllMatchesTabOnTheWlmSepaRtAlertDetailsScreen(
