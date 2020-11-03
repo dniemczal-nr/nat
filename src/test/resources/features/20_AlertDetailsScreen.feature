@@ -1284,8 +1284,8 @@ Feature: 20 Alert Details Screen
 
   @EBE000320-2521Regression
     Examples:
-      | User Role                    | Status Before       | Status After | Org Unit            | Outcome        | Check Reason |
-      | TSS L1 Investigator DK group | L1 Review Requested | L2 Pending   | Nordea Bank Denmark | Escalate to L2 |              |
+      | User Role                    | Status Before | Status After | Org Unit            | Outcome        | Check Reason           |
+      | TSS L1 Investigator DK group | L1 New        | L2 Pending   | Nordea Bank Denmark | Escalate to L2 | tss_g_sanc_ind_name_fl |
 
   @ignore
   @20-28
@@ -1349,8 +1349,8 @@ Feature: 20 Alert Details Screen
 
   @EBE000320-2521Regression
     Examples:
-      | User Role                    | Status Before | Status After | Org Unit           | Outcome        | Check Reason |
-      | TSS L2 Investigator NO group | L2 Pending    | L3 Pending   | Nordea Bank Norway | Escalate to L3 |              |
+      | User Role                    | Status Before | Status After | Org Unit           | Outcome        | Check Reason         |
+      | TSS L2 Investigator NO group | L2 Pending    | L3 Pending   | Nordea Bank Norway | Escalate to L3 | tss_g_sanc_ship_name |
 
   @ignore
   @20-29
@@ -1407,8 +1407,8 @@ Feature: 20 Alert Details Screen
 
   @EBE000320-2521Regression
     Examples:
-      | User Role               | Status Before | Status After        | Org Unit            | Outcome                     | Check Reason |
-      | TSS L1 Trainee DK Group | L1 New        | L1 Review Requested | Nordea Bank Denmark | NSI - Vessel not Individual |              |
+      | User Role               | Status Before | Status After        | Org Unit            | Outcome  | Check Reason           |
+      | TSS L1 Trainee DK Group | L1 New        | L1 Review Requested | Nordea Bank Denmark | Escalate | tss_g_sanc_ind_name_fl |
 
   @ignore
   @20-30
@@ -1473,8 +1473,8 @@ Feature: 20 Alert Details Screen
 
   @EBE000320-2521Regression
     Examples:
-      | User Role                  | Status Before           | Status After        | Org Unit           | Outcome | Check Reason |
-      | TSS L2 Trainee NO group RR | L2 Awaiting Information | L2 Review Requested | Nordea Bank Norway | Pass    |              |
+      | User Role                  | Status Before | Status After        | Org Unit           | Outcome | Check Reason         |
+      | TSS L2 Trainee NO group RR | L2 Pending    | L2 Review Requested | Nordea Bank Norway | Pass    | tss_g_sanc_ship_name |
 
   @ignore
   @20-31
@@ -1559,8 +1559,8 @@ Feature: 20 Alert Details Screen
 
   @EBE000320-2521
     Examples:
-      | User Role                                 | Status Before      | Status After        | Org Unit           | Outcome                      | Check Reason |
-      | international units investigator gb group | L3 Advice Received | L3 Review Requested | Nordea Bank London | Fraud: Pass - False Positive |              |
+      | User Role                                 | Status Before | Status After        | Org Unit           | Outcome | Check Reason           |
+      | international units investigator gb group | L3 Pending    | L3 Review Requested | Nordea Bank London | Pass    | tss_g_sanc_ind_name_fl |
 
   @ignore
   @20-32
@@ -1617,8 +1617,8 @@ Feature: 20 Alert Details Screen
 
   @EBE000320-2521Regression
     Examples:
-      | User Role                    | Status Before       | Status After | Org Unit            | Outcome                     | Check Reason |
-      | TSS L1 Investigator DK group | L1 Review Requested | L1 Released  | Nordea Bank Denmark | NSI - Vessel not Individual |              |
+      | User Role                    | Status Before | Status After | Org Unit            | Outcome                     | Check Reason           |
+      | TSS L1 Investigator DK group | L1 New        | L1 Released  | Nordea Bank Denmark | NSI - Vessel not Individual | tss_g_sanc_ind_name_fl |
 
   @ignore
   @20-33
@@ -1677,8 +1677,8 @@ Feature: 20 Alert Details Screen
 
   @EBE000320-2521Regression
     Examples:
-      | User Role                    | Status Before           | Status After | Org Unit           | Outcome | Check Reason |
-      | TSS L2 Investigator NO group | L2 Information Received | L2 Released  | Nordea Bank Norway | Pass    |              |
+      | User Role                    | Status Before | Status After | Org Unit           | Outcome | Check Reason         |
+      | TSS L2 Investigator NO group | L2 Pending    | L2 Released  | Nordea Bank Norway | Pass    | tss_g_sanc_ship_name |
 
   @ignore
   @20-34
@@ -1744,8 +1744,8 @@ Feature: 20 Alert Details Screen
 
   @EBE000320-2521
     Examples:
-      | User Role                                 | Status Before      | Status After | Org Unit             | Outcome | Check Reason |
-      | international units investigator cn group | L3 Advice Received | L3 Released  | Nordea Bank Shanghai | Pass    |              |
+      | User Role                                 | Status Before | Status After | Org Unit             | Outcome | Check Reason        |
+      | international units investigator cn group | L3 Pending    | L3 Released  | Nordea Bank Shanghai | Pass    | tss_g_sanc_ent_bic6 |
 
   @ignore
   @20-35
@@ -1811,8 +1811,8 @@ Feature: 20 Alert Details Screen
 
   @EBE000320-2521Regression
     Examples:
-      | User Role               | Status Before | Status After            | Org Unit | Outcome             | Check Reason | Org Unit           |
-      | TSS L2 Trainee NO group | L2 Pending    | L2 Awaiting Information |          | Request Information |              | Nordea Bank Norway |
+      | User Role               | Status Before | Status After            | Org Unit           | Outcome             | Check Reason         |
+      | TSS L2 Trainee NO group | L2 Pending    | L2 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ship_name |
 
   @ignore
   @20-36
@@ -1852,8 +1852,8 @@ Feature: 20 Alert Details Screen
       | Stay on this alert |
       | Get next alert     |
     And I assert that following options are displayed on the EIM Action Comment screen
-      | Send e-mail       |
-      | Don't send e-mail |
+      | Send Email       |
+      | Don't Send Email |
     When I add a comment and select the Don't Send Email option on the EIM Action Comment screen
     Then I assert that the alert workflow status is "<Status After>" on the WLM SEPA RT Alert Details screen
     When I open the "Audit Log" tab on the WLM SEPA RT Alert Details screen
@@ -1918,8 +1918,8 @@ Feature: 20 Alert Details Screen
   @EBE000320-2521
   @EBE000320-2521Regression
     Examples:
-      | User Role                             | Status Before      | Status After            | Org Unit | Outcome             | Check Reason | Org Unit            |
-      | TSS L3 Sanction Investigator DK group | L3 Advice Received | L3 Awaiting Information |          | Request Information |              | Nordea Bank Denmark |
+      | User Role                             | Status Before | Status After            | Org Unit            | Outcome             | Check Reason           |
+      | TSS L3 Sanction Investigator DK group | L3 Pending    | L3 Awaiting Information | Nordea Bank Denmark | Request Information | tss_g_sanc_ind_name_fl |
 
   @ignore
   @20-37
@@ -1953,9 +1953,6 @@ Feature: 20 Alert Details Screen
       | Status                 | <Status Before>        |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I perform the "Info Received" key action on the WLM SEPA RT Alert Details screen
-    Then I assert that following options are displayed on the EIM Action Comment screen
-      | Stay on this alert |
-      | Get next alert     |
     When I add a comment and save changes on the EIM Action Comment screen
     Then I assert that the alert workflow status is "<Status After>" on the WLM SEPA RT Alert Details screen
     When I open the "Audit Log" tab on the WLM SEPA RT Alert Details screen
@@ -1975,8 +1972,8 @@ Feature: 20 Alert Details Screen
 
   @EBE000320-2521Regression
     Examples:
-      | User Role               | Status Before           | Status After            | Check Reason | Org Unit           |
-      | TSS L2 Trainee NO group | L2 Awaiting Information | L2 Information Received |              | Nordea Bank Norway |
+      | User Role               | Status Before           | Status After            | Check Reason         | Org Unit           |
+      | TSS L2 Trainee NO group | L2 Awaiting Information | L2 Information Received | tss_g_sanc_ship_name | Nordea Bank Norway |
 
   @ignore
   @20-38
@@ -2013,9 +2010,6 @@ Feature: 20 Alert Details Screen
     Then I assert that following options are not displayed on the EIM Action Comment screen
       | Stay on this alert |
       | Get next alert     |
-    And I assert that following options are displayed on the EIM Action Comment screen
-      | Send e-mail       |
-      | Don't send e-mail |
     When I add a comment and save changes on the EIM Action Comment screen
     Then I assert that the alert workflow status is "<Status After>" on the WLM SEPA RT Alert Details screen
     When I open the "Audit Log" tab on the WLM SEPA RT Alert Details screen
@@ -2044,8 +2038,8 @@ Feature: 20 Alert Details Screen
   @EBE000320-2521
   @EBE000320-2521Regression
     Examples:
-      | User Role                          | Status Before           | Status After            | Check Reason | Org Unit            |
-      | TSS L3 Fraud Investigator DK group | L3 Awaiting Information | L3 Information Received |              | Nordea Bank Denmark |
+      | User Role                                 | Status Before           | Status After            | Check Reason           | Org Unit           |
+      | international units investigator gb group | L3 Awaiting Information | L3 Information Received | tss_g_sanc_ind_name_fl | Nordea Bank London |
 
   @ignore
   @20-39
@@ -2159,8 +2153,8 @@ Feature: 20 Alert Details Screen
 
   @EBE000320-2521
     Examples:
-      | User Role                     | Status Before       | Status After       | Outcome        | Check Reason | Org Unit           |
-      | TSS L3 Fraud Trainee NO group | L3 Review Requested | L3 Awaiting Advice | Request Advice |              | Nordea Bank Norway |
+      | User Role                                 | Status Before | Status After       | Outcome        | Check Reason        | Org Unit             |
+      | international units investigator cn group | L3 Pending    | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Shanghai |
 
   @ignore
   @20-40
@@ -2224,8 +2218,8 @@ Feature: 20 Alert Details Screen
 
   @EBE000320-2521
     Examples:
-      | User Role                     | Status Before      | Status After       | Check Reason | Org Unit           |
-      | TSS L3 Fraud Trainee NO group | L3 Awaiting Advice | L3 Advice Received |              | Nordea Bank Norway |
+      | User Role                                 | Status Before      | Status After       | Check Reason           | Org Unit           |
+      | international units investigator gb group | L3 Awaiting Advice | L3 Advice Received | tss_g_sanc_ind_name_fl | Nordea Bank London |
 
   @ignore
   @20-41
@@ -2291,8 +2285,8 @@ Feature: 20 Alert Details Screen
 
   @EBE000320-2521
     Examples:
-      | User Role                             | Status Before | Status After | Outcome | Check Reason | Org Unit            |
-      | TSS L3 Sanction Investigator DK group | L3 Pending    | L3 Cancelled | Cancel  |              | Nordea Bank Denmark |
+      | User Role                                 | Status Before | Status After | Outcome | Check Reason     | Org Unit             |
+      | international units investigator cn group | L3 Pending    | L3 Cancelled | Cancel  | tss_g_fraud_iban | Nordea Bank Shanghai |
 
   @ignore
   @20-42
@@ -2352,8 +2346,8 @@ Feature: 20 Alert Details Screen
 
   @EBE000320-2521
     Examples:
-      | User Role                                 | Status Before | Status After | Outcome           | Check Reason | Org Unit |
-      | international units investigator gb group | L3 Pending    | L3 Frozen    | Sanctions: Freeze |              |          |
+      | User Role                                 | Status Before | Status After | Outcome           | Check Reason           | Org Unit           |
+      | international units investigator gb group | L3 Pending    | L3 Frozen    | Sanctions: Freeze | tss_g_sanc_ind_name_fl | Nordea Bank London |
 
   @ignore
   @20-43
@@ -2413,8 +2407,8 @@ Feature: 20 Alert Details Screen
 
   @EBE000320-2521
     Examples:
-      | User Role                                 | Status Before           | Status After | Outcome      | Org Unit             | Check Reason |
-      | international units investigator cn group | L3 Information Received | L3 Seized    | Fraud: Seize | Nordea Bank Shanghai |              |
+      | User Role                                 | Status Before | Status After | Outcome      | Org Unit             | Check Reason     |
+      | international units investigator cn group | L3 Pending    | L3 Seized    | Fraud: Seize | Nordea Bank Shanghai | tss_g_fraud_iban |
 
   @ignore
   @20-44

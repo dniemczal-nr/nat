@@ -310,6 +310,15 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
         allMatchesTable.findElement(By.xpath("(.//a[contains(text(),'Confirm Review')])[1]")).click();
     }
 
+    public void confirmReviewForAllMatches() {
+        waits.waitForElementVisibility(allMatchesTable);
+        List<WebElement> matchesToConfirm = allMatchesTable.findElements(By.xpath(
+                ".//a[contains(text(),'Confirm Review')"));
+        for (WebElement match : matchesToConfirm) {
+            match.click();
+        }
+    }
+
     public String getKeyActionsSectionHeader() {
         waits.waitForElementVisibility(topKeyActionsSection);
         return getKeyActionsSection().findElement(By.xpath(".//a[contains(@id,'KeyActions_Sepa')]")).getText();

@@ -134,7 +134,7 @@ Feature: 79 CPL Requests
     And I assert that request in the "1" row has "<Status after>" in "Status" column on CPL Requests screen
     When I am on Main Menu
     Then I log out
-    When I log into NetReveal as "<User role>"
+    When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "My Work->My Notifications->Inbox"
     Then I assert that I can see notification with following data on Notifications screen:
@@ -144,8 +144,8 @@ Feature: 79 CPL Requests
     And I log out
 
     Examples:
-      | User role                                | User role name                | Status before | Administrator's comment | Status after | Requestor's comment       |
-      | L3 Sanction Investigator + CPL Requestor | QA_cpl_administrator lastname | New           | Administrator's comment | Rejected     | CplRequestorsComment_79-5 |
+     | User role name                | Status before | Administrator's comment | Status after | Requestor's comment       |
+     | QA_cpl_administrator lastname | New           | Administrator's comment | Rejected     | CplRequestorsComment_79-5 |
 
   @ignore
   @79-6

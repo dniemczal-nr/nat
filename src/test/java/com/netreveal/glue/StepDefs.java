@@ -4156,7 +4156,7 @@ public class StepDefs {
     public void iConfirmTheReviewIfTheAlertIsInTheReviewRequestedStatusOnTheWlmSepaRtAlertDetailsScreen() {
         alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
         if (alertDetailsWlmSepaPage.getKeyActionsSectionHeader().contains("Review Requested")) {
-            alertDetailsWlmSepaPage.confirmReviewForFirstMatch();
+            alertDetailsWlmSepaPage.confirmReviewForAllMatches();
         }
     }
 
