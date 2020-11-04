@@ -172,6 +172,8 @@ public class StepDefs {
     public void iLogIntoNetRevealAs(String userName) {
         simpleSupport = new SimpleSupport();
         simpleSupport.getLoginHelper().loginAsUser(userName, loginPage);
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        assertThat(commonNetRevealPage.isWarningOrErrorMsgDisplayed()).isFalse();
     }
 
     @When("^I am on Main Menu")
@@ -1937,7 +1939,7 @@ public class StepDefs {
     @Then("^I assert that I do not see any error or warning message$")
     public void iAssertThatIDoNotSeeAnyErrorOrWarningMessage() {
         commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
-        assertThat(commonNetRevealPage.isWarningOrErrorMsgDisplayed());
+        assertThat(commonNetRevealPage.isWarningOrErrorMsgDisplayed()).isFalse();
     }
 
     @When("^I provide and submit a search criteria on My Cases screen:$")
@@ -3567,7 +3569,7 @@ public class StepDefs {
             DataTable dataTable) {
         List<String> parsedFieldList = dataTable.asList(String.class);
         alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
-        for (String field : alertDetailsWlmSepaPage.getListOfParsedFields()) {
+        for (String field : alertDetailsWlmSepaPage.getListOfParsedFieldKeys()) {
             assertThat(field.toLowerCase()).isIn(parsedFieldList);
         }
     }
@@ -4410,7 +4412,6 @@ public class StepDefs {
     public void iProvideFollowingValuesToDatasourceFieldsSectionOnAdHocLookupScreen(DataTable dataTable) {
         Map<String, String> dataSourceFields = dataTable.asMap(String.class, String.class);
         adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
-        dataSourceFields.forEach((k, v) -> System.out.println("Key: " + k + ", Value: " + v));
         dataSourceFields.forEach((k, v) -> adHocLookupPage.insertValuesIntoDataSourceFields(k, v));
     }
 
@@ -4424,6 +4425,68 @@ public class StepDefs {
     public void iProcessValuesWithStoringAlertsOnAdHocLookupScreen() {
         adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
         adHocLookupPage.selectToStoreAlertsAndPerform();
+    }
+
+    @Then("^I assert that alerts from following Units are available only in 'L3' statuses in the database$")
+    public void iAssertThatAlertsFromFollowingUnitsAreAvailableOnlyInLStatusesInTheDatabase(DataTable dataTable) {
+        Queries queries = new Queries();
+        List<String> units = dataTable.asList(String.class);
+        for (String unit : units) {
+            assertThat(queries.getNumberOfAlertsWithGivenUnitWithoutL3Status(unit)).isEqualTo(0);
+        }
+    }
+
+    @When("^I store ID of the \"(.*)\" st/nd/rd/th created alert on Ad hoc Lookup screen$")
+    public void iStoreIdOfTheStNdRdThCreatedAlertOnAdHocLookupScreen(int rowNum) {
+        adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
+        adHocLookupPage.storeIdOfCreatedAlertByListOrder(rowNum);
+    }
+
+    @Then("^I assert that at least one alert was created on Ad hoc Lookup screen$")
+    public void iAssertThatAtLeastOneAlertWasCreatedOnAdHocLookupScreen() {
+        adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
+        assertThat(adHocLookupPage.getNumberOfCreatedAlerts()).isGreaterThan(0);
+    }
+
+    @Then("^I assert that alert with already stored ID is in status \"(.*)\" in the database$")
+    public void iAssertThatAlertWithAlreadyStoredIDIsInStatusInTheDatabase(String status) throws Exception {
+        Queries queries = new Queries();
+        adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
+        await()
+                .atMost(60, TimeUnit.SECONDS)
+                .pollDelay(1, TimeUnit.SECONDS)
+                .pollInterval(5, TimeUnit.SECONDS)
+                .until(() -> queries.getAlertsStatusByAlertIdentifier(adHocLookupPage.scenarioDataContainer
+                        .getValue(alertId)).equals(status));
+        assertThat(queries.getAlertsStatusByAlertIdentifier(adHocLookupPage.scenarioDataContainer.getValue(alertId)))
+                .isEqualTo(status);
+    }
+
+    @When("^I filter the search results by stored alert ID on All Alerts screen$")
+    public void iFilterTheSearchResultsByStoredAlertIdOnAllAlertsScreen() throws Exception {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        Utils utils = new Utils();
+        utils.filterResultsByColumnAndValue("Alert Identifier",
+                allAlertsPage.scenarioDataContainer.getValue(alertId));
+    }
+
+    @When("^I open alert in the \"(.*)\" row on by clicking on its ID on All Alerts screen$")
+    public void iOpenAlertInTheRowOnByClickingOnItsIdOnAllAlertsScreen(int rowNumber) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.openAlertInRow(rowNumber);
+    }
+
+    @Then("^I assert that match outcomes are empty on WLM SEPA Alert Details screen$")
+    public void iAssertThatMatchOutcomesAreEmptyOnWlmSepaAlertDetailsScreen() {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        assertThat(alertDetailsWlmSepaPage.getListOfOutcomes()).isEmpty();
+    }
+
+    @Then("^I assert that audit log contains entry with following data on WLM SEPA Alert Details Screen$")
+    public void iAssertThatAuditLogContainsEntryWithFollowingDataOnWlmSepaAlertDetailsScreen(DataTable dataTable) {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        List<Map<String, String>> expected = dataTable.asMaps(String.class, String.class);
+        assertThat(alertDetailsWlmSepaPage.getCommonRowsInAuditLogTable(expected)).containsAllIn(expected);
     }
 
     @Then("^I assert that I see following highlighted matches in parsed fields section "

@@ -735,6 +735,12 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         scenarioDataContainer.putValue(alertId, firstAlertIdentifierInAlertsTable.getText());
     }
 
+    public void openAlertInRow(int rowNumber) {
+        waits.waitForElementVisibility(alertsTable);
+        waits.waitForElementToBeClickableAndClick(alertsTable.findElement(By.xpath(".//tr[" + rowNumber
+                + "]//td[3]/a")));
+    }
+
     public List<String> getDropdownOptions(String dropdown) {
         openSupplementaryAttributesSection();
         switch (dropdown.toLowerCase()) {

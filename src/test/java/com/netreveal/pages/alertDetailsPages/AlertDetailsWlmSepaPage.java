@@ -1,5 +1,6 @@
 package com.netreveal.pages.alertDetailsPages;
 
+import com.netreveal.support.Utils;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -100,6 +101,9 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
             + "//span[@class='pairRight fieldspan_NORDWLM__CPL_InfoMassage noLabel ']")
     private WebElement originallyBlockedPaymentMessage;
 
+    @FindBy(xpath = "//table[contains(@id, 'AuditLog') and ('listTable')]/tbody")
+    private WebElement auditLogTableBody;
+
     public static AlertDetailsWlmSepaPage initAlertDetailsWlmSepaPage() {
         return new AlertDetailsWlmSepaPage().get();
     }
@@ -124,7 +128,12 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
                 .stream().map(WebElement::getText).collect(Collectors.toList());
     }
 
-    public List<String> getListOfParsedFields() {
+    public List<String> getListOfParsedFieldKeys() {
+        return parsedFieldsSection.findElements(By.xpath(".//td[@class = 'map-table-key-cell']"))
+                .stream().map(WebElement::getText).collect(Collectors.toList());
+    }
+
+    public List<String> getListOfParsedFieldValues() {
         return parsedFieldsSection.findElements(By.xpath(".//td[@class = 'map-table-key-cell']"))
                 .stream().map(WebElement::getText).collect(Collectors.toList());
     }
@@ -245,6 +254,31 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
 
     public String getOriginallyBlockedPaymentMessage() {
         return originallyBlockedPaymentMessage.getText();
+    }
+
+    public List<String> getListOfOutcomes() {
+        openTab("All Matches");
+        waits.waitForElementVisibility(allMatchesTable);
+        return allMatchesTable.findElements(
+                By.xpath(".//td[@class=' MATCH_OUTCOME'][text()=not(*)]"))
+                .stream().map(WebElement::getText).collect(Collectors.toList());
+    }
+
+    public List<Map<String, String>> getCommonRowsInAuditLogTable(List<Map<String, String>> expected) {
+        openTab("Audit Log");
+        waitForTabContentToLoad();
+        waits.waitForElementVisibility(auditLogTableBody);
+        List<Map<String, String>> matchesTable = Utils.getMapsFromTable(auditLogTableBody,
+                auditLogTableBody.findElement(By.xpath(".//tr[contains(@id, 'Header')]")));
+        return utils.getCommonRowsFromTwoMapLists(matchesTable, expected);
+    }
+
+    private void waitForTabContentToLoad() {
+        String tableProcessing = "//div[contains(@class, 'screenCellContent') and @style ='opacity: 1;']";
+        try {
+            waits.waitForElementVisibility(By.xpath(tableProcessing), 5);
+        } catch (Exception ignored) {
+        }
     }
 
     public Map<String, String> getHighlightedParsedFieldsAsMap() {

@@ -264,6 +264,45 @@ public class LoginHelper {
             case "tss l3 fraud trainee no group rr":
                 loginPage.loginToNetReveal(Config.getUserDataTssL3FraudTraineeNoGroupRrUsername());
                 break;
+            case "l3 investigator nordea bank london":
+                loginPage.loginToNetReveal("qa_l3_investigator_gb");
+                break;
+            case "l3 trainee nordea bank london":
+                loginPage.loginToNetReveal("qa_l3_trainee_gb");
+                break;
+            case "l3 investigator nordea bank shanghai":
+                loginPage.loginToNetReveal("qa_l3_investigator_cn");
+                break;
+            case "l3 trainee nordea bank shanghai":
+                loginPage.loginToNetReveal("qa_l3_trainee_cn");
+                break;
+            case "l3 sanction investigator nordea bank sweden":
+                loginPage.loginToNetReveal("qa_l3_s_investigator_se");
+                break;
+            case "l3 fraud investigator nordea bank sweden":
+                loginPage.loginToNetReveal("qa_l3_f_investigator_se");
+                break;
+            case "l3 trainee nordea bank sweden":
+                loginPage.loginToNetReveal("qa_l3_trainee_se");
+                break;
+            case "l3 sanction investigator nordea bank denmark":
+                loginPage.loginToNetReveal("qa_l3_s_investigator_dk");
+                break;
+            case "l3 fraud investigator nordea bank denmark":
+                loginPage.loginToNetReveal("qa_l3_f_investigator_dk");
+                break;
+            case "l3 trainee nordea bank denmark":
+                loginPage.loginToNetReveal("qa_l3_trainee_dk");
+                break;
+            case "l3 sanction investigator nordea bank finland":
+                loginPage.loginToNetReveal("qa_l3_s_investigator_fi");
+                break;
+            case "l3 fraud investigator nordea bank finland":
+                loginPage.loginToNetReveal("qa_l3_f_investigator_fi");
+                break;
+            case "l3 trainee nordea bank finland":
+                loginPage.loginToNetReveal("qa_l3_trainee_fi");
+                break;
             default:
                 loginPage.loginToNetReveal(userName.toLowerCase());
                 break;
