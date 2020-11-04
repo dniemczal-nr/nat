@@ -560,7 +560,7 @@ Feature: 20 Alert Details Screen
   @ActionAssign
   @NonChangingStatus
   @ChangingStatus
-  Scenario Outline: 20-12 Verify that logged user with <User 1 Role> role can <Button> an alert to another user (<Status Before> -> <Status After>, Assigned)
+  Scenario Outline: 20-12 Verify that logged user with <User 1 Role> role can assign an alert to another user (<Status Before> -> <Status After>, Assigned)
     When I log into NetReveal as "<User 1 Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -572,39 +572,39 @@ Feature: 20 Alert Details Screen
       | Active/Inactive        | Active          |
       | Status                 | <Status Before> |
     And I open the first not locked alert from the search results list on All Alerts screen
-    Then I assert that I see "<Button>" button in Key Actions section on Alert Details screen
-    When I go to EIM: screen by clicking on "<Button>" button on Alert Details screen
+    Then I assert that I see "Assign" button in Key Actions section on Alert Details screen
+    When I go to EIM: screen by clicking on "Assign" button on Alert Details screen
     And I add comment in Action Comment Section and click Save button
-    And I search for "admin lastname" Name in Find User section on EIM Search User screen
-    And I select "admin lastname" from search results list in Matching Users section on EIM Search User screen
-    Then I assert that I see that "admin lastname" is displayed in Assigned To field on Alert Details screen
+    And I search for "<User 2 Name>" Name in Find User section on EIM Search User screen
+    And I select "<User 2 Name>" from search results list in Matching Users section on EIM Search User screen
+    Then I assert that I see that "<User 2 Name>" is displayed in Assigned To field on Alert Details screen
     And I assert that I see alert in status "<Status After>" on Alert Details screen
     And I am on Main Menu
     And I log out
 
   @EBE000320-623
     Examples:
-      | User 1 Role                 | Button | Status Before    | Type                   | Alert Source | Status After |
-      | WLM Real-Time L1 Supervisor | Assign | New              | Filtering Transactions | Real Time    | New          |
-      | WLM Real-Time L1 Supervisor | Assign | Review Requested | Filtering Transactions | Real Time    | New          |
+      | User 1 Role                 | User 2 Name    | Status Before    | Type                   | Alert Source | Status After |
+      | WLM Real-Time L1 Supervisor | admin lastname | New              | Filtering Transactions | Real Time    | New          |
+      | WLM Real-Time L1 Supervisor | admin lastname | Review Requested | Filtering Transactions | Real Time    | New          |
   @EBE000320-1217
   @EBE000320-1036
     Examples:
-      | User 1 Role      | Button | Status Before | Type | Alert Source | Status After |
-      | AML Investigator | Assign | New           | AML  | SM           | Triage       |
-      | AML Investigator | Assign | Triage        | AML  | SM           | Triage       |
-      | AML Investigator | Assign | Escalated     | AML  | SM           | Escalated    |
+      | User 1 Role      | User 2 Name    | Status Before | Type | Alert Source | Status After |
+      | AML Investigator | admin lastname | New           | AML  | SM           | Triage       |
+      | AML Investigator | admin lastname | Triage        | AML  | SM           | Triage       |
+      | AML Investigator | admin lastname | Escalated     | AML  | SM           | Escalated    |
 
-      | AML Supervisor   | Assign | New           | AML  | SM           | Triage       |
-      | AML Supervisor   | Assign | Triage        | AML  | SM           | Triage       |
-      | AML Supervisor   | Assign | Escalated     | AML  | SM           | Escalated    |
+      | AML Supervisor   | admin lastname | New           | AML  | SM           | Triage       |
+      | AML Supervisor   | admin lastname | Triage        | AML  | SM           | Triage       |
+      | AML Supervisor   | admin lastname | Escalated     | AML  | SM           | Escalated    |
   @EBE000320-1036
   @EBE000320-1922
     Examples:
-      | User 1 Role    | Button | Status Before | Type | Alert Source | Status After |
-      | Group CRO Role | Assign | New           | AML  |              | Triage       |
-      | Group CRO Role | Assign | Triage        | AML  |              | Triage       |
-      | Group CRO Role | Assign | Escalated     | AML  |              | Escalated    |
+      | User 1 Role    | User 2 Name    | Status Before | Type | Alert Source | Status After |
+      | Group CRO Role | admin lastname | New           | AML  |              | Triage       |
+      | Group CRO Role | admin lastname | Triage        | AML  |              | Triage       |
+      | Group CRO Role | admin lastname | Escalated     | AML  |              | Escalated    |
 
   @ignore
   @P2
@@ -3940,8 +3940,8 @@ Feature: 20 Alert Details Screen
     And I log out
 
     Examples:
-      | User Role                            | Organization Unit    | DS Field         | DS Value          |
-      | L3 Investigator Nordea Bank London   | Nordea Bank London   | debtor_name      | Robert Mugabe     |
+      | User Role                          | Organization Unit  | DS Field    | DS Value      |
+      | L3 Investigator Nordea Bank London | Nordea Bank London | debtor_name | Robert Mugabe |
 #      | L3 Trainee Nordea Bank London        | Nordea Bank London   | creditor_account | US991111200000001 |
 #      | L3 Investigator Nordea Bank Shanghai | Nordea Bank Shanghai | debtor_name      | Robert Mugabe     |
 #      | L3 Trainee Nordea Bank Shanghai      | Nordea Bank Shanghai | creditor_account | US991111200000001 |
@@ -4893,3 +4893,55 @@ Feature: 20 Alert Details Screen
       | Msg Id     | Check name                                                                                                                                                                                                                | Match data                                                                                                                                                                                                                                                                                                                                 |
       | TEST2547#1 | Remittance Information Unstructured against Global Sanctions Ship MMSI, Remittance Information Unstructured against Global Sanctions Ship MMSI, Remittance Information Unstructured against Global Sanctions Aircraft MSN | remittance_information_unstructured = 209511000abcd 215000818abcd Concatenated Free Text Match >= 95% 215000818, remittance_information_unstructured = 209511000abcd 215000818abcd Concatenated Free Text Match >= 95% 209511000, remittance_information_unstructured = 209511000abcd 215000818abcd Concatenated Free Text Match >= 95% 20 |
       | TEST2547#2 | Remittance Information Unstructured against Global Sanctions Aircraft MSN, Remittance Information Unstructured against Global Sanctions Aircraft MSN                                                                      | remittance_information_unstructured = 031abcd 22670abcd Concatenated Free Text Match >= 95% 031, remittance_information_unstructured = 031abcd 22670abcd Concatenated Free Text Match >= 95% 22670                                                                                                                                         |
+
+  @ignore
+  @20-90
+  @P2
+  @WLM
+  @BasePlat
+  @Permissions
+  @SEPA
+  @Workflows
+  @Positive
+  @ActionAssign
+  @NonChangingStatus
+  Scenario Outline: 20-90 Verify that logged user with <User 1 Role> role can assign an alert to another user
+    When I log into NetReveal as "<User 1 Role>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value               |
+      | Type/Sub-Type          | <Type>              |
+      | Alert Source           | <Alert Source>      |
+      | Created Between (From) | 01/01/2018          |
+      | Active/Inactive        | Active              |
+      | Status                 | <Status Before>     |
+      | Organization Unit      | <Organization Unit> |
+      | Message ID             | <Message ID>        |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that I see "Assign" button in Key Actions section on Alert Details screen
+    When I go to EIM: screen by clicking on "Assign" button on Alert Details screen
+    And I add comment in Action Comment Section and click Save button
+    And I search for "<User 2 Name>" Name in Find User section on EIM Search User screen
+    And I select "<User 2 Name>" from search results list in Matching Users section on EIM Search User screen
+    Then I assert that I see that "<User 2 Name>" is displayed in Assigned To field on Alert Details screen
+    And I assert that I see alert in status "<Status After>" on Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+  @EBE000320-2682Regression
+    Examples:
+      | User 1 Role                | User 2 Name                    | Organization Unit  | Status Before | Type                   | Alert Source | Message ID        |
+      | tss l3 supervisor no group | qa_wf l3_sanction_trainee      | Nordea Bank Norway | L3 Pending    | Filtering Transactions | Real Time    | %LostEmails%      |od
+      | tss l3 supervisor no group | qa_wf l3_sanction_investigator | Nordea Bank Norway | L3 Pending    | Filtering Transactions | Real Time    | %LostEmails%      |
+      | tss l3 supervisor no group | qa_wf l3_fraud_trainee         | Nordea Bank Norway | L3 Pending    | Filtering Transactions | Real Time    | Fraud-match-NO-PZ |
+      | tss l3 supervisor no group | qa_wf l3_fraud_investigator    | Nordea Bank Norway | L3 Pending    | Filtering Transactions | Real Time    | Fraud-match-NO-PZ |
+
+  @EBE000320-2682
+    Examples:
+      | User 1 Role                           | User 2 Name                    | Organization Unit  | Status Before | Type                   | Alert Source | Message ID        |
+      | TSS L3 Sanction Investigator no group | qa_wf l3_sanction_trainee      | Nordea Bank Norway | L3 Pending    | Filtering Transactions | Real Time    | %LostEmails%      |
+      | TSS L3 Sanction Trainee no group      | qa_wf l3_sanction_investigator | Nordea Bank Norway | L3 Pending    | Filtering Transactions | Real Time    | %LostEmails%      |
+      | TSS L3 Fraud Investigator no group    | qa_wf l3_fraud_trainee         | Nordea Bank Norway | L3 Pending    | Filtering Transactions | Real Time    | Fraud-match-NO-PZ |
+      | TSS L3 Fraud Trainee no group         | qa_wf l3_fraud_investigator    | Nordea Bank Norway | L3 Pending    | Filtering Transactions | Real Time    | Fraud-match-NO-PZ |
