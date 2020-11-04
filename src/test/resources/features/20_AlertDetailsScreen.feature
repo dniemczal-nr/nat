@@ -4933,7 +4933,7 @@ Feature: 20 Alert Details Screen
   @EBE000320-2682Regression
     Examples:
       | User 1 Role                | User 2 Name                    | Organization Unit  | Status Before | Type                   | Alert Source | Message ID        |
-      | tss l3 supervisor no group | qa_wf l3_sanction_trainee      | Nordea Bank Norway | L3 Pending    | Filtering Transactions | Real Time    | %LostEmails%      |od
+      | tss l3 supervisor no group | qa_wf l3_sanction_trainee      | Nordea Bank Norway | L3 Pending    | Filtering Transactions | Real Time    | %LostEmails%      |
       | tss l3 supervisor no group | qa_wf l3_sanction_investigator | Nordea Bank Norway | L3 Pending    | Filtering Transactions | Real Time    | %LostEmails%      |
       | tss l3 supervisor no group | qa_wf l3_fraud_trainee         | Nordea Bank Norway | L3 Pending    | Filtering Transactions | Real Time    | Fraud-match-NO-PZ |
       | tss l3 supervisor no group | qa_wf l3_fraud_investigator    | Nordea Bank Norway | L3 Pending    | Filtering Transactions | Real Time    | Fraud-match-NO-PZ |
