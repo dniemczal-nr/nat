@@ -3610,9 +3610,9 @@ public class StepDefs {
         sa.assertAll();
     }
 
-    @Given("^SEPA message with id \"(.*)\" was sent and have created an alert$")
-    public void sepaMessageWithIdWasSentAndHaveCreatedAnAlert(String txnId) {
-        await().atMost(10, TimeUnit.SECONDS)
+    @Given("^SEPA message with id \"(.*)\" was sent and have created an alert within \"(.*)\" seconds$")
+    public void sepaMessageWithIdWasSentAndHaveCreatedAnAlertWithinSeconds(String txnId, int timeout) {
+        await().atMost(timeout, TimeUnit.SECONDS)
                 .pollDelay(100, TimeUnit.MILLISECONDS)
                 .pollInterval(1, TimeUnit.SECONDS)
                 .until(() -> Queries.hasTheTransactionGeneratedAnAlert(txnId));
@@ -4963,10 +4963,10 @@ public class StepDefs {
         assertThat(alertDetailsWlmSepaPage.isParsedFieldsSectionDisplayedAndMaximised()).isTrue();
     }
 
-    @Given("^SEPA message with id \"(.*)\" was sent and have not created an alert$")
-    public void sepaMessageWithIdWasSentAndHaveNotCreatedAnAlert(String txnId) throws SQLException {
+    @Given("^SEPA message with id \"(.*)\" was sent and have not created an alert within \"(.*)\" seconds$")
+    public void sepaMessageWithIdWasSentAndHaveNotCreatedAnAlert(String txnId, int timeout) throws SQLException {
         try {
-            await().atMost(1, TimeUnit.MINUTES)
+            await().atMost(timeout, TimeUnit.SECONDS)
                     .pollDelay(100, TimeUnit.MILLISECONDS)
                     .pollInterval(1, TimeUnit.SECONDS)
                     .until(() -> Queries.hasTheTransactionGeneratedAnAlert(txnId));
@@ -5041,5 +5041,14 @@ public class StepDefs {
             sa.assertTrue(eimActionCommentPage.isActionLabelVisible(option));
         }
         sa.assertAll();
+    }
+
+    @Then("^I assert that SEPA message \"(.*)\" did not hit \"(.*)\" check on \"(.*)\" index$")
+    public void iAssertThatSepaMessageDidNotHitCheckOnIndex(String txnId, String check, String index)
+            throws SQLException {
+        Map<String, String> expectedRow = new HashMap<>();
+        expectedRow.put("CHECK_NAME", check);
+        expectedRow.put("INDEX_NAME", index);
+        assertThat(Queries.getChecksWithIndexesByTxnId(txnId)).doesNotContain(expectedRow);
     }
 }
