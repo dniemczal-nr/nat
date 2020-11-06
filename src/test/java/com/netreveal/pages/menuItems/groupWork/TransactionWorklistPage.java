@@ -47,7 +47,7 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     @FindBy(id = "acq_send_realtime_message_section__acq_message_text")
     private WebElement messageTextField;
 
-    @FindBy(xpath = "//input[contains(@id, \"WLM_TransactionWorklist_Parameters__WLM_Work_TransRef_EimInt\")]")
+    @FindBy(xpath = "//input[contains(@id, 'Reference') and not(contains(@id, 'filter'))]")
     private WebElement transactionReferenceField;
 
     @FindBy(id = "Search_spanicon")
@@ -260,7 +260,7 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
         utils.maximiseSection("Transaction Worklist Parameters");
         waits.waitForElementToBeClickable(transactionReferenceField);
         transactionReferenceField.sendKeys(transactionWorklist.getTransactionReference());
-        alertDateFromField.sendKeys(transactionWorklist.getAlertDateBetweenFrom());
+        utils.fillTextField(alertDateFromField, transactionWorklist.getAlertDateBetweenFrom());
         searchButton.click();
     }
 

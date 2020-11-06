@@ -217,21 +217,22 @@ Feature: 63 Transaction Worklist Screen
     And I am on Main Menu
     And I open menu item: "Group Work->Transaction Worklist"
     And I provide and submit a search criteria on Transaction Worklist screen:
-      | field                 | value                   |
-      | Transaction Reference | <Transaction Reference> |
-      | Alert Date Between:   | 01/10/2010              |
+      | field                   | value                   |
+      | Transaction Reference   | <Transaction Reference> |
+      | Alert Date Between From | 01/10/2010              |
     Then I assert that following data is in Selected Transactions section on Transaction Worklist screen
-      | Transaction Reference   | Related Transaction Reference   | I/O   | Sender BIC   | Receiver BIC   | UETR   | Value Date   | Currency   | Amount   | Message ID   | Local Instrument Code   | Category Purpose Code   |
-      | <Transaction Reference> | <Related Transaction Reference> | <I/O> | <Sender BIC> | <Receiver BIC> | <UETR> | <Value Date> | <Currency> | <Amount> | <Message ID> | <Local Instrument Code> | <Category Purpose Code> |
+      | Transaction Reference   | Related Transaction Reference   | I/O   | Sender BIC   | Receiver BIC   | UETR   | Value Date   | Currency   | Amount   | Message Id   | Local Instrument Code   | Category Purpose Code   |
+      | <Transaction Reference> | <Related Transaction Reference> | <I/O> | <Sender BIC> | <Receiver BIC> | <UETR> | <Value Date> | <Currency> | <Amount> | <Message Id> | <Local Instrument Code> | <Category Purpose Code> |
     And I am on Main Menu
     And I log out
 
     @EBE000320-2431
+    @EBE000320-3005
     Examples:
-      | Transaction Reference      | Related Transaction Reference   | I/O | Sender BIC  | Receiver BIC | UETR | Value Date | Currency | Amount | Message ID            | Local Instrument Code | Category Purpose Code |
-      | EBE000320-2431#TxID#001#p3 |                                 | O   | AAAAGBXXXXX | RECEGBXXXXX  |      | 10/09/2020 | EUR      | 100000 | EBE000320-2431#001#p3 | EDOC                  | CODE                  |
-      | EBE000320-2431#TxID#002#p4 | EBE000320-2431#OrgnlTxId#002#p4 | O   | AAAAGBXXXXX | RECEGBXXXXX  |      | 10/09/2020 | EUR      | 100000 | EBE000320-2431#002#p4 | EDOC                  | CODE                  |
-      | EBE000320-2431#TxID#003#p8 |                                 | O   | AAAAGBXXXXX | RECEGBXXXXX  | UETR | 10/09/2020 | EUR      | 100000 | EBE000320-2431#003#p8 | EDOC                  | CODE                  |
-      | EBE000320-2431#TxID#004#p3 |                                 | I   | SENDGBXXXXX | AAAAGBXXXXX  |      | 10/09/2020 | EUR      | 100000 | EBE000320-2431#004#p3 | EDOC                  | CODE                  |
-      | EBE000320-2431#TxID#005#p4 | EBE000320-2431#OrgnlTxId#005#p4 | I   | SENDGBXXXXX | AAAAGBXXXXX  |      | 10/09/2020 | EUR      | 100000 | EBE000320-2431#005#p4 | EDOC                  | CODE                  |
-      | EBE000320-2431#TxID#006#p8 |                                 | I   | SENDGBXXXXX | AAAAGBXXXXX  | UETR | 10/09/2020 | EUR      | 100000 | EBE000320-2431#006#p8 | EDOC                  | CODE                  |
+      | Transaction Reference      | Related Transaction Reference   | I/O | Sender BIC  | Receiver BIC | UETR | Value Date | Currency | Amount  | Message Id            | Local Instrument Code | Category Purpose Code |
+      | EBE000320-2431#TxID#001#p3 |                                 | O   | AAAAGBXXXXX | RECEGBXXXXX  |      | 10/09/2020 | EUR      | 100,000 | EBE000320-2431#001#p3 | EDOC                  | CODE                  |
+      | EBE000320-2431#TxID#002#p4 | EBE000320-2431#OrgnlTxId#002#p4 | O   | AAAAGBXXXXX | RECEGBXXXXX  |      | 10/09/2020 | EUR      | 10,000  | EBE000320-2431#002#p4 | EDOC                  | CODE                  |
+      | EBE000320-2431#TxID#003#p8 |                                 | O   | AAAAGBXXXXX | RECEGBXXXXX  |      | 10/09/2020 | EUR      | 100,000 | EBE000320-2431#003#p8 | EDOC                  | CODE                  |
+      | EBE000320-2431#TxID#004#p3 |                                 | I   | SENDGBXXXXX | AAAAGBXXXXX  |      | 10/09/2020 | EUR      | 100,000 | EBE000320-2431#004#p3 | EDOC                  | CODE                  |
+      | EBE000320-2431#TxID#005#p4 | EBE000320-2431#OrgnlTxId#005#p4 | I   | SENDGBXXXXX | AAAAGBXXXXX  |      | 10/09/2020 | EUR      | 10,000  | EBE000320-2431#005#p4 | EDOC                  | CODE                  |
+      | EBE000320-2431#TxID#006#p8 |                                 | I   | SENDGBXXXXX | AAAAGBXXXXX  | UETR | 10/09/2020 | EUR      | 100,000 | EBE000320-2431#006#p8 | EDOC                  | CODE                  |

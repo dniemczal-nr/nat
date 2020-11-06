@@ -6,10 +6,10 @@ public class TransactionWorklist {
 
     public void setValues(String field, String value) {
         switch (field.toLowerCase()) {
-            case "Transaction Reference":
+            case "transaction reference":
                 transactionReference = value;
                 break;
-            case "Alert Date Between":
+            case "alert date between from":
                 alertDateBetweenFrom = value;
                 break;
             default:
