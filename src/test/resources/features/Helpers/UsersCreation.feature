@@ -76,6 +76,10 @@ Feature: Creates users and assign to them groups and queues
       | qa_l3_fraud_investigator_dk                      | Password123! | Password123!     | qa_l3               | fraud_investigator_dk    | 06        | Poland, 1:0 GMT |
       | qa_l3_sanction_investigator_se                   | Password123! | Password123!     | qa_l3               | sanction_investigator_se | 06        | Poland, 1:0 GMT |
       | qa_l3_fraud_investigator_se                      | Password123! | Password123!     | qa_l3               | fraud_investigator_se    | 06        | Poland, 1:0 GMT |
+      | qa_aml_se                                        | Password123! | Password123!     | qa_aml              | se                       | 06        | Poland, 1:0 GMT |
+      | qa_aml_no                                        | Password123! | Password123!     | qa_aml              | no                       | 06        | Poland, 1:0 GMT |
+      | qa_aml_dk                                        | Password123! | Password123!     | qa_aml              | dk                       | 06        | Poland, 1:0 GMT |
+      | qa_aml_fi                                        | Password123! | Password123!     | qa_aml              | fi                       | 06        | Poland, 1:0 GMT |
 
   @SubscribeForQueuesAndSetPriorities
   Scenario Outline: Assign appropriate queues for "<Username>" user
