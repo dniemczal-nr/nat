@@ -1604,3 +1604,55 @@ Feature: 22 All Alerts Screen
       | Inactive        | L3 Cancelled            |
       | Inactive        | L3 Frozen               |
       | Inactive        | L3 Seized               |
+
+  @ignore
+  @22-32
+  @P2
+  @WLM
+  @Screens
+  @Visibility
+  @Functional
+  @Positive
+  @EBE000320-2657
+  Scenario Outline: 22-32 Verify that only required active and inactive statuses for WLM alerts are displayed in the Status dropdown on the All Alerts screen
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "<View>"
+    And I fill in the following search fields on the All Alerts screen:
+      | field           | value  |
+      | Type/Sub-Type   | WLM    |
+      | Active/Inactive | Active |
+    Then I assert that only the following values are present in the Status dropdown on the All Alerts screen:
+      | L1 New                  |
+      | L1 Review Requested     |
+      | L2 Pending              |
+      | L2 Awaiting Information |
+      | L2 Information Received |
+      | L2 Review Requested     |
+      | L3 Pending              |
+      | L3 Review Requested     |
+      | L3 Awaiting Information |
+      | L3 Information Received |
+      | L3 Awaiting Advice      |
+      | L3 Advice Received      |
+    When I fill in the following search fields on the All Alerts screen:
+      | field           | value    |
+      | Type/Sub-Type   | WLM      |
+      | Active/Inactive | Inactive |
+    Then I assert that only the following values are present in the Status dropdown on the All Alerts screen:
+      | L1 Released  |
+      | L2 Released  |
+      | L3 Released  |
+      | L3 Cancelled |
+      | L3 Frozen    |
+      | L3 Seized    |
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | View                         |
+      | Generic                      |
+      | Watch List Manager           |
+      | Watch List Manager Sanctions |
+      | Watch List Manager Fraud     |
