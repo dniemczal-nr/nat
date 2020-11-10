@@ -217,7 +217,7 @@ public class LoginHelper {
                 loginPage.loginToNetReveal("QA_cpl_administrator");
                 break;
             case "tss l3 supervisor no group":
-                loginPage.loginToNetReveal("qa_tasks_l3 supervisor_3_no");
+                loginPage.loginToNetReveal("qa_tasks_l3_supervisor_3_no");
                 break;
             case "tss l1 investigator no group":
                 loginPage.loginToNetReveal(Config.getUserDataTssL1InvestigatorNoGroupUsername());

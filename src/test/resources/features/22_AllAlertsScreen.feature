@@ -1623,3 +1623,74 @@ Feature: 22 All Alerts Screen
       | Inactive        | L3 Cancelled            |
       | Inactive        | L3 Frozen               |
       | Inactive        | L3 Seized               |
+
+  @ignore
+  @22-32
+  @P2
+  @WLM
+  @BasePlat
+  @Permissions
+  @SEPA
+  @Workflows
+  @Positive
+  @ActionAssign
+  @NonChangingStatus
+  Scenario Outline: 22-32 Verify that logged user with <User 1 Role> role can assign an alert to another user
+    When I log into NetReveal as "<User 1 Role>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value               |
+      | Type/Sub-Type          | <Type>              |
+      | Alert Source           | <Alert Source>      |
+      | Created Between (From) | 01/01/2018          |
+      | Active/Inactive        | Active              |
+      | Status                 | <Status>            |
+      | Organization Unit      | <Organization Unit> |
+      | Message ID             | <Message ID>        |
+    And I select "1" unlocked alerts on All Alerts screen
+    And I note down selected Alerts IDs on All Alerts screen
+    And I click on "Assign" mass action button on All Alerts screen
+    And I search for "<User 2 Name>" Name in Find User section on EIM Search User screen
+    And I select "<User 2 Name>" from search results list in Matching Users section on EIM Search User screen
+    And I populate mandatory fields on Action Comment Section and click Save button
+    Then I assert that I do not see any error or warning message
+    And I assert that previously assigned alerts are assigned to "<User 2 Name>" in Assigned to column and they are in status "<Status>" on All Alerts screen
+    And I am on Main Menu
+    And I log out
+
+  @EBE000320-2682Regression
+    Examples:
+      | User 1 Role                | User 2 Name                    | Organization Unit  | Status     | Type                   | Alert Source | Message ID             |
+      | tss l3 supervisor no group | qa_wf l3_sanction_trainee      | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Sanc-match-NO-1-PZ |
+      | tss l3 supervisor no group | qa_wf l3_sanction_investigator | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Sanc-match-NO-2-PZ |
+      | tss l3 supervisor no group | qa_wf l3_fraud_trainee         | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Fraud-match-NO-1-PZ    |
+      | tss l3 supervisor no group | qa_wf l3_fraud_investigator    | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Fraud-match-NO-2-PZ    |
+
+      | tss l3 supervisor no group | qa_wf l3_sanction_trainee      | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Mixed-match-NO-1-PZ    |
+      | tss l3 supervisor no group | qa_wf l3_sanction_trainee      | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Mixed-match-NO-1-PZ    |
+      | tss l3 supervisor no group | qa_wf l3_sanction_investigator | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Mixed-match-NO-2-PZ    |
+      | tss l3 supervisor no group | qa_wf l3_sanction_investigator | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Mixed-match-NO-2-PZ    |
+      | tss l3 supervisor no group | qa_wf l3_fraud_trainee         | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Mixed-match-NO-3-PZ    |
+      | tss l3 supervisor no group | qa_wf l3_fraud_trainee         | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Mixed-match-NO-3-PZ    |
+      | tss l3 supervisor no group | qa_wf l3_fraud_investigator    | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Mixed-match-NO-4-PZ    |
+      | tss l3 supervisor no group | qa_wf l3_fraud_investigator    | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Mixed-match-NO-4-PZ    |
+
+  @EBE000320-2682
+    Examples:
+      | User 1 Role                           | User 2 Name                    | Organization Unit  | Status     | Type                   | Alert Source | Message ID             |
+      | TSS L3 Sanction Investigator no group | qa_wf l3_sanction_trainee      | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Sanc-match-NO-2-PZ |
+      | TSS L3 Sanction Trainee no group      | qa_wf l3_sanction_investigator | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Sanc-match-NO-1-PZ |
+      | TSS L3 Fraud Investigator no group    | qa_wf l3_fraud_trainee         | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Fraud-match-NO-2-PZ    |
+      | TSS L3 Fraud Trainee no group         | qa_wf l3_fraud_investigator    | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Fraud-match-NO-1-PZ    |
+
+      | TSS L3 Sanction Investigator no group | qa_wf l3_fraud_investigator    | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Mixed-match-NO-2-PZ    |
+      | TSS L3 Sanction Investigator no group | qa_wf l3_fraud_trainee         | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Mixed-match-NO-2-PZ    |
+      | TSS L3 Sanction Trainee no group      | qa_wf l3_fraud_investigator    | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Mixed-match-NO-1-PZ    |
+      | TSS L3 Sanction Trainee no group      | qa_wf l3_fraud_trainee         | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Mixed-match-NO-1-PZ    |
+
+      | TSS L3 Fraud Investigator no group    | qa_wf l3_sanction_investigator | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Mixed-match-NO-4-PZ    |
+      | TSS L3 Fraud Investigator no group    | qa_wf l3_sanction_trainee      | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Mixed-match-NO-4-PZ    |
+      | TSS L3 Fraud Trainee no group         | qa_wf l3_sanction_investigator | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Mixed-match-NO-3-PZ    |
+      | TSS L3 Fraud Trainee no group         | qa_wf l3_sanction_trainee      | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Mixed-match-NO-3-PZ    |

@@ -519,7 +519,11 @@ public class Utils extends BasePage<Utils> {
     public void fillTextField(WebElement field, String text) {
         if (!text.isEmpty()) {
             field.clear();
-            field.click();
+            try {
+                field.click();
+            } catch (WebDriverException e) {
+                System.out.println(field.toString() + " is not clickable");
+            }
             field.sendKeys(text);
         }
     }
