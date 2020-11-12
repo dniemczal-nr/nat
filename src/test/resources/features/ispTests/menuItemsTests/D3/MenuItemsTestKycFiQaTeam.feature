@@ -5,13 +5,14 @@
 @NetRevealIsp
 @NetRevealIspBasePlatform
 @NetRevealIspMenuItems
+@NetRevealIspMenuItemsD3
 @KYC_FI_QA_Team
 
-Feature: NetReveal Menu Items test for AML Analyst
+Feature: NetReveal Menu Items test for KYC FI QA Team
 
   Background:
     Given I open NetReveal Environment
-    When I log into NetReveal as "isp aml officer" - ISP
+    When I log into NetReveal as "kyc fi qa team" - ISP
 
   Scenario Outline: A test for asserting that all of the menu items are displayed correctly
     When I am on Main Menu
@@ -19,13 +20,13 @@ Feature: NetReveal Menu Items test for AML Analyst
     Then I assert that the title of the page contains: "<title>"
 
     Examples:
-      | page                                      | title                    |
-      | My Work->Home                             | ISP HomePage             |
-      | Back Office->Subjects->Customers          | EIM: Search Subjects     |
-      | Back Office->Subjects->Associated Parties | EIM: Search Subjects     |
-      | Back Office->Subjects->Counterparties     | EIM: Search Subjects     |
-      | Back Office->Accounts                     | EIM: Search Accounts     |
-      | Back Office->Transactions                 | EIM: Search Transactions |
-      | Back Office->Cards                        | EIM: Search Cards        |
-      | Command And Control->Configuration        | Command And Control      |
-      | Command And Control->Report Builder       | Report Builder           |
+      | page                                      | title                        |
+      | My Work->Home                             | ISP HomePage                 |
+      | Back Office->Subjects->Customers          | EIM: Search Subjects         |
+      | Back Office->Subjects->Associated Parties | EIM: Search Subjects         |
+      | Back Office->Subjects->Counterparties     | EIM: Search Subjects         |
+      | Back Office->Accounts                     | EIM: Search Accounts         |
+      | Back Office->Transactions                 | EIM: Search Transactions     |
+      | Back Office->Transactions_CB              | EIM: Search for Transactions |
+      | Back Office->Cards                        | EIM: Search Cards            |
+      | Command And Control->Report Builder       | Report Builder               |

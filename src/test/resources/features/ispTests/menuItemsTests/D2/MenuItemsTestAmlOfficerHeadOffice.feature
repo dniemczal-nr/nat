@@ -1,18 +1,18 @@
-#mvn clean verify -Dtags="@FirstLevelControl" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@NetRevealIspMenuItemsD2" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity
 @NetRevealIsp
 @NetRevealIspBasePlatform
 @NetRevealIspMenuItems
-@NetRevealIspMenuItemsItaly
-@FirstLevelControl
+@NetRevealIspMenuItemsD2
+@AmlOfficerHeadOffice
 
-Feature: NetReveal Menu Items test for AML Analyst
+Feature: NetReveal Menu Items test for 	AML Officer Head Office
 
   Background:
     Given I open NetReveal Environment
-    When I log into NetReveal as "isp first level controls" - ISP
+    When I log into NetReveal as "isp aml officer head office" - ISP
 
   Scenario Outline: A test for asserting that all of the menu items are displayed correctly
     When I am on Main Menu
@@ -36,4 +36,3 @@ Feature: NetReveal Menu Items test for AML Analyst
       | Back Office->Cards                        | EIM: Search Cards            |
       | Dashboards->Customer Risk Dashboard       | EIM: Customer Risk Dashboard |
       | Dashboards->Alert Risk Dashboard          | EIM: Alerts Dashboard        |
-      | Command And Control->Report Builder       | Report Builder               |

@@ -1,17 +1,18 @@
-#mvn clean verify -Dtags="@Reviewer" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@Delegate" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity
 @NetRevealIsp
 @NetRevealIspBasePlatform
 @NetRevealIspMenuItems
-@Reviewer
+@NetRevealIspMenuItemsD1
+@Delegate
 
-Feature: NetReveal Menu Items test for Reviewer
+Feature: NetReveal Menu Items test for Group Delegate
 
   Background:
     Given I open NetReveal Environment
-    When I log into NetReveal as "isp reviewer" - ISP
+    When I log into NetReveal as "isp delegate" - ISP
 
   Scenario Outline: A test for asserting that all of the menu items are displayed correctly
     When I am on Main Menu
@@ -20,7 +21,7 @@ Feature: NetReveal Menu Items test for Reviewer
 
     Examples:
       | page                                                                      | title                                      |
-      | My Work->Home                                                             | EIM                                        |
+      | My Work->Home                                                             | ISP HomePage                               |
       | My Work->My Notifications->Inbox                                          | EIM: Notifications                         |
       | My Work->My Notifications->Sent Items                                     | EIM: Notifications                         |
       | Group Work->All Alerts                                                    | EIM: Search Alerts                         |
@@ -31,30 +32,22 @@ Feature: NetReveal Menu Items test for Reviewer
       | Back Office->Subjects->Counterparties                                     | EIM: Search Subjects                       |
       | Back Office->Accounts                                                     | EIM: Search Accounts                       |
       | Back Office->Transactions                                                 | EIM: Search Transactions                   |
+      | Back Office->Transactions_CB                                              | EIM: Search for Transactions               |
       | Back Office->Cards                                                        | EIM: Search Cards                          |
       | Dashboards->Customer Risk Dashboard                                       | EIM: Customer Risk Dashboard               |
       | Dashboards->Alert Risk Dashboard                                          | EIM: Alerts Dashboard                      |
       | Scenario Manager - AML Suspicious Activity->Scenario Manager              | Configurations                             |
       | Scenario Manager - AML Suspicious Activity->Shared List Management        | AML - Suspicious Activity Configurations   |
+      | Scenario Manager - AML Suspicious Activity->Refresh                       | Refresh AML Configuration                  |
       | Scenario Manager - CDD->Risk Model Administration->Risk Models            | Risk Model Manager                         |
       | Scenario Manager - CDD->Risk Model Administration->Risk Model Manager CDD | Risk Model Manager                         |
       | Scenario Manager - CDD->Risk Model Administration->Import Risk Model      | Import Risk Model                          |
       | Scenario Manager - CDD->Risk Model Administration->Export Risk Model      | Export Risk Model                          |
       | Scenario Manager - CDD->Scenario Manager                                  | Configurations                             |
       | Scenario Manager - CDD->Shared List Management                            | CDD - Customer Acceptance Configurations   |
+      | Scenario Manager - CDD->Refresh                                           | Refresh AML Configuration                  |
+      | Scenario Manager - CDD->Rescore All                                       | CDD - Rescore All                          |
       | Scenario Manager - Correspondent Banking->Scenario Manager                | Configurations                             |
       | Scenario Manager - Correspondent Banking->Shared List Management          | AML - Correspondent Banking Configurations |
-#      | Command And Control->Configuration                                        | Command And Control                        |
-#      | Command And Control->Export Configuration                                 | Command And Control                        |
-#      | Command And Control->Import Configuration                                 | Import Configuration                       |
+      | Scenario Manager - Correspondent Banking->Refresh                         |                                            |
       | Command And Control->Report Builder                                       | Report Builder                             |
-#      | Administration->Operations->Lock Manager                                  | Lock Manager                               |
-#      | Administration->Queuing and Routing->Manage Queues                        | Manage Queues                              |
-#      | Administration->Queuing and Routing->Manage Subscribers                   | Manage Subscribers                         |
-#      | Administration->Queuing and Routing->Manage Workflow Rules                | Manage Rules                               |
-#      | Administration->Queuing and Routing->Manage Expressions                   | Manage Expressions                         |
-#      | Administration->Queuing and Routing->Reload Configuration                 |                                            |
-#      | Optimization->AML Optimization->Detection Analysis                        | AML Optimization : Detection Analysis      |
-#      | Optimization->AML Optimization->Scenario Analysis                         | AML Optimization : Scenario Analysis       |
-#      | Optimization->AML Optimization->Parameter Optimization                    | Parameter Optimization                     |
-#      | Optimization->AML Optimization->Simulation                                | AML Optimization: Simulation               |

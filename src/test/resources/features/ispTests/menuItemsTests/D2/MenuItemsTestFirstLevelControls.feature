@@ -1,18 +1,18 @@
-#mvn clean verify -Dtags="@ComplianceAudit" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@FirstLevelControl" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity
 @NetRevealIsp
 @NetRevealIspBasePlatform
 @NetRevealIspMenuItems
-@NetRevealIspMenuItemsItaly
-@ComplianceAudit
+@NetRevealIspMenuItemsD2
+@FirstLevelControl
 
-Feature: NetReveal Menu Items test for AML Analyst
+Feature: NetReveal Menu Items test for First level Controls
 
   Background:
     Given I open NetReveal Environment
-    When I log into NetReveal as "compliance audit" - ISP
+    When I log into NetReveal as "isp first level controls" - ISP
 
   Scenario Outline: A test for asserting that all of the menu items are displayed correctly
     When I am on Main Menu
@@ -22,7 +22,6 @@ Feature: NetReveal Menu Items test for AML Analyst
     Examples:
       | page                                      | title                        |
       | My Work->Home                             | ISP HomePage                 |
-      | My Work->My Alerts->Create Alert          | Search EIM User              |
       | My Work->My Notifications->Inbox          | EIM: Notifications           |
       | My Work->My Notifications->Sent Items     | EIM: Notifications           |
       | Group Work->All Alerts                    | EIM: Search Alerts           |

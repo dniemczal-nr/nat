@@ -5,10 +5,10 @@
 @NetRevealIsp
 @NetRevealIspBasePlatform
 @NetRevealIspMenuItems
-@NetRevealIspMenuItemsItaly
+@NetRevealIspMenuItemsD2
 @L2Supervisor
 
-Feature: NetReveal Menu Items test for AML Analyst
+Feature: NetReveal Menu Items test for L2 Supervisor
 
   Background:
     Given I open NetReveal Environment
@@ -22,7 +22,7 @@ Feature: NetReveal Menu Items test for AML Analyst
     Examples:
       | page                                         | title                        |
       | My Work->Home                                | ISP HomePage                 |
-      | My Work->My Alerts->Create Alert             | EIM: Create Case             |
+      | My Work->My Alerts->Create Alert             | Search EIM User              |
       | My Work->My Cases->My Active Cases           | EIM: My Cases                |
       | My Work->My Cases->Create Case               | EIM: Create Case             |
       | My Work->My Minor Groups->My Minor Groups    | EIM: My Minor Groups         |

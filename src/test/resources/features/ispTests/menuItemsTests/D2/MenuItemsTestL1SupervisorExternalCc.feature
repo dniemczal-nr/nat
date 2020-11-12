@@ -1,18 +1,18 @@
-#mvn clean verify -Dtags="@L1Analyst" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@L1SupervisorExternalCc" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity
 @NetRevealIsp
 @NetRevealIspBasePlatform
 @NetRevealIspMenuItems
-@NetRevealIspMenuItemsItaly
-@L1Analyst
+@NetRevealIspMenuItemsD2
+@L1SupervisorExternalCc
 
-Feature: NetReveal Menu Items test for AML Analyst
+Feature: NetReveal Menu Items test for L1 Supervisor - external CC
 
   Background:
     Given I open NetReveal Environment
-    When I log into NetReveal as "isp l1 analyst" - ISP
+    When I log into NetReveal as "l1 supervisor - external cc" - ISP
 
   Scenario Outline: A test for asserting that all of the menu items are displayed correctly
     When I am on Main Menu
@@ -23,7 +23,7 @@ Feature: NetReveal Menu Items test for AML Analyst
       | page                                      | title                        |
       | My Work->Home                             | ISP HomePage                 |
       | My Work->My Alerts->My Active Alerts      | EIM: My Alerts               |
-      | My Work->Get Next Alert                   |                              |
+      | My Work->My Alerts->Create Alert          | Search EIM User              |
       | My Work->My Tasks->Daily View             | EIM: My Tasks                |
       | My Work->My Tasks->Weekly View            | EIM: My Tasks                |
       | My Work->My Tasks->Overdue                | EIM: My Tasks                |
@@ -40,3 +40,5 @@ Feature: NetReveal Menu Items test for AML Analyst
       | Back Office->Transactions                 | EIM: Search Transactions     |
       | Back Office->Transactions_CB              | EIM: Search for Transactions |
       | Back Office->Cards                        | EIM: Search Cards            |
+      | Command And Control->Report Builder       | Report Builder               |
+      | Administration->Operations->Lock Manager  | Lock Manager                 |
