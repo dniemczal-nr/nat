@@ -1,17 +1,18 @@
-#mvn clean verify -Dtags="@KYC_FI_Competence_Center" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@NetRevealIspMenuItemsD3" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity
 @NetRevealIsp
 @NetRevealIspBasePlatform
 @NetRevealIspMenuItems
+@NetRevealIspMenuItemsD3
 @KYC_FI_Competence_Center
 
-Feature: NetReveal Menu Items test for AML Analyst
+Feature: NetReveal Menu Items test for KYC FI Competence Center Manager
 
   Background:
     Given I open NetReveal Environment
-    When I log into NetReveal as "isp aml officer" - ISP
+    When I log into NetReveal as "kyc fi competence center manager" - ISP
 
   Scenario Outline: A test for asserting that all of the menu items are displayed correctly
     When I am on Main Menu
@@ -19,14 +20,17 @@ Feature: NetReveal Menu Items test for AML Analyst
     Then I assert that the title of the page contains: "<title>"
 
     Examples:
-      | page                                      | title                    |
-      | My Work->Home                             | ISP HomePage             |
-      | Back Office->Subjects->Customers          | EIM: Search Subjects     |
-      | Back Office->Subjects->Associated Parties | EIM: Search Subjects     |
-      | Back Office->Subjects->Counterparties     | EIM: Search Subjects     |
-      | Back Office->Accounts                     | EIM: Search Accounts     |
-      | Back Office->Transactions                 | EIM: Search Transactions |
-      | Back Office->Cards                        | EIM: Search Cards        |
-      | Command And Control->Configuration        | Command And Control      |
-      | Command And Control->Reload Configuration |                          |
-      | Command And Control->Report Builder       | Report Builder           |
+      | page                                      | title                        |
+      | My Work->Home                             | ISP HomePage                 |
+      | Back Office->Subjects->Customers          | EIM: Search Subjects         |
+      | Back Office->Subjects->Associated Parties | EIM: Search Subjects         |
+      | Back Office->Subjects->Counterparties     | EIM: Search Subjects         |
+      | Back Office->Accounts                     | EIM: Search Accounts         |
+      | Back Office->Transactions                 | EIM: Search Transactions     |
+      | Back Office->Transactions_CB              | EIM: Search for Transactions |
+      | Back Office->Cards                        | EIM: Search Cards            |
+      | Command And Control->Configuration        | Command And Control          |
+      | Command And Control->Reload Configuration |                              |
+      | Command And Control->Export Configuration | Command And Control          |
+      | Command And Control->Import Configuration | Import Configuration         |
+      | Command And Control->Report Builder       | Report Builder               |

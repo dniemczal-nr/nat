@@ -5,9 +5,10 @@
 @NetRevealIsp
 @NetRevealIspBasePlatform
 @NetRevealIspMenuItems
+@NetRevealIspMenuItemsD1
 @Governance
 
-Feature: NetReveal Menu Items test for AML Governance/Audit
+Feature: NetReveal Menu Items test for AML Governance Audit
 
   Background:
     Given I open NetReveal Environment
@@ -31,17 +32,22 @@ Feature: NetReveal Menu Items test for AML Governance/Audit
       | Back Office->Subjects->Counterparties                                     | EIM: Search Subjects                       |
       | Back Office->Accounts                                                     | EIM: Search Accounts                       |
       | Back Office->Transactions                                                 | EIM: Search Transactions                   |
+      | Back Office->Transactions_CB                                              | EIM: Search for Transactions               |
       | Back Office->Cards                                                        | EIM: Search Cards                          |
       | Dashboards->Customer Risk Dashboard                                       | EIM: Customer Risk Dashboard               |
       | Dashboards->Alert Risk Dashboard                                          | EIM: Alerts Dashboard                      |
       | Scenario Manager - AML Suspicious Activity->Scenario Manager              | Configurations                             |
       | Scenario Manager - AML Suspicious Activity->Shared List Management        | AML - Suspicious Activity Configurations   |
+      | Scenario Manager - AML Suspicious Activity->Refresh                       | Refresh AML Configuration                  |
       | Scenario Manager - CDD->Risk Model Administration->Risk Models            | Risk Model Manager                         |
       | Scenario Manager - CDD->Risk Model Administration->Risk Model Manager CDD | Risk Model Manager                         |
       | Scenario Manager - CDD->Risk Model Administration->Import Risk Model      | Import Risk Model                          |
       | Scenario Manager - CDD->Risk Model Administration->Export Risk Model      | Export Risk Model                          |
       | Scenario Manager - CDD->Scenario Manager                                  | Configurations                             |
       | Scenario Manager - CDD->Shared List Management                            | CDD - Customer Acceptance Configurations   |
+      | Scenario Manager - CDD->Refresh                                           | Refresh AML Configuration                  |
+      | Scenario Manager - CDD->Rescore All                                       | CDD - Rescore All                          |
       | Scenario Manager - Correspondent Banking->Scenario Manager                | Configurations                             |
       | Scenario Manager - Correspondent Banking->Shared List Management          | AML - Correspondent Banking Configurations |
+      | Scenario Manager - Correspondent Banking->Refresh                         |                                            |
       | Command And Control->Report Builder                                       | Report Builder                             |
