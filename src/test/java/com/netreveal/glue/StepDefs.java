@@ -4891,7 +4891,7 @@ public class StepDefs {
     }
 
     @Then("^I assert that I can see following data message details tab on SEPA Alert Details screen:$")
-    public void iAssertThatICanSeeFollowingDataMessageDetailsTabOnSEPAAlertDetailsScreen(DataTable dataTable) {
+    public void iAssertThatICanSeeFollowingDataMessageDetailsTabOnSepaAlertDetailsScreen(DataTable dataTable) {
         alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
         List<Map<String, String>> expected = dataTable.asMaps(String.class, String.class);
         assertThat(alertDetailsWlmSepaPage.getCommonRowsInMessageDetails(expected)).containsAllIn(expected);
