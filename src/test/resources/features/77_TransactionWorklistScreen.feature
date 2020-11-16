@@ -31,6 +31,7 @@ Feature: Verify changes on the Transaction Worklist screen
     And I log out
 
   @77-2
+  @EBE000320-2431
   Scenario: Check if OOTB fields are present on the Transaction Worklist screen
     Then I assert that following fields are present on Transaction Worklist screen:
       | Message Type:                  |

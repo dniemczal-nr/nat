@@ -744,4 +744,9 @@ public class Utils extends BasePage<Utils> {
         boolean isNotDisabled = !button.getAttribute("class").contains("disabled");
         return button.isEnabled() && button.isDisplayed() && isNotDisabled;
     }
+
+    public boolean isButtonEnabledAndDisplayed(WebElement element) {
+        boolean isNotDisabled = !element.getAttribute("class").contains("disabled");
+        return element.isEnabled() && element.isDisplayed() && isNotDisabled;
+    }
 }
