@@ -1,5 +1,6 @@
 package com.netreveal.pages.alertDetailsPages;
 
+import com.netreveal.support.Utils;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -99,6 +100,12 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
     @FindBy(xpath = "//div[contains(@id,'outerSection') and contains (@id,'CPL_TransactionRecord')]"
             + "//span[@class='pairRight fieldspan_NORDWLM__CPL_InfoMassage noLabel ']")
     private WebElement originallyBlockedPaymentMessage;
+
+    @FindBy(xpath = "//table[contains(@id,'MessageDetails')]/tbody")
+    private WebElement messageDetailsTableBody;
+
+    @FindBy(xpath = "(//span[contains(@class, 'MessageID')])[2]")
+    private WebElement alertDetailsTabMessageId;
 
     public static AlertDetailsWlmSepaPage initAlertDetailsWlmSepaPage() {
         return new AlertDetailsWlmSepaPage().get();
@@ -249,7 +256,7 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
 
     public Map<String, String> getHighlightedParsedFieldsAsMap() {
         Map<String, String> parsedFields = new HashMap<>();
-        List<WebElement> highlightedRows = getParsedFieldsHighlightedRows();
+        List<WebElement> highlightedRows = getHighlightedRowsFromParsedFields();
         for (WebElement row : highlightedRows) {
             parsedFields.put(row.findElement(By.xpath(".//td[1]")).getText(),
                     getHighlightedValueFromParsedField(row.findElement(By.xpath(".//td[2]"))));
@@ -263,7 +270,7 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
                 .collect(Collectors.joining(" "));
     }
 
-    private List<WebElement> getParsedFieldsHighlightedRows() {
+    private List<WebElement> getHighlightedRowsFromParsedFields() {
         waits.waitForElementVisibility(parsedFieldsTable);
         return parsedFieldsTable.findElements(By.xpath(".//tr[td/span[contains(@class, 'H')]]"));
     }
@@ -344,6 +351,18 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
         WebElement parsedFieldsSectionMaximised = parsedFieldsSection.findElement(By.xpath(
                 "./ancestor::div//a[@title='Minimise']"));
         return utils.isElementPresent(parsedFieldsSectionMaximised);
+    }
+
+    public List<Map<String, String>> getCommonRowsInMessageDetails(List<Map<String, String>> expected) {
+        waits.waitForElementVisibility(messageDetailsTableBody);
+        List<Map<String, String>> msgDetailsTableRows = Utils.getMapsFromTable(messageDetailsTableBody,
+                messageDetailsTableBody.findElement(By.xpath(".//tr[contains(@id, 'Header')]")));
+        return utils.getCommonRowsFromTwoMapLists(msgDetailsTableRows, expected);
+    }
+
+    public String getAlertDetailsTabMessageId() {
+        waits.waitForElementVisibility(alertDetailsTabMessageId);
+        return alertDetailsTabMessageId.getText().trim();
     }
 
     public void clickOnConfirmReviewForFirstSanctionMatch() {
