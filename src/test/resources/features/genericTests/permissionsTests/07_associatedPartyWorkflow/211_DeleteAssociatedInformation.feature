@@ -1,9 +1,8 @@
-#mvn clean verify -Dtags="@GEN_211_DeleteAssociatedInformation" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_211_DeleteAssociatedInformation" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAssociatedParty
 @GEN_211_DeleteAssociatedInformation
-@ignore
 
 Feature: Permissions - 211 - Associated Party - Delete Associated Information
 

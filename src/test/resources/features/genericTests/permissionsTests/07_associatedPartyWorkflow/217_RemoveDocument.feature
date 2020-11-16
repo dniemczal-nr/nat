@@ -1,9 +1,8 @@
-#mvn clean verify -Dtags="@GEN_217_RemoveDocument" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_217_RemoveDocument" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAssociatedParty
 @GEN_217_RemoveDocument
-@ignore
 
 Feature: Permissions - 217 - Associated Party - Remove Document
 

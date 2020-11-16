@@ -23,7 +23,7 @@ public class OverduePage extends CommonNetRevealPage<OverduePage> {
     @FindBy(xpath = "(//td[contains(@class,'Task_overdueUrlLink')]/a)[1]")
     private WebElement firstTaskDescription;
 
-    @FindBy(xpath = "(//input[contains(@type,'checkbox')])[1]")
+    @FindBy(xpath = "(//table[contains(@id,'EIM_OverdueTasks_listTable')]/tbody//label)[1]")
     private WebElement firstTaskCheckbox;
 
     @FindBy(xpath = "//span[contains(@id,'Task_Delete')]/img")

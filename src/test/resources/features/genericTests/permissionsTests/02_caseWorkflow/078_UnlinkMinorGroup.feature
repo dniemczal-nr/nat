@@ -3,7 +3,6 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_078_UnlinkMinorGroup
-@ignore
 
 Feature:  Permissions - 078 - Case - Unlink Minor Group
 

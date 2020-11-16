@@ -3,7 +3,6 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_102_LinkTransactionToCurrentCase
-@ignore
 
 Feature: Permissions - 102 - Case - Link Transaction To Current Case
 

@@ -3,7 +3,6 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_087_LinkCustomerToCurrentCase
-@ignore
 
 Feature: Permissions - 087 - Case - Link Customer(s) To Current Case
 

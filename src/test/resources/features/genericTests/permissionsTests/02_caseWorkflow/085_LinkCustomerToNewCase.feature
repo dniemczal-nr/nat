@@ -3,7 +3,6 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_085_LinkACustomerToNewCase
-@ignore
 
 Feature: Permissions - 085 - Case - Link Customer(s) To New Case
 

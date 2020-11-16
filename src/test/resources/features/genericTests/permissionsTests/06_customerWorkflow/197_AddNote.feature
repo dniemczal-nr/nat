@@ -1,9 +1,8 @@
-#mvn clean verify -Dtags="@GEN_197_AddNote" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_197_AddNote" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCustomer
 @GEN_197_AddNote
-@ignore
 
 Feature: Permissions - 197 - Customer - Add Note
 

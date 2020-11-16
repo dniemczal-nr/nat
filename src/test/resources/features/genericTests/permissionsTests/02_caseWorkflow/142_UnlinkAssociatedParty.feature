@@ -3,7 +3,6 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_142_UnlinkAssociatedParty
-@ignore
 
 Feature: Permissions - 142 - Case - Unlink an Associated Party
 

@@ -1,9 +1,8 @@
-#mvn clean verify -Dtags="@GEN_175_DeleteTask" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_175_DeleteTask" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsTask
 @GEN_175_DeleteTask
-@ignore
 
 Feature:  Permissions - 175 - Tasks - Delete Task
 

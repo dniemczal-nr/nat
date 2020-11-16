@@ -3,7 +3,6 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_146_AddNote
-@ignore
 
 Feature: Permissions - 146 - Case - Add Note
 

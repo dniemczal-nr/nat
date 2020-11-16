@@ -3,7 +3,6 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_105_LinkACard
-@ignore
 
 Feature:  Permissions - 105 - Case - Link a Card
 

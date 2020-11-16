@@ -3,7 +3,6 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_073_LinkCaseToNewMinorGroup
-@ignore
 
 Feature:  Permissions - 073 - Case - Link to a New Minor Group
 
