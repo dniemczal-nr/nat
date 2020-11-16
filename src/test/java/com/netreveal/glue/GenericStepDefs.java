@@ -50,7 +50,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("^I log into application by login: \"(.*)\" and password: \"(.*)\"$")
     public void iLogIntoApplicationByLoginAndPassword(String login, String password) throws Throwable {
-
         int loginAtempts = 0;
         do {
             loginAtempts++;
@@ -84,7 +83,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("^I can not log into application by login: \"(.*)\" and password: \"(.*)\"$")
     public void iCanNotLogIntoApplicationByLoginAndPassword(String login, String password) throws Throwable {
-
         String xpath = ".//div[contains(.,'Login authentication failed.')]";
         do {
             iSetVariableWithValue("LOGGED_USER", utils.getOrConvertValue(login));

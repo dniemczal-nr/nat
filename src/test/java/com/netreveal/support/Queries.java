@@ -14,7 +14,6 @@ public class Queries {
     private static Properties props = new Properties();
 
     public static Properties getQueries() throws SQLException, IOException {
-
         InputStream is = Queries.class.getClassLoader().getResourceAsStream("queries.properties");
 
         if (is == null) {
@@ -22,7 +21,6 @@ public class Queries {
         } else {
             props.load(is);
         }
-
         is = Queries.class.getClassLoader().getResourceAsStream("project_queries.properties");
 
         if (is == null) {
@@ -30,7 +28,6 @@ public class Queries {
         } else {
             props.load(is);
         }
-
         return props;
     }
 

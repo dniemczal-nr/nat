@@ -8,13 +8,11 @@ import org.openqa.selenium.WebElement;
 import static com.google.common.truth.Truth.assertThat;
 
 public class Generic {
-
     private Utils utils;
     private Waits waits = new Waits();
 
     public Generic(Utils utils) {
         this.utils = utils;
-
     }
 
     public void iClickOnLinkInRowInFieldInSection(WebElement section, String fieldName, String rowNumber)

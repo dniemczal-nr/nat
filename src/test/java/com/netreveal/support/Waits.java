@@ -99,7 +99,6 @@ public class Waits extends BasePage<Waits> {
             return new WebDriverWait(driver, 30).until(ExpectedConditions.presenceOfElementLocated(locator));
         } catch (Exception e) {
             if (e instanceof NoSuchElementException) {
-                // not found
                 throw new NoSuchElementException("[BEAST can't locate the element: " + locator.toString()
                         + "]/n " + e.getMessage());
             } else {
@@ -113,7 +112,6 @@ public class Waits extends BasePage<Waits> {
             return new WebDriverWait(driver, timeOut).until(ExpectedConditions.presenceOfElementLocated(locator));
         } catch (Exception e) {
             if (e instanceof NoSuchElementException) {
-                // not found
                 throw new NoSuchElementException("[BEAST can't locate the element: " + locator.toString() + "]/n "
                         + e.getMessage());
             } else {

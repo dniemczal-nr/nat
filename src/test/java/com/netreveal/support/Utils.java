@@ -241,7 +241,6 @@ public class Utils extends BasePage<Utils> {
                         + propFileName);
             }
             result = prop.getProperty(propertyName);
-
         } catch (Exception e) {
             System.out.println("Exception: " + e);
         } finally {
@@ -480,7 +479,6 @@ public class Utils extends BasePage<Utils> {
         } catch (Exception e) {
             //ignore
         }
-
         return result;
     }
 
