@@ -1,9 +1,8 @@
-#mvn clean verify -Dtags="@GEN_073_LinkCaseToNewMinorGroup" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_073_LinkCaseToNewMinorGroup" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_073_LinkCaseToNewMinorGroup
-@ignore
 
 Feature:  Permissions - 073 - Case - Link to a New Minor Group
 

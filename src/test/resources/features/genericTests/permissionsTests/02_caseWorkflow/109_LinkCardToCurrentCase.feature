@@ -1,9 +1,8 @@
-#mvn clean verify -Dtags="@GEN_109_LinkCardsToCurrentCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_109_LinkCardsToCurrentCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_109_LinkCardsToCurrentCase
-@ignore
 
 Feature:  Permissions - 109 - Case - Link Card(s) to Current Case Mass Action
 

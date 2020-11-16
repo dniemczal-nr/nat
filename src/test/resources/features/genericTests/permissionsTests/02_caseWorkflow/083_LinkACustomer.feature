@@ -1,9 +1,8 @@
-#mvn clean verify -Dtags="@GEN_083_LinkACustomer" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_083_LinkACustomer" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_083_LinkACustomer
-@ignore
 
 Feature: Permissions - 083 - Case - Link a Customer
 

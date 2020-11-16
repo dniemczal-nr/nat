@@ -1,9 +1,8 @@
-#mvn clean verify -Dtags="@GEN_152_LinkToAnotherCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_152_LinkToAnotherCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_152_LinkToAnotherCase
-@ignore
 
 Feature: Permissions - 152 - Case - Link to Another Case
 

@@ -1,9 +1,8 @@
-#mvn clean verify -Dtags="@GEN_196_ChangeRelationshipTypeOfCustomerToAssociatedParty" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_196_ChangeRelationshipTypeOfCustomerToAssociatedParty" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCustomer
 @GEN_196_ChangeRelationshipTypeOfCustomerToAssociatedParty
-@ignore
 
 Feature: Permissions - 196 - Customer - Change Relationship Type of Customer to Associated Party
 

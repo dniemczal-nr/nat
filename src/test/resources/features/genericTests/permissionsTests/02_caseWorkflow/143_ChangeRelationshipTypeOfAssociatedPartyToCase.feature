@@ -1,9 +1,8 @@
-#mvn clean verify -Dtags="@GEN_143_ChangeRelationshipTypeOfAssociatedPartyToCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_143_ChangeRelationshipTypeOfAssociatedPartyToCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_143_ChangeRelationshipTypeOfAssociatedPartyToCase
-@ignore
 
 Feature: Permissions - 143 - Case - Change relationship type of Associated Party to Case
 

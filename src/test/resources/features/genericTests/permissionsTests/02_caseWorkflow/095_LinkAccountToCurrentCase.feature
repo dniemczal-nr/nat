@@ -1,9 +1,8 @@
-#mvn clean verify -Dtags="@GEN_095_LinkAnAccountToCurrentCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_095_LinkAnAccountToCurrentCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_095_LinkAnAccountToCurrentCase
-@ignore
 
 Feature: Permissions - 095 - Case - Link An Account To Current Case
 

@@ -1,9 +1,8 @@
-#mvn clean verify -Dtags="@GEN_154_AddTask" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_154_AddTask" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_154_AddTask
-@ignore
 
 Feature: Permissions - 154 - Case - Add Task
 

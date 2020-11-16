@@ -1,9 +1,8 @@
-#mvn clean verify -Dtags="@GEN_LinkCardToCurrentCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_110_LinkCardToCurrentCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_110_LinkCardToCurrentCase
-@ignore
 
 Feature:  Permissions - 110 - Case - Link Card to Current Case
 

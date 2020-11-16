@@ -1,9 +1,8 @@
-#mvn clean verify -Dtags="@GEN_071_AddDocument" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_071_AddDocument" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_071_AddDocument
-@ignore
 
 Feature: Permissions - 071 - Case - Add Document
 

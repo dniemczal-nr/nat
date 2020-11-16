@@ -1,9 +1,8 @@
-#mvn clean verify -Dtags="@GEN_091_LinkAnAccount" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_091_LinkAnAccount" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_091_LinkAnAccount
-@ignore
 
 Feature: Permissions - 091 - Case - Link An Account
 

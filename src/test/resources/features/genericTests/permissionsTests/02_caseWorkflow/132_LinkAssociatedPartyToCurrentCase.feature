@@ -1,9 +1,8 @@
-#mvn clean verify -Dtags="@GEN_132_LinkAssociatedPartyToCurrentCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_132_LinkAssociatedPartyToCurrentCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_132_LinkAssociatedPartyToCurrentCase
-@ignore
 
 Feature: Permissions - 132 - Case - Link Associated Party(s) To Current Case
 

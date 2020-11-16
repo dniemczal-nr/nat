@@ -1,9 +1,8 @@
-#mvn clean verify -Dtags="@GEN_070_Assign" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_070_Assign" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_070_Assign
-@ignore
 
 Feature:  Permissions - 070 - Case - Assign (Single Action)
 
@@ -16,10 +15,10 @@ Feature:  Permissions - 070 - Case - Assign (Single Action)
     And I open menu item: "Group Work->All Cases"
     And I select the first not locked Case on All Cases Page
     And I click key action type: "Assign" on Case Details Page
-    And I select group "<user>" to whom the Case will be assigned on Case Details Page
+    And I select group "<actionUser>" to whom the Case will be assigned on Case Details Page
     And I enter the comment on Action Comment Section on Case Details Page
-    Then I assert that Case status is assigned to "<user>" on Case Details Page
+    Then I assert that Case status is assigned to "<actionUser>" on Case Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user  | actionUser |
+      | admin | admin2 admin2|

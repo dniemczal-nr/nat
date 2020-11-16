@@ -1,4 +1,6 @@
-#mvn clean verify -Dtags="@GEN_081_ChangeCaseTypeSubType" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_081_ChangeCaseTypeSubType" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+#No DATA - Case - AML - Under Investigation
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
@@ -18,6 +20,7 @@ Feature: Permissions - 081 - Case - Change Case Type/Sub-Type
       | field         | value               |
       | Status        | Under Investigation |
       | Type/Sub-Type | AML                 |
+      | Assigned to   | admin               |
     And I select the first not locked Case on All Cases Page
     And I make sure that Case has description on all Cases Page
     And I get Case Type/Sub-Type on Case Details Page
@@ -29,6 +32,7 @@ Feature: Permissions - 081 - Case - Change Case Type/Sub-Type
       | field         | value                |
       | Status        | Awaiting Information |
       | Type/Sub-Type | AML                  |
+      | Assigned to   | admin                |
     And I select the first not locked Case on All Cases Page
     And I make sure that Case has description on all Cases Page
     And I get Case Type/Sub-Type on Case Details Page

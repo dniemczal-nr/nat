@@ -1,9 +1,8 @@
-#mvn clean verify -Dtags="@GEN_137_UnlinkAccount" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_137_UnlinkAccount" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_137_UnlinkAccount
-@ignore
 
 Feature: Permissions - 137 - Case - Unlink an Account
 

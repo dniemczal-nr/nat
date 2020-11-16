@@ -1,9 +1,8 @@
-#mvn clean verify -Dtags="@GEN_136_UnlinkCustomer" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_136_UnlinkCustomer" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_136_UnlinkCustomer
-@ignore
 
 Feature: Permissions - 136 - Case - Unlink a Customer
 

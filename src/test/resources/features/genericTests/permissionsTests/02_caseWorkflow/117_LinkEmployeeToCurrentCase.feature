@@ -1,9 +1,8 @@
-#mvn clean verify -Dtags="@GEN_117_LinkAnEmployeeToCurrentCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_117_LinkAnEmployeeToCurrentCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_117_LinkAnEmployeeToCurrentCase
-@ignore
 
 Feature:  Permissions - 117 - Case - Link An Employee to Current Case
 

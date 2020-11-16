@@ -52,7 +52,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//div[contains(@class,'warning')]")
     private WebElement warning;
 
-    @FindBy(xpath = "(//td[contains(@class,'check')]/input[contains(@type,'checkbox')])[1]")
+    @FindBy(xpath = "(//td[contains(@class,'check')]/label[contains(@class,'checkbox')])[1]")
     private WebElement firstCheckboxButton;
 
     private static final String sKeyActionTabIdString = "AML_AlertsDetails_AMLOpenForCust_v45AML_OpenAMLALertsKey"
@@ -120,7 +120,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//input[contains(@id,'SearchAlertsToLinkTask')]")
     private WebElement searchAlertIdToLink;
 
-    @FindBy(xpath = "(//input[contains(@name,'checkedRow')])[1]")
+    @FindBy(xpath = "(//label[contains(@for,'checkedRow')])[1]")
     private WebElement firstTaskCheckbox;
 
     @FindBy(xpath = "//span[contains(@id,'Delete')]/img")
@@ -135,7 +135,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(text(),'Save')]")
     private WebElement universalSaveButton;
 
-    @FindBy(xpath = "//a[contains(@id,'CreateNewParty')]/img")
+    @FindBy(xpath = "//a[contains(@id,'CreateNewParty')]/span/img")
     private WebElement createNewAssociatedPartyArrow;
 
     @FindBy(xpath = "//span[contains(@id,'CreateNewParty')][contains(text(),'Personal')]")
@@ -231,7 +231,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "(//td[contains(@class,'SELECT_EMPLOYEE')]/a)[1]")
     private WebElement firstSearchedEmployee;
 
-    @FindBy(xpath = "(//td[contains(@class,'check')]/input[contains(@type,'checkbox')])[1]")
+    @FindBy(xpath = "(//td[contains(@class,'check')]/label[contains(@class,'checkbox')])[1]")
     private WebElement firstAvailableCheckbox;
 
     @FindBy(xpath = "(//td[contains(@class,'EMPLOYEE_NAME')]/a)[1]")
@@ -261,7 +261,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "(//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a)[1]")
     private WebElement firstAssociatedParty;
 
-    @FindBy(xpath = "(//a[contains(@id,'Unlink')]/img)[1]")
+    @FindBy(xpath = "(//a[contains(@id,'Unlink')])[1]")
     private WebElement firstUnlinkButton;
 
     @FindBy(xpath = "(//td[contains(@class,'CUSTOMER_NAME')]/a)[1]")
@@ -520,7 +520,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 user = "error";
                 break;
         }
-        String path = "//td[@class=\"sectionDetailRow  row-9 col-1  \"]/span[contains(text(),'" + user + "')]";
+        String path = "//td[@class='sectionDetailRow  row-9 col-1  ']/span[contains(text(),'" + user + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -549,7 +549,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public boolean isAppropriateAssignmentPresentInOpenAMLAlertsTab(String assignment) throws InterruptedException {
         waits.waitForElementVisibility(firstAvailableAlert);
-        String path = "(//td[@class=\" ASSIGNED_TO\"][contains(text(),'" + assignment + "')])[1]";
+        String path = "(//td[@class=' ASSIGNED_TO'][contains(text(),'" + assignment + "')])[1]";
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -564,6 +564,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void clickNewTaskButton() {
+        waits.waitForElementVisibility(newTaskButton);
         waits.waitForElementToBeClickableAndClick(newTaskButton);
     }
 
@@ -776,7 +777,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public void selectUserToWhomNotificationWillBeSent(String user) {
         switch (user) {
             case "admin":
-                user = "admin lastname";
+                user = "admin";
                 break;
             case "relationship_manager":
                 user = "ISP Relationship Manager";
@@ -1009,7 +1010,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void selectFirstCheckbox() {
-        waits.waitForElementToBeClickableAndClick(firstAvailableCheckbox);
+        waits.waitForElementToBeClickable(firstAvailableCheckbox);
+        firstAvailableCheckbox.click();
     }
 
     public void getFirstAvailableEmployeeName() {

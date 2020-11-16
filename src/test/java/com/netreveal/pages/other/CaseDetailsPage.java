@@ -3,6 +3,7 @@ package com.netreveal.pages.other;
 import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 
 import java.io.File;
@@ -27,6 +28,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//span[contains(@class,'AssignedTo')]/input")
     private WebElement assignedTo;
 
+    @FindBy(xpath = "//img[@src='/netreveal/imgs/AssociatedPartyAdd.png']")
+    private WebElement addAssociatedPartyHover;
+
     @FindBy(xpath = "//input[contains(@name,'CURRENT_CASE_IDENTIFIER')]")
     private WebElement caseIdentifier;
 
@@ -47,6 +51,12 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     @FindBy(xpath = "//span[contains(@id,'LinkToCase')]/img")
     private WebElement linkAlertToTheCaseButton;
+
+    @FindBy(xpath = "//img[@title='EIM_Toolbar_MainActionButton']")
+    private WebElement mainActionHover;
+
+    @FindBy(xpath = "//img[@title='EIM_Toolbar_Item_ContextSwitch_Trans']")
+    private WebElement contentSwitchHover;
 
     @FindBy(xpath = "//div[contains(@id,'interactiveListTable_paginate')]")
     private WebElement previousNextButton;
@@ -117,11 +127,19 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//img[contains(@alt,'Link another case to this case')]")
     private WebElement linkCaseToCaseArrow;
 
-    @FindBy(xpath = "//a[contains(@id,'LinkNewParty')]/img")
+    @FindBy(xpath = "//span[a/span/img[@src='/netreveal/imgs/CreateItem.png']]"
+            + "/following-sibling::ul//a[@title='Create Personal Associated Party']/span")
     private WebElement plusIconArrow;
 
-    @FindBy(xpath = "//a[contains(@id,'LinkAssocPartyButton')]/img")
-    private WebElement personIconAddAssoPartyArrow;
+    @FindBy(xpath = "//img[@title='EIM_CaseAssocParties_LinkNewParty']")
+    private WebElement plusIconHover;
+
+    @FindBy(xpath = "//img[@src='/netreveal/imgs/People.png']")
+    private WebElement subjectsHover;
+
+    @FindBy(xpath = "//span[a/span/img[@src='/netreveal/imgs/AssociatedPartyAdd.png']]"
+            + "/following-sibling::ul//a[@title='Create Personal Associated Party']")
+    private WebElement addAssoParty;
 
     @FindBy(xpath = "//a[contains(@title,'Link Customer To Case')]/span/img")
     private WebElement linkCustomerToCaseArrow;
@@ -138,7 +156,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//a[contains(@title,'Select View')]/img")
     private WebElement selectTransactionViewArrow;
 
-    @FindBy(xpath = "(//td/input[contains(@type,'checkbox')])[1]")
+    @FindBy(xpath = "(//td[@class=' check']/label)[1]")
     private WebElement firstCheckbox;
 
     @FindBy(xpath = "//span[contains(@class,'AssignedTo')]")
@@ -260,6 +278,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "(//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a)[1]")
     private WebElement firstAssociatedParty;
 
+    @FindBy(xpath = "(//td[contains(@class,'SELECT_ASSOCIATED_PARTY')]/a)[1]")
+    private WebElement selectFirstAssociatedParty;
+
     @FindBy(xpath = "(//td[contains(@class,'CUSTOMER_NAME')]/a)[1]")
     private WebElement firstCustomerName;
 
@@ -301,6 +322,10 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'Task')]")
     private WebElement tasksSection;
+
+    @FindBy(xpath = "(//tr[contains(@id,'EIM_WorkCaseTask')]//label)[1]")
+    private WebElement firstDeleteCheckbox;
+
 
     @FindBy(xpath = "//a[contains(@title,'Select Transactions')]/span")
     private WebElement standardTransactionOption;
@@ -581,7 +606,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         if (user.equals("admin")) {
             user = "admin lastname";
         }
-        String path = "//span[contains(@class,'AssignedTo')][contains(text(),'" + user + "')]";
+        String path = "//span[label[contains(text(),'Assigned To')]]"
+                + "/following-sibling::span/span[contains(text(),'" + user + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -636,7 +662,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
         documentNameField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("documentName", uniqueText);
-        File file = new File(".\\TestFiles\\attachments\\BEAST.png");
+        File file = new File("./TestFiles/attachments/BEAST.png");
         String absolutePath = file.getAbsolutePath();
         chooseFileButton.sendKeys(absolutePath);
     }
@@ -658,12 +684,20 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void navigateToSpecifiedTabInSubjectsTab(String tabName) {
-        String path = "//a[contains(@id,'tab')][contains(text(),'" + tabName + "')]";
+        Actions action = new Actions(driver);
+        action.moveToElement(subjectsHover)
+                .build()
+                .perform();
+        String path = "//span[contains(text(),'" + tabName + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
     public void clickPlusIconToAddAssociatedParty(String option) {
         String path = "//span[contains(@id,'LinkNewParty')][contains(text(),'" + option + "')]";
+        Actions action = new Actions(driver);
+        action.moveToElement(plusIconHover)
+                .build()
+                .perform();
         waits.waitForElementToBeClickableAndClick(plusIconArrow);
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
@@ -692,9 +726,11 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void clickPersonIconToAddAssociatedParty(String option) {
-        String path = "//span[contains(@id,'LinkAssocPartyButton')][contains(text(),'" + option + "')]";
-        waits.waitForElementToBeClickableAndClick(personIconAddAssoPartyArrow);
-        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+        Actions action = new Actions(driver);
+        action.moveToElement(addAssociatedPartyHover)
+                .build()
+                .perform();
+        waits.waitForElementToBeClickableAndClick(addAssoParty);
     }
 
     public void navigateToTabInCaseDetailsTab(String tabName) {
@@ -876,7 +912,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public void selectFirstCheckbox() {
         waits.waitForElementVisibility(firstEntitiesRow);
-        waits.waitForElementToBeClickableAndClick(firstCheckbox);
+        waits.waitForElementToBeClickable(firstCheckbox);
+        firstCheckbox.click();
     }
 
     public void fillRequiredToCreateNewCaseFields() {
@@ -941,9 +978,16 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         waits.waitForElementToBeClickableAndClick(firstAssociatedParty);
     }
 
+    public void selectAssociatedParty() {
+        waits.waitForElementToBeClickableAndClick(selectFirstAssociatedParty);
+    }
+
     public void clickMainActionButtonWithOption(String option) {
-        String path = "//span[contains(@id,'MainActionButton')][contains(text(),'" + option + "')]";
-        waits.waitForElementToBeClickableAndClick(mainActionButton);
+        Actions actions = new Actions(driver);
+        actions.moveToElement(mainActionHover)
+                .build()
+                .perform();
+        String path = "//img[@alt='" + option + "']";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
@@ -952,7 +996,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void getFirstSelectAssociatedPartyName() {
-        String associatedPartyName = firstAssociatedParty.getText();
+        String associatedPartyName = selectFirstAssociatedParty.getText();
         String selectedAssociatedParty = associatedPartyName.substring(7);
         scenarioDataContainer.putValue("associatedPartyName", selectedAssociatedParty);
     }
@@ -1015,7 +1059,10 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     public void linkTransactionIfThereIsNoTransactionLinked() {
         if (utils.isElementPresent(noRecordsFoundLabel)) {
             waits.waitForElementToBeClickableAndClick(linkTransactionToCaseArrow);
-            waits.waitForElementToBeClickableAndClick(selectTransactionViewArrow);
+            Actions actions = new Actions(driver);
+            actions.moveToElement(contentSwitchHover)
+                    .build()
+                    .perform();
             waits.waitForElementToBeClickableAndClick(standardTransactionOption);
             waits.waitForElementVisibility(transactionIdField);
             transactionIdField.clear();
@@ -1023,7 +1070,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             searchButton.click();
             waits.waitForElementVisibility(firstEntitiesRow);
             waits.waitForElementToBeClickableAndClick(firstTransactionId);
-            waits.waitForElementToBeClickableAndClick(mainActionButton);
+            actions.moveToElement(mainActionHover)
+                    .build()
+                    .perform();
             waits.waitForElementToBeClickableAndClick(mainActionButtonLinkToCurrentCase);
             waits.waitForElementToBeClickableAndClick(entitiesTab);
             waits.waitForElementToBeClickableAndClick(transactionsTab);
@@ -1096,14 +1145,16 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             return false;
         } else {
             String caseName = scenarioDataContainer.getValue("caseName");
+            System.out.println(caseName);
             if (caseName.length() > 25) {
                 caseName = caseName.substring(0, 24);
             }
             while (!found) {
                 waits.waitForElementVisibility(firstEntitiesRow);
+                String path = "//td[contains(@class,'CASE_NAME')]/a[contains(text(),'" + caseName + "')]";
+                System.out.println(path);
                 String nextPagePath = "//a[contains(@aria-controls,'interactiveListTable')][contains(text(),'"
                         + i + "')]";
-                String path = "//td[contains(@class,'CASE_NAME')]/a[contains(text(),'" + caseName + "')]";
                 waits.waitForElementVisibility(casesSection);
                 found = utils.isElementPresent(By.xpath(path));
                 if (!found && utils.isElementPresent(By.xpath(nextPagePath))) {
@@ -1253,6 +1304,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             return false;
         } else {
             String caseName = scenarioDataContainer.getValue("caseName");
+            System.out.println(caseName);
             if (caseName.length() > 25) {
                 caseName = caseName.substring(0, 24);
             }
@@ -1285,7 +1337,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public void selectFirstAvailableTask() {
         waits.waitForElementVisibility(tasksSection);
-        waits.waitForElementToBeClickableAndClick(firstCheckbox);
+        waits.waitForElementToBeClickableAndClick(firstDeleteCheckbox);
     }
 
     public void clickTrashIcon() {
@@ -1321,7 +1373,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
             documentNameField.sendKeys(uniqueText);
             scenarioDataContainer.putValue("documentName", uniqueText);
-            File file = new File(".\\TestFiles\\attachments\\BEAST.png");
+            File file = new File("./TestFiles/attachments/BEAST.png");
             String absolutePath = file.getAbsolutePath();
             chooseFileButton.sendKeys(absolutePath);
             waits.waitForElementToBeClickableAndClick(saveButton);

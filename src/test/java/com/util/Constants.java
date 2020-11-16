@@ -11,6 +11,7 @@ public class Constants {
     public static final String sDefaultAppHostname = "10.222.55.171";
     public static final String sDefaultAppPort = "8080";
     public static final String appsLoginURL = "/netreveal/login.do";
+    public static final String appsLogoutURL = "/netreveal/logout.do";
 
     public static final String sDefaultPropertyFilePath = "config/environment";
     public static final String sDBConnectionString = "DbConnectionString";
@@ -71,5 +72,4 @@ public class Constants {
     public static final String sUserDataItAdministratorMonitoringPassword = "userDataItAdministratorMonitoringPassword";
     public static final String sUserDataItAdministratorDispositivePassword
             = "userDataItAdministratorDispositivePassword";
-
 }

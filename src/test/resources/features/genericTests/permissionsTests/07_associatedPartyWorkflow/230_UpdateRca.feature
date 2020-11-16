@@ -3,7 +3,6 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAssociatedParty
 @GEN_230_UpdateRca
-@ignore
 
 Feature: Permissions - 230 - Associated Party - Update RCA
 

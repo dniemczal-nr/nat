@@ -1,9 +1,8 @@
-#mvn clean verify -Dtags="@GEN_106_LinkCardToNewCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_106_LinkCardToNewCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_106_LinkCardToNewCase
-@ignore
 
 Feature:  Permissions - 106 - Case - Link Card to New Case
 

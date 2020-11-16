@@ -1,9 +1,8 @@
-#mvn clean verify -Dtags="@GEN_142_UnlinkAssociatedParty" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_142_UnlinkAssociatedParty" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_142_UnlinkAssociatedParty
-@ignore
 
 Feature: Permissions - 142 - Case - Unlink an Associated Party
 

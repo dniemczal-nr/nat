@@ -1,9 +1,8 @@
-#mvn clean verify -Dtags="@GEN_145_ChangeRelationshipTypeOfEmployeeToCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_145_ChangeRelationshipTypeOfEmployeeToCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_145_ChangeRelationshipTypeOfEmployeeToCase
-@ignore
 
 Feature: Permissions - 145 - Case - Change relationship type of Employee to Case
 

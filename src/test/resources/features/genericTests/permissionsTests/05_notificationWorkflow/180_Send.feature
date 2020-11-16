@@ -1,9 +1,8 @@
-#mvn clean verify -Dtags="@GEN_180_SendNotification" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_180_SendNotification" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsNotification
 @GEN_180_SendNotification
-@ignore
 
 Feature:  Permissions - 180 - Notifications - Send
 
@@ -14,12 +13,12 @@ Feature:  Permissions - 180 - Notifications - Send
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "My Work->My Notifications->Sent Items"
-    And I send Notification to "<user>" on Sent Items Notification Page
+    And I send Notification to "<actionUser>" on Sent Items Notification Page
     Then I assert that Notification is sent on Sent Items Notification Page
     And I am on Main Menu
     And I open menu item: "My Work->My Notifications->Inbox"
     Then I assert that Notification is sent on Inbox Notification Page
 
     Examples:
-      | user  |
-      | admin |
+      | user  | actionUser  |
+      | admin | System User |

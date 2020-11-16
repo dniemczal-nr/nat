@@ -1,9 +1,8 @@
-#mvn clean verify -Dtags="@GEN_093_LinkAnAccountToNewCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_093_LinkAnAccountToNewCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_093_LinkAnAccountToNewCase
-@ignore
 
 Feature: Permissions - 093 - Case - Link An Account To New Case
 

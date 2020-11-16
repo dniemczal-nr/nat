@@ -3,9 +3,10 @@ package com.netreveal.glue;
 import com.netreveal.pages.*;
 import com.netreveal.pages.other.*;
 import com.netreveal.support.SimpleSupport;
-import cucumber.api.java.en.Given;
-import cucumber.api.java.en.Then;
-import cucumber.api.java.en.When;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+import io.qameta.allure.Step;
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.util.Config.getLoginURL;
@@ -26,8 +27,7 @@ public class StepDefs {
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
-        loginPage = LoginPage.initLoginPage();
-        loginPage = loginPage.get().open(getLoginURL());
+        loginPage = LoginPage.open(getLoginURL());
     }
 
     @Then("^I am on the NetReveal LoginPage$")
@@ -36,18 +36,21 @@ public class StepDefs {
                 .contains("Login");
     }
 
+    @Step
     @When("^I log into NetReveal as \"(.*)\"$")
     public void iLogIntoNetRevealAs(String userType) {
         simpleSupport = new SimpleSupport();
         simpleSupport.getLoginHelper().iLogIntoNetRevealAs(userType, loginPage);
     }
 
+    @Step
     @When("^I am on Main Menu")
     public void iAmOnMainMenu() {
         mainMenuPage = MainMenuPage.initMainMenuPage();
         mainMenuPage.goToMainMenuSection();
     }
 
+    @Step
     @When("^I \"(.*)\" able to create a manual alert on the home page")
     public void iAbleToCreateManualAlertOnHomePage(String ableToDoSo) {
         try {

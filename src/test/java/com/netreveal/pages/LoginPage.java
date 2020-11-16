@@ -12,7 +12,7 @@ public class LoginPage extends BasePage<LoginPage> {
     @FindBy(xpath = "//input[@name = 'username']")
     private WebElement usernameField;
 
-    @FindBy(xpath = "//input[@name=\"swauserid\"]")
+    @FindBy(xpath = "//input[@name='swauserid']")
     private WebElement usernameFieldIsp;
 
     @FindBy(xpath = "//input[@name = 'password']")
@@ -21,7 +21,7 @@ public class LoginPage extends BasePage<LoginPage> {
     @FindBy(xpath = "//button[@type = 'submit']")
     private WebElement loginButton;
 
-    @FindBy(xpath = "//input[@value=\"Login\"]")
+    @FindBy(xpath = "//input[@value='Login']")
     private WebElement loginButtonISP;
 
     @FindBy(xpath = "/html/body/h1")
@@ -42,6 +42,10 @@ public class LoginPage extends BasePage<LoginPage> {
     protected Waits waits = new Waits();
     private Utils utils = new Utils();
 
+    public static LoginPage initLoginPage() {
+        return new LoginPage();
+    }
+
     private void fillUsernameAndPassword(String username, String password) {
         waits.waitForElementToBeClickableAndClick(usernameField);
         usernameField.clear();
@@ -58,11 +62,7 @@ public class LoginPage extends BasePage<LoginPage> {
         usernameFieldIsp.sendKeys(username);
     }
 
-    public static LoginPage initLoginPage() {
-        return new LoginPage();
-    }
-
-    public LoginPage open(String website) {
+    public static LoginPage open(String website) {
         return new LoginPage().get(website);
     }
 

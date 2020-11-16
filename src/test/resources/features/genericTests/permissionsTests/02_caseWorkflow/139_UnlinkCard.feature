@@ -1,9 +1,8 @@
-#mvn clean verify -Dtags="@GEN_139_UnlinkCard" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_139_UnlinkCard" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_139_UnlinkCard
-@ignore
 
 Feature: Permissions - 139 - Case - Unlink a Card
 

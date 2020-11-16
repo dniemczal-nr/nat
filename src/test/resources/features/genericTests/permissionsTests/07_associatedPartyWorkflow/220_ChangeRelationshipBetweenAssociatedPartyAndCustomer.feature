@@ -3,7 +3,6 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAssociatedParty
 @GEN_220_ChangeRelationshipBetweenAssociatedPartyAndCustomer
-@ignore
 
 Feature: Permissions - 220 - Associated Party - Change Relationship between Associated Party and Customer
 
@@ -17,7 +16,6 @@ Feature: Permissions - 220 - Associated Party - Change Relationship between Asso
     And I search any Associated Party on Associated Parties Page
     And I select the first available Associated Party on Associated Parties Page
     And I navigate to "Subjects" tab on Associated Party Details Page
-    And I navigate to "Customers" tab on Associated Party Details Page
     And I link Customer if there is no Customer linked on Associated Party Details Page
     And I change first relationship type in Subject "Customers" tab on Associated Party Details Page
     Then I assert that first relationship type in Subjects tab is changed on Associated Party Details Page

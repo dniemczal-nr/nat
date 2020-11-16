@@ -46,18 +46,19 @@ public class DelegatedDailyViewPage extends CommonNetRevealPage<DelegatedDailyVi
     }
 
     public boolean isNewTaskPresent() {
-        String path = "//td[contains(@class,'Task')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("sampleText") + "')]";
+        String sampleText = scenarioDataContainer.getValue("sampleText");
+        String path = "//td[contains(@class,'Task')]//span[contains(text(),'" + sampleText + "')]";
+        System.out.println(path);
         return utils.isElementPresent(By.xpath(path));
     }
 
     public boolean isCorrectDelegationPresent(String delegation) {
-        String path = "//span[contains(@class,'DelegatedTo')][contains(text(),'" + delegation + "')]";
+        String path = "//input[contains(@name,'DELEGATETO')][@value='" + delegation + "']";
         return utils.isElementPresent(By.xpath(path));
     }
 
     public void accessSpecifiedTask() {
-        String path = "//td[contains(@class,'Task')]/a[contains(text(),'"
+        String path = "//td[contains(@class,'Task')]//span[contains(text(),'"
                 + scenarioDataContainer.getValue("sampleText") + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }

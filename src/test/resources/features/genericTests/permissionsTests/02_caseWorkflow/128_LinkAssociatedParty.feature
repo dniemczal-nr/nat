@@ -1,9 +1,8 @@
-#mvn clean verify -Dtags="@GEN_128_LinkAnAssociatedParty" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_128_LinkAnAssociatedParty" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_128_LinkAnAssociatedParty
-@ignore
 
 Feature: Permissions - 128 - Case - Link An Associated Party
 

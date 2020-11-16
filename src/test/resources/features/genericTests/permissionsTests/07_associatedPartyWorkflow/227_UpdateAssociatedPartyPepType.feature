@@ -3,7 +3,6 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAssociatedParty
 @GEN_227_UpdateAssociatedPartyPepType
-@ignore
 
 Feature: Permissions - 227 - Associated Party - Update Associated Party PEP Type
 
