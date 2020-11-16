@@ -759,6 +759,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 waits.waitForElementVisibility(typeSubTypeDropdown);
                 return utils.getDropdownOptionsAsStrings(typeSubTypeDropdown, (option) -> !option.isEmpty());
             case "status filtering column":
+                utils.waitForTableProcessingToFinish();
                 By filteringStatusDropdownExpander = By.xpath("//input[@title = 'Status']/parent::span/button/span[1]");
                 waits.waitForElementToBeClickableAndClick(filteringStatusDropdownExpander);
                 By xpath = By.xpath("//input[@title = 'Status']/parent::span/ul/li/a");
