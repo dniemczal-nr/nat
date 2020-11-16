@@ -5009,4 +5009,21 @@ public class StepDefs {
         List<Map<String, String>> expected = dataTable.asMaps(String.class, String.class);
         assertThat(transactionWorklistPage.getCommonRowsInSelectedTransactions(expected)).containsAllIn(expected);
     }
+
+    @When("^I fill in the following search fields on the All Alerts screen:$")
+    public void iFillInTheFollowingSearchFieldsOnTheAllAlertsScreen(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setAllAlerts(list);
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.fillAllAlertsFields(simpleSupport.getAllAlerts());
+    }
+
+    @Then("^I assert that only the following values are present in the Status dropdown on the All Alerts screen:$")
+    public void iAssertThatOnlyTheFollowingValuesArePresentInTheStatusDropdownOnTheAllAlertsScreen(DataTable dataTable)
+    {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        List<String> listOfValues = dataTable.asList(String.class);
+        assertThat(allAlertsPage.getDropdownOptions("status")).containsExactlyElementsIn(listOfValues);
+    }
 }
