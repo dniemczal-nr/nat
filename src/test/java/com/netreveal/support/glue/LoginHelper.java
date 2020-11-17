@@ -196,10 +196,10 @@ public class LoginHelper {
                 loginPage.loginToNetReveal(Config.getUserDataSepaL3FraudTraineeDkUsername());
                 break;
             case "international units investigator gb group":
-                loginPage.loginToNetReveal(Config.getUserDataInternationUnitsInvestigatorGbUsername());
+                loginPage.loginToNetReveal("qa_international_units_investigator_gb_group");
                 break;
             case "international units investigator cn group":
-                loginPage.loginToNetReveal(Config.getUserDataInternationUnitsInvestigatorCnUsername());
+                loginPage.loginToNetReveal("qa_international_units_investigator_cn_group");
                 break;
             case "mlro":
                 loginPage.loginToNetReveal(Config.getUserDataMlroUsername());

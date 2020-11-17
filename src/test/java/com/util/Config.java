@@ -335,14 +335,6 @@ public class Config {
         return getProperty(sUserDataSepaL3FraudTraineeDkUsername, false);
     }
 
-    public static String getUserDataInternationUnitsInvestigatorGbUsername() {
-        return getProperty(sUserDataInternationUnitsInvestigatorGbUsername, false);
-    }
-
-    public static String getUserDataInternationUnitsInvestigatorCnUsername() {
-        return getProperty(sUserDataInternationUnitsInvestigatorCnUsername, false);
-    }
-
     public static String getUserDataWatchlistAdministratorUsername() {
         return getProperty(sUserDataWatchlistAdministratorUsername, false);
     }
