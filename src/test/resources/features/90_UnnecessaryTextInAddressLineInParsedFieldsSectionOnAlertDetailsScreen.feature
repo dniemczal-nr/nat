@@ -53,7 +53,7 @@ Feature: Verify that match data is displayed correctly in the All Matches Sectio
     And I open menu item: "Watchlist Manager->Single Lookup"
     Then I assert that screen ID of the page contains: "WLM__SingleLookup_EimInt_v46"
     When I select "SWIFT_MX" from Data Source dropdown on Single Lookup screen
-    When I enter following values to datasource fields on Single Lookup screen:
+    And I enter following values to datasource fields on Single Lookup screen:
       | field                             | value                              |
       | ultimate_creditor_name            | ROBERT MUGABE                      |
       | creditor_account                  | ES91 2100 0418 4502 0005 1332      |
@@ -63,7 +63,7 @@ Feature: Verify that match data is displayed correctly in the All Matches Sectio
       | ultimate_debtor_address_line_l1   | ombard Odier (Europe) SA UK Branch |
     And I open generated alert on Single Lookup screen
     Then I assert that screen ID of the page contains: "NORDWLM__RTAlertDetails"
-    Then I assert that I can see "Parsed Fields" tab on Alert Details screen
+    And I assert that I can see "Parsed Fields" tab on Alert Details screen
     When I click on tab with label: "Parsed Fields"
     And I assert that values of parsed fields do not contain the name of fields on WLM SEPA Alert Details screen
     And I am on Main Menu
