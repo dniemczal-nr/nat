@@ -1,17 +1,12 @@
-#mvn clean verify -Dtags="@Governance" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
-
 @NetReveal
 @NetRevealNonSanity
-@NetRevealIsp
-@NetRevealIspBasePlatform
-@NetRevealIspMenuItems
-@Governance
+@NetRevealMenuItems
 
-Feature: NetReveal Menu Items test for AML Governance/Audit
+Feature: NetReveal Menu Items test for Admin
 
   Background:
     Given I open NetReveal Environment
-    When I log into NetReveal as "aml_governance"
+    When I log into NetReveal as "admin"
 
   Scenario Outline: A test for asserting that all of the menu items are displayed correctly
     When I am on Main Menu
