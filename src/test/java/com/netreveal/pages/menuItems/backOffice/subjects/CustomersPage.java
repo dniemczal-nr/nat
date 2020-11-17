@@ -11,7 +11,7 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     }
 
     @FindBy(xpath = "(//tr[td[contains(@class,'CUSTOMER_CATEGORY')][contains(text(),'Retail')]]"
-            + "/td[contains(@class,'CUSTOMER_NAME')])[1]/a")
+            + "/td[contains(@class,'CUSTOMER_NAME')][not(preceding-sibling::td/img[@alt='Row locked'])])[1]/a")
     private WebElement firstMatchingCustomerName;
 
     @FindBy(xpath = "//td[contains(@class,'ALERT_IDENTIFIER')][1]/a")
@@ -62,7 +62,7 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     @FindBy(xpath = "(//td[contains(@class,'CUSTOMER_NAME')]/a)[1]")
     private WebElement firstCustomerName;
 
-    @FindBy(xpath = "(//td[contains(@class,'check')]/label)[1]")
+    @FindBy(xpath = "(//td[contains(@class,'check')][not(following-sibling::td/img[@alt='Row locked'])]/label)[1]")
     private WebElement firstCheckboxButton;
 
     @FindBy(xpath = "//span[contains(@id,'CustomerSearchCreateNewAlert')]/img")
