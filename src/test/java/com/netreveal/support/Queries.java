@@ -383,6 +383,22 @@ public class Queries {
         return alertStatus;
     }
 
+    public static boolean isAlertWithGivenIdAndStatusPresent(String alertIdentifier, String status)
+            throws SQLException {
+        String strSelect = "select count(*) from ALERT_HEADER ah \n"
+                + "where ah.alert_identifier = '" + alertIdentifier + "' \n"
+                + "and ah.ww_status_code = (select code from workflow_statuses where name = '" + status + "' )";
+        int count = 0;
+        try (Connection connection = DatabaseConnection.getConnection()) {
+            PreparedStatement stmt = connection.prepareStatement(strSelect);
+            ResultSet rset = stmt.executeQuery();
+            while (rset.next()) {
+                count = rset.getInt("COUNT(*)");
+            }
+        }
+        return count > 0;
+    }
+
     private void updateAlertStatusInWorkflowWorkitemTableByAlertIdentifier(String status, String alertIdentifier)
             throws SQLException {
         String strUpdate = "update WORKFLOW_WORKITEM set "

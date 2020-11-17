@@ -3905,16 +3905,15 @@ Feature: 20 Alert Details Screen
     When I open NetReveal Environment
     And I log into NetReveal as "admin"
     And I am on Main Menu
-    And I open menu item: "Watchlist Manager->Processing->Single Lookup"
-#    do zorientowania sie co z ad hoc lookup i single lookup
-    And I change Data Source to "SWIFT_MX" on Ad hoc Lookup screen
-    And I provide following values to Datasource fields section on Ad hoc Lookup screen
+    And I open menu item: "Watchlist Manager->Single Lookup"
+    And I change Data Source to "SWIFT_MX" on Single Lookup screen
+    And I provide following values to Datasource fields section on Single Lookup screen
       | organisation | <Organization Unit> |
       | <DS Field>   | <DS Value>          |
-    And I process values with storing alerts on Ad hoc Lookup screen
+    And I process values with storing alerts on Single Lookup screen
     Then I assert that I do not see any error or warning message
-    And I assert that at least one alert was created on Ad hoc Lookup screen
-    When I store ID of the "1" st/nd/rd/th created alert on Ad hoc Lookup screen
+    And I assert that at least one alert was created on Single Lookup screen
+    When I store ID of the "1" st/nd/rd/th created alert on Single Lookup screen
     Then I assert that alert with already stored ID is in status "L3 Pending" in the database
     And I am on Main Menu
     And I log out
@@ -3940,11 +3939,11 @@ Feature: 20 Alert Details Screen
     And I log out
 
     Examples:
-      | User Role                          | Organization Unit  | DS Field    | DS Value      |
-      | L3 Investigator Nordea Bank London | Nordea Bank London | debtor_name | Robert Mugabe |
-#      | L3 Trainee Nordea Bank London        | Nordea Bank London   | creditor_account | US991111200000001 |
-#      | L3 Investigator Nordea Bank Shanghai | Nordea Bank Shanghai | debtor_name      | Robert Mugabe     |
-#      | L3 Trainee Nordea Bank Shanghai      | Nordea Bank Shanghai | creditor_account | US991111200000001 |
+      | User Role                            | Organization Unit    | DS Field         | DS Value          |
+      | L3 Investigator Nordea Bank London   | Nordea Bank London   | debtor_name      | Robert Mugabe     |
+      | L3 Trainee Nordea Bank London        | Nordea Bank London   | creditor_account | US991111200000001 |
+      | L3 Investigator Nordea Bank Shanghai | Nordea Bank Shanghai | debtor_name      | Robert Mugabe     |
+      | L3 Trainee Nordea Bank Shanghai      | Nordea Bank Shanghai | creditor_account | US991111200000001 |
 
   @ignore
   @20-72

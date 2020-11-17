@@ -57,7 +57,6 @@ public class StepDefs {
     private AccountsPage accountsPage;
     private AddChannelPage addChannelPage;
     private AddPaymentToCplPage addPaymentToCplPage;
-    private AdHocLookupPage adHocLookupPage;
     private AlertDetailsAmlManualPage alertDetailsAmlManualPage;
     private AlertDetailsAmlPage alertDetailsAmlPage;
     private AlertDetailsPage alertDetailsPage;
@@ -144,6 +143,7 @@ public class StepDefs {
     private SentNotificationsPage sentNotificationsPage;
     private SharedListManagementPage sharedListManagementPage;
     private SimpleSupport simpleSupport;
+    private SingleLookupPage singleLookupPage;
     private StandardListsPage standardListsPage;
     private TaskDetailsPage taskDetailsPage;
     private TextNormalizationDataSourceRulesPage textNormalizationDataSourceRulesPage;
@@ -4402,29 +4402,29 @@ public class StepDefs {
         standardListsPage.rebuildAllIndexes();
     }
 
-    @When("^I change Data Source to \"(.*)\" on Ad hoc Lookup screen$")
-    public void iChangeDataSourceToOnAdHocLookupScreen(String dataSource) {
-        adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
-        adHocLookupPage.changeDataSourceTo(dataSource);
+    @When("^I change Data Source to \"(.*)\" on Single Lookup screen$")
+    public void iChangeDataSourceToOnSingleLookupScreen(String dataSource) {
+        singleLookupPage = SingleLookupPage.initSingleLookupPage();
+        singleLookupPage.changeDataSourceTo(dataSource);
     }
 
-    @When("^I provide following values to Datasource fields section on Ad hoc Lookup screen$")
-    public void iProvideFollowingValuesToDatasourceFieldsSectionOnAdHocLookupScreen(DataTable dataTable) {
+    @When("^I provide following values to Datasource fields section on Single Lookup screen$")
+    public void iProvideFollowingValuesToDatasourceFieldsSectionOnSingleLookupScreen(DataTable dataTable) {
         Map<String, String> dataSourceFields = dataTable.asMap(String.class, String.class);
-        adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
-        dataSourceFields.forEach((k, v) -> adHocLookupPage.insertValuesIntoDataSourceFields(k, v));
+        singleLookupPage = SingleLookupPage.initSingleLookupPage();
+        dataSourceFields.forEach((k, v) -> singleLookupPage.insertValuesIntoDataSourceFields(k, v));
     }
 
-    @When("^I process values without storing alerts on Ad hoc Lookup screen$")
-    public void iProcessValuesWithoutStoringAlertsOnAdHocLookupScreen() {
-        adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
-        adHocLookupPage.selectNotToStoreAlertsAndPerform();
+    @When("^I process values without storing alerts on Single Lookup screen$")
+    public void iProcessValuesWithoutStoringAlertsOnSingleLookupScreen() {
+        singleLookupPage = SingleLookupPage.initSingleLookupPage();
+        singleLookupPage.selectNotToStoreAlertsAndPerform();
     }
 
-    @When("^I process values with storing alerts on Ad hoc Lookup screen$")
-    public void iProcessValuesWithStoringAlertsOnAdHocLookupScreen() {
-        adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
-        adHocLookupPage.selectToStoreAlertsAndPerform();
+    @When("^I process values with storing alerts on Single Lookup screen$")
+    public void iProcessValuesWithStoringAlertsOnSingleLookupScreen() {
+        singleLookupPage = SingleLookupPage.initSingleLookupPage();
+        singleLookupPage.selectToStoreAlertsAndPerform();
     }
 
     @Then("^I assert that alerts from following Units are available only in 'L3' statuses in the database$")
@@ -4436,30 +4436,29 @@ public class StepDefs {
         }
     }
 
-    @When("^I store ID of the \"(.*)\" st/nd/rd/th created alert on Ad hoc Lookup screen$")
-    public void iStoreIdOfTheStNdRdThCreatedAlertOnAdHocLookupScreen(int rowNum) {
-        adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
-        adHocLookupPage.storeIdOfCreatedAlertByListOrder(rowNum);
+    @When("^I store ID of the \"(.*)\" st/nd/rd/th created alert on Single Lookup screen$")
+    public void iStoreIdOfTheStNdRdThCreatedAlertOnSingleLookupScreen(int rowNum) {
+        singleLookupPage = SingleLookupPage.initSingleLookupPage();
+        singleLookupPage.storeIdOfCreatedAlertByListOrder(rowNum);
     }
 
-    @Then("^I assert that at least one alert was created on Ad hoc Lookup screen$")
-    public void iAssertThatAtLeastOneAlertWasCreatedOnAdHocLookupScreen() {
-        adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
-        assertThat(adHocLookupPage.getNumberOfCreatedAlerts()).isGreaterThan(0);
+    @Then("^I assert that at least one alert was created on Single Lookup screen$")
+    public void iAssertThatAtLeastOneAlertWasCreatedOnSingleLookupScreen() {
+        singleLookupPage = SingleLookupPage.initSingleLookupPage();
+        assertThat(singleLookupPage.getNumberOfCreatedAlerts()).isGreaterThan(0);
     }
 
     @Then("^I assert that alert with already stored ID is in status \"(.*)\" in the database$")
-    public void iAssertThatAlertWithAlreadyStoredIDIsInStatusInTheDatabase(String status) throws Exception {
-        Queries queries = new Queries();
-        adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
+    public void iAssertThatAlertWithAlreadyStoredIdIsInStatusInTheDatabase(String status) throws Exception {
+        singleLookupPage = SingleLookupPage.initSingleLookupPage();
         await()
-                .atMost(60, TimeUnit.SECONDS)
+                .atMost(90, TimeUnit.SECONDS)
                 .pollDelay(1, TimeUnit.SECONDS)
                 .pollInterval(5, TimeUnit.SECONDS)
-                .until(() -> queries.getAlertsStatusByAlertIdentifier(adHocLookupPage.scenarioDataContainer
-                        .getValue(alertId)).equals(status));
-        assertThat(queries.getAlertsStatusByAlertIdentifier(adHocLookupPage.scenarioDataContainer.getValue(alertId)))
-                .isEqualTo(status);
+                .until(() -> Queries.isAlertWithGivenIdAndStatusPresent(singleLookupPage.scenarioDataContainer
+                        .getValue(alertId), status));
+        assertThat(Queries.isAlertWithGivenIdAndStatusPresent(singleLookupPage.scenarioDataContainer
+                .getValue(alertId), status)).isTrue();
     }
 
     @When("^I filter the search results by stored alert ID on All Alerts screen$")
