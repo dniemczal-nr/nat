@@ -154,30 +154,20 @@ public class Utils extends BasePage<Utils> {
      * Opens application menu by provided path in format: menu item->sub menu item->sub menu item
      */
     public void callScreen(String menuOption) {
-        if (menuOption.equals("Watchlist Manager->Single Lookup")) {
-            By xpath = By.xpath("(//li[a[contains(text(),'Watchlist Manager')]])[1]");
-            waits.waitForElementToBeClickableAndClick(xpath);
-            By xpath2 = By.xpath("//li[a[contains(text(),'Watchlist Manager')]]/ul/li[a[text() = 'Single Lookup']]/a");
-            waits.waitForElementToBeClickable(xpath2);
-            WebElement menuElement = driver.findElement(xpath2);
-            ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", menuElement);
-            waits.waitForElementToBeClickableAndClick(menuElement);
-        } else {
-            List<String> menuPath = new ArrayList<>(Arrays.asList(menuOption.split("->")));
-            for (int i = 0; i <= menuPath.size() - 1; i++) {
-                if (i == 0) {
-                    waits.waitForElementToBeClickableAndClick(By.linkText(menuPath.get(i)));
+        List<String> menuPath = new ArrayList<>(Arrays.asList(menuOption.split("->")));
+        for (int i = 0; i <= menuPath.size() - 1; i++) {
+            if (i == 0) {
+                waits.waitForElementToBeClickableAndClick(By.linkText(menuPath.get(i)));
+            } else {
+                By submenuItem = (By.xpath("//li[a[contains(text(),\"" + menuPath.get(i - 1) + "\")]]"
+                        + "/ul/li[a[contains(text(),\"" + menuPath.get(i) + "\")]]/a"));
+                waits.waitForElementToBeClickable(submenuItem);
+                WebElement menuElement = driver.findElement(submenuItem);
+                if (i == menuPath.size() - 1) { // last menu option must be clicked
+                    ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", menuElement);
+                    waits.waitForElementToBeClickableAndClick(menuElement);
                 } else {
-                    By submenuItem = (By.xpath("//li[a[contains(text(),\"" + menuPath.get(i - 1) + "\")]]"
-                            + "//li[a[contains(text(),\"" + menuPath.get(i) + "\")]]/a"));
-                    waits.waitForElementToBeClickable(submenuItem);
-                    WebElement menuElement = driver.findElement(submenuItem);
-                    if (i == menuPath.size() - 1) { // last menu option must be clicked
-                        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", menuElement);
-                        waits.waitForElementToBeClickableAndClick(menuElement);
-                    } else {
-                        clickActionForElement(menuElement, menuPath.get(i + 1));
-                    }
+                    clickActionForElement(menuElement, menuPath.get(i + 1));
                 }
             }
         }
