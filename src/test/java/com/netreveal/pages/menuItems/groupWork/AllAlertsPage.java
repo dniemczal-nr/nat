@@ -168,6 +168,12 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//input[@title = 'Status']")
     private WebElement matchesFilteringByStatusDropdown;
 
+    @FindBy(xpath = "//td[contains(@class, 'MESSAGE_IDENTIFIER')]")
+    private List<WebElement> matchingAlertsMsgIdentifiers;
+
+    @FindBy(xpath = "//div[contains(@id, 'paginate')]//span//a[text()='1']")
+    private WebElement matchingAlertsFirstPage;
+
     private List<String> allMatchingAlertsDetectionChecks;
 
     private List<String> allMatchingAlertsStatuses;
@@ -753,6 +759,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 waits.waitForElementVisibility(typeSubTypeDropdown);
                 return utils.getDropdownOptionsAsStrings(typeSubTypeDropdown, (option) -> !option.isEmpty());
             case "status filtering column":
+                utils.waitForTableProcessingToFinish();
                 By filteringStatusDropdownExpander = By.xpath("//input[@title = 'Status']/parent::span/button/span[1]");
                 waits.waitForElementToBeClickableAndClick(filteringStatusDropdownExpander);
                 By xpath = By.xpath("//input[@title = 'Status']/parent::span/ul/li/a");
@@ -772,5 +779,21 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         utils.waitForTableProcessingToFinish();
         alertsTable.findElement(By.xpath(".//td[3]/a")).click();
         waits.waitForElementVisibility(By.xpath("//h1[contains(text(), 'EIM:')]"));
+    }
+
+    public List<String> getMatchingAlertsMsgIds() {
+        List<String> msgIds = new LinkedList<>();
+        waits.waitForElementVisibility(firstAlertIdentifierInAlertsTable);
+        msgIds.addAll(utils.getListOfWebElementText(matchingAlertsMsgIdentifiers));
+        while (utils.isButtonEnabledAndDisplayed(nextPage)) {
+            waits.waitForElementToBeClickableAndClick(nextPage);
+            utils.waitForTableProcessingToFinish();
+            waits.waitForElementVisibility(firstAlertIdentifierInAlertsTable);
+            msgIds.addAll(utils.getListOfWebElementText(matchingAlertsMsgIdentifiers));
+        }
+        if (utils.isButtonEnabledAndDisplayed(matchingAlertsFirstPage)) {
+            waits.waitForElementToBeClickableAndClick(matchingAlertsFirstPage);
+        }
+        return msgIds;
     }
 }
