@@ -4987,6 +4987,12 @@ public class StepDefs {
         alertDetailsWlmSepaPage.clickOnConfirmReviewForFirstFraudMatch();
     }
 
+    @Then("^I assert that hyperlinks in subscribed or candidate queues are not present on Manage Subscribers screen$")
+    public void iAssertThatHyperlinksInSubscribedOrCandidateQueuesAreNotPresentOnManageSubscribersScreen() {
+        manageSubscribersPage = ManageSubscribersPage.initManageSubscribersPage();
+        assertThat(manageSubscribersPage.doSubscribedOrCandidateQueuesContainHyperlinks()).isFalse();
+    }
+
     @When("^I search for alerts from last \"(.*)\" days on MIS Report: Transaction Filtering screen$")
     public void iSearchForAlertsFromLastDaysOnMisReportTransactionFilteringScreen(int numberOfDays)
             throws ParseException {
@@ -5009,6 +5015,12 @@ public class StepDefs {
             }
         }
         sa.assertAll();
+    }
+
+    @When("^I assert that values of parsed fields do not contain the name of fields on WLM SEPA Alert Details screen$")
+    public void iAssertThatValuesOfParsedFieldsDoNotContainTheNameOfFieldsOnWlmSepaAlertDetailsScreen() {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        alertDetailsWlmSepaPage.getParsedFieldsAndValues().forEach((k, v) -> assertThat(v).doesNotContain(k));
     }
 
     @Then("^I assert that in \"(.*)\" column I can see \"(.*)\" values in All Matches tab"
@@ -5049,5 +5061,62 @@ public class StepDefs {
         expectedRow.put("CHECK_NAME", check);
         expectedRow.put("INDEX_NAME", index);
         assertThat(Queries.getChecksWithIndexesByTxnId(txnId)).doesNotContain(expectedRow);
+    }
+
+    @Then("^I assert that I can see following data message details tab on SEPA Alert Details screen:$")
+    public void iAssertThatICanSeeFollowingDataMessageDetailsTabOnSepaAlertDetailsScreen(DataTable dataTable) {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        List<Map<String, String>> expected = dataTable.asMaps(String.class, String.class);
+        assertThat(alertDetailsWlmSepaPage.getCommonRowsInMessageDetails(expected)).containsAllIn(expected);
+    }
+
+    @Then("^I assert that that message id is equal to \"(.*)\" in Alert Details tab on SEPA Alert Details screen$")
+    public void iAssertThatThatMessageIdIsEqualToInAlertDetailsTabOnSepaAlertDetailsScreen(String msgId) {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        assertThat(alertDetailsWlmSepaPage.getAlertDetailsTabMessageId()).isEqualTo(msgId);
+    }
+
+    @Then("^I assert that all matching alerts have \"(.*)\" as message id on All Alerts screen$")
+    public void iAssertThatAllMatchingAlertsHaveAsMessageIdOnAllAlertsScreen(String msgId) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        SoftAssert sa = new SoftAssert();
+        for (String matchingAlertMsgId : allAlertsPage.getMatchingAlertsMsgIds()) {
+            sa.assertTrue(matchingAlertMsgId.contains(msgId),
+                    String.format("%s doesn't contain %s", matchingAlertMsgId, msgId));
+        }
+        sa.assertAll();
+    }
+
+    @When("^I provide and submit a search criteria on Transaction Worklist screen:$")
+    public void iProvideAndSubmitASearchCriteriaOnTransactionWorklistScreen(DataTable dataTable) {
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setTransactionWorklist(dataTable.asMaps(String.class, String.class));
+        transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
+        transactionWorklistPage.fillSearchForm(simpleSupport.getTransactionWorklist());
+    }
+
+    @Then("^I assert that following data is in Selected Transactions section on Transaction Worklist screen$")
+    public void iAssertThatFollowingDataIsInSelectedTransactionsSectionOnTransactionWorklistScreen(
+            DataTable dataTable) {
+        transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
+        List<Map<String, String>> expected = dataTable.asMaps(String.class, String.class);
+        assertThat(transactionWorklistPage.getCommonRowsInSelectedTransactions(expected)).containsAllIn(expected);
+    }
+
+    @When("^I fill in the following search fields on the All Alerts screen:$")
+    public void iFillInTheFollowingSearchFieldsOnTheAllAlertsScreen(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setAllAlerts(list);
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.fillAllAlertsFields(simpleSupport.getAllAlerts());
+    }
+
+    @Then("^I assert that only the following values are present in the Status dropdown on the All Alerts screen:$")
+    public void iAssertThatOnlyTheFollowingValuesArePresentInTheStatusDropdownOnTheAllAlertsScreen(DataTable dataTable)
+    {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        List<String> listOfValues = dataTable.asList(String.class);
+        assertThat(allAlertsPage.getDropdownOptions("status")).containsExactlyElementsIn(listOfValues);
     }
 }

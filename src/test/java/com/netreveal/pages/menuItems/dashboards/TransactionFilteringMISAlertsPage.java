@@ -15,6 +15,7 @@ public class TransactionFilteringMISAlertsPage extends CommonNetRevealPage<Trans
 
         waits.waitForElementInvisibility(loader);
         waits.waitForElementVisibility(headerRow);
+        utils.moveToElement(driver.findElement(headerRow));
 
         return utils.isElementPresent(xpath);
     }

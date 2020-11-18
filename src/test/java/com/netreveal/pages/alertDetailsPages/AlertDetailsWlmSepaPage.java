@@ -101,6 +101,12 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
             + "//span[@class='pairRight fieldspan_NORDWLM__CPL_InfoMassage noLabel ']")
     private WebElement originallyBlockedPaymentMessage;
 
+    @FindBy(xpath = "//table[contains(@id,'MessageDetails')]/tbody")
+    private WebElement messageDetailsTableBody;
+
+    @FindBy(xpath = "(//span[contains(@class, 'MessageID')])[2]")
+    private WebElement alertDetailsTabMessageId;
+
     @FindBy(xpath = "//table[contains(@id, 'AuditLog') and ('listTable')]/tbody")
     private WebElement auditLogTableBody;
 
@@ -389,6 +395,18 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
         return utils.isElementPresent(parsedFieldsSectionMaximised);
     }
 
+    public List<Map<String, String>> getCommonRowsInMessageDetails(List<Map<String, String>> expected) {
+        waits.waitForElementVisibility(messageDetailsTableBody);
+        List<Map<String, String>> msgDetailsTableRows = Utils.getMapsFromTable(messageDetailsTableBody,
+                messageDetailsTableBody.findElement(By.xpath(".//tr[contains(@id, 'Header')]")));
+        return utils.getCommonRowsFromTwoMapLists(msgDetailsTableRows, expected);
+    }
+
+    public String getAlertDetailsTabMessageId() {
+        waits.waitForElementVisibility(alertDetailsTabMessageId);
+        return alertDetailsTabMessageId.getText().trim();
+    }
+
     public void clickOnConfirmReviewForFirstSanctionMatch() {
         By xpath = By.xpath("(//td[contains(@class, 'MATCH_REASON_NAME') and contains(text(), 'sanc')]"
                 + "/following-sibling::td/a[text() = 'Confirm Review'])[1]");
@@ -407,5 +425,20 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
                 + "')]//ancestor::th")).getAttribute("data-column-index"));
         return allMatchesTable.findElements(By.xpath("./tr/td[" + (index + 1) + "]"))
                 .stream().map(WebElement::getText).collect(Collectors.toList());
+    }
+
+    public Map<String, String> getParsedFieldsAndValues() {
+        Map<String, String> parsedFieldsAndValues = new HashMap<>();
+        List<WebElement> rows = getParsedFieldsRows();
+        for (WebElement row : rows) {
+            parsedFieldsAndValues.put(row.findElement(By.xpath(".//td[1]")).getText(),
+                    row.findElement(By.xpath(".//td[2]")).getText());
+        }
+        return parsedFieldsAndValues;
+    }
+
+    private List<WebElement> getParsedFieldsRows() {
+        waits.waitForElementVisibility(parsedFieldsTable);
+        return parsedFieldsTable.findElements(By.xpath("./tr"));
     }
 }

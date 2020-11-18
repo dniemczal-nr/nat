@@ -154,7 +154,7 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
     @FindBy(xpath = "//a[contains(@id, 'SupplementaryAttr')]")
     private WebElement supplementaryAttributesLabel;
 
-    @FindBy(xpath = "//select[contains(@id, 'AlertsSearch__DOMAIN_ID')]")
+    @FindBy(xpath = "//select[contains(@id, 'DOMAIN')]")
     private WebElement typeSubTypeDropDown;
 
     @FindBy(xpath = "//span[contains(@id, 'EIM_buttonSection_14_context_alertEIM_Toolbar_Item_ContextSwitch_Alert')]")
@@ -508,6 +508,7 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
                 waits.waitForElementVisibility(organizationUnitDropdown);
                 return utils.getDropdownOptionsAsStrings(organizationUnitDropdown, (option) -> !option.isEmpty());
             case "status filtering column":
+                utils.waitForTableProcessingToFinish();
                 By filteringStatusDropdownExpander = By.xpath("//input[@title = 'Status']/parent::span/button/span[1]");
                 waits.waitForElementToBeClickableAndClick(filteringStatusDropdownExpander);
                 By xpath = By.xpath("//input[@title = 'Status']/parent::span/ul/li/a");

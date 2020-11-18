@@ -35,6 +35,7 @@ public class TransactionFilteringMISPage extends CommonNetRevealPage<Transaction
         By headerRow = By.xpath("//tr[@class = 'header']");
         waits.waitForElementInvisibility(loader);
         waits.waitForElementVisibility(headerRow);
+        utils.moveToElement(driver.findElement(headerRow));
         return utils.isElementPresent(xpath);
     }
 

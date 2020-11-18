@@ -141,6 +141,7 @@ public class HelpersStepDefs extends BasePage<HelpersStepDefs> {
         createUserPage.fillUserFields(simpleSupport.getUser());
         createUserPage.checkNeverDisabledCheckbox();
         createUserPage.setEnglishLanguage();
+        createUserPage.setPasswordExpiryPeriodToZero();
         createUserPage.chooseHomePage(simpleSupport.getUser().getHomePage());
         createUserPage.clickSaveButton();
     }
@@ -171,10 +172,11 @@ public class HelpersStepDefs extends BasePage<HelpersStepDefs> {
         userDetailsPage.goToTab(tabName);
     }
 
-    @When("^I assign groups to \"(.*)\" user on User Details page$")
-    public void iAssignGroupsToUserOnUserDetailsPage(String username) {
+    @When("^I assign \"(.*)\" to user on User Details page$")
+    public void iAssignToUserOnUserDetailsPage(String groups) {
         userDetailsPage = UserDetailsPage.initUserDetailPage();
-        userDetailsPage.assignGroupsToUser(username);
+        String[] listOfGroups = groups.split(", ");
+        userDetailsPage.assignGroupsToUser(listOfGroups);
     }
 
     @When("^I set user using fields:$")
