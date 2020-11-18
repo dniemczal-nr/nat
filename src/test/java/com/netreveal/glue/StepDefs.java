@@ -4951,9 +4951,8 @@ public class StepDefs {
     public void iAssertThatValidToDateValueEqualsTodaysDatePlusDaysOnCancelledPaymentListEntryScreen(int days) {
         cancelledPaymentListEntry = CancelledPaymentListEntry.initCancelledPaymentListEntry();
         SimpleSupport simpleSupport = new SimpleSupport();
-        String dateAfterSixMonths = simpleSupport.getDateString(simpleSupport.dateTodayAfterDays(90));
         assertThat(cancelledPaymentListEntry.getValueFromFieldFromCplEntryInfoSection("VALID_TO_DATE"))
-                .isEqualTo(dateAfterSixMonths);
+                .isEqualTo(simpleSupport.getDateString(simpleSupport.dateTodayAfterDays(days + 1)));
     }
 
     @Then("^I assert that 'Parsed Fields' section is displayed by default on WLM SEPA Alert Details screen$")
@@ -5113,10 +5112,22 @@ public class StepDefs {
     }
 
     @Then("^I assert that only the following values are present in the Status dropdown on the All Alerts screen:$")
-    public void iAssertThatOnlyTheFollowingValuesArePresentInTheStatusDropdownOnTheAllAlertsScreen(DataTable dataTable)
-    {
+    public void iAssertThatOnlyTheFollowingValuesArePresentInTheStatusDropdownOnTheAllAlertsScreen(
+            DataTable dataTable) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         List<String> listOfValues = dataTable.asList(String.class);
         assertThat(allAlertsPage.getDropdownOptions("status")).containsExactlyElementsIn(listOfValues);
+    }
+
+    @When("^I clear value of \"(.*)\" field on Cancelled Payment List Entry screen$")
+    public void iClearValueOfFieldOnCancelledPaymentListEntryScreen(String fieldCaption) {
+        cancelledPaymentListEntry = CancelledPaymentListEntry.initCancelledPaymentListEntry();
+        cancelledPaymentListEntry.clearField(fieldCaption);
+    }
+
+    @Then("^I assert that \"(.*)\" field is empty on Cancelled Payment List Entry screen$")
+    public void iAssertThatFieldIsEmptyOnCancelledPaymentListEntryScreen(String fieldCaption) {
+        cancelledPaymentListEntry = CancelledPaymentListEntry.initCancelledPaymentListEntry();
+        assertThat(cancelledPaymentListEntry.getValueFromFieldFromCplEntryInfoSection(fieldCaption)).isEmpty();
     }
 }

@@ -40,10 +40,11 @@ Feature: 78 Add Payment to CPL
       | BENEFICIARY_BIC:          | RAFBEGPYXXX                      |
       | BENEFICIARY_BANK_COUNTRY: | EG                               |
     And I assert that 'AT_ID' value equals already stored ID on Cancelled Payment List Entry screen
-    Then I assert that 'VALID_TO_DATE' value equals today's date plus "90" days on Cancelled Payment List Entry screen
-    And I assert that "VALID_TO_DATE" value is editable on Cancelled Payment List Entry screen
+    And I assert that 'VALID_TO_DATE' value equals today's date plus "90" days on Cancelled Payment List Entry screen
     And I assert that comment "<Requestor's comment>" from a requestor is present on Cancelled Payment List Entry screen
     And I assert that created alert with "Not-accessible-for-investigators" message ID is not visible in the database
+    When I clear value of "VALID_TO_DATE" field on Cancelled Payment List Entry screen
+    Then I assert that "VALID_TO_DATE" field is empty on Cancelled Payment List Entry screen
     And I am on Main Menu
     And I log out
 

@@ -352,8 +352,7 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
 
     public void confirmReviewForAllMatches() {
         waits.waitForElementVisibility(allMatchesTable);
-        allMatchesTable.findElements(By.xpath(".//a[contains(text(),'Confirm Review')"))
-                .stream().forEach(element -> element.click());
+        allMatchesTable.findElements(By.xpath(".//a[contains(text(),'Confirm Review')")).forEach(WebElement::click);
     }
 
     public String getKeyActionsSectionHeader() {

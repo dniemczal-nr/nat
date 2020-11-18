@@ -66,7 +66,12 @@ public class CancelledPaymentListEntry extends CommonNetRevealPage<CancelledPaym
 
     public String getValueFromFieldFromCplEntryInfoSection(String fieldName) {
         waits.waitForElementVisibility(cplEntryInfoSection);
-        return cplEntryInfoSection.findElement(By.xpath(".//span[contains(@class,'pairRight')]/input[@name='"
-                + fieldName + "']")).getAttribute("value");
+        return cplEntryInfoSection.findElement(By.xpath(".//input[@name='" + fieldName + "']"))
+                .getAttribute("value");
+    }
+
+    public void clearField(String fieldCaption) {
+        WebElement field = cplEntryInfoSection.findElement(By.xpath(".//input[@name = '" + fieldCaption + "']"));
+        field.clear();
     }
 }

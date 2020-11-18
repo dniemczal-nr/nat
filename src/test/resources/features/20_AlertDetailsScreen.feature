@@ -3409,8 +3409,8 @@ Feature: 20 Alert Details Screen
     Then I assert that I see at least one request in Selected Requests table on CPL Requests screen
     When I open request in the "1" row on by clicking on its ID on CPL Requests screen
     Then I assert that 'VALID_TO_DATE' value equals today's date plus "90" days on Cancelled Payment List Entry screen
-    And I assert that "VALID_TO_DATE" value is editable on Cancelled Payment List Entry screen
-
+    When I clear value of "VALID_TO_DATE" field on Cancelled Payment List Entry screen
+    Then I assert that "VALID_TO_DATE" field is empty on Cancelled Payment List Entry screen
     And I am on Main Menu
     And I log out
 
