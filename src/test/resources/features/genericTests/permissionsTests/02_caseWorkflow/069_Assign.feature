@@ -19,4 +19,4 @@ Feature:  Permissions - 069 - Case - Assign (Mass Action)
 
     Examples:
       | user  | massActionUser |
-      | admin | admin2 admin2|
+      | admin | System User    |
