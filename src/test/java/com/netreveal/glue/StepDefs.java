@@ -4428,7 +4428,7 @@ public class StepDefs {
     }
 
     @Then("^I assert that alerts from following Units are available only in 'L3' statuses in the database$")
-    public void iAssertThatAlertsFromFollowingUnitsAreAvailableOnlyInLStatusesInTheDatabase(DataTable dataTable) {
+    public void iAssertThatAlertsFromFollowingUnitsAreAvailableOnlyInL3StatusesInTheDatabase(DataTable dataTable) {
         Queries queries = new Queries();
         List<String> units = dataTable.asList(String.class);
         for (String unit : units) {

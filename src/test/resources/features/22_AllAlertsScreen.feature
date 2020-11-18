@@ -36,8 +36,6 @@ Feature: 22 All Alerts Screen
     And I am on Main Menu
     And I log out
 
-    And I assert that I can't see any alerts in Matching Alerts section on All Alerts screen
-
 #  @EBE000320-625
 #    Examples:
 #      | User Role             | Actions                  | View |
