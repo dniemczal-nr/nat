@@ -4946,12 +4946,12 @@ public class StepDefs {
         transactionFilteringMISPage.setAlertDateFieldToFetchDataFromLastTenDays();
     }
 
-    @Then("^I assert that 'VALID_TO_DATE' value equals today's date plus six months on Cancelled Payment List Entry "
+    @Then("^I assert that 'VALID_TO_DATE' value equals today's date plus \"(.*)\" days on Cancelled Payment List Entry "
             + "screen$")
-    public void iAssertThatValidToDateValueEqualsTodaysDatePlusSixMonthsOnCancelledPaymentListEntryScreen() {
+    public void iAssertThatValidToDateValueEqualsTodaysDatePlusDaysOnCancelledPaymentListEntryScreen(int days) {
         cancelledPaymentListEntry = CancelledPaymentListEntry.initCancelledPaymentListEntry();
         SimpleSupport simpleSupport = new SimpleSupport();
-        String dateAfterSixMonths = simpleSupport.getDateString(simpleSupport.dateTodayAfterMonths(6));
+        String dateAfterSixMonths = simpleSupport.getDateString(simpleSupport.dateTodayAfterDays(90));
         assertThat(cancelledPaymentListEntry.getValueFromFieldFromCplEntryInfoSection("VALID_TO_DATE"))
                 .isEqualTo(dateAfterSixMonths);
     }
