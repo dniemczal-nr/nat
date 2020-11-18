@@ -144,6 +144,7 @@ public class StepDefs {
     private SentNotificationsPage sentNotificationsPage;
     private SharedListManagementPage sharedListManagementPage;
     private SimpleSupport simpleSupport;
+    private SingleLookupPage singleLookupPage;
     private StandardListsPage standardListsPage;
     private TaskDetailsPage taskDetailsPage;
     private TextNormalizationDataSourceRulesPage textNormalizationDataSourceRulesPage;
@@ -4968,6 +4969,25 @@ public class StepDefs {
         alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
         List<String> actualValues = alertDetailsWlmSepaPage.getListOfAllMatchesValuesFromColumn(columnName);
         assertThat(actualValues).containsAllIn(columnValues);
+    }
+
+    @When("^I select \"(.*)\" from Data Source dropdown on Single Lookup screen$")
+    public void iSelectFromDataSourceDropdownOnSingleLookupScreen(String option) {
+        singleLookupPage = SingleLookupPage.initSingleLookupPage();
+        singleLookupPage.selectDataSourceDropdown(option);
+    }
+
+    @When("^I enter following values to datasource fields on Single Lookup screen:$")
+    public void iEnterFollowingValuesToDatasourceFieldsOnSingleLookupScreen(DataTable dataTable) {
+        singleLookupPage = SingleLookupPage.initSingleLookupPage();
+        Map<String, String> map = dataTable.asMap(String.class, String.class);
+        singleLookupPage.enterValuesToDatasourceFields(map);
+    }
+
+    @When("^I open generated alert on Single Lookup screen$")
+    public void iOpenGeneratedAlertOnSingleLookupScreen() {
+        singleLookupPage = SingleLookupPage.initSingleLookupPage();
+        singleLookupPage.openGeneratedAlert();
     }
 
     @Then("^I assert that I can see following data message details tab on SEPA Alert Details screen:$")

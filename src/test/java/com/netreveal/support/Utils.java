@@ -150,6 +150,9 @@ public class Utils extends BasePage<Utils> {
         waits.waitForElementToBeClickable(By.linkText(menuElementToWaitFor), timeout);
     }
 
+    /**
+     * Opens application menu by provided path in format: menu item->sub menu item->sub menu item
+     */
     public void callScreen(String menuOption) {
         List<String> menuPath = new ArrayList<>(Arrays.asList(menuOption.split("->")));
         for (int i = 0; i <= menuPath.size() - 1; i++) {
@@ -157,7 +160,7 @@ public class Utils extends BasePage<Utils> {
                 waits.waitForElementToBeClickableAndClick(By.linkText(menuPath.get(i)));
             } else {
                 By submenuItem = (By.xpath("//li[a[contains(text(),\"" + menuPath.get(i - 1) + "\")]]"
-                        + "//li[a[contains(text(),\"" + menuPath.get(i) + "\")]]/a"));
+                        + "/ul/li[a[contains(text(),\"" + menuPath.get(i) + "\")]]/a"));
                 waits.waitForElementToBeClickable(submenuItem);
                 WebElement menuElement = driver.findElement(submenuItem);
                 if (i == menuPath.size() - 1) { // last menu option must be clicked
