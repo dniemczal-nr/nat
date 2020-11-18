@@ -1953,7 +1953,7 @@ Feature: 20 Alert Details Screen
       | Status                 | <Status Before>        |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I perform the "Info Received" key action on the WLM SEPA RT Alert Details screen
-    When I add a comment and save changes on the EIM Action Comment screen
+    And I add a comment and save changes on the EIM Action Comment screen
     Then I assert that the alert workflow status is "<Status After>" on the WLM SEPA RT Alert Details screen
     When I open the "Audit Log" tab on the WLM SEPA RT Alert Details screen
     Then I assert that the latest entry in the Audit Log contains the following data on the WLM SEPA RT Alert Details screen:
@@ -3932,7 +3932,7 @@ Feature: 20 Alert Details Screen
     And I assert that at least one alert was created on Single Lookup screen
     When I store ID of the "1" st/nd/rd/th created alert on Single Lookup screen
     Then I assert that alert with already stored ID is in status "L3 Pending" in the database
-    And I am on Main Menu
+    When I am on Main Menu
     And I log out
     And I log into NetReveal as "<User Role>"
     And I am on Main Menu
