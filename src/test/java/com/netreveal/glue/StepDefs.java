@@ -4183,12 +4183,6 @@ public class StepDefs {
         assertThat(commonNetRevealPage.isWarningOrErrorMsgDisplayed()).isTrue();
     }
 
-    @Then("^I assert that \"(.*)\" label is visible on EIM Action Comment screen$")
-    public void iAssertThatLabelIsVisibleOnEimActionCommentScreen(String labelName) {
-        eimActionCommentPage = EimActionCommentPage.initEimActionCommentPage();
-        assertThat(eimActionCommentPage.isActionLabelVisible(labelName)).isTrue();
-    }
-
     @When("^I add \"(.*)\" and click Save on EIM Action Comment screen$")
     public void iAddAndClickSaveOnEimActionCommentScreen(String comment) {
         eimActionCommentPage = EimActionCommentPage.initEimActionCommentPage();
