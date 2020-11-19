@@ -1032,6 +1032,7 @@ Feature: Verify that on All Alerts and My Alerts screens the statuses dropdowns 
     And I log out
 
   @86-3a
+  @EBE000320-3025
   @Positive
   Scenario: Check that on All Alerts screen in searching result table the status dropdown contains only CDD related options for Generic view
     When I open menu item: "Group Work->All Alerts"
@@ -1042,14 +1043,14 @@ Feature: Verify that on All Alerts and My Alerts screens the statuses dropdowns 
       | Created Between (From) | 01/01/2000 |
       | Type/Sub-Type          | CDD        |
     Then I assert that dropdown for Status column contains only following options on All Alerts screen:
-      | Escalated                   |
-      | Linked                      |
-      | New                         |
-      | Triage                      |
-      | Closed Non Suspicious       |
-      | Closed Suspicious           |
-      | Closed by Risk Event Triage |
-      | Linked Closed               |
+      | Recommend to Accept |
+      | Recommend to Reject |
+      | Closed - Accepted   |
+      | Closed - Rejected   |
+      | Under Investigation |
+      | Linked              |
+      | New                 |
+      | Linked Closed       |
     When I provide and submit a search criteria on All Alerts screen:
       | field         | value     |
       | Type/Sub-Type | CDD - ODD |
@@ -1075,6 +1076,7 @@ Feature: Verify that on All Alerts and My Alerts screens the statuses dropdowns 
     And I log out
 
   @86-3b
+  @EBE000320-3025
   @Positive
   Scenario: Check that on My Alerts screen in searching result table the status dropdown contains only CDD related options for Generic view
     When I open menu item: "My Work->My Alerts->My Active Alerts"
@@ -1085,14 +1087,14 @@ Feature: Verify that on All Alerts and My Alerts screens the statuses dropdowns 
       | Created Between (From) | 01/01/2000 |
       | Type/Sub-Type          | CDD        |
     Then I assert that dropdown for Status column contains only following options on My Alerts screen:
-      | Escalated                   |
-      | Linked                      |
-      | New                         |
-      | Triage                      |
-      | Closed Non Suspicious       |
-      | Closed Suspicious           |
-      | Closed by Risk Event Triage |
-      | Linked Closed               |
+      | Recommend to Accept |
+      | Recommend to Reject |
+      | Closed - Accepted   |
+      | Closed - Rejected   |
+      | Under Investigation |
+      | Linked              |
+      | New                 |
+      | Linked Closed       |
     When I provide and submit a search criteria on My Alerts screen:
       | field         | value     |
       | Type/Sub-Type | CDD - ODD |
@@ -1270,6 +1272,7 @@ Feature: Verify that on All Alerts and My Alerts screens the statuses dropdowns 
     And I log out
 
   @86-5a
+  @EBE000320-3025
   @Positive
   Scenario: Check that on All Alerts screen in searching result table the status dropdown contains all possible options for Generic view if no Type/Sub-Type is selected
     When I open menu item: "Group Work->All Alerts"
@@ -1316,6 +1319,7 @@ Feature: Verify that on All Alerts and My Alerts screens the statuses dropdowns 
     And I log out
 
   @86-5b
+  @EBE000320-3025
   @Positive
   Scenario: Check that on My Alerts screen in searching result table the status dropdown contains all possible options for Generic view if no Type/Sub-Type is selected
     When I open menu item: "My Work->My Alerts->My Active Alerts"
