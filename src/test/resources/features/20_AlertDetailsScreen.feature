@@ -3403,14 +3403,22 @@ Feature: 20 Alert Details Screen
     When I add "<Comment>" and click Save and submit on CPL Comment screen
     Then I assert that I do not see any error or warning message
     When I am on Main Menu
+    And I log out
+    When I log into NetReveal as "CPL Administrator"
+    And I am on Main Menu
     And I open menu item: "Watchlist Manager->CPL Requests"
     And I search for requests with "New" status on CPL Requests screen
     And I filter results by "Comment" column with "<Comment>" value
     Then I assert that I see at least one request in Selected Requests table on CPL Requests screen
     When I open request in the "1" row on by clicking on its ID on CPL Requests screen
-    Then I assert that 'VALID_TO_DATE' value equals today's date plus "90" days on Cancelled Payment List Entry screen
+    Then I assert that 'VALID_TO_DATE' value equals today's date plus "180" days on Cancelled Payment List Entry screen
     When I clear value of "VALID_TO_DATE" field on Cancelled Payment List Entry screen
     Then I assert that "VALID_TO_DATE" field is empty on Cancelled Payment List Entry screen
+    When I perform "Add" key action on Cancelled Payment List Entry screen
+    Then I assert that I see an error or warning message
+    And I assert that 'VALID_TO_DATE' value equals today's date plus "180" days on Cancelled Payment List Entry screen
+    When I perform "Add" key action on Cancelled Payment List Entry screen
+    Then I assert that I do not see any error or warning message
     And I am on Main Menu
     And I log out
 
@@ -3437,12 +3445,9 @@ Feature: 20 Alert Details Screen
       | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Seize   | Seize  | L3 Advice Received      | L3 Advice Received Seize       |
 
   @EBE000320-2288
-  @EBE000320-3016
-    Examples:
-      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Freeze  | Freeze | L3 Pending              | L3 Pending Freeze              |
-
-  @EBE000320-2288
   @EBE000320-2873Regression
+  @EBE000320-3016
+  @EBE000320-3016Regression
     Examples:
       | User Role                                | View                         | Outcome | Action | Status Before | Comment           |
       | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Cancel  | Cancel | L3 Pending    | L3 Pending Cancel |

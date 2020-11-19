@@ -154,6 +154,7 @@ Feature: 79 CPL Requests
   @Permissions
   @EBE000320-2288
   @EBE000320-2873Regression
+  @EBE000320-3016Regression
   Scenario Outline: 79-6 Verify that logged user with 'CPL Administrator' role can perform 'Add' action on requests in 'New' status
     When I log into NetReveal as "CPL Administrator"
     And I am on Main Menu
@@ -162,7 +163,12 @@ Feature: 79 CPL Requests
     And I filter results by "Comment" column with "<Requestor's comment>" value
     And I note ID of the request in the "1" row on CPL Requests screen
     And I open request in the "1" row on by clicking on its ID on CPL Requests screen
-    And I perform "Add" key action on Cancelled Payment List Entry screen
+    And I clear value of "VALID_TO_DATE" field on Cancelled Payment List Entry screen
+    Then I assert that "VALID_TO_DATE" field is empty on Cancelled Payment List Entry screen
+    When I perform "Add" key action on Cancelled Payment List Entry screen
+    Then I assert that I see an error or warning message
+    And I assert that 'VALID_TO_DATE' value equals today's date plus "180" days on Cancelled Payment List Entry screen
+    When I perform "Add" key action on Cancelled Payment List Entry screen
     Then I assert that I do not see any error or warning message
     When I search for requests with "Added to CPL" status on CPL Requests screen
     And I filter requests by already stored ID on CPL Requests screen

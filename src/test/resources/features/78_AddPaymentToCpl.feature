@@ -15,6 +15,7 @@ Feature: 78 Add Payment to CPL
   @Positive
   @Permissions
   @EBE000320-2288
+  @EBE000320-3016
   Scenario Outline: 78-1 Adding to CPL Request screen (Watchlist Manager -> Add Payment to CPL):
     Given I have file "<Request message>" available in SVN
     When I log into NetReveal as "<User role>"
@@ -43,8 +44,6 @@ Feature: 78 Add Payment to CPL
     And I assert that 'VALID_TO_DATE' value equals today's date plus "90" days on Cancelled Payment List Entry screen
     And I assert that comment "<Requestor's comment>" from a requestor is present on Cancelled Payment List Entry screen
     And I assert that created alert with "Not-accessible-for-investigators" message ID is not visible in the database
-    When I clear value of "VALID_TO_DATE" field on Cancelled Payment List Entry screen
-    Then I assert that "VALID_TO_DATE" field is empty on Cancelled Payment List Entry screen
     And I am on Main Menu
     And I log out
 
