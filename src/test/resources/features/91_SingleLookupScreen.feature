@@ -1,0 +1,28 @@
+#mvn clean verify -Dtags="@91" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
+#mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@91" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.247
+
+@ignore
+@NetReveal
+@91
+@Screens
+Feature: Verify that match data is displayed correctly in the All Matches Section of Message Details tab for Location ISO checks
+
+  Background:
+    Given I open NetReveal Environment
+
+  @91-1
+    @Positive
+    @P3
+  Scenario Outline: Verify that by default the radio button 'No' is selected
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Watchlist Manager->Single Lookup"
+    And I change Data Source to "<Data Source>" on Single Lookup screen
+    Then I assert that "No" option is checked on Single Lookup screen
+    Examples:
+      | Data Source         |
+      | Generic Transaction |
+      | SWIFT               |
+      | SWIFT_MX            |
+      | SWIFT_MX_CPL        |
+      | Subject             |
