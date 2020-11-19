@@ -20,5 +20,5 @@ Feature: Permissions - 168 - Minor Groups - Assign Minor Group (Mass Action)
     Then I assert that Minor Group is assigned to "<actionUser>" on Minor Group Details Page
 
     Examples:
-      | user  | actionUser |
-      | admin | admin2 admin2|
+      | user  | actionUser  |
+      | admin | System User |

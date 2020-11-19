@@ -18,7 +18,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     @FindBy(xpath = "//a[contains(@id,'SearchOtherAttributes')]")
     private WebElement supplementaryAttributesLabel;
 
-    @FindBy(xpath = "//div[contains(text(), 'has been locked by user')]")
+    @FindBy(xpath = "//div[contains(text(), 'locked')]")
     private WebElement lockedWarning;
 
     @FindBy(xpath = "//select[contains(@id,'STATUS_ID')]")
@@ -301,7 +301,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
                 waits.waitForElementToBeClickableAndClick(nextResultPage);
             }
             waits.waitForElementToBeClickableAndClick(firstNotLockedCase);
-            if (lockedWarning.isDisplayed()) {
+            if (utils.isElementPresent(lockedWarning)) {
                 backButton.click();
             } else {
                 found = true;
