@@ -19,6 +19,7 @@ Feature: Verify that match data is displayed correctly in the All Matches Sectio
     When I send "EBE000320-2548.xml" file from SVN to queue "GPE2FACP.SCT.SCREENING.REQ.QL"
 
   @89-1
+  @Positive
   Scenario Outline: Verify that match data is displayed correctly in the All Matches Section of Message Details tab for Location ISO checks
     When I log into NetReveal as "qa_tasks_l1_supervisor_2"
     And I am on Main Menu

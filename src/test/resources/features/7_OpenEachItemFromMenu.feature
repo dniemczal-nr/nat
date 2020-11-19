@@ -10,9 +10,9 @@ Feature: 7 Open each item from menu
     Given I open NetReveal Environment
 
   @7-1
-  @OpenJDK
-  @NetReveal
-  @P1
+    @OpenJDK
+    @NetReveal
+    @P1
   Scenario Outline: 7-1 Open <Page> item from menu and verify that its title is displayed correctly
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -231,10 +231,10 @@ Feature: 7 Open each item from menu
 #      | Optimization->AML Optimization->Scenario Manager Java Application             |                                                   |
 
   @ignore
-  @7-2
-  @OpenJDK
-  @NetReveal
-  @P1
+    @7-2
+    @OpenJDK
+    @NetReveal
+    @P1
   Scenario Outline: 7-2 Verify that user with <User> can open <Page> item from menu and verify that it is displayed correctly
     When I log into NetReveal as "<User>"
     And I am on Main Menu
@@ -243,38 +243,38 @@ Feature: 7 Open each item from menu
     And I am on Main Menu
     And I log out
 
-  @EBE000320-1036
-  @EBE000320-1913
+    @EBE000320-1036
+    @EBE000320-1913
     Examples:
       | User                  | Page                                           | Title       |
       | System Administration | Administration->Config Management->Menu Editor | Menu Editor |
-  @EBE000320-1036
-  @EBE000320-1910
+    @EBE000320-1036
+    @EBE000320-1910
     Examples:
       | User                | Page                                  | Title |
       | User Administration | Administration->Authentication->Users | Users |
-  @EBE000320-1036
-  @EBE000320-1911
+    @EBE000320-1036
+    @EBE000320-1911
     Examples:
       | User                | Page                                        | Title       |
       | User Administration | Administration->Authentication->Create User | Create User |
-  @EBE000320-1036
-  @EBE000320-1912
+    @EBE000320-1036
+    @EBE000320-1912
     Examples:
       | User                | Page                                   | Title  |
       | User Administration | Administration->Authentication->Groups | Groups |
-  @EBE000320-1036
-  @EBE000320-1907
+    @EBE000320-1036
+    @EBE000320-1907
     Examples:
       | User          | Page                      | Title                    |
       | AML Read-Only | Back Office->Transactions | EIM: Search Transactions |
-  @EBE000320-1036
-  @EBE000320-1909
+    @EBE000320-1036
+    @EBE000320-1909
     Examples:
       | User                  | Page                      | Title                    |
       | AML Quality Assurance | Back Office->Transactions | EIM: Search Transactions |
 
-  @EBE000320-1036
+    @EBE000320-1036
     Examples:
       | User                                   | Page                                                         | Title                              |
       | System Administration                  | Change Password                                              | Change Password                    |
@@ -505,8 +505,8 @@ Feature: 7 Open each item from menu
       | AML Quality Assurance                  | Group Work->All Disclosures                                  | EIM: Search Disclosures            |
       | AML Quality Assurance                  | Back Office->Accounts                                        | EIM: Search Accounts               |
 
-  @EBE000320-1630
-  @SEPAL1Investigator
+    @EBE000320-1630
+    @SEPAL1Investigator
     Examples:
       | User                | Page                                 | Title                      |
       | TSS L1 Investigator | Change Password                      | Change Password            |
@@ -521,8 +521,8 @@ Feature: 7 Open each item from menu
       | TSS L1 Investigator | Group Work->All Screening Batches    | EIM: All Screening Batches |
       | TSS L1 Investigator | Group Work->All Cases                | EIM: Search All Cases      |
 
-  @EBE000320-1652
-  @SEPAL1Investigator
+    @EBE000320-1652
+    @SEPAL1Investigator
     Examples:
       | User                         | Page                                 | Title                      |
       | TSS L1 Investigator DK group | Change Password                      | Change Password            |
@@ -537,8 +537,8 @@ Feature: 7 Open each item from menu
       | TSS L1 Investigator DK group | Group Work->All Screening Batches    | EIM: All Screening Batches |
       | TSS L1 Investigator DK group | Group Work->All Cases                | EIM: Search All Cases      |
 
-  @EBE000320-1630
-  @SEPAL1Trainee
+    @EBE000320-1630
+    @SEPAL1Trainee
     Examples:
       | User           | Page                                 | Title                      |
       | TSS L1 Trainee | Change Password                      | Change Password            |
@@ -553,8 +553,8 @@ Feature: 7 Open each item from menu
       | TSS L1 Trainee | Group Work->All Screening Batches    | EIM: All Screening Batches |
       | TSS L1 Trainee | Group Work->All Cases                | EIM: Search All Cases      |
 
-  @EBE000320-1652
-  @SEPAL1Trainee
+    @EBE000320-1652
+    @SEPAL1Trainee
     Examples:
       | User                    | Page                                 | Title                      |
       | TSS L1 Trainee DK group | Change Password                      | Change Password            |
@@ -569,8 +569,8 @@ Feature: 7 Open each item from menu
       | TSS L1 Trainee DK group | Group Work->All Screening Batches    | EIM: All Screening Batches |
       | TSS L1 Trainee DK group | Group Work->All Cases                | EIM: Search All Cases      |
 
-  @EBE000320-1630
-  @SEPAL1Supervisor
+    @EBE000320-1630
+    @SEPAL1Supervisor
     Examples:
       | User              | Page                                                    | Title                                         |
       | TSS L1 Supervisor | Change Password                                         | Change Password                               |
@@ -590,8 +590,8 @@ Feature: 7 Open each item from menu
       | TSS L1 Supervisor | Administration->Auditing->Audit Log Search              | Audit Log Search                              |
       | TSS L1 Supervisor | Administration->Operations->Lock Manager                | Lock Manager                                  |
 
-  @EBE000320-1652
-  @SEPAL1Supervisor
+    @EBE000320-1652
+    @SEPAL1Supervisor
     Examples:
       | User                       | Page                                                    | Title                                         |
       | TSS L1 Supervisor DK group | Change Password                                         | Change Password                               |
@@ -611,8 +611,8 @@ Feature: 7 Open each item from menu
       | TSS L1 Supervisor DK group | Administration->Auditing->Audit Log Search              | Audit Log Search                              |
       | TSS L1 Supervisor DK group | Administration->Operations->Lock Manager                | Lock Manager                                  |
 
-  @EBE000320-1630
-  @SEPAL2Investigator
+    @EBE000320-1630
+    @SEPAL2Investigator
     Examples:
       | User                | Page                                     | Title                      |
       | TSS L2 Investigator | Change Password                          | Change Password            |
@@ -633,8 +633,8 @@ Feature: 7 Open each item from menu
       | TSS L2 Investigator | My Work->My Notifications->Sent Items    | EIM: Notifications         |
       | TSS L2 Investigator | My Work->My Notifications->Deleted Items | EIM: Notifications         |
 
-  @EBE000320-1652
-  @SEPAL2Investigator
+    @EBE000320-1652
+    @SEPAL2Investigator
     Examples:
       | User                         | Page                                      | Title                      |
       | TSS L2 Investigator DK group | Change Password                           | Change Password            |
@@ -657,8 +657,8 @@ Feature: 7 Open each item from menu
       | TSS L2 Investigator DK group | Back Office->Subjects->Customers          | EIM: Search Subjects       |
       | TSS L2 Investigator DK group | Back Office->Subjects->Associated Parties | EIM: Search Subjects       |
 
-  @EBE000320-1630
-  @SEPAL2Trainee
+    @EBE000320-1630
+    @SEPAL2Trainee
     Examples:
       | User           | Page                                      | Title                      |
       | TSS L2 Trainee | Change Password                           | Change Password            |
@@ -681,8 +681,8 @@ Feature: 7 Open each item from menu
       | TSS L2 Trainee | Back Office->Subjects->Customers          | EIM: Search Subjects       |
       | TSS L2 Trainee | Back Office->Subjects->Associated Parties | EIM: Search Subjects       |
 
-  @EBE000320-1652
-  @SEPAL2Trainee
+    @EBE000320-1652
+    @SEPAL2Trainee
     Examples:
       | User                    | Page                                      | Title                      |
       | TSS L2 Trainee DK group | Change Password                           | Change Password            |
@@ -705,8 +705,8 @@ Feature: 7 Open each item from menu
       | TSS L2 Trainee DK group | Back Office->Subjects->Customers          | EIM: Search Subjects       |
       | TSS L2 Trainee DK group | Back Office->Subjects->Associated Parties | EIM: Search Subjects       |
 
-  @EBE000320-1630
-  @SEPAL2Supervisor
+    @EBE000320-1630
+    @SEPAL2Supervisor
     Examples:
       | User              | Page                                                    | Title                                         |
       | TSS L2 Supervisor | Change Password                                         | Change Password                               |
@@ -735,8 +735,8 @@ Feature: 7 Open each item from menu
       | TSS L2 Supervisor | My Work->My Delegated Tasks->Weekly View                | EIM: My Delegated Tasks                       |
       | TSS L2 Supervisor | My Work->My Delegated Tasks->Overdue                    | EIM: My Delegated Tasks                       |
 
-  @EBE000320-1652
-  @SEPAL2Supervisor
+    @EBE000320-1652
+    @SEPAL2Supervisor
     Examples:
       | User                       | Page                                                    | Title                                         |
       | TSS L2 Supervisor DK group | Change Password                                         | Change Password                               |
@@ -765,8 +765,8 @@ Feature: 7 Open each item from menu
       | TSS L2 Supervisor DK group | My Work->My Delegated Tasks->Weekly View                | EIM: My Delegated Tasks                       |
       | TSS L2 Supervisor DK group | My Work->My Delegated Tasks->Overdue                    | EIM: My Delegated Tasks                       |
 
-  @EBE000320-1630
-  @SEPAL3SanctionInvestigator
+    @EBE000320-1630
+    @SEPAL3SanctionInvestigator
     Examples:
       | User                         | Page                                      | Title                      |
       | TSS L3 Sanction Investigator | Change Password                           | Change Password            |
@@ -788,8 +788,8 @@ Feature: 7 Open each item from menu
       | TSS L3 Sanction Investigator | Back Office->Subjects->Customers          | EIM: Search Subjects       |
       | TSS L3 Sanction Investigator | Back Office->Subjects->Associated Parties | EIM: Search Subjects       |
 
-  @EBE000320-1652
-  @SEPAL3SanctionInvestigator
+    @EBE000320-1652
+    @SEPAL3SanctionInvestigator
     Examples:
       | User                                          | Page                                      | Title                      |
       | Sanctions Response Unit Investigator DK group | Change Password                           | Change Password            |
@@ -812,8 +812,8 @@ Feature: 7 Open each item from menu
       | Sanctions Response Unit Investigator DK group | Back Office->Subjects->Associated Parties | EIM: Search Subjects       |
 
 
-  @EBE000320-1652
-  @SEPAL3FraudInvestigator
+    @EBE000320-1652
+    @SEPAL3FraudInvestigator
     Examples:
       | User                                      | Page                                      | Title                      |
       | Fraud Response Unit Investigator DK group | Change Password                           | Change Password            |
@@ -835,8 +835,8 @@ Feature: 7 Open each item from menu
       | Fraud Response Unit Investigator DK group | Back Office->Subjects->Customers          | EIM: Search Subjects       |
       | Fraud Response Unit Investigator DK group | Back Office->Subjects->Associated Parties | EIM: Search Subjects       |
 
-  @EBE000320-1630
-  @SEPAL3FraudInvestigator
+    @EBE000320-1630
+    @SEPAL3FraudInvestigator
     Examples:
       | User                      | Page                                      | Title                      |
       | TSS L3 Fraud Investigator | Change Password                           | Change Password            |
@@ -858,8 +858,8 @@ Feature: 7 Open each item from menu
       | TSS L3 Fraud Investigator | Back Office->Subjects->Customers          | EIM: Search Subjects       |
       | TSS L3 Fraud Investigator | Back Office->Subjects->Associated Parties | EIM: Search Subjects       |
 
-  @EBE000320-1652
-  @SEPAL3FraudInvestigator
+    @EBE000320-1652
+    @SEPAL3FraudInvestigator
     Examples:
       | User                                      | Page                                      | Title                      |
       | Fraud Response Unit Investigator DK group | Change Password                           | Change Password            |
@@ -881,8 +881,8 @@ Feature: 7 Open each item from menu
       | Fraud Response Unit Investigator DK group | Back Office->Subjects->Customers          | EIM: Search Subjects       |
       | Fraud Response Unit Investigator DK group | Back Office->Subjects->Associated Parties | EIM: Search Subjects       |
 
-  @EBE000320-1630
-  @SEPAL3SanctionTrainee
+    @EBE000320-1630
+    @SEPAL3SanctionTrainee
     Examples:
       | User                    | Page                                      | Title                      |
       | TSS L3 Sanction Trainee | Change Password                           | Change Password            |
@@ -904,8 +904,8 @@ Feature: 7 Open each item from menu
       | TSS L3 Sanction Trainee | Back Office->Subjects->Customers          | EIM: Search Subjects       |
       | TSS L3 Sanction Trainee | Back Office->Subjects->Associated Parties | EIM: Search Subjects       |
 
-  @EBE000320-1652
-  @SEPAL3SanctionTrainee
+    @EBE000320-1652
+    @SEPAL3SanctionTrainee
     Examples:
       | User                             | Page                                      | Title                      |
       | TSS L3 Sanction Trainee DK group | Change Password                           | Change Password            |
@@ -927,8 +927,8 @@ Feature: 7 Open each item from menu
       | TSS L3 Sanction Trainee DK group | Back Office->Subjects->Customers          | EIM: Search Subjects       |
       | TSS L3 Sanction Trainee DK group | Back Office->Subjects->Associated Parties | EIM: Search Subjects       |
 
-  @EBE000320-1630
-  @SEPAL3FraudTrainee
+    @EBE000320-1630
+    @SEPAL3FraudTrainee
     Examples:
       | User                 | Page                                      | Title                      |
       | TSS L3 Fraud Trainee | Change Password                           | Change Password            |
@@ -950,8 +950,8 @@ Feature: 7 Open each item from menu
       | TSS L3 Fraud Trainee | Back Office->Subjects->Customers          | EIM: Search Subjects       |
       | TSS L3 Fraud Trainee | Back Office->Subjects->Associated Parties | EIM: Search Subjects       |
 
-  @EBE000320-1652
-  @SEPAL3FraudTrainee
+    @EBE000320-1652
+    @SEPAL3FraudTrainee
     Examples:
       | User                          | Page                                      | Title                      |
       | TSS L3 Fraud Trainee DK group | Change Password                           | Change Password            |
@@ -973,8 +973,8 @@ Feature: 7 Open each item from menu
       | TSS L3 Fraud Trainee DK group | Back Office->Subjects->Customers          | EIM: Search Subjects       |
       | TSS L3 Fraud Trainee DK group | Back Office->Subjects->Associated Parties | EIM: Search Subjects       |
 
-  @EBE000320-1630
-  @SEPAL3Supervisor
+    @EBE000320-1630
+    @SEPAL3Supervisor
     Examples:
       | User              | Page                                         | Title                                         |
       | TSS L3 Supervisor | Change Password                              | Change Password                               |
@@ -1001,8 +1001,8 @@ Feature: 7 Open each item from menu
       | TSS L3 Supervisor | My Work->My Delegated Tasks->Weekly View     | EIM: My Delegated Tasks                       |
       | TSS L3 Supervisor | My Work->My Delegated Tasks->Overdue         | EIM: My Delegated Tasks                       |
 
-  @EBE000320-1652
-  @SEPAL3Supervisor
+    @EBE000320-1652
+    @SEPAL3Supervisor
     Examples:
       | User                       | Page                                         | Title                                         |
       | TSS L3 Supervisor DK group | Change Password                              | Change Password                               |
@@ -1029,17 +1029,17 @@ Feature: 7 Open each item from menu
       | TSS L3 Supervisor DK group | My Work->My Delegated Tasks->Weekly View     | EIM: My Delegated Tasks                       |
       | TSS L3 Supervisor DK group | My Work->My Delegated Tasks->Overdue         | EIM: My Delegated Tasks                       |
 
-  @EBE000320-1630
-  @EBE000320-2389Regression
-  @WLMManualScreening
+    @EBE000320-1630
+    @EBE000320-2389Regression
+    @WLMManualScreening
     Examples:
       | User                 | Page                             | Title           |
       | WLM Manual Screening | Change Password                  | Change Password |
       | WLM Manual Screening | Watchlist Manager->Ad hoc Lookup | Ad hoc Lookup   |
 
-  @EBE000320-1630
-  @EBE000320-2389Regression
-  @WatchlistAdministrator
+    @EBE000320-1630
+    @EBE000320-2389Regression
+    @WatchlistAdministrator
     Examples:
       | User                    | Page                                                    | Title                  |
       | Watchlist Administrator | Change Password                                         | Change Password        |
@@ -1048,9 +1048,9 @@ Feature: 7 Open each item from menu
       | Watchlist Administrator | Watchlist Manager->Administration->View Coverage Report | WLM Coverage Report    |
       | Watchlist Administrator | Watchlist Manager->Processing->Single Lookup            | Single Lookup          |
 
-  @EBE000320-1630
-  @EBE000320-2389Regression
-  @MatchExclusionAdministrator
+    @EBE000320-1630
+    @EBE000320-2389Regression
+    @MatchExclusionAdministrator
     Examples:
       | User                          | Page                                                                     | Title                                |
       | Match Exclusion Administrator | Change Password                                                          | Change Password                      |
@@ -1067,9 +1067,9 @@ Feature: 7 Open each item from menu
       | Match Exclusion Administrator | Watchlist Manager->Match Exclusion->Import Match Exclusion Configuration | Import Match Exclusion Configuration |
       | Match Exclusion Administrator | Watchlist Manager->Match Exclusion->Match Exclusion Rule Checker         | Match Exclusion Rule Checker         |
 
-  @EBE000320-1630
-  @EBE000320-2389Regression
-  @WLMScreeningAdministrator
+    @EBE000320-1630
+    @EBE000320-2389Regression
+    @WLMScreeningAdministrator
     Examples:
       | User                        | Page                                                     | Title                    |
       | WLM Screening Administrator | Change Password                                          | Change Password          |
@@ -1088,9 +1088,9 @@ Feature: 7 Open each item from menu
       | WLM Screening Administrator | Watchlist Manager->Processing->Batch Processing          | Batch Processing         |
       | WLM Screening Administrator | Watchlist Manager->Processing->Business Area processing  | Business Area Processing |
 
-  @EBE000320-1630
-  @EBE000320-2389Regression
-  @WLMAlertInvestigationAdministrator
+    @EBE000320-1630
+    @EBE000320-2389Regression
+    @WLMAlertInvestigationAdministrator
     Examples:
       | User                                  | Page                                                    | Title                     |
       | WLM Alert Investigation Administrator | Change Password                                         | Change Password           |
@@ -1100,8 +1100,8 @@ Feature: 7 Open each item from menu
       | WLM Alert Investigation Administrator | Administration->Queuing and Routing->Manage Expressions | Manage Expressions        |
       | WLM Alert Investigation Administrator | Application Builder->Application Parameters             | Application Parameters    |
 
-  @EBE000320-1652
-  @SEPAInternationalUnitsInvestigatorCN
+    @EBE000320-1652
+    @SEPAInternationalUnitsInvestigatorCN
     Examples:
       | User                                      | Page                                         | Title                                         |
       | International Units Investigator CN group | Change Password                              | Change Password                               |
@@ -1134,8 +1134,8 @@ Feature: 7 Open each item from menu
       | International Units Investigator CN group | My Work->My Delegated Tasks->Weekly View     | EIM: My Delegated Tasks                       |
       | International Units Investigator CN group | My Work->My Delegated Tasks->Overdue         | EIM: My Delegated Tasks                       |
 
-  @EBE000320-1652
-  @SEPAInternationalUnitsInvestigatorGB
+    @EBE000320-1652
+    @SEPAInternationalUnitsInvestigatorGB
     Examples:
       | User                                      | Page                                         | Title                                         |
       | International Units Investigator GB group | Change Password                              | Change Password                               |
@@ -1168,25 +1168,25 @@ Feature: 7 Open each item from menu
       | International Units Investigator GB group | My Work->My Delegated Tasks->Weekly View     | EIM: My Delegated Tasks                       |
       | International Units Investigator GB group | My Work->My Delegated Tasks->Overdue         | EIM: My Delegated Tasks                       |
 
-  @EBE000320-2288
-  @CplRequestor
+    @EBE000320-2288
+    @CplRequestor
     Examples:
       | User          | Page                                  | Title                 |
       | CPL Requestor | Watchlist Manager->CPL Requests       | CPL Requests          |
       | CPL Requestor | Watchlist Manager->Add Payment to CPL | Request Adding to CPL |
       | CPL Requestor | Group Work->All Alerts                | EIM: Search Alerts    |
-  @EBE000320-2288
-  @CplAdministrator
+    @EBE000320-2288
+    @CplAdministrator
     Examples:
       | User              | Page                                  | Title                 |
       | CPL Administrator | Watchlist Manager->CPL Requests       | CPL Requests          |
       | CPL Administrator | Watchlist Manager->Add Payment to CPL | Request Adding to CPL |
 
   @ignore
-  @7-3
-  @OpenJDK
-  @NetReveal
-  @P2
+    @7-3
+    @OpenJDK
+    @NetReveal
+    @P2
   Scenario Outline: 7-3 Open <Page> item from menu and verify that its footer is displayed correctly
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -1195,7 +1195,7 @@ Feature: 7 Open each item from menu
     And I am on Main Menu
     And I log out
 
-  @EBE000320-1036
+    @EBE000320-1036
     Examples:
       | User Role                         | Page                                         | Footer                                    |
       | AML Quality Assurance             | Home Page                                    | NRK-HOM                                   |
@@ -1248,10 +1248,10 @@ Feature: 7 Open each item from menu
       | Nordea Local Administrator        | Watchlist Manager->Processing->Single Lookup | sys_wlm_screen_SingleLookup               |
 
   @ignore
-  @7-4
-  @OpenJDK
-  @NetReveal
-  @P2
+    @7-4
+    @OpenJDK
+    @NetReveal
+    @P2
   Scenario Outline: 7-4 Open <Page> item from menu and verify that <Tab> tab is visible
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -1260,7 +1260,7 @@ Feature: 7 Open each item from menu
     And I am on Main Menu
     And I log out
 
-  @EBE000320-1036
+    @EBE000320-1036
     Examples:
       | User Role             | Page                                      | Tab                           |
       | Group CRO Role        | My Work->My Disclosures->Pending          | My Pending Disclosures        |

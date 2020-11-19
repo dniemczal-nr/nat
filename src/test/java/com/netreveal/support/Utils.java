@@ -150,6 +150,9 @@ public class Utils extends BasePage<Utils> {
         waits.waitForElementToBeClickable(By.linkText(menuElementToWaitFor), timeout);
     }
 
+    /**
+     * Opens application menu by provided path in format: menu item->sub menu item->sub menu item
+     */
     public void callScreen(String menuOption) {
         List<String> menuPath = new ArrayList<>(Arrays.asList(menuOption.split("->")));
         for (int i = 0; i <= menuPath.size() - 1; i++) {
