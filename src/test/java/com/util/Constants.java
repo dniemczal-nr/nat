@@ -7,7 +7,6 @@ public class Constants {
     public static final String appPortKey = "application.port";
     public static final String sQueriesPath = "/com/netreveal/support/queries/";
 
-    //Todo
     public static final String sDefaultAppHostname = "10.222.55.171";
     public static final String sDefaultAppPort = "8080";
     public static final String appsLoginURL = "/netreveal/login.do";
@@ -26,7 +25,6 @@ public class Constants {
     public static final String sUserDataAdminUsername = "userDataAdminUsername";
     public static final String sUserDataAdminPassword = "userDataAdminPassword";
 
-    //ISP
     public static final String sProjectName = "ProjectName";
     public static final String sUserDataAmlAnalystUsername = "userDataAmlAnalystUsername";
     public static final String sUserDataAmlOfficerUsername = "userDataAmlOfficerUsername";
