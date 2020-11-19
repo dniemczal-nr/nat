@@ -110,4 +110,10 @@ public class SingleLookupPage extends CommonNetRevealPage<SingleLookupPage> {
         waits.waitForElementVisibility(resultsTable);
         return resultsTable.findElements(By.xpath(".//td[1]//img")).size();
     }
+
+    public boolean isStoreAlertTurnedOn() {
+        String xPath = "//input[@name='storeAlert'][@value='TRUE']";
+        waits.waitForElementToBeClickable(dataSourceFieldsSection.findElement(By.xpath(xPath)));
+        return dataSourceFieldsSection.findElement(By.xpath(xPath)).isSelected();
+    }
 }

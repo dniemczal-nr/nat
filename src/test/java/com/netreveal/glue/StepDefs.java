@@ -5138,4 +5138,19 @@ public class StepDefs {
         List<String> listOfValues = dataTable.asList(String.class);
         assertThat(allAlertsPage.getDropdownOptions("status")).containsExactlyElementsIn(listOfValues);
     }
+
+    @Then("^I assert that \"(No|Yes)\" option is checked on Single Lookup screen$")
+    public void iAssertThatOptionIsCheckedOnSingleLookupScreen(String option) {
+        singleLookupPage = SingleLookupPage.initSingleLookupPage();
+        if (option.equals("Yes")) {
+        assertThat(singleLookupPage.isStoreAlertTurnedOn()).isTrue();
+        } else {
+            assertThat(singleLookupPage.isStoreAlertTurnedOn()).isFalse();
+        }
+    }
+
+    @When("^I enter following values to datasource fields on Single Lookup screen:$")
+    public void iEnterFollowingValuesToDatasourceFieldsOnSingleLookupScreen(String sMap) {
+
+    }
 }

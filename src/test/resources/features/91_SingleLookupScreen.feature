@@ -26,3 +26,34 @@ Feature: Verify that match data is displayed correctly in the All Matches Sectio
       | SWIFT_MX            |
       | SWIFT_MX_CPL        |
       | Subject             |
+
+    @91-2
+    @Positive
+    @P3
+      Scenario Outline: Verify that org unit is mandatory before the alerts are processed
+      When I log into NetReveal as "admin"
+      And I am on Main Menu
+      And I open menu item: "Watchlist Manager->Single Lookup"
+      And I change Data Source to "<Data Source>" on Single Lookup screen
+      And I process values with storing alerts on Single Lookup screen
+      Then I assert that I see an error or warning message
+
+      Examples:
+        | Data Source         |
+        | Generic Transaction |
+        | SWIFT               |
+        | SWIFT_MX            |
+        | SWIFT_MX_CPL        |
+        | Subject             |
+
+  @91-3
+    @Positive
+    @P3
+  Scenario Outline: Verify that detection checks where alerts are generated are displayed at the top
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Watchlist Manager->Single Lookup"
+    And I change Data Source to "SWIFT_MX" on Single Lookup screen
+    And I process values with storing alerts on Single Lookup screen
+
+    Examples:
