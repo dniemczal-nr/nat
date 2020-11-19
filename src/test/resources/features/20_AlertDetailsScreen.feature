@@ -3411,12 +3411,12 @@ Feature: 20 Alert Details Screen
     And I filter results by "Comment" column with "<Comment>" value
     Then I assert that I see at least one request in Selected Requests table on CPL Requests screen
     When I open request in the "1" row on by clicking on its ID on CPL Requests screen
-    Then I assert that 'VALID_TO_DATE' value equals today's date plus "180" days on Cancelled Payment List Entry screen
+    Then I assert that 'VALID_TO_DATE' value equals today's date plus "90" days on Cancelled Payment List Entry screen
     When I clear value of "VALID_TO_DATE" field on Cancelled Payment List Entry screen
     Then I assert that "VALID_TO_DATE" field is empty on Cancelled Payment List Entry screen
     When I perform "Add" key action on Cancelled Payment List Entry screen
     Then I assert that I see an error or warning message
-    And I assert that 'VALID_TO_DATE' value equals today's date plus "180" days on Cancelled Payment List Entry screen
+    And I assert that 'VALID_TO_DATE' value equals today's date plus "90" days on Cancelled Payment List Entry screen
     When I perform "Add" key action on Cancelled Payment List Entry screen
     Then I assert that I do not see any error or warning message
     And I am on Main Menu
