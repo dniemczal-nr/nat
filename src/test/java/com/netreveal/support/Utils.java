@@ -159,8 +159,8 @@ public class Utils extends BasePage<Utils> {
             if (i == 0) {
                 waits.waitForElementToBeClickableAndClick(By.linkText(menuPath.get(i)));
             } else {
-                By submenuItem = (By.xpath("//li[a[contains(text(),\"" + menuPath.get(i - 1) + "\")]]"
-                        + "/ul/li[a[contains(text(),\"" + menuPath.get(i) + "\")]]/a"));
+                By submenuItem = (By.xpath("//li[a[contains(text(),'" + menuPath.get(i - 1) + "')]]"
+                        + "/ul/li[a[contains(text(),'" + menuPath.get(i) + "')]]/a"));
                 waits.waitForElementToBeClickable(submenuItem);
                 WebElement menuElement = driver.findElement(submenuItem);
                 if (i == menuPath.size() - 1) { // last menu option must be clicked
@@ -180,7 +180,7 @@ public class Utils extends BasePage<Utils> {
                 waits.waitForElementToBeClickableAndClick(By.linkText(menuPath.get(i)), timeout);
             } else {
                 By submenuItem = (By.xpath("//li[a[contains(text(),\"" + menuPath.get(i - 1) + "\")]]"
-                        + "//li[a[contains(text(),\"" + menuPath.get(i) + "\")]]/a"));
+                        + "/ul/li[a[contains(text(),\"" + menuPath.get(i) + "\")]]/a"));
                 waits.waitForElementToBeClickable(submenuItem, timeout);
                 WebElement menuElement = driver.findElement(submenuItem);
                 if (i == menuPath.size() - 1) { // last menu option must be clicked
@@ -522,7 +522,11 @@ public class Utils extends BasePage<Utils> {
     public void fillTextField(WebElement field, String text) {
         if (!text.isEmpty()) {
             field.clear();
-            field.click();
+            try {
+                field.click();
+            } catch (WebDriverException e) {
+                System.out.println(field.toString() + " is not clickable");
+            }
             field.sendKeys(text);
         }
     }

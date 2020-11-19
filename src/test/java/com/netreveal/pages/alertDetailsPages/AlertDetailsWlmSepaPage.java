@@ -11,7 +11,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSepaPage> {
-    @FindBy(xpath = "//div[contains(@id, 'AllMatches')]//table/tbody[1]")
+    @FindBy(xpath = "(//div[contains(@id, 'AllMatches')]//table/tbody)[1]")
     private WebElement allMatchesTableBody;
 
     @FindBy(xpath = "//div[contains(@id,'outerSectionW') and contains(@id,'WatchRecord')]")
@@ -24,7 +24,7 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
             + "[not(contains(@id, 'Sepa_1'))]")
     private WebElement primaryKeyActionsSection;
 
-    @FindBy(xpath = "//div[contains(@id, 'AllMatches')]//table/thead[2]")
+    @FindBy(xpath = "(//div[contains(@id, 'AllMatches')]//table/thead)[2]")
     private WebElement allMatchesTableHead;
 
     @FindBy(xpath = "//div[contains(@id, 'outerSection') and contains(@id, 'KeyActions_Sepa_1')]")
@@ -107,6 +107,9 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
     @FindBy(xpath = "(//span[contains(@class, 'MessageID')])[2]")
     private WebElement alertDetailsTabMessageId;
 
+    @FindBy(xpath = "//table[contains(@id, 'AuditLog') and ('listTable')]/tbody")
+    private WebElement auditLogTableBody;
+
     public static AlertDetailsWlmSepaPage initAlertDetailsWlmSepaPage() {
         return new AlertDetailsWlmSepaPage().get();
     }
@@ -131,7 +134,12 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
                 .stream().map(WebElement::getText).collect(Collectors.toList());
     }
 
-    public List<String> getListOfParsedFields() {
+    public List<String> getListOfParsedFieldKeys() {
+        return parsedFieldsSection.findElements(By.xpath(".//td[@class = 'map-table-key-cell']"))
+                .stream().map(WebElement::getText).collect(Collectors.toList());
+    }
+
+    public List<String> getListOfParsedFieldValues() {
         return parsedFieldsSection.findElements(By.xpath(".//td[@class = 'map-table-key-cell']"))
                 .stream().map(WebElement::getText).collect(Collectors.toList());
     }
@@ -254,6 +262,31 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
         return originallyBlockedPaymentMessage.getText();
     }
 
+    public List<String> getListOfOutcomes() {
+        openTab("All Matches");
+        waits.waitForElementVisibility(allMatchesTable);
+        return allMatchesTable.findElements(
+                By.xpath(".//td[@class=' MATCH_OUTCOME'][text()=not(*)]"))
+                .stream().map(WebElement::getText).collect(Collectors.toList());
+    }
+
+    public List<Map<String, String>> getCommonRowsInAuditLogTable(List<Map<String, String>> expected) {
+        openTab("Audit Log");
+        waitForTabContentToLoad();
+        waits.waitForElementVisibility(auditLogTableBody);
+        List<Map<String, String>> matchesTable = Utils.getMapsFromTable(auditLogTableBody,
+                auditLogTableBody.findElement(By.xpath(".//tr[contains(@id, 'Header')]")));
+        return utils.getCommonRowsFromTwoMapLists(matchesTable, expected);
+    }
+
+    private void waitForTabContentToLoad() {
+        String tableProcessing = "//div[contains(@class, 'screenCellContent') and @style ='opacity: 1;']";
+        try {
+            waits.waitForElementVisibility(By.xpath(tableProcessing), 5);
+        } catch (Exception ignored) {
+        }
+    }
+
     public Map<String, String> getHighlightedParsedFieldsAsMap() {
         Map<String, String> parsedFields = new HashMap<>();
         List<WebElement> highlightedRows = getHighlightedRowsFromParsedFields();
@@ -315,6 +348,11 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
     public void confirmReviewForFirstMatch() {
         waits.waitForElementVisibility(allMatchesTable);
         allMatchesTable.findElement(By.xpath("(.//a[contains(text(),'Confirm Review')])[1]")).click();
+    }
+
+    public void confirmReviewForAllMatches() {
+        waits.waitForElementVisibility(allMatchesTable);
+        allMatchesTable.findElements(By.xpath(".//a[contains(text(),'Confirm Review')")).forEach(WebElement::click);
     }
 
     public String getKeyActionsSectionHeader() {

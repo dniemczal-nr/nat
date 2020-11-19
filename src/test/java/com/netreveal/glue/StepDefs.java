@@ -57,7 +57,6 @@ public class StepDefs {
     private AccountsPage accountsPage;
     private AddChannelPage addChannelPage;
     private AddPaymentToCplPage addPaymentToCplPage;
-    private AdHocLookupPage adHocLookupPage;
     private AlertDetailsAmlManualPage alertDetailsAmlManualPage;
     private AlertDetailsAmlPage alertDetailsAmlPage;
     private AlertDetailsPage alertDetailsPage;
@@ -173,6 +172,8 @@ public class StepDefs {
     public void iLogIntoNetRevealAs(String userName) {
         simpleSupport = new SimpleSupport();
         simpleSupport.getLoginHelper().loginAsUser(userName, loginPage);
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        assertThat(commonNetRevealPage.isWarningOrErrorMsgDisplayed()).isFalse();
     }
 
     @When("^I am on Main Menu")
@@ -1938,7 +1939,7 @@ public class StepDefs {
     @Then("^I assert that I do not see any error or warning message$")
     public void iAssertThatIDoNotSeeAnyErrorOrWarningMessage() {
         commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
-        assertThat(commonNetRevealPage.isWarningOrErrorMsgDisplayed());
+        assertThat(commonNetRevealPage.isWarningOrErrorMsgDisplayed()).isFalse();
     }
 
     @When("^I provide and submit a search criteria on My Cases screen:$")
@@ -3568,7 +3569,7 @@ public class StepDefs {
             DataTable dataTable) {
         List<String> parsedFieldList = dataTable.asList(String.class);
         alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
-        for (String field : alertDetailsWlmSepaPage.getListOfParsedFields()) {
+        for (String field : alertDetailsWlmSepaPage.getListOfParsedFieldKeys()) {
             assertThat(field.toLowerCase()).isIn(parsedFieldList);
         }
     }
@@ -3609,9 +3610,9 @@ public class StepDefs {
         sa.assertAll();
     }
 
-    @Given("^SEPA message with id \"(.*)\" was sent and have created an alert$")
-    public void sepaMessageWithIdWasSentAndHaveCreatedAnAlert(String txnId) {
-        await().atMost(10, TimeUnit.SECONDS)
+    @Given("^SEPA message with id \"(.*)\" was sent and have created an alert within \"(.*)\" seconds$")
+    public void sepaMessageWithIdWasSentAndHaveCreatedAnAlertWithinSeconds(String txnId, int timeout) {
+        await().atMost(timeout, TimeUnit.SECONDS)
                 .pollDelay(100, TimeUnit.MILLISECONDS)
                 .pollInterval(1, TimeUnit.SECONDS)
                 .until(() -> Queries.hasTheTransactionGeneratedAnAlert(txnId));
@@ -4157,7 +4158,7 @@ public class StepDefs {
     public void iConfirmTheReviewIfTheAlertIsInTheReviewRequestedStatusOnTheWlmSepaRtAlertDetailsScreen() {
         alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
         if (alertDetailsWlmSepaPage.getKeyActionsSectionHeader().contains("Review Requested")) {
-            alertDetailsWlmSepaPage.confirmReviewForFirstMatch();
+            alertDetailsWlmSepaPage.confirmReviewForAllMatches();
         }
     }
 
@@ -4401,30 +4402,90 @@ public class StepDefs {
         standardListsPage.rebuildAllIndexes();
     }
 
-    @When("^I change Data Source to \"(.*)\" on Ad hoc Lookup screen$")
-    public void iChangeDataSourceToOnAdHocLookupScreen(String dataSource) {
-        adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
-        adHocLookupPage.changeDataSourceTo(dataSource);
+    @When("^I change Data Source to \"(.*)\" on Single Lookup screen$")
+    public void iChangeDataSourceToOnSingleLookupScreen(String dataSource) {
+        singleLookupPage = SingleLookupPage.initSingleLookupPage();
+        singleLookupPage.changeDataSourceTo(dataSource);
     }
 
-    @When("^I provide following values to Datasource fields section on Ad hoc Lookup screen$")
-    public void iProvideFollowingValuesToDatasourceFieldsSectionOnAdHocLookupScreen(DataTable dataTable) {
+    @When("^I provide following values to Datasource fields section on Single Lookup screen$")
+    public void iProvideFollowingValuesToDatasourceFieldsSectionOnSingleLookupScreen(DataTable dataTable) {
         Map<String, String> dataSourceFields = dataTable.asMap(String.class, String.class);
-        adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
-        dataSourceFields.forEach((k, v) -> System.out.println("Key: " + k + ", Value: " + v));
-        dataSourceFields.forEach((k, v) -> adHocLookupPage.insertValuesIntoDataSourceFields(k, v));
+        singleLookupPage = SingleLookupPage.initSingleLookupPage();
+        dataSourceFields.forEach((k, v) -> singleLookupPage.insertValuesIntoDataSourceFields(k, v));
     }
 
-    @When("^I process values without storing alerts on Ad hoc Lookup screen$")
-    public void iProcessValuesWithoutStoringAlertsOnAdHocLookupScreen() {
-        adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
-        adHocLookupPage.selectNotToStoreAlertsAndPerform();
+    @When("^I process values without storing alerts on Single Lookup screen$")
+    public void iProcessValuesWithoutStoringAlertsOnSingleLookupScreen() {
+        singleLookupPage = SingleLookupPage.initSingleLookupPage();
+        singleLookupPage.selectNotToStoreAlertsAndPerform();
     }
 
-    @When("^I process values with storing alerts on Ad hoc Lookup screen$")
-    public void iProcessValuesWithStoringAlertsOnAdHocLookupScreen() {
-        adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
-        adHocLookupPage.selectToStoreAlertsAndPerform();
+    @When("^I process values with storing alerts on Single Lookup screen$")
+    public void iProcessValuesWithStoringAlertsOnSingleLookupScreen() {
+        singleLookupPage = SingleLookupPage.initSingleLookupPage();
+        singleLookupPage.selectToStoreAlertsAndPerform();
+    }
+
+    @Then("^I assert that alerts from following Units are available only in 'L3' statuses in the database$")
+    public void iAssertThatAlertsFromFollowingUnitsAreAvailableOnlyInL3StatusesInTheDatabase(DataTable dataTable) {
+        Queries queries = new Queries();
+        List<String> units = dataTable.asList(String.class);
+        for (String unit : units) {
+            assertThat(queries.getNumberOfAlertsWithGivenUnitWithoutL3Status(unit)).isEqualTo(0);
+        }
+    }
+
+    @When("^I store ID of the \"(.*)\" st/nd/rd/th created alert on Single Lookup screen$")
+    public void iStoreIdOfTheStNdRdThCreatedAlertOnSingleLookupScreen(int rowNum) {
+        singleLookupPage = SingleLookupPage.initSingleLookupPage();
+        singleLookupPage.storeIdOfCreatedAlertByListOrder(rowNum);
+    }
+
+    @Then("^I assert that at least one alert was created on Single Lookup screen$")
+    public void iAssertThatAtLeastOneAlertWasCreatedOnSingleLookupScreen() {
+        singleLookupPage = SingleLookupPage.initSingleLookupPage();
+        assertThat(singleLookupPage.getNumberOfCreatedAlerts()).isGreaterThan(0);
+    }
+
+    @Then("^I assert that alert with already stored ID is in status \"(.*)\" in the database$")
+    public void iAssertThatAlertWithAlreadyStoredIdIsInStatusInTheDatabase(String status) throws Exception {
+        singleLookupPage = SingleLookupPage.initSingleLookupPage();
+        await()
+                .atMost(90, TimeUnit.SECONDS)
+                .pollDelay(1, TimeUnit.SECONDS)
+                .pollInterval(5, TimeUnit.SECONDS)
+                .until(() -> Queries.isAlertWithGivenIdAndStatusPresent(singleLookupPage.scenarioDataContainer
+                        .getValue(alertId), status));
+        assertThat(Queries.isAlertWithGivenIdAndStatusPresent(singleLookupPage.scenarioDataContainer
+                .getValue(alertId), status)).isTrue();
+    }
+
+    @When("^I filter the search results by stored alert ID on All Alerts screen$")
+    public void iFilterTheSearchResultsByStoredAlertIdOnAllAlertsScreen() throws Exception {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        Utils utils = new Utils();
+        utils.filterResultsByColumnAndValue("Alert Identifier",
+                allAlertsPage.scenarioDataContainer.getValue(alertId));
+    }
+
+    @When("^I open alert in the \"(.*)\" row on by clicking on its ID on All Alerts screen$")
+    public void iOpenAlertInTheRowOnByClickingOnItsIdOnAllAlertsScreen(int rowNumber) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.openAlertInRow(rowNumber);
+    }
+
+    @Then("^I assert that match outcomes are empty on WLM SEPA Alert Details screen$")
+    public void iAssertThatMatchOutcomesAreEmptyOnWlmSepaAlertDetailsScreen() {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        assertThat(alertDetailsWlmSepaPage.getListOfOutcomes()).isEmpty();
+    }
+
+    @Then("^I assert that audit log contains entry with following data on WLM SEPA Alert Details Screen$")
+    public void iAssertThatAuditLogContainsEntryWithFollowingDataOnWlmSepaAlertDetailsScreen(DataTable dataTable) {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        List<Map<String, String>> expected = dataTable.asMaps(String.class, String.class);
+        assertThat(alertDetailsWlmSepaPage.getCommonRowsInAuditLogTable(expected)).containsAllIn(expected);
     }
 
     @Then("^I assert that I see following highlighted matches in parsed fields section "
@@ -4901,10 +4962,10 @@ public class StepDefs {
         assertThat(alertDetailsWlmSepaPage.isParsedFieldsSectionDisplayedAndMaximised()).isTrue();
     }
 
-    @Given("^SEPA message with id \"(.*)\" was sent and have not created an alert$")
-    public void sepaMessageWithIdWasSentAndHaveNotCreatedAnAlert(String txnId) throws SQLException {
+    @Given("^SEPA message with id \"(.*)\" was sent and have not created an alert within \"(.*)\" seconds$")
+    public void sepaMessageWithIdWasSentAndHaveNotCreatedAnAlert(String txnId, int timeout) throws SQLException {
         try {
-            await().atMost(1, TimeUnit.MINUTES)
+            await().atMost(timeout, TimeUnit.SECONDS)
                     .pollDelay(100, TimeUnit.MILLISECONDS)
                     .pollInterval(1, TimeUnit.SECONDS)
                     .until(() -> Queries.hasTheTransactionGeneratedAnAlert(txnId));
@@ -4969,6 +5030,37 @@ public class StepDefs {
         alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
         List<String> actualValues = alertDetailsWlmSepaPage.getListOfAllMatchesValuesFromColumn(columnName);
         assertThat(actualValues).containsAllIn(columnValues);
+    }
+
+    @Then("^I assert that following options are not displayed on the EIM Action Comment screen$")
+    public void iAssertThatFollowingOptionsAreNotDisplayedOnTheEimActionCommentScreen(DataTable dataTable) {
+        List<String> options = dataTable.asList(String.class);
+        eimActionCommentPage = EimActionCommentPage.initEimActionCommentPage();
+        SoftAssert sa = new SoftAssert();
+        for (String option : options) {
+            sa.assertFalse(eimActionCommentPage.isActionLabelVisible(option));
+        }
+        sa.assertAll();
+    }
+
+    @Then("^I assert that following options are displayed on the EIM Action Comment screen$")
+    public void iAssertThatFollowingOptionsAreDisplayedOnTheEimActionCommentScreen(DataTable dataTable) {
+        List<String> options = dataTable.asList(String.class);
+        eimActionCommentPage = EimActionCommentPage.initEimActionCommentPage();
+        SoftAssert sa = new SoftAssert();
+        for (String option : options) {
+            sa.assertTrue(eimActionCommentPage.isActionLabelVisible(option));
+        }
+        sa.assertAll();
+    }
+
+    @Then("^I assert that SEPA message \"(.*)\" did not hit \"(.*)\" check on \"(.*)\" index$")
+    public void iAssertThatSepaMessageDidNotHitCheckOnIndex(String txnId, String check, String index)
+            throws SQLException {
+        Map<String, String> expectedRow = new HashMap<>();
+        expectedRow.put("CHECK_NAME", check);
+        expectedRow.put("INDEX_NAME", index);
+        assertThat(Queries.getChecksWithIndexesByTxnId(txnId)).doesNotContain(expectedRow);
     }
 
     @When("^I select \"(.*)\" from Data Source dropdown on Single Lookup screen$")

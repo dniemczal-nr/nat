@@ -560,7 +560,7 @@ Feature: 20 Alert Details Screen
   @ActionAssign
   @NonChangingStatus
   @ChangingStatus
-  Scenario Outline: 20-12 Verify that logged user with <User 1 Role> role can <Button> an alert to another user (<Status Before> -> <Status After>, Assigned)
+  Scenario Outline: 20-12 Verify that logged user with <User 1 Role> role can assign an alert to another user (<Status Before> -> <Status After>, Assigned)
     When I log into NetReveal as "<User 1 Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -572,39 +572,39 @@ Feature: 20 Alert Details Screen
       | Active/Inactive        | Active          |
       | Status                 | <Status Before> |
     And I open the first not locked alert from the search results list on All Alerts screen
-    Then I assert that I see "<Button>" button in Key Actions section on Alert Details screen
-    When I go to EIM: screen by clicking on "<Button>" button on Alert Details screen
+    Then I assert that I see "Assign" button in Key Actions section on Alert Details screen
+    When I go to EIM: screen by clicking on "Assign" button on Alert Details screen
     And I add comment in Action Comment Section and click Save button
-    And I search for "admin lastname" Name in Find User section on EIM Search User screen
-    And I select "admin lastname" from search results list in Matching Users section on EIM Search User screen
-    Then I assert that I see that "admin lastname" is displayed in Assigned To field on Alert Details screen
+    And I search for "<User 2 Name>" Name in Find User section on EIM Search User screen
+    And I select "<User 2 Name>" from search results list in Matching Users section on EIM Search User screen
+    Then I assert that I see that "<User 2 Name>" is displayed in Assigned To field on Alert Details screen
     And I assert that I see alert in status "<Status After>" on Alert Details screen
     And I am on Main Menu
     And I log out
 
   @EBE000320-623
     Examples:
-      | User 1 Role                 | Button | Status Before    | Type                   | Alert Source | Status After |
-      | WLM Real-Time L1 Supervisor | Assign | New              | Filtering Transactions | Real Time    | New          |
-      | WLM Real-Time L1 Supervisor | Assign | Review Requested | Filtering Transactions | Real Time    | New          |
+      | User 1 Role                 | User 2 Name    | Status Before    | Type                   | Alert Source | Status After |
+      | WLM Real-Time L1 Supervisor | admin lastname | New              | Filtering Transactions | Real Time    | New          |
+      | WLM Real-Time L1 Supervisor | admin lastname | Review Requested | Filtering Transactions | Real Time    | New          |
   @EBE000320-1217
   @EBE000320-1036
     Examples:
-      | User 1 Role      | Button | Status Before | Type | Alert Source | Status After |
-      | AML Investigator | Assign | New           | AML  | SM           | Triage       |
-      | AML Investigator | Assign | Triage        | AML  | SM           | Triage       |
-      | AML Investigator | Assign | Escalated     | AML  | SM           | Escalated    |
+      | User 1 Role      | User 2 Name    | Status Before | Type | Alert Source | Status After |
+      | AML Investigator | admin lastname | New           | AML  | SM           | Triage       |
+      | AML Investigator | admin lastname | Triage        | AML  | SM           | Triage       |
+      | AML Investigator | admin lastname | Escalated     | AML  | SM           | Escalated    |
 
-      | AML Supervisor   | Assign | New           | AML  | SM           | Triage       |
-      | AML Supervisor   | Assign | Triage        | AML  | SM           | Triage       |
-      | AML Supervisor   | Assign | Escalated     | AML  | SM           | Escalated    |
+      | AML Supervisor   | admin lastname | New           | AML  | SM           | Triage       |
+      | AML Supervisor   | admin lastname | Triage        | AML  | SM           | Triage       |
+      | AML Supervisor   | admin lastname | Escalated     | AML  | SM           | Escalated    |
   @EBE000320-1036
   @EBE000320-1922
     Examples:
-      | User 1 Role    | Button | Status Before | Type | Alert Source | Status After |
-      | Group CRO Role | Assign | New           | AML  |              | Triage       |
-      | Group CRO Role | Assign | Triage        | AML  |              | Triage       |
-      | Group CRO Role | Assign | Escalated     | AML  |              | Escalated    |
+      | User 1 Role    | User 2 Name    | Status Before | Type | Alert Source | Status After |
+      | Group CRO Role | admin lastname | New           | AML  |              | Triage       |
+      | Group CRO Role | admin lastname | Triage        | AML  |              | Triage       |
+      | Group CRO Role | admin lastname | Escalated     | AML  |              | Escalated    |
 
   @ignore
   @P2
@@ -1252,7 +1252,7 @@ Feature: 20 Alert Details Screen
       | Created Between (From) | 01/01/2018             |
       | Alert Source           | Real Time              |
       | Type/Sub-Type          | Filtering Transactions |
-      | Organization Unit      | Nordea Bank Norway     |
+      | Organization Unit      | <Org Unit>             |
       | Check Reason           | <Check Reason>         |
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
@@ -1260,7 +1260,10 @@ Feature: 20 Alert Details Screen
     And I provide outcome "<Outcome>" for all matches
     And I confirm the review if the alert is in the Review Requested status on the WLM SEPA RT Alert Details screen
     And I perform the "Escalate" key action on the WLM SEPA RT Alert Details screen
-    And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
+    Then I assert that following options are displayed on the EIM Action Comment screen
+      | Stay on this alert |
+      | Get next alert     |
+    When I add a comment and select the Stay on this alert option on the EIM Action Comment screen
     Then I assert that the alert workflow status is "<Status After>" on the WLM SEPA RT Alert Details screen
     When I open the "Audit Log" tab on the WLM SEPA RT Alert Details screen
     Then I assert that the latest entry in the Audit Log contains the following data on the WLM SEPA RT Alert Details screen:
@@ -1270,14 +1273,19 @@ Feature: 20 Alert Details Screen
     And I log out
 
     Examples:
-      | User Role                    | Status Before       | Status After | Outcome        | Check Reason        | Match Type | 4-eyes |
-      | TSS L1 Investigator NO group | L1 New              | L2 Pending   | Escalate to L2 | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L1 Investigator NO group | L1 New              | L2 Pending   | Escalate to L2 | tss_g_fraud_iban    | Fraud      | Off    |
-      | TSS L1 Investigator NO group | L1 Review Requested | L2 Pending   | Escalate to L2 | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | User Role                    | Status Before       | Status After | Org Unit           | Outcome        | Check Reason        | Match Type | 4-eyes |
+      | TSS L1 Investigator NO group | L1 New              | L2 Pending   | Nordea Bank Norway | Escalate to L2 | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L1 Investigator NO group | L1 New              | L2 Pending   | Nordea Bank Norway | Escalate to L2 | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L1 Investigator NO group | L1 Review Requested | L2 Pending   | Nordea Bank Norway | Escalate to L2 | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
 
-      | TSS L1 Investigator NO group | L1 New              | L2 Pending   | Escalate to L2 | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L1 Investigator NO group | L1 New              | L2 Pending   | Escalate to L2 | tss_g_fraud_iban    | Fraud      | On     |
-      | TSS L1 Investigator NO group | L1 Review Requested | L2 Pending   | Escalate to L2 | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L1 Investigator NO group | L1 New              | L2 Pending   | Nordea Bank Norway | Escalate to L2 | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L1 Investigator NO group | L1 New              | L2 Pending   | Nordea Bank Norway | Escalate to L2 | tss_g_fraud_iban    | Fraud      | On     |
+      | TSS L1 Investigator NO group | L1 Review Requested | L2 Pending   | Nordea Bank Norway | Escalate to L2 | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+
+  @EBE000320-2521Regression
+    Examples:
+      | User Role                    | Status Before | Status After | Org Unit            | Outcome        | Check Reason           |
+      | TSS L1 Investigator DK group | L1 New        | L2 Pending   | Nordea Bank Denmark | Escalate to L2 | tss_g_sanc_ind_name_fl |
 
   @ignore
   @20-28
@@ -1305,7 +1313,7 @@ Feature: 20 Alert Details Screen
       | Created Between (From) | 01/01/2018             |
       | Alert Source           | Real Time              |
       | Type/Sub-Type          | Filtering Transactions |
-      | Organization Unit      | Nordea Bank Norway     |
+      | Organization Unit      | <Org Unit>             |
       | Check Reason           | <Check Reason>         |
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
@@ -1313,7 +1321,10 @@ Feature: 20 Alert Details Screen
     And I provide outcome "<Outcome>" for all matches
     And I confirm the review if the alert is in the Review Requested status on the WLM SEPA RT Alert Details screen
     And I perform the "Escalate" key action on the WLM SEPA RT Alert Details screen
-    And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
+    Then I assert that following options are displayed on the EIM Action Comment screen
+      | Stay on this alert |
+      | Get next alert     |
+    When I add a comment and select the Stay on this alert option on the EIM Action Comment screen
     Then I assert that the alert workflow status is "<Status After>" on the WLM SEPA RT Alert Details screen
     When I open the "Audit Log" tab on the WLM SEPA RT Alert Details screen
     Then I assert that the latest entry in the Audit Log contains the following data on the WLM SEPA RT Alert Details screen:
@@ -1323,18 +1334,23 @@ Feature: 20 Alert Details Screen
     And I log out
 
     Examples:
-      | User Role                    | Status Before           | Status After | Outcome        | Check Reason        | Match Type | 4-eyes |
-      | TSS L2 Investigator NO group | L2 Pending              | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L2 Investigator NO group | L2 Pending              | L3 Pending   | Escalate to L3 | tss_g_fraud_iban    | Fraud      | Off    |
-      | TSS L2 Investigator NO group | L2 Review Requested     | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L2 Investigator NO group | L2 Awaiting Information | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L2 Investigator NO group | L2 Information Received | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | User Role                    | Status Before           | Org Unit           | Status After | Outcome        | Check Reason        | Match Type | 4-eyes |
+      | TSS L2 Investigator NO group | L2 Pending              | Nordea Bank Norway | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L2 Investigator NO group | L2 Pending              | Nordea Bank Norway | L3 Pending   | Escalate to L3 | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L2 Investigator NO group | L2 Review Requested     | Nordea Bank Norway | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L2 Investigator NO group | L2 Awaiting Information | Nordea Bank Norway | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L2 Investigator NO group | L2 Information Received | Nordea Bank Norway | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
 
-      | TSS L2 Investigator NO group | L2 Pending              | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L2 Investigator NO group | L2 Pending              | L3 Pending   | Escalate to L3 | tss_g_fraud_iban    | Fraud      | On     |
-      | TSS L2 Investigator NO group | L2 Review Requested     | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L2 Investigator NO group | L2 Awaiting Information | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L2 Investigator NO group | L2 Information Received | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L2 Investigator NO group | L2 Pending              | Nordea Bank Norway | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L2 Investigator NO group | L2 Pending              | Nordea Bank Norway | L3 Pending   | Escalate to L3 | tss_g_fraud_iban    | Fraud      | On     |
+      | TSS L2 Investigator NO group | L2 Review Requested     | Nordea Bank Norway | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L2 Investigator NO group | L2 Awaiting Information | Nordea Bank Norway | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L2 Investigator NO group | L2 Information Received | Nordea Bank Norway | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+
+  @EBE000320-2521Regression
+    Examples:
+      | User Role                    | Status Before | Status After | Org Unit           | Outcome        | Check Reason         |
+      | TSS L2 Investigator NO group | L2 Pending    | L3 Pending   | Nordea Bank Norway | Escalate to L3 | tss_g_sanc_ship_name |
 
   @ignore
   @20-29
@@ -1362,14 +1378,17 @@ Feature: 20 Alert Details Screen
       | Created Between (From) | 01/01/2018             |
       | Alert Source           | Real Time              |
       | Type/Sub-Type          | Filtering Transactions |
-      | Organization Unit      | Nordea Bank Norway     |
+      | Organization Unit      | <Org Unit>             |
       | Check Reason           | <Check Reason>         |
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide outcome "<Outcome>" for all matches
     And I perform the "Request Review" key action on the WLM SEPA RT Alert Details screen
-    And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
+    Then I assert that following options are displayed on the EIM Action Comment screen
+      | Stay on this alert |
+      | Get next alert     |
+    When I add a comment and select the Stay on this alert option on the EIM Action Comment screen
     Then I assert that the alert workflow status is "<Status After>" on the WLM SEPA RT Alert Details screen
     When I open the "Audit Log" tab on the WLM SEPA RT Alert Details screen
     Then I assert that the latest entry in the Audit Log contains the following data on the WLM SEPA RT Alert Details screen:
@@ -1379,12 +1398,17 @@ Feature: 20 Alert Details Screen
     And I log out
 
     Examples:
-      | User Role                       | Status Before | Status After        | Outcome                     | Check Reason        | Match Type | 4-eyes |
-      | TSS L1 Investigator NO group RR | L1 New        | L1 Review Requested | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L1 Trainee NO group RR      | L1 New        | L1 Review Requested | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | User Role                       | Status Before | Status After        | Org Unit           | Outcome                     | Check Reason        | Match Type | 4-eyes |
+      | TSS L1 Investigator NO group RR | L1 New        | L1 Review Requested | Nordea Bank Norway | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L1 Trainee NO group RR      | L1 New        | L1 Review Requested | Nordea Bank Norway | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
 
-      | TSS L1 Investigator NO group RR | L1 New        | L1 Review Requested | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L1 Trainee NO group RR      | L1 New        | L1 Review Requested | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L1 Investigator NO group RR | L1 New        | L1 Review Requested | Nordea Bank Norway | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L1 Trainee NO group RR      | L1 New        | L1 Review Requested | Nordea Bank Norway | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+
+  @EBE000320-2521Regression
+    Examples:
+      | User Role               | Status Before | Status After        | Org Unit            | Outcome  | Check Reason           |
+      | TSS L1 Trainee DK Group | L1 New        | L1 Review Requested | Nordea Bank Denmark | Escalate | tss_g_sanc_ind_name_fl |
 
   @ignore
   @20-30
@@ -1412,14 +1436,17 @@ Feature: 20 Alert Details Screen
       | Created Between (From) | 01/01/2018             |
       | Alert Source           | Real Time              |
       | Type/Sub-Type          | Filtering Transactions |
-      | Organization Unit      | Nordea Bank Norway     |
+      | Organization Unit      | <Org Unit>             |
       | Check Reason           | <Check Reason>         |
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide outcome "<Outcome>" for all matches
     And I perform the "Request Review" key action on the WLM SEPA RT Alert Details screen
-    And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
+    Then I assert that following options are displayed on the EIM Action Comment screen
+      | Stay on this alert |
+      | Get next alert     |
+    When I add a comment and select the Stay on this alert option on the EIM Action Comment screen
     Then I assert that the alert workflow status is "<Status After>" on the WLM SEPA RT Alert Details screen
     When I open the "Audit Log" tab on the WLM SEPA RT Alert Details screen
     Then I assert that the latest entry in the Audit Log contains the following data on the WLM SEPA RT Alert Details screen:
@@ -1429,20 +1456,25 @@ Feature: 20 Alert Details Screen
     And I log out
 
     Examples:
-      | User Role                       | Status Before           | Status After        | Outcome                     | Check Reason        | Match Type | 4-eyes |
-      | TSS L2 Investigator NO group RR | L2 Pending              | L2 Review Requested | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L2 Investigator NO group RR | L2 Awaiting Information | L2 Review Requested | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L2 Investigator NO group RR | L2 Information Received | L2 Review Requested | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L2 Trainee NO group RR      | L2 Pending              | L2 Review Requested | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L2 Trainee NO group RR      | L2 Awaiting Information | L2 Review Requested | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L2 Trainee NO group RR      | L2 Information Received | L2 Review Requested | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | User Role                       | Status Before           | Status After        | Org Unit           | Outcome                     | Check Reason        | Match Type | 4-eyes |
+      | TSS L2 Investigator NO group RR | L2 Pending              | L2 Review Requested | Nordea Bank Norway | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L2 Investigator NO group RR | L2 Awaiting Information | L2 Review Requested | Nordea Bank Norway | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L2 Investigator NO group RR | L2 Information Received | L2 Review Requested | Nordea Bank Norway | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L2 Trainee NO group RR      | L2 Pending              | L2 Review Requested | Nordea Bank Norway | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L2 Trainee NO group RR      | L2 Awaiting Information | L2 Review Requested | Nordea Bank Norway | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L2 Trainee NO group RR      | L2 Information Received | L2 Review Requested | Nordea Bank Norway | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
 
-      | TSS L2 Investigator NO group RR | L2 Pending              | L2 Review Requested | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L2 Investigator NO group RR | L2 Awaiting Information | L2 Review Requested | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L2 Investigator NO group RR | L2 Information Received | L2 Review Requested | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L2 Trainee NO group RR      | L2 Pending              | L2 Review Requested | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L2 Trainee NO group RR      | L2 Awaiting Information | L2 Review Requested | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L2 Trainee NO group RR      | L2 Information Received | L2 Review Requested | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L2 Investigator NO group RR | L2 Pending              | L2 Review Requested | Nordea Bank Norway | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L2 Investigator NO group RR | L2 Awaiting Information | L2 Review Requested | Nordea Bank Norway | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L2 Investigator NO group RR | L2 Information Received | L2 Review Requested | Nordea Bank Norway | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L2 Trainee NO group RR      | L2 Pending              | L2 Review Requested | Nordea Bank Norway | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L2 Trainee NO group RR      | L2 Awaiting Information | L2 Review Requested | Nordea Bank Norway | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L2 Trainee NO group RR      | L2 Information Received | L2 Review Requested | Nordea Bank Norway | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+
+  @EBE000320-2521Regression
+    Examples:
+      | User Role                  | Status Before | Status After        | Org Unit           | Outcome | Check Reason         |
+      | TSS L2 Trainee NO group RR | L2 Pending    | L2 Review Requested | Nordea Bank Norway | Pass    | tss_g_sanc_ship_name |
 
   @ignore
   @20-31
@@ -1470,13 +1502,16 @@ Feature: 20 Alert Details Screen
       | Created Between (From) | 01/01/2018             |
       | Alert Source           | Real Time              |
       | Type/Sub-Type          | Filtering Transactions |
-      | Organization Unit      | Nordea Bank Norway     |
+      | Organization Unit      | <Org Unit>             |
       | Check Reason           | <Check Reason>         |
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide outcome "<Outcome>" for all matches
     And I perform the "Request Review" key action on the WLM SEPA RT Alert Details screen
+    Then I assert that following options are not displayed on the EIM Action Comment screen
+      | Stay on this alert |
+      | Get next alert     |
     And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
     Then I assert that the alert workflow status is "<Status After>" on the WLM SEPA RT Alert Details screen
     When I open the "Audit Log" tab on the WLM SEPA RT Alert Details screen
@@ -1487,40 +1522,45 @@ Feature: 20 Alert Details Screen
     And I log out
 
     Examples:
-      | User Role                                | Status Before           | Status After        | Outcome                          | Check Reason        | Match Type | 4-eyes |
-      | TSS L3 Sanction Investigator NO group RR | L3 Pending              | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L3 Sanction Investigator NO group RR | L3 Awaiting Information | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L3 Sanction Investigator NO group RR | L3 Advice Received      | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L3 Sanction Investigator NO group RR | L3 Information Received | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L3 Fraud Investigator NO group RR    | L3 Pending              | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
-      | TSS L3 Fraud Investigator NO group RR    | L3 Awaiting Information | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
-      | TSS L3 Fraud Investigator NO group RR    | L3 Advice Received      | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
-      | TSS L3 Fraud Investigator NO group RR    | L3 Information Received | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
-      | TSS L3 Sanction Trainee NO group RR      | L3 Pending              | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L3 Sanction Trainee NO group RR      | L3 Awaiting Information | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L3 Sanction Trainee NO group RR      | L3 Advice Received      | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L3 Sanction Trainee NO group RR      | L3 Information Received | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L3 Fraud Trainee NO group RR         | L3 Pending              | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
-      | TSS L3 Fraud Trainee NO group RR         | L3 Awaiting Information | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
-      | TSS L3 Fraud Trainee NO group RR         | L3 Advice Received      | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
-      | TSS L3 Fraud Trainee NO group RR         | L3 Information Received | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
+      | User Role                                | Status Before           | Status After        | Org Unit           | Outcome                          | Check Reason        | Match Type | 4-eyes |
+      | TSS L3 Sanction Investigator NO group RR | L3 Pending              | L3 Review Requested | Nordea Bank Norway | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group RR | L3 Awaiting Information | L3 Review Requested | Nordea Bank Norway | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group RR | L3 Advice Received      | L3 Review Requested | Nordea Bank Norway | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group RR | L3 Information Received | L3 Review Requested | Nordea Bank Norway | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Fraud Investigator NO group RR    | L3 Pending              | L3 Review Requested | Nordea Bank Norway | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group RR    | L3 Awaiting Information | L3 Review Requested | Nordea Bank Norway | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group RR    | L3 Advice Received      | L3 Review Requested | Nordea Bank Norway | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group RR    | L3 Information Received | L3 Review Requested | Nordea Bank Norway | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Sanction Trainee NO group RR      | L3 Pending              | L3 Review Requested | Nordea Bank Norway | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Sanction Trainee NO group RR      | L3 Awaiting Information | L3 Review Requested | Nordea Bank Norway | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Sanction Trainee NO group RR      | L3 Advice Received      | L3 Review Requested | Nordea Bank Norway | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Sanction Trainee NO group RR      | L3 Information Received | L3 Review Requested | Nordea Bank Norway | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Fraud Trainee NO group RR         | L3 Pending              | L3 Review Requested | Nordea Bank Norway | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Fraud Trainee NO group RR         | L3 Awaiting Information | L3 Review Requested | Nordea Bank Norway | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Fraud Trainee NO group RR         | L3 Advice Received      | L3 Review Requested | Nordea Bank Norway | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Fraud Trainee NO group RR         | L3 Information Received | L3 Review Requested | Nordea Bank Norway | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
 
-      | TSS L3 Sanction Investigator NO group RR | L3 Pending              | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L3 Sanction Investigator NO group RR | L3 Awaiting Information | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L3 Sanction Investigator NO group RR | L3 Advice Received      | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L3 Sanction Investigator NO group RR | L3 Information Received | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L3 Fraud Investigator NO group RR    | L3 Pending              | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On     |
-      | TSS L3 Fraud Investigator NO group RR    | L3 Awaiting Information | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On     |
-      | TSS L3 Fraud Investigator NO group RR    | L3 Advice Received      | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On     |
-      | TSS L3 Fraud Investigator NO group RR    | L3 Information Received | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On     |
-      | TSS L3 Sanction Trainee NO group RR      | L3 Pending              | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L3 Sanction Trainee NO group RR      | L3 Awaiting Information | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L3 Sanction Trainee NO group RR      | L3 Advice Received      | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L3 Sanction Trainee NO group RR      | L3 Information Received | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L3 Fraud Trainee NO group RR         | L3 Pending              | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On     |
-      | TSS L3 Fraud Trainee NO group RR         | L3 Awaiting Information | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On     |
-      | TSS L3 Fraud Trainee NO group RR         | L3 Advice Received      | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On     |
-      | TSS L3 Fraud Trainee NO group RR         | L3 Information Received | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On     |
+      | TSS L3 Sanction Investigator NO group RR | L3 Pending              | L3 Review Requested | Nordea Bank Norway | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L3 Sanction Investigator NO group RR | L3 Awaiting Information | L3 Review Requested | Nordea Bank Norway | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L3 Sanction Investigator NO group RR | L3 Advice Received      | L3 Review Requested | Nordea Bank Norway | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L3 Sanction Investigator NO group RR | L3 Information Received | L3 Review Requested | Nordea Bank Norway | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L3 Fraud Investigator NO group RR    | L3 Pending              | L3 Review Requested | Nordea Bank Norway | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On     |
+      | TSS L3 Fraud Investigator NO group RR    | L3 Awaiting Information | L3 Review Requested | Nordea Bank Norway | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On     |
+      | TSS L3 Fraud Investigator NO group RR    | L3 Advice Received      | L3 Review Requested | Nordea Bank Norway | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On     |
+      | TSS L3 Fraud Investigator NO group RR    | L3 Information Received | L3 Review Requested | Nordea Bank Norway | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On     |
+      | TSS L3 Sanction Trainee NO group RR      | L3 Pending              | L3 Review Requested | Nordea Bank Norway | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L3 Sanction Trainee NO group RR      | L3 Awaiting Information | L3 Review Requested | Nordea Bank Norway | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L3 Sanction Trainee NO group RR      | L3 Advice Received      | L3 Review Requested | Nordea Bank Norway | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L3 Sanction Trainee NO group RR      | L3 Information Received | L3 Review Requested | Nordea Bank Norway | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L3 Fraud Trainee NO group RR         | L3 Pending              | L3 Review Requested | Nordea Bank Norway | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On     |
+      | TSS L3 Fraud Trainee NO group RR         | L3 Awaiting Information | L3 Review Requested | Nordea Bank Norway | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On     |
+      | TSS L3 Fraud Trainee NO group RR         | L3 Advice Received      | L3 Review Requested | Nordea Bank Norway | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On     |
+      | TSS L3 Fraud Trainee NO group RR         | L3 Information Received | L3 Review Requested | Nordea Bank Norway | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On     |
+
+  @EBE000320-2521
+    Examples:
+      | User Role                                 | Status Before | Status After        | Org Unit           | Outcome | Check Reason           |
+      | international units investigator gb group | L3 Pending    | L3 Review Requested | Nordea Bank London | Pass    | tss_g_sanc_ind_name_fl |
 
   @ignore
   @20-32
@@ -1548,7 +1588,7 @@ Feature: 20 Alert Details Screen
       | Created Between (From) | 01/01/2018             |
       | Alert Source           | Real Time              |
       | Type/Sub-Type          | Filtering Transactions |
-      | Organization Unit      | Nordea Bank Norway     |
+      | Organization Unit      | <Org Unit>             |
       | Check Reason           | <Check Reason>         |
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
@@ -1556,7 +1596,10 @@ Feature: 20 Alert Details Screen
     And I provide outcome "<Outcome>" for all matches
     And I confirm the review if the alert is in the Review Requested status on the WLM SEPA RT Alert Details screen
     And I perform the "Release" key action on the WLM SEPA RT Alert Details screen
-    And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
+    Then I assert that following options are displayed on the EIM Action Comment screen
+      | Stay on this alert |
+      | Get next alert     |
+    When I add a comment and select the Stay on this alert option on the EIM Action Comment screen
     Then I assert that the alert workflow status is "<Status After>" on the WLM SEPA RT Alert Details screen
     When I open the "Audit Log" tab on the WLM SEPA RT Alert Details screen
     Then I assert that the latest entry in the Audit Log contains the following data on the WLM SEPA RT Alert Details screen:
@@ -1566,11 +1609,16 @@ Feature: 20 Alert Details Screen
     And I log out
 
     Examples:
-      | User Role                    | Status Before       | Status After | Outcome                     | Check Reason        | Match Type | 4-eyes |
-      | TSS L1 Investigator NO group | L1 New              | L1 Released  | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L1 Investigator NO group | L1 Review Requested | L1 Released  | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | User Role                    | Status Before       | Status After | Org Unit           | Outcome                     | Check Reason        | Match Type | 4-eyes |
+      | TSS L1 Investigator NO group | L1 New              | L1 Released  | Nordea Bank Norway | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L1 Investigator NO group | L1 Review Requested | L1 Released  | Nordea Bank Norway | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
 
-      | TSS L1 Investigator NO group | L1 Review Requested | L1 Released  | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L1 Investigator NO group | L1 Review Requested | L1 Released  | Nordea Bank Norway | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+
+  @EBE000320-2521Regression
+    Examples:
+      | User Role                    | Status Before | Status After | Org Unit            | Outcome                     | Check Reason           |
+      | TSS L1 Investigator DK group | L1 New        | L1 Released  | Nordea Bank Denmark | NSI - Vessel not Individual | tss_g_sanc_ind_name_fl |
 
   @ignore
   @20-33
@@ -1598,7 +1646,7 @@ Feature: 20 Alert Details Screen
       | Created Between (From) | 01/01/2018             |
       | Alert Source           | Real Time              |
       | Type/Sub-Type          | Filtering Transactions |
-      | Organization Unit      | Nordea Bank Norway     |
+      | Organization Unit      | <Org Unit>             |
       | Check Reason           | <Check Reason>         |
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
@@ -1606,7 +1654,10 @@ Feature: 20 Alert Details Screen
     And I provide outcome "<Outcome>" for all matches
     And I confirm the review if the alert is in the Review Requested status on the WLM SEPA RT Alert Details screen
     And I perform the "Release" key action on the WLM SEPA RT Alert Details screen
-    And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
+    Then I assert that following options are displayed on the EIM Action Comment screen
+      | Stay on this alert |
+      | Get next alert     |
+    When I add a comment and select the Stay on this alert option on the EIM Action Comment screen
     Then I assert that the alert workflow status is "<Status After>" on the WLM SEPA RT Alert Details screen
     When I open the "Audit Log" tab on the WLM SEPA RT Alert Details screen
     Then I assert that the latest entry in the Audit Log contains the following data on the WLM SEPA RT Alert Details screen:
@@ -1616,13 +1667,18 @@ Feature: 20 Alert Details Screen
     And I log out
 
     Examples:
-      | User Role                    | Status Before           | Status After | Outcome                     | Check Reason        | Match Type | 4-eyes |
-      | TSS L2 Investigator NO group | L2 Pending              | L2 Released  | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L2 Investigator NO group | L2 Review Requested     | L2 Released  | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L2 Investigator NO group | L2 Awaiting Information | L2 Released  | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L2 Investigator NO group | L2 Information Received | L2 Released  | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | User Role                    | Status Before           | Status After | Org Unit           | Outcome                     | Check Reason        | Match Type | 4-eyes |
+      | TSS L2 Investigator NO group | L2 Pending              | L2 Released  | Nordea Bank Norway | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L2 Investigator NO group | L2 Review Requested     | L2 Released  | Nordea Bank Norway | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L2 Investigator NO group | L2 Awaiting Information | L2 Released  | Nordea Bank Norway | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L2 Investigator NO group | L2 Information Received | L2 Released  | Nordea Bank Norway | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
 
-      | TSS L2 Investigator NO group | L2 Review Requested     | L2 Released  | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L2 Investigator NO group | L2 Review Requested     | L2 Released  | Nordea Bank Norway | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+
+  @EBE000320-2521Regression
+    Examples:
+      | User Role                    | Status Before | Status After | Org Unit           | Outcome | Check Reason         |
+      | TSS L2 Investigator NO group | L2 Pending    | L2 Released  | Nordea Bank Norway | Pass    | tss_g_sanc_ship_name |
 
   @ignore
   @20-34
@@ -1650,7 +1706,7 @@ Feature: 20 Alert Details Screen
       | Created Between (From) | 01/01/2018             |
       | Alert Source           | Real Time              |
       | Type/Sub-Type          | Filtering Transactions |
-      | Organization Unit      | Nordea Bank Norway     |
+      | Organization Unit      | <Org Unit>             |
       | Check Reason           | <Check Reason>         |
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
@@ -1658,7 +1714,10 @@ Feature: 20 Alert Details Screen
     And I provide outcome "<Outcome>" for all matches
     And I confirm the review if the alert is in the Review Requested status on the WLM SEPA RT Alert Details screen
     And I perform the "Release" key action on the WLM SEPA RT Alert Details screen
-    And I add a comment and save changes on the EIM Action Comment screen
+    Then I assert that following options are not displayed on the EIM Action Comment screen
+      | Stay on this alert |
+      | Get next alert     |
+    When I add a comment and save changes on the EIM Action Comment screen
     Then I assert that the alert workflow status is "<Status After>" on the WLM SEPA RT Alert Details screen
     When I open the "Audit Log" tab on the WLM SEPA RT Alert Details screen
     Then I assert that the latest entry in the Audit Log contains the following data on the WLM SEPA RT Alert Details screen:
@@ -1668,20 +1727,25 @@ Feature: 20 Alert Details Screen
     And I log out
 
     Examples:
-      | User Role                             | Status Before           | Status After | Outcome                          | Check Reason        | Match Type | 4-eyes |
-      | TSS L3 Sanction Investigator NO group | L3 Pending              | L3 Released  | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L3 Sanction Investigator NO group | L3 Review Requested     | L3 Released  | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L3 Sanction Investigator NO group | L3 Awaiting Information | L3 Released  | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L3 Sanction Investigator NO group | L3 Advice Received      | L3 Released  | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L3 Sanction Investigator NO group | L3 Information Received | L3 Released  | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L3 Fraud Investigator NO group    | L3 Pending              | L3 Released  | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
-      | TSS L3 Fraud Investigator NO group    | L3 Review Requested     | L3 Released  | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
-      | TSS L3 Fraud Investigator NO group    | L3 Awaiting Information | L3 Released  | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
-      | TSS L3 Fraud Investigator NO group    | L3 Advice Received      | L3 Released  | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
-      | TSS L3 Fraud Investigator NO group    | L3 Information Received | L3 Released  | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
+      | User Role                             | Status Before           | Status After | Org Unit           | Outcome                          | Check Reason        | Match Type | 4-eyes |
+      | TSS L3 Sanction Investigator NO group | L3 Pending              | L3 Released  | Nordea Bank Norway | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Review Requested     | L3 Released  | Nordea Bank Norway | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Awaiting Information | L3 Released  | Nordea Bank Norway | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Advice Received      | L3 Released  | Nordea Bank Norway | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Information Received | L3 Released  | Nordea Bank Norway | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Pending              | L3 Released  | Nordea Bank Norway | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Review Requested     | L3 Released  | Nordea Bank Norway | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Awaiting Information | L3 Released  | Nordea Bank Norway | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Advice Received      | L3 Released  | Nordea Bank Norway | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Information Received | L3 Released  | Nordea Bank Norway | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
 
-      | TSS L3 Sanction Investigator NO group | L3 Review Requested     | L3 Released  | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L3 Fraud Investigator NO group    | L3 Review Requested     | L3 Released  | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On     |
+      | TSS L3 Sanction Investigator NO group | L3 Review Requested     | L3 Released  | Nordea Bank Norway | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L3 Fraud Investigator NO group    | L3 Review Requested     | L3 Released  | Nordea Bank Norway | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On     |
+
+  @EBE000320-2521
+    Examples:
+      | User Role                                 | Status Before | Status After | Org Unit             | Outcome | Check Reason        |
+      | international units investigator cn group | L3 Pending    | L3 Released  | Nordea Bank Shanghai | Pass    | tss_g_sanc_ent_bic6 |
 
   @ignore
   @20-35
@@ -1709,7 +1773,7 @@ Feature: 20 Alert Details Screen
       | Created Between (From) | 01/01/2018             |
       | Alert Source           | Real Time              |
       | Type/Sub-Type          | Filtering Transactions |
-      | Organization Unit      | Nordea Bank Norway     |
+      | Organization Unit      | <Org Unit>             |
       | Check Reason           | <Check Reason>         |
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
@@ -1717,7 +1781,10 @@ Feature: 20 Alert Details Screen
     And I provide outcome "<Outcome>" for all matches
     And I confirm the review if the alert is in the Review Requested status on the WLM SEPA RT Alert Details screen
     And I perform the "Request Transaction Information" key action on the WLM SEPA RT Alert Details screen
-    And I add a comment and select the Stay on this alert and Don't Send Email options on the EIM Action Comment screen
+    Then I assert that following options are displayed on the EIM Action Comment screen
+      | Stay on this alert |
+      | Get next alert     |
+    When I add a comment and select the Stay on this alert and Don't Send Email options on the EIM Action Comment screen
     Then I assert that the alert workflow status is "<Status After>" on the WLM SEPA RT Alert Details screen
     When I open the "Audit Log" tab on the WLM SEPA RT Alert Details screen
     Then I assert that the latest entry in the Audit Log contains the following data on the WLM SEPA RT Alert Details screen:
@@ -1727,20 +1794,25 @@ Feature: 20 Alert Details Screen
     And I log out
 
     Examples:
-      | User Role                    | Status Before           | Status After            | Outcome             | Check Reason        | Match Type | 4-eyes |
-      | TSS L2 Investigator NO group | L2 Pending              | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L2 Investigator NO group | L2 Review Requested     | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L2 Investigator NO group | L2 Information Received | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L2 Trainee NO group      | L2 Pending              | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L2 Trainee NO group      | L2 Review Requested     | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L2 Trainee NO group      | L2 Information Received | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | User Role                    | Status Before           | Status After            | Outcome             | Org Unit           | Check Reason        | Match Type | 4-eyes |
+      | TSS L2 Investigator NO group | L2 Pending              | L2 Awaiting Information | Request Information | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L2 Investigator NO group | L2 Review Requested     | L2 Awaiting Information | Request Information | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L2 Investigator NO group | L2 Information Received | L2 Awaiting Information | Request Information | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L2 Trainee NO group      | L2 Pending              | L2 Awaiting Information | Request Information | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L2 Trainee NO group      | L2 Review Requested     | L2 Awaiting Information | Request Information | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L2 Trainee NO group      | L2 Information Received | L2 Awaiting Information | Request Information | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
 
-      | TSS L2 Investigator NO group | L2 Pending              | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L2 Investigator NO group | L2 Review Requested     | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L2 Investigator NO group | L2 Information Received | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L2 Trainee NO group      | L2 Pending              | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L2 Trainee NO group      | L2 Review Requested     | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L2 Trainee NO group      | L2 Information Received | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L2 Investigator NO group | L2 Pending              | L2 Awaiting Information | Request Information | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L2 Investigator NO group | L2 Review Requested     | L2 Awaiting Information | Request Information | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L2 Investigator NO group | L2 Information Received | L2 Awaiting Information | Request Information | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L2 Trainee NO group      | L2 Pending              | L2 Awaiting Information | Request Information | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L2 Trainee NO group      | L2 Review Requested     | L2 Awaiting Information | Request Information | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L2 Trainee NO group      | L2 Information Received | L2 Awaiting Information | Request Information | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+
+  @EBE000320-2521Regression
+    Examples:
+      | User Role               | Status Before | Status After            | Org Unit           | Outcome             | Check Reason         |
+      | TSS L2 Trainee NO group | L2 Pending    | L2 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ship_name |
 
   @ignore
   @20-36
@@ -1768,7 +1840,7 @@ Feature: 20 Alert Details Screen
       | Created Between (From) | 01/01/2018             |
       | Alert Source           | Real Time              |
       | Type/Sub-Type          | Filtering Transactions |
-      | Organization Unit      | Nordea Bank Norway     |
+      | Organization Unit      | <Org Unit>             |
       | Check Reason           | <Check Reason>         |
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
@@ -1776,7 +1848,13 @@ Feature: 20 Alert Details Screen
     And I provide outcome "<Outcome>" for all matches
     And I confirm the review if the alert is in the Review Requested status on the WLM SEPA RT Alert Details screen
     And I perform the "Request Transaction Information" key action on the WLM SEPA RT Alert Details screen
-    And I add a comment and select the Don't Send Email option on the EIM Action Comment screen
+    Then I assert that following options are not displayed on the EIM Action Comment screen
+      | Stay on this alert |
+      | Get next alert     |
+    And I assert that following options are displayed on the EIM Action Comment screen
+      | Send Email       |
+      | Don't Send Email |
+    When I add a comment and select the Don't Send Email option on the EIM Action Comment screen
     Then I assert that the alert workflow status is "<Status After>" on the WLM SEPA RT Alert Details screen
     When I open the "Audit Log" tab on the WLM SEPA RT Alert Details screen
     Then I assert that the latest entry in the Audit Log contains the following data on the WLM SEPA RT Alert Details screen:
@@ -1786,56 +1864,62 @@ Feature: 20 Alert Details Screen
     And I log out
 
     Examples:
-      | User Role                             | Status Before           | Status After            | Outcome             | Check Reason        | Match Type | 4-eyes |
-      | TSS L3 Sanction Investigator NO group | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L3 Sanction Investigator NO group | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
-      | TSS L3 Sanction Investigator NO group | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L3 Sanction Investigator NO group | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
-      | TSS L3 Sanction Investigator NO group | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L3 Sanction Investigator NO group | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
-      | TSS L3 Sanction Investigator NO group | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L3 Sanction Investigator NO group | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
-      | TSS L3 Fraud Investigator NO group    | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L3 Fraud Investigator NO group    | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
-      | TSS L3 Fraud Investigator NO group    | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L3 Fraud Investigator NO group    | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
-      | TSS L3 Fraud Investigator NO group    | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L3 Fraud Investigator NO group    | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
-      | TSS L3 Fraud Investigator NO group    | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L3 Fraud Investigator NO group    | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
-      | TSS L3 Sanction Trainee NO group      | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L3 Sanction Trainee NO group      | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L3 Sanction Trainee NO group      | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L3 Sanction Trainee NO group      | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L3 Fraud Trainee NO group         | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
-      | TSS L3 Fraud Trainee NO group         | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
-      | TSS L3 Fraud Trainee NO group         | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
-      | TSS L3 Fraud Trainee NO group         | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
+      | User Role                             | Status Before           | Status After            | Org Unit           | Outcome             | Check Reason        | Match Type | 4-eyes |
+      | TSS L3 Sanction Investigator NO group | L3 Pending              | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Pending              | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Review Requested     | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Review Requested     | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Advice Received      | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Advice Received      | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Information Received | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Information Received | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Pending              | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Pending              | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Review Requested     | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Review Requested     | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Advice Received      | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Advice Received      | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Information Received | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Information Received | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Sanction Trainee NO group      | L3 Pending              | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Sanction Trainee NO group      | L3 Review Requested     | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Sanction Trainee NO group      | L3 Advice Received      | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Sanction Trainee NO group      | L3 Information Received | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Fraud Trainee NO group         | L3 Pending              | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Fraud Trainee NO group         | L3 Review Requested     | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Fraud Trainee NO group         | L3 Advice Received      | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Fraud Trainee NO group         | L3 Information Received | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
 
-      | TSS L3 Sanction Investigator NO group | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L3 Sanction Investigator NO group | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | On     |
-      | TSS L3 Sanction Investigator NO group | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L3 Sanction Investigator NO group | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | On     |
-      | TSS L3 Sanction Investigator NO group | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L3 Sanction Investigator NO group | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | On     |
-      | TSS L3 Sanction Investigator NO group | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L3 Sanction Investigator NO group | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | On     |
-      | TSS L3 Fraud Investigator NO group    | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L3 Fraud Investigator NO group    | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | On     |
-      | TSS L3 Fraud Investigator NO group    | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L3 Fraud Investigator NO group    | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | On     |
-      | TSS L3 Fraud Investigator NO group    | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L3 Fraud Investigator NO group    | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | On     |
-      | TSS L3 Fraud Investigator NO group    | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L3 Fraud Investigator NO group    | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | On     |
-      | TSS L3 Sanction Trainee NO group      | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L3 Sanction Trainee NO group      | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L3 Sanction Trainee NO group      | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L3 Sanction Trainee NO group      | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L3 Fraud Trainee NO group         | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | On     |
-      | TSS L3 Fraud Trainee NO group         | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | On     |
-      | TSS L3 Fraud Trainee NO group         | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | On     |
-      | TSS L3 Fraud Trainee NO group         | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | On     |
+      | TSS L3 Sanction Investigator NO group | L3 Pending              | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L3 Sanction Investigator NO group | L3 Pending              | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | On     |
+      | TSS L3 Sanction Investigator NO group | L3 Review Requested     | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L3 Sanction Investigator NO group | L3 Review Requested     | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | On     |
+      | TSS L3 Sanction Investigator NO group | L3 Advice Received      | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L3 Sanction Investigator NO group | L3 Advice Received      | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | On     |
+      | TSS L3 Sanction Investigator NO group | L3 Information Received | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L3 Sanction Investigator NO group | L3 Information Received | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | On     |
+      | TSS L3 Fraud Investigator NO group    | L3 Pending              | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L3 Fraud Investigator NO group    | L3 Pending              | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | On     |
+      | TSS L3 Fraud Investigator NO group    | L3 Review Requested     | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L3 Fraud Investigator NO group    | L3 Review Requested     | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | On     |
+      | TSS L3 Fraud Investigator NO group    | L3 Advice Received      | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L3 Fraud Investigator NO group    | L3 Advice Received      | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | On     |
+      | TSS L3 Fraud Investigator NO group    | L3 Information Received | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L3 Fraud Investigator NO group    | L3 Information Received | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | On     |
+      | TSS L3 Sanction Trainee NO group      | L3 Pending              | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L3 Sanction Trainee NO group      | L3 Review Requested     | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L3 Sanction Trainee NO group      | L3 Advice Received      | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L3 Sanction Trainee NO group      | L3 Information Received | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L3 Fraud Trainee NO group         | L3 Pending              | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | On     |
+      | TSS L3 Fraud Trainee NO group         | L3 Review Requested     | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | On     |
+      | TSS L3 Fraud Trainee NO group         | L3 Advice Received      | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | On     |
+      | TSS L3 Fraud Trainee NO group         | L3 Information Received | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | On     |
+
+  @EBE000320-2521
+  @EBE000320-2521Regression
+    Examples:
+      | User Role                             | Status Before | Status After            | Org Unit            | Outcome             | Check Reason           |
+      | TSS L3 Sanction Investigator DK group | L3 Pending    | L3 Awaiting Information | Nordea Bank Denmark | Request Information | tss_g_sanc_ind_name_fl |
 
   @ignore
   @20-37
@@ -1863,7 +1947,7 @@ Feature: 20 Alert Details Screen
       | Created Between (From) | 01/01/2018             |
       | Alert Source           | Real Time              |
       | Type/Sub-Type          | Filtering Transactions |
-      | Organization Unit      | Nordea Bank Norway     |
+      | Organization Unit      | <Org Unit>             |
       | Check Reason           | <Check Reason>         |
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
@@ -1879,12 +1963,17 @@ Feature: 20 Alert Details Screen
     And I log out
 
     Examples:
-      | User Role                    | Status Before           | Status After            | Check Reason        | Match Type | 4-eyes |
-      | TSS L2 Investigator NO group | L2 Awaiting Information | L2 Information Received | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L2 Trainee NO group      | L2 Awaiting Information | L2 Information Received | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | User Role                    | Status Before           | Status After            | Org Unit           | Check Reason        | Match Type | 4-eyes |
+      | TSS L2 Investigator NO group | L2 Awaiting Information | L2 Information Received | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L2 Trainee NO group      | L2 Awaiting Information | L2 Information Received | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
 
-      | TSS L2 Investigator NO group | L2 Awaiting Information | L2 Information Received | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L2 Trainee NO group      | L2 Awaiting Information | L2 Information Received | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L2 Investigator NO group | L2 Awaiting Information | L2 Information Received | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L2 Trainee NO group      | L2 Awaiting Information | L2 Information Received | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+
+  @EBE000320-2521Regression
+    Examples:
+      | User Role               | Status Before           | Status After            | Check Reason         | Org Unit           |
+      | TSS L2 Trainee NO group | L2 Awaiting Information | L2 Information Received | tss_g_sanc_ship_name | Nordea Bank Norway |
 
   @ignore
   @20-38
@@ -1912,13 +2001,16 @@ Feature: 20 Alert Details Screen
       | Created Between (From) | 01/01/2018             |
       | Alert Source           | Real Time              |
       | Type/Sub-Type          | Filtering Transactions |
-      | Organization Unit      | Nordea Bank Norway     |
+      | Organization Unit      | <Org Unit>             |
       | Check Reason           | <Check Reason>         |
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I perform the "Info Received" key action on the WLM SEPA RT Alert Details screen
-    And I add a comment and save changes on the EIM Action Comment screen
+    Then I assert that following options are not displayed on the EIM Action Comment screen
+      | Stay on this alert |
+      | Get next alert     |
+    When I add a comment and save changes on the EIM Action Comment screen
     Then I assert that the alert workflow status is "<Status After>" on the WLM SEPA RT Alert Details screen
     When I open the "Audit Log" tab on the WLM SEPA RT Alert Details screen
     Then I assert that the latest entry in the Audit Log contains the following data on the WLM SEPA RT Alert Details screen:
@@ -1928,20 +2020,26 @@ Feature: 20 Alert Details Screen
     And I log out
 
     Examples:
-      | User Role                             | Status Before           | Status After            | Check Reason        | Match Type | 4-eyes |
-      | TSS L3 Sanction Investigator NO group | L3 Awaiting Information | L3 Information Received | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L3 Sanction Investigator NO group | L3 Awaiting Information | L3 Information Received | tss_g_fraud_iban    | Fraud      | Off    |
-      | TSS L3 Fraud Investigator NO group    | L3 Awaiting Information | L3 Information Received | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L3 Fraud Investigator NO group    | L3 Awaiting Information | L3 Information Received | tss_g_fraud_iban    | Fraud      | Off    |
-      | TSS L3 Sanction Trainee NO group      | L3 Awaiting Information | L3 Information Received | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L3 Fraud Trainee NO group         | L3 Awaiting Information | L3 Information Received | tss_g_fraud_iban    | Fraud      | Off    |
+      | User Role                             | Status Before           | Status After            | Org Unit           | Check Reason        | Match Type | 4-eyes |
+      | TSS L3 Sanction Investigator NO group | L3 Awaiting Information | L3 Information Received | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Awaiting Information | L3 Information Received | Nordea Bank Norway | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Awaiting Information | L3 Information Received | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Awaiting Information | L3 Information Received | Nordea Bank Norway | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Sanction Trainee NO group      | L3 Awaiting Information | L3 Information Received | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Fraud Trainee NO group         | L3 Awaiting Information | L3 Information Received | Nordea Bank Norway | tss_g_fraud_iban    | Fraud      | Off    |
 
-      | TSS L3 Sanction Investigator NO group | L3 Awaiting Information | L3 Information Received | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L3 Sanction Investigator NO group | L3 Awaiting Information | L3 Information Received | tss_g_fraud_iban    | Fraud      | On     |
-      | TSS L3 Fraud Investigator NO group    | L3 Awaiting Information | L3 Information Received | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L3 Fraud Investigator NO group    | L3 Awaiting Information | L3 Information Received | tss_g_fraud_iban    | Fraud      | On     |
-      | TSS L3 Sanction Trainee NO group      | L3 Awaiting Information | L3 Information Received | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L3 Fraud Trainee NO group         | L3 Awaiting Information | L3 Information Received | tss_g_fraud_iban    | Fraud      | On     |
+      | TSS L3 Sanction Investigator NO group | L3 Awaiting Information | L3 Information Received | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L3 Sanction Investigator NO group | L3 Awaiting Information | L3 Information Received | Nordea Bank Norway | tss_g_fraud_iban    | Fraud      | On     |
+      | TSS L3 Fraud Investigator NO group    | L3 Awaiting Information | L3 Information Received | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L3 Fraud Investigator NO group    | L3 Awaiting Information | L3 Information Received | Nordea Bank Norway | tss_g_fraud_iban    | Fraud      | On     |
+      | TSS L3 Sanction Trainee NO group      | L3 Awaiting Information | L3 Information Received | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L3 Fraud Trainee NO group         | L3 Awaiting Information | L3 Information Received | Nordea Bank Norway | tss_g_fraud_iban    | Fraud      | On     |
+
+  @EBE000320-2521
+  @EBE000320-2521Regression
+    Examples:
+      | User Role                                 | Status Before           | Status After            | Check Reason           | Org Unit           |
+      | international units investigator gb group | L3 Awaiting Information | L3 Information Received | tss_g_sanc_ind_name_fl | Nordea Bank London |
 
   @ignore
   @20-39
@@ -1969,7 +2067,7 @@ Feature: 20 Alert Details Screen
       | Created Between (From) | 01/01/2018             |
       | Alert Source           | Real Time              |
       | Type/Sub-Type          | Filtering Transactions |
-      | Organization Unit      | Nordea Bank Norway     |
+      | Organization Unit      | <Org Unit>             |
       | Check Reason           | <Check Reason>         |
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
@@ -1977,7 +2075,10 @@ Feature: 20 Alert Details Screen
     And I provide outcome "<Outcome>" for all matches
     And I confirm the review if the alert is in the Review Requested status on the WLM SEPA RT Alert Details screen
     And I perform the "Request Advice" key action on the WLM SEPA RT Alert Details screen
-    And I add a comment and select the Don't Send Email option on the EIM Action Comment screen
+    Then I assert that following options are not displayed on the EIM Action Comment screen
+      | Stay on this alert |
+      | Get next alert     |
+    When I add a comment and select the Don't Send Email option on the EIM Action Comment screen
     Then I assert that the alert workflow status is "<Status After>" on the WLM SEPA RT Alert Details screen
     When I open the "Audit Log" tab on the WLM SEPA RT Alert Details screen
     Then I assert that the latest entry in the Audit Log contains the following data on the WLM SEPA RT Alert Details screen:
@@ -1987,68 +2088,73 @@ Feature: 20 Alert Details Screen
     And I log out
 
     Examples:
-      | User Role                             | Status Before           | Status After       | Outcome        | Check Reason        | Match Type | 4-eyes |
-      | TSS L3 Sanction Investigator NO group | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L3 Sanction Investigator NO group | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | Off    |
-      | TSS L3 Sanction Investigator NO group | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L3 Sanction Investigator NO group | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | Off    |
-      | TSS L3 Sanction Investigator NO group | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L3 Sanction Investigator NO group | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | Off    |
-      | TSS L3 Sanction Investigator NO group | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L3 Sanction Investigator NO group | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | Off    |
-      | TSS L3 Sanction Investigator NO group | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L3 Sanction Investigator NO group | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | Off    |
-      | TSS L3 Fraud Investigator NO group    | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L3 Fraud Investigator NO group    | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | Off    |
-      | TSS L3 Fraud Investigator NO group    | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L3 Fraud Investigator NO group    | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | Off    |
-      | TSS L3 Fraud Investigator NO group    | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L3 Fraud Investigator NO group    | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | Off    |
-      | TSS L3 Fraud Investigator NO group    | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L3 Fraud Investigator NO group    | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | Off    |
-      | TSS L3 Fraud Investigator NO group    | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L3 Fraud Investigator NO group    | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | Off    |
-      | TSS L3 Sanction Trainee NO group      | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L3 Sanction Trainee NO group      | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L3 Sanction Trainee NO group      | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L3 Sanction Trainee NO group      | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L3 Sanction Trainee NO group      | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L3 Fraud Trainee NO group         | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | Off    |
-      | TSS L3 Fraud Trainee NO group         | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | Off    |
-      | TSS L3 Fraud Trainee NO group         | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | Off    |
-      | TSS L3 Fraud Trainee NO group         | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | Off    |
-      | TSS L3 Fraud Trainee NO group         | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | Off    |
+      | User Role                             | Status Before           | Status After       | Outcome        | Check Reason        | Org Unit           | Match Type | 4-eyes |
+      | TSS L3 Sanction Investigator NO group | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
+      | TSS L3 Sanction Trainee NO group      | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Sanction Trainee NO group      | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Sanction Trainee NO group      | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Sanction Trainee NO group      | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Sanction Trainee NO group      | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Fraud Trainee NO group         | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
+      | TSS L3 Fraud Trainee NO group         | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
+      | TSS L3 Fraud Trainee NO group         | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
+      | TSS L3 Fraud Trainee NO group         | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
+      | TSS L3 Fraud Trainee NO group         | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
 
-      | TSS L3 Sanction Investigator NO group | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L3 Sanction Investigator NO group | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | On     |
-      | TSS L3 Sanction Investigator NO group | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L3 Sanction Investigator NO group | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | On     |
-      | TSS L3 Sanction Investigator NO group | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L3 Sanction Investigator NO group | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | On     |
-      | TSS L3 Sanction Investigator NO group | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L3 Sanction Investigator NO group | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | On     |
-      | TSS L3 Sanction Investigator NO group | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L3 Sanction Investigator NO group | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | On     |
-      | TSS L3 Fraud Investigator NO group    | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L3 Fraud Investigator NO group    | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | On     |
-      | TSS L3 Fraud Investigator NO group    | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L3 Fraud Investigator NO group    | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | On     |
-      | TSS L3 Fraud Investigator NO group    | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L3 Fraud Investigator NO group    | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | On     |
-      | TSS L3 Fraud Investigator NO group    | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L3 Fraud Investigator NO group    | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | On     |
-      | TSS L3 Fraud Investigator NO group    | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L3 Fraud Investigator NO group    | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | On     |
-      | TSS L3 Sanction Trainee NO group      | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L3 Sanction Trainee NO group      | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L3 Sanction Trainee NO group      | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L3 Sanction Trainee NO group      | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L3 Sanction Trainee NO group      | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L3 Fraud Trainee NO group         | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | On     |
-      | TSS L3 Fraud Trainee NO group         | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | On     |
-      | TSS L3 Fraud Trainee NO group         | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | On     |
-      | TSS L3 Fraud Trainee NO group         | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | On     |
-      | TSS L3 Fraud Trainee NO group         | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | On     |
+      | TSS L3 Sanction Investigator NO group | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
+      | TSS L3 Sanction Investigator NO group | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
+      | TSS L3 Sanction Investigator NO group | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
+      | TSS L3 Sanction Investigator NO group | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
+      | TSS L3 Sanction Investigator NO group | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
+      | TSS L3 Sanction Investigator NO group | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
+      | TSS L3 Sanction Investigator NO group | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
+      | TSS L3 Sanction Investigator NO group | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
+      | TSS L3 Sanction Investigator NO group | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
+      | TSS L3 Sanction Investigator NO group | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
+      | TSS L3 Fraud Investigator NO group    | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
+      | TSS L3 Fraud Investigator NO group    | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
+      | TSS L3 Fraud Investigator NO group    | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
+      | TSS L3 Fraud Investigator NO group    | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
+      | TSS L3 Fraud Investigator NO group    | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
+      | TSS L3 Fraud Investigator NO group    | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
+      | TSS L3 Fraud Investigator NO group    | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
+      | TSS L3 Fraud Investigator NO group    | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
+      | TSS L3 Fraud Investigator NO group    | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
+      | TSS L3 Fraud Investigator NO group    | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
+      | TSS L3 Sanction Trainee NO group      | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
+      | TSS L3 Sanction Trainee NO group      | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
+      | TSS L3 Sanction Trainee NO group      | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
+      | TSS L3 Sanction Trainee NO group      | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
+      | TSS L3 Sanction Trainee NO group      | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
+      | TSS L3 Fraud Trainee NO group         | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
+      | TSS L3 Fraud Trainee NO group         | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
+      | TSS L3 Fraud Trainee NO group         | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
+      | TSS L3 Fraud Trainee NO group         | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
+      | TSS L3 Fraud Trainee NO group         | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
+
+  @EBE000320-2521
+    Examples:
+      | User Role                                 | Status Before | Status After       | Outcome        | Check Reason        | Org Unit             |
+      | international units investigator cn group | L3 Pending    | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Shanghai |
 
   @ignore
   @20-40
@@ -2076,13 +2182,16 @@ Feature: 20 Alert Details Screen
       | Created Between (From) | 01/01/2018             |
       | Alert Source           | Real Time              |
       | Type/Sub-Type          | Filtering Transactions |
-      | Organization Unit      | Nordea Bank Norway     |
+      | Organization Unit      | <Org Unit>             |
       | Check Reason           | <Check Reason>         |
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I perform the "Advice Received" key action on the WLM SEPA RT Alert Details screen
-    And I add a comment and save changes on the EIM Action Comment screen
+    Then I assert that following options are not displayed on the EIM Action Comment screen
+      | Stay on this alert |
+      | Get next alert     |
+    When I add a comment and save changes on the EIM Action Comment screen
     Then I assert that the alert workflow status is "<Status After>" on the WLM SEPA RT Alert Details screen
     When I open the "Audit Log" tab on the WLM SEPA RT Alert Details screen
     Then I assert that the latest entry in the Audit Log contains the following data on the WLM SEPA RT Alert Details screen:
@@ -2092,20 +2201,25 @@ Feature: 20 Alert Details Screen
     And I log out
 
     Examples:
-      | User Role                             | Status Before      | Status After       | Check Reason        | Match Type | 4-eyes |
-      | TSS L3 Sanction Investigator NO group | L3 Awaiting Advice | L3 Advice Received | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L3 Sanction Investigator NO group | L3 Awaiting Advice | L3 Advice Received | tss_g_fraud_iban    | Fraud      | Off    |
-      | TSS L3 Fraud Investigator NO group    | L3 Awaiting Advice | L3 Advice Received | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L3 Fraud Investigator NO group    | L3 Awaiting Advice | L3 Advice Received | tss_g_fraud_iban    | Fraud      | Off    |
-      | TSS L3 Sanction Trainee NO group      | L3 Awaiting Advice | L3 Advice Received | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L3 Fraud Trainee NO group         | L3 Awaiting Advice | L3 Advice Received | tss_g_fraud_iban    | Fraud      | Off    |
+      | User Role                             | Status Before      | Status After       | Check Reason        | Org Unit           | Match Type | 4-eyes |
+      | TSS L3 Sanction Investigator NO group | L3 Awaiting Advice | L3 Advice Received | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Awaiting Advice | L3 Advice Received | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Awaiting Advice | L3 Advice Received | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Awaiting Advice | L3 Advice Received | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
+      | TSS L3 Sanction Trainee NO group      | L3 Awaiting Advice | L3 Advice Received | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Fraud Trainee NO group         | L3 Awaiting Advice | L3 Advice Received | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
 
-      | TSS L3 Sanction Investigator NO group | L3 Awaiting Advice | L3 Advice Received | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L3 Sanction Investigator NO group | L3 Awaiting Advice | L3 Advice Received | tss_g_fraud_iban    | Fraud      | On     |
-      | TSS L3 Fraud Investigator NO group    | L3 Awaiting Advice | L3 Advice Received | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L3 Fraud Investigator NO group    | L3 Awaiting Advice | L3 Advice Received | tss_g_fraud_iban    | Fraud      | On     |
-      | TSS L3 Sanction Trainee NO group      | L3 Awaiting Advice | L3 Advice Received | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L3 Fraud Trainee NO group         | L3 Awaiting Advice | L3 Advice Received | tss_g_fraud_iban    | Fraud      | On     |
+      | TSS L3 Sanction Investigator NO group | L3 Awaiting Advice | L3 Advice Received | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
+      | TSS L3 Sanction Investigator NO group | L3 Awaiting Advice | L3 Advice Received | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
+      | TSS L3 Fraud Investigator NO group    | L3 Awaiting Advice | L3 Advice Received | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
+      | TSS L3 Fraud Investigator NO group    | L3 Awaiting Advice | L3 Advice Received | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
+      | TSS L3 Sanction Trainee NO group      | L3 Awaiting Advice | L3 Advice Received | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
+      | TSS L3 Fraud Trainee NO group         | L3 Awaiting Advice | L3 Advice Received | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
+
+  @EBE000320-2521
+    Examples:
+      | User Role                                 | Status Before      | Status After       | Check Reason           | Org Unit           |
+      | international units investigator gb group | L3 Awaiting Advice | L3 Advice Received | tss_g_sanc_ind_name_fl | Nordea Bank London |
 
   @ignore
   @20-41
@@ -2133,7 +2247,7 @@ Feature: 20 Alert Details Screen
       | Created Between (From) | 01/01/2018             |
       | Alert Source           | Real Time              |
       | Type/Sub-Type          | Filtering Transactions |
-      | Organization Unit      | Nordea Bank Norway     |
+      | Organization Unit      | <Org Unit>             |
       | Check Reason           | <Check Reason>         |
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
@@ -2141,7 +2255,10 @@ Feature: 20 Alert Details Screen
     And I provide outcome "<Outcome>" for all matches
     And I confirm the review if the alert is in the Review Requested status on the WLM SEPA RT Alert Details screen
     And I perform the "Cancel" key action on the WLM SEPA RT Alert Details screen
-    And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
+    Then I assert that following options are not displayed on the EIM Action Comment screen
+      | Stay on this alert |
+      | Get next alert     |
+    When I add a comment and select the Stay on this alert option on the EIM Action Comment screen
     Then I assert that the alert workflow status is "<Status After>" on the WLM SEPA RT Alert Details screen
     When I open the "Audit Log" tab on the WLM SEPA RT Alert Details screen
     Then I assert that the latest entry in the Audit Log contains the following data on the WLM SEPA RT Alert Details screen:
@@ -2151,20 +2268,25 @@ Feature: 20 Alert Details Screen
     And I log out
 
     Examples:
-      | User Role                             | Status Before           | Status After | Outcome                            | Check Reason        | Match Type | 4-eyes |
-      | TSS L3 Sanction Investigator NO group | L3 Pending              | L3 Cancelled | Sanctions: Cancel - Company Policy | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L3 Sanction Investigator NO group | L3 Review Requested     | L3 Cancelled | Sanctions: Cancel - Company Policy | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L3 Sanction Investigator NO group | L3 Awaiting Information | L3 Cancelled | Sanctions: Cancel - Company Policy | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L3 Sanction Investigator NO group | L3 Advice Received      | L3 Cancelled | Sanctions: Cancel - Company Policy | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L3 Sanction Investigator NO group | L3 Information Received | L3 Cancelled | Sanctions: Cancel - Company Policy | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L3 Fraud Investigator NO group    | L3 Pending              | L3 Cancelled | Fraud: Cancel - Fraud Concern      | tss_g_fraud_iban    | Fraud      | Off    |
-      | TSS L3 Fraud Investigator NO group    | L3 Review Requested     | L3 Cancelled | Fraud: Cancel - Fraud Concern      | tss_g_fraud_iban    | Fraud      | Off    |
-      | TSS L3 Fraud Investigator NO group    | L3 Awaiting Information | L3 Cancelled | Fraud: Cancel - Fraud Concern      | tss_g_fraud_iban    | Fraud      | Off    |
-      | TSS L3 Fraud Investigator NO group    | L3 Advice Received      | L3 Cancelled | Fraud: Cancel - Fraud Concern      | tss_g_fraud_iban    | Fraud      | Off    |
-      | TSS L3 Fraud Investigator NO group    | L3 Information Received | L3 Cancelled | Fraud: Cancel - Fraud Concern      | tss_g_fraud_iban    | Fraud      | Off    |
+      | User Role                             | Status Before           | Status After | Outcome                            | Check Reason        | Org Unit           | Match Type | 4-eyes |
+      | TSS L3 Sanction Investigator NO group | L3 Pending              | L3 Cancelled | Sanctions: Cancel - Company Policy | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Review Requested     | L3 Cancelled | Sanctions: Cancel - Company Policy | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Awaiting Information | L3 Cancelled | Sanctions: Cancel - Company Policy | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Advice Received      | L3 Cancelled | Sanctions: Cancel - Company Policy | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Information Received | L3 Cancelled | Sanctions: Cancel - Company Policy | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Pending              | L3 Cancelled | Fraud: Cancel - Fraud Concern      | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Review Requested     | L3 Cancelled | Fraud: Cancel - Fraud Concern      | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Awaiting Information | L3 Cancelled | Fraud: Cancel - Fraud Concern      | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Advice Received      | L3 Cancelled | Fraud: Cancel - Fraud Concern      | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Information Received | L3 Cancelled | Fraud: Cancel - Fraud Concern      | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
 
-      | TSS L3 Sanction Investigator NO group | L3 Review Requested     | L3 Cancelled | Sanctions: Cancel - Company Policy | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L3 Fraud Investigator NO group    | L3 Review Requested     | L3 Cancelled | Fraud: Cancel - Fraud Concern      | tss_g_fraud_iban    | Fraud      | On     |
+      | TSS L3 Sanction Investigator NO group | L3 Review Requested     | L3 Cancelled | Sanctions: Cancel - Company Policy | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
+      | TSS L3 Fraud Investigator NO group    | L3 Review Requested     | L3 Cancelled | Fraud: Cancel - Fraud Concern      | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
+
+  @EBE000320-2521
+    Examples:
+      | User Role                                 | Status Before | Status After | Outcome | Check Reason     | Org Unit             |
+      | international units investigator cn group | L3 Pending    | L3 Cancelled | Cancel  | tss_g_fraud_iban | Nordea Bank Shanghai |
 
   @ignore
   @20-42
@@ -2192,7 +2314,7 @@ Feature: 20 Alert Details Screen
       | Created Between (From) | 01/01/2018             |
       | Alert Source           | Real Time              |
       | Type/Sub-Type          | Filtering Transactions |
-      | Organization Unit      | Nordea Bank Norway     |
+      | Organization Unit      | <Org Unit>             |
       | Check Reason           | <Check Reason>         |
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
@@ -2200,7 +2322,10 @@ Feature: 20 Alert Details Screen
     And I provide outcome "<Outcome>" for all matches
     And I confirm the review if the alert is in the Review Requested status on the WLM SEPA RT Alert Details screen
     And I perform the "Freeze" key action on the WLM SEPA RT Alert Details screen
-    And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
+    Then I assert that following options are not displayed on the EIM Action Comment screen
+      | Stay on this alert |
+      | Get next alert     |
+    When I add a comment and select the Stay on this alert option on the EIM Action Comment screen
     Then I assert that the alert workflow status is "<Status After>" on the WLM SEPA RT Alert Details screen
     When I open the "Audit Log" tab on the WLM SEPA RT Alert Details screen
     Then I assert that the latest entry in the Audit Log contains the following data on the WLM SEPA RT Alert Details screen:
@@ -2210,14 +2335,19 @@ Feature: 20 Alert Details Screen
     And I log out
 
     Examples:
-      | User Role                             | Status Before           | Status After | Outcome           | Check Reason        | Match Type | 4-eyes |
-      | TSS L3 Sanction Investigator NO group | L3 Pending              | L3 Frozen    | Sanctions: Freeze | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L3 Sanction Investigator NO group | L3 Review Requested     | L3 Frozen    | Sanctions: Freeze | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L3 Sanction Investigator NO group | L3 Awaiting Information | L3 Frozen    | Sanctions: Freeze | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L3 Sanction Investigator NO group | L3 Advice Received      | L3 Frozen    | Sanctions: Freeze | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L3 Sanction Investigator NO group | L3 Information Received | L3 Frozen    | Sanctions: Freeze | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | User Role                             | Status Before           | Status After | Outcome           | Check Reason        | Org Unit           | Match Type | 4-eyes |
+      | TSS L3 Sanction Investigator NO group | L3 Pending              | L3 Frozen    | Sanctions: Freeze | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Review Requested     | L3 Frozen    | Sanctions: Freeze | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Awaiting Information | L3 Frozen    | Sanctions: Freeze | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Advice Received      | L3 Frozen    | Sanctions: Freeze | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Information Received | L3 Frozen    | Sanctions: Freeze | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
 
-      | TSS L3 Sanction Investigator NO group | L3 Review Requested     | L3 Frozen    | Sanctions: Freeze | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L3 Sanction Investigator NO group | L3 Review Requested     | L3 Frozen    | Sanctions: Freeze | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
+
+  @EBE000320-2521
+    Examples:
+      | User Role                                 | Status Before | Status After | Outcome           | Check Reason           | Org Unit           |
+      | international units investigator gb group | L3 Pending    | L3 Frozen    | Sanctions: Freeze | tss_g_sanc_ind_name_fl | Nordea Bank London |
 
   @ignore
   @20-43
@@ -2245,7 +2375,7 @@ Feature: 20 Alert Details Screen
       | Created Between (From) | 01/01/2018             |
       | Alert Source           | Real Time              |
       | Type/Sub-Type          | Filtering Transactions |
-      | Organization Unit      | Nordea Bank Norway     |
+      | Organization Unit      | <Org Unit>             |
       | Check Reason           | <Check Reason>         |
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
@@ -2253,7 +2383,10 @@ Feature: 20 Alert Details Screen
     And I provide outcome "<Outcome>" for all matches
     And I confirm the review if the alert is in the Review Requested status on the WLM SEPA RT Alert Details screen
     And I perform the "Seize" key action on the WLM SEPA RT Alert Details screen
-    And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
+    Then I assert that following options are not displayed on the EIM Action Comment screen
+      | Stay on this alert |
+      | Get next alert     |
+    When I add a comment and select the Stay on this alert option on the EIM Action Comment screen
     Then I assert that the alert workflow status is "<Status After>" on the WLM SEPA RT Alert Details screen
     When I open the "Audit Log" tab on the WLM SEPA RT Alert Details screen
     Then I assert that the latest entry in the Audit Log contains the following data on the WLM SEPA RT Alert Details screen:
@@ -2263,14 +2396,19 @@ Feature: 20 Alert Details Screen
     And I log out
 
     Examples:
-      | User Role                          | Status Before           | Status After | Outcome      | Check Reason     | Match Type | 4-eyes |
-      | TSS L3 Fraud Investigator NO group | L3 Pending              | L3 Seized    | Fraud: Seize | tss_g_fraud_iban | Fraud      | Off    |
-      | TSS L3 Fraud Investigator NO group | L3 Review Requested     | L3 Seized    | Fraud: Seize | tss_g_fraud_iban | Fraud      | Off    |
-      | TSS L3 Fraud Investigator NO group | L3 Awaiting Information | L3 Seized    | Fraud: Seize | tss_g_fraud_iban | Fraud      | Off    |
-      | TSS L3 Fraud Investigator NO group | L3 Advice Received      | L3 Seized    | Fraud: Seize | tss_g_fraud_iban | Fraud      | Off    |
-      | TSS L3 Fraud Investigator NO group | L3 Information Received | L3 Seized    | Fraud: Seize | tss_g_fraud_iban | Fraud      | Off    |
+      | User Role                          | Status Before           | Status After | Org Unit           | Outcome      | Check Reason     | Match Type | 4-eyes |
+      | TSS L3 Fraud Investigator NO group | L3 Pending              | L3 Seized    | Nordea Bank Norway | Fraud: Seize | tss_g_fraud_iban | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group | L3 Review Requested     | L3 Seized    | Nordea Bank Norway | Fraud: Seize | tss_g_fraud_iban | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group | L3 Awaiting Information | L3 Seized    | Nordea Bank Norway | Fraud: Seize | tss_g_fraud_iban | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group | L3 Advice Received      | L3 Seized    | Nordea Bank Norway | Fraud: Seize | tss_g_fraud_iban | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group | L3 Information Received | L3 Seized    | Nordea Bank Norway | Fraud: Seize | tss_g_fraud_iban | Fraud      | Off    |
 
-      | TSS L3 Fraud Investigator NO group | L3 Review Requested     | L3 Seized    | Fraud: Seize | tss_g_fraud_iban | Fraud      | On     |
+      | TSS L3 Fraud Investigator NO group | L3 Review Requested     | L3 Seized    | Nordea Bank Norway | Fraud: Seize | tss_g_fraud_iban | Fraud      | On     |
+
+  @EBE000320-2521
+    Examples:
+      | User Role                                 | Status Before | Status After | Outcome      | Org Unit             | Check Reason     |
+      | international units investigator cn group | L3 Pending    | L3 Seized    | Fraud: Seize | Nordea Bank Shanghai | tss_g_fraud_iban |
 
   @ignore
   @20-44
@@ -2407,6 +2545,8 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
+  @EBE000320-1823
+  @EBE000320-1619
     Examples:
       | User Role                             | Action  | Status Before           | Check Reason        | 4-eyes |
       | TSS L3 Sanction Trainee NO group      | Release | L3 Pending              | tss_g_sanc_ent_bic6 | Off    |
@@ -3673,6 +3813,154 @@ Feature: 20 Alert Details Screen
       | L3 Information Received | VALID_L3-IR_FRAUD-1_NO_01 |
       | L3 Pending              | VALID_L3-P_FRAUD-1_NO_01  |
       | L3 Review Requested     | VALID_L3-RR_FRAUD-1_NO_01 |
+
+  @ignore
+  @20-69
+  @P2
+  @WLM
+  @Sepa
+  @Permissions
+  @TssLevel3
+  @Workflows
+  @WorkflowLevel3
+  @Positive
+  @ChangingStatus
+  @EBE000320-1620
+  Scenario Outline: 20-69 Verify that a user with the <User Role> role can perform the <Action> action on WLM alerts (<Status Before> -> <Status After>, <Detection Check>)
+    When I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                  |
+      | Created Between (From) | 01/01/2018             |
+      | Type/Sub-Type          | Filtering Transactions |
+      | Data Source            | SWIFT_MX               |
+      | Alert Source           | Real Time              |
+      | Active/Inactive        | Active                 |
+      | Status                 | <Status Before>        |
+    And I filter results by "Detection Check" column with "<Detection Check>" value
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I provide outcome "<Outcome>" for all matches
+    And I perform the "<Action>" key action on the WLM SEPA RT Alert Details screen
+    And I add a comment and select the Don't Send Email option on the EIM Action Comment screen
+    Then I assert that the alert workflow status is "<Status After>" on the WLM SEPA RT Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | User Role                            | Detection Check | Status Before           | Action                          | Status After            | Outcome             |
+      | L3 Investigator Nordea Bank London   | sanction        | L3 Pending              | Request Transaction Information | L3 Awaiting Information | Request Information |
+      | L3 Investigator Nordea Bank London   | sanction        | L3 Pending              | Cancel                          | L3 Cancelled            | Cancel              |
+      | L3 Investigator Nordea Bank London   | sanction        | L3 Pending              | Freeze                          | L3 Frozen               | Freeze              |
+      | L3 Investigator Nordea Bank London   | sanction        | L3 Awaiting Advice      | Advice Received                 | L3 Advice Received      | Request Advice      |
+      | L3 Investigator Nordea Bank London   | fraud           | L3 Pending              | Request Review                  | L3 Review Requested     | Cancel              |
+      | L3 Investigator Nordea Bank London   | fraud           | L3 Pending              | Request Advice                  | L3 Awaiting Advice      | Request Advice      |
+      | L3 Investigator Nordea Bank London   | fraud           | L3 Pending              | Release                         | L3 Released             | Pass                |
+      | L3 Investigator Nordea Bank London   | fraud           | L3 Pending              | Seize                           | L3 Seized               | Seize               |
+      | L3 Investigator Nordea Bank London   | fraud           | L3 Awaiting Information | Info Received                   | L3 Information Received | Request Information |
+
+      | L3 Investigator Nordea Bank Shanghai | sanction        | L3 Pending              | Freeze                          | L3 Frozen               | Freeze              |
+      | L3 Investigator Nordea Bank Shanghai | sanction        | L3 Pending              | Request Review                  | L3 Review Requested     | Cancel              |
+      | L3 Investigator Nordea Bank Shanghai | sanction        | L3 Pending              | Request Advice                  | L3 Awaiting Advice      | Request Advice      |
+      | L3 Investigator Nordea Bank Shanghai | sanction        | L3 Pending              | Release                         | L3 Released             | Pass                |
+      | L3 Investigator Nordea Bank Shanghai | sanction        | L3 Awaiting Information | Info Received                   | L3 Information Received | Request Information |
+      | L3 Investigator Nordea Bank Shanghai | fraud           | L3 Awaiting Advice      | Advice Received                 | L3 Advice Received      | Request Advice      |
+      | L3 Investigator Nordea Bank Shanghai | fraud           | L3 Pending              | Seize                           | L3 Seized               | Seize               |
+      | L3 Investigator Nordea Bank Shanghai | fraud           | L3 Pending              | Request Transaction Information | L3 Awaiting Information | Request Information |
+      | L3 Investigator Nordea Bank Shanghai | fraud           | L3 Pending              | Cancel                          | L3 Cancelled            | Cancel              |
+
+  @ignore
+  @20-70
+  @P2
+  @WLM
+  @Sepa
+  @Permissions
+  @TssLevel3
+  @Workflows
+  @WorkflowLevel3
+  @Positive
+  @ChangingStatus
+  @EBE000320-1620
+  Scenario Outline: 20-70 Verify that a user with the <User Role> role can perform the Confirm Review action on level 3 alert
+    When I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                  |
+      | Created Between (From) | 01/01/2018             |
+      | Type/Sub-Type          | Filtering Transactions |
+      | Data Source            | SWIFT_MX               |
+      | Active/Inactive        | Active                 |
+      | Status                 | L3 Review Requested    |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I confirm the review if the alert is in the Review Requested status on the WLM SEPA RT Alert Details screen
+    Then I assert that the alert workflow status is "L3 Review Requested" on the WLM SEPA RT Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | User Role                            |
+      | L3 Investigator Nordea Bank London   |
+      | L3 Investigator Nordea Bank Shanghai |
+
+  @ignore
+  @20-71
+  @P2
+  @WLM
+  @Sepa
+  @Permissions
+  @TssLevel3
+  @Workflows
+  @WorkflowLevel3
+  @Positive
+  @ChangingStatus
+  @InternationalOrgUnits
+  @EBE000320-1620
+  Scenario Outline: 20-71 Verify that new alerts from International Units are always set to status L3 Pending
+    When I open NetReveal Environment
+    And I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Watchlist Manager->Single Lookup"
+    And I change Data Source to "SWIFT_MX" on Single Lookup screen
+    And I provide following values to Datasource fields section on Single Lookup screen
+      | organisation | <Organization Unit> |
+      | <DS Field>   | <DS Value>          |
+    And I process values with storing alerts on Single Lookup screen
+    Then I assert that I do not see any error or warning message
+    And I assert that at least one alert was created on Single Lookup screen
+    When I store ID of the "1" st/nd/rd/th created alert on Single Lookup screen
+    Then I assert that alert with already stored ID is in status "L3 Pending" in the database
+    When I am on Main Menu
+    And I log out
+    And I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value               |
+      | Created Between (From) | 01/01/2018          |
+      | Data Source            | SWIFT_MX            |
+      | Active/Inactive        | Active              |
+      | Organization Unit      | <Organization Unit> |
+    And I filter the search results by stored alert ID on All Alerts screen
+    And I open alert in the "1" row on by clicking on its ID on All Alerts screen
+    Then I assert that match outcomes are empty on WLM SEPA Alert Details screen
+    And I assert that audit log contains entry with following data on WLM SEPA Alert Details Screen
+      | Comment                              | Performed By   | From Status | To Status  | Reason   |
+      | 'Automatic escalation to L3 Pending' | admin lastname | L1 New      | L3 Pending | Escalate |
+    And I assert that alerts from following Units are available only in 'L3' statuses in the database
+      | <Organization Unit> |
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | User Role                            | Organization Unit    | DS Field         | DS Value          |
+      | L3 Investigator Nordea Bank London   | Nordea Bank London   | debtor_name      | Robert Mugabe     |
+      | L3 Trainee Nordea Bank London        | Nordea Bank London   | creditor_account | US991111200000001 |
+      | L3 Investigator Nordea Bank Shanghai | Nordea Bank Shanghai | debtor_name      | Robert Mugabe     |
+      | L3 Trainee Nordea Bank Shanghai      | Nordea Bank Shanghai | creditor_account | US991111200000001 |
 
   @ignore
   @20-72

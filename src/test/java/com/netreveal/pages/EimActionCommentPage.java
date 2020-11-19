@@ -92,6 +92,7 @@ public class EimActionCommentPage extends CommonNetRevealPage<EimActionCommentPa
     }
 
     public boolean isActionLabelVisible(String labelName) {
+        waits.waitForElementVisibility(commentField);
         return utils.isElementPresent(By.xpath("//label[contains(text(),'" + labelName + "')]"));
     }
 
