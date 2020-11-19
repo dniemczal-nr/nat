@@ -20,5 +20,5 @@ Feature:  Permissions - 070 - Case - Assign (Single Action)
     Then I assert that Case status is assigned to "<actionUser>" on Case Details Page
 
     Examples:
-      | user  | actionUser |
-      | admin | admin2 admin2|
+      | user  | actionUser  |
+      | admin | System User |

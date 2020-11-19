@@ -18,6 +18,9 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     @FindBy(xpath = "//a[contains(@id,'SearchOtherAttributes')]")
     private WebElement supplementaryAttributesLabel;
 
+    @FindBy(xpath = "//div[contains(text(), 'locked')]")
+    private WebElement lockedWarning;
+
     @FindBy(xpath = "//select[contains(@id,'STATUS_ID')]")
     private WebElement caseStatus;
 
@@ -33,7 +36,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     @FindBy(xpath = "//a[contains(text(),'Assign to me')]")
     private WebElement assignToMe;
 
-    @FindBy(xpath = "(//td[contains(@class,'CASE_NAME')]/a)[1]")
+    @FindBy(xpath = "(//td[contains(@class,'CASE_NAME')][not(preceding-sibling::td[@class=' ROW_LOCK']/img)]/a)[1]")
     private WebElement firstAvailableCase;
 
     @FindBy(xpath = "(//td[contains(@class,'CASE_NAME')]/a)[2]")
@@ -45,7 +48,8 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     @FindBy(xpath = "//input[contains(@id,'SearchAssignedTo')]")
     private WebElement assignToTextArea;
 
-    @FindBy(xpath = "(//td[contains(@class,'check')][input[contains(@type,'checkbox')]])[1]")
+    @FindBy(xpath = "(//td[contains(@class,'check')][input[contains(@type,'checkbox')]]"
+            + "[not(following-sibling::td[@class=' ROW_LOCK']/img)])[1]")
     private WebElement firstAvailableCheckbox;
 
     @FindBy(xpath = "//span[contains(@id,'AddToMinorGroup')]/img")
@@ -116,6 +120,9 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
 
     @FindBy(xpath = "//textarea[contains(@name,'MESSAGE_BODY')]")
     private WebElement messageBodyField;
+
+    @FindBy(xpath = "//a[contains(@id,'back')]")
+    private WebElement backButton;
 
     public void openSupplementaryAttributesSection() {
         supplementaryAttributesLabel.click();
@@ -283,15 +290,23 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     }
 
     public void selectFirstNotLockedCase() {
-        By firstNotLockedCase = By.xpath("(//table[contains(@id, 'ListCaseSearchResults')]//tbody//tr[not(.//img)]"
-                + "//td[contains(concat(' ',normalize-space(@class),' '),'CASE_NAME')]/a)[1]");
-        By firstCase = By.xpath("(//td[contains(concat(' ',normalize-space(@class),' '),"
-                + "'CASE_NAME')]/a)[1]");
-        waits.waitForElementToBeClickable(firstCase);
-        while (!utils.isElementPresent(firstNotLockedCase)) {
-            waits.waitForElementToBeClickableAndClick(nextResultPage);
+        boolean found = false;
+        while (!found) {
+            By firstNotLockedCase = By.xpath("(//table[contains(@id, 'ListCaseSearchResults')]//tbody//tr[not(.//img)]"
+                    + "//td[contains(concat(' ',normalize-space(@class),' '),'CASE_NAME')]/a)[1]");
+            By firstCase = By.xpath("(//td[contains(concat(' ',normalize-space(@class),' '),"
+                    + "'CASE_NAME')]/a)[1]");
+            waits.waitForElementToBeClickable(firstCase);
+            while (!utils.isElementPresent(firstNotLockedCase)) {
+                waits.waitForElementToBeClickableAndClick(nextResultPage);
+            }
+            waits.waitForElementToBeClickableAndClick(firstNotLockedCase);
+            if (utils.isElementPresent(lockedWarning)) {
+                backButton.click();
+            } else {
+                found = true;
+            }
         }
-        waits.waitForElementToBeClickableAndClick(firstNotLockedCase);
     }
 
     public void clickAssignIcon() {

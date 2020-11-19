@@ -34,5 +34,5 @@ Feature:  Permissions - 178 - Tasks - Update
     Then I assert that first Overdue task description contains text entered during updating on Overdue Tasks Page
 
     Examples:
-      | user  | actionUser |
-      | admin | admin2 admin2|
+      | user  | actionUser  |
+      | admin | System User |

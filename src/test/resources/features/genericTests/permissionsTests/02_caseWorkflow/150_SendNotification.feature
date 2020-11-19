@@ -21,4 +21,4 @@ Feature: Permissions - 150 - Case - Send Notification
 
     Examples:
       | user  | massActionUser |
-      | admin | admin2 admin2|
+      | admin | System User    |
