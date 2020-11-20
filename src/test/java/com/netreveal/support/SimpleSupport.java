@@ -441,9 +441,9 @@ public class SimpleSupport {
         return calendar.getTime();
     }
 
-    public Date dateTodayAfterMonths(int months) {
+    public Date dateTodayAfterDays(int days) {
         Calendar calendar = Calendar.getInstance();
-        calendar.add(Calendar.MONTH, months);
+        calendar.add(Calendar.DATE, days);
         return calendar.getTime();
     }
 
