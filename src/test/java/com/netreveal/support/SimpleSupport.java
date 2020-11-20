@@ -16,6 +16,7 @@ public class SimpleSupport {
 
     private AllAlerts allAlerts;
     private AllCases allCases;
+    private AllHistoricalAmlAlerts allHistoricalAmlAlerts;
     private AllMinorGroups allMinorGroups;
     private BatchProcessing batchProcessing;
     private CaseAuditLog caseAuditLog;
@@ -541,5 +542,18 @@ public class SimpleSupport {
 
     public TransactionWorklist getTransactionWorklist() {
         return transactionWorklist;
+    }
+
+    public AllHistoricalAmlAlerts getAllHistoricalAmlAlerts() {
+        return allHistoricalAmlAlerts;
+    }
+
+    public void setAllHistoricalAmlAlerts(List<Map<String, String>> list) {
+        allHistoricalAmlAlerts = new AllHistoricalAmlAlerts();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            allHistoricalAmlAlerts.setValues(field, value);
+        }
     }
 }
