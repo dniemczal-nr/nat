@@ -5,10 +5,16 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
+import java.util.List;
+import java.util.stream.Collectors;
+
 public class GroupsPage extends CommonNetRevealPage<GroupsPage> {
 
     @FindBy(xpath = "//table[contains(@id, 'interactiveListTable')]")
     private WebElement groupsTable;
+
+    @FindBy(xpath = "//table[contains(@id, 'interactiveListTable')]//tbody")
+    private WebElement groupsTableBody;
 
     @FindBy(xpath = "//input[contains(@id, 'GroupName')]")
     private WebElement groupNameTextbox;
@@ -31,5 +37,13 @@ public class GroupsPage extends CommonNetRevealPage<GroupsPage> {
         utils.fillTextField(groupNameTextbox, groupName);
         utils.waitForTableProcessingToFinish();
         groupsTable.findElement(By.xpath("//td[contains(@class, 'NAME')]/a[text()='" + groupName + "']")).click();
+    }
+
+    public List<String> getListOfNamesOfAvailableGroups() {
+        waits.waitForElementVisibility(groupsTable);
+        utils.waitForTableProcessingToFinish();
+        waits.waitForElementVisibility(groupsTableBody);
+        return groupsTable.findElements(By.xpath(".//tr/td[contains(@class,'NAME')]/a"))
+                .stream().map(WebElement::getText).collect(Collectors.toList());
     }
 }

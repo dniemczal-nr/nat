@@ -178,7 +178,21 @@ public class AlertDetailsAmlManualPage extends AlertDetailsPage<AlertDetailsAmlM
     }
 
     @Override
-    public void openTab(String tabName) {
+    public void pickWatchlistEntry(int rowNumber) {
+    }
+
+    @Override
+    public void setOutcome(String outcome, String comment) {
+    }
+
+    @Override
+    public String getCompleteSwiftMessage() {
+        return null;
+    }
+
+    @Override
+    public int getNumberOfMatches() {
+        return 0;
     }
 
     @Override

@@ -9,6 +9,7 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.FindBys;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> {
     @FindBy(xpath = "//span[contains(@id,'EIM__AlertsList_AddNote_Popup')]")
@@ -153,7 +154,7 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
     @FindBy(xpath = "//a[contains(@id, 'SupplementaryAttr')]")
     private WebElement supplementaryAttributesLabel;
 
-    @FindBy(xpath = "//select[contains(@id, 'AlertsSearch__DOMAIN_ID')]")
+    @FindBy(xpath = "//select[contains(@id, 'DOMAIN')]")
     private WebElement typeSubTypeDropDown;
 
     @FindBy(xpath = "//span[contains(@id, 'EIM_buttonSection_14_context_alertEIM_Toolbar_Item_ContextSwitch_Alert')]")
@@ -176,7 +177,7 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
 
     public void changeView(String viewName) {
         waits.waitForElementVisibility(alertsTable);
-        if (utils.isElementPresent(viewButton) && !getActualViewName().contains(viewName)) {
+        if (utils.isElementPresent(viewButton) && !getActualViewName().equals("View: " + viewName)) {
             showPossibleViewsButton.click();
             switch (viewName) {
                 case "Generic":
@@ -490,5 +491,36 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
         utils.waitForTableProcessingToFinish();
         waits.waitForElementVisibility(alertsTable);
         return utils.isElementPresent(By.xpath("//tr[1]/td[contains(@class, 'ALERT_IDENTIFIER')]/a"));
+    }
+
+    public List<String> getDataSourceDropdownOptions() {
+        utils.maximiseSection("Search My Alerts");
+        openSupplementaryAttributesSection();
+        waits.waitForElementVisibility(dataSourceDropDownWlm);
+        return utils.getDropdownOptionsAsStrings(dataSourceDropDownWlm, (option) -> !option.isEmpty());
+    }
+
+    public List<String> getDropdownOptions(String dropdown) {
+        openSupplementaryAttributesSection();
+        switch (dropdown.toLowerCase()) {
+            case "organization unit":
+            case "organisation unit":
+                waits.waitForElementVisibility(organizationUnitDropdown);
+                return utils.getDropdownOptionsAsStrings(organizationUnitDropdown, (option) -> !option.isEmpty());
+            case "status filtering column":
+                utils.waitForTableProcessingToFinish();
+                By filteringStatusDropdownExpander = By.xpath("//input[@title = 'Status']/parent::span/button/span[1]");
+                waits.waitForElementToBeClickableAndClick(filteringStatusDropdownExpander);
+                By xpath = By.xpath("//input[@title = 'Status']/parent::span/ul/li/a");
+                List<WebElement> webElements = driver.findElements(xpath);
+                return webElements.stream().map(WebElement::getText).collect(Collectors.toList());
+            default:
+                System.out.println("\n");
+                System.out.println("\n");
+                System.out.println(
+                        "[ERROR getDropdownOptions()] "
+                                + "Incorrect dropdown or dropdown is not supported yet in the switch case statement");
+                return null;
+        }
     }
 }

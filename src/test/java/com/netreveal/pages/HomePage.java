@@ -75,8 +75,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     public int getAmountOfListedNotificationsWithDescription(String text) {
         utils.waitForTableProcessingToFinish();
         waits.waitForElementVisibility(firstLinkFromNotificationsTableOrNoRowsFoundMessage);
-        By xpath = By.xpath("//table[contains(@id, 'CombinedNotificationSection')]//tr[not(contains(@class, 'Header'))]"
-                + "//a[contains(text(), '" + text + "')]");
+        By xpath = By.xpath("//a[contains(text(), '" + text + "')]");
         List<WebElement> listedNotifications = driver.findElements(xpath);
         return listedNotifications.size();
     }

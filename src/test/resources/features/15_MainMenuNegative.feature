@@ -408,18 +408,6 @@ Feature: 15 Main Menu Negative
       | AML Scenario Manager                   | My Work->My Alerts     |
       | AML Scenario Manager                   | My Work->My Cases      |
 
-  @EBE000320-1908
-    Examples:
-      | User Role             | Menu Item                        |
-      | AML Quality Assurance | My Work->My Cases->Create Case   |
-      | AML Quality Assurance | My Work->My Alerts->Create Alert |
-
-  @EBE000320-1914
-    Examples:
-      | User Role     | Menu Item                        |
-      | AML Read-Only | My Work->My Cases->Create Case   |
-      | AML Read-Only | My Work->My Alerts->Create Alert |
-
   @SEPAL1Investigator
   @EBE000320-1630
     Examples:
@@ -594,6 +582,7 @@ Feature: 15 Main Menu Negative
 
   @SEPAL1Supervisor
   @EBE000320-1652
+  @EBE000320-2287Regression
     Examples:
       | User Role                  | Menu Item                                                  |
       | TSS L1 Supervisor DK group | Back Office                                                |
@@ -837,6 +826,7 @@ Feature: 15 Main Menu Negative
 
   @SEPAL2Supervisor
   @EBE000320-1652
+  @EBE000320-2287Regression
     Examples:
       | User Role                  | Menu Item                                                  |
       | TSS L2 Supervisor DK group | Back Office                                                |
@@ -1217,6 +1207,7 @@ Feature: 15 Main Menu Negative
 
   @SEPAL3Supervisor
   @EBE000320-1652
+  @EBE000320-2287Regression
     Examples:
       | User Role                  | Menu Item                                                  |
       | TSS L3 Supervisor DK group | Back Office                                                |
@@ -1270,6 +1261,7 @@ Feature: 15 Main Menu Negative
       | TSS L3 Supervisor DK group | Administration->Batch Process Monitor                      |
 
   @WLMManualScreening
+  @EBE000320-2389Regression
   @EBE000320-1630
     Examples:
       | User Role            | Menu Item                                  |
@@ -1296,6 +1288,7 @@ Feature: 15 Main Menu Negative
       | WLM Manual Screening | Watchlist Manager->Email Admin Table       |
 
   @WatchlistAdministrator
+  @EBE000320-2389Regression
   @EBE000320-1630
     Examples:
       | User Role               | Menu Item                                                               |
@@ -1338,6 +1331,7 @@ Feature: 15 Main Menu Negative
 
   @MatchExclusionAdministrator
   @EBE000320-1630
+  @EBE000320-2389Regression
     Examples:
       | User Role                     | Menu Item                                                        |
       | Match Exclusion Administrator | My Work                                                          |
@@ -1374,6 +1368,7 @@ Feature: 15 Main Menu Negative
 
   @WLMScreeningAdministrator
   @EBE000320-1630
+  @EBE000320-2389Regression
     Examples:
       | User Role                   | Menu Item                                                               |
       | WLM Screening Administrator | My Work                                                                 |
@@ -1402,6 +1397,7 @@ Feature: 15 Main Menu Negative
 
   @WLMAlertInvestigationAdministrator
   @EBE000320-1630
+  @EBE000320-2389Regression
     Examples:
       | User Role                             | Menu Item                                                |
       | WLM Alert Investigation Administrator | My Work                                                  |
@@ -1544,3 +1540,77 @@ Feature: 15 Main Menu Negative
       | International Units Investigator GB group | Administration->System                               |
       | International Units Investigator GB group | Administration->Config Management                    |
       | International Units Investigator GB group | Administration->Batch Process Monitor                |
+
+  @EBE000320-2287
+  @EBE000320-2287UC4
+  @WLMReportingGB
+    Examples:
+      | User Role              | Menu Item                                  |
+      | WLM Reporting GB group | My Work                                    |
+      | WLM Reporting GB group | Group Work                                 |
+      | WLM Reporting GB group | Back Office                                |
+      | WLM Reporting GB group | Dashboards                                 |
+      | WLM Reporting GB group | Administration                             |
+      | WLM Reporting GB group | Application Builder                        |
+      | WLM Reporting GB group | Workflow Configurator                      |
+      | WLM Reporting GB group | Watchlist Manager                          |
+      | WLM Reporting GB group | Scenario Manager                           |
+      | WLM Reporting GB group | Scenario Manager - AML Suspicious Activity |
+      | WLM Reporting GB group | Scenario Manager - CDD                     |
+      | WLM Reporting GB group | Scenario Manager - Correspondent Banking   |
+      | WLM Reporting GB group | Services Manager                           |
+      | WLM Reporting GB group | Command And Control->Configuration         |
+      | WLM Reporting GB group | Command And Control->Export Configuration  |
+      | WLM Reporting GB group | Command And Control->Import Configuration  |
+      | WLM Reporting GB group | Command And Control->Reload Configuration  |
+      | WLM Reporting GB group | Command And Control->Metric Jobs           |
+      | WLM Reporting GB group | Optimization                               |
+      | WLM Reporting GB group | Performance procedures                     |
+
+  @EBE000320-2287
+  @EBE000320-2287UC4
+  @WLMReportingAdministrationNordeaGroup
+    Examples:
+      | User Role                                 | Menu Item                                  |
+      | WLM Reporting Administration Nordea Group | My Work                                    |
+      | WLM Reporting Administration Nordea Group | Group Work                                 |
+      | WLM Reporting Administration Nordea Group | Back Office                                |
+      | WLM Reporting Administration Nordea Group | Dashboards                                 |
+      | WLM Reporting Administration Nordea Group | Administration                             |
+      | WLM Reporting Administration Nordea Group | Application Builder                        |
+      | WLM Reporting Administration Nordea Group | Workflow Configurator                      |
+      | WLM Reporting Administration Nordea Group | Watchlist Manager                          |
+      | WLM Reporting Administration Nordea Group | Scenario Manager                           |
+      | WLM Reporting Administration Nordea Group | Scenario Manager - AML Suspicious Activity |
+      | WLM Reporting Administration Nordea Group | Scenario Manager - CDD                     |
+      | WLM Reporting Administration Nordea Group | Scenario Manager - Correspondent Banking   |
+      | WLM Reporting Administration Nordea Group | Services Manager                           |
+      | WLM Reporting Administration Nordea Group | Optimization                               |
+      | WLM Reporting Administration Nordea Group | Performance procedures                     |
+
+  @EBE000320-2287
+  @EBE000320-2287UC4
+  @WLMReportingAdministrationNordicGroup
+    Examples:
+      | User Role                                 | Menu Item                                  |
+      | WLM Reporting Administration Nordic Group | My Work                                    |
+      | WLM Reporting Administration Nordic Group | Group Work                                 |
+      | WLM Reporting Administration Nordic Group | Back Office                                |
+      | WLM Reporting Administration Nordic Group | Dashboards                                 |
+      | WLM Reporting Administration Nordic Group | Administration                             |
+      | WLM Reporting Administration Nordic Group | Application Builder                        |
+      | WLM Reporting Administration Nordic Group | Workflow Configurator                      |
+      | WLM Reporting Administration Nordic Group | Watchlist Manager                          |
+      | WLM Reporting Administration Nordic Group | Scenario Manager                           |
+      | WLM Reporting Administration Nordic Group | Scenario Manager - AML Suspicious Activity |
+      | WLM Reporting Administration Nordic Group | Scenario Manager - CDD                     |
+      | WLM Reporting Administration Nordic Group | Scenario Manager - Correspondent Banking   |
+      | WLM Reporting Administration Nordic Group | Services Manager                           |
+      | WLM Reporting Administration Nordic Group | Optimization                               |
+      | WLM Reporting Administration Nordic Group | Performance procedures                     |
+
+  @EBE000320-2873
+  @CPL
+    Examples:
+      | User Role         | Menu Item                             |
+      | CPL Administrator | Watchlist Manager->Add Payment to CPL |

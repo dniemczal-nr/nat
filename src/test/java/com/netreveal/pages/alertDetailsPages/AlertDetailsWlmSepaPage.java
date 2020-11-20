@@ -1,26 +1,50 @@
 package com.netreveal.pages.alertDetailsPages;
 
+import com.netreveal.support.Utils;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSepaPage> {
+    @FindBy(xpath = "(//div[contains(@id, 'AllMatches')]//table/tbody)[1]")
+    private WebElement allMatchesTableBody;
 
     @FindBy(xpath = "//div[contains(@id,'outerSectionW') and contains(@id,'WatchRecord')]")
     private WebElement watchRecordInformationEntrySection;
+
+    @FindBy(xpath = "//input[@name='ALERT_IDENTIFIER']")
+    private WebElement alertId;
 
     @FindBy(xpath = "//div[contains(@id, 'outerSection') and contains(@id, 'KeyActions_Sepa')]"
             + "[not(contains(@id, 'Sepa_1'))]")
     private WebElement primaryKeyActionsSection;
 
+    @FindBy(xpath = "(//div[contains(@id, 'AllMatches')]//table/thead)[2]")
+    private WebElement allMatchesTableHead;
+
     @FindBy(xpath = "//div[contains(@id, 'outerSection') and contains(@id, 'KeyActions_Sepa_1')]")
     private WebElement bottomKeyActionsSection;
 
+    @FindBy(xpath = "//span[contains(@class, 'Complete')]")
+    private WebElement completeSwiftMessage;
+
     @FindBy(xpath = "//a[contains(@id, 'CreateTaskButton')]")
     private WebElement createNewTaskButton;
+
+    @FindBy(xpath = "//div[contains(@id, 'outerSectionNORDWLM_AlertDetailsAllMatches_EimInt_v46')]"
+            + "/ul/li/a[@title = 'Minimise']")
+    private WebElement minimiseButton;
+
+    @FindBy(xpath = "//a[contains(text(), 'Parsed')]")
+    private WebElement parsedFieldsTabLink;
+
+    @FindBy(xpath = "//table[contains(@class, 'map-table')]/tbody")
+    private WebElement parsedFieldsTable;
 
     @FindBy(xpath = "//div[contains(@id, 'outerSectionNORDWLM_AlertDetailsAllMatches_EimInt_v46')]"
             + "/ul/li/a[@title = 'Maximise']")
@@ -29,6 +53,15 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
     @FindBy(xpath = "//div[contains(@id, 'outerSectionNORDWLM_AlertDetailsAllMatches_EimInt_v46')]"
             + "/ul/li/a[@title = 'Minimise']")
     private WebElement allMatchesSectionMinimiseButton;
+
+    @FindBy(xpath = "//select[contains(@id, 'AllMatchesOutcome')]")
+    private WebElement outcomeDropdown;
+
+    @FindBy(xpath = "//textarea[contains(@id, 'Comment')]")
+    private WebElement commentField;
+
+    @FindBy(xpath = "//span[contains(@id, 'AllMatchesOutcome_Save')]")
+    private WebElement saveButtonFromOutcomeSectiton;
 
     @FindBy(xpath = "//div[contains(@id, 'outerSection') and contains(@id, 'CompleteSWIFTMessage')]")
     private WebElement completeSwiftmessageSection;
@@ -39,8 +72,43 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
     @FindBy(xpath = "//div[contains(@id, 'outerSection') and contains(@id, 'AllMatchesOutcome')]")
     private WebElement outcomeSection;
 
-    @FindBy(xpath = "//div[contains(@id, 'AllMatches') and contains(@id, 'interactiveListTable')]")
+    @FindBy(xpath = "//table[contains(@id,'AllMatches')]/tbody")
     private WebElement allMatchesTable;
+
+    @FindBy(xpath = "//textarea[contains(@id,'Outcome_Description')]")
+    private WebElement outcomeTextBox;
+
+    @FindBy(xpath = "//span[contains(@id,'AllMatches')][text()='Save']")
+    private WebElement outcomeSaveButton;
+
+    @FindBy(xpath = "//div[contains(@class,'warning')]")
+    private WebElement warning;
+
+    @FindBy(xpath = "//table[contains(@id,\"AuditLog\")]//tbody")
+    private WebElement auditLogTable;
+
+    @FindBy(id = "WLM_AllMatchesOutcome_Popup")
+    private WebElement outcomePopup;
+
+    @FindBy(xpath = "//span[contains(@id,\"AllMatches\")][text()=\"Outcome\"]")
+    private WebElement outcomeButton;
+
+    @FindBy(xpath = "//div[contains(@id,'outerSection') and contains (@id,'CPL_TransactionRecord')]"
+            + "//span[@class='pairRight fieldspan_NORDWLM_CPL_Comment ']")
+    private WebElement originallyBlockedPaymentComment;
+
+    @FindBy(xpath = "//div[contains(@id,'outerSection') and contains (@id,'CPL_TransactionRecord')]"
+            + "//span[@class='pairRight fieldspan_NORDWLM__CPL_InfoMassage noLabel ']")
+    private WebElement originallyBlockedPaymentMessage;
+
+    @FindBy(xpath = "//table[contains(@id,'MessageDetails')]/tbody")
+    private WebElement messageDetailsTableBody;
+
+    @FindBy(xpath = "(//span[contains(@class, 'MessageID')])[2]")
+    private WebElement alertDetailsTabMessageId;
+
+    @FindBy(xpath = "//table[contains(@id, 'AuditLog') and ('listTable')]/tbody")
+    private WebElement auditLogTableBody;
 
     public static AlertDetailsWlmSepaPage initAlertDetailsWlmSepaPage() {
         return new AlertDetailsWlmSepaPage().get();
@@ -56,19 +124,22 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
                 .stream().map(WebElement::getText).collect(Collectors.toList());
     }
 
-    public List<WebElement> getListOfPrimaryKeyActions() {
-        return primaryKeyActionsSection.findElements(By.xpath(".//span"));
+    public List<String> getListOfPrimaryKeyActions() {
+        return primaryKeyActionsSection.findElements(By.xpath(".//span"))
+                .stream().map(WebElement::getText).collect(Collectors.toList());
     }
 
-    public List<WebElement> getListOfBottomKeyActions() {
-        return bottomKeyActionsSection.findElements(By.xpath(".//span"));
+    public List<String> getListOfBottomKeyActions() {
+        return bottomKeyActionsSection.findElements(By.xpath(".//span"))
+                .stream().map(WebElement::getText).collect(Collectors.toList());
     }
 
-    public String getCompleteSwiftMessage() {
-        return completeSwiftmessageSection.getText();
+    public List<String> getListOfParsedFieldKeys() {
+        return parsedFieldsSection.findElements(By.xpath(".//td[@class = 'map-table-key-cell']"))
+                .stream().map(WebElement::getText).collect(Collectors.toList());
     }
 
-    public List<String> getListOfParsedFields() {
+    public List<String> getListOfParsedFieldValues() {
         return parsedFieldsSection.findElements(By.xpath(".//td[@class = 'map-table-key-cell']"))
                 .stream().map(WebElement::getText).collect(Collectors.toList());
     }
@@ -89,6 +160,12 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
     public boolean isColumnPresentInAllMatchesTable(String columnName) {
         return utils.isElementPresent(By.xpath("//div[contains(@id, 'AllMatches') and contains(@id, "
                 + "'interactiveListTable')]//div[text()='" + columnName + "']"));
+    }
+
+    @Override
+    public String getCompleteSwiftMessage() {
+        waits.waitForElementVisibility(completeSwiftmessageSection);
+        return completeSwiftmessageSection.findElement(By.xpath(".//span")).getText();
     }
 
     @Override
@@ -122,7 +199,8 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
 
     @Override
     public String getAlertsId() {
-        return null;
+        openTab("Alert Details");
+        return alertId.getText();
     }
 
     @Override
@@ -136,24 +214,8 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
     }
 
     @Override
-    public void openTab(String tabName) {
-        waits.waitForElementToBeClickableAndClick(driver.findElement(By.xpath("//a[contains(text(), '"
-                + tabName + "')]")));
-        utils.waitForTableProcessingToFinish();
-    }
-
-    @Override
-    public void maximizeSection(String section) {
-        switch (section) {
-            case "All Matches":
-                if (!utils.isElementPresent(allMatchesSectionMinimiseButton)) {
-                    waits.waitForElementToBeClickableAndClick(allMatchesSectionMaximiseButton);
-                    waits.waitForElementToBeClickable(allMatchesSectionMinimiseButton);
-                }
-                break;
-            default:
-                break;
-        }
+    public void maximizeSection(String sectionCaption) {
+        utils.maximiseSection(sectionCaption);
     }
 
     @Override
@@ -163,5 +225,216 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
     public void clickNewTaskButton() {
         maximizeSection("All Matches");
         waits.waitForElementToBeClickableAndClick(createNewTaskButton);
+    }
+
+    @Override
+    public void setOutcome(String outcome, String comment) {
+        waits.waitForElementToBeClickableAndClick(outcomeDropdown);
+        utils.selectElementByPartOfVisibleText(outcomeDropdown, outcome);
+        utils.fillTextField(outcomeTextBox, comment);
+        waits.waitForElementToBeClickableAndClick(outcomeSaveButton);
+    }
+
+    public void setOutcome(String option) {
+        waits.waitForElementToBeClickable(outcomeDropdown);
+        utils.selectElementByVisibleText(outcomeDropdown, option);
+    }
+
+    @Override
+    public void pickWatchlistEntry(int rowNumber) {
+        utils.waitForTableProcessingToFinish();
+        waits.waitForElementVisibility(allMatchesTableBody);
+        List<WebElement> watchlistEntriesIds = allMatchesTableBody.findElements(By.xpath(".//tr//td"
+                + "[contains(@class, \"MATCH_ROW_ID\")]/a"));
+        waits.waitForElementToBeClickableAndClick(watchlistEntriesIds.get(rowNumber));
+    }
+
+    @Override
+    public int getNumberOfMatches() {
+        return allMatchesTableBody.findElements(By.tagName("tr")).size();
+    }
+
+    public String getOriginallyBlockedPaymentComment() {
+        return originallyBlockedPaymentComment.getText();
+    }
+
+    public String getOriginallyBlockedPaymentMessage() {
+        return originallyBlockedPaymentMessage.getText();
+    }
+
+    public List<String> getListOfOutcomes() {
+        openTab("All Matches");
+        waits.waitForElementVisibility(allMatchesTable);
+        return allMatchesTable.findElements(
+                By.xpath(".//td[@class=' MATCH_OUTCOME'][text()=not(*)]"))
+                .stream().map(WebElement::getText).collect(Collectors.toList());
+    }
+
+    public List<Map<String, String>> getCommonRowsInAuditLogTable(List<Map<String, String>> expected) {
+        openTab("Audit Log");
+        waitForTabContentToLoad();
+        waits.waitForElementVisibility(auditLogTableBody);
+        List<Map<String, String>> matchesTable = Utils.getMapsFromTable(auditLogTableBody,
+                auditLogTableBody.findElement(By.xpath(".//tr[contains(@id, 'Header')]")));
+        return utils.getCommonRowsFromTwoMapLists(matchesTable, expected);
+    }
+
+    private void waitForTabContentToLoad() {
+        String tableProcessing = "//div[contains(@class, 'screenCellContent') and @style ='opacity: 1;']";
+        try {
+            waits.waitForElementVisibility(By.xpath(tableProcessing), 5);
+        } catch (Exception ignored) {
+        }
+    }
+
+    public Map<String, String> getHighlightedParsedFieldsAsMap() {
+        Map<String, String> parsedFields = new HashMap<>();
+        List<WebElement> highlightedRows = getHighlightedRowsFromParsedFields();
+        for (WebElement row : highlightedRows) {
+            parsedFields.put(row.findElement(By.xpath(".//td[1]")).getText(),
+                    getHighlightedValueFromParsedField(row.findElement(By.xpath(".//td[2]"))));
+        }
+        return parsedFields;
+    }
+
+    private String getHighlightedValueFromParsedField(WebElement cell) {
+        return cell.findElements(By.xpath(".//span[contains(@class, 'H')]")).stream()
+                .map(WebElement::getText)
+                .collect(Collectors.joining(" "));
+    }
+
+    private List<WebElement> getHighlightedRowsFromParsedFields() {
+        waits.waitForElementVisibility(parsedFieldsTable);
+        return parsedFieldsTable.findElements(By.xpath(".//tr[td/span[contains(@class, 'H')]]"));
+    }
+
+    public void fillCommentField(String text) {
+        waits.waitForElementToBeClickable(commentField);
+        utils.fillTextField(commentField, text);
+    }
+
+    public void clickSaveButtonInOutcomeSection() {
+        waits.waitForElementToBeClickableAndClick(saveButtonFromOutcomeSectiton);
+    }
+
+    public List<String> getHighlightedAllMatches() {
+        maximizeSection("All Matches");
+        waits.waitForElementVisibility(allMatchesTableBody);
+        return allMatchesTableBody.findElements(By.xpath(".//td[contains(@class, 'MATCH_DATA')]/span"))
+                .stream()
+                .map(WebElement::getText)
+                .collect(Collectors.toList());
+    }
+
+    public List<String> getHighlightedTextInCompleteSwiftMessage() {
+        waits.waitForElementVisibility(completeSwiftMessage);
+        return completeSwiftMessage.findElements(By.xpath(".//span"))
+                .stream()
+                .map(WebElement::getText)
+                .collect(Collectors.toList());
+    }
+
+    public String getWarningText() {
+        waits.waitForElementVisibility(warning);
+        return warning.getText();
+    }
+
+    public void pickFirstMatchWithGivenWatchlistEntryId(int id) {
+        waits.waitForElementVisibility(allMatchesTable);
+        allMatchesTable.findElement(By.xpath("(.//td[contains(@class,'MATCH_ROW_ID')]/a[text()=" + id + "])[1]"))
+                .click();
+    }
+
+    public void confirmReviewForFirstMatch() {
+        waits.waitForElementVisibility(allMatchesTable);
+        allMatchesTable.findElement(By.xpath("(.//a[contains(text(),'Confirm Review')])[1]")).click();
+    }
+
+    public void confirmReviewForAllMatches() {
+        waits.waitForElementVisibility(allMatchesTable);
+        allMatchesTable.findElements(By.xpath(".//a[contains(text(),'Confirm Review')")).forEach(WebElement::click);
+    }
+
+    public String getKeyActionsSectionHeader() {
+        waits.waitForElementVisibility(topKeyActionsSection);
+        return getKeyActionsSection().findElement(By.xpath(".//a[contains(@id,'KeyActions_Sepa')]")).getText();
+    }
+
+    public String getActionValueFromLatestAuditLogEntry() {
+        waits.waitForElementVisibility(auditLogTable);
+        return auditLogTable.findElement(By.xpath("//tr[contains(@id,'row0')]/td[contains(@class,'Action')]"
+                + "[not(contains(@class,'Date'))]")).getText();
+    }
+
+    public String getFromStatusValueFromLatestAuditLogEntry() {
+        waits.waitForElementVisibility(auditLogTable);
+        return auditLogTable.findElement(By.xpath("//tr[contains(@id,'row0')]/td[contains(@class,'FromStatus')]"))
+                .getText();
+    }
+
+    public String getToStatusValueFromLatestAuditLogEntry() {
+        waits.waitForElementVisibility(auditLogTable);
+        return auditLogTable.findElement(By.xpath("//tr[contains(@id,'row0')]/td[contains(@class,'ToStatus')]"))
+                .getText();
+    }
+
+    public String getReasonValueFromLatestAuditLogEntry() {
+        waits.waitForElementVisibility(auditLogTable);
+        return auditLogTable.findElement(By.xpath("//tr[contains(@id,'row0')]/td[contains(@class,'Reason')]"))
+                .getText();
+    }
+
+    public boolean isParsedFieldsSectionDisplayedAndMaximised() {
+        waits.waitForElementVisibility(primaryKeyActionsSection);
+        WebElement parsedFieldsSectionMaximised = parsedFieldsSection.findElement(By.xpath(
+                "./ancestor::div//a[@title='Minimise']"));
+        return utils.isElementPresent(parsedFieldsSectionMaximised);
+    }
+
+    public List<Map<String, String>> getCommonRowsInMessageDetails(List<Map<String, String>> expected) {
+        waits.waitForElementVisibility(messageDetailsTableBody);
+        List<Map<String, String>> msgDetailsTableRows = Utils.getMapsFromTable(messageDetailsTableBody,
+                messageDetailsTableBody.findElement(By.xpath(".//tr[contains(@id, 'Header')]")));
+        return utils.getCommonRowsFromTwoMapLists(msgDetailsTableRows, expected);
+    }
+
+    public String getAlertDetailsTabMessageId() {
+        waits.waitForElementVisibility(alertDetailsTabMessageId);
+        return alertDetailsTabMessageId.getText().trim();
+    }
+
+    public void clickOnConfirmReviewForFirstSanctionMatch() {
+        By xpath = By.xpath("(//td[contains(@class, 'MATCH_REASON_NAME') and contains(text(), 'sanc')]"
+                + "/following-sibling::td/a[text() = 'Confirm Review'])[1]");
+        waits.waitForElementToBeClickableAndClick(xpath);
+    }
+
+    public void clickOnConfirmReviewForFirstFraudMatch() {
+        By xpath = By.xpath("(//td[contains(@class, 'MATCH_REASON_NAME') and contains(text(), 'fraud')]"
+                + "/following-sibling::td/a[text() = 'Confirm Review'])[1]");
+        waits.waitForElementToBeClickableAndClick(xpath);
+    }
+
+    public List<String> getListOfAllMatchesValuesFromColumn(String columnName) {
+        waits.waitForElementVisibility(allMatchesTable);
+        int index = Integer.parseInt(driver.findElement(By.xpath("//th/div[contains(text(), '" + columnName
+                + "')]//ancestor::th")).getAttribute("data-column-index"));
+        return allMatchesTable.findElements(By.xpath("./tr/td[" + (index + 1) + "]"))
+                .stream().map(WebElement::getText).collect(Collectors.toList());
+    }
+
+    public Map<String, String> getParsedFieldsAndValues() {
+        Map<String, String> parsedFieldsAndValues = new HashMap<>();
+        List<WebElement> rows = getParsedFieldsRows();
+        for (WebElement row : rows) {
+            parsedFieldsAndValues.put(row.findElement(By.xpath(".//td[1]")).getText(),
+                    row.findElement(By.xpath(".//td[2]")).getText());
+        }
+        return parsedFieldsAndValues;
+    }
+
+    private List<WebElement> getParsedFieldsRows() {
+        waits.waitForElementVisibility(parsedFieldsTable);
+        return parsedFieldsTable.findElements(By.xpath("./tr"));
     }
 }

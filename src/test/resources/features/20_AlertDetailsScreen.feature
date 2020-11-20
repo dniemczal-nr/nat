@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@20" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@20" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.247
 
 @20
 @NetReveal
@@ -99,13 +99,13 @@ Feature: 20 Alert Details Screen
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Generic"
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value           |
       | Created Between (From) | 01/01/2000      |
+      | Type/Sub-Type          | AML             |
       | Active/Inactive        | Active          |
       | Status                 | <Status Before> |
-      | Type/Sub-Type          | AML             |
-      | Alert Source           | SM              |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I go to EIM: screen by clicking on "Link to Existing Case" button on Alert Details screen
     And I search for cases with following data on Eim Search Cases screen:
@@ -117,13 +117,19 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
-  @EBE000320-1219
   @EBE000320-1036
+  @EBE000320-1219
     Examples:
       | User Role        | Status Before | Status After |
       | AML Investigator | New           | Linked       |
       | AML Investigator | Triage        | Linked       |
       | AML Investigator | Escalated     | Linked       |
+  @EBE000320-1036
+    Examples:
+      | User Role      | Status Before | Status After |
+      | AML Supervisor | New           | Linked       |
+      | AML Supervisor | Triage        | Linked       |
+      | AML Supervisor | Escalated     | Linked       |
 
   @ignore
   @20-4
@@ -170,6 +176,12 @@ Feature: 20 Alert Details Screen
       | AML Investigator | New           | Linked       | [AUTOTEST] amlCase1 | [AUTOTEST] amlCase1 |
       | AML Investigator | Triage        | Linked       | [AUTOTEST] amlCase2 | [AUTOTEST] amlCase2 |
       | AML Investigator | Escalated     | Linked       | [AUTOTEST] amlCase3 | [AUTOTEST] amlCase3 |
+  @EBE000320-1036
+    Examples:
+      | User Role      | Status Before | Status After | CaseName            | CaseDescription     |
+      | AML Supervisor | New           | Linked       | [AUTOTEST] amlCase1 | [AUTOTEST] amlCase1 |
+      | AML Supervisor | Triage        | Linked       | [AUTOTEST] amlCase2 | [AUTOTEST] amlCase2 |
+      | AML Supervisor | Escalated     | Linked       | [AUTOTEST] amlCase3 | [AUTOTEST] amlCase3 |
 
   @ignore
   @20-5
@@ -217,6 +229,13 @@ Feature: 20 Alert Details Screen
       | AML Investigator | Triage        | Linked       |
       | AML Investigator | Escalated     | Linked       |
 
+  @EBE000320-1036
+    Examples:
+      | User Role      | Status Before | Status After |
+      | AML Supervisor | New           | Linked       |
+      | AML Supervisor | Triage        | Linked       |
+      | AML Supervisor | Escalated     | Linked       |
+
   @ignore
   @20-6
   @P2
@@ -240,9 +259,9 @@ Feature: 20 Alert Details Screen
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value             |
       | Created Between (From) | 01/01/2000        |
+      | Type/Sub-Type          | AML               |
       | Active/Inactive        | <Active/Inactive> |
       | Status                 | <Status Before>   |
-      | Type/Sub-Type          | AML               |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I go to EIM: screen by clicking on "<Action>" button on Alert Details screen
     And I add comment in Action Comment Section and click Save button
@@ -260,6 +279,14 @@ Feature: 20 Alert Details Screen
       | AML Investigator | Active          | Triage                | Close as Non Suspicious | Closed Non Suspicious |
       | AML Investigator | Inactive        | Closed Suspicious     | Reopen                  | Triage                |
       | AML Investigator | Inactive        | Closed Non Suspicious | Reopen                  | Triage                |
+
+      | AML Supervisor   | Active          | Linked                | Unlink                  | Triage                |
+      | AML Supervisor   | Active          | New                   | Close as Suspicious     | Closed Suspicious     |
+      | AML Supervisor   | Active          | New                   | Close as Non Suspicious | Closed Non Suspicious |
+      | AML Supervisor   | Active          | Triage                | Close as Suspicious     | Closed Suspicious     |
+      | AML Supervisor   | Active          | Triage                | Close as Non Suspicious | Closed Non Suspicious |
+      | AML Supervisor   | Inactive        | Closed Suspicious     | Reopen                  | Triage                |
+      | AML Supervisor   | Inactive        | Closed Non Suspicious | Reopen                  | Triage                |
   @EBE000320-1036
   @EBE000320-1216
     Examples:
@@ -268,6 +295,13 @@ Feature: 20 Alert Details Screen
       | AML Investigator | Active          | Triage        | Escalate         | Escalated    |
       | AML Supervisor   | Active          | Triage        | Escalate         | Escalated    |
       | AML Supervisor   | Active          | Escalated     | Revert to Triage | Triage       |
+  @EBE000320-1036
+  @EBE000320-1216
+  @EBE000320-1922
+    Examples:
+      | User Role      | Active/Inactive | Status Before | Action           | Status After |
+      | Group CRO Role | Active          | Triage        | Escalate         | Escalated    |
+      | Group CRO Role | Active          | Escalated     | Revert to Triage | Triage       |
 
   @ignore
   @20-7
@@ -333,10 +367,10 @@ Feature: 20 Alert Details Screen
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value      |
       | Created Between (From) | 01/01/2000 |
+      | Type/Sub-Type          | AML        |
       | Alert Source           | MANUAL     |
       | Active/Inactive        | Active     |
       | Status                 | <Status>   |
-      | Type/Sub-Type          | AML        |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I edit alert by replacing "<Field>" field value with "<NewValue>" on Manual AML Alert Details screen
     Then I assert that I see alert in status "<Status>" on Alert Details screen
@@ -421,9 +455,9 @@ Feature: 20 Alert Details Screen
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value             |
       | Created Between (From) | 01/01/2000        |
+      | Type/Sub-Type          | <Type/Sub-Type>   |
       | Active/Inactive        | <Active/Inactive> |
       | Status                 | <Status>          |
-      | Type/Sub-Type          | AML               |
     And I open the first not locked alert from the search results list on All Alerts screen
     Then I assert that Key Actions section is empty on Alert Details screen
     And I am on Main Menu
@@ -431,34 +465,44 @@ Feature: 20 Alert Details Screen
 
   @EBE000320-1036
     Examples:
-      | User Role             | Active/Inactive | Status                |
-      | AML Read-Only         | Active          | New                   |
-      | AML Read-Only         | Active          | Triage                |
-      | AML Read-Only         | Active          | Escalated             |
-      | AML Read-Only         | Active          | Linked                |
-      | AML Read-Only         | Inactive        | Closed Suspicious     |
-      | AML Read-Only         | Inactive        | Closed Non Suspicious |
-      | AML Read-Only         | Inactive        | Linked Closed         |
+      | User Role             | Active/Inactive | Status                | Type/Sub-Type |
+      | AML Read-Only         | Active          | New                   | AML           |
+      | AML Read-Only         | Active          | Triage                | AML           |
+      | AML Read-Only         | Active          | Escalated             | AML           |
+      | AML Read-Only         | Active          | Linked                | AML           |
+      | AML Read-Only         | Inactive        | Closed Suspicious     | AML           |
+      | AML Read-Only         | Inactive        | Closed Non Suspicious | AML           |
+      | AML Read-Only         | Inactive        | Linked Closed         | AML           |
 
-      | AML Quality Assurance | Active          | New                   |
-      | AML Quality Assurance | Active          | Triage                |
-      | AML Quality Assurance | Active          | Escalated             |
-      | AML Quality Assurance | Active          | Linked                |
-      | AML Quality Assurance | Inactive        | Closed Suspicious     |
-      | AML Quality Assurance | Inactive        | Closed Non Suspicious |
-      | AML Quality Assurance | Inactive        | Linked Closed         |
+      | AML Quality Assurance | Active          | New                   | AML           |
+      | AML Quality Assurance | Active          | Triage                | AML           |
+      | AML Quality Assurance | Active          | Escalated             | AML           |
+      | AML Quality Assurance | Active          | Linked                | AML           |
+      | AML Quality Assurance | Inactive        | Closed Suspicious     | AML           |
+      | AML Quality Assurance | Inactive        | Closed Non Suspicious | AML           |
+      | AML Quality Assurance | Inactive        | Linked Closed         | AML           |
 
-  @EBE000320-1036
-  @EBE000320-1922
+  @EBE000320-2288
     Examples:
-      | User Role      | Active/Inactive | Status                |
-      | Group CRO Role | Active          | New                   |
-      | Group CRO Role | Active          | Triage                |
-      | Group CRO Role | Active          | Escalated             |
-      | Group CRO Role | Active          | Linked                |
-      | Group CRO Role | Inactive        | Closed Suspicious     |
-      | Group CRO Role | Inactive        | Closed Non Suspicious |
-      | Group CRO Role | Inactive        | Linked Closed         |
+      | User Role     | Active/Inactive | Status                  | Type/Sub-Type |
+      | CPL Requestor | Active          | L1 New                  | WLM           |
+      | CPL Requestor | Active          | L1 Review Requested     | WLM           |
+      | CPL Requestor | Active          | L2 Pending              | WLM           |
+      | CPL Requestor | Active          | L2 Awaiting Information | WLM           |
+      | CPL Requestor | Active          | L2 Information Received | WLM           |
+      | CPL Requestor | Active          | L2 Review Requested     | WLM           |
+      | CPL Requestor | Active          | L3 Pending              | WLM           |
+      | CPL Requestor | Active          | L3 Review Requested     | WLM           |
+      | CPL Requestor | Active          | L3 Awaiting Information | WLM           |
+      | CPL Requestor | Active          | L3 Information Received | WLM           |
+      | CPL Requestor | Active          | L3 Awaiting Advice      | WLM           |
+      | CPL Requestor | Active          | L3 Advice Received      | WLM           |
+      | CPL Requestor | Inactive        | L1 Released             | WLM           |
+      | CPL Requestor | Inactive        | L2 Released             | WLM           |
+      | CPL Requestor | Inactive        | L3 Released             | WLM           |
+      | CPL Requestor | Inactive        | L3 Cancelled            | WLM           |
+      | CPL Requestor | Inactive        | L3 Frozen               | WLM           |
+      | CPL Requestor | Inactive        | L3 Seized               | WLM           |
 
   @ignore
   @P2
@@ -483,7 +527,7 @@ Feature: 20 Alert Details Screen
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
     And I open the first not locked alert from the search results list on All Alerts screen
-    And I go to Alert Details tab on Alert Details screen
+    And I go to "Alert Details" tab on Alert Details screen
     And I note down opened alertID on Alert Details screen
     And I provide outcome "Escalate to L2" for all matches
     Then I assert that I see "Escalate" button in Key Actions section on Alert Details screen
@@ -516,7 +560,7 @@ Feature: 20 Alert Details Screen
   @ActionAssign
   @NonChangingStatus
   @ChangingStatus
-  Scenario Outline: 20-12 Verify that logged user with <User 1 Role> role can <Button> an alert to another user (<Status Before> -> <Status After>, Assigned)
+  Scenario Outline: 20-12 Verify that logged user with <User 1 Role> role can assign an alert to another user (<Status Before> -> <Status After>, Assigned)
     When I log into NetReveal as "<User 1 Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -528,28 +572,39 @@ Feature: 20 Alert Details Screen
       | Active/Inactive        | Active          |
       | Status                 | <Status Before> |
     And I open the first not locked alert from the search results list on All Alerts screen
-    Then I assert that I see "<Button>" button in Key Actions section on Alert Details screen
-    When I go to EIM: screen by clicking on "<Button>" button on Alert Details screen
+    Then I assert that I see "Assign" button in Key Actions section on Alert Details screen
+    When I go to EIM: screen by clicking on "Assign" button on Alert Details screen
     And I add comment in Action Comment Section and click Save button
-    And I search for "admin lastname" Name in Find User section on EIM Search User screen
-    And I select "admin lastname" from search results list in Matching Users section on EIM Search User screen
-    Then I assert that I see that "admin lastname" is displayed in Assigned To field on Alert Details screen
+    And I search for "<User 2 Name>" Name in Find User section on EIM Search User screen
+    And I select "<User 2 Name>" from search results list in Matching Users section on EIM Search User screen
+    Then I assert that I see that "<User 2 Name>" is displayed in Assigned To field on Alert Details screen
     And I assert that I see alert in status "<Status After>" on Alert Details screen
     And I am on Main Menu
     And I log out
 
   @EBE000320-623
     Examples:
-      | User 1 Role                 | Button | Status Before    | Type                   | Alert Source | Status After |
-      | WLM Real-Time L1 Supervisor | Assign | New              | Filtering Transactions | Real Time    | New          |
-      | WLM Real-Time L1 Supervisor | Assign | Review Requested | Filtering Transactions | Real Time    | New          |
+      | User 1 Role                 | User 2 Name    | Status Before    | Type                   | Alert Source | Status After |
+      | WLM Real-Time L1 Supervisor | admin lastname | New              | Filtering Transactions | Real Time    | New          |
+      | WLM Real-Time L1 Supervisor | admin lastname | Review Requested | Filtering Transactions | Real Time    | New          |
   @EBE000320-1217
   @EBE000320-1036
     Examples:
-      | User 1 Role      | Button | Status Before | Type | Alert Source | Status After |
-      | AML Investigator | Assign | New           | AML  | SM           | Triage       |
-      | AML Investigator | Assign | Triage        | AML  | SM           | Triage       |
-      | AML Investigator | Assign | Escalated     | AML  | SM           | Escalated    |
+      | User 1 Role      | User 2 Name    | Status Before | Type | Alert Source | Status After |
+      | AML Investigator | admin lastname | New           | AML  | SM           | Triage       |
+      | AML Investigator | admin lastname | Triage        | AML  | SM           | Triage       |
+      | AML Investigator | admin lastname | Escalated     | AML  | SM           | Escalated    |
+
+      | AML Supervisor   | admin lastname | New           | AML  | SM           | Triage       |
+      | AML Supervisor   | admin lastname | Triage        | AML  | SM           | Triage       |
+      | AML Supervisor   | admin lastname | Escalated     | AML  | SM           | Escalated    |
+  @EBE000320-1036
+  @EBE000320-1922
+    Examples:
+      | User 1 Role    | User 2 Name    | Status Before | Type | Alert Source | Status After |
+      | Group CRO Role | admin lastname | New           | AML  |              | Triage       |
+      | Group CRO Role | admin lastname | Triage        | AML  |              | Triage       |
+      | Group CRO Role | admin lastname | Escalated     | AML  |              | Escalated    |
 
   @ignore
   @P2
@@ -572,7 +627,7 @@ Feature: 20 Alert Details Screen
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
     And I open the first not locked alert from the search results list on All Alerts screen
-    And I go to Alert Details tab on Alert Details screen
+    And I go to "Alert Details" tab on Alert Details screen
     And I note down opened alertID on Alert Details screen
     Then I assert that I see "Release" button in Key Actions section on Alert Details screen
     When I click on link with text: "Release"
@@ -645,27 +700,27 @@ Feature: 20 Alert Details Screen
       | WLM Real-Time L1 Investigator 4-eyes Required | Active          | Filtering Transactions | Real Time | Review Requested | Escalate                        |
       | WLM Real-Time L1 Investigator 4-eyes Required | Active          | Filtering Transactions | Real Time | Review Requested | Release                         |
   @EBE000320-1036
-  @EBE000320-1216
+  @EBE000320-1922
     Examples:
       | User Role      | Active/Inactive | Type/Sub-Type | Source | Status                | Button                  |
-      | AML Supervisor | Active          | AML           |        | New                   | Close as Suspicious     |
-      | AML Supervisor | Active          | AML           |        | New                   | Close as Non Suspicious |
-      | AML Supervisor | Active          | AML           |        | New                   | Link to Existing Case   |
-      | AML Supervisor | Active          | AML           |        | New                   | Link to Current Case    |
-      | AML Supervisor | Active          | AML           |        | New                   | Link to New Case        |
-      | AML Supervisor | Active          | AML           |        | Triage                | Close as Suspicious     |
-      | AML Supervisor | Active          | AML           |        | Triage                | Close as Non Suspicious |
-      | AML Supervisor | Active          | AML           |        | Triage                | Link to Existing Case   |
-      | AML Supervisor | Active          | AML           |        | Triage                | Link to Current Case    |
-      | AML Supervisor | Active          | AML           |        | Triage                | Link to New Case        |
-      | AML Supervisor | Active          | AML           |        | Escalated             | Close as Suspicious     |
-      | AML Supervisor | Active          | AML           |        | Escalated             | Close as Non Suspicious |
-      | AML Supervisor | Active          | AML           |        | Escalated             | Link to Existing Case   |
-      | AML Supervisor | Active          | AML           |        | Escalated             | Link to Current Case    |
-      | AML Supervisor | Active          | AML           |        | Escalated             | Link to New Case        |
-      | AML Supervisor | Active          | AML           |        | Linked                | Unlink                  |
-      | AML Supervisor | Inactive        | AML           |        | Closed Suspicious     | Re-open                 |
-      | AML Supervisor | Inactive        | AML           |        | Closed Non Suspicious | Re-open                 |
+      | Group CRO Role | Active          | AML           |        | New                   | Close as Suspicious     |
+      | Group CRO Role | Active          | AML           |        | New                   | Close as Non Suspicious |
+      | Group CRO Role | Active          | AML           |        | New                   | Link to Existing Case   |
+      | Group CRO Role | Active          | AML           |        | New                   | Link to Current Case    |
+      | Group CRO Role | Active          | AML           |        | New                   | Link to New Case        |
+      | Group CRO Role | Active          | AML           |        | Triage                | Close as Suspicious     |
+      | Group CRO Role | Active          | AML           |        | Triage                | Close as Non Suspicious |
+      | Group CRO Role | Active          | AML           |        | Triage                | Link to Existing Case   |
+      | Group CRO Role | Active          | AML           |        | Triage                | Link to Current Case    |
+      | Group CRO Role | Active          | AML           |        | Triage                | Link to New Case        |
+      | Group CRO Role | Active          | AML           |        | Escalated             | Close as Suspicious     |
+      | Group CRO Role | Active          | AML           |        | Escalated             | Close as Non Suspicious |
+      | Group CRO Role | Active          | AML           |        | Escalated             | Link to Existing Case   |
+      | Group CRO Role | Active          | AML           |        | Escalated             | Link to Current Case    |
+      | Group CRO Role | Active          | AML           |        | Escalated             | Link to New Case        |
+      | Group CRO Role | Active          | AML           |        | Linked                | Unlink                  |
+      | Group CRO Role | Inactive        | AML           |        | Closed Suspicious     | Re-open                 |
+      | Group CRO Role | Inactive        | AML           |        | Closed Non Suspicious | Re-open                 |
 
   @ignore
   @20-15
@@ -941,13 +996,18 @@ Feature: 20 Alert Details Screen
       | AML Investigator | Active          | Escalated             | 7               |
       | AML Investigator | Inactive        | Closed Suspicious     | 1               |
       | AML Investigator | Inactive        | Closed Non Suspicious | 1               |
-      | AML Supervisor   | Active          | New                   | 1               |
-      | AML Supervisor   | Active          | Triage                | 2               |
-      | AML Supervisor   | Active          | Escalated             | 2               |
-      | AML Supervisor   | Active          | Linked                | 0               |
-      | AML Supervisor   | Inactive        | Linked Closed         | 0               |
-      | AML Supervisor   | Inactive        | Closed Suspicious     | 0               |
-      | AML Supervisor   | Inactive        | Closed Non Suspicious | 0               |
+
+  @EBE000320-1036
+  @EBE000320-1216
+    Examples:
+      | User Role      | Active/Inactive | Status                | NumberOfActions |
+      | AML Supervisor | Active          | New                   | 6               |
+      | AML Supervisor | Active          | Triage                | 7               |
+      | AML Supervisor | Active          | Linked                | 1               |
+      | AML Supervisor | Inactive        | Linked Closed         | 0               |
+      | AML Supervisor | Active          | Escalated             | 7               |
+      | AML Supervisor | Inactive        | Closed Suspicious     | 1               |
+      | AML Supervisor | Inactive        | Closed Non Suspicious | 1               |
 
   @ignore
   @20-22
@@ -1178,8 +1238,10 @@ Feature: 20 Alert Details Screen
   @Positive
   @ActionEscalate
   @ChangingStatus
+  @AuditLog
   @EBE000320-1823
   @EBE000320-1617
+  @EBE000320-2269
   Scenario Outline: 20-27 Verify that a user with the <User Role> role can perform the Escalate action on level 1 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -1190,28 +1252,40 @@ Feature: 20 Alert Details Screen
       | Created Between (From) | 01/01/2018             |
       | Alert Source           | Real Time              |
       | Type/Sub-Type          | Filtering Transactions |
-      | Organization Unit      | Nordea Bank Estonia    |
+      | Organization Unit      | <Org Unit>             |
       | Check Reason           | <Check Reason>         |
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide outcome "<Outcome>" for all matches
-    And I confirm the review if the alert is in the Review Requested status on the WLM RT Alert Details screen
-    And I perform the "Escalate" key action on the WLM RT Alert Details screen
-    And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
-    Then I assert that the alert workflow status is "<Status After>" on the WLM RT Alert Details screen
+    And I confirm the review if the alert is in the Review Requested status on the WLM SEPA RT Alert Details screen
+    And I perform the "Escalate" key action on the WLM SEPA RT Alert Details screen
+    Then I assert that following options are displayed on the EIM Action Comment screen
+      | Stay on this alert |
+      | Get next alert     |
+    When I add a comment and select the Stay on this alert option on the EIM Action Comment screen
+    Then I assert that the alert workflow status is "<Status After>" on the WLM SEPA RT Alert Details screen
+    When I open the "Audit Log" tab on the WLM SEPA RT Alert Details screen
+    Then I assert that the latest entry in the Audit Log contains the following data on the WLM SEPA RT Alert Details screen:
+      | Action   | From Status     | To Status      | Reason   |
+      | Escalate | <Status Before> | <Status After> | Escalate |
     And I am on Main Menu
     And I log out
 
     Examples:
-      | User Role            | Status Before       | Status After | Outcome        | Check Reason        | Match Type | 4-eyes |
-      | SEPA L1 Investigator | L1 New              | L2 Pending   | Escalate to L2 | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L1 Investigator | L1 New              | L2 Pending   | Escalate to L2 | tss_g_fraud_iban    | Fraud      | Off    |
-      | SEPA L1 Investigator | L1 Review Requested | L2 Pending   | Escalate to L2 | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | User Role                    | Status Before       | Status After | Org Unit           | Outcome        | Check Reason        | Match Type | 4-eyes |
+      | TSS L1 Investigator NO group | L1 New              | L2 Pending   | Nordea Bank Norway | Escalate to L2 | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L1 Investigator NO group | L1 New              | L2 Pending   | Nordea Bank Norway | Escalate to L2 | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L1 Investigator NO group | L1 Review Requested | L2 Pending   | Nordea Bank Norway | Escalate to L2 | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
 
-      | SEPA L1 Investigator | L1 New              | L2 Pending   | Escalate to L2 | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | SEPA L1 Investigator | L1 New              | L2 Pending   | Escalate to L2 | tss_g_fraud_iban    | Fraud      | On     |
-      | SEPA L1 Investigator | L1 Review Requested | L2 Pending   | Escalate to L2 | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L1 Investigator NO group | L1 New              | L2 Pending   | Nordea Bank Norway | Escalate to L2 | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L1 Investigator NO group | L1 New              | L2 Pending   | Nordea Bank Norway | Escalate to L2 | tss_g_fraud_iban    | Fraud      | On     |
+      | TSS L1 Investigator NO group | L1 Review Requested | L2 Pending   | Nordea Bank Norway | Escalate to L2 | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+
+  @EBE000320-2521Regression
+    Examples:
+      | User Role                    | Status Before | Status After | Org Unit            | Outcome        | Check Reason           |
+      | TSS L1 Investigator DK group | L1 New        | L2 Pending   | Nordea Bank Denmark | Escalate to L2 | tss_g_sanc_ind_name_fl |
 
   @ignore
   @20-28
@@ -1225,8 +1299,10 @@ Feature: 20 Alert Details Screen
   @Positive
   @ActionEscalate
   @ChangingStatus
+  @AuditLog
   @EBE000320-1823
   @EBE000320-1618
+  @EBE000320-2269
   Scenario Outline: 20-28 Verify that a user with the <User Role> role can perform the Escalate action on level 2 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -1237,32 +1313,44 @@ Feature: 20 Alert Details Screen
       | Created Between (From) | 01/01/2018             |
       | Alert Source           | Real Time              |
       | Type/Sub-Type          | Filtering Transactions |
-      | Organization Unit      | Nordea Bank Estonia    |
+      | Organization Unit      | <Org Unit>             |
       | Check Reason           | <Check Reason>         |
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide outcome "<Outcome>" for all matches
-    And I confirm the review if the alert is in the Review Requested status on the WLM RT Alert Details screen
-    And I perform the "Escalate" key action on the WLM RT Alert Details screen
-    And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
-    Then I assert that the alert workflow status is "<Status After>" on the WLM RT Alert Details screen
+    And I confirm the review if the alert is in the Review Requested status on the WLM SEPA RT Alert Details screen
+    And I perform the "Escalate" key action on the WLM SEPA RT Alert Details screen
+    Then I assert that following options are displayed on the EIM Action Comment screen
+      | Stay on this alert |
+      | Get next alert     |
+    When I add a comment and select the Stay on this alert option on the EIM Action Comment screen
+    Then I assert that the alert workflow status is "<Status After>" on the WLM SEPA RT Alert Details screen
+    When I open the "Audit Log" tab on the WLM SEPA RT Alert Details screen
+    Then I assert that the latest entry in the Audit Log contains the following data on the WLM SEPA RT Alert Details screen:
+      | Action   | From Status     | To Status      | Reason   |
+      | Escalate | <Status Before> | <Status After> | Escalate |
     And I am on Main Menu
     And I log out
 
     Examples:
-      | User Role            | Status Before           | Status After | Outcome        | Check Reason        | Match Type | 4-eyes |
-      | SEPA L2 Investigator | L2 Pending              | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L2 Investigator | L2 Pending              | L3 Pending   | Escalate to L3 | tss_g_fraud_iban    | Fraud      | Off    |
-      | SEPA L2 Investigator | L2 Review Requested     | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L2 Investigator | L2 Awaiting Information | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L2 Investigator | L2 Information Received | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | User Role                    | Status Before           | Org Unit           | Status After | Outcome        | Check Reason        | Match Type | 4-eyes |
+      | TSS L2 Investigator NO group | L2 Pending              | Nordea Bank Norway | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L2 Investigator NO group | L2 Pending              | Nordea Bank Norway | L3 Pending   | Escalate to L3 | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L2 Investigator NO group | L2 Review Requested     | Nordea Bank Norway | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L2 Investigator NO group | L2 Awaiting Information | Nordea Bank Norway | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L2 Investigator NO group | L2 Information Received | Nordea Bank Norway | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
 
-      | SEPA L2 Investigator | L2 Pending              | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | SEPA L2 Investigator | L2 Pending              | L3 Pending   | Escalate to L3 | tss_g_fraud_iban    | Fraud      | On     |
-      | SEPA L2 Investigator | L2 Review Requested     | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | SEPA L2 Investigator | L2 Awaiting Information | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | SEPA L2 Investigator | L2 Information Received | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L2 Investigator NO group | L2 Pending              | Nordea Bank Norway | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L2 Investigator NO group | L2 Pending              | Nordea Bank Norway | L3 Pending   | Escalate to L3 | tss_g_fraud_iban    | Fraud      | On     |
+      | TSS L2 Investigator NO group | L2 Review Requested     | Nordea Bank Norway | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L2 Investigator NO group | L2 Awaiting Information | Nordea Bank Norway | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L2 Investigator NO group | L2 Information Received | Nordea Bank Norway | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+
+  @EBE000320-2521Regression
+    Examples:
+      | User Role                    | Status Before | Status After | Org Unit           | Outcome        | Check Reason         |
+      | TSS L2 Investigator NO group | L2 Pending    | L3 Pending   | Nordea Bank Norway | Escalate to L3 | tss_g_sanc_ship_name |
 
   @ignore
   @20-29
@@ -1276,8 +1364,10 @@ Feature: 20 Alert Details Screen
   @Positive
   @ActionRequestReview
   @ChangingStatus
+  @AuditLog
   @EBE000320-1823
   @EBE000320-1617
+  @EBE000320-2269
   Scenario Outline: 20-29 Verify that a user with the <User Role> role can perform the Request Review action on level 1 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -1288,25 +1378,37 @@ Feature: 20 Alert Details Screen
       | Created Between (From) | 01/01/2018             |
       | Alert Source           | Real Time              |
       | Type/Sub-Type          | Filtering Transactions |
-      | Organization Unit      | Nordea Bank Estonia    |
+      | Organization Unit      | <Org Unit>             |
       | Check Reason           | <Check Reason>         |
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide outcome "<Outcome>" for all matches
-    And I perform the "Request Review" key action on the WLM RT Alert Details screen
-    And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
-    Then I assert that the alert workflow status is "<Status After>" on the WLM RT Alert Details screen
+    And I perform the "Request Review" key action on the WLM SEPA RT Alert Details screen
+    Then I assert that following options are displayed on the EIM Action Comment screen
+      | Stay on this alert |
+      | Get next alert     |
+    When I add a comment and select the Stay on this alert option on the EIM Action Comment screen
+    Then I assert that the alert workflow status is "<Status After>" on the WLM SEPA RT Alert Details screen
+    When I open the "Audit Log" tab on the WLM SEPA RT Alert Details screen
+    Then I assert that the latest entry in the Audit Log contains the following data on the WLM SEPA RT Alert Details screen:
+      | Action         | From Status     | To Status      | Reason         |
+      | Request Review | <Status Before> | <Status After> | Request Review |
     And I am on Main Menu
     And I log out
 
     Examples:
-      | User Role               | Status Before | Status After        | Outcome                     | Check Reason        | Match Type | 4-eyes |
-      | SEPA L1 Investigator RR | L1 New        | L1 Review Requested | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L1 Trainee RR      | L1 New        | L1 Review Requested | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | User Role                       | Status Before | Status After        | Org Unit           | Outcome                     | Check Reason        | Match Type | 4-eyes |
+      | TSS L1 Investigator NO group RR | L1 New        | L1 Review Requested | Nordea Bank Norway | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L1 Trainee NO group RR      | L1 New        | L1 Review Requested | Nordea Bank Norway | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
 
-      | SEPA L1 Investigator RR | L1 New        | L1 Review Requested | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | SEPA L1 Trainee RR      | L1 New        | L1 Review Requested | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L1 Investigator NO group RR | L1 New        | L1 Review Requested | Nordea Bank Norway | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L1 Trainee NO group RR      | L1 New        | L1 Review Requested | Nordea Bank Norway | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+
+  @EBE000320-2521Regression
+    Examples:
+      | User Role               | Status Before | Status After        | Org Unit            | Outcome  | Check Reason           |
+      | TSS L1 Trainee DK Group | L1 New        | L1 Review Requested | Nordea Bank Denmark | Escalate | tss_g_sanc_ind_name_fl |
 
   @ignore
   @20-30
@@ -1320,8 +1422,10 @@ Feature: 20 Alert Details Screen
   @Positive
   @ActionRequestReview
   @ChangingStatus
+  @AuditLog
   @EBE000320-1823
   @EBE000320-1618
+  @EBE000320-2269
   Scenario Outline: 20-30 Verify that a user with the <User Role> role can perform the Request Review action on level 2 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -1332,33 +1436,45 @@ Feature: 20 Alert Details Screen
       | Created Between (From) | 01/01/2018             |
       | Alert Source           | Real Time              |
       | Type/Sub-Type          | Filtering Transactions |
-      | Organization Unit      | Nordea Bank Estonia    |
+      | Organization Unit      | <Org Unit>             |
       | Check Reason           | <Check Reason>         |
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide outcome "<Outcome>" for all matches
-    And I perform the "Request Review" key action on the WLM RT Alert Details screen
-    And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
-    Then I assert that the alert workflow status is "<Status After>" on the WLM RT Alert Details screen
+    And I perform the "Request Review" key action on the WLM SEPA RT Alert Details screen
+    Then I assert that following options are displayed on the EIM Action Comment screen
+      | Stay on this alert |
+      | Get next alert     |
+    When I add a comment and select the Stay on this alert option on the EIM Action Comment screen
+    Then I assert that the alert workflow status is "<Status After>" on the WLM SEPA RT Alert Details screen
+    When I open the "Audit Log" tab on the WLM SEPA RT Alert Details screen
+    Then I assert that the latest entry in the Audit Log contains the following data on the WLM SEPA RT Alert Details screen:
+      | Action         | From Status     | To Status      | Reason         |
+      | Request Review | <Status Before> | <Status After> | Request Review |
     And I am on Main Menu
     And I log out
 
     Examples:
-      | User Role               | Status Before           | Status After        | Outcome                     | Check Reason        | Match Type | 4-eyes |
-      | SEPA L2 Investigator RR | L2 Pending              | L2 Review Requested | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L2 Investigator RR | L2 Awaiting Information | L2 Review Requested | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L2 Investigator RR | L2 Information Received | L2 Review Requested | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L2 Trainee RR      | L2 Pending              | L2 Review Requested | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L2 Trainee RR      | L2 Awaiting Information | L2 Review Requested | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L2 Trainee RR      | L2 Information Received | L2 Review Requested | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | User Role                       | Status Before           | Status After        | Org Unit           | Outcome                     | Check Reason        | Match Type | 4-eyes |
+      | TSS L2 Investigator NO group RR | L2 Pending              | L2 Review Requested | Nordea Bank Norway | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L2 Investigator NO group RR | L2 Awaiting Information | L2 Review Requested | Nordea Bank Norway | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L2 Investigator NO group RR | L2 Information Received | L2 Review Requested | Nordea Bank Norway | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L2 Trainee NO group RR      | L2 Pending              | L2 Review Requested | Nordea Bank Norway | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L2 Trainee NO group RR      | L2 Awaiting Information | L2 Review Requested | Nordea Bank Norway | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L2 Trainee NO group RR      | L2 Information Received | L2 Review Requested | Nordea Bank Norway | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
 
-      | SEPA L2 Investigator RR | L2 Pending              | L2 Review Requested | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | SEPA L2 Investigator RR | L2 Awaiting Information | L2 Review Requested | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | SEPA L2 Investigator RR | L2 Information Received | L2 Review Requested | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | SEPA L2 Trainee RR      | L2 Pending              | L2 Review Requested | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | SEPA L2 Trainee RR      | L2 Awaiting Information | L2 Review Requested | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | SEPA L2 Trainee RR      | L2 Information Received | L2 Review Requested | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L2 Investigator NO group RR | L2 Pending              | L2 Review Requested | Nordea Bank Norway | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L2 Investigator NO group RR | L2 Awaiting Information | L2 Review Requested | Nordea Bank Norway | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L2 Investigator NO group RR | L2 Information Received | L2 Review Requested | Nordea Bank Norway | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L2 Trainee NO group RR      | L2 Pending              | L2 Review Requested | Nordea Bank Norway | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L2 Trainee NO group RR      | L2 Awaiting Information | L2 Review Requested | Nordea Bank Norway | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L2 Trainee NO group RR      | L2 Information Received | L2 Review Requested | Nordea Bank Norway | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+
+  @EBE000320-2521Regression
+    Examples:
+      | User Role                  | Status Before | Status After        | Org Unit           | Outcome | Check Reason         |
+      | TSS L2 Trainee NO group RR | L2 Pending    | L2 Review Requested | Nordea Bank Norway | Pass    | tss_g_sanc_ship_name |
 
   @ignore
   @20-31
@@ -1372,8 +1488,10 @@ Feature: 20 Alert Details Screen
   @Positive
   @ActionRequestReview
   @ChangingStatus
+  @AuditLog
   @EBE000320-1823
   @EBE000320-1619
+  @EBE000320-2269
   Scenario Outline: 20-31 Verify that a user with the <User Role> role can perform the Request Review action on level 3 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -1384,53 +1502,65 @@ Feature: 20 Alert Details Screen
       | Created Between (From) | 01/01/2018             |
       | Alert Source           | Real Time              |
       | Type/Sub-Type          | Filtering Transactions |
-      | Organization Unit      | Nordea Bank Estonia    |
+      | Organization Unit      | <Org Unit>             |
       | Check Reason           | <Check Reason>         |
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide outcome "<Outcome>" for all matches
-    And I perform the "Request Review" key action on the WLM RT Alert Details screen
+    And I perform the "Request Review" key action on the WLM SEPA RT Alert Details screen
+    Then I assert that following options are not displayed on the EIM Action Comment screen
+      | Stay on this alert |
+      | Get next alert     |
     And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
-    Then I assert that the alert workflow status is "<Status After>" on the WLM RT Alert Details screen
+    Then I assert that the alert workflow status is "<Status After>" on the WLM SEPA RT Alert Details screen
+    When I open the "Audit Log" tab on the WLM SEPA RT Alert Details screen
+    Then I assert that the latest entry in the Audit Log contains the following data on the WLM SEPA RT Alert Details screen:
+      | Action         | From Status     | To Status      | Reason         |
+      | Request Review | <Status Before> | <Status After> | Request Review |
     And I am on Main Menu
     And I log out
 
     Examples:
-      | User Role                        | Status Before           | Status After        | Outcome                          | Check Reason        | Match Type | 4-eyes |
-      | SEPA L3 Sanction Investigator RR | L3 Pending              | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L3 Sanction Investigator RR | L3 Awaiting Information | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L3 Sanction Investigator RR | L3 Advice Received      | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L3 Sanction Investigator RR | L3 Information Received | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L3 Fraud Investigator RR    | L3 Pending              | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
-      | SEPA L3 Fraud Investigator RR    | L3 Awaiting Information | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
-      | SEPA L3 Fraud Investigator RR    | L3 Advice Received      | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
-      | SEPA L3 Fraud Investigator RR    | L3 Information Received | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
-      | SEPA L3 Sanction Trainee RR      | L3 Pending              | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L3 Sanction Trainee RR      | L3 Awaiting Information | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L3 Sanction Trainee RR      | L3 Advice Received      | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L3 Sanction Trainee RR      | L3 Information Received | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L3 Fraud Trainee RR         | L3 Pending              | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
-      | SEPA L3 Fraud Trainee RR         | L3 Awaiting Information | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
-      | SEPA L3 Fraud Trainee RR         | L3 Advice Received      | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
-      | SEPA L3 Fraud Trainee RR         | L3 Information Received | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
+      | User Role                                | Status Before           | Status After        | Org Unit           | Outcome                          | Check Reason        | Match Type | 4-eyes |
+      | TSS L3 Sanction Investigator NO group RR | L3 Pending              | L3 Review Requested | Nordea Bank Norway | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group RR | L3 Awaiting Information | L3 Review Requested | Nordea Bank Norway | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group RR | L3 Advice Received      | L3 Review Requested | Nordea Bank Norway | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group RR | L3 Information Received | L3 Review Requested | Nordea Bank Norway | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Fraud Investigator NO group RR    | L3 Pending              | L3 Review Requested | Nordea Bank Norway | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group RR    | L3 Awaiting Information | L3 Review Requested | Nordea Bank Norway | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group RR    | L3 Advice Received      | L3 Review Requested | Nordea Bank Norway | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group RR    | L3 Information Received | L3 Review Requested | Nordea Bank Norway | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Sanction Trainee NO group RR      | L3 Pending              | L3 Review Requested | Nordea Bank Norway | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Sanction Trainee NO group RR      | L3 Awaiting Information | L3 Review Requested | Nordea Bank Norway | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Sanction Trainee NO group RR      | L3 Advice Received      | L3 Review Requested | Nordea Bank Norway | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Sanction Trainee NO group RR      | L3 Information Received | L3 Review Requested | Nordea Bank Norway | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Fraud Trainee NO group RR         | L3 Pending              | L3 Review Requested | Nordea Bank Norway | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Fraud Trainee NO group RR         | L3 Awaiting Information | L3 Review Requested | Nordea Bank Norway | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Fraud Trainee NO group RR         | L3 Advice Received      | L3 Review Requested | Nordea Bank Norway | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Fraud Trainee NO group RR         | L3 Information Received | L3 Review Requested | Nordea Bank Norway | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
 
-      | SEPA L3 Sanction Investigator RR | L3 Pending              | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | SEPA L3 Sanction Investigator RR | L3 Awaiting Information | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | SEPA L3 Sanction Investigator RR | L3 Advice Received      | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | SEPA L3 Sanction Investigator RR | L3 Information Received | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | SEPA L3 Fraud Investigator RR    | L3 Pending              | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On     |
-      | SEPA L3 Fraud Investigator RR    | L3 Awaiting Information | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On     |
-      | SEPA L3 Fraud Investigator RR    | L3 Advice Received      | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On     |
-      | SEPA L3 Fraud Investigator RR    | L3 Information Received | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On     |
-      | SEPA L3 Sanction Trainee RR      | L3 Pending              | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | SEPA L3 Sanction Trainee RR      | L3 Awaiting Information | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | SEPA L3 Sanction Trainee RR      | L3 Advice Received      | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | SEPA L3 Sanction Trainee RR      | L3 Information Received | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | SEPA L3 Fraud Trainee RR         | L3 Pending              | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On     |
-      | SEPA L3 Fraud Trainee RR         | L3 Awaiting Information | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On     |
-      | SEPA L3 Fraud Trainee RR         | L3 Advice Received      | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On     |
-      | SEPA L3 Fraud Trainee RR         | L3 Information Received | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On     |
+      | TSS L3 Sanction Investigator NO group RR | L3 Pending              | L3 Review Requested | Nordea Bank Norway | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L3 Sanction Investigator NO group RR | L3 Awaiting Information | L3 Review Requested | Nordea Bank Norway | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L3 Sanction Investigator NO group RR | L3 Advice Received      | L3 Review Requested | Nordea Bank Norway | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L3 Sanction Investigator NO group RR | L3 Information Received | L3 Review Requested | Nordea Bank Norway | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L3 Fraud Investigator NO group RR    | L3 Pending              | L3 Review Requested | Nordea Bank Norway | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On     |
+      | TSS L3 Fraud Investigator NO group RR    | L3 Awaiting Information | L3 Review Requested | Nordea Bank Norway | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On     |
+      | TSS L3 Fraud Investigator NO group RR    | L3 Advice Received      | L3 Review Requested | Nordea Bank Norway | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On     |
+      | TSS L3 Fraud Investigator NO group RR    | L3 Information Received | L3 Review Requested | Nordea Bank Norway | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On     |
+      | TSS L3 Sanction Trainee NO group RR      | L3 Pending              | L3 Review Requested | Nordea Bank Norway | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L3 Sanction Trainee NO group RR      | L3 Awaiting Information | L3 Review Requested | Nordea Bank Norway | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L3 Sanction Trainee NO group RR      | L3 Advice Received      | L3 Review Requested | Nordea Bank Norway | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L3 Sanction Trainee NO group RR      | L3 Information Received | L3 Review Requested | Nordea Bank Norway | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L3 Fraud Trainee NO group RR         | L3 Pending              | L3 Review Requested | Nordea Bank Norway | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On     |
+      | TSS L3 Fraud Trainee NO group RR         | L3 Awaiting Information | L3 Review Requested | Nordea Bank Norway | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On     |
+      | TSS L3 Fraud Trainee NO group RR         | L3 Advice Received      | L3 Review Requested | Nordea Bank Norway | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On     |
+      | TSS L3 Fraud Trainee NO group RR         | L3 Information Received | L3 Review Requested | Nordea Bank Norway | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On     |
+
+  @EBE000320-2521
+    Examples:
+      | User Role                                 | Status Before | Status After        | Org Unit           | Outcome | Check Reason           |
+      | international units investigator gb group | L3 Pending    | L3 Review Requested | Nordea Bank London | Pass    | tss_g_sanc_ind_name_fl |
 
   @ignore
   @20-32
@@ -1444,8 +1574,10 @@ Feature: 20 Alert Details Screen
   @Positive
   @ActionRelease
   @ChangingStatus
+  @AuditLog
   @EBE000320-1823
   @EBE000320-1617
+  @EBE000320-2269
   Scenario Outline: 20-32 Verify that a user with the <User Role> role can perform the Release action on level 1 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -1456,25 +1588,37 @@ Feature: 20 Alert Details Screen
       | Created Between (From) | 01/01/2018             |
       | Alert Source           | Real Time              |
       | Type/Sub-Type          | Filtering Transactions |
-      | Organization Unit      | Nordea Bank Estonia    |
+      | Organization Unit      | <Org Unit>             |
       | Check Reason           | <Check Reason>         |
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide outcome "<Outcome>" for all matches
-    And I confirm the review if the alert is in the Review Requested status on the WLM RT Alert Details screen
-    And I perform the "Release" key action on the WLM RT Alert Details screen
-    And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
-    Then I assert that the alert workflow status is "<Status After>" on the WLM RT Alert Details screen
+    And I confirm the review if the alert is in the Review Requested status on the WLM SEPA RT Alert Details screen
+    And I perform the "Release" key action on the WLM SEPA RT Alert Details screen
+    Then I assert that following options are displayed on the EIM Action Comment screen
+      | Stay on this alert |
+      | Get next alert     |
+    When I add a comment and select the Stay on this alert option on the EIM Action Comment screen
+    Then I assert that the alert workflow status is "<Status After>" on the WLM SEPA RT Alert Details screen
+    When I open the "Audit Log" tab on the WLM SEPA RT Alert Details screen
+    Then I assert that the latest entry in the Audit Log contains the following data on the WLM SEPA RT Alert Details screen:
+      | Action  | From Status     | To Status      | Reason  |
+      | Release | <Status Before> | <Status After> | Release |
     And I am on Main Menu
     And I log out
 
     Examples:
-      | User Role            | Status Before       | Status After | Outcome                     | Check Reason        | Match Type | 4-eyes |
-      | SEPA L1 Investigator | L1 New              | L1 Released  | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L1 Investigator | L1 Review Requested | L1 Released  | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | User Role                    | Status Before       | Status After | Org Unit           | Outcome                     | Check Reason        | Match Type | 4-eyes |
+      | TSS L1 Investigator NO group | L1 New              | L1 Released  | Nordea Bank Norway | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L1 Investigator NO group | L1 Review Requested | L1 Released  | Nordea Bank Norway | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
 
-      | SEPA L1 Investigator | L1 Review Requested | L1 Released  | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L1 Investigator NO group | L1 Review Requested | L1 Released  | Nordea Bank Norway | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+
+  @EBE000320-2521Regression
+    Examples:
+      | User Role                    | Status Before | Status After | Org Unit            | Outcome                     | Check Reason           |
+      | TSS L1 Investigator DK group | L1 New        | L1 Released  | Nordea Bank Denmark | NSI - Vessel not Individual | tss_g_sanc_ind_name_fl |
 
   @ignore
   @20-33
@@ -1488,8 +1632,10 @@ Feature: 20 Alert Details Screen
   @Positive
   @ActionRelease
   @ChangingStatus
+  @AuditLog
   @EBE000320-1823
   @EBE000320-1618
+  @EBE000320-2269
   Scenario Outline: 20-33 Verify that a user with the <User Role> role can perform the Release action on level 2 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -1500,27 +1646,39 @@ Feature: 20 Alert Details Screen
       | Created Between (From) | 01/01/2018             |
       | Alert Source           | Real Time              |
       | Type/Sub-Type          | Filtering Transactions |
-      | Organization Unit      | Nordea Bank Estonia    |
+      | Organization Unit      | <Org Unit>             |
       | Check Reason           | <Check Reason>         |
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide outcome "<Outcome>" for all matches
-    And I confirm the review if the alert is in the Review Requested status on the WLM RT Alert Details screen
-    And I perform the "Release" key action on the WLM RT Alert Details screen
-    And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
-    Then I assert that the alert workflow status is "<Status After>" on the WLM RT Alert Details screen
+    And I confirm the review if the alert is in the Review Requested status on the WLM SEPA RT Alert Details screen
+    And I perform the "Release" key action on the WLM SEPA RT Alert Details screen
+    Then I assert that following options are displayed on the EIM Action Comment screen
+      | Stay on this alert |
+      | Get next alert     |
+    When I add a comment and select the Stay on this alert option on the EIM Action Comment screen
+    Then I assert that the alert workflow status is "<Status After>" on the WLM SEPA RT Alert Details screen
+    When I open the "Audit Log" tab on the WLM SEPA RT Alert Details screen
+    Then I assert that the latest entry in the Audit Log contains the following data on the WLM SEPA RT Alert Details screen:
+      | Action  | From Status     | To Status      | Reason  |
+      | Release | <Status Before> | <Status After> | Release |
     And I am on Main Menu
     And I log out
 
     Examples:
-      | User Role            | Status Before           | Status After | Outcome                     | Check Reason        | Match Type | 4-eyes |
-      | SEPA L2 Investigator | L2 Pending              | L2 Released  | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L2 Investigator | L2 Review Requested     | L2 Released  | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L2 Investigator | L2 Awaiting Information | L2 Released  | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L2 Investigator | L2 Information Received | L2 Released  | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | User Role                    | Status Before           | Status After | Org Unit           | Outcome                     | Check Reason        | Match Type | 4-eyes |
+      | TSS L2 Investigator NO group | L2 Pending              | L2 Released  | Nordea Bank Norway | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L2 Investigator NO group | L2 Review Requested     | L2 Released  | Nordea Bank Norway | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L2 Investigator NO group | L2 Awaiting Information | L2 Released  | Nordea Bank Norway | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L2 Investigator NO group | L2 Information Received | L2 Released  | Nordea Bank Norway | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
 
-      | SEPA L2 Investigator | L2 Review Requested     | L2 Released  | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L2 Investigator NO group | L2 Review Requested     | L2 Released  | Nordea Bank Norway | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+
+  @EBE000320-2521Regression
+    Examples:
+      | User Role                    | Status Before | Status After | Org Unit           | Outcome | Check Reason         |
+      | TSS L2 Investigator NO group | L2 Pending    | L2 Released  | Nordea Bank Norway | Pass    | tss_g_sanc_ship_name |
 
   @ignore
   @20-34
@@ -1533,9 +1691,11 @@ Feature: 20 Alert Details Screen
   @WorkflowLevel3
   @Positive
   @ActionRelease
+  @AuditLog
   @ChangingStatus
   @EBE000320-1823
   @EBE000320-1619
+  @EBE000320-2269
   Scenario Outline: 20-34 Verify that a user with the <User Role> role can perform the Release action on level 3 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -1546,34 +1706,46 @@ Feature: 20 Alert Details Screen
       | Created Between (From) | 01/01/2018             |
       | Alert Source           | Real Time              |
       | Type/Sub-Type          | Filtering Transactions |
-      | Organization Unit      | Nordea Bank Estonia    |
+      | Organization Unit      | <Org Unit>             |
       | Check Reason           | <Check Reason>         |
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide outcome "<Outcome>" for all matches
-    And I confirm the review if the alert is in the Review Requested status on the WLM RT Alert Details screen
-    And I perform the "Release" key action on the WLM RT Alert Details screen
-    And I add a comment and save changes on the EIM Action Comment screen
-    Then I assert that the alert workflow status is "<Status After>" on the WLM RT Alert Details screen
+    And I confirm the review if the alert is in the Review Requested status on the WLM SEPA RT Alert Details screen
+    And I perform the "Release" key action on the WLM SEPA RT Alert Details screen
+    Then I assert that following options are not displayed on the EIM Action Comment screen
+      | Stay on this alert |
+      | Get next alert     |
+    When I add a comment and save changes on the EIM Action Comment screen
+    Then I assert that the alert workflow status is "<Status After>" on the WLM SEPA RT Alert Details screen
+    When I open the "Audit Log" tab on the WLM SEPA RT Alert Details screen
+    Then I assert that the latest entry in the Audit Log contains the following data on the WLM SEPA RT Alert Details screen:
+      | Action  | From Status     | To Status      | Reason  |
+      | Release | <Status Before> | <Status After> | Release |
     And I am on Main Menu
     And I log out
 
     Examples:
-      | User Role                     | Status Before           | Status After | Outcome                          | Check Reason        | Match Type | 4-eyes |
-      | SEPA L3 Sanction Investigator | L3 Pending              | L3 Released  | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L3 Sanction Investigator | L3 Review Requested     | L3 Released  | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L3 Sanction Investigator | L3 Awaiting Information | L3 Released  | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L3 Sanction Investigator | L3 Advice Received      | L3 Released  | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L3 Sanction Investigator | L3 Information Received | L3 Released  | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L3 Fraud Investigator    | L3 Pending              | L3 Released  | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
-      | SEPA L3 Fraud Investigator    | L3 Review Requested     | L3 Released  | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
-      | SEPA L3 Fraud Investigator    | L3 Awaiting Information | L3 Released  | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
-      | SEPA L3 Fraud Investigator    | L3 Advice Received      | L3 Released  | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
-      | SEPA L3 Fraud Investigator    | L3 Information Received | L3 Released  | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
+      | User Role                             | Status Before           | Status After | Org Unit           | Outcome                          | Check Reason        | Match Type | 4-eyes |
+      | TSS L3 Sanction Investigator NO group | L3 Pending              | L3 Released  | Nordea Bank Norway | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Review Requested     | L3 Released  | Nordea Bank Norway | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Awaiting Information | L3 Released  | Nordea Bank Norway | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Advice Received      | L3 Released  | Nordea Bank Norway | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Information Received | L3 Released  | Nordea Bank Norway | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Pending              | L3 Released  | Nordea Bank Norway | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Review Requested     | L3 Released  | Nordea Bank Norway | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Awaiting Information | L3 Released  | Nordea Bank Norway | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Advice Received      | L3 Released  | Nordea Bank Norway | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Information Received | L3 Released  | Nordea Bank Norway | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
 
-      | SEPA L3 Sanction Investigator | L3 Review Requested     | L3 Released  | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | SEPA L3 Fraud Investigator    | L3 Review Requested     | L3 Released  | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On     |
+      | TSS L3 Sanction Investigator NO group | L3 Review Requested     | L3 Released  | Nordea Bank Norway | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L3 Fraud Investigator NO group    | L3 Review Requested     | L3 Released  | Nordea Bank Norway | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On     |
+
+  @EBE000320-2521
+    Examples:
+      | User Role                                 | Status Before | Status After | Org Unit             | Outcome | Check Reason        |
+      | international units investigator cn group | L3 Pending    | L3 Released  | Nordea Bank Shanghai | Pass    | tss_g_sanc_ent_bic6 |
 
   @ignore
   @20-35
@@ -1587,8 +1759,10 @@ Feature: 20 Alert Details Screen
   @Positive
   @ActionRequestTransactionInformation
   @ChangingStatus
+  @AuditLog
   @EBE000320-1823
   @EBE000320-1618
+  @EBE000320-2269
   Scenario Outline: 20-35 Verify that a user with the <User Role> role can perform the Request Transaction Information action on level 2 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -1599,34 +1773,46 @@ Feature: 20 Alert Details Screen
       | Created Between (From) | 01/01/2018             |
       | Alert Source           | Real Time              |
       | Type/Sub-Type          | Filtering Transactions |
-      | Organization Unit      | Nordea Bank Estonia    |
+      | Organization Unit      | <Org Unit>             |
       | Check Reason           | <Check Reason>         |
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide outcome "<Outcome>" for all matches
-    And I confirm the review if the alert is in the Review Requested status on the WLM RT Alert Details screen
-    And I perform the "Request Transaction Information" key action on the WLM RT Alert Details screen
-    And I add a comment and select the Stay on this alert and Don't Send Email options on the EIM Action Comment screen
-    Then I assert that the alert workflow status is "<Status After>" on the WLM RT Alert Details screen
+    And I confirm the review if the alert is in the Review Requested status on the WLM SEPA RT Alert Details screen
+    And I perform the "Request Transaction Information" key action on the WLM SEPA RT Alert Details screen
+    Then I assert that following options are displayed on the EIM Action Comment screen
+      | Stay on this alert |
+      | Get next alert     |
+    When I add a comment and select the Stay on this alert and Don't Send Email options on the EIM Action Comment screen
+    Then I assert that the alert workflow status is "<Status After>" on the WLM SEPA RT Alert Details screen
+    When I open the "Audit Log" tab on the WLM SEPA RT Alert Details screen
+    Then I assert that the latest entry in the Audit Log contains the following data on the WLM SEPA RT Alert Details screen:
+      | Action                          | From Status     | To Status      | Reason                           |
+      | Request Transaction Information | <Status Before> | <Status After> | Transaction Information Required |
     And I am on Main Menu
     And I log out
 
     Examples:
-      | User Role            | Status Before           | Status After            | Outcome             | Check Reason        | Match Type | 4-eyes |
-      | SEPA L2 Investigator | L2 Pending              | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L2 Investigator | L2 Review Requested     | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L2 Investigator | L2 Information Received | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L2 Trainee      | L2 Pending              | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L2 Trainee      | L2 Review Requested     | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L2 Trainee      | L2 Information Received | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | User Role                    | Status Before           | Status After            | Outcome             | Org Unit           | Check Reason        | Match Type | 4-eyes |
+      | TSS L2 Investigator NO group | L2 Pending              | L2 Awaiting Information | Request Information | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L2 Investigator NO group | L2 Review Requested     | L2 Awaiting Information | Request Information | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L2 Investigator NO group | L2 Information Received | L2 Awaiting Information | Request Information | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L2 Trainee NO group      | L2 Pending              | L2 Awaiting Information | Request Information | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L2 Trainee NO group      | L2 Review Requested     | L2 Awaiting Information | Request Information | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L2 Trainee NO group      | L2 Information Received | L2 Awaiting Information | Request Information | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
 
-      | SEPA L2 Investigator | L2 Pending              | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | SEPA L2 Investigator | L2 Review Requested     | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | SEPA L2 Investigator | L2 Information Received | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | SEPA L2 Trainee      | L2 Pending              | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | SEPA L2 Trainee      | L2 Review Requested     | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | SEPA L2 Trainee      | L2 Information Received | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L2 Investigator NO group | L2 Pending              | L2 Awaiting Information | Request Information | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L2 Investigator NO group | L2 Review Requested     | L2 Awaiting Information | Request Information | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L2 Investigator NO group | L2 Information Received | L2 Awaiting Information | Request Information | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L2 Trainee NO group      | L2 Pending              | L2 Awaiting Information | Request Information | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L2 Trainee NO group      | L2 Review Requested     | L2 Awaiting Information | Request Information | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L2 Trainee NO group      | L2 Information Received | L2 Awaiting Information | Request Information | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+
+  @EBE000320-2521Regression
+    Examples:
+      | User Role               | Status Before | Status After            | Org Unit           | Outcome             | Check Reason         |
+      | TSS L2 Trainee NO group | L2 Pending    | L2 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ship_name |
 
   @ignore
   @20-36
@@ -1640,8 +1826,10 @@ Feature: 20 Alert Details Screen
   @Positive
   @ActionRequestTransactionInformation
   @ChangingStatus
+  @AuditLog
   @EBE000320-1823
   @EBE000320-1619
+  @EBE000320-2269
   Scenario Outline: 20-36 Verify that a user with the <User Role> role can perform the Request Transaction Information action on level 3 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -1652,70 +1840,86 @@ Feature: 20 Alert Details Screen
       | Created Between (From) | 01/01/2018             |
       | Alert Source           | Real Time              |
       | Type/Sub-Type          | Filtering Transactions |
-      | Organization Unit      | Nordea Bank Estonia    |
+      | Organization Unit      | <Org Unit>             |
       | Check Reason           | <Check Reason>         |
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide outcome "<Outcome>" for all matches
-    And I confirm the review if the alert is in the Review Requested status on the WLM RT Alert Details screen
-    And I perform the "Request Transaction Information" key action on the WLM RT Alert Details screen
-    And I add a comment and select the Don't Send Email option on the EIM Action Comment screen
-    Then I assert that the alert workflow status is "<Status After>" on the WLM RT Alert Details screen
+    And I confirm the review if the alert is in the Review Requested status on the WLM SEPA RT Alert Details screen
+    And I perform the "Request Transaction Information" key action on the WLM SEPA RT Alert Details screen
+    Then I assert that following options are not displayed on the EIM Action Comment screen
+      | Stay on this alert |
+      | Get next alert     |
+    And I assert that following options are displayed on the EIM Action Comment screen
+      | Send Email       |
+      | Don't Send Email |
+    When I add a comment and select the Don't Send Email option on the EIM Action Comment screen
+    Then I assert that the alert workflow status is "<Status After>" on the WLM SEPA RT Alert Details screen
+    When I open the "Audit Log" tab on the WLM SEPA RT Alert Details screen
+    Then I assert that the latest entry in the Audit Log contains the following data on the WLM SEPA RT Alert Details screen:
+      | Action                          | From Status     | To Status      | Reason                           |
+      | Request Transaction Information | <Status Before> | <Status After> | Transaction Information Required |
     And I am on Main Menu
     And I log out
 
     Examples:
-      | User Role                     | Status Before           | Status After            | Outcome             | Check Reason        | Match Type | 4-eyes |
-      | SEPA L3 Sanction Investigator | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L3 Sanction Investigator | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
-      | SEPA L3 Sanction Investigator | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L3 Sanction Investigator | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
-      | SEPA L3 Sanction Investigator | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L3 Sanction Investigator | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
-      | SEPA L3 Sanction Investigator | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L3 Sanction Investigator | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
-      | SEPA L3 Fraud Investigator    | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L3 Fraud Investigator    | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
-      | SEPA L3 Fraud Investigator    | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L3 Fraud Investigator    | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
-      | SEPA L3 Fraud Investigator    | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L3 Fraud Investigator    | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
-      | SEPA L3 Fraud Investigator    | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L3 Fraud Investigator    | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
-      | SEPA L3 Sanction Trainee      | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L3 Sanction Trainee      | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L3 Sanction Trainee      | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L3 Sanction Trainee      | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L3 Fraud Trainee         | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
-      | SEPA L3 Fraud Trainee         | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
-      | SEPA L3 Fraud Trainee         | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
-      | SEPA L3 Fraud Trainee         | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
+      | User Role                             | Status Before           | Status After            | Org Unit           | Outcome             | Check Reason        | Match Type | 4-eyes |
+      | TSS L3 Sanction Investigator NO group | L3 Pending              | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Pending              | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Review Requested     | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Review Requested     | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Advice Received      | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Advice Received      | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Information Received | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Information Received | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Pending              | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Pending              | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Review Requested     | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Review Requested     | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Advice Received      | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Advice Received      | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Information Received | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Information Received | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Sanction Trainee NO group      | L3 Pending              | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Sanction Trainee NO group      | L3 Review Requested     | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Sanction Trainee NO group      | L3 Advice Received      | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Sanction Trainee NO group      | L3 Information Received | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Fraud Trainee NO group         | L3 Pending              | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Fraud Trainee NO group         | L3 Review Requested     | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Fraud Trainee NO group         | L3 Advice Received      | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Fraud Trainee NO group         | L3 Information Received | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
 
-      | SEPA L3 Sanction Investigator | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | SEPA L3 Sanction Investigator | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | On     |
-      | SEPA L3 Sanction Investigator | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | SEPA L3 Sanction Investigator | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | On     |
-      | SEPA L3 Sanction Investigator | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | SEPA L3 Sanction Investigator | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | On     |
-      | SEPA L3 Sanction Investigator | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | SEPA L3 Sanction Investigator | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | On     |
-      | SEPA L3 Fraud Investigator    | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | SEPA L3 Fraud Investigator    | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | On     |
-      | SEPA L3 Fraud Investigator    | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | SEPA L3 Fraud Investigator    | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | On     |
-      | SEPA L3 Fraud Investigator    | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | SEPA L3 Fraud Investigator    | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | On     |
-      | SEPA L3 Fraud Investigator    | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | SEPA L3 Fraud Investigator    | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | On     |
-      | SEPA L3 Sanction Trainee      | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | SEPA L3 Sanction Trainee      | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | SEPA L3 Sanction Trainee      | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | SEPA L3 Sanction Trainee      | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | SEPA L3 Fraud Trainee         | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | On     |
-      | SEPA L3 Fraud Trainee         | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | On     |
-      | SEPA L3 Fraud Trainee         | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | On     |
-      | SEPA L3 Fraud Trainee         | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | Fraud      | On     |
+      | TSS L3 Sanction Investigator NO group | L3 Pending              | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L3 Sanction Investigator NO group | L3 Pending              | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | On     |
+      | TSS L3 Sanction Investigator NO group | L3 Review Requested     | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L3 Sanction Investigator NO group | L3 Review Requested     | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | On     |
+      | TSS L3 Sanction Investigator NO group | L3 Advice Received      | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L3 Sanction Investigator NO group | L3 Advice Received      | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | On     |
+      | TSS L3 Sanction Investigator NO group | L3 Information Received | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L3 Sanction Investigator NO group | L3 Information Received | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | On     |
+      | TSS L3 Fraud Investigator NO group    | L3 Pending              | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L3 Fraud Investigator NO group    | L3 Pending              | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | On     |
+      | TSS L3 Fraud Investigator NO group    | L3 Review Requested     | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L3 Fraud Investigator NO group    | L3 Review Requested     | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | On     |
+      | TSS L3 Fraud Investigator NO group    | L3 Advice Received      | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L3 Fraud Investigator NO group    | L3 Advice Received      | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | On     |
+      | TSS L3 Fraud Investigator NO group    | L3 Information Received | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L3 Fraud Investigator NO group    | L3 Information Received | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | On     |
+      | TSS L3 Sanction Trainee NO group      | L3 Pending              | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L3 Sanction Trainee NO group      | L3 Review Requested     | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L3 Sanction Trainee NO group      | L3 Advice Received      | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L3 Sanction Trainee NO group      | L3 Information Received | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L3 Fraud Trainee NO group         | L3 Pending              | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | On     |
+      | TSS L3 Fraud Trainee NO group         | L3 Review Requested     | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | On     |
+      | TSS L3 Fraud Trainee NO group         | L3 Advice Received      | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | On     |
+      | TSS L3 Fraud Trainee NO group         | L3 Information Received | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | On     |
+
+  @EBE000320-2521
+  @EBE000320-2521Regression
+    Examples:
+      | User Role                             | Status Before | Status After            | Org Unit            | Outcome             | Check Reason           |
+      | TSS L3 Sanction Investigator DK group | L3 Pending    | L3 Awaiting Information | Nordea Bank Denmark | Request Information | tss_g_sanc_ind_name_fl |
 
   @ignore
   @20-37
@@ -1729,8 +1933,10 @@ Feature: 20 Alert Details Screen
   @Positive
   @ActionInfoReceived
   @ChangingStatus
+  @AuditLog
   @EBE000320-1823
   @EBE000320-1618
+  @EBE000320-2269
   Scenario Outline: 20-37 Verify that a user with the <User Role> role can perform the Info Received action on level 2 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -1741,24 +1947,33 @@ Feature: 20 Alert Details Screen
       | Created Between (From) | 01/01/2018             |
       | Alert Source           | Real Time              |
       | Type/Sub-Type          | Filtering Transactions |
-      | Organization Unit      | Nordea Bank Estonia    |
+      | Organization Unit      | <Org Unit>             |
       | Check Reason           | <Check Reason>         |
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
     And I open the first not locked alert from the search results list on All Alerts screen
-    And I perform the "Info Received" key action on the WLM RT Alert Details screen
+    And I perform the "Info Received" key action on the WLM SEPA RT Alert Details screen
     And I add a comment and save changes on the EIM Action Comment screen
-    Then I assert that the alert workflow status is "<Status After>" on the WLM RT Alert Details screen
+    Then I assert that the alert workflow status is "<Status After>" on the WLM SEPA RT Alert Details screen
+    When I open the "Audit Log" tab on the WLM SEPA RT Alert Details screen
+    Then I assert that the latest entry in the Audit Log contains the following data on the WLM SEPA RT Alert Details screen:
+      | Action        | From Status     | To Status      | Reason        |
+      | Info Received | <Status Before> | <Status After> | Info Received |
     And I am on Main Menu
     And I log out
 
     Examples:
-      | User Role            | Status Before           | Status After            | Check Reason        | Match Type | 4-eyes |
-      | SEPA L2 Investigator | L2 Awaiting Information | L2 Information Received | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L2 Trainee      | L2 Awaiting Information | L2 Information Received | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | User Role                    | Status Before           | Status After            | Org Unit           | Check Reason        | Match Type | 4-eyes |
+      | TSS L2 Investigator NO group | L2 Awaiting Information | L2 Information Received | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L2 Trainee NO group      | L2 Awaiting Information | L2 Information Received | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
 
-      | SEPA L2 Investigator | L2 Awaiting Information | L2 Information Received | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | SEPA L2 Trainee      | L2 Awaiting Information | L2 Information Received | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L2 Investigator NO group | L2 Awaiting Information | L2 Information Received | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L2 Trainee NO group      | L2 Awaiting Information | L2 Information Received | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+
+  @EBE000320-2521Regression
+    Examples:
+      | User Role               | Status Before           | Status After            | Check Reason         | Org Unit           |
+      | TSS L2 Trainee NO group | L2 Awaiting Information | L2 Information Received | tss_g_sanc_ship_name | Nordea Bank Norway |
 
   @ignore
   @20-38
@@ -1772,8 +1987,10 @@ Feature: 20 Alert Details Screen
   @Positive
   @ActionInfoReceived
   @ChangingStatus
+  @AuditLog
   @EBE000320-1823
   @EBE000320-1619
+  @EBE000320-2269
   Scenario Outline: 20-38 Verify that a user with the <User Role> role can perform the Info Received action on level 3 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -1784,32 +2001,45 @@ Feature: 20 Alert Details Screen
       | Created Between (From) | 01/01/2018             |
       | Alert Source           | Real Time              |
       | Type/Sub-Type          | Filtering Transactions |
-      | Organization Unit      | Nordea Bank Estonia    |
+      | Organization Unit      | <Org Unit>             |
       | Check Reason           | <Check Reason>         |
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
     And I open the first not locked alert from the search results list on All Alerts screen
-    And I perform the "Info Received" key action on the WLM RT Alert Details screen
-    And I add a comment and save changes on the EIM Action Comment screen
-    Then I assert that the alert workflow status is "<Status After>" on the WLM RT Alert Details screen
+    And I perform the "Info Received" key action on the WLM SEPA RT Alert Details screen
+    Then I assert that following options are not displayed on the EIM Action Comment screen
+      | Stay on this alert |
+      | Get next alert     |
+    When I add a comment and save changes on the EIM Action Comment screen
+    Then I assert that the alert workflow status is "<Status After>" on the WLM SEPA RT Alert Details screen
+    When I open the "Audit Log" tab on the WLM SEPA RT Alert Details screen
+    Then I assert that the latest entry in the Audit Log contains the following data on the WLM SEPA RT Alert Details screen:
+      | Action        | From Status     | To Status      | Reason        |
+      | Info Received | <Status Before> | <Status After> | Info Received |
     And I am on Main Menu
     And I log out
 
     Examples:
-      | User Role                     | Status Before           | Status After            | Check Reason        | Match Type | 4-eyes |
-      | SEPA L3 Sanction Investigator | L3 Awaiting Information | L3 Information Received | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L3 Sanction Investigator | L3 Awaiting Information | L3 Information Received | tss_g_fraud_iban    | Fraud      | Off    |
-      | SEPA L3 Fraud Investigator    | L3 Awaiting Information | L3 Information Received | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L3 Fraud Investigator    | L3 Awaiting Information | L3 Information Received | tss_g_fraud_iban    | Fraud      | Off    |
-      | SEPA L3 Sanction Trainee      | L3 Awaiting Information | L3 Information Received | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L3 Fraud Trainee         | L3 Awaiting Information | L3 Information Received | tss_g_fraud_iban    | Fraud      | Off    |
+      | User Role                             | Status Before           | Status After            | Org Unit           | Check Reason        | Match Type | 4-eyes |
+      | TSS L3 Sanction Investigator NO group | L3 Awaiting Information | L3 Information Received | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Awaiting Information | L3 Information Received | Nordea Bank Norway | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Awaiting Information | L3 Information Received | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Awaiting Information | L3 Information Received | Nordea Bank Norway | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Sanction Trainee NO group      | L3 Awaiting Information | L3 Information Received | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Fraud Trainee NO group         | L3 Awaiting Information | L3 Information Received | Nordea Bank Norway | tss_g_fraud_iban    | Fraud      | Off    |
 
-      | SEPA L3 Sanction Investigator | L3 Awaiting Information | L3 Information Received | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | SEPA L3 Sanction Investigator | L3 Awaiting Information | L3 Information Received | tss_g_fraud_iban    | Fraud      | On     |
-      | SEPA L3 Fraud Investigator    | L3 Awaiting Information | L3 Information Received | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | SEPA L3 Fraud Investigator    | L3 Awaiting Information | L3 Information Received | tss_g_fraud_iban    | Fraud      | On     |
-      | SEPA L3 Sanction Trainee      | L3 Awaiting Information | L3 Information Received | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | SEPA L3 Fraud Trainee         | L3 Awaiting Information | L3 Information Received | tss_g_fraud_iban    | Fraud      | On     |
+      | TSS L3 Sanction Investigator NO group | L3 Awaiting Information | L3 Information Received | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L3 Sanction Investigator NO group | L3 Awaiting Information | L3 Information Received | Nordea Bank Norway | tss_g_fraud_iban    | Fraud      | On     |
+      | TSS L3 Fraud Investigator NO group    | L3 Awaiting Information | L3 Information Received | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L3 Fraud Investigator NO group    | L3 Awaiting Information | L3 Information Received | Nordea Bank Norway | tss_g_fraud_iban    | Fraud      | On     |
+      | TSS L3 Sanction Trainee NO group      | L3 Awaiting Information | L3 Information Received | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L3 Fraud Trainee NO group         | L3 Awaiting Information | L3 Information Received | Nordea Bank Norway | tss_g_fraud_iban    | Fraud      | On     |
+
+  @EBE000320-2521
+  @EBE000320-2521Regression
+    Examples:
+      | User Role                                 | Status Before           | Status After            | Check Reason           | Org Unit           |
+      | international units investigator gb group | L3 Awaiting Information | L3 Information Received | tss_g_sanc_ind_name_fl | Nordea Bank London |
 
   @ignore
   @20-39
@@ -1823,8 +2053,10 @@ Feature: 20 Alert Details Screen
   @Positive
   @ActionRequestAdvice
   @ChangingStatus
+  @AuditLog
   @EBE000320-1823
   @EBE000320-1619
+  @EBE000320-2269
   Scenario Outline: 20-39 Verify that a user with the <User Role> role can perform the Request Advice action on level 3 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -1835,82 +2067,94 @@ Feature: 20 Alert Details Screen
       | Created Between (From) | 01/01/2018             |
       | Alert Source           | Real Time              |
       | Type/Sub-Type          | Filtering Transactions |
-      | Organization Unit      | Nordea Bank Estonia    |
+      | Organization Unit      | <Org Unit>             |
       | Check Reason           | <Check Reason>         |
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide outcome "<Outcome>" for all matches
-    And I confirm the review if the alert is in the Review Requested status on the WLM RT Alert Details screen
-    And I perform the "Request Advice" key action on the WLM RT Alert Details screen
-    And I add a comment and select the Don't Send Email option on the EIM Action Comment screen
-    Then I assert that the alert workflow status is "<Status After>" on the WLM RT Alert Details screen
+    And I confirm the review if the alert is in the Review Requested status on the WLM SEPA RT Alert Details screen
+    And I perform the "Request Advice" key action on the WLM SEPA RT Alert Details screen
+    Then I assert that following options are not displayed on the EIM Action Comment screen
+      | Stay on this alert |
+      | Get next alert     |
+    When I add a comment and select the Don't Send Email option on the EIM Action Comment screen
+    Then I assert that the alert workflow status is "<Status After>" on the WLM SEPA RT Alert Details screen
+    When I open the "Audit Log" tab on the WLM SEPA RT Alert Details screen
+    Then I assert that the latest entry in the Audit Log contains the following data on the WLM SEPA RT Alert Details screen:
+      | Action         | From Status     | To Status      | Reason          |
+      | Request Advice | <Status Before> | <Status After> | Advice Required |
     And I am on Main Menu
     And I log out
 
     Examples:
-      | User Role                     | Status Before           | Status After       | Outcome        | Check Reason        | Match Type | 4-eyes |
-      | SEPA L3 Sanction Investigator | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L3 Sanction Investigator | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | Off    |
-      | SEPA L3 Sanction Investigator | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L3 Sanction Investigator | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | Off    |
-      | SEPA L3 Sanction Investigator | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L3 Sanction Investigator | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | Off    |
-      | SEPA L3 Sanction Investigator | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L3 Sanction Investigator | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | Off    |
-      | SEPA L3 Sanction Investigator | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L3 Sanction Investigator | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | Off    |
-      | SEPA L3 Fraud Investigator    | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L3 Fraud Investigator    | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | Off    |
-      | SEPA L3 Fraud Investigator    | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L3 Fraud Investigator    | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | Off    |
-      | SEPA L3 Fraud Investigator    | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L3 Fraud Investigator    | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | Off    |
-      | SEPA L3 Fraud Investigator    | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L3 Fraud Investigator    | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | Off    |
-      | SEPA L3 Fraud Investigator    | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L3 Fraud Investigator    | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | Off    |
-      | SEPA L3 Sanction Trainee      | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L3 Sanction Trainee      | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L3 Sanction Trainee      | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L3 Sanction Trainee      | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L3 Sanction Trainee      | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L3 Fraud Trainee         | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | Off    |
-      | SEPA L3 Fraud Trainee         | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | Off    |
-      | SEPA L3 Fraud Trainee         | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | Off    |
-      | SEPA L3 Fraud Trainee         | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | Off    |
-      | SEPA L3 Fraud Trainee         | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | Off    |
+      | User Role                             | Status Before           | Status After       | Outcome        | Check Reason        | Org Unit           | Match Type | 4-eyes |
+      | TSS L3 Sanction Investigator NO group | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
+      | TSS L3 Sanction Trainee NO group      | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Sanction Trainee NO group      | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Sanction Trainee NO group      | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Sanction Trainee NO group      | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Sanction Trainee NO group      | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Fraud Trainee NO group         | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
+      | TSS L3 Fraud Trainee NO group         | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
+      | TSS L3 Fraud Trainee NO group         | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
+      | TSS L3 Fraud Trainee NO group         | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
+      | TSS L3 Fraud Trainee NO group         | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
 
-      | SEPA L3 Sanction Investigator | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | SEPA L3 Sanction Investigator | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | On     |
-      | SEPA L3 Sanction Investigator | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | SEPA L3 Sanction Investigator | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | On     |
-      | SEPA L3 Sanction Investigator | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | SEPA L3 Sanction Investigator | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | On     |
-      | SEPA L3 Sanction Investigator | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | SEPA L3 Sanction Investigator | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | On     |
-      | SEPA L3 Sanction Investigator | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | SEPA L3 Sanction Investigator | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | On     |
-      | SEPA L3 Fraud Investigator    | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | SEPA L3 Fraud Investigator    | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | On     |
-      | SEPA L3 Fraud Investigator    | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | SEPA L3 Fraud Investigator    | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | On     |
-      | SEPA L3 Fraud Investigator    | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | SEPA L3 Fraud Investigator    | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | On     |
-      | SEPA L3 Fraud Investigator    | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | SEPA L3 Fraud Investigator    | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | On     |
-      | SEPA L3 Fraud Investigator    | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | SEPA L3 Fraud Investigator    | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | On     |
-      | SEPA L3 Sanction Trainee      | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | SEPA L3 Sanction Trainee      | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | SEPA L3 Sanction Trainee      | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | SEPA L3 Sanction Trainee      | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | SEPA L3 Sanction Trainee      | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | SEPA L3 Fraud Trainee         | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | On     |
-      | SEPA L3 Fraud Trainee         | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | On     |
-      | SEPA L3 Fraud Trainee         | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | On     |
-      | SEPA L3 Fraud Trainee         | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | On     |
-      | SEPA L3 Fraud Trainee         | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Fraud      | On     |
+      | TSS L3 Sanction Investigator NO group | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
+      | TSS L3 Sanction Investigator NO group | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
+      | TSS L3 Sanction Investigator NO group | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
+      | TSS L3 Sanction Investigator NO group | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
+      | TSS L3 Sanction Investigator NO group | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
+      | TSS L3 Sanction Investigator NO group | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
+      | TSS L3 Sanction Investigator NO group | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
+      | TSS L3 Sanction Investigator NO group | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
+      | TSS L3 Sanction Investigator NO group | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
+      | TSS L3 Sanction Investigator NO group | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
+      | TSS L3 Fraud Investigator NO group    | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
+      | TSS L3 Fraud Investigator NO group    | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
+      | TSS L3 Fraud Investigator NO group    | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
+      | TSS L3 Fraud Investigator NO group    | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
+      | TSS L3 Fraud Investigator NO group    | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
+      | TSS L3 Fraud Investigator NO group    | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
+      | TSS L3 Fraud Investigator NO group    | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
+      | TSS L3 Fraud Investigator NO group    | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
+      | TSS L3 Fraud Investigator NO group    | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
+      | TSS L3 Fraud Investigator NO group    | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
+      | TSS L3 Sanction Trainee NO group      | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
+      | TSS L3 Sanction Trainee NO group      | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
+      | TSS L3 Sanction Trainee NO group      | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
+      | TSS L3 Sanction Trainee NO group      | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
+      | TSS L3 Sanction Trainee NO group      | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
+      | TSS L3 Fraud Trainee NO group         | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
+      | TSS L3 Fraud Trainee NO group         | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
+      | TSS L3 Fraud Trainee NO group         | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
+      | TSS L3 Fraud Trainee NO group         | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
+      | TSS L3 Fraud Trainee NO group         | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
+
+  @EBE000320-2521
+    Examples:
+      | User Role                                 | Status Before | Status After       | Outcome        | Check Reason        | Org Unit             |
+      | international units investigator cn group | L3 Pending    | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Shanghai |
 
   @ignore
   @20-40
@@ -1924,8 +2168,10 @@ Feature: 20 Alert Details Screen
   @Positive
   @ActionAdviceReceived
   @ChangingStatus
+  @AuditLog
   @EBE000320-1823
   @EBE000320-1619
+  @EBE000320-2269
   Scenario Outline: 20-40 Verify that a user with the <User Role> role can perform the Advice Received action on level 3 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -1936,32 +2182,44 @@ Feature: 20 Alert Details Screen
       | Created Between (From) | 01/01/2018             |
       | Alert Source           | Real Time              |
       | Type/Sub-Type          | Filtering Transactions |
-      | Organization Unit      | Nordea Bank Estonia    |
+      | Organization Unit      | <Org Unit>             |
       | Check Reason           | <Check Reason>         |
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
     And I open the first not locked alert from the search results list on All Alerts screen
-    And I perform the "Advice Received" key action on the WLM RT Alert Details screen
-    And I add a comment and save changes on the EIM Action Comment screen
-    Then I assert that the alert workflow status is "<Status After>" on the WLM RT Alert Details screen
+    And I perform the "Advice Received" key action on the WLM SEPA RT Alert Details screen
+    Then I assert that following options are not displayed on the EIM Action Comment screen
+      | Stay on this alert |
+      | Get next alert     |
+    When I add a comment and save changes on the EIM Action Comment screen
+    Then I assert that the alert workflow status is "<Status After>" on the WLM SEPA RT Alert Details screen
+    When I open the "Audit Log" tab on the WLM SEPA RT Alert Details screen
+    Then I assert that the latest entry in the Audit Log contains the following data on the WLM SEPA RT Alert Details screen:
+      | Action          | From Status     | To Status      | Reason          |
+      | Advice Received | <Status Before> | <Status After> | Advice Received |
     And I am on Main Menu
     And I log out
 
     Examples:
-      | User Role                     | Status Before      | Status After       | Check Reason        | Match Type | 4-eyes |
-      | SEPA L3 Sanction Investigator | L3 Awaiting Advice | L3 Advice Received | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L3 Sanction Investigator | L3 Awaiting Advice | L3 Advice Received | tss_g_fraud_iban    | Fraud      | Off    |
-      | SEPA L3 Fraud Investigator    | L3 Awaiting Advice | L3 Advice Received | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L3 Fraud Investigator    | L3 Awaiting Advice | L3 Advice Received | tss_g_fraud_iban    | Fraud      | Off    |
-      | SEPA L3 Sanction Trainee      | L3 Awaiting Advice | L3 Advice Received | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L3 Fraud Trainee         | L3 Awaiting Advice | L3 Advice Received | tss_g_fraud_iban    | Fraud      | Off    |
+      | User Role                             | Status Before      | Status After       | Check Reason        | Org Unit           | Match Type | 4-eyes |
+      | TSS L3 Sanction Investigator NO group | L3 Awaiting Advice | L3 Advice Received | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Awaiting Advice | L3 Advice Received | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Awaiting Advice | L3 Advice Received | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Awaiting Advice | L3 Advice Received | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
+      | TSS L3 Sanction Trainee NO group      | L3 Awaiting Advice | L3 Advice Received | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Fraud Trainee NO group         | L3 Awaiting Advice | L3 Advice Received | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
 
-      | SEPA L3 Sanction Investigator | L3 Awaiting Advice | L3 Advice Received | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | SEPA L3 Sanction Investigator | L3 Awaiting Advice | L3 Advice Received | tss_g_fraud_iban    | Fraud      | On     |
-      | SEPA L3 Fraud Investigator    | L3 Awaiting Advice | L3 Advice Received | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | SEPA L3 Fraud Investigator    | L3 Awaiting Advice | L3 Advice Received | tss_g_fraud_iban    | Fraud      | On     |
-      | SEPA L3 Sanction Trainee      | L3 Awaiting Advice | L3 Advice Received | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | SEPA L3 Fraud Trainee         | L3 Awaiting Advice | L3 Advice Received | tss_g_fraud_iban    | Fraud      | On     |
+      | TSS L3 Sanction Investigator NO group | L3 Awaiting Advice | L3 Advice Received | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
+      | TSS L3 Sanction Investigator NO group | L3 Awaiting Advice | L3 Advice Received | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
+      | TSS L3 Fraud Investigator NO group    | L3 Awaiting Advice | L3 Advice Received | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
+      | TSS L3 Fraud Investigator NO group    | L3 Awaiting Advice | L3 Advice Received | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
+      | TSS L3 Sanction Trainee NO group      | L3 Awaiting Advice | L3 Advice Received | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
+      | TSS L3 Fraud Trainee NO group         | L3 Awaiting Advice | L3 Advice Received | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
+
+  @EBE000320-2521
+    Examples:
+      | User Role                                 | Status Before      | Status After       | Check Reason           | Org Unit           |
+      | international units investigator gb group | L3 Awaiting Advice | L3 Advice Received | tss_g_sanc_ind_name_fl | Nordea Bank London |
 
   @ignore
   @20-41
@@ -1975,8 +2233,10 @@ Feature: 20 Alert Details Screen
   @Positive
   @ActionCancel
   @ChangingStatus
+  @AuditLog
   @EBE000320-1823
   @EBE000320-1619
+  @EBE000320-2269
   Scenario Outline: 20-41 Verify that a user with the <User Role> role can perform the Cancel action on level 3 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -1987,34 +2247,46 @@ Feature: 20 Alert Details Screen
       | Created Between (From) | 01/01/2018             |
       | Alert Source           | Real Time              |
       | Type/Sub-Type          | Filtering Transactions |
-      | Organization Unit      | Nordea Bank Estonia    |
+      | Organization Unit      | <Org Unit>             |
       | Check Reason           | <Check Reason>         |
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide outcome "<Outcome>" for all matches
-    And I confirm the review if the alert is in the Review Requested status on the WLM RT Alert Details screen
-    And I perform the "Cancel" key action on the WLM RT Alert Details screen
-    And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
-    Then I assert that the alert workflow status is "<Status After>" on the WLM RT Alert Details screen
+    And I confirm the review if the alert is in the Review Requested status on the WLM SEPA RT Alert Details screen
+    And I perform the "Cancel" key action on the WLM SEPA RT Alert Details screen
+    Then I assert that following options are not displayed on the EIM Action Comment screen
+      | Stay on this alert |
+      | Get next alert     |
+    When I add a comment and select the Stay on this alert option on the EIM Action Comment screen
+    Then I assert that the alert workflow status is "<Status After>" on the WLM SEPA RT Alert Details screen
+    When I open the "Audit Log" tab on the WLM SEPA RT Alert Details screen
+    Then I assert that the latest entry in the Audit Log contains the following data on the WLM SEPA RT Alert Details screen:
+      | Action | From Status     | To Status      | Reason |
+      | Cancel | <Status Before> | <Status After> | Cancel |
     And I am on Main Menu
     And I log out
 
     Examples:
-      | User Role                     | Status Before           | Status After | Outcome                            | Check Reason        | Match Type | 4-eyes |
-      | SEPA L3 Sanction Investigator | L3 Pending              | L3 Cancelled | Sanctions: Cancel - Company Policy | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L3 Sanction Investigator | L3 Review Requested     | L3 Cancelled | Sanctions: Cancel - Company Policy | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L3 Sanction Investigator | L3 Awaiting Information | L3 Cancelled | Sanctions: Cancel - Company Policy | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L3 Sanction Investigator | L3 Advice Received      | L3 Cancelled | Sanctions: Cancel - Company Policy | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L3 Sanction Investigator | L3 Information Received | L3 Cancelled | Sanctions: Cancel - Company Policy | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L3 Fraud Investigator    | L3 Pending              | L3 Cancelled | Fraud: Cancel - Fraud Concern      | tss_g_fraud_iban    | Fraud      | Off    |
-      | SEPA L3 Fraud Investigator    | L3 Review Requested     | L3 Cancelled | Fraud: Cancel - Fraud Concern      | tss_g_fraud_iban    | Fraud      | Off    |
-      | SEPA L3 Fraud Investigator    | L3 Awaiting Information | L3 Cancelled | Fraud: Cancel - Fraud Concern      | tss_g_fraud_iban    | Fraud      | Off    |
-      | SEPA L3 Fraud Investigator    | L3 Advice Received      | L3 Cancelled | Fraud: Cancel - Fraud Concern      | tss_g_fraud_iban    | Fraud      | Off    |
-      | SEPA L3 Fraud Investigator    | L3 Information Received | L3 Cancelled | Fraud: Cancel - Fraud Concern      | tss_g_fraud_iban    | Fraud      | Off    |
+      | User Role                             | Status Before           | Status After | Outcome                            | Check Reason        | Org Unit           | Match Type | 4-eyes |
+      | TSS L3 Sanction Investigator NO group | L3 Pending              | L3 Cancelled | Sanctions: Cancel - Company Policy | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Review Requested     | L3 Cancelled | Sanctions: Cancel - Company Policy | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Awaiting Information | L3 Cancelled | Sanctions: Cancel - Company Policy | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Advice Received      | L3 Cancelled | Sanctions: Cancel - Company Policy | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Information Received | L3 Cancelled | Sanctions: Cancel - Company Policy | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Pending              | L3 Cancelled | Fraud: Cancel - Fraud Concern      | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Review Requested     | L3 Cancelled | Fraud: Cancel - Fraud Concern      | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Awaiting Information | L3 Cancelled | Fraud: Cancel - Fraud Concern      | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Advice Received      | L3 Cancelled | Fraud: Cancel - Fraud Concern      | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Information Received | L3 Cancelled | Fraud: Cancel - Fraud Concern      | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
 
-      | SEPA L3 Sanction Investigator | L3 Review Requested     | L3 Cancelled | Sanctions: Cancel - Company Policy | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | SEPA L3 Fraud Investigator    | L3 Review Requested     | L3 Cancelled | Fraud: Cancel - Fraud Concern      | tss_g_fraud_iban    | Fraud      | On     |
+      | TSS L3 Sanction Investigator NO group | L3 Review Requested     | L3 Cancelled | Sanctions: Cancel - Company Policy | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
+      | TSS L3 Fraud Investigator NO group    | L3 Review Requested     | L3 Cancelled | Fraud: Cancel - Fraud Concern      | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
+
+  @EBE000320-2521
+    Examples:
+      | User Role                                 | Status Before | Status After | Outcome | Check Reason     | Org Unit             |
+      | international units investigator cn group | L3 Pending    | L3 Cancelled | Cancel  | tss_g_fraud_iban | Nordea Bank Shanghai |
 
   @ignore
   @20-42
@@ -2028,8 +2300,10 @@ Feature: 20 Alert Details Screen
   @Positive
   @ActionFreeze
   @ChangingStatus
+  @AuditLog
   @EBE000320-1823
   @EBE000320-1619
+  @EBE000320-2269
   Scenario Outline: 20-42 Verify that a user with the <User Role> role can perform the Freeze action on level 3 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -2040,28 +2314,40 @@ Feature: 20 Alert Details Screen
       | Created Between (From) | 01/01/2018             |
       | Alert Source           | Real Time              |
       | Type/Sub-Type          | Filtering Transactions |
-      | Organization Unit      | Nordea Bank Estonia    |
+      | Organization Unit      | <Org Unit>             |
       | Check Reason           | <Check Reason>         |
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide outcome "<Outcome>" for all matches
-    And I confirm the review if the alert is in the Review Requested status on the WLM RT Alert Details screen
-    And I perform the "Freeze" key action on the WLM RT Alert Details screen
-    And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
-    Then I assert that the alert workflow status is "<Status After>" on the WLM RT Alert Details screen
+    And I confirm the review if the alert is in the Review Requested status on the WLM SEPA RT Alert Details screen
+    And I perform the "Freeze" key action on the WLM SEPA RT Alert Details screen
+    Then I assert that following options are not displayed on the EIM Action Comment screen
+      | Stay on this alert |
+      | Get next alert     |
+    When I add a comment and select the Stay on this alert option on the EIM Action Comment screen
+    Then I assert that the alert workflow status is "<Status After>" on the WLM SEPA RT Alert Details screen
+    When I open the "Audit Log" tab on the WLM SEPA RT Alert Details screen
+    Then I assert that the latest entry in the Audit Log contains the following data on the WLM SEPA RT Alert Details screen:
+      | Action | From Status     | To Status      | Reason |
+      | Freeze | <Status Before> | <Status After> | Freeze |
     And I am on Main Menu
     And I log out
 
     Examples:
-      | User Role                     | Status Before           | Status After | Outcome           | Check Reason        | Match Type | 4-eyes |
-      | SEPA L3 Sanction Investigator | L3 Pending              | L3 Frozen    | Sanctions: Freeze | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L3 Sanction Investigator | L3 Review Requested     | L3 Frozen    | Sanctions: Freeze | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L3 Sanction Investigator | L3 Awaiting Information | L3 Frozen    | Sanctions: Freeze | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L3 Sanction Investigator | L3 Advice Received      | L3 Frozen    | Sanctions: Freeze | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | SEPA L3 Sanction Investigator | L3 Information Received | L3 Frozen    | Sanctions: Freeze | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | User Role                             | Status Before           | Status After | Outcome           | Check Reason        | Org Unit           | Match Type | 4-eyes |
+      | TSS L3 Sanction Investigator NO group | L3 Pending              | L3 Frozen    | Sanctions: Freeze | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Review Requested     | L3 Frozen    | Sanctions: Freeze | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Awaiting Information | L3 Frozen    | Sanctions: Freeze | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Advice Received      | L3 Frozen    | Sanctions: Freeze | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Information Received | L3 Frozen    | Sanctions: Freeze | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
 
-      | SEPA L3 Sanction Investigator | L3 Review Requested     | L3 Frozen    | Sanctions: Freeze | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L3 Sanction Investigator NO group | L3 Review Requested     | L3 Frozen    | Sanctions: Freeze | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
+
+  @EBE000320-2521
+    Examples:
+      | User Role                                 | Status Before | Status After | Outcome           | Check Reason           | Org Unit           |
+      | international units investigator gb group | L3 Pending    | L3 Frozen    | Sanctions: Freeze | tss_g_sanc_ind_name_fl | Nordea Bank London |
 
   @ignore
   @20-43
@@ -2075,8 +2361,10 @@ Feature: 20 Alert Details Screen
   @Positive
   @ActionSeize
   @ChangingStatus
+  @AuditLog
   @EBE000320-1823
   @EBE000320-1619
+  @EBE000320-2269
   Scenario Outline: 20-43 Verify that a user with the <User Role> role can perform the Seize action on level 3 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -2087,28 +2375,40 @@ Feature: 20 Alert Details Screen
       | Created Between (From) | 01/01/2018             |
       | Alert Source           | Real Time              |
       | Type/Sub-Type          | Filtering Transactions |
-      | Organization Unit      | Nordea Bank Estonia    |
+      | Organization Unit      | <Org Unit>             |
       | Check Reason           | <Check Reason>         |
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide outcome "<Outcome>" for all matches
-    And I confirm the review if the alert is in the Review Requested status on the WLM RT Alert Details screen
-    And I perform the "Seize" key action on the WLM RT Alert Details screen
-    And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
-    Then I assert that the alert workflow status is "<Status After>" on the WLM RT Alert Details screen
+    And I confirm the review if the alert is in the Review Requested status on the WLM SEPA RT Alert Details screen
+    And I perform the "Seize" key action on the WLM SEPA RT Alert Details screen
+    Then I assert that following options are not displayed on the EIM Action Comment screen
+      | Stay on this alert |
+      | Get next alert     |
+    When I add a comment and select the Stay on this alert option on the EIM Action Comment screen
+    Then I assert that the alert workflow status is "<Status After>" on the WLM SEPA RT Alert Details screen
+    When I open the "Audit Log" tab on the WLM SEPA RT Alert Details screen
+    Then I assert that the latest entry in the Audit Log contains the following data on the WLM SEPA RT Alert Details screen:
+      | Action | From Status     | To Status      | Reason |
+      | Seize  | <Status Before> | <Status After> | Seize  |
     And I am on Main Menu
     And I log out
 
     Examples:
-      | User Role                  | Status Before           | Status After | Outcome      | Check Reason     | Match Type | 4-eyes |
-      | SEPA L3 Fraud Investigator | L3 Pending              | L3 Seized    | Fraud: Seize | tss_g_fraud_iban | Fraud      | Off    |
-      | SEPA L3 Fraud Investigator | L3 Review Requested     | L3 Seized    | Fraud: Seize | tss_g_fraud_iban | Fraud      | Off    |
-      | SEPA L3 Fraud Investigator | L3 Awaiting Information | L3 Seized    | Fraud: Seize | tss_g_fraud_iban | Fraud      | Off    |
-      | SEPA L3 Fraud Investigator | L3 Advice Received      | L3 Seized    | Fraud: Seize | tss_g_fraud_iban | Fraud      | Off    |
-      | SEPA L3 Fraud Investigator | L3 Information Received | L3 Seized    | Fraud: Seize | tss_g_fraud_iban | Fraud      | Off    |
+      | User Role                          | Status Before           | Status After | Org Unit           | Outcome      | Check Reason     | Match Type | 4-eyes |
+      | TSS L3 Fraud Investigator NO group | L3 Pending              | L3 Seized    | Nordea Bank Norway | Fraud: Seize | tss_g_fraud_iban | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group | L3 Review Requested     | L3 Seized    | Nordea Bank Norway | Fraud: Seize | tss_g_fraud_iban | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group | L3 Awaiting Information | L3 Seized    | Nordea Bank Norway | Fraud: Seize | tss_g_fraud_iban | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group | L3 Advice Received      | L3 Seized    | Nordea Bank Norway | Fraud: Seize | tss_g_fraud_iban | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group | L3 Information Received | L3 Seized    | Nordea Bank Norway | Fraud: Seize | tss_g_fraud_iban | Fraud      | Off    |
 
-      | SEPA L3 Fraud Investigator | L3 Review Requested     | L3 Seized    | Fraud: Seize | tss_g_fraud_iban | Fraud      | On     |
+      | TSS L3 Fraud Investigator NO group | L3 Review Requested     | L3 Seized    | Nordea Bank Norway | Fraud: Seize | tss_g_fraud_iban | Fraud      | On     |
+
+  @EBE000320-2521
+    Examples:
+      | User Role                                 | Status Before | Status After | Outcome      | Org Unit             | Check Reason     |
+      | international units investigator cn group | L3 Pending    | L3 Seized    | Fraud: Seize | Nordea Bank Shanghai | tss_g_fraud_iban |
 
   @ignore
   @20-44
@@ -2134,27 +2434,27 @@ Feature: 20 Alert Details Screen
       | Created Between (From) | 01/01/2018             |
       | Alert Source           | Real Time              |
       | Type/Sub-Type          | Filtering Transactions |
-      | Organization Unit      | Nordea Bank Estonia    |
+      | Organization Unit      | Nordea Bank Norway     |
       | Check Reason           | <Check Reason>         |
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
     And I open the first not locked alert from the search results list on All Alerts screen
-    Then I assert that the "<Action>" action button is not available in the Key Actions section on the WLM RT Alert Details screen
+    Then I assert that the "<Action>" action button is not available in the Key Actions section on the WLM SEPA RT Alert Details screen
     And I am on Main Menu
     And I log out
 
     Examples:
-      | User Role            | Action   | Status Before       | Check Reason        | 4-eyes |
-      | SEPA L1 Trainee      | Escalate | L1 New              | tss_g_sanc_ent_bic6 | Off    |
-      | SEPA L1 Trainee      | Escalate | L1 Review Requested | tss_g_sanc_ent_bic6 | Off    |
-      | SEPA L1 Trainee      | Release  | L1 New              | tss_g_sanc_ent_bic6 | Off    |
-      | SEPA L1 Trainee      | Release  | L1 Review Requested | tss_g_sanc_ent_bic6 | Off    |
+      | User Role                    | Action   | Status Before       | Check Reason        | 4-eyes |
+      | TSS L1 Trainee NO group      | Escalate | L1 New              | tss_g_sanc_ent_bic6 | Off    |
+      | TSS L1 Trainee NO group      | Escalate | L1 Review Requested | tss_g_sanc_ent_bic6 | Off    |
+      | TSS L1 Trainee NO group      | Release  | L1 New              | tss_g_sanc_ent_bic6 | Off    |
+      | TSS L1 Trainee NO group      | Release  | L1 Review Requested | tss_g_sanc_ent_bic6 | Off    |
 
-      | SEPA L1 Trainee      | Escalate | L1 New              | tss_g_sanc_ent_bic6 | On     |
-      | SEPA L1 Trainee      | Escalate | L1 Review Requested | tss_g_sanc_ent_bic6 | On     |
-      | SEPA L1 Trainee      | Release  | L1 New              | tss_g_sanc_ent_bic6 | On     |
-      | SEPA L1 Trainee      | Release  | L1 Review Requested | tss_g_sanc_ent_bic6 | On     |
-      | SEPA L1 Investigator | Release  | L1 New              | tss_g_sanc_ent_bic6 | On     |
+      | TSS L1 Trainee NO group      | Escalate | L1 New              | tss_g_sanc_ent_bic6 | On     |
+      | TSS L1 Trainee NO group      | Escalate | L1 Review Requested | tss_g_sanc_ent_bic6 | On     |
+      | TSS L1 Trainee NO group      | Release  | L1 New              | tss_g_sanc_ent_bic6 | On     |
+      | TSS L1 Trainee NO group      | Release  | L1 Review Requested | tss_g_sanc_ent_bic6 | On     |
+      | TSS L1 Investigator NO group | Release  | L1 New              | tss_g_sanc_ent_bic6 | On     |
 
   @ignore
   @20-45
@@ -2180,37 +2480,37 @@ Feature: 20 Alert Details Screen
       | Created Between (From) | 01/01/2018             |
       | Alert Source           | Real Time              |
       | Type/Sub-Type          | Filtering Transactions |
-      | Organization Unit      | Nordea Bank Estonia    |
+      | Organization Unit      | Nordea Bank Norway     |
       | Check Reason           | <Check Reason>         |
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
     And I open the first not locked alert from the search results list on All Alerts screen
-    Then I assert that the "<Action>" action button is not available in the Key Actions section on the WLM RT Alert Details screen
+    Then I assert that the "<Action>" action button is not available in the Key Actions section on the WLM SEPA RT Alert Details screen
     And I am on Main Menu
     And I log out
 
     Examples:
-      | User Role            | Action   | Status Before           | Check Reason        | 4-eyes |
-      | SEPA L2 Trainee      | Escalate | L2 Pending              | tss_g_sanc_ent_bic6 | Off    |
-      | SEPA L2 Trainee      | Escalate | L2 Review Requested     | tss_g_sanc_ent_bic6 | Off    |
-      | SEPA L2 Trainee      | Escalate | L2 Awaiting Information | tss_g_sanc_ent_bic6 | Off    |
-      | SEPA L2 Trainee      | Escalate | L2 Information Received | tss_g_sanc_ent_bic6 | Off    |
-      | SEPA L2 Trainee      | Release  | L2 Pending              | tss_g_sanc_ent_bic6 | Off    |
-      | SEPA L2 Trainee      | Release  | L2 Review Requested     | tss_g_sanc_ent_bic6 | Off    |
-      | SEPA L2 Trainee      | Release  | L2 Awaiting Information | tss_g_sanc_ent_bic6 | Off    |
-      | SEPA L2 Trainee      | Release  | L2 Information Received | tss_g_sanc_ent_bic6 | Off    |
+      | User Role                    | Action   | Status Before           | Check Reason        | 4-eyes |
+      | TSS L2 Trainee NO group      | Escalate | L2 Pending              | tss_g_sanc_ent_bic6 | Off    |
+      | TSS L2 Trainee NO group      | Escalate | L2 Review Requested     | tss_g_sanc_ent_bic6 | Off    |
+      | TSS L2 Trainee NO group      | Escalate | L2 Awaiting Information | tss_g_sanc_ent_bic6 | Off    |
+      | TSS L2 Trainee NO group      | Escalate | L2 Information Received | tss_g_sanc_ent_bic6 | Off    |
+      | TSS L2 Trainee NO group      | Release  | L2 Pending              | tss_g_sanc_ent_bic6 | Off    |
+      | TSS L2 Trainee NO group      | Release  | L2 Review Requested     | tss_g_sanc_ent_bic6 | Off    |
+      | TSS L2 Trainee NO group      | Release  | L2 Awaiting Information | tss_g_sanc_ent_bic6 | Off    |
+      | TSS L2 Trainee NO group      | Release  | L2 Information Received | tss_g_sanc_ent_bic6 | Off    |
 
-      | SEPA L2 Trainee      | Escalate | L2 Pending              | tss_g_sanc_ent_bic6 | On     |
-      | SEPA L2 Trainee      | Escalate | L2 Review Requested     | tss_g_sanc_ent_bic6 | On     |
-      | SEPA L2 Trainee      | Escalate | L2 Awaiting Information | tss_g_sanc_ent_bic6 | On     |
-      | SEPA L2 Trainee      | Escalate | L2 Information Received | tss_g_sanc_ent_bic6 | On     |
-      | SEPA L2 Trainee      | Release  | L2 Pending              | tss_g_sanc_ent_bic6 | On     |
-      | SEPA L2 Trainee      | Release  | L2 Review Requested     | tss_g_sanc_ent_bic6 | On     |
-      | SEPA L2 Trainee      | Release  | L2 Awaiting Information | tss_g_sanc_ent_bic6 | On     |
-      | SEPA L2 Trainee      | Release  | L2 Information Received | tss_g_sanc_ent_bic6 | On     |
-      | SEPA L2 Investigator | Release  | L2 Pending              | tss_g_sanc_ent_bic6 | On     |
-      | SEPA L2 Investigator | Release  | L2 Awaiting Information | tss_g_sanc_ent_bic6 | On     |
-      | SEPA L2 Investigator | Release  | L2 Information Received | tss_g_sanc_ent_bic6 | On     |
+      | TSS L2 Trainee NO group      | Escalate | L2 Pending              | tss_g_sanc_ent_bic6 | On     |
+      | TSS L2 Trainee NO group      | Escalate | L2 Review Requested     | tss_g_sanc_ent_bic6 | On     |
+      | TSS L2 Trainee NO group      | Escalate | L2 Awaiting Information | tss_g_sanc_ent_bic6 | On     |
+      | TSS L2 Trainee NO group      | Escalate | L2 Information Received | tss_g_sanc_ent_bic6 | On     |
+      | TSS L2 Trainee NO group      | Release  | L2 Pending              | tss_g_sanc_ent_bic6 | On     |
+      | TSS L2 Trainee NO group      | Release  | L2 Review Requested     | tss_g_sanc_ent_bic6 | On     |
+      | TSS L2 Trainee NO group      | Release  | L2 Awaiting Information | tss_g_sanc_ent_bic6 | On     |
+      | TSS L2 Trainee NO group      | Release  | L2 Information Received | tss_g_sanc_ent_bic6 | On     |
+      | TSS L2 Investigator NO group | Release  | L2 Pending              | tss_g_sanc_ent_bic6 | On     |
+      | TSS L2 Investigator NO group | Release  | L2 Awaiting Information | tss_g_sanc_ent_bic6 | On     |
+      | TSS L2 Investigator NO group | Release  | L2 Information Received | tss_g_sanc_ent_bic6 | On     |
 
   @ignore
   @20-46
@@ -2236,111 +2536,293 @@ Feature: 20 Alert Details Screen
       | Created Between (From) | 01/01/2018             |
       | Alert Source           | Real Time              |
       | Type/Sub-Type          | Filtering Transactions |
-      | Organization Unit      | Nordea Bank Estonia    |
+      | Organization Unit      | Nordea Bank Norway     |
       | Check Reason           | <Check Reason>         |
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
     And I open the first not locked alert from the search results list on All Alerts screen
-    Then I assert that the "<Action>" action button is not available in the Key Actions section on the WLM RT Alert Details screen
+    Then I assert that the "<Action>" action button is not available in the Key Actions section on the WLM SEPA RT Alert Details screen
     And I am on Main Menu
     And I log out
 
+  @EBE000320-1823
+  @EBE000320-1619
     Examples:
-      | User Role                     | Action  | Status Before           | Check Reason        | 4-eyes |
-      | SEPA L3 Sanction Trainee      | Release | L3 Pending              | tss_g_sanc_ent_bic6 | Off    |
-      | SEPA L3 Sanction Trainee      | Release | L3 Review Requested     | tss_g_sanc_ent_bic6 | Off    |
-      | SEPA L3 Sanction Trainee      | Release | L3 Awaiting Information | tss_g_sanc_ent_bic6 | Off    |
-      | SEPA L3 Sanction Trainee      | Release | L3 Information Received | tss_g_sanc_ent_bic6 | Off    |
-      | SEPA L3 Sanction Trainee      | Release | L3 Advice Received      | tss_g_sanc_ent_bic6 | Off    |
-      | SEPA L3 Sanction Trainee      | Cancel  | L3 Pending              | tss_g_sanc_ent_bic6 | Off    |
-      | SEPA L3 Sanction Trainee      | Cancel  | L3 Review Requested     | tss_g_sanc_ent_bic6 | Off    |
-      | SEPA L3 Sanction Trainee      | Cancel  | L3 Awaiting Information | tss_g_sanc_ent_bic6 | Off    |
-      | SEPA L3 Sanction Trainee      | Cancel  | L3 Information Received | tss_g_sanc_ent_bic6 | Off    |
-      | SEPA L3 Sanction Trainee      | Cancel  | L3 Advice Received      | tss_g_sanc_ent_bic6 | Off    |
-      | SEPA L3 Sanction Trainee      | Freeze  | L3 Pending              | tss_g_sanc_ent_bic6 | Off    |
-      | SEPA L3 Sanction Trainee      | Freeze  | L3 Review Requested     | tss_g_sanc_ent_bic6 | Off    |
-      | SEPA L3 Sanction Trainee      | Freeze  | L3 Awaiting Information | tss_g_sanc_ent_bic6 | Off    |
-      | SEPA L3 Sanction Trainee      | Freeze  | L3 Information Received | tss_g_sanc_ent_bic6 | Off    |
-      | SEPA L3 Sanction Trainee      | Freeze  | L3 Advice Received      | tss_g_sanc_ent_bic6 | Off    |
-      | SEPA L3 Fraud Trainee         | Release | L3 Pending              | tss_g_fraud_iban    | Off    |
-      | SEPA L3 Fraud Trainee         | Release | L3 Review Requested     | tss_g_fraud_iban    | Off    |
-      | SEPA L3 Fraud Trainee         | Release | L3 Awaiting Information | tss_g_fraud_iban    | Off    |
-      | SEPA L3 Fraud Trainee         | Release | L3 Information Received | tss_g_fraud_iban    | Off    |
-      | SEPA L3 Fraud Trainee         | Release | L3 Advice Received      | tss_g_fraud_iban    | Off    |
-      | SEPA L3 Fraud Trainee         | Cancel  | L3 Pending              | tss_g_fraud_iban    | Off    |
-      | SEPA L3 Fraud Trainee         | Cancel  | L3 Review Requested     | tss_g_fraud_iban    | Off    |
-      | SEPA L3 Fraud Trainee         | Cancel  | L3 Awaiting Information | tss_g_fraud_iban    | Off    |
-      | SEPA L3 Fraud Trainee         | Cancel  | L3 Information Received | tss_g_fraud_iban    | Off    |
-      | SEPA L3 Fraud Trainee         | Cancel  | L3 Advice Received      | tss_g_fraud_iban    | Off    |
-      | SEPA L3 Fraud Trainee         | Seize   | L3 Pending              | tss_g_fraud_iban    | Off    |
-      | SEPA L3 Fraud Trainee         | Seize   | L3 Review Requested     | tss_g_fraud_iban    | Off    |
-      | SEPA L3 Fraud Trainee         | Seize   | L3 Awaiting Information | tss_g_fraud_iban    | Off    |
-      | SEPA L3 Fraud Trainee         | Seize   | L3 Information Received | tss_g_fraud_iban    | Off    |
-      | SEPA L3 Fraud Trainee         | Seize   | L3 Advice Received      | tss_g_fraud_iban    | Off    |
+      | User Role                             | Action  | Status Before           | Check Reason        | 4-eyes |
+      | TSS L3 Sanction Trainee NO group      | Release | L3 Pending              | tss_g_sanc_ent_bic6 | Off    |
+      | TSS L3 Sanction Trainee NO group      | Release | L3 Review Requested     | tss_g_sanc_ent_bic6 | Off    |
+      | TSS L3 Sanction Trainee NO group      | Release | L3 Awaiting Information | tss_g_sanc_ent_bic6 | Off    |
+      | TSS L3 Sanction Trainee NO group      | Release | L3 Information Received | tss_g_sanc_ent_bic6 | Off    |
+      | TSS L3 Sanction Trainee NO group      | Release | L3 Advice Received      | tss_g_sanc_ent_bic6 | Off    |
+      | TSS L3 Sanction Trainee NO group      | Cancel  | L3 Pending              | tss_g_sanc_ent_bic6 | Off    |
+      | TSS L3 Sanction Trainee NO group      | Cancel  | L3 Review Requested     | tss_g_sanc_ent_bic6 | Off    |
+      | TSS L3 Sanction Trainee NO group      | Cancel  | L3 Awaiting Information | tss_g_sanc_ent_bic6 | Off    |
+      | TSS L3 Sanction Trainee NO group      | Cancel  | L3 Information Received | tss_g_sanc_ent_bic6 | Off    |
+      | TSS L3 Sanction Trainee NO group      | Cancel  | L3 Advice Received      | tss_g_sanc_ent_bic6 | Off    |
+      | TSS L3 Sanction Trainee NO group      | Freeze  | L3 Pending              | tss_g_sanc_ent_bic6 | Off    |
+      | TSS L3 Sanction Trainee NO group      | Freeze  | L3 Review Requested     | tss_g_sanc_ent_bic6 | Off    |
+      | TSS L3 Sanction Trainee NO group      | Freeze  | L3 Awaiting Information | tss_g_sanc_ent_bic6 | Off    |
+      | TSS L3 Sanction Trainee NO group      | Freeze  | L3 Information Received | tss_g_sanc_ent_bic6 | Off    |
+      | TSS L3 Sanction Trainee NO group      | Freeze  | L3 Advice Received      | tss_g_sanc_ent_bic6 | Off    |
+      | TSS L3 Fraud Trainee NO group         | Release | L3 Pending              | tss_g_fraud_iban    | Off    |
+      | TSS L3 Fraud Trainee NO group         | Release | L3 Review Requested     | tss_g_fraud_iban    | Off    |
+      | TSS L3 Fraud Trainee NO group         | Release | L3 Awaiting Information | tss_g_fraud_iban    | Off    |
+      | TSS L3 Fraud Trainee NO group         | Release | L3 Information Received | tss_g_fraud_iban    | Off    |
+      | TSS L3 Fraud Trainee NO group         | Release | L3 Advice Received      | tss_g_fraud_iban    | Off    |
+      | TSS L3 Fraud Trainee NO group         | Cancel  | L3 Pending              | tss_g_fraud_iban    | Off    |
+      | TSS L3 Fraud Trainee NO group         | Cancel  | L3 Review Requested     | tss_g_fraud_iban    | Off    |
+      | TSS L3 Fraud Trainee NO group         | Cancel  | L3 Awaiting Information | tss_g_fraud_iban    | Off    |
+      | TSS L3 Fraud Trainee NO group         | Cancel  | L3 Information Received | tss_g_fraud_iban    | Off    |
+      | TSS L3 Fraud Trainee NO group         | Cancel  | L3 Advice Received      | tss_g_fraud_iban    | Off    |
+      | TSS L3 Fraud Trainee NO group         | Seize   | L3 Pending              | tss_g_fraud_iban    | Off    |
+      | TSS L3 Fraud Trainee NO group         | Seize   | L3 Review Requested     | tss_g_fraud_iban    | Off    |
+      | TSS L3 Fraud Trainee NO group         | Seize   | L3 Awaiting Information | tss_g_fraud_iban    | Off    |
+      | TSS L3 Fraud Trainee NO group         | Seize   | L3 Information Received | tss_g_fraud_iban    | Off    |
+      | TSS L3 Fraud Trainee NO group         | Seize   | L3 Advice Received      | tss_g_fraud_iban    | Off    |
 
-      | SEPA L3 Sanction Trainee      | Release | L3 Pending              | tss_g_sanc_ent_bic6 | On     |
-      | SEPA L3 Sanction Trainee      | Release | L3 Review Requested     | tss_g_sanc_ent_bic6 | On     |
-      | SEPA L3 Sanction Trainee      | Release | L3 Awaiting Information | tss_g_sanc_ent_bic6 | On     |
-      | SEPA L3 Sanction Trainee      | Release | L3 Information Received | tss_g_sanc_ent_bic6 | On     |
-      | SEPA L3 Sanction Trainee      | Release | L3 Advice Received      | tss_g_sanc_ent_bic6 | On     |
-      | SEPA L3 Sanction Trainee      | Cancel  | L3 Pending              | tss_g_sanc_ent_bic6 | On     |
-      | SEPA L3 Sanction Trainee      | Cancel  | L3 Review Requested     | tss_g_sanc_ent_bic6 | On     |
-      | SEPA L3 Sanction Trainee      | Cancel  | L3 Awaiting Information | tss_g_sanc_ent_bic6 | On     |
-      | SEPA L3 Sanction Trainee      | Cancel  | L3 Information Received | tss_g_sanc_ent_bic6 | On     |
-      | SEPA L3 Sanction Trainee      | Cancel  | L3 Advice Received      | tss_g_sanc_ent_bic6 | On     |
-      | SEPA L3 Sanction Trainee      | Freeze  | L3 Pending              | tss_g_sanc_ent_bic6 | On     |
-      | SEPA L3 Sanction Trainee      | Freeze  | L3 Review Requested     | tss_g_sanc_ent_bic6 | On     |
-      | SEPA L3 Sanction Trainee      | Freeze  | L3 Awaiting Information | tss_g_sanc_ent_bic6 | On     |
-      | SEPA L3 Sanction Trainee      | Freeze  | L3 Information Received | tss_g_sanc_ent_bic6 | On     |
-      | SEPA L3 Sanction Trainee      | Freeze  | L3 Advice Received      | tss_g_sanc_ent_bic6 | On     |
-      | SEPA L3 Fraud Trainee         | Release | L3 Pending              | tss_g_fraud_iban    | On     |
-      | SEPA L3 Fraud Trainee         | Release | L3 Review Requested     | tss_g_fraud_iban    | On     |
-      | SEPA L3 Fraud Trainee         | Release | L3 Awaiting Information | tss_g_fraud_iban    | On     |
-      | SEPA L3 Fraud Trainee         | Release | L3 Information Received | tss_g_fraud_iban    | On     |
-      | SEPA L3 Fraud Trainee         | Release | L3 Advice Received      | tss_g_fraud_iban    | On     |
-      | SEPA L3 Fraud Trainee         | Cancel  | L3 Pending              | tss_g_fraud_iban    | On     |
-      | SEPA L3 Fraud Trainee         | Cancel  | L3 Review Requested     | tss_g_fraud_iban    | On     |
-      | SEPA L3 Fraud Trainee         | Cancel  | L3 Awaiting Information | tss_g_fraud_iban    | On     |
-      | SEPA L3 Fraud Trainee         | Cancel  | L3 Information Received | tss_g_fraud_iban    | On     |
-      | SEPA L3 Fraud Trainee         | Cancel  | L3 Advice Received      | tss_g_fraud_iban    | On     |
-      | SEPA L3 Fraud Trainee         | Seize   | L3 Pending              | tss_g_fraud_iban    | On     |
-      | SEPA L3 Fraud Trainee         | Seize   | L3 Review Requested     | tss_g_fraud_iban    | On     |
-      | SEPA L3 Fraud Trainee         | Seize   | L3 Awaiting Information | tss_g_fraud_iban    | On     |
-      | SEPA L3 Fraud Trainee         | Seize   | L3 Information Received | tss_g_fraud_iban    | On     |
-      | SEPA L3 Fraud Trainee         | Seize   | L3 Advice Received      | tss_g_fraud_iban    | On     |
-      | SEPA L3 Sanction Investigator | Release | L3 Pending              | tss_g_sanc_ent_bic6 | On     |
-      | SEPA L3 Sanction Investigator | Release | L3 Awaiting Information | tss_g_sanc_ent_bic6 | On     |
-      | SEPA L3 Sanction Investigator | Release | L3 Information Received | tss_g_sanc_ent_bic6 | On     |
-      | SEPA L3 Sanction Investigator | Release | L3 Advice Received      | tss_g_sanc_ent_bic6 | On     |
-      | SEPA L3 Sanction Investigator | Cancel  | L3 Pending              | tss_g_sanc_ent_bic6 | On     |
-      | SEPA L3 Sanction Investigator | Cancel  | L3 Awaiting Information | tss_g_sanc_ent_bic6 | On     |
-      | SEPA L3 Sanction Investigator | Cancel  | L3 Information Received | tss_g_sanc_ent_bic6 | On     |
-      | SEPA L3 Sanction Investigator | Cancel  | L3 Advice Received      | tss_g_sanc_ent_bic6 | On     |
-      | SEPA L3 Sanction Investigator | Freeze  | L3 Pending              | tss_g_sanc_ent_bic6 | On     |
-      | SEPA L3 Sanction Investigator | Freeze  | L3 Awaiting Information | tss_g_sanc_ent_bic6 | On     |
-      | SEPA L3 Sanction Investigator | Freeze  | L3 Information Received | tss_g_sanc_ent_bic6 | On     |
-      | SEPA L3 Sanction Investigator | Freeze  | L3 Advice Received      | tss_g_sanc_ent_bic6 | On     |
-      | SEPA L3 Fraud Investigator    | Release | L3 Pending              | tss_g_fraud_iban    | On     |
-      | SEPA L3 Fraud Investigator    | Release | L3 Awaiting Information | tss_g_fraud_iban    | On     |
-      | SEPA L3 Fraud Investigator    | Release | L3 Information Received | tss_g_fraud_iban    | On     |
-      | SEPA L3 Fraud Investigator    | Release | L3 Advice Received      | tss_g_fraud_iban    | On     |
-      | SEPA L3 Fraud Investigator    | Cancel  | L3 Pending              | tss_g_fraud_iban    | On     |
-      | SEPA L3 Fraud Investigator    | Cancel  | L3 Awaiting Information | tss_g_fraud_iban    | On     |
-      | SEPA L3 Fraud Investigator    | Cancel  | L3 Information Received | tss_g_fraud_iban    | On     |
-      | SEPA L3 Fraud Investigator    | Cancel  | L3 Advice Received      | tss_g_fraud_iban    | On     |
-      | SEPA L3 Fraud Investigator    | Seize   | L3 Pending              | tss_g_fraud_iban    | On     |
-      | SEPA L3 Fraud Investigator    | Seize   | L3 Awaiting Information | tss_g_fraud_iban    | On     |
-      | SEPA L3 Fraud Investigator    | Seize   | L3 Information Received | tss_g_fraud_iban    | On     |
-      | SEPA L3 Fraud Investigator    | Seize   | L3 Advice Received      | tss_g_fraud_iban    | On     |
+      | TSS L3 Sanction Trainee NO group      | Release | L3 Pending              | tss_g_sanc_ent_bic6 | On     |
+      | TSS L3 Sanction Trainee NO group      | Release | L3 Review Requested     | tss_g_sanc_ent_bic6 | On     |
+      | TSS L3 Sanction Trainee NO group      | Release | L3 Awaiting Information | tss_g_sanc_ent_bic6 | On     |
+      | TSS L3 Sanction Trainee NO group      | Release | L3 Information Received | tss_g_sanc_ent_bic6 | On     |
+      | TSS L3 Sanction Trainee NO group      | Release | L3 Advice Received      | tss_g_sanc_ent_bic6 | On     |
+      | TSS L3 Sanction Trainee NO group      | Cancel  | L3 Pending              | tss_g_sanc_ent_bic6 | On     |
+      | TSS L3 Sanction Trainee NO group      | Cancel  | L3 Review Requested     | tss_g_sanc_ent_bic6 | On     |
+      | TSS L3 Sanction Trainee NO group      | Cancel  | L3 Awaiting Information | tss_g_sanc_ent_bic6 | On     |
+      | TSS L3 Sanction Trainee NO group      | Cancel  | L3 Information Received | tss_g_sanc_ent_bic6 | On     |
+      | TSS L3 Sanction Trainee NO group      | Cancel  | L3 Advice Received      | tss_g_sanc_ent_bic6 | On     |
+      | TSS L3 Sanction Trainee NO group      | Freeze  | L3 Pending              | tss_g_sanc_ent_bic6 | On     |
+      | TSS L3 Sanction Trainee NO group      | Freeze  | L3 Review Requested     | tss_g_sanc_ent_bic6 | On     |
+      | TSS L3 Sanction Trainee NO group      | Freeze  | L3 Awaiting Information | tss_g_sanc_ent_bic6 | On     |
+      | TSS L3 Sanction Trainee NO group      | Freeze  | L3 Information Received | tss_g_sanc_ent_bic6 | On     |
+      | TSS L3 Sanction Trainee NO group      | Freeze  | L3 Advice Received      | tss_g_sanc_ent_bic6 | On     |
+      | TSS L3 Fraud Trainee NO group         | Release | L3 Pending              | tss_g_fraud_iban    | On     |
+      | TSS L3 Fraud Trainee NO group         | Release | L3 Review Requested     | tss_g_fraud_iban    | On     |
+      | TSS L3 Fraud Trainee NO group         | Release | L3 Awaiting Information | tss_g_fraud_iban    | On     |
+      | TSS L3 Fraud Trainee NO group         | Release | L3 Information Received | tss_g_fraud_iban    | On     |
+      | TSS L3 Fraud Trainee NO group         | Release | L3 Advice Received      | tss_g_fraud_iban    | On     |
+      | TSS L3 Fraud Trainee NO group         | Cancel  | L3 Pending              | tss_g_fraud_iban    | On     |
+      | TSS L3 Fraud Trainee NO group         | Cancel  | L3 Review Requested     | tss_g_fraud_iban    | On     |
+      | TSS L3 Fraud Trainee NO group         | Cancel  | L3 Awaiting Information | tss_g_fraud_iban    | On     |
+      | TSS L3 Fraud Trainee NO group         | Cancel  | L3 Information Received | tss_g_fraud_iban    | On     |
+      | TSS L3 Fraud Trainee NO group         | Cancel  | L3 Advice Received      | tss_g_fraud_iban    | On     |
+      | TSS L3 Fraud Trainee NO group         | Seize   | L3 Pending              | tss_g_fraud_iban    | On     |
+      | TSS L3 Fraud Trainee NO group         | Seize   | L3 Review Requested     | tss_g_fraud_iban    | On     |
+      | TSS L3 Fraud Trainee NO group         | Seize   | L3 Awaiting Information | tss_g_fraud_iban    | On     |
+      | TSS L3 Fraud Trainee NO group         | Seize   | L3 Information Received | tss_g_fraud_iban    | On     |
+      | TSS L3 Fraud Trainee NO group         | Seize   | L3 Advice Received      | tss_g_fraud_iban    | On     |
+      | TSS L3 Sanction Investigator NO group | Release | L3 Pending              | tss_g_sanc_ent_bic6 | On     |
+      | TSS L3 Sanction Investigator NO group | Release | L3 Awaiting Information | tss_g_sanc_ent_bic6 | On     |
+      | TSS L3 Sanction Investigator NO group | Release | L3 Information Received | tss_g_sanc_ent_bic6 | On     |
+      | TSS L3 Sanction Investigator NO group | Release | L3 Advice Received      | tss_g_sanc_ent_bic6 | On     |
+      | TSS L3 Sanction Investigator NO group | Cancel  | L3 Pending              | tss_g_sanc_ent_bic6 | On     |
+      | TSS L3 Sanction Investigator NO group | Cancel  | L3 Awaiting Information | tss_g_sanc_ent_bic6 | On     |
+      | TSS L3 Sanction Investigator NO group | Cancel  | L3 Information Received | tss_g_sanc_ent_bic6 | On     |
+      | TSS L3 Sanction Investigator NO group | Cancel  | L3 Advice Received      | tss_g_sanc_ent_bic6 | On     |
+      | TSS L3 Sanction Investigator NO group | Freeze  | L3 Pending              | tss_g_sanc_ent_bic6 | On     |
+      | TSS L3 Sanction Investigator NO group | Freeze  | L3 Awaiting Information | tss_g_sanc_ent_bic6 | On     |
+      | TSS L3 Sanction Investigator NO group | Freeze  | L3 Information Received | tss_g_sanc_ent_bic6 | On     |
+      | TSS L3 Sanction Investigator NO group | Freeze  | L3 Advice Received      | tss_g_sanc_ent_bic6 | On     |
+      | TSS L3 Fraud Investigator NO group    | Release | L3 Pending              | tss_g_fraud_iban    | On     |
+      | TSS L3 Fraud Investigator NO group    | Release | L3 Awaiting Information | tss_g_fraud_iban    | On     |
+      | TSS L3 Fraud Investigator NO group    | Release | L3 Information Received | tss_g_fraud_iban    | On     |
+      | TSS L3 Fraud Investigator NO group    | Release | L3 Advice Received      | tss_g_fraud_iban    | On     |
+      | TSS L3 Fraud Investigator NO group    | Cancel  | L3 Pending              | tss_g_fraud_iban    | On     |
+      | TSS L3 Fraud Investigator NO group    | Cancel  | L3 Awaiting Information | tss_g_fraud_iban    | On     |
+      | TSS L3 Fraud Investigator NO group    | Cancel  | L3 Information Received | tss_g_fraud_iban    | On     |
+      | TSS L3 Fraud Investigator NO group    | Cancel  | L3 Advice Received      | tss_g_fraud_iban    | On     |
+      | TSS L3 Fraud Investigator NO group    | Seize   | L3 Pending              | tss_g_fraud_iban    | On     |
+      | TSS L3 Fraud Investigator NO group    | Seize   | L3 Awaiting Information | tss_g_fraud_iban    | On     |
+      | TSS L3 Fraud Investigator NO group    | Seize   | L3 Information Received | tss_g_fraud_iban    | On     |
+      | TSS L3 Fraud Investigator NO group    | Seize   | L3 Advice Received      | tss_g_fraud_iban    | On     |
 
   @ignore
+  @P2
+  @WLM
+  @Sepa
+  @Positive
+  @MatchHighlight
   @20-47
+  Scenario Outline: Verify that match is highlighted in parsed fields section Alert Details SEPA RT screen
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                  |
+      | Created Between (From) | 01/01/2018             |
+      | Alert Source           | Real Time              |
+      | Type/Sub-Type          | Filtering Transactions |
+      | Data Source            | <Data Source>          |
+      | Message ID             | <Message ID>           |
+    And I open the first alert from the search results list on All Alerts screen
+    And I open "Parsed Fields" tab on Alert Details screen
+    Then I assert that I see following highlighted matches in parsed fields section on Alert Details SEPA RT screen:
+      | <Highlighted Matches> |
+    And I am on Main Menu
+    And I log out
+
+  @EBE000320-2246
+  @EBE000320-2577
+  @EBE000320-3061Regression
+    Examples:
+      | Data Source | Message ID                                        | Highlighted Matches                                                                                                                                                                                                                                                                                                   |
+      | SWIFT_MX    | 80-CrdtrAddrssLn-tss_l_sanc_ent_name#p4           | creditor_name=Lombard Odier (Europe) SA UK Branch,creditor_address_line=Lombard Odier (Europe) SA UK Branch,debtor_name=Lombard Odier (Europe) SA UK Branch                                                                                                                                                           |
+      | SWIFT_MX    | SEPA_Highlight_Addres_Line_2#p4                   | creditor_name=Lombard Odier (Europe) SA UK Branch,creditor_address_line=Lombard Odier (Europe) SA UK Branch,debtor_address_line=ROBERT MUGABE,debtor_name=ROBERT MUGABE                                                                                                                                               |
+      | SWIFT_MX    | SEPA_Highlight_Addres_Line_1_2#p4                 | creditor_name=Lombard Odier (Europe) SA UK Branch,creditor_address_line=Bn Muhadjir Lombard Odier (Europe) SA UK Branch,debtor_name=ROBERT MUGABE,debtor_address_line=ROBERT MUGABE Del Toro Abbas                                                                                                                    |
+      | SWIFT_MX    | 166-CrdtrAcc-tss_l_sanc_ind_iban#p4               | creditor_account=AE991111000307846,debtor_account=AE991111000307846                                                                                                                                                                                                                                                   |
+      | SWIFT_MX    | 112-DbtrAddrssLn-tss_l_sanc_ind_alias_fil#p4      | debtor_name=S Muhadjir,debtor_address_line=S Muhadjir                                                                                                                                                                                                                                                                 |
+      | SWIFT_MX    | 563-RemitInfUnstrctrd-tss_g_sanc_ind_ship_name#p8 | remittance_information_unstructured=Shiba                                                                                                                                                                                                                                                                             |
+      | SWIFT_MX    | 132-UltmtDbtrNm-tss_l_sanc_ind_alias_mwl#p8       | ultimate_debtor_name=Bn Muhadjir                                                                                                                                                                                                                                                                                      |
+      | SWIFT_MX    | 124-UltmtCrdtrNm-tss_l_sanc_ind_alias_fwl#p8      | ultimate_creditor_name=Son Muhadjir                                                                                                                                                                                                                                                                                   |
+      | SWIFT_MX    | SEPA_Highlight_009#p4                             | creditor_name=Ammarah Al Amara Zona Economica Especial de Sarakhs,debtor_name=Ammarah Al Amara Zona Economica Especial de Sarakhs,ultimate_debtor_name=Ammarah Al Amara Zona Economica Especial de Sarakhs,ultimate_creditor_name=Ammarah Al Amara Zona Economica Especial de Sarakhs                                 |
+      | SWIFT_MX    | SEPA_Highlight_010#p4                             | creditor_name=Al Watan Al Masraf Al Zirae,debtor_name=Al Watan Al Masraf Al Zirae,ultimate_debtor_name=Al Watan Al Masraf Al Zirae,ultimate_creditor_name=Al Watan Al Masraf Al Zirae                                                                                                                                 |
+      | SWIFT_MX    | SEPA_Highlight_011#p4                             | remittance_information_unstructured=620005000                                                                                                                                                                                                                                                                         |
+
+    @EBE000320-2801
+    @EBE000320-3061Regression
+    Examples:
+      | Data Source | Message ID                        | Highlighted Matches                                                                                                                                                                                |
+      | SWIFT_MX    | SEPA_Highlight_Addres_Line_2#p4   | creditor_name=Lombard Odier (Europe) SA UK Branch,creditor_address_line=Lombard Odier (Europe) SA UK Branch,debtor_address_line=ROBERT MUGABE,debtor_name=ROBERT MUGABE                            |
+      | SWIFT_MX    | SEPA_Highlight_Addres_Line_1_2#p4 | creditor_name=Lombard Odier (Europe) SA UK Branch,creditor_address_line=Bn Muhadjir Lombard Odier (Europe) SA UK Branch,debtor_name=ROBERT MUGABE,debtor_address_line=ROBERT MUGABE Del Toro Abbas |
+
+    @EBE000320-3061
+    @EBE000320-2246
+    @EBE000320-2577
+    Examples:
+      | Data Source | Message ID                               | Highlighted Matches                                                                                                                                                                                                                                                                                                   |
+      | SWIFT_MX    | SEPA_Highlight_007#p4                    | creditor_name=Bank Insinger de Beaufort NV (UK Branch),debtor_name=Bank Insinger de Beaufort NV (UK Branch),ultimate_debtor_name=Bank Insinger de Beaufort NV (UK Branch),ultimate_creditor_name=Bank Insinger de Beaufort NV (UK Branch)                                                                             |
+      | SWIFT_MX    | SEPA_Highlight_008#p4                    | creditor_name=International Union of Public Associations 'Great Don Army',debtor_name=International Union of Public Associations 'Great Don Army',ultimate_debtor_name=International Union of Public Associations 'Great Don Army',ultimate_creditor_name=International Union of Public Associations 'Great Don Army' |
+      | SWIFT_MX    | EBE000320-2625#p3#blank_space_global#030 | remittance_information_unstructured=7406784 9165786                                                                                                                                                                                                                                                                   |
+      | SWIFT_MX    | EBE000320-2625#p3#Concatenated_local#005 | remittance_information_unstructured=91917739900001                                                                                                                                                                                                                                                                    |
+      | SWIFT_MX    | EBE000320-2625#p3#Concatenated_local#023 | remittance_information_unstructured=9191773 9900001                                                                                                                                                                                                                                                                   |
+      | SWIFT_MX    | EBE000320-2625#p3#blank_space_global#012 | remittance_information_unstructured=7406784 9010723 9165786                                                                                                                                                                                                                                                           |
+
+
+  @ignore
+  @P2
+  @WLM
+  @Sepa
+  @Positive
+  @MatchHighlight
+  @EBE000320-2246
+  @20-48
+  Scenario Outline: Verify that match is highlighted in all matches section on Alert Details SEPA RT screen
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I sort by column: "Alert Identifier" in "DESC" order
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                  |
+      | Created Between (From) | 01/01/2018             |
+      | Alert Source           | Real Time              |
+      | Type/Sub-Type          | Filtering Transactions |
+      | Data Source            | <Data Source>          |
+      | Message ID             | %<Message ID>          |
+    And I open the first alert from the search results list on All Alerts screen
+    Then I assert that I see following highlighted matches in all matches section on Alert Details SEPA RT screen:
+      | <Highlighted Matches> |
+    And I am on Main Menu
+    And I log out
+
+  @EBE000320-2577Regression
+    Examples:
+      | Data Source | Message ID                                        | Highlighted Matches                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+      | SWIFT_MX    | 80-CrdtrAddrssLn-tss_l_sanc_ent_name#p4           | GB,GB,GB,GB,GB,GB,GB,GB,GB,GB,GB,GB,GB,GB,GB,GB,GB,GB,GB,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,SA UK,SA UK,SA UK,SA UK,SA UK,SA UK,SA UK,SA UK,SA UK,SA UK,SA UK,SA UK,SA UK,SA UK,SA UK,SA UK,SA UK,SA UK,SA UK |
+      | SWIFT_MX    | SEPA_Highlight_Addres_Line_2#p4                   | GB,SA UK,ROBERT MUGABE,Lombard Odier (Europe) SA UK Branch,ROBERT MUGABE,GB,ROBERT MUGABE,SA UK,Lombard Odier (Europe) SA UK Branch,ROBERT MUGABE                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+      | SWIFT_MX    | SEPA_Highlight_Addres_Line_1_2#p4                 | GB,Del Toro Abbas,GB,SA UK,ROBERT MUGABE,Bn Muhadjir,Lombard Odier (Europe) SA UK Branch,ROBERT MUGABE,GB,GB,ROBERT MUGABE,SA UK,Lombard Odier (Europe) SA UK Branch,ROBERT MUGABE,GB,Del Toro Abbas                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+      | SWIFT_MX    | SEPA_Highlight_001#p4                             | ROBERT MUGABE,ROBERT MUGABE                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+      | SWIFT_MX    | SEPA_Highlight_002#p4                             | ROBERT MUGABE,ROBERT MUGABE                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+      | SWIFT_MX    | SEPA_Highlight_003#p4                             | ROBERT MUGABE,ROBERT MUGABE                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+      | SWIFT_MX    | SEPA_Highlight_004#p4                             | ROBERT MUGABE,ROBERT MUGABE                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+      | SWIFT_MX    | SEPA_Highlight_005#p4                             | ROBERT MUGABEX                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+      | SWIFT_MX    | SEPA_Highlight_006#p4                             | Guantánamo,USD,Guantánamo,USD,Guantánamo,USD,Guantánamo,USD,Guantánamo,USD,Guantánamo,USD,Guantánamo,USD,Guantánamo,USD,Guantánamo,USD,Guantánamo,USD,Guantánamo,USD,Guantánamo,USD                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+      | SWIFT_MX    | 166-CrdtrAcc-tss_l_sanc_ind_iban#p4               | GB,AE991111000307846,AE991111000307846,GB,AE991111000307846,GB,GB,AE991111000307846,AE991111000307846,GB,AE991111000307846,GB,GB,AE991111000307846,AE991111000307846,GB                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+      | SWIFT_MX    | 570-CrdtrAgntBIC-tss_loc_n_iso#p4                 | IR,IR,IR,IR                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+      | SWIFT_MX    | 112-DbtrAddrssLn-tss_l_sanc_ind_alias_fil#p4      | GB,GB,S Muhadjir,GB,GB,S Muhadjir,S Muhadjir,S Muhadjir,S Muhadjir,S Muhadjir,GB,GB,S Muhadjir,S Muhadjir,S Muhadjir,S Muhadjir                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+      | SWIFT_MX    | 563-RemitInfUnstrctrd-tss_g_sanc_ind_ship_name#p8 | Shiba                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+      | SWIFT_MX    | 132-UltmtDbtrNm-tss_l_sanc_ind_alias_mwl#p8       | Bn Muhadjir,GB,                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+      | SWIFT_MX    | 124-UltmtCrdtrNm-tss_l_sanc_ind_alias_fwl#p8      | Son Muhadjir,Son Muhadjir,Son Muhadjir,GB,GB,Son Muhadjir,GB,GB,GB,Son Muhadjir,Son Muhadjir                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+
+  @ignore
+  @P2
+  @WLM
+  @Sepa
+  @Positive
+  @MatchHighlight
+  @20-49
+  Scenario Outline: Verify that matches are highlighted in complete SWIFT message on Alert Details SEPA RT screen
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                  |
+      | Created Between (From) | 01/01/2018             |
+      | Alert Source           | Real Time              |
+      | Type/Sub-Type          | Filtering Transactions |
+      | Data Source            | <Data Source>          |
+      | Message ID             | %<Message ID>          |
+    And I open the first alert from the search results list on All Alerts screen
+    Then I assert that I see following highlighted matches in complete SWIFT message section on Alert Details SEPA RT screen
+      | <Highlighted Matches> |
+    And I am on Main Menu
+    And I log out
+
+  @EBE000320-2577Regression
+  @EBE000320-2800
+    Examples:
+      | Data Source | Message ID                              | Highlighted Matches                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+      | SWIFT_MX    | 80-CrdtrAddrssLn-tss_l_sanc_ent_name#p4 | Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch |
+      | SWIFT_MX    | SEPA_Highlight_001#p4                   | ROBERT MUGABE                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+      | SWIFT_MX    | SEPA_Highlight_002#p4                   | ROBERT MUGABE                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+      | SWIFT_MX    | SEPA_Highlight_003#p4                   | ROBERT MUGABE                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+      | SWIFT_MX    | SEPA_Highlight_004#p4                   | ROBERT MUGABE                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+      | SWIFT_MX    | SEPA_Highlight_005#p4                   | ROBERT MUGABEX                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+      | SWIFT_MX    | SEPA_Highlight_006#p4                   | Guantánamo,Guantánamo,Guantánamo,USD                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+
+  @EBE000320-2801
+    Examples:
+      | Data Source | Message ID                        | Highlighted Matches                                                                                                            |
+      | SWIFT_MX    | SEPA_Highlight_Addres_Line_2#p4   | Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,ROBERT MUGABE,ROBERT MUGABE                            |
+      | SWIFT_MX    | SEPA_Highlight_Addres_Line_1_2#p4 | Lombard Odier (Europe) SA UK Branch,Bn Muhadjir,Lombard Odier (Europe) SA UK Branch,ROBERT MUGABE,ROBERT MUGABE,Del Toro Abbas |
+
+  @EBE000320-2802
+    Examples:
+      | Data Source | Message ID                                | Highlighted Matches                                                     |
+      | SWIFT_MX    | EBE000320-2625#p4#Concatenated_global#003 | 74067849010723,74067849010723,74067849010723                            |
+      | SWIFT_MX    | EBE000320-2625#p8#Concatenated_global#004 | 74067849010723                                                          |
+      | SWIFT_MX    | EBE000320-2625#p3#Concatenated_global#006 | 74067849010723,74067849010723,74067849010723                            |
+      | SWIFT_MX    | EBE000320-2625#p4#blank_space_global#009  | 7406784,9010723 9165786,7406784,9010723 9165786,7406784,9010723 9165786 |
+      | SWIFT_MX    | EBE000320-2625#p8#blank_space_global#010  | 7406784,9010723 9165786                                                 |
+      | SWIFT_MX    | EBE000320-2625#p3#blank_space_global#012  | 7406784,9010723 9165786,7406784,9010723 9165786,7406784,9010723 9165786 |
+      | SWIFT_MX    | EBE000320-2625#p4#single_global#015       | 7406784,7406784,7406784                                                 |
+      | SWIFT_MX    | EBE000320-2625#p8#single_global#016       | 7406784                                                                 |
+      | SWIFT_MX    | EBE000320-2625#p3#single_global#018       | 7406784,7406784,7406784                                                 |
+      | SWIFT_MX    | EBE000320-2625#p4#Concatenated_global#021 | 740678400000009010723,740678400000009010723,740678400000009010723       |
+      | SWIFT_MX    | EBE000320-2625#p8#Concatenated_global#022 | 740678400000009010723                                                   |
+      | SWIFT_MX    | EBE000320-2625#p3#Concatenated_global#024 | 740678400000009010723,740678400000009010723,740678400000009010723       |
+      | SWIFT_MX    | EBE000320-2625#p4#blank_space_global#027  | 7406784,9165786,7406784,9165786,7406784,9165786                         |
+      | SWIFT_MX    | EBE000320-2625#p8#blank_space_global#028  | 7406784,9165786                                                         |
+      | SWIFT_MX    | EBE000320-2625#p3#blank_space_global#030  | 7406784,9165786,7406784,9165786,7406784,9165786                         |
+      | SWIFT_MX    | SEPA_Highlight_011#p4                     | 620005000,620005000,620005000,620005000                                 |
+
+  @EBE000320-2930
+    Examples:
+      | Data Source | Message ID         | Highlighted Matches                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+      | SWIFT_MX    | EBE000320-2930#001 | Robert Mugabe,Breco (Eastern Europe) Ltd                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+      | SWIFT_MX    | EBE000320-2930#002 | Robert Mugabe,Breco (Eastern Europe) Ltd                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+      | SWIFT_MX    | EBE000320-2930#003 | Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch |
+      | SWIFT_MX    | EBE000320-2930#004 | Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch |
+
+  @ignore
+  @20-50
   @P2
   @WLM
   @Permissions
   @Functional
   @Positive
-  Scenario Outline: 20-47 Verify that there is 'Reviewed' column visible in All Matches section in Alert Details screen for <User Role> for alerts in status <Status>
+  Scenario Outline: 20-50 Verify that there is 'Reviewed' column visible in All Matches section in Alert Details screen for <User Role> for alerts in status <Status>
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -2365,13 +2847,13 @@ Feature: 20 Alert Details Screen
       | qa_l3_sanctions_investigator | L3 Review Requested |
 
   @ignore
-  @20-48
+  @20-51
   @P2
   @WLM
   @Permissions
   @Functional
   @Negative
-  Scenario Outline: 20-48 Verify that there is 'Reviewed' column is not visible in All Matches section in Alert Details screen for <User Role> for alerts in status <Status>
+  Scenario Outline: 20-51 Verify that there is 'Reviewed' column is not visible in All Matches section in Alert Details screen for <User Role> for alerts in status <Status>
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -2464,15 +2946,15 @@ Feature: 20 Alert Details Screen
       | qa_l3_supervisor             | Inactive        | L3 Seized               |
 
   @ignore
-  @20-49
+  @20-52
   @P2
   @WLM
-  @Screen
+  @Screens
   @Visibility
   @Functional
   @Positive
   @EBE000320-1631
-  Scenario: 20-49 Verify that all the necessary fields are available on Alert Details screen for the Person category
+  Scenario: 20-52 Verify that all the necessary fields are available in Watch Record Information Entry section on Alert Details screen for the Person category
     Given There is an alert with "WSR200727000000008408" ID in the database
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -2524,15 +3006,15 @@ Feature: 20 Alert Details Screen
     And I log out
 
   @ignore
-  @20-50
+  @20-53
   @P2
   @WLM
-  @Screen
+  @Screens
   @Visibility
   @Functional
   @Positive
   @EBE000320-1631
-  Scenario: 20-50 Verify that all the necessary fields are available on Alert Details screen for the Entity category
+  Scenario: 20-53 Verify that all the necessary fields are available in Watch Record Information Entry section on Alert Details screen for the Entity category
     Given There is an alert with "WSR200727000000008181" ID in the database
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -2579,15 +3061,15 @@ Feature: 20 Alert Details Screen
     And I log out
 
   @ignore
-  @20-51
+  @20-54
   @P2
   @WLM
-  @Screen
+  @Screens
   @Visibility
   @Functional
   @Positive
   @EBE000320-1631
-  Scenario: 20-51 Verify that all the necessary fields are available on Alert Details screen for the Location category
+  Scenario: 20-54 Verify that all the necessary fields are available in Watch Record Information Entry section on Alert Details screen for the Location category
     Given There is an alert with "WSR200727000000008322" ID in the database
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -2625,15 +3107,15 @@ Feature: 20 Alert Details Screen
     And I log out
 
   @ignore
-  @20-52
+  @20-55
   @P2
   @WLM
-  @Screen
+  @Screens
   @Visibility
   @Functional
   @Positive
   @EBE000320-1631
-  Scenario: 20-52 Verify that all the necessary fields are available on Alert Details screen for the Ship category
+  Scenario: 20-55 Verify that all the necessary fields are available in Watch Record Information Entry section on Alert Details screen for the Ship category
     Given There is an alert with "WSR200727000000008423" ID in the database
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -2693,15 +3175,15 @@ Feature: 20 Alert Details Screen
     And I log out
 
   @ignore
-  @20-53
+  @20-56
   @P2
   @WLM
-  @Screen
+  @Screens
   @Visibility
   @Functional
   @Positive
   @EBE000320-1631
-  Scenario: 20-53 Verify that all the necessary fields are available on Alert Details screen for the Aircraft category
+  Scenario: 20-56 Verify that all the necessary fields are available in Watch Record Information Entry section on Alert Details screen for the Aircraft category
     Given There is an alert with "WSR200727000000008287" ID in the database
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -2753,60 +3235,54 @@ Feature: 20 Alert Details Screen
     And I log out
 
   @ignore
-  @20-54
+  @20-57
   @P2
   @WLM
-  @Screen
+  @Screens
   @Visibility
   @Functional
   @Positive
   @EBE000320-1629
-  Scenario: 20-54 Verify that Parsed Fields section contains data table on WLM SEPA Alert Details screen
-    When I log into NetReveal as "admin"
+  @EBE000320-2713Regression
+  Scenario: 20-57 Verify that Parsed Fields section contains data table on WLM SEPA Alert Details screen
+    When I send "SEPA_TRANSFORMERS_Adress_001_I.xml" file from SVN to queue "GPE2FACP.SCT.SCREENING.REQ.QL"
+    And I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value               |
-      | Created Between (From) | 01/01/2018          |
-      | Data Source            | SWIFT_MX            |
-      | Type/Sub-Type          | WLM                 |
-      | Message ID             | 353z-MsgFieldsIN#p4 |
+      | field                  | value                          |
+      | Created Between (From) | 01/01/2018                     |
+      | Data Source            | SWIFT_MX                       |
+      | Type/Sub-Type          | WLM                            |
+      | Message ID             | SEPA_TRANSFORMERS_Adress_001_I |
     And I open the first not locked alert from the search results list on All Alerts screen
     Then I assert that I can see "Parsed Fields" tab on Alert Details screen
     When I click on tab with label: "Parsed Fields"
     Then I assert that following fields are visible in Parsed Fields section on WLM SEPA Alert Details screen:
       | transaction_identification          |
-      | currency                            |
-      | amount                              |
       | creditor_name                       |
       | creditor_address_line               |
       | creditor_account                    |
       | creditor_agent_bic                  |
-      | debtor_name                         |
       | debtor_address_line                 |
-      | debtor_bic                          |
-      | debtor_bicorbei                     |
-      | debtor_account                      |
       | debtor_agent_bic                    |
       | remittance_information_unstructured |
-      | ultimate_debtor_name                |
       | ultimate_creditor_name              |
-      | value_date                          |
-      | category_purpose_code               |
     And I am on Main Menu
     And I log out
 
   @ignore
-  @20-55
+  @20-58
   @P2
   @WLM
-  @Screen
+  @Screens
   @Visibility
   @Functional
   @Positive
   @EBE000320-1629
-  Scenario: 20-55 Verify that Complete SEPA Message section contains a message in XML format on WLM SEPA Alert Details screen
+  @EBE000320-2713Regression
+  Scenario: 20-58 Verify that Complete SEPA Message section contains a message in XML format on WLM SEPA Alert Details screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -2815,6 +3291,7 @@ Feature: 20 Alert Details Screen
       | field                  | value      |
       | Created Between (From) | 01/01/2000 |
       | Type/Sub-Type          | WLM        |
+      | Source                 | Real Time  |
       | Data Source            | SWIFT_MX   |
       | Active/Inactive        | Active     |
     And I open the first not locked alert from the search results list on All Alerts screen
@@ -2825,15 +3302,15 @@ Feature: 20 Alert Details Screen
     And I log out
 
   @ignore
-  @20-56
+  @20-59
   @P2
   @WLM
-  @Screen
+  @Screens
   @Visibility
   @Functional
   @Positive
   @EBE000320-1629
-  Scenario: 20-56 Verify that Outcome section contains necessary elements on WLM SEPA Alert Details screen
+  Scenario: 20-59 Verify that Outcome section contains necessary elements on WLM SEPA Alert Details screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -2842,6 +3319,7 @@ Feature: 20 Alert Details Screen
       | field                  | value      |
       | Created Between (From) | 01/01/2000 |
       | Type/Sub-Type          | WLM        |
+      | Source                 | Real Time  |
       | Data Source            | SWIFT_MX   |
       | Active/Inactive        | Active     |
     And I open the first not locked alert from the search results list on All Alerts screen
@@ -2855,14 +3333,14 @@ Feature: 20 Alert Details Screen
     And I log out
 
   @ignore
-  @20-57
+  @20-60
   @P2
   @WLM
-  @Screen
+  @Screens
   @Visibility
   @Functional
   @Positive
-  Scenario Outline: 20-57 Verify that bottom Key Actions section contains the same elements as primary Key Actions section on WLM SEPA Alert Details screen
+  Scenario Outline: 20-60 Verify that bottom Key Actions section contains the same elements as primary Key Actions section on WLM SEPA Alert Details screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -2871,32 +3349,1660 @@ Feature: 20 Alert Details Screen
       | field                  | value             |
       | Created Between (From) | 01/01/2000        |
       | Type/Sub-Type          | WLM               |
+      | Source                 | <Source>          |
       | Data Source            | SWIFT_MX          |
       | Active/Inactive        | <Active/Inactive> |
       | Status                 | <Status>          |
     And I open the first not locked alert from the search results list on All Alerts screen
-    Then I assert that bottom Key Actions section is the same as primary Key Actions section on WLM SEPA Alert Details screen
+    Then I assert that 'Parsed Fields' section is displayed by default on WLM SEPA Alert Details screen
+    And I assert that bottom Key Actions section is the same as primary Key Actions section on WLM SEPA Alert Details screen
     And I am on Main Menu
     And I log out
 
   @EBE000320-1629
+  @EBE000320-2713
     Examples:
-      | Active/Inactive | Status                  |
-      | Active          | L1 New                  |
-      | Active          | L1 Review Requested     |
-      | Active          | L2 Pending              |
-      | Active          | L2 Awaiting Information |
-      | Active          | L2 Information Received |
-      | Active          | L2 Review Requested     |
-      | Active          | L3 Pending              |
-      | Active          | L3 Review Requested     |
-      | Active          | L3 Awaiting Information |
-      | Active          | L3 Information Received |
-      | Active          | L3 Awaiting Advice      |
-      | Active          | L3 Advice Received      |
-      | Inactive        | L1 Released             |
-      | Inactive        | L2 Released             |
-      | Inactive        | L3 Released             |
-      | Inactive        | L3 Cancelled            |
-      | Inactive        | L3 Frozen               |
-      | Inactive        | L3 Seized               |
+      | Active/Inactive | Status                  | Source    |
+      | Active          | L1 New                  | Real Time |
+      | Active          | L1 Review Requested     | Real Time |
+      | Active          | L2 Pending              | Real Time |
+      | Active          | L2 Awaiting Information | Real Time |
+      | Active          | L2 Information Received | Real Time |
+      | Active          | L2 Review Requested     | Real Time |
+      | Active          | L3 Pending              | Real Time |
+      | Active          | L3 Review Requested     | Real Time |
+      | Active          | L3 Awaiting Information | Real Time |
+      | Active          | L3 Information Received | Real Time |
+      | Active          | L3 Awaiting Advice      | Real Time |
+      | Active          | L3 Advice Received      | Real Time |
+      | Inactive        | L1 Released             | Real Time |
+      | Inactive        | L2 Released             | Real Time |
+      | Inactive        | L3 Released             | Real Time |
+      | Inactive        | L3 Cancelled            | Real Time |
+      | Inactive        | L3 Frozen               | Real Time |
+      | Inactive        | L3 Seized               | Real Time |
+
+  @ignore
+  @20-61
+  @P2
+  @WLM
+  @Permissions
+  @Functional
+  @Positive
+  @CPL
+  Scenario Outline: 20-61 Verify that logged user with <User Role> role can add alert to CPL via workflow action on alert in <Status Before> status on WLM SEPA Alert Details screen
+    When I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "<View>"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value           |
+      | Created Between (From) | 01/01/2000      |
+      | Type/Sub-Type          | WLM             |
+      | Data Source            | SWIFT_MX        |
+      | Active/Inactive        | Active          |
+      | Status                 | <Status Before> |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I provide outcome "<Outcome>" for all matches
+    And I go to EIM: screen by clicking on "<Action>" button on Alert Details screen
+    Then I assert that following options are displayed on the EIM Action Comment screen
+      | Request Adding to CPL |
+    When I select Request Adding to CPL action and Click Save on EIM Action Comment screen
+    And I click "Save and submit" button on CPL Comment screen
+    Then I assert that I see an error or warning message
+    When I add "<Comment>" and click Save and submit on CPL Comment screen
+    Then I assert that I do not see any error or warning message
+    When I am on Main Menu
+    And I log out
+    And I log into NetReveal as "CPL Administrator"
+    And I am on Main Menu
+    And I open menu item: "Watchlist Manager->CPL Requests"
+    And I search for requests with "New" status on CPL Requests screen
+    And I filter results by "Comment" column with "<Comment>" value
+    Then I assert that I see at least one request in Selected Requests table on CPL Requests screen
+    When I open request in the "1" row on by clicking on its ID on CPL Requests screen
+    Then I assert that 'VALID_TO_DATE' value equals today's date plus "90" days on Cancelled Payment List Entry screen
+    When I clear value of "VALID_TO_DATE" field on Cancelled Payment List Entry screen
+    Then I assert that "VALID_TO_DATE" field is empty on Cancelled Payment List Entry screen
+    When I perform "Add" key action on Cancelled Payment List Entry screen
+    Then I assert that I see an error or warning message
+    And I assert that 'VALID_TO_DATE' value equals today's date plus "90" days on Cancelled Payment List Entry screen
+    When I perform "Add" key action on Cancelled Payment List Entry screen
+    Then I assert that I do not see any error or warning message
+    And I am on Main Menu
+    And I log out
+
+  @EBE000320-2288
+    Examples:
+      | User Role                                | View                         | Outcome | Action | Status Before           | Comment                        |
+      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Cancel  | Cancel | L3 Review Requested     | L3 Review Requested Cancel     |
+      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Cancel  | Cancel | L3 Awaiting Information | L3 Awaiting Information Cancel |
+      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Cancel  | Cancel | L3 Information Received | L3 Information Received Cancel |
+      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Cancel  | Cancel | L3 Advice Received      | L3 Advice Received Cancel      |
+      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Freeze  | Freeze | L3 Review Requested     | L3 Review Requested Freeze     |
+      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Freeze  | Freeze | L3 Awaiting Information | L3 Awaiting Information Freeze |
+      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Freeze  | Freeze | L3 Information Received | L3 Information Received Freeze |
+      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Freeze  | Freeze | L3 Advice Received      | L3 Advice Received Freeze      |
+      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Cancel  | Cancel | L3 Pending              | L3 Pending Cancel              |
+      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Cancel  | Cancel | L3 Review Requested     | L3 Review Requested Cancel     |
+      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Cancel  | Cancel | L3 Awaiting Information | L3 Awaiting Information Cancel |
+      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Cancel  | Cancel | L3 Information Received | L3 Information Received Cancel |
+      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Cancel  | Cancel | L3 Advice Received      | L3 Advice Received Cancel      |
+      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Seize   | Seize  | L3 Pending              | L3 Pending Seize               |
+      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Seize   | Seize  | L3 Review Requested     | L3 Review Requested Seize      |
+      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Seize   | Seize  | L3 Awaiting Information | L3 Awaiting Information Seize  |
+      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Seize   | Seize  | L3 Information Received | L3 Information Received Seize  |
+      | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Seize   | Seize  | L3 Advice Received      | L3 Advice Received Seize       |
+
+  @EBE000320-2288
+  @EBE000320-2873Regression
+  @EBE000320-3016
+  @EBE000320-3016Regression
+  @EBE000320-2875Regression
+    Examples:
+      | User Role                                | View                         | Outcome | Action | Status Before | Comment           |
+      | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Cancel  | Cancel | L3 Pending    | L3 Pending Cancel |
+
+  @ignore
+  @20-61n
+  @P2
+  @WLM
+  @Permissions
+  @Functional
+  @Negative
+  @CPL
+  Scenario Outline: 20-61n Verify that logged user with <User Role> role cannot add alert to CPL via workflow action on alert in <Status Before> status on WLM SEPA Alert Details screen
+    When I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "<View>"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value           |
+      | Created Between (From) | 01/01/2000      |
+      | Type/Sub-Type          | WLM             |
+      | Data Source            | SWIFT_MX        |
+      | Active/Inactive        | Active          |
+      | Status                 | <Status Before> |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I provide outcome "<Outcome>" for all matches
+    And I go to EIM: screen by clicking on "<Action>" button on Alert Details screen
+    Then I assert that following options are not displayed on the EIM Action Comment screen
+      | Request Adding to CPL |
+    And I click "Cancel" button on CPL Comment screen
+    And I am on Main Menu
+    And I log out
+
+    @EBE000320-2875
+    Examples:
+      | User Role                                 | View                         | Outcome | Action | Status Before |
+      | L3 Sanction Investigator                  | Watch List Manager Sanctions | Cancel  | Cancel | L3 Pending    |
+      | L3 Fraud Investigator                     | Watch List Manager Fraud     | Cancel  | Cancel | L3 Pending    |
+      | International Units Investigator CN group | Watch List Manager           | Cancel  | Cancel | L3 Pending    |
+      | International Units Investigator GB group | Watch List Manager           | Cancel  | Cancel | L3 Pending    |
+
+  @ignore
+  @20-62
+  @P2
+  @WLM
+  @Screens
+  @Functional
+  @Positive
+  @EBE000320-2288
+  @CPL
+  Scenario Outline: 20-62 Verify that Originally blocked payment section is displayed properly for CPL alerts on WLM SEPA Alert Details screen
+    Given I have file "<Request message>" available in SVN
+    When I log into NetReveal as "L3 Sanction Investigator + CPL Requestor"
+    And I am on Main Menu
+    And I open menu item: "Watchlist Manager->Add Payment to CPL"
+    And I insert request message from SVN "<Request message>" file into message box on Add Payment to CPL screen
+    And I insert "<Requestor's comment>" into comment box on Add Payment to CPL screen
+    And I click on "Submit" button on Add Payment to CPL screen
+    Then I assert that I do not see any error or warning message
+    When I am on Main Menu
+    And I log out
+    And I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Watchlist Manager->CPL Requests"
+    And I search for requests with "New" status on CPL Requests screen
+    And I filter results by "Comment" column with "<Requestor's comment>" value
+    Then I assert that I see at least one request in Selected Requests table on CPL Requests screen
+    When I sort by column: "Last Updated" in "DESC" order
+    And I open request in the "1" row on by clicking on its ID on CPL Requests screen
+    And I perform "Add" key action on Cancelled Payment List Entry screen
+    Then I assert that I do not see any error or warning message
+    When I am on Main Menu
+    And I open menu item: "Watchlist Manager->Lists->Standard Lists"
+    And I open list "Cancelled Payments list" on Standard List Manager screen
+    And I rebuild all indexes on Standard Lists Manager screen
+    Then I assert that I do not see any error or warning message
+    When I am on Main Menu
+    And I open menu item: "Watchlist Manager->Single Lookup"
+    And I change Data Source to "SWIFT_MX" on Single Lookup screen
+    And I provide following values to Datasource fields section on Single Lookup screen
+      | creditor_account | <IBAN> |
+      | debtor_account   | <IBAN> |
+    And I process values with storing alerts on Single Lookup screen
+    Then I assert that I do not see any error or warning message
+    When I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "<View>"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value      |
+      | Created Between (From) | 01/01/2000 |
+      | Type/Sub-Type          | WLM        |
+      | Active/Inactive        | Active     |
+      | Status                 | L1 New     |
+    And I filter results by "Detection Check" column with "cpl" value
+    And I sort by column: "Alert Identifier" in "DESC" order
+    Then I assert that I see at least one alert in Matching Alerts section on All Alerts screen
+    When I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that "Watch Record Information Entry" section is not present on Alert Details screen
+    And I assert that "Originally blocked payment" section is present on Alert Details screen
+    And I assert that Originally blocked payment section contains "<Requestor's comment>" comment on WLM SEPA Alert Details screen
+    And I assert that Originally blocked payment section contains parsed message on WLM SEPA Alert Details screen
+      | account_in XXXASDASDFG                        |
+      | account_out XXXASDASDFG                       |
+      | agent_bic_in DEUTDEF0                         |
+      | agent_bic_out NDEANOKKVPU                     |
+      | amount 40                                     |
+      | beneficiary_account XXXASDASDFG               |
+      | beneficiary_address_line Jana Nowaka          |
+      | beneficiary_address_line_l1 Jurek Odbieracz   |
+      | beneficiary_address_line_l2 Jana Nowaka       |
+      | beneficiary_agent_bic NDEANOKKVPU             |
+      | beneficiary_agent_bic_bic6 NDEANO             |
+      | beneficiary_agent_bic_iso2 NO                 |
+      | beneficiary_name Jurek Odbieracz              |
+      | creditor_account XXXASDASDFG                  |
+      | creditor_address_line Jana Nowaka             |
+      | creditor_address_line_l1 Jurek Odbieracz      |
+      | creditor_address_line_l2 Jana Nowaka          |
+      | creditor_agent_bic NDEANOKKVPU                |
+      | creditor_agent_bic_bic6 NDEANO                |
+      | creditor_agent_bic_iso2 NO                    |
+      | creditor_country CU                           |
+      | creditor_name Jurek Odbieracz                 |
+      | currency EUR                                  |
+      | debtor_account XXXASDASDFG                    |
+      | debtor_address_line Jerzy Wysylacz            |
+      | debtor_address_line_l1 8139 GOOD STREET       |
+      | debtor_address_line_l2 Jerzy Wysylacz         |
+      | debtor_agent_bic DEUTDEF0                     |
+      | debtor_agent_bic_bic6 DEUTDE                  |
+      | debtor_agent_bic_iso2 DE                      |
+      | debtor_country CU                             |
+      | debtor_name Jerzy Wysylacz                    |
+      | direction I                                   |
+      | interbank_settlement_amount_currency EUR      |
+      | message_identification autoTest_cplAlert02    |
+      | mti pacs.008.001.01                           |
+      | ordering_account XXXASDASDFG                  |
+      | ordering_address_line Jerzy Wysylacz          |
+      | ordering_address_line_l1 8139 GOOD STREET     |
+      | ordering_address_line_l2 Jerzy Wysylacz       |
+      | ordering_agent_bic DEUTDEF0                   |
+      | ordering_agent_bic_bic6 DEUTDE                |
+      | ordering_agent_bic_iso2 DE                    |
+      | ordering_name Jerzy Wysylacz                  |
+      | organisation_in NDEANOKKVPU                   |
+      | organisation_in_bic6 NDEANO                   |
+      | organisation_in_iso2 NO                       |
+      | organisation_out DEUTDEF0                     |
+      | organisation_out_bic6 DEUTDE                  |
+      | organisation_out_iso2 DE                      |
+      | receiver_bic NDEANOKKVPU                      |
+      | remittance_information_unstructured Jan Nowak |
+      | sender_bic DEUTDEF0                           |
+      | total_settlement_amount_currency E...         |
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | Request message             | Requestor's comment | View               | IBAN        |
+      | cplReqestsTestMessage02.xml | autoTest_cplAlert02 | Watch List Manager | XXXASDASDFG |
+
+  @ignore
+  @20-63
+  @P2
+  @WLM
+  @Sepa
+  @Workflows
+  @Positive
+  @ConfirmReview
+  @AuditLog
+  @EBE000320-2269
+  Scenario Outline: 20-63 Verify that performing the Confirm Review action creates an entry in the Audit Log (status: <Status>, match: <Match Type>)
+    When I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                  |
+      | Created Between (From) | 01/01/2018             |
+      | Alert Source           | Real Time              |
+      | Type/Sub-Type          | Filtering Transactions |
+      | Organization Unit      | Nordea Bank Norway     |
+      | Check Reason           | <Check Reason>         |
+      | Active/Inactive        | Active                 |
+      | Status                 | <Status>               |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I provide outcome "<Outcome>" for all matches
+    And I confirm the review for the first match in the All Matches table on the WLM SEPA RT Alert Details screen
+    And I open the "Audit Log" tab on the WLM SEPA RT Alert Details screen
+    Then I assert that the latest entry in the Audit Log contains the following data on the WLM SEPA RT Alert Details screen:
+      | Action         | From Status | To Status | Reason    |
+      | Confirm Review | <Status>    | <Status>  | <Outcome> |
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | User Role                             | Status              | Outcome                          | Check Reason        | Match Type |
+      | TSS L1 Investigator NO group          | L1 Review Requested | NSI - Vessel not Individual      | tss_g_sanc_ent_bic6 | Sanctions  |
+      | TSS L2 Investigator NO group          | L2 Review Requested | Pass - Permissible Sectoral      | tss_g_sanc_ent_bic6 | Sanctions  |
+      | TSS L3 Sanction Investigator NO group | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  |
+      | TSS L3 Fraud Investigator NO group    | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      |
+
+  @ignore
+  @20-64
+  @P2
+  @WLM
+  @Sepa
+  @Outcomes
+  @Positive
+  @EBE000320-1623
+  @EBE000320-2264
+  Scenario Outline: 20-64 Verify that every possible outcome can be set in an alert with <Match Type> matches on the <Level> investigation level
+    When I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field           | value        |
+      | Active/Inactive | Active       |
+      | Status          | <Status>     |
+      | Message ID      | <Message ID> |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I provide following outcomes: "<Outcomes>" with comment "AutoTest"
+    Then I assert that I can see Outcomes: "<Outcomes>" in all matches section on alert details screen
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | User Role                             | Status     | Message ID               | Outcomes                                                                                                                                                                                                                               | Level | Match Type |
+      | TSS L1 Investigator NO group          | L1 New     | VALID_L1-N_SANC-6_NO_01  | NSI - Vessel not Individual, NSI - Individual mismatch, NSI - Location not individual, NSI - Date of Birth Mismatch, NSL - Individual not Location, NSL - Location mismatch                                                            | L1    | Sanctions  |
+      | TSS L1 Investigator NO group          | L1 New     | VALID_L1-N_SANC-6_NO_02  | NSO - Full name mismatch, NSO - Vessel not entity, NSO - Individual not entity, NSO - Location not entity, NSO - Coincidental Match, Escalate to L2                                                                                    | L1    | Sanctions  |
+      | TSS L1 Investigator NO group          | L1 New     | VALID_L1-N_SANC-5_NO_01  | NSV - Individual not Vessel, NSV - Entity not Vessel, NSV - Location not Vessel, NSV - Vessel Mismatch, NSV - Coincidental Match                                                                                                       | L1    | Sanctions  |
+
+      | TSS L2 Investigator NO group          | L2 Pending | VALID_L2-P_SANC-4_NO_01  | Pass - Permissible Sectoral, Pass - False Positive, Escalate to L3, Request Information                                                                                                                                                | L2    | Sanctions  |
+
+      | TSS L3 Sanction Investigator NO group | L3 Pending | VALID_L3-P_SANC-6_NO_01  | Sanctions: Pass - False Positive, Sanctions: Pass - No US Nexus, Sanctions: Pass - Sectoral Sanction, Sanctions: Pass - GFCC Exemption in Place, Sanctions: Permissible - General Licence, Sanctions: Permissible - Specific Licence   | L3    | Sanctions  |
+      | TSS L3 Sanction Investigator NO group | L3 Pending | VALID_L3-P_SANC-6_NO_02  | Sanctions: Cancel - Company Policy, Sanctions: Cancel - Sanctions Concern, Sanctions: Cancel - Lack of Information, Sanctions: Cancel - Payment Cancelation Request, Sanctions: Cancel - AML Concern, Sanctions: Cancel - Other Reason | L3    | Sanctions  |
+      | TSS L3 Sanction Investigator NO group | L3 Pending | VALID_L3-P_SANC-3_NO_01  | Sanctions: Freeze, Request Advice, Request Information                                                                                                                                                                                 | L3    | Sanctions  |
+
+      | TSS L3 Fraud Investigator NO group    | L3 Pending | VALID_L3-P_FRAUD-4_NO_01 | Fraud: Pass - False Positive, Fraud: Cancel - Fraud Concern, Fraud: Cancel - AML Concern, Fraud: Cancel - Misuse of Account                                                                                                            | L3    | Fraud      |
+      | TSS L3 Fraud Investigator NO group    | L3 Pending | VALID_L3-P_FRAUD-3_NO_01 | Fraud: Seize, Request Advice, Request Information                                                                                                                                                                                      | L3    | Fraud      |
+
+  @ignore
+  @20-65
+  @P2
+  @WLM
+  @Sepa
+  @Outcomes
+  @Positive
+  @EBE000320-1623
+  @EBE000320-2264
+  Scenario Outline: 20-65 Verify that all required match outcomes are available in the Outcome dropdown on the L1 investigation level (status: <Status>)
+    When I log into NetReveal as "TSS L1 Investigator NO group"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field           | value        |
+      | Active/Inactive | Active       |
+      | Status          | <Status>     |
+      | Message ID      | <Message ID> |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that outcome content contains only following entries:
+      |                               |
+      | NSI - Vessel not Individual   |
+      | NSI - Individual mismatch     |
+      | NSI - Location not individual |
+      | NSI - Date of Birth Mismatch  |
+      | NSO - Full name mismatch      |
+      | NSO - Vessel not entity       |
+      | NSO - Individual not entity   |
+      | NSO - Location not entity     |
+      | NSO - Coincidental Match      |
+      | NSV - Individual not Vessel   |
+      | NSV - Entity not Vessel       |
+      | NSV - Location not Vessel     |
+      | NSV - Vessel Mismatch         |
+      | NSV - Coincidental Match      |
+      | NSL - Individual not Location |
+      | NSL - Location mismatch       |
+      | Escalate to L2                |
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | Status              | Message ID               |
+      | L1 New              | VALID_L1-N_SANC-1_NO_01  |
+      | L1 Review Requested | VALID_L1-RR_SANC-1_NO_01 |
+
+  @ignore
+  @20-66
+  @P2
+  @WLM
+  @Sepa
+  @Outcomes
+  @Positive
+  @EBE000320-1623
+  @EBE000320-2264
+  Scenario Outline: 20-66 Verify that all required match outcomes are available in the Outcome dropdown on the L2 investigation level (status: <Status>)
+    When I log into NetReveal as "TSS L2 Investigator NO group"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field           | value        |
+      | Active/Inactive | Active       |
+      | Status          | <Status>     |
+      | Message ID      | <Message ID> |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that outcome content contains only following entries:
+      |                             |
+      | Pass - Permissible Sectoral |
+      | Pass - False Positive       |
+      | Escalate to L3              |
+      | Request Information         |
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | Status                  | Message ID               |
+      | L2 Awaiting Information | VALID_L2-AI_SANC-1_NO_01 |
+      | L2 Information Received | VALID_L2-IR_SANC-1_NO_01 |
+      | L2 Pending              | VALID_L2-P_SANC-1_NO_01  |
+      | L2 Review Requested     | VALID_L2-RR_SANC-1_NO_01 |
+
+  @ignore
+  @20-67
+  @P2
+  @WLM
+  @Sepa
+  @Outcomes
+  @Positive
+  @EBE000320-1623
+  @EBE000320-2264
+  Scenario Outline: 20-67 Verify that all required Sanctions match outcomes are available in the Outcome dropdown on the L3 investigation level (status: <Status>)
+    When I log into NetReveal as "TSS L3 Sanction Investigator NO group"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field           | value        |
+      | Active/Inactive | Active       |
+      | Status          | <Status>     |
+      | Message ID      | <Message ID> |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that outcome content contains only following entries:
+      |                                                 |
+      | Sanctions: Pass - False Positive                |
+      | Sanctions: Pass - No US Nexus                   |
+      | Sanctions: Pass - Sectoral Sanction             |
+      | Sanctions: Pass - GFCC Exemption in Place       |
+      | Sanctions: Permissible - General Licence        |
+      | Sanctions: Permissible - Specific Licence       |
+      | Sanctions: Cancel - Company Policy              |
+      | Sanctions: Cancel - Sanctions Concern           |
+      | Sanctions: Cancel - Lack of Information         |
+      | Sanctions: Cancel - Payment Cancelation Request |
+      | Sanctions: Cancel - AML Concern                 |
+      | Sanctions: Cancel - Other Reason                |
+      | Sanctions: Freeze                               |
+      | Request Advice                                  |
+      | Request Information                             |
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | Status                  | Message ID               |
+      | L3 Advice Received      | VALID_L3-AR_SANC-1_NO_01 |
+      | L3 Awaiting Advice      | VALID_L3-AA_SANC-1_NO_01 |
+      | L3 Awaiting Information | VALID_L3-AI_SANC-1_NO_01 |
+      | L3 Information Received | VALID_L3-IR_SANC-1_NO_01 |
+      | L3 Pending              | VALID_L3-P_SANC-1_NO_01  |
+      | L3 Review Requested     | VALID_L3-RR_SANC-1_NO_01 |
+
+  @ignore
+  @20-68
+  @P2
+  @WLM
+  @Sepa
+  @Outcomes
+  @Positive
+  @EBE000320-1623
+  @EBE000320-2264
+  Scenario Outline: 20-68 Verify that all required Fraud match outcomes are available in the Outcome dropdown on the L3 investigation level (status: <Status>)
+    When I log into NetReveal as "TSS L3 Fraud Investigator NO group"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field           | value        |
+      | Active/Inactive | Active       |
+      | Status          | <Status>     |
+      | Message ID      | <Message ID> |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that outcome content contains only following entries:
+      |                                   |
+      | Fraud: Pass - False Positive      |
+      | Fraud: Cancel - Fraud Concern     |
+      | Fraud: Cancel - AML Concern       |
+      | Fraud: Cancel - Misuse of Account |
+      | Fraud: Seize                      |
+      | Request Advice                    |
+      | Request Information               |
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | Status                  | Message ID                |
+      | L3 Advice Received      | VALID_L3-AR_FRAUD-1_NO_01 |
+      | L3 Awaiting Advice      | VALID_L3-AA_FRAUD-1_NO_01 |
+      | L3 Awaiting Information | VALID_L3-AI_FRAUD-1_NO_01 |
+      | L3 Information Received | VALID_L3-IR_FRAUD-1_NO_01 |
+      | L3 Pending              | VALID_L3-P_FRAUD-1_NO_01  |
+      | L3 Review Requested     | VALID_L3-RR_FRAUD-1_NO_01 |
+
+  @ignore
+  @20-69
+  @P2
+  @WLM
+  @Sepa
+  @Permissions
+  @TssLevel3
+  @Workflows
+  @WorkflowLevel3
+  @Positive
+  @ChangingStatus
+  @EBE000320-1620
+  Scenario Outline: 20-69 Verify that a user with the <User Role> role can perform the <Action> action on WLM alerts (<Status Before> -> <Status After>, <Detection Check>)
+    When I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                  |
+      | Created Between (From) | 01/01/2018             |
+      | Type/Sub-Type          | Filtering Transactions |
+      | Data Source            | SWIFT_MX               |
+      | Alert Source           | Real Time              |
+      | Active/Inactive        | Active                 |
+      | Status                 | <Status Before>        |
+    And I filter results by "Detection Check" column with "<Detection Check>" value
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I provide outcome "<Outcome>" for all matches
+    And I perform the "<Action>" key action on the WLM SEPA RT Alert Details screen
+    And I add a comment and select the Don't Send Email option on the EIM Action Comment screen
+    Then I assert that the alert workflow status is "<Status After>" on the WLM SEPA RT Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | User Role                            | Detection Check | Status Before           | Action                          | Status After            | Outcome             |
+      | L3 Investigator Nordea Bank London   | sanction        | L3 Pending              | Request Transaction Information | L3 Awaiting Information | Request Information |
+      | L3 Investigator Nordea Bank London   | sanction        | L3 Pending              | Cancel                          | L3 Cancelled            | Cancel              |
+      | L3 Investigator Nordea Bank London   | sanction        | L3 Pending              | Freeze                          | L3 Frozen               | Freeze              |
+      | L3 Investigator Nordea Bank London   | sanction        | L3 Awaiting Advice      | Advice Received                 | L3 Advice Received      | Request Advice      |
+      | L3 Investigator Nordea Bank London   | fraud           | L3 Pending              | Request Review                  | L3 Review Requested     | Cancel              |
+      | L3 Investigator Nordea Bank London   | fraud           | L3 Pending              | Request Advice                  | L3 Awaiting Advice      | Request Advice      |
+      | L3 Investigator Nordea Bank London   | fraud           | L3 Pending              | Release                         | L3 Released             | Pass                |
+      | L3 Investigator Nordea Bank London   | fraud           | L3 Pending              | Seize                           | L3 Seized               | Seize               |
+      | L3 Investigator Nordea Bank London   | fraud           | L3 Awaiting Information | Info Received                   | L3 Information Received | Request Information |
+
+      | L3 Investigator Nordea Bank Shanghai | sanction        | L3 Pending              | Freeze                          | L3 Frozen               | Freeze              |
+      | L3 Investigator Nordea Bank Shanghai | sanction        | L3 Pending              | Request Review                  | L3 Review Requested     | Cancel              |
+      | L3 Investigator Nordea Bank Shanghai | sanction        | L3 Pending              | Request Advice                  | L3 Awaiting Advice      | Request Advice      |
+      | L3 Investigator Nordea Bank Shanghai | sanction        | L3 Pending              | Release                         | L3 Released             | Pass                |
+      | L3 Investigator Nordea Bank Shanghai | sanction        | L3 Awaiting Information | Info Received                   | L3 Information Received | Request Information |
+      | L3 Investigator Nordea Bank Shanghai | fraud           | L3 Awaiting Advice      | Advice Received                 | L3 Advice Received      | Request Advice      |
+      | L3 Investigator Nordea Bank Shanghai | fraud           | L3 Pending              | Seize                           | L3 Seized               | Seize               |
+      | L3 Investigator Nordea Bank Shanghai | fraud           | L3 Pending              | Request Transaction Information | L3 Awaiting Information | Request Information |
+      | L3 Investigator Nordea Bank Shanghai | fraud           | L3 Pending              | Cancel                          | L3 Cancelled            | Cancel              |
+
+  @ignore
+  @20-70
+  @P2
+  @WLM
+  @Sepa
+  @Permissions
+  @TssLevel3
+  @Workflows
+  @WorkflowLevel3
+  @Positive
+  @ChangingStatus
+  @EBE000320-1620
+  Scenario Outline: 20-70 Verify that a user with the <User Role> role can perform the Confirm Review action on level 3 alert
+    When I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                  |
+      | Created Between (From) | 01/01/2018             |
+      | Type/Sub-Type          | Filtering Transactions |
+      | Data Source            | SWIFT_MX               |
+      | Active/Inactive        | Active                 |
+      | Status                 | L3 Review Requested    |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I confirm the review if the alert is in the Review Requested status on the WLM SEPA RT Alert Details screen
+    Then I assert that the alert workflow status is "L3 Review Requested" on the WLM SEPA RT Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | User Role                            |
+      | L3 Investigator Nordea Bank London   |
+      | L3 Investigator Nordea Bank Shanghai |
+
+  @ignore
+  @20-71
+  @P2
+  @WLM
+  @Sepa
+  @Permissions
+  @TssLevel3
+  @Workflows
+  @WorkflowLevel3
+  @Positive
+  @ChangingStatus
+  @InternationalOrgUnits
+  @EBE000320-1620
+  Scenario Outline: 20-71 Verify that new alerts from International Units are always set to status L3 Pending
+    When I open NetReveal Environment
+    And I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Watchlist Manager->Single Lookup"
+    And I change Data Source to "SWIFT_MX" on Single Lookup screen
+    And I provide following values to Datasource fields section on Single Lookup screen
+      | organisation | <Organization Unit> |
+      | <DS Field>   | <DS Value>          |
+    And I process values with storing alerts on Single Lookup screen
+    Then I assert that I do not see any error or warning message
+    And I assert that at least one alert was created on Single Lookup screen
+    When I store ID of the "1" st/nd/rd/th created alert on Single Lookup screen
+    Then I assert that alert with already stored ID is in status "L3 Pending" in the database
+    When I am on Main Menu
+    And I log out
+    And I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value               |
+      | Created Between (From) | 01/01/2018          |
+      | Data Source            | SWIFT_MX            |
+      | Active/Inactive        | Active              |
+      | Organization Unit      | <Organization Unit> |
+    And I filter the search results by stored alert ID on All Alerts screen
+    And I open alert in the "1" row on by clicking on its ID on All Alerts screen
+    Then I assert that match outcomes are empty on WLM SEPA Alert Details screen
+    And I assert that audit log contains entry with following data on WLM SEPA Alert Details Screen
+      | Comment                              | Performed By   | From Status | To Status  | Reason   |
+      | 'Automatic escalation to L3 Pending' | admin lastname | L1 New      | L3 Pending | Escalate |
+    And I assert that alerts from following Units are available only in 'L3' statuses in the database
+      | <Organization Unit> |
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | User Role                            | Organization Unit    | DS Field         | DS Value          |
+      | L3 Investigator Nordea Bank London   | Nordea Bank London   | debtor_name      | Robert Mugabe     |
+      | L3 Trainee Nordea Bank London        | Nordea Bank London   | creditor_account | US991111200000001 |
+      | L3 Investigator Nordea Bank Shanghai | Nordea Bank Shanghai | debtor_name      | Robert Mugabe     |
+      | L3 Trainee Nordea Bank Shanghai      | Nordea Bank Shanghai | creditor_account | US991111200000001 |
+
+  @ignore
+  @20-72
+  @P2
+  @WLM
+  @Sepa
+  @Permissions
+  @Workflows
+  @Outcomes
+  @Validations
+  @Negative
+  @EBE000320-1623
+  @EBE000320-2264
+  Scenario Outline: 20-72 Verify that the <Action> action cannot be performed if none of the matches have the <Required Outcome> outcome (status: <Status>, matches: <Matches>, 4-eyes: Off)
+    When I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field           | value        |
+      | Active/Inactive | Active       |
+      | Status          | <Status>     |
+      | Message ID      | <Message ID> |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I provide following outcomes: "<Selected Outcomes>" with comment "AutoTest"
+    And I perform the "<Action>" key action on the WLM SEPA RT Alert Details screen
+    Then I assert that the "<Warning>" warning is displayed on the WLM SEPA RT Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | Action                          | User Role                             | Status     | Message ID               | Selected Outcomes                                               | Required Outcome    | Warning                                                                                                       | Matches     |
+      | Escalate                        | TSS L1 Investigator NO group          | L1 New     | VALID_L1-N_SANC-2_NO_01  | NSI - Vessel not Individual, NSI - Individual mismatch          | Escalate to L2      | NORDWLM004 - Action cannot be performed because none of Matches have 'Escalate to L2' Outcome added.          | 2 Sanctions |
+      | Escalate                        | TSS L2 Investigator NO group          | L2 Pending | VALID_L2-P_SANC-2_NO_01  | Pass - Permissible Sectoral, Pass - False Positive              | Escalate to L3      | NORDWLM003 - Action cannot be performed because none of Matches have the 'Escalate to L3' Outcome added.      | 2 Sanctions |
+      | Request Transaction Information | TSS L2 Investigator NO group          | L2 Pending | VALID_L2-P_SANC-2_NO_02  | Pass - Permissible Sectoral, Pass - False Positive              | Request Information | NORDWLM017 - Action cannot be performed because none of Matches have the 'Request Information' Outcome added. | 2 Sanctions |
+      | Request Transaction Information | TSS L3 Sanction Investigator NO group | L3 Pending | VALID_L3-P_SANC-2_NO_01  | Sanctions: Pass - False Positive, Sanctions: Pass - No US Nexus | Request Information | NORDWLM017 - Action cannot be performed because none of Matches have the 'Request Information' Outcome added. | 2 Sanctions |
+      | Request Advice                  | TSS L3 Sanction Investigator NO group | L3 Pending | VALID_L3-P_SANC-2_NO_02  | Sanctions: Pass - False Positive, Sanctions: Pass - No US Nexus | Request Advice      | NORDWLM018 - Action cannot be performed because none of Matches have the 'Request Advice' Outcome added.      | 2 Sanctions |
+      | Cancel                          | TSS L3 Sanction Investigator NO group | L3 Pending | VALID_L3-P_SANC-2_NO_03  | Sanctions: Pass - False Positive, Sanctions: Pass - No US Nexus | Sanctions: Cancel   | NORDWLM008 - Action cannot be performed because none of Matches have the 'Cancel' Outcome added.              | 2 Sanctions |
+      | Freeze                          | TSS L3 Sanction Investigator NO group | L3 Pending | VALID_L3-P_SANC-2_NO_04  | Sanctions: Pass - False Positive, Sanctions: Pass - No US Nexus | Sanctions: Freeze   | NORDWLM012 - Action cannot be performed because none of Matches have the 'Freeze' Outcome added.              | 2 Sanctions |
+      | Seize                           | TSS L3 Fraud Investigator NO group    | L3 Pending | VALID_L3-P_FRAUD-2_NO_01 | Fraud: Pass - False Positive, Fraud: Cancel - Fraud Concern     | Fraud: Seize        | NORDWLM013 - Action cannot be performed because none of Matches have the 'Seize' Outcome added.               | 2 Fraud     |
+
+  @ignore
+  @20-73
+  @P2
+  @WLM
+  @Sepa
+  @Permissions
+  @Workflows
+  @Outcomes
+  @Validations
+  @Negative
+  @EBE000320-1623
+  @EBE000320-2264
+  Scenario Outline: 20-73 Verify that the <Action> action cannot be performed if one of the matches has no outcome (status: <Status>, matches: 2 Sanctions, 4-eyes: Off)
+    When I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field           | value        |
+      | Active/Inactive | Active       |
+      | Status          | <Status>     |
+      | Message ID      | <Message ID> |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I provide an outcome: "<Outcome>" and a comment: "AutoTest" for the first match with a given Watchlist Entry ID: "624689" on the WLM SEPA RT Alert Details screen
+    And I perform the "<Action>" key action on the WLM SEPA RT Alert Details screen
+    Then I assert that the "NORDWLM001 - Action cannot be performed because not all Matches have Outcomes added." warning is displayed on the WLM SEPA RT Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | Action         | User Role                                 | Status     | Message ID              | Outcome                          |
+      | Escalate       | TSS L1 Investigator NO group              | L1 New     | VALID_L1-N_SANC-2_NO_02 | Escalate to L2                   |
+      | Request Review | TSS L1 Investigator NO group              | L1 New     | VALID_L1-N_SANC-2_NO_03 | NSI - Vessel not Individual      |
+      | Release        | TSS L1 Investigator NO group              | L1 New     | VALID_L1-N_SANC-2_NO_04 | NSI - Vessel not Individual      |
+      | Release        | International Units Investigator CN group | L3 Pending | VALID_L3-P_SANC-2_CN_01 | Sanctions: Pass - False Positive |
+      | Release        | International Units Investigator GB group | L3 Pending | VALID_L3-P_SANC-2_GB_01 | Sanctions: Pass - False Positive |
+
+  @ignore
+  @20-74
+  @P2
+  @WLM
+  @Sepa
+  @Permissions
+  @Workflows
+  @Outcomes
+  @Validations
+  @Negative
+  @EBE000320-1623
+  @EBE000320-2264
+  Scenario Outline: 20-74 Verify that the <Action> action cannot be performed if one of the matches has a blocking outcome (status: <Status>, matches: <Matches>, 4-eyes: Off)
+    When I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field           | value        |
+      | Active/Inactive | Active       |
+      | Status          | <Status>     |
+      | Message ID      | <Message ID> |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I provide an outcome: "<Correct Outcome>" and a comment: "AutoTest" for the first match with a given Watchlist Entry ID: "<ID 1>" on the WLM SEPA RT Alert Details screen
+    And I provide an outcome: "<Blocking Outcome>" and a comment: "AutoTest" for the first match with a given Watchlist Entry ID: "<ID 2>" on the WLM SEPA RT Alert Details screen
+    And I perform the "<Action>" key action on the WLM SEPA RT Alert Details screen
+    Then I assert that the "<Warning>" warning is displayed on the WLM SEPA RT Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | Action         | User Role                             | Status     | Message ID               | Correct Outcome                    | Blocking Outcome            | ID 1      | ID 2      | Warning                                                                                               | Matches                 |
+      | Release        | TSS L1 Investigator NO group          | L1 New     | VALID_L1-N_SF-2_NO_01    | NSI - Vessel not Individual        | NSI - Vessel not Individual | 624689    | 200000001 | NORDWLM020 - Alerts with Fraud match can only be Escalated.                                           | 1 Sanctions and 1 Fraud |
+      | Release        | TSS L1 Investigator NO group          | L1 New     | VALID_L1-N_SANC-2_NO_05  | NSI - Vessel not Individual        | Escalate to L2              | 624689    | 1016689   | NORDWLM005 - Action cannot be performed because at least one of Matches have Escalate Outcome added.  | 2 Sanctions             |
+      | Release        | TSS L2 Investigator NO group          | L2 Pending | VALID_L2-P_SF-2_NO_01    | Pass - Permissible Sectoral        | Pass - Permissible Sectoral | 624689    | 200000001 | NORDWLM020 - Alerts with Fraud match can only be Escalated.                                           | 1 Sanctions and 1 Fraud |
+      | Release        | TSS L2 Investigator NO group          | L2 Pending | VALID_L2-P_SANC-2_NO_03  | Pass - Permissible Sectoral        | Escalate to L3              | 624689    | 1016689   | NORDWLM002 - Action cannot be performed because at least one of Matches have blocking Outcome added.  | 2 Sanctions             |
+      | Release        | TSS L2 Investigator NO group          | L2 Pending | VALID_L2-P_SANC-2_NO_04  | Pass - Permissible Sectoral        | Request Information         | 624689    | 1016689   | NORDWLM002 - Action cannot be performed because at least one of Matches have blocking Outcome added.  | 2 Sanctions             |
+      | Release        | TSS L3 Sanction Investigator NO group | L3 Pending | VALID_L3-P_SANC-2_NO_05  | Sanctions: Pass - False Positive   | Request Information         | 624689    | 1016689   | NORDWLM002 - Action cannot be performed because at least one of Matches have blocking Outcome added.  | 2 Sanctions             |
+      | Release        | TSS L3 Sanction Investigator NO group | L3 Pending | VALID_L3-P_SANC-2_NO_06  | Sanctions: Pass - False Positive   | Request Advice              | 624689    | 1016689   | NORDWLM002 - Action cannot be performed because at least one of Matches have blocking Outcome added.  | 2 Sanctions             |
+      | Escalate       | TSS L1 Investigator NO group          | L1 New     | VALID_L1-N_SF-2_NO_02    | Escalate to L2                     | NSI - Vessel not Individual | 624689    | 200000001 | NORDWLM020 - Alerts with Fraud match can only be Escalated.                                           | 1 Sanctions and 1 Fraud |
+      | Escalate       | TSS L2 Investigator NO group          | L2 Pending | VALID_L2-P_SF-2_NO_02    | Escalate to L3                     | Pass - Permissible Sectoral | 624689    | 200000001 | NORDWLM020 - Alerts with Fraud match can only be Escalated.                                           | 1 Sanctions and 1 Fraud |
+      | Escalate       | TSS L2 Investigator NO group          | L2 Pending | VALID_L2-P_SANC-2_NO_05  | Escalate to L3                     | Request Information         | 624689    | 1016689   | NORDWLM015 - Action cannot be performed because at least one of Matches have Temporary Outcome added. | 2 Sanctions             |
+      | Request Review | TSS L1 Investigator NO group          | L1 New     | VALID_L1-N_SF-2_NO_03    | NSI - Vessel not Individual        | NSI - Vessel not Individual | 624689    | 200000001 | NORDWLM020 - Alerts with Fraud match can only be Escalated.                                           | 1 Sanctions and 1 Fraud |
+      | Request Review | TSS L2 Investigator NO group          | L2 Pending | VALID_L2-P_SF-2_NO_03    | Pass - Permissible Sectoral        | Pass - Permissible Sectoral | 624689    | 200000001 | NORDWLM020 - Alerts with Fraud match can only be Escalated.                                           | 1 Sanctions and 1 Fraud |
+      | Request Review | TSS L2 Investigator NO group          | L2 Pending | VALID_L2-P_SANC-2_NO_06  | Pass - Permissible Sectoral        | Request Information         | 624689    | 1016689   | NORDWLM015 - Action cannot be performed because at least one of Matches have Temporary Outcome added. | 2 Sanctions             |
+      | Request Review | TSS L3 Sanction Investigator NO group | L3 Pending | VALID_L3-P_SANC-2_NO_07  | Sanctions: Pass - False Positive   | Request Information         | 624689    | 1016689   | NORDWLM015 - Action cannot be performed because at least one of Matches have Temporary Outcome added. | 2 Sanctions             |
+      | Request Review | TSS L3 Sanction Investigator NO group | L3 Pending | VALID_L3-P_SANC-2_NO_08  | Sanctions: Pass - False Positive   | Request Advice              | 624689    | 1016689   | NORDWLM015 - Action cannot be performed because at least one of Matches have Temporary Outcome added. | 2 Sanctions             |
+      | Cancel         | TSS L3 Sanction Investigator NO group | L3 Pending | VALID_L3-P_SANC-2_NO_09  | Sanctions: Cancel - Company Policy | Request Information         | 624689    | 1016689   | NORDWLM015 - Action cannot be performed because at least one of Matches have Temporary Outcome added. | 2 Sanctions             |
+      | Cancel         | TSS L3 Sanction Investigator NO group | L3 Pending | VALID_L3-P_SANC-2_NO_10  | Sanctions: Cancel - Company Policy | Request Advice              | 624689    | 1016689   | NORDWLM015 - Action cannot be performed because at least one of Matches have Temporary Outcome added. | 2 Sanctions             |
+      | Freeze         | TSS L3 Sanction Investigator NO group | L3 Pending | VALID_L3-P_SANC-2_NO_11  | Sanctions: Freeze                  | Request Information         | 624689    | 1016689   | NORDWLM015 - Action cannot be performed because at least one of Matches have Temporary Outcome added. | 2 Sanctions             |
+      | Freeze         | TSS L3 Sanction Investigator NO group | L3 Pending | VALID_L3-P_SANC-2_NO_12  | Sanctions: Freeze                  | Request Advice              | 624689    | 1016689   | NORDWLM015 - Action cannot be performed because at least one of Matches have Temporary Outcome added. | 2 Sanctions             |
+      | Seize          | TSS L3 Fraud Investigator NO group    | L3 Pending | VALID_L3-P_FRAUD-2_NO_02 | Fraud: Seize                       | Request Information         | 200000001 | 200000001 | NORDWLM015 - Action cannot be performed because at least one of Matches have Temporary Outcome added. | 2 Fraud                 |
+      | Seize          | TSS L3 Fraud Investigator NO group    | L3 Pending | VALID_L3-P_FRAUD-2_NO_03 | Fraud: Seize                       | Request Advice              | 200000001 | 200000001 | NORDWLM015 - Action cannot be performed because at least one of Matches have Temporary Outcome added. | 2 Fraud                 |
+
+  @ignore
+  @20-75
+  @P2
+  @WLM
+  @Sepa
+  @Permissions
+  @Workflows
+  @Outcomes
+  @Validations
+  @Negative
+  @EBE000320-1623
+  @EBE000320-2264
+  Scenario Outline: 20-75 Verify that the <Action> action cannot be performed if one of the matches does not have a confirmed review (status: <Status>, matches: <Matches>, 4-eyes: <4-eyes>)
+    When I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field           | value        |
+      | Active/Inactive | Active       |
+      | Status          | <Status>     |
+      | Message ID      | <Message ID> |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I provide an outcome: "<Outcome>" and a comment: "AutoTest" for the first match with a given Watchlist Entry ID: "<ID>" on the WLM SEPA RT Alert Details screen
+    And I confirm the review for the first match in the All Matches table on the WLM SEPA RT Alert Details screen
+    And I perform the "<Action>" key action on the WLM SEPA RT Alert Details screen
+    Then I assert that the "NORDWLM016 - Action cannot be performed because at least one of Matches is not Confirmed." warning is displayed on the WLM SEPA RT Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | Action  | User Role                             | Status              | Message ID                | Outcome                            | ID        | Matches     | 4-eyes |
+      | Release | TSS L1 Investigator NO group          | L1 Review Requested | VALID_L1-RR_SANC-2_NO_01  | NSI - Vessel not Individual        | 624689    | 2 Sanctions | Off    |
+      | Release | TSS L2 Investigator NO group          | L2 Review Requested | VALID_L2-RR_SANC-2_NO_01  | Pass - Permissible Sectoral        | 624689    | 2 Sanctions | Off    |
+      | Release | TSS L3 Sanction Investigator NO group | L3 Review Requested | VALID_L3-RR_SANC-2_NO_01  | Sanctions: Pass - False Positive   | 624689    | 2 Sanctions | Off    |
+      | Cancel  | TSS L3 Sanction Investigator NO group | L3 Review Requested | VALID_L3-RR_SANC-2_NO_02  | Sanctions: Cancel - Company Policy | 624689    | 2 Sanctions | Off    |
+      | Freeze  | TSS L3 Sanction Investigator NO group | L3 Review Requested | VALID_L3-RR_SANC-2_NO_03  | Sanctions: Freeze                  | 624689    | 2 Sanctions | Off    |
+      | Seize   | TSS L3 Fraud Investigator NO group    | L3 Review Requested | VALID_L3-RR_FRAUD-2_NO_01 | Fraud: Seize                       | 200000001 | 2 Fraud     | Off    |
+
+      | Release | TSS L1 Investigator NO group          | L1 Review Requested | VALID_L1-RR_SANC-2_NO_02  | NSI - Vessel not Individual        | 624689    | 2 Sanctions | On     |
+      | Release | TSS L2 Investigator NO group          | L2 Review Requested | VALID_L2-RR_SANC-2_NO_02  | Pass - Permissible Sectoral        | 624689    | 2 Sanctions | On     |
+      | Release | TSS L3 Sanction Investigator NO group | L3 Review Requested | VALID_L3-RR_SANC-2_NO_04  | Sanctions: Pass - False Positive   | 624689    | 2 Sanctions | On     |
+      | Cancel  | TSS L3 Sanction Investigator NO group | L3 Review Requested | VALID_L3-RR_SANC-2_NO_05  | Sanctions: Cancel - Company Policy | 624689    | 2 Sanctions | On     |
+      | Freeze  | TSS L3 Sanction Investigator NO group | L3 Review Requested | VALID_L3-RR_SANC-2_NO_06  | Sanctions: Freeze                  | 624689    | 2 Sanctions | On     |
+      | Seize   | TSS L3 Fraud Investigator NO group    | L3 Review Requested | VALID_L3-RR_FRAUD-2_NO_02 | Fraud: Seize                       | 200000001 | 2 Fraud     | On     |
+
+  @ignore
+  @20-76
+  @P2
+  @WLM
+  @Sepa
+  @Permissions
+  @Workflows
+  @Outcomes
+  @Validations
+  @Negative
+  @EBE000320-1623
+  @EBE000320-2264
+  Scenario Outline: 20-76 Verify that the <2nd Inv Action> action cannot be performed if one of the matches has a blocking outcome from a previous level (status: <Final Status>, matches: 2 Sanctions, 4-eyes: Off)
+    When I log into NetReveal as "<1st Investigator>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field           | value            |
+      | Active/Inactive | Active           |
+      | Status          | <Initial Status> |
+      | Message ID      | <Message ID>     |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I provide following outcomes: "<1st Inv Outcomes>" with comment "AutoTest"
+    And I perform the "<1st Inv Action>" key action on the WLM SEPA RT Alert Details screen
+    And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
+    Then I assert that the alert workflow status is "<Final Status>" on the WLM SEPA RT Alert Details screen
+    When I am on Main Menu
+    And I log out
+    And I log into NetReveal as "<2nd Investigator>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field           | value          |
+      | Active/Inactive | Active         |
+      | Status          | <Final Status> |
+      | Message ID      | <Message ID>   |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I provide an outcome: "<2nd Inv Outcome>" and a comment: "AutoTest" for the first match with a given Watchlist Entry ID: "624689" on the WLM SEPA RT Alert Details screen
+    And I perform the "<2nd Inv Action>" key action on the WLM SEPA RT Alert Details screen
+    Then I assert that the "NORDWLM002 - Action cannot be performed because at least one of Matches have blocking Outcome added." warning is displayed on the WLM SEPA RT Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | 1st Inv Action | 2nd Inv Action | 1st Investigator             | 2nd Investigator                      | Initial Status | Final Status | Message ID              | 1st Inv Outcomes               | 2nd Inv Outcome                  |
+      | Escalate       | Escalate       | TSS L1 Investigator NO group | TSS L2 Investigator NO group          | L1 New         | L2 Pending   | VALID_L1-N_SANC-2_NO_06 | Escalate to L2, Escalate to L2 | Escalate to L3                   |
+      | Escalate       | Release        | TSS L1 Investigator NO group | TSS L2 Investigator NO group          | L1 New         | L2 Pending   | VALID_L1-N_SANC-2_NO_07 | Escalate to L2, Escalate to L2 | Pass - Permissible Sectoral      |
+      | Escalate       | Release        | TSS L2 Investigator NO group | TSS L3 Sanction Investigator NO group | L2 Pending     | L3 Pending   | VALID_L2-P_SANC-2_NO_07 | Escalate to L3, Escalate to L3 | Sanctions: Pass - False Positive |
+
+  @ignore
+  @20-77
+  @P2
+  @WLM
+  @Sepa
+  @Permissions
+  @Workflows
+  @Outcomes
+  @Validations
+  @Negative
+  @EBE000320-1623
+  @EBE000320-2264
+  Scenario Outline: 20-77 Verify that a user with the <User Role> role cannot set a final outcome for a <Blocking Match> match and therefore perform the <Action> action (status: <Status>, matches: 1 Sanctions and 1 Fraud, 4-eyes: Off)
+    When I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field           | value        |
+      | Active/Inactive | Active       |
+      | Status          | <Status>     |
+      | Message ID      | <Message ID> |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I provide an outcome: "<1st Outcome>" and a comment: "AutoTest" for the first match with a given Watchlist Entry ID: "<ID 1>" on the WLM SEPA RT Alert Details screen
+    And I provide an outcome: "<2nd Outcome>" and a comment: "AutoTest" for the first match with a given Watchlist Entry ID: "<ID 2>" on the WLM SEPA RT Alert Details screen
+    Then I assert that the "NORDWLM007 - You are not a member of the group related to chosen outcome type (Sanctions/Fraud)" warning is displayed on the WLM SEPA RT Alert Details screen
+    When I perform the "<Action>" key action on the WLM SEPA RT Alert Details screen
+    Then I assert that the "NORDWLM002 - Action cannot be performed because at least one of Matches have blocking Outcome added." warning is displayed on the WLM SEPA RT Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | User Role                             | Action  | Status     | Message ID            | 1st Outcome                        | 2nd Outcome                        | ID 1      | ID 2      | Blocking Match |
+      | TSS L3 Sanction Investigator NO group | Release | L3 Pending | VALID_L3-P_SF-2_NO_01 | Sanctions: Pass - False Positive   | Fraud: Pass - False Positive       | 624689    | 200000001 | Fraud          |
+      | TSS L3 Sanction Investigator NO group | Cancel  | L3 Pending | VALID_L3-P_SF-2_NO_02 | Sanctions: Cancel - Company Policy | Fraud: Cancel - Fraud Concern      | 624689    | 200000001 | Fraud          |
+      | TSS L3 Sanction Investigator NO group | Freeze  | L3 Pending | VALID_L3-P_SF-2_NO_03 | Sanctions: Freeze                  | Fraud: Pass - False Positive       | 624689    | 200000001 | Fraud          |
+      | TSS L3 Fraud Investigator NO group    | Release | L3 Pending | VALID_L3-P_SF-2_NO_04 | Fraud: Pass - False Positive       | Sanctions: Pass - False Positive   | 200000001 | 624689    | Sanctions      |
+      | TSS L3 Fraud Investigator NO group    | Cancel  | L3 Pending | VALID_L3-P_SF-2_NO_05 | Fraud: Cancel - Fraud Concern      | Sanctions: Cancel - Company Policy | 200000001 | 624689    | Sanctions      |
+      | TSS L3 Fraud Investigator NO group    | Seize   | L3 Pending | VALID_L3-P_SF-2_NO_06 | Fraud: Seize                       | Sanctions: Pass - False Positive   | 200000001 | 624689    | Sanctions      |
+
+  @ignore
+  @20-78
+  @P2
+  @WLM
+  @Sepa
+  @Permissions
+  @Workflows
+  @Outcomes
+  @Validations
+  @Negative
+  @EBE000320-1623
+  @EBE000320-2264
+  Scenario Outline: 20-78 Verify that the <Action> action cannot be performed if a Sanctions match has a <Sanctions Outcome> outcome and a Fraud match has a <Fraud Outcome> outcome (status: <Status>, matches: 1 Sanctions and 1 Fraud, 4-eyes: Off)
+    When I log into NetReveal as "<1st Investigator>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field           | value        |
+      | Active/Inactive | Active       |
+      | Status          | <Status>     |
+      | Message ID      | <Message ID> |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I provide an outcome: "<1st Inv Outcome>" and a comment: "AutoTest" for the first match with a given Watchlist Entry ID: "<ID 1>" on the WLM SEPA RT Alert Details screen
+    And I am on Main Menu
+    And I log out
+    And I log into NetReveal as "<2nd Investigator>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field           | value        |
+      | Active/Inactive | Active       |
+      | Status          | <Status>     |
+      | Message ID      | <Message ID> |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I provide an outcome: "<2nd Inv Outcome>" and a comment: "AutoTest" for the first match with a given Watchlist Entry ID: "<ID 2>" on the WLM SEPA RT Alert Details screen
+    And I perform the "<Action>" key action on the WLM SEPA RT Alert Details screen
+    Then I assert that the "<Warning>" warning is displayed on the WLM SEPA RT Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | Action  | 1st Investigator                      | 2nd Investigator                      | Status     | Message ID            | 1st Inv Outcome                    | 2nd Inv Outcome                    | Sanctions Outcome | Fraud Outcome | ID 1      | ID 2      | Warning                                                                                                         |
+      | Release | TSS L3 Sanction Investigator NO group | TSS L3 Fraud Investigator NO group    | L3 Pending | VALID_L3-P_SF-2_NO_07 | Sanctions: Cancel - Company Policy | Fraud: Pass - False Positive       | Cancel            | Release       | 624689    | 200000001 | NORDWLM002 - Action cannot be performed because at least one of Matches have blocking Outcome added.            |
+      | Release | TSS L3 Sanction Investigator NO group | TSS L3 Fraud Investigator NO group    | L3 Pending | VALID_L3-P_SF-2_NO_08 | Sanctions: Freeze                  | Fraud: Pass - False Positive       | Freeze            | Release       | 624689    | 200000001 | NORDWLM002 - Action cannot be performed because at least one of Matches have blocking Outcome added.            |
+      | Cancel  | TSS L3 Sanction Investigator NO group | TSS L3 Fraud Investigator NO group    | L3 Pending | VALID_L3-P_SF-2_NO_09 | Sanctions: Freeze                  | Fraud: Cancel - Fraud Concern      | Freeze            | Cancel        | 624689    | 200000001 | NORDWLM010 - Action cannot be performed because at least one of Matches have 'Freeze' or 'Seize' Outcome added. |
+      | Seize   | TSS L3 Sanction Investigator NO group | TSS L3 Fraud Investigator NO group    | L3 Pending | VALID_L3-P_SF-2_NO_10 | Sanctions: Freeze                  | Fraud: Seize                       | Freeze            | Seize         | 624689    | 200000001 | NORDWLM011 - Action cannot be performed because at least one of Matches have 'Freeze' Outcome added.            |
+      | Release | TSS L3 Fraud Investigator NO group    | TSS L3 Sanction Investigator NO group | L3 Pending | VALID_L3-P_SF-2_NO_11 | Fraud: Cancel - Fraud Concern      | Sanctions: Pass - False Positive   | Release           | Cancel        | 200000001 | 624689    | NORDWLM002 - Action cannot be performed because at least one of Matches have blocking Outcome added.            |
+      | Release | TSS L3 Fraud Investigator NO group    | TSS L3 Sanction Investigator NO group | L3 Pending | VALID_L3-P_SF-2_NO_12 | Fraud: Seize                       | Sanctions: Pass - False Positive   | Release           | Seize         | 200000001 | 624689    | NORDWLM002 - Action cannot be performed because at least one of Matches have blocking Outcome added.            |
+      | Cancel  | TSS L3 Fraud Investigator NO group    | TSS L3 Sanction Investigator NO group | L3 Pending | VALID_L3-P_SF-2_NO_13 | Fraud: Seize                       | Sanctions: Cancel - Company Policy | Cancel            | Seize         | 200000001 | 624689    | NORDWLM010 - Action cannot be performed because at least one of Matches have 'Freeze' or 'Seize' Outcome added. |
+
+  @ignore
+  @20-79
+  @P2
+  @WLM
+  @Sepa
+  @Permissions
+  @Workflows
+  @Outcomes
+  @Validations
+  @Positive
+  @EBE000320-1623
+  @EBE000320-2264
+  Scenario Outline: 20-79 Verify that the <Action> action can be performed if a Sanctions match has a <Sanctions Outcome> outcome and a Fraud match has a <Fraud Outcome> outcome (<Status Before> -> <Status After>, matches: 1 Sanctions and 1 Fraud, 4-eyes: Off)
+    When I log into NetReveal as "<1st Investigator>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field           | value           |
+      | Active/Inactive | Active          |
+      | Status          | <Status Before> |
+      | Message ID      | <Message ID>    |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I provide an outcome: "<1st Inv Outcome>" and a comment: "AutoTest" for the first match with a given Watchlist Entry ID: "<ID 1>" on the WLM SEPA RT Alert Details screen
+    And I am on Main Menu
+    And I log out
+    And I log into NetReveal as "<2nd Investigator>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field           | value           |
+      | Active/Inactive | Active          |
+      | Status          | <Status Before> |
+      | Message ID      | <Message ID>    |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I provide an outcome: "<2nd Inv Outcome>" and a comment: "AutoTest" for the first match with a given Watchlist Entry ID: "<ID 2>" on the WLM SEPA RT Alert Details screen
+    And I perform the "<Action>" key action on the WLM SEPA RT Alert Details screen
+    And I add a comment and save changes on the EIM Action Comment screen
+    Then I assert that the alert workflow status is "<Status After>" on the WLM SEPA RT Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | Action  | 1st Investigator                      | 2nd Investigator                      | Status Before | Status After | Message ID            | 1st Inv Outcome                    | 2nd Inv Outcome                    | Sanctions Outcome | Fraud Outcome | ID 1      | ID 2      |
+      | Release | TSS L3 Sanction Investigator NO group | TSS L3 Fraud Investigator NO group    | L3 Pending    | L3 Released  | VALID_L3-P_SF-2_NO_14 | Sanctions: Pass - False Positive   | Fraud: Pass - False Positive       | Release           | Release       | 624689    | 200000001 |
+      | Cancel  | TSS L3 Sanction Investigator NO group | TSS L3 Fraud Investigator NO group    | L3 Pending    | L3 Cancelled | VALID_L3-P_SF-2_NO_15 | Sanctions: Pass - False Positive   | Fraud: Cancel - Fraud Concern      | Release           | Cancel        | 624689    | 200000001 |
+      | Cancel  | TSS L3 Sanction Investigator NO group | TSS L3 Fraud Investigator NO group    | L3 Pending    | L3 Cancelled | VALID_L3-P_SF-2_NO_16 | Sanctions: Cancel - Company Policy | Fraud: Cancel - Fraud Concern      | Cancel            | Cancel        | 624689    | 200000001 |
+      | Seize   | TSS L3 Sanction Investigator NO group | TSS L3 Fraud Investigator NO group    | L3 Pending    | L3 Seized    | VALID_L3-P_SF-2_NO_17 | Sanctions: Pass - False Positive   | Fraud: Seize                       | Release           | Seize         | 624689    | 200000001 |
+      | Seize   | TSS L3 Sanction Investigator NO group | TSS L3 Fraud Investigator NO group    | L3 Pending    | L3 Seized    | VALID_L3-P_SF-2_NO_18 | Sanctions: Cancel - Company Policy | Fraud: Seize                       | Cancel            | Seize         | 624689    | 200000001 |
+      | Release | TSS L3 Fraud Investigator NO group    | TSS L3 Sanction Investigator NO group | L3 Pending    | L3 Released  | VALID_L3-P_SF-2_NO_19 | Fraud: Pass - False Positive       | Sanctions: Pass - False Positive   | Release           | Release       | 200000001 | 624689    |
+      | Cancel  | TSS L3 Fraud Investigator NO group    | TSS L3 Sanction Investigator NO group | L3 Pending    | L3 Cancelled | VALID_L3-P_SF-2_NO_20 | Fraud: Pass - False Positive       | Sanctions: Cancel - Company Policy | Cancel            | Release       | 200000001 | 624689    |
+      | Cancel  | TSS L3 Fraud Investigator NO group    | TSS L3 Sanction Investigator NO group | L3 Pending    | L3 Cancelled | VALID_L3-P_SF-2_NO_21 | Fraud: Cancel - Fraud Concern      | Sanctions: Cancel - Company Policy | Cancel            | Cancel        | 200000001 | 624689    |
+      | Freeze  | TSS L3 Fraud Investigator NO group    | TSS L3 Sanction Investigator NO group | L3 Pending    | L3 Frozen    | VALID_L3-P_SF-2_NO_22 | Fraud: Pass - False Positive       | Sanctions: Freeze                  | Freeze            | Release       | 200000001 | 624689    |
+      | Freeze  | TSS L3 Fraud Investigator NO group    | TSS L3 Sanction Investigator NO group | L3 Pending    | L3 Frozen    | VALID_L3-P_SF-2_NO_23 | Fraud: Cancel - Fraud Concern      | Sanctions: Freeze                  | Freeze            | Cancel        | 200000001 | 624689    |
+      | Freeze  | TSS L3 Fraud Investigator NO group    | TSS L3 Sanction Investigator NO group | L3 Pending    | L3 Frozen    | VALID_L3-P_SF-2_NO_24 | Fraud: Seize                       | Sanctions: Freeze                  | Freeze            | Seize         | 200000001 | 624689    |
+
+  @ignore
+  @20-80
+  @P2
+  @WLM
+  @Sepa
+  @Permissions
+  @Workflows
+  @Outcomes
+  @Validations
+  @Positive
+  @EBE000320-1623
+  @EBE000320-2264
+  Scenario: 20-80 Verify that the Release action can be performed on L2 after modifying a releasing outcome selected on L1 (L2 Pending -> L2 Released, matches: 2 Sanctions, 4-eyes: Off)
+    When I log into NetReveal as "TSS L1 Investigator NO group"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field           | value                   |
+      | Active/Inactive | Active                  |
+      | Status          | L1 New                  |
+      | Message ID      | VALID_L1-N_SANC-2_NO_08 |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I provide following outcomes: "NSI - Vessel not Individual, Escalate to L2" with comment ""
+    And I perform the "Escalate" key action on the WLM SEPA RT Alert Details screen
+    And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
+    Then I assert that the alert workflow status is "L2 Pending" on the WLM SEPA RT Alert Details screen
+    When I am on Main Menu
+    And I log out
+    And I log into NetReveal as "TSS L2 Investigator NO group"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field           | value                   |
+      | Active/Inactive | Active                  |
+      | Status          | L2 Pending              |
+      | Message ID      | VALID_L1-N_SANC-2_NO_08 |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I provide following outcomes: "Pass - Permissible Sectoral, Pass - Permissible Sectoral" with comment "AutoTest"
+    And I perform the "Release" key action on the WLM SEPA RT Alert Details screen
+    And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
+    Then I assert that the alert workflow status is "L2 Released" on the WLM SEPA RT Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+  @ignore
+  @20-81
+  @P2
+  @WLM
+  @Sepa
+  @Permissions
+  @Workflows
+  @Outcomes
+  @Validations
+  @Positive
+  @EBE000320-1623
+  @EBE000320-2264
+  Scenario: 20-81 Verify that the Release action can be performed on L3 after modifying a releasing outcome selected on L2 (L3 Pending -> L3 Released, matches: 2 Sanctions, 4-eyes: Off)
+    When I log into NetReveal as "TSS L2 Investigator NO group"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field           | value                   |
+      | Active/Inactive | Active                  |
+      | Status          | L2 Pending              |
+      | Message ID      | VALID_L2-P_SANC-2_NO_08 |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I provide following outcomes: "Pass - Permissible Sectoral, Escalate to L3" with comment "AutoTest"
+    And I perform the "Escalate" key action on the WLM SEPA RT Alert Details screen
+    And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
+    Then I assert that the alert workflow status is "L3 Pending" on the WLM SEPA RT Alert Details screen
+    When I am on Main Menu
+    And I log out
+    And I log into NetReveal as "TSS L3 Sanction Investigator NO group"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field           | value                   |
+      | Active/Inactive | Active                  |
+      | Status          | L3 Pending              |
+      | Message ID      | VALID_L2-P_SANC-2_NO_08 |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I provide following outcomes: "Sanctions: Pass - False Positive, Sanctions: Pass - False Positive" with comment "AutoTest"
+    And I perform the "Release" key action on the WLM SEPA RT Alert Details screen
+    And I add a comment and save changes on the EIM Action Comment screen
+    Then I assert that the alert workflow status is "L3 Released" on the WLM SEPA RT Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+  @ignore
+  @20-82
+  @P2
+  @WLM
+  @Sepa
+  @Permissions
+  @Workflows
+  @Outcomes
+  @Validations
+  @Positive
+  @EBE000320-1623
+  @EBE000320-2264
+  Scenario: 20-82 Verify that the Release action can be performed on L3 after modifying a releasing outcome selected on L1 (L3 Pending -> L3 Released, matches: 2 Sanctions, 4-eyes: Off)
+    When I log into NetReveal as "TSS L1 Investigator NO group"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field           | value                   |
+      | Active/Inactive | Active                  |
+      | Status          | L1 New                  |
+      | Message ID      | VALID_L1-N_SANC-2_NO_09 |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I provide an outcome: "NSI - Vessel not Individual" and a comment: "" for the first match with a given Watchlist Entry ID: "624689" on the WLM SEPA RT Alert Details screen
+    And I provide an outcome: "Escalate to L2" and a comment: "" for the first match with a given Watchlist Entry ID: "1016689" on the WLM SEPA RT Alert Details screen
+    And I perform the "Escalate" key action on the WLM SEPA RT Alert Details screen
+    And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
+    Then I assert that the alert workflow status is "L2 Pending" on the WLM SEPA RT Alert Details screen
+    When I am on Main Menu
+    And I log out
+    And I log into NetReveal as "TSS L2 Investigator NO group"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field           | value                   |
+      | Active/Inactive | Active                  |
+      | Status          | L2 Pending              |
+      | Message ID      | VALID_L1-N_SANC-2_NO_09 |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I provide an outcome: "Escalate to L3" and a comment: "AutoTest" for the first match with a given Watchlist Entry ID: "1016689" on the WLM SEPA RT Alert Details screen
+    And I perform the "Escalate" key action on the WLM SEPA RT Alert Details screen
+    And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
+    Then I assert that the alert workflow status is "L3 Pending" on the WLM SEPA RT Alert Details screen
+    When I am on Main Menu
+    And I log out
+    And I log into NetReveal as "TSS L3 Sanction Investigator NO group"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field           | value                   |
+      | Active/Inactive | Active                  |
+      | Status          | L3 Pending              |
+      | Message ID      | VALID_L1-N_SANC-2_NO_09 |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I provide following outcomes: "Sanctions: Pass - False Positive, Sanctions: Pass - False Positive" with comment "AutoTest"
+    And I perform the "Release" key action on the WLM SEPA RT Alert Details screen
+    And I add a comment and save changes on the EIM Action Comment screen
+    Then I assert that the alert workflow status is "L3 Released" on the WLM SEPA RT Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+  @ignore
+  @20-83
+  @P2
+  @WLM
+  @Sepa
+  @Permissions
+  @Workflows
+  @Outcomes
+  @Validations
+  @Positive
+  @EBE000320-1623
+  @EBE000320-2264
+  Scenario: 20-83 Verify that the Release action can be performed on L2 without modifying a releasing outcome selected on L1 (L2 Pending -> L2 Released, matches: 2 Sanctions, 4-eyes: Off)
+    When I log into NetReveal as "TSS L1 Investigator NO group"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field           | value                   |
+      | Active/Inactive | Active                  |
+      | Status          | L1 New                  |
+      | Message ID      | VALID_L1-N_SANC-2_NO_10 |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I provide an outcome: "NSI - Vessel not Individual" and a comment: "" for the first match with a given Watchlist Entry ID: "624689" on the WLM SEPA RT Alert Details screen
+    And I provide an outcome: "Escalate to L2" and a comment: "" for the first match with a given Watchlist Entry ID: "1016689" on the WLM SEPA RT Alert Details screen
+    And I perform the "Escalate" key action on the WLM SEPA RT Alert Details screen
+    And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
+    Then I assert that the alert workflow status is "L2 Pending" on the WLM SEPA RT Alert Details screen
+    When I am on Main Menu
+    And I log out
+    And I log into NetReveal as "TSS L2 Investigator NO group"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field           | value                   |
+      | Active/Inactive | Active                  |
+      | Status          | L2 Pending              |
+      | Message ID      | VALID_L1-N_SANC-2_NO_10 |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I provide an outcome: "Pass - Permissible Sectoral" and a comment: "AutoTest" for the first match with a given Watchlist Entry ID: "1016689" on the WLM SEPA RT Alert Details screen
+    And I perform the "Release" key action on the WLM SEPA RT Alert Details screen
+    And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
+    Then I assert that the alert workflow status is "L2 Released" on the WLM SEPA RT Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+  @ignore
+  @20-84
+  @P2
+  @WLM
+  @Sepa
+  @Permissions
+  @Workflows
+  @Outcomes
+  @Validations
+  @Positive
+  @EBE000320-1623
+  @EBE000320-2264
+  Scenario: 20-84 Verify that the Release action can be performed on L3 without modifying releasing outcomes selected on L1 and L2 (L3 Pending -> L3 Released, matches: 3 Sanctions, 4-eyes: Off)
+    When I log into NetReveal as "TSS L1 Investigator NO group"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field           | value                   |
+      | Active/Inactive | Active                  |
+      | Status          | L1 New                  |
+      | Message ID      | VALID_L1-N_SANC-3_NO_01 |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I provide an outcome: "NSI - Vessel not Individual" and a comment: "" for the first match with a given Watchlist Entry ID: "624689" on the WLM SEPA RT Alert Details screen
+    And I provide an outcome: "Escalate to L2" and a comment: "" for the first match with a given Watchlist Entry ID: "1016689" on the WLM SEPA RT Alert Details screen
+    And I provide an outcome: "Escalate to L2" and a comment: "" for the first match with a given Watchlist Entry ID: "1752925" on the WLM SEPA RT Alert Details screen
+    And I perform the "Escalate" key action on the WLM SEPA RT Alert Details screen
+    And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
+    Then I assert that the alert workflow status is "L2 Pending" on the WLM SEPA RT Alert Details screen
+    When I am on Main Menu
+    And I log out
+    And I log into NetReveal as "TSS L2 Investigator NO group"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field           | value                   |
+      | Active/Inactive | Active                  |
+      | Status          | L2 Pending              |
+      | Message ID      | VALID_L1-N_SANC-3_NO_01 |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I provide an outcome: "Pass - Permissible Sectoral" and a comment: "AutoTest" for the first match with a given Watchlist Entry ID: "1016689" on the WLM SEPA RT Alert Details screen
+    And I provide an outcome: "Escalate to L3" and a comment: "AutoTest" for the first match with a given Watchlist Entry ID: "1752925" on the WLM SEPA RT Alert Details screen
+    And I perform the "Escalate" key action on the WLM SEPA RT Alert Details screen
+    And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
+    Then I assert that the alert workflow status is "L3 Pending" on the WLM SEPA RT Alert Details screen
+    When I am on Main Menu
+    And I log out
+    And I log into NetReveal as "TSS L3 Sanction Investigator NO group"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field           | value                   |
+      | Active/Inactive | Active                  |
+      | Status          | L3 Pending              |
+      | Message ID      | VALID_L1-N_SANC-3_NO_01 |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I provide an outcome: "Sanctions: Pass - False Positive" and a comment: "AutoTest" for the first match with a given Watchlist Entry ID: "1752925" on the WLM SEPA RT Alert Details screen
+    And I perform the "Release" key action on the WLM SEPA RT Alert Details screen
+    And I add a comment and save changes on the EIM Action Comment screen
+    Then I assert that the alert workflow status is "L3 Released" on the WLM SEPA RT Alert Details screen
+    And I am on Main Menu
+    And I log out
+      | TSS L1 Investigator EE group          | L1 Review Requested | NSI - Vessel not Individual      | tss_g_sanc_ent_bic6 | Sanctions |
+      | TSS L2 Investigator EE group          | L2 Review Requested | Pass - Permissible Sectoral      | tss_g_sanc_ent_bic6 | Sanctions |
+      | TSS L3 Sanction Investigator EE group | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions |
+      | TSS L3 Fraud Investigator EE group    | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud     |
+
+  @ignore
+  @20-85
+  @P2
+  @WLM
+  @Sepa
+  @EBE000320-2511
+  Scenario Outline: 20-85 Verify that matches present in alert details but they are suppressed:
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I sort by column: "Alert Identifier" in "DESC" order
+    And I provide and submit a search criteria on All Alerts screen:
+      | field         | value                  |
+      | Alert Source  | Real Time              |
+      | Type/Sub-Type | Filtering Transactions |
+      | Message ID    | <Msg Id>               |
+    And I open the first alert from the search results list on All Alerts screen
+    Then I assert that following data is in All Matches section on Alert Details screen:
+      | Check Name   | Match Data   | Outcome Comment   |
+      | <Check Name> | <Match Data> | <Outcome Comment> |
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | Msg Id                | Check Name                                                               | Match Data                                                                                                                                                                                                                                                                                                  | Outcome Comment          |
+      | EBE000320-2511#001#p4 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Robert Mugabe Gabriel Mugabe Free Text Match >= 85% Robert Mugabe                                                                                                                                                                                                                           | Not presented for review |
+      | EBE000320-2511#001#p4 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Robert Mugabe Gabriel Mugabe Free Text Match >= 85% Gabriel Mugabe                                                                                                                                                                                                                          | Not presented for review |
+      | EBE000320-2511#001#p4 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Robert Mugabe Gabriel Mugabe Free Text Match >= 85% Robert G Mugabe                                                                                                                                                                                                                         | Not presented for review |
+      | EBE000320-2511#001#p3 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Robert Mugabe Gabriel Mugabe Free Text Match >= 85% Robert Mugabe                                                                                                                                                                                                                           | Not presented for review |
+      | EBE000320-2511#001#p3 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Robert Mugabe Gabriel Mugabe Free Text Match >= 85% Gabriel Mugabe                                                                                                                                                                                                                          | Not presented for review |
+      | EBE000320-2511#001#p3 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Robert Mugabe Gabriel Mugabe Free Text Match >= 85% Robert G Mugabe                                                                                                                                                                                                                         | Not presented for review |
+      | EBE000320-2511#001#p8 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Robert Mugabe Gabriel Mugabe Free Text Match >= 85% Robert Mugabe                                                                                                                                                                                                                           | Not presented for review |
+      | EBE000320-2511#001#p8 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Robert Mugabe Gabriel Mugabe Free Text Match >= 85% Gabriel Mugabe                                                                                                                                                                                                                          | Not presented for review |
+      | EBE000320-2511#001#p8 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Robert Mugabe Gabriel Mugabe Free Text Match >= 85% Robert G Mugabe                                                                                                                                                                                                                         | Not presented for review |
+      | EBE000320-2511#003#p4 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Robert Mugabe Gabriel Free Text Match >= 85% Robert Mugabe                                                                                                                                                                                                                                  | Not presented for review |
+      | EBE000320-2511#003#p4 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Robert Mugabe Gabriel Free Text Match >= 85% Gabriel Mugabe                                                                                                                                                                                                                                 | Not presented for review |
+      | EBE000320-2511#003#p4 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Robert Mugabe Gabriel Free Text Match >= 85% Robert G Mugabe                                                                                                                                                                                                                                | Not presented for review |
+      | EBE000320-2511#003#p3 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Robert Mugabe Gabriel Free Text Match >= 85% Robert Mugabe                                                                                                                                                                                                                                  | Not presented for review |
+      | EBE000320-2511#003#p3 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Robert Mugabe Gabriel Free Text Match >= 85% Gabriel Mugabe                                                                                                                                                                                                                                 | Not presented for review |
+      | EBE000320-2511#003#p3 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Robert Mugabe Gabriel Free Text Match >= 85% Robert G Mugabe                                                                                                                                                                                                                                | Not presented for review |
+      | EBE000320-2511#003#p8 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Robert Mugabe Gabriel Free Text Match >= 85% Robert Mugabe                                                                                                                                                                                                                                  | Not presented for review |
+      | EBE000320-2511#003#p8 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Robert Mugabe Gabriel Free Text Match >= 85% Gabriel Mugabe                                                                                                                                                                                                                                 | Not presented for review |
+      | EBE000320-2511#003#p8 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Robert Mugabe Gabriel Free Text Match >= 85% Robert G Mugabe                                                                                                                                                                                                                                | Not presented for review |
+      | EBE000320-2511#004#p4 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Aleksandr Viktorovich Galkin                                                                                                                                               | Not presented for review |
+      | EBE000320-2511#004#p4 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Viktorovich Galkin creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Viktorovych Galkin creditor_name = Aleksandr Viktorovich Galkin Free Text Match &g… | Not presented for review |
+      | EBE000320-2511#004#p4 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Viktorovich Galkin creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Viktorovych Halkin…                                                                 | Not presented for review |
+      | EBE000320-2511#004#p4 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Viktorovich Galkin                                                                                                                                                         | Not presented for review |
+      | EBE000320-2511#004#p4 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Aleksander Viktorovich Galkin creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Alexander Viktorovich Galkin creditor_name = Aleksandr Viktorovich Galk… | Not presented for review |
+      | EBE000320-2511#004#p4 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Aleksandr Galkin                                                                                                                                                           | Not presented for review |
+      | EBE000320-2511#004#p4 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Aleksander Galkin creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Oleksandr Galkin…                                                                    | Not presented for review |
+      | EBE000320-2511#004#p4 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Aleksandr V Galkin                                                                                                                                                         | Not presented for review |
+      | EBE000320-2511#004#p3 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Aleksandr Viktorovich Galkin                                                                                                                                               | Not presented for review |
+      | EBE000320-2511#004#p3 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Viktorovich Galkin creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Viktorovych Galkin creditor_name = Aleksandr Viktorovich Galkin Free Text Match &g… | Not presented for review |
+      | EBE000320-2511#004#p3 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Viktorovich Galkin creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Viktorovych Halkin…                                                                 | Not presented for review |
+      | EBE000320-2511#004#p3 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Viktorovich Galkin                                                                                                                                                         | Not presented for review |
+      | EBE000320-2511#004#p3 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Aleksander Viktorovich Galkin creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Alexander Viktorovich Galkin creditor_name = Aleksandr Viktorovich Galk… | Not presented for review |
+      | EBE000320-2511#004#p3 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Aleksandr Galkin                                                                                                                                                           | Not presented for review |
+      | EBE000320-2511#004#p3 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Aleksander Galkin creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Oleksandr Galkin…                                                                    | Not presented for review |
+      | EBE000320-2511#004#p3 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Aleksandr V Galkin                                                                                                                                                         | Not presented for review |
+      | EBE000320-2511#004#p8 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Aleksandr Viktorovich Galkin                                                                                                                                               | Not presented for review |
+      | EBE000320-2511#004#p8 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Viktorovich Galkin creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Viktorovych Galkin creditor_name = Aleksandr Viktorovich Galkin Free Text Match &g… | Not presented for review |
+      | EBE000320-2511#004#p8 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Viktorovich Galkin creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Viktorovych Halkin…                                                                 | Not presented for review |
+      | EBE000320-2511#004#p8 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Viktorovich Galkin                                                                                                                                                         | Not presented for review |
+      | EBE000320-2511#004#p8 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Aleksander Viktorovich Galkin creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Alexander Viktorovich Galkin creditor_name = Aleksandr Viktorovich Galk… | Not presented for review |
+      | EBE000320-2511#004#p8 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Aleksandr Galkin                                                                                                                                                           | Not presented for review |
+      | EBE000320-2511#004#p8 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Aleksander Galkin creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Oleksandr Galkin…                                                                    | Not presented for review |
+      | EBE000320-2511#004#p8 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Aleksandr V Galkin                                                                                                                                                         | Not presented for review |
+      | EBE000320-2511#005#p4 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Aleksandr Galkin                                                                                                                                                      | Not presented for review |
+      | EBE000320-2511#005#p4 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Aleksander Galkin creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Alexandr Galkin creditor_name = Aleksandr Galkin Oleksandr Halkin Free Te… | Not presented for review |
+      | EBE000320-2511#005#p4 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Aleksandr V Galkin creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Oleksandr V Halkin…                                                       | Not presented for review |
+      | EBE000320-2511#005#p4 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Aleksandr V Galkin                                                                                                                                                    | Not presented for review |
+      | EBE000320-2511#005#p4 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Aleksander V Galkin creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Oleksander V Galkin creditor_name = Aleksandr Galkin Oleksandr Halkin F… | Not presented for review |
+      | EBE000320-2511#005#p3 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Aleksandr Galkin                                                                                                                                                      | Not presented for review |
+      | EBE000320-2511#005#p3 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Aleksander Galkin creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Alexandr Galkin creditor_name = Aleksandr Galkin Oleksandr Halkin Free Te… | Not presented for review |
+      | EBE000320-2511#005#p3 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Aleksandr V Galkin creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Oleksandr V Halkin…                                                       | Not presented for review |
+      | EBE000320-2511#005#p3 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Aleksandr V Galkin                                                                                                                                                    | Not presented for review |
+      | EBE000320-2511#005#p3 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Aleksander V Galkin creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Oleksander V Galkin creditor_name = Aleksandr Galkin Oleksandr Halkin F… | Not presented for review |
+      | EBE000320-2511#005#p8 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Aleksandr Galkin                                                                                                                                                      | Not presented for review |
+      | EBE000320-2511#005#p8 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Aleksander Galkin creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Alexandr Galkin creditor_name = Aleksandr Galkin Oleksandr Halkin Free Te… | Not presented for review |
+      | EBE000320-2511#005#p8 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Aleksandr V Galkin creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Oleksandr V Halkin…                                                       | Not presented for review |
+      | EBE000320-2511#005#p8 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Aleksandr V Galkin                                                                                                                                                    | Not presented for review |
+      | EBE000320-2511#005#p8 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Aleksander V Galkin creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Oleksander V Galkin creditor_name = Aleksandr Galkin Oleksandr Halkin F… | Not presented for review |
+      | EBE000320-2511#006#p4 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tlass creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Tala Mustafa Tlass creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Talal Mustafa Tlass…            | Not presented for review |
+      | EBE000320-2511#006#p4 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tlass creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafá Tlas creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Tlass Tala…                           | Not presented for review |
+      | EBE000320-2511#006#p4 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tlass                                                                                                                                                                        | Not presented for review |
+      | EBE000320-2511#006#p4 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Tala Tlass creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Talal Tlass…                                                                                                    | Not presented for review |
+      | EBE000320-2511#006#p4 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Talal Mustafa Tlass                                                                                                                                                                  | Not presented for review |
+      | EBE000320-2511#006#p4 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa T Tala creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Tala M Tlass…                                                                                               | Not presented for review |
+      | EBE000320-2511#006#p4 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Tala M Tlass                                                                                                                                                                         | Not presented for review |
+      | EBE000320-2511#006#p4 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Talal Tlass                                                                                                                                                                          | Not presented for review |
+      | EBE000320-2511#006#p3 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tlass creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Tala Mustafa Tlass creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Talal Mustafa Tlass…            | Not presented for review |
+      | EBE000320-2511#006#p3 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tlass creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafá Tlas creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Tlass Tala…                           | Not presented for review |
+      | EBE000320-2511#006#p3 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tlass                                                                                                                                                                        | Not presented for review |
+      | EBE000320-2511#006#p3 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Tala Tlass creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Talal Tlass…                                                                                                    | Not presented for review |
+      | EBE000320-2511#006#p3 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Talal Mustafa Tlass                                                                                                                                                                  | Not presented for review |
+      | EBE000320-2511#006#p3 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa T Tala creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Tala M Tlass…                                                                                               | Not presented for review |
+      | EBE000320-2511#006#p3 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Tala M Tlass                                                                                                                                                                         | Not presented for review |
+      | EBE000320-2511#006#p3 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Talal Tlass                                                                                                                                                                          | Not presented for review |
+      | EBE000320-2511#006#p8 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tlass creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Tala Mustafa Tlass creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Talal Mustafa Tlass…            | Not presented for review |
+      | EBE000320-2511#006#p8 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tlass creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafá Tlas creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Tlass Tala…                           | Not presented for review |
+      | EBE000320-2511#006#p8 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tlass                                                                                                                                                                        | Not presented for review |
+      | EBE000320-2511#006#p8 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Tala Tlass creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Talal Tlass…                                                                                                    | Not presented for review |
+      | EBE000320-2511#006#p8 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Talal Mustafa Tlass                                                                                                                                                                  | Not presented for review |
+      | EBE000320-2511#006#p8 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa T Tala creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Tala M Tlass…                                                                                               | Not presented for review |
+      | EBE000320-2511#006#p8 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Tala M Tlass                                                                                                                                                                         | Not presented for review |
+      | EBE000320-2511#006#p8 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Talal Tlass                                                                                                                                                                          | Not presented for review |
+      | EBE000320-2511#008#p4 | Creditor Address Line against Global Sanctions Individual Name           | creditor_address_line = Robert Mugabe Gabriel Free Text Match >= 85% Robert Mugabe                                                                                                                                                                                                                          | Not presented for review |
+      | EBE000320-2511#008#p4 | Creditor Address Line against Global Sanctions Individual Name           | creditor_address_line = Robert Mugabe Gabriel Free Text Match >= 85% Gabriel Mugabe                                                                                                                                                                                                                         | Not presented for review |
+      | EBE000320-2511#008#p4 | Creditor Address Line against Global Sanctions Individual Name           | creditor_address_line = Robert Mugabe Gabriel Free Text Match >= 85% Robert G Mugabe                                                                                                                                                                                                                        | Not presented for review |
+      | EBE000320-2511#008#p3 | Creditor Address Line against Global Sanctions Individual Name           | creditor_address_line = Robert Mugabe Gabriel Free Text Match >= 85% Robert Mugabe                                                                                                                                                                                                                          | Not presented for review |
+      | EBE000320-2511#008#p3 | Creditor Address Line against Global Sanctions Individual Name           | creditor_address_line = Robert Mugabe Gabriel Free Text Match >= 85% Gabriel Mugabe                                                                                                                                                                                                                         | Not presented for review |
+      | EBE000320-2511#008#p3 | Creditor Address Line against Global Sanctions Individual Name           | creditor_address_line = Robert Mugabe Gabriel Free Text Match >= 85% Robert G Mugabe                                                                                                                                                                                                                        | Not presented for review |
+      | EBE000320-2511#008#p8 | Creditor Address Line against Global Sanctions Individual Name           | creditor_address_line = Robert Mugabe Gabriel Free Text Match >= 85% Robert Mugabe                                                                                                                                                                                                                          | Not presented for review |
+      | EBE000320-2511#008#p8 | Creditor Address Line against Global Sanctions Individual Name           | creditor_address_line = Robert Mugabe Gabriel Free Text Match >= 85% Gabriel Mugabe                                                                                                                                                                                                                         | Not presented for review |
+      | EBE000320-2511#008#p8 | Creditor Address Line against Global Sanctions Individual Name           | creditor_address_line = Robert Mugabe Gabriel Free Text Match >= 85% Robert G Mugabe                                                                                                                                                                                                                        | Not presented for review |
+      | EBE000320-2511#009#p4 | Creditor Address Line against Global Sanctions Individual Name           | creditor_address_line = Robert Mugabe Free Text Match >= 85% Robert G Mugabe                                                                                                                                                                                                                                | Not presented for review |
+      | EBE000320-2511#009#p3 | Creditor Address Line against Global Sanctions Individual Name           | creditor_address_line = Robert Mugabe Free Text Match >= 85% Robert G Mugabe                                                                                                                                                                                                                                | Not presented for review |
+      | EBE000320-2511#009#p8 | Creditor Address Line against Global Sanctions Individual Name           | creditor_address_line = Robert Mugabe Free Text Match >= 85% Robert G Mugabe                                                                                                                                                                                                                                | Not presented for review |
+      | EBE000320-2511#010#p4 | Creditor Name against Global Sanctions Entity Name                       | creditor_name = Crimean Sea Ports Free Text Match >= 85% Crimean Ports                                                                                                                                                                                                                                      | Not presented for review |
+      | EBE000320-2511#010#p4 | Creditor Address Line against Global Sanctions Entity Name               | creditor_address_line = Yamal 300 Free Text Match >= 85% Yamal-300                                                                                                                                                                                                                                          | Not presented for review |
+      | EBE000320-2511#010#p3 | Creditor Name against Global Sanctions Entity Name                       | creditor_name = Crimean Sea Ports Free Text Match >= 85% Crimean Ports                                                                                                                                                                                                                                      | Not presented for review |
+      | EBE000320-2511#010#p3 | Creditor Address Line against Global Sanctions Entity Name               | creditor_address_line = Yamal 300 Free Text Match >= 85% Yamal-300                                                                                                                                                                                                                                          | Not presented for review |
+      | EBE000320-2511#010#p8 | Creditor Name against Global Sanctions Entity Name                       | creditor_name = Crimean Sea Ports Free Text Match >= 85% Crimean Ports                                                                                                                                                                                                                                      | Not presented for review |
+      | EBE000320-2511#010#p8 | Creditor Address Line against Global Sanctions Entity Name               | creditor_address_line = Yamal 300 Free Text Match >= 85% Yamal-300                                                                                                                                                                                                                                          | Not presented for review |
+      | EBE000320-2511#011#p4 | Creditor Name against Local Sanctions Entity Name                        | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = IBDA C Free Text Match >= 85% IBDA-C                                                                                                                                                                                           | Not presented for review |
+      | EBE000320-2511#011#p4 | Creditor Address Line against Local Sanctions Entity Name                | organisation = GB Restrictive Exact Match Nordea Bank London creditor_address_line = Hromadskyy rukh Novorosiya Free Text Match >= 85% Novorossiya                                                                                                                                                          | Not presented for review |
+      | EBE000320-2511#011#p3 | Creditor Name against Local Sanctions Entity Name                        | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = IBDA C Free Text Match >= 85% IBDA-C                                                                                                                                                                                           | Not presented for review |
+      | EBE000320-2511#011#p3 | Creditor Address Line against Local Sanctions Entity Name                | organisation = GB Restrictive Exact Match Nordea Bank London creditor_address_line = Hromadskyy rukh Novorosiya Free Text Match >= 85% Novorossiya                                                                                                                                                          | Not presented for review |
+      | EBE000320-2511#011#p8 | Creditor Name against Local Sanctions Entity Name                        | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = IBDA C Free Text Match >= 85% IBDA-C                                                                                                                                                                                           | Not presented for review |
+      | EBE000320-2511#011#p8 | Creditor Address Line against Local Sanctions Entity Name                | organisation = GB Restrictive Exact Match Nordea Bank London creditor_address_line = Hromadskyy rukh Novorosiya Free Text Match >= 85% Novorossiya                                                                                                                                                          | Not presented for review |
+      | EBE000320-2511#012#p4 | Remittance Additional Information against Global Sanctions Aircraft Name | remittance_additional_information = RA 02791 Free Text Match >= 85% RA-02791                                                                                                                                                                                                                                | Not presented for review |
+      | EBE000320-2511#012#p3 | Remittance Additional Information against Global Sanctions Aircraft Name | remittance_additional_information = RA 02791 Free Text Match >= 85% RA-02791                                                                                                                                                                                                                                | Not presented for review |
+      | EBE000320-2511#012#p8 | Remittance Additional Information against Global Sanctions Aircraft Name | remittance_additional_information = RA 02791 Free Text Match >= 85% RA-02791                                                                                                                                                                                                                                | Not presented for review |
+      | EBE000320-2511#013#p4 | Remittance Additional Information against Local Sanctions Aircraft Name  | organisation = GB Restrictive Exact Match Nordea Bank London remittance_additional_information = Orenair VQ-BTG Free Text Match >= 85% VQ-BTG                                                                                                                                                               | Not presented for review |
+      | EBE000320-2511#013#p3 | Remittance Additional Information against Local Sanctions Aircraft Name  | organisation = GB Restrictive Exact Match Nordea Bank London remittance_additional_information = Orenair VQ-BTG Free Text Match >= 85% VQ-BTG                                                                                                                                                               | Not presented for review |
+      | EBE000320-2511#013#p8 | Remittance Additional Information against Local Sanctions Aircraft Name  | organisation = GB Restrictive Exact Match Nordea Bank London remittance_additional_information = Orenair VQ-BTG Free Text Match >= 85% VQ-BTG                                                                                                                                                               | Not presented for review |
+      | EBE000320-2511#014#p4 | Remittance Additional Information against Global Sanctions Ship Name     | remittance_additional_information = Transflot 02 Free Text Match >= 85% Transflot-02                                                                                                                                                                                                                        | Not presented for review |
+      | EBE000320-2511#014#p3 | Remittance Additional Information against Global Sanctions Ship Name     | remittance_additional_information = Transflot 02 Free Text Match >= 85% Transflot-02                                                                                                                                                                                                                        | Not presented for review |
+      | EBE000320-2511#014#p8 | Remittance Additional Information against Global Sanctions Ship Name     | remittance_additional_information = Transflot 02 Free Text Match >= 85% Transflot-02                                                                                                                                                                                                                        | Not presented for review |
+      | EBE000320-2511#015#p4 | Remittance Additional Information against Local Sanctions Ship Name      | organisation = GB Restrictive Exact Match Nordea Bank London remittance_additional_information = Djebel Amilah Free Text Match >= 85% Jebel Amilah                                                                                                                                                          | Not presented for review |
+      | EBE000320-2511#015#p3 | Remittance Additional Information against Local Sanctions Ship Name      | organisation = GB Restrictive Exact Match Nordea Bank London remittance_additional_information = Djebel Amilah Free Text Match >= 85% Jebel Amilah                                                                                                                                                          | Not presented for review |
+      | EBE000320-2511#015#p8 | Remittance Additional Information against Local Sanctions Ship Name      | organisation = GB Restrictive Exact Match Nordea Bank London remittance_additional_information = Djebel Amilah Free Text Match >= 85% Jebel Amilah                                                                                                                                                          | Not presented for review |
+
+  @ignore
+  @20-86
+  @P2
+  @WLM
+  @Sepa
+  @EBE000320-2511
+  Scenario Outline: 20-86 Verify that matches present in alert details and are not suppressed:
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I sort by column: "Alert Identifier" in "DESC" order
+    And I provide and submit a search criteria on All Alerts screen:
+      | field         | value                  |
+      | Alert Source  | Real Time              |
+      | Type/Sub-Type | Filtering Transactions |
+      | Message ID    | <Msg Id>               |
+    And I open the first alert from the search results list on All Alerts screen
+    Then I assert that following data is in All Matches section on Alert Details screen:
+      | Check Name   | Match Data   | Outcome Comment |
+      | <Check Name> | <Match Data> |                 |
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | Msg Id                | Check Name                                                               | Match Data                                                                                                                                                                                                                                                                                                |
+      | EBE000320-2511#001#p4 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Robert Mugabe Gabriel Mugabe Free Text Match >= 85% Robert Gabriel Mugabe                                                                                                                                                                                                                 |
+      | EBE000320-2511#001#p3 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Robert Mugabe Gabriel Mugabe Free Text Match >= 85% Robert Gabriel Mugabe                                                                                                                                                                                                                 |
+      | EBE000320-2511#001#p8 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Robert Mugabe Gabriel Mugabe Free Text Match >= 85% Robert Gabriel Mugabe                                                                                                                                                                                                                 |
+      | EBE000320-2511#002#p4 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Sahib Hottak Free Text Match >= 85% Sahib                                                                                                                                                                                                                                                 |
+      | EBE000320-2511#002#p4 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Sahib Hottak Free Text Match >= 85% Hottak Sahib creditor_name = Sahib Hottak Free Text Match >= 85% Sahib Hottak                                                                                                                                                                         |
+      | EBE000320-2511#002#p3 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Sahib Hottak Free Text Match >= 85% Sahib                                                                                                                                                                                                                                                 |
+      | EBE000320-2511#002#p3 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Sahib Hottak Free Text Match >= 85% Hottak Sahib creditor_name = Sahib Hottak Free Text Match >= 85% Sahib Hottak                                                                                                                                                                         |
+      | EBE000320-2511#002#p8 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Sahib Hottak Free Text Match >= 85% Sahib                                                                                                                                                                                                                                                 |
+      | EBE000320-2511#002#p8 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Sahib Hottak Free Text Match >= 85% Hottak Sahib creditor_name = Sahib Hottak Free Text Match >= 85% Sahib Hottak                                                                                                                                                                         |
+      | EBE000320-2511#003#p4 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Robert Mugabe Gabriel Free Text Match >= 85% Robert Gabriel Mugabe                                                                                                                                                                                                                        |
+      | EBE000320-2511#003#p3 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Robert Mugabe Gabriel Free Text Match >= 85% Robert Gabriel Mugabe                                                                                                                                                                                                                        |
+      | EBE000320-2511#003#p8 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Robert Mugabe Gabriel Free Text Match >= 85% Robert Gabriel Mugabe                                                                                                                                                                                                                        |
+      | EBE000320-2511#005#p4 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Aleksandr Galkin creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Oleksandr Halkin…                                                         |
+      | EBE000320-2511#005#p3 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Aleksandr Galkin creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Oleksandr Halkin…                                                         |
+      | EBE000320-2511#005#p8 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Aleksandr Galkin creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Oleksandr Halkin…                                                         |
+      | EBE000320-2511#006#p4 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tlas Talal creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tlass creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tlass Tala creditor_… |
+      | EBE000320-2511#006#p4 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tala creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Talal creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Tala Tlas creditor_name = Mustafa … |
+      | EBE000320-2511#006#p3 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tala creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Talal creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Tala Tlas creditor_name = Mustafa … |
+      | EBE000320-2511#006#p3 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tlas Talal creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tlass creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tlass Tala creditor_… |
+      | EBE000320-2511#006#p8 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tala creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Talal creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Tala Tlas creditor_name = Mustafa … |
+      | EBE000320-2511#006#p8 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tlas Talal creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tlass creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tlass Tala creditor_… |
+      | EBE000320-2511#007#p4 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Sahib Hottak Free Text Match >= 85% Sahib                                                                                                                                                                                                                                                 |
+      | EBE000320-2511#007#p4 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Sahib Hottak Free Text Match >= 85% Hottak Sahib creditor_name = Sahib Hottak Free Text Match >= 85% Sahib Hottak                                                                                                                                                                         |
+      | EBE000320-2511#007#p4 | Ultimate Creditor Name against Global Sanctions Individual Name          | ultimate_creditor_name = Sahib Hottak Free Text Match >= 85% Sahib                                                                                                                                                                                                                                        |
+      | EBE000320-2511#007#p4 | Ultimate Creditor Name against Global Sanctions Individual Name          | ultimate_creditor_name = Sahib Hottak Free Text Match >= 85% Hottak Sahib ultimate_creditor_name = Sahib Hottak Free Text Match >= 85% Sahib Hottak                                                                                                                                                       |
+      | EBE000320-2511#007#p3 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Sahib Hottak Free Text Match >= 85% Sahib                                                                                                                                                                                                                                                 |
+      | EBE000320-2511#007#p3 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Sahib Hottak Free Text Match >= 85% Hottak Sahib creditor_name = Sahib Hottak Free Text Match >= 85% Sahib Hottak                                                                                                                                                                         |
+      | EBE000320-2511#007#p3 | Ultimate Creditor Name against Global Sanctions Individual Name          | ultimate_creditor_name = Sahib Hottak Free Text Match >= 85% Sahib                                                                                                                                                                                                                                        |
+      | EBE000320-2511#007#p3 | Ultimate Creditor Name against Global Sanctions Individual Name          | ultimate_creditor_name = Sahib Hottak Free Text Match >= 85% Hottak Sahib ultimate_creditor_name = Sahib Hottak Free Text Match >= 85% Sahib Hottak                                                                                                                                                       |
+      | EBE000320-2511#007#p8 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Sahib Hottak Free Text Match >= 85% Sahib                                                                                                                                                                                                                                                 |
+      | EBE000320-2511#007#p8 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Sahib Hottak Free Text Match >= 85% Hottak Sahib creditor_name = Sahib Hottak Free Text Match >= 85% Sahib Hottak                                                                                                                                                                         |
+      | EBE000320-2511#007#p8 | Ultimate Creditor Name against Global Sanctions Individual Name          | ultimate_creditor_name = Sahib Hottak Free Text Match >= 85% Sahib                                                                                                                                                                                                                                        |
+      | EBE000320-2511#007#p8 | Ultimate Creditor Name against Global Sanctions Individual Name          | ultimate_creditor_name = Sahib Hottak Free Text Match >= 85% Hottak Sahib ultimate_creditor_name = Sahib Hottak Free Text Match >= 85% Sahib Hottak                                                                                                                                                       |
+      | EBE000320-2511#008#p4 | Creditor Address Line against Global Sanctions Individual Name           | creditor_address_line = Robert Mugabe Gabriel Free Text Match >= 85% Robert Gabriel Mugabe                                                                                                                                                                                                                |
+      | EBE000320-2511#008#p3 | Creditor Address Line against Global Sanctions Individual Name           | creditor_address_line = Robert Mugabe Gabriel Free Text Match >= 85% Robert Gabriel Mugabe                                                                                                                                                                                                                |
+      | EBE000320-2511#008#p8 | Creditor Address Line against Global Sanctions Individual Name           | creditor_address_line = Robert Mugabe Gabriel Free Text Match >= 85% Robert Gabriel Mugabe                                                                                                                                                                                                                |
+      | EBE000320-2511#009#p4 | Creditor Address Line against Global Sanctions Individual Name           | creditor_address_line = Gabriel Mugabe Free Text Match >= 85% Gabriel Mugabe                                                                                                                                                                                                                              |
+      | EBE000320-2511#009#p4 | Creditor Address Line against Global Sanctions Individual Name           | creditor_address_line = Robert Mugabe Free Text Match >= 85% Robert Mugabe                                                                                                                                                                                                                                |
+      | EBE000320-2511#009#p3 | Creditor Address Line against Global Sanctions Individual Name           | creditor_address_line = Gabriel Mugabe Free Text Match >= 85% Gabriel Mugabe                                                                                                                                                                                                                              |
+      | EBE000320-2511#009#p3 | Creditor Address Line against Global Sanctions Individual Name           | creditor_address_line = Robert Mugabe Free Text Match >= 85% Robert Mugabe                                                                                                                                                                                                                                |
+      | EBE000320-2511#009#p8 | Creditor Address Line against Global Sanctions Individual Name           | creditor_address_line = Gabriel Mugabe Free Text Match >= 85% Gabriel Mugabe                                                                                                                                                                                                                              |
+      | EBE000320-2511#009#p8 | Creditor Address Line against Global Sanctions Individual Name           | creditor_address_line = Robert Mugabe Free Text Match >= 85% Robert Mugabe                                                                                                                                                                                                                                |
+      | EBE000320-2511#010#p4 | Creditor Name against Global Sanctions Entity Name                       | creditor_name = Crimean Sea Ports Free Text Match >= 85% Crimean Sea Ports                                                                                                                                                                                                                                |
+      | EBE000320-2511#010#p4 | Creditor Address Line against Global Sanctions Entity Name               | creditor_address_line = Yamal 300 Free Text Match >= 85% Yamal 300                                                                                                                                                                                                                                        |
+      | EBE000320-2511#010#p3 | Creditor Name against Global Sanctions Entity Name                       | creditor_name = Crimean Sea Ports Free Text Match >= 85% Crimean Sea Ports                                                                                                                                                                                                                                |
+      | EBE000320-2511#010#p3 | Creditor Address Line against Global Sanctions Entity Name               | creditor_address_line = Yamal 300 Free Text Match >= 85% Yamal 300                                                                                                                                                                                                                                        |
+      | EBE000320-2511#010#p8 | Creditor Name against Global Sanctions Entity Name                       | creditor_name = Crimean Sea Ports Free Text Match >= 85% Crimean Sea Ports                                                                                                                                                                                                                                |
+      | EBE000320-2511#010#p8 | Creditor Address Line against Global Sanctions Entity Name               | creditor_address_line = Yamal 300 Free Text Match >= 85% Yamal 300                                                                                                                                                                                                                                        |
+      | EBE000320-2511#011#p4 | Creditor Name against Local Sanctions Entity Name                        | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = IBDA C Free Text Match >= 85% IBDA C                                                                                                                                                                                         |
+      | EBE000320-2511#011#p4 | Creditor Address Line against Local Sanctions Entity Name                | organisation = GB Restrictive Exact Match Nordea Bank London creditor_address_line = Hromadskyy rukh Novorosiya Free Text Match >= 85% Hromadskyy rukh Novorosiya                                                                                                                                         |
+      | EBE000320-2511#011#p3 | Creditor Name against Local Sanctions Entity Name                        | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = IBDA C Free Text Match >= 85% IBDA C                                                                                                                                                                                         |
+      | EBE000320-2511#011#p3 | Creditor Address Line against Local Sanctions Entity Name                | organisation = GB Restrictive Exact Match Nordea Bank London creditor_address_line = Hromadskyy rukh Novorosiya Free Text Match >= 85% Hromadskyy rukh Novorosiya                                                                                                                                         |
+      | EBE000320-2511#011#p8 | Creditor Name against Local Sanctions Entity Name                        | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = IBDA C Free Text Match >= 85% IBDA C                                                                                                                                                                                         |
+      | EBE000320-2511#011#p8 | Creditor Address Line against Local Sanctions Entity Name                | organisation = GB Restrictive Exact Match Nordea Bank London creditor_address_line = Hromadskyy rukh Novorosiya Free Text Match >= 85% Hromadskyy rukh Novorosiya                                                                                                                                         |
+      | EBE000320-2511#012#p4 | Remittance Additional Information against Global Sanctions Aircraft Name | remittance_additional_information = RA 02791 Free Text Match >= 85% RA 02791                                                                                                                                                                                                                              |
+      | EBE000320-2511#012#p3 | Remittance Additional Information against Global Sanctions Aircraft Name | remittance_additional_information = RA 02791 Free Text Match >= 85% RA 02791                                                                                                                                                                                                                              |
+      | EBE000320-2511#012#p8 | Remittance Additional Information against Global Sanctions Aircraft Name | remittance_additional_information = RA 02791 Free Text Match >= 85% RA 02791                                                                                                                                                                                                                              |
+      | EBE000320-2511#013#p4 | Remittance Additional Information against Local Sanctions Aircraft Name  | organisation = GB Restrictive Exact Match Nordea Bank London remittance_additional_information = Orenair VQ-BTG Free Text Match >= 85% Orenair VQ-BTG                                                                                                                                                     |
+      | EBE000320-2511#013#p4 | Remittance Additional Information against Local Sanctions Aircraft Name  | organisation = GB Restrictive Exact Match Nordea Bank London remittance_additional_information = Orenair VQ-BTG Free Text Match >= 85% Orenair VQ-BTS                                                                                                                                                     |
+      | EBE000320-2511#013#p3 | Remittance Additional Information against Local Sanctions Aircraft Name  | organisation = GB Restrictive Exact Match Nordea Bank London remittance_additional_information = Orenair VQ-BTG Free Text Match >= 85% Orenair VQ-BTG                                                                                                                                                     |
+      | EBE000320-2511#013#p3 | Remittance Additional Information against Local Sanctions Aircraft Name  | organisation = GB Restrictive Exact Match Nordea Bank London remittance_additional_information = Orenair VQ-BTG Free Text Match >= 85% Orenair VQ-BTS                                                                                                                                                     |
+      | EBE000320-2511#013#p8 | Remittance Additional Information against Local Sanctions Aircraft Name  | organisation = GB Restrictive Exact Match Nordea Bank London remittance_additional_information = Orenair VQ-BTG Free Text Match >= 85% Orenair VQ-BTG                                                                                                                                                     |
+      | EBE000320-2511#013#p8 | Remittance Additional Information against Local Sanctions Aircraft Name  | organisation = GB Restrictive Exact Match Nordea Bank London remittance_additional_information = Orenair VQ-BTG Free Text Match >= 85% Orenair VQ-BTS                                                                                                                                                     |
+      | EBE000320-2511#014#p4 | Remittance Additional Information against Global Sanctions Ship Name     | remittance_additional_information = Transflot 02 Free Text Match >= 85% Transflot 02                                                                                                                                                                                                                      |
+      | EBE000320-2511#014#p3 | Remittance Additional Information against Global Sanctions Ship Name     | remittance_additional_information = Transflot 02 Free Text Match >= 85% Transflot 02                                                                                                                                                                                                                      |
+      | EBE000320-2511#014#p8 | Remittance Additional Information against Global Sanctions Ship Name     | remittance_additional_information = Transflot 02 Free Text Match >= 85% Transflot 02                                                                                                                                                                                                                      |
+      | EBE000320-2511#015#p4 | Remittance Additional Information against Local Sanctions Ship Name      | organisation = GB Restrictive Exact Match Nordea Bank London remittance_additional_information = Djebel Amilah Free Text Match >= 85% Djebel Amilah                                                                                                                                                       |
+      | EBE000320-2511#015#p3 | Remittance Additional Information against Local Sanctions Ship Name      | organisation = GB Restrictive Exact Match Nordea Bank London remittance_additional_information = Djebel Amilah Free Text Match >= 85% Djebel Amilah                                                                                                                                                       |
+      | EBE000320-2511#015#p8 | Remittance Additional Information against Local Sanctions Ship Name      | organisation = GB Restrictive Exact Match Nordea Bank London remittance_additional_information = Djebel Amilah Free Text Match >= 85% Djebel Amilah                                                                                                                                                       |
+
+  @ignore
+  @20-87
+  @P2
+  @WLM
+  @Sepa
+  @EBE000320-2511
+  Scenario Outline: 20-87 Verify that audit log is properly populated for suppressed matches
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I sort by column: "Alert Identifier" in "DESC" order
+    And I provide and submit a search criteria on All Alerts screen:
+      | field         | value                  |
+      | Alert Source  | Real Time              |
+      | Type/Sub-Type | Filtering Transactions |
+      | Message ID    | <Msg Id>               |
+    And I open the first alert from the search results list on All Alerts screen
+    And I open the "Audit Log" tab on the WLM SEPA RT Alert Details screen
+    Then I assert that there are following audit log comments: "<Comments>"
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | Msg Id                | Comments                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+      | EBE000320-2511#001#p8 | Not presented for review - substring match: creditor_name = "<cm>Robert Mugabe</cm> Gabriel Mugabe" matched FACTIVA PFA UID 207763: Robert Mugabe (100.0 %),Not presented for review - substring match: creditor_name = "Robert <cm>Mugabe Gabriel Mugabe</cm>" matched FACTIVA PFA UID 207763: Gabriel Mugabe (100.0 %),Not presented for review - substring match: creditor_name = "<cm>Robert Mugabe</cm> Gabriel Mugabe" matched FACTIVA PFA UID 207763: Robert G Mugabe (92.3 %)                                                                |
+      | EBE000320-2511#007#p4 | Not presented for review - duplicate match: creditor_name = "<cm>Sahib Hottak</cm>" matched FACTIVA PFA UID 40691: Sahib Hottak (100.0 %),Not presented for review - duplicate match: ultimate_creditor_name = "<cm>Sahib Hottak</cm>" matched FACTIVA PFA UID 40691: Sahib Hottak (100.0 %)                                                                                                                                                                                                                                                         |
+      | EBE000320-2511#004#p3 | Not presented for review - lower percentage match: creditor_name = "<cm>Aleksandr Viktorovich Galkin</cm>" matched FACTIVA PFA UID 949637: Oleksander Viktorovych Galkin (88.9 %),Not presented for review - lower percentage match: creditor_name = "<cm>Aleksandr Viktorovich Galkin</cm>" matched FACTIVA PFA UID 949637: Oleksander Viktorovych Halkin (85.2 %),Not presented for review - lower percentage match: creditor_name = "<cm>Aleksandr Viktorovich Galkin</cm>" matched FACTIVA PFA UID 949637: Oleksandr Viktorovych Galkin (92.3 %) |
+
+  @ignore
+  @20-88
+  @P2
+  @WLM
+  @Sepa
+  Scenario Outline: 20-88 Verify that values in message details tab are correctly displayed in the respective fields on Alert Details screen
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I sort by column: "Alert Identifier" in "DESC" order
+    And I provide and submit a search criteria on All Alerts screen:
+      | field         | value                  |
+      | Alert Source  | Real Time              |
+      | Type/Sub-Type | Filtering Transactions |
+      | Message ID    | <Msg Id>               |
+    Then I assert that all matching alerts have "<Msg Id>" as message id on All Alerts screen
+    When I open the first alert from the search results list on All Alerts screen
+    Then I assert that I can see following data message details tab on SEPA Alert Details screen:
+      | Receiver BIC   | Sender BIC   | MT   | Value Date   | Amount   | Currency   | I/O   |
+      | <Receiver BIC> | <Sender BIC> | <MT> | <Value Date> | <Amount> | <Currency> | <I/O> |
+    When I click on tab with label: "Alert Details"
+    Then I assert that that message id is equal to "<Msg Id>" in Alert Details tab on SEPA Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+  @EBE000320-2431
+    Examples:
+      | Msg Id                | Receiver BIC | Sender BIC  | MT                | Value Date | Amount  | Currency | I/O |
+      | EBE000320-2431#001#p3 | RECEGBXXXXX  | AAAAGBXXXXX | FIToFICstmrCdtTrf | 10/09/2020 | 100,000 | EUR      | O   |
+      | EBE000320-2431#002#p4 | RECEGBXXXXX  | AAAAGBXXXXX | PmtRtr            | 10/09/2020 | 10,000  | EUR      | O   |
+      | EBE000320-2431#003#p8 | RECEGBXXXXX  | AAAAGBXXXXX | FIToFICstmrCdtTrf | 10/09/2020 | 100,000 | EUR      | O   |
+      | EBE000320-2431#004#p3 | AAAAGBXXXXX  | SENDGBXXXXX | FIToFICstmrCdtTrf | 10/09/2020 | 100,000 | EUR      | I   |
+      | EBE000320-2431#005#p4 | AAAAGBXXXXX  | SENDGBXXXXX | PmtRtr            | 10/09/2020 | 10,000  | EUR      | I   |
+      | EBE000320-2431#006#p8 | AAAAGBXXXXX  | SENDGBXXXXX | FIToFICstmrCdtTrf | 10/09/2020 | 100,000 | EUR      | I   |
+
+  @ignore
+  @20-89
+  @P2
+  @WLM
+  @Sepa
+  @Screens
+  @Positive
+  @EBE000320-2547
+  Scenario Outline: 20-89 Verify that Pacs.008 Cross Border Outbound Message containing sanctioned data generate separate matches
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I sort by column: "Alert Identifier" in "DESC" order
+    And I provide and submit a search criteria on All Alerts screen:
+      | field         | value                  |
+      | Alert Source  | Real Time              |
+      | Type/Sub-Type | Filtering Transactions |
+      | Message ID    | <Msg Id>               |
+    And I open the first alert from the search results list on All Alerts screen
+    And I open the "All Matches" tab on the WLM SEPA RT Alert Details screen
+    Then I assert that in "Check Name" column I can see "<Check name>" values in All Matches tab on the WLM SEPA RT Alert Details screen
+    And I assert that in "Match Data" column I can see "<Match data>" values in All Matches tab on the WLM SEPA RT Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | Msg Id     | Check name                                                                                                                                                                                                                | Match data                                                                                                                                                                                                                                                                                                                                 |
+      | TEST2547#1 | Remittance Information Unstructured against Global Sanctions Ship MMSI, Remittance Information Unstructured against Global Sanctions Ship MMSI, Remittance Information Unstructured against Global Sanctions Aircraft MSN | remittance_information_unstructured = 209511000abcd 215000818abcd Concatenated Free Text Match >= 95% 215000818, remittance_information_unstructured = 209511000abcd 215000818abcd Concatenated Free Text Match >= 95% 209511000, remittance_information_unstructured = 209511000abcd 215000818abcd Concatenated Free Text Match >= 95% 20 |
+      | TEST2547#2 | Remittance Information Unstructured against Global Sanctions Aircraft MSN, Remittance Information Unstructured against Global Sanctions Aircraft MSN                                                                      | remittance_information_unstructured = 031abcd 22670abcd Concatenated Free Text Match >= 95% 031, remittance_information_unstructured = 031abcd 22670abcd Concatenated Free Text Match >= 95% 22670                                                                                                                                         |

@@ -21,7 +21,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "Search_spanicon")
     private WebElement searchButton;
 
-    @FindBy(xpath = "//select[contains(@id, 'DOMAIN_ID')]")
+    @FindBy(xpath = "//select[contains(@name,'DOMAIN')]")
     private WebElement typeSubTypeDropdown;
 
     @FindBy(xpath = "//select[contains(@id, 'AlertsSearch__SOURCE_SYSTEM')]")
@@ -69,8 +69,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//input[@name = 'ALERT_IDENTIFIER']")
     private WebElement alertIdTextBox;
 
-    @FindBy(xpath = "//select[@name = 'ACTIVE_FLAG']")
-    private WebElement activeInactiveDropDown;
+    @FindBy(xpath = "//select[contains(@name,'ACTIVE')]")
+    private WebElement activeInactiveDropdown;
 
     @FindBy(xpath = "//select[@name = 'STATUS_ID']")
     private WebElement statusDropDown;
@@ -160,10 +160,19 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     private List<WebElement> orgUnitValuesInAlertsTable;
 
     @FindBy(xpath = "//select[contains(@id, 'REASON_GROUP')]")
-    private WebElement checksDropdown;
+    private WebElement detectionChecksDropdown;
 
     @FindBy(xpath = "//div[contains(@id,'CheckReason')][contains(@class,'controllerElement')]")
     private WebElement checkReasonDropdown;
+
+    @FindBy(xpath = "//input[@title = 'Status']")
+    private WebElement matchesFilteringByStatusDropdown;
+
+    @FindBy(xpath = "//td[contains(@class, 'MESSAGE_IDENTIFIER')]")
+    private List<WebElement> matchingAlertsMsgIdentifiers;
+
+    @FindBy(xpath = "//div[contains(@id, 'paginate')]//span//a[text()='1']")
+    private WebElement matchingAlertsFirstPage;
 
     private List<String> allMatchingAlertsDetectionChecks;
 
@@ -193,9 +202,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         openSupplementaryAttributesSection();
         openLinkedToSection();
         waits.waitForElementVisibility(typeSubTypeDropdown);
-        utils.selectElementByVisibleText(activeInactiveDropDown, allAlerts.getActiveInactive());
-        utils.fillTextField(alertIdTextBox, allAlerts.getAlertId());
         utils.selectElementByVisibleText(typeSubTypeDropdown, allAlerts.getTypeSubType());
+        utils.selectElementByVisibleText(activeInactiveDropdown, allAlerts.getActiveInactive());
+        utils.fillTextField(alertIdTextBox, allAlerts.getAlertId());
         utils.fillTextField(createdBetweenFromTextbox, allAlerts.getCreatedBetweenFrom());
         utils.selectElementByVisibleText(statusDropDown, allAlerts.getStatus());
         utils.selectElementByVisibleText(alertSourceDropDown, allAlerts.getAlertSource());
@@ -203,16 +212,16 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         if (utils.isElementPresent(dataSourceDropDownWlm)) {
             utils.selectElementByVisibleText(dataSourceDropDownWlm, allAlerts.getDataSource());
             utils.fillTextField(messageIdTextBoxWlm, allAlerts.getMessageId());
+            utils.selectElementByVisibleText(detectionChecksDropdown, allAlerts.getDetectionCheck());
         }
         if (!allAlerts.getCheckReason().equals("")) {
             checkReasonDropdown.click();
             checkReasonDropdown.findElement(By.xpath("//div/ul/li[text()='" + allAlerts.getCheckReason() + "']"))
                     .click();
-            utils.selectElementByVisibleText(checksDropdown, allAlerts.getCheck());
         }
     }
 
-    public void openLinkedToSection() {
+    private void openLinkedToSection() {
         waits.waitForElementVisibility(By.xpath("//a[contains(@id, 'Linked')]//img"));
         if (utils.isElementPresent(By.xpath("//a[contains(@id, 'Linked')]//img[contains(@src, 'plus')]"))) {
             linkedToLabel.click();
@@ -376,17 +385,18 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         utils.waitForTableProcessingToFinish();
         boolean found = false;
         while (!found) {
-            findUnlockedAlertWithoutOutcome(getActualViewName());
+            findUnlockedAlertWithoutOutcome();
             waits.waitForElementVisibility(By.xpath("//h1[contains(text(), 'EIM: Alert')]"));
             if (utils.isElementPresent(By.xpath("//div[@class='warning']"))) {
-                driver.findElement(By.xpath("//img[contains(@src, 'back.png')]")).click();
+                clickBackButton();
             } else {
                 found = true;
             }
         }
     }
 
-    private void findUnlockedAlertWithoutOutcome(String viewName) {
+    private void findUnlockedAlertWithoutOutcome() {
+        waits.waitForElementVisibility(alertsTable);
         List<WebElement> tableRows = alertsTable.findElements(By.xpath(".//tr"));
         for (int i = 0; i < tableRows.size(); i++) {
             if (isAlertUnlocked(tableRows.get(i))) {
@@ -394,7 +404,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 if (!AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage().isAnyOutcomeProvided()) {
                     break;
                 } else {
-                    driver.findElement(By.xpath("//img[contains(@src, 'back.png')]")).click();
+                    clickBackButton();
                     utils.waitForTableProcessingToFinish();
                     tableRows = alertsTable.findElements(By.xpath(".//tr"));
                 }
@@ -415,7 +425,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             findUnlockedAlert();
             waits.waitForElementVisibility(By.xpath("//h1[contains(text(), 'EIM:')]"));
             if (utils.isElementPresent(By.xpath("//div[@class='warning']"))) {
-                driver.findElement(By.xpath("//img[contains(@src, 'back.png')]")).click();
+                clickBackButton();
             } else {
                 found = true;
             }
@@ -429,6 +439,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     private void findUnlockedAlert() {
+        waits.waitForElementVisibility(alertsTable);
         List<WebElement> tableRows = alertsTable.findElements(By.xpath(".//tr"));
         for (int i = 0; i < tableRows.size(); i++) {
             if (isAlertUnlocked(tableRows.get(i))) {
@@ -557,6 +568,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     private void findUnlockedAlertWithAssignToMe() {
+        waits.waitForElementVisibility(alertsTable);
         List<WebElement> tableRows = alertsTable.findElements(By.xpath(".//tr"));
         for (int i = 0; i < tableRows.size(); i++) {
             if (isAlertUnlocked(tableRows.get(i)) && assignToMeActionIsVisible(i)) {
@@ -595,7 +607,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public void searchForAnAlertByAlreadyStoredId() throws Exception {
         waits.waitForElementVisibility(typeSubTypeDropdown);
         alertIdTextBox.sendKeys(ScenarioDataContainer.getInstance().getValue(alertId));
-        utils.selectElementByVisibleText(activeInactiveDropDown, "");
+        utils.selectElementByVisibleText(activeInactiveDropdown, "");
         utils.selectElementByVisibleText(typeSubTypeDropdown, "");
         utils.selectElementByVisibleText(alertSourceDropDown, "");
         searchButton.click();
@@ -712,15 +724,82 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         return utils.getDropdownOptionsAsStrings(organizationUnitDropdown, (option) -> !option.isEmpty());
     }
 
-    public List<String> getChecksDropdownOptions() {
+    public List<String> getDetectionChecksDropdownOptions() {
         openSupplementaryAttributesSection();
-        waits.waitForElementVisibility(checksDropdown);
-        return utils.getDropdownOptionsAsStrings(checksDropdown, (option) -> !option.isEmpty());
+        waits.waitForElementVisibility(detectionChecksDropdown);
+        return utils.getDropdownOptionsAsStrings(detectionChecksDropdown, (option) -> !option.isEmpty());
     }
 
+    public List<String> getDataSourceDropdownOptions() {
+        openSupplementaryAttributesSection();
+        waits.waitForElementVisibility(dataSourceDropDownWlm);
+        return utils.getDropdownOptionsAsStrings(dataSourceDropDownWlm, (option) -> !option.isEmpty());
+    }
 
     public void saveFirstAlertIdFromMatchingAlertsTable() {
         waits.waitForElementVisibility(firstAlertIdentifierInAlertsTable);
         scenarioDataContainer.putValue(alertId, firstAlertIdentifierInAlertsTable.getText());
+    }
+
+    public void openAlertInRow(int rowNumber) {
+        waits.waitForElementVisibility(alertsTable);
+        waits.waitForElementToBeClickableAndClick(alertsTable.findElement(By.xpath(".//tr[" + rowNumber
+                + "]//td[3]/a")));
+    }
+
+    public List<String> getDropdownOptions(String dropdown) {
+        openSupplementaryAttributesSection();
+        switch (dropdown.toLowerCase()) {
+            case "status":
+                waits.waitForElementVisibility(statusDropDown);
+                return utils.getDropdownOptionsAsStrings(statusDropDown, (option) -> !option.isEmpty());
+            case "active/inactive":
+                waits.waitForElementVisibility(activeInactiveDropdown);
+                return utils.getDropdownOptionsAsStrings(activeInactiveDropdown, (option) -> !option.isEmpty());
+            case "organization unit":
+            case "organisation unit":
+                waits.waitForElementVisibility(organizationUnitDropdown);
+                return utils.getDropdownOptionsAsStrings(organizationUnitDropdown, (option) -> !option.isEmpty());
+            case "type/sub-type":
+            case "type/subtype":
+                waits.waitForElementVisibility(typeSubTypeDropdown);
+                return utils.getDropdownOptionsAsStrings(typeSubTypeDropdown, (option) -> !option.isEmpty());
+            case "status filtering column":
+                utils.waitForTableProcessingToFinish();
+                By filteringStatusDropdownExpander = By.xpath("//input[@title = 'Status']/parent::span/button/span[1]");
+                waits.waitForElementToBeClickableAndClick(filteringStatusDropdownExpander);
+                By xpath = By.xpath("//input[@title = 'Status']/parent::span/ul/li/a");
+                List<WebElement> webElements = driver.findElements(xpath);
+                return webElements.stream().map(WebElement::getText).collect(Collectors.toList());
+            default:
+                System.out.println("\n");
+                System.out.println("\n");
+                System.out.println(
+                        "[ERROR getDropdownOptions()] "
+                                + "Incorrect dropdown or dropdown is not supported yet in the switch case statement");
+                return null;
+        }
+    }
+
+    public void openFirstAlert() {
+        utils.waitForTableProcessingToFinish();
+        alertsTable.findElement(By.xpath(".//td[3]/a")).click();
+        waits.waitForElementVisibility(By.xpath("//h1[contains(text(), 'EIM:')]"));
+    }
+
+    public List<String> getMatchingAlertsMsgIds() {
+        List<String> msgIds = new LinkedList<>();
+        waits.waitForElementVisibility(firstAlertIdentifierInAlertsTable);
+        msgIds.addAll(utils.getListOfWebElementText(matchingAlertsMsgIdentifiers));
+        while (utils.isButtonEnabledAndDisplayed(nextPage)) {
+            waits.waitForElementToBeClickableAndClick(nextPage);
+            utils.waitForTableProcessingToFinish();
+            waits.waitForElementVisibility(firstAlertIdentifierInAlertsTable);
+            msgIds.addAll(utils.getListOfWebElementText(matchingAlertsMsgIdentifiers));
+        }
+        if (utils.isButtonEnabledAndDisplayed(matchingAlertsFirstPage)) {
+            waits.waitForElementToBeClickableAndClick(matchingAlertsFirstPage);
+        }
+        return msgIds;
     }
 }

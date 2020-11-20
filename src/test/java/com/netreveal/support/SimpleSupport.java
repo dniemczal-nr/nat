@@ -40,6 +40,7 @@ public class SimpleSupport {
     private MatchExclusionRuleSet matchExclusionRuleSet;
     private MyAlerts myAlerts;
     private MyCases myCases;
+    private TransactionWorklist transactionWorklist;
     private StandardListRow standardListRow;
     private User user;
     private UserGroup userGroup;
@@ -440,6 +441,12 @@ public class SimpleSupport {
         return calendar.getTime();
     }
 
+    public Date dateTodayAfterDays(int days) {
+        Calendar calendar = Calendar.getInstance();
+        calendar.add(Calendar.DATE, days);
+        return calendar.getTime();
+    }
+
     public String getDateString(Date date) {
         DateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy");
         return dateFormat.format(date);
@@ -521,5 +528,18 @@ public class SimpleSupport {
 
     public CreateTask getCreateTask() {
         return createTask;
+    }
+
+    public void setTransactionWorklist(List<Map<String, String>> list) {
+        transactionWorklist = new TransactionWorklist();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            transactionWorklist.setValues(field, value);
+        }
+    }
+
+    public TransactionWorklist getTransactionWorklist() {
+        return transactionWorklist;
     }
 }

@@ -70,4 +70,8 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
         }
         return true;
     }
+
+    public WebElement getCloseMenuButton() {
+        return closeMenuButton;
+    }
 }

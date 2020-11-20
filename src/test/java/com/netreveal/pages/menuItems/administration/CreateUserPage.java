@@ -37,6 +37,9 @@ public class CreateUserPage extends CommonNetRevealPage<CreateUserPage> {
     @FindBy(xpath = "//select[contains(@id, 'TIME_ZONE')]")
     private WebElement timeZoneDropdown;
 
+    @FindBy(xpath = "//input[@name = 'PWD_EXPIRY_PERIOD']")
+    private WebElement passwordExpiryField;
+
     private Waits waits = new Waits();
 
     public static CreateUserPage initCreateUserPage() {
@@ -98,5 +101,10 @@ public class CreateUserPage extends CommonNetRevealPage<CreateUserPage> {
     public void setEnglishLanguage() {
         waits.waitForElementToBeClickable(languageDropdown);
         utils.selectElementByVisibleText(languageDropdown, "English");
+    }
+
+    public void setPasswordExpiryPeriodToZero() {
+        waits.waitForElementToBeClickable(passwordExpiryField);
+        utils.fillTextField(passwordExpiryField, "0");
     }
 }
