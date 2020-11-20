@@ -3497,7 +3497,7 @@ public class StepDefs {
 
     @Given("^There is an alert with \"(.*)\" ID in the database$")
     public void thereIsAnAlertWithIdInTheDatabase(String alertId) throws SQLException {
-        assertThat(Queries.isAlertWithGivenIdPresent(alertId)).isTrue();
+        assertThat(new Queries().isAlertWithGivenIdPresent(alertId)).isTrue();
     }
 
     @Then("^I assert that 'About NetReveal' window is displayed and I am able to close it by clicking 'Ok'$")
@@ -5054,6 +5054,25 @@ public class StepDefs {
         expectedRow.put("CHECK_NAME", check);
         expectedRow.put("INDEX_NAME", index);
         assertThat(Queries.getChecksWithIndexesByTxnId(txnId)).doesNotContain(expectedRow);
+    }
+
+    @When("^I select \"(.*)\" from Data Source dropdown on Single Lookup screen$")
+    public void iSelectFromDataSourceDropdownOnSingleLookupScreen(String option) {
+        singleLookupPage = SingleLookupPage.initSingleLookupPage();
+        singleLookupPage.selectDataSourceDropdown(option);
+    }
+
+    @When("^I enter following values to datasource fields on Single Lookup screen:$")
+    public void iEnterFollowingValuesToDatasourceFieldsOnSingleLookupScreen(DataTable dataTable) {
+        singleLookupPage = SingleLookupPage.initSingleLookupPage();
+        Map<String, String> map = dataTable.asMap(String.class, String.class);
+        singleLookupPage.enterValuesToDatasourceFields(map);
+    }
+
+    @When("^I open generated alert on Single Lookup screen$")
+    public void iOpenGeneratedAlertOnSingleLookupScreen() {
+        singleLookupPage = SingleLookupPage.initSingleLookupPage();
+        singleLookupPage.openGeneratedAlert();
     }
 
     @Then("^I assert that I can see following data message details tab on SEPA Alert Details screen:$")

@@ -25,6 +25,7 @@ Feature: 73 SEPA Checks and Indexes
   @EBE000320-1277
   @EBE000320-2246Regression
   @EBE000320-2544Regression
+  @EBE000320-3061Regression
     Examples:
       | Message Id                                                | Check                                                                             | Index                        |
       | 105-CrdtrNm-tss_l_sanc_ind_alias#p4                       | Creditor Name against Local Sanctions Individual Name                             | tss_l_sanc_ind_alias         |
