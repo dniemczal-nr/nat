@@ -65,6 +65,6 @@ Feature: Verify that match data is displayed correctly in the All Matches Sectio
     Then I assert that screen ID of the page contains: "NORDWLM__RTAlertDetails"
     And I assert that I can see "Parsed Fields" tab on Alert Details screen
     When I click on tab with label: "Parsed Fields"
-    And I assert that values of parsed fields do not contain the name of fields on WLM SEPA Alert Details screen
+    Then I assert that values of parsed fields do not contain the name of fields on WLM SEPA Alert Details screen
     And I am on Main Menu
     And I log out
