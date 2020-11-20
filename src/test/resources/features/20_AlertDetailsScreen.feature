@@ -3405,7 +3405,7 @@ Feature: 20 Alert Details Screen
     Then I assert that I do not see any error or warning message
     When I am on Main Menu
     And I log out
-    When I log into NetReveal as "CPL Administrator"
+    And I log into NetReveal as "CPL Administrator"
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->CPL Requests"
     And I search for requests with "New" status on CPL Requests screen
@@ -3449,6 +3449,7 @@ Feature: 20 Alert Details Screen
   @EBE000320-2873Regression
   @EBE000320-3016
   @EBE000320-3016Regression
+  @EBE000320-2875Regression
     Examples:
       | User Role                                | View                         | Outcome | Action | Status Before | Comment           |
       | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Cancel  | Cancel | L3 Pending    | L3 Pending Cancel |
@@ -3528,7 +3529,7 @@ Feature: 20 Alert Details Screen
     When I am on Main Menu
     And I open menu item: "Watchlist Manager->Single Lookup"
     And I change Data Source to "SWIFT_MX" on Single Lookup screen
-    And I provide following values to Datasource fields section on Ad hoc Lookup screen
+    And I provide following values to Datasource fields section on Single Lookup screen
       | creditor_account | <IBAN> |
       | debtor_account   | <IBAN> |
     And I process values with storing alerts on Single Lookup screen
@@ -4965,7 +4966,6 @@ Feature: 20 Alert Details Screen
       | EBE000320-2431#004#p3 | AAAAGBXXXXX  | SENDGBXXXXX | FIToFICstmrCdtTrf | 10/09/2020 | 100,000 | EUR      | I   |
       | EBE000320-2431#005#p4 | AAAAGBXXXXX  | SENDGBXXXXX | PmtRtr            | 10/09/2020 | 10,000  | EUR      | I   |
       | EBE000320-2431#006#p8 | AAAAGBXXXXX  | SENDGBXXXXX | FIToFICstmrCdtTrf | 10/09/2020 | 100,000 | EUR      | I   |
-
 
   @ignore
   @20-89
