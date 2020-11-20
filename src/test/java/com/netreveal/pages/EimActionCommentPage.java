@@ -68,23 +68,27 @@ public class EimActionCommentPage extends CommonNetRevealPage<EimActionCommentPa
     }
 
     public void addCommentAndSave(String comment) {
+        waits.waitForElementVisibility(commentField);
         fillInCommentField(comment);
         clickSaveButton();
     }
 
     public void addCommentAndStayOnAlert(String comment) {
+        waits.waitForElementVisibility(commentField);
         fillInCommentField(comment);
         selectStayOnThisAlertLabel();
         clickSaveButton();
     }
 
     public void addCommentAndDontSendEmail(String comment) {
+        waits.waitForElementVisibility(commentField);
         fillInCommentField(comment);
         selectDontSendEmailLabel();
         clickSaveButton();
     }
 
     public void stayOnAlertAndDontSendEmail() {
+        waits.waitForElementVisibility(commentField);
         fillInCommentField("AutoTest");
         selectStayOnThisAlertLabel();
         selectDontSendEmailLabel();
@@ -97,6 +101,7 @@ public class EimActionCommentPage extends CommonNetRevealPage<EimActionCommentPa
     }
 
     public void selectReason(String reason) {
+        waits.waitForElementVisibility(reasonDropdown);
         utils.selectElementByVisibleText(reasonDropdown, reason);
     }
 }

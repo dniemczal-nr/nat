@@ -1140,8 +1140,11 @@ public class StepDefs {
         new Utils().sortByColumnInOrder("Watchlist Entry ID", "asc");
         int numberOfMatches = alertDetailsPage.getNumberOfMatches();
         for (int i = 0; i < numberOfMatches; i++) {
-            alertDetailsPage.pickWatchlistEntry(i);
-            alertDetailsPage.setOutcome(outcome, "Comment");
+            // while ryzykowne, if nie dziala
+            if (!alertDetailsPage.getOutcome(i).contains(outcome)) {
+                alertDetailsPage.pickWatchlistEntry(i);
+                alertDetailsPage.setOutcome(outcome, "Comment");
+            }
         }
     }
 
