@@ -18,13 +18,14 @@ Feature: 73 SEPA Checks and Indexes
   @Indexes
   @api
   Scenario Outline: Verify that SEPA message hit <Check> and <Index>
-    Given SEPA message with id "<Message Id>" was sent and have created an alert
+    Given SEPA message with id "<Message Id>" was sent and have created an alert within "10" seconds
     Then I assert that SEPA message "<Message Id>" hit "<Check>" check on "<Index>" index
 
   @EBE000320-1796
   @EBE000320-1277
   @EBE000320-2246Regression
   @EBE000320-2544Regression
+  @EBE000320-3061Regression
     Examples:
       | Message Id                                                | Check                                                                             | Index                        |
       | 105-CrdtrNm-tss_l_sanc_ind_alias#p4                       | Creditor Name against Local Sanctions Individual Name                             | tss_l_sanc_ind_alias         |
@@ -626,7 +627,7 @@ Feature: 73 SEPA Checks and Indexes
   @Indexes
   @api
   Scenario Outline: Verify that SEPA message hit <Check> and <Index> on "<Match Data>" data
-    Given SEPA message with id "<Message Id>" was sent and have created an alert
+    Given SEPA message with id "<Message Id>" was sent and have created an alert within "10" seconds
     Then I assert that SEPA message "<Message Id>" hit "<Check>" check on "<Index>" on "<Match Data>" data
 
   @EBE000320-2509
@@ -1386,17 +1387,21 @@ Feature: 73 SEPA Checks and Indexes
   Scenario Outline: 73-4 Verify that range type check <Check> work as described in Detection Manager
     Given I have file "<Message>" available in SVN
     When I send "<Message>" file from SVN to queue "GPE2FACP.SCT.SCREENING.REQ.QL"
-    Then SEPA message with id "<Message Id>" was sent and have created an alert
+    Then SEPA message with id "<Message Id>" was sent and have created an alert within "240" seconds
     And I assert that SEPA message "<Message Id>" hit "<Check>" check on "<Index>" index
 
 #   Before executing below test cases, please run tests with tag @AddRequestToCpl_EBE000320-2525
   @EBE000320-2525
     Examples:
-      | Message                      | Message Id               | Check                                  | Index |
-      | cplChecksRange25_9975_T.xml  | cplChecksRange25_9975_T  | CPL C Debtor Name and Amount range 2.5 | None  |
-      | cplChecksRange05_10025_T.xml | cplChecksRange05_10025_T | CPL C Debtor Name and Amount range 2.5 | None  |
-      | cplChecksRange05_995_T.xml   | cplChecksRange05_995_T   | CPL C Debtor Name and Amount range 0.5 | None  |
-      | cplChecksRange05_1005_T.xml  | cplChecksRange05_1005_T  | CPL C Debtor Name and Amount range 0.5 | None  |
+      | Message                    | Message Id             | Check                                  | Index |
+      | cplChecksRange25_MAX_T.xml | cplChecksRange25_MAX_T | CPL C Debtor Name and Amount range 2.5 | None  |
+      | cplChecksRange25_MIN_T.xml | cplChecksRange05_MIN_T | CPL C Debtor Name and Amount range 2.5 | None  |
+
+      | cplChecksRange05_MAX_T.xml | cplChecksRange05_MAX_T | CPL C Debtor Name and Amount range 2.5 | None  |
+      | cplChecksRange05_MIN_T.xml | cplChecksRange05_MIN_T | CPL C Debtor Name and Amount range 2.5 | None  |
+
+      | cplChecksRange05_MAX_T.xml | cplChecksRange05_MAX_T | CPL C Debtor Name and Amount range 0.5 | None  |
+      | cplChecksRange05_MIN_T.xml | cplChecksRange05_MIN_T | CPL C Debtor Name and Amount range 0.5 | None  |
 
   @ignore
   @73-5
@@ -1406,13 +1411,31 @@ Feature: 73 SEPA Checks and Indexes
   Scenario Outline: 73-5
     Given I have file "<Message>" available in SVN
     When I send "<Message>" file from SVN to queue "GPE2FACP.SCT.SCREENING.REQ.QL"
-    Then SEPA message with id "<Message Id>" was sent and have not created an alert
+    Then SEPA message with id "<Message Id>" was sent and have not created an alert within "240" seconds
 
 #   Before executing below test cases, please run tests with tag @AddRequestToCpl_EBE000320-2525
   @EBE000320-2525
     Examples:
-      | Message                      | Message Id               |
-      | cplChecksRange25_9974_F.xml  | cplChecksRange25_9974_F  |
-      | cplChecksRange25_10026_F.xml | cplChecksRange25_10026_F |
-      | cplChecksRange05_994_F.xml   | cplChecksRange05_994_F   |
-      | cplChecksRange05_1006_F.xml  | cplChecksRange05_1006_F  |
+      | Message                         | Message Id                  |
+      | cplChecksRange25_TOO_HIGH_F.xml | cplChecksRange25_TOO_HIGH_F |
+      | cplChecksRange25_TOO_LOW_F.xml  | cplChecksRange25_TOO_LOW_F  |
+
+  @ignore
+  @73-6
+  @P2
+  @CPL
+  @Negative
+  @Checks
+  @Indexes
+  Scenario Outline: 73-6 Verify that range type check <Check> work as described in Detection Manager
+    Given I have file "<Message>" available in SVN
+    When I send "<Message>" file from SVN to queue "GPE2FACP.SCT.SCREENING.REQ.QL"
+    Then SEPA message with id "<Message Id>" was sent and have created an alert within "240" seconds
+    And I assert that SEPA message "<Message Id>" did not hit "<Check>" check on "<Index>" index
+
+    #   Before executing below test cases, please run tests with tag @AddRequestToCpl_EBE000320-2525
+  @EBE000320-2525
+    Examples:
+      | Message                         | Message Id                  | Check                                  | Index |
+      | cplChecksRange05_TOO_HIGH_F.xml | cplChecksRange05_TOO_HIGH_F | CPL C Debtor Name and Amount range 0.5 | None  |
+      | cplChecksRange05_TOO_LOW_F.xml  | cplChecksRange05_TOO_LOW_F  | CPL C Debtor Name and Amount range 0.5 | None  |

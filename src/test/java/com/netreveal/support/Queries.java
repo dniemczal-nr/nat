@@ -378,10 +378,25 @@ public class Queries {
             ResultSet rset = stmt.executeQuery();
             while (rset.next()) {
                 alertStatus = rset.getString("NAME");
-                System.out.println("Alerts in desired status: " + alertStatus);
             }
         }
         return alertStatus;
+    }
+
+    public static boolean isAlertWithGivenIdAndStatusPresent(String alertIdentifier, String status)
+            throws SQLException {
+        String strSelect = "select count(*) from ALERT_HEADER ah \n"
+                + "where ah.alert_identifier = '" + alertIdentifier + "' \n"
+                + "and ah.ww_status_code = (select code from workflow_statuses where name = '" + status + "' )";
+        int count = 0;
+        try (Connection connection = DatabaseConnection.getConnection()) {
+            PreparedStatement stmt = connection.prepareStatement(strSelect);
+            ResultSet rset = stmt.executeQuery();
+            while (rset.next()) {
+                count = rset.getInt("COUNT(*)");
+            }
+        }
+        return count > 0;
     }
 
     private void updateAlertStatusInWorkflowWorkitemTableByAlertIdentifier(String status, String alertIdentifier)
@@ -859,6 +874,24 @@ public class Queries {
             while (rset.next()) {
                 resultCount = rset.getInt("COUNT(*)");
             }
+        }
+        return resultCount;
+    }
+
+    public int getNumberOfAlertsWithGivenUnitWithoutL3Status(String cityOrCountry) {
+        int resultCount = 0;
+        try (Connection connection = DatabaseConnection.getConnection()) {
+            Statement stmt = connection.createStatement();
+            String strSelect = "SELECT COUNT(*) FROM alert_header "
+                    + " where ww_orgunit_code in (select orgunit_code from organization_units "
+                    + " where lower(name) like ('%" + cityOrCountry + "%')) and WW_status_id in "
+                    + "(select id from WORKFLOW_STATUSES where lower(name) like ('l1%') or lower(name) like ('l2%'))";
+            ResultSet rset = stmt.executeQuery(strSelect);
+            while (rset.next()) {
+                resultCount = rset.getInt("COUNT(*)");
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
         }
         return resultCount;
     }

@@ -100,10 +100,6 @@ public class Constants {
     public static final String sUserDataSepaL3SupervisorDkUsername = "userDataSepaL3SupervisorDkUsername";
     public static final String sUserDataSepaL3SanctionTraineeDkUsername = "userDataSepaL3SanctionTraineeDkUsername";
     public static final String sUserDataSepaL3FraudTraineeDkUsername = "userDataSepaL3FraudTraineeDkUsername";
-    public static final String sUserDataInternationUnitsInvestigatorGbUsername =
-            "userDataInternationUnitsInvestigatorGbUsername";
-    public static final String sUserDataInternationUnitsInvestigatorCnUsername =
-            "userDataInternationUnitsInvestigatorCnUsername";
 
     public static final String sUserDataWlmManualScreeningUsername = "userDataWlmManualScreeningUsername";
     public static final String sUserDataWatchlistAdministratorUsername = "userDataWatchlistAdministratorUsername";

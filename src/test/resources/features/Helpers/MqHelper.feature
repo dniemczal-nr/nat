@@ -13,5 +13,12 @@ Feature: MQ Helper
     When I send "<Message>" file from SVN to queue "GPE2FACP.SCT.SCREENING.REQ.QL"
 
     Examples:
-      | Message                     |
-      | cplReqestsTestMessage02.xml |
+      | Message                      |
+#      | 2682#fraud-match-1-no-pz.xml |
+#      | 2682#fraud-match-2-no-pz.xml |
+#      | 2682#sanc-match-1-no-pz.xml  |
+#      | 2682#sanc-match-2-no-pz.xml  |
+#      | 2682#mixed-match-1-no-pz.xml |
+#      | 2682#mixed-match-2-no-pz.xml |
+      | 2682#mixed-match-3-no-pz.xml |
+      | 2682#mixed-match-4-no-pz.xml |
