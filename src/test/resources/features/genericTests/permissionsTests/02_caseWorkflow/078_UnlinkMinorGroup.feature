@@ -27,3 +27,4 @@ Feature:  Permissions - 078 - Case - Unlink Minor Group
 	  | ISP L2 Supervisor             |
 	  | ISP L2 Analyst                |
 	  | ISP Competence Center Manager |
+	  | ISP QA Team                   |

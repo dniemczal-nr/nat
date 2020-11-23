@@ -38,3 +38,4 @@ Feature: Permissions - 034 - Alert - Link Transaction(s) To Current Alert
 	  | ISP L1 Supervisor             |
 	  | L1 Supervisor - external CC   |
 	  | ISP Competence Center Manager |
+	  | ISP QA Team                   |

@@ -28,6 +28,7 @@ Feature: Permissions - 031 - Alert - Link Transaction To New Alert
     Then I assert that remembered alert description is present on Transaction Details Page
 
     Examples:
-      | user                        |
-	  | ISP L1 Supervisor           |
-	  | L1 Supervisor - external CC |
+      | user                          |
+	  | ISP L1 Supervisor             |
+	  | L1 Supervisor - external CC   |
+	  | ISP Competence Center Manager |

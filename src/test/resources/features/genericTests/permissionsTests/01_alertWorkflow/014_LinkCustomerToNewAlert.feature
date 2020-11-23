@@ -26,6 +26,7 @@ Feature: Permissions - 014 - Alert - Link Customer To New Alert
     Then I assert that remembered alert description is present on Customer Details Page
 
     Examples:
-      | user                        |
-	  | ISP L1 Supervisor           |
-	  | L1 Supervisor - external CC |
+      | user                          |
+	  | ISP L1 Supervisor             |
+	  | L1 Supervisor - external CC   |
+	  | ISP Competence Center Manager |

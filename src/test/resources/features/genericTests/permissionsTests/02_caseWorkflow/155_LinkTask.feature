@@ -27,3 +27,4 @@ Feature: Permissions - 155 - Case - Link Task
 	  | ISP L2 Supervisor             |
 	  | ISP L2 Analyst                |
 	  | ISP Competence Center Manager |
+	  | ISP QA Team                   |

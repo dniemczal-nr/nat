@@ -27,3 +27,4 @@ Feature: Permissions - 145 - Case - Change relationship type of Employee to Case
 	  | ISP L2 Supervisor             |
 	  | ISP L2 Analyst                |
 	  | ISP Competence Center Manager |
+	  | ISP QA Team                   |

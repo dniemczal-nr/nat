@@ -29,3 +29,4 @@ Feature: Permissions - 060 - Alert - Change relationship type of Customer to Ale
 	  | ISP L1 Supervisor             |
 	  | L1 Supervisor - external CC   |
 	  | ISP Competence Center Manager |
+	  | ISP QA Team                   |

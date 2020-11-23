@@ -30,3 +30,4 @@ Feature: Permissions - 089 - Case - Link Customer(s) To Existing Case
 	  | ISP L2 Supervisor             |
 	  | ISP L2 Analyst                |
 	  | ISP Competence Center Manager |
+	  | ISP QA Team                   |

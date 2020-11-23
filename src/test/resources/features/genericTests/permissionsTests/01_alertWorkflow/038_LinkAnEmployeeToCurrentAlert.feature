@@ -33,3 +33,4 @@ Feature: Permissions - 038 - Alert - Link Employee To Current Alert
 	  | ISP L1 Supervisor             |
 	  | L1 Supervisor - external CC   |
 	  | ISP Competence Center Manager |
+	  | ISP QA Team                   |

@@ -25,3 +25,4 @@ Feature:  Permissions - 077 - Case - Link to a Existing Minor Group
 	  | ISP L2 Supervisor             |
 	  | ISP L2 Analyst                |
 	  | ISP Competence Center Manager |
+	  | ISP QA Team                   |

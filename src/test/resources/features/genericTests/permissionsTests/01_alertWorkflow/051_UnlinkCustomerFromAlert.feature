@@ -30,3 +30,4 @@ Feature: Permissions - 051 - Alert - Unlink Customer from Alert
 	  | ISP L1 Supervisor             |
 	  | L1 Supervisor - external CC   |
 	  | ISP Competence Center Manager |
+	  | ISP QA Team                   |

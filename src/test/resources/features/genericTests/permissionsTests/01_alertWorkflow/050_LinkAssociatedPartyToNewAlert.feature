@@ -27,6 +27,7 @@ Feature: Permissions - 050 - Alert - Link Associated Party(s) To New Alert
     Then I assert that Alert with remembered id is present on Associated Party Details Page
 
     Examples:
-      | user                        |
-	  | ISP L1 Supervisor           |
-	  | L1 Supervisor - external CC |
+      | user                          |
+	  | ISP L1 Supervisor             |
+	  | L1 Supervisor - external CC   |
+	  | ISP Competence Center Manager |
