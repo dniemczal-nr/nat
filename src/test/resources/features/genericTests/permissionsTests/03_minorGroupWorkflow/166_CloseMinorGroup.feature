@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsMinorGroup
+@NetRevealGenericPermissionsOther
 @GEN_166_CloseMinorGroup
 @ignore
 

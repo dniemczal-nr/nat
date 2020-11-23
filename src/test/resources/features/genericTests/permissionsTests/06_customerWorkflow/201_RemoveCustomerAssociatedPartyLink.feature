@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCustomer
+@NetRevealGenericPermissionsOther
 @GEN_201_RemoveCustomerAssociatedPartyLink
 @ignore
 

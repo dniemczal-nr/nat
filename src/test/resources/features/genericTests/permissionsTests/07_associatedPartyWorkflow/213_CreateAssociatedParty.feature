@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAssociatedParty
+@NetRevealGenericPermissionsOther
 @GEN_213_CreateAssociatedParty
 @ignore
 
@@ -27,3 +28,4 @@ Feature: Permissions - 213 - Associated Party - Create Associated Party
 	  | ISP L2 Supervisor             |
 	  | ISP L2 Analyst                |
 	  | ISP Competence Center Manager |
+	  | ISP QA Team                   |

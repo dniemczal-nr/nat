@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsNotification
+@NetRevealGenericPermissionsOther
 @GEN_180_SendNotification
 @ignore
 
@@ -22,7 +23,12 @@ Feature:  Permissions - 180 - Notifications - Send
     Then I assert that Notification is sent on Inbox Notification Page
 
     Examples:
-      | user                          |
-	  | ISP L2 Supervisor             |
-	  | ISP L2 Analyst                |
-	  | ISP Competence Center Manager |
+      | user                             |
+      | ISP L2 Supervisor                |
+      | ISP L2 Analyst                   |
+      | ISP Competence Center Manager    |
+      | ISP AML Officer Head Office      |
+      | ISP QA Team                      |
+      | ISP First level Controls         |
+      | Compliance Audit                 |
+      | ISP SARs Head Office Function    |

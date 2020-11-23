@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsTask
+@NetRevealGenericPermissionsOther
 @GEN_178_UpdateTask
 @ignore
 
@@ -40,3 +41,4 @@ Feature:  Permissions - 178 - Tasks - Update
 	  | ISP L2 Supervisor             |
 	  | ISP L2 Analyst                |
 	  | ISP Competence Center Manager |
+	  | ISP QA Team                   |

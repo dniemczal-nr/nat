@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsTask
+@NetRevealGenericPermissionsOther
 @GEN_173_CreateAndDelegateTask
 @ignore
 
@@ -40,3 +41,4 @@ Feature:  Permissions - 173 - Tasks - Create and Delegate Task
 	  | ISP L2 Supervisor             |
 	  | ISP L2 Analyst                |
 	  | ISP Competence Center Manager |
+	  | ISP QA Team                   |

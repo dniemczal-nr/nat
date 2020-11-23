@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsNotification
+@NetRevealGenericPermissionsOther
 @GEN_184_MarkNotificationAsUnread
 @ignore
 
@@ -23,3 +24,8 @@ Feature:  Permissions - 184 - Notifications - Mark As Unread
 	  | ISP L2 Supervisor             |
 	  | ISP L2 Analyst                |
 	  | ISP Competence Center Manager |
+	  | ISP AML Officer Head Office   |
+	  | ISP QA Team                   |
+	  | ISP First level Controls      |
+	  | Compliance Audit              |
+	  | ISP SARs Head Office Function |
