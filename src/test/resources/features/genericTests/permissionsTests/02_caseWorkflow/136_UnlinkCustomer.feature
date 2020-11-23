@@ -26,3 +26,4 @@ Feature: Permissions - 136 - Case - Unlink a Customer
 	  | ISP L2 Supervisor             |
 	  | ISP L2 Analyst                |
 	  | ISP Competence Center Manager |
+	  | ISP QA Team                   |

@@ -30,3 +30,4 @@ Feature: Permissions - 091 - Case - Link An Account
 	  | ISP L2 Supervisor             |
 	  | ISP L2 Analyst                |
 	  | ISP Competence Center Manager |
+	  | ISP QA Team                   |

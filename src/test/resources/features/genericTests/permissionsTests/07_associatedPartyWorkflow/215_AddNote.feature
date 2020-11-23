@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAssociatedParty
+@NetRevealGenericPermissionsOther
 @GEN_215_AddNote
 @ignore
 

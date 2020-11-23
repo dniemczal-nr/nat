@@ -34,3 +34,4 @@ Feature: Permissions - 102 - Case - Link Transaction To Current Case
 	  | ISP L2 Supervisor             |
 	  | ISP L2 Analyst                |
 	  | ISP Competence Center Manager |
+	  | ISP QA Team                   |

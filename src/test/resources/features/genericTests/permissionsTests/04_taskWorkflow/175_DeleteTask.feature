@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsTask
+@NetRevealGenericPermissionsOther
 @GEN_175_DeleteTask
 @ignore
 
@@ -40,3 +41,4 @@ Feature:  Permissions - 175 - Tasks - Delete Task
 	  | ISP L2 Supervisor             |
 	  | ISP L2 Analyst                |
 	  | ISP Competence Center Manager |
+	  | ISP QA Team                   |

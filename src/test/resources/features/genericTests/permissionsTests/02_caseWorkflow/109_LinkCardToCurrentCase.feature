@@ -30,3 +30,4 @@ Feature:  Permissions - 109 - Case - Link Card(s) to Current Case Mass Action
 	  | ISP L2 Supervisor             |
 	  | ISP L2 Analyst                |
 	  | ISP Competence Center Manager |
+	  | ISP QA Team                   |

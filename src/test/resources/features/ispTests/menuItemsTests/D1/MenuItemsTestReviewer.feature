@@ -45,7 +45,7 @@ Feature: NetReveal Menu Items test for Reviewer
       | Scenario Manager - CDD->Risk Model Administration->Export Risk Model      | Export Risk Model                                 |
       | Scenario Manager - CDD->Scenario Manager                                  | Configurations                                    |
       | Scenario Manager - CDD->Shared List Management                            | CDD - Customer Acceptance Configurations          |
-      | Scenario Manager - CDD->Refresh                                           | Refresh AML Configuration                         |
+      | Scenario Manager - CDD->Refresh                                           | Refresh CDD - Customer Acceptance Configuration   |
       | Scenario Manager - CDD->Rescore All                                       | CDD - Rescore All                                 |
       | Scenario Manager - Correspondent Banking->Scenario Manager                | Configurations                                    |
       | Scenario Manager - Correspondent Banking->Shared List Management          | AML - Correspondent Banking Configurations        |

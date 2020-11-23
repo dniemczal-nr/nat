@@ -34,3 +34,4 @@ Feature: Permissions - 094 - Case - Link Account(s) To Current Case
 	  | ISP L2 Supervisor             |
 	  | ISP L2 Analyst                |
 	  | ISP Competence Center Manager |
+	  | ISP QA Team                   |

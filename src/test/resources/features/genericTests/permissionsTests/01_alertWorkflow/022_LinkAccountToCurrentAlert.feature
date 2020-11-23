@@ -37,3 +37,4 @@ Feature: Permissions - 022 - Alert - Link Account To Current Alert
 	  | ISP L1 Supervisor             |
 	  | L1 Supervisor - external CC   |
 	  | ISP Competence Center Manager |
+	  | ISP QA Team                   |

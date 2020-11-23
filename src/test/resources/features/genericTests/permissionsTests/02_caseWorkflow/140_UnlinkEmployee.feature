@@ -27,3 +27,4 @@ Feature: Permissions - 140 - Case - Unlink an Employee
 	  | ISP L2 Supervisor             |
 	  | ISP L2 Analyst                |
 	  | ISP Competence Center Manager |
+	  | ISP QA Team                   |

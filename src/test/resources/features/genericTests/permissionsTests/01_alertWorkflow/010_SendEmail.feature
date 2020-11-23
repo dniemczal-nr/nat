@@ -30,3 +30,4 @@ Feature: Permissions - 010 - Alert - Send Email
 	  | ISP L1 Supervisor             |
 	  | L1 Supervisor - external CC   |
 	  | ISP Competence Center Manager |
+	  | ISP QA Team                   |

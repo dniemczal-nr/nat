@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsTask
+@NetRevealGenericPermissionsOther
 @GEN_172_CreateTask
 @ignore
 
@@ -34,3 +35,4 @@ Feature:  Permissions - 172 - Tasks - Create Task
 	  | ISP L2 Supervisor             |
 	  | ISP L2 Analyst                |
 	  | ISP Competence Center Manager |
+	  | ISP QA Team                   |

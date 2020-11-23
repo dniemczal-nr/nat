@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsTask
+@NetRevealGenericPermissionsOther
 @GEN_177_MarkTaskAsToDo
 @ignore
 
@@ -37,3 +38,4 @@ Feature:  Permissions - 177 - Tasks - Mark as To Do
 	  | ISP L2 Supervisor             |
 	  | ISP L2 Analyst                |
 	  | ISP Competence Center Manager |
+	  | ISP QA Team                   |

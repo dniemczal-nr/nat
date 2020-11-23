@@ -15,7 +15,7 @@
     <properties>
         <!-- Versions need to match those in Frameworkium-core -->
         <aspectj.version>1.9.2</aspectj.version>
-        <allure.version>2.13.0</allure.version>
+        <allure.version>2.13.6</allure.version>
         <!-- Default - can be overridden by -DpropName=n at maven cmd line -->
         <threads>1</threads>
         <tags>~@ignore</tags>

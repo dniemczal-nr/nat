@@ -33,3 +33,4 @@ Feature: Permissions - 062 - Alert - Make Main Employee
 	  | ISP L1 Supervisor             |
 	  | L1 Supervisor - external CC   |
 	  | ISP Competence Center Manager |
+	  | ISP QA Team                   |

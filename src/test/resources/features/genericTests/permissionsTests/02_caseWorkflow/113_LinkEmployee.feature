@@ -29,3 +29,4 @@ Feature:  Permissions - 113 - Case - Link An Employee
 	  | ISP L2 Supervisor             |
 	  | ISP L2 Analyst                |
 	  | ISP Competence Center Manager |
+	  | ISP QA Team                   |

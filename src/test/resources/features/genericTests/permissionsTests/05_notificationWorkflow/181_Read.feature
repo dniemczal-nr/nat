@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsNotification
+@NetRevealGenericPermissionsOther
 @GEN_181_ReadNotification
 @ignore
 
@@ -23,3 +24,8 @@ Feature:  Permissions - 181 - Notifications - Read
 	  | ISP L2 Supervisor             |
 	  | ISP L2 Analyst                |
 	  | ISP Competence Center Manager |
+	  | ISP AML Officer Head Office   |
+	  | ISP QA Team                   |
+	  | ISP First level Controls      |
+	  | Compliance Audit              |
+	  | ISP SARs Head Office Function |
