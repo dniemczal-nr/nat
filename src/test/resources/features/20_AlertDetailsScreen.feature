@@ -1,5 +1,7 @@
 #mvn clean verify -Dtags="@20" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.247
 
+# You can use AlertStatusUpdater.feature to generate alerts in required status
+
 @20
 @NetReveal
 @AlertDetailsScreen
@@ -5008,41 +5010,33 @@ Feature: 20 Alert Details Screen
       | TEST2547#2 | Remittance Information Unstructured against Global Sanctions Aircraft MSN, Remittance Information Unstructured against Global Sanctions Aircraft MSN                                                                      | remittance_information_unstructured = 031abcd 22670abcd Concatenated Free Text Match >= 95% 031, remittance_information_unstructured = 031abcd 22670abcd Concatenated Free Text Match >= 95% 22670                                                                                                                                         |
 
   @ignore
+  @P2
+  @WLM
+  @Sepa
+  @Screens
+  @Positive
   @EBE000320-3014
-  @EBE000320-3014
-  Scenario Outline: Verify that
-    When I log into NetReveal as "<User Role 1>"
+  Scenario Outline: Verify that user with <User Role> role is able to confirm review for SEPA alert with only location sanction matches
+    Given There is an alert with "L3 Review Requested" status present in the database
+    When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I switch All Alerts screen view to "Watch List Manager"
+    And I switch All Alerts screen view to "Watch List Manager Sanctions"
     And I provide and submit a search criteria on All Alerts screen:
-      | field           | value                    |
-      | Alert Source    | Real Time                |
-      | Type/Sub-Type   | Filtering Transactions   |
-      | Active/Inactive | Active                   |
-      | Message ID      | 3014_3015_loc_matches_dk |
-    And I open the first not locked alert from the search results list on All Alerts screen
-    And I provide outcome "Cancel" for all matches
-    And I perform the "Request Review" key action on the WLM SEPA RT Alert Details screen
-    When I add a comment and select the Stay on this alert option on the EIM Action Comment screen
-    Then I assert that the alert workflow status is "<Status After>" on the WLM SEPA RT Alert Details screen
-    When I am on Main Menu
-    And I log out
-    And I log into NetReveal as "<User Role 2>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I switch All Alerts screen view to "Watch List Manager"
-    And I provide and submit a search criteria on All Alerts screen:
-      | field           | value                    |
-      | Alert Source    | Real Time                |
-      | Type/Sub-Type   | Filtering Transactions   |
-      | Active/Inactive | Active                   |
-      | Status          | L1 Review Requested      |
-      | Message ID      | 3014_3015_loc_matches_dk |
+      | field           | value                  |
+      | Alert Source    | Real Time              |
+      | Type/Sub-Type   | Filtering Transactions |
+      | Active/Inactive | Active                 |
+      | Status          | L3 Review Requested    |
+      | Message ID      | <Msg Id>               |
+    Then I assert that I see at least one alert in Matching Alerts section on All Alerts screen
+    When I open the first not locked alert from the search results list on All Alerts screen
     Then I confirm the review if the alert is in the Review Requested status on the WLM SEPA RT Alert Details screen
+    And I am on Main Menu
+    And I log out
 
     Examples:
-      | User Role 1        | User Role 2                  |
-      | qa_l1_investigator | TSS L1 Investigator DK group |
+      | User Role                             | Msg Id                   |
+      | tss l3 sanction investigator dk group | 3014_3015_loc_matches_dk |
 
 

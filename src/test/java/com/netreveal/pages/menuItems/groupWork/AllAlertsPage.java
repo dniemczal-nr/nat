@@ -178,6 +178,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     private List<String> allMatchingAlertsStatuses;
 
+    private List<String> allMatchingAlertsCheckReasons;
+
     public static AllAlertsPage initAllAlertsPage() {
         return new AllAlertsPage().get();
     }
@@ -670,26 +672,30 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         return orgUnitsMatch;
     }
 
-    public void setAllMatchingAlertsDetectionChecksAndStatuses() {
+    public void setAllMatchingAlertsDetectionChecks() {
         utils.waitForTableProcessingToFinish();
         allMatchingAlertsDetectionChecks = alertsTable.findElements(By.xpath(".//td[contains(@class, 'CHECK_NAME')]"))
                 .stream().map(WebElement::getText).collect(Collectors.toList());
+    }
+
+    public void setAllMatchingAlertsCheckReasons() {
+        utils.waitForTableProcessingToFinish();
+        allMatchingAlertsDetectionChecks = alertsTable.findElements(By.xpath(".//td[contains(@class, 'FIRST_REASON')]"))
+                .stream().map(WebElement::getText).collect(Collectors.toList());
+    }
+
+    public void setAllMatchingAlertsStatuses() {
+        utils.waitForTableProcessingToFinish();
         allMatchingAlertsStatuses = alertsTable.findElements(By.xpath(".//td[contains(@class, 'STATUS_CODE')]"))
                 .stream().map(WebElement::getText).collect(Collectors.toList());
-        while (!utils.isElementPresent(nextPageDisabled)) {
-            nextPage.click();
-            utils.waitForTableProcessingToFinish();
-            allMatchingAlertsDetectionChecks.addAll(alertsTable.findElements(
-                    By.xpath(".//td[contains(@class, 'CHECK_NAME')]"))
-                    .stream().map(WebElement::getText).collect(Collectors.toList()));
-            allMatchingAlertsStatuses.addAll(alertsTable.findElements(
-                    By.xpath(".//td[contains(@class, 'STATUS_CODE')]"))
-                    .stream().map(WebElement::getText).collect(Collectors.toList()));
-        }
     }
 
     public List<String> getAllMatchingAlertsDetectionChecks() {
         return this.allMatchingAlertsDetectionChecks;
+    }
+
+    public List<String> getAllMatchingAlertsCheckReasons() {
+        return this.allMatchingAlertsCheckReasons;
     }
 
     public List<String> getAllMatchingAlertsStatuses() {
