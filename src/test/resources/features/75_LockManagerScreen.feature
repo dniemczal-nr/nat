@@ -6,25 +6,26 @@
 
 Feature: 75 Lock Manager Screen
 
-  Background:
-    Given I open NetReveal Environment
+
 
   @75-1
-  @ignore
-  @NetReveal
-  @P1
-  @Permissions
-  @Positive
+    @ignore
+    @NetReveal
+    @P1
+    @Permissions
+    @Positive
   Scenario Outline: 75-1 Verify that "<User>" can unlock entity
-    When I log into NetReveal as "admin"
+    Given I open NetReveal Environment
+    And I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value      |
-      | Created Between (From) | 01/01/2018 |
+      | field                  | value                  |
+      | Created Between (From) | 01/01/2010             |
+      | Organization Unit      | <Org unit>             |
+      | Type/Sub-Type          | Filtering Transactions |
     And I open the first not locked alert from the search results list on All Alerts screen
-    And I open new browser tab
-    And I switch to "1" browser tab
+    And I delete all cookies from browser
     And I open NetReveal Environment
     And I log into NetReveal as "<User>"
     And I am on Main Menu
@@ -37,28 +38,26 @@ Feature: 75 Lock Manager Screen
     Then I assert that I see "CFG-20009 - Workflow action completed." success message
     And I am on Main Menu
     And I log out
-    And I close browser tab
-    And I switch to "0" browser tab
-    And I am on Main Menu
-    And I log out
 
-  @75-1-1
+    @75-1-1
+    @EBE000320-2277
     Examples:
-      | User  |
-      | Admin |
+      | User  | Org unit            |
+      | Admin | Nordea Bank Denmark |
 
-  @EBE000320-1630
+    @EBE000320-1630
     Examples:
-      | User              |
-      | TSS L1 Supervisor |
-      | TSS L2 Supervisor |
-      | TSS L3 Supervisor |
+      | User              | Org unit            |
+      | TSS L1 Supervisor | Nordea Bank Denmark |
+      | TSS L2 Supervisor | Nordea Bank Denmark |
+      | TSS L3 Supervisor | Nordea Bank Denmark |
 
-  @EBE000320-1652
+    @EBE000320-1652
+    @EBE000320-2277
     Examples:
-      | User                                      |
-      | TSS L1 Supervisor DK group                |
-      | TSS L2 Supervisor DK group                |
-      | TSS L3 Supervisor DK group                |
-      | International Units Investigator CN group |
-      | International Units Investigator GB group |
+      | User                                      | Org unit             |
+      | TSS L1 Supervisor DK group                | Nordea Bank Denmark  |
+      | TSS L2 Supervisor DK group                | Nordea Bank Denmark  |
+      | TSS L3 Supervisor DK group                | Nordea Bank Denmark  |
+      | International Units Investigator CN group | Nordea Bank Shanghai |
+      | International Units Investigator GB group | Nordea Bank London   |

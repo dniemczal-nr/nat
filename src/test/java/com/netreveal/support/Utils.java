@@ -699,7 +699,12 @@ public class Utils extends BasePage<Utils> {
     }
 
     public void closeTab() {
+        driver.switchTo().window(driver.getWindowHandle());
         driver.close();
+    }
+
+    public void deleteAllCookies() {
+        driver.manage().deleteAllCookies();
     }
 
     public List<String> getListOfWebElementText(List<WebElement> l) {

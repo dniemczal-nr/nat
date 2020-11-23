@@ -54,6 +54,16 @@ Feature: Verify that match data is displayed correctly in the All Matches Sectio
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Single Lookup"
     And I change Data Source to "SWIFT_MX" on Single Lookup screen
+    And I enter following values to datasource fields on Single Lookup screen: "<Fields:Values>"
     And I process values with storing alerts on Single Lookup screen
+    Then I assert that at least one alert was created on Single Lookup screen
+    And I assert that checks where alerts are generated are displayed at the top on Single Lookup screen
+    When I open generated alert on Single Lookup screen
+    Then I assert that I do not see any error or warning message
 
     Examples:
+      | Fields:Values |
+      |               |
+      |               |
+      |               |
+      |               |

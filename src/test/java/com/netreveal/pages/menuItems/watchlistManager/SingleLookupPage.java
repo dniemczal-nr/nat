@@ -4,7 +4,11 @@ import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+
+import java.util.LinkedList;
+import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 import static com.netreveal.support.ScenarioDataContainer.Property.alertId;
 
@@ -115,5 +119,24 @@ public class SingleLookupPage extends CommonNetRevealPage<SingleLookupPage> {
         String xPath = "//input[@name='storeAlert'][@value='TRUE']";
         waits.waitForElementToBeClickable(dataSourceFieldsSection.findElement(By.xpath(xPath)));
         return dataSourceFieldsSection.findElement(By.xpath(xPath)).isSelected();
+    }
+
+    private List<String> getScoreColumnTextValues() {
+        waits.waitForElementVisibility(resultsTable);
+        return resultsTable.findElements(By.xpath(".//td[contains(@class, 'AlertScore')]"))
+                .stream()
+                .map(WebElement::getText)
+                .collect(Collectors.toList());
+    }
+
+    public List<Integer> getIndexesOfAlertedChecks() {
+        List<String> alertScores = getScoreColumnTextValues();
+        List<Integer> alertScoresIndexes = new LinkedList<>();
+        for (int i = 0; i < alertScores.size(); i++) {
+            if (!alertScores.get(i).isEmpty()) {
+                alertScoresIndexes.add(i);
+            }
+        }
+        return alertScoresIndexes;
     }
 }

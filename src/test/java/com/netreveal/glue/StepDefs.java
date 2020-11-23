@@ -1,5 +1,6 @@
 package com.netreveal.glue;
 
+import com.google.common.base.Splitter;
 import com.netreveal.pages.*;
 import com.netreveal.pages.Other.CaseAuditLogPage;
 import com.netreveal.pages.alertDetailsPages.*;
@@ -147,10 +148,10 @@ public class StepDefs {
     private StandardListsPage standardListsPage;
     private TaskDetailsPage taskDetailsPage;
     private TextNormalizationDataSourceRulesPage textNormalizationDataSourceRulesPage;
+    private TextNormalizationWatchListRulesPage textNormalizationWatchListRulesPage;
     private TransactionFilteringMISAlertsPage transactionFilteringMISAlertsPage;
     private TransactionFilteringMISPage transactionFilteringMISPage;
     private TransactionWorklistPage transactionWorklistPage;
-    private TextNormalizationWatchListRulesPage textNormalizationWatchListRulesPage;
     private TransactionWorklistPreferencesPage transactionWorklistPreferencesPage;
     private UserDetailsPage userDetailsPage;
     private UserGroupDetailsPage userGroupDetailsPage;
@@ -5076,6 +5077,13 @@ public class StepDefs {
         singleLookupPage.enterValuesToDatasourceFields(map);
     }
 
+    @When("^I enter following values to datasource fields on Single Lookup screen: \"(.*)\"$")
+    public void iEnterFollowingValuesToDatasourceFieldsOnSingleLookupScreen(String sMap) {
+        singleLookupPage = SingleLookupPage.initSingleLookupPage();
+        Map<String, String> fieldsValues = Splitter.on(",").withKeyValueSeparator(":").split(sMap);
+        singleLookupPage.enterValuesToDatasourceFields(fieldsValues);
+    }
+
     @When("^I open generated alert on Single Lookup screen$")
     public void iOpenGeneratedAlertOnSingleLookupScreen() {
         singleLookupPage = SingleLookupPage.initSingleLookupPage();
@@ -5132,8 +5140,8 @@ public class StepDefs {
     }
 
     @Then("^I assert that only the following values are present in the Status dropdown on the All Alerts screen:$")
-    public void iAssertThatOnlyTheFollowingValuesArePresentInTheStatusDropdownOnTheAllAlertsScreen(DataTable dataTable)
-    {
+    public void iAssertThatOnlyTheFollowingValuesArePresentInTheStatusDropdownOnTheAllAlertsScreen(
+            DataTable dataTable) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         List<String> listOfValues = dataTable.asList(String.class);
         assertThat(allAlertsPage.getDropdownOptions("status")).containsExactlyElementsIn(listOfValues);
@@ -5143,14 +5151,23 @@ public class StepDefs {
     public void iAssertThatOptionIsCheckedOnSingleLookupScreen(String option) {
         singleLookupPage = SingleLookupPage.initSingleLookupPage();
         if (option.equals("Yes")) {
-        assertThat(singleLookupPage.isStoreAlertTurnedOn()).isTrue();
+            assertThat(singleLookupPage.isStoreAlertTurnedOn()).isTrue();
         } else {
             assertThat(singleLookupPage.isStoreAlertTurnedOn()).isFalse();
         }
     }
 
-    @When("^I enter following values to datasource fields on Single Lookup screen:$")
-    public void iEnterFollowingValuesToDatasourceFieldsOnSingleLookupScreen(String sMap) {
+    @Then("^I assert that checks where alerts are generated are displayed at the top on Single Lookup screen$")
+    public void iAssertThatChecksWhereAlertsAreGeneratedAreDisplayedAtTheTopOnSingleLookupScreen() {
+        singleLookupPage = SingleLookupPage.initSingleLookupPage();
+        List<Integer> indexesOfAlertedChecks = singleLookupPage.getIndexesOfAlertedChecks();
+        assertThat(indexesOfAlertedChecks).isNotEmpty();
+        assertThat(indexesOfAlertedChecks.get(0)).isEqualTo(0);
+        assertThat(indexesOfAlertedChecks).isOrdered();
+    }
 
+    @When("^I delete all cookies from browser$")
+    public void iDeleteAllCookiesFromBrowser() {
+        new Utils().deleteAllCookies();
     }
 }
