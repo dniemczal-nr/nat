@@ -23,7 +23,7 @@ Feature: D3 - 03 - FI Questionnaire Screen Visibility
     Then I assert that FI Questionnaire Page is displayed correctly on Customer Details Page
 
     Examples:
-      | user              |
-      | kyc fi l1 analyst |
+      | user                             |
+      | kyc fi l1 analyst                |
       | kyc fi competence center manager |
       | kyc fi qa team                   |
