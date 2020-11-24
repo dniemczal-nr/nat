@@ -28,5 +28,4 @@ public class ChangePasswordPage extends CommonNetRevealPage<ChangePasswordPage> 
         confirmPassword.sendKeys(newPassword);
         saveButton.click();
     }
-
 }

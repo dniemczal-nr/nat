@@ -1,5 +1,6 @@
 package com.netreveal.pages;
 
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
@@ -17,11 +18,20 @@ public class EimActionCommentPage extends CommonNetRevealPage<EimActionCommentPa
     @FindBy(xpath = "//label[contains(text(),'Go to case details')]")
     private WebElement goToCaseDetails;
 
+    @FindBy(xpath = "//label[contains(text(),'Request Adding to CPL')]")
+    private WebElement requestAddingTtoCplLabel;
+
     @FindBy(xpath = "//textarea[contains(@id,'Comment')]")
     private WebElement commentField;
 
-    @FindBy(xpath = "//span[contains(@id,'Save')]")
+    @FindBy(xpath = "//span[contains(text(),'Save')][not(contains(@class,'pair'))]")
     private WebElement saveButton;
+
+    @FindBy(xpath = "//select[contains(@name,'REASON')]")
+    private WebElement reasonDropdown;
+
+    @FindBy(xpath = "//input[@type='checkbox'][contains(@id,'AddToCPL')]")
+    private WebElement requestAddingToCplCheckBox;
 
     public static EimActionCommentPage initEimActionCommentPage() {
         return new EimActionCommentPage().get();
@@ -44,9 +54,17 @@ public class EimActionCommentPage extends CommonNetRevealPage<EimActionCommentPa
         }
     }
 
-    private void clickSaveButton() {
-        waits.waitForElementVisibility(saveButton);
-        saveButton.click();
+    public void clickSaveButton() {
+        waits.waitForElementToBeClickableAndClick(saveButton);
+    }
+
+    public void selectActionOnSave(String labelName) {
+        waits.waitForElementToBeClickableAndClick(driver.findElement(By.xpath("//label[contains(text(),'"
+                + labelName + "')]")));
+    }
+
+    public void selectRequestAddingToCpl() {
+        waits.waitForElementToBeClickableAndClick(requestAddingToCplCheckBox);
     }
 
     public void addCommentAndSave(String comment) {
@@ -71,5 +89,14 @@ public class EimActionCommentPage extends CommonNetRevealPage<EimActionCommentPa
         selectStayOnThisAlertLabel();
         selectDontSendEmailLabel();
         clickSaveButton();
+    }
+
+    public boolean isActionLabelVisible(String labelName) {
+        waits.waitForElementVisibility(commentField);
+        return utils.isElementPresent(By.xpath("//label[contains(text(),'" + labelName + "')]"));
+    }
+
+    public void selectReason(String reason) {
+        utils.selectElementByVisibleText(reasonDropdown, reason);
     }
 }

@@ -1261,6 +1261,7 @@ Feature: 15 Main Menu Negative
       | TSS L3 Supervisor DK group | Administration->Batch Process Monitor                      |
 
   @WLMManualScreening
+  @EBE000320-2389Regression
   @EBE000320-1630
     Examples:
       | User Role            | Menu Item                                  |
@@ -1287,6 +1288,7 @@ Feature: 15 Main Menu Negative
       | WLM Manual Screening | Watchlist Manager->Email Admin Table       |
 
   @WatchlistAdministrator
+  @EBE000320-2389Regression
   @EBE000320-1630
     Examples:
       | User Role               | Menu Item                                                               |
@@ -1329,6 +1331,7 @@ Feature: 15 Main Menu Negative
 
   @MatchExclusionAdministrator
   @EBE000320-1630
+  @EBE000320-2389Regression
     Examples:
       | User Role                     | Menu Item                                                        |
       | Match Exclusion Administrator | My Work                                                          |
@@ -1365,6 +1368,7 @@ Feature: 15 Main Menu Negative
 
   @WLMScreeningAdministrator
   @EBE000320-1630
+  @EBE000320-2389Regression
     Examples:
       | User Role                   | Menu Item                                                               |
       | WLM Screening Administrator | My Work                                                                 |
@@ -1393,6 +1397,7 @@ Feature: 15 Main Menu Negative
 
   @WLMAlertInvestigationAdministrator
   @EBE000320-1630
+  @EBE000320-2389Regression
     Examples:
       | User Role                             | Menu Item                                                |
       | WLM Alert Investigation Administrator | My Work                                                  |
@@ -1544,6 +1549,7 @@ Feature: 15 Main Menu Negative
       | WLM Reporting GB group | My Work                                    |
       | WLM Reporting GB group | Group Work                                 |
       | WLM Reporting GB group | Back Office                                |
+      | WLM Reporting GB group | Dashboards                                 |
       | WLM Reporting GB group | Administration                             |
       | WLM Reporting GB group | Application Builder                        |
       | WLM Reporting GB group | Workflow Configurator                      |
@@ -1569,6 +1575,7 @@ Feature: 15 Main Menu Negative
       | WLM Reporting Administration Nordea Group | My Work                                    |
       | WLM Reporting Administration Nordea Group | Group Work                                 |
       | WLM Reporting Administration Nordea Group | Back Office                                |
+      | WLM Reporting Administration Nordea Group | Dashboards                                 |
       | WLM Reporting Administration Nordea Group | Administration                             |
       | WLM Reporting Administration Nordea Group | Application Builder                        |
       | WLM Reporting Administration Nordea Group | Workflow Configurator                      |
@@ -1589,6 +1596,7 @@ Feature: 15 Main Menu Negative
       | WLM Reporting Administration Nordic Group | My Work                                    |
       | WLM Reporting Administration Nordic Group | Group Work                                 |
       | WLM Reporting Administration Nordic Group | Back Office                                |
+      | WLM Reporting Administration Nordic Group | Dashboards                                 |
       | WLM Reporting Administration Nordic Group | Administration                             |
       | WLM Reporting Administration Nordic Group | Application Builder                        |
       | WLM Reporting Administration Nordic Group | Workflow Configurator                      |
@@ -1600,3 +1608,9 @@ Feature: 15 Main Menu Negative
       | WLM Reporting Administration Nordic Group | Services Manager                           |
       | WLM Reporting Administration Nordic Group | Optimization                               |
       | WLM Reporting Administration Nordic Group | Performance procedures                     |
+
+  @EBE000320-2873
+  @CPL
+    Examples:
+      | User Role         | Menu Item                             |
+      | CPL Administrator | Watchlist Manager->Add Payment to CPL |

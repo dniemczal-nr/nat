@@ -171,7 +171,7 @@ public class AlertDetailsWlmSwiftBatchPage extends AlertDetailsPage<AlertDetails
             default:
                 throw new IllegalArgumentException();
         }
-        waitForProcessingToFinish();
+        utils.waitForTableProcessingToFinish();
     }
 
     @Override
@@ -268,6 +268,11 @@ public class AlertDetailsWlmSwiftBatchPage extends AlertDetailsPage<AlertDetails
         utils.selectElementByVisibleText(outcomeDropdown, outcome);
         utils.fillTextField(outcomeTextBox, comment);
         waits.waitForElementToBeClickableAndClick(outcomeSaveButton);
+    }
+
+    @Override
+    public String getCompleteSwiftMessage() {
+        return null;
     }
 
     public void pickWatchlistEntry(int rowNumber) {

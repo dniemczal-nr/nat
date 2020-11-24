@@ -80,6 +80,8 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
         return new AmlScenarioManagerPage().get();
     }
 
+    private static final double dataLabelLineSize = 20.5;
+
     public String getForTheDataLabel() {
         waits.waitForElementVisibility(forTheDataLabel);
         return forTheDataLabel.getText().trim();
@@ -99,7 +101,7 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
     }
 
     public String getHoveredForTheDataLabel() {
-        waits.waitForElementVisibility(hoveredForTheDataLabel);
+        waits.waitForElementVisibility(hoveredForTheDataLabel, 10);
         return hoveredForTheDataLabel.getText().trim();
     }
 
@@ -226,7 +228,6 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
     public void hoverOverForTheDataLabels() {
         waits.waitForElementToBeClickable(forTheDataLabel);
         utils.moveToElement(forTheDataLabel);
-        waits.waitForElementVisibility(hoveredForTheDataLabel, 20);
     }
 
     public void startEditing() {
@@ -311,5 +312,10 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
 
     public void downloadSelectedConfiguration() {
         waits.waitForElementToBeClickableAndClick(downloadConfigurationButton);
+    }
+
+    public int getNumberOfLinesInForTheDataLabel() {
+        waits.waitForElementVisibility(forTheDataLabel);
+        return (int) Math.ceil(forTheDataLabel.getSize().getHeight() / dataLabelLineSize);
     }
 }

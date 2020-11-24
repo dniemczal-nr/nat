@@ -98,6 +98,7 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     }
 
     public WebElement getWarning() {
+        waits.waitForElementVisibility(warning);
         return warning;
     }
 

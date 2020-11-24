@@ -23,6 +23,9 @@ public class LockManagerPage extends CommonNetRevealPage<LockManagerPage> {
     @FindBy(xpath = "//span[text()='Perform']")
     private WebElement performButton;
 
+    @FindBy(xpath = "//input[@name='allbox']")
+    private WebElement checkAllEntries;
+
     public static LockManagerPage initLockManagerPage() {
         return new LockManagerPage().get();
     }
@@ -32,10 +35,25 @@ public class LockManagerPage extends CommonNetRevealPage<LockManagerPage> {
         checkboxes.get(0).click();
     }
 
+    public void selectAllLocks() {
+        if (utils.isElementPresent(lockedEntityTable)) {
+            waits.waitForElementToBeClickableAndClick(checkAllEntries);
+        }
+    }
+
     public void fillWorkflowForm(LockManager lockManager) {
         waits.waitForElementVisibility(lockedEntityTable);
         utils.fillTextField(commentField, lockManager.getWorkflowComment());
         utils.selectElementByVisibleText(workflowActionDropdown, lockManager.getWorkflowAction());
         performButton.click();
+    }
+
+    public void unlockEntities() {
+        if (utils.isElementPresent(lockedEntityTable)) {
+            waits.waitForElementVisibility(commentField);
+            utils.fillTextField(commentField, "AutoTestComment");
+            utils.selectElementByVisibleText(workflowActionDropdown, "Unlock Entities");
+            performButton.click();
+        }
     }
 }

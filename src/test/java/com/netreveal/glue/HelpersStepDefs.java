@@ -4,6 +4,7 @@ import com.frameworkium.core.ui.pages.BasePage;
 import com.netreveal.pages.*;
 import com.netreveal.pages.caseDetailsPages.CaseDetailsPage;
 import com.netreveal.pages.menuItems.administration.CreateUserPage;
+import com.netreveal.pages.menuItems.administration.LockManagerPage;
 import com.netreveal.pages.menuItems.administration.ManageSubscribersPage;
 import com.netreveal.pages.menuItems.administration.UserListPage;
 import com.netreveal.pages.menuItems.myWork.CreateCasePage;
@@ -12,6 +13,7 @@ import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.netreveal.support.Waits;
 import cucumber.api.DataTable;
+import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
 import org.openqa.selenium.By;
@@ -38,6 +40,8 @@ public class HelpersStepDefs extends BasePage<HelpersStepDefs> {
     private EimApproveDisclosurePage eimApproveDisclosurePage;
     private EimDeclineDisclosurePage eimDeclineDisclosurePage;
     private HomePage homePage;
+    private LoginPage loginPage;
+    private LockManagerPage lockManagerPage;
     private ManageSubscribersPage manageSubscribersPage;
     private MainMenuPage mainMenuPage;
     private SimpleSupport simpleSupport;
@@ -137,6 +141,7 @@ public class HelpersStepDefs extends BasePage<HelpersStepDefs> {
         createUserPage.fillUserFields(simpleSupport.getUser());
         createUserPage.checkNeverDisabledCheckbox();
         createUserPage.setEnglishLanguage();
+        createUserPage.setPasswordExpiryPeriodToZero();
         createUserPage.chooseHomePage(simpleSupport.getUser().getHomePage());
         createUserPage.clickSaveButton();
     }
@@ -167,10 +172,11 @@ public class HelpersStepDefs extends BasePage<HelpersStepDefs> {
         userDetailsPage.goToTab(tabName);
     }
 
-    @When("^I assign groups to \"(.*)\" user on User Details page$")
-    public void iAssignGroupsToUserOnUserDetailsPage(String username) {
+    @When("^I assign \"(.*)\" to user on User Details page$")
+    public void iAssignToUserOnUserDetailsPage(String groups) {
         userDetailsPage = UserDetailsPage.initUserDetailPage();
-        userDetailsPage.assignGroupsToUser(username);
+        String[] listOfGroups = groups.split(", ");
+        userDetailsPage.assignGroupsToUser(listOfGroups);
     }
 
     @When("^I set user using fields:$")
@@ -215,6 +221,7 @@ public class HelpersStepDefs extends BasePage<HelpersStepDefs> {
                 try {
                     byte[] encoded = Files.readAllBytes(Paths.get(file.getAbsolutePath()));
                     String content = new String(encoded, StandardCharsets.US_ASCII);
+
                     new Utils().putMsgToQueue(queue, content);
                 } catch (IOException e) {
                     System.out.println("Could not read file" + file.getName());
@@ -238,5 +245,22 @@ public class HelpersStepDefs extends BasePage<HelpersStepDefs> {
             assertThat(taskDetailsPage.getTaskStatus()).isEqualTo("To Do");
             taskDetailsPage.clickBackButton();
         }
+    }
+
+    @Given("^I unlock all entities$")
+    public void iUnlockAllEntities() {
+        simpleSupport = new SimpleSupport();
+        simpleSupport.getLoginHelper().loginAsUser("admin", loginPage);
+        mainMenuPage = MainMenuPage.initMainMenuPage();
+        mainMenuPage.goToMainMenuSection();
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        commonNetRevealPage = mainMenuPage.goToPage("Administration->Operations->Lock Manager");
+        LockManagerPage lockManagerPage = LockManagerPage.initLockManagerPage();
+        lockManagerPage.selectAllLocks();
+        lockManagerPage.unlockEntities();
+        mainMenuPage.goToMainMenuSection();
+        loginPage = LoginPage.initLoginPage();
+        loginPage = mainMenuPage.clickOnLogout();
+        assertThat(loginPage.isUserLoggedOut()).isTrue();
     }
 }

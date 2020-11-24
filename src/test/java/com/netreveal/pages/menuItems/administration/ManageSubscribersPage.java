@@ -43,6 +43,12 @@ public class ManageSubscribersPage extends CommonNetRevealPage<ManageSubscribers
     @FindBy(id = "Save_spanicon")
     private WebElement saveButton;
 
+    @FindBy(xpath = "//div[@id = 'wqr_candidate_queues_section']//tr[contains(@id, 'HeaderRow')]")
+    private WebElement candidateQueuesHeaderRow;
+
+    @FindBy(xpath = "(//table[contains(@id, 'candidate_queues')]//td[contains(@class, 'queue_name')])[1]")
+    private WebElement firstCandidateQueueHyperlink;
+
     private static final String sSubscribedQueuesTableXpath = "//table[@id=\"wqr_user_is_subscribed_section_"
             + "listTable\"]//tbody";
 
@@ -72,6 +78,15 @@ public class ManageSubscribersPage extends CommonNetRevealPage<ManageSubscribers
         clickSearchButton();
 
         By xpath = By.xpath("//a[text() = '" + userCredentials + "']");
+        waits.waitForElementToBeClickableAndClick(xpath);
+    }
+
+    public void searchForUsersCredentials(String credentials) {
+        waits.waitForElementToBeClickable(userNameField);
+        userNameField.sendKeys(credentials);
+        clickSearchButton();
+
+        By xpath = By.xpath("//a[text() = '" + credentials + "']");
         waits.waitForElementToBeClickableAndClick(xpath);
     }
 
@@ -248,4 +263,39 @@ public class ManageSubscribersPage extends CommonNetRevealPage<ManageSubscribers
         waits.waitForElementToBeClickableAndClick(subscribeButton);
     }
 
+    public void sortQueueNameColumnAscending() {
+        waits.waitForElementVisibility(candidateQueuesHeaderRow);
+        By queueNameDescendingOrder = By.xpath("//div[@id = 'wqr_candidate_queues_section']"
+                + "//tr[contains(@id, 'HeaderRow')]//img[@alt = 'Descending']");
+        By queueName = By.xpath("//a[text() = 'Queue Name']");
+        if (utils.isElementPresent(queueNameDescendingOrder)) {
+            waits.waitForElementToBeClickableAndClick(queueName);
+        }
+    }
+
+    public void selectQueueToSubscribe(String queueName) {
+        By notSubscribedCheckboxXpath = By.xpath("//table[@id = 'wqr_candidate_queues_section_listTable']//a[text() = '"
+                + queueName + "']/parent::td/preceding-sibling::td");
+        By subscribedQueueXpath = By.xpath("//table[@id = 'wqr_user_is_subscribed_section_listTable']//a[text() = '"
+                + queueName + "']");
+        if (!utils.isElementPresent(subscribedQueueXpath)) {
+            waits.waitForElementToBeClickableAndClick(notSubscribedCheckboxXpath);
+        }
+    }
+
+    public void clickFirstLinkFromMatchingUsersSection() {
+        By xpath = By.xpath("(//tr[contains(@id, 'wqr_matching_users_section')]//a)[1]");
+        waits.waitForElementToBeClickableAndClick(xpath);
+    }
+
+    public void clickFirstLinkFromCandidateQueuesSection() {
+        waits.waitForElementToBeClickableAndClick(firstCandidateQueueHyperlink);
+    }
+
+    public boolean doSubscribedOrCandidateQueuesContainHyperlinks() {
+        waits.waitForElementVisibility(firstCandidateQueueHyperlink);
+        By xpath = By.xpath("//table[contains(@id, 'candidate_queues')]//td[contains(@class, 'queue_name')]/a"
+                + " | //table[contains(@id, 'subscribed')]//td[contains(@class, 'queue_name')]/a");
+        return utils.isElementPresent(xpath);
+    }
 }

@@ -5,7 +5,10 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 import static com.netreveal.support.ScenarioDataContainer.Property.*;
@@ -33,6 +36,16 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
     @FindBy(xpath = "//div[contains(@id, 'outerSection') and contains(@id, 'KeyAction')]")
     private WebElement keyActionSection;
 
+    @FindBy(xpath = "//div[contains(@id, 'AlertDetailsAllMatches')] | //div[contains(@id, 'alertDetailsAllMatches')]")
+    private WebElement alertDetailsAllMatchesSection;
+
+    @FindBy(xpath = "//td[contains(@class, 'AlertEmailDate')]")
+    private List<WebElement> alertEmailDatesList;
+
+    @FindBy(xpath =
+            "//div[contains(@id, 'AttachedFiles')]/parent::div//following-sibling::div[text() = 'no rows found']")
+    private WebElement emailAttachmentsNotFound;
+
     /**
      *
      */
@@ -47,6 +60,7 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
             case "WLM__BatchAlertDetails_Swift_EimInt_v46":
                 alertDetailsPage = AlertDetailsWlmSwiftBatchPage.initAlertDetailsWlmSwiftBatchPage();
                 break;
+            case "AMLNORD__iAlertDetails_SM_v45":
             case "AML__iAlertDetails_SM_v45":
                 alertDetailsPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
                 break;
@@ -85,11 +99,15 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
 
     public abstract String getAssignedToValue();
 
-    public abstract void openTab(String tabName);
+    public abstract int getNumberOfMatches();
 
     public abstract void maximizeSection(String section);
 
     public abstract void openAlertsCase();
+
+    public abstract void pickWatchlistEntry(int rowNumber);
+
+    public abstract void setOutcome(String outcome, String comment);
 
     public void saveAlertsId() {
         scenarioDataContainer.putValue(alertId, getAlertsId());
@@ -99,19 +117,18 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
         scenarioDataContainer.putValue(alertStatus, getAlertsStatus());
     }
 
+    public void saveCompleteSwiftMessage() {
+        scenarioDataContainer.putValue(completeSwiftMessage, getCompleteSwiftMessage());
+    }
+
+    public abstract String getCompleteSwiftMessage();
+
     WebElement getKeyActionsSection() {
         waits.waitForElementVisibility(topKeyActionsSection);
         if (utils.isElementPresent(bottomKeyActionsSection)) {
             return bottomKeyActionsSection;
-        }
-        return topKeyActionsSection;
-    }
-
-    public void waitForProcessingToFinish() {
-        try {
-            waits.waitForElementVisibility(tableProcessing, 5);
-            waits.waitForElementInvisibility(tableProcessing);
-        } catch (Exception ignored) {
+        } else {
+            return topKeyActionsSection;
         }
     }
 
@@ -126,18 +143,99 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
 
     public void clickKeyActionButton(String buttonText) {
         waits.waitForElementVisibility(topKeyActionsSection);
-        utils.moveToElement(getKeyActionsSection().findElement(By.linkText(buttonText)));
-        getKeyActionsSection().findElement(By.linkText(buttonText)).click();
+        WebElement keyActionsSection = getKeyActionsSection();
+        if (utils.isElementPresent(By.xpath("//div[@class='collapsibleButtons full']"))) {
+            utils.moveToElement(keyActionsSection.findElement(By.xpath(
+                    ".//div[@class='collapsibleButtons full']")));
+        }
+        WebElement button = keyActionsSection.findElement(By.xpath(".//span[text()='" + buttonText + "']"));
+        utils.moveToElement(button);
+        waits.waitForElementToBeClickableAndClick(button);
     }
 
     public List<String> getListOfVisibleKeyActions() {
         waits.waitForElementVisibility(getKeyActionsSection());
         utils.maximiseSection(getKeyActionsSection());
         return getKeyActionsSection().findElements(By.xpath(".//span[contains(@id,'_spanicon')]")).stream()
-                .map(element -> element.getText()).collect(Collectors.toList());
+                .map(WebElement::getText).collect(Collectors.toList());
     }
 
     public Boolean isSaveButtonEnabled() {
         return utils.isElementPresent(saveButtonEnabled);
+    }
+
+    public boolean isSectionPresent(String sectionName) {
+        waits.waitForElementVisibility(getKeyActionsSection());
+        return utils.isElementPresent(By.xpath("//div[contains(@id, 'outerSection')]//a[contains(text(), '"
+                + sectionName + "')]"));
+    }
+
+    public boolean isSectionMaximized(String sectionName) {
+        waits.waitForElementVisibility(getKeyActionsSection());
+        return utils.isElementPresent(By.xpath("//div[contains(@id, 'outerSection')]//a[contains(text(), '"
+                + sectionName + "')]/ancestor::div//a[@title='Minimise']"));
+    }
+
+    public void openTab(String tabName) {
+        WebElement tab = driver.findElement(By.partialLinkText(tabName));
+        waits.waitForElementToBeClickableAndClick(tab);
+        tab = driver.findElement(By.partialLinkText((tabName)));
+        utils.maximiseParentSection(tab);
+        utils.waitForTableProcessingToFinish();
+    }
+
+    public List<String> getListOfEmailDates() {
+        utils.maximiseSection(alertDetailsAllMatchesSection);
+        return alertEmailDatesList.stream().map(WebElement::getText).collect(Collectors.toList());
+    }
+
+    public boolean areEmailAttachmentsPresent() {
+        utils.maximiseSection(alertDetailsAllMatchesSection);
+        return !utils.isElementPresent(emailAttachmentsNotFound);
+    }
+
+    public List<Map<String, String>> getAuditLogEntries() {
+        By auditLogRowsXpath = By.xpath("//tr[contains(@id, 'AlertAuditLog')]");
+        List<WebElement> auditLogRows = driver.findElements(auditLogRowsXpath);
+        List<Map<String, String>> listOfMaps = new ArrayList<>();
+        for (int i = 1; i <= auditLogRows.size(); i++) {
+            Map<String, String> map = new HashMap<>();
+
+            map.put("Date", driver.findElement(By.xpath(
+                    "(//td[@class = 'cell_EIM_AuditActionDate'])[" + i + "]")).getText());
+
+            map.put("Action", driver.findElement(By.xpath(
+                    "(//td[@class = 'cell_EIM_AuditAction'])[" + i + "]")).getText());
+
+            map.put("Comment", driver.findElement(By.xpath(
+                    "(//td[contains(@class, 'Comment')])[" + i + "]")).getText());
+
+            map.put("Performed By", driver.findElement(By.xpath(
+                    "(//td[contains(@class, 'PerformedBy')])[" + i + "]")).getText());
+
+            map.put("From Status", driver.findElement(By.xpath(
+                    "(//td[contains(@class, 'FromStatus')])[" + i + "]")).getText());
+
+            map.put("To Status", driver.findElement(By.xpath(
+                    "(//td[contains(@class, 'ToStatus')])[" + i + "]")).getText());
+
+            map.put("Reason", driver.findElement(By.xpath(
+                    "(//td[contains(@class, 'Reason')])[" + i + "]")).getText());
+
+            listOfMaps.add(map);
+        }
+        return listOfMaps;
+    }
+
+    public List<String> getCommentsFromAuditLogEntries() {
+        By xpath = By.xpath("//td[contains(@class, 'Comment')]");
+        utils.waitForTableProcessingToFinish();
+        return driver.findElements(xpath).stream().map(WebElement::getText).collect(Collectors.toList());
+    }
+
+    public List<String> getAttachmentsList() {
+        utils.waitForTableProcessingToFinish();
+        By xpath = By.xpath("//td[contains(@class, 'AttachedFiles')]/a");
+        return driver.findElements(xpath).stream().map(WebElement::getText).collect(Collectors.toList());
     }
 }

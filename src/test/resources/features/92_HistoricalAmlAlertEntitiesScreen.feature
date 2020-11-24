@@ -1,0 +1,46 @@
+#mvn clean verify -Dtags="@92" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@92
+@HistoricalAmlAlertEntitiesScreen
+@AML
+@HistoricalAlert
+
+Feature: 92 Historical AML Alert Entities Screen
+
+  Background:
+    Given I open NetReveal Environment
+
+  @ignore
+  @92-1
+  @Screens
+  @Positive
+  @Functional
+  @NetReveal
+  @P3
+  @EBE000320-3034
+  Scenario: 92-1 Verify that only required columns are present in the Related Alerts table on the Historical AML Alert Entities screen
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Historical AML Alerts"
+    And I provide and submit a search criteria on the All Historical AML Alerts screen:
+      | field    | value |
+      | Alert ID | 13479 |
+    And I open the first alert from the search results list on the All Historical AML Alerts screen
+    And I go to the "Entities" screen from the Historical AML Alert Details screen
+    And I open the "Entities - Related Alerts" tab on the Historical AML Alert Entities screen
+    Then I assert that only the following columns are present in the alerts table on the Historical AML Alert Entities screen:
+      | Alert Identifier   |
+      | Type/Sub Type      |
+      | Description        |
+      | Age in Days        |
+      | Assigned To        |
+      | Main Customer      |
+      | Case Name          |
+      | Status             |
+      | Original Score     |
+      | Standardized Score |
+      | Interrogator Score |
+      | Organization Unit  |
+      | Confidence         |
+    And I am on Main Menu
+    And I log out

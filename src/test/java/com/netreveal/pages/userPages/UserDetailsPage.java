@@ -2,7 +2,6 @@ package com.netreveal.pages.userPages;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.Waits;
-import com.netreveal.support.pages.User;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -165,7 +164,7 @@ public class UserDetailsPage extends CommonNetRevealPage<UserDetailsPage> {
         }
     }
 
-    private void moveGroupsToMemberOfColumnAndSave(List<String> listOfStrings) {
+    private void moveGroupsToMemberOfColumnAndSave(String[] listOfStrings) {
         for (String element : listOfStrings) {
             By xpath = By.xpath(
                     "//select[@id = 'base_UserDetailGroups__fromListField']/option[text() = '" + element + "']");
@@ -175,9 +174,8 @@ public class UserDetailsPage extends CommonNetRevealPage<UserDetailsPage> {
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
 
-    public void assignGroupsToUser(String username) {
-        List<String> userGroups = User.getGroupsList(username);
+    public void assignGroupsToUser(String[] groups) {
         unassignAllGroups();
-        moveGroupsToMemberOfColumnAndSave(userGroups);
+        moveGroupsToMemberOfColumnAndSave(groups);
     }
 }

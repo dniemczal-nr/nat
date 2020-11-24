@@ -12,7 +12,6 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSwiftPage> {
-
     @FindBy(xpath = "//div[contains(@id,\"outerSection\")][contains(@id,\"MessageDetails\")]")
     private WebElement alertDetailsSection;
 
@@ -103,6 +102,9 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
     @FindBy(xpath = "//a[contains(text(),'Confirm Review')]")
     private WebElement confirmReviewButton;
 
+    @FindBy(xpath = "//a[text()='Next']")
+    private WebElement nextButton;
+
     public static AlertDetailsWlmSwiftPage initAlertDetailsWlmSwiftPage() {
         return new AlertDetailsWlmSwiftPage().get();
     }
@@ -176,30 +178,6 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
                 throw new IllegalArgumentException();
         }
         return isVisible;
-    }
-
-    @Override
-    public void openTab(String tabName) {
-        switch (tabName) {
-            case "Notes":
-                waits.waitForElementToBeClickableAndClick(notesTab);
-                break;
-            case "Alert Details":
-                waits.waitForElementToBeClickableAndClick(alertDetailsTab);
-                maximizeSection("Alert Details Section");
-                break;
-            case "Related Alerts":
-                waits.waitForElementToBeClickableAndClick(relatedAlertsTab);
-                maximizeSection("All Matches Section");
-                break;
-            case "Audit Log":
-                waits.waitForElementToBeClickableAndClick(auditLogTab);
-                maximizeSection("All Matches Section");
-                break;
-            default:
-                throw new IllegalArgumentException();
-        }
-        waitForProcessingToFinish();
     }
 
     @Override
@@ -278,10 +256,12 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
         }
     }
 
+    @Override
     public int getNumberOfMatches() {
         return allMatchesTable.findElements(By.tagName("tr")).size();
     }
 
+    @Override
     public void setOutcome(String outcome, String comment) {
         waits.waitForElementToBeClickable(outcomeDropdown);
         utils.selectElementByVisibleText(outcomeDropdown, outcome);
@@ -289,6 +269,12 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
         waits.waitForElementToBeClickableAndClick(outcomeSaveButton);
     }
 
+    @Override
+    public String getCompleteSwiftMessage() {
+        return null;
+    }
+
+    @Override
     public void pickWatchlistEntry(int rowNumber) {
         waits.waitForElementVisibility(allMatchesTable);
         List<WebElement> watchlistEntriesIds = allMatchesTable.findElements(By.xpath("./tr//td"
@@ -310,8 +296,8 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
 
     public boolean areOutcomesInAllMatches(List<String> outcomesList) {
         waits.waitForElementVisibility(allMatchesTable);
-        return allMatchesTable.findElements(By.xpath("//tr//td[@class"
-                + " = \" MATCH_OUTCOME\"]")).stream()
+        return allMatchesTable.findElements(By.xpath("//td[contains(@class,'MATCH_OUTCOME')]"
+                + "[not(contains(@class,'DESC'))]")).stream()
                 .map(WebElement::getText)
                 .map(outcome -> outcome.replace("–", "-").trim())
                 .collect(Collectors.toList())
@@ -328,6 +314,14 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
         try {
             waits.waitForElementVisibility(wlmProcessing, 10);
             waits.waitForElementInvisibility(wlmProcessing);
+        } catch (Exception ignored) {
+        }
+    }
+
+    public void waitForProcessing() {
+        try {
+            waits.waitForElementVisibility(getProcessing(), 10);
+            waits.waitForElementInvisibility(getProcessing());
         } catch (Exception ignored) {
         }
     }
@@ -384,5 +378,42 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
         if (utils.isElementPresent(confirmReviewButton)) {
             confirmReviewButton.click();
         }
+    }
+
+    public String getActionValueFromLatestAuditLogEntry() {
+        waits.waitForElementVisibility(auditLogTable);
+        return auditLogTable.findElement(By.xpath("//tr[contains(@id,'row0')]/td[contains(@class,'Action')]"
+                + "[not(contains(@class,'Date'))]")).getText();
+    }
+
+    public String getFromStatusValueFromLatestAuditLogEntry() {
+        waits.waitForElementVisibility(auditLogTable);
+        return auditLogTable.findElement(By.xpath("//tr[contains(@id,'row0')]/td[contains(@class,'FromStatus')]"))
+                .getText();
+    }
+
+    public String getToStatusValueFromLatestAuditLogEntry() {
+        waits.waitForElementVisibility(auditLogTable);
+        return auditLogTable.findElement(By.xpath("//tr[contains(@id,'row0')]/td[contains(@class,'ToStatus')]"))
+                .getText();
+    }
+
+    public String getReasonValueFromLatestAuditLogEntry() {
+        waits.waitForElementVisibility(auditLogTable);
+        return auditLogTable.findElement(By.xpath("//tr[contains(@id,'row0')]/td[contains(@class,'Reason')]"))
+                .getText();
+    }
+
+    public List<String> getAuditLogComments() {
+        waits.waitForElementVisibility(auditLogTable);
+        List<String> audiLogComments = utils.getListOfWebElementText(
+                auditLogTable.findElements(By.xpath(".//td[contains(@class, 'AuditComment')]")));
+        while (utils.isElementPresent(nextButton)) {
+            nextButton.click();
+            waitForProcessing();
+            audiLogComments.addAll(utils.getListOfWebElementText(
+                    auditLogTable.findElements(By.xpath(".//td[contains(@class, 'AuditComment')]"))));
+        }
+        return audiLogComments;
     }
 }
