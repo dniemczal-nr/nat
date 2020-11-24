@@ -5146,23 +5146,22 @@ public class StepDefs {
         Utils utils = new Utils();
         utils.sortByColumnInOrder("Status", "DESC");
         allAlertsPage.setAllMatchingAlertsStatuses();
-        allAlertsPage.getAllMatchingAlertsStatuses().forEach(row -> assertThat(!row.contains(status)));
+        allAlertsPage.getAllMatchingAlertsStatuses().forEach(row -> assertThat(row).contains(status));
         utils.sortByColumnInOrder("Status", "ASC");
         allAlertsPage.setAllMatchingAlertsStatuses();
-        allAlertsPage.getAllMatchingAlertsStatuses().forEach(row -> assertThat(!row.contains(status)));
+        allAlertsPage.getAllMatchingAlertsStatuses().forEach(row -> assertThat(row).contains(status));
     }
 
-    @Then("^I assert that there are only alerts with \"(.*)\" detection check in Matching Alerts section"
+    @Then("^I assert that there are only alerts with \"(.*)\" check reason in Matching Alerts section"
             + " on All Alerts screen$")
-    public void iAssertThatThereAreOnlyAlertsWithDetectionCheckInMatchingAlertsSectionOnAllAlertsScreen(String reason) {
+    public void iAssertThatThereAreOnlyAlertsWithCheckReasonInMatchingAlertsSectionOnAllAlertsScreen(String reason) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         Utils utils = new Utils();
         utils.sortByColumnInOrder("Check Reason", "DESC");
         allAlertsPage.setAllMatchingAlertsCheckReasons();
-        allAlertsPage.getAllMatchingAlertsCheckReasons().forEach(row -> assertThat(!row.contains(reason)));
-        //error
+        allAlertsPage.getAllMatchingAlertsCheckReasons().forEach(row -> assertThat(row).contains(reason));
         utils.sortByColumnInOrder("Check Reason", "ASC");
         allAlertsPage.setAllMatchingAlertsCheckReasons();
-        allAlertsPage.getAllMatchingAlertsCheckReasons().forEach(row -> assertThat(!row.contains(reason)));
+        allAlertsPage.getAllMatchingAlertsCheckReasons().forEach(row -> assertThat(row).contains(reason));
     }
 }

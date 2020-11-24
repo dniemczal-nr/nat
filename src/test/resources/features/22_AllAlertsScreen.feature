@@ -940,7 +940,7 @@ Feature: 22 All Alerts Screen
       | Type/Sub-Type          | WLM        |
       | Message ID             | <Msg Id>   |
     Then I assert that there are only "<Level>" alerts in Matching Alerts section on All Alerts screen
-    And I assert that there are only alerts with "<Reason>" detection check in Matching Alerts section on All Alerts screen
+    And I assert that there are only alerts with "<Reason>" check reason in Matching Alerts section on All Alerts screen
     When I open the first not locked alert from the search results list on All Alerts screen
     Then I assert that the title of the page contains: "EIM: Alert:"
     And I am on Main Menu
@@ -952,7 +952,7 @@ Feature: 22 All Alerts Screen
       | User Role                    | View                         | Level | Reason | Msg Id |
       | tss l3 sanction investigator | Watch List Manager Sanctions | L3    | sanc   |        |
       | tss l3 fraud investigator    | Watch List Manager Fraud     | L3    | fraud  |        |
-  @EBE000320-3015X
+  @EBE000320-3015
     Examples:
       | User Role                    | View                         | Level | Reason | Msg Id                   |
       | tss l3 sanction investigator | Watch List Manager Sanctions | L3    | sanc   | 3014_3015_loc_matches_dk |

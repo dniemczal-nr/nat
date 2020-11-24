@@ -680,7 +680,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public void setAllMatchingAlertsCheckReasons() {
         utils.waitForTableProcessingToFinish();
-        allMatchingAlertsDetectionChecks = alertsTable.findElements(By.xpath(".//td[contains(@class, 'FIRST_REASON')]"))
+        allMatchingAlertsCheckReasons = alertsTable.findElements(By.xpath(".//td[contains(@class, 'FIRST_REASON')]"))
                 .stream().map(WebElement::getText).collect(Collectors.toList());
     }
 
