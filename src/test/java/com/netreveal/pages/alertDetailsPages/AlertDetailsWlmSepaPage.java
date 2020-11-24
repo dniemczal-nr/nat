@@ -3,6 +3,7 @@ package com.netreveal.pages.alertDetailsPages;
 import com.netreveal.support.Utils;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 
 import java.util.HashMap;
@@ -125,6 +126,9 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
     }
 
     public List<String> getListOfPrimaryKeyActions() {
+        By xpath = By.xpath("(//div[contains(@class, 'collapsibleButtons full')])[1]");
+        Actions action = new Actions(driver);
+        action.moveToElement(driver.findElement(xpath),100,0).perform();
         return primaryKeyActionsSection.findElements(By.xpath(".//span"))
                 .stream().map(WebElement::getText).collect(Collectors.toList());
     }
@@ -436,5 +440,9 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
     private List<WebElement> getParsedFieldsRows() {
         waits.waitForElementVisibility(parsedFieldsTable);
         return parsedFieldsTable.findElements(By.xpath("./tr"));
+    }
+
+    public List<String> getListOfOutcomeDropdownOptions() {
+        return utils.getDropdownOptionsAsStrings(outcomeDropdown);
     }
 }

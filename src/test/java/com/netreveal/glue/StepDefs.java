@@ -5143,4 +5143,29 @@ public class StepDefs {
         cancelledPaymentListEntry = CancelledPaymentListEntry.initCancelledPaymentListEntry();
         assertThat(cancelledPaymentListEntry.getValueFromFieldFromCplEntryInfoSection(fieldCaption)).isEmpty();
     }
+
+    @Then("^I assert that Outcome dropdown contains following options WLM SEPA Alert Details screen:$")
+    public void iAssertThatOutcomeDropdownContainsFollowingOptionsWlmSepaAlertDetailsScreen(DataTable dataTable) {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        List<String> expectedOptions = dataTable.asList(String.class);
+        assertThat(alertDetailsWlmSepaPage.getListOfOutcomeDropdownOptions()).contains(expectedOptions);
+    }
+
+    @Then("^I assert that Key Actions section contains only following key actions on Alert Details screen:$")
+    public void iAssertThatKeyActionsSectionContainsOnlyFollowingKeyActionsOnAlertDetailsScreen(DataTable dataTable) {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        assertThat(alertDetailsWlmSepaPage.getListOfPrimaryKeyActions())
+                .containsExactly(dataTable.asList(String.class));
+    }
+
+    @Then("^I assert that Outcome dropdown does not contain following options WLM SEPA Alert Details screen:$")
+    public void iAssertThatOutcomeDropdownDoesNotContainFollowingOptionsWlmSepaAlertDetailsScreen(DataTable dataTable) {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        List<String> unexpectedOptions = dataTable.asList(String.class);
+        System.out.println("Outcome options:\n");
+        System.out.println(alertDetailsWlmSepaPage.getListOfOutcomeDropdownOptions());
+        System.out.println("Unexpected options:\n");
+        System.out.println(unexpectedOptions);
+        assertThat(alertDetailsWlmSepaPage.getListOfOutcomeDropdownOptions()).containsNoneIn(unexpectedOptions);
+    }
 }
