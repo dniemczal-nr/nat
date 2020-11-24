@@ -6,8 +6,8 @@ public class ReportBuilder {
     private String graphType = "";
     private String measure = "";
     private String series = "";
-    private String xAxis = "";
-    private String yAxis = "";
+    private String dimension = "";
+    private String metric = "";
 
     public void setValues(String field, String value) {
         switch (field) {
@@ -24,10 +24,10 @@ public class ReportBuilder {
                 series = value;
                 break;
             case "X-Axis":
-                xAxis = value;
+                dimension = value;
                 break;
             case "Y-Axis":
-                yAxis = value;
+                metric = value;
                 break;
             case "Measure":
                 measure = value;
@@ -54,11 +54,11 @@ public class ReportBuilder {
     }
 
     public String getXAxis() {
-        return xAxis;
+        return dimension;
     }
 
     public String getYAxis() {
-        return yAxis;
+        return metric;
     }
 
     public String getMeasure() {

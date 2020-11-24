@@ -56,10 +56,10 @@ public class ReportBuilderPage extends CommonNetRevealPage<ReportBuilderPage> {
     private WebElement summaryViewTable;
 
     @FindBy(xpath = "//select[contains(@id, 'DIMENSION')]")
-    private WebElement xAxisDropdown;
+    private WebElement dimensionDropdown;
 
     @FindBy(xpath = "//select[contains(@id, 'METRIC')]")
-    private WebElement yAxisDropdown;
+    private WebElement metricDropdown;
 
     public static ReportBuilderPage initReportBuilderPage() {
         return new ReportBuilderPage().get();
@@ -69,8 +69,8 @@ public class ReportBuilderPage extends CommonNetRevealPage<ReportBuilderPage> {
         waits.waitForElementVisibility(sectionForm);
         utils.selectElementByVisibleText(channelDropdown, reportBuilder.getChannel());
         utils.selectElementByVisibleText(dataSourceDropdown, reportBuilder.getDataSource());
-        utils.selectElementByVisibleText(xAxisDropdown, reportBuilder.getXAxis());
-        utils.selectElementByVisibleText(yAxisDropdown, reportBuilder.getYAxis());
+        utils.selectElementByVisibleText(dimensionDropdown, reportBuilder.getXAxis());
+        utils.selectElementByVisibleText(metricDropdown, reportBuilder.getYAxis());
         utils.selectElementByVisibleText(seriesDropdown, reportBuilder.getSeries());
         if (!reportBuilder.getGraphType().isEmpty()) {
             utils.selectElementByVisibleText(graphType, reportBuilder.getGraphType());
@@ -89,13 +89,13 @@ public class ReportBuilderPage extends CommonNetRevealPage<ReportBuilderPage> {
     }
 
     public List<String> getXAxisOptions() {
-        waits.waitForElementVisibility(xAxisDropdown);
-        return utils.getDropdownOptionsAsStrings(xAxisDropdown, (option) -> !option.isEmpty());
+        waits.waitForElementVisibility(dimensionDropdown);
+        return utils.getDropdownOptionsAsStrings(dimensionDropdown, (option) -> !option.isEmpty());
     }
 
     public List<String> getYAxisOptions() {
-        waits.waitForElementVisibility(yAxisDropdown);
-        return utils.getDropdownOptionsAsStrings(yAxisDropdown, (option) -> !option.isEmpty());
+        waits.waitForElementVisibility(metricDropdown);
+        return utils.getDropdownOptionsAsStrings(metricDropdown, (option) -> !option.isEmpty());
     }
 
     public List<String> getSeriesOptions() {
