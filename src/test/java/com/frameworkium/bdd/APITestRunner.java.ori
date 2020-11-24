@@ -11,7 +11,7 @@ import java.lang.reflect.Method;
 import static com.frameworkium.core.ui.UITestLifecycle.get;
 
 @CucumberOptions(
-        features = {"src/test/resources/features/"},
+        features = {"src/test/resources/features/api"},
         tags = "not @ignore and @api",
         plugin = {
                 "pretty", // pretty console logging
