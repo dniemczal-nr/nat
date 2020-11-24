@@ -927,7 +927,7 @@ Feature: 22 All Alerts Screen
   @Functional
   @NetReveal
   @P2
-  Scenario Outline: 22-24 Verify that All Alerts <View> view displays only active L3 alerts with a match against <Check> checks
+  Scenario Outline: 22-24 Verify that All Alerts <View> view displays only active L3 alerts with a match against <Reason> check reason
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -937,7 +937,6 @@ Feature: 22 All Alerts Screen
       | field                  | value      |
       | Created Between (From) | 01/01/2000 |
       | Data Source            | SWIFT_MX   |
-      | Type/Sub-Type          | WLM        |
       | Message ID             | <Msg Id>   |
     Then I assert that there are only "<Level>" alerts in Matching Alerts section on All Alerts screen
     And I assert that there are only alerts with "<Reason>" check reason in Matching Alerts section on All Alerts screen
@@ -950,12 +949,12 @@ Feature: 22 All Alerts Screen
   @EBE000320-3015Regression
     Examples:
       | User Role                    | View                         | Level | Reason | Msg Id |
-      | tss l3 sanction investigator | Watch List Manager Sanctions | L3    | sanc   |        |
-      | tss l3 fraud investigator    | Watch List Manager Fraud     | L3    | fraud  |        |
+      | qa_l3_sanctions_investigator | Watch List Manager Sanctions | L3    | sanc   |        |
+      | qa_l3_fraud_investigator     | Watch List Manager Fraud     | L3    | fraud  |        |
   @EBE000320-3015
     Examples:
-      | User Role                    | View                         | Level | Reason | Msg Id                   |
-      | tss l3 sanction investigator | Watch List Manager Sanctions | L3    | sanc   | 3014_3015_loc_matches_dk |
+      | User Role                             | View                         | Level | Reason | Msg Id                   |
+      | tss l3 sanction investigator dk group | Watch List Manager Sanctions | L3    | sanc   | 3014_3015_loc_matches_dk |
 
   @ignore
   @22-25
@@ -987,33 +986,33 @@ Feature: 22 All Alerts Screen
   @EBE000320-1628
     Examples:
       | User Role                    | Status                  | Check     | View                         |
-      | tss l3 sanction investigator | L3 Awaiting Advice      | Sanctions | Watch List Manager Sanctions |
-      | tss l3 sanction investigator | L3 Advice Received      | Sanctions | Watch List Manager Sanctions |
-      | tss l3 sanction investigator | L3 Awaiting Information | Sanctions | Watch List Manager Sanctions |
-      | tss l3 sanction investigator | L3 Information Received | Sanctions | Watch List Manager Sanctions |
-      | tss l3 sanction investigator | L3 Pending              | Sanctions | Watch List Manager Sanctions |
-      | tss l3 sanction investigator | L3 Review Requested     | Sanctions | Watch List Manager Sanctions |
+      | qa_l3_sanctions_investigator | L3 Awaiting Advice      | Sanctions | Watch List Manager Sanctions |
+      | qa_l3_sanctions_investigator | L3 Advice Received      | Sanctions | Watch List Manager Sanctions |
+      | qa_l3_sanctions_investigator | L3 Awaiting Information | Sanctions | Watch List Manager Sanctions |
+      | qa_l3_sanctions_investigator | L3 Information Received | Sanctions | Watch List Manager Sanctions |
+      | qa_l3_sanctions_investigator | L3 Pending              | Sanctions | Watch List Manager Sanctions |
+      | qa_l3_sanctions_investigator | L3 Review Requested     | Sanctions | Watch List Manager Sanctions |
 
-      | tss l3 fraud investigator    | L3 Awaiting Advice      | Fraud     | Watch List Manager Fraud     |
-      | tss l3 fraud investigator    | L3 Advice Received      | Fraud     | Watch List Manager Fraud     |
-      | tss l3 fraud investigator    | L3 Awaiting Information | Fraud     | Watch List Manager Fraud     |
-      | tss l3 fraud investigator    | L3 Information Received | Fraud     | Watch List Manager Fraud     |
-      | tss l3 fraud investigator    | L3 Pending              | Fraud     | Watch List Manager Fraud     |
-      | tss l3 fraud investigator    | L3 Review Requested     | Fraud     | Watch List Manager Fraud     |
+      | qa_l3_fraud_investigator     | L3 Awaiting Advice      | Fraud     | Watch List Manager Fraud     |
+      | qa_l3_fraud_investigator     | L3 Advice Received      | Fraud     | Watch List Manager Fraud     |
+      | qa_l3_fraud_investigator     | L3 Awaiting Information | Fraud     | Watch List Manager Fraud     |
+      | qa_l3_fraud_investigator     | L3 Information Received | Fraud     | Watch List Manager Fraud     |
+      | qa_l3_fraud_investigator     | L3 Pending              | Fraud     | Watch List Manager Fraud     |
+      | qa_l3_fraud_investigator     | L3 Review Requested     | Fraud     | Watch List Manager Fraud     |
 
-      | tss l3 sanction investigator | L3 Awaiting Advice      | Sanctions | Watch List Manager           |
-      | tss l3 sanction investigator | L3 Advice Received      | Sanctions | Watch List Manager           |
-      | tss l3 sanction investigator | L3 Awaiting Information | Sanctions | Watch List Manager           |
-      | tss l3 sanction investigator | L3 Information Received | Sanctions | Watch List Manager           |
-      | tss l3 sanction investigator | L3 Pending              | Sanctions | Watch List Manager           |
-      | tss l3 sanction investigator | L3 Review Requested     | Sanctions | Watch List Manager           |
+      | qa_l3_sanctions_investigator | L3 Awaiting Advice      | Sanctions | Watch List Manager           |
+      | qa_l3_sanctions_investigator | L3 Advice Received      | Sanctions | Watch List Manager           |
+      | qa_l3_sanctions_investigator | L3 Awaiting Information | Sanctions | Watch List Manager           |
+      | qa_l3_sanctions_investigator | L3 Information Received | Sanctions | Watch List Manager           |
+      | qa_l3_sanctions_investigator | L3 Pending              | Sanctions | Watch List Manager           |
+      | qa_l3_sanctions_investigator | L3 Review Requested     | Sanctions | Watch List Manager           |
 
-      | tss l3 fraud investigator    | L3 Awaiting Advice      | Fraud     | Watch List Manager           |
-      | tss l3 fraud investigator    | L3 Advice Received      | Fraud     | Watch List Manager           |
-      | tss l3 fraud investigator    | L3 Awaiting Information | Fraud     | Watch List Manager           |
-      | tss l3 fraud investigator    | L3 Information Received | Fraud     | Watch List Manager           |
-      | tss l3 fraud investigator    | L3 Pending              | Fraud     | Watch List Manager           |
-      | tss l3 fraud investigator    | L3 Review Requested     | Fraud     | Watch List Manager           |
+      | qa_l3_fraud_investigator     | L3 Awaiting Advice      | Fraud     | Watch List Manager           |
+      | qa_l3_fraud_investigator     | L3 Advice Received      | Fraud     | Watch List Manager           |
+      | qa_l3_fraud_investigator     | L3 Awaiting Information | Fraud     | Watch List Manager           |
+      | qa_l3_fraud_investigator     | L3 Information Received | Fraud     | Watch List Manager           |
+      | qa_l3_fraud_investigator     | L3 Pending              | Fraud     | Watch List Manager           |
+      | qa_l3_fraud_investigator     | L3 Review Requested     | Fraud     | Watch List Manager           |
 
   @ignore
   @22-26
@@ -1044,8 +1043,8 @@ Feature: 22 All Alerts Screen
   @EBE000320-3015Regression
     Examples:
       | User Role                    | View                         |
-      | tss l3 sanction investigator | Watch List Manager Sanctions |
-      | tss l3 fraud investigator    | Watch List Manager Fraud     |
+      | qa_l3_sanctions_investigator | Watch List Manager Sanctions |
+      | qa_l3_fraud_investigator     | Watch List Manager Fraud     |
 
   @ignore
   @22-27
