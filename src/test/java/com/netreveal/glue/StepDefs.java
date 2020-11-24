@@ -5,6 +5,8 @@ import com.netreveal.pages.Other.CaseAuditLogPage;
 import com.netreveal.pages.alertDetailsPages.*;
 import com.netreveal.pages.caseDetailsPages.CaseDetailsAmlPage;
 import com.netreveal.pages.caseDetailsPages.CaseDetailsPage;
+import com.netreveal.pages.historicalAlertPages.*;
+import com.netreveal.pages.historicalCasePages.*;
 import com.netreveal.pages.menuItems.administration.*;
 import com.netreveal.pages.menuItems.backOffice.AccountsPage;
 import com.netreveal.pages.menuItems.backOffice.CounterpartiesPage;
@@ -67,6 +69,7 @@ public class StepDefs {
     private AllAlertsPage allAlertsPage;
     private AllCasesPage allCasesPage;
     private AllDisclosuresPage allDisclosuresPage;
+    private AllHistoricalAmlAlertsPage allHistoricalAmlAlertsPage;
     private AllMinorGroupsPage allMinorGroupsPage;
     private AllScreeningBatchesPage allScreeningBatchesPage;
     private AmlScenarioManagerPage amlScenarioManagerPage;
@@ -116,6 +119,10 @@ public class StepDefs {
     private FreeTextSearchPage freeTextSearchPage;
     private GroupDetailsPage groupDetailsPage;
     private GroupsPage groupsPage;
+    private HistoricalAmlAlertDetailsPage historicalAmlAlertDetailsPage;
+    private HistoricalAmlAlertEntitiesPage historicalAmlAlertEntitiesPage;
+    private HistoricalAmlCaseDetailsPage historicalAmlCaseDetailsPage;
+    private HistoricalAmlCaseEntitiesPage historicalAmlCaseEntitiesPage;
     private HomePage homePage;
     private InboxPage inboxPage;
     private LockManagerPage lockManagerPage;
@@ -5142,5 +5149,70 @@ public class StepDefs {
     public void iAssertThatFieldIsEmptyOnCancelledPaymentListEntryScreen(String fieldCaption) {
         cancelledPaymentListEntry = CancelledPaymentListEntry.initCancelledPaymentListEntry();
         assertThat(cancelledPaymentListEntry.getValueFromFieldFromCplEntryInfoSection(fieldCaption)).isEmpty();
+    }
+
+    @When("^I provide and submit a search criteria on the All Historical AML Alerts screen:$")
+    public void iProvideAndSubmitASearchCriteriaOnTheAllHistoricalAmlAlertsScreen(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setAllHistoricalAmlAlerts(list);
+        allHistoricalAmlAlertsPage = AllHistoricalAmlAlertsPage.initAllHistoricalAmlAlertsPage();
+        allHistoricalAmlAlertsPage.fillInSearchFields(simpleSupport.getAllHistoricalAmlAlerts());
+        allHistoricalAmlAlertsPage.clickOnSearch();
+    }
+
+    @When("^I open the first alert from the search results list on the All Historical AML Alerts screen$")
+    public void iOpenTheFirstAlertFromTheSearchResultsListOnTheAllHistoricalAmlAlertsScreen() {
+        allHistoricalAmlAlertsPage = AllHistoricalAmlAlertsPage.initAllHistoricalAmlAlertsPage();
+        allHistoricalAmlAlertsPage.clickOnAlertIdInFirstRow();
+    }
+
+    @When("^I open a case linked to the first alert from the search results list"
+            + " on the All Historical AML Alerts screen$")
+    public void iOpenACaseLinkedToTheFirstAlertFromTheSearchResultsListOnTheAllHistoricalAmlAlertsScreen() {
+        allHistoricalAmlAlertsPage = AllHistoricalAmlAlertsPage.initAllHistoricalAmlAlertsPage();
+        allHistoricalAmlAlertsPage.clickOnCaseNameInFirstRow();
+    }
+
+    @When("^I go to the \"(.*)\" screen from the Historical AML Alert Details screen$")
+    public void iGoToTheScreenFromTheHistoricalAmlAlertDetailsScreen(String buttonName) {
+        historicalAmlAlertDetailsPage = HistoricalAmlAlertDetailsPage.initHistoricalAmlAlertDetailsPage();
+        historicalAmlAlertDetailsPage.goToScreenFromAssembleAndViewAlertInformationSection(buttonName);
+    }
+
+    @When("^I go to the \"(.*)\" screen from the Historical AML Case Details screen$")
+    public void iGoToTheScreenFromTheHistoricalAmlCaseDetailsScreen(String buttonName) {
+        historicalAmlCaseDetailsPage = HistoricalAmlCaseDetailsPage.initHistoricalAmlCaseDetailsPage();
+        historicalAmlCaseDetailsPage.goToScreenFromAssembleAndViewCaseInformationSection(buttonName);
+    }
+
+    @When("^I open the \"(.*)\" tab on the Historical AML Alert Entities screen$")
+    public void iOpenTheTabOnTheHistoricalAmlAlertEntitiesScreen(String tabName) {
+        historicalAmlAlertEntitiesPage = HistoricalAmlAlertEntitiesPage.initHistoricalAmlAlertEntitiesPage();
+        historicalAmlAlertEntitiesPage.openTab(tabName);
+    }
+
+    @When("^I open the \"(.*)\" tab on the Historical AML Case Entities screen$")
+    public void iOpenTheTabOnTheHistoricalAmlCaseEntitiesScreen(String tabName) {
+        historicalAmlCaseEntitiesPage = HistoricalAmlCaseEntitiesPage.initHistoricalAmlCaseEntitiesPage();
+        historicalAmlCaseEntitiesPage.openTab(tabName);
+    }
+
+    @Then("^I assert that only the following columns are present in the alerts table"
+            + " on the Historical AML Alert Entities screen:$")
+    public void iAssertThatOnlyTheFollowingColumnsArePresentInTheAlertsTableOnTheHistoricalAmlAlertEntitiesScreen(
+            DataTable dataTable) {
+        List<String> columns = dataTable.asList(String.class);
+        historicalAmlAlertEntitiesPage = HistoricalAmlAlertEntitiesPage.initHistoricalAmlAlertEntitiesPage();
+        assertThat(historicalAmlAlertEntitiesPage.getColumnNamesFromAlertsTable()).containsExactlyElementsIn(columns);
+    }
+
+    @Then("^I assert that only the following columns are present in the alerts table"
+            + " on the Historical AML Case Entities screen:$")
+    public void iAssertThatOnlyTheFollowingColumnsArePresentInTheAlertsTableOnTheHistoricalAmlCaseEntitiesScreen(
+            DataTable dataTable) {
+        List<String> columns = dataTable.asList(String.class);
+        historicalAmlCaseEntitiesPage = HistoricalAmlCaseEntitiesPage.initHistoricalAmlCaseEntitiesPage();
+        assertThat(historicalAmlCaseEntitiesPage.getColumnNamesFromAlertsTable()).containsExactlyElementsIn(columns);
     }
 }
