@@ -1,7 +1,6 @@
 package com.netreveal.pages.menuItems.watchlistManager;
 
 import com.netreveal.pages.CommonNetRevealPage;
-import com.netreveal.support.Utils;
 import com.netreveal.support.pages.StandardListRow;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
@@ -74,7 +73,7 @@ public class StandardListsPage extends CommonNetRevealPage<StandardListsPage> {
 
     public List<String> getRemarks() {
         waits.waitForElementVisibility(listDataTableBody);
-        return Utils.getMapsFromTable(listDataTableBody, listDataTableHead).stream()
+        return utils.getMapsFromTable(listDataTableBody, listDataTableHead).stream()
                 .map(row -> row.get("REMARKS"))
                 .collect(Collectors.toList());
     }
@@ -115,7 +114,7 @@ public class StandardListsPage extends CommonNetRevealPage<StandardListsPage> {
 
     public List<String> getAllCountryNames() {
         waits.waitForElementVisibility(listDataTableBody);
-        List<Map<String, String>> dataTableData = new LinkedList<>(Utils.getMapsFromTable(
+        List<Map<String, String>> dataTableData = new LinkedList<>(utils.getMapsFromTable(
                 listDataTableBody, listDataTableHead));
         while (utils.isElementPresent(goToNextPageButton)) {
             goToNextPageButton.click();
@@ -123,7 +122,7 @@ public class StandardListsPage extends CommonNetRevealPage<StandardListsPage> {
             waits.waitForElementVisibility(listDataTableBody);
             waits.waitForElementVisibility(By.xpath("//div[contains(@id, 'ListData_StdList') "
                     + "and @style ='opacity: 1;']"));
-            dataTableData.addAll(Utils.getMapsFromTable(listDataTableBody, listDataTableHead));
+            dataTableData.addAll(utils.getMapsFromTable(listDataTableBody, listDataTableHead));
         }
         return dataTableData.stream().map(row -> row.get("COUNTRY_NAME")).collect(Collectors.toList());
     }

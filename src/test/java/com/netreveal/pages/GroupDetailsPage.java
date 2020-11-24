@@ -1,6 +1,5 @@
 package com.netreveal.pages;
 
-import com.netreveal.support.Utils;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.FindBys;
@@ -98,7 +97,7 @@ public class GroupDetailsPage extends CommonNetRevealPage<GroupDetailsPage> {
 
     public List<Map<String, String>> getCommonRowsInRolesTable(List<Map<String, String>> expected) {
         waits.waitForElementVisibility(rolesTableBody);
-        List<Map<String, String>> matchesTable = Utils.getMapsFromTable(rolesTableBody, rolesTableHeadRow);
+        List<Map<String, String>> matchesTable = utils.getMapsFromTable(rolesTableBody, rolesTableHeadRow);
         return utils.getCommonRowsFromTwoMapLists(matchesTable, expected);
     }
 }

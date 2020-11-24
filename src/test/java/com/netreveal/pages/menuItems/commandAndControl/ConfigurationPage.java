@@ -9,8 +9,6 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 
-import static com.netreveal.support.Utils.getMapsFromTable;
-
 public class ConfigurationPage extends CommonNetRevealPage<ConfigurationPage> {
 
     @FindBy(xpath = "//span[contains(@id, \"channel_add_button\")]")
@@ -42,7 +40,7 @@ public class ConfigurationPage extends CommonNetRevealPage<ConfigurationPage> {
 
     public List<Map<String, String>> getCommonRowsInDataSourcesTable(List<Map<String, String>> expected) {
         waits.waitForElementVisibility(dataSourcesTableBody);
-        List<Map<String, String>> table = getMapsFromTable(dataSourcesTableBody, dataSourcesTableHead);
+        List<Map<String, String>> table = utils.getMapsFromTable(dataSourcesTableBody, dataSourcesTableHead);
         return utils.getCommonRowsFromTwoMapLists(table, expected);
     }
 

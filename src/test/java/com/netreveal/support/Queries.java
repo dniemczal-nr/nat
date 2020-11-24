@@ -3,8 +3,6 @@ package com.netreveal.support;
 import java.sql.*;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
 import static org.awaitility.Awaitility.await;
 
@@ -786,52 +784,5 @@ public class Queries {
             }
         }
         return rows > 0;
-    }
-
-    public static List<Map<String, String>> getReportMaps(Map<String, String> parameters) throws SQLException {
-        String strSelect = getReportQuery(parameters);
-        System.out.println(strSelect);
-        List<Map<String, String>> result;
-        try (Connection connection = DatabaseConnection.getConnection()) {
-            Statement stmt = connection.createStatement();
-            ResultSet resultSet = stmt.executeQuery(strSelect);
-            result = resultSetToMaps(resultSet);
-        }
-        for (Map<String, String> row : result) {
-            if (row.get("ORIGIN") != null) {
-                row.put("ORIGIN", row.get("ORIGIN").replaceFirst(".*\\.origin\\.", "").replace("."," "));
-            }
-        }
-        return result;
-    }
-
-    private static String getReportQuery(Map<String, String> parameters) {
-        String yAxis;
-        String select;
-        String joinedGroupBy;
-        if (!parameters.get("Measure").isEmpty()) {
-            yAxis = parameters.get("Measure") + "(" + parameters.get("Y-Axis column name") + ") AS MEASURE";
-            joinedGroupBy = Stream.of(parameters.get("X-Axis column name"), parameters.get("Series"))
-                    .filter(s -> s != null && !s.isEmpty())
-                    .map(s -> s.replace(" ", "_"))
-                    .collect(Collectors.joining(", "));
-        } else {
-            yAxis = parameters.get("Y-Axis column name");
-            joinedGroupBy = Stream.of(yAxis, parameters.get("X-Axis column name"), parameters.get("Series"))
-                    .filter(s -> s != null && !s.isEmpty())
-                    .map(s -> s.replace(" ", "_"))
-                    .collect(Collectors.joining(", "));
-        }
-        String joinedSelect = Stream.of(yAxis, parameters.get("X-Axis column name").replace(" ", "_"),
-                parameters.get("Series").replace(" ", "_"))
-                .filter(s -> s != null && !s.isEmpty())
-                .collect(Collectors.joining(", "));
-        select = "SELECT " + joinedSelect + "\n"
-                + " FROM " + parameters.get("View") + "\n";
-        if (!joinedGroupBy.isEmpty()) {
-            select += " GROUP BY " + joinedGroupBy;
-        }
-        System.out.println(select);
-        return select;
     }
 }

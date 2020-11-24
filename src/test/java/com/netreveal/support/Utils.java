@@ -57,7 +57,7 @@ public class Utils extends BasePage<Utils> {
         return String.format("('%s')", String.join("','", list));
     }
 
-    public static List<Map<String, String>> getMapsFromTable(WebElement table, WebElement tableHead) {
+    public List<Map<String, String>> getMapsFromTable(WebElement table, WebElement tableHead) {
         List<Map<String, String>> rows = new LinkedList<>();
         List<String> columnNames = getColumnNamesFromTable(tableHead);
         for (WebElement tableRow : table.findElements(By.tagName("tr"))) {
@@ -69,7 +69,7 @@ public class Utils extends BasePage<Utils> {
         return rows;
     }
 
-    public static List<String> getColumnNamesFromTable(WebElement table) {
+    public List<String> getColumnNamesFromTable(WebElement table) {
         return table.findElements(By.tagName("th")).stream().map(head -> {
             if (head.getText().isEmpty()) {
                 return head.getAttribute("class").trim();
@@ -79,7 +79,7 @@ public class Utils extends BasePage<Utils> {
         }).collect(Collectors.toList());
     }
 
-    private static HashMap<String, String> getRow(List<String> columnNames, WebElement tableRow) {
+    private HashMap<String, String> getRow(List<String> columnNames, WebElement tableRow) {
         int columnIndex = 0;
         HashMap<String, String> row = new HashMap<>();
         try {

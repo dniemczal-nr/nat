@@ -27,6 +27,7 @@ import com.netreveal.pages.workflowsRelatedPages.EimDeclineDisclosurePage;
 import com.netreveal.pages.workflowsRelatedPages.EimSubmitDisclosureForReworkPage;
 import com.netreveal.support.*;
 import com.netreveal.support.pages.MatchExclusionRuleSet;
+import com.netreveal.support.pages.ReportBuilder;
 import com.netreveal.support.pages.User;
 import cucumber.api.DataTable;
 import cucumber.api.java.en.Given;
@@ -3202,7 +3203,7 @@ public class StepDefs {
     public void iSeeAMatchInAllMatchesSectionWithCheckNameThatMatchDataColumnContainsOnAlertDetailsScreen(
             String checkName, String match) {
         AlertDetailsWlmSwiftPage alertDetails = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
-        List<Map<String, String>> data = Utils.getMapsFromTable(alertDetails.getAllMatchesTable(),
+        List<Map<String, String>> data = new Utils().getMapsFromTable(alertDetails.getAllMatchesTable(),
                 alertDetails.getAllMatchesTableHead());
         boolean anyMatch = data.stream().anyMatch(row -> row.get("Match Data").contains(match)
                 && row.get("Check Name").equals(checkName));
@@ -3214,7 +3215,7 @@ public class StepDefs {
     public void iSeeAMatchInAllMatchesSectionWithCheckNameThatMatchExclusionColumnEqualsOnAlertDetailsScreen(
             String checkName, String matchExclusion) {
         AlertDetailsWlmSwiftPage alertDetails = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
-        List<Map<String, String>> data = Utils.getMapsFromTable(alertDetails.getAllMatchesTable(),
+        List<Map<String, String>> data = new Utils().getMapsFromTable(alertDetails.getAllMatchesTable(),
                 alertDetails.getAllMatchesTableHead());
         boolean anyMatch = data.stream().anyMatch(row -> row.get("Match Exclusions").equals(matchExclusion)
                 && row.get("Check Name").equals(checkName));
@@ -3237,7 +3238,7 @@ public class StepDefs {
     public void iDontSeeAMatchInAllMatchesSectionWithCheckNameThatMatchDataColumnContainsOnAlertDetailsScreen(
             String checkName, String matchData) {
         AlertDetailsWlmSwiftPage alertDetails = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
-        List<Map<String, String>> data = Utils.getMapsFromTable(alertDetails.getAllMatchesTable(),
+        List<Map<String, String>> data = new Utils().getMapsFromTable(alertDetails.getAllMatchesTable(),
                 alertDetails.getAllMatchesTableHead());
         boolean noneMatch = data.stream().noneMatch(row -> row.get("Match Data").equals(matchData)
                 && row.get("Check Name").equals(checkName));
@@ -4089,7 +4090,7 @@ public class StepDefs {
 
     @When("^I provide and save following criteria on Report Builder screen:$")
     public void iProvideAndSaveFollowingCriteriaOnReportBuilderScreen(DataTable dataTable) {
-        SimpleSupport simpleSupport = new SimpleSupport();
+        simpleSupport = new SimpleSupport();
         simpleSupport.setReportBuilder(dataTable.asMaps(String.class, String.class));
         reportBuilderPage = ReportBuilderPage.initReportBuilderPage();
         reportBuilderPage.fillCurrentReportForm(simpleSupport.getReportBuilder());
@@ -4105,7 +4106,7 @@ public class StepDefs {
 
     @When("^I provide and submit a search criteria on Report Builder saved reports screen:$")
     public void iProvideAndSubmitASearchCriteriaOnReportBuilderSavedReportsScreen(DataTable dataTable) {
-        SimpleSupport simpleSupport = new SimpleSupport();
+        simpleSupport = new SimpleSupport();
         simpleSupport.setReportBuilder(dataTable.asMaps(String.class, String.class));
         reportBuilderPage = ReportBuilderPage.initReportBuilderPage();
         reportBuilderPage.fillSavedReportsForm(simpleSupport.getReportBuilder());
@@ -4141,9 +4142,22 @@ public class StepDefs {
     }
 
     @Then("^I assert that Summary View table contains correct data on Report Builder screen$")
-    public void iAssertThatSummaryViewTableContainsCorrectDataOnReportBuilderScreen(DataTable dataTable)
-            throws Exception {
-        List<Map<String,String>> dbData = Queries.getReportMaps(dataTable.asMap(String.class, String.class));
-        reportBuilderPage.isSummaryViewTableContainingCorrectData(dbData);
+    public void iAssertThatSummaryViewTableContainsCorrectDataOnReportBuilderScreen() {
+        reportBuilderPage = ReportBuilderPage.initReportBuilderPage();
+        SoftAssert sa = new SoftAssert();
+        sa.assertTrue(reportBuilderPage.isTextInHeader("Total"), "There is no 'Total' in header");
+        sa.assertTrue(reportBuilderPage.isTextInRow("Total"), "There is no 'Total' row");
+        sa.assertTrue(reportBuilderPage.isHeaderFilledWithValue(), "There is only 'Total' row in the header");
+        ReportBuilder rb = simpleSupport.getReportBuilder();
+        if (!rb.getXAxis().isEmpty()) {
+            sa.assertFalse(reportBuilderPage.isThereEmptyFieldInTotalRow(), "There is empty field in 'Total' row");
+            sa.assertTrue(reportBuilderPage.getFirstHeaderText().contains(rb.getXAxis()),
+                    String.format("First header row doesn't contain %s", rb.getXAxis()));
+        }
+        if (!rb.getSeries().isEmpty()) {
+            sa.assertTrue(reportBuilderPage.isTextInHeader(rb.getSeries()),
+                    String.format("There is no '%s' in header", rb.getSeries()));
+        }
+        sa.assertAll();
     }
 }
