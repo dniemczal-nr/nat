@@ -5010,24 +5010,23 @@ Feature: 20 Alert Details Screen
       | TEST2547#2 | Remittance Information Unstructured against Global Sanctions Aircraft MSN, Remittance Information Unstructured against Global Sanctions Aircraft MSN                                                                      | remittance_information_unstructured = 031abcd 22670abcd Concatenated Free Text Match >= 95% 031, remittance_information_unstructured = 031abcd 22670abcd Concatenated Free Text Match >= 95% 22670                                                                                                                                         |
 
   @ignore
+  @20-90
   @P2
   @WLM
   @Sepa
   @Screens
   @Positive
-  @EBE000320-3014
-  Scenario Outline: Verify that user with <User Role> role is able to confirm review for SEPA alert with only location sanction matches
-    Given There is an alert with "L3 Review Requested" status present in the database
+  Scenario Outline: 20-90 Verify that user with <User Role> role is able to confirm review for all matches
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I switch All Alerts screen view to "Watch List Manager Sanctions"
+    And I switch All Alerts screen view to "<View>"
     And I provide and submit a search criteria on All Alerts screen:
       | field           | value                  |
       | Alert Source    | Real Time              |
       | Type/Sub-Type   | Filtering Transactions |
       | Active/Inactive | Active                 |
-      | Status          | L3 Review Requested    |
+      | Status          | <Alert Status>         |
       | Message ID      | <Msg Id>               |
     Then I assert that I see at least one alert in Matching Alerts section on All Alerts screen
     When I open the first not locked alert from the search results list on All Alerts screen
@@ -5035,8 +5034,12 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
+  @EBE000320-3014
     Examples:
-      | User Role                             | Msg Id                   |
-      | tss l3 sanction investigator dk group | 3014_3015_loc_matches_dk |
-
-
+      | User Role                    | View                         | Alert Status        | Msg Id                   |
+      | qa_l3_sanctions_investigator | Watch List Manager Sanctions | L3 Review Requested | 3014_3015_loc_matches_dk |
+  @EBE000320-3014Regression
+    Examples:
+      | User Role                    | View                         | Alert Status        | Msg Id                 |
+      | qa_l3_sanctions_investigator | Watch List Manager Sanctions | L3 Review Requested | 3014_no_loc_matches_dk |
+      | qa_l3_fraud_investigator     | Watch List Manager Fraud     | L3 Review Requested | 3014_fraud_matches_dk  |

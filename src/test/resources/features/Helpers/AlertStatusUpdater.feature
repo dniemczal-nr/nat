@@ -36,9 +36,10 @@ Feature: Alert Status Changer
     And I log out
 
     Examples:
-      | User Role                      | Status before | Msg Id                   |
+      | User Role                       | Status before | Msg Id                   |
       | tss sepa all level investigator | L1 New        | 3014_3015_loc_matches_dk |
-      | tss sepa all level investigator | L1 New        | 3014_3015_loc_matches_dk |
+      | tss sepa all level investigator | L1 New        | 3014_no_loc_matches_dk   |
+      | tss sepa all level investigator | L1 New        | 3014_fraud_matches_dk    |
 
 #mvn clean verify -Dtags="@L3PendingToL3ReviewRequested" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.23 -Dheadless=true
   @L3PendingToL3ReviewRequested
@@ -63,6 +64,7 @@ Feature: Alert Status Changer
     And I log out
 
     Examples:
-      | User Role                      | Status before | Msg Id                   | Outcome |
-      | tss sepa all level investigator| L3 Pending    | 3014_3015_loc_matches_dk | Cancel  |
+      | User Role                       | Status before | Msg Id                   | Outcome |
       | tss sepa all level investigator | L3 Pending    | 3014_3015_loc_matches_dk | Cancel  |
+      | tss sepa all level investigator | L3 Pending    | 3014_no_loc_matches_dk   | Cancel  |
+      | tss sepa all level investigator | L3 Pending    | 3014_fraud_matches_dk    | Cancel  |

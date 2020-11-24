@@ -953,8 +953,8 @@ Feature: 22 All Alerts Screen
       | qa_l3_fraud_investigator     | Watch List Manager Fraud     | L3    | fraud  |        |
   @EBE000320-3015
     Examples:
-      | User Role                             | View                         | Level | Reason | Msg Id                   |
-      | tss l3 sanction investigator dk group | Watch List Manager Sanctions | L3    | sanc   | 3014_3015_loc_matches_dk |
+      | User Role                    | View                         | Level | Reason | Msg Id                   |
+      | qa_l3_sanctions_investigator | Watch List Manager Sanctions | L3    | sanc   | 3014_3015_loc_matches_dk |
 
   @ignore
   @22-25

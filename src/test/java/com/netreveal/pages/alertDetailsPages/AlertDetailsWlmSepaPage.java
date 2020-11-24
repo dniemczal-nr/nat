@@ -360,8 +360,11 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
     }
 
     public void confirmReviewForAllMatches() {
-        waits.waitForElementVisibility(allMatchesTable);
-        allMatchesTable.findElements(By.xpath(".//a[contains(text(),'Confirm Review')]")).forEach(WebElement::click);
+        waits.waitForElementVisibility(allMatchesTableBody);
+        while (!allMatchesTable.findElements(By.xpath(".//a[contains(text(),'Confirm Review')]")).isEmpty()) {
+            allMatchesTable.findElement(By.linkText("Confirm Review")).click();
+            utils.waitForTableProcessingToFinish();
+        }
     }
 
     public String getKeyActionsSectionHeader() {
