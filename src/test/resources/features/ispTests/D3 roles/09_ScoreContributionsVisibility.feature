@@ -19,11 +19,11 @@ Feature: D3 - 09 - Visibility Of Score Contributions Tab
       | Customer ID | PROPID1REFID |
     And I select the first available Customer on Customers Page
     And I navigate to "CDD Risk" tab on Customer Details Page
+    And I make sure that the sort is ascending by name in CDD Risk tab on Customer Details Page
     Then I assert that Score Contributions tab is displayed correctly on Customer Details Page
 
     Examples:
       | user                             |
       | kyc fi l1 analyst                |
       | kyc fi competence center manager |
-      | organizzazione                   |
       | kyc fi qa team                   |

@@ -188,7 +188,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'CustCurrentMonitors')]")
     private WebElement customersCurrentMonitorsSection;
 
-    @FindBy(xpath = "//span[contains(@id,'ChangeRisk_210')]")
+    @FindBy(xpath = "//span[contains(@id,'ChangeRisk')]")
     private WebElement changeRiskButton;
 
     @FindBy(xpath = "//select[contains(@name,'NEW_ASSIGNED_RISK_LEVEL_ID')]")
@@ -253,6 +253,15 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
 
     @FindBy(xpath = "//div/div[contains(@id,'AssocInfo_TreeView')]")
     private WebElement associatedInformationTreeView;
+
+    @FindBy(xpath = "//img[contains(@alt,'View Full Details')]")
+    private WebElement viewFullDetailsButton;
+
+    @FindBy(xpath = "//a[contains(@id,'CDDScoreContributionList')]/img[contains(@alt,'Ascending')]")
+    private WebElement sortingByNameAscendingArrow;
+
+    @FindBy(xpath = "//a[contains(@id,'CDDScoreContributionList')][contains(text(),'Check Name')]")
+    private WebElement checkNameHeadline;
 
     public void accessAssociatedInformationTab() {
         waits.waitForElementToBeClickableAndClick(associatedInformationTab);
@@ -703,7 +712,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         Integer counter = 0;
         for (int i = 1; i < 66; i++) {
             String path = "//td[contains(@class,'FI_QUESTION')][contains(text(),'R"
-                    + printNumberWithZerosIfIsOneDigit(i) + "')]";
+                    + printNumberWithZerosIfIsOneDigit(i) + "')][contains(text(),\"" + printQuestionText(i) + "\")]";
             if (!utils.isElementPresent(noRecordsFound)) {
                 waits.waitForElementVisibility(fiQuestionnaireTableFirstRow);
             }
@@ -725,6 +734,225 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
             stringNumber = String.valueOf(number);
         }
         return stringNumber;
+    }
+
+    private String printQuestionText(int number) {
+        String questionText = "";
+        switch (number) {
+            case 1:
+                questionText = "Money Transfer Risk";
+                break;
+            case 2:
+                questionText = "Money transfer without the Policy AML and CTF Risk";
+                break;
+            case 3:
+                questionText = "Customer Fiduciaria Risk";
+                break;
+            case 4:
+                questionText = "Customer Trust Risk";
+                break;
+            case 5:
+                questionText = "The customer is residing in a high risk country with a reference to AML rules";
+                break;
+            case 6:
+                questionText = "Shell bank Risk";
+                break;
+            case 7:
+                questionText = "Foreign financial or credit intermediary not subject to the Supervisory Authority"
+                        + " authorization Risk of the country";
+                break;
+            case 8:
+                questionText = "Unlicensed or unregulated change company or money transfer agent Risk";
+                break;
+            case 9:
+                questionText = "Virtual currency exchange Risk";
+                break;
+            case 10:
+                questionText = "Sector of Activity Risk";
+                break;
+            case 11:
+                questionText = "UBO Sector of Activity Risk";
+                break;
+            case 12:
+                questionText = "Unwilling to provide necessary paperwork or providing incorrect information Risk";
+                break;
+            case 13:
+                questionText = "PEPs among the directors or executives Risk";
+                break;
+            case 14:
+                questionText = "Beneficial owners PEP Risk";
+                break;
+            case 15:
+                questionText = "FI operating under an Offshore Banking or Sector Competent Authority License Risk";
+                break;
+            case 16:
+                questionText = "Customer is incorporated less then one year Risk";
+                break;
+            case 17:
+                questionText = "Number of employees size Risk";
+                break;
+            case 18:
+                questionText = "Total shareholders equity Risk";
+                break;
+            case 19:
+                questionText = " Italian nationality among representatives or partners or directors or authorized "
+                        + "persons or traders of the foreign broker dealer Risk";
+                break;
+            case 20:
+                questionText = "Italian person that has legitimate connection with the country where the broker dealer"
+                        + " is based or registered Risk";
+                break;
+            case 21:
+                questionText = "Previously declined by ISP due to high money laundering Risk";
+                break;
+            case 22:
+                questionText = "Reputational damage Risk";
+                break;
+            case 23:
+                questionText = "Illegitimate sources of funds Risk";
+                break;
+            case 24:
+                questionText = "Fines related to financial crimes greater than 5 percent of its equity risk in the "
+                        + "last 3 years Risk";
+                break;
+            case 25:
+                questionText = "Beneficial owner subject to criminal proceedings Risk";
+                break;
+            case 26:
+                questionText = "Customer or Beneficial owner conviction of financial crimes Risk";
+                break;
+            case 27:
+                questionText = "Negative news conviction of Customer or a related party Risk";
+                break;
+            case 28:
+                questionText = "Non material negative news or material news related to customer or related party older "
+                        + "than 3 years Risk";
+                break;
+            case 29:
+                questionText = "A related conviction of EU OFAC Section of the USA PATRIOT Act or other Black List of "
+                        + "subjects not allowed to operate on the basis of ISP Group policies Risk";
+                break;
+            case 30:
+                questionText = "A related conviction of Black List of subjects considered high risk on the basis of "
+                        + "ISP Group policies Risk";
+                break;
+            case 31:
+                questionText = "Beneficial owner conviction of representative of the Financial Institution connected"
+                        + " with other high risk entities Risk";
+                break;
+            case 32:
+                questionText = "The beneficial conviction of subject of a suspicious activity report in connection "
+                        + "with ongoing monitoring Risk";
+                break;
+            case 33:
+                questionText = "Accounts and the relationships terminated recorder in internal list due to suspicious "
+                        + "activity Risk";
+                break;
+            case 34:
+                questionText = "Bearer shares Risk";
+                break;
+            case 35:
+                questionText = "Capital represented by bearer shares Risk";
+                break;
+            case 36:
+                questionText = "Complex multilayer ownership Risk";
+                break;
+            case 37:
+                questionText = "Trust or a fiduciaria in the customer control chain Risk";
+                break;
+            case 38:
+                questionText = "Foundations in the control chain with a participation beyond the significance "
+                        + "threshold Risk";
+                break;
+            case 39:
+                questionText = "Companies partnerships conviction of personal investment vehicles charitable "
+                        + "organizations in the control chain Risk";
+                break;
+            case 40:
+                questionText = "Nesting or Downstream activity detection Risk";
+                break;
+            case 41:
+                questionText = "Information provided materiality accuracy Risk";
+                break;
+            case 42:
+                questionText = "Suspicious activity report filing in connection with transactions channelled by the"
+                        + " customer Risk";
+                break;
+            case 43:
+                questionText = "Suspicious activity report filing in connection with client Risk";
+                break;
+            case 44:
+                questionText = "Traffic generated by the customer is consistent with the customer profile Risk";
+                break;
+            case 45:
+                questionText = "Jurisdiction in which the customer is subject to licence with a Banking Regulator Risk";
+                break;
+            case 46:
+                questionText = "Banking license issued by a country designated as non cooperative Risk";
+                break;
+            case 47:
+                questionText = "Jurisdiction in which country the customer is subject to supervision Risk";
+                break;
+            case 48:
+                questionText = "Company country or residence Risk";
+                break;
+            case 49:
+                questionText = "Company main business country Risk";
+                break;
+            case 50:
+                questionText = "Top 5 countries of origin and destination of channelled funds Risk";
+                break;
+            case 51:
+                questionText = "Customer residence in an offshore jurisdiction Risk";
+                break;
+            case 52:
+                questionText = "Compliance with conviction of established in ISP Off shore policy Risk";
+                break;
+            case 53:
+                questionText = "The parent company is a vehicle or structure residing in an offshore jurisdiction Risk";
+                break;
+            case 54:
+                questionText = "Compliance with ISP Off shore policy Risk";
+                break;
+            case 55:
+                questionText = "Country of residence of the Branches with whom ISP maintains a direct "
+                        + "relationship Risk";
+                break;
+            case 56:
+                questionText = " The parent company has Branches in High Risk countries Risk";
+                break;
+            case 57:
+                questionText = "Beneficial owner and legal representatives country of residence Risk";
+                break;
+            case 58:
+                questionText = "Agency agreement of money transfer entity Risk";
+                break;
+            case 59:
+                questionText = "ISP Head office opening a banking account for a money transfer Risk";
+                break;
+            case 60:
+                questionText = "Products offered to the customers";
+                break;
+            case 61:
+                questionText = "Unlawful Internet gambling services Risk";
+                break;
+            case 62:
+                questionText = "Products or services for non-account holders Risk";
+                break;
+            case 63:
+                questionText = "CB services to institutions operating under an offshore banking license Risk";
+                break;
+            case 64:
+                questionText = "Significant offshore customer base by number of customers or by revenue Risk";
+                break;
+            case 65:
+                questionText = "Products offered by the customers to its clients";
+                break;
+            default:
+                questionText = "error";
+                break;
+        }
+        return questionText;
     }
 
     public boolean isFIQuestionnaireSummaryDisplayedCorrectly() {
@@ -756,7 +984,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         Integer counter = 0;
         for (int i = 1; i < 66; i++) {
             String path = "//td[contains(@class,'ContributionCheckName')][contains(text(),'R"
-                    + printNumberWithZerosIfIsOneDigit(i) + "')]";
+                    + printNumberWithZerosIfIsOneDigit(i) + "')][contains(text(),\"" + printQuestionText(i) + "\")]";
             if (!utils.isElementPresent(noRecordsFound)) {
                 waits.waitForElementVisibility(scoreContributionsTableFirstRow);
             }
@@ -768,5 +996,17 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
             }
         }
         return (counter == 65);
+    }
+
+    public void clickViewFullDetailsButton() {
+        waits.waitForElementToBeClickableAndClick(viewFullDetailsButton);
+    }
+
+    public void makeSureThatTheSortIsAscendingByName() {
+        Boolean isSortAscending = false;
+        while (!isSortAscending) {
+            waits.waitForElementToBeClickableAndClick(checkNameHeadline);
+            isSortAscending = utils.isElementPresent(sortingByNameAscendingArrow);
+        }
     }
 }

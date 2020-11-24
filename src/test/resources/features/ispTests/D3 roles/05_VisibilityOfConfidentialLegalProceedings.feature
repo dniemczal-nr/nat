@@ -18,6 +18,7 @@ Feature: D3 - 05 - Visibility of Confidential Legal Proceedings (negative test c
       | field       | value  |
       | Customer ID | %0033% |
     And I select the first available Customer on Customers Page
+    And I click view full details on Customer Details Page
     Then I assert that information about Legal Proceedings is not present on Customer Details Page
 
     Examples:

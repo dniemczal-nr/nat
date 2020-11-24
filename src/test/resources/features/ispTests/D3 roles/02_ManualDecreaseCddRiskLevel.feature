@@ -22,10 +22,10 @@ Feature: D3 - 02 - Manual Decrease CDD Risk Level
     And I select the first available Customer on Customers Page
     And I navigate to "CDD Risk" tab on Customer Details Page
     And I click Change Risk button on Customer Details Page
-    And I set CDD Risk value to "Low" on Customer Details Page
+    And I set CDD Risk value to "Medium" on Customer Details Page
     Then I assert that success label is present on Customer Details Page
-    And I assert that current CDD Risk level is "Low" on Customer Details Page
+    And I assert that current CDD Risk level is "Medium" on Customer Details Page
 
     Examples:
-      | user           |
-      | kyc fi qa team |
+      | user            |
+      | isp governance2 |

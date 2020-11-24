@@ -1612,4 +1612,16 @@ public class BackOfficeStepDefs {
         customersPage = CustomersPage.initCustomersPage();
         customersPage.makeSureThatTheSortIsRiskSourceAscending();
     }
+
+    @When("^I click view full details on Customer Details Page$")
+    public void iClickViewFullDetailsOnCustomerDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.clickViewFullDetailsButton();
+    }
+
+    @When("^I make sure that the sort is ascending by name in CDD Risk tab on Customer Details Page$")
+    public void iMakeSureThatTheSortIsAscendingByNameInCDDRiskTabOnCustomerDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.makeSureThatTheSortIsAscendingByName();
+    }
 }
