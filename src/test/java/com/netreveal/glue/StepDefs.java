@@ -4937,7 +4937,7 @@ public class StepDefs {
         cancelledPaymentListEntry = CancelledPaymentListEntry.initCancelledPaymentListEntry();
         SimpleSupport simpleSupport = new SimpleSupport();
         assertThat(cancelledPaymentListEntry.getValueFromFieldFromCplEntryInfoSection("VALID_TO_DATE"))
-                .isEqualTo(simpleSupport.getDateString(simpleSupport.dateTodayAfterDays(days + 1)));
+                .isEqualTo(simpleSupport.getDateString(simpleSupport.dateTodayAfterDays(days)));
     }
 
     @Then("^I assert that 'Parsed Fields' section is displayed by default on WLM SEPA Alert Details screen$")
