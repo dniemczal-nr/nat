@@ -15,9 +15,9 @@ Feature: D3 - 03 - FI Questionnaire Screen Visibility
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
     And I am providing and submitting a search criteria on Customers Page:
-      | field         | value         |
-      | Customer ID   | %CUST-000033% |
-      | Customer Type | Corporate     |
+      | field         | value     |
+      | Customer ID   | %C%       |
+      | Customer Type | Corporate |
     And I select the first available Customer on Customers Page
     And I navigate to "FI Questionnaire" tab on Customer Details Page
     Then I assert that FI Questionnaire Page is displayed correctly on Customer Details Page
@@ -26,5 +26,4 @@ Feature: D3 - 03 - FI Questionnaire Screen Visibility
       | user                             |
       | kyc fi l1 analyst                |
       | kyc fi competence center manager |
-      | organizzazione                   |
       | kyc fi qa team                   |

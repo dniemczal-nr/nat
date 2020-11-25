@@ -59,11 +59,4 @@ public class CommandAndControlStepDefs {
         reportBuilderPage = ReportBuilderPage.initReportBuilderPage();
         reportBuilderPage.clickFirstSavedReport();
     }
-
-    @When("^I save a report on Report Builder Page$")
-    public void iSaveAReportOnReportBuilderPage() {
-        reportBuilderPage = ReportBuilderPage.initReportBuilderPage();
-        reportBuilderPage.clickSave();
-        reportBuilderPage.saveReportAsNew();
-    }
 }

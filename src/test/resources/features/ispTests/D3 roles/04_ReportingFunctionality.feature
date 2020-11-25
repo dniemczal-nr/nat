@@ -15,20 +15,18 @@ Feature: D3 - 04 - Reporting Functionality
     And I am on Main Menu
     And I open menu item: "Command And Control->Report Builder"
     And I am providing and submitting a search criteria on Report Builder Page:
-      | field              | value          |
-      | Channel            | AML            |
-      | Data Source        | Cases          |
-      | Category           | AML Cases      |
-      | Dimension (X-axis) | Org Unit       |
-      | Metric (Y-axis)    | Count of Cases |
-      | Graph Type         | Chart: Bar     |
+      | field              | value                           |
+      | Channel            | CDD - Financial Institutions    |
+      | Data Source        | Financial Institution Customers |
+      | Dimension (X-axis) | Fi Flag                         |
+      | Metric (Y-axis)    | Count of Financial Institutions |
+      | Graph Type         | Chart: Bar                      |
     And I click plot on Report Builder Page
     Then I assert that Graph is present on Report Builder Page
-    When I save a report on Report Builder Page
     And I navigate to "Saved Reports" tab on Report Builder Page
     And I am providing and submitting a search criteria on Report Builder Page:
-      | field   | value |
-      | Channel | AML   |
+      | field   | value                        |
+      | Channel | CDD - Financial Institutions |
     And I click search on Report Builder Page
     Then I assert that Saved Reports Section is not empty on Report Builder Page
     When I click on first Saved Report on Report Builder Page

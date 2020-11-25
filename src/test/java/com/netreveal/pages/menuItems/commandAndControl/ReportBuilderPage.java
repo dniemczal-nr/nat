@@ -74,12 +74,6 @@ public class ReportBuilderPage extends CommonNetRevealPage<ReportBuilderPage> {
     @FindBy(xpath = "(//tr[contains(@id,'saved_reports_sectionrow')]/td/a)[1]")
     private WebElement firstSavedReport;
 
-    @FindBy(xpath = "//input[contains(@id,'new_report_name_field')]")
-    private WebElement newReportNameField;
-
-    @FindBy(xpath = "//span[contains(text(),'Save As New')]")
-    private WebElement saveReportAsNewButton;
-
     public void fillAllReportBuilderFields(ReportBuilder reportBuilder, List<Map<String, String>> mapList) {
         for (Map<String, String> aList : mapList) {
             String field = aList.get("field");
@@ -177,13 +171,5 @@ public class ReportBuilderPage extends CommonNetRevealPage<ReportBuilderPage> {
 
     public void clickFirstSavedReport() {
         waits.waitForElementToBeClickableAndClick(firstSavedReport);
-    }
-
-    public void saveReportAsNew() {
-        waits.waitForElementVisibility(newReportNameField);
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
-        newReportNameField.sendKeys(uniqueText);
-        scenarioDataContainer.putValue("sampleText", uniqueText);
-        waits.waitForElementToBeClickableAndClick(saveReportAsNewButton);
     }
 }
