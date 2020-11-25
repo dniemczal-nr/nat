@@ -41,9 +41,9 @@ public class SimpleSupport {
     private MatchExclusionRuleSet matchExclusionRuleSet;
     private MyAlerts myAlerts;
     private MyCases myCases;
-    private TransactionWorklist transactionWorklist;
     private ReportBuilder reportBuilder;
     private StandardListRow standardListRow;
+    private TransactionWorklist transactionWorklist;
     private User user;
     private UserGroup userGroup;
     private UserRole userRole;
