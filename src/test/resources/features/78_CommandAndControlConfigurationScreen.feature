@@ -32,6 +32,8 @@ Feature: 78 Command And Control Configuration screen
     And I click on link with text: "Fields"
     Then I assert that I can see following fields as tabular view fields on Command and Control configuration screen:
       | <Tabular view fields> |
+    And I am on Main Menu
+    And I log out
 
   @EBE000320-2287
   @EBE000320-2287UC2

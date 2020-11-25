@@ -136,7 +136,6 @@ public class ReportBuilderPage extends CommonNetRevealPage<ReportBuilderPage> {
 
     public boolean isTextInHeader(String text) {
         waits.waitForElementToBeClickable(summaryViewTable);
-        System.out.println(utils.getMapsFromTable(summaryViewTable, getTableHeader()).get(0));
         return utils.getMapsFromTable(summaryViewTable, getTableHeader()).get(0).containsKey(text);
     }
 
