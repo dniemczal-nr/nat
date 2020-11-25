@@ -5216,8 +5216,8 @@ public class StepDefs {
         assertThat(historicalAmlCaseEntitiesPage.getColumnNamesFromAlertsTable()).containsExactlyElementsIn(columns);
     }
 
-    @Then("^I assert that Outcome dropdown contains following options WLM SEPA Alert Details screen:$")
-    public void iAssertThatOutcomeDropdownContainsFollowingOptionsWlmSepaAlertDetailsScreen(DataTable dataTable) {
+    @Then("^I assert that Outcome dropdown contains following options on WLM SEPA Alert Details screen:$")
+    public void iAssertThatOutcomeDropdownContainsFollowingOptionsOnWlmSepaAlertDetailsScreen(DataTable dataTable) {
         alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
         List<String> expectedOptions = dataTable.asList(String.class);
         assertThat(alertDetailsWlmSepaPage.getListOfOutcomeDropdownOptions()).contains(expectedOptions);
@@ -5230,14 +5230,11 @@ public class StepDefs {
                 .containsExactly(dataTable.asList(String.class));
     }
 
-    @Then("^I assert that Outcome dropdown does not contain following options WLM SEPA Alert Details screen:$")
-    public void iAssertThatOutcomeDropdownDoesNotContainFollowingOptionsWlmSepaAlertDetailsScreen(DataTable dataTable) {
+    @Then("^I assert that Outcome dropdown does not contain following options on WLM SEPA Alert Details screen:$")
+    public void iAssertThatOutcomeDropdownDoesNotContainFollowingOptionsOnWlmSepaAlertDetailsScreen(
+            DataTable dataTable) {
         alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
         List<String> unexpectedOptions = dataTable.asList(String.class);
-        System.out.println("Outcome options:\n");
-        System.out.println(alertDetailsWlmSepaPage.getListOfOutcomeDropdownOptions());
-        System.out.println("Unexpected options:\n");
-        System.out.println(unexpectedOptions);
         assertThat(alertDetailsWlmSepaPage.getListOfOutcomeDropdownOptions()).containsNoneIn(unexpectedOptions);
     }
 }

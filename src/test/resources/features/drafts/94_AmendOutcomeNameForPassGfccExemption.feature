@@ -59,7 +59,7 @@ Feature: Amend outcome name for "Pass - GFCC Exemption"
       | Organization Unit      | Nordea Bank Sweden       |
     And I open first alert from search results list on All Alerts screen
     Then I assert that screen ID of the page contains: "RTAlertDetails"
-    And I assert that Outcome dropdown contains following options WLM SEPA Alert Details screen:
+    And I assert that Outcome dropdown contains following options on WLM SEPA Alert Details screen:
       | Sanctions: Pass – Sanctions Standards Exception |
     And I am on Main Menu
     And I log out
@@ -121,7 +121,7 @@ Feature: Amend outcome name for "Pass - GFCC Exemption"
       | Organization Unit      | Nordea Bank Sweden       |
     And I open first alert from search results list on All Alerts screen
     Then I assert that screen ID of the page contains: "RTAlertDetails"
-    And I assert that Outcome dropdown does not contain following options WLM SEPA Alert Details screen:
+    And I assert that Outcome dropdown does not contain following options on WLM SEPA Alert Details screen:
       | Sanctions: Pass - GFCC Exemption in Place |
     And I am on Main Menu
     And I log out
