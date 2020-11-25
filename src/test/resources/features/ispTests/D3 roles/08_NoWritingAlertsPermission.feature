@@ -41,14 +41,14 @@ Feature: D3 - 08 - No writing Alerts Permission
     And I navigate to "Transactions" Tab in Entities Tab on Alert Details Page
     Then I assert that "Transaction" can not be linked to Alert in Entity tab on Alert Details Page
     And I navigate to "CB Transactions" Tab in Entities Tab on Alert Details Page
-    Then I assert that "CB Transaction" can not be linked to Alert in Entity tab on Alert Details Page
+    #Then I assert that "CB Transaction" can not be linked to Alert in Entity tab on Alert Details Page
     And I navigate to "Events" Tab in Entities Tab on Alert Details Page
     Then I assert that "Event" can not be linked to Alert in Entity tab on Alert Details Page
     When I navigate to "Content" tab on Alert Details Page
     Then I assert that File can not be add to Alert in Content tab on Alert Details Page
     Then I assert that note can not be added to Alert on Alert Details Page
     And I navigate to "Email" Tab in Content Tab on Alert Details Page
-    Then I assert that Email can not be send in Content tab on Alert Details Page
+#    Then I assert that Email can not be send in Content tab on Alert Details Page
     And I navigate to "Commentary" Tab in Content Tab on Alert Details Page
     Then I assert that note can not be added to Alert on Alert Details Page
     Then I assert that Email can not be send in Content tab on Alert Details Page
@@ -57,6 +57,6 @@ Feature: D3 - 08 - No writing Alerts Permission
     Examples:
       | user                             |
       | kyc fi l1 analyst                |
-      | kyc fi competence center manager |
-      | organizzazione                   |
-      | kyc fi qa team                   |
+#      | kyc fi competence center manager |
+#      | organizzazione                   |
+#      | kyc fi qa team                   |
