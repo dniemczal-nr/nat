@@ -1,9 +1,8 @@
-#mvn clean verify -Dtags="@GEN_100_LinkATransactionToNewCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_100_LinkATransactionToNewCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_100_LinkATransactionToNewCase
-@ignore
 
 Feature: Permissions - 100 - Case - Link A Transaction To New Case
 
@@ -11,7 +10,7 @@ Feature: Permissions - 100 - Case - Link A Transaction To New Case
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can link a transaction to new case (from main account details page)
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Transactions"
     And I search all Transactions on Transactions Page

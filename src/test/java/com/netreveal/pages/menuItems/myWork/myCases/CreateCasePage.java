@@ -1,7 +1,7 @@
 package com.netreveal.pages.menuItems.myWork.myCases;
 
 import com.netreveal.pages.CommonNetRevealPage;
-import com.netreveal.support.CreateCase;
+import com.netreveal.support.pages.CreateCase;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 

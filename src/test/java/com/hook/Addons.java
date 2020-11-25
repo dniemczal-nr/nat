@@ -1,9 +1,8 @@
-package com.netreveal.glue;
+package com.hook;
 
 import com.netreveal.pages.LoginPage;
-import cucumber.api.Scenario;
-import cucumber.api.java.After;
-import cucumber.api.java.Before;
+import io.cucumber.java.After;
+import io.cucumber.java.Scenario;
 import io.qameta.allure.Attachment;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
@@ -16,33 +15,29 @@ import java.nio.file.Paths;
 import static com.frameworkium.core.ui.UITestLifecycle.get;
 import static com.util.Config.getLogoutURL;
 
-public class Hooks {
-
+public class Addons {
     private LoginPage loginPage;
 
-    @Before
-    public void before(Scenario scenario) {
-        System.out.println("------------------------------");
-        System.out.println("Starting - " + scenario.getName());
-        System.out.println("------------------------------");
+    @After
+    public void afterProcess(Scenario scenario) {
+        embedScreenshot(scenario);
+        logOutUsingBrowser();
     }
 
-    @After
     public void embedScreenshot(Scenario scenario) {
         if (scenario.isFailed() && !scenario.getSourceTagNames().contains("@api")) {
             try {
                 byte[] screenshot = ((TakesScreenshot) get().getWebDriver())
                         .getScreenshotAs(OutputType.BYTES);
-                saveScreenshot(screenshot);
+                scenario.attach(screenshot, "image/png", "Screenshot_" + scenario.getName());
                 byte[] source = get().getWebDriver().getPageSource().getBytes();
-                saveHtml(source);
+                scenario.attach(source, "text/html", "PageSource_" + scenario.getName());
             } catch (Exception e) {
                 e.printStackTrace();
             }
         }
     }
 
-    @After
     public void logOutUsingBrowser() {
         loginPage = LoginPage.initLoginPage();
         loginPage = loginPage.get().open(getLogoutURL());
@@ -75,15 +70,5 @@ public class Hooks {
     private byte[] getFile(String fileName) throws IOException {
         File file = new File(fileName);
         return Files.readAllBytes(Paths.get(file.getAbsolutePath()));
-    }
-
-    @Attachment(value = "Page screenshot", type = "image/png")
-    private byte[] saveScreenshot(byte[] screenShot) {
-        return screenShot;
-    }
-
-    @Attachment(value = "Page HTML", fileExtension = "html", type = "text/html")
-    private byte[] saveHtml(byte[] pageHtml) {
-        return pageHtml;
     }
 }

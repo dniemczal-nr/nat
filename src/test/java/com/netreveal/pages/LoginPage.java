@@ -62,7 +62,7 @@ public class LoginPage extends BasePage<LoginPage> {
         return new LoginPage();
     }
 
-    public LoginPage open(String website) {
+    public static LoginPage open(String website) {
         return new LoginPage().get(website);
     }
 

@@ -1,9 +1,8 @@
-#mvn clean verify -Dtags="@GEN_132_LinkAssociatedPartyToCurrentCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_132_LinkAssociatedPartyToCurrentCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_132_LinkAssociatedPartyToCurrentCase
-@ignore
 
 Feature: Permissions - 132 - Case - Link Associated Party(s) To Current Case
 
@@ -11,7 +10,7 @@ Feature: Permissions - 132 - Case - Link Associated Party(s) To Current Case
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can link associated party(s) to current case (mass action)
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I select the first not locked Case on All Cases Page

@@ -4,7 +4,6 @@
 @NetRevealGenericPermissionsAssociatedParty
 @NetRevealGenericPermissionsOther
 @GEN_222_UnlinkAssociatedParty
-@ignore
 
 Feature: Permissions - 222 - Associated Party - Unlink Associated Party
 
@@ -12,7 +11,7 @@ Feature: Permissions - 222 - Associated Party - Unlink Associated Party
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can unlink associated party
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Associated Parties"
     And I search any Associated Party on Associated Parties Page

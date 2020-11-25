@@ -1,9 +1,8 @@
-#mvn clean verify -Dtags="@GEN_085_LinkACustomerToNewCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_085_LinkACustomerToNewCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_085_LinkACustomerToNewCase
-@ignore
 
 Feature: Permissions - 085 - Case - Link Customer(s) To New Case
 
@@ -11,7 +10,7 @@ Feature: Permissions - 085 - Case - Link Customer(s) To New Case
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can link a customer(s) to new case (mass action)
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
     And I am searching for all customers

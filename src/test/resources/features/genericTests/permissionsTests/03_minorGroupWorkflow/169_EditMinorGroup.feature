@@ -1,10 +1,9 @@
-#mvn clean verify -Dtags="@GEN_169_EditMinorGroup" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_169_EditMinorGroup" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsMinorGroup
 @NetRevealGenericPermissionsOther
 @GEN_169_EditMinorGroup
-@ignore
 
 Feature: Permissions - 169 - Minor Groups - Edit Minor Group
 
@@ -12,7 +11,7 @@ Feature: Permissions - 169 - Minor Groups - Edit Minor Group
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can edit minor group
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Minor Groups"
     And I search all Minor Groups in status "New" on All Minor Groups Page

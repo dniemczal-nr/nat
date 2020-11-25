@@ -3,10 +3,15 @@ package com.netreveal.pages;
 import com.frameworkium.core.ui.pages.BasePage;
 import com.netreveal.support.Utils;
 import com.netreveal.support.Waits;
+import io.cucumber.datatable.DataTable;
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
+
+import java.util.*;
 
 public class MainMenuPage extends BasePage<MainMenuPage> {
 
@@ -16,8 +21,8 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
     @FindBy(id = "menu-item.group_work.path")
     private WebElement groupWorkMenu;
 
-    private static final String sLogout = "cbp.logout";
-    @FindBy(id = sLogout)
+    private static final String sLogoutString = "cbp.logout";
+    @FindBy(id = sLogoutString)
     private WebElement logout;
 
     @FindBy(id = "home.administration")
@@ -53,12 +58,21 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
     @FindBy(id = "home.services:send_test_message")
     private WebElement sendTestMessage;
 
-    private static final String sMainMenuButton = "#dd-trigger";
-    @FindBy(css = sMainMenuButton)
+    @FindBy(id = "cbp_logout")
+    private WebElement logoutButton;
+
+    @FindBy(css = "form[name='loginForm'] button[type='submit']")
+    private WebElement submitButton;
+
+    private static final String sMainMenuButtonCssString = "div#menu-trigger";
+    @FindBy(css = sMainMenuButtonCssString)
     private WebElement mainMenuButton;
 
-    @FindBy(xpath = "//span[@class=\"headerMenuTitle\"]")
+    @FindBy(xpath = "//span[@class='headerMenuTitle']")
     private WebElement mainMenuHeader;
+
+    @FindBy(xpath = "//li[@id = 'menu_0.li0']")
+    private WebElement userMenuButton;
 
     protected Waits waits = new Waits();
     private Utils utils = new Utils();
@@ -68,48 +82,79 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
     }
 
     public void goToMainMenuSection() {
-        waits.waitForElementToBeClickable(mainMenuButton);
-        new Actions(driver)
-                .moveToElement(driver.findElement(By.cssSelector(sMainMenuButton)))
-                .click()
-                .build().perform();
-        waits.waitForElementVisibility(mainMenuHeader);
+        new Actions(driver).sendKeys(Keys.chord(Keys.F9)).build().perform();
     }
 
     public LoginPage clickOnLogout() {
+        waits.waitForElementToBeClickableAndClick(userMenuButton);
+        waits.waitForElementVisibility(logoutButton);
+        waits.waitForElementToBeClickableAndClick(logoutButton);
+        return new LoginPage().get();
+    }
+
+    @Deprecated
+    public LoginPage clickOnLogoutOld() {
         waits.waitForElementToBeClickable(logout);
         new Actions(driver)
-                .moveToElement(driver.findElement(By.id(sLogout)))
+                .moveToElement(driver.findElement(By.id(sLogoutString)))
                 .click()
                 .build().perform();
         return new LoginPage().get();
     }
+
 
     public CommonNetRevealPage goToPage(String pageName) {
         utils.callScreen(pageName);
         return (CommonNetRevealPage) new CommonNetRevealPage().get();
     }
 
-    public boolean isMenuItemPresent(String menuItem) {
-        try {
-            switch (menuItem) {
-                case "Scenario Manager - AML Suspicious Activity":
-                    scenarioManagerAmlSuspiciousActivity.isEnabled();
-                    return true;
-                case "Shared List Management":
-                    scenarioManagerSharedListManagement.isEnabled();
-                    return true;
-                case "Scenario Manager":
-                    scenarioManagerScenarioManager.isEnabled();
-                    return true;
-                case "Refresh - AML Suspicious Activity":
-                    scenarioManagerRefreshAmlSuspiciousActivity.isEnabled();
-                    return true;
-                default:
-                    return false;
-            }
-        } catch (Exception e) {
+    public boolean isMenuItemPresent(String menuOption) {
+        List<String> menuPath = new ArrayList<>(Arrays.asList(menuOption.split("->")));
+        Deque<String> stack = new ArrayDeque<>(menuPath);
+        String parentText = stack.pop();
+        String lastElementXpath = "//nav//li[contains(.,\'" + parentText + "\')]";
+        By parentPath = By.xpath(lastElementXpath);
+        if (!utils.isElementPresent(parentPath)) {
             return false;
         }
+        WebElement parent = driver.findElement(parentPath);
+        return findChild(parent, stack);
+    }
+
+    private boolean findChild(WebElement currentElement, Deque<String> stack) {
+        if (stack.size() == 0) {
+            if (!utils.isElementPresent(currentElement)) {
+                return false;
+            }
+            ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", currentElement);
+            waits.waitForElementToBeClickable(currentElement);
+            return true;
+        }
+        String nextElementText = stack.pop();
+        WebElement nextElement = currentElement.findElement(By.xpath("//li[contains(.,'" + nextElementText + "')]"));
+        if (!utils.isElementPresent(nextElement)) {
+            return false;
+        }
+        utils.hoverActionForElement(currentElement, nextElement);
+        return findChild(nextElement, stack);
+    }
+
+    public boolean areMenuItemsPresent(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        for (Map<String, String> aList : list) {
+            String menuItem = aList.get("menuItem");
+            String status = aList.get("status");
+            System.out.println("checking that: " + menuItem + " is: " + status);
+            if (status.toLowerCase().equals("visible")) {
+                if (!isMenuItemPresent(menuItem)) {
+                    return false;
+                }
+            } else {
+                if (isMenuItemPresent(menuItem)) {
+                    return false;
+                }
+            }
+        }
+        return true;
     }
 }

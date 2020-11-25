@@ -2,7 +2,9 @@ package com.netreveal.pages.other;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 
 public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage> {
@@ -14,7 +16,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//a[contains(@id,'AssocInfo')][contains(text(),'Associated Information')]")
     private WebElement associatedInformationTab;
 
-    @FindBy(xpath = "//a[contains(@title,'Add New Associated Information Item')]/img")
+    @FindBy(xpath = "//img[contains(@alt,'Add New Associated Information Item')]")
     private WebElement addItemButton;
 
     @FindBy(xpath = "//span[contains(@id,'AddArrestDetailItem')]")
@@ -56,7 +58,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//span[contains(@id,'ArrestDetailsCopy')]")
     private WebElement copyButton;
 
-    @FindBy(xpath = "//a[contains(@id,'AddNew')]/img")
+    @FindBy(xpath = "//img[contains(@title,'EIM_CustomerOtherAssociatedParties_btnAddNew')]")
     private WebElement createNewAssociatedPartyArrow;
 
     @FindBy(xpath = "//span[contains(@id,'AddNew')][contains(text(),'Personal')]")
@@ -68,7 +70,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//input[contains(@id,'CustomerAssociatedParty_LastName')]")
     private WebElement associatedPartyLastNameField;
 
-    @FindBy(xpath = "//div[@class='success'][contains(text(),'Workflow action completed')]")
+    @FindBy(xpath = "//div[contains(@class,'success')][contains(text(),'Workflow action completed')]")
     private WebElement workflowActionCompletedLabel;
 
     @FindBy(xpath = "(//a[contains(@id,'Association')]/img)[1]")
@@ -116,10 +118,10 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
     private WebElement searchButton;
 
-    @FindBy(xpath = "(//td[contains(@class,\"SELECT_CUSTOMER\")])[1]/a")
+    @FindBy(xpath = "(//td[contains(@class,'SELECT_CUSTOMER')])[1]/a")
     private WebElement firstAvailableCustomer;
 
-    @FindBy(xpath = "(//td[contains(@class,\"ID\")])[1]")
+    @FindBy(xpath = "(//td[contains(@class,'ID')])[1]")
     private WebElement firstCustomerId;
 
     @FindBy(xpath = "//div[contains(@id,'interactiveListTable')]/a[contains(@id,'previous')]")
@@ -131,8 +133,11 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//input[contains(@name,'ASSOCIATED_PARTY_NAME')]")
     private WebElement associatedPartyNameField;
 
-    @FindBy(xpath = "(//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a)[1]")
+    @FindBy(xpath = "(//td[contains(@class,'SELECT_ASSOCIATED_PARTY')]/a)[1]")
     private WebElement firstAssociatedPartyName;
+
+    @FindBy(xpath = "(//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a)[1]")
+    private WebElement firstAssociatedPartyNameOnCustDetails;
 
     @FindBy(xpath = "//td[contains(@class,'UNLINK')]/a")
     private WebElement unlinkButton;
@@ -161,7 +166,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//span[contains(@id,'Continue')]")
     private WebElement continueButton;
 
-    @FindBy(xpath = "//input[contains(@id,'AlertScore')]")
+    @FindBy(xpath = "//input[contains(@id,'Score')]")
     private WebElement scoreField;
 
     @FindBy(xpath = "//span[contains(@id,'AddCase')]/img")
@@ -272,6 +277,10 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     }
 
     public void selectArrestDetailsOption() {
+        Actions actions = new Actions(driver);
+        actions.moveToElement(addItemButton)
+                .build()
+                .perform();
         waits.waitForElementToBeClickableAndClick(arrestDetailsOption);
     }
 
@@ -350,6 +359,10 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     }
 
     public void choosePersonalOptionOfNewAssociatedParty() {
+        Actions actions = new Actions(driver);
+        actions.moveToElement(createNewAssociatedPartyArrow)
+                .build()
+                .perform();
         waits.waitForElementToBeClickableAndClick(personalOptionOfNewAssociatedParty);
     }
 
@@ -438,6 +451,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     public boolean isSelectedCustomerLinked() {
         String path = "//td[contains(@class,'ID')][contains(text(),'"
                 + scenarioDataContainer.getValue("customerId") + "')]";
+        System.out.println(path);
         waits.waitForElementVisibility(endOfInteractiveTable);
         return utils.isElementPresent(By.xpath(path));
     }
@@ -475,7 +489,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     }
 
     public void getAssociatedPartyNameFromFirstAvailableRecord() {
-        String assoPartyName = firstAssociatedPartyName.getText();
+        String assoPartyName = firstAssociatedPartyNameOnCustDetails.getText();
         scenarioDataContainer.putValue("assoPartyName", assoPartyName);
     }
 
@@ -553,13 +567,16 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
 
     public boolean isRememberedCaseNamePresent() {
         String caseName = scenarioDataContainer.getValue("caseName");
+        System.out.println(caseName);
         if (caseName.length() > 25) {
             String displayedCaseName = caseName.substring(0, 25);
             String path = "//td[contains(@class,'CASE_NAME')]/a[contains(text(),'" + displayedCaseName + "')]";
+            System.out.println(path);
             waits.waitForElementVisibility(firstEntityRow);
             return utils.isElementPresent(By.xpath(path));
         } else {
             String path = "//td[contains(@class,'CASE_NAME')]/a[contains(text(),'" + caseName + "')]";
+            System.out.println(path);
             waits.waitForElementVisibility(firstEntityRow);
             return utils.isElementPresent(By.xpath(path));
         }
@@ -572,7 +589,9 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     }
 
     public void clickLinkCustomerToNewCaseButton() {
-        waits.waitForElementToBeClickableAndClick(linkCustomerToNewCaseButton);
+        waits.waitForElementToBeClickable(linkCustomerToNewCaseButton);
+        JavascriptExecutor executor = (JavascriptExecutor)driver;
+        executor.executeScript("arguments[0].click();", linkCustomerToNewCaseButton);
     }
 
     public void fillRequiredToCreateNewCaseFields() {

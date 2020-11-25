@@ -1,9 +1,8 @@
-#mvn clean verify -Dtags="@GEN_102_LinkTransactionToCurrentCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_102_LinkTransactionToCurrentCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_102_LinkTransactionToCurrentCase
-@ignore
 
 Feature: Permissions - 102 - Case - Link Transaction To Current Case
 
@@ -11,7 +10,7 @@ Feature: Permissions - 102 - Case - Link Transaction To Current Case
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can link a transaction to current case (from main transaction details page)
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I select the first not locked Case on All Cases Page

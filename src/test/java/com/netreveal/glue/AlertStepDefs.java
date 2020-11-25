@@ -5,8 +5,8 @@ import com.netreveal.pages.alert.CreateAlertStepOnePage;
 import com.netreveal.pages.alert.CreateAlertStepTwoPage;
 import com.netreveal.pages.alert.SearchEimUserToAssignAlertPage;
 import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
-import cucumber.api.java.en.Then;
-import cucumber.api.java.en.When;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
 
 import static com.google.common.truth.Truth.assertThat;
 
@@ -22,6 +22,16 @@ public class AlertStepDefs {
         searchEimUserToAssignAlertPage = SearchEimUserToAssignAlertPage.initSearchEimUserToAssignAlertPage();
         searchEimUserToAssignAlertPage.chooseUserGroup(group);
         searchEimUserToAssignAlertPage.chooseUser();
+        createAlertStepOnePage = CreateAlertStepOnePage.initCreateAlertStepOnePage();
+        createAlertStepOnePage.fillAlertDescription(description);
+        createAlertStepOnePage.clickNextPageButton();
+        createAlertStepTwoPage = CreateAlertStepTwoPage.initCreateAlertStepTwoPage();
+        createAlertStepTwoPage.fillScore(score);
+        createAlertStepTwoPage.clickNextPageButton();
+    }
+
+    @When("^I fill description: \"(.*)\" and score: \"(.*)\"")
+    public void iFillDescriptionAndScore(String description, String score) {
         createAlertStepOnePage = CreateAlertStepOnePage.initCreateAlertStepOnePage();
         createAlertStepOnePage.fillAlertDescription(description);
         createAlertStepOnePage.clickNextPageButton();

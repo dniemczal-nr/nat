@@ -1,4 +1,7 @@
-#mvn clean verify -Dtags="@GEN_112_LinkCardToExistingCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_112_LinkCardToExistingCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+        #Functionality Not working as intednded
+
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
@@ -11,7 +14,7 @@ Feature: Permissions - 112 - Case - Link Card To Existing Case
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can link a card to existing case (from main transaction details page)
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Cards"
     And I search all Cards on Cards Page

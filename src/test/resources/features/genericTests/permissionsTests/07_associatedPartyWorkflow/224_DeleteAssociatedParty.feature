@@ -4,7 +4,6 @@
 @NetRevealGenericPermissionsAssociatedParty
 @NetRevealGenericPermissionsOther
 @GEN_224_DeleteAssociatedParty
-@ignore
 
 Feature: Permissions - 224 - Associated Party - Delete Associated Party
 
@@ -12,7 +11,7 @@ Feature: Permissions - 224 - Associated Party - Delete Associated Party
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can delete associated party
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Associated Parties"
     And I search Associated Party from "Manual" source and category "" on Associated Parties Page

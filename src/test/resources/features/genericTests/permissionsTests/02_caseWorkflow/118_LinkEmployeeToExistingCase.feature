@@ -1,9 +1,8 @@
-#mvn clean verify -Dtags="@GEN_118_LinkEmployeeToExistingCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_118_LinkEmployeeToExistingCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_118_LinkEmployeeToExistingCase
-@ignore
 
 Feature:  Permissions - 118 - Case - Link Employee(s) to Existing Case
 
@@ -11,7 +10,7 @@ Feature:  Permissions - 118 - Case - Link Employee(s) to Existing Case
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can link employee(s) to existing case (mass action)
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I select the first not locked Case on All Cases Page

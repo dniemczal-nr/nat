@@ -1,10 +1,9 @@
-#mvn clean verify -Dtags="@GEN_196_ChangeRelationshipTypeOfCustomerToAssociatedParty" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_196_ChangeRelationshipTypeOfCustomerToAssociatedParty" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCustomer
 @NetRevealGenericPermissionsOther
 @GEN_196_ChangeRelationshipTypeOfCustomerToAssociatedParty
-@ignore
 
 Feature: Permissions - 196 - Customer - Change Relationship Type of Customer to Associated Party
 
@@ -12,7 +11,7 @@ Feature: Permissions - 196 - Customer - Change Relationship Type of Customer to 
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can change relationship type of customer to associated party
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
     And I am searching for all customers

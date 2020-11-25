@@ -1,10 +1,9 @@
-#mvn clean verify -Dtags="@GEN_201_RemoveCustomerAssociatedPartyLink" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_201_RemoveCustomerAssociatedPartyLink" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCustomer
 @NetRevealGenericPermissionsOther
 @GEN_201_RemoveCustomerAssociatedPartyLink
-@ignore
 
 Feature: Permissions - 201 - Customer - Remove Customer Associated Party Link
 
@@ -12,7 +11,7 @@ Feature: Permissions - 201 - Customer - Remove Customer Associated Party Link
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can remove customer associated party link
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
     And I am searching for all customers

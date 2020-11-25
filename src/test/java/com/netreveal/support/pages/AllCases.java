@@ -1,4 +1,4 @@
-package com.netreveal.support;
+package com.netreveal.support.pages;
 
 public class AllCases {
 
@@ -7,7 +7,7 @@ public class AllCases {
     private String caseStatus;
     private String caseOrgUnit;
 
-    void setValues(String field, String value) {
+    public void setValues(String field, String value) {
         switch (field) {
             case "Assigned to":
                 assignedTo = value;

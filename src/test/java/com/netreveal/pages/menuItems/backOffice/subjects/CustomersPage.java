@@ -14,10 +14,11 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         return new CustomersPage().get();
     }
 
-    @FindBy(xpath = "//td[contains(@class,\"CUSTOMER_NAME\")][1]/a")
+    @FindBy(xpath = "(//tr[td[contains(@class,'CUSTOMER_CATEGORY')][contains(text(),'Retail')]]"
+            + "/td[contains(@class,'CUSTOMER_NAME')][not(preceding-sibling::td/img[@alt='Row locked'])])[1]/a")
     private WebElement firstMatchingCustomerName;
 
-    @FindBy(xpath = "//td[contains(@class,\"ALERT_IDENTIFIER\")][1]/a")
+    @FindBy(xpath = "//td[contains(@class,'ALERT_IDENTIFIER')][1]/a")
     private WebElement firstMatchingAlertIdentifier;
 
     @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
@@ -38,7 +39,7 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     @FindBy(xpath = "//span[contains(@id,'Save')]")
     private WebElement saveButton;
 
-    @FindBy(xpath = "//input[contains(@id,'AlertScore')]")
+    @FindBy(xpath = "//input[contains(@id,'Score')]")
     private WebElement scoreField;
 
     @FindBy(xpath = "//a[contains(@id,'back')]/img")
@@ -65,7 +66,7 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     @FindBy(xpath = "(//td[contains(@class,'CUSTOMER_NAME')]/a)[1]")
     private WebElement firstCustomerName;
 
-    @FindBy(xpath = "(//td[contains(@class,'check')]/input[contains(@type,'checkbox')])[1]")
+    @FindBy(xpath = "(//td[contains(@class,'check')][not(following-sibling::td/img[@alt='Row locked'])]/label)[1]")
     private WebElement firstCheckboxButton;
 
     @FindBy(xpath = "//span[contains(@id,'CustomerSearchCreateNewAlert')]/img")
@@ -211,7 +212,8 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     }
 
     public void chooseFirstCustomerCheckbox() {
-        waits.waitForElementToBeClickableAndClick(firstCheckboxButton);
+        waits.waitForElementToBeClickable(firstCheckboxButton);
+        firstCheckboxButton.click();
     }
 
     public void clickLinkCustomerToNewAlertIcon() {

@@ -4,7 +4,6 @@
 @NetRevealGenericPermissionsAssociatedParty
 @NetRevealGenericPermissionsOther
 @GEN_221_LinkAssociatedParty
-@ignore
 
 Feature: Permissions - 221 - Associated Party - Link Associated Party
 
@@ -12,7 +11,7 @@ Feature: Permissions - 221 - Associated Party - Link Associated Party
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can link associated party
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Associated Parties"
     And I search any Associated Party on Associated Parties Page

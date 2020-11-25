@@ -1,8 +1,8 @@
 package com.netreveal.glue;
 
 import com.netreveal.pages.other.CaseDetailsPage;
-import cucumber.api.java.en.Then;
-import cucumber.api.java.en.When;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
 
 import static com.google.common.truth.Truth.assertThat;
 
@@ -294,7 +294,7 @@ public class CaseStepDefs {
         caseDetailsPage.findAssociatedPartyByName("%A%");
         caseDetailsPage.getFirstAssociatedPartyName();
         caseDetailsPage.selectFirstAssociatedParty();
-        caseDetailsPage.clickMainActionButtonWithOption("Link to Current Case");
+        caseDetailsPage.clickMainActionButtonWithOption("Link entity to current case");
     }
 
     @When("^I link Associated Party by clicking person icon in Subjects tab on Case Details Page$")
@@ -303,7 +303,7 @@ public class CaseStepDefs {
         caseDetailsPage.clickPersonIconToLinkAssociatedParty();
         caseDetailsPage.findAssociatedPartyByName("%A%");
         caseDetailsPage.getFirstSelectAssociatedPartyName();
-        caseDetailsPage.selectFirstAssociatedParty();
+        caseDetailsPage.selectAssociatedParty();
     }
 
     @When("^I select first entity checkbox on Case Details Page$")

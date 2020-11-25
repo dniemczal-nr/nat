@@ -1,10 +1,9 @@
-#mvn clean verify -Dtags="@GEN_192_CreateAssociatedInformation" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_192_CreateAssociatedInformation" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCustomer
 @NetRevealGenericPermissionsOther
 @GEN_192_CreateAssociatedInformation
-@ignore
 
 Feature: Permissions - 192 - Customer - Create Associated Party
 
@@ -12,7 +11,7 @@ Feature: Permissions - 192 - Customer - Create Associated Party
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can copy Associated Information
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
     And I am searching for all customers

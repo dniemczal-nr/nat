@@ -11,7 +11,7 @@ Feature: Permissions - 015 - Alert - Link Customer To New Alert
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can link customer to new alert (from main customer details page)
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
     And I am searching for all customers
@@ -23,7 +23,7 @@ Feature: Permissions - 015 - Alert - Link Customer To New Alert
     Then I assert that remembered Customer is present on Alert Details Page
     When I select remembered Customer on Alert Details Page
     And I navigate to "Alerts" tab on Customer Details Page
-    And I navigate to "All Alerts" tab in Alerts tab on Customer Details Page
+    And I navigate to "Matching Alerts" tab in Alerts tab on Customer Details Page
     Then I assert that remembered alert description is present on Customer Details Page
 
     Examples:

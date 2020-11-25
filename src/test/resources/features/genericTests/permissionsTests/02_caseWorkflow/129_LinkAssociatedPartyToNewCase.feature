@@ -1,9 +1,8 @@
-#mvn clean verify -Dtags="@GEN_129_LinkAssociatedPartyToNewCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_129_LinkAssociatedPartyToNewCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_129_LinkAssociatedPartyToNewCase
-@ignore
 
 Feature: Permissions - 129 - Case - Link Associated Party To New Case
 
@@ -11,7 +10,7 @@ Feature: Permissions - 129 - Case - Link Associated Party To New Case
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can link associated party to new case
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Associated Parties"
     And I search any Associated Party on Associated Parties Page

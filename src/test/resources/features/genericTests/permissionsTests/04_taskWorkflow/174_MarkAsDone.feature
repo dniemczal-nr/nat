@@ -1,10 +1,9 @@
-#mvn clean verify -Dtags="@GEN_174_MarkTaskAsDone" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_174_MarkTaskAsDone" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsTask
 @NetRevealGenericPermissionsOther
 @GEN_174_MarkTaskAsDone
-@ignore
 
 Feature:  Permissions - 174 - Tasks - Mark as Done
 
@@ -12,7 +11,7 @@ Feature:  Permissions - 174 - Tasks - Mark as Done
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can mark a Daily Task as done
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "My Work->My Tasks->Daily View"
     And I create a new Daily Task if there is no Daily Task added on Daily Tasks Page

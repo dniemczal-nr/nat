@@ -16,7 +16,7 @@ public class AssociatedPartiesPage extends CommonNetRevealPage<AssociatedParties
     @FindBy(xpath = "(//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a)[1]")
     private WebElement firstAssociatedParty;
 
-    @FindBy(xpath = "//a[contains(@id,'CreateAssociatedParty')]/img")
+    @FindBy(xpath = "//span[contains(@class, 'right iconButtonDropdown')]")
     private WebElement createNewAssociatedPartyArrow;
 
     @FindBy(xpath = "//span[contains(@id,'CreateAssociatedParty')][contains(text(),'Personal')]")
@@ -43,7 +43,7 @@ public class AssociatedPartiesPage extends CommonNetRevealPage<AssociatedParties
     @FindBy(xpath = "//select[contains(@id,'PARTY_TYPE_CODE')]")
     private WebElement associatedPartyTypeField;
 
-    @FindBy(xpath = "(//td[contains(@class,'check')]/input[contains(@type,'checkbox')])[1]")
+    @FindBy(xpath = "(//td[contains(@class,'check')]/label)[1]")
     private WebElement firstCheckboxButton;
 
     @FindBy(xpath = "//span[contains(@id,'LinkCurrentAlert')]/img")
@@ -61,7 +61,7 @@ public class AssociatedPartiesPage extends CommonNetRevealPage<AssociatedParties
     @FindBy(xpath = "//span[contains(@id,'Save')]")
     private WebElement saveButton;
 
-    @FindBy(xpath = "//input[contains(@id,'AlertScore')]")
+    @FindBy(xpath = "//input[contains(@id,'Score')]")
     private WebElement scoreField;
 
     @FindBy(xpath = "//span[contains(@id,'AssociatedParty_CreateCase')]/img")
@@ -88,6 +88,9 @@ public class AssociatedPartiesPage extends CommonNetRevealPage<AssociatedParties
     @FindBy(xpath = "//select[contains(@name,'PARTY_CATEGORY_CODE')]")
     private WebElement categoryDropdown;
 
+    @FindBy(xpath = "//ul[li/a[contains(@title, 'Personal') or contains(@title, 'Corporate')]]")
+    private WebElement createAssociatedPartyDropdown;
+
     public static AssociatedPartiesPage initAssociatedPartiesPage() {
         return new AssociatedPartiesPage().get();
     }
@@ -106,7 +109,7 @@ public class AssociatedPartiesPage extends CommonNetRevealPage<AssociatedParties
     }
 
     public void clickCreateNewAssociatedPartyArrow() {
-        waits.waitForElementToBeClickableAndClick(createNewAssociatedPartyArrow);
+        utils.hoverActionForElement(createNewAssociatedPartyArrow, createAssociatedPartyDropdown);
     }
 
     public void choosePersonalOptionOfNewAssociatedParty() {

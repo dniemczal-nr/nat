@@ -1,9 +1,8 @@
-#mvn clean verify -Dtags="@GEN_109_LinkCardsToCurrentCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_109_LinkCardsToCurrentCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_109_LinkCardsToCurrentCase
-@ignore
 
 Feature:  Permissions - 109 - Case - Link Card(s) to Current Case Mass Action
 
@@ -11,7 +10,7 @@ Feature:  Permissions - 109 - Case - Link Card(s) to Current Case Mass Action
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can link card(s) to current case (mass action)
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I select the first not locked Case on All Cases Page

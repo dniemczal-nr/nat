@@ -1,10 +1,9 @@
-#mvn clean verify -Dtags="@GEN_200_UnlinkAssociatedCustomer" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_200_UnlinkAssociatedCustomer" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCustomer
 @NetRevealGenericPermissionsOther
 @GEN_200_UnlinkAssociatedCustomer
-@ignore
 
 Feature: Permissions - 200 - Customer - Unlink Associated Customer
 
@@ -12,7 +11,7 @@ Feature: Permissions - 200 - Customer - Unlink Associated Customer
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can unlink associated customer
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
     And I am searching for all customers

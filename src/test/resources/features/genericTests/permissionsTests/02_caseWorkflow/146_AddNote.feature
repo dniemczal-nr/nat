@@ -1,9 +1,8 @@
-#mvn clean verify -Dtags="@GEN_146_AddNote" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_146_AddNote" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_146_AddNote
-@ignore
 
 Feature: Permissions - 146 - Case - Add Note
 
@@ -11,7 +10,7 @@ Feature: Permissions - 146 - Case - Add Note
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can add note to Alert
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I select the first not locked Case on All Cases Page

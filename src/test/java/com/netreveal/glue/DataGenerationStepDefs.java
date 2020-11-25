@@ -3,8 +3,8 @@ package com.netreveal.glue;
 import com.netreveal.support.DataGeneration;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.SshClient;
-import cucumber.api.java.en.Then;
-import cucumber.api.java.en.When;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
 import org.apache.poi.ss.usermodel.Workbook;
 import org.apache.poi.ss.usermodel.WorkbookFactory;
 

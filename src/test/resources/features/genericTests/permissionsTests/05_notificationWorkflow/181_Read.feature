@@ -1,10 +1,9 @@
-#mvn clean verify -Dtags="@GEN_181_ReadNotification" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_181_ReadNotification" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsNotification
 @NetRevealGenericPermissionsOther
 @GEN_181_ReadNotification
-@ignore
 
 Feature:  Permissions - 181 - Notifications - Read
 
@@ -12,7 +11,7 @@ Feature:  Permissions - 181 - Notifications - Read
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can read notification
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "My Work->My Notifications->Inbox"
     And I get first available Notification text on Inbox Notification Page

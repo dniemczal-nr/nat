@@ -1,9 +1,8 @@
-#mvn clean verify -Dtags="@GEN_077_LinkCaseToExistingMinorGroup" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_077_LinkCaseToExistingMinorGroup" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_077_LinkCaseToExistingMinorGroup
-@ignore
 
 Feature:  Permissions - 077 - Case - Link to a Existing Minor Group
 
@@ -11,7 +10,7 @@ Feature:  Permissions - 077 - Case - Link to a Existing Minor Group
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can link case to a existing minor group (single action) from minor group
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Minor Groups"
     And I search all Minor Groups in status "New" on All Minor Groups Page

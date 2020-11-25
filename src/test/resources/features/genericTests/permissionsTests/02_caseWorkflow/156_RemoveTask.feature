@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@GEN_156_RemoveTask" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_156_RemoveTask" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
@@ -11,7 +11,7 @@ Feature: Permissions - 156 - Case - Remove Task
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can remove task
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I select the first not locked Case on All Cases Page
