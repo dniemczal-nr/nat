@@ -2,7 +2,6 @@ package com.netreveal.pages.menuItems.groupWork;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.Queries;
-import com.netreveal.support.Utils;
 import com.netreveal.support.pages.TransactionWorklist;
 import org.openqa.selenium.By;
 import org.openqa.selenium.NoSuchElementException;
@@ -266,7 +265,7 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
 
     public List<Map<String, String>> getCommonRowsInSelectedTransactions(List<Map<String, String>> expected) {
         waits.waitForElementVisibility(transactionsTable);
-        List<Map<String, String>> selectedTransactionsTableRows = Utils.getMapsFromTable(
+        List<Map<String, String>> selectedTransactionsTableRows = utils.getMapsFromTable(
                 transactionsTable.findElement(By.tagName("tbody")),
                 transactionsTable.findElement(By.tagName("thead")));
         return utils.getCommonRowsFromTwoMapLists(selectedTransactionsTableRows, expected);

@@ -1,7 +1,6 @@
 package com.netreveal.pages.menuItems.watchlistManager;
 
 import com.netreveal.pages.CommonNetRevealPage;
-import com.netreveal.support.Utils;
 import com.netreveal.support.pages.DataSourceManagerCheck;
 import com.netreveal.support.pages.DataSourceManagerCheckCondition;
 import org.openqa.selenium.By;
@@ -59,7 +58,7 @@ public class DataSourceManagerPage extends CommonNetRevealPage<DataSourceManager
 
     public List<String> getListOfTableColumns() {
         waits.waitForElementVisibility(dataSourceFieldsTable);
-        return Utils.getColumnNamesFromTable(dataSourceFieldsTable);
+        return utils.getColumnNamesFromTable(dataSourceFieldsTable);
     }
 
     public void clickAddCheckButton() {

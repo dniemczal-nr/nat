@@ -12,6 +12,7 @@ import com.netreveal.pages.menuItems.backOffice.AccountsPage;
 import com.netreveal.pages.menuItems.backOffice.CounterpartiesPage;
 import com.netreveal.pages.menuItems.backOffice.CustomersPage;
 import com.netreveal.pages.menuItems.commandAndControl.ConfigurationPage;
+import com.netreveal.pages.menuItems.commandAndControl.ReportBuilderPage;
 import com.netreveal.pages.menuItems.dashboards.AlertsDashboardPage;
 import com.netreveal.pages.menuItems.dashboards.TransactionFilteringMISAlertsPage;
 import com.netreveal.pages.menuItems.dashboards.TransactionFilteringMISPage;
@@ -25,11 +26,12 @@ import com.netreveal.pages.userPages.UserDetailsPage;
 import com.netreveal.pages.userPages.UserGroupDetailsPage;
 import com.netreveal.pages.userPages.UserRoleDetailsPage;
 import com.netreveal.pages.workflowsRelatedPages.EimApproveDisclosurePage;
+import com.netreveal.pages.workflowsRelatedPages.*;
 import com.netreveal.pages.workflowsRelatedPages.EimDeclineDisclosurePage;
 import com.netreveal.pages.workflowsRelatedPages.EimSubmitDisclosureForReworkPage;
-import com.netreveal.pages.workflowsRelatedPages.*;
 import com.netreveal.support.*;
 import com.netreveal.support.pages.MatchExclusionRuleSet;
+import com.netreveal.support.pages.ReportBuilder;
 import com.netreveal.support.pages.User;
 import cucumber.api.DataTable;
 import cucumber.api.java.en.Given;
@@ -143,6 +145,7 @@ public class StepDefs {
     private NotificationDetailsPage notificationDetailsPage;
     private ReloadMatchExclusionConfigurationPage reloadMatchExclusionConfigurationPage;
     private RequestTransactionInfoWizardPage requestTransactionInfoWizardPage;
+    private ReportBuilderPage reportBuilderPage;
     private RolesPage rolesPage;
     private RuleSetDetailsPage ruleSetDetailsPage;
     private SearchEimUserPage searchEimUserPage;
@@ -3221,7 +3224,7 @@ public class StepDefs {
     public void iSeeAMatchInAllMatchesSectionWithCheckNameThatMatchDataColumnContainsOnAlertDetailsScreen(
             String checkName, String match) {
         AlertDetailsWlmSwiftPage alertDetails = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
-        List<Map<String, String>> data = Utils.getMapsFromTable(alertDetails.getAllMatchesTable(),
+        List<Map<String, String>> data = new Utils().getMapsFromTable(alertDetails.getAllMatchesTable(),
                 alertDetails.getAllMatchesTableHead());
         boolean anyMatch = data.stream().anyMatch(row -> row.get("Match Data").contains(match)
                 && row.get("Check Name").equals(checkName));
@@ -3233,7 +3236,7 @@ public class StepDefs {
     public void iSeeAMatchInAllMatchesSectionWithCheckNameThatMatchExclusionColumnEqualsOnAlertDetailsScreen(
             String checkName, String matchExclusion) {
         AlertDetailsWlmSwiftPage alertDetails = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
-        List<Map<String, String>> data = Utils.getMapsFromTable(alertDetails.getAllMatchesTable(),
+        List<Map<String, String>> data = new Utils().getMapsFromTable(alertDetails.getAllMatchesTable(),
                 alertDetails.getAllMatchesTableHead());
         boolean anyMatch = data.stream().anyMatch(row -> row.get("Match Exclusions").equals(matchExclusion)
                 && row.get("Check Name").equals(checkName));
@@ -3256,7 +3259,7 @@ public class StepDefs {
     public void iDontSeeAMatchInAllMatchesSectionWithCheckNameThatMatchDataColumnContainsOnAlertDetailsScreen(
             String checkName, String matchData) {
         AlertDetailsWlmSwiftPage alertDetails = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
-        List<Map<String, String>> data = Utils.getMapsFromTable(alertDetails.getAllMatchesTable(),
+        List<Map<String, String>> data = new Utils().getMapsFromTable(alertDetails.getAllMatchesTable(),
                 alertDetails.getAllMatchesTableHead());
         boolean noneMatch = data.stream().noneMatch(row -> row.get("Match Data").equals(matchData)
                 && row.get("Check Name").equals(checkName));
@@ -5214,6 +5217,131 @@ public class StepDefs {
         List<String> columns = dataTable.asList(String.class);
         historicalAmlCaseEntitiesPage = HistoricalAmlCaseEntitiesPage.initHistoricalAmlCaseEntitiesPage();
         assertThat(historicalAmlCaseEntitiesPage.getColumnNamesFromAlertsTable()).containsExactlyElementsIn(columns);
+    }
+
+    @When("^I provide following criteria on Report Builder screen:$")
+    public void iProvideFollowingCriteriaOnReportBuilderScreen(DataTable dataTable) {
+        SimpleSupport simpleSupport = new SimpleSupport();
+        simpleSupport.setReportBuilder(dataTable.asMaps(String.class, String.class));
+        reportBuilderPage = ReportBuilderPage.initReportBuilderPage();
+        reportBuilderPage.fillCurrentReportForm(simpleSupport.getReportBuilder());
+    }
+
+    @Then("^I assert that I can see following options in Category dropdown on Report Builder screen:$")
+    public void iAssertThatICanSeeFollowingOptionsInCategoryDropdownOnReportBuilderScreen(DataTable dataTable) {
+        reportBuilderPage = ReportBuilderPage.initReportBuilderPage();
+        assertThat(reportBuilderPage.getCategoryOptions())
+                .containsExactlyElementsIn(Arrays.stream(dataTable.asList(String.class).get(0).split(","))
+                        .filter(option -> !option.isEmpty())
+                        .collect(Collectors.toList()));
+    }
+
+    @Then("^I assert that I can see following options in X-axis dropdown on Report Builder screen:$")
+    public void iAssertThatICanSeeFollowingOptionsInXAxisDropdownOnReportBuilderScreen(DataTable dataTable) {
+        reportBuilderPage = ReportBuilderPage.initReportBuilderPage();
+        assertThat(reportBuilderPage.getXAxisOptions())
+                .containsExactlyElementsIn(dataTable.asList(String.class).get(0).split(","));
+    }
+
+    @Then("^I assert that I can see following options in Y-axis dropdown on Report Builder screen:$")
+    public void iAssertThatICanSeeFollowingOptionsInYAxisDropdownOnReportBuilderScreen(DataTable dataTable) {
+        reportBuilderPage = ReportBuilderPage.initReportBuilderPage();
+        assertThat(reportBuilderPage.getYAxisOptions())
+                .containsExactlyElementsIn(dataTable.asList(String.class).get(0).split(","));
+    }
+
+    @Then("^I assert that I can see following options in Series dropdown on Report Builder screen:$")
+    public void iAssertThatICanSeeFollowingOptionsInSeriesDropdownOnReportBuilderScreen(DataTable dataTable) {
+        reportBuilderPage = ReportBuilderPage.initReportBuilderPage();
+        assertThat(reportBuilderPage.getSeriesOptions())
+                .containsExactlyElementsIn(dataTable.asList(String.class).get(0).split(","));
+    }
+
+    @Then("^I assert that I can see following options in Channel dropdown on Report Builder screen:$")
+    public void iAssertThatICanSeeFollowingOptionsInChannelDropdownOnReportBuilderScreen(DataTable dataTable) {
+        reportBuilderPage = ReportBuilderPage.initReportBuilderPage();
+        assertThat(reportBuilderPage.getChannelOptions())
+                .containsExactlyElementsIn(dataTable.asList(String.class).get(0).split(","));
+    }
+
+    @Then("^I assert that I can see following options in Data Source dropdown on Report Builder screen$")
+    public void iAssertThatICanSeeFollowingOptionsInDataSourceDropdownOnReportBuilderScreen(DataTable dataTable) {
+        reportBuilderPage = ReportBuilderPage.initReportBuilderPage();
+        assertThat(reportBuilderPage.getDataSourceOptions())
+                .containsExactlyElementsIn(dataTable.asList(String.class).get(0).split(","));
+    }
+
+    @When("^I provide and save following criteria on Report Builder screen:$")
+    public void iProvideAndSaveFollowingCriteriaOnReportBuilderScreen(DataTable dataTable) {
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setReportBuilder(dataTable.asMaps(String.class, String.class));
+        reportBuilderPage = ReportBuilderPage.initReportBuilderPage();
+        reportBuilderPage.fillCurrentReportForm(simpleSupport.getReportBuilder());
+        ScenarioDataContainer.getInstance().putValue(reportBuilder, simpleSupport.getReportBuilder());
+    }
+
+    @Then("^I assert that I can see following columns in table Detailed View on Report Builder screen:$")
+    public void iAssertThatICanSeeFollowingColumnsInTableDetailedViewOnReportBuilderScreen(DataTable dataTable) {
+        reportBuilderPage = ReportBuilderPage.initReportBuilderPage();
+        assertThat(reportBuilderPage.getDetailedViewColumns())
+                .containsExactlyElementsIn(dataTable.asList(String.class).get(0).split(","));
+    }
+
+    @When("^I provide and submit a search criteria on Report Builder saved reports screen:$")
+    public void iProvideAndSubmitASearchCriteriaOnReportBuilderSavedReportsScreen(DataTable dataTable) {
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setReportBuilder(dataTable.asMaps(String.class, String.class));
+        reportBuilderPage = ReportBuilderPage.initReportBuilderPage();
+        reportBuilderPage.fillSavedReportsForm(simpleSupport.getReportBuilder());
+    }
+
+    @Then("^I assert that I can open following saved reports:$")
+    public void iAssertThatICanOpenFollowingSavedReports(DataTable dataTable) {
+        reportBuilderPage = ReportBuilderPage.initReportBuilderPage();
+        String[] savedReportsToOpen = dataTable.asList(String.class).get(0).split(",");
+        for (String report : savedReportsToOpen) {
+            reportBuilderPage.openSavedReport(report.trim());
+            assertThat(reportBuilderPage.isWarningOrErrorMsgDisplayed()).isFalse();
+            reportBuilderPage.openSavedReportSection();
+        }
+    }
+
+    @Then("^I assert that I can see following values in data sources table on Command and Control "
+            + "configuration screen:$")
+    public void iAssertThatICanSeeFollowingValuesInDataSourcesTableOnCommandAndControlConfigurationScreen(
+            DataTable dataTable) {
+        configurationPage = ConfigurationPage.initConfigurationPage();
+        List<Map<String, String>> expected = dataTable.asMaps(String.class, String.class);
+        assertThat(configurationPage.getCommonRowsInDataSourcesTable(expected)).containsAllIn(expected);
+    }
+
+    @Then("^I assert that I can see following fields as tabular view fields on Command and Control "
+            + "configuration screen:$")
+    public void iAssertThatICanSeeFollowingFieldsAsTabularViewFieldsOnCommandAndControlConfigurationScreen(
+            DataTable dataTable) {
+        configurationPage = ConfigurationPage.initConfigurationPage();
+        assertThat(configurationPage.getTabularViewFields())
+                .containsExactlyElementsIn(dataTable.asList(String.class).get(0).split(","));
+    }
+
+    @Then("^I assert that Summary View table contains correct data on Report Builder screen$")
+    public void iAssertThatSummaryViewTableContainsCorrectDataOnReportBuilderScreen() {
+        reportBuilderPage = ReportBuilderPage.initReportBuilderPage();
+        SoftAssert sa = new SoftAssert();
+        sa.assertTrue(reportBuilderPage.isTextInHeader("Total"), "There is no 'Total' in header");
+        sa.assertTrue(reportBuilderPage.isTextInRow("Total"), "There is no 'Total' row");
+        sa.assertTrue(reportBuilderPage.isHeaderFilledWithValue(), "There is only 'Total' row in the header");
+        ReportBuilder rb = simpleSupport.getReportBuilder();
+        if (!rb.getXAxis().isEmpty()) {
+            sa.assertFalse(reportBuilderPage.isThereEmptyFieldInTotalRow(), "There is empty field in 'Total' row");
+            sa.assertTrue(reportBuilderPage.getFirstHeaderText().contains(rb.getXAxis()),
+                    String.format("First header row doesn't contain %s", rb.getXAxis()));
+        }
+        if (!rb.getSeries().isEmpty()) {
+            sa.assertTrue(reportBuilderPage.isTextInHeader(rb.getSeries()),
+                    String.format("There is no '%s' in header", rb.getSeries()));
+        }
+        sa.assertAll();
     }
 
     @Then("^I assert that Outcome dropdown contains following options on WLM SEPA Alert Details screen:$")
