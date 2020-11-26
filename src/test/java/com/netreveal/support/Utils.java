@@ -158,26 +158,23 @@ public class Utils extends BasePage<Utils> {
 
     public void callScreen(String menuOption) {
         List<String> menuPath = new ArrayList<String>(Arrays.asList(menuOption.split("->")));
-        String lastElementXpath = "//nav//li[contains(.,\'" + menuPath.get(0) + "\')]";
         for (int i = 0; i <= menuPath.size() - 1; i++) {
             if (i == 0) {
-                waits.waitForElementToBeClickable(By.xpath(lastElementXpath));
-            } else if (i == menuPath.size() - 1) { // last menu option must be clicked
-                WebElement menuElement = driver.findElement(By.xpath(lastElementXpath));
-                hoverActionForElement(menuElement, lastElementXpath);
-                lastElementXpath += "//a[contains(.,\'" + menuPath.get(i) + "\')]";
-
-                waits.waitForElementToBeClickable(By.xpath(lastElementXpath));
-                WebElement lastMenuElement = driver.findElement(By.xpath(lastElementXpath));
-
-                ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", lastMenuElement);
-                waits.waitForElementToBeClickable(lastMenuElement);
-                lastMenuElement.click();
+                waits.waitForElementToBeClickable(By.linkText(menuPath.get(i)));
+                WebElement menuElement = driver.findElement(By.linkText(menuPath.get(i)));
+                clickActionForElement(menuElement, menuPath.get(i + 1));
             } else {
-                WebElement menuElement = driver.findElement(By.xpath(lastElementXpath));
-                hoverActionForElement(menuElement, lastElementXpath);
-                lastElementXpath += "//li[contains(.,\'" + menuPath.get(i) + "\')]";
-                waits.waitForElementToBeClickable(By.xpath(lastElementXpath));
+                By submenuItem = (By.xpath("//li[a[contains(text(),\"" + menuPath.get(i - 1) + "\")]]"
+                        + "//li[a[contains(text(),\"" + menuPath.get(i) + "\")]]/a"));
+                waits.waitForElementToBeClickable(submenuItem);
+                WebElement menuElement = driver.findElement(submenuItem);
+                if (i == menuPath.size() - 1) {  // last menu option must be clicked
+                    ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", menuElement);
+                    waits.waitForElementToBeClickable(menuElement);
+                    menuElement.click();
+                } else {
+                    clickActionForElement(menuElement, menuPath.get(i + 1));
+                }
             }
         }
     }
