@@ -41,7 +41,7 @@ Feature: 18 Report Builder screen
   @ignore
   @NetReveal
   @P2
-  Scenario Outline: Verify that it is possible to configure a report based on given conditions - (Category, X-axis, Y-axis, Series) drop downs need to contain correct options
+  Scenario Outline: Verify that it is possible to configure a report based on given conditions - (Category, X-axis, Y-axis, Series) dropdowns need to contain correct options
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Command And Control->Report Builder"
@@ -81,7 +81,7 @@ Feature: 18 Report Builder screen
   @ignore
   @NetReveal
   @P2
-  Scenario Outline: Verify that it is possible to configure a report based on given conditions - (Data Source and Channel) drop downs need to contain correct options
+  Scenario Outline: Verify that it is possible to configure a report based on given conditions - (Data Source and Channel) dropdowns need to contain correct options
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Command And Control->Report Builder"
