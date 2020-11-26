@@ -5,7 +5,7 @@
 @NetReveal
 @91
 @Screens
-Feature: Verify that match data is displayed correctly in the All Matches Section of Message Details tab for Location ISO checks
+Feature: 91 Single Lookup Screen Feature
 
   Background:
     Given I open NetReveal Environment
@@ -13,6 +13,7 @@ Feature: Verify that match data is displayed correctly in the All Matches Sectio
   @91-1
     @Positive
     @P3
+    @EBE000320-2883
   Scenario Outline: Verify that by default the radio button 'No' is selected
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -27,9 +28,10 @@ Feature: Verify that match data is displayed correctly in the All Matches Sectio
       | SWIFT_MX_CPL        |
       | Subject             |
 
-    @91-2
+  @91-2
     @Positive
     @P3
+    @EBE000320-2883
       Scenario Outline: Verify that org unit is mandatory before the alerts are processed
       When I log into NetReveal as "admin"
       And I am on Main Menu
@@ -53,6 +55,7 @@ Feature: Verify that match data is displayed correctly in the All Matches Sectio
   @91-3
     @Positive
     @P3
+    @EBE000320-2883
   Scenario Outline: Verify that detection checks where alerts are generated are displayed at the top
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -77,3 +80,18 @@ Feature: Verify that match data is displayed correctly in the All Matches Sectio
       | SWIFT_MX           | organisation:Nordea Bank Denmark,debtor_name:ROBERT MUGABE,remittance_additional_information:EK 30064,debtor_account:US991111200000086,header_settlement_account:US991111200000086 |
       | SWIFT_MX           | organisation:Nordea Bank Denmark,creditor_name:ROBERT MUGABE,ultimate_creditor_bicorbei:RCDFIQ,ultimate_debtor_bicorbei:RCDFIQ                                                    |
 
+  @91-4
+    @Positive
+    @P3
+    @EBE000320-2794
+  Scenario Outline: Verify that detection checks where alerts are generated are displayed at the top
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Watchlist Manager->Single Lookup"
+    And I change Data Source to "<Data Source>" on Single Lookup screen
+    And I enter following values to datasource fields on Single Lookup screen: "<Fields:Values>"
+    And I process values with storing alerts on Single Lookup screen
+    Then I assert that at least one alert was created on Single Lookup screen
+    And I assert that checks where alerts are generated are displayed at the top on Single Lookup screen
+
+    Examples:
