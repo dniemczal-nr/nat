@@ -166,4 +166,12 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
         System.out.println("Waiting here for " + timeToWait + " seconds before page will be refreshed.");
         Thread.sleep(TimeUnit.SECONDS.toMillis(timeToWait));
     }
+
+    public void waitProcessingToFinish() {
+        try {
+            waits.waitForElementVisibility(processing, 15);
+            waits.waitForElementInvisibility(processing);
+        } catch (Exception ignored) {
+        }
+    }
 }
