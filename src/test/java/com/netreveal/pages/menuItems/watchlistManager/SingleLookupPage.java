@@ -2,6 +2,7 @@ package com.netreveal.pages.menuItems.watchlistManager;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.By;
+import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
@@ -59,10 +60,19 @@ public class SingleLookupPage extends CommonNetRevealPage<SingleLookupPage> {
         for (Map.Entry<String, String> entry : map.entrySet()) {
             if (!entry.getKey().equals("field")) {
                 xpath = By.xpath("//input[@name = '" + entry.getKey() + "']");
-                utils.fillTextField(driver.findElement(xpath), entry.getValue());
+                try {
+                    utils.fillTextField(driver.findElement(xpath), entry.getValue());
+                } catch (NoSuchElementException e) {
+                    selectValuesFromDatasourceFields(entry.getKey(), entry.getValue());
+                }
             }
         }
         waits.waitForElementToBeClickableAndClick(performButton);
+    }
+
+    private void selectValuesFromDatasourceFields(String fieldName, String value) {
+        By xpath = By.xpath(String.format("//select[@name = '%s']", fieldName));
+        utils.selectElementByVisibleText(driver.findElement(xpath), value);
     }
 
     public void openGeneratedAlert() {
