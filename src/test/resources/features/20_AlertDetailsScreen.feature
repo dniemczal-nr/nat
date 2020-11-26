@@ -3400,7 +3400,6 @@ Feature: 20 Alert Details Screen
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value           |
       | Created Between (From) | 01/01/2000      |
-      | Type/Sub-Type          | WLM             |
       | Data Source            | SWIFT_MX        |
       | Active/Inactive        | Active          |
       | Status                 | <Status Before> |
@@ -3481,7 +3480,6 @@ Feature: 20 Alert Details Screen
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value           |
       | Created Between (From) | 01/01/2000      |
-      | Type/Sub-Type          | WLM             |
       | Data Source            | SWIFT_MX        |
       | Active/Inactive        | Active          |
       | Status                 | <Status Before> |
@@ -3497,8 +3495,8 @@ Feature: 20 Alert Details Screen
   @EBE000320-2875
     Examples:
       | User Role                                 | View                         | Outcome | Action | Status Before |
-      | L3 Sanction Investigator                  | Watch List Manager Sanctions | Cancel  | Cancel | L3 Pending    |
-      | L3 Fraud Investigator                     | Watch List Manager Fraud     | Cancel  | Cancel | L3 Pending    |
+      | qa_l3_sanctions_investigator              | Watch List Manager Sanctions | Cancel  | Cancel | L3 Pending    |
+      | qa_l3_fraud_investigator                  | Watch List Manager Fraud     | Cancel  | Cancel | L3 Pending    |
       | International Units Investigator CN group | Watch List Manager           | Cancel  | Cancel | L3 Pending    |
       | International Units Investigator GB group | Watch List Manager           | Cancel  | Cancel | L3 Pending    |
 
