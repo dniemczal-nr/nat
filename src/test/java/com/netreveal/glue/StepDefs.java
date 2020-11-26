@@ -1147,11 +1147,16 @@ public class StepDefs {
     public void iProvideOutcomeForAllMatches(String outcome) {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         alertDetailsPage.maximizeSection("All Matches");
-        new Utils().sortByColumnInOrder("Watchlist Entry ID", "asc");
+        new Utils().sortByColumnInOrder("###", "asc");
         int numberOfMatches = alertDetailsPage.getNumberOfMatches();
         for (int i = 0; i < numberOfMatches; i++) {
-            alertDetailsPage.pickWatchlistEntry(i);
-            alertDetailsPage.setOutcome(outcome, "Comment");
+            while (!alertDetailsPage.getOutcome(i).contains(outcome)) {
+                alertDetailsPage.pickWatchlistEntry(i);
+                alertDetailsPage.setOutcome(outcome, "Comment");
+                if (commonNetRevealPage.isWarningOrErrorMsgDisplayed()) {
+                    break;
+                }
+            }
         }
     }
 
@@ -3450,20 +3455,6 @@ public class StepDefs {
         assertThat(allAlertsPage.getActualViewName()).isEqualTo("View: " + viewName);
     }
 
-    @Then("^I assert that there are only \"(.*)\" alerts with \"(.*)\" Detection Check displayed in Matching Alerts "
-            + "section on All Alerts screen$")
-    public void iAssertThatThereAreOnlyAlertsWithDetectionCheckDisplayedInMatchingAlertsSectionOnAllAlertsScreen(
-            String status, String check) {
-        allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.setAllMatchingAlertsDetectionChecksAndStatuses();
-        for (String foundCheck : allAlertsPage.getAllMatchingAlertsDetectionChecks()) {
-            assertThat(foundCheck.toLowerCase()).contains(check.toLowerCase());
-        }
-        for (String foundStatus : allAlertsPage.getAllMatchingAlertsStatuses()) {
-            assertThat(foundStatus.toLowerCase()).contains(status.toLowerCase());
-        }
-    }
-
     @Then("^I assert that there is at least one alert with \"(.*)\" Detection Check displayed in Matching Alerts "
             + "section on All Alerts screen$")
     public void iAssertThatThereIsAtLeastOneAlertWithDetectionCheckDisplayedInMatchingAlertsSectionOnAllAlertsScreen(
@@ -4956,7 +4947,7 @@ public class StepDefs {
         cancelledPaymentListEntry = CancelledPaymentListEntry.initCancelledPaymentListEntry();
         SimpleSupport simpleSupport = new SimpleSupport();
         assertThat(cancelledPaymentListEntry.getValueFromFieldFromCplEntryInfoSection("VALID_TO_DATE"))
-                .isEqualTo(simpleSupport.getDateString(simpleSupport.dateTodayAfterDays(days + 1)));
+                .isEqualTo(simpleSupport.getDateString(simpleSupport.dateTodayAfterDays(days)));
     }
 
     @Then("^I assert that 'Parsed Fields' section is displayed by default on WLM SEPA Alert Details screen$")
@@ -5342,5 +5333,31 @@ public class StepDefs {
                     String.format("There is no '%s' in header", rb.getSeries()));
         }
         sa.assertAll();
+    }
+
+    @Given("^There is an alert with \"(.*)\" status present in the database$")
+    public void thereIsAnAlertWithStatusPresentInTheDatabase(String status) throws SQLException {
+        assertThat(Queries.isAlertWithGivenStatusPresent(status)).isTrue();
+    }
+
+    @Then("^I assert that there are only \"(.*)\" alerts in Matching Alerts section on All Alerts screen$")
+    public void iAssertThatThereAreOnlyAlertsInMatchingAlertsSectionOnAllAlertsScreen(String status) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        Utils utils = new Utils();
+        utils.sortByColumnInOrder("Status", "DESC");
+        allAlertsPage.getAllMatchingAlertsStatuses().forEach(row -> assertThat(row).contains(status));
+        utils.sortByColumnInOrder("Status", "ASC");
+        allAlertsPage.getAllMatchingAlertsStatuses().forEach(row -> assertThat(row).contains(status));
+    }
+
+    @Then("^I assert that there are only alerts with \"(.*)\" check reason in Matching Alerts section"
+            + " on All Alerts screen$")
+    public void iAssertThatThereAreOnlyAlertsWithCheckReasonInMatchingAlertsSectionOnAllAlertsScreen(String reason) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        Utils utils = new Utils();
+        utils.sortByColumnInOrder("Check Reason", "DESC");
+        allAlertsPage.getAllMatchingAlertsCheckReasons().forEach(row -> assertThat(row).contains(reason));
+        utils.sortByColumnInOrder("Check Reason", "ASC");
+        allAlertsPage.getAllMatchingAlertsCheckReasons().forEach(row -> assertThat(row).contains(reason));
     }
 }

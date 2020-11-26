@@ -240,6 +240,11 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
         return assignedTo.getText();
     }
 
+    @Override
+    public String getOutcome(int rowNumber) {
+        return null;
+    }
+
     public String getDueDate() {
         openTab("Alert Management");
         waits.waitForElementVisibility(dueDate);

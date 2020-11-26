@@ -1614,3 +1614,9 @@ Feature: 15 Main Menu Negative
     Examples:
       | User Role         | Menu Item                             |
       | CPL Administrator | Watchlist Manager->Add Payment to CPL |
+
+  @EBE000320-2826
+  @WlmUserAdministration
+    Examples:
+      | User Role                  | Menu Item                                    |
+      | qa_wlm_user_administration | Administration->Authentication->LDAP Servers |
