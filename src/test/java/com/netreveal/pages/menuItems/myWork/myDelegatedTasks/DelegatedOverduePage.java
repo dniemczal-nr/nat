@@ -28,6 +28,15 @@ public class DelegatedOverduePage extends CommonNetRevealPage<DelegatedOverduePa
     @FindBy(xpath = "(//td[contains(@class,'UserNameResults')]/a)[1]")
     private WebElement firstDelegationResult;
 
+    @FindBy(xpath = "//img[@alt='My Tasks']")
+    private WebElement myTasks;
+
+    @FindBy(xpath = "//span[contains(@id,'ViewOverdue')]")
+    private WebElement overdueViewButton;
+
+    @FindBy(xpath = "//span[contains(@class,'chevron-right')]")
+    private WebElement nextPageButton;
+
     public void createNewTask() {
         waits.waitForElementToBeClickableAndClick(newTaskButton);
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
@@ -44,20 +53,35 @@ public class DelegatedOverduePage extends CommonNetRevealPage<DelegatedOverduePa
         waits.waitForElementToBeClickableAndClick(firstDelegationResult);
     }
 
-    public boolean isNewTaskPresent() {
-        String path = "//td[contains(@class,'Task')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("sampleText") + "')]";
+    public boolean isNewTaskPresent() throws InterruptedException {
+        String sampleText = scenarioDataContainer.getValue("sampleText");
+        String path = "//td[contains(@class,'Task')]//span[contains(text(),'" + sampleText + "')]";
+        boolean isNextPagePresent = utils.isElementPresent(nextPageButton);
+        if (!isNextPagePresent) {
+            return utils.isElementPresent(By.xpath(path));
+        } else {
+            while (isNextPagePresent) {
+                if (utils.isElementPresent(By.xpath(path))) {
+                    return utils.isElementPresent(By.xpath(path));
+                }
+                if (utils.isElementPresent(nextPageButton) && nextPageButton.isDisplayed()) {
+                    nextPageButton.click();
+                    Thread.sleep(2000);
+                }
+                isNextPagePresent = utils.isElementPresent(nextPageButton);
+            }
+        }
         return utils.isElementPresent(By.xpath(path));
     }
 
     public void accessSpecifiedTask() {
-        String path = "//td[contains(@class,'Task')]/a[contains(text(),'"
+        String path = "//td[contains(@class,'Task')]//span[contains(text(),'"
                 + scenarioDataContainer.getValue("sampleText") + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
     public boolean isCorrectDelegationPresent(String delegation) {
-        String path = "//span[contains(@class,'DelegatedTo')][contains(text(),'" + delegation + "')]";
+        String path = "//span[contains(@class,'DelegatedTo')]//span[contains(text(),'" + delegation + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
 }

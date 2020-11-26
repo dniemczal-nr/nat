@@ -25,6 +25,15 @@ public class DelegatedDailyViewPage extends CommonNetRevealPage<DelegatedDailyVi
     @FindBy(xpath = "(//td[contains(@class,'UserNameResults')]/a)[1]")
     private WebElement firstDelegationResult;
 
+    @FindBy(xpath = "//img[@alt='My Tasks']")
+    private WebElement myTasks;
+
+    @FindBy(xpath = "//a[@title='Go To Next Page ']")
+    private WebElement nextPageButton;
+
+    @FindBy(xpath = "//div[@id='load']")
+    private WebElement loading;
+
     public static DelegatedDailyViewPage initMyDelegatedTasksDelegatedDailyViewPage() {
         return new DelegatedDailyViewPage().get();
     }
@@ -48,7 +57,23 @@ public class DelegatedDailyViewPage extends CommonNetRevealPage<DelegatedDailyVi
     public boolean isNewTaskPresent() {
         String sampleText = scenarioDataContainer.getValue("sampleText");
         String path = "//td[contains(@class,'Task')]//span[contains(text(),'" + sampleText + "')]";
-        System.out.println(path);
+        boolean isNextPagePresent = utils.isElementPresent(nextPageButton);
+        if (!isNextPagePresent) {
+            return utils.isElementPresent(By.xpath(path));
+        } else {
+            while (isNextPagePresent) {
+                System.out.println(path);
+                System.out.println(utils.isElementPresent(By.xpath(path)));
+                if (utils.isElementPresent(By.xpath(path))) {
+                    return utils.isElementPresent(By.xpath(path));
+                }
+                if (utils.isElementPresent(nextPageButton) && nextPageButton.isDisplayed()) {
+                    nextPageButton.click();
+                    waits.waitForElementInvisibility(loading);
+                }
+                isNextPagePresent = utils.isElementPresent(nextPageButton);
+            }
+        }
         return utils.isElementPresent(By.xpath(path));
     }
 

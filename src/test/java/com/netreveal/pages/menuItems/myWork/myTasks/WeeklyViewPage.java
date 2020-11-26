@@ -128,16 +128,40 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
     private WebElement listOfTaskSection;
 
     public void createNewWeeklyTask() {
-        waits.waitForElementToBeClickableAndClick(newTaskButton);
+        String today = java.time.LocalDateTime.now().getDayOfWeek().toString().toLowerCase();
+        String output = today.substring(0, 1).toUpperCase() + today.substring(1);
+        System.out.println(output);
+        String newTaskButton = "//span[contains(@id,'TaskCreateNew')][contains(@id,'" + output + "')]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(newTaskButton));
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
         descriptionField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
 
-    public boolean isNewTaskPresent() {
-        String path = "//td[contains(@class,'Task')]/a[contains(text(),'"
+    public boolean isNewTaskPresent() throws InterruptedException {
+        String today = java.time.LocalDateTime.now().getDayOfWeek().toString().toLowerCase();
+        String output = today.substring(0, 1).toUpperCase() + today.substring(1);
+        System.out.println(output);
+        String todayNextButton = "//form[contains(@onsubmit,'" + output + "')]//span[contains(@class,'chevron-right')]";
+        String path = "//td[contains(@class,'Task')]//a[contains(text(),'"
                 + scenarioDataContainer.getValue("sampleText") + "')]";
+        boolean isNextPagePresent = utils.isElementPresent(By.xpath(todayNextButton));
+        System.out.println(path);
+        if (!isNextPagePresent) {
+            return utils.isElementPresent(By.xpath(path));
+        } else {
+            while (isNextPagePresent) {
+                boolean found = utils.isElementPresent(By.xpath(path));
+                if (found) {
+                    return utils.isElementPresent(By.xpath(path));
+                } else if (utils.isElementPresent(By.xpath(todayNextButton))) {
+                    waits.waitForElementToBeClickableAndClick(By.xpath(todayNextButton));
+                    Thread.sleep(2000);
+                }
+                isNextPagePresent = utils.isElementPresent(By.xpath(todayNextButton));
+            }
+        }
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -244,10 +268,11 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
     }
 
 
-    public void accessRememberedTaskDetails() {
-        Boolean found = false;
+    public void accessRememberedTaskDetails() throws InterruptedException {
+        boolean found = false;
         while (!found) {
             waits.waitForElementVisibility(listOfTaskSection);
+            Thread.sleep(2000);
             String path = "//td[contains(@class,'Task')]/a[contains(text(),'"
                     + scenarioDataContainer.getValue("sampleText") + "')]";
             found = utils.isElementPresent(By.xpath(path));
@@ -319,7 +344,7 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
     }
 
     public boolean isCorrectDelegationPresent(String user) {
-        String path = "//span[contains(@class,'DelegatedTo')][contains(text(),'" + user + "')]";
+        String path = "//span[contains(@class,'DelegatedTo')]/span[contains(text(),'" + user + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
 
