@@ -399,7 +399,7 @@ public class Queries {
         return count > 0;
     }
 
-    public static boolean isAlertWithGivenIStatusPresent(String status) throws SQLException {
+    public static boolean isAlertWithGivenStatusPresent(String status) throws SQLException {
         String strSelect = "select count(*) from ALERT_HEADER ah \n"
                 + "where ah.ww_status_code = (select code from workflow_statuses where name = '" + status + "' )";
         int count = 0;

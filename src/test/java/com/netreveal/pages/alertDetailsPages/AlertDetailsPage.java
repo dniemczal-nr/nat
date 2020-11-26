@@ -111,7 +111,6 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
 
     public abstract void setOutcome(String outcome, String comment);
 
-
     public void saveAlertsId() {
         scenarioDataContainer.putValue(alertId, getAlertsId());
     }

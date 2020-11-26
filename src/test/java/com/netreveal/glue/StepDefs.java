@@ -5209,7 +5209,7 @@ public class StepDefs {
 
     @Given("^There is an alert with \"(.*)\" status present in the database$")
     public void thereIsAnAlertWithStatusPresentInTheDatabase(String status) throws SQLException {
-        assertThat(Queries.isAlertWithGivenIStatusPresent(status)).isTrue();
+        assertThat(Queries.isAlertWithGivenStatusPresent(status)).isTrue();
     }
 
     @Then("^I assert that there are only \"(.*)\" alerts in Matching Alerts section on All Alerts screen$")
@@ -5217,10 +5217,8 @@ public class StepDefs {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         Utils utils = new Utils();
         utils.sortByColumnInOrder("Status", "DESC");
-        allAlertsPage.setAllMatchingAlertsStatuses();
         allAlertsPage.getAllMatchingAlertsStatuses().forEach(row -> assertThat(row).contains(status));
         utils.sortByColumnInOrder("Status", "ASC");
-        allAlertsPage.setAllMatchingAlertsStatuses();
         allAlertsPage.getAllMatchingAlertsStatuses().forEach(row -> assertThat(row).contains(status));
     }
 
@@ -5230,10 +5228,8 @@ public class StepDefs {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         Utils utils = new Utils();
         utils.sortByColumnInOrder("Check Reason", "DESC");
-        allAlertsPage.setAllMatchingAlertsCheckReasons();
         allAlertsPage.getAllMatchingAlertsCheckReasons().forEach(row -> assertThat(row).contains(reason));
         utils.sortByColumnInOrder("Check Reason", "ASC");
-        allAlertsPage.setAllMatchingAlertsCheckReasons();
         allAlertsPage.getAllMatchingAlertsCheckReasons().forEach(row -> assertThat(row).contains(reason));
     }
 }

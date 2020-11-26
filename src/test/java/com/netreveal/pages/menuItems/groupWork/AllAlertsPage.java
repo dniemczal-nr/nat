@@ -174,12 +174,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//div[contains(@id, 'paginate')]//span//a[text()='1']")
     private WebElement matchingAlertsFirstPage;
 
-    private List<String> allMatchingAlertsDetectionChecks;
-
-    private List<String> allMatchingAlertsStatuses;
-
-    private List<String> allMatchingAlertsCheckReasons;
-
     public static AllAlertsPage initAllAlertsPage() {
         return new AllAlertsPage().get();
     }
@@ -672,34 +666,22 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         return orgUnitsMatch;
     }
 
-    public void setAllMatchingAlertsDetectionChecks() {
-        utils.waitForTableProcessingToFinish();
-        allMatchingAlertsDetectionChecks = alertsTable.findElements(By.xpath(".//td[contains(@class, 'CHECK_NAME')]"))
-                .stream().map(WebElement::getText).collect(Collectors.toList());
-    }
-
-    public void setAllMatchingAlertsCheckReasons() {
-        utils.waitForTableProcessingToFinish();
-        allMatchingAlertsCheckReasons = alertsTable.findElements(By.xpath(".//td[contains(@class, 'FIRST_REASON')]"))
-                .stream().map(WebElement::getText).collect(Collectors.toList());
-    }
-
-    public void setAllMatchingAlertsStatuses() {
-        utils.waitForTableProcessingToFinish();
-        allMatchingAlertsStatuses = alertsTable.findElements(By.xpath(".//td[contains(@class, 'STATUS_CODE')]"))
-                .stream().map(WebElement::getText).collect(Collectors.toList());
-    }
-
     public List<String> getAllMatchingAlertsDetectionChecks() {
-        return this.allMatchingAlertsDetectionChecks;
+        utils.waitForTableProcessingToFinish();
+        return alertsTable.findElements(By.xpath(".//td[contains(@class, 'CHECK_NAME')]"))
+                .stream().map(WebElement::getText).collect(Collectors.toList());
     }
 
     public List<String> getAllMatchingAlertsCheckReasons() {
-        return this.allMatchingAlertsCheckReasons;
+        utils.waitForTableProcessingToFinish();
+        return alertsTable.findElements(By.xpath(".//td[contains(@class, 'FIRST_REASON')]"))
+                .stream().map(WebElement::getText).collect(Collectors.toList());
     }
 
     public List<String> getAllMatchingAlertsStatuses() {
-        return this.allMatchingAlertsStatuses;
+        utils.waitForTableProcessingToFinish();
+        return alertsTable.findElements(By.xpath(".//td[contains(@class, 'STATUS_CODE')]"))
+                .stream().map(WebElement::getText).collect(Collectors.toList());
     }
 
     public boolean isAnyAlertWithGivenDetectionCheckPresent(String detectionCheck) {

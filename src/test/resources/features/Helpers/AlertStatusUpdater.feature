@@ -30,9 +30,9 @@ Feature: Alert Status Changer
     Then I assert that the alert workflow status is "L2 Pending" on the WLM SEPA RT Alert Details screen
     And I provide outcome "Escalate to L3" for all matches
     And I perform the "Escalate" key action on the WLM SEPA RT Alert Details screen
-    When I add a comment and select the Stay on this alert option on the EIM Action Comment screen
+    And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
     Then I assert that the alert workflow status is "L3 Pending" on the WLM SEPA RT Alert Details screen
-    When I am on Main Menu
+    And I am on Main Menu
     And I log out
 
     Examples:
@@ -58,9 +58,9 @@ Feature: Alert Status Changer
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide outcome "<Outcome>" for all matches
     And I perform the "Request Review" key action on the WLM SEPA RT Alert Details screen
-    When I add a comment and select the Stay on this alert option on the EIM Action Comment screen
+    And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
     Then I assert that the alert workflow status is "Review Requested" on the WLM SEPA RT Alert Details screen
-    When I am on Main Menu
+    And I am on Main Menu
     And I log out
 
     Examples:
