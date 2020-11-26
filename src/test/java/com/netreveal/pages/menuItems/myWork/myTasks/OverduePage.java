@@ -69,6 +69,9 @@ public class OverduePage extends CommonNetRevealPage<OverduePage> {
     @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'OverdueTask')]")
     private WebElement overdueTaskSection;
 
+    @FindBy(xpath = "//span[contains(@class,'chevron-right')]")
+    private WebElement nextPageButton;
+
     public void createNewOverdueTask() {
         waits.waitForElementToBeClickableAndClick(newTaskButton);
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
@@ -77,9 +80,25 @@ public class OverduePage extends CommonNetRevealPage<OverduePage> {
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
 
-    public boolean isNewTaskPresent() {
+    public boolean isNewTaskPresent() throws InterruptedException {
         String path = "//td[contains(@class,'Task')]/a[contains(text(),'"
                 + scenarioDataContainer.getValue("sampleText") + "')]";
+
+        boolean isNextPagePresent = utils.isElementPresent(nextPageButton);
+        if (!isNextPagePresent) {
+            return utils.isElementPresent(By.xpath(path));
+        } else {
+            while (isNextPagePresent) {
+                if (utils.isElementPresent(By.xpath(path))) {
+                    return utils.isElementPresent(By.xpath(path));
+                }
+                if (utils.isElementPresent(nextPageButton) && nextPageButton.isDisplayed()) {
+                    nextPageButton.click();
+                    Thread.sleep(2000);
+                }
+                isNextPagePresent = utils.isElementPresent(nextPageButton);
+            }
+        }
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -132,7 +151,7 @@ public class OverduePage extends CommonNetRevealPage<OverduePage> {
 
     public void accessFirstTaskDetailsOfTaskAssignedToUser(String user) {
         for (int i = 3; i < 14; i++) {
-            String userPath = "//table/tbody/tr[" + i + "]/td[8][contains(text(),'" + user + "')]";
+            String userPath = "//table/tbody/tr[" + i + "]/td[8]/span[contains(text(),'" + user + "')]";
             waits.waitForElementVisibility(overdueTaskSection);
             if (utils.isElementPresent(By.xpath(userPath))) {
                 String descriptionPath = "//table/tbody/tr[" + i + "]/td[6]/a";
@@ -170,7 +189,7 @@ public class OverduePage extends CommonNetRevealPage<OverduePage> {
     }
 
     public boolean isCorrectDelegationPresent(String user) {
-        String path = "//span[contains(@class,'DelegatedTo')][contains(text(),'" + user + "')]";
+        String path = "//span[contains(@class,'DelegatedTo')]/span[contains(text(),'" + user + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
 

@@ -58,6 +58,12 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
     @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'ListTask')]")
     private WebElement listOfTaskSection;
 
+    @FindBy(xpath = "//a[@title='Go To Next Page ']")
+    private WebElement nextPageButton;
+
+    @FindBy(xpath = "//div[@id='load']")
+    private WebElement loading;
+
     public static DailyViewPage initMyTasksDailyViewPage() {
         return new DailyViewPage().get();
     }
@@ -71,20 +77,23 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
     }
 
     public boolean isNewTaskPresent() {
-        String path = "//td[contains(@class,'TaskDaily')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("sampleText") + "')]";
-        String chevron = "//span[@class=' cs-icon cs-icon-chevron-right']";
-        if (utils.isElementPresent(By.xpath(path))) {
-            return true;
-        } else if (utils.isElementPresent(By.xpath(chevron))) {
-            boolean next = true;
-            while (next) {
-                driver.findElement(By.xpath(chevron)).click();
-                waits.waitForElementToBeClickable(newTaskButton);
+        String sampleText = scenarioDataContainer.getValue("sampleText");
+        String path = "//td[contains(@class,'Task')]//a[contains(text(),'" + sampleText + "')]";
+        boolean isNextPagePresent = utils.isElementPresent(nextPageButton);
+        if (!isNextPagePresent) {
+            return utils.isElementPresent(By.xpath(path));
+        } else {
+            while (isNextPagePresent) {
+                System.out.println(path);
+                System.out.println(utils.isElementPresent(By.xpath(path)));
                 if (utils.isElementPresent(By.xpath(path))) {
-                    return true;
+                    return utils.isElementPresent(By.xpath(path));
                 }
-                next = utils.isElementPresent(By.xpath(chevron));
+                if (utils.isElementPresent(nextPageButton) && nextPageButton.isDisplayed()) {
+                    nextPageButton.click();
+                    waits.waitForElementInvisibility(loading);
+                }
+                isNextPagePresent = utils.isElementPresent(nextPageButton);
             }
         }
         return utils.isElementPresent(By.xpath(path));
@@ -121,7 +130,7 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
 
     public void accessFirstTaskDetailsOfTaskAssignedToUser(String user) {
         for (int i = 3; i < 14; i++) {
-            String userPath = "//table/tbody/tr[" + i + "]/td[6][contains(text(),'" + user + "')]";
+            String userPath = "//table/tbody/tr[" + i + "]/td[6]/span[contains(text(),'" + user + "')]";
             waits.waitForElementVisibility(listOfTaskSection);
             if (utils.isElementPresent(By.xpath(userPath))) {
                 String descriptionPath = "//table/tbody/tr[" + i + "]/td[4]/a";
@@ -153,6 +162,7 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
     public boolean isTaskDescriptionContainsTextEnteredDuringUpdating() {
         String path = "//textarea[contains(@id,'EditDescription')][contains(text(),'"
                 + scenarioDataContainer.getValue("sampleText") + "')]";
+        System.out.println(path);
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -169,7 +179,7 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
     }
 
     public boolean isCorrectDelegationPresent(String user) {
-        String path = "//span[contains(@class,'DelegatedTo')][contains(text(),'" + user + "')]";
+        String path = "//span[contains(@class,'DelegatedTo')]/span[contains(text(),'" + user + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
 

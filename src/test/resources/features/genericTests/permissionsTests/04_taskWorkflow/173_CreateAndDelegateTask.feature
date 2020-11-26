@@ -35,4 +35,4 @@ Feature:  Permissions - 173 - Tasks - Create and Delegate Task
 
     Examples:
       | user  | actionUser  |
-      | admin | System User |
+      | admin | AML Investigator |
