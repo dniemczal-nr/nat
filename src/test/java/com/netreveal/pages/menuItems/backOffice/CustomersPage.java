@@ -1,7 +1,6 @@
 package com.netreveal.pages.menuItems.backOffice;
 
 import com.netreveal.pages.CommonNetRevealPage;
-import com.netreveal.support.Utils;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -101,12 +100,12 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
 
     public List<String> getDisclosuresTableColumns() {
         waits.waitForElementVisibility(disclosuresTableHead);
-        return Utils.getColumnNamesFromTable(disclosuresTableHead);
+        return utils.getColumnNamesFromTable(disclosuresTableHead);
     }
 
     public List<Map<String, String>> getCommonRowsFromDisclosureTable(List<Map<String, String>> expected) {
         waits.waitForElementVisibility(disclosuresTableBody);
-        List<Map<String, String>> tableAsMaps = Utils.getMapsFromTable(disclosuresTableBody, disclosuresTableHead);
+        List<Map<String, String>> tableAsMaps = utils.getMapsFromTable(disclosuresTableBody, disclosuresTableHead);
         return utils.getCommonRowsFromTwoMapLists(tableAsMaps, expected);
     }
 }

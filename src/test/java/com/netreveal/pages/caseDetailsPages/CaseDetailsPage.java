@@ -2,7 +2,6 @@ package com.netreveal.pages.caseDetailsPages;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.ScenarioDataContainer;
-import com.netreveal.support.Utils;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -12,7 +11,6 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 import static com.netreveal.support.ScenarioDataContainer.Property.disclosureId;
-import static com.netreveal.support.Utils.getColumnNamesFromTable;
 
 public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends CommonNetRevealPage<T> {
 
@@ -256,7 +254,7 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
     public List<Map<String, String>> getCommonRowsInDisclosuresTable(List<Map<String, String>> expected) {
         waitForTabContentToLoad();
         waits.waitForElementVisibility(disclosuresTableBody);
-        List<Map<String, String>> matchesTable = Utils.getMapsFromTable(disclosuresTableBody,
+        List<Map<String, String>> matchesTable = utils.getMapsFromTable(disclosuresTableBody,
                 disclosuresTableBody.findElement(By.xpath(".//tr[contains(@id, 'Header')]")));
         return utils.getCommonRowsFromTwoMapLists(matchesTable, expected);
     }
@@ -264,7 +262,8 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
     public List<String> getDisclosuresTableColumns() {
         waits.waitForElementToBeClickable(disclosuresTableBody);
         waitForTabContentToLoad();
-        return getColumnNamesFromTable(disclosuresTableBody.findElement(By.xpath(".//tr[contains(@id, 'Header')]")));
+        return utils.getColumnNamesFromTable(
+                disclosuresTableBody.findElement(By.xpath(".//tr[contains(@id, 'Header')]")));
     }
 
     public String getNoRowsMessage() {
@@ -296,7 +295,7 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
     public String getDisclosureStatusById(String id) {
         waits.waitForElementVisibility(disclosuresTableBody);
         waitForTabContentToLoad();
-        return Utils.getMapsFromTable(disclosuresTableBody, disclosuresTableBody.findElement(
+        return utils.getMapsFromTable(disclosuresTableBody, disclosuresTableBody.findElement(
                 By.xpath(".//tr[contains(@id, 'Header')]"))).stream()
                 .filter(disclosure -> disclosure.get("Disclosure ID").equals(id))
                 .map(disclosure -> disclosure.get("Status"))

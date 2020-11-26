@@ -1,6 +1,5 @@
 package com.netreveal.pages.alertDetailsPages;
 
-import com.netreveal.support.Utils;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -283,7 +282,7 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
         openTab("Audit Log");
         waitForTabContentToLoad();
         waits.waitForElementVisibility(auditLogTableBody);
-        List<Map<String, String>> matchesTable = Utils.getMapsFromTable(auditLogTableBody,
+        List<Map<String, String>> matchesTable = utils.getMapsFromTable(auditLogTableBody,
                 auditLogTableBody.findElement(By.xpath(".//tr[contains(@id, 'Header')]")));
         return utils.getCommonRowsFromTwoMapLists(matchesTable, expected);
     }
@@ -405,7 +404,7 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
 
     public List<Map<String, String>> getCommonRowsInMessageDetails(List<Map<String, String>> expected) {
         waits.waitForElementVisibility(messageDetailsTableBody);
-        List<Map<String, String>> msgDetailsTableRows = Utils.getMapsFromTable(messageDetailsTableBody,
+        List<Map<String, String>> msgDetailsTableRows = utils.getMapsFromTable(messageDetailsTableBody,
                 messageDetailsTableBody.findElement(By.xpath(".//tr[contains(@id, 'Header')]")));
         return utils.getCommonRowsFromTwoMapLists(msgDetailsTableRows, expected);
     }

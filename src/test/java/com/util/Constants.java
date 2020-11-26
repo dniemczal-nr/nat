@@ -100,7 +100,7 @@ public class Constants {
     public static final String sUserDataSepaL3SupervisorDkUsername = "userDataSepaL3SupervisorDkUsername";
     public static final String sUserDataSepaL3SanctionTraineeDkUsername = "userDataSepaL3SanctionTraineeDkUsername";
     public static final String sUserDataSepaL3FraudTraineeDkUsername = "userDataSepaL3FraudTraineeDkUsername";
-
+    public static final String sUserDataSepaL3FraudTraineeDkPassword = "userDataSepaL3FraudTraineeDkPassword";
     public static final String sUserDataWlmManualScreeningUsername = "userDataWlmManualScreeningUsername";
     public static final String sUserDataWatchlistAdministratorUsername = "userDataWatchlistAdministratorUsername";
     public static final String sUserDataMatchExclusionAdministratorUsername =
@@ -109,6 +109,17 @@ public class Constants {
             "userDataWlmScreeningAdministratorUsername";
     public static final String sUserWlmAlertInvestigationAdministratorUsername =
             "userWlmAlertInvestigationAdministratorUsername";
+    public static final String sUserDataDefaultPassword = "userDataDefaultPassword";
+    public static final String sUserDataWlmReportingGbUsername = "userDataWlmReportingGbUsername";
+    public static final String sUserDataWlmReportingGbPassword = "userDataWlmReportingGbPassword";
+    public static final String sUserDataWlmReportingAdministrationNordeaGroupUsername
+            = "userDataWlmReportingAdministrationNordeaGroupUsername";
+    public static final String sUserDataWlmReportingAdministrationNordeaGroupPassword =
+            "userDataWlmReportingAdministrationNordeaGroupPassword";
+    public static final String sUserDataWlmReportingAdministrationNordicGroupUsername
+            = "userDataWlmReportingAdministrationNordicGroupUsername";
+    public static final String sUserDataWlmReportingAdministrationNordicGroupPassword =
+            "userDataWlmReportingAdministrationNordicGroupPassword";
     public static final String sUserDataTssL1InvestigatorNoGroupUsername = "userDataTssL1InvestigatorNoGroupUsername";
     public static final String sUserDataTssL1InvestigatorNoGroupRrUsername =
             "userDataTssL1InvestigatorNoGroupRrUsername";
