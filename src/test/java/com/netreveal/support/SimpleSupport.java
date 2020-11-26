@@ -16,6 +16,7 @@ public class SimpleSupport {
 
     private AllAlerts allAlerts;
     private AllCases allCases;
+    private AllHistoricalAmlAlerts allHistoricalAmlAlerts;
     private AllMinorGroups allMinorGroups;
     private BatchProcessing batchProcessing;
     private CaseAuditLog caseAuditLog;
@@ -40,8 +41,9 @@ public class SimpleSupport {
     private MatchExclusionRuleSet matchExclusionRuleSet;
     private MyAlerts myAlerts;
     private MyCases myCases;
-    private TransactionWorklist transactionWorklist;
+    private ReportBuilder reportBuilder;
     private StandardListRow standardListRow;
+    private TransactionWorklist transactionWorklist;
     private User user;
     private UserGroup userGroup;
     private UserRole userRole;
@@ -541,5 +543,31 @@ public class SimpleSupport {
 
     public TransactionWorklist getTransactionWorklist() {
         return transactionWorklist;
+    }
+
+    public AllHistoricalAmlAlerts getAllHistoricalAmlAlerts() {
+        return allHistoricalAmlAlerts;
+    }
+
+    public void setAllHistoricalAmlAlerts(List<Map<String, String>> list) {
+        allHistoricalAmlAlerts = new AllHistoricalAmlAlerts();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            allHistoricalAmlAlerts.setValues(field, value);
+        }
+    }
+
+    public void setReportBuilder(List<Map<String, String>> list) {
+        reportBuilder = new ReportBuilder();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            reportBuilder.setValues(field, value);
+        }
+    }
+
+    public ReportBuilder getReportBuilder() {
+        return reportBuilder;
     }
 }

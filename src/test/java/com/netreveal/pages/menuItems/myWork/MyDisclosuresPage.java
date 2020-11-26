@@ -2,7 +2,6 @@ package com.netreveal.pages.menuItems.myWork;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.ScenarioDataContainer;
-import com.netreveal.support.Utils;
 import org.openqa.selenium.By;
 import org.openqa.selenium.InvalidArgumentException;
 import org.openqa.selenium.WebElement;
@@ -68,7 +67,7 @@ public class MyDisclosuresPage extends CommonNetRevealPage<MyDisclosuresPage> {
 
     public List<String> getListOfTableColumns() {
         waits.waitForElementVisibility(disclosuresTable);
-        return Utils.getColumnNamesFromTable(disclosuresTable);
+        return utils.getColumnNamesFromTable(disclosuresTable);
     }
 
     public boolean isHyperlinkPresent(String columnName) {

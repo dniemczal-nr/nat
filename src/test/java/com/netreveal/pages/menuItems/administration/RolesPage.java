@@ -1,7 +1,6 @@
 package com.netreveal.pages.menuItems.administration;
 
 import com.netreveal.pages.CommonNetRevealPage;
-import com.netreveal.support.Utils;
 import com.netreveal.support.pages.UserRole;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
@@ -57,7 +56,7 @@ public class RolesPage extends CommonNetRevealPage<RolesPage> {
     public boolean isRoleDisabled(String roleName) {
         waits.waitForElementVisibility(rolesTableBody);
         waits.waitForElementVisibility(rolesTableHead);
-        List<Map<String, String>> allRoles = Utils.getMapsFromTable(rolesTableBody, rolesTableHead);
+        List<Map<String, String>> allRoles = utils.getMapsFromTable(rolesTableBody, rolesTableHead);
         return allRoles.stream().anyMatch(row -> row.get("Name").equals(roleName) && row.get("Disabled").equals("Y"));
     }
 

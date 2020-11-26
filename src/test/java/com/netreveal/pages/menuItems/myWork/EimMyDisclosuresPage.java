@@ -1,7 +1,6 @@
 package com.netreveal.pages.menuItems.myWork;
 
 import com.netreveal.pages.CommonNetRevealPage;
-import com.netreveal.support.Utils;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -67,7 +66,7 @@ public class EimMyDisclosuresPage extends CommonNetRevealPage<EimMyDisclosuresPa
     }
 
     public List<String> getDisclosureTableColumns() {
-        return Utils.getColumnNamesFromTable(disclosureTable);
+        return utils.getColumnNamesFromTable(disclosureTable);
     }
 
     public void openCaseBySavedName() throws Exception {
