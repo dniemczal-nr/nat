@@ -17,6 +17,9 @@ public class LoginHelper {
                 loginPage.loginToNetReveal(Config.getUserDataAdminUsername(),
                         Config.getUserDataAdminPassword(), 3);
                 break;
+            case "tss sepa all level investigator":
+                loginPage.loginToNetReveal("qa_sepa_all_level_investigator");
+                break;
             case "aml investigator":
                 loginPage.loginToNetReveal(Config.getUserDataAmlInvestigatorUsername());
                 break;

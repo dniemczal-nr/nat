@@ -132,6 +132,11 @@ public class AlertDetailsSaPepBatchPage extends AlertDetailsPage<AlertDetailsSaP
         return assignedTo.getText();
     }
 
+    @Override
+    public String getOutcome(int rowNumber) {
+        return null;
+    }
+
     public void addNote(String note) {
         openTab("Notes");
         addNoteIcon.click();

@@ -244,8 +244,17 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
     }
 
     @Override
-    public void pickWatchlistEntry(int rowNumber) {
+    public String getOutcome(int rowNumber) {
         utils.waitForTableProcessingToFinish();
+        waits.waitForElementVisibility(allMatchesTableBody);
+        WebElement cell = allMatchesTableBody.findElement(By.xpath(".//tr["
+                + (rowNumber + 1) + "]//td[@class = ' MATCH_OUTCOME']"));
+        waits.waitForElementVisibility(cell);
+        return cell.getText();
+    }
+
+    @Override
+    public void pickWatchlistEntry(int rowNumber) {
         waits.waitForElementVisibility(allMatchesTableBody);
         List<WebElement> watchlistEntriesIds = allMatchesTableBody.findElements(By.xpath(".//tr//td"
                 + "[contains(@class, \"MATCH_ROW_ID\")]/a"));
@@ -354,8 +363,11 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
     }
 
     public void confirmReviewForAllMatches() {
-        waits.waitForElementVisibility(allMatchesTable);
-        allMatchesTable.findElements(By.xpath(".//a[contains(text(),'Confirm Review')")).forEach(WebElement::click);
+        waits.waitForElementVisibility(allMatchesTableBody);
+        while (!allMatchesTable.findElements(By.xpath(".//a[contains(text(),'Confirm Review')]")).isEmpty()) {
+            allMatchesTable.findElement(By.linkText("Confirm Review")).click();
+            utils.waitForTableProcessingToFinish();
+        }
     }
 
     public String getKeyActionsSectionHeader() {

@@ -99,6 +99,8 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
 
     public abstract String getAssignedToValue();
 
+    public abstract String getOutcome(int rowNumber);
+
     public abstract int getNumberOfMatches();
 
     public abstract void maximizeSection(String section);
