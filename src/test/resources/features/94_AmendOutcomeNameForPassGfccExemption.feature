@@ -17,6 +17,7 @@ Feature: Amend outcome name for "Pass - GFCC Exemption"
   Scenario Outline: Send message from SVN
     Given I have file "<Message>" available in SVN
     When I send "<Message>" file from SVN to queue "GPE2FACP.SCT.SCREENING.REQ.QL"
+
     Examples:
       | Message                                                   |
       | EBE000320-2985#negative#JB#L3AdviceReceived#1_SE.xml      |
@@ -63,6 +64,7 @@ Feature: Amend outcome name for "Pass - GFCC Exemption"
       | Sanctions: Pass – Sanctions Standards Exception |
     And I am on Main Menu
     And I log out
+
     Examples:
       | Statuses                |
       | L3 Advice Received      |
@@ -73,7 +75,7 @@ Feature: Amend outcome name for "Pass - GFCC Exemption"
       | L3 Review Requested     |
 
   @94-2
-    @negative
+    @positive
   Scenario Outline: Verify that after setting L3 alert matches outcomes to "Pass – Sanctions Standards Exception" only "Release" and "Request Review" key actions can be performed
     When I log into NetReveal as "qa_l3_sanction_investigator_se"
     And I am on Main Menu
@@ -95,6 +97,7 @@ Feature: Amend outcome name for "Pass - GFCC Exemption"
       | Request Review |
     And I am on Main Menu
     And I log out
+
     Examples:
       | Statuses                |
       | L3 Advice Received      |
@@ -125,6 +128,7 @@ Feature: Amend outcome name for "Pass - GFCC Exemption"
       | Sanctions: Pass - GFCC Exemption in Place |
     And I am on Main Menu
     And I log out
+
     Examples:
       | Statuses                |
       | L3 Advice Received      |
