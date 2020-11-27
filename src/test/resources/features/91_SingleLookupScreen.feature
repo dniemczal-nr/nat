@@ -20,6 +20,9 @@ Feature: 91 Single Lookup Screen Feature
     And I open menu item: "Watchlist Manager->Single Lookup"
     And I change Data Source to "<Data Source>" on Single Lookup screen
     Then I assert that "No" option is checked on Single Lookup screen
+    And I am on Main Menu
+    And I log out
+
     Examples:
       | Data Source        |
       | GenericTransaction |
@@ -43,6 +46,8 @@ Feature: 91 Single Lookup Screen Feature
     When I enter following values to datasource fields on Single Lookup screen: "<Fields:Values with orgunit>"
     And I process values with storing alerts on Single Lookup screen
     Then I assert that I do not see any error or warning message
+    And I am on Main Menu
+    And I log out
 
     Examples:
       | Data Source        | Fields:Values with orgunit                                                  | Fields:Values without orgunit           |
@@ -65,6 +70,8 @@ Feature: 91 Single Lookup Screen Feature
     And I process values with storing alerts on Single Lookup screen
     Then I assert that at least one alert was created on Single Lookup screen
     And I assert that checks where alerts are generated are displayed at the top on Single Lookup screen
+    And I am on Main Menu
+    And I log out
 
     Examples:
       | Data Source        | Fields:Values                                                                                                                                                                      |

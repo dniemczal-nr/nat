@@ -55,7 +55,7 @@ public class SingleLookupPage extends CommonNetRevealPage<SingleLookupPage> {
         waits.waitForElementToBeClickableAndClick(changeButton);
     }
 
-    public void enterValuesToDatasourceFields(Map<String, String> map) {
+    public void enterValuesToDataSourceFields(Map<String, String> map) {
         By xpath;
         for (Map.Entry<String, String> entry : map.entrySet()) {
             if (!entry.getKey().equals("field")) {
@@ -63,14 +63,14 @@ public class SingleLookupPage extends CommonNetRevealPage<SingleLookupPage> {
                 try {
                     utils.fillTextField(driver.findElement(xpath), entry.getValue());
                 } catch (NoSuchElementException e) {
-                    selectValuesFromDatasourceFields(entry.getKey(), entry.getValue());
+                    selectValueFromDataSourceField(entry.getKey(), entry.getValue());
                 }
             }
         }
         waits.waitForElementToBeClickableAndClick(performButton);
     }
 
-    private void selectValuesFromDatasourceFields(String fieldName, String value) {
+    private void selectValueFromDataSourceField(String fieldName, String value) {
         By xpath = By.xpath(String.format("//select[@name = '%s']", fieldName));
         utils.selectElementByVisibleText(driver.findElement(xpath), value);
     }

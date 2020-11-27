@@ -5068,14 +5068,14 @@ public class StepDefs {
     public void iEnterFollowingValuesToDatasourceFieldsOnSingleLookupScreen(DataTable dataTable) {
         singleLookupPage = SingleLookupPage.initSingleLookupPage();
         Map<String, String> map = dataTable.asMap(String.class, String.class);
-        singleLookupPage.enterValuesToDatasourceFields(map);
+        singleLookupPage.enterValuesToDataSourceFields(map);
     }
 
     @When("^I enter following values to datasource fields on Single Lookup screen: \"(.*)\"$")
     public void iEnterFollowingValuesToDatasourceFieldsOnSingleLookupScreen(String sMap) {
         singleLookupPage = SingleLookupPage.initSingleLookupPage();
         Map<String, String> fieldsValues = Splitter.on(",").withKeyValueSeparator(":").split(sMap);
-        singleLookupPage.enterValuesToDatasourceFields(fieldsValues);
+        singleLookupPage.enterValuesToDataSourceFields(fieldsValues);
     }
 
     @When("^I open generated alert on Single Lookup screen$")
