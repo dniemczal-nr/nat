@@ -31,6 +31,8 @@ import com.netreveal.support.*;
 import com.netreveal.support.pages.MatchExclusionRuleSet;
 import com.netreveal.support.pages.User;
 import cucumber.api.DataTable;
+import cucumber.api.PendingException;
+import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -5170,4 +5172,12 @@ public class StepDefs {
     public void iDeleteAllCookiesFromBrowser() {
         new Utils().deleteAllCookies();
     }
+
+    @Then("^I assert that following values are highlighted in content field on Single Lookup screen \"(.*)\"$")
+    public void iAssertThatFollowingValuesAreHighlightedInContentFieldOnSingleLookupScreen(
+            List<String> expectedHighlightedValues) {
+        System.out.println(expectedHighlightedValues);
+        System.out.println(singleLookupPage.getHighlightedValuesFromContentColumn());
+    }
+
 }
