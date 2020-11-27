@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@Reviewer" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@Reviewer" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity

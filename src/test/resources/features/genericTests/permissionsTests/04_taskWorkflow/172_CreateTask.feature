@@ -14,7 +14,7 @@ Feature:  Permissions - 172 - Tasks - Create Task
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can create a Daily TaskR
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "My Work->My Tasks->Daily View"
     And I create a new Daily Task on Daily Tasks Page

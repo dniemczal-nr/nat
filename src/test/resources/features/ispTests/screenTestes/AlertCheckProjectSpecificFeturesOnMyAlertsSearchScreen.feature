@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@SCREEN_4_2_MY_ALERTS_SUB_SEARCHER_FILTRATION_AND_SORTING" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@SCREEN_4_2_MY_ALERTS_SUB_SEARCHER_FILTRATION_AND_SORTING" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity

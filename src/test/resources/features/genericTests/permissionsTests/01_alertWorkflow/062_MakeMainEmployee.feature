@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@GEN_062_MakeMainEmployee" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_062_MakeMainEmployee" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
@@ -11,7 +11,7 @@ Feature: Permissions - 062 - Alert - Make Main Employee
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can make main employee
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:

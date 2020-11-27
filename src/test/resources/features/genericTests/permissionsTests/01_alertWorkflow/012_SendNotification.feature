@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@GEN_012_SendNotification" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_012_SendNotification" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
@@ -10,7 +10,7 @@ Feature: Permissions - 012 - Alert - Send Notification
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can send notification from Alert screen
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am searching for all alerts on All Alerts Page

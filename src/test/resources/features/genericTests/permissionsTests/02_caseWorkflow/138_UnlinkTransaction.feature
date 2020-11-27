@@ -10,7 +10,7 @@ Feature: Permissions - 138 - Case - Unlink a Transaction
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can unlink a transaction
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I select the first not locked Case on All Cases Page

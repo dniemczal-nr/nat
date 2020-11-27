@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@GEN_016_LinkCustomerToCurrentAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_016_LinkCustomerToCurrentAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
@@ -11,7 +11,7 @@ Feature: Permissions - 016 - Alert - Link Customer To Current Alert
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can link customer to current alert (from main customer details page)
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am searching for all alerts on All Alerts Page

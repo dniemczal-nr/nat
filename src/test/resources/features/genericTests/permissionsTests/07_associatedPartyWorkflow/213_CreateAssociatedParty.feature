@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@GEN_213_CreateAssociatedParty" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_213_CreateAssociatedParty" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAssociatedParty
@@ -11,7 +11,7 @@ Feature: Permissions - 213 - Associated Party - Create Associated Party
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can create associated party on associated party page
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Associated Parties"
     And I wait for end of the processing

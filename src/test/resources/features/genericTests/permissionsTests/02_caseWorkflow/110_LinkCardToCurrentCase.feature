@@ -10,7 +10,7 @@ Feature:  Permissions - 110 - Case - Link Card to Current Case
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can link cards to current case
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I select the first not locked Case on All Cases Page

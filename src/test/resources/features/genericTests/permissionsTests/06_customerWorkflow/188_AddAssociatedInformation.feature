@@ -11,7 +11,7 @@ Feature: Permissions - 188 - Customer - Add Associated Information
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can add Associated Information to customer
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
     And I am searching for all customers

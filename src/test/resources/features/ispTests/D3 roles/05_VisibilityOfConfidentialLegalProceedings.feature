@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@D3_05_VisibilityOfConfidentialLegalProceedings" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@D3_05_VisibilityOfConfidentialLegalProceedings" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealIsp

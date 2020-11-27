@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@GEN_021_LinkAccountToNewAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_021_LinkAccountToNewAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
@@ -11,7 +11,7 @@ Feature: Permissions - 021 - Alert - Link Account To New Alert
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can link account to new alert (from main account details page)
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Back Office->Accounts"
     And I search all account on Accounts Page

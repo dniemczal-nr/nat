@@ -11,7 +11,7 @@ Feature:  Permissions - 184 - Notifications - Mark As Unread
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can mark notification as unread
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "My Work->My Notifications->Inbox"
     And I access first available Notification on Inbox Notification Page

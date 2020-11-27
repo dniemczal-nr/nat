@@ -1574,7 +1574,7 @@ public class BackOfficeStepDefs {
         simpleSupport.setTransactions(list);
         transactionsPage = TransactionsPage.initTransactionsPage();
         transactionsPage.maximiseOtherTransactionAttributesSection();
-        //transactionsPage.fillAllTransactionFields(simpleSupport.getTransactions(), list);
+        transactionsPage.fillAllTransactionFields(simpleSupport.getTransactions(), list);
         transactionsPage.clickSearch();
     }
 

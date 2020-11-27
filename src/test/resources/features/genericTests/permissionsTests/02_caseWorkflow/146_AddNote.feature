@@ -10,7 +10,7 @@ Feature: Permissions - 146 - Case - Add Note
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can add note to Alert
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I select the first not locked Case on All Cases Page

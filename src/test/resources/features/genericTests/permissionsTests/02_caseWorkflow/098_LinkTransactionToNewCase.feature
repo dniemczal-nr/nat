@@ -10,7 +10,7 @@ Feature: Permissions - 098 - Case - Link Transaction To New Case
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can link transaction to new case
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Back Office->Transactions"
     And I search all Transactions on Transactions Page
