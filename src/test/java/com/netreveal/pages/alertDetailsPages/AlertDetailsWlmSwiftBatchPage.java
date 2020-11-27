@@ -120,6 +120,11 @@ public class AlertDetailsWlmSwiftBatchPage extends AlertDetailsPage<AlertDetails
         return assignedTo.getText();
     }
 
+    @Override
+    public String getOutcome(int rowNumber) {
+        return null;
+    }
+
     public boolean findProvidedNotesText(String text) {
         waits.waitForElementVisibility(notesTable);
         boolean found = false;
