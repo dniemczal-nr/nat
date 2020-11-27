@@ -4,7 +4,6 @@
 @NetRevealGenericPermissionsTask
 @NetRevealGenericPermissionsOther
 @GEN_173_CreateAndDelegateTask
-@ignore
 
 Feature:  Permissions - 173 - Tasks - Create and Delegate Task
 

@@ -212,8 +212,7 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     }
 
     public void chooseFirstCustomerCheckbox() {
-        waits.waitForElementToBeClickable(firstCheckboxButton);
-        firstCheckboxButton.click();
+        waits.waitForElementToBeClickableAndClick(firstCheckboxButton);
     }
 
     public void clickLinkCustomerToNewAlertIcon() {

@@ -21,7 +21,7 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
     @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
     private WebElement searchButton;
 
-    @FindBy(xpath = "(//td[contains(@class,'check')]/label)[1]")
+    @FindBy(xpath = "(//td[contains(@class,'check')]/input[contains(@type,'checkbox')])[1]")
     private WebElement firstAvailableCheckbox;
 
     @FindBy(xpath = "(//td[contains(@class,'TXN_NUM')]/a)[1]")
@@ -72,7 +72,7 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
     @FindBy(xpath = "(//td[contains(@class,'SELECT_CASE')]/a)[1]")
     private WebElement firstCaseName;
 
-    @FindBy(xpath = "//a[contains(@title,'Select View')]/span")
+    @FindBy(xpath = "//a[contains(@title,'Select View')]/img")
     private WebElement selectTransactionViewArrow;
 
     @FindBy(xpath = "//a[contains(@title,'Select Transactions')]/span")
@@ -158,8 +158,7 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
     }
 
     public void selectFirstCheckbox() {
-        waits.waitForElementToBeClickable(firstAvailableCheckbox);
-        firstAvailableCheckbox.click();
+        waits.waitForElementToBeClickableAndClick(firstAvailableCheckbox);
     }
 
     public void getFirstAvailableTransactionId() {

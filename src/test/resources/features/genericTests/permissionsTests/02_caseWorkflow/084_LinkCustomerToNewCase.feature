@@ -3,7 +3,6 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_084_LinkACustomerToNewCase
-@ignore
 
 Feature: Permissions - 084 - Case - Link Customer To New Case
 

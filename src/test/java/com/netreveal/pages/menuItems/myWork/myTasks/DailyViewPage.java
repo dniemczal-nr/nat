@@ -16,7 +16,7 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
     @FindBy(xpath = "//span[contains(@id,'Save')]")
     private WebElement saveButton;
 
-    @FindBy(xpath = "(//table[contains(@id,'EIM_ListTask_listTable')]/tbody//label)[1]")
+    @FindBy(xpath = "(//input[contains(@name,'checkedRow')])[1]")
     private WebElement firstTaskCheckbox;
 
     @FindBy(xpath = "//span[contains(@id,'DeleteTask')]")

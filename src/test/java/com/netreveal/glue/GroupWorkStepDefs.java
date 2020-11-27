@@ -25,19 +25,19 @@ public class GroupWorkStepDefs {
     private MinorGroupDetailsPage minorGroupDetailsPage;
     private SimpleSupport simpleSupport;
 
-    @When("I assign one of alerts to me on All Alerts screen")
+    @When("^I assign one of alerts to me on All Alerts screen$")
     public void iAssignOneOfAlertsToMeOnAllAlertsScreen() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.assignToMe();
     }
 
-    @When("I am not able to assign one of alerts to me on All Alerts screen")
+    @When("^I am not able to assign one of alerts to me on All Alerts screen$")
     public void iAmNotAbleToAssignOneOfAlertsToMeOnAllAlertsScreen() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         assertThat(allAlertsPage.isAssignToMePresent()).isFalse();
     }
 
-    @When("I am searching default alerts")
+    @When("^I am searching default alerts$")
     public void iAmSearchingDefaultAlerts() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.clickSearch();

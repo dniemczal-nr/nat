@@ -1,11 +1,8 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_155_LinkTask" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-  #Functionality Not working as intednded
-
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_155_LinkTask
-@ignore
 
 Feature: Permissions - 155 - Case - Link Task
 

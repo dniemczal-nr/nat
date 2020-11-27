@@ -2,9 +2,7 @@ package com.netreveal.pages.other;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 
 public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> {
@@ -30,7 +28,7 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
     @FindBy(xpath = "(//tr[contains(@role,'row')][contains(@class,'odd')])[1]")
     private WebElement firstAlertRow;
 
-    @FindBy(xpath = "//a[contains(@id,'AlertLinkToAccounts')]/span/img")
+    @FindBy(xpath = "//span[contains(@id,'AlertLinkToAccounts')]/img")
     private WebElement linkAccountToNewAlertButton;
 
     @FindBy(xpath = "//textarea[contains(@id,'DescriptionCreateAlert')]")
@@ -47,9 +45,6 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
 
     @FindBy(xpath = "//a[contains(@id,'MainActionButton')]/img")
     private WebElement mainActionButton;
-
-    @FindBy(xpath = "//img[@title='EIM_Toolbar_MainActionButton']")
-    private WebElement mainActionButtonHover;
 
     @FindBy(xpath = "//span[contains(@id,'CreateCaseAndLink')]/img")
     private WebElement linkAccountToNewCaseButton;
@@ -133,11 +128,8 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
     }
 
     public void clickMainActionButtonWithOption(String option) {
-        String path = "//img[@alt='" + option + "']";
-        Actions actions = new Actions(driver);
-        actions.moveToElement(mainActionButtonHover)
-                .build()
-                .perform();
+        String path = "//span[contains(@id,'MainActionButton')][contains(text(),'" + option + "')]";
+        waits.waitForElementToBeClickableAndClick(mainActionButton);
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
@@ -149,9 +141,7 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
     }
 
     public void clickLinkAccountToNewCaseButton() {
-        waits.waitForElementToBeClickable(linkAccountToNewCaseButton);
-        JavascriptExecutor executor = (JavascriptExecutor) driver;
-        executor.executeScript("arguments[0].click();", linkAccountToNewCaseButton);
+        waits.waitForElementToBeClickableAndClick(linkAccountToNewCaseButton);
     }
 
     public void fillRequiredToCreateNewCaseFields() {
@@ -165,7 +155,7 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
     public boolean isRememberedCaseNamePresent() {
         String caseName = scenarioDataContainer.getValue("caseName");
         System.out.println(caseName);
-        String nextPage = "//span[@class=' cs-icon cs-icon-chevron-right']";
+        String nextPage = "//a[@title='Go To Next Page']";
         boolean isNextPagePresent = utils.isElementPresent(By.xpath(nextPage));
         boolean nextPageTrigger = false;
 
@@ -179,14 +169,14 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
                 nextPageTrigger = true;
                 if (caseName.length() > 25) {
                     String displayedCaseName = caseName.substring(0, 25);
-                    String path = "//td[contains(@class,'Case_Name')]//span[contains(text(),'"
+                    String path = "//td[contains(@class,'Case_Name')]/a[contains(text(),'"
                             + displayedCaseName + "')]";
                     System.out.println(path);
                     if (utils.isElementPresent(By.xpath(path))) {
                         return true;
                     }
                 } else {
-                    String path = "//td[contains(@class,'Case_Name')]//span[contains(text(),'" + caseName + "')]";
+                    String path = "//td[contains(@class,'Case_Name')]/a[contains(text(),'" + caseName + "')]";
                     System.out.println(path);
                     if (utils.isElementPresent(By.xpath(path))) {
                         return true;
@@ -197,7 +187,7 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
         } else {
             if (caseName.length() > 25) {
                 String displayedCaseName = caseName.substring(0, 25);
-                String path = "//td[contains(@class,'Case_Name')]//span[contains(text(),'" + displayedCaseName + "')]";
+                String path = "//td[contains(@class,'Case_Name')]/a[contains(text(),'" + displayedCaseName + "')]";
                 System.out.println(path);
                 return utils.isElementPresent(By.xpath(path));
             } else {

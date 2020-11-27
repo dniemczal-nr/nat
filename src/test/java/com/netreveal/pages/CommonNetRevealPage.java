@@ -16,10 +16,11 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
         return (CommonNetRevealPage) new CommonNetRevealPage().get();
     }
 
+    private static final String sHeaderId = "main-content";
     private static final String sHeaderPath = "//h1";
     private static final String sAlternativeHeaderId = "content";
 
-    @FindBy(xpath = sHeaderPath)
+    @FindBy(id = sHeaderId)
     private WebElement header;
 
     @FindBy(id = sAlternativeHeaderId)
@@ -37,13 +38,13 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     @FindBy(id = "back")
     private WebElement backButton;
 
-    @FindBy(xpath = "//a[contains(@title, 'Refresh')]")
+    @FindBy(xpath = "//a[contains(@title,'Refresh')]")
     private WebElement refreshButton;
 
-    @FindBy(xpath = "(//div[contains(@class, 'error' ) or contains(@class, 'warning')])")
+    @FindBy(xpath = "(//div[contains(@class,'error') or contains(@class,'warning')])")
     private WebElement errorOrWarningMessage;
 
-    @FindBy(xpath = "//div[contains(@class, 'ab-notification')]")
+    @FindBy(xpath = "//div[contains(@class,'ab-notification')]")
     private WebElement notificationMessage;
 
     public ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
@@ -54,12 +55,22 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
         return sHeaderPath;
     }
 
+    public String getsHeaderId() {
+        return sHeaderId;
+    }
+
     public String getsAlternativeHeaderId() {
         return sAlternativeHeaderId;
     }
 
     public WebElement getHeader() {
-        return header;
+        if (utils.isElementPresent(header)) {
+            return header;
+        } else if (utils.isElementPresent(alternativeHeader)) {
+            return alternativeHeader;
+        } else {
+            return null;
+        }
     }
 
     public WebElement getFooter() {

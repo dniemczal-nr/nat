@@ -1,11 +1,8 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_103_LinkTransactionToExistingCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-      #Functionality Not working as intednded
-
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_103_LinkTransactionToExistingCase
-@ignore
 
 Feature: Permissions - 103 - Case - Link Transaction(s) To Existing Case
 

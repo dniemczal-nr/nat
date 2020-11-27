@@ -5,7 +5,6 @@
 @NetRevealGenericPermissionsOther
 @GEN_195_ChangeRelationshipTypeOfCustomerToCustomer
 
-
 Feature: Permissions - 195 - Customer - Change Relationship Type of Customer to Customer
 
   Background:

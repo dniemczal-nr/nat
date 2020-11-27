@@ -3,7 +3,6 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
 @GEN_054_UnlinkCardFromAlert
-@ignore
 
 Feature: Permissions - 054 - Alert - Unlink Card from Alert
 

@@ -1,9 +1,7 @@
 package com.netreveal.pages.menuItems.backOffice;
 
 import com.netreveal.pages.CommonNetRevealPage;
-import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 
 public class CardsPage extends CommonNetRevealPage<CardsPage> {
@@ -20,7 +18,7 @@ public class CardsPage extends CommonNetRevealPage<CardsPage> {
     @FindBy(xpath = "(//td[contains(@class,'CARD_NUMBER')]/a)[1]")
     private WebElement firstAvailableCardNumber;
 
-    @FindBy(xpath = "(//td[contains(@class,'check')]/label)[1]")
+    @FindBy(xpath = "(//td[contains(@class,'check')]/input[contains(@type,'checkbox')])[1]")
     private WebElement firstAvailableCheckbox;
 
     @FindBy(xpath = "//span[contains(@id,'CardsLinkToCurrentCase')]/img")
@@ -28,9 +26,6 @@ public class CardsPage extends CommonNetRevealPage<CardsPage> {
 
     @FindBy(xpath = "//a[contains(@id,'MainActionButton')]/img")
     private WebElement mainActionButtonArrow;
-
-    @FindBy(xpath = "//img[@title=\"EIM_Toolbar_MainActionButton\"]")
-    private WebElement mainActionHover;
 
     @FindBy(xpath = "//a[contains(@id,'LinkEntityToCurrentCase')]/span")
     private WebElement linkEntityToCurrentCaseOption;
@@ -69,8 +64,7 @@ public class CardsPage extends CommonNetRevealPage<CardsPage> {
     }
 
     public void selectFirstCheckbox() {
-        waits.waitForElementToBeClickable(firstAvailableCheckbox);
-        firstAvailableCheckbox.click();
+        waits.waitForElementToBeClickableAndClick(firstAvailableCheckbox);
     }
 
     public void clickLinkCardToCurrentCaseMassActionButton() {
@@ -86,12 +80,8 @@ public class CardsPage extends CommonNetRevealPage<CardsPage> {
     }
 
     public void clickLinkCardToCurrentCaseSingleActionButton() {
-        Actions actions = new Actions(driver);
-        actions.moveToElement(mainActionHover)
-                .build()
-                .perform();
-        String path = "//img[@alt=\"Link entity to current case\"]";
-        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+        waits.waitForElementToBeClickableAndClick(mainActionButtonArrow);
+        waits.waitForElementToBeClickableAndClick(linkEntityToCurrentCaseOption);
     }
 
     public void clickLinkAccountToNewAlertIcon() {

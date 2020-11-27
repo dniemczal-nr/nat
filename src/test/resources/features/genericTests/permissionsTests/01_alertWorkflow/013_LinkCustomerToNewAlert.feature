@@ -3,7 +3,6 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
 @GEN_013_LinkCustomersToNewAlert
-@ignore
 
 Feature: Permissions - 013 - Alert - Link Customer(s) To New Alert
 

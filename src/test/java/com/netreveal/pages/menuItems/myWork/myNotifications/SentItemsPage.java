@@ -36,7 +36,7 @@ public class SentItemsPage extends CommonNetRevealPage<SentItemsPage> {
     public void selectUserToWhomNotificationWillBeSent(String user) {
         switch (user) {
             case "admin":
-                user = "admin";
+                user = "admin lastname";
                 break;
             case "relationship_manager":
                 user = "ISP Relationship Manager";
@@ -75,7 +75,7 @@ public class SentItemsPage extends CommonNetRevealPage<SentItemsPage> {
     }
 
     public boolean isNotificationPresent() {
-        String path = "//td[contains(@class,'FirstLineOfNotification')]//span[contains(text(),'"
+        String path = "//td[contains(@class,'FirstLineOfNotification')]/a[contains(text(),'"
                 + scenarioDataContainer.getValue("sampleText") + "')]";
         return utils.isElementPresent(By.xpath(path));
     }

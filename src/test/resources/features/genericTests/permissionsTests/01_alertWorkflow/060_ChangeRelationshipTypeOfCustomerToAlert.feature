@@ -3,7 +3,6 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
 @GEN_060_ChangeRelationshipTypeOfCustomerToAlert
-@ignore
 
 Feature: Permissions - 060 - Alert - Change relationship type of Customer to Alert
 

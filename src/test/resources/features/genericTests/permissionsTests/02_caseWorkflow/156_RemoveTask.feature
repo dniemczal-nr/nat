@@ -3,7 +3,6 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_156_RemoveTask
-@ignore
 
 Feature: Permissions - 156 - Case - Remove Task
 

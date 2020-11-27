@@ -3,7 +3,6 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
 @GEN_017_LinkCustomersToCurrentAlert
-@ignore
 
 Feature: Permissions - 017 - Alert - Link Customer(s) To Current Alert
 

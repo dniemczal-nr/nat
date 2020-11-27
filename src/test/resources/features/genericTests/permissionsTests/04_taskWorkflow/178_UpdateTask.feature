@@ -4,7 +4,6 @@
 @NetRevealGenericPermissionsTask
 @NetRevealGenericPermissionsOther
 @GEN_178_UpdateTask
-@ignore
 
 Feature:  Permissions - 178 - Tasks - Update
 

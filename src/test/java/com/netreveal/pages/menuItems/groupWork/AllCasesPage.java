@@ -187,8 +187,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     }
 
     public void selectFirstAvailableCaseCheckbox() {
-        waits.waitForElementToBeClickable(firstAvailableCheckbox);
-        firstAvailableCheckbox.click();
+        waits.waitForElementToBeClickableAndClick(firstAvailableCheckbox);
     }
 
     public void clickLinkCaseToNewMinorGroupButton() {
@@ -222,7 +221,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     }
 
     public boolean isNewMinorGroupLinked() {
-        String path = "//td[contains(@class,'CaseEntities')]//span[contains(text(),'"
+        String path = "//td[contains(@class,'CaseEntities')]/a[contains(text(),'"
                 + scenarioDataContainer.getValue("sampleText") + "')]";
         waits.waitForElementVisibility(minorGroupNameColumn);
         return utils.isElementPresent(By.xpath(path));
@@ -242,7 +241,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     }
 
     public boolean isExistingMinorGroupLinked() {
-        String path = "//td[contains(@class,'CaseEntities')]//span[contains(text(),'"
+        String path = "//td[contains(@class,'CaseEntities')]/a[contains(text(),'"
                 + scenarioDataContainer.getValue("firstAvailableMinorGroupName") + "')]";
         waits.waitForElementVisibility(minorGroupNameColumn);
         return utils.isElementPresent(By.xpath(path));
@@ -361,7 +360,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
 
     public void selectCheckbox(String rowNumber) {
         waits.waitForElementVisibility(firstEntitiesRow);
-        String path = "(//td[contains(@class,'check')]/label)[" + rowNumber + "]";
+        String path = "(//td[contains(@class,'check')]/input[contains(@type,'checkbox')])[" + rowNumber + "]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 

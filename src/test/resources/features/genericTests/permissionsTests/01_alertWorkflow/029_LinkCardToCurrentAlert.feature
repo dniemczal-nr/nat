@@ -3,7 +3,6 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
 @GEN_029_LinkCardToCurrentAlert
-@ignore
 
 Feature: Permissions - 029 - Alert - Link Card To Current Alert
 

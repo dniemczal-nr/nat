@@ -3,7 +3,6 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
 @GEN_036_LinkEmployeesToNewAlert
-@ignore
 
 Feature: Permissions - 036 - Alert - Link Employee(s) To New Alert
 

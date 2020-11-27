@@ -294,7 +294,7 @@ public class CaseStepDefs {
         caseDetailsPage.findAssociatedPartyByName("%A%");
         caseDetailsPage.getFirstAssociatedPartyName();
         caseDetailsPage.selectFirstAssociatedParty();
-        caseDetailsPage.clickMainActionButtonWithOption("Link entity to current case");
+        caseDetailsPage.clickMainActionButtonWithOption("Link to Current Case");
     }
 
     @When("^I link Associated Party by clicking person icon in Subjects tab on Case Details Page$")
@@ -303,7 +303,7 @@ public class CaseStepDefs {
         caseDetailsPage.clickPersonIconToLinkAssociatedParty();
         caseDetailsPage.findAssociatedPartyByName("%A%");
         caseDetailsPage.getFirstSelectAssociatedPartyName();
-        caseDetailsPage.selectAssociatedParty();
+        caseDetailsPage.selectFirstAssociatedParty();
     }
 
     @When("^I select first entity checkbox on Case Details Page$")

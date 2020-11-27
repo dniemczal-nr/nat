@@ -3,7 +3,6 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
 @GEN_047_LinkAssociatedPartyToNewAlert
-@ignore
 
 Feature: Permissions - 047 - Alert - Link Associated Party To New Alert
 

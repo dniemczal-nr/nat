@@ -1,12 +1,8 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_112_LinkCardToExistingCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-        #Functionality Not working as intednded
-
-
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_112_LinkCardToExistingCase
-@ignore
 
 Feature: Permissions - 112 - Case - Link Card To Existing Case
 

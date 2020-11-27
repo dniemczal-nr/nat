@@ -19,19 +19,19 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
     @FindBy(xpath = "//textarea[contains(@id,'TaskDescription')]")
     private WebElement descriptionField;
 
-    @FindBy(xpath = "(//table[contains(@id,'EIM_ListTaskMondays_listTable')]/tbody//label)[1]")
+    @FindBy(xpath = "(//tr[contains(@id,'Monday')]/td/input[contains(@type,'checkbox')])[1]")
     private WebElement firstMondayTask;
 
-    @FindBy(xpath = "(//table[contains(@id,'EIM_ListTaskTuesday_listTable')]/tbody//label)[1]")
+    @FindBy(xpath = "(//tr[contains(@id,'Tuesday')]/td/input[contains(@type,'checkbox')])[1]")
     private WebElement firstTuesdayTask;
 
-    @FindBy(xpath = "(//table[contains(@id,'EIM_ListTaskWednesday_listTable')]/tbody//label)[1]")
+    @FindBy(xpath = "(//tr[contains(@id,'Wednesday')]/td/input[contains(@type,'checkbox')])[1]")
     private WebElement firstWednesdayTask;
 
-    @FindBy(xpath = "(//table[contains(@id,'EIM_ListTaskThursday_listTable')]/tbody//label)[1]")
+    @FindBy(xpath = "(//tr[contains(@id,'Thursday')]/td/input[contains(@type,'checkbox')])[1]")
     private WebElement firstThursdayTask;
 
-    @FindBy(xpath = "(//table[contains(@id,'EIM_ListTaskFriday_listTable')]/tbody//label)[1]")
+    @FindBy(xpath = "(//tr[contains(@id,'Friday')]/td/input[contains(@type,'checkbox')])[1]")
     private WebElement firstFridayTask;
 
     @FindBy(xpath = "//a[contains(@id,'Monday')]/span[contains(@id,'delete')]")

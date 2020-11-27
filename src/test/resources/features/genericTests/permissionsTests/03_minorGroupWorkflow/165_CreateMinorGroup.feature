@@ -4,7 +4,6 @@
 @NetRevealGenericPermissionsMinorGroup
 @NetRevealGenericPermissionsOther
 @GEN_165_CreateMinorGroup
-@ignore
 
 Feature: Permissions - 165 - Minor Groups - Create Minor Group
 

@@ -28,7 +28,7 @@ public class AllMinorGroupsPage extends CommonNetRevealPage<AllMinorGroupsPage> 
     @FindBy(xpath = "//td[contains(@class,'UserNameResults')]/a")
     private WebElement groupNameButton;
 
-    @FindBy(xpath = "(//table[contains(@id,'EIM_ListMinorGroupResults_listTable')]/tbody//label)[1]")
+    @FindBy(xpath = "(//input[contains(@name,'checkedRow')])[1]")
     private WebElement firstAvailableCheckbox;
 
     @FindBy(xpath = "//a[contains(@title,'Assign Minor Group')]")

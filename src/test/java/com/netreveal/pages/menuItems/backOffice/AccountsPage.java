@@ -19,7 +19,7 @@ public class AccountsPage extends CommonNetRevealPage<AccountsPage> {
     @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'ACCOUNT_SOURCE_REF_ID')]/a)[1]")
     private WebElement firstAvailableAccount;
 
-    @FindBy(xpath = "(//td[contains(@class,'check')]/label)[1]")
+    @FindBy(xpath = "(//td[contains(@class,'check')]/input[contains(@type,'checkbox')])[1]")
     private WebElement firstCheckboxButton;
 
     @FindBy(xpath = "//span[contains(@id,'CreateAlert')]/img")
@@ -120,8 +120,7 @@ public class AccountsPage extends CommonNetRevealPage<AccountsPage> {
     }
 
     public void chooseFirstAccountCheckbox() {
-        waits.waitForElementToBeClickable(firstCheckboxButton);
-        firstCheckboxButton.click();
+        waits.waitForElementToBeClickableAndClick(firstCheckboxButton);
     }
 
     public void clickLinkAccountToNewAlertIcon() {

@@ -2,9 +2,7 @@ package com.netreveal.pages.other;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 
 public class CardDetailsPage extends CommonNetRevealPage<CardDetailsPage> {
@@ -28,16 +26,13 @@ public class CardDetailsPage extends CommonNetRevealPage<CardDetailsPage> {
     @FindBy(xpath = "//span[contains(@id,'Save')]")
     private WebElement saveButton;
 
-    @FindBy(xpath = "//img[@title='EIM_Toolbar_MainActionButton']")
-    private WebElement mainActionHover;
-
     @FindBy(xpath = "//input[contains(@id,'Score')]")
     private WebElement scoreField;
 
     @FindBy(xpath = "//span[contains(@id,'LinkCardToCurrentAlert')]/img")
     private WebElement linkAccountToCurrentAlertIcon;
 
-    @FindBy(xpath = "//img[@src='/netreveal/imgs/CreateItem.png']")
+    @FindBy(xpath = "//span[contains(@id,'CreateCaseLink')]/img")
     private WebElement linkCardToCaseButton;
 
     @FindBy(xpath = "//input[contains(@name,'CASE_NAME')]")
@@ -88,11 +83,8 @@ public class CardDetailsPage extends CommonNetRevealPage<CardDetailsPage> {
     }
 
     public void clickMainActionButtonWithOption(String option) {
-        Actions actions = new Actions(driver);
-        actions.moveToElement(mainActionHover)
-                .build()
-                .perform();
-        String path = "//img[@alt='" + option + "']";
+        String path = "//span[contains(@id,'MainActionButton')][contains(text(),'" + option + "')]";
+        waits.waitForElementToBeClickableAndClick(mainActionButton);
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
@@ -137,7 +129,7 @@ public class CardDetailsPage extends CommonNetRevealPage<CardDetailsPage> {
     public boolean isRememberedCaseNamePresent() {
         String caseName = scenarioDataContainer.getValue("caseName");
         System.out.println(caseName);
-        String nextPage = "//span[@class=' cs-icon cs-icon-chevron-right']";
+        String nextPage = "//a[@title='Go To Next Page']";
         boolean isNextPagePresent = utils.isElementPresent(By.xpath(nextPage));
         boolean nextPageTrigger = false;
 
@@ -151,14 +143,14 @@ public class CardDetailsPage extends CommonNetRevealPage<CardDetailsPage> {
                 nextPageTrigger = true;
                 if (caseName.length() > 25) {
                     String displayedCaseName = caseName.substring(0, 25);
-                    String path = "//td[contains(@class,'Case_Name')]//span[contains(text(),'"
+                    String path = "//td[contains(@class,'Case_Name')]/a[contains(text(),'"
                             + displayedCaseName + "')]";
                     System.out.println(path);
                     if (utils.isElementPresent(By.xpath(path))) {
                         return true;
                     }
                 } else {
-                    String path = "//td[contains(@class,'Case_Name')]//span[contains(text(),'" + caseName + "')]";
+                    String path = "//td[contains(@class,'Case_Name')]/a[contains(text(),'" + caseName + "')]";
                     System.out.println(path);
                     if (utils.isElementPresent(By.xpath(path))) {
                         return true;
@@ -169,11 +161,11 @@ public class CardDetailsPage extends CommonNetRevealPage<CardDetailsPage> {
         } else {
             if (caseName.length() > 25) {
                 String displayedCaseName = caseName.substring(0, 25);
-                String path = "//td[contains(@class,'Case_Name')]//span[contains(text(),'" + displayedCaseName + "')]";
+                String path = "//td[contains(@class,'Case_Name')]/a[contains(text(),'" + displayedCaseName + "')]";
                 System.out.println(path);
                 return utils.isElementPresent(By.xpath(path));
             } else {
-                String path = "//td[contains(@class,'Case_Name')]//span[contains(text(),'" + caseName + "')]";
+                String path = "//td[contains(@class,'Case_Name')]/a[contains(text(),'" + caseName + "')]";
                 System.out.println(path);
                 return utils.isElementPresent(By.xpath(path));
             }
@@ -181,9 +173,7 @@ public class CardDetailsPage extends CommonNetRevealPage<CardDetailsPage> {
     }
 
     public void clickLinkCardToCaseButton() {
-        waits.waitForElementToBeClickable(linkCardToCaseButton);
-        JavascriptExecutor executor = (JavascriptExecutor)driver;
-        executor.executeScript("arguments[0].click();", linkCardToCaseButton);
+        waits.waitForElementToBeClickableAndClick(linkCardToCaseButton);
     }
 
     public void fillRequiredToCreateNewCaseFields() {

@@ -1,11 +1,8 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_097_LinkAccountToExistingCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-    #Functionality Not working as intednded
-
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_097_LinkAccountToExistingCase
-@ignore
 
 Feature: Permissions - 097 - Case - Link Account To Existing Case
 
