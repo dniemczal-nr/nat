@@ -1,5 +1,6 @@
 package com.netreveal.glue;
 
+import com.google.common.base.Splitter;
 import com.netreveal.pages.*;
 import com.netreveal.pages.Other.CaseAuditLogPage;
 import com.netreveal.pages.alertDetailsPages.*;
@@ -157,10 +158,10 @@ public class StepDefs {
     private StandardListsPage standardListsPage;
     private TaskDetailsPage taskDetailsPage;
     private TextNormalizationDataSourceRulesPage textNormalizationDataSourceRulesPage;
+    private TextNormalizationWatchListRulesPage textNormalizationWatchListRulesPage;
     private TransactionFilteringMISAlertsPage transactionFilteringMISAlertsPage;
     private TransactionFilteringMISPage transactionFilteringMISPage;
     private TransactionWorklistPage transactionWorklistPage;
-    private TextNormalizationWatchListRulesPage textNormalizationWatchListRulesPage;
     private TransactionWorklistPreferencesPage transactionWorklistPreferencesPage;
     private UserDetailsPage userDetailsPage;
     private UserGroupDetailsPage userGroupDetailsPage;
@@ -5067,7 +5068,14 @@ public class StepDefs {
     public void iEnterFollowingValuesToDatasourceFieldsOnSingleLookupScreen(DataTable dataTable) {
         singleLookupPage = SingleLookupPage.initSingleLookupPage();
         Map<String, String> map = dataTable.asMap(String.class, String.class);
-        singleLookupPage.enterValuesToDatasourceFields(map);
+        singleLookupPage.enterValuesToDataSourceFields(map);
+    }
+
+    @When("^I enter following values to datasource fields on Single Lookup screen: \"(.*)\"$")
+    public void iEnterFollowingValuesToDatasourceFieldsOnSingleLookupScreen(String sMap) {
+        singleLookupPage = SingleLookupPage.initSingleLookupPage();
+        Map<String, String> fieldsValues = Splitter.on(",").withKeyValueSeparator(":").split(sMap);
+        singleLookupPage.enterValuesToDataSourceFields(fieldsValues);
     }
 
     @When("^I open generated alert on Single Lookup screen$")
@@ -5381,5 +5389,29 @@ public class StepDefs {
         alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
         List<String> unexpectedOptions = dataTable.asList(String.class);
         assertThat(alertDetailsWlmSepaPage.getListOfOutcomeDropdownOptions()).containsNoneIn(unexpectedOptions);
+    }
+
+    @Then("^I assert that \"(No|Yes)\" option is checked on Single Lookup screen$")
+    public void iAssertThatOptionIsCheckedOnSingleLookupScreen(String option) {
+        singleLookupPage = SingleLookupPage.initSingleLookupPage();
+        if (option.equals("Yes")) {
+            assertThat(singleLookupPage.isStoreAlertTurnedOn()).isTrue();
+        } else {
+            assertThat(singleLookupPage.isStoreAlertTurnedOn()).isFalse();
+        }
+    }
+
+    @Then("^I assert that checks where alerts are generated are displayed at the top on Single Lookup screen$")
+    public void iAssertThatChecksWhereAlertsAreGeneratedAreDisplayedAtTheTopOnSingleLookupScreen() {
+        singleLookupPage = SingleLookupPage.initSingleLookupPage();
+        List<Integer> indexesOfAlertedChecks = singleLookupPage.getIndexesOfAlertedChecks();
+        assertThat(indexesOfAlertedChecks).isNotEmpty();
+        assertThat(indexesOfAlertedChecks.get(0)).isEqualTo(0);
+        assertThat(indexesOfAlertedChecks).isOrdered();
+    }
+
+    @When("^I delete all cookies from browser$")
+    public void iDeleteAllCookiesFromBrowser() {
+        new Utils().deleteAllCookies();
     }
 }
