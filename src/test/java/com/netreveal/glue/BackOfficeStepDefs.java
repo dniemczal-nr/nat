@@ -862,7 +862,7 @@ public class BackOfficeStepDefs {
     }
 
     @Then("^I assert that Case with remembered Name is present on Customer Details Page$")
-    public void iAssertThatCaseWithRememberedNameIsPresentOnCustomerDetailsPage() {
+    public void iAssertThatCaseWithRememberedNameIsPresentOnCustomerDetailsPage() throws InterruptedException {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         assertThat(customerDetailsPage.isRememberedCaseNamePresent()).isTrue();
     }
@@ -916,7 +916,7 @@ public class BackOfficeStepDefs {
     public void iLinkCustomerToExistingCaseOnCustomersPageMassAction() {
         customersPage = CustomersPage.initCustomersPage();
         customersPage.clickLinkCustomerToExistingCaseIcon();
-        customersPage.findCaseById("%A%");
+        customersPage.findCaseById("%C%");
         customersPage.getFirstCaseName();
         customersPage.selectFirstCase();
     }
@@ -931,7 +931,7 @@ public class BackOfficeStepDefs {
     }
 
     @Then("^I assert that Case with remembered Name is present on Account Details Page$")
-    public void iAssertThatCaseWithRememberedNameIsPresentOnAccountDetailsPage() {
+    public void iAssertThatCaseWithRememberedNameIsPresentOnAccountDetailsPage() throws InterruptedException {
         accountDetailPage = AccountDetailsPage.initAccountDetailsPage();
         assertThat(accountDetailPage.isRememberedCaseNamePresent()).isTrue();
     }
@@ -994,7 +994,7 @@ public class BackOfficeStepDefs {
     }
 
     @Then("^I assert that Case with remembered Name is present on Transaction Details Page$")
-    public void iAssertThatCaseWithRememberedNameIsPresentOnTransactionDetailsPage() {
+    public void iAssertThatCaseWithRememberedNameIsPresentOnTransactionDetailsPage() throws InterruptedException {
         transactionDetailsPage = TransactionDetailsPage.initTransactionDetailsPage();
         assertThat(transactionDetailsPage.isRememberedCaseNamePresent()).isTrue();
     }
@@ -1048,7 +1048,7 @@ public class BackOfficeStepDefs {
     }
 
     @Then("^I assert that Case with remembered Name is present on Card Details Page$")
-    public void iAssertThatCaseWithRememberedNameIsPresentOnCardDetailsPage() {
+    public void iAssertThatCaseWithRememberedNameIsPresentOnCardDetailsPage() throws InterruptedException {
         cardDetailsPage = CardDetailsPage.initCardDetailsPage();
         assertThat(cardDetailsPage.isRememberedCaseNamePresent()).isTrue();
     }
