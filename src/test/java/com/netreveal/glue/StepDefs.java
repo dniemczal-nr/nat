@@ -1,10 +1,11 @@
 package com.netreveal.glue;
 
 import com.netreveal.pages.*;
-import com.netreveal.pages.Other.CaseAuditLogPage;
+import com.netreveal.pages.accountPages.*;
 import com.netreveal.pages.alertDetailsPages.*;
 import com.netreveal.pages.caseDetailsPages.CaseDetailsAmlPage;
 import com.netreveal.pages.caseDetailsPages.CaseDetailsPage;
+import com.netreveal.pages.customerPages.*;
 import com.netreveal.pages.historicalAlertPages.*;
 import com.netreveal.pages.historicalCasePages.*;
 import com.netreveal.pages.menuItems.administration.*;
@@ -21,6 +22,7 @@ import com.netreveal.pages.menuItems.scenarioManagerAmlSuspiciousActivity.AmlSce
 import com.netreveal.pages.menuItems.scenarioManagerAmlSuspiciousActivity.SharedListManagementPage;
 import com.netreveal.pages.menuItems.servicesManager.SendTestMessagePage;
 import com.netreveal.pages.menuItems.watchlistManager.*;
+import com.netreveal.pages.Other.CaseAuditLogPage;
 import com.netreveal.pages.userPages.UserDetailsPage;
 import com.netreveal.pages.userPages.UserGroupDetailsPage;
 import com.netreveal.pages.userPages.UserRoleDetailsPage;
@@ -56,6 +58,7 @@ import static com.util.Config.*;
 import static org.awaitility.Awaitility.await;
 
 public class StepDefs {
+    private AccountHistoricalDataPage accountHistoricalDataPage;
     private AccountsPage accountsPage;
     private AddChannelPage addChannelPage;
     private AddPaymentToCplPage addPaymentToCplPage;
@@ -121,8 +124,12 @@ public class StepDefs {
     private GroupsPage groupsPage;
     private HistoricalAmlAlertDetailsPage historicalAmlAlertDetailsPage;
     private HistoricalAmlAlertEntitiesPage historicalAmlAlertEntitiesPage;
+    private HistoricalAmlAlertSubjectsPage historicalAmlAlertSubjectsPage;
     private HistoricalAmlCaseDetailsPage historicalAmlCaseDetailsPage;
     private HistoricalAmlCaseEntitiesPage historicalAmlCaseEntitiesPage;
+    private HistoricalAmlCaseSubjectsPage historicalAmlCaseSubjectsPage;
+    private HistoricalCorporateCustomerSummaryPage historicalCorporateCustomerSummaryPage;
+    private HistoricalPersonalCustomerSummaryPage historicalPersonalCustomerSummaryPage;
     private HomePage homePage;
     private InboxPage inboxPage;
     private LockManagerPage lockManagerPage;
@@ -5161,29 +5168,22 @@ public class StepDefs {
         allHistoricalAmlAlertsPage.clickOnSearch();
     }
 
-    @When("^I open the first alert from the search results list on the All Historical AML Alerts screen$")
-    public void iOpenTheFirstAlertFromTheSearchResultsListOnTheAllHistoricalAmlAlertsScreen() {
+    @When("^I click on the first \"(.*)\" value in the alerts table on the All Historical AML Alerts screen$")
+    public void iClickOnTheFirstValueInTheAlertsTableOnTheAllHistoricalAmlAlertsScreen(String value) {
         allHistoricalAmlAlertsPage = AllHistoricalAmlAlertsPage.initAllHistoricalAmlAlertsPage();
-        allHistoricalAmlAlertsPage.clickOnAlertIdInFirstRow();
-    }
-
-    @When("^I open a case linked to the first alert from the search results list"
-            + " on the All Historical AML Alerts screen$")
-    public void iOpenACaseLinkedToTheFirstAlertFromTheSearchResultsListOnTheAllHistoricalAmlAlertsScreen() {
-        allHistoricalAmlAlertsPage = AllHistoricalAmlAlertsPage.initAllHistoricalAmlAlertsPage();
-        allHistoricalAmlAlertsPage.clickOnCaseNameInFirstRow();
+        allHistoricalAmlAlertsPage.clickOnFirstValueInAlertsTable(value);
     }
 
     @When("^I go to the \"(.*)\" screen from the Historical AML Alert Details screen$")
     public void iGoToTheScreenFromTheHistoricalAmlAlertDetailsScreen(String buttonName) {
         historicalAmlAlertDetailsPage = HistoricalAmlAlertDetailsPage.initHistoricalAmlAlertDetailsPage();
-        historicalAmlAlertDetailsPage.goToScreenFromAssembleAndViewAlertInformationSection(buttonName);
+        historicalAmlAlertDetailsPage.clickOnButtonInAssembleAndViewAlertInformationSection(buttonName);
     }
 
     @When("^I go to the \"(.*)\" screen from the Historical AML Case Details screen$")
     public void iGoToTheScreenFromTheHistoricalAmlCaseDetailsScreen(String buttonName) {
         historicalAmlCaseDetailsPage = HistoricalAmlCaseDetailsPage.initHistoricalAmlCaseDetailsPage();
-        historicalAmlCaseDetailsPage.goToScreenFromAssembleAndViewCaseInformationSection(buttonName);
+        historicalAmlCaseDetailsPage.clickOnButtonInAssembleAndViewCaseInformationSection(buttonName);
     }
 
     @When("^I open the \"(.*)\" tab on the Historical AML Alert Entities screen$")
@@ -5204,7 +5204,7 @@ public class StepDefs {
             DataTable dataTable) {
         List<String> columns = dataTable.asList(String.class);
         historicalAmlAlertEntitiesPage = HistoricalAmlAlertEntitiesPage.initHistoricalAmlAlertEntitiesPage();
-        assertThat(historicalAmlAlertEntitiesPage.getColumnNamesFromAlertsTable()).containsExactlyElementsIn(columns);
+        assertThat(historicalAmlAlertEntitiesPage.getColumnNamesFromResultsTable()).containsExactlyElementsIn(columns);
     }
 
     @Then("^I assert that only the following columns are present in the alerts table"
@@ -5213,6 +5213,149 @@ public class StepDefs {
             DataTable dataTable) {
         List<String> columns = dataTable.asList(String.class);
         historicalAmlCaseEntitiesPage = HistoricalAmlCaseEntitiesPage.initHistoricalAmlCaseEntitiesPage();
-        assertThat(historicalAmlCaseEntitiesPage.getColumnNamesFromAlertsTable()).containsExactlyElementsIn(columns);
+        assertThat(historicalAmlCaseEntitiesPage.getColumnNamesFromResultsTable()).containsExactlyElementsIn(columns);
+    }
+
+    @When("^I open the \"(.*)\" tab on the Historical AML Alert Subjects screen$")
+    public void iOpenTheTabOnTheHistoricalAmlAlertSubjectsScreen(String tabName) {
+        historicalAmlAlertSubjectsPage = HistoricalAmlAlertSubjectsPage.initHistoricalAmlAlertSubjectsPage();
+        historicalAmlAlertSubjectsPage.openTab(tabName);
+    }
+
+    @When("^I open the \"(.*)\" tab on the Historical AML Case Subjects screen$")
+    public void iOpenTheTabOnTheHistoricalAmlCaseSubjectsScreen(String tabName) {
+        historicalAmlCaseSubjectsPage = HistoricalAmlCaseSubjectsPage.initHistoricalAmlCaseSubjectsPage();
+        historicalAmlCaseSubjectsPage.openTab(tabName);
+    }
+
+    @When("^I copy the first \"(.*)\" value from the customers table on the Historical AML Alert Subjects screen$")
+    public void iCopyTheFirstValueFromTheCustomersTableOnTheHistoricalAmlAlertSubjectsScreen(String value) {
+        historicalAmlAlertSubjectsPage = HistoricalAmlAlertSubjectsPage.initHistoricalAmlAlertSubjectsPage();
+        historicalAmlAlertSubjectsPage.storeFirstValueFromCustomersTable(value);
+    }
+
+    @When("^I click on the first \"(.*)\" value in the customers table on the Historical AML Alert Subjects screen$")
+    public void iClickOnTheFirstValueInTheCustomersTableOnTheHistoricalAmlAlertSubjectsScreen(String value) {
+        historicalAmlAlertSubjectsPage = HistoricalAmlAlertSubjectsPage.initHistoricalAmlAlertSubjectsPage();
+        historicalAmlAlertSubjectsPage.clickOnFirstValueInCustomersTable(value);
+    }
+
+    @When("^I copy the first \"(.*)\" value from the customers table on the Historical AML Case Subjects screen$")
+    public void iCopyTheFirstValueFromTheCustomersTableOnTheHistoricalAmlCaseSubjectsScreen(String value) {
+        historicalAmlCaseSubjectsPage = HistoricalAmlCaseSubjectsPage.initHistoricalAmlCaseSubjectsPage();
+        historicalAmlCaseSubjectsPage.storeFirstValueFromCustomersTable(value);
+    }
+
+    @When("^I click on the first \"(.*)\" value in the customers table on the Historical AML Case Subjects screen$")
+    public void iClickOnTheFirstValueInTheCustomersTableOnTheHistoricalAmlCaseSubjectsScreen(String value) {
+        historicalAmlCaseSubjectsPage = HistoricalAmlCaseSubjectsPage.initHistoricalAmlCaseSubjectsPage();
+        historicalAmlCaseSubjectsPage.clickOnFirstValueInCustomersTable(value);
+    }
+
+    @When("^I copy the first \"(.*)\" value from the results table on the Historical AML Alert Entities screen$")
+    public void iCopyTheFirstValueFromTheResultsTableOnTheHistoricalAmlAlertEntitiesScreen(String value) {
+        historicalAmlAlertEntitiesPage = HistoricalAmlAlertEntitiesPage.initHistoricalAmlAlertEntitiesPage();
+        historicalAmlAlertEntitiesPage.storeFirstValueFromResultsTable(value);
+    }
+
+    @When("^I click on the first \"(.*)\" value in the results table on the Historical AML Alert Entities screen$")
+    public void iClickOnTheFirstValueInTheResultsTableOnTheHistoricalAmlAlertEntitiesScreen(String value) {
+        historicalAmlAlertEntitiesPage = HistoricalAmlAlertEntitiesPage.initHistoricalAmlAlertEntitiesPage();
+        historicalAmlAlertEntitiesPage.clickOnFirstValueInResultsTable(value);
+    }
+
+    @When("^I copy the first \"(.*)\" value from the results table on the Historical AML Case Entities screen$")
+    public void iCopyTheFirstValueFromTheResultsTableOnTheHistoricalAmlCaseEntitiesScreen(String value) {
+        historicalAmlCaseEntitiesPage = HistoricalAmlCaseEntitiesPage.initHistoricalAmlCaseEntitiesPage();
+        historicalAmlCaseEntitiesPage.storeFirstValueFromResultsTable(value);
+    }
+
+    @When("^I click on the first \"(.*)\" value in the results table on the Historical AML Case Entities screen$")
+    public void iClickOnTheFirstValueInTheResultsTableOnTheHistoricalAmlCaseEntitiesScreen(String value) {
+        historicalAmlCaseEntitiesPage = HistoricalAmlCaseEntitiesPage.initHistoricalAmlCaseEntitiesPage();
+        historicalAmlCaseEntitiesPage.clickOnFirstValueInResultsTable(value);
+    }
+
+    @When("^I copy the \"(.*)\" value from the Alert Details section on the Historical AML Alert Details screen$")
+    public void iCopyTheValueFromTheAlertDetailsSectionOnTheHistoricalAMLAlertDetailsScreen(String value) {
+        historicalAmlAlertDetailsPage = HistoricalAmlAlertDetailsPage.initHistoricalAmlAlertDetailsPage();
+        historicalAmlAlertDetailsPage.storeValueFromAlertDetailsSection(value);
+    }
+
+    @When("^I click on the \"(.*)\" value in the Alert Details section on the Historical AML Alert Details screen$")
+    public void iClickOnTheValueInTheAlertDetailsSectionOnTheHistoricalAMLAlertDetailsScreen(String value) {
+        historicalAmlAlertDetailsPage = HistoricalAmlAlertDetailsPage.initHistoricalAmlAlertDetailsPage();
+        historicalAmlAlertDetailsPage.clickOnValueInAlertDetailsSection(value);
+    }
+
+    @Then("^I assert that the Historical Personal Customer Summary screen is displayed$")
+    public void iAssertThatTheHistoricalPersonalCustomerSummaryScreenIsDisplayed() {
+        historicalPersonalCustomerSummaryPage = HistoricalPersonalCustomerSummaryPage
+                .initHistoricalPersonalCustomerSummaryPage();
+        assertThat(historicalPersonalCustomerSummaryPage.isPageTitleCorrect()).isTrue();
+        assertThat(historicalPersonalCustomerSummaryPage.isBiographicalSummarySectionPresent()).isTrue();
+    }
+
+    @Then("^I assert that the \"(.*)\" value is correct on the Historical Personal Customer Summary screen$")
+    public void iAssertThatTheValueIsCorrectOnTheHistoricalPersonalCustomerSummaryScreen(String value) throws Exception
+    {
+        historicalPersonalCustomerSummaryPage = HistoricalPersonalCustomerSummaryPage
+                .initHistoricalPersonalCustomerSummaryPage();
+        assertThat(historicalPersonalCustomerSummaryPage.isStoredValueEqualToActualValue(value)).isTrue();
+    }
+
+    @Then("^I assert that the Historical Corporate Customer Summary screen is displayed$")
+    public void iAssertThatTheHistoricalCorporateCustomerSummaryScreenIsDisplayed() {
+        historicalCorporateCustomerSummaryPage = HistoricalCorporateCustomerSummaryPage
+                .initHistoricalCorporateCustomerSummaryPage();
+        assertThat(historicalCorporateCustomerSummaryPage.isPageTitleCorrect()).isTrue();
+        assertThat(historicalCorporateCustomerSummaryPage.isCompanyOverviewSectionPresent()).isTrue();
+    }
+
+    @Then("^I assert that the \"(.*)\" value is correct on the Historical Corporate Customer Summary screen$")
+    public void iAssertThatTheValueIsCorrectOnTheHistoricalCorporateCustomerSummaryScreen(String value) throws Exception
+    {
+        historicalCorporateCustomerSummaryPage = HistoricalCorporateCustomerSummaryPage
+                .initHistoricalCorporateCustomerSummaryPage();
+        assertThat(historicalCorporateCustomerSummaryPage.isStoredValueEqualToActualValue(value)).isTrue();
+    }
+
+    @Then("^I assert that the Historical AML Case Details screen is displayed$")
+    public void iAssertThatTheHistoricalAmlCaseDetailsScreenIsDisplayed() {
+        historicalAmlCaseDetailsPage = HistoricalAmlCaseDetailsPage.initHistoricalAmlCaseDetailsPage();
+        assertThat(historicalAmlCaseDetailsPage.isPageTitleCorrect()).isTrue();
+        assertThat(historicalAmlCaseDetailsPage.isSectionPresent("Case Details")).isTrue();
+    }
+
+    @Then("^I assert that the \"(.*)\" value is correct on the Historical AML Case Details screen$")
+    public void iAssertThatTheValueIsCorrectOnTheHistoricalAmlCaseDetailsScreen(String value) throws Exception {
+        historicalAmlCaseDetailsPage = HistoricalAmlCaseDetailsPage.initHistoricalAmlCaseDetailsPage();
+        assertThat(historicalAmlCaseDetailsPage.isStoredValueEqualToActualValue(value)).isTrue();
+    }
+
+    @Then("^I assert that the Historical AML Alert Details screen is displayed$")
+    public void iAssertThatTheHistoricalAmlAlertDetailsScreenIsDisplayed() {
+        historicalAmlAlertDetailsPage = HistoricalAmlAlertDetailsPage.initHistoricalAmlAlertDetailsPage();
+        assertThat(historicalAmlAlertDetailsPage.isPageTitleCorrect()).isTrue();
+        assertThat(historicalAmlAlertDetailsPage.isSectionPresent("Alert Details")).isTrue();
+    }
+
+    @Then("^I assert that the \"(.*)\" value is correct on the Historical AML Alert Details screen$")
+    public void iAssertThatTheValueIsCorrectOnTheHistoricalAmlAlertDetailsScreen(String value) throws Exception {
+        historicalAmlAlertDetailsPage = HistoricalAmlAlertDetailsPage.initHistoricalAmlAlertDetailsPage();
+        assertThat(historicalAmlAlertDetailsPage.isStoredValueEqualToActualValue(value)).isTrue();
+    }
+
+    @Then("^I assert that the Account Historical Data screen is displayed$")
+    public void iAssertThatTheAccountHistoricalDataScreenIsDisplayed() {
+        accountHistoricalDataPage = AccountHistoricalDataPage.initAccountHistoricalDataPage();
+        assertThat(accountHistoricalDataPage.isPageTitleCorrect()).isTrue();
+        assertThat(accountHistoricalDataPage.isHistoricalAccountSummarySectionPresent()).isTrue();
+    }
+
+    @Then("^I assert that the \"(.*)\" value is correct on the Account Historical Data screen$")
+    public void iAssertThatTheValueIsCorrectOnTheAccountHistoricalDataScreen(String value) throws Exception {
+        accountHistoricalDataPage = AccountHistoricalDataPage.initAccountHistoricalDataPage();
+        assertThat(accountHistoricalDataPage.isStoredValueEqualToActualValue(value)).isTrue();
     }
 }
