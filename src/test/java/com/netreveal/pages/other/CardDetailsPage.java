@@ -31,6 +31,9 @@ public class CardDetailsPage extends CommonNetRevealPage<CardDetailsPage> {
     @FindBy(xpath = "//img[@title='EIM_Toolbar_MainActionButton']")
     private WebElement mainActionHover;
 
+    @FindBy(xpath = "//span[@class=' cs-icon cs-icon-chevron-right']")
+    private WebElement goToNextPage;
+
     @FindBy(xpath = "//input[contains(@id,'Score')]")
     private WebElement scoreField;
 
@@ -134,55 +137,45 @@ public class CardDetailsPage extends CommonNetRevealPage<CardDetailsPage> {
         waits.waitForElementToBeClickableAndClick(linkAccountToCurrentAlertIcon);
     }
 
-    public boolean isRememberedCaseNamePresent() {
+    public boolean isRememberedCaseNamePresent() throws InterruptedException {
         String caseName = scenarioDataContainer.getValue("caseName");
         System.out.println(caseName);
-        String nextPage = "//span[@class=' cs-icon cs-icon-chevron-right']";
-        boolean isNextPagePresent = utils.isElementPresent(By.xpath(nextPage));
-        boolean nextPageTrigger = false;
-
-        if (isNextPagePresent) {
-            while (isNextPagePresent) {
-                if (nextPageTrigger) {
-                    driver.findElement(By.xpath(nextPage)).click();
-                    isNextPagePresent = utils.isElementPresent(By.xpath(nextPage));
-                    waits.waitForElementInvisibility(By.xpath(nextPage));
-                }
-                nextPageTrigger = true;
-                if (caseName.length() > 25) {
-                    String displayedCaseName = caseName.substring(0, 25);
-                    String path = "//td[contains(@class,'Case_Name')]//span[contains(text(),'"
-                            + displayedCaseName + "')]";
-                    System.out.println(path);
-                    if (utils.isElementPresent(By.xpath(path))) {
-                        return true;
-                    }
-                } else {
-                    String path = "//td[contains(@class,'Case_Name')]//span[contains(text(),'" + caseName + "')]";
-                    System.out.println(path);
-                    if (utils.isElementPresent(By.xpath(path))) {
-                        return true;
-                    }
-                }
-            }
-            return false;
-        } else {
+        boolean found = false;
+        boolean nextPagePresent = utils.isElementPresent(goToNextPage);
+        while (nextPagePresent) {
             if (caseName.length() > 25) {
                 String displayedCaseName = caseName.substring(0, 25);
                 String path = "//td[contains(@class,'Case_Name')]//span[contains(text(),'" + displayedCaseName + "')]";
                 System.out.println(path);
-                return utils.isElementPresent(By.xpath(path));
+                found = utils.isElementPresent(By.xpath(path));
             } else {
                 String path = "//td[contains(@class,'Case_Name')]//span[contains(text(),'" + caseName + "')]";
                 System.out.println(path);
-                return utils.isElementPresent(By.xpath(path));
+                found = utils.isElementPresent(By.xpath(path));
             }
+            if (found) {
+                return true;
+            }
+            goToNextPage.click();
+            Thread.sleep(3000);
+            nextPagePresent = utils.isElementPresent(goToNextPage);
         }
+        if (caseName.length() > 25) {
+            String displayedCaseName = caseName.substring(0, 25);
+            String path = "//td[contains(@class,'Case_Name')]//span[contains(text(),'" + displayedCaseName + "')]";
+            System.out.println(path);
+            found = utils.isElementPresent(By.xpath(path));
+        } else {
+            String path = "//td[contains(@class,'Case_Name')]//span[contains(text(),'" + caseName + "')]";
+            System.out.println(path);
+            found = utils.isElementPresent(By.xpath(path));
+        }
+        return found;
     }
 
     public void clickLinkCardToCaseButton() {
         waits.waitForElementToBeClickable(linkCardToCaseButton);
-        JavascriptExecutor executor = (JavascriptExecutor)driver;
+        JavascriptExecutor executor = (JavascriptExecutor) driver;
         executor.executeScript("arguments[0].click();", linkCardToCaseButton);
     }
 
