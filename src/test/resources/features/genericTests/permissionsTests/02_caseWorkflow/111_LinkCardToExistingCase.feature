@@ -16,7 +16,7 @@ Feature: Permissions - 111 - Case - Link Card(s) To Existing Case
     And I search all Cards on Cards Page
     And I select first available Card checkbox on Cards Page
     And I get first available Card Number on Cards Page
-    And I link Card to new Case on Cards Page (Mass Action)
+    And I link Card to existing Case on Cards Page (Mass Action)
     And I navigate to "Entities" tab on Case Details Page
     And I navigate to "Cards" Tab in Entities Tab on Case Details Page
     Then I assert that Card is linked to Case in Cards Tab on Case Details Page

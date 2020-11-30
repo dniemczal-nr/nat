@@ -1079,6 +1079,15 @@ public class BackOfficeStepDefs {
         cardsPage.clickSave();
     }
 
+    @When("^I link Card to existing Case on Cards Page \\(Mass Action\\)$")
+    public void iLinkCardToExistingCaseOnCardsPageMassAction() {
+        cardsPage = CardsPage.initCardsPage();
+        cardsPage.clickLinkCardToExistingCaseIcon();
+        cardsPage.findCaseById("%C%");
+        cardsPage.getFirstCaseName();
+        cardsPage.selectFirstCase();
+    }
+
     @When("^I link Card to new Case on Card Details Page$")
     public void iLinkCardToNewCaseOnCardDetailsPage() {
         cardDetailsPage = CardDetailsPage.initCardDetailsPage();
@@ -1341,6 +1350,17 @@ public class BackOfficeStepDefs {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
         associatedPartyDetailsPage.clickLinkAnotherAssociatedPartyButton();
         associatedPartyDetailsPage.findAssociatedPartyByName("%A%");
+        associatedPartyDetailsPage.getFirstAvailableToSelectAssociatedPartyName();
+        associatedPartyDetailsPage.selectFirstAvailableAssociatedParty();
+    }
+
+    @When("^I link manual Associated Party to Associated Party on Associated Party Details Page$")
+    public void iLinkManualAssociatedPartyToAssociatedPartyOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.clickLinkAnotherAssociatedPartyButton();
+        associatedPartyDetailsPage.findAssociatedPartyByName("%A%");
+        associatedPartyDetailsPage.openSupplementaryAttributesSection();
+        associatedPartyDetailsPage.findAssociatedPartyBySource("Manual");
         associatedPartyDetailsPage.getFirstAvailableToSelectAssociatedPartyName();
         associatedPartyDetailsPage.selectFirstAvailableAssociatedParty();
     }

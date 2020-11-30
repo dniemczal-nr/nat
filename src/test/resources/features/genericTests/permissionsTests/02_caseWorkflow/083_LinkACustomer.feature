@@ -27,7 +27,6 @@ Feature: Permissions - 083 - Case - Link a Customer
     And I navigate to "Subjects" Tab in Case Details Tab on Case Details Page
     And I link Customer To current Case by clicking person icon in Subjects tab on Case Details Page
     And I navigate to "Subjects" tab on Case Details Page
-    And I navigate to "Customers" Tab in Subjects Tab on Case Details Page
     Then I assert that remembered Customer is present on Case Details Page
 
     Examples:

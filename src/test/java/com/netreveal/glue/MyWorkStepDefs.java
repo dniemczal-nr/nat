@@ -492,6 +492,12 @@ public class MyWorkStepDefs {
         assertThat(inboxPage.isFirstNotificationCorrectStatusPresent(status)).isTrue();
     }
 
+    @When("I make sure that there is at least one notification send to {string} on Inbox Notification Page")
+    public void iMakeSureThatThereIsAtLeastOneNotificationSendToOnInboxNotificationPage(String user) {
+        inboxPage = InboxPage.initInboxPage();
+        inboxPage.makeSureThatThereIsAtLeastOneNotification(user);
+    }
+
     @When("^I create a new Daily Task if there is no Daily Task added on Daily Tasks Page$")
     public void iCreateANewDailyTaskIfThereIsNoDailyTaskAddedOnDailyTasksPage() {
         dailyViewPage = DailyViewPage.initMyTasksDailyViewPage();

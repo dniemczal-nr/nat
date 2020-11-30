@@ -569,8 +569,14 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     }
 
     public void selectRememberedCase() {
-        String path = "//td[contains(@class,'CASE_NAME')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("caseName") + "')]";
+        String caseName = scenarioDataContainer.getValue("caseName");
+        String path = "";
+        if (caseName.length() > 25) {
+            String displayedCaseName = caseName.substring(0, 25);
+            path = "//td[contains(@class,'CASE_NAME')]/a[contains(text(),'" + displayedCaseName + "')]";
+        } else {
+            path = "//td[contains(@class,'CASE_NAME')]/a[contains(text(),'" + caseName + "')]";
+        }
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
