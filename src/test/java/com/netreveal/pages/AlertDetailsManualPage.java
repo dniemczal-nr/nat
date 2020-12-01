@@ -1406,7 +1406,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             String lowerEntity = entity.toLowerCase();
             path = "//span[contains(@id,'Alert')]/img[contains(@alt,'" + lowerEntity + "')]";
         }
-
         return utils.isElementPresent(By.xpath(path));
     }
 
