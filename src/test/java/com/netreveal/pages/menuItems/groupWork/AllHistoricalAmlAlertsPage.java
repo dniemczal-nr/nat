@@ -54,8 +54,8 @@ public class AllHistoricalAmlAlertsPage extends CommonNetRevealPage<AllHistorica
     }
 
     public void fillInSearchFields(AllHistoricalAmlAlerts allHistoricalAmlAlerts) {
-        openLinkedToSection();
         openSupplementaryAttributesSection();
+        openLinkedToSection();
         utils.fillTextField(alertIdTextBox, allHistoricalAmlAlerts.getAlertId());
         utils.fillTextField(caseIdTextBox, allHistoricalAmlAlerts.getCaseId());
     }

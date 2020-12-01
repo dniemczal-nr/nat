@@ -49,7 +49,7 @@ Feature: 96 Historical AML Alert Details Screen
     And I open menu item: "Group Work->All Historical AML Alerts"
     And I provide and submit a search criteria on the All Historical AML Alerts screen:
       | field           | value      |
-      | Case Identifier | C160301259 |
+      | Case Identifier | C170501391 |
     And I click on the first "Case Name" value in the alerts table on the All Historical AML Alerts screen
     And I go to the "Entities" screen from the Historical AML Case Details screen
     And I open the "Entities - Alerts" tab on the Historical AML Case Entities screen
@@ -74,7 +74,7 @@ Feature: 96 Historical AML Alert Details Screen
     And I open menu item: "Group Work->All Historical AML Alerts"
     And I provide and submit a search criteria on the All Historical AML Alerts screen:
       | field           | value      |
-      | Case Identifier | C160301259 |
+      | Case Identifier | C170501391 |
     And I click on the first "Case Name" value in the alerts table on the All Historical AML Alerts screen
     And I go to the "Entities" screen from the Historical AML Case Details screen
     And I open the "Entities - Related Alerts" tab on the Historical AML Case Entities screen

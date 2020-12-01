@@ -30,6 +30,9 @@ public class HistoricalAmlCaseEntitiesPage extends CommonNetRevealPage<Historica
     @FindBy(xpath = "(//td[contains(@class,'ACCOUNT_NAME')]/a[text()])[1]")
     private WebElement firstAccountNameValue;
 
+    @FindBy(xpath = "(//td[contains(@class,'TXN')][text()])[1]")
+    private WebElement firstTransactionIdValue;
+
     public static HistoricalAmlCaseEntitiesPage initHistoricalAmlCaseEntitiesPage() {
         return new HistoricalAmlCaseEntitiesPage().get();
     }
@@ -43,6 +46,26 @@ public class HistoricalAmlCaseEntitiesPage extends CommonNetRevealPage<Historica
         waits.waitForElementVisibility(resultsTable);
         return resultsTable.findElements(By.xpath(".//tr/th/div")).stream().map(WebElement::getText)
                 .collect(Collectors.toList());
+    }
+
+    public boolean isValuePresentInResultsTable(String value) {
+        utils.waitForTableProcessingToFinish();
+        switch (value) {
+            case "Alert ID":
+                return utils.isElementPresent(firstAlertIdValue);
+            case "Main Customer": case "Customer Name": case "Main Customer Name":
+                return utils.isElementPresent(firstCustomerValue);
+            case "Case Name":
+                return utils.isElementPresent(firstCaseNameValue);
+            case "Account ID":
+                return utils.isElementPresent(firstAccountIdValue);
+            case "Account Name":
+                return utils.isElementPresent(firstAccountNameValue);
+            case "Transaction ID":
+                return utils.isElementPresent(firstTransactionIdValue);
+            default:
+                return false;
+        }
     }
 
     public void clickOnFirstValueInResultsTable(String value) {
@@ -68,6 +91,9 @@ public class HistoricalAmlCaseEntitiesPage extends CommonNetRevealPage<Historica
         }
     }
 
+    /**
+     * One method for all tables
+     */
     public void storeFirstValueFromResultsTable(String value) {
         utils.waitForTableProcessingToFinish();
         switch (value) {

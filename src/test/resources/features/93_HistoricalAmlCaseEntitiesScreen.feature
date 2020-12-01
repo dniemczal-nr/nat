@@ -44,3 +44,25 @@ Feature: 93 Historical AML Case Entities Screen
       | Confidence         |
     And I am on Main Menu
     And I log out
+
+  @ignore
+  @93-2
+  @Screens
+  @Positive
+  @Functional
+  @NetReveal
+  @P3
+  @EBE000320-3077
+  Scenario: 93-2 Verify that a transaction identifier is visible in the Transaction ID column in the Entities - Transactions section on the Historical AML Case Entities screen
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Historical AML Alerts"
+    And I provide and submit a search criteria on the All Historical AML Alerts screen:
+      | field           | value      |
+      | Case Identifier | C170501391 |
+    And I click on the first "Case Name" value in the alerts table on the All Historical AML Alerts screen
+    And I go to the "Entities" screen from the Historical AML Case Details screen
+    And I open the "Entities - Transactions" tab on the Historical AML Case Entities screen
+    Then I assert that the "Transaction ID" value is present in the results table on the Historical AML Case Entities screen
+    And I am on Main Menu
+    And I log out

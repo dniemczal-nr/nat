@@ -5358,4 +5358,11 @@ public class StepDefs {
         accountHistoricalDataPage = AccountHistoricalDataPage.initAccountHistoricalDataPage();
         assertThat(accountHistoricalDataPage.isStoredValueEqualToActualValue(value)).isTrue();
     }
+
+    @Then("^I assert that the \"(.*)\" value is present in the results table"
+            + " on the Historical AML Case Entities screen$")
+    public void iAssertThatTheValueIsPresentInTheResultsTableOnTheHistoricalAmlCaseEntitiesScreen(String value) {
+        historicalAmlCaseEntitiesPage = HistoricalAmlCaseEntitiesPage.initHistoricalAmlCaseEntitiesPage();
+        assertThat(historicalAmlCaseEntitiesPage.isValuePresentInResultsTable(value)).isTrue();
+    }
 }

@@ -80,7 +80,7 @@ Feature: 98 Historical Personal Customer Summary Screen
     And I open menu item: "Group Work->All Historical AML Alerts"
     And I provide and submit a search criteria on the All Historical AML Alerts screen:
       | field           | value      |
-      | Case Identifier | C160301259 |
+      | Case Identifier | C170501391 |
     And I click on the first "Case Name" value in the alerts table on the All Historical AML Alerts screen
     And I go to the "Subjects" screen from the Historical AML Case Details screen
     And I open the "Subjects - Associated Customers" tab on the Historical AML Case Subjects screen
@@ -135,7 +135,7 @@ Feature: 98 Historical Personal Customer Summary Screen
     And I open menu item: "Group Work->All Historical AML Alerts"
     And I provide and submit a search criteria on the All Historical AML Alerts screen:
       | field           | value      |
-      | Case Identifier | C160301259 |
+      | Case Identifier | C170501391 |
     And I click on the first "Case Name" value in the alerts table on the All Historical AML Alerts screen
     And I go to the "Entities" screen from the Historical AML Case Details screen
     And I open the "<Tab>" tab on the Historical AML Case Entities screen
@@ -149,5 +149,5 @@ Feature: 98 Historical Personal Customer Summary Screen
     Examples:
       | Value              | Tab                       |
       | Main Customer      | Entities - Related Alerts |
-      | Customer           | Entities - Alerts         |
+      | Customer Name      | Entities - Alerts         |
       | Main Customer Name | Entities - Accounts       |
