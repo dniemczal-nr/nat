@@ -1,4 +1,4 @@
-package com.netreveal.support;
+package com.netreveal.support.pages;
 
 public class Accounts {
 
@@ -13,7 +13,7 @@ public class Accounts {
     private String openFor;
     private String organizationUnit;
 
-    void setValues(String field, String value) {
+    public void setValues(String field, String value) {
         switch (field) {
             case "Account Name":
                 accountName = value;

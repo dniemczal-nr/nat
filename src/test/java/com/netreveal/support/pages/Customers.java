@@ -1,4 +1,4 @@
-package com.netreveal.support;
+package com.netreveal.support.pages;
 
 public class Customers {
     private String customerId;
@@ -8,7 +8,7 @@ public class Customers {
     private String organizationUnit;
     private String cddRisk;
 
-    void setValues(String field, String value) {
+    public void setValues(String field, String value) {
         switch (field) {
             case "Customer ID":
                 customerId = value;
