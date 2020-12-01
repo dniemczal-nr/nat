@@ -29,7 +29,7 @@ public class CardsPage extends CommonNetRevealPage<CardsPage> {
     @FindBy(xpath = "//a[contains(@id,'MainActionButton')]/img")
     private WebElement mainActionButtonArrow;
 
-    @FindBy(xpath = "//img[@title=\"EIM_Toolbar_MainActionButton\"]")
+    @FindBy(xpath = "//img[@alt='MainActionButton']")
     private WebElement mainActionHover;
 
     @FindBy(xpath = "//a[contains(@id,'LinkEntityToCurrentCase')]/span")
