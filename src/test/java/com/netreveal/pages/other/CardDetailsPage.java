@@ -28,7 +28,7 @@ public class CardDetailsPage extends CommonNetRevealPage<CardDetailsPage> {
     @FindBy(xpath = "//span[contains(@id,'Save')]")
     private WebElement saveButton;
 
-    @FindBy(xpath = "//img[@title='EIM_Toolbar_MainActionButton']")
+    @FindBy(xpath = "//img[@alt='MainActionButton']")
     private WebElement mainActionHover;
 
     @FindBy(xpath = "//span[@class=' cs-icon cs-icon-chevron-right']")

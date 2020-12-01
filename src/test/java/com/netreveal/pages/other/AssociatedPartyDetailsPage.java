@@ -281,7 +281,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     @FindBy(xpath = "//select[contains(@name,'ASSOC_PARTY_RCA_FLAG')]/option[contains(text(),'No')]")
     private WebElement rcaOptionNo;
 
-    @FindBy(xpath = "//img[@title='EIM_Toolbar_MainActionButton']")
+    @FindBy(xpath = "//img[@alt='MainActionButton']")
     private WebElement mainActionHover;
 
     @FindBy(xpath = "//span[contains(@id,'Sanction')][contains(text(),'Save')]")
