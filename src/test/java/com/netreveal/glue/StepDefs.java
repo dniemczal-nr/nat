@@ -1,6 +1,7 @@
 package com.netreveal.glue;
 
 import com.google.common.base.Splitter;
+import com.google.common.reflect.TypeToken;
 import com.netreveal.pages.*;
 import com.netreveal.pages.Other.CaseAuditLogPage;
 import com.netreveal.pages.alertDetailsPages.*;
@@ -29,9 +30,9 @@ import com.netreveal.pages.userPages.UserDetailsPage;
 import com.netreveal.pages.userPages.UserGroupDetailsPage;
 import com.netreveal.pages.userPages.UserRoleDetailsPage;
 import com.netreveal.pages.workflowsRelatedPages.EimApproveDisclosurePage;
-import com.netreveal.pages.workflowsRelatedPages.*;
 import com.netreveal.pages.workflowsRelatedPages.EimDeclineDisclosurePage;
 import com.netreveal.pages.workflowsRelatedPages.EimSubmitDisclosureForReworkPage;
+import com.netreveal.pages.workflowsRelatedPages.*;
 import com.netreveal.support.*;
 import com.netreveal.support.pages.MatchExclusionRuleSet;
 import com.netreveal.support.pages.ReportBuilder;
@@ -40,9 +41,11 @@ import cucumber.api.DataTable;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
+import gherkin.deps.com.google.gson.Gson;
 import org.testng.asserts.SoftAssert;
 
 import java.io.IOException;
+import java.lang.reflect.Type;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -147,8 +150,8 @@ public class StepDefs {
     private MyTasksDailyViewPage myTasksDailyViewPage;
     private NotificationDetailsPage notificationDetailsPage;
     private ReloadMatchExclusionConfigurationPage reloadMatchExclusionConfigurationPage;
-    private RequestTransactionInfoWizardPage requestTransactionInfoWizardPage;
     private ReportBuilderPage reportBuilderPage;
+    private RequestTransactionInfoWizardPage requestTransactionInfoWizardPage;
     private RolesPage rolesPage;
     private RuleSetDetailsPage ruleSetDetailsPage;
     private SearchEimUserPage searchEimUserPage;
@@ -3308,6 +3311,13 @@ public class StepDefs {
         assertThat(alertDetails.getCommonRowsInMatchTable(expected)).containsAllIn(expected);
     }
 
+    @Then("^I assert that following data is in All Matches section on Alert Details screen \"([^\"]*)\"$")
+    public void iAssertThatFollowingDataIsInAllMatchesSectionOnAlertDetailsScreen(String strinifiedJson) {
+        Gson gson = new Gson();
+        Type type = new TypeToken<List<Map<String, String>>>() {}.getType();
+        List<Map<String, String>> expected = gson.fromJson(strinifiedJson, type);
+    }
+
     @When("^I edit previously created match exclusion rule set on Match Exclusion Rules screen:$")
     public void iEditPreviouslyCreatedMatchExclusionRuleSetOnMatchExclusionRulesScreen(DataTable dataTable) {
         matchExclusionRulesPage = MatchExclusionRulesPage.initMatchExclusionRulesPage();
@@ -5423,4 +5433,5 @@ public class StepDefs {
         assertThat(singleLookupPage.getHighlightedValuesFromContentColumn()).containsExactlyElementsIn(
                 expectedHighlightedValues);
     }
+
 }
