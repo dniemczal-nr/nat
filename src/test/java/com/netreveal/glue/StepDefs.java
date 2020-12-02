@@ -5375,7 +5375,10 @@ public class StepDefs {
     public void iAssertThatOutcomeDropdownContainsFollowingOptionsOnWlmSepaAlertDetailsScreen(DataTable dataTable) {
         alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
         List<String> expectedOptions = dataTable.asList(String.class);
-        assertThat(alertDetailsWlmSepaPage.getListOfOutcomeDropdownOptions()).contains(expectedOptions);
+        for (String expectedOption : expectedOptions) {
+            assertThat(alertDetailsWlmSepaPage.getListOfOutcomeDropdownOptions())
+                    .contains(expectedOption);
+        }
     }
 
     @Then("^I assert that Key Actions section contains only following key actions on Alert Details screen:$")
