@@ -5174,8 +5174,7 @@ public class StepDefs {
     @Then("^I assert that following values are highlighted in content field on Single Lookup screen \"(.*)\"$")
     public void iAssertThatFollowingValuesAreHighlightedInContentFieldOnSingleLookupScreen(
             List<String> expectedHighlightedValues) {
-        System.out.println(expectedHighlightedValues);
-        System.out.println(singleLookupPage.getHighlightedValuesFromContentColumn());
+        assertThat(singleLookupPage.getHighlightedValuesFromContentColumn()).containsExactlyElementsIn(
+                expectedHighlightedValues);
     }
-
 }

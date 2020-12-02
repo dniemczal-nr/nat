@@ -152,7 +152,7 @@ public class SingleLookupPage extends CommonNetRevealPage<SingleLookupPage> {
 
     public List<String> getHighlightedValuesFromContentColumn() {
         waits.waitForElementVisibility(resultsTable);
-        return resultsTable.findElements(By.xpath(".//td[contains(@class, 'Content')]/span]"))
+        return resultsTable.findElements(By.xpath(".//td[contains(@class, 'Content')]/span"))
                 .stream()
                 .map(WebElement::getText)
                 .collect(Collectors.toList());
