@@ -93,7 +93,7 @@ Feature: Additional L3 Outcome - Sanctions: Permissible - Other
       | L3 Review Requested     |
 
   @95-2a
-  @positve
+  @positive
   Scenario: Verify that after setting L3 Information Received alert matches outcomes to "Permissible - Other" only "Release" and "Request Review" key actions can be performed
     When I log into NetReveal as "qa_l3_sanction_investigator_se"
     And I am on Main Menu
@@ -134,8 +134,8 @@ Feature: Additional L3 Outcome - Sanctions: Permissible - Other
     And I log out
 
   @95-2b
-  @positve
-  Scenario: Verify that after setting L3 Pending alert matches outcomes to "Permissible - Other" only "Release" and "Request Review" key actions can be performed
+  @positive
+  Scenario: Verify that after setting L3 Pending matches outcomes to "Permissible - Other" only "Release" and "Request Review" key actions can be performed
     When I log into NetReveal as "qa_l3_sanction_investigator_se"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -146,7 +146,7 @@ Feature: Additional L3 Outcome - Sanctions: Permissible - Other
       | Data Source            | SWIFT_MX                 |
       | Message ID             | %EBE000320-2996%outcome% |
       | Active/Inactive        | Active                   |
-      | Status                 | L3 Information Received  |
+      | Status                 | L3 Pending               |
       | Organization Unit      | Nordea Bank Sweden       |
     And I open first alert from search results list on All Alerts screen
     Then I assert that screen ID of the page contains: "RTAlertDetails"
@@ -175,7 +175,7 @@ Feature: Additional L3 Outcome - Sanctions: Permissible - Other
     And I log out
 
   @95-2c
-  @positve
+  @positive
   Scenario: Verify that after setting L3 Review Requested alert matches outcomes to "Permissible - Other" only "Release" and "Request Review" key actions can be performed
     When I log into NetReveal as "qa_l3_sanction_investigator_se"
     And I am on Main Menu
@@ -213,7 +213,7 @@ Feature: Additional L3 Outcome - Sanctions: Permissible - Other
     And I log out
 
   @95-2d
-  @positve
+  @positive
   Scenario: Verify that after setting L3 Advice Received alert matches outcomes to "Permissible - Other" only "Release" and "Request Review" key actions can be performed
     When I log into NetReveal as "qa_l3_sanction_investigator_se"
     And I am on Main Menu
@@ -254,7 +254,7 @@ Feature: Additional L3 Outcome - Sanctions: Permissible - Other
     And I log out
 
   @95-2e
-  @positve
+  @positive
   Scenario: Verify that after setting L3 Awaiting Information alert matches outcomes to "Permissible - Other" only "Release" and "Request Review" key actions can be performed
     When I log into NetReveal as "qa_l3_sanction_investigator_se"
     And I am on Main Menu
@@ -296,7 +296,7 @@ Feature: Additional L3 Outcome - Sanctions: Permissible - Other
     And I log out
 
   @95-2f
-    @positve
+  @positive
   Scenario: Verify that after setting L3 Awaiting Advice alert matches outcomes to "Permissible - Other" only "Release" and "Request Review" key actions can be performed
     When I log into NetReveal as "qa_l3_sanction_investigator_se"
     And I am on Main Menu
