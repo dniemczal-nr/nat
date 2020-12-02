@@ -25,7 +25,7 @@ Feature: 92 Historical AML Alert Entities Screen
     And I provide and submit a search criteria on the All Historical AML Alerts screen:
       | field    | value |
       | Alert ID | 13479 |
-    And I open the first alert from the search results list on the All Historical AML Alerts screen
+    And I click on the first "Alert ID" value in the alerts table on the All Historical AML Alerts screen
     And I go to the "Entities" screen from the Historical AML Alert Details screen
     And I open the "Entities - Related Alerts" tab on the Historical AML Alert Entities screen
     Then I assert that only the following columns are present in the alerts table on the Historical AML Alert Entities screen:
