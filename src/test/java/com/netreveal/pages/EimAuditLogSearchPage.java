@@ -1,6 +1,5 @@
 package com.netreveal.pages;
 
-import com.netreveal.support.Utils;
 import com.netreveal.support.pages.EimAuditLogSearch;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
@@ -43,7 +42,7 @@ public class EimAuditLogSearchPage extends CommonNetRevealPage<EimAuditLogSearch
     }
 
     public List<String> getAuditLogTableColumns() {
-        return Utils.getColumnNamesFromTable(auditLogTable);
+        return utils.getColumnNamesFromTable(auditLogTable);
     }
 
     public boolean isPerformedByInputFieldVisible() {

@@ -142,12 +142,12 @@ Feature: 99 Historical Corporate Customer Summary Screen
     And I copy the first "<Value>" value from the results table on the Historical AML Case Entities screen
     And I click on the first "<Value>" value in the results table on the Historical AML Case Entities screen
     Then I assert that the Historical Corporate Customer Summary screen is displayed
-    And I assert that the "<Value>" value is correct on the Historical Corporate Customer Summary screen
+    And I assert that the "Customer Name" value is correct on the Historical Corporate Customer Summary screen
     And I am on Main Menu
     And I log out
 
     Examples:
       | Value              | Tab                       |
       | Main Customer      | Entities - Related Alerts |
-      | Customer           | Entities - Alerts         |
+      | Customer Name      | Entities - Alerts         |
       | Main Customer Name | Entities - Accounts       |

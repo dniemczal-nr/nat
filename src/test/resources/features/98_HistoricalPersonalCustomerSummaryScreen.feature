@@ -32,9 +32,9 @@ Feature: 98 Historical Personal Customer Summary Screen
     And I log out
 
     Examples:
-    | Value         |
-    | Customer ID   |
-    | Customer Name |
+      | Value         |
+      | Customer ID   |
+      | Customer Name |
 
   @ignore
   @98-2

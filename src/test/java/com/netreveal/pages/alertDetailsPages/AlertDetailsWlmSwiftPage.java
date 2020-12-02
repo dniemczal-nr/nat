@@ -1,6 +1,5 @@
 package com.netreveal.pages.alertDetailsPages;
 
-import com.netreveal.support.Utils;
 import org.openqa.selenium.By;
 import org.openqa.selenium.InvalidArgumentException;
 import org.openqa.selenium.WebElement;
@@ -133,6 +132,11 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
     public String getAssignedToValue() {
         waits.waitForElementVisibility(assignedTo);
         return assignedTo.getText();
+    }
+
+    @Override
+    public String getOutcome(int rowNumber) {
+        return null;
     }
 
     public void addNote(String note) {
@@ -358,13 +362,13 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
     public List<Map<String, String>> getCommonRowsInMatchTable(List<Map<String, String>> expected) {
         waitForWlmProcessing();
         waits.waitForElementVisibility(allMatchesTable);
-        List<Map<String, String>> matchesTable = Utils.getMapsFromTable(allMatchesTable, allMatchesTableHead);
+        List<Map<String, String>> matchesTable = utils.getMapsFromTable(allMatchesTable, allMatchesTableHead);
         return utils.getCommonRowsFromTwoMapLists(matchesTable, expected);
     }
 
     public List<Map<String, String>> getCommonRowsInMatchExclusionPopup(List<Map<String, String>> expected) {
         waits.waitForElementVisibility(screenPopupContainer);
-        List<Map<String, String>> popupTableAsMaps = Utils.getMapsFromTable(
+        List<Map<String, String>> popupTableAsMaps = utils.getMapsFromTable(
                 screenPopupContainer.findElement(By.xpath(".//table//tbody")),
                 screenPopupContainer.findElement(By.xpath(".//table//tr[contains(@id, 'Header')]")));
         return utils.getCommonRowsFromTwoMapLists(popupTableAsMaps, expected);

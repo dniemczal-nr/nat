@@ -9,6 +9,7 @@ import com.netreveal.pages.menuItems.administration.ManageSubscribersPage;
 import com.netreveal.pages.menuItems.administration.UserListPage;
 import com.netreveal.pages.menuItems.myWork.CreateCasePage;
 import com.netreveal.pages.userPages.UserDetailsPage;
+import com.netreveal.support.QueriesForDataCreation;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.netreveal.support.Waits;
@@ -24,6 +25,7 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.sql.SQLException;
 import java.util.List;
 
 import static com.google.common.truth.Truth.assertThat;
@@ -262,5 +264,10 @@ public class HelpersStepDefs extends BasePage<HelpersStepDefs> {
         loginPage = LoginPage.initLoginPage();
         loginPage = mainMenuPage.clickOnLogout();
         assertThat(loginPage.isUserLoggedOut()).isTrue();
+    }
+
+    @When("^I change alert statuses with at_txn_identifier value like \"(.*)\"$")
+    public void iChangeAlertStatusesWithAtTxnIdentifierValueLike(String value) throws SQLException {
+        QueriesForDataCreation.updateQueriesToChangeAlertStatuses(value);
     }
 }

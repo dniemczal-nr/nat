@@ -17,6 +17,9 @@ public class LoginHelper {
                 loginPage.loginToNetReveal(Config.getUserDataAdminUsername(),
                         Config.getUserDataAdminPassword(), 3);
                 break;
+            case "tss sepa all level investigator":
+                loginPage.loginToNetReveal("qa_sepa_all_level_investigator");
+                break;
             case "aml investigator":
                 loginPage.loginToNetReveal(Config.getUserDataAmlInvestigatorUsername());
                 break;
@@ -305,6 +308,26 @@ public class LoginHelper {
                 break;
             case "l3 trainee nordea bank finland":
                 loginPage.loginToNetReveal("qa_l3_trainee_fi");
+                break;
+            case "wlm reporting gb group":
+                loginPage.loginToNetReveal(Config.getUserDataWlmReportingGbUsername(),
+                        Config.getUserDataWlmReportingGbPassword(), 3);
+                break;
+            case "wlm reporting administration nordea group":
+                loginPage.loginToNetReveal(Config.getUserDataWlmReportingAdministrationNordeaGroupUsername(),
+                        Config.getUserDataWlmReportingAdministrationNordeaGroupPassword(), 3);
+                break;
+            case "wlm reporting administration nordic group":
+                loginPage.loginToNetReveal(Config.getUserDataWlmReportingAdministrationNordicGroupUsername(),
+                        Config.getUserDataWlmReportingAdministrationNordicGroupPassword(), 3);
+                break;
+            case "wlm investigator report group":
+                loginPage.loginToNetReveal("qa_wlm_investigator_report_group",
+                        "Password123!", 3);
+                break;
+            case "wlm supervisor report group":
+                loginPage.loginToNetReveal("qa_wlm_supervisor_report_group",
+                        "Password123!", 3);
                 break;
             default:
                 loginPage.loginToNetReveal(userName.toLowerCase());
