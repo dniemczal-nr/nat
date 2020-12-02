@@ -1,7 +1,6 @@
 package com.netreveal.pages.menuItems.watchlistManager;
 
 import com.netreveal.pages.CommonNetRevealPage;
-import com.netreveal.support.Utils;
 import com.netreveal.support.pages.MatchExclusionRule;
 import com.netreveal.support.pages.MatchExclusionRuleSet;
 import org.openqa.selenium.By;
@@ -212,7 +211,7 @@ public class MatchExclusionRulesPage extends CommonNetRevealPage<MatchExclusionR
 
     public List<Map<String, String>> getCommonRowsInMatchExclusionRuleSetTable(List<Map<String, String>> expected) {
         waits.waitForElementVisibility(ruleSetsTable);
-        List<Map<String, String>> matchesTable = Utils.getMapsFromTable(ruleSetsTable,
+        List<Map<String, String>> matchesTable = utils.getMapsFromTable(ruleSetsTable,
                 ruleSetsTable.findElement(By.xpath(".//tr[contains(@id,'HeaderRow')]")));
         while (utils.isElementPresent(nextRuleSetButton)) {
             nextRuleSetButton.click();
@@ -220,7 +219,7 @@ public class MatchExclusionRulesPage extends CommonNetRevealPage<MatchExclusionR
             waits.waitForElementVisibility(ruleSetsTable);
             waits.waitForElementVisibility(
                     By.xpath("//div[@id='SYSWLMAP_Ruleset_List' and @style='opacity: 1;']"));
-            matchesTable.addAll(Utils.getMapsFromTable(ruleSetsTable,
+            matchesTable.addAll(utils.getMapsFromTable(ruleSetsTable,
                     ruleSetsTable.findElement(By.xpath(".//tr[contains(@id,'HeaderRow')]"))));
         }
         return utils.getCommonRowsFromTwoMapLists(matchesTable, expected);
@@ -238,7 +237,7 @@ public class MatchExclusionRulesPage extends CommonNetRevealPage<MatchExclusionR
     public List<Map<String, String>> getCommonRowsInMatchExclusionRuleTable(List<Map<String, String>> expected) {
         waits.waitForElementVisibility(rulesTableBody);
         waits.waitForElementVisibility(rulesTableHead);
-        List<Map<String, String>> matchesTable = Utils.getMapsFromTable(rulesTableBody, rulesTableHead);
+        List<Map<String, String>> matchesTable = utils.getMapsFromTable(rulesTableBody, rulesTableHead);
         return utils.getCommonRowsFromTwoMapLists(matchesTable, expected);
     }
 }

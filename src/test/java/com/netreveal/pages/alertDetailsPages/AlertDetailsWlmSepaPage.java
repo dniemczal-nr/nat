@@ -1,8 +1,8 @@
 package com.netreveal.pages.alertDetailsPages;
 
-import com.netreveal.support.Utils;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 
 import java.util.HashMap;
@@ -125,6 +125,9 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
     }
 
     public List<String> getListOfPrimaryKeyActions() {
+        By xpath = By.xpath("(//div[contains(@class, 'collapsibleButtons full')])[1]");
+        Actions action = new Actions(driver);
+        action.moveToElement(driver.findElement(xpath),100,0).perform();
         return primaryKeyActionsSection.findElements(By.xpath(".//span"))
                 .stream().map(WebElement::getText).collect(Collectors.toList());
     }
@@ -241,8 +244,17 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
     }
 
     @Override
-    public void pickWatchlistEntry(int rowNumber) {
+    public String getOutcome(int rowNumber) {
         utils.waitForTableProcessingToFinish();
+        waits.waitForElementVisibility(allMatchesTableBody);
+        WebElement cell = allMatchesTableBody.findElement(By.xpath(".//tr["
+                + (rowNumber + 1) + "]//td[@class = ' MATCH_OUTCOME']"));
+        waits.waitForElementVisibility(cell);
+        return cell.getText();
+    }
+
+    @Override
+    public void pickWatchlistEntry(int rowNumber) {
         waits.waitForElementVisibility(allMatchesTableBody);
         List<WebElement> watchlistEntriesIds = allMatchesTableBody.findElements(By.xpath(".//tr//td"
                 + "[contains(@class, \"MATCH_ROW_ID\")]/a"));
@@ -274,7 +286,7 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
         openTab("Audit Log");
         waitForTabContentToLoad();
         waits.waitForElementVisibility(auditLogTableBody);
-        List<Map<String, String>> matchesTable = Utils.getMapsFromTable(auditLogTableBody,
+        List<Map<String, String>> matchesTable = utils.getMapsFromTable(auditLogTableBody,
                 auditLogTableBody.findElement(By.xpath(".//tr[contains(@id, 'Header')]")));
         return utils.getCommonRowsFromTwoMapLists(matchesTable, expected);
     }
@@ -351,8 +363,11 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
     }
 
     public void confirmReviewForAllMatches() {
-        waits.waitForElementVisibility(allMatchesTable);
-        allMatchesTable.findElements(By.xpath(".//a[contains(text(),'Confirm Review')")).forEach(WebElement::click);
+        waits.waitForElementVisibility(allMatchesTableBody);
+        while (!allMatchesTable.findElements(By.xpath(".//a[contains(text(),'Confirm Review')]")).isEmpty()) {
+            allMatchesTable.findElement(By.linkText("Confirm Review")).click();
+            utils.waitForTableProcessingToFinish();
+        }
     }
 
     public String getKeyActionsSectionHeader() {
@@ -393,7 +408,7 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
 
     public List<Map<String, String>> getCommonRowsInMessageDetails(List<Map<String, String>> expected) {
         waits.waitForElementVisibility(messageDetailsTableBody);
-        List<Map<String, String>> msgDetailsTableRows = Utils.getMapsFromTable(messageDetailsTableBody,
+        List<Map<String, String>> msgDetailsTableRows = utils.getMapsFromTable(messageDetailsTableBody,
                 messageDetailsTableBody.findElement(By.xpath(".//tr[contains(@id, 'Header')]")));
         return utils.getCommonRowsFromTwoMapLists(msgDetailsTableRows, expected);
     }
@@ -436,5 +451,9 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
     private List<WebElement> getParsedFieldsRows() {
         waits.waitForElementVisibility(parsedFieldsTable);
         return parsedFieldsTable.findElements(By.xpath("./tr"));
+    }
+
+    public List<String> getListOfOutcomeDropdownOptions() {
+        return utils.getDropdownOptionsAsStrings(outcomeDropdown);
     }
 }

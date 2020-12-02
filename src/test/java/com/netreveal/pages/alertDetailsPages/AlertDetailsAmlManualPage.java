@@ -163,6 +163,11 @@ public class AlertDetailsAmlManualPage extends AlertDetailsPage<AlertDetailsAmlM
         return assignedTo.getText();
     }
 
+    @Override
+    public String getOutcome(int rowNumber) {
+        return null;
+    }
+
     public String getCaseNameText() {
         waits.waitForElementVisibility(caseName);
         return caseName.getText();
