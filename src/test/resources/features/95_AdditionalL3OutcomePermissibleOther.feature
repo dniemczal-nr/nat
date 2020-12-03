@@ -313,7 +313,7 @@ Feature: Additional L3 Outcome - Sanctions: Permissible - Other
     And I open first alert from search results list on All Alerts screen
     Then I assert that screen ID of the page contains: "RTAlertDetails"
     When I set Outcome to "Sanctions: Permissible - Other" with comment "AT comment" and click Save button on Alert Details WLM SEPA screen
-    When I perform the "Advice Received" key action on the WLM SEPA RT Alert Details screen
+    And I perform the "Advice Received" key action on the WLM SEPA RT Alert Details screen
     Then I assert that screen ID of the page contains: "WLM__SelectReasonAndComment_Edit"
     When I click button with label: "Cancel"
     Then I assert that screen ID of the page contains: "NORDWLM__RTAlertDetails"
