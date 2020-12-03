@@ -6,7 +6,7 @@ import org.openqa.selenium.support.FindBy;
 
 import static com.netreveal.support.ScenarioDataContainer.Property.*;
 
-public class AccountHistoricalDataPage extends CommonNetRevealPage<AccountHistoricalDataPage> {
+public class HistoricalAccountSummaryPage extends CommonNetRevealPage<HistoricalAccountSummaryPage> {
 
     @FindBy(xpath = "//div[contains(@id,'outerSection')][contains(@id,'AccountSummary')]")
     private WebElement historicalAccountSummarySection;
@@ -17,8 +17,8 @@ public class AccountHistoricalDataPage extends CommonNetRevealPage<AccountHistor
     @FindBy(xpath = "//span[contains(@class,'field')][contains(@class,'AccountName')]")
     private WebElement accountNameValue;
 
-    public static AccountHistoricalDataPage initAccountHistoricalDataPage() {
-        return new AccountHistoricalDataPage().get();
+    public static HistoricalAccountSummaryPage initHistoricalAccountSummaryPage() {
+        return new HistoricalAccountSummaryPage().get();
     }
 
     public boolean isPageTitleCorrect() {

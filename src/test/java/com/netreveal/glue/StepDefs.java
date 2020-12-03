@@ -61,7 +61,6 @@ import static com.util.Config.*;
 import static org.awaitility.Awaitility.await;
 
 public class StepDefs {
-    private AccountHistoricalDataPage accountHistoricalDataPage;
     private AccountsPage accountsPage;
     private AddChannelPage addChannelPage;
     private AddPaymentToCplPage addPaymentToCplPage;
@@ -125,6 +124,7 @@ public class StepDefs {
     private FreeTextSearchPage freeTextSearchPage;
     private GroupDetailsPage groupDetailsPage;
     private GroupsPage groupsPage;
+    private HistoricalAccountSummaryPage historicalAccountSummaryPage;
     private HistoricalAmlAlertDetailsPage historicalAmlAlertDetailsPage;
     private HistoricalAmlAlertEntitiesPage historicalAmlAlertEntitiesPage;
     private HistoricalAmlAlertSubjectsPage historicalAmlAlertSubjectsPage;
@@ -5348,17 +5348,17 @@ public class StepDefs {
         assertThat(historicalAmlAlertDetailsPage.isStoredValueEqualToActualValue(value)).isTrue();
     }
 
-    @Then("^I assert that the Account Historical Data screen is displayed$")
-    public void iAssertThatTheAccountHistoricalDataScreenIsDisplayed() {
-        accountHistoricalDataPage = AccountHistoricalDataPage.initAccountHistoricalDataPage();
-        assertThat(accountHistoricalDataPage.isPageTitleCorrect()).isTrue();
-        assertThat(accountHistoricalDataPage.isHistoricalAccountSummarySectionPresent()).isTrue();
+    @Then("^I assert that the Historical Account Summary screen is displayed$")
+    public void iAssertThatTheHistoricalAccountSummaryScreenIsDisplayed() {
+        historicalAccountSummaryPage = HistoricalAccountSummaryPage.initHistoricalAccountSummaryPage();
+        assertThat(historicalAccountSummaryPage.isPageTitleCorrect()).isTrue();
+        assertThat(historicalAccountSummaryPage.isHistoricalAccountSummarySectionPresent()).isTrue();
     }
 
-    @Then("^I assert that the \"(.*)\" value is correct on the Account Historical Data screen$")
-    public void iAssertThatTheValueIsCorrectOnTheAccountHistoricalDataScreen(String value) throws Exception {
-        accountHistoricalDataPage = AccountHistoricalDataPage.initAccountHistoricalDataPage();
-        assertThat(accountHistoricalDataPage.isStoredValueEqualToActualValue(value)).isTrue();
+    @Then("^I assert that the \"(.*)\" value is correct on the Historical Account Summary screen$")
+    public void iAssertThatTheValueIsCorrectOnTheHistoricalAccountSummaryScreen(String value) throws Exception {
+        historicalAccountSummaryPage = HistoricalAccountSummaryPage.initHistoricalAccountSummaryPage();
+        assertThat(historicalAccountSummaryPage.isStoredValueEqualToActualValue(value)).isTrue();
     }
 
     @Then("^I assert that the \"(.*)\" value is present in the results table"
