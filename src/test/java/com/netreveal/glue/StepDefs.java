@@ -3316,7 +3316,7 @@ public class StepDefs {
         assertThat(alertDetails.getCommonRowsInMatchTable(expected)).containsAllIn(expected);
     }
 
-    @Then("^I assert that following data is in All Matches section on Alert Details screen \"([^\"]*)\"$")
+    @Then("^I assert that following data is in All Matches section on Alert Details screen \"(.*)\"$")
     public void iAssertThatFollowingDataIsInAllMatchesSectionOnAlertDetailsScreen(String strinifiedJson) {
         Gson gson = new Gson();
         Type type = new TypeToken<List<Map<String, String>>>() {}.getType();
