@@ -56,7 +56,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//img[@alt='MainActionButton']")
     private WebElement mainActionHover;
 
-    @FindBy(xpath = "//img[@title='EIM_Toolbar_Item_ContextSwitch_Trans']")
+    @FindBy(xpath = "//a[contains(@title,'Select View')]/span")
     private WebElement contentSwitchHover;
 
     @FindBy(xpath = "//div[contains(@id,'interactiveListTable_paginate')]")
