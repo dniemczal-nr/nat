@@ -23,8 +23,17 @@ public class AllHistoricalAmlAlertsPage extends CommonNetRevealPage<AllHistorica
     @FindBy(xpath = "//a[contains(@id,'SupplementaryAttributes')]")
     private WebElement supplementaryAttributesSectionButton;
 
-    @FindBy(xpath = "//table[contains(@id,'interactiveListTable')]/tbody")
+    @FindBy(xpath = "//table[contains(@id,'interactiveListTable')]")
     private WebElement alertsTable;
+
+    @FindBy(xpath = "(//td[contains(@class,'ALERT')]/a[text()])[1]")
+    private WebElement firstAlertIdValue;
+
+    @FindBy(xpath = "(//td[contains(@class,'CUSTOMER')]/a[text()])[1]")
+    private WebElement firstCustomerNameValue;
+
+    @FindBy(xpath = "(//td[contains(@class,'CASE')]/a[text()])[1]")
+    private WebElement firstCaseNameValue;
 
     public static AllHistoricalAmlAlertsPage initAllHistoricalAmlAlertsPage() {
         return new AllHistoricalAmlAlertsPage().get();
@@ -45,8 +54,8 @@ public class AllHistoricalAmlAlertsPage extends CommonNetRevealPage<AllHistorica
     }
 
     public void fillInSearchFields(AllHistoricalAmlAlerts allHistoricalAmlAlerts) {
-        openLinkedToSection();
         openSupplementaryAttributesSection();
+        openLinkedToSection();
         utils.fillTextField(alertIdTextBox, allHistoricalAmlAlerts.getAlertId());
         utils.fillTextField(caseIdTextBox, allHistoricalAmlAlerts.getCaseId());
     }
@@ -55,13 +64,20 @@ public class AllHistoricalAmlAlertsPage extends CommonNetRevealPage<AllHistorica
         searchButton.click();
     }
 
-    public void clickOnAlertIdInFirstRow() {
+    public void clickOnFirstValueInAlertsTable(String value) {
         utils.waitForTableProcessingToFinish();
-        alertsTable.findElement(By.xpath(".//tr[1]/td[contains(@class,'ALERT')]/a")).click();
-    }
-
-    public void clickOnCaseNameInFirstRow() {
-        utils.waitForTableProcessingToFinish();
-        alertsTable.findElement(By.xpath(".//tr[1]/td[contains(@class,'CASE')]/a")).click();
+        switch (value) {
+            case "Alert ID":
+                waits.waitForElementToBeClickableAndClick(firstAlertIdValue);
+                break;
+            case "Customer Name":
+                waits.waitForElementToBeClickableAndClick(firstCustomerNameValue);
+                break;
+            case "Case Name":
+                waits.waitForElementToBeClickableAndClick(firstCaseNameValue);
+                break;
+            default:
+                break;
+        }
     }
 }
