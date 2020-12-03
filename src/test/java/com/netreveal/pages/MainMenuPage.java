@@ -74,8 +74,8 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
 
     public void goToMainMenuSection() {
         new Actions(driver)
-        .sendKeys(Keys.chord(Keys.F9))
-        .build().perform();
+                .sendKeys(Keys.chord(Keys.F9))
+                .build().perform();
     }
 
     public LoginPage clickOnLogout() {
