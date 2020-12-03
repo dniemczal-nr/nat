@@ -601,8 +601,9 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
         documentNameField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("documentName", uniqueText);
-        File file = new File(".\\TestFiles\\attachments\\BEAST.png");
+        File file = new File("TestFiles/attachments/BEAST.png");
         String absolutePath = file.getAbsolutePath();
+        System.out.println(absolutePath);
         chooseFileButton.sendKeys(absolutePath);
     }
 
@@ -618,7 +619,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
             waits.waitForElementVisibility(documentNameField);
             String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
             documentNameField.sendKeys(uniqueText);
-            File file = new File(".\\TestFiles\\attachments\\BEAST.png");
+            File file = new File("TestFiles/attachments/BEAST.png");
             String absolutePath = file.getAbsolutePath();
             chooseFileButton.sendKeys(absolutePath);
             waits.waitForElementToBeClickableAndClick(saveButton);
