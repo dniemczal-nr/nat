@@ -3315,7 +3315,10 @@ public class StepDefs {
     public void iAssertThatFollowingDataIsInAllMatchesSectionOnAlertDetailsScreen(String strinifiedJson) {
         Gson gson = new Gson();
         Type type = new TypeToken<List<Map<String, String>>>() {}.getType();
+        AlertDetailsWlmSwiftPage alertDetails = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        alertDetails.maximizeSection("all matches section");
         List<Map<String, String>> expected = gson.fromJson(strinifiedJson, type);
+        assertThat(alertDetails.getCommonRowsInMatchTable(expected)).containsAllIn(expected);
     }
 
     @When("^I edit previously created match exclusion rule set on Match Exclusion Rules screen:$")
@@ -5433,5 +5436,4 @@ public class StepDefs {
         assertThat(singleLookupPage.getHighlightedValuesFromContentColumn()).containsExactlyElementsIn(
                 expectedHighlightedValues);
     }
-
 }
