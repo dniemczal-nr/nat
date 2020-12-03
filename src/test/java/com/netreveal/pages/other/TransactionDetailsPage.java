@@ -21,13 +21,16 @@ public class TransactionDetailsPage extends CommonNetRevealPage<TransactionDetai
     @FindBy(xpath = "//span[contains(@id,'Continue')]")
     private WebElement continueButton;
 
+    @FindBy(xpath = "//span[@class='ab-icon ab-icon-chevron-right']")
+    private WebElement goToNextPage;
+
     @FindBy(xpath = "//input[contains(@id,'AlertScore')]")
     private WebElement scoreField;
 
     @FindBy(xpath = "//span[contains(@id,'Save')]")
     private WebElement saveButton;
 
-    @FindBy(xpath = "//img[@title='EIM_Toolbar_MainActionButton']")
+    @FindBy(xpath = "//img[@alt='MainActionButton']")
     private WebElement mainActionHover;
 
     @FindBy(xpath = "//a[contains(@id,'MainActionButton')]/img")
@@ -113,12 +116,30 @@ public class TransactionDetailsPage extends CommonNetRevealPage<TransactionDetai
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
 
-    public boolean isRememberedCaseNamePresent() {
+    public boolean isRememberedCaseNamePresent() throws InterruptedException {
+        boolean found;
+        boolean nextPagePresent = utils.isElementPresent(goToNextPage);
+        while (nextPagePresent) {
+            String path = "//td[contains(@class,'CASE_NAME')][contains(text(),'"
+                    + scenarioDataContainer.getValue("caseName") + "')]";
+            waits.waitForElementVisibility(firstEntityRow);
+            System.out.println(path);
+            found = utils.isElementPresent(By.xpath(path));
+
+            if (found) {
+                return true;
+            }
+            goToNextPage.click();
+            Thread.sleep(3000);
+            nextPagePresent = utils.isElementPresent(goToNextPage);
+        }
+
         String path = "//td[contains(@class,'CASE_NAME')][contains(text(),'"
                 + scenarioDataContainer.getValue("caseName") + "')]";
         waits.waitForElementVisibility(firstEntityRow);
         System.out.println(path);
-        return utils.isElementPresent(By.xpath(path));
+        found = utils.isElementPresent(By.xpath(path));
+        return found;
     }
 
     public void clickLinkTransactionToCurrentCaseIcon() {

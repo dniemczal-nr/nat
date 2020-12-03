@@ -2,6 +2,7 @@ package com.netreveal.pages.other;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
@@ -52,7 +53,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//span[contains(@id,'LinkToCase')]/img")
     private WebElement linkAlertToTheCaseButton;
 
-    @FindBy(xpath = "//img[@title='EIM_Toolbar_MainActionButton']")
+    @FindBy(xpath = "//img[@alt='MainActionButton']")
     private WebElement mainActionHover;
 
     @FindBy(xpath = "//img[@title='EIM_Toolbar_Item_ContextSwitch_Trans']")
@@ -131,7 +132,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             + "/following-sibling::ul//a[@title='Create Personal Associated Party']/span")
     private WebElement plusIconArrow;
 
-    @FindBy(xpath = "//img[@title='EIM_CaseAssocParties_LinkNewParty']")
+    @FindBy(xpath = "//img[@alt='Create Associated Party']")
     private WebElement plusIconHover;
 
     @FindBy(xpath = "//img[@src='/netreveal/imgs/People.png']")
@@ -326,6 +327,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "(//tr[contains(@id,'EIM_WorkCaseTask')]//label)[1]")
     private WebElement firstDeleteCheckbox;
 
+    @FindBy(xpath = "//div[@id='EIM_AssociatedCustomers_interactiveListTable_processing']")
+    private WebElement processing;
 
     @FindBy(xpath = "//a[contains(@title,'Select Transactions')]/span")
     private WebElement standardTransactionOption;
@@ -569,7 +572,11 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public void selectCaseAction(String action) {
         String path = "//a[contains(@class,'textbutton')]/span[contains(text(),'" + action + "')]";
-        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+        WebElement element = driver.findElement(By.xpath(path));
+        JavascriptExecutor je = (JavascriptExecutor) driver;
+        je.executeScript("arguments[0].scrollIntoView(true);", element);
+        waits.waitForElementToBeClickable(element);
+        je.executeScript("arguments[0].click();", element);
     }
 
     public void fillRequiredToLinkCaseToNewMinorGroupField() {
@@ -684,6 +691,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void navigateToSpecifiedTabInSubjectsTab(String tabName) {
+        if (utils.isElementPresent(processing)) {
+            waits.waitForElementInvisibility(processing);
+        }
         Actions action = new Actions(driver);
         action.moveToElement(subjectsHover)
                 .build()
@@ -698,7 +708,6 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         action.moveToElement(plusIconHover)
                 .build()
                 .perform();
-        waits.waitForElementToBeClickableAndClick(plusIconArrow);
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
