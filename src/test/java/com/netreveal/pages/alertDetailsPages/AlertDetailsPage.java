@@ -145,6 +145,7 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
 
     public void clickKeyActionButton(String buttonText) {
         waits.waitForElementVisibility(topKeyActionsSection);
+        utils.waitForTableProcessingToFinish();
         WebElement keyActionsSection = getKeyActionsSection();
         if (utils.isElementPresent(By.xpath("//div[@class='collapsibleButtons full']"))) {
             utils.moveToElement(keyActionsSection.findElement(By.xpath(
