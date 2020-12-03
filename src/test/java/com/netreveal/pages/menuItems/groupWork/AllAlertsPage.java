@@ -99,7 +99,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//input[contains(@id,'interactiveListTable_EIM_RcaFlag')]")
     private WebElement rcaFilterCell;
 
-    @FindBy(xpath = "(//td[contains(@class,'check')]/input[contains(@type,'checkbox')])[1]")
+    @FindBy(xpath = "(//label[contains(@for,'checkedRow')])[1]")
     private WebElement firstCheckboxButton;
 
     @FindBy(xpath = "//span[contains(@id,'LinkAlertToCurrentCase')]")

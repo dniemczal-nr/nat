@@ -1201,7 +1201,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
         documentNameField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("documentName", uniqueText);
-        File file = new File(".\\TestFiles\\attachments\\BEAST.png");
+        File file = new File("/TestFiles/attachments/BEAST.png");
         String absolutePath = file.getAbsolutePath();
         chooseFileButton.sendKeys(absolutePath);
     }
