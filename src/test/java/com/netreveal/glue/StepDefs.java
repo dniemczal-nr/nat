@@ -5567,4 +5567,11 @@ public class StepDefs {
     public void iDeleteAllCookiesFromBrowser() {
         new Utils().deleteAllCookies();
     }
+
+    @Then("^I assert that following values are highlighted in content field on Single Lookup screen \"(.*)\"$")
+    public void iAssertThatFollowingValuesAreHighlightedInContentFieldOnSingleLookupScreen(
+            List<String> expectedHighlightedValues) {
+        assertThat(singleLookupPage.getHighlightedValuesFromContentColumn()).containsExactlyElementsIn(
+                expectedHighlightedValues);
+    }
 }
