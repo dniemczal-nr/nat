@@ -3,7 +3,6 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
 @GEN_050_LinkAssociatedPartiesToNewAlert
-@ignore
 
 Feature: Permissions - 050 - Alert - Link Associated Party(s) To New Alert
 

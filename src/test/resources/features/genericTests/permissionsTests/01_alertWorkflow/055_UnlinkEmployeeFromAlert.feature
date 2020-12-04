@@ -3,7 +3,6 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
 @GEN_055_UnlinkEmployeeFromAlert
-@ignore
 
 Feature: Permissions - 055 - Alert - Unlink Employee from Alert
 
