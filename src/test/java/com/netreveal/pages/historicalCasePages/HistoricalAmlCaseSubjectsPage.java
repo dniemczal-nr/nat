@@ -12,7 +12,7 @@ public class HistoricalAmlCaseSubjectsPage extends CommonNetRevealPage<Historica
     @FindBy(xpath = "//table[contains(@id,'listTable')]")
     private WebElement customersTable;
 
-    @FindBy(xpath = "((//td[contains(@class,'Id')]/a[text()])[1]")
+    @FindBy(xpath = "(//td[contains(@class,'Id')]/a[text()])[1]")
     private WebElement firstCustomerIdValue;
 
     @FindBy(xpath = "(//td[not(contains(@class,'Id'))]/a[text()])[1]")

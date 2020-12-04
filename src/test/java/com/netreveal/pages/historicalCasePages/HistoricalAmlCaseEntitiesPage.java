@@ -19,7 +19,7 @@ public class HistoricalAmlCaseEntitiesPage extends CommonNetRevealPage<Historica
     private WebElement firstAlertIdValue;
 
     @FindBy(xpath = "(//td[contains(@class,'CUSTOMER')]/a[text()])[1]")
-    private WebElement firstCustomerValue;
+    private WebElement firstCustomerNameValue;
 
     @FindBy(xpath = "(//td[contains(@class,'CASE')]/a[text()])[1]")
     private WebElement firstCaseNameValue;
@@ -54,7 +54,7 @@ public class HistoricalAmlCaseEntitiesPage extends CommonNetRevealPage<Historica
             case "Alert ID":
                 return utils.isElementPresent(firstAlertIdValue);
             case "Main Customer": case "Customer Name": case "Main Customer Name":
-                return utils.isElementPresent(firstCustomerValue);
+                return utils.isElementPresent(firstCustomerNameValue);
             case "Case Name":
                 return utils.isElementPresent(firstCaseNameValue);
             case "Account ID":
@@ -75,7 +75,7 @@ public class HistoricalAmlCaseEntitiesPage extends CommonNetRevealPage<Historica
                 waits.waitForElementToBeClickableAndClick(firstAlertIdValue);
                 break;
             case "Main Customer": case "Customer Name": case "Main Customer Name":
-                waits.waitForElementToBeClickableAndClick(firstCustomerValue);
+                waits.waitForElementToBeClickableAndClick(firstCustomerNameValue);
                 break;
             case "Case Name":
                 waits.waitForElementToBeClickableAndClick(firstCaseNameValue);
@@ -91,23 +91,14 @@ public class HistoricalAmlCaseEntitiesPage extends CommonNetRevealPage<Historica
         }
     }
 
-    /**
-     * One method for all tables
-     */
     public void storeFirstValueFromResultsTable(String value) {
         utils.waitForTableProcessingToFinish();
         switch (value) {
             case "Alert ID":
                 scenarioDataContainer.putValue(alertId, firstAlertIdValue.getText());
                 break;
-            case "Main Customer":
-                scenarioDataContainer.putValue(mainCustomer, firstCustomerValue.getText());
-                break;
-            case "Customer Name":
-                scenarioDataContainer.putValue(customerName, firstCustomerValue.getText());
-                break;
-            case "Main Customer Name":
-                scenarioDataContainer.putValue(mainCustomerName, firstCustomerValue.getText());
+            case "Main Customer": case "Customer Name": case "Main Customer Name":
+                scenarioDataContainer.putValue(customerName, firstCustomerNameValue.getText());
                 break;
             case "Case Name":
                 scenarioDataContainer.putValue(caseName, firstCaseNameValue.getText());

@@ -33,8 +33,6 @@ public class ScenarioDataContainer {
         disclosureId,
         disclosureIds,
         emailDate,
-        mainCustomer,
-        mainCustomerName,
         meRuleSetName,
         numberOfAlertsUsed,
         transactionId,

@@ -75,7 +75,7 @@ public class HistoricalAmlAlertEntitiesPage extends CommonNetRevealPage<Historic
                 scenarioDataContainer.putValue(alertId, firstAlertIdValue.getText());
                 break;
             case "Main Customer":
-                scenarioDataContainer.putValue(mainCustomer, firstMainCustomerValue.getText());
+                scenarioDataContainer.putValue(customerName, firstMainCustomerValue.getText());
                 break;
             case "Case Name":
                 scenarioDataContainer.putValue(caseName, firstCaseNameValue.getText());
