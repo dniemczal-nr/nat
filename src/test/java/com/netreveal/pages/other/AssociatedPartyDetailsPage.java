@@ -391,6 +391,13 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
+    public void navigateToRememberedArrestDetailsEditingSection() {
+        String path = "(//a[contains(@id,'EditAssociatedInformationArrestDetails')]/img | "
+                + "//div[contains(@id,'Arrest Details')]/div/a[contains(text(),'"
+                + scenarioDataContainer.getValue("valueOfChargedOffenceField") + "')])[2]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+
     public void copyArrestDetailsAssociatedInformation() {
         waits.waitForElementToBeClickableAndClick(copyButton);
     }

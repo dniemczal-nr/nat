@@ -266,6 +266,9 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//a[contains(@id,'CDDScoreContributionList')][contains(text(),'Check Name')]")
     private WebElement checkNameHeadline;
 
+    @FindBy(xpath = "//input[contains(@id,'AlertID')][contains(@id,'filterCell')]")
+    private WebElement alertIdentifierFilterCell;
+
     public void accessAssociatedInformationTab() {
         waits.waitForElementToBeClickableAndClick(associatedInformationTab);
     }
@@ -946,7 +949,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
                 questionText = "Unlawful Internet gambling services Risk";
                 break;
             case 62:
-                questionText = "Products or services for non-account holders Risk";
+                questionText = "Products or services for non account holders Risk";
                 break;
             case 63:
                 questionText = "CB services to institutions operating under an offshore banking license Risk";
@@ -1016,6 +1019,14 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         while (!isSortAscending) {
             waits.waitForElementToBeClickableAndClick(checkNameHeadline);
             isSortAscending = utils.isElementPresent(sortingByNameAscendingArrow);
+        }
+    }
+
+    public void searchRememberedAlertInAllAlertsTab() {
+        waits.waitForElementVisibility(alertIdentifierFilterCell);
+        alertIdentifierFilterCell.sendKeys(scenarioDataContainer.getValue("alertId"));
+        if (!utils.isElementPresent(noRecordsFound)) {
+            waits.waitForElementVisibility(firstEntityRow);
         }
     }
 }

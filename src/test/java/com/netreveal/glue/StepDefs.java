@@ -10,6 +10,7 @@ import io.qameta.allure.Step;
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.util.Config.getLoginURL;
+import static com.util.Config.getLogoutURL;
 
 public class StepDefs {
     private CommonNetRevealPage commonNetRevealPage;
@@ -28,6 +29,11 @@ public class StepDefs {
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
         loginPage = LoginPage.open(getLoginURL());
+    }
+
+    @Given("^I close NetReveal Environment$")
+    public void iCloseNetRevealEnvironment() {
+        loginPage = LoginPage.open(getLogoutURL());
     }
 
     @Then("^I am on the NetReveal LoginPage$")

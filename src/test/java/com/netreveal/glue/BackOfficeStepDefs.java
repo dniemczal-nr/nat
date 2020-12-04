@@ -488,6 +488,12 @@ public class BackOfficeStepDefs {
         associatedPartyDetailsPage.navigateToArrestDetailsEditingSection(number);
     }
 
+    @When("I navigate to remembered Arrest Details editing section on Associated Party Details Page")
+    public void iNavigateToRememberedArrestDetailsEditingSectionOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.navigateToRememberedArrestDetailsEditingSection();
+    }
+
     @When("^I copy Associated Information about Arrest Details on Associated Party Details Page$")
     public void iCopyAssociatedInformationAboutArrestDetailsOnAssociatedPartyDetailsPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
@@ -1643,5 +1649,11 @@ public class BackOfficeStepDefs {
     public void iMakeSureThatTheSortIsAscendingByNameInCDDRiskTabOnCustomerDetailsPage() {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         customerDetailsPage.makeSureThatTheSortIsAscendingByName();
+    }
+
+    @When("I search remembered Alert in All Alerts tab on Customer Details Page")
+    public void iSearchRememberedAlertInAllAlertsTabOnCustomerDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.searchRememberedAlertInAllAlertsTab();
     }
 }

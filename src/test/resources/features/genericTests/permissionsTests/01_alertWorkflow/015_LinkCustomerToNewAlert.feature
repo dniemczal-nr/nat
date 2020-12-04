@@ -17,12 +17,12 @@ Feature: Permissions - 015 - Alert - Link Customer To New Alert
     And I get first Customer Name on Customers Page
     And I select the first available Customer on Customers Page
     And I link Customer to new Alert on Customer Details Page
+    And I am getting Alert ID from main content on Alert Details Page
     And I navigate to "Subjects" tab on Alert Details Page
-    And I navigate to "Customers" Tab in Subjects Tab on Alert Details Page
     Then I assert that remembered Customer is present on Alert Details Page
     When I select remembered Customer on Alert Details Page
     And I navigate to "Alerts" tab on Customer Details Page
-    And I navigate to "Matching Alerts" tab in Alerts tab on Customer Details Page
+    And I search remembered Alert in All Alerts tab on Customer Details Page
     Then I assert that remembered alert description is present on Customer Details Page
 
     Examples:

@@ -78,28 +78,6 @@ public class AllMinorGroupsPage extends CommonNetRevealPage<AllMinorGroupsPage> 
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
 
-    public boolean isCorrectAssignmentPresent(String assignment) {
-        String user;
-        switch (assignment.toLowerCase()) {
-            case "aml_officer":
-                user = "ISP AML Officer";
-                break;
-            case "aml_analyst":
-                user = "ISP AML Analyst";
-                break;
-            case "admin":
-                user = "admin lastname";
-                break;
-            default:
-                System.out.println("Action not found");
-                user = "error";
-                break;
-        }
-        String path = "//span[@class='pairRight fieldspan_EIM_CreateMinorGroupDetails_AssignedTo_1 '][contains(text(),'"
-                + user + "')]";
-        return utils.isElementPresent(By.xpath(path));
-    }
-
     public boolean isAppropriateNotePresent() {
         String path = "//textarea[contains(text(),'" + scenarioDataContainer.getValue("sampleText") + "')]";
         return utils.isElementPresent(By.xpath(path));

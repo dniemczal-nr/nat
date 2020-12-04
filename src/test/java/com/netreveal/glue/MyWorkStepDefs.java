@@ -58,7 +58,9 @@ public class MyWorkStepDefs {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
         simpleSupport.setCreateAlert(list);
-        createAlertPage.fillCreateAlertFirstFields(simpleSupport.getCreateAlert());
+        createAlertPage = CreateAlertPage.initCreateAlertPage();
+        createAlertPage.fillCreateAlertFirstFields(simpleSupport.getCreateAlert(), list);
+        createAlertPage.clickSave();
     }
 
     @Then("^I add the \"(.*)\" column to the result section on my alerts$")

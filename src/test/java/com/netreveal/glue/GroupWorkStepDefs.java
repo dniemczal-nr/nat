@@ -687,7 +687,9 @@ public class GroupWorkStepDefs {
     @When("^I am searching for an alert with a remembered id on All Alerts Page$")
     public void iAmSearchingForAnAlertWithARememberedIdOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.fillDateFromField("01/05/2009");
         allAlertsPage.fillAlertIdFieldWithRememberedValue();
+        allAlertsPage.clickSearch();
     }
 
     @When("^I delete first task assigned to \"(.*)\" using trash icon on Alert Details Page$")
@@ -837,6 +839,18 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.clickLinkEmployeeButton();
         alertDetailsManualPage.fillSearchEmployeeIdField("%0%");
+        alertDetailsManualPage.clickSearch();
+        alertDetailsManualPage.getFirstEmployeeName();
+        alertDetailsManualPage.selectFirstSearchedEmployee();
+    }
+
+    @When("^I link Employee with Org Unit \"(.*)\" to Alert in Employee Section on Alert Details Page$")
+    public void iLinkEmployeeWithOrgUnitToAlertInEmployeeSectionOnAlertDetailsPage(String orgUnit) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickLinkEmployeeButton();
+        alertDetailsManualPage.fillSearchEmployeeIdField("%0%");
+        alertDetailsManualPage.openOtherEmployeeAttributesSection();
+        alertDetailsManualPage.selectOrgUnit(orgUnit);
         alertDetailsManualPage.clickSearch();
         alertDetailsManualPage.getFirstEmployeeName();
         alertDetailsManualPage.selectFirstSearchedEmployee();
@@ -1297,9 +1311,15 @@ public class GroupWorkStepDefs {
         assertThat(allAlertsPage.isLabelPresent(label)).isTrue();
     }
 
-    @When("^I link Minor Group if there is no Minor Group linked on Minor Group Details Page$")
-    public void iLinkMinorGroupIfThereIsNoMinorGroupLinkedOnMinorGroupDetailsPage() {
+    @When("^I link Case if there is no Case linked on Minor Group Details Page$")
+    public void iLinkCaseIfThereIsNoCaseLinkedOnMinorGroupDetailsPage() {
         minorGroupDetailsPage = MinorGroupDetailsPage.initMinorGroupDetailsPage();
-        minorGroupDetailsPage.linkMinorGroupIfThereIsNoMinorGroupLinked();
+        minorGroupDetailsPage.linkCaseIfThereIsNoCaseLinked();
+    }
+
+    @When("I search remembered Customer Name in Customers tab on Alert Details Page")
+    public void iSearchRememberedCustomerNameInCustomersTabOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.searchRememberedCustomerNameInCustomersTab();
     }
 }

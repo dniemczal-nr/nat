@@ -363,6 +363,15 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@id,'NewTask')]")
     private WebElement addTaskButton;
 
+    @FindBy(xpath = "//input[contains(@id,'CustomerName_filterCell')]")
+    private WebElement customerNameFilterCell;
+
+    @FindBy(xpath = "//a[contains(@id,'OtherEmployeeAttributes')]/img[contains(@src,'plus')]")
+    private WebElement otherEmployeeAttributesSectionPlusIcon;
+
+    @FindBy(xpath = "//select[contains(@name,'ORGUNIT_ID')]")
+    private WebElement orgUnitDropdown;
+
     private String succesLabelCorrect = "CFG-20009 - Workflow action completed.";
 
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
@@ -1504,5 +1513,22 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 waits.waitForElementToBeClickableAndClick(nextResultPage);
             }
         }
+    }
+
+    public void searchRememberedCustomerNameInCustomersTab() {
+        waits.waitForElementVisibility(customerNameFilterCell);
+        customerNameFilterCell.sendKeys(scenarioDataContainer.getValue("customerName"));
+    }
+
+    public void openOtherEmployeeAttributesSection() {
+        if (utils.isElementPresent(otherEmployeeAttributesSectionPlusIcon)) {
+            waits.waitForElementToBeClickableAndClick(otherEmployeeAttributesSectionPlusIcon);
+        }
+    }
+
+    public void selectOrgUnit(String orgUnit) {
+        waits.waitForElementToBeClickableAndClick(orgUnitDropdown);
+        String path = "//select[contains(@name,'ORGUNIT_ID')]/option[contains(text(),'" + orgUnit + "')]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 }
