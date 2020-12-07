@@ -1,9 +1,8 @@
-#mvn clean verify -Dtags="@GEN_010_SendEmail" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_010_SendEmail" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
 @GEN_010_SendEmail
-@ignore
 
 Feature: Permissions - 010 - Alert - Send Email
 

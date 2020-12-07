@@ -1279,7 +1279,7 @@ public class BackOfficeStepDefs {
     public void iLinkAnotherCustomerToAssociatedPartyOnAssociatedPartyDetailsPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
         associatedPartyDetailsPage.clickLinkAnotherCustomerButton();
-        associatedPartyDetailsPage.findCustomerById("%A%");
+        associatedPartyDetailsPage.findCustomerById("%C%");
         associatedPartyDetailsPage.getFirstAvailableCustomerName();
         associatedPartyDetailsPage.selectFirstAvailableCustomer();
     }
@@ -1299,7 +1299,7 @@ public class BackOfficeStepDefs {
     @When("^I link Customer if there is no Customer linked on Associated Party Details Page$")
     public void iLinkCustomerIfThereIsNoCustomerLinkedOnAssociatedPartyDetailsPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
-        associatedPartyDetailsPage.linkCustomerIfThereIsNoCustomerLinked("%A%");
+        associatedPartyDetailsPage.linkCustomerIfThereIsNoCustomerLinked("%C%");
     }
 
     @When("^I get first Customer name on Associated Party Details Page$")
@@ -1439,7 +1439,7 @@ public class BackOfficeStepDefs {
     @When("^I search Associated Party from \"(.*)\" source and category \"(.*)\" on Associated Parties Page$")
     public void iSearchAssociatedPartyFromSourceAndCategoryOnAssociatedPartiesPage(String source, String category) {
         associatedPartiesPage = AssociatedPartiesPage.initAssociatedPartiesPage();
-        associatedPartiesPage.fillSearchAssociatedPartyNameField("%A%");
+        associatedPartiesPage.fillSearchAssociatedPartyNameField("%C%");
         associatedPartiesPage.openSupplementaryAttributesSection();
         associatedPartiesPage.fillSourceAssociatedPartyField(source);
         associatedPartiesPage.selectCategory(category);

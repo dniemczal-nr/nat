@@ -1,8 +1,11 @@
-#mvn clean verify -Dtags="@GEN_230_UpdateRca" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_230_UpdateRca" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+# There's no Associated Party from "External" source
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAssociatedParty
 @GEN_230_UpdateRca
+@ignore
 
 Feature: Permissions - 230 - Associated Party - Update RCA
 

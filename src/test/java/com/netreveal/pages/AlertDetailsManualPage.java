@@ -4,6 +4,8 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.remote.LocalFileDetector;
+import org.openqa.selenium.remote.RemoteWebElement;
 import org.openqa.selenium.support.FindBy;
 
 import java.io.File;
@@ -376,6 +378,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementVisibility(getHeader());
         String alertId = alertIdentifier.getAttribute("value");
         scenarioDataContainer.putValue("alertId", alertId);
+        System.out.println(alertId);
+        new Actions(driver)
+                .pause(20000)
+                .build()
+                .perform();
     }
 
     public void comeBackToAllAlertsPage() {
@@ -826,6 +833,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         } else {
             String path = "//td[contains(@class,'CUSTOMER_NAME')]/a[contains(text(),'"
                     + scenarioDataContainer.getValue("customerName") + "')]";
+            System.out.println(path);
             waits.waitForElementVisibility(firstAlertEntitiesRow);
             return utils.isElementPresent(By.xpath(path));
         }
@@ -1079,6 +1087,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public void selectRememberedAssociatedParty() {
         String path = "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a[contains(text(),'"
                 + scenarioDataContainer.getValue("associatedPartyName") + "')]";
+        System.out.println(path);
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
@@ -1201,9 +1210,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
         documentNameField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("documentName", uniqueText);
-        File file = new File(".\\TestFiles\\attachments\\BEAST.png");
+        File file = new File("TestFiles/attachments/BEAST.png");
         String absolutePath = file.getAbsolutePath();
-        chooseFileButton.sendKeys(absolutePath);
+        System.out.println(absolutePath);
+        WebElement addFile = driver.findElement(By.xpath("//input[contains(@id,'AlertFileURL')]"));
+        ((RemoteWebElement) addFile).setFileDetector(new LocalFileDetector());
+        addFile.sendKeys(absolutePath);
     }
 
     public void clickLinkEmployeeToCurrentCaseIcon() {
@@ -1228,9 +1240,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             waits.waitForElementVisibility(documentNameField);
             String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
             documentNameField.sendKeys(uniqueText);
-            File file = new File(".\\TestFiles\\attachments\\BEAST.png");
+            File file = new File("TestFiles/attachments/BEAST.png");
             String absolutePath = file.getAbsolutePath();
-            chooseFileButton.sendKeys(absolutePath);
+            System.out.println(absolutePath);
+            WebElement addFile = driver.findElement(By.xpath("//input[contains(@id,'AlertFileURL')]"));
+            ((RemoteWebElement) addFile).setFileDetector(new LocalFileDetector());
+            addFile.sendKeys(absolutePath);
             waits.waitForElementToBeClickableAndClick(saveButton);
         }
     }
