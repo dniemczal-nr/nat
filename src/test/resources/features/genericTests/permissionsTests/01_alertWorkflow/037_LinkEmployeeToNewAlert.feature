@@ -5,7 +5,6 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
 @GEN_037_LinkEmployeeToNewAlert
-@ignore
 
 Feature: Permissions - 037 - Alert - Link Employee To New Alert
 

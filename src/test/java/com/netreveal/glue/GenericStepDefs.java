@@ -1,11 +1,11 @@
 package com.netreveal.glue;
 
 import com.frameworkium.core.ui.pages.BasePage;
-import com.netreveal.support.glue.Generic;
-import com.netreveal.support.Utils;
 import com.netreveal.support.DatabaseConnection;
 import com.netreveal.support.Queries;
+import com.netreveal.support.Utils;
 import com.netreveal.support.Waits;
+import com.netreveal.support.glue.Generic;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;

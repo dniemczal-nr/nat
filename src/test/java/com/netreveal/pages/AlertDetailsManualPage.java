@@ -378,11 +378,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementVisibility(getHeader());
         String alertId = alertIdentifier.getAttribute("value");
         scenarioDataContainer.putValue("alertId", alertId);
-        System.out.println(alertId);
-        new Actions(driver)
-                .pause(20000)
-                .build()
-                .perform();
     }
 
     public void comeBackToAllAlertsPage() {
@@ -833,7 +828,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         } else {
             String path = "//td[contains(@class,'CUSTOMER_NAME')]/a[contains(text(),'"
                     + scenarioDataContainer.getValue("customerName") + "')]";
-            System.out.println(path);
             waits.waitForElementVisibility(firstAlertEntitiesRow);
             return utils.isElementPresent(By.xpath(path));
         }
@@ -1087,7 +1081,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public void selectRememberedAssociatedParty() {
         String path = "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a[contains(text(),'"
                 + scenarioDataContainer.getValue("associatedPartyName") + "')]";
-        System.out.println(path);
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
