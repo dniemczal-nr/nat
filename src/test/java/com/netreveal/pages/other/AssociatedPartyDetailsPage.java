@@ -5,6 +5,8 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.remote.LocalFileDetector;
+import org.openqa.selenium.remote.RemoteWebElement;
 import org.openqa.selenium.support.FindBy;
 
 import java.io.File;
@@ -476,12 +478,13 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         String path = "//td[contains(@class,'ALERT_IDENTIFIER')]/a[contains(text(),'"
                 + scenarioDataContainer.getValue("alertId") + "')]";
         waits.waitForElementVisibility(firstAlertRow);
+        System.out.println(path);
         return utils.isElementPresent(By.xpath(path));
     }
 
     public void clickLinkAssociatedPartyToNewCaseButton() {
         waits.waitForElementToBeClickable(linkAssociatedPartyToNewCaseButton);
-        JavascriptExecutor executor = (JavascriptExecutor)driver;
+        JavascriptExecutor executor = (JavascriptExecutor) driver;
         executor.executeScript("arguments[0].click();", linkAssociatedPartyToNewCaseButton);
     }
 
@@ -604,7 +607,9 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         File file = new File("TestFiles/attachments/BEAST.png");
         String absolutePath = file.getAbsolutePath();
         System.out.println(absolutePath);
-        chooseFileButton.sendKeys(absolutePath);
+        WebElement addFile = driver.findElement(By.xpath("//input[contains(@name,'DOCUMENT_URL')]"));
+        ((RemoteWebElement) addFile).setFileDetector(new LocalFileDetector());
+        addFile.sendKeys(absolutePath);
     }
 
     public boolean isRememberedDocumentPresent() {
@@ -621,7 +626,9 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
             documentNameField.sendKeys(uniqueText);
             File file = new File("TestFiles/attachments/BEAST.png");
             String absolutePath = file.getAbsolutePath();
-            chooseFileButton.sendKeys(absolutePath);
+            WebElement addFile = driver.findElement(By.xpath("//input[contains(@name,'DOCUMENT_URL')]"));
+            ((RemoteWebElement) addFile).setFileDetector(new LocalFileDetector());
+            addFile.sendKeys(absolutePath);
             waits.waitForElementToBeClickableAndClick(saveButton);
         }
     }

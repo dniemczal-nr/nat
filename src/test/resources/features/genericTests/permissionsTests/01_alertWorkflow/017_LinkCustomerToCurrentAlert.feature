@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@GEN_017_LinkCustomersToCurrentAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_017_LinkCustomersToCurrentAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
@@ -27,7 +27,6 @@ Feature: Permissions - 017 - Alert - Link Customer(s) To Current Alert
     Then I assert that remembered Customer is present on Alert Details Page
     When I select remembered Customer on Alert Details Page
     And I navigate to "Alerts" tab on Customer Details Page
-    And I navigate to "All Alerts" tab in Alerts tab on Customer Details Page
     Then I assert that Alert with remembered id is present on Customer Details Page
 
     Examples:

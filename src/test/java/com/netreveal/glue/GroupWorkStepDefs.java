@@ -427,7 +427,7 @@ public class GroupWorkStepDefs {
     public void iAmSearchingForAllAlertsOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.fillDateFromField("01/05/2009");
-        allAlertsPage.fillSearchAlertIdField("A%");
+        allAlertsPage.fillSearchAlertIdField("%A%");
         allAlertsPage.clickSearch();
     }
 
@@ -491,6 +491,7 @@ public class GroupWorkStepDefs {
     public void iAssertThatTaskIsDeletedOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isThereSuccessLabel()).isTrue();
+        assertThat(alertDetailsManualPage.isCorrectTaskPresent()).isFalse();
     }
 
     @When("^I navigate to \"(.*)\" Tab in Content Tab on Alert Details Page$")

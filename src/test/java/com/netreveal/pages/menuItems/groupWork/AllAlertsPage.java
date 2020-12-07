@@ -99,7 +99,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//input[contains(@id,'interactiveListTable_EIM_RcaFlag')]")
     private WebElement rcaFilterCell;
 
-    @FindBy(xpath = "(//label[contains(@for,'checkedRow')])[1]")
+    @FindBy(xpath = "(//td[contains(@class,'check')][input[contains(@type,'checkbox')]])[1]/label")
     private WebElement firstCheckboxButton;
 
     @FindBy(xpath = "//span[contains(@id,'LinkAlertToCurrentCase')]")
@@ -646,10 +646,19 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         scenarioDataContainer.putValue("messageBody", uniqueText);
     }
 
-    public boolean isEmailPresent() {
+    public boolean isEmailPresent() throws InterruptedException {
         waits.waitForElementVisibility(emailsSection);
         String path = "//textarea[contains(@name,'MESSAGE_BODY')][contains(text(),'"
                 + scenarioDataContainer.getValue("messageBody") + "')]";
+        boolean nextPage = utils.isElementPresent(By.xpath("//a[@title='Go To Next Page ']"));
+        while (nextPage) {
+            if (utils.isElementPresent(By.xpath(path))) {
+                return true;
+            }
+            driver.findElement(By.xpath("//a[@title='Go To Next Page ']")).click();
+            Thread.sleep(3000);
+            nextPage = utils.isElementPresent(By.xpath("//a[@title='Go To Next Page ']"));
+        }
         return utils.isElementPresent(By.xpath(path));
     }
 

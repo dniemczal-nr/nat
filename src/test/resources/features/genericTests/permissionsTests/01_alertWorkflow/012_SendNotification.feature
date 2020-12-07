@@ -1,10 +1,11 @@
-#mvn clean verify -Dtags="@GEN_012_SendNotification" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_012_SendNotification" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
 @GEN_012_SendNotification
 
 Feature: Permissions - 012 - Alert - Send Notification
+
   Background:
     Given I open NetReveal Environment
 
@@ -23,7 +24,7 @@ Feature: Permissions - 012 - Alert - Send Notification
     And I am searching for all alerts on All Alerts Page
     And I select first alert checkbox on All Alerts Page
     And I am getting Alert ID from first Alert on All Alerts Page
-    And I send Notification to "<user>" on All Alerts Page (Mass Action)
+    And I send Notification to "<massActionUser>" on All Alerts Page (Mass Action)
     And I search remembered Alert on All Alerts Page
     And I select the first available alert on All Alerts Page
     And I navigate to "Content" tab on Alert Details Page
@@ -37,5 +38,5 @@ Feature: Permissions - 012 - Alert - Send Notification
     Then I assert that Notification is sent on Sent Items Notification Page
 
     Examples:
-      | user  |
-      | admin |
+      | user  | massActionUser |
+      | admin | System User    |

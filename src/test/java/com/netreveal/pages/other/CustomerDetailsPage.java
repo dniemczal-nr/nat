@@ -158,7 +158,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//span[contains(@id,'AlertLinkCustomer')]/img")
     private WebElement linkCustomerToNewAlertButton;
 
-    @FindBy(xpath = "//a[contains(@id,'MainActionButton')]/img")
+    @FindBy(xpath = "//img[contains(@alt,'MainActionButton')]")
     private WebElement mainActionButton;
 
     @FindBy(xpath = "(//tr[contains(@role,'row')][contains(@class,'odd')])[1]")
@@ -467,7 +467,10 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
 
     public void clickMainActionButtonWithOption(String option) {
         String path = "//span[contains(@id,'MainActionButton')][contains(text(),'" + option + "')]";
-        waits.waitForElementToBeClickableAndClick(mainActionButton);
+        Actions action = new Actions(driver);
+        action.moveToElement(mainActionButton)
+                .build()
+                .perform();
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 

@@ -1,5 +1,7 @@
 #mvn clean verify -Dtags="@GEN_062_MakeMainEmployee" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
+#No AML alert
+
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
 @GEN_062_MakeMainEmployee

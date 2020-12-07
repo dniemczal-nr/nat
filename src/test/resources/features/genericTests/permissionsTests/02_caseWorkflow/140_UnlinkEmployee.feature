@@ -1,8 +1,11 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_140_UnlinkEmployee" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
+#No emploee
+
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_140_UnlinkEmployee
+@ignore
 
 Feature: Permissions - 140 - Case - Unlink an Employee
 
