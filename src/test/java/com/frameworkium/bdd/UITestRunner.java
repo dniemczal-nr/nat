@@ -56,7 +56,7 @@ public class UITestRunner extends AbstractTestNGCucumberTests {
 
     @AfterMethod(alwaysRun = true)
     public void afterMethod(ITestResult result) {
-        get().getWebDriver().quit();
+        get().afterTestMethod();
         logResult(result);
     }
 
