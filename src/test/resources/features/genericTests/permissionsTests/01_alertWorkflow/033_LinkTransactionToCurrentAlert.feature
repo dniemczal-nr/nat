@@ -1,8 +1,11 @@
-#mvn clean verify -Dtags="@GEN_033_LinkTransactionToCurrentAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_033_LinkTransactionToCurrentAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+#Not working as intended
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
 @GEN_033_LinkTransactionToCurrentAlert
+@ignore
 
 Feature: Permissions - 033 - Alert - Link Transaction To Current Alert
 

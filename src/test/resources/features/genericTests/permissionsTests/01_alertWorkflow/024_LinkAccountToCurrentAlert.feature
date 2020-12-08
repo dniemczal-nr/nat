@@ -1,8 +1,11 @@
-#mvn clean verify -Dtags="@GEN_024_LinkAccountToCurrentAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_024_LinkAccountToCurrentAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+#Not working as intended
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
 @GEN_024_LinkAccountToCurrentAlert
+@ignore
 
 Feature: Permissions - 024 - Alert - Link Account To Current Alert
 

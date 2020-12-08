@@ -5,6 +5,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
 @GEN_038_LinkEmployeeToCurrentAlert
+@ignore
 
 Feature: Permissions - 038 - Alert - Link Employee To Current Alert
 
