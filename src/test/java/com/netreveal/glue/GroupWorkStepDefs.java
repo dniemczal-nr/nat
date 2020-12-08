@@ -1277,7 +1277,7 @@ public class GroupWorkStepDefs {
     }
 
     @Then("^I assert that remembered email is present on Alert Details Page$")
-    public void iAssertThatRememberedEmailIsPresentOnAlertDetailsPage() {
+    public void iAssertThatRememberedEmailIsPresentOnAlertDetailsPage() throws InterruptedException {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         assertThat(allAlertsPage.isEmailPresent()).isTrue();
     }
