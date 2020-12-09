@@ -22,7 +22,7 @@ Feature: 99 Historical Corporate Customer Summary Screen
     And I open menu item: "Group Work->All Historical AML Alerts"
     And I provide and submit a search criteria on the All Historical AML Alerts screen:
       | field    | value           |
-      | Alert ID | A20160105001723 |
+      | Alert ID | A20160104001545 |
     And I click on the first "Alert ID" value in the alerts table on the All Historical AML Alerts screen
     And I copy the "<Value>" value from the Alert Details section on the Historical AML Alert Details screen
     And I click on the "<Value>" value in the Alert Details section on the Historical AML Alert Details screen
@@ -50,7 +50,7 @@ Feature: 99 Historical Corporate Customer Summary Screen
     And I open menu item: "Group Work->All Historical AML Alerts"
     And I provide and submit a search criteria on the All Historical AML Alerts screen:
       | field    | value           |
-      | Alert ID | A20160105001723 |
+      | Alert ID | A20160104001545 |
     And I click on the first "Alert ID" value in the alerts table on the All Historical AML Alerts screen
     And I go to the "Subjects" screen from the Historical AML Alert Details screen
     And I open the "Subjects - Associated Customers" tab on the Historical AML Alert Subjects screen
@@ -110,7 +110,7 @@ Feature: 99 Historical Corporate Customer Summary Screen
     And I open menu item: "Group Work->All Historical AML Alerts"
     And I provide and submit a search criteria on the All Historical AML Alerts screen:
       | field    | value           |
-      | Alert ID | A20160105001723 |
+      | Alert ID | A20160104001545 |
     And I click on the first "Alert ID" value in the alerts table on the All Historical AML Alerts screen
     And I go to the "Entities" screen from the Historical AML Alert Details screen
     And I open the "Entities - Related Alerts" tab on the Historical AML Alert Entities screen

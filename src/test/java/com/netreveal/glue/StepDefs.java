@@ -1,6 +1,7 @@
 package com.netreveal.glue;
 
 import com.google.common.base.Splitter;
+import com.google.common.reflect.TypeToken;
 import com.netreveal.pages.*;
 import com.netreveal.pages.accountPages.*;
 import com.netreveal.pages.alertDetailsPages.*;
@@ -29,9 +30,9 @@ import com.netreveal.pages.userPages.UserDetailsPage;
 import com.netreveal.pages.userPages.UserGroupDetailsPage;
 import com.netreveal.pages.userPages.UserRoleDetailsPage;
 import com.netreveal.pages.workflowsRelatedPages.EimApproveDisclosurePage;
-import com.netreveal.pages.workflowsRelatedPages.*;
 import com.netreveal.pages.workflowsRelatedPages.EimDeclineDisclosurePage;
 import com.netreveal.pages.workflowsRelatedPages.EimSubmitDisclosureForReworkPage;
+import com.netreveal.pages.workflowsRelatedPages.*;
 import com.netreveal.support.*;
 import com.netreveal.support.pages.MatchExclusionRuleSet;
 import com.netreveal.support.pages.ReportBuilder;
@@ -40,9 +41,11 @@ import cucumber.api.DataTable;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
+import gherkin.deps.com.google.gson.Gson;
 import org.testng.asserts.SoftAssert;
 
 import java.io.IOException;
+import java.lang.reflect.Type;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -61,7 +64,6 @@ import static com.util.Config.*;
 import static org.awaitility.Awaitility.await;
 
 public class StepDefs {
-    private AccountHistoricalDataPage accountHistoricalDataPage;
     private AccountsPage accountsPage;
     private AddChannelPage addChannelPage;
     private AddPaymentToCplPage addPaymentToCplPage;
@@ -125,6 +127,7 @@ public class StepDefs {
     private FreeTextSearchPage freeTextSearchPage;
     private GroupDetailsPage groupDetailsPage;
     private GroupsPage groupsPage;
+    private HistoricalAccountSummaryPage historicalAccountSummaryPage;
     private HistoricalAmlAlertDetailsPage historicalAmlAlertDetailsPage;
     private HistoricalAmlAlertEntitiesPage historicalAmlAlertEntitiesPage;
     private HistoricalAmlAlertSubjectsPage historicalAmlAlertSubjectsPage;
@@ -152,8 +155,8 @@ public class StepDefs {
     private MyTasksDailyViewPage myTasksDailyViewPage;
     private NotificationDetailsPage notificationDetailsPage;
     private ReloadMatchExclusionConfigurationPage reloadMatchExclusionConfigurationPage;
-    private RequestTransactionInfoWizardPage requestTransactionInfoWizardPage;
     private ReportBuilderPage reportBuilderPage;
+    private RequestTransactionInfoWizardPage requestTransactionInfoWizardPage;
     private RolesPage rolesPage;
     private RuleSetDetailsPage ruleSetDetailsPage;
     private SearchEimUserPage searchEimUserPage;
@@ -3313,6 +3316,16 @@ public class StepDefs {
         assertThat(alertDetails.getCommonRowsInMatchTable(expected)).containsAllIn(expected);
     }
 
+    @Then("^I assert that following data is in All Matches section on Alert Details screen \"(.*)\"$")
+    public void iAssertThatFollowingDataIsInAllMatchesSectionOnAlertDetailsScreen(String strinifiedJson) {
+        Gson gson = new Gson();
+        Type type = new TypeToken<List<Map<String, String>>>() {}.getType();
+        AlertDetailsWlmSwiftPage alertDetails = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        alertDetails.maximizeSection("all matches section");
+        List<Map<String, String>> expected = gson.fromJson(strinifiedJson, type);
+        assertThat(alertDetails.getCommonRowsInMatchTable(expected)).containsAllIn(expected);
+    }
+
     @When("^I edit previously created match exclusion rule set on Match Exclusion Rules screen:$")
     public void iEditPreviouslyCreatedMatchExclusionRuleSetOnMatchExclusionRulesScreen(DataTable dataTable) {
         matchExclusionRulesPage = MatchExclusionRulesPage.initMatchExclusionRulesPage();
@@ -5348,17 +5361,17 @@ public class StepDefs {
         assertThat(historicalAmlAlertDetailsPage.isStoredValueEqualToActualValue(value)).isTrue();
     }
 
-    @Then("^I assert that the Account Historical Data screen is displayed$")
-    public void iAssertThatTheAccountHistoricalDataScreenIsDisplayed() {
-        accountHistoricalDataPage = AccountHistoricalDataPage.initAccountHistoricalDataPage();
-        assertThat(accountHistoricalDataPage.isPageTitleCorrect()).isTrue();
-        assertThat(accountHistoricalDataPage.isHistoricalAccountSummarySectionPresent()).isTrue();
+    @Then("^I assert that the Historical Account Summary screen is displayed$")
+    public void iAssertThatTheHistoricalAccountSummaryScreenIsDisplayed() {
+        historicalAccountSummaryPage = HistoricalAccountSummaryPage.initHistoricalAccountSummaryPage();
+        assertThat(historicalAccountSummaryPage.isPageTitleCorrect()).isTrue();
+        assertThat(historicalAccountSummaryPage.isHistoricalAccountSummarySectionPresent()).isTrue();
     }
 
-    @Then("^I assert that the \"(.*)\" value is correct on the Account Historical Data screen$")
-    public void iAssertThatTheValueIsCorrectOnTheAccountHistoricalDataScreen(String value) throws Exception {
-        accountHistoricalDataPage = AccountHistoricalDataPage.initAccountHistoricalDataPage();
-        assertThat(accountHistoricalDataPage.isStoredValueEqualToActualValue(value)).isTrue();
+    @Then("^I assert that the \"(.*)\" value is correct on the Historical Account Summary screen$")
+    public void iAssertThatTheValueIsCorrectOnTheHistoricalAccountSummaryScreen(String value) throws Exception {
+        historicalAccountSummaryPage = HistoricalAccountSummaryPage.initHistoricalAccountSummaryPage();
+        assertThat(historicalAccountSummaryPage.isStoredValueEqualToActualValue(value)).isTrue();
     }
 
     @Then("^I assert that the \"(.*)\" value is present in the results table"
@@ -5566,5 +5579,12 @@ public class StepDefs {
     @When("^I delete all cookies from browser$")
     public void iDeleteAllCookiesFromBrowser() {
         new Utils().deleteAllCookies();
+    }
+
+    @Then("^I assert that following values are highlighted in content field on Single Lookup screen \"(.*)\"$")
+    public void iAssertThatFollowingValuesAreHighlightedInContentFieldOnSingleLookupScreen(
+            List<String> expectedHighlightedValues) {
+        assertThat(singleLookupPage.getHighlightedValuesFromContentColumn()).containsExactlyElementsIn(
+                expectedHighlightedValues);
     }
 }
