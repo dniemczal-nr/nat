@@ -32,7 +32,7 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
     @FindBy(xpath = "//span[contains(@id,'Continue')]")
     private WebElement continueButton;
 
-    @FindBy(xpath = "//input[contains(@id,'AlertScore')]")
+    @FindBy(xpath = "//input[contains(@id,'Alert_Score')]")
     private WebElement scoreField;
 
     @FindBy(xpath = "//span[contains(@id,'Save')]")

@@ -5,6 +5,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
 @GEN_062_MakeMainEmployee
+@ignore
 
 Feature: Permissions - 062 - Alert - Make Main Employee
 

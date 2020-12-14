@@ -578,7 +578,7 @@ public class BackOfficeStepDefs {
     }
 
     @Then("^I assert that remembered alert description is present on Customer Details Page$")
-    public void iAssertThatRememberedAlertDescriptionIsPresentOnCustomerDetailsPage() {
+    public void iAssertThatRememberedAlertDescriptionIsPresentOnCustomerDetailsPage() throws InterruptedException {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         assertThat(customerDetailsPage.isRememberedAlertDescriptionPresent()).isTrue();
     }
@@ -635,7 +635,7 @@ public class BackOfficeStepDefs {
     }
 
     @Then("^I assert that remembered alert description is present on Account Details Page$")
-    public void iAssertThatRememberedAlertDescriptionIsPresentOnAccountDetailsPage() {
+    public void iAssertThatRememberedAlertDescriptionIsPresentOnAccountDetailsPage() throws InterruptedException {
         accountDetailPage = AccountDetailsPage.initAccountDetailsPage();
         assertThat(accountDetailPage.isRememberedAlertDescriptionPresent()).isTrue();
     }
@@ -661,7 +661,7 @@ public class BackOfficeStepDefs {
     }
 
     @Then("^I assert that Alert with remembered id is present on Account Details Page$")
-    public void iAssertThatAlertWithRememberedIdIsPresentOnAccountDetailsPage() {
+    public void iAssertThatAlertWithRememberedIdIsPresentOnAccountDetailsPage() throws InterruptedException {
         accountDetailPage = AccountDetailsPage.initAccountDetailsPage();
         assertThat(accountDetailPage.isRememberedAlertIdPresent()).isTrue();
     }
@@ -770,7 +770,7 @@ public class BackOfficeStepDefs {
     @When("^I link Transaction to new Alert on Transaction Details Page$")
     public void iLinkTransactionToNewAlertOnTransactionDetailsPage() {
         transactionDetailsPage = TransactionDetailsPage.initTransactionDetailsPage();
-        transactionDetailsPage.clickMainActionButtonWithOption("Link to New Alert");
+        transactionDetailsPage.clickMainActionButtonWithOption("Link entity to new alert");
         transactionDetailsPage.fillRequiredToCreateNewAlertFields();
     }
 

@@ -45,7 +45,7 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
     @FindBy(xpath = "//span[contains(@id,'Save')]")
     private WebElement saveButton;
 
-    @FindBy(xpath = "//input[contains(@id,'AlertScore')]")
+    @FindBy(xpath = "//input[contains(@id,'Alert_Score')]")
     private WebElement scoreField;
 
     @FindBy(xpath = "//a[contains(@id,'MainActionButton')]/img")
@@ -114,10 +114,21 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
         return utils.isElementPresent(By.xpath(updatedCommentPath));
     }
 
-    public boolean isRememberedAlertDescriptionPresent() {
+    public boolean isRememberedAlertDescriptionPresent() throws InterruptedException {
         String path = "//td[contains(@class,'DESCRIPTION')][contains(text(),'"
                 + scenarioDataContainer.getValue("sampleText") + "')]";
         waits.waitForElementVisibility(firstAlertRow);
+        boolean isNextPagePresent = utils.isElementPresent(
+                driver.findElement(By.xpath("//span[@title='Go To Next Page']")));
+        while (isNextPagePresent) {
+            if (utils.isElementPresent(By.xpath(path))) {
+                return true;
+            }
+            driver.findElement(By.xpath("//span[@title='Go To Next Page']")).click();
+            Thread.sleep(3000);
+            isNextPagePresent = utils.isElementPresent(
+                    driver.findElement(By.xpath("//span[@title='Go To Next Page']")));
+        }
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -144,10 +155,33 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
-    public boolean isRememberedAlertIdPresent() {
+    public boolean isRememberedAlertIdPresent() throws InterruptedException {
         String path = "//td[contains(@class,'ALERT_IDENTIFIER')]/a[contains(text(),'"
                 + scenarioDataContainer.getValue("alertId") + "')]";
         waits.waitForElementVisibility(firstAlertRow);
+        boolean isNextPagePresent = utils.isElementPresent(
+                driver.findElement(
+                        By.xpath("//a[@id='EIM_InvestigatAlertLinkAccounts_interactiveListTable_next']"
+                                + "[not(contains(@class,'disabled'))]")));
+        while (isNextPagePresent) {
+            if (utils.isElementPresent(By.xpath(path))) {
+                return true;
+            }
+            if (utils.isElementPresent(
+                    driver.findElement(
+                            By.xpath("//a[@id='EIM_InvestigatAlertLinkAccounts_interactiveListTable_next']"
+                                    + "[not(contains(@class,'disabled'))]")))) {
+                driver.findElement(
+                        By.xpath("//a[@id='EIM_InvestigatAlertLinkAccounts_interactiveListTable_next']"
+                                + "[not(contains(@class,'disabled'))]")).click();
+                Thread.sleep(4000);
+            }
+            waits.waitForElementVisibility(firstAlertRow);
+            isNextPagePresent = utils.isElementPresent(driver.findElement(
+                    By.xpath("//a[@id='EIM_InvestigatAlertLinkAccounts_interactiveListTable_next']"
+                            + "[not(contains(@class,'disabled'))]")));
+            System.out.println(isNextPagePresent);
+        }
         return utils.isElementPresent(By.xpath(path));
     }
 
