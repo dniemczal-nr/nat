@@ -14,6 +14,8 @@ public class ChromeOptionsImpl extends ChromeImpl {
         chromeOptions.addArguments("disable-infobars");
         chromeOptions.addArguments("window-size=1920,1080");
         chromeOptions.addArguments("--no-proxy-server");
+        chromeOptions.addArguments("--disable-dev-shm-usage");
+        chromeOptions.addArguments("--no-sandbox");
         // Scale only if in headless mode or running on grid
         if (Config.getHeadlessMode() != null || Config.getGridUrl() != null) {
             chromeOptions.addArguments("force-device-scale-factor=0.5");
