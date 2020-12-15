@@ -35,4 +35,4 @@ Feature:  Permissions - 179 - Tasks - Delegate
 
     Examples:
       | user  | actionUser  |
-      | admin | System User |
+      | admin | AML Investigator |

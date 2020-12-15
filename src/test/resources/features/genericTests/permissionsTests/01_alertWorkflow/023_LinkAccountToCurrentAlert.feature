@@ -1,4 +1,6 @@
-#mvn clean verify -Dtags="@GEN_023_LinkAccountsToCurrentAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_023_LinkAccountsToCurrentAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+#Not working as intended
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert

@@ -168,7 +168,7 @@ public class MyWorkStepDefs {
     }
 
     @Then("^I assert that new Weekly Task is created on Weekly Tasks Page$")
-    public void iAssertThatNewWeeklyTaskIsCreatedOnWeeklyTasksPage() {
+    public void iAssertThatNewWeeklyTaskIsCreatedOnWeeklyTasksPage() throws InterruptedException {
         weeklyViewPage = WeeklyViewPage.initMyTasksWeeklyViewPage();
         assertThat(weeklyViewPage.isNewTaskPresent()).isTrue();
     }
@@ -180,7 +180,7 @@ public class MyWorkStepDefs {
     }
 
     @Then("^I assert that new Overdue Task is created on Overdue Tasks Page$")
-    public void iAssertThatNewOverdueTaskIsCreatedOnOverdueTasksPage() {
+    public void iAssertThatNewOverdueTaskIsCreatedOnOverdueTasksPage() throws InterruptedException {
         overduePage = OverduePage.initMyTasksOverduePage();
         assertThat(overduePage.isNewTaskPresent()).isTrue();
     }
@@ -326,7 +326,6 @@ public class MyWorkStepDefs {
     @Then("^I assert that task description contains text entered during updating on Daily Tasks Page$")
     public void iAssertThatTaskDescriptionContainsTextEnteredDuringUpdatingOnDailyTasksPage() {
         dailyViewPage = DailyViewPage.initMyTasksDailyViewPage();
-        assertThat(dailyViewPage.isWorkflowActionCompletedLabelPresent()).isTrue();
         assertThat(dailyViewPage.isTaskDescriptionContainsTextEnteredDuringUpdating()).isTrue();
     }
 
@@ -343,7 +342,7 @@ public class MyWorkStepDefs {
     }
 
     @When("^I access remembered Weekly Task by clicking Task description on Weekly Tasks Page$")
-    public void iAccessRememberedWeeklyTaskByClickingTaskDescriptionOnWeeklyTasksPage() {
+    public void iAccessRememberedWeeklyTaskByClickingTaskDescriptionOnWeeklyTasksPage() throws InterruptedException {
         weeklyViewPage = WeeklyViewPage.initMyTasksWeeklyViewPage();
         weeklyViewPage.accessRememberedTaskDetails();
     }
@@ -530,7 +529,7 @@ public class MyWorkStepDefs {
     }
 
     @Then("^I assert that new Weekly Task is created on Delegated Task Weekly Page$")
-    public void iAssertThatNewWeeklyTaskIsCreatedOnDelegatedTaskWeeklyPage() {
+    public void iAssertThatNewWeeklyTaskIsCreatedOnDelegatedTaskWeeklyPage() throws InterruptedException {
         delegatedWeeklyViewPage = DelegatedWeeklyViewPage.initMyDelegatedTasksWeeklyViewPage();
         assertThat(delegatedWeeklyViewPage.isNewTaskPresent()).isTrue();
     }
@@ -555,7 +554,7 @@ public class MyWorkStepDefs {
     }
 
     @Then("^I assert that new Overdue Task is created on Delegated Task Overdue Page$")
-    public void iAssertThatNewOverdueTaskIsCreatedOnDelegatedTaskOverduePage() {
+    public void iAssertThatNewOverdueTaskIsCreatedOnDelegatedTaskOverduePage() throws InterruptedException {
         delegatedOverduePage = DelegatedOverduePage.initMyDelegatedTasksOverduePage();
         assertThat(delegatedOverduePage.isNewTaskPresent()).isTrue();
     }

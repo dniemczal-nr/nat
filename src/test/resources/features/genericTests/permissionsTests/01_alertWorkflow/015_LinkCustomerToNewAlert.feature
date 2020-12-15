@@ -1,9 +1,8 @@
-#mvn clean verify -Dtags="@GEN_015_LinkCustomerToNewAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_015_LinkCustomerToNewAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
 @GEN_015_LinkCustomerToNewAlert
-@ignore
 
 Feature: Permissions - 015 - Alert - Link Customer To New Alert
 
@@ -23,7 +22,6 @@ Feature: Permissions - 015 - Alert - Link Customer To New Alert
     Then I assert that remembered Customer is present on Alert Details Page
     When I select remembered Customer on Alert Details Page
     And I navigate to "Alerts" tab on Customer Details Page
-    And I navigate to "Matching Alerts" tab in Alerts tab on Customer Details Page
     Then I assert that remembered alert description is present on Customer Details Page
 
     Examples:

@@ -176,8 +176,8 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     }
 
     public void getFirstCustomerName() {
-        waits.waitForElementVisibility(firstCustomerName);
-        scenarioDataContainer.putValue("customerName", firstCustomerName.getText());
+        waits.waitForElementVisibility(firstMatchingCustomerName);
+        scenarioDataContainer.putValue("customerName", firstMatchingCustomerName.getText());
     }
 
     public void chooseFirstCustomerCheckbox() {

@@ -3,7 +3,6 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
 @GEN_003_LinkTask
-@ignore
 
 Feature: Permissions - 003 - Alert - Link Task
 

@@ -578,7 +578,7 @@ public class BackOfficeStepDefs {
     }
 
     @Then("^I assert that remembered alert description is present on Customer Details Page$")
-    public void iAssertThatRememberedAlertDescriptionIsPresentOnCustomerDetailsPage() {
+    public void iAssertThatRememberedAlertDescriptionIsPresentOnCustomerDetailsPage() throws InterruptedException {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         assertThat(customerDetailsPage.isRememberedAlertDescriptionPresent()).isTrue();
     }
@@ -635,7 +635,7 @@ public class BackOfficeStepDefs {
     }
 
     @Then("^I assert that remembered alert description is present on Account Details Page$")
-    public void iAssertThatRememberedAlertDescriptionIsPresentOnAccountDetailsPage() {
+    public void iAssertThatRememberedAlertDescriptionIsPresentOnAccountDetailsPage() throws InterruptedException {
         accountDetailPage = AccountDetailsPage.initAccountDetailsPage();
         assertThat(accountDetailPage.isRememberedAlertDescriptionPresent()).isTrue();
     }
@@ -661,7 +661,7 @@ public class BackOfficeStepDefs {
     }
 
     @Then("^I assert that Alert with remembered id is present on Account Details Page$")
-    public void iAssertThatAlertWithRememberedIdIsPresentOnAccountDetailsPage() {
+    public void iAssertThatAlertWithRememberedIdIsPresentOnAccountDetailsPage() throws InterruptedException {
         accountDetailPage = AccountDetailsPage.initAccountDetailsPage();
         assertThat(accountDetailPage.isRememberedAlertIdPresent()).isTrue();
     }
@@ -770,7 +770,7 @@ public class BackOfficeStepDefs {
     @When("^I link Transaction to new Alert on Transaction Details Page$")
     public void iLinkTransactionToNewAlertOnTransactionDetailsPage() {
         transactionDetailsPage = TransactionDetailsPage.initTransactionDetailsPage();
-        transactionDetailsPage.clickMainActionButtonWithOption("Link to New Alert");
+        transactionDetailsPage.clickMainActionButtonWithOption("Link entity to new alert");
         transactionDetailsPage.fillRequiredToCreateNewAlertFields();
     }
 
@@ -862,7 +862,7 @@ public class BackOfficeStepDefs {
     }
 
     @Then("^I assert that Case with remembered Name is present on Customer Details Page$")
-    public void iAssertThatCaseWithRememberedNameIsPresentOnCustomerDetailsPage() {
+    public void iAssertThatCaseWithRememberedNameIsPresentOnCustomerDetailsPage() throws InterruptedException {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         assertThat(customerDetailsPage.isRememberedCaseNamePresent()).isTrue();
     }
@@ -916,7 +916,7 @@ public class BackOfficeStepDefs {
     public void iLinkCustomerToExistingCaseOnCustomersPageMassAction() {
         customersPage = CustomersPage.initCustomersPage();
         customersPage.clickLinkCustomerToExistingCaseIcon();
-        customersPage.findCaseById("%A%");
+        customersPage.findCaseById("%C%");
         customersPage.getFirstCaseName();
         customersPage.selectFirstCase();
     }
@@ -931,7 +931,7 @@ public class BackOfficeStepDefs {
     }
 
     @Then("^I assert that Case with remembered Name is present on Account Details Page$")
-    public void iAssertThatCaseWithRememberedNameIsPresentOnAccountDetailsPage() {
+    public void iAssertThatCaseWithRememberedNameIsPresentOnAccountDetailsPage() throws InterruptedException {
         accountDetailPage = AccountDetailsPage.initAccountDetailsPage();
         assertThat(accountDetailPage.isRememberedCaseNamePresent()).isTrue();
     }
@@ -994,7 +994,7 @@ public class BackOfficeStepDefs {
     }
 
     @Then("^I assert that Case with remembered Name is present on Transaction Details Page$")
-    public void iAssertThatCaseWithRememberedNameIsPresentOnTransactionDetailsPage() {
+    public void iAssertThatCaseWithRememberedNameIsPresentOnTransactionDetailsPage() throws InterruptedException {
         transactionDetailsPage = TransactionDetailsPage.initTransactionDetailsPage();
         assertThat(transactionDetailsPage.isRememberedCaseNamePresent()).isTrue();
     }
@@ -1048,7 +1048,7 @@ public class BackOfficeStepDefs {
     }
 
     @Then("^I assert that Case with remembered Name is present on Card Details Page$")
-    public void iAssertThatCaseWithRememberedNameIsPresentOnCardDetailsPage() {
+    public void iAssertThatCaseWithRememberedNameIsPresentOnCardDetailsPage() throws InterruptedException {
         cardDetailsPage = CardDetailsPage.initCardDetailsPage();
         assertThat(cardDetailsPage.isRememberedCaseNamePresent()).isTrue();
     }
@@ -1279,7 +1279,7 @@ public class BackOfficeStepDefs {
     public void iLinkAnotherCustomerToAssociatedPartyOnAssociatedPartyDetailsPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
         associatedPartyDetailsPage.clickLinkAnotherCustomerButton();
-        associatedPartyDetailsPage.findCustomerById("%A%");
+        associatedPartyDetailsPage.findCustomerById("%C%");
         associatedPartyDetailsPage.getFirstAvailableCustomerName();
         associatedPartyDetailsPage.selectFirstAvailableCustomer();
     }
@@ -1299,7 +1299,7 @@ public class BackOfficeStepDefs {
     @When("^I link Customer if there is no Customer linked on Associated Party Details Page$")
     public void iLinkCustomerIfThereIsNoCustomerLinkedOnAssociatedPartyDetailsPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
-        associatedPartyDetailsPage.linkCustomerIfThereIsNoCustomerLinked("%A%");
+        associatedPartyDetailsPage.linkCustomerIfThereIsNoCustomerLinked("%C%");
     }
 
     @When("^I get first Customer name on Associated Party Details Page$")
@@ -1439,7 +1439,7 @@ public class BackOfficeStepDefs {
     @When("^I search Associated Party from \"(.*)\" source and category \"(.*)\" on Associated Parties Page$")
     public void iSearchAssociatedPartyFromSourceAndCategoryOnAssociatedPartiesPage(String source, String category) {
         associatedPartiesPage = AssociatedPartiesPage.initAssociatedPartiesPage();
-        associatedPartiesPage.fillSearchAssociatedPartyNameField("%A%");
+        associatedPartiesPage.fillSearchAssociatedPartyNameField("%C%");
         associatedPartiesPage.openSupplementaryAttributesSection();
         associatedPartiesPage.fillSourceAssociatedPartyField(source);
         associatedPartiesPage.selectCategory(category);

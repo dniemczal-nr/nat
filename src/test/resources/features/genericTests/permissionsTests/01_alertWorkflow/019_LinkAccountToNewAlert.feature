@@ -1,9 +1,8 @@
-#mvn clean verify -Dtags="@GEN_019_LinkAccountsToNewAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_019_LinkAccountsToNewAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
 @GEN_019_LinkAccountsToNewAlert
-@ignore
 
 Feature: Permissions - 019 - Alert - Link Account(s) To New Alert
 
