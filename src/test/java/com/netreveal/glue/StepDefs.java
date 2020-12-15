@@ -782,8 +782,8 @@ public class StepDefs {
         assertThat(myActiveAlertsPage.getActualViewName()).containsMatch(viewName);
     }
 
-    @Then("^I assert that I don't see \"(.*)\" button in Matching Alerts section on \"(.*)\" view on My Alerts screen$")
-    public void iAssertThatIDontSeeButtonInMatchingAlertsSectionOnViewOnMyAlertsScreen(String actionButton) {
+    @Then("^I assert that I don't see \"(.*)\" button in My Alerts section on My Alerts screen$")
+    public void iAssertThatIDontSeeButtonInMyAlertsSectionOnMyAlertsScreen(String actionButton) {
         myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
         assertThat(myActiveAlertsPage.checkIfElementIsPresent(actionButton)).isFalse();
     }

@@ -19,26 +19,28 @@ Feature: 22 All Alerts Screen
   @Screens
   @Workflows
   @TssLevel1
-  @WorkflowLevel1
+  @TssLevel2
+  @TssLevel3
   @Visibility
   @Negative
   @MassActionLinkAlertToNewCase
   @MassActionLinkAlertToExistingCase
   @MassActionLinkAlertToTheCurrentCase
+  @MassActionSendEmail
   @AllAlertsScreenWLM
   @AllAlertsScreenGeneric
-  Scenario Outline: 22-1 Verify that logged user with <User Role> role cannot perform <Action> mass action on alerts on <View>
+  Scenario Outline: 22-1 Verify that logged user with <User Role> role cannot perform <Action> mass action on alerts on <View> view
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "<View>"
-    Then I assert that I don't see "<Actions>" button in Matching Alerts section on All Alerts screen
+    Then I assert that I don't see "<Action>" button in Matching Alerts section on All Alerts screen
     And I am on Main Menu
     And I log out
 
 #  @EBE000320-625
 #    Examples:
-#      | User Role             | Actions                  | View |
+#      | User Role             | Action                   | View |
 #      | WLM Real-Time L1 Investigator (4-eyes ON)     | Link to a new Case       | Generic            |
 #      | WLM Real-Time L1 Investigator (4-eyes ON)     | Link to a new Case       | Watch List Manager |
 #      | WLM Real-Time L1 Investigator (4-eyes ON)     | Link to an existing Case | Generic            |
@@ -61,7 +63,7 @@ Feature: 22 All Alerts Screen
 #      | WLM Real-Time L1 Investigator 4-eyes Required | Link to the current Case | Watch List Manager |
   @EBE000320-1036
     Examples:
-      | User Role             | Actions                  | View |
+      | User Role             | Action                   | View |
       | AML Read-Only         | Link to a new Case       |      |
       | AML Read-Only         | Link to an existing Case |      |
       | AML Read-Only         | Link to the current Case |      |
@@ -72,27 +74,56 @@ Feature: 22 All Alerts Screen
   @EBE000320-1036
   @EBE000320-1918
     Examples:
-      | User Role      | Actions            | View |
+      | User Role      | Action             | View |
 #      | AML Supervisor | Link to a new Case |      |
       | Group CRO Role | Link to a new Case |      |
   @EBE000320-1036
   @EBE000320-1919
     Examples:
-      | User Role      | Actions                  | View |
+      | User Role      | Action                   | View |
 #      | AML Supervisor | Link to an existing Case |      |
       | Group CRO Role | Link to an existing Case |      |
   @EBE000320-1036
   @EBE000320-1920
     Examples:
-      | User Role      | Actions                  | View |
+      | User Role      | Action                   | View |
 #      | AML Supervisor | Link to the current Case |      |
       | Group CRO Role | Link to the current Case |      |
   @EBE000320-2288
     Examples:
-      | User Role     | Actions                  | View               |
+      | User Role     | Action                   | View               |
       | CPL Requestor | Link to a new Case       | Watch List Manager |
       | CPL Requestor | Link to an existing Case | Watch List Manager |
       | CPL Requestor | Link to the current Case | Watch List Manager |
+  @EBE000320-3227
+    Examples:
+      | User Role                    | Action     | View                         |
+      | TSS L1 Investigator          | Send Email | Generic                      |
+      | TSS L1 Investigator          | Send Email | Watch List Manager           |
+      | TSS L1 Trainee               | Send Email | Generic                      |
+      | TSS L1 Trainee               | Send Email | Watch List Manager           |
+      | TSS L1 Supervisor            | Send Email | Generic                      |
+      | TSS L1 Supervisor            | Send Email | Watch List Manager           |
+      | TSS L2 Investigator          | Send Email | Generic                      |
+      | TSS L2 Investigator          | Send Email | Watch List Manager           |
+      | TSS L2 Trainee               | Send Email | Generic                      |
+      | TSS L2 Trainee               | Send Email | Watch List Manager           |
+      | TSS L2 Supervisor            | Send Email | Generic                      |
+      | TSS L2 Supervisor            | Send Email | Watch List Manager           |
+      | TSS L3 Sanction Investigator | Send Email | Generic                      |
+      | TSS L3 Sanction Investigator | Send Email | Watch List Manager           |
+      | TSS L3 Sanction Investigator | Send Email | Watch List Manager Sanctions |
+      | TSS L3 Sanction Trainee      | Send Email | Generic                      |
+      | TSS L3 Sanction Trainee      | Send Email | Watch List Manager           |
+      | TSS L3 Sanction Trainee      | Send Email | Watch List Manager Sanctions |
+      | TSS L3 Fraud Investigator    | Send Email | Generic                      |
+      | TSS L3 Fraud Investigator    | Send Email | Watch List Manager           |
+      | TSS L3 Fraud Investigator    | Send Email | Watch List Manager Fraud     |
+      | TSS L3 Fraud Trainee         | Send Email | Generic                      |
+      | TSS L3 Fraud Trainee         | Send Email | Watch List Manager           |
+      | TSS L3 Fraud Trainee         | Send Email | Watch List Manager Fraud     |
+      | TSS L3 Supervisor            | Send Email | Generic                      |
+      | TSS L3 Supervisor            | Send Email | Watch List Manager           |
 
   @ignore
   @22-2

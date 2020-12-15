@@ -17,25 +17,28 @@ Feature: 21 My Alerts Screen
   @P2
   @Screens
   @TssLevel1
+  @TssLevel2
+  @TssLevel3
   @Visibility
   @Negative
   @MassActionLinkAlertToNewCase
   @MassActionLinkAlertToExistingCase
   @MassActionLinkAlertToCurrentCase
+  @MassActionSendEmail
   @MyAlertsScreenGeneric
   @MyAlertsScreenWlm
-  @EBE000320-625
-  Scenario Outline: 21-1 Verify that logged user with <User> role cannot perform <Action> mass action on alert on <View> View
-    When I log into NetReveal as "<User>"
+  Scenario Outline: 21-1 Verify that logged user with <User Role> role cannot perform <Action> mass action on alert on <View> view
+    When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     And I switch My Alerts screen view to "<View>"
-    Then I assert that I don't see "<Action>" button in Matching Alerts section on "<View>" view on My Alerts screen
+    Then I assert that I don't see "<Action>" button in My Alerts section on My Alerts screen
     And I am on Main Menu
     And I log out
 
+  @EBE000320-625
     Examples:
-      | User                                          | Action                   | View               |
+      | User Role                                     | Action                   | View               |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | Link to a new Case       | Generic            |
       | WLM Real-Time L1 Investigator (4-eyes OFF)    | Link to a new Case       | Generic            |
       | WLM Real-Time L1 Investigator 4-eyes Required | Link to a new Case       | Generic            |
@@ -54,6 +57,25 @@ Feature: 21 My Alerts Screen
       | WLM Real-Time L1 Investigator (4-eyes ON)     | Link to the current Case | Watch List Manager |
       | WLM Real-Time L1 Investigator (4-eyes OFF)    | Link to the current Case | Watch List Manager |
       | WLM Real-Time L1 Investigator 4-eyes Required | Link to the current Case | Watch List Manager |
+  @EBE000320-3227
+    Examples:
+      | User Role                    | Action     | View                         |
+      | TSS L1 Investigator          | Send Email | Generic                      |
+      | TSS L1 Investigator          | Send Email | Watch List Manager           |
+      | TSS L1 Trainee               | Send Email | Generic                      |
+      | TSS L1 Trainee               | Send Email | Watch List Manager           |
+      | TSS L2 Investigator          | Send Email | Generic                      |
+      | TSS L2 Investigator          | Send Email | Watch List Manager           |
+      | TSS L2 Trainee               | Send Email | Generic                      |
+      | TSS L2 Trainee               | Send Email | Watch List Manager           |
+      | TSS L3 Sanction Investigator | Send Email | Generic                      |
+      | TSS L3 Sanction Investigator | Send Email | Watch List Manager           |
+      | TSS L3 Sanction Trainee      | Send Email | Generic                      |
+      | TSS L3 Sanction Trainee      | Send Email | Watch List Manager           |
+      | TSS L3 Fraud Investigator    | Send Email | Generic                      |
+      | TSS L3 Fraud Investigator    | Send Email | Watch List Manager           |
+      | TSS L3 Fraud Trainee         | Send Email | Generic                      |
+      | TSS L3 Fraud Trainee         | Send Email | Watch List Manager           |
 
   @ignore
   @21-3
@@ -208,7 +230,7 @@ Feature: 21 My Alerts Screen
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     And I switch My Alerts screen view to "<View>"
-    Then I assert that I don't see "<Actions>" button in Matching Alerts section on "<View>" view on My Alerts screen
+    Then I assert that I don't see "<Actions>" button in My Alerts section on My Alerts screen
     And I am on Main Menu
     And I log out
 
