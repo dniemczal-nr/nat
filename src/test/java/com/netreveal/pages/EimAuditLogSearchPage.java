@@ -34,6 +34,7 @@ public class EimAuditLogSearchPage extends CommonNetRevealPage<EimAuditLogSearch
     }
 
     public void fillSearchForm(EimAuditLogSearch eimAuditLogSearch) {
+        waits.waitForElementVisibility(performedBy);
         utils.fillTextField(performedBy, eimAuditLogSearch.getPerformedBy());
         utils.fillTextField(performedBetweenFrom, eimAuditLogSearch.getPerformedBetweenFrom());
         utils.fillTextField(performedBetweenTo, eimAuditLogSearch.getPerformedBetweenTo());
@@ -67,6 +68,13 @@ public class EimAuditLogSearchPage extends CommonNetRevealPage<EimAuditLogSearch
 
     public List<String> getComments() {
         return auditLogTable.findElements(By.xpath(".//td[contains(@class, 'Comment')]"))
+                .stream()
+                .map(WebElement::getText)
+                .collect(Collectors.toList());
+    }
+
+    public List<String> getActions() {
+        return auditLogTable.findElements(By.xpath(".//td[contains(@class, 'ActionName')]"))
                 .stream()
                 .map(WebElement::getText)
                 .collect(Collectors.toList());

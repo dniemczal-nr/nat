@@ -1,0 +1,32 @@
+#mvn clean verify -Dtags="@101" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@101
+@HistoricalAuditLogScreen
+
+Feature: 101 Historical Audit Log screen
+
+  Background:
+    Given I open NetReveal Environment
+
+  @101-1
+  @AuditLog
+  @Screens
+  @Positive
+  @Functional
+  @NetReveal
+  @ignore
+  Scenario: 101-1 Verify that action is visible on audit log screen
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Historical AML Alerts"
+    And I provide and submit a search criteria on the All Historical AML Alerts screen:
+      | field    | value           |
+      | Alert ID | A20150901001254 |
+    And I click on the first "Alert ID" value in the alerts table on the All Historical AML Alerts screen
+    And I open the "Audit Log" tab on the Historical AML Alert Details screen
+    And I provide and submit a search criteria on EIM Audit Log Search screen:
+      | field        | value |
+      | Performed By | %     |
+    Then I assert that I see following actions on EIM Audit Log screen:
+      | Link Transaction To Alert |
+      | Link Customer To Alert    |

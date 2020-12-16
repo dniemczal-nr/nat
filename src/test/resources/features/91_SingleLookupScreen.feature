@@ -50,12 +50,12 @@ Feature: 91 Single Lookup Screen Feature
     And I log out
 
     Examples:
-      | Data Source        | Fields:Values with orgunit                                                  | Fields:Values without orgunit           |
-      | GenericTransaction | organization_id:Nordea Bank Denmark,intermediary_institution_1_name:Abu Ali | intermediary_institution_1_name:Abu Ali |
-      | SWIFT              | organization:Nordea Bank Denmark,70_text:ROBERT MUGABE                      | 70_text:ROBERT MUGABE                   |
-      | SWIFT_MX           | organisation:Nordea Bank Denmark,creditor_name:ROBERT MUGABE                | creditor_name:ROBERT MUGABE             |
-      | SWIFT_MX_CPL       | organisation:Nordea Bank Denmark                                            | beneficiary_address_line:BELARUS        |
-      | Subject            | organization:Nordea Bank Denmark                                            | subject_name:ROBERT MUGABE              |
+      | Data Source        | Fields:Values with orgunit                                                                                | Fields:Values without orgunit                                         |
+      | GenericTransaction | organization_id:Nordea Bank Denmark,intermediary_institution_1_name:Abu Ali,domain_id:WLM,customer_id:123 | intermediary_institution_1_name:Abu Ali,domain_id:WLM,customer_id:123 |
+      | SWIFT              | organisation:Nordea Bank Denmark,70_text:ROBERT MUGABE                                                    | 70_text:ROBERT MUGABE                                                 |
+      | SWIFT_MX           | organisation:Nordea Bank Denmark,creditor_name:ROBERT MUGABE                                              | creditor_name:ROBERT MUGABE                                           |
+      | SWIFT_MX_CPL       | organisation:Nordea Bank Denmark                                                                          | beneficiary_address_line:BELARUS                                      |
+      | Subject            | organization:Nordea Bank Denmark,subject_uid:123                                                          | subject_name:ROBERT MUGABE,subject_uid:123                            |
 
   @91-3
     @Positive
@@ -75,8 +75,6 @@ Feature: 91 Single Lookup Screen Feature
 
     Examples:
       | Data Source        | Fields:Values                                                                                                                                                                      |
-      | GenericTransaction | organization_id:Nordea Bank Denmark,intermediary_institution_1_name:Abu Ali                                                                                                        |
-      | SWIFT              | organisation:Nordea Bank Denmark,70_text:ROBERT MUGABE                                                                                                                             |
       | SWIFT_MX           | organisation:Nordea Bank Denmark,creditor_name:ROBERT MUGABE                                                                                                                       |
       | SWIFT_MX           | organisation:Nordea Bank Denmark,creditor_name:ROBERT MUGABE,creditor_agent_bic:IR,ultimate_debtor_organization_issuer:IR                                                          |
       | SWIFT_MX           | organisation:Nordea Bank Denmark,creditor_name:ROBERT MUGABE,creditor_country:IR,remittance_additional_information:EK 30064,debtor_address_line:S Muhadjir                         |
