@@ -5587,4 +5587,16 @@ public class StepDefs {
         assertThat(singleLookupPage.getHighlightedValuesFromContentColumn()).containsExactlyElementsIn(
                 expectedHighlightedValues);
     }
+
+    @Then("^I assert that I see the \"(.*)\" button in the Matching Alerts section on the All Alerts screen$")
+    public void iAssertThatISeeTheButtonInTheMatchingAlertsSectionOnTheAllAlertsScreen(String actionButton) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.checkIfElementIsPresentInMatchingAlertsSection(actionButton)).isTrue();
+    }
+
+    @Then("^I assert that I see the \"(.*)\" button in the My Alerts section on the My Alerts screen$")
+    public void iAssertThatISeeTheButtonInTheMyAlertsSectionOnTheMyAlertsScreen(String actionButton) {
+        myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
+        assertThat(myActiveAlertsPage.checkIfElementIsPresent(actionButton)).isTrue();
+    }
 }

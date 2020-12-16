@@ -27,7 +27,7 @@ Feature: 21 My Alerts Screen
   @MassActionSendEmail
   @MyAlertsScreenGeneric
   @MyAlertsScreenWlm
-  Scenario Outline: 21-1 Verify that logged user with <User Role> role cannot perform <Action> mass action on alert on <View> view
+  Scenario Outline: 21-1 Verify that logged user with <User Role> role cannot perform <Action> mass action on alerts on <View> view
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
@@ -59,23 +59,42 @@ Feature: 21 My Alerts Screen
       | WLM Real-Time L1 Investigator 4-eyes Required | Link to the current Case | Watch List Manager |
   @EBE000320-3227
     Examples:
-      | User Role                    | Action     | View                         |
-      | TSS L1 Investigator          | Send Email | Generic                      |
-      | TSS L1 Investigator          | Send Email | Watch List Manager           |
-      | TSS L1 Trainee               | Send Email | Generic                      |
-      | TSS L1 Trainee               | Send Email | Watch List Manager           |
-      | TSS L2 Investigator          | Send Email | Generic                      |
-      | TSS L2 Investigator          | Send Email | Watch List Manager           |
-      | TSS L2 Trainee               | Send Email | Generic                      |
-      | TSS L2 Trainee               | Send Email | Watch List Manager           |
-      | TSS L3 Sanction Investigator | Send Email | Generic                      |
-      | TSS L3 Sanction Investigator | Send Email | Watch List Manager           |
-      | TSS L3 Sanction Trainee      | Send Email | Generic                      |
-      | TSS L3 Sanction Trainee      | Send Email | Watch List Manager           |
-      | TSS L3 Fraud Investigator    | Send Email | Generic                      |
-      | TSS L3 Fraud Investigator    | Send Email | Watch List Manager           |
-      | TSS L3 Fraud Trainee         | Send Email | Generic                      |
-      | TSS L3 Fraud Trainee         | Send Email | Watch List Manager           |
+      | User Role                    | Action     | View               |
+      | TSS L1 Investigator          | Send Email | Generic            |
+      | TSS L1 Investigator          | Send Email | Watch List Manager |
+      | TSS L1 Trainee               | Send Email | Generic            |
+      | TSS L1 Trainee               | Send Email | Watch List Manager |
+      | TSS L2 Investigator          | Send Email | Generic            |
+      | TSS L2 Investigator          | Send Email | Watch List Manager |
+      | TSS L2 Trainee               | Send Email | Generic            |
+      | TSS L2 Trainee               | Send Email | Watch List Manager |
+      | TSS L3 Sanction Investigator | Send Email | Generic            |
+      | TSS L3 Sanction Investigator | Send Email | Watch List Manager |
+      | TSS L3 Sanction Trainee      | Send Email | Generic            |
+      | TSS L3 Sanction Trainee      | Send Email | Watch List Manager |
+      | TSS L3 Fraud Investigator    | Send Email | Generic            |
+      | TSS L3 Fraud Investigator    | Send Email | Watch List Manager |
+      | TSS L3 Fraud Trainee         | Send Email | Generic            |
+      | TSS L3 Fraud Trainee         | Send Email | Watch List Manager |
+  @EBE000320-3260
+    Examples:
+      | User Role                    | Action             | View               |
+      | TSS L1 Investigator          | Link to a new Case | Generic            |
+      | TSS L1 Investigator          | Link to a new Case | Watch List Manager |
+      | TSS L1 Trainee               | Link to a new Case | Generic            |
+      | TSS L1 Trainee               | Link to a new Case | Watch List Manager |
+      | TSS L2 Investigator          | Link to a new Case | Generic            |
+      | TSS L2 Investigator          | Link to a new Case | Watch List Manager |
+      | TSS L2 Trainee               | Link to a new Case | Generic            |
+      | TSS L2 Trainee               | Link to a new Case | Watch List Manager |
+      | TSS L3 Sanction Investigator | Link to a new Case | Generic            |
+      | TSS L3 Sanction Investigator | Link to a new Case | Watch List Manager |
+      | TSS L3 Sanction Trainee      | Link to a new Case | Generic            |
+      | TSS L3 Sanction Trainee      | Link to a new Case | Watch List Manager |
+      | TSS L3 Fraud Investigator    | Link to a new Case | Generic            |
+      | TSS L3 Fraud Investigator    | Link to a new Case | Watch List Manager |
+      | TSS L3 Fraud Trainee         | Link to a new Case | Generic            |
+      | TSS L3 Fraud Trainee         | Link to a new Case | Watch List Manager |
 
   @ignore
   @21-3
@@ -236,12 +255,12 @@ Feature: 21 My Alerts Screen
 
     Examples:
       | User Role                                     | Actions           | View               |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     | Add Note          | Generic            |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Add Note          | Generic            |
-      | WLM Real-Time L1 Investigator 4-eyes Required | Add Note          | Generic            |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     | Add Note          | Watch List Manager |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Add Note          | Watch List Manager |
-      | WLM Real-Time L1 Investigator 4-eyes Required | Add Note          | Watch List Manager |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Attach new Note   | Generic            |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Attach new Note   | Generic            |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Attach new Note   | Generic            |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Attach new Note   | Watch List Manager |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Attach new Note   | Watch List Manager |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Attach new Note   | Watch List Manager |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | Send Email        | Generic            |
       | WLM Real-Time L1 Investigator (4-eyes OFF)    | Send Email        | Generic            |
       | WLM Real-Time L1 Investigator 4-eyes Required | Send Email        | Generic            |
@@ -934,3 +953,69 @@ Feature: 21 My Alerts Screen
       | QA_L3_Fraud_Investigator     | Watch List Manager |
       | QA_L3_Sanctions_Trainee      | Watch List Manager |
       | QA_L3_Fraud_Trainee          | Watch List Manager |
+
+  @ignore
+  @21-23
+  @P3
+  @Permissions
+  @Screens
+  @Visibility
+  @Positive
+  @TssLevel1
+  @TssLevel2
+  @TssLevel3
+  @MassActionAssign
+  @MassActionCreateNewTask
+  @MassActionAttachNewNote
+  @MyAlertsScreenGeneric
+  @MyAlertsScreenWlm
+  Scenario Outline: 21-23 Verify that a user with the <User Role> role can see the <Action> mass action button on the My Alerts screen (<View> view)
+    When I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Alerts->My Active Alerts"
+    And I switch My Alerts screen view to "<View>"
+    Then I assert that I see the "<Action>" button in the My Alerts section on the My Alerts screen
+    And I am on Main Menu
+    And I log out
+
+  @EBE000320-3260
+    Examples:
+      | User Role                    | Action          | View               |
+      | TSS L1 Investigator          | Attach new Note | Generic            |
+      | TSS L1 Investigator          | Attach new Note | Watch List Manager |
+      | TSS L1 Trainee               | Attach new Note | Generic            |
+      | TSS L1 Trainee               | Attach new Note | Watch List Manager |
+      | TSS L2 Investigator          | Attach new Note | Generic            |
+      | TSS L2 Investigator          | Attach new Note | Watch List Manager |
+      | TSS L2 Trainee               | Attach new Note | Generic            |
+      | TSS L2 Trainee               | Attach new Note | Watch List Manager |
+      | TSS L3 Sanction Investigator | Attach new Note | Generic            |
+      | TSS L3 Sanction Investigator | Attach new Note | Watch List Manager |
+      | TSS L3 Sanction Trainee      | Attach new Note | Generic            |
+      | TSS L3 Sanction Trainee      | Attach new Note | Watch List Manager |
+      | TSS L3 Fraud Investigator    | Attach new Note | Generic            |
+      | TSS L3 Fraud Investigator    | Attach new Note | Watch List Manager |
+      | TSS L3 Fraud Trainee         | Attach new Note | Generic            |
+      | TSS L3 Fraud Trainee         | Attach new Note | Watch List Manager |
+
+      | TSS L2 Investigator          | Create new Task | Generic            |
+      | TSS L2 Investigator          | Create new Task | Watch List Manager |
+      | TSS L2 Trainee               | Create new Task | Generic            |
+      | TSS L2 Trainee               | Create new Task | Watch List Manager |
+      | TSS L3 Sanction Investigator | Create new Task | Generic            |
+      | TSS L3 Sanction Investigator | Create new Task | Watch List Manager |
+      | TSS L3 Sanction Trainee      | Create new Task | Generic            |
+      | TSS L3 Sanction Trainee      | Create new Task | Watch List Manager |
+      | TSS L3 Fraud Investigator    | Create new Task | Generic            |
+      | TSS L3 Fraud Investigator    | Create new Task | Watch List Manager |
+      | TSS L3 Fraud Trainee         | Create new Task | Generic            |
+      | TSS L3 Fraud Trainee         | Create new Task | Watch List Manager |
+
+      | TSS L3 Sanction Investigator | Assign          | Generic            |
+      | TSS L3 Sanction Investigator | Assign          | Watch List Manager |
+      | TSS L3 Sanction Trainee      | Assign          | Generic            |
+      | TSS L3 Sanction Trainee      | Assign          | Watch List Manager |
+      | TSS L3 Fraud Investigator    | Assign          | Generic            |
+      | TSS L3 Fraud Investigator    | Assign          | Watch List Manager |
+      | TSS L3 Fraud Trainee         | Assign          | Generic            |
+      | TSS L3 Fraud Trainee         | Assign          | Watch List Manager |
