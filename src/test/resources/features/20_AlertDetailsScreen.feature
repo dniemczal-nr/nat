@@ -2665,7 +2665,6 @@ Feature: 20 Alert Details Screen
 
     @EBE000320-2246
     @EBE000320-2577
-
     @EBE000320-3061Regression
     @EBE000320-3009Regression
     Examples:
