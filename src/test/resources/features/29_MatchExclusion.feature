@@ -431,26 +431,3 @@ Feature: 29 Match Exclusion
       | Vojislav Seselj | 34291          | WSR.*         |
       | Milorad Dodik   | 43429          | WSR.*         |
       | Spiro Butka     | 565144         |               |
-
-  @29-10
-    @ignore
-    @CFTMRegression
-    @Positive
-  Scenario Outline: 29-10 Verify that Recorded Match Exclusions is populated with correct data (without Alert ID)
-    Given I open NetReveal Environment
-    When I log into NetReveal as "admin"
-    And I am on Main Menu
-    And I open menu item: "Watchlist Manager->Match Exclusion->Recorded Match Exclusions"
-    And I filter the search results on Recorded Match Exclusions:
-      | field          | value            |
-      | Exclusion Text | <Exclusion Text> |
-    Then I assert that I see following data on Recorded Match Exclusions screen:
-      | Exclusion Text   | List Entity ID   |
-      | <Exclusion Text> | <List Entity ID> |
-    And I assert that "Alert ID" column is empty on Recorded Match Exclusions screen
-
-    Examples:
-      | Exclusion Text | List Entity ID |
-
-    Examples:
-      |  |
