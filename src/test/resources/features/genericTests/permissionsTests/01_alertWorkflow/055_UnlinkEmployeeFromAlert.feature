@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@GEN_055_UnlinkEmployeeFromAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_055_UnlinkEmployeeFromAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 #No employee
 
