@@ -89,8 +89,8 @@ Feature: 29 Match Exclusion
     And I log out
 
   @29-3
-  @ignore
-  @Positive
+    @ignore
+    @Positive
   Scenario Outline: 29-3 Verify that <User> is able to edit Match Exclusion rule
     Given I open NetReveal Environment
     When I log into NetReveal as "<User>"
@@ -132,14 +132,14 @@ Feature: 29 Match Exclusion
     And I am on Main Menu
     And I log out
 
-  @CFTMRegression
+    @CFTMRegression
     Examples:
       | User  |
       | admin |
 
-  @EBE000320-1630
+    @EBE000320-1630
     Examples:
-      | User                            |
+      | User                          |
       | Match Exclusion Administrator |
 
   @29-4
@@ -352,9 +352,9 @@ Feature: 29 Match Exclusion
     And I log out
 
   @29-8
-  @ignore
-  @CFTMRegression
-  @Positive
+    @ignore
+    @CFTMRegression
+    @Positive
   Scenario Outline: 29-8 Verify that matches are excluded for Concatenated Free Text Match with different types of concatenations
     Given I open NetReveal Environment
     When I log into NetReveal as "admin"
@@ -408,3 +408,49 @@ Feature: 29 Match Exclusion
       | [EBE000320-575]MePrefixSubstring.txt            | EBE000320-575#MePrefixSubstring            | 50_na = PREFIXFlorence Storey Concatenated Free Text Match >= 85% Florence Storey | PREFIXFlorence Storey |
       | [EBE000320-575]MeSplited.txt                    | EBE000320-575#MeSplited                    | 50_na = Flo ren ce Stor ey Concatenated Free Text Match >= 85% Florence Storey    | Flo ren ce Stor ey    |
       | [EBE000320-575]MeSuffixSubstring.txt            | EBE000320-575#MeSuffixSubstring            | 50_na = Florence StoreyXX Concatenated Free Text Match >= 85% Florence Storey     | Florence StoreyXX     |
+
+  @29-9
+    @ignore
+    @CFTMRegression
+    @Positive
+  Scenario Outline: 29-9 Verify that Recorded Match Exclusions is populated with correct data (with Alert ID)
+    Given I open NetReveal Environment
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Watchlist Manager->Match Exclusion->Recorded Match Exclusions"
+    And I filter the search results on Recorded Match Exclusions:
+      | field          | value            |
+      | Exclusion Text | <Exclusion Text> |
+    Then I assert that I see following data on Recorded Match Exclusions screen:
+      | Exclusion Text   | List Entity ID   |
+      | <Exclusion Text> | <List Entity ID> |
+    And I assert that "Alert ID" column is contains "<Match pattern>" on Recorded Match Exclusions screen
+
+    Examples:
+      | Exclusion Text  | List Entity ID | Match pattern |
+      | Vojislav Seselj | 34291          | WSR.*         |
+      | Milorad Dodik   | 43429          | WSR.*         |
+      | Spiro Butka     | 565144         |               |
+
+  @29-10
+    @ignore
+    @CFTMRegression
+    @Positive
+  Scenario Outline: 29-10 Verify that Recorded Match Exclusions is populated with correct data (without Alert ID)
+    Given I open NetReveal Environment
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Watchlist Manager->Match Exclusion->Recorded Match Exclusions"
+    And I filter the search results on Recorded Match Exclusions:
+      | field          | value            |
+      | Exclusion Text | <Exclusion Text> |
+    Then I assert that I see following data on Recorded Match Exclusions screen:
+      | Exclusion Text   | List Entity ID   |
+      | <Exclusion Text> | <List Entity ID> |
+    And I assert that "Alert ID" column is empty on Recorded Match Exclusions screen
+
+    Examples:
+      | Exclusion Text | List Entity ID |
+
+    Examples:
+      |  |

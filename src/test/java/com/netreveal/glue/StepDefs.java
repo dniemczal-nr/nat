@@ -159,6 +159,7 @@ public class StepDefs {
     private MyNotificationsPage myNotificationsPage;
     private MyTasksDailyViewPage myTasksDailyViewPage;
     private NotificationDetailsPage notificationDetailsPage;
+    private RecordedMatchExclusionsPage recordedMatchExclusionsPage;
     private ReloadMatchExclusionConfigurationPage reloadMatchExclusionConfigurationPage;
     private ReportBuilderPage reportBuilderPage;
     private RequestTransactionInfoWizardPage requestTransactionInfoWizardPage;
@@ -5597,5 +5598,31 @@ public class StepDefs {
     public void iAssertThatISeeFollowingActionsOnEimAuditLogScreen(DataTable dataTable) {
         eimAuditLogSearchPage = EimAuditLogSearchPage.initPage();
         assertThat(eimAuditLogSearchPage.getActions()).containsAllIn(dataTable.asList(String.class));
+    }
+
+    @When("^I filter the search results on Recorded Match Exclusions:$")
+    public void iFilterTheSearchResultsOnRecordedMatchExclusions(DataTable dataTable) {
+        recordedMatchExclusionsPage = RecordedMatchExclusionsPage.initRecordedMatchExclusionsPage();
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setRecordedMatchExclusionFilter(dataTable.asMaps(String.class, String.class));
+        recordedMatchExclusionsPage.filterSearchResults(simpleSupport.getRecordedMatchExclusionFilter());
+    }
+
+    @Then("^I assert that I see following data on Recorded Match Exclusions screen:$")
+    public void iAssertThatISeeFollowingDataOnRecordedMatchExclusionsScreen(DataTable dataTable) {
+        recordedMatchExclusionsPage = RecordedMatchExclusionsPage.initRecordedMatchExclusionsPage();
+        List<Map<String, String>> expected = dataTable.asMaps(String.class, String.class);
+        assertThat(recordedMatchExclusionsPage.getCommonRecordedMatchExclusionRows(expected)).containsAllIn(expected);
+    }
+
+    @Then("^I assert that \"(.*)\" column is contains \"(.*)\" on Recorded Match Exclusions screen$")
+    public void iAssertThatColumnIsContainsOnRecordedMatchExclusionsScreen(String columnName, String expectedMatch) {
+        recordedMatchExclusionsPage = RecordedMatchExclusionsPage.initRecordedMatchExclusionsPage();
+        List<String> columnValues = recordedMatchExclusionsPage.getValuesFromColumn(columnName);
+        SoftAssert sa = new SoftAssert();
+        for(String actualValue: columnValues) {
+            sa.assertTrue(actualValue.matches(expectedMatch));
+        }
+        sa.assertAll();
     }
 }

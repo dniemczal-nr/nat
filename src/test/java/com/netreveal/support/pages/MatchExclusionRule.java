@@ -4,15 +4,17 @@ import org.apache.commons.lang3.RandomStringUtils;
 
 public class MatchExclusionRule {
 
-    private String name;
-    private String matchExclusionTerm;
-    private String list;
-    private String listIndex;
-    private String listEntityId;
-    private String watchlistExpression;
-    private String description;
     private String dataSource;
+    private String dataSourceField;
+    private String description;
     private boolean enabled;
+    private String list;
+    private String listEntityId;
+    private String listIndex;
+    private String matchExclusionTerm;
+    private String name;
+    private String saveAction;
+    private String watchlistExpression;
 
     public void setValues(String field, String value) {
         switch (field) {
@@ -43,6 +45,11 @@ public class MatchExclusionRule {
             case "Data Source":
                 dataSource = value;
                 break;
+            case "Data Source Field":
+                dataSourceField = value;
+                break;
+            case "Save action":
+                saveAction = value;
             default:
                 break;
         }
@@ -82,5 +89,13 @@ public class MatchExclusionRule {
 
     public boolean getEnabled() {
         return enabled;
+    }
+
+    public String getDataSourceField() {
+        return dataSourceField;
+    }
+
+    public String getSaveAction() {
+        return saveAction;
     }
 }
