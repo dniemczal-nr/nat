@@ -101,8 +101,4 @@ public class HistoricalAmlAlertDetailsPage extends CommonNetRevealPage<Historica
                 return false;
         }
     }
-
-    public void openTab(String tabName) {
-        waits.waitForElementToBeClickableAndClick(By.xpath("//span[contains(text(),'" + tabName + "')]"));
-    }
 }

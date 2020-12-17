@@ -4,7 +4,7 @@ import com.google.common.base.Splitter;
 import com.google.common.reflect.TypeToken;
 import com.netreveal.pages.*;
 import com.netreveal.pages.Other.CaseAuditLogPage;
-import com.netreveal.pages.accountPages.AccountHistoricalDataPage;
+import com.netreveal.pages.accountPages.HistoricalAccountSummaryPage;
 import com.netreveal.pages.alertDetailsPages.*;
 import com.netreveal.pages.caseDetailsPages.CaseDetailsAmlPage;
 import com.netreveal.pages.caseDetailsPages.CaseDetailsPage;
@@ -5591,12 +5591,6 @@ public class StepDefs {
             List<String> expectedHighlightedValues) {
         assertThat(singleLookupPage.getHighlightedValuesFromContentColumn()).containsExactlyElementsIn(
                 expectedHighlightedValues);
-    }
-
-    @When("^I open the \"(.*)\" tab on the Historical AML Alert Details screen$")
-    public void iOpenTheTabOnTheHistoricalAMLAlertDetailsScreen(String tab) {
-        historicalAmlAlertDetailsPage = HistoricalAmlAlertDetailsPage.initHistoricalAmlAlertDetailsPage();
-        historicalAmlAlertDetailsPage.openTab(tab);
     }
 
     @Then("^I assert that I see following actions on EIM Audit Log screen:$")

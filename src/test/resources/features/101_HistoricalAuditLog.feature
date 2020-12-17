@@ -23,7 +23,7 @@ Feature: 101 Historical Audit Log screen
       | field    | value           |
       | Alert ID | A20150901001254 |
     And I click on the first "Alert ID" value in the alerts table on the All Historical AML Alerts screen
-    And I open the "Audit Log" tab on the Historical AML Alert Details screen
+    And I go to the "Audit Log" screen from the Historical AML Alert Details screen
     And I provide and submit a search criteria on EIM Audit Log Search screen:
       | field        | value |
       | Performed By | %     |
