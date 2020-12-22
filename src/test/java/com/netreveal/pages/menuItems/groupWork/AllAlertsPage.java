@@ -100,7 +100,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     private WebElement linkToTheCurrentCaseButton;
 
     @FindBy(xpath = "//span[contains(@id,'EIM__AlertsList_AddNote_Popup')]")
-    private WebElement addNoteButton;
+    private WebElement attachNewNoteButton;
 
     @FindBy(xpath = "//span[contains(@id,'EIM_MyAlert_Email')]")
     private WebElement sendEmailButton;
@@ -293,8 +293,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             case "Link to the current Case":
                 isPresent = utils.isElementPresent(linkToTheCurrentCaseButton);
                 break;
-            case "Add Note":
-                isPresent = utils.isElementPresent(addNoteButton);
+            case "Attach new Note":
+                isPresent = utils.isElementPresent(attachNewNoteButton);
                 break;
             case "Send Email":
                 isPresent = utils.isElementPresent(sendEmailButton);
@@ -304,6 +304,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 break;
             case "Create new Task":
                 isPresent = utils.isElementPresent(createNewTaskButton);
+                break;
+            case "Assign":
+                isPresent = utils.isElementPresent(assignButton);
                 break;
             default:
                 System.out.println("Available actions: Link to a new Case, Link to an existing Case, "
@@ -328,8 +331,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             case "Link to the current Case":
                 waits.waitForElementToBeClickableAndClick(linkToTheCurrentCaseButton);
                 break;
-            case "Add Note":
-                waits.waitForElementToBeClickableAndClick(addNoteButton);
+            case "Attach new Note":
+                waits.waitForElementToBeClickableAndClick(attachNewNoteButton);
                 break;
             case "Send Email":
                 waits.waitForElementToBeClickableAndClick(sendEmailButton);

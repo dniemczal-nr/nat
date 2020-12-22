@@ -13,7 +13,7 @@ import java.util.stream.Collectors;
 
 public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> {
     @FindBy(xpath = "//span[contains(@id,'EIM__AlertsList_AddNote_Popup')]")
-    private WebElement addNoteButton;
+    private WebElement attachNewNoteButton;
 
     @FindBy(xpath = "//input[@name='ALERT_IDENTIFIER']")
     private WebElement alertIdTextBox;
@@ -210,8 +210,8 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
             case "Link to the current Case":
                 isPresent = utils.isElementPresent(linkToTheCurrentCaseButton);
                 break;
-            case "Add Note":
-                isPresent = utils.isElementPresent(addNoteButton);
+            case "Attach new Note":
+                isPresent = utils.isElementPresent(attachNewNoteButton);
                 break;
             case "Send Email":
                 isPresent = utils.isElementPresent(sendEmailButton);
@@ -279,8 +279,8 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
             case "Link to the current Case":
                 waits.waitForElementToBeClickableAndClick(linkToTheCurrentCaseButton);
                 break;
-            case "Add Note":
-                waits.waitForElementToBeClickableAndClick(addNoteButton);
+            case "Attach new Note":
+                waits.waitForElementToBeClickableAndClick(attachNewNoteButton);
                 break;
             case "Send Email":
                 waits.waitForElementToBeClickableAndClick(sendEmailButton);

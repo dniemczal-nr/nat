@@ -19,26 +19,28 @@ Feature: 22 All Alerts Screen
   @Screens
   @Workflows
   @TssLevel1
-  @WorkflowLevel1
+  @TssLevel2
+  @TssLevel3
   @Visibility
   @Negative
   @MassActionLinkAlertToNewCase
   @MassActionLinkAlertToExistingCase
   @MassActionLinkAlertToTheCurrentCase
+  @MassActionSendEmail
   @AllAlertsScreenWLM
   @AllAlertsScreenGeneric
-  Scenario Outline: 22-1 Verify that logged user with <User Role> role cannot perform <Action> mass action on alerts on <View>
+  Scenario Outline: 22-1 Verify that logged user with <User Role> role cannot perform <Action> mass action on alerts on <View> view
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "<View>"
-    Then I assert that I don't see "<Actions>" button in Matching Alerts section on All Alerts screen
+    Then I assert that I don't see "<Action>" button in Matching Alerts section on All Alerts screen
     And I am on Main Menu
     And I log out
 
 #  @EBE000320-625
 #    Examples:
-#      | User Role             | Actions                  | View |
+#      | User Role             | Action                   | View |
 #      | WLM Real-Time L1 Investigator (4-eyes ON)     | Link to a new Case       | Generic            |
 #      | WLM Real-Time L1 Investigator (4-eyes ON)     | Link to a new Case       | Watch List Manager |
 #      | WLM Real-Time L1 Investigator (4-eyes ON)     | Link to an existing Case | Generic            |
@@ -61,7 +63,7 @@ Feature: 22 All Alerts Screen
 #      | WLM Real-Time L1 Investigator 4-eyes Required | Link to the current Case | Watch List Manager |
   @EBE000320-1036
     Examples:
-      | User Role             | Actions                  | View |
+      | User Role             | Action                   | View |
       | AML Read-Only         | Link to a new Case       |      |
       | AML Read-Only         | Link to an existing Case |      |
       | AML Read-Only         | Link to the current Case |      |
@@ -72,27 +74,85 @@ Feature: 22 All Alerts Screen
   @EBE000320-1036
   @EBE000320-1918
     Examples:
-      | User Role      | Actions            | View |
+      | User Role      | Action             | View |
 #      | AML Supervisor | Link to a new Case |      |
       | Group CRO Role | Link to a new Case |      |
   @EBE000320-1036
   @EBE000320-1919
     Examples:
-      | User Role      | Actions                  | View |
+      | User Role      | Action                   | View |
 #      | AML Supervisor | Link to an existing Case |      |
       | Group CRO Role | Link to an existing Case |      |
   @EBE000320-1036
   @EBE000320-1920
     Examples:
-      | User Role      | Actions                  | View |
+      | User Role      | Action                   | View |
 #      | AML Supervisor | Link to the current Case |      |
       | Group CRO Role | Link to the current Case |      |
   @EBE000320-2288
     Examples:
-      | User Role     | Actions                  | View               |
+      | User Role     | Action                   | View               |
       | CPL Requestor | Link to a new Case       | Watch List Manager |
       | CPL Requestor | Link to an existing Case | Watch List Manager |
       | CPL Requestor | Link to the current Case | Watch List Manager |
+  @EBE000320-3227
+    Examples:
+      | User Role                    | Action     | View                         |
+      | TSS L1 Investigator          | Send Email | Generic                      |
+      | TSS L1 Investigator          | Send Email | Watch List Manager           |
+      | TSS L1 Trainee               | Send Email | Generic                      |
+      | TSS L1 Trainee               | Send Email | Watch List Manager           |
+      | TSS L1 Supervisor            | Send Email | Generic                      |
+      | TSS L1 Supervisor            | Send Email | Watch List Manager           |
+      | TSS L2 Investigator          | Send Email | Generic                      |
+      | TSS L2 Investigator          | Send Email | Watch List Manager           |
+      | TSS L2 Trainee               | Send Email | Generic                      |
+      | TSS L2 Trainee               | Send Email | Watch List Manager           |
+      | TSS L2 Supervisor            | Send Email | Generic                      |
+      | TSS L2 Supervisor            | Send Email | Watch List Manager           |
+      | TSS L3 Sanction Investigator | Send Email | Generic                      |
+      | TSS L3 Sanction Investigator | Send Email | Watch List Manager           |
+      | TSS L3 Sanction Investigator | Send Email | Watch List Manager Sanctions |
+      | TSS L3 Sanction Trainee      | Send Email | Generic                      |
+      | TSS L3 Sanction Trainee      | Send Email | Watch List Manager           |
+      | TSS L3 Sanction Trainee      | Send Email | Watch List Manager Sanctions |
+      | TSS L3 Fraud Investigator    | Send Email | Generic                      |
+      | TSS L3 Fraud Investigator    | Send Email | Watch List Manager           |
+      | TSS L3 Fraud Investigator    | Send Email | Watch List Manager Fraud     |
+      | TSS L3 Fraud Trainee         | Send Email | Generic                      |
+      | TSS L3 Fraud Trainee         | Send Email | Watch List Manager           |
+      | TSS L3 Fraud Trainee         | Send Email | Watch List Manager Fraud     |
+      | TSS L3 Supervisor            | Send Email | Generic                      |
+      | TSS L3 Supervisor            | Send Email | Watch List Manager           |
+  @EBE000320-3260
+    Examples:
+      | User Role                    | Action             | View                         |
+      | TSS L1 Investigator          | Link to a new Case | Generic                      |
+      | TSS L1 Investigator          | Link to a new Case | Watch List Manager           |
+      | TSS L1 Trainee               | Link to a new Case | Generic                      |
+      | TSS L1 Trainee               | Link to a new Case | Watch List Manager           |
+      | TSS L1 Supervisor            | Link to a new Case | Generic                      |
+      | TSS L1 Supervisor            | Link to a new Case | Watch List Manager           |
+      | TSS L2 Investigator          | Link to a new Case | Generic                      |
+      | TSS L2 Investigator          | Link to a new Case | Watch List Manager           |
+      | TSS L2 Trainee               | Link to a new Case | Generic                      |
+      | TSS L2 Trainee               | Link to a new Case | Watch List Manager           |
+      | TSS L2 Supervisor            | Link to a new Case | Generic                      |
+      | TSS L2 Supervisor            | Link to a new Case | Watch List Manager           |
+      | TSS L3 Sanction Investigator | Link to a new Case | Generic                      |
+      | TSS L3 Sanction Investigator | Link to a new Case | Watch List Manager           |
+      | TSS L3 Sanction Investigator | Link to a new Case | Watch List Manager Sanctions |
+      | TSS L3 Sanction Trainee      | Link to a new Case | Generic                      |
+      | TSS L3 Sanction Trainee      | Link to a new Case | Watch List Manager           |
+      | TSS L3 Sanction Trainee      | Link to a new Case | Watch List Manager Sanctions |
+      | TSS L3 Fraud Investigator    | Link to a new Case | Generic                      |
+      | TSS L3 Fraud Investigator    | Link to a new Case | Watch List Manager           |
+      | TSS L3 Fraud Investigator    | Link to a new Case | Watch List Manager Fraud     |
+      | TSS L3 Fraud Trainee         | Link to a new Case | Generic                      |
+      | TSS L3 Fraud Trainee         | Link to a new Case | Watch List Manager           |
+      | TSS L3 Fraud Trainee         | Link to a new Case | Watch List Manager Fraud     |
+      | TSS L3 Supervisor            | Link to a new Case | Generic                      |
+      | TSS L3 Supervisor            | Link to a new Case | Watch List Manager           |
 
   @ignore
   @22-2
@@ -558,12 +618,12 @@ Feature: 22 All Alerts Screen
   @EBE000320-625
     Examples:
       | User Role                                     | Actions           | View               |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     | Add Note          | Generic            |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Add Note          | Generic            |
-      | WLM Real-Time L1 Investigator 4-eyes Required | Add Note          | Generic            |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     | Add Note          | Watch List Manager |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Add Note          | Watch List Manager |
-      | WLM Real-Time L1 Investigator 4-eyes Required | Add Note          | Watch List Manager |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Attach new Note   | Generic            |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Attach new Note   | Generic            |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Attach new Note   | Generic            |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Attach new Note   | Watch List Manager |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Attach new Note   | Watch List Manager |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Attach new Note   | Watch List Manager |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | Send Email        | Generic            |
       | WLM Real-Time L1 Investigator (4-eyes OFF)    | Send Email        | Generic            |
       | WLM Real-Time L1 Investigator 4-eyes Required | Send Email        | Generic            |
@@ -1751,3 +1811,91 @@ Feature: 22 All Alerts Screen
       | TSS L3 Fraud Investigator no group    | qa_wf l3_sanction_trainee      | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Mixed-match-NO-4-PZ |
       | TSS L3 Fraud Trainee no group         | qa_wf l3_sanction_investigator | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Mixed-match-NO-3-PZ |
       | TSS L3 Fraud Trainee no group         | qa_wf l3_sanction_trainee      | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Mixed-match-NO-3-PZ |
+
+  @ignore
+  @22-34
+  @P3
+  @Permissions
+  @Screens
+  @Visibility
+  @Positive
+  @TssLevel1
+  @TssLevel2
+  @TssLevel3
+  @MassActionAssign
+  @MassActionCreateNewTask
+  @MassActionAttachNewNote
+  @AllAlertsScreenWLM
+  @AllAlertsScreenGeneric
+  Scenario Outline: 22-34 Verify that a user with the <User Role> role can see the <Action> mass action button on the All Alerts screen (<View> view)
+    When I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "<View>"
+    Then I assert that I see the "<Action>" button in the Matching Alerts section on the All Alerts screen
+    And I am on Main Menu
+    And I log out
+
+  @EBE000320-3260
+    Examples:
+      | User Role                    | Action          | View                         |
+      | TSS L1 Investigator          | Attach new Note | Generic                      |
+      | TSS L1 Investigator          | Attach new Note | Watch List Manager           |
+      | TSS L1 Trainee               | Attach new Note | Generic                      |
+      | TSS L1 Trainee               | Attach new Note | Watch List Manager           |
+      | TSS L2 Investigator          | Attach new Note | Generic                      |
+      | TSS L2 Investigator          | Attach new Note | Watch List Manager           |
+      | TSS L2 Trainee               | Attach new Note | Generic                      |
+      | TSS L2 Trainee               | Attach new Note | Watch List Manager           |
+      | TSS L3 Sanction Investigator | Attach new Note | Generic                      |
+      | TSS L3 Sanction Investigator | Attach new Note | Watch List Manager           |
+      | TSS L3 Sanction Investigator | Attach new Note | Watch List Manager Sanctions |
+      | TSS L3 Sanction Trainee      | Attach new Note | Generic                      |
+      | TSS L3 Sanction Trainee      | Attach new Note | Watch List Manager           |
+      | TSS L3 Sanction Trainee      | Attach new Note | Watch List Manager Sanctions |
+      | TSS L3 Fraud Investigator    | Attach new Note | Generic                      |
+      | TSS L3 Fraud Investigator    | Attach new Note | Watch List Manager           |
+      | TSS L3 Fraud Investigator    | Attach new Note | Watch List Manager Fraud     |
+      | TSS L3 Fraud Trainee         | Attach new Note | Generic                      |
+      | TSS L3 Fraud Trainee         | Attach new Note | Watch List Manager           |
+      | TSS L3 Fraud Trainee         | Attach new Note | Watch List Manager Fraud     |
+
+      | TSS L2 Investigator          | Create new Task | Generic                      |
+      | TSS L2 Investigator          | Create new Task | Watch List Manager           |
+      | TSS L2 Trainee               | Create new Task | Generic                      |
+      | TSS L2 Trainee               | Create new Task | Watch List Manager           |
+      | TSS L2 Supervisor            | Create new Task | Generic                      |
+      | TSS L2 Supervisor            | Create new Task | Watch List Manager           |
+      | TSS L3 Sanction Investigator | Create new Task | Generic                      |
+      | TSS L3 Sanction Investigator | Create new Task | Watch List Manager           |
+      | TSS L3 Sanction Investigator | Create new Task | Watch List Manager Sanctions |
+      | TSS L3 Sanction Trainee      | Create new Task | Generic                      |
+      | TSS L3 Sanction Trainee      | Create new Task | Watch List Manager           |
+      | TSS L3 Sanction Trainee      | Create new Task | Watch List Manager Sanctions |
+      | TSS L3 Fraud Investigator    | Create new Task | Generic                      |
+      | TSS L3 Fraud Investigator    | Create new Task | Watch List Manager           |
+      | TSS L3 Fraud Investigator    | Create new Task | Watch List Manager Fraud     |
+      | TSS L3 Fraud Trainee         | Create new Task | Generic                      |
+      | TSS L3 Fraud Trainee         | Create new Task | Watch List Manager           |
+      | TSS L3 Fraud Trainee         | Create new Task | Watch List Manager Fraud     |
+      | TSS L3 Supervisor            | Create new Task | Generic                      |
+      | TSS L3 Supervisor            | Create new Task | Watch List Manager           |
+
+      | TSS L1 Supervisor            | Assign          | Generic                      |
+      | TSS L1 Supervisor            | Assign          | Watch List Manager           |
+      | TSS L2 Supervisor            | Assign          | Generic                      |
+      | TSS L2 Supervisor            | Assign          | Watch List Manager           |
+      | TSS L3 Sanction Investigator | Assign          | Generic                      |
+      | TSS L3 Sanction Investigator | Assign          | Watch List Manager           |
+      | TSS L3 Sanction Investigator | Assign          | Watch List Manager Sanctions |
+      | TSS L3 Sanction Trainee      | Assign          | Generic                      |
+      | TSS L3 Sanction Trainee      | Assign          | Watch List Manager           |
+      | TSS L3 Sanction Trainee      | Assign          | Watch List Manager Sanctions |
+      | TSS L3 Fraud Investigator    | Assign          | Generic                      |
+      | TSS L3 Fraud Investigator    | Assign          | Watch List Manager           |
+      | TSS L3 Fraud Investigator    | Assign          | Watch List Manager Fraud     |
+      | TSS L3 Fraud Trainee         | Assign          | Generic                      |
+      | TSS L3 Fraud Trainee         | Assign          | Watch List Manager           |
+      | TSS L3 Fraud Trainee         | Assign          | Watch List Manager Fraud     |
+      | TSS L3 Supervisor            | Assign          | Generic                      |
+      | TSS L3 Supervisor            | Assign          | Watch List Manager           |
