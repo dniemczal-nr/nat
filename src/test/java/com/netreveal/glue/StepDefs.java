@@ -5625,4 +5625,14 @@ public class StepDefs {
         }
         sa.assertAll();
     }
+
+    @Then("^I assert that none of the comments contain \"(.*)\" on WLM SEPA RT Alert Details screen$")
+    public void iAssertThatNoneOfTheCommentsContainOnWLMSEPARTAlertDetailsScreen(String comment) {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        SoftAssert sa = new SoftAssert();
+        for(String actualComment: alertDetailsWlmSepaPage.getCommentsFromAuditLogEntries()) {
+            sa.assertFalse(actualComment.contains(comment));
+        };
+        sa.assertAll();
+    }
 }

@@ -247,7 +247,7 @@ Feature: 29 Match Exclusion
   @ignore
   @CFTMRegression
   @Positive
-  Scenario: 29-6 Verify that match exclusion works on SWIFT message with Multi-Value Inputs - field 59F
+  Scenario: 29-6 Verify that match exclusion works on SWIFT message with Multi-Value Inputs - field 59F
     Given I open NetReveal Environment
     When I log into NetReveal as "admin"
     And I am on Main Menu
