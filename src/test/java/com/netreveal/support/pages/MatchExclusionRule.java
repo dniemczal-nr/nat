@@ -50,6 +50,7 @@ public class MatchExclusionRule {
                 break;
             case "Save action":
                 saveAction = value;
+                break;
             default:
                 break;
         }

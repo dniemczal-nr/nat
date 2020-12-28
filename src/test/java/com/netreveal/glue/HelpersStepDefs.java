@@ -10,10 +10,11 @@ import com.netreveal.pages.menuItems.administration.UserListPage;
 import com.netreveal.pages.menuItems.myWork.CreateCasePage;
 import com.netreveal.pages.menuItems.watchlistManager.MatchExclusionRulesPage;
 import com.netreveal.pages.userPages.UserDetailsPage;
-import com.netreveal.support.*;
+import com.netreveal.support.QueriesForDataCreation;
+import com.netreveal.support.SimpleSupport;
+import com.netreveal.support.Utils;
+import com.netreveal.support.Waits;
 import cucumber.api.DataTable;
-import cucumber.api.PendingException;
-import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -29,7 +30,6 @@ import java.sql.SQLException;
 import java.util.List;
 
 import static com.google.common.truth.Truth.assertThat;
-import static com.netreveal.support.ScenarioDataContainer.Property.meRuleSetName;
 
 public class HelpersStepDefs extends BasePage<HelpersStepDefs> {
     public Utils utils = new Utils();

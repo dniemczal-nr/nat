@@ -5620,19 +5620,19 @@ public class StepDefs {
         recordedMatchExclusionsPage = RecordedMatchExclusionsPage.initRecordedMatchExclusionsPage();
         List<String> columnValues = recordedMatchExclusionsPage.getValuesFromColumn(columnName);
         SoftAssert sa = new SoftAssert();
-        for(String actualValue: columnValues) {
+        for (String actualValue: columnValues) {
             sa.assertTrue(actualValue.matches(expectedMatch));
         }
         sa.assertAll();
     }
 
     @Then("^I assert that none of the comments contain \"(.*)\" on WLM SEPA RT Alert Details screen$")
-    public void iAssertThatNoneOfTheCommentsContainOnWLMSEPARTAlertDetailsScreen(String comment) {
+    public void iAssertThatNoneOfTheCommentsContainOnWlmSepaRtAlertDetailsScreen(String comment) {
         alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
         SoftAssert sa = new SoftAssert();
-        for(String actualComment: alertDetailsWlmSepaPage.getCommentsFromAuditLogEntries()) {
+        for (String actualComment: alertDetailsWlmSepaPage.getCommentsFromAuditLogEntries()) {
             sa.assertFalse(actualComment.contains(comment));
-        };
+        }
         sa.assertAll();
     }
 }
