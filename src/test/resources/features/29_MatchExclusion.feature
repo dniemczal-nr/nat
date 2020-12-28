@@ -413,6 +413,7 @@ Feature: 29 Match Exclusion
     @ignore
     @CFTMRegression
     @Positive
+    @EBE000320-3244
   Scenario Outline: 29-9 Verify that Recorded Match Exclusions is populated with correct data (with Alert ID)
     Given I open NetReveal Environment
     When I log into NetReveal as "admin"
