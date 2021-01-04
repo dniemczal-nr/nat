@@ -331,7 +331,7 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
 
     public List<String> getHighlightedAllMatches() {
         maximizeSection("All Matches");
-        waits.waitForElementVisibility(allMatchesTableBody);
+        waits.waitForElementToBeClickable(allMatchesSectionMinimiseButton);
         return allMatchesTableBody.findElements(By.xpath(".//td[contains(@class, 'MATCH_DATA')]/span"))
                 .stream()
                 .map(WebElement::getText)

@@ -725,7 +725,7 @@ public class Queries {
                     + "             and lwdsc.list_index_id = li.id \n"
                     + "             and lc.check_definition_id = cd.id\n"
                     + "             and at.ID = (      SELECT ID FROM ALERTING_TRANSACTION \n"
-                    + "                                WHERE TXN_ID = '" + txnId + "'\n"
+                    + "                                WHERE TXN_ID like '%" + txnId + "'\n"
                     + "                                ORDER BY ALERT_DATE DESC \n"
                     + "                                FETCH FIRST 1 ROWS ONLY \n"
                     + "             )";

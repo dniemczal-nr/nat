@@ -3,13 +3,19 @@ package com.netreveal.glue;
 import com.google.common.base.Splitter;
 import com.google.common.reflect.TypeToken;
 import com.netreveal.pages.*;
-import com.netreveal.pages.accountPages.*;
+import com.netreveal.pages.Other.CaseAuditLogPage;
+import com.netreveal.pages.accountPages.HistoricalAccountSummaryPage;
 import com.netreveal.pages.alertDetailsPages.*;
 import com.netreveal.pages.caseDetailsPages.CaseDetailsAmlPage;
 import com.netreveal.pages.caseDetailsPages.CaseDetailsPage;
-import com.netreveal.pages.customerPages.*;
-import com.netreveal.pages.historicalAlertPages.*;
-import com.netreveal.pages.historicalCasePages.*;
+import com.netreveal.pages.customerPages.HistoricalCorporateCustomerSummaryPage;
+import com.netreveal.pages.customerPages.HistoricalPersonalCustomerSummaryPage;
+import com.netreveal.pages.historicalAlertPages.HistoricalAmlAlertDetailsPage;
+import com.netreveal.pages.historicalAlertPages.HistoricalAmlAlertEntitiesPage;
+import com.netreveal.pages.historicalAlertPages.HistoricalAmlAlertSubjectsPage;
+import com.netreveal.pages.historicalCasePages.HistoricalAmlCaseDetailsPage;
+import com.netreveal.pages.historicalCasePages.HistoricalAmlCaseEntitiesPage;
+import com.netreveal.pages.historicalCasePages.HistoricalAmlCaseSubjectsPage;
 import com.netreveal.pages.menuItems.administration.*;
 import com.netreveal.pages.menuItems.backOffice.AccountsPage;
 import com.netreveal.pages.menuItems.backOffice.CounterpartiesPage;
@@ -25,7 +31,6 @@ import com.netreveal.pages.menuItems.scenarioManagerAmlSuspiciousActivity.AmlSce
 import com.netreveal.pages.menuItems.scenarioManagerAmlSuspiciousActivity.SharedListManagementPage;
 import com.netreveal.pages.menuItems.servicesManager.SendTestMessagePage;
 import com.netreveal.pages.menuItems.watchlistManager.*;
-import com.netreveal.pages.Other.CaseAuditLogPage;
 import com.netreveal.pages.userPages.UserDetailsPage;
 import com.netreveal.pages.userPages.UserGroupDetailsPage;
 import com.netreveal.pages.userPages.UserRoleDetailsPage;
@@ -782,8 +787,8 @@ public class StepDefs {
         assertThat(myActiveAlertsPage.getActualViewName()).containsMatch(viewName);
     }
 
-    @Then("^I assert that I don't see \"(.*)\" button in Matching Alerts section on \"(.*)\" view on My Alerts screen$")
-    public void iAssertThatIDontSeeButtonInMatchingAlertsSectionOnViewOnMyAlertsScreen(String actionButton) {
+    @Then("^I assert that I don't see \"(.*)\" button in My Alerts section on My Alerts screen$")
+    public void iAssertThatIDontSeeButtonInMyAlertsSectionOnMyAlertsScreen(String actionButton) {
         myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
         assertThat(myActiveAlertsPage.checkIfElementIsPresent(actionButton)).isFalse();
     }
@@ -5312,8 +5317,8 @@ public class StepDefs {
     }
 
     @Then("^I assert that the \"(.*)\" value is correct on the Historical Personal Customer Summary screen$")
-    public void iAssertThatTheValueIsCorrectOnTheHistoricalPersonalCustomerSummaryScreen(String value) throws Exception
-    {
+    public void iAssertThatTheValueIsCorrectOnTheHistoricalPersonalCustomerSummaryScreen(String value)
+            throws Exception {
         historicalPersonalCustomerSummaryPage = HistoricalPersonalCustomerSummaryPage
                 .initHistoricalPersonalCustomerSummaryPage();
         assertThat(historicalPersonalCustomerSummaryPage.isStoredValueEqualToActualValue(value)).isTrue();
@@ -5328,8 +5333,8 @@ public class StepDefs {
     }
 
     @Then("^I assert that the \"(.*)\" value is correct on the Historical Corporate Customer Summary screen$")
-    public void iAssertThatTheValueIsCorrectOnTheHistoricalCorporateCustomerSummaryScreen(String value) throws Exception
-    {
+    public void iAssertThatTheValueIsCorrectOnTheHistoricalCorporateCustomerSummaryScreen(String value)
+            throws Exception {
         historicalCorporateCustomerSummaryPage = HistoricalCorporateCustomerSummaryPage
                 .initHistoricalCorporateCustomerSummaryPage();
         assertThat(historicalCorporateCustomerSummaryPage.isStoredValueEqualToActualValue(value)).isTrue();
@@ -5586,5 +5591,23 @@ public class StepDefs {
             List<String> expectedHighlightedValues) {
         assertThat(singleLookupPage.getHighlightedValuesFromContentColumn()).containsExactlyElementsIn(
                 expectedHighlightedValues);
+    }
+
+    @Then("^I assert that I see following actions on EIM Audit Log screen:$")
+    public void iAssertThatISeeFollowingActionsOnEimAuditLogScreen(DataTable dataTable) {
+        eimAuditLogSearchPage = EimAuditLogSearchPage.initPage();
+        assertThat(eimAuditLogSearchPage.getActions()).containsAllIn(dataTable.asList(String.class));
+    }
+
+    @Then("^I assert that I see the \"(.*)\" button in the Matching Alerts section on the All Alerts screen$")
+    public void iAssertThatISeeTheButtonInTheMatchingAlertsSectionOnTheAllAlertsScreen(String actionButton) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.checkIfElementIsPresentInMatchingAlertsSection(actionButton)).isTrue();
+    }
+
+    @Then("^I assert that I see the \"(.*)\" button in the My Alerts section on the My Alerts screen$")
+    public void iAssertThatISeeTheButtonInTheMyAlertsSectionOnTheMyAlertsScreen(String actionButton) {
+        myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
+        assertThat(myActiveAlertsPage.checkIfElementIsPresent(actionButton)).isTrue();
     }
 }

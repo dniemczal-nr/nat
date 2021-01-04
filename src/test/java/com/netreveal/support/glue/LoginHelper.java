@@ -310,8 +310,7 @@ public class LoginHelper {
                 loginPage.loginToNetReveal("qa_l3_trainee_fi");
                 break;
             case "wlm reporting gb group":
-                loginPage.loginToNetReveal(Config.getUserDataWlmReportingGbUsername(),
-                        Config.getUserDataWlmReportingGbPassword(), 3);
+                loginPage.loginToNetReveal(Config.getUserDataWlmReportingGbUsername());
                 break;
             case "wlm reporting administration nordea group":
                 loginPage.loginToNetReveal(Config.getUserDataWlmReportingAdministrationNordeaGroupUsername(),

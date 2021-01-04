@@ -36,6 +36,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//input[@name = 'AT_MESSAGE_IDENTIFIER']")
     private WebElement messageIdTextBoxWlm;
 
+    @FindBy(xpath = "//input[contains(@id, 'MessageIDSearch')]")
+    private WebElement messageIdFilterTextBox;
+
     @FindBy(xpath = "//a[contains(@id, 'SupplementaryAttr')]")
     private WebElement supplementaryAttributesLabel;
 
@@ -97,7 +100,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     private WebElement linkToTheCurrentCaseButton;
 
     @FindBy(xpath = "//span[contains(@id,'EIM__AlertsList_AddNote_Popup')]")
-    private WebElement addNoteButton;
+    private WebElement attachNewNoteButton;
 
     @FindBy(xpath = "//span[contains(@id,'EIM_MyAlert_Email')]")
     private WebElement sendEmailButton;
@@ -194,6 +197,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         return utils.isElementPresent(By.xpath("//tr[1]/td[contains(@class, 'ALERT_IDENTIFIER')]/a"));
     }
 
+    /**
+     * Fills all alerts search fields.
+     * @param allAlerts data class for all alerts search fields
+     */
     public void fillAllAlertsFields(AllAlerts allAlerts) {
         openSupplementaryAttributesSection();
         openLinkedToSection();
@@ -208,6 +215,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         if (utils.isElementPresent(dataSourceDropDownWlm)) {
             utils.selectElementByVisibleText(dataSourceDropDownWlm, allAlerts.getDataSource());
             utils.fillTextField(messageIdTextBoxWlm, allAlerts.getMessageId());
+            utils.fillTextField(messageIdFilterTextBox, allAlerts.getMessageIdFilter());
             utils.selectElementByVisibleText(detectionChecksDropdown, allAlerts.getDetectionCheck());
         }
         if (!allAlerts.getCheckReason().equals("")) {
@@ -285,8 +293,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             case "Link to the current Case":
                 isPresent = utils.isElementPresent(linkToTheCurrentCaseButton);
                 break;
-            case "Add Note":
-                isPresent = utils.isElementPresent(addNoteButton);
+            case "Attach new Note":
+                isPresent = utils.isElementPresent(attachNewNoteButton);
                 break;
             case "Send Email":
                 isPresent = utils.isElementPresent(sendEmailButton);
@@ -296,6 +304,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 break;
             case "Create new Task":
                 isPresent = utils.isElementPresent(createNewTaskButton);
+                break;
+            case "Assign":
+                isPresent = utils.isElementPresent(assignButton);
                 break;
             default:
                 System.out.println("Available actions: Link to a new Case, Link to an existing Case, "
@@ -320,8 +331,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             case "Link to the current Case":
                 waits.waitForElementToBeClickableAndClick(linkToTheCurrentCaseButton);
                 break;
-            case "Add Note":
-                waits.waitForElementToBeClickableAndClick(addNoteButton);
+            case "Attach new Note":
+                waits.waitForElementToBeClickableAndClick(attachNewNoteButton);
                 break;
             case "Send Email":
                 waits.waitForElementToBeClickableAndClick(sendEmailButton);
