@@ -788,8 +788,8 @@ public class StepDefs {
         assertThat(myActiveAlertsPage.getActualViewName()).containsMatch(viewName);
     }
 
-    @Then("^I assert that I don't see \"(.*)\" button in Matching Alerts section on \"(.*)\" view on My Alerts screen$")
-    public void iAssertThatIDontSeeButtonInMatchingAlertsSectionOnViewOnMyAlertsScreen(String actionButton) {
+    @Then("^I assert that I don't see \"(.*)\" button in My Alerts section on My Alerts screen$")
+    public void iAssertThatIDontSeeButtonInMyAlertsSectionOnMyAlertsScreen(String actionButton) {
         myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
         assertThat(myActiveAlertsPage.checkIfElementIsPresent(actionButton)).isFalse();
     }
@@ -5630,5 +5630,17 @@ public class StepDefs {
     public void iAssertThatNoneOfTheCommentsContainOnWlmSepaRtAlertDetailsScreen(String comment) {
         alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
         assertThat(alertDetailsWlmSepaPage.getCommentsFromAuditLogEntries()).doesNotContain(comment);
+    }
+
+    @Then("^I assert that I see the \"(.*)\" button in the Matching Alerts section on the All Alerts screen$")
+    public void iAssertThatISeeTheButtonInTheMatchingAlertsSectionOnTheAllAlertsScreen(String actionButton) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.checkIfElementIsPresentInMatchingAlertsSection(actionButton)).isTrue();
+    }
+
+    @Then("^I assert that I see the \"(.*)\" button in the My Alerts section on the My Alerts screen$")
+    public void iAssertThatISeeTheButtonInTheMyAlertsSectionOnTheMyAlertsScreen(String actionButton) {
+        myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
+        assertThat(myActiveAlertsPage.checkIfElementIsPresent(actionButton)).isTrue();
     }
 }
