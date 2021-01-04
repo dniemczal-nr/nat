@@ -5615,8 +5615,8 @@ public class StepDefs {
         assertThat(recordedMatchExclusionsPage.getCommonRecordedMatchExclusionRows(expected)).containsAllIn(expected);
     }
 
-    @Then("^I assert that \"(.*)\" column is contains \"(.*)\" on Recorded Match Exclusions screen$")
-    public void iAssertThatColumnIsContainsOnRecordedMatchExclusionsScreen(String columnName, String expectedMatch) {
+    @Then("^I assert that \"(.*)\" column contains \"(.*)\" on Recorded Match Exclusions screen$")
+    public void iAssertThatColumnContainsOnRecordedMatchExclusionsScreen(String columnName, String expectedMatch) {
         recordedMatchExclusionsPage = RecordedMatchExclusionsPage.initRecordedMatchExclusionsPage();
         List<String> columnValues = recordedMatchExclusionsPage.getValuesFromColumn(columnName);
         SoftAssert sa = new SoftAssert();
@@ -5629,10 +5629,6 @@ public class StepDefs {
     @Then("^I assert that none of the comments contain \"(.*)\" on WLM SEPA RT Alert Details screen$")
     public void iAssertThatNoneOfTheCommentsContainOnWlmSepaRtAlertDetailsScreen(String comment) {
         alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
-        SoftAssert sa = new SoftAssert();
-        for (String actualComment: alertDetailsWlmSepaPage.getCommentsFromAuditLogEntries()) {
-            sa.assertFalse(actualComment.contains(comment));
-        }
-        sa.assertAll();
+        assertThat(alertDetailsWlmSepaPage.getCommentsFromAuditLogEntries()).doesNotContain(comment);
     }
 }

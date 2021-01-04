@@ -425,7 +425,7 @@ Feature: 29 Match Exclusion
     Then I assert that I see following data on Recorded Match Exclusions screen:
       | Exclusion Text   | List Entity ID   |
       | <Exclusion Text> | <List Entity ID> |
-    And I assert that "Alert ID" column is contains "<Match pattern>" on Recorded Match Exclusions screen
+    And I assert that "Alert ID" column contains "<Match pattern>" on Recorded Match Exclusions screen
 
     Examples:
       | Exclusion Text  | List Entity ID | Match pattern |
