@@ -1,7 +1,6 @@
 #mvn clean verify -Dtags="@DisclosureHelper" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 # Feature file to create match exclusion rules
 
-
 Feature: Match exclusion rules helper
 
   Scenario Outline: Create match exclusion set and add rule
@@ -25,6 +24,8 @@ Feature: Match exclusion rules helper
       | Watchlist Expression | <Watchlist Expression> |
       | Data Source          | <Data Source>          |
       | Data Source Field    | <Data Source Field>    |
+    And I am on Main Menu
+    And I log out
 
     Examples:
       | ME set name             | Org unit | Domain                 | ME rule name          | Match Exclusion Term | List        | Data Source | Data Source Field | List Index                    | List Entity ID | Watchlist Expression |
@@ -44,6 +45,8 @@ Feature: Match exclusion rules helper
       | List Index           | <List Index>           |
       | List Entity ID       | <List Entity ID>       |
       | Watchlist Expression | <Watchlist Expression> |
+    And I am on Main Menu
+    And I log out
 
     Examples:
       | ME rule set name        | ME rule name          | Match Exclusion Term | List        | List Index                    | List Entity ID | Watchlist Expression |
@@ -55,10 +58,12 @@ Feature: Match exclusion rules helper
     When I log into NetReveal as "admin"
     And I open menu item: "Watchlist Manager->Match Exclusion->Match Exclusion Rules"
     And I open match exclusion rule set with name "<ME rule set name>" on Match Exclusion Rules screen
-    And I open match exclusion rule with name "<Rule name>" on on Match Exclusion Rules screen
+    And I open match exclusion rule with name "<Rule name>" on Match Exclusion Rules screen
     Then I edit rule in match exclusion rule set on Match Exclusion Rules screen:
       | field       | value         |
       | Save action | <Save action> |
+    And I am on Main Menu
+    And I log out
 
     Examples:
       | ME rule set name        | Rule name             | Save action                 |

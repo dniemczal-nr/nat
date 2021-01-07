@@ -426,6 +426,8 @@ Feature: 29 Match Exclusion
       | Exclusion Text   | List Entity ID   |
       | <Exclusion Text> | <List Entity ID> |
     And I assert that "Alert ID" column contains "<Match pattern>" on Recorded Match Exclusions screen
+    And I am on Main Menu
+    And I log out
 
     Examples:
       | Exclusion Text  | List Entity ID | Match pattern |

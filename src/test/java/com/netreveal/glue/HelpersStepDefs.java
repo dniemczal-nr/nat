@@ -287,8 +287,8 @@ public class HelpersStepDefs extends BasePage<HelpersStepDefs> {
         matchExclusionRulesPage.createNewRule(simpleSupport.getMatchExclusionRule());
     }
 
-    @When("^I open match exclusion rule with name \"(.*)\" on on Match Exclusion Rules screen$")
-    public void iOpenMatchExclusionRuleWithNameOnOnMatchExclusionRulesScreen(String ruleName) {
+    @When("^I open match exclusion rule with name \"(.*)\" on Match Exclusion Rules screen$")
+    public void iOpenMatchExclusionRuleWithNameOnMatchExclusionRulesScreen(String ruleName) {
         matchExclusionRulesPage = MatchExclusionRulesPage.initMatchExclusionRulesPage();
         matchExclusionRulesPage.openRuleWithName(ruleName);
     }

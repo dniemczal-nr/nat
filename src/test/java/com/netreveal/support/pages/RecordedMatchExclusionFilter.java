@@ -12,7 +12,6 @@ public class RecordedMatchExclusionFilter {
             default:
                 break;
         }
-
     }
 
     public String getExclusionText() {
