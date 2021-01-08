@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
+@NetRevealGenericPermissionsAlertPart2
 @GEN_037_LinkEmployeeToNewAlert
 @ignore
 

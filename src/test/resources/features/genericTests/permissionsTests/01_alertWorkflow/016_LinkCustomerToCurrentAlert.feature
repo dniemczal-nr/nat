@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
+@NetRevealGenericPermissionsAlertPart1
 @GEN_016_LinkCustomerToCurrentAlert
 @ignore
 
