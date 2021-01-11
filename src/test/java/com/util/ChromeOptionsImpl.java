@@ -18,21 +18,16 @@ public class ChromeOptionsImpl extends ChromeImpl {
                 + "externalFiles" + File.separator + "downloadFiles");
 
         ChromeOptions chromeOptions = super.getCapabilities();
-        chromeOptions.setExperimentalOption("useAutomationExtension", false);
         chromeOptions.addArguments("--no-sandbox");
+        chromeOptions.addArguments("--disable-dev-shm-usage");
+        chromeOptions.setExperimentalOption("useAutomationExtension", false);
         chromeOptions.addArguments("disable-infobars");
-        chromeOptions.addArguments("--allowed-ips=10.227.6.117:8080");
-        chromeOptions.addArguments("--ignore-certificate-errors");
         //chromeOptions.addArguments("force-device-scale-factor=0.5");
         //chromeOptions.addArguments("high-dpi-support=0.5");
         chromeOptions.addArguments("window-size=1920,1080");
-        chromeOptions.addArguments("--disable-dev-shm-usage");
-        chromeOptions.addArguments("--disable-extensions");
-        chromeOptions.addArguments("--disable-gpu");
-
+        chromeOptions.addArguments("--remote-debugging-port=9222");
         return chromeOptions;
     }
-
 
 
     @Override
