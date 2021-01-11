@@ -41,6 +41,7 @@ public class SimpleSupport {
     private MatchExclusionRuleSet matchExclusionRuleSet;
     private MyAlerts myAlerts;
     private MyCases myCases;
+    private RecordedMatchExclusionFilter recordedMatchExclusionFilter;
     private ReportBuilder reportBuilder;
     private StandardListRow standardListRow;
     private TransactionWorklist transactionWorklist;
@@ -65,15 +66,6 @@ public class SimpleSupport {
 
     public User getUser() {
         return user;
-    }
-
-    public void setUserWithUniqueLogin(List<Map<String, String>> list) {
-        user = new User();
-        for (Map<String, String> aList : list) {
-            String field = aList.get("field");
-            String value = aList.get("value");
-            user.setValuesWithUniqueLogin(field, value);
-        }
     }
 
     public void setUser(List<Map<String, String>> list) {
@@ -113,6 +105,15 @@ public class SimpleSupport {
                 default:
                     break;
             }
+        }
+    }
+
+    public void setUserWithUniqueLogin(List<Map<String, String>> list) {
+        user = new User();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            user.setValuesWithUniqueLogin(field, value);
         }
     }
 
@@ -497,6 +498,10 @@ public class SimpleSupport {
         }
     }
 
+    public DataSourceManagerCheck getDataSourceManagerCheck() {
+        return dataSourceManagerCheck;
+    }
+
     public void setDataSourceManagerCheck(List<Map<String, String>> list) {
         dataSourceManagerCheck = new DataSourceManagerCheck();
         for (Map<String, String> aList : list) {
@@ -506,8 +511,8 @@ public class SimpleSupport {
         }
     }
 
-    public DataSourceManagerCheck getDataSourceManagerCheck() {
-        return dataSourceManagerCheck;
+    public DataSourceManagerCheckCondition getDataSourceManagerCheckCondition() {
+        return dataSourceManagerCheckCondition;
     }
 
     public void setDataSourceManagerCheckCondition(List<Map<String, String>> list) {
@@ -519,8 +524,8 @@ public class SimpleSupport {
         }
     }
 
-    public DataSourceManagerCheckCondition getDataSourceManagerCheckCondition() {
-        return dataSourceManagerCheckCondition;
+    public CreateTask getCreateTask() {
+        return createTask;
     }
 
     public void setCreateTask(Map<String, String> map) {
@@ -528,8 +533,8 @@ public class SimpleSupport {
         map.forEach((key, value) -> createTask.setValues(key, value));
     }
 
-    public CreateTask getCreateTask() {
-        return createTask;
+    public TransactionWorklist getTransactionWorklist() {
+        return transactionWorklist;
     }
 
     public void setTransactionWorklist(List<Map<String, String>> list) {
@@ -539,10 +544,6 @@ public class SimpleSupport {
             String value = aList.get("value");
             transactionWorklist.setValues(field, value);
         }
-    }
-
-    public TransactionWorklist getTransactionWorklist() {
-        return transactionWorklist;
     }
 
     public AllHistoricalAmlAlerts getAllHistoricalAmlAlerts() {
@@ -558,6 +559,10 @@ public class SimpleSupport {
         }
     }
 
+    public ReportBuilder getReportBuilder() {
+        return reportBuilder;
+    }
+
     public void setReportBuilder(List<Map<String, String>> list) {
         reportBuilder = new ReportBuilder();
         for (Map<String, String> aList : list) {
@@ -567,7 +572,16 @@ public class SimpleSupport {
         }
     }
 
-    public ReportBuilder getReportBuilder() {
-        return reportBuilder;
+    public RecordedMatchExclusionFilter getRecordedMatchExclusionFilter() {
+        return recordedMatchExclusionFilter;
+    }
+
+    public void setRecordedMatchExclusionFilter(List<Map<String, String>> list) {
+        recordedMatchExclusionFilter = new RecordedMatchExclusionFilter();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            recordedMatchExclusionFilter.setValues(field, value);
+        }
     }
 }
