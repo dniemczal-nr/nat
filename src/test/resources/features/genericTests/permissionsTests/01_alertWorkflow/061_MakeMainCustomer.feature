@@ -2,6 +2,8 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
+@NetRevealGenericPermissionsAlert2
+@NetRevealGenericPermissionsAlert06
 @GEN_061_MakeMainCustomer
 
 Feature: Permissions - 061 - Alert - Make Main Customer

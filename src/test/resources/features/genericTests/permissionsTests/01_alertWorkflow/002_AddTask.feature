@@ -2,6 +2,8 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
+@NetRevealGenericPermissionsAlert1
+@NetRevealGenericPermissionsAlert01
 @GEN_002_AddTask
 
 Feature: Permissions - 002 - Alert - Add Task

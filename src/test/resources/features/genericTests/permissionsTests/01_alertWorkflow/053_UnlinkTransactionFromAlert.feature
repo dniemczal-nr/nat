@@ -2,6 +2,8 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
+@NetRevealGenericPermissionsAlert2
+@NetRevealGenericPermissionsAlert05
 @GEN_053_UnlinkTransactionFromAlert
 
 Feature: Permissions - 053 - Alert - Unlink Transaction from Alert

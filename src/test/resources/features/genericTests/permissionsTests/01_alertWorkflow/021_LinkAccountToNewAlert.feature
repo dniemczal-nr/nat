@@ -2,6 +2,8 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
+@NetRevealGenericPermissionsAlert1
+@NetRevealGenericPermissionsAlert02
 @GEN_021_LinkAccountToNewAlert
 
 Feature: Permissions - 021 - Alert - Link Account To New Alert

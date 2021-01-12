@@ -2,6 +2,8 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
+@NetRevealGenericPermissionsAlert1
+@NetRevealGenericPermissionsAlert01
 @GEN_007_AddNote
 
 Feature: Permissions - 007 - Alert - Add Note

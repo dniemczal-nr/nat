@@ -2,6 +2,8 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
+@NetRevealGenericPermissionsAlert1
+@NetRevealGenericPermissionsAlert03
 @GEN_028_LinkCardsToCurrentAlert
 
 Feature: Permissions - 028 - Alert - Link Card(s) To Current Alert

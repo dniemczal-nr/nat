@@ -2,6 +2,8 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
+@NetRevealGenericPermissionsAlert1
+@NetRevealGenericPermissionsAlert01
 @GEN_005_AddDocument
 
 Feature: Permissions - 005 - Alert - Add Document

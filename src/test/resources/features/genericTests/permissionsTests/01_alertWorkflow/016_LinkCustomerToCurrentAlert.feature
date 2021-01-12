@@ -2,6 +2,8 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
+@NetRevealGenericPermissionsAlert1
+@NetRevealGenericPermissionsAlert02
 @GEN_016_LinkCustomerToCurrentAlert
 
 Feature: Permissions - 016 - Alert - Link Customer To Current Alert

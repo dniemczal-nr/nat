@@ -2,6 +2,8 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
+@NetRevealGenericPermissionsAlert2
+@NetRevealGenericPermissionsAlert05
 @GEN_057_UnlinkAssociatedPartyFromAlert
 
 Feature: Permissions - 057 - Alert - Unlink Associated Party from Alert

@@ -2,6 +2,8 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
+@NetRevealGenericPermissionsAlert1
+@NetRevealGenericPermissionsAlert03
 @GEN_024_LinkAccountToCurrentAlert
 
 Feature: Permissions - 024 - Alert - Link Account To Current Alert
