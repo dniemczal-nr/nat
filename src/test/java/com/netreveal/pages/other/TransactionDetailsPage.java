@@ -2,6 +2,7 @@ package com.netreveal.pages.other;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
@@ -24,7 +25,7 @@ public class TransactionDetailsPage extends CommonNetRevealPage<TransactionDetai
     @FindBy(xpath = "//span[@class='ab-icon ab-icon-chevron-right']")
     private WebElement goToNextPage;
 
-    @FindBy(xpath = "//input[contains(@id,'AlertScore')]")
+    @FindBy(xpath = "//input[contains(@id,'Alert_Score')]")
     private WebElement scoreField;
 
     @FindBy(xpath = "//span[contains(@id,'Save')]")
@@ -80,7 +81,9 @@ public class TransactionDetailsPage extends CommonNetRevealPage<TransactionDetai
                 .build()
                 .perform();
         String path = "//img[@alt='" + option + "']";
-        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+        WebElement element = driver.findElement(By.xpath(path));
+        JavascriptExecutor executor = (JavascriptExecutor)driver;
+        executor.executeScript("arguments[0].click();", element);
     }
 
     public boolean isRememberedAlertIdPresent() {

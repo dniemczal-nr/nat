@@ -1,8 +1,11 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_115_LinkAnEmployeeToNewCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
+#No employee
+
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_115_LinkAnEmployeeToNewCase
+@ignore
 
 Feature:  Permissions - 115 - Case - Link An Employee to New Case
 

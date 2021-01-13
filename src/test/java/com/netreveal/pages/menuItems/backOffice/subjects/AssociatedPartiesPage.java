@@ -155,6 +155,7 @@ public class AssociatedPartiesPage extends CommonNetRevealPage<AssociatedParties
     public void getFirstAssociatedPartyName() {
         waits.waitForElementVisibility(firstAssociatedParty);
         scenarioDataContainer.putValue("associatedPartyName", firstAssociatedParty.getText());
+        System.out.println(firstAssociatedParty.getText());
     }
 
     public void chooseFirstAssociatedPartyCheckbox() {
