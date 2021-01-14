@@ -1,9 +1,8 @@
-#mvn clean verify -Dtags="@GEN_089_LinkCustomerToExistingCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_089_LinkCustomerToExistingCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver87.exe"
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_089_LinkCustomerToExistingCase
-@ignore
 
 Feature: Permissions - 089 - Case - Link Customer(s) To Existing Case
 

@@ -1,7 +1,7 @@
 package com.netreveal.pages;
 
-import com.netreveal.support.AllAlerts;
 import com.netreveal.support.SimpleSupport;
+import com.netreveal.support.pages.AllAlerts;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -48,19 +48,19 @@ public class EimCounterpartPage extends CommonNetRevealPage<EimCounterpartPage> 
     @FindBy(id = "EIM__AllAlerts_SupplementaryAttributes")
     private WebElement supplementaryAttributesLabel;
 
-    @FindBy(xpath = "//th[@class=\"AGE_IN_DAYS sorting ui-state-default\"]/div[@class=\"DataTables_sort_wrapper\"]")
+    @FindBy(xpath = "//th[@class='AGE_IN_DAYS sorting ui-state-default']/div[@class='DataTables_sort_wrapper']")
     private WebElement ageInDaysColumn;
 
-    @FindBy(xpath = "//a[@id=\"ToolTables_EIM_AlertsSearchResults_interactiveListTable_8\"]/span")
+    @FindBy(xpath = "//a[@id='ToolTables_EIM_AlertsSearchResults_interactiveListTable_8']/span")
     private WebElement plusMinusColumns;
 
-    @FindBy(xpath = "//a[@id=\"ToolTables_EIM_AlertsSearchResults_interactiveListTable_25\"]/input")
+    @FindBy(xpath = "//a[@id='ToolTables_EIM_AlertsSearchResults_interactiveListTable_25']/input")
     private WebElement descriptionCheckbox;
 
-    @FindBy(xpath = "//div[@class=\"DTTT_collection_background\"]")
+    @FindBy(xpath = "//div[@class='DTTT_collection_background']")
     private WebElement background;
 
-    @FindBy(xpath = "//th[@class=\"DESCRIPTION sorting ui-state-default\"]")
+    @FindBy(xpath = "//th[@class='DESCRIPTION sorting ui-state-default']")
     private WebElement descriptionLabel;
 
     public void clickSearch() {

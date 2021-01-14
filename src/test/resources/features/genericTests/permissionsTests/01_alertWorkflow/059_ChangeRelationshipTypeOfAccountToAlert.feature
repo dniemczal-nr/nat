@@ -1,10 +1,10 @@
-#mvn clean verify -Dtags="@GEN_059_ChangeRelationshipTypeOfAccountToAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_059_ChangeRelationshipTypeOfAccountToAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver87.exe"
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
-@NetRevealGenericPermissionsAlertPart2
+@NetRevealGenericPermissionsAlert2
+@NetRevealGenericPermissionsAlert05
 @GEN_059_ChangeRelationshipTypeOfAccountToAlert
-@ignore
 
 Feature: Permissions - 059 - Alert - Change relationship type of Account to Alert
 

@@ -73,6 +73,20 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
     public boolean isNewTaskPresent() {
         String path = "//td[contains(@class,'TaskDaily')]/a[contains(text(),'"
                 + scenarioDataContainer.getValue("sampleText") + "')]";
+        String chevron = "//span[@class=' cs-icon cs-icon-chevron-right']";
+        if (utils.isElementPresent(By.xpath(path))) {
+            return true;
+        } else if (utils.isElementPresent(By.xpath(chevron))) {
+            boolean next = true;
+            while (next) {
+                driver.findElement(By.xpath(chevron)).click();
+                waits.waitForElementToBeClickable(newTaskButton);
+                if (utils.isElementPresent(By.xpath(path))) {
+                    return true;
+                }
+                next = utils.isElementPresent(By.xpath(chevron));
+            }
+        }
         return utils.isElementPresent(By.xpath(path));
     }
 

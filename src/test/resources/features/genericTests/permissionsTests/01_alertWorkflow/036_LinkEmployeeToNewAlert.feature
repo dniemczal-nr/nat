@@ -1,10 +1,10 @@
-#mvn clean verify -Dtags="@GEN_036_LinkEmployeesToNewAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_036_LinkEmployeesToNewAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver87.exe"
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
-@NetRevealGenericPermissionsAlertPart2
+@NetRevealGenericPermissionsAlert2
+@NetRevealGenericPermissionsAlert04
 @GEN_036_LinkEmployeesToNewAlert
-@ignore
 
 Feature: Permissions - 036 - Alert - Link Employee(s) To New Alert
 

@@ -1,10 +1,9 @@
-#mvn clean verify -Dtags="@GEN_221_LinkAssociatedParty" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_221_LinkAssociatedParty" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver87.exe"
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAssociatedParty
 @NetRevealGenericPermissionsOther
 @GEN_221_LinkAssociatedParty
-@ignore
 
 Feature: Permissions - 221 - Associated Party - Link Associated Party
 
@@ -19,7 +18,7 @@ Feature: Permissions - 221 - Associated Party - Link Associated Party
     And I select the first available Associated Party on Associated Parties Page
     And I navigate to "Subjects" tab on Associated Party Details Page
     And I navigate to "Other Associated Parties" tab on Associated Party Details Page
-    And I link another Associated Party to Associated Party on Associated Party Details Page
+    And I link manual Associated Party to Associated Party on Associated Party Details Page
     Then I assert that remembered Associated Party is present on Associated Party Details Page
 
     Examples:

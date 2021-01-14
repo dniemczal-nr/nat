@@ -1,4 +1,4 @@
-package com.netreveal.support;
+package com.netreveal.support.pages;
 
 import org.openqa.selenium.WebElement;
 
@@ -11,7 +11,6 @@ public class User {
     private String confirmPassword;
     private String firstName;
     private String lastName;
-
 
     public String getLogin() {
         return login;
@@ -33,7 +32,7 @@ public class User {
         return lastName;
     }
 
-    void setValues(String field, String value) {
+    public void setValues(String field, String value) {
         switch (field) {
             case "Login":
                 login = value + new Date().getTime();

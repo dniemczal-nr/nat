@@ -1,7 +1,7 @@
 package com.netreveal.pages.menuItems.backOffice;
 
 import com.netreveal.pages.CommonNetRevealPage;
-import com.netreveal.support.Accounts;
+import com.netreveal.support.pages.Accounts;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
@@ -31,7 +31,7 @@ public class AccountsPage extends CommonNetRevealPage<AccountsPage> {
     @FindBy(xpath = "//span[contains(@id,'Continue')]")
     private WebElement continueButton;
 
-    @FindBy(xpath = "//input[contains(@id,'AlertScore')]")
+    @FindBy(xpath = "//input[contains(@id,'Score')]")
     private WebElement scoreField;
 
     @FindBy(xpath = "//span[contains(@id,'Save')]")

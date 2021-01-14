@@ -13,9 +13,9 @@ import com.netreveal.pages.menuItems.myWork.myTasks.DailyViewPage;
 import com.netreveal.pages.menuItems.myWork.myTasks.OverduePage;
 import com.netreveal.pages.menuItems.myWork.myTasks.WeeklyViewPage;
 import com.netreveal.support.SimpleSupport;
-import cucumber.api.DataTable;
-import cucumber.api.java.en.Then;
-import cucumber.api.java.en.When;
+import io.cucumber.datatable.DataTable;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
 
 import java.util.List;
 import java.util.Map;
@@ -58,7 +58,9 @@ public class MyWorkStepDefs {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
         simpleSupport.setCreateAlert(list);
-        createAlertPage.fillCreateAlertFirstFields(simpleSupport.getCreateAlert());
+        createAlertPage = CreateAlertPage.initCreateAlertPage();
+        createAlertPage.fillCreateAlertFirstFields(simpleSupport.getCreateAlert(), list);
+        createAlertPage.clickSave();
     }
 
     @Then("^I add the \"(.*)\" column to the result section on my alerts$")
@@ -490,6 +492,12 @@ public class MyWorkStepDefs {
     public void iAssertThatFirstNotificationIsInStatusOnInboxNotificationPage(String status) {
         inboxPage = InboxPage.initInboxPage();
         assertThat(inboxPage.isFirstNotificationCorrectStatusPresent(status)).isTrue();
+    }
+
+    @When("I make sure that there is at least one notification send to {string} on Inbox Notification Page")
+    public void iMakeSureThatThereIsAtLeastOneNotificationSendToOnInboxNotificationPage(String user) {
+        inboxPage = InboxPage.initInboxPage();
+        inboxPage.makeSureThatThereIsAtLeastOneNotification(user);
     }
 
     @When("^I create a new Daily Task if there is no Daily Task added on Daily Tasks Page$")

@@ -1,10 +1,9 @@
-#mvn clean verify -Dtags="@GEN_167_AssignMinorGroup" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_167_AssignMinorGroup" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver87.exe"
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsMinorGroup
 @NetRevealGenericPermissionsOther
 @GEN_167_AssignMinorGroup
-@ignore
 
 Feature: Permissions - 167 - Minor Groups - Assign Minor Group Single Action
 
@@ -18,11 +17,11 @@ Feature: Permissions - 167 - Minor Groups - Assign Minor Group Single Action
     And I search all Minor Groups in status "New" on All Minor Groups Page
     And I select first available Minor Group
     And I select key action type: "Assign" on Minor Groups Details Page
-    And I select group "ISP L2 Analyst" to whom the Minor Group will be assigned
-    Then I assert that Minor Group is assigned to "ISP L2 Analyst" on Minor Group Details Page
+    And I select group "<user>" to whom the Minor Group will be assigned
+    Then I assert that Minor Group is assigned to "<user>" on Minor Group Details Page
 
     Examples:
       | user                          |
-	  | ISP L2 Supervisor             |
-	  | ISP L2 Analyst                |
-	  | ISP Competence Center Manager |
+      | ISP L2 Supervisor             |
+      | ISP L2 Analyst                |
+      | ISP Competence Center Manager |

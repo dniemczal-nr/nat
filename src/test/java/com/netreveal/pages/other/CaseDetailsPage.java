@@ -63,7 +63,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//span[contains(@id,'Continue')]")
     private WebElement continueButton;
 
-    @FindBy(xpath = "//span[contains(text(),'Submit')]")
+    @FindBy(xpath = "//span[contains(@id,'AssociatedParty')][contains(text(),'Submit')]")
     private WebElement submitButton;
 
     @FindBy(xpath = "//span[contains(@id,'LinkEmployeeToCase')]/img")
@@ -260,6 +260,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "(//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a)[1]")
     private WebElement firstAssociatedParty;
 
+    @FindBy(xpath = "(//td[contains(@class,'SELECT_ASSOCIATED_PARTY')]/a)[1]")
+    private WebElement selectFirstAssociatedParty;
+
     @FindBy(xpath = "(//td[contains(@class,'CUSTOMER_NAME')]/a)[1]")
     private WebElement firstCustomerName;
 
@@ -301,6 +304,10 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'Task')]")
     private WebElement tasksSection;
+
+    @FindBy(xpath = "(//tr[contains(@id,'EIM_WorkCaseTask')]//label)[1]")
+    private WebElement firstDeleteCheckbox;
+
 
     @FindBy(xpath = "//a[contains(@title,'Select Transactions')]/span")
     private WebElement standardTransactionOption;
@@ -941,6 +948,10 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         waits.waitForElementToBeClickableAndClick(firstAssociatedParty);
     }
 
+    public void selectAssociatedParty() {
+        waits.waitForElementToBeClickableAndClick(selectFirstAssociatedParty);
+    }
+
     public void clickMainActionButtonWithOption(String option) {
         String path = "//span[contains(@id,'MainActionButton')][contains(text(),'" + option + "')]";
         waits.waitForElementToBeClickableAndClick(mainActionButton);
@@ -952,7 +963,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void getFirstSelectAssociatedPartyName() {
-        String associatedPartyName = firstAssociatedParty.getText();
+        String associatedPartyName = selectFirstAssociatedParty.getText();
         String selectedAssociatedParty = associatedPartyName.substring(7);
         scenarioDataContainer.putValue("associatedPartyName", selectedAssociatedParty);
     }

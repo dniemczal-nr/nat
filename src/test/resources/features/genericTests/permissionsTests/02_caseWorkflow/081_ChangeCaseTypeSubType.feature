@@ -1,9 +1,8 @@
-#mvn clean verify -Dtags="@GEN_081_ChangeCaseTypeSubType" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_081_ChangeCaseTypeSubType" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver87.exe"
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_081_ChangeCaseTypeSubType
-@ignore
 
 Feature: Permissions - 081 - Case - Change Case Type/Sub-Type
 

@@ -68,7 +68,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//input[contains(@id,'CustomerAssociatedParty_LastName')]")
     private WebElement associatedPartyLastNameField;
 
-    @FindBy(xpath = "//div[@class='success'][contains(text(),'Workflow action completed')]")
+    @FindBy(xpath = "//div[contains(@class,'success')][contains(text(),'Workflow action completed')]")
     private WebElement workflowActionCompletedLabel;
 
     @FindBy(xpath = "(//a[contains(@id,'Association')]/img)[1]")
@@ -116,10 +116,10 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
     private WebElement searchButton;
 
-    @FindBy(xpath = "(//td[contains(@class,\"SELECT_CUSTOMER\")])[1]/a")
+    @FindBy(xpath = "(//td[contains(@class,'SELECT_CUSTOMER')])[1]/a")
     private WebElement firstAvailableCustomer;
 
-    @FindBy(xpath = "(//td[contains(@class,\"ID\")])[1]")
+    @FindBy(xpath = "(//td[contains(@class,'ID')])[1]")
     private WebElement firstCustomerId;
 
     @FindBy(xpath = "//div[contains(@id,'interactiveListTable')]/a[contains(@id,'previous')]")
@@ -133,6 +133,9 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
 
     @FindBy(xpath = "(//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a)[1]")
     private WebElement firstAssociatedPartyName;
+
+    @FindBy(xpath = "(//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a)[1]")
+    private WebElement firstAssociatedPartyNameOnCustDetails;
 
     @FindBy(xpath = "//td[contains(@class,'UNLINK')]/a")
     private WebElement unlinkButton;
@@ -161,7 +164,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//span[contains(@id,'Continue')]")
     private WebElement continueButton;
 
-    @FindBy(xpath = "//input[contains(@id,'AlertScore')]")
+    @FindBy(xpath = "//input[contains(@id,'Score')]")
     private WebElement scoreField;
 
     @FindBy(xpath = "//span[contains(@id,'AddCase')]/img")
@@ -262,6 +265,9 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
 
     @FindBy(xpath = "//a[contains(@id,'CDDScoreContributionList')][contains(text(),'Check Name')]")
     private WebElement checkNameHeadline;
+
+    @FindBy(xpath = "//input[contains(@id,'AlertID')][contains(@id,'filterCell')]")
+    private WebElement alertIdentifierFilterCell;
 
     public void accessAssociatedInformationTab() {
         waits.waitForElementToBeClickableAndClick(associatedInformationTab);
@@ -566,8 +572,14 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     }
 
     public void selectRememberedCase() {
-        String path = "//td[contains(@class,'CASE_NAME')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("caseName") + "')]";
+        String caseName = scenarioDataContainer.getValue("caseName");
+        String path = "";
+        if (caseName.length() > 25) {
+            String displayedCaseName = caseName.substring(0, 25);
+            path = "//td[contains(@class,'CASE_NAME')]/a[contains(text(),'" + displayedCaseName + "')]";
+        } else {
+            path = "//td[contains(@class,'CASE_NAME')]/a[contains(text(),'" + caseName + "')]";
+        }
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
@@ -937,7 +949,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
                 questionText = "Unlawful Internet gambling services Risk";
                 break;
             case 62:
-                questionText = "Products or services for non-account holders Risk";
+                questionText = "Products or services for non account holders Risk";
                 break;
             case 63:
                 questionText = "CB services to institutions operating under an offshore banking license Risk";
@@ -1007,6 +1019,14 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         while (!isSortAscending) {
             waits.waitForElementToBeClickableAndClick(checkNameHeadline);
             isSortAscending = utils.isElementPresent(sortingByNameAscendingArrow);
+        }
+    }
+
+    public void searchRememberedAlertInAllAlertsTab() {
+        waits.waitForElementVisibility(alertIdentifierFilterCell);
+        alertIdentifierFilterCell.sendKeys(scenarioDataContainer.getValue("alertId"));
+        if (!utils.isElementPresent(noRecordsFound)) {
+            waits.waitForElementVisibility(firstEntityRow);
         }
     }
 }

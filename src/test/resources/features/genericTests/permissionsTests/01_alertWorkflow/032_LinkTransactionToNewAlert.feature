@@ -1,10 +1,10 @@
-#mvn clean verify -Dtags="@GEN_032_LinkTransactionToNewAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_032_LinkTransactionToNewAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver87.exe"
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
-@NetRevealGenericPermissionsAlertPart2
+@NetRevealGenericPermissionsAlert2
+@NetRevealGenericPermissionsAlert03
 @GEN_032_LinkTransactionToNewAlert
-@ignore
 
 Feature: Permissions - 032 - Alert - Link Transaction To New Alert
 

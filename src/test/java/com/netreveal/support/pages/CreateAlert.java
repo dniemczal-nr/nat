@@ -1,7 +1,8 @@
-package com.netreveal.support;
+package com.netreveal.support.pages;
 
 public class CreateAlert {
 
+    private String assignmentName = "";
     private String description = "";
     private String domainType = "";
     private String orgUnit = "";
@@ -48,6 +49,10 @@ public class CreateAlert {
         return dueDate;
     }
 
+    public String getAssignmentName() {
+        return assignmentName;
+    }
+
     public void setValues(String field, String value) {
         switch (field) {
             case "Description":
@@ -76,6 +81,9 @@ public class CreateAlert {
                 break;
             case "Due Date":
                 dueDate = value;
+                break;
+            case "Assignment":
+                assignmentName = value;
                 break;
             default:
                 break;

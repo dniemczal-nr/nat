@@ -1,9 +1,8 @@
-#mvn clean verify -Dtags="@GEN_092_LinkAccountToNewCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_092_LinkAccountToNewCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver87.exe"
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_092_LinkAccountToNewCase
-@ignore
 
 Feature: Permissions - 092 - Case - Link Account(s) To New Case
 

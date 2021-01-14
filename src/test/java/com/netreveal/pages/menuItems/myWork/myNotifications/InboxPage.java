@@ -13,6 +13,27 @@ public class InboxPage extends CommonNetRevealPage<InboxPage> {
     @FindBy(xpath = "//a[contains(@id,'MarkUnreadCurrentNotification')]")
     private WebElement markNotificationAsUnreadButton;
 
+    @FindBy(xpath = "//div[contains(text(),'no rows found')]")
+    private WebElement noRowsFoundLabel;
+
+    @FindBy(xpath = "//span[contains(@id,'SendNewNotification')]")
+    private WebElement sendNotificationButton;
+
+    @FindBy(xpath = "//input[contains(@id,'userName')]")
+    private WebElement nameField;
+
+    @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
+    private WebElement searchButton;
+
+    @FindBy(xpath = "(//td[contains(@class,'UserResults_userName')]/a)[1]")
+    private WebElement firstMatchingUser;
+
+    @FindBy(xpath = "//textarea[contains(@id,'Notification')]")
+    private WebElement notificationMessageField;
+
+    @FindBy(xpath = "//span[contains(@id,'Send')]")
+    private WebElement sendButton;
+
     public static InboxPage initInboxPage() {
         return new InboxPage().get();
     }
@@ -45,5 +66,47 @@ public class InboxPage extends CommonNetRevealPage<InboxPage> {
         String path = "//tr[contains(@id,'NotificationsInboxrow0')]/td[contains(@class,'Status')]"
                 + "[contains(text(),'" + status + "')]";
         return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void makeSureThatThereIsAtLeastOneNotification(String user) {
+        if (utils.isElementPresent(noRowsFoundLabel)) {
+            waits.waitForElementToBeClickableAndClick(sendNotificationButton);
+            selectUserToWhomNotificationWillBeSent(user);
+            fillNotificationMessage();
+            sendButton.click();
+        }
+    }
+
+    private void selectUserToWhomNotificationWillBeSent(String user) {
+        switch (user) {
+            case "admin":
+                user = "admin lastname";
+                break;
+            case "relationship_manager":
+                user = "ISP Relationship Manager";
+                break;
+            case "aml_governance":
+                user = "Governance Audit";
+                break;
+            case "aml_governance2":
+                user = "Governance2";
+                break;
+            case "group_delegate":
+                user = "delegate2";
+                break;
+            default:
+                break;
+        }
+        waits.waitForElementVisibility(nameField);
+        nameField.sendKeys("%" + user + "%");
+        waits.waitForElementToBeClickableAndClick(searchButton);
+        waits.waitForElementToBeClickableAndClick(firstMatchingUser);
+    }
+
+    private void fillNotificationMessage() {
+        waits.waitForElementVisibility(notificationMessageField);
+        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        notificationMessageField.sendKeys(uniqueText);
+        scenarioDataContainer.putValue("sampleText", uniqueText);
     }
 }

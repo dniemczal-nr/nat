@@ -12,9 +12,9 @@ import com.netreveal.pages.other.CustomerDetailsPage;
 import com.netreveal.pages.other.EmployeeDetailsPage;
 import com.netreveal.pages.other.TransactionDetailsPage;
 import com.netreveal.support.SimpleSupport;
-import cucumber.api.DataTable;
-import cucumber.api.java.en.Then;
-import cucumber.api.java.en.When;
+import io.cucumber.datatable.DataTable;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
 
 import java.util.List;
 import java.util.Map;
@@ -486,6 +486,12 @@ public class BackOfficeStepDefs {
     public void iNavigateToArrestDetailsEditingSectionOnAssociatedPartyDetailsPage(Integer number) {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
         associatedPartyDetailsPage.navigateToArrestDetailsEditingSection(number);
+    }
+
+    @When("I navigate to remembered Arrest Details editing section on Associated Party Details Page")
+    public void iNavigateToRememberedArrestDetailsEditingSectionOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.navigateToRememberedArrestDetailsEditingSection();
     }
 
     @When("^I copy Associated Information about Arrest Details on Associated Party Details Page$")
@@ -1079,6 +1085,15 @@ public class BackOfficeStepDefs {
         cardsPage.clickSave();
     }
 
+    @When("^I link Card to existing Case on Cards Page \\(Mass Action\\)$")
+    public void iLinkCardToExistingCaseOnCardsPageMassAction() {
+        cardsPage = CardsPage.initCardsPage();
+        cardsPage.clickLinkCardToExistingCaseIcon();
+        cardsPage.findCaseById("%C%");
+        cardsPage.getFirstCaseName();
+        cardsPage.selectFirstCase();
+    }
+
     @When("^I link Card to new Case on Card Details Page$")
     public void iLinkCardToNewCaseOnCardDetailsPage() {
         cardDetailsPage = CardDetailsPage.initCardDetailsPage();
@@ -1341,6 +1356,17 @@ public class BackOfficeStepDefs {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
         associatedPartyDetailsPage.clickLinkAnotherAssociatedPartyButton();
         associatedPartyDetailsPage.findAssociatedPartyByName("%A%");
+        associatedPartyDetailsPage.getFirstAvailableToSelectAssociatedPartyName();
+        associatedPartyDetailsPage.selectFirstAvailableAssociatedParty();
+    }
+
+    @When("^I link manual Associated Party to Associated Party on Associated Party Details Page$")
+    public void iLinkManualAssociatedPartyToAssociatedPartyOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.clickLinkAnotherAssociatedPartyButton();
+        associatedPartyDetailsPage.findAssociatedPartyByName("%A%");
+        associatedPartyDetailsPage.openSupplementaryAttributesSection();
+        associatedPartyDetailsPage.findAssociatedPartyBySource("Manual");
         associatedPartyDetailsPage.getFirstAvailableToSelectAssociatedPartyName();
         associatedPartyDetailsPage.selectFirstAvailableAssociatedParty();
     }
@@ -1623,5 +1649,11 @@ public class BackOfficeStepDefs {
     public void iMakeSureThatTheSortIsAscendingByNameInCDDRiskTabOnCustomerDetailsPage() {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         customerDetailsPage.makeSureThatTheSortIsAscendingByName();
+    }
+
+    @When("I search remembered Alert in All Alerts tab on Customer Details Page")
+    public void iSearchRememberedAlertInAllAlertsTabOnCustomerDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.searchRememberedAlertInAllAlertsTab();
     }
 }

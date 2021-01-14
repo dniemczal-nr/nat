@@ -1,10 +1,10 @@
-#mvn clean verify -Dtags="@GEN_050_LinkAssociatedPartiesToNewAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_050_LinkAssociatedPartiesToNewAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver87.exe"
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
-@NetRevealGenericPermissionsAlertPart2
+@NetRevealGenericPermissionsAlert2
+@NetRevealGenericPermissionsAlert05
 @GEN_050_LinkAssociatedPartiesToNewAlert
-@ignore
 
 Feature: Permissions - 050 - Alert - Link Associated Party(s) To New Alert
 

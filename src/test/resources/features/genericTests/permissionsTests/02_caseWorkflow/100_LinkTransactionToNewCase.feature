@@ -1,9 +1,8 @@
-#mvn clean verify -Dtags="@GEN_100_LinkATransactionToNewCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_100_LinkATransactionToNewCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver87.exe"
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_100_LinkATransactionToNewCase
-@ignore
 
 Feature: Permissions - 100 - Case - Link A Transaction To New Case
 

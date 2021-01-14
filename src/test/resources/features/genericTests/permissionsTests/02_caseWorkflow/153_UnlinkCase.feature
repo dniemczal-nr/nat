@@ -1,4 +1,6 @@
-#mvn clean verify -Dtags="@GEN_153_UnlinkCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_153_UnlinkCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver87.exe"
+
+  #Functionality Not working as intednded
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase

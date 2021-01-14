@@ -174,6 +174,9 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     @FindBy(xpath = "//input[contains(@name,'ASSOCIATED_PARTY_NAME')]")
     private WebElement associatedPartyNameField;
 
+    @FindBy(xpath = "//input[contains(@name,'SOURCE_SYSTEM')]")
+    private WebElement associatedPartySourceField;
+
     @FindBy(xpath = "(//td[contains(@class,'SELECT_ASSOC_PARTY')]/a)[1]")
     private WebElement firstAssociatedPartyAvailableToSelect;
 
@@ -315,6 +318,9 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     @FindBy(xpath = "//span[contains(text(),'Clear')]")
     private WebElement clearButton;
 
+    @FindBy(xpath = "//a[contains(@id,'SearchAssocParty')]/img[contains(@src,'plus')]")
+    private WebElement supplementaryAttributesSectionPlusIcon;
+
     public static AssociatedPartyDetailsPage initAssociatedPartyDetailsPage() {
         return new AssociatedPartyDetailsPage().get();
     }
@@ -325,6 +331,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     }
 
     public void clickAddItemButton() {
+        waits.waitForElementVisibility(addItemButton);
         waits.waitForElementToBeClickableAndClick(addItemButton);
     }
 
@@ -384,6 +391,13 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
+    public void navigateToRememberedArrestDetailsEditingSection() {
+        String path = "(//a[contains(@id,'EditAssociatedInformationArrestDetails')]/img | "
+                + "//div[contains(@id,'Arrest Details')]/div/a[contains(text(),'"
+                + scenarioDataContainer.getValue("valueOfChargedOffenceField") + "')])[2]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+
     public void copyArrestDetailsAssociatedInformation() {
         waits.waitForElementToBeClickableAndClick(copyButton);
     }
@@ -401,6 +415,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
 
     public void clickUpdate() {
         waits.waitForElementToBeClickableAndClick(updateButton);
+        waits.waitForElementInvisibility(By.xpath("//input[contains(@id,'AssocPartyLastName')]"));
     }
 
     public boolean isCorrectAssociatedPartyNamePresent() {
@@ -714,6 +729,13 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         searchButton.click();
     }
 
+    public void findAssociatedPartyBySource(String associatedPartySource) {
+        waits.waitForElementVisibility(associatedPartySourceField);
+        associatedPartySourceField.clear();
+        associatedPartySourceField.sendKeys(associatedPartySource);
+        searchButton.click();
+    }
+
     public void getFirstAvailableToSelectAssociatedPartyName() {
         String associatedPartyName = firstAssociatedPartyAvailableToSelect.getText();
         String selectedAssociatedParty = associatedPartyName.substring(7);
@@ -974,5 +996,11 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
 
     public void clickSearch() {
         waits.waitForElementToBeClickableAndClick(searchButton);
+    }
+
+    public void openSupplementaryAttributesSection() {
+        if (utils.isElementPresent(supplementaryAttributesSectionPlusIcon)) {
+            supplementaryAttributesSectionPlusIcon.click();
+        }
     }
 }

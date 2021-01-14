@@ -203,7 +203,7 @@ public class MinorGroupDetailsPage extends CommonNetRevealPage<MinorGroupDetails
         caseAssignToFieldInSubSearcher.sendKeys(assignment);
     }
 
-    public void linkMinorGroupIfThereIsNoMinorGroupLinked() {
+    public void linkCaseIfThereIsNoCaseLinked() {
         waits.waitForElementToBeClickableAndClick(linkAnotherCaseToThisMinorGroupButton);
         searchCaseId.clear();
         searchCaseId.sendKeys("%C%");

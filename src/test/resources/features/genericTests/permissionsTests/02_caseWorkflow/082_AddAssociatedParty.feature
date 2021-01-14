@@ -1,9 +1,8 @@
-#mvn clean verify -Dtags="@GEN_082_AddAssociatedParty" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_082_AddAssociatedParty" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver87.exe"
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_082_AddAssociatedParty
-@ignore
 
 Feature: Permissions - 082 - Case - Add Associated Party
 
@@ -20,12 +19,6 @@ Feature: Permissions - 082 - Case - Add Associated Party
     And I add personal Associated Party by clicking plus icon on Case Details Page
     Then I assert that remembered Associated Party is present on Case Details Page
     When I add personal Associated Party by clicking person icon in Subjects tab on Case Details Page
-    Then I assert that remembered Associated Party is present on Case Details Page
-    When I navigate to "Case Details" tab on Case Details Page
-    And I navigate to "Subjects" Tab in Case Details Tab on Case Details Page
-    And I add personal Associated Party by clicking person icon in Subjects tab on Case Details Page
-    And I navigate to "Subjects" tab on Case Details Page
-    And I navigate to "Other Associated Parties" Tab in Subjects Tab on Case Details Page
     Then I assert that remembered Associated Party is present on Case Details Page
 
     Examples:

@@ -7,9 +7,9 @@ import com.netreveal.pages.menuItems.groupWork.AllMinorGroupsPage;
 import com.netreveal.pages.other.CaseDetailsPage;
 import com.netreveal.pages.other.MinorGroupDetailsPage;
 import com.netreveal.support.SimpleSupport;
-import cucumber.api.DataTable;
-import cucumber.api.java.en.Then;
-import cucumber.api.java.en.When;
+import io.cucumber.datatable.DataTable;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
 
 import java.util.List;
 import java.util.Map;
@@ -25,13 +25,13 @@ public class GroupWorkStepDefs {
     private MinorGroupDetailsPage minorGroupDetailsPage;
     private SimpleSupport simpleSupport;
 
-    @When("^I assign one of alerts to me on All Alerts screen")
+    @When("^I assign one of alerts to me on All Alerts screen$")
     public void iAssignOneOfAlertsToMeOnAllAlertsScreen() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.assignToMe();
     }
 
-    @When("^I am not able to assign one of alerts to me on All Alerts screen")
+    @When("^I am not able to assign one of alerts to me on All Alerts screen$")
     public void iAmNotAbleToAssignOneOfAlertsToMeOnAllAlertsScreen() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         assertThat(allAlertsPage.isAssignToMePresent()).isFalse();
@@ -687,7 +687,9 @@ public class GroupWorkStepDefs {
     @When("^I am searching for an alert with a remembered id on All Alerts Page$")
     public void iAmSearchingForAnAlertWithARememberedIdOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.fillDateFromField("01/05/2009");
         allAlertsPage.fillAlertIdFieldWithRememberedValue();
+        allAlertsPage.clickSearch();
     }
 
     @When("^I delete first task assigned to \"(.*)\" using trash icon on Alert Details Page$")
@@ -840,7 +842,18 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.clickSearch();
         alertDetailsManualPage.getFirstEmployeeName();
         alertDetailsManualPage.selectFirstSearchedEmployee();
+    }
 
+    @When("^I link Employee with Org Unit \"(.*)\" to Alert in Employee Section on Alert Details Page$")
+    public void iLinkEmployeeWithOrgUnitToAlertInEmployeeSectionOnAlertDetailsPage(String orgUnit) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickLinkEmployeeButton();
+        alertDetailsManualPage.fillSearchEmployeeIdField("%0%");
+        alertDetailsManualPage.openOtherEmployeeAttributesSection();
+        alertDetailsManualPage.selectOrgUnit(orgUnit);
+        alertDetailsManualPage.clickSearch();
+        alertDetailsManualPage.getFirstEmployeeName();
+        alertDetailsManualPage.selectFirstSearchedEmployee();
     }
 
     @Then("^I assert that remembered Employee is present on Alert Details Page$")
@@ -1298,9 +1311,15 @@ public class GroupWorkStepDefs {
         assertThat(allAlertsPage.isLabelPresent(label)).isTrue();
     }
 
-    @When("^I link Minor Group if there is no Minor Group linked on Minor Group Details Page$")
-    public void iLinkMinorGroupIfThereIsNoMinorGroupLinkedOnMinorGroupDetailsPage() {
+    @When("^I link Case if there is no Case linked on Minor Group Details Page$")
+    public void iLinkCaseIfThereIsNoCaseLinkedOnMinorGroupDetailsPage() {
         minorGroupDetailsPage = MinorGroupDetailsPage.initMinorGroupDetailsPage();
-        minorGroupDetailsPage.linkMinorGroupIfThereIsNoMinorGroupLinked();
+        minorGroupDetailsPage.linkCaseIfThereIsNoCaseLinked();
+    }
+
+    @When("I search remembered Customer Name in Customers tab on Alert Details Page")
+    public void iSearchRememberedCustomerNameInCustomersTabOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.searchRememberedCustomerNameInCustomersTab();
     }
 }

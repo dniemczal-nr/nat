@@ -1,9 +1,8 @@
-#mvn clean verify -Dtags="@GEN_128_LinkAnAssociatedParty" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_128_LinkAnAssociatedParty" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver87.exe"
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_128_LinkAnAssociatedParty
-@ignore
 
 Feature: Permissions - 128 - Case - Link An Associated Party
 
@@ -30,6 +29,6 @@ Feature: Permissions - 128 - Case - Link An Associated Party
     Examples:
       | user                          |
 	  | ISP L2 Supervisor             |
-	  | ISP L2 Analyst                |
-	  | ISP Competence Center Manager |
-	  | ISP QA Team                   |
+#	  | ISP L2 Analyst                |
+#	  | ISP Competence Center Manager |
+#	  | ISP QA Team                   |

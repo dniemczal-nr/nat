@@ -1,9 +1,8 @@
-#mvn clean verify -Dtags="@GEN_096_LinkAccountToExistingCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_096_LinkAccountToExistingCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver87.exe"
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_096_LinkAccountToExistingCase
-@ignore
 
 Feature: Permissions - 096 - Case - Link Account(s) To Existing Case
 

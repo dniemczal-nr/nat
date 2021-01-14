@@ -1,7 +1,7 @@
 package com.netreveal.pages.menuItems.commandAndControl;
 
 import com.netreveal.pages.CommonNetRevealPage;
-import com.netreveal.support.ReportBuilder;
+import com.netreveal.support.pages.ReportBuilder;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;

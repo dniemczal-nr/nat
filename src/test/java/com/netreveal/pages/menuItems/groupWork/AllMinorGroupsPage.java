@@ -19,7 +19,7 @@ public class AllMinorGroupsPage extends CommonNetRevealPage<AllMinorGroupsPage> 
     @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
     private WebElement searchButton;
 
-    @FindBy(xpath = "(//td[contains(@class,'EIM_Name')]/a)[1]")
+    @FindBy(xpath = "(//td[contains(@class,'EIM_Name')][not(preceding-sibling::td/img[@alt='Row locked'])]/a)[1]")
     private WebElement firstAvailableMinorGroupName;
 
     @FindBy(xpath = "//input[contains(@id,'userName')]")
@@ -76,28 +76,6 @@ public class AllMinorGroupsPage extends CommonNetRevealPage<AllMinorGroupsPage> 
         waits.waitForElementToBeClickableAndClick(searchButton);
         waits.waitForElementToBeClickableAndClick(groupNameButton);
         waits.waitForElementToBeClickableAndClick(saveButton);
-    }
-
-    public boolean isCorrectAssignmentPresent(String assignment) {
-        String user;
-        switch (assignment.toLowerCase()) {
-            case "aml_officer":
-                user = "ISP AML Officer";
-                break;
-            case "aml_analyst":
-                user = "ISP AML Analyst";
-                break;
-            case "admin":
-                user = "admin lastname";
-                break;
-            default:
-                System.out.println("Action not found");
-                user = "error";
-                break;
-        }
-        String path = "//span[@class='pairRight fieldspan_EIM_CreateMinorGroupDetails_AssignedTo_1 '][contains(text(),'"
-                + user + "')]";
-        return utils.isElementPresent(By.xpath(path));
     }
 
     public boolean isAppropriateNotePresent() {

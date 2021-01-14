@@ -3,10 +3,15 @@ package com.netreveal.pages;
 import com.frameworkium.core.ui.pages.BasePage;
 import com.netreveal.support.Utils;
 import com.netreveal.support.Waits;
+import io.cucumber.datatable.DataTable;
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
+
+import java.util.*;
 
 public class MainMenuPage extends BasePage<MainMenuPage> {
 
@@ -57,7 +62,7 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
     @FindBy(css = sMainMenuButton)
     private WebElement mainMenuButton;
 
-    @FindBy(xpath = "//span[@class=\"headerMenuTitle\"]")
+    @FindBy(xpath = "//span[@class='headerMenuTitle']")
     private WebElement mainMenuHeader;
 
     protected Waits waits = new Waits();
@@ -68,12 +73,9 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
     }
 
     public void goToMainMenuSection() {
-        waits.waitForElementToBeClickable(mainMenuButton);
         new Actions(driver)
-                .moveToElement(driver.findElement(By.cssSelector(sMainMenuButton)))
-                .click()
+                .sendKeys(Keys.chord(Keys.F9))
                 .build().perform();
-        waits.waitForElementVisibility(mainMenuHeader);
     }
 
     public LoginPage clickOnLogout() {
@@ -90,26 +92,53 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
         return (CommonNetRevealPage) new CommonNetRevealPage().get();
     }
 
-    public boolean isMenuItemPresent(String menuItem) {
-        try {
-            switch (menuItem) {
-                case "Scenario Manager - AML Suspicious Activity":
-                    scenarioManagerAmlSuspiciousActivity.isEnabled();
-                    return true;
-                case "Shared List Management":
-                    scenarioManagerSharedListManagement.isEnabled();
-                    return true;
-                case "Scenario Manager":
-                    scenarioManagerScenarioManager.isEnabled();
-                    return true;
-                case "Refresh - AML Suspicious Activity":
-                    scenarioManagerRefreshAmlSuspiciousActivity.isEnabled();
-                    return true;
-                default:
-                    return false;
-            }
-        } catch (Exception e) {
+    public boolean isMenuItemPresent(String menuOption) {
+        List<String> menuPath = new ArrayList<>(Arrays.asList(menuOption.split("->")));
+        Deque<String> stack = new ArrayDeque<>(menuPath);
+        String parentText = stack.pop();
+        String lastElementXpath = "//nav//li[contains(.,\'" + parentText + "\')]";
+        By parentPath = By.xpath(lastElementXpath);
+        if (!utils.isElementPresent(parentPath)) {
             return false;
         }
+        WebElement parent = driver.findElement(parentPath);
+        return findChild(parent, stack);
+    }
+
+    private boolean findChild(WebElement currentElement, Deque<String> stack) {
+        if (stack.size() == 0) {
+            if (!utils.isElementPresent(currentElement)) {
+                return false;
+            }
+            ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", currentElement);
+            waits.waitForElementToBeClickable(currentElement);
+            return true;
+        }
+        String nextElementText = stack.pop();
+        WebElement nextElement = currentElement.findElement(By.xpath("//li[contains(.,'" + nextElementText + "')]"));
+        if (!utils.isElementPresent(nextElement)) {
+            return false;
+        }
+        utils.hoverActionForElement(currentElement, nextElement);
+        return findChild(nextElement, stack);
+    }
+
+    public boolean areMenuItemsPresent(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        for (Map<String, String> aList : list) {
+            String menuItem = aList.get("menuItem");
+            String status = aList.get("status");
+            System.out.println("checking that: " + menuItem + " is: " + status);
+            if (status.toLowerCase().equals("visible")) {
+                if (!isMenuItemPresent(menuItem)) {
+                    return false;
+                }
+            } else {
+                if (isMenuItemPresent(menuItem)) {
+                    return false;
+                }
+            }
+        }
+        return true;
     }
 }

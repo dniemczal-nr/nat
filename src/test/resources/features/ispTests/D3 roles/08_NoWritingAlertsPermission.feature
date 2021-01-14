@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@D3_08_NoWritingAlertsPermission" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@D3_08_NoWritingAlertsPermission" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver87.exe"
 
 @NetReveal
 @NetRevealIsp
@@ -47,11 +47,8 @@ Feature: D3 - 08 - No writing Alerts Permission
     When I navigate to "Content" tab on Alert Details Page
     Then I assert that File can not be add to Alert in Content tab on Alert Details Page
     Then I assert that note can not be added to Alert on Alert Details Page
-    And I navigate to "Email" Tab in Content Tab on Alert Details Page
-    Then I assert that Email can not be send in Content tab on Alert Details Page
     And I navigate to "Commentary" Tab in Content Tab on Alert Details Page
     Then I assert that note can not be added to Alert on Alert Details Page
-    Then I assert that Email can not be send in Content tab on Alert Details Page
     Then I assert that Notification can not be send in Content tab on Alert Details Page
 
     Examples:

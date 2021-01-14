@@ -1,6 +1,8 @@
 package com.netreveal.support;
 
 import com.netreveal.support.glue.LoginHelper;
+import com.netreveal.support.pages.*;
+import io.qameta.allure.Step;
 
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
@@ -229,6 +231,7 @@ public class SimpleSupport {
 
     private LoginHelper loginHelper;
 
+    @Step
     public LoginHelper getLoginHelper() {
         return new LoginHelper();
     }

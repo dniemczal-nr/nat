@@ -39,7 +39,7 @@ public class CardsPage extends CommonNetRevealPage<CardsPage> {
     @FindBy(xpath = "//span[contains(@id,'Continue')]")
     private WebElement continueButton;
 
-    @FindBy(xpath = "//input[contains(@id,'AlertScore')]")
+    @FindBy(xpath = "//input[contains(@id,'Score')]")
     private WebElement scoreField;
 
     @FindBy(xpath = "//span[contains(@id,'Save')]")
@@ -53,6 +53,15 @@ public class CardsPage extends CommonNetRevealPage<CardsPage> {
 
     @FindBy(xpath = "//textarea[contains(@name,'CASE_DESCRIPTION')]")
     private WebElement caseDescriptionField;
+
+    @FindBy(xpath = "//img[contains(@alt,'existing case')]")
+    private WebElement linkCardToExistingCaseIcon;
+
+    @FindBy(xpath = "//input[contains(@name,'CASE_IDENTIFIER')]")
+    private WebElement caseIdField;
+
+    @FindBy(xpath = "(//td[contains(@class,'SELECT_CASE')]/a)[1]")
+    private WebElement firstCaseName;
 
     public void fillSearchCardholderNameField(String name) {
         searchCardholderName.clear();
@@ -116,5 +125,26 @@ public class CardsPage extends CommonNetRevealPage<CardsPage> {
 
     public void clickSave() {
         waits.waitForElementToBeClickableAndClick(saveButton);
+    }
+
+    public void clickLinkCardToExistingCaseIcon() {
+        waits.waitForElementToBeClickableAndClick(linkCardToExistingCaseIcon);
+    }
+
+    public void findCaseById(String caseId) {
+        waits.waitForElementVisibility(caseIdField);
+        caseIdField.clear();
+        caseIdField.sendKeys(caseId);
+        searchButton.click();
+    }
+
+    public void getFirstCaseName() {
+        String caseName = firstCaseName.getText();
+        String selectedCaseName = caseName.substring(7);
+        scenarioDataContainer.putValue("caseName", selectedCaseName);
+    }
+
+    public void selectFirstCase() {
+        waits.waitForElementToBeClickableAndClick(firstCaseName);
     }
 }

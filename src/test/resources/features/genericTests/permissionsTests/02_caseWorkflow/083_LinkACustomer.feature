@@ -1,9 +1,8 @@
-#mvn clean verify -Dtags="@GEN_083_LinkACustomer" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_083_LinkACustomer" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver87.exe"
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_083_LinkACustomer
-@ignore
 
 Feature: Permissions - 083 - Case - Link a Customer
 
@@ -28,7 +27,6 @@ Feature: Permissions - 083 - Case - Link a Customer
     And I navigate to "Subjects" Tab in Case Details Tab on Case Details Page
     And I link Customer To current Case by clicking person icon in Subjects tab on Case Details Page
     And I navigate to "Subjects" tab on Case Details Page
-    And I navigate to "Customers" Tab in Subjects Tab on Case Details Page
     Then I assert that remembered Customer is present on Case Details Page
 
     Examples:

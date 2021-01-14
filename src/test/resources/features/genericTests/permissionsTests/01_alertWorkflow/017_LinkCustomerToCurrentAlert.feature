@@ -1,10 +1,10 @@
-#mvn clean verify -Dtags="@GEN_017_LinkCustomersToCurrentAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_017_LinkCustomersToCurrentAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver87.exe"
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
-@NetRevealGenericPermissionsAlertPart1
+@NetRevealGenericPermissionsAlert1
+@NetRevealGenericPermissionsAlert02
 @GEN_017_LinkCustomersToCurrentAlert
-@ignore
 
 Feature: Permissions - 017 - Alert - Link Customer(s) To Current Alert
 
@@ -25,9 +25,11 @@ Feature: Permissions - 017 - Alert - Link Customer(s) To Current Alert
     And I select first Customer checkbox on Customers Page
     And I link Customer To current Alert on Customers Page (Mass Action)
     And I navigate to "Subjects" tab on Alert Details Page
+    And I search remembered Customer Name in Customers tab on Alert Details Page
     Then I assert that remembered Customer is present on Alert Details Page
     When I select remembered Customer on Alert Details Page
     And I navigate to "Alerts" tab on Customer Details Page
+    And I search remembered Alert in All Alerts tab on Customer Details Page
     Then I assert that Alert with remembered id is present on Customer Details Page
 
     Examples:

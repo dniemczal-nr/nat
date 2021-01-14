@@ -1,10 +1,10 @@
-#mvn clean verify -Dtags="@GEN_062_MakeMainEmployee" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_062_MakeMainEmployee" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver87.exe"
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
-@NetRevealGenericPermissionsAlertPart2
+#@NetRevealGenericPermissionsAlert2
+#@NetRevealGenericPermissionsAlert06
 @GEN_062_MakeMainEmployee
-@ignore
 
 Feature: Permissions - 062 - Alert - Make Main Employee
 

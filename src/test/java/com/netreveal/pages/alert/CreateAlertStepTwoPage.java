@@ -9,7 +9,7 @@ public class CreateAlertStepTwoPage extends CommonNetRevealPage<CreateAlertStepT
         return new CreateAlertStepTwoPage().get();
     }
 
-    @FindBy(xpath = "//input[contains(@id,'AlertScore')]")
+    @FindBy(xpath = "//input[contains(@id,'Score')]")
     private WebElement score;
 
     @FindBy(xpath = "//span[contains(@id,'Save')]")
