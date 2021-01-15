@@ -53,6 +53,9 @@ public class MatchExclusionRulesPage extends CommonNetRevealPage<MatchExclusionR
     @FindBy(xpath = "//select[contains(@id, 'DATA_SOURCE_ID')]")
     private WebElement editRuleDataSource;
 
+    @FindBy(xpath = "//select[contains(@id, 'DATA_SOURCE_FIELD_ID')]")
+    private WebElement editRuleDataSourceField;
+
     @FindBy(xpath = "//textarea[contains(@id, 'Rule_Description')]")
     private WebElement editRuleDescription;
 
@@ -92,6 +95,9 @@ public class MatchExclusionRulesPage extends CommonNetRevealPage<MatchExclusionR
     @FindBy(xpath = "//table[@id=\"SYSWLMAP_Rule_List_interactiveListTable\"]//thead//tr[@role='row']")
     private WebElement rulesTableHead;
 
+    @FindBy(xpath = "//select[contains(@id, 'SAVE_ACTION')]")
+    private WebElement saveActionField;
+
     @FindBy(xpath = "//a[@id='Save']//span[@id='Save_spanicon']")
     private WebElement saveButton;
 
@@ -103,6 +109,9 @@ public class MatchExclusionRulesPage extends CommonNetRevealPage<MatchExclusionR
 
     @FindBy(xpath = "//span[text()='Unlock']")
     private WebElement unlockButton;
+
+    @FindBy(xpath = "//input[contains(@id, 'Rule_Name_filter')]")
+    private WebElement ruleNameFilterField;
 
     public static MatchExclusionRulesPage initMatchExclusionRulesPage() {
         return new MatchExclusionRulesPage().get();
@@ -231,6 +240,8 @@ public class MatchExclusionRulesPage extends CommonNetRevealPage<MatchExclusionR
         editRuleName.sendKeys(matchExclusionRule.getName());
         editRuleDescription.sendKeys(matchExclusionRule.getDescription());
         utils.selectElementByVisibleText(editRuleDataSource, matchExclusionRule.getDataSource());
+        utils.selectElementByVisibleText(editRuleDataSourceField, matchExclusionRule.getDataSourceField());
+        utils.selectElementByVisibleText(saveActionField, matchExclusionRule.getSaveAction());
         saveButton.click();
     }
 
@@ -239,5 +250,12 @@ public class MatchExclusionRulesPage extends CommonNetRevealPage<MatchExclusionR
         waits.waitForElementVisibility(rulesTableHead);
         List<Map<String, String>> matchesTable = utils.getMapsFromTable(rulesTableBody, rulesTableHead);
         return utils.getCommonRowsFromTwoMapLists(matchesTable, expected);
+    }
+
+    public void openRuleWithName(String name) {
+        waits.waitForElementVisibility(rulesTableBody);
+        utils.fillTextField(ruleNameFilterField, name);
+        utils.waitForTableProcessingToFinish();
+        waits.waitForElementToBeClickableAndClick(By.xpath("//td[contains(@class, 'RULE_ID')]//a"));
     }
 }
