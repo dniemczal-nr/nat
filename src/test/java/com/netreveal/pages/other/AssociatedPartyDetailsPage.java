@@ -321,6 +321,15 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     @FindBy(xpath = "//a[contains(@id,'SearchAssocParty')]/img[contains(@src,'plus')]")
     private WebElement supplementaryAttributesSectionPlusIcon;
 
+    @FindBy(xpath = "//img[contains(@alt,'Refresh')]")
+    private WebElement refreshButton;
+
+    @FindBy(xpath = "(//tr[contains(@role,'row')][contains(@class,'odd')])[1]")
+    private WebElement firstEntityRow;
+
+    @FindBy(xpath = "//input[contains(@title,'Name')]")
+    private WebElement associatedPartyNameFilterCell;
+
     public static AssociatedPartyDetailsPage initAssociatedPartyDetailsPage() {
         return new AssociatedPartyDetailsPage().get();
     }
@@ -1002,5 +1011,18 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         if (utils.isElementPresent(supplementaryAttributesSectionPlusIcon)) {
             supplementaryAttributesSectionPlusIcon.click();
         }
+    }
+
+    public void searchRememberedAssociatedPartyNameUsingSubsearcher() {
+        associatedPartyNameFilterCell.clear();
+        waits.waitForElementToBeClickableAndClick(associatedPartyNameFilterCell);
+        associatedPartyNameFilterCell.sendKeys(scenarioDataContainer.getValue("associatedPartyName"));
+        refreshButton.click();
+        waits.waitForElementVisibility(firstEntityRow);
+    }
+
+    public void ifPossibleGoToThePageOfTheSearchResults(String pageNumber) {
+        String path = "//a[contains(@aria-controls,'interactiveListTable')][contains(text(),'" + pageNumber + "')]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 }

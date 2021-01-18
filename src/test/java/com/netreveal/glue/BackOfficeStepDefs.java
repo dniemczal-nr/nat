@@ -1656,4 +1656,40 @@ public class BackOfficeStepDefs {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         customerDetailsPage.searchRememberedAlertInAllAlertsTab();
     }
+
+    @When("I search remembered Alert description using subsearcher on Transaction Details Page")
+    public void iSearchRememberedAlertDescriptionUsingSubsearcherOnTransactionDetailsPage() {
+        transactionDetailsPage = TransactionDetailsPage.initTransactionDetailsPage();
+        transactionDetailsPage.searchRememberedAlertDescriptionUsingSubsearcher();
+    }
+
+    @When("I search remembered Customer ID using subsearcher on Customer Details Page")
+    public void iSearchRememberedCustomerIdUsingSubsearcherOnCustomerDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.searchRememberedCustomerIdUsingSubsearcher();
+    }
+
+    @When("I search remembered Associated Party Name using subsearcher on Customer Details Page")
+    public void iSearchRememberedAssociatedPartyNameUsingSubsearcherOnCustomerDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.searchRememberedAssociatedPartyNameUsingSubsearcher();
+    }
+
+    @When("I search remembered Associated Party Name using subsearcher on Associated Party Details Page")
+    public void iSearchRememberedAssociatedPartyNameUsingSubsearcherOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.searchRememberedAssociatedPartyNameUsingSubsearcher();
+    }
+
+    @When("I if possible go to the {string} page of the search results on Associated Party Details Page")
+    public void iIfPossibleGoToThePageOfTheSearchResultsOnAssociatedPartyDetailsPage(String pageNumber) {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.ifPossibleGoToThePageOfTheSearchResults(pageNumber);
+    }
+
+    @When("I search remembered Alert description using subsearcher on Account Details Page")
+    public void iSearchRememberedAlertDescriptionUsingSubsearcherOnAccountDetailsPage() {
+        accountDetailPage = AccountDetailsPage.initAccountDetailsPage();
+        accountDetailPage.searchRememberedAlertDescriptionUsingSubsearcher();
+    }
 }
