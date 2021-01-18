@@ -1516,6 +1516,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void searchRememberedCustomerNameInCustomersTab() {
+        customerNameFilterCell.clear();
         waits.waitForElementVisibility(customerNameFilterCell);
         customerNameFilterCell.sendKeys(scenarioDataContainer.getValue("customerName"));
     }
