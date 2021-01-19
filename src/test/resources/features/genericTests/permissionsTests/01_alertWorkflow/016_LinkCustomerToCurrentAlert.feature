@@ -34,9 +34,9 @@ Feature: Permissions - 016 - Alert - Link Customer To Current Alert
 
     Examples:
       | user                          |
-	  | ISP L1 Analyst                |
-	  | L1 Analyst - external CC      |
+#	  | ISP L1 Analyst                |
+#	  | L1 Analyst - external CC      |
 	  | ISP L1 Supervisor             |
 	  | L1 Supervisor - external CC   |
 	  | ISP Competence Center Manager |
-	  | ISP QA Team                   |
+#	  | ISP QA Team                   |
