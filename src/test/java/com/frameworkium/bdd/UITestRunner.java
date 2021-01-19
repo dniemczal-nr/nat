@@ -3,7 +3,6 @@ package com.frameworkium.bdd;
 import io.cucumber.testng.*;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.openqa.selenium.Dimension;
 import org.testng.ITestResult;
 import org.testng.annotations.*;
 
@@ -42,8 +41,6 @@ public class UITestRunner extends AbstractTestNGCucumberTests {
         this.scenarioName.set(scenarioName);
         logger.info("START {}", scenarioName);
         get().beforeTestMethod(scenarioName);
-        Dimension dimension = new Dimension(1920, 1080);
-        get().getWebDriver().manage().window().setSize(dimension);
     }
 
     @Test(dataProvider = "scenarios")
