@@ -1518,7 +1518,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public void searchRememberedCustomerNameInCustomersTab() throws InterruptedException {
         waits.waitForElementVisibility(customerNameFilterCell);
         waits.waitForElementToBeClickable(customerNameFilterCell);
-        customerNameFilterCell.submit();
+        customerNameFilterCell.click();
         customerNameFilterCell.clear();
         customerNameFilterCell.sendKeys(scenarioDataContainer.getValue("customerName"));
     }
