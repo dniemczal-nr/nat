@@ -2,14 +2,11 @@ package com.util;
 
 import com.frameworkium.core.ui.driver.drivers.ChromeImpl;
 import org.openqa.selenium.Capabilities;
-import org.openqa.selenium.Dimension;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 
 import java.io.File;
 import java.util.HashMap;
-
-import static com.frameworkium.core.ui.UITestLifecycle.get;
 
 public class ChromeOptionsImpl extends ChromeImpl {
 
@@ -35,8 +32,6 @@ public class ChromeOptionsImpl extends ChromeImpl {
 
     @Override
     public WebDriver getWebDriver(Capabilities capabilities) {
-        Dimension dimension = new Dimension(1920, 1080);
-        get().getWebDriver().manage().window().setSize(dimension);
         return super.getWebDriver(capabilities);
     }
 }
