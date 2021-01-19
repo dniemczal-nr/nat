@@ -1522,6 +1522,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         customerNameFilterCell.sendKeys(scenarioDataContainer.getValue("customerName"));
         System.out.println("RRR :" + scenarioDataContainer.getValue("customerName") + ".");
         TimeUnit.SECONDS.sleep(4);
+        String temp = customerNameFilterCell.getText();
+        System.out.println("RRR temp:" + temp + ".");
     }
 
     public void openOtherEmployeeAttributesSection() {
