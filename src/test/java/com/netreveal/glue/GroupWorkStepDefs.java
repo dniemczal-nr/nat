@@ -1318,7 +1318,7 @@ public class GroupWorkStepDefs {
     }
 
     @When("I search remembered Customer Name in Customers tab on Alert Details Page")
-    public void iSearchRememberedCustomerNameInCustomersTabOnAlertDetailsPage() {
+    public void iSearchRememberedCustomerNameInCustomersTabOnAlertDetailsPage() throws InterruptedException {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.searchRememberedCustomerNameInCustomersTab();
     }
