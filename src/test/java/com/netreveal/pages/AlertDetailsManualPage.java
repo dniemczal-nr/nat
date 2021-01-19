@@ -7,6 +7,7 @@ import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 
 import java.io.File;
+import java.util.concurrent.TimeUnit;
 
 public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManualPage> {
 
@@ -1518,6 +1519,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public void searchRememberedCustomerNameInCustomersTab() throws InterruptedException {
         waits.waitForElementVisibility(customerNameFilterCell);
         waits.waitForElementToBeClickable(customerNameFilterCell);
+        TimeUnit.SECONDS.sleep(3);
         customerNameFilterCell.clear();
         customerNameFilterCell.sendKeys(scenarioDataContainer.getValue("customerName"));
     }
