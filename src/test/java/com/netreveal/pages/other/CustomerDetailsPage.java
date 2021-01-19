@@ -1039,7 +1039,6 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         if (!utils.isElementPresent(noRecordsFound)) {
             waits.waitForElementVisibility(firstEntityRow);
         }
-        waits.waitForElementVisibility(endOfAssoPartyTable);
     }
 
     public void searchRememberedCustomerIdUsingSubsearcher() {
