@@ -1033,6 +1033,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
 
     public void searchRememberedAlertInAllAlertsTab() {
         waits.waitForElementVisibility(alertIdentifierFilterCell);
+        alertIdentifierFilterCell.clear();
         alertIdentifierFilterCell.sendKeys(scenarioDataContainer.getValue("alertId"));
         if (!utils.isElementPresent(noRecordsFound)) {
             waits.waitForElementVisibility(firstEntityRow);
