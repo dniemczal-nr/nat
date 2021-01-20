@@ -1681,10 +1681,10 @@ public class BackOfficeStepDefs {
         associatedPartyDetailsPage.searchRememberedAssociatedPartyNameUsingSubsearcher();
     }
 
-    @When("I if possible go to the {string} page of the search results on Associated Party Details Page")
-    public void iIfPossibleGoToThePageOfTheSearchResultsOnAssociatedPartyDetailsPage(String pageNumber) {
+    @When("I naviagte to the {string} page of the search results if it is possible on Associated Party Details Page")
+    public void iNavigateToThePageOfTheSearchResultsIfItIsPossibleOnAssociatedPartyDetailsPage(String pageNumber) {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
-        associatedPartyDetailsPage.ifPossibleGoToThePageOfTheSearchResults(pageNumber);
+        associatedPartyDetailsPage.navigateToThePageOfTheSearchResultsIfItIsPossible(pageNumber);
     }
 
     @When("I search remembered Alert description using subsearcher on Account Details Page")

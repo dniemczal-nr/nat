@@ -1021,7 +1021,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         waits.waitForElementVisibility(firstEntityRow);
     }
 
-    public void ifPossibleGoToThePageOfTheSearchResults(String pageNumber) {
+    public void navigateToThePageOfTheSearchResultsIfItIsPossible(String pageNumber) {
         String path = "//a[contains(@aria-controls,'interactiveListTable')][contains(text(),'" + pageNumber + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
