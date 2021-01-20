@@ -1316,15 +1316,21 @@ public class GroupWorkStepDefs {
         minorGroupDetailsPage.linkCaseIfThereIsNoCaseLinked();
     }
 
-    @When("I search remembered Customer Name in Customers tab on Alert Details Page")
-    public void iSearchRememberedCustomerNameInCustomersTabOnAlertDetailsPage() {
+    @When("I search remembered Customer Name using subsearcher in Customers tab on Alert Details Page")
+    public void iSearchRememberedCustomerNameUsingSubsearcherInCustomersTabOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.searchRememberedCustomerNameInCustomersTab();
+        alertDetailsManualPage.searchRememberedCustomerNameUsingSubsearcher();
     }
 
     @When("I search remembered Associated Party Name using subsearcher on on Alert Details Page")
     public void iSearchRememberedAssociatedPartyNameUsingSubsearcherOnOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.searchRememberedAssociatedPartyNameUsingSubsearcher();
+    }
+
+    @When("I search remembered Transaction ID using subsearcher in Transactions tab on Alert Details Page")
+    public void iSearchRememberedTransactionIdUsingSubsearcherInTransactionsTabOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.searchRememberedTransactionIdUsingSubsearcher();
     }
 }
