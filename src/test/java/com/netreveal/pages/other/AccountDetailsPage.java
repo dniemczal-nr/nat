@@ -67,6 +67,15 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
     @FindBy(xpath = "//a[contains(@class,'disabled')][contains(@id,'interactiveListTable')][contains(text(),'Next')]")
     private WebElement disabledNextPageButton;
 
+    @FindBy(xpath = "(//tr[contains(@role,'row')][contains(@class,'odd')])[1]")
+    private WebElement firstEntityRow;
+
+    @FindBy(xpath = "//input[contains(@title,'Description')]")
+    private WebElement alertDescriptionFilterCell;
+
+    @FindBy(xpath = "//img[contains(@alt,'Refresh')]")
+    private WebElement refreshButton;
+
     public void navigateToTab(String tab) {
         String path = "//a[contains(@id,'tab')][contains(text(),'" + tab + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
@@ -221,5 +230,13 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
 
     public void selectFirstCase() {
         waits.waitForElementToBeClickableAndClick(firstCaseName);
+    }
+
+    public void searchRememberedAlertDescriptionUsingSubsearcher() {
+        alertDescriptionFilterCell.clear();
+        waits.waitForElementToBeClickableAndClick(alertDescriptionFilterCell);
+        alertDescriptionFilterCell.sendKeys(scenarioDataContainer.getValue("sampleText"));
+        refreshButton.click();
+        waits.waitForElementVisibility(firstEntityRow);
     }
 }

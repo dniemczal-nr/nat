@@ -15,6 +15,7 @@ Feature: Permissions - 224 - Associated Party - Delete Associated Party
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Associated Parties"
     And I search Associated Party from "Manual" source and category "" on Associated Parties Page
+    And I naviagte to the "2" page of the search results if it is possible on Associated Party Details Page
     And I select the first available Associated Party on Associated Parties Page
     And I get Associated Party Name on Associated Party Details Page
     And I make sure there are no linked Cases on Associated Party Details Page

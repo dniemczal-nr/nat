@@ -538,7 +538,6 @@ public class GroupWorkStepDefs {
     @Then("^I assert that Associated Party is created and contains data entered during creation on Alert Details Page$")
     public void iAssertThatAssociatedPartyIsCreatedAndContainsDataEnteredDuringCreationOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        assertThat(alertDetailsManualPage.isThereSuccessLabel()).isTrue();
         assertThat(alertDetailsManualPage.isAssociatedPartyContainsDataEnteredDuringCreating()).isTrue();
     }
 
@@ -1321,5 +1320,11 @@ public class GroupWorkStepDefs {
     public void iSearchRememberedCustomerNameInCustomersTabOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.searchRememberedCustomerNameInCustomersTab();
+    }
+
+    @When("I search remembered Associated Party Name using subsearcher on on Alert Details Page")
+    public void iSearchRememberedAssociatedPartyNameUsingSubsearcherOnOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.searchRememberedAssociatedPartyNameUsingSubsearcher();
     }
 }

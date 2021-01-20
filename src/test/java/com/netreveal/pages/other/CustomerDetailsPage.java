@@ -269,6 +269,15 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//input[contains(@id,'AlertID')][contains(@id,'filterCell')]")
     private WebElement alertIdentifierFilterCell;
 
+    @FindBy(xpath = "//img[contains(@alt,'Refresh')]")
+    private WebElement refreshButton;
+
+    @FindBy(xpath = "//input[contains(@title,'ID')]")
+    private WebElement customerIdFilterCell;
+
+    @FindBy(xpath = "//input[contains(@title,'Name')]")
+    private WebElement associatedPartyNameFilterCell;
+
     public void accessAssociatedInformationTab() {
         waits.waitForElementToBeClickableAndClick(associatedInformationTab);
     }
@@ -1024,9 +1033,27 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
 
     public void searchRememberedAlertInAllAlertsTab() {
         waits.waitForElementVisibility(alertIdentifierFilterCell);
+        waits.waitForElementToBeClickable(alertIdentifierFilterCell);
+        alertIdentifierFilterCell.clear();
         alertIdentifierFilterCell.sendKeys(scenarioDataContainer.getValue("alertId"));
         if (!utils.isElementPresent(noRecordsFound)) {
             waits.waitForElementVisibility(firstEntityRow);
         }
+    }
+
+    public void searchRememberedCustomerIdUsingSubsearcher() {
+        customerIdFilterCell.clear();
+        waits.waitForElementToBeClickableAndClick(customerIdFilterCell);
+        customerIdFilterCell.sendKeys(scenarioDataContainer.getValue("customerId"));
+        refreshButton.click();
+        waits.waitForElementVisibility(firstEntityRow);
+    }
+
+    public void searchRememberedAssociatedPartyNameUsingSubsearcher() {
+        associatedPartyNameFilterCell.clear();
+        waits.waitForElementToBeClickableAndClick(associatedPartyNameFilterCell);
+        associatedPartyNameFilterCell.sendKeys(scenarioDataContainer.getValue("assoPartyName"));
+        refreshButton.click();
+        waits.waitForElementVisibility(firstEntityRow);
     }
 }
