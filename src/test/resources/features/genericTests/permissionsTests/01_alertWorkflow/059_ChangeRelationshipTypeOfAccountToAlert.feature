@@ -19,7 +19,8 @@ Feature: Permissions - 059 - Alert - Change relationship type of Account to Aler
     And I select the first not locked alert on All Alerts Page
     And I navigate to "Entities" tab on Alert Details Page
     And I navigate to "Accounts" Tab in Entities Tab on Alert Details Page
-    And I link Account if there is no Account linked in Entities Tab on Alert Details Page
+    And I link Account To current Alert in Account tab on Alert Details Page
+    And I search remembered Account ID using subsearcher in Account tab on Alert Details Page
     And I change relationship type on Alert Details Page
     Then I assert that remembered relationship type is present on Alert Details Page
 

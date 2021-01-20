@@ -1333,4 +1333,10 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.searchRememberedTransactionIdUsingSubsearcher();
     }
+
+    @When("I search remembered Account ID using subsearcher in Account tab on Alert Details Page")
+    public void iSearchRememberedAccountIdUsingSubsearcherInAccountTabOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.searchRememberedAccountIdUsingSubsearcher();
+    }
 }

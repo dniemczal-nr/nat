@@ -384,6 +384,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//input[contains(@title,'Transaction ID')]")
     private WebElement transactionIdFilterCell;
 
+    @FindBy(xpath = "//input[contains(@title,'Account ID')]")
+    private WebElement accountIdFilterCell;
+
     private String succesLabelCorrect = "CFG-20009 - Workflow action completed.";
 
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
@@ -1561,6 +1564,15 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickable(transactionIdFilterCell);
         transactionIdFilterCell.clear();
         transactionIdFilterCell.sendKeys(scenarioDataContainer.getValue("transactionId"));
+        refreshButton.click();
+        waits.waitForElementVisibility(firstEntityRow);
+    }
+
+    public void searchRememberedAccountIdUsingSubsearcher() {
+        waits.waitForElementVisibility(accountIdFilterCell);
+        waits.waitForElementToBeClickable(accountIdFilterCell);
+        accountIdFilterCell.clear();
+        accountIdFilterCell.sendKeys(scenarioDataContainer.getValue("accountId"));
         refreshButton.click();
         waits.waitForElementVisibility(firstEntityRow);
     }
