@@ -21,6 +21,7 @@ Feature: Permissions - 008 - Alert - Create Associated Party
     And I navigate to "Other Associated Parties" Tab in Subjects Tab on Alert Details Page
     And I create new Personal Associated Party in Subject tab on Alert Details Page
     And I fill required fields and save to create a new Personal Associated Party on Alert Details Page
+    And I search remembered Associated Party Name using subsearcher on on Alert Details Page
     Then I assert that Associated Party is created and contains data entered during creation on Alert Details Page
 
     Examples:
