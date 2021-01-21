@@ -1534,11 +1534,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void searchRememberedCustomerNameUsingSubsearcher() {
-        waits.waitForElementVisibility(customerNameFilterCell);
+        //waits.waitForElementVisibility(customerNameFilterCell);
         waits.waitForElementToBeClickable(customerNameFilterCell);
         customerNameFilterCell.clear();
         customerNameFilterCell.sendKeys(scenarioDataContainer.getValue("customerName"));
-        customerIdFilterCell.clear();
+        //customerIdFilterCell.clear();
     }
 
     public void openOtherEmployeeAttributesSection() {
