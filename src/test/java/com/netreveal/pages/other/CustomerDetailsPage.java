@@ -1035,6 +1035,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         //waits.waitForElementVisibility(alertIdentifierFilterCell);
         waits.waitForElementToBeClickable(alertIdentifierFilterCell);
         alertIdentifierFilterCell.clear();
+        waits.waitForElementToBeClickable(alertIdentifierFilterCell);
         alertIdentifierFilterCell.sendKeys(scenarioDataContainer.getValue("alertId"));
         if (!utils.isElementPresent(noRecordsFound)) {
             waits.waitForElementVisibility(firstEntityRow);
