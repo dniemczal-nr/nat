@@ -1536,9 +1536,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public void searchRememberedCustomerNameUsingSubsearcher() {
         waits.waitForElementVisibility(customerNameFilterCell);
         waits.waitForElementToBeClickable(customerNameFilterCell);
-        customerIdFilterCell.clear();
         customerNameFilterCell.clear();
         customerNameFilterCell.sendKeys(scenarioDataContainer.getValue("customerName"));
+        customerIdFilterCell.clear();
     }
 
     public void openOtherEmployeeAttributesSection() {
