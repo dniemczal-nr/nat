@@ -233,8 +233,9 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
     }
 
     public void searchRememberedAlertDescriptionUsingSubsearcher() {
+        waits.waitForElementVisibility(alertDescriptionFilterCell);
+        waits.waitForElementToBeClickable(alertDescriptionFilterCell);
         alertDescriptionFilterCell.clear();
-        waits.waitForElementToBeClickableAndClick(alertDescriptionFilterCell);
         alertDescriptionFilterCell.sendKeys(scenarioDataContainer.getValue("sampleText"));
         refreshButton.click();
         waits.waitForElementVisibility(firstEntityRow);
