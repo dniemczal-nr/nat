@@ -25,7 +25,7 @@ Feature: Permissions - 017 - Alert - Link Customer(s) To Current Alert
     And I select first Customer checkbox on Customers Page
     And I link Customer To current Alert on Customers Page (Mass Action)
     And I navigate to "Subjects" tab on Alert Details Page
-    And I search remembered Customer Name in Customers tab on Alert Details Page
+    And I search remembered Customer Name using subsearcher in Customers tab on Alert Details Page
     Then I assert that remembered Customer is present on Alert Details Page
     When I select remembered Customer on Alert Details Page
     And I navigate to "Alerts" tab on Customer Details Page

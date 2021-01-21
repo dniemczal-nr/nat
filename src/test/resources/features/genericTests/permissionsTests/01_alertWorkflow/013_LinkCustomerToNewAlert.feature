@@ -22,7 +22,7 @@ Feature: Permissions - 013 - Alert - Link Customer(s) To New Alert
     And I am getting Alert ID from main content on Alert Details Page
     And I navigate to "Subjects" tab on Alert Details Page
     And I navigate to "Customers" Tab in Subjects Tab on Alert Details Page
-    And I search remembered Customer Name in Customers tab on Alert Details Page
+    And I search remembered Customer Name using subsearcher in Customers tab on Alert Details Page
     And I wait for end of the processing
     Then I assert that remembered Customer is present on Alert Details Page
     When I select remembered Customer on Alert Details Page
