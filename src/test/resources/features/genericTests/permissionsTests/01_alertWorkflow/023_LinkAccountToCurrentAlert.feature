@@ -29,6 +29,7 @@ Feature: Permissions - 023 - Alert - Link Account(s) To Current Alert
     Then I assert that remembered Account is present on Alert Details Page
     When I select remembered Account on Alert Details Page
     And I navigate to "Alerts" tab on Account Details Page
+    And I search remembered Alert description using subsearcher on Account Details Page
     Then I assert that Alert with remembered id is present on Account Details Page
 
     Examples:
