@@ -35,5 +35,5 @@ Feature: Permissions - 013 - Alert - Link Customer(s) To New Alert
     Examples:
       | user                          |
 	  | ISP L1 Supervisor             |
-#	  | L1 Supervisor - external CC   |
-#	  | ISP Competence Center Manager |
+	  | L1 Supervisor - external CC   |
+	  | ISP Competence Center Manager |
