@@ -363,8 +363,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@id,'NewTask')]")
     private WebElement addTaskButton;
 
-    @FindBy(xpath = "//input[contains(@id,'CustomerName_filterCell')]")
+    @FindBy(xpath = "//input[contains(@title,'Name')]")
     private WebElement customerNameFilterCell;
+
+    @FindBy(xpath = "//input[contains(@title,'ID')]")
+    private WebElement customerIdFilterCell;
 
     @FindBy(xpath = "//a[contains(@id,'OtherEmployeeAttributes')]/img[contains(@src,'plus')]")
     private WebElement otherEmployeeAttributesSectionPlusIcon;
@@ -1533,7 +1536,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public void searchRememberedCustomerNameUsingSubsearcher() {
         waits.waitForElementVisibility(customerNameFilterCell);
         waits.waitForElementToBeClickable(customerNameFilterCell);
-        customerNameFilterCell.click();
+        customerIdFilterCell.clear();
         customerNameFilterCell.clear();
         customerNameFilterCell.sendKeys(scenarioDataContainer.getValue("customerName"));
     }
