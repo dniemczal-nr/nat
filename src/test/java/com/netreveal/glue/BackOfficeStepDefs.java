@@ -1692,4 +1692,10 @@ public class BackOfficeStepDefs {
         accountDetailPage = AccountDetailsPage.initAccountDetailsPage();
         accountDetailPage.searchRememberedAlertDescriptionUsingSubsearcher();
     }
+
+    @When("I search remembered Alert ID using subsearcher on Account Details Page")
+    public void iSearchRememberedAlertIdUsingSubsearcherOnAccountDetailsPage() {
+        accountDetailPage = AccountDetailsPage.initAccountDetailsPage();
+        accountDetailPage.searchRememberedAlertIdUsingSubsearcher();
+    }
 }

@@ -73,6 +73,9 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
     @FindBy(xpath = "//input[contains(@title,'Description')]")
     private WebElement alertDescriptionFilterCell;
 
+    @FindBy(xpath = "//input[contains(@title,'Alert Identifier')]")
+    private WebElement alertIdFilterCell;
+
     @FindBy(xpath = "//img[contains(@alt,'Refresh')]")
     private WebElement refreshButton;
 
@@ -239,5 +242,13 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
         alertDescriptionFilterCell.sendKeys(scenarioDataContainer.getValue("sampleText"));
         refreshButton.click();
         waits.waitForElementVisibility(firstEntityRow);
+    }
+
+    public void searchRememberedAlertIdUsingSubsearcher() {
+        waits.waitForElementVisibility(alertIdFilterCell);
+        waits.waitForElementToBeClickable(alertIdFilterCell);
+        alertIdFilterCell.clear();
+        alertIdFilterCell.sendKeys(scenarioDataContainer.getValue("alertId"));
+        refreshButton.click();
     }
 }
