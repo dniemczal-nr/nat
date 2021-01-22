@@ -709,7 +709,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementVisibility(newAssociatedPartyHeader);
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
         associatedPartyLastNameField.sendKeys(uniqueText);
-        scenarioDataContainer.putValue("sampleText", uniqueText);
+        scenarioDataContainer.putValue("associatedPartyName", uniqueText);
     }
 
     public void clickSubmit() {
@@ -1555,7 +1555,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementVisibility(associatedPartyNameFilterCell);
         waits.waitForElementToBeClickable(associatedPartyNameFilterCell);
         associatedPartyNameFilterCell.clear();
-        associatedPartyNameFilterCell.sendKeys(scenarioDataContainer.getValue("sampleText"));
+        associatedPartyNameFilterCell.sendKeys(scenarioDataContainer.getValue("associatedPartyName"));
         refreshButton.click();
         waits.waitForElementVisibility(firstEntityRow);
     }

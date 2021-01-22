@@ -26,9 +26,12 @@ Feature: Permissions - 048 - Alert - Link Associated Party To Current Alert
     And I am getting Alert ID from main content on Alert Details Page
     And I navigate to "Subjects" tab on Alert Details Page
     And I navigate to "Other Associated Parties" Tab in Subjects Tab on Alert Details Page
+    And I wait for end of the processing
+    And I search remembered Associated Party Name using subsearcher in Associated Party tab on Alert Details Page
     Then I assert that remembered Associated Party is present on Alert Details Page
     When I select remembered Associated Party on Alert Details Page
     And I navigate to "Alerts" tab on Associated Party Details Page
+    And I am searching for all remembered alert on Associated Party Details Page
     Then I assert that Alert with remembered id is present on Associated Party Details Page
 
     Examples:

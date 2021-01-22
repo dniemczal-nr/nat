@@ -1698,4 +1698,16 @@ public class BackOfficeStepDefs {
         accountDetailPage = AccountDetailsPage.initAccountDetailsPage();
         accountDetailPage.searchRememberedAlertIdUsingSubsearcher();
     }
+
+    @When("I am searching for all alerts on Associated Party Details Page")
+    public void iAmSearchingForAllAlertsOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.searchForAllAlerts("%A%");
+    }
+
+    @When("I am searching for all remembered alert on Associated Party Details Page")
+    public void iAmSearchingForAllRememberedAlertOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.searchForRemeberedAlert();
+    }
 }

@@ -1322,8 +1322,8 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.searchRememberedCustomerNameUsingSubsearcher();
     }
 
-    @When("I search remembered Associated Party Name using subsearcher on on Alert Details Page")
-    public void iSearchRememberedAssociatedPartyNameUsingSubsearcherOnOnAlertDetailsPage() {
+    @When("I search remembered Associated Party Name using subsearcher in Associated Party tab on Alert Details Page")
+    public void iSearchRememberedAssociatedPartyNameUsingSubsearcherInAssociatedPartyTabOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.searchRememberedAssociatedPartyNameUsingSubsearcher();
     }

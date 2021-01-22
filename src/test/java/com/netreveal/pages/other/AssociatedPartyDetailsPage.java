@@ -1025,4 +1025,20 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         String path = "//a[contains(@aria-controls,'interactiveListTable')][contains(text(),'" + pageNumber + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
+
+    public void searchForAllAlerts(String id) {
+        searchAnyAlert(id);
+    }
+
+    public void searchForRemeberedAlert() {
+        if (utils.isElementPresent(maximiseButton)) {
+            waits.waitForElementToBeClickableAndClick(maximiseButton);
+        }
+        waits.waitForElementVisibility(searchAlertId);
+        searchAlertId.clear();
+        searchAlertId.sendKeys(scenarioDataContainer.getValue("alertId"));
+        searchDataFrom.clear();
+        searchDataFrom.sendKeys("01/05/2009");
+        searchButton.click();
+    }
 }
