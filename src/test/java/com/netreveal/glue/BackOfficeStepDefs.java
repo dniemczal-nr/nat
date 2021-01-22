@@ -1708,6 +1708,12 @@ public class BackOfficeStepDefs {
     @When("I am searching for all remembered alert on Associated Party Details Page")
     public void iAmSearchingForAllRememberedAlertOnAssociatedPartyDetailsPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
-        associatedPartyDetailsPage.searchForRemeberedAlert();
+        associatedPartyDetailsPage.searchForRememberedAlert();
+    }
+
+    @When("I am searching for all remembered alert on Account Details Page")
+    public void iAmSearchingForAllRememberedAlertOnAccountDetailsPage() {
+        accountDetailPage = AccountDetailsPage.initAccountDetailsPage();
+        accountDetailPage.searchForRememberedAlert();
     }
 }

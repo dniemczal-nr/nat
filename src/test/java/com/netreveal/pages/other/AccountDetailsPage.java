@@ -79,6 +79,15 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
     @FindBy(xpath = "//img[contains(@alt,'Refresh')]")
     private WebElement refreshButton;
 
+    @FindBy(xpath = "//a[contains(@title,'Maximise')]")
+    private WebElement maximiseButton;
+
+    @FindBy(xpath = "//input[contains(@id,'AlertSubjectSearch_ID')]")
+    private WebElement searchAlertId;
+
+    @FindBy(xpath = "(//input[contains(@id,'SearchAlertCreatedBetween')])[1]")
+    private WebElement searchDataFrom;
+
     public void navigateToTab(String tab) {
         String path = "//a[contains(@id,'tab')][contains(text(),'" + tab + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
@@ -250,5 +259,17 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
         alertIdFilterCell.clear();
         alertIdFilterCell.sendKeys(scenarioDataContainer.getValue("alertId"));
         refreshButton.click();
+    }
+
+    public void searchForRememberedAlert() {
+        if (utils.isElementPresent(maximiseButton)) {
+            waits.waitForElementToBeClickableAndClick(maximiseButton);
+        }
+        waits.waitForElementVisibility(searchAlertId);
+        searchAlertId.clear();
+        searchAlertId.sendKeys(scenarioDataContainer.getValue("alertId"));
+        searchDataFrom.clear();
+        searchDataFrom.sendKeys("01/05/2009");
+        searchButton.click();
     }
 }

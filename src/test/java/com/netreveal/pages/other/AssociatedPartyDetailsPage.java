@@ -1030,7 +1030,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         searchAnyAlert(id);
     }
 
-    public void searchForRemeberedAlert() {
+    public void searchForRememberedAlert() {
         if (utils.isElementPresent(maximiseButton)) {
             waits.waitForElementToBeClickableAndClick(maximiseButton);
         }
