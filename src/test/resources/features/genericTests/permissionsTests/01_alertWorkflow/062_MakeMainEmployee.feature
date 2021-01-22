@@ -30,7 +30,7 @@ Feature: Permissions - 062 - Alert - Make Main Employee
     Examples:
       | user                          |
 	  | ISP L1 Analyst                |
-	  | L1 Analyst - external CC      |
+#	  | L1 Analyst - external CC      |
 	  | ISP L1 Supervisor             |
 	  | L1 Supervisor - external CC   |
 	  | ISP Competence Center Manager |
