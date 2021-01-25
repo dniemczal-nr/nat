@@ -1032,7 +1032,8 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     }
 
     public void searchRememberedAlertIdUsingSubsearcher() {
-        //waits.waitForElementVisibility(alertIdentifierFilterCell);
+        waits.waitForElementVisibility(alertIdentifierFilterCell);
+        alertIdentifierFilterCell.clear();
         waits.waitForElementToBeClickable(alertIdentifierFilterCell);
         alertIdentifierFilterCell.clear();
         waits.waitForElementToBeClickable(alertIdentifierFilterCell);
