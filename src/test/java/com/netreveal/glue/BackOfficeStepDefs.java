@@ -1651,10 +1651,10 @@ public class BackOfficeStepDefs {
         customerDetailsPage.makeSureThatTheSortIsAscendingByName();
     }
 
-    @When("I search remembered Alert in All Alerts tab on Customer Details Page")
-    public void iSearchRememberedAlertInAllAlertsTabOnCustomerDetailsPage() {
+    @When("I search remembered Alert ID using subsearcher on Customer Details Page")
+    public void iSearchRememberedAlertIdUsingSubsearcherOnCustomerDetailsPage() {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
-        customerDetailsPage.searchRememberedAlertInAllAlertsTab();
+        customerDetailsPage.searchRememberedAlertIdUsingSubsearcher();
     }
 
     @When("I search remembered Alert description using subsearcher on Transaction Details Page")
