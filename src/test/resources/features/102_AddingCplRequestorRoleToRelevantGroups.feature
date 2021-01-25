@@ -50,7 +50,7 @@ Feature: Verifying CPL Requestor Role features after merge to relevant groups
 
   @102-helper-2
   Scenario: Change alert statuses helper
-    When I change alert statuses with at_txn_identifier value like "%EBE000320-3562%"
+    When I change alert statuses with at_txn_identifier value like "%EBE000320-3562#fraud%"
 
   @ignore
     @102-1
@@ -148,15 +148,15 @@ Feature: Verifying CPL Requestor Role features after merge to relevant groups
 
     Examples:
       | User                        | Outcome | Action | Msg Id                                         |
-      | qa_l3_fraud_investigator_no | Cancel  | Cancel | EBE000320-3562#negative#fraud#JBNO#L3Pending#1 |
-      | qa_l3_fraud_investigator_no | Seize   | Seize  | EBE000320-3562#negative#fraud#JBNO#L3Pending#2 |
-      | qa_l3_fraud_investigator_no | Freeze  | Freeze | EBE000320-3562#negative#fraud#JBNO#L3Pending#3 |
-      | qa_l3_fraud_investigator_se | Cancel  | Cancel | EBE000320-3562#negative#fraud#JBSE#L3Pending#1 |
-      | qa_l3_fraud_investigator_se | Seize   | Seize  | EBE000320-3562#negative#fraud#JBSE#L3Pending#2 |
-      | qa_l3_fraud_investigator_se | Freeze  | Freeze | EBE000320-3562#negative#fraud#JBSE#L3Pending#3 |
-      | qa_l3_fraud_investigator_dk | Cancel  | Cancel | EBE000320-3562#negative#fraud#JBDK#L3Pending#1 |
-      | qa_l3_fraud_investigator_dk | Seize   | Seize  | EBE000320-3562#negative#fraud#JBDK#L3Pending#2 |
-      | qa_l3_fraud_investigator_dk | Freeze  | Freeze | EBE000320-3562#negative#fraud#JBDK#L3Pending#3 |
-      | qa_l3_fraud_investigator_fi | Cancel  | Cancel | EBE000320-3562#negative#fraud#JBFI#L3Pending#1 |
-      | qa_l3_fraud_investigator_fi | Seize   | Seize  | EBE000320-3562#negative#fraud#JBFI#L3Pending#2 |
-      | qa_l3_fraud_investigator_fi | Freeze  | Freeze | EBE000320-3562#negative#fraud#JBFI#L3Pending#3 |
+      | qa_l3_fraud_investigator_no | Cancel  | Cancel | EBE000320-3562#fraud#JBNO#L3Pending#1 |
+      | qa_l3_fraud_investigator_no | Seize   | Seize  | EBE000320-3562#fraud#JBNO#L3Pending#2 |
+      | qa_l3_fraud_investigator_no | Freeze  | Freeze | EBE000320-3562#fraud#JBNO#L3Pending#3 |
+      | qa_l3_fraud_investigator_se | Cancel  | Cancel | EBE000320-3562#fraud#JBSE#L3Pending#1 |
+      | qa_l3_fraud_investigator_se | Seize   | Seize  | EBE000320-3562#fraud#JBSE#L3Pending#2 |
+      | qa_l3_fraud_investigator_se | Freeze  | Freeze | EBE000320-3562#fraud#JBSE#L3Pending#3 |
+      | qa_l3_fraud_investigator_dk | Cancel  | Cancel | EBE000320-3562#fraud#JBDK#L3Pending#1 |
+      | qa_l3_fraud_investigator_dk | Seize   | Seize  | EBE000320-3562#fraud#JBDK#L3Pending#2 |
+      | qa_l3_fraud_investigator_dk | Freeze  | Freeze | EBE000320-3562#fraud#JBDK#L3Pending#3 |
+      | qa_l3_fraud_investigator_fi | Cancel  | Cancel | EBE000320-3562#fraud#JBFI#L3Pending#1 |
+      | qa_l3_fraud_investigator_fi | Seize   | Seize  | EBE000320-3562#fraud#JBFI#L3Pending#2 |
+      | qa_l3_fraud_investigator_fi | Freeze  | Freeze | EBE000320-3562#fraud#JBFI#L3Pending#3 |
