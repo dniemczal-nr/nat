@@ -718,7 +718,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public boolean isAssociatedPartyContainsDataEnteredDuringCreating() {
         String path = "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("sampleText") + "')]";
+                + scenarioDataContainer.getValue("associatedPartyName") + "')]";
         waits.waitForElementVisibility(endOfAssoPartyTable);
         return utils.isElementPresent(By.xpath(path));
     }
@@ -1557,7 +1557,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         associatedPartyNameFilterCell.clear();
         associatedPartyNameFilterCell.sendKeys(scenarioDataContainer.getValue("associatedPartyName"));
         refreshButton.click();
-        waits.waitForElementVisibility(firstEntityRow);
     }
 
     public void searchRememberedTransactionIdUsingSubsearcher() {
