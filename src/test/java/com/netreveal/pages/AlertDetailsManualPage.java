@@ -390,6 +390,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//input[contains(@title,'Account ID')]")
     private WebElement accountIdFilterCell;
 
+    @FindBy(xpath = "//td[contains(text(),'No records found')]")
+    private WebElement noRecordsFound;
+
     private String succesLabelCorrect = "CFG-20009 - Workflow action completed.";
 
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
@@ -1534,9 +1537,15 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void searchRememberedCustomerNameUsingSubsearcher() {
+        waits.waitForElementToBeClickable(customerIdFilterCell);
+        customerIdFilterCell.clear();
         waits.waitForElementToBeClickable(customerNameFilterCell);
         customerNameFilterCell.clear();
+        waits.waitForElementToBeClickable(customerNameFilterCell);
         customerNameFilterCell.sendKeys(scenarioDataContainer.getValue("customerName"));
+        if (!utils.isElementPresent(noRecordsFound)) {
+            waits.waitForElementVisibility(firstEntityRow);
+        }
     }
 
     public void openOtherEmployeeAttributesSection() {

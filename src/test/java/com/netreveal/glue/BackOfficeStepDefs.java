@@ -1705,8 +1705,8 @@ public class BackOfficeStepDefs {
         associatedPartyDetailsPage.searchForAllAlerts("%A%");
     }
 
-    @When("I am searching for all remembered alert on Associated Party Details Page")
-    public void iAmSearchingForAllRememberedAlertOnAssociatedPartyDetailsPage() {
+    @When("I am searching for remembered alert on Associated Party Details Page")
+    public void iAmSearchingForRememberedAlertOnAssociatedPartyDetailsPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
         associatedPartyDetailsPage.searchForRememberedAlert();
     }
