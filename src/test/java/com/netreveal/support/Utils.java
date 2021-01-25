@@ -392,7 +392,7 @@ public class Utils extends BasePage<Utils> {
     }
 
     public String getSampleDate() {
-        String date = "30/04/2025 00:00:00";
+        String date = "30/04/2025, 00:00:00";
         return date;
     }
 
