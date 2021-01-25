@@ -1711,8 +1711,8 @@ public class BackOfficeStepDefs {
         associatedPartyDetailsPage.searchForRememberedAlert();
     }
 
-    @When("I am searching for all remembered alert on Account Details Page")
-    public void iAmSearchingForAllRememberedAlertOnAccountDetailsPage() {
+    @When("I am searching for remembered alert on Account Details Page")
+    public void iAmSearchingForRememberedAlertOnAccountDetailsPage() {
         accountDetailPage = AccountDetailsPage.initAccountDetailsPage();
         accountDetailPage.searchForRememberedAlert();
     }
