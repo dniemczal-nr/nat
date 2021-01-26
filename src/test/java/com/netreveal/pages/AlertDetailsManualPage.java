@@ -1562,6 +1562,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void searchRememberedAssociatedPartyNameUsingSubsearcher() {
         waits.waitForElementVisibility(associatedPartyNameFilterCell);
+        associatedPartyNameFilterCell.clear();
         waits.waitForElementToBeClickable(associatedPartyNameFilterCell);
         associatedPartyNameFilterCell.clear();
         associatedPartyNameFilterCell.sendKeys(scenarioDataContainer.getValue("associatedPartyName"));
