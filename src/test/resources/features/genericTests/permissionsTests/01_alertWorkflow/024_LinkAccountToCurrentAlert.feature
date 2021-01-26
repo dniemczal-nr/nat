@@ -25,6 +25,7 @@ Feature: Permissions - 024 - Alert - Link Account To Current Alert
     When I select remembered Account on Alert Details Page
     And I navigate to "Alerts" tab on Account Details Page
     And I am searching for remembered alert on Account Details Page
+    And I clear all filters on interactive section
     Then I assert that Alert with remembered id is present on Account Details Page
 
     Examples:
