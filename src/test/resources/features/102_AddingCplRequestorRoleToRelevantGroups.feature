@@ -54,7 +54,7 @@ Feature: Verifying CPL Requestor Role features after merge to relevant groups
       | EBE000320-3562#fraud#L3Pending#1_NO.xml         |
       | EBE000320-3562#fraud#L3Pending#1_SE.xml         |
       | EBE000320-3562#fraud#L3Pending#2_DK.xml         |
-      | EBE000320-3562#fraud#L3Pending#2_FI.xml         |[Y
+      | EBE000320-3562#fraud#L3Pending#2_FI.xml         |
       | EBE000320-3562#fraud#L3Pending#2_NO.xml         |
       | EBE000320-3562#fraud#L3Pending#2_SE.xml         |
       | EBE000320-3562#fraud#L3Pending#3_DK.xml         |
