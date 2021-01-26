@@ -611,6 +611,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
+    @When("^I clear all filters on interactive section$")
+    public void iClearAllFiltersOnInteractiveSection() {
+        String filtersPath = "(//a[contains(@id,'interactiveListTable')]/span[contains(text(),'Filters')])[1]";
+        String clearFiltersPath = "//a[contains(@id,'interactiveListTable')]/span[contains(text(),'Clear Filters')]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(filtersPath));
+        waits.waitForElementToBeClickableAndClick(By.xpath(clearFiltersPath));
+    }
+
     @When("^I click section with label: \"([^\"]*)\"$")
     public void iClickSectionWithLabel(String label) throws Throwable {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_ADD_INFO_SECTION"), label);
