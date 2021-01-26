@@ -26,7 +26,9 @@ Feature: Permissions - 031 - Alert - Link Transaction To New Alert
     Then I assert that remembered Transaction is present on Alert Details Page
     When I select remembered Transaction on Alert Details Page
     And I navigate to "Alerts" tab on Transaction Details Page
+    And I clear all filters on interactive section
     And I search remembered Alert description using subsearcher on Transaction Details Page
+    And I wait for end of the processing
     Then I assert that remembered alert description is present on Transaction Details Page
 
     Examples:

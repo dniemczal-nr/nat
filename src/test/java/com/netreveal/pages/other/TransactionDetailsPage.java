@@ -149,8 +149,10 @@ public class TransactionDetailsPage extends CommonNetRevealPage<TransactionDetai
     }
 
     public void searchRememberedAlertDescriptionUsingSubsearcher() {
+        waits.waitForElementVisibility(alertDescriptionFilterCell);
         alertDescriptionFilterCell.clear();
-        waits.waitForElementToBeClickableAndClick(alertDescriptionFilterCell);
+        waits.waitForElementToBeClickable(alertDescriptionFilterCell);
+        alertDescriptionFilterCell.clear();
         alertDescriptionFilterCell.sendKeys(scenarioDataContainer.getValue("sampleText"));
         refreshButton.click();
         waits.waitForElementVisibility(firstEntityRow);
