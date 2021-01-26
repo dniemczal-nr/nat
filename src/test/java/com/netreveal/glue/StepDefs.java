@@ -34,10 +34,10 @@ import com.netreveal.pages.menuItems.watchlistManager.*;
 import com.netreveal.pages.userPages.UserDetailsPage;
 import com.netreveal.pages.userPages.UserGroupDetailsPage;
 import com.netreveal.pages.userPages.UserRoleDetailsPage;
+import com.netreveal.pages.workflowsRelatedPages.*;
 import com.netreveal.pages.workflowsRelatedPages.EimApproveDisclosurePage;
 import com.netreveal.pages.workflowsRelatedPages.EimDeclineDisclosurePage;
 import com.netreveal.pages.workflowsRelatedPages.EimSubmitDisclosureForReworkPage;
-import com.netreveal.pages.workflowsRelatedPages.*;
 import com.netreveal.support.*;
 import com.netreveal.support.pages.MatchExclusionRuleSet;
 import com.netreveal.support.pages.ReportBuilder;
@@ -159,6 +159,7 @@ public class StepDefs {
     private MyNotificationsPage myNotificationsPage;
     private MyTasksDailyViewPage myTasksDailyViewPage;
     private NotificationDetailsPage notificationDetailsPage;
+    private RecordedMatchExclusionsPage recordedMatchExclusionsPage;
     private ReloadMatchExclusionConfigurationPage reloadMatchExclusionConfigurationPage;
     private ReportBuilderPage reportBuilderPage;
     private RequestTransactionInfoWizardPage requestTransactionInfoWizardPage;
@@ -5597,6 +5598,38 @@ public class StepDefs {
     public void iAssertThatISeeFollowingActionsOnEimAuditLogScreen(DataTable dataTable) {
         eimAuditLogSearchPage = EimAuditLogSearchPage.initPage();
         assertThat(eimAuditLogSearchPage.getActions()).containsAllIn(dataTable.asList(String.class));
+    }
+
+    @When("^I filter the search results on Recorded Match Exclusions:$")
+    public void iFilterTheSearchResultsOnRecordedMatchExclusions(DataTable dataTable) {
+        recordedMatchExclusionsPage = RecordedMatchExclusionsPage.initRecordedMatchExclusionsPage();
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setRecordedMatchExclusionFilter(dataTable.asMaps(String.class, String.class));
+        recordedMatchExclusionsPage.filterSearchResults(simpleSupport.getRecordedMatchExclusionFilter());
+    }
+
+    @Then("^I assert that I see following data on Recorded Match Exclusions screen:$")
+    public void iAssertThatISeeFollowingDataOnRecordedMatchExclusionsScreen(DataTable dataTable) {
+        recordedMatchExclusionsPage = RecordedMatchExclusionsPage.initRecordedMatchExclusionsPage();
+        List<Map<String, String>> expected = dataTable.asMaps(String.class, String.class);
+        assertThat(recordedMatchExclusionsPage.getCommonRecordedMatchExclusionRows(expected)).containsAllIn(expected);
+    }
+
+    @Then("^I assert that \"(.*)\" column contains \"(.*)\" on Recorded Match Exclusions screen$")
+    public void iAssertThatColumnContainsOnRecordedMatchExclusionsScreen(String columnName, String expectedMatch) {
+        recordedMatchExclusionsPage = RecordedMatchExclusionsPage.initRecordedMatchExclusionsPage();
+        List<String> columnValues = recordedMatchExclusionsPage.getValuesFromColumn(columnName);
+        SoftAssert sa = new SoftAssert();
+        for (String actualValue: columnValues) {
+            sa.assertTrue(actualValue.matches(expectedMatch));
+        }
+        sa.assertAll();
+    }
+
+    @Then("^I assert that none of the comments contain \"(.*)\" on WLM SEPA RT Alert Details screen$")
+    public void iAssertThatNoneOfTheCommentsContainOnWlmSepaRtAlertDetailsScreen(String comment) {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        assertThat(alertDetailsWlmSepaPage.getCommentsFromAuditLogEntries()).doesNotContain(comment);
     }
 
     @Then("^I assert that I see the \"(.*)\" button in the Matching Alerts section on the All Alerts screen$")
