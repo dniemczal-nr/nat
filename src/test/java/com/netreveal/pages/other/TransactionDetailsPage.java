@@ -62,6 +62,12 @@ public class TransactionDetailsPage extends CommonNetRevealPage<TransactionDetai
     @FindBy(xpath = "//img[contains(@alt,'Refresh')]")
     private WebElement refreshButton;
 
+    @FindBy(xpath = "//input[contains(@title,'Alert Identifier')]")
+    private WebElement alertIdentifierFilterCell;
+
+    @FindBy(xpath = "//td[contains(text(),'No records found')]")
+    private WebElement noRecordsFound;
+
     public void clickLinkTransactionToNewAlertButton() {
         waits.waitForElementToBeClickableAndClick(linkTransactionToNewAlertButton);
     }
@@ -148,5 +154,15 @@ public class TransactionDetailsPage extends CommonNetRevealPage<TransactionDetai
         alertDescriptionFilterCell.sendKeys(scenarioDataContainer.getValue("sampleText"));
         refreshButton.click();
         waits.waitForElementVisibility(firstEntityRow);
+    }
+
+    public void searchRememberedAlertIDUsingSubsearcher() {
+        waits.waitForElementToBeClickable(alertIdentifierFilterCell);
+        alertIdentifierFilterCell.clear();
+        waits.waitForElementToBeClickable(alertIdentifierFilterCell);
+        alertIdentifierFilterCell.sendKeys(scenarioDataContainer.getValue("alertId"));
+        if (!utils.isElementPresent(noRecordsFound)) {
+            waits.waitForElementVisibility(firstEntityRow);
+        }
     }
 }
