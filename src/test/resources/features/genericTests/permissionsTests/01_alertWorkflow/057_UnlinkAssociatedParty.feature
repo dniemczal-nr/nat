@@ -23,6 +23,7 @@ Feature: Permissions - 057 - Alert - Unlink Associated Party from Alert
     And I navigate to "Subjects" tab on Alert Details Page
     And I navigate to "Other Associated Parties" Tab in Subjects Tab on Alert Details Page
     And I search remembered Associated Party Name using subsearcher in Associated Party tab on Alert Details Page
+    And I wait for end of the processing
     And I unlink first available record on Alert Details Page
     Then I assert that remembered Associated Party is not present in Associated Parties Tab on Alert Details Page
 
