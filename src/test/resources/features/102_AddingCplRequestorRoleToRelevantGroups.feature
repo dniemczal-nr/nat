@@ -10,44 +10,46 @@
 
 Feature: Verifying CPL Requestor Role features after merge to relevant groups
 
-  @102-helper-1
+  @api
+    @102-helper-1
   Scenario Outline: Send message from SVN
     Given I have file "<Message>" available in SVN
     When I send "<Message>" file from SVN to queue "GPE2FACP.SCT.SCREENING.REQ.QL"
 
     Examples:
-      | Message                                    |
-      | EBE000320-3562#fraud#JB#L3Pending#1_DK.xml |
-      | EBE000320-3562#fraud#JB#L3Pending#1_FI.xml |
-      | EBE000320-3562#fraud#JB#L3Pending#1_NO.xml |
-      | EBE000320-3562#fraud#JB#L3Pending#1_SE.xml |
-      | EBE000320-3562#fraud#JB#L3Pending#2_DK.xml |
-      | EBE000320-3562#fraud#JB#L3Pending#2_FI.xml |
-      | EBE000320-3562#fraud#JB#L3Pending#2_NO.xml |
-      | EBE000320-3562#fraud#JB#L3Pending#2_SE.xml |
-      | EBE000320-3562#fraud#JB#L3Pending#3_DK.xml |
-      | EBE000320-3562#fraud#JB#L3Pending#3_FI.xml |
-      | EBE000320-3562#fraud#JB#L3Pending#3_NO.xml |
-      | EBE000320-3562#fraud#JB#L3Pending#3_SE.xml |
-#      | EBE000320-3562#positive#JBSE#L3Pending#1_CN.xml |
-#      | EBE000320-3562#positive#JBSE#L3Pending#1_DK.xml |
-#      | EBE000320-3562#positive#JBSE#L3Pending#1_FI.xml |
-#      | EBE000320-3562#positive#JBSE#L3Pending#1_GB.xml |
-#      | EBE000320-3562#positive#JBSE#L3Pending#1_NO.xml |
-#      | EBE000320-3562#positive#JBSE#L3Pending#1_SE.xml |
-#      | EBE000320-3562#positive#JBSE#L3Pending#2_CN.xml |
-#      | EBE000320-3562#positive#JBSE#L3Pending#2_DK.xml |
-#      | EBE000320-3562#positive#JBSE#L3Pending#2_FI.xml |
-#      | EBE000320-3562#positive#JBSE#L3Pending#2_GB.xml |
-#      | EBE000320-3562#positive#JBSE#L3Pending#2_NO.xml |
-#      | EBE000320-3562#positive#JBSE#L3Pending#2_SE.xml |
-#      | EBE000320-3562#positive#JBSE#L3Pending#3_CN.xml |
-#      | EBE000320-3562#positive#JBSE#L3Pending#3_DK.xml |
-#      | EBE000320-3562#positive#JBSE#L3Pending#3_FI.xml |
-#      | EBE000320-3562#positive#JBSE#L3Pending#3_GB.xml |
-#      | EBE000320-3562#positive#JBSE#L3Pending#3_NO.xml |
-#      | EBE000320-3562#positive#JBSE#L3Pending#3_SE.xml |
+      | Message                                         |
+      | EBE000320-3562#fraud#JB#L3Pending#1_DK.xml      |
+      | EBE000320-3562#fraud#JB#L3Pending#1_FI.xml      |
+      | EBE000320-3562#fraud#JB#L3Pending#1_NO.xml      |
+      | EBE000320-3562#fraud#JB#L3Pending#1_SE.xml      |
+      | EBE000320-3562#fraud#JB#L3Pending#2_DK.xml      |
+      | EBE000320-3562#fraud#JB#L3Pending#2_FI.xml      |
+      | EBE000320-3562#fraud#JB#L3Pending#2_NO.xml      |
+      | EBE000320-3562#fraud#JB#L3Pending#2_SE.xml      |
+      | EBE000320-3562#fraud#JB#L3Pending#3_DK.xml      |
+      | EBE000320-3562#fraud#JB#L3Pending#3_FI.xml      |
+      | EBE000320-3562#fraud#JB#L3Pending#3_NO.xml      |
+      | EBE000320-3562#fraud#JB#L3Pending#3_SE.xml      |
+      | EBE000320-3562#positive#JBSE#L3Pending#1_CN.xml |
+      | EBE000320-3562#positive#JBSE#L3Pending#1_DK.xml |
+      | EBE000320-3562#positive#JBSE#L3Pending#1_FI.xml |
+      | EBE000320-3562#positive#JBSE#L3Pending#1_GB.xml |
+      | EBE000320-3562#positive#JBSE#L3Pending#1_NO.xml |
+      | EBE000320-3562#positive#JBSE#L3Pending#1_SE.xml |
+      | EBE000320-3562#positive#JBSE#L3Pending#2_CN.xml |
+      | EBE000320-3562#positive#JBSE#L3Pending#2_DK.xml |
+      | EBE000320-3562#positive#JBSE#L3Pending#2_FI.xml |
+      | EBE000320-3562#positive#JBSE#L3Pending#2_GB.xml |
+      | EBE000320-3562#positive#JBSE#L3Pending#2_NO.xml |
+      | EBE000320-3562#positive#JBSE#L3Pending#2_SE.xml |
+      | EBE000320-3562#positive#JBSE#L3Pending#3_CN.xml |
+      | EBE000320-3562#positive#JBSE#L3Pending#3_DK.xml |
+      | EBE000320-3562#positive#JBSE#L3Pending#3_FI.xml |
+      | EBE000320-3562#positive#JBSE#L3Pending#3_GB.xml |
+      | EBE000320-3562#positive#JBSE#L3Pending#3_NO.xml |
+      | EBE000320-3562#positive#JBSE#L3Pending#3_SE.xml |
 
+  @api
   @102-helper-2
   Scenario: Change alert statuses helper
     When I change alert statuses with at_txn_identifier value like "EBE000320-3562#fraud"
@@ -149,14 +151,14 @@ Feature: Verifying CPL Requestor Role features after merge to relevant groups
     Examples:
       | User                        | Outcome | Action | Msg Id                                |
       | qa_l3_fraud_investigator_no | Cancel  | Cancel | EBE000320-3562#fraud#JBNO#L3Pending#1 |
-#      | qa_l3_fraud_investigator_no | Seize   | Seize  | EBE000320-3562#fraud#JBNO#L3Pending#2 |
-#      | qa_l3_fraud_investigator_no | Freeze  | Freeze | EBE000320-3562#fraud#JBNO#L3Pending#3 |
-#      | qa_l3_fraud_investigator_se | Cancel  | Cancel | EBE000320-3562#fraud#JBSE#L3Pending#1 |
-#      | qa_l3_fraud_investigator_se | Seize   | Seize  | EBE000320-3562#fraud#JBSE#L3Pending#2 |
-#      | qa_l3_fraud_investigator_se | Freeze  | Freeze | EBE000320-3562#fraud#JBSE#L3Pending#3 |
-#      | qa_l3_fraud_investigator_dk | Cancel  | Cancel | EBE000320-3562#fraud#JBDK#L3Pending#1 |
-#      | qa_l3_fraud_investigator_dk | Seize   | Seize  | EBE000320-3562#fraud#JBDK#L3Pending#2 |
-#      | qa_l3_fraud_investigator_dk | Freeze  | Freeze | EBE000320-3562#fraud#JBDK#L3Pending#3 |
-#      | qa_l3_fraud_investigator_fi | Cancel  | Cancel | EBE000320-3562#fraud#JBFI#L3Pending#1 |
-#      | qa_l3_fraud_investigator_fi | Seize   | Seize  | EBE000320-3562#fraud#JBFI#L3Pending#2 |
-#      | qa_l3_fraud_investigator_fi | Freeze  | Freeze | EBE000320-3562#fraud#JBFI#L3Pending#3 |
+      | qa_l3_fraud_investigator_no | Seize   | Seize  | EBE000320-3562#fraud#JBNO#L3Pending#2 |
+      | qa_l3_fraud_investigator_no | Freeze  | Freeze | EBE000320-3562#fraud#JBNO#L3Pending#3 |
+      | qa_l3_fraud_investigator_se | Cancel  | Cancel | EBE000320-3562#fraud#JBSE#L3Pending#1 |
+      | qa_l3_fraud_investigator_se | Seize   | Seize  | EBE000320-3562#fraud#JBSE#L3Pending#2 |
+      | qa_l3_fraud_investigator_se | Freeze  | Freeze | EBE000320-3562#fraud#JBSE#L3Pending#3 |
+      | qa_l3_fraud_investigator_dk | Cancel  | Cancel | EBE000320-3562#fraud#JBDK#L3Pending#1 |
+      | qa_l3_fraud_investigator_dk | Seize   | Seize  | EBE000320-3562#fraud#JBDK#L3Pending#2 |
+      | qa_l3_fraud_investigator_dk | Freeze  | Freeze | EBE000320-3562#fraud#JBDK#L3Pending#3 |
+      | qa_l3_fraud_investigator_fi | Cancel  | Cancel | EBE000320-3562#fraud#JBFI#L3Pending#1 |
+      | qa_l3_fraud_investigator_fi | Seize   | Seize  | EBE000320-3562#fraud#JBFI#L3Pending#2 |
+      | qa_l3_fraud_investigator_fi | Freeze  | Freeze | EBE000320-3562#fraud#JBFI#L3Pending#3 |
