@@ -278,6 +278,9 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//input[contains(@title,'Name')]")
     private WebElement associatedPartyNameFilterCell;
 
+    @FindBy(xpath = "//input[contains(@title,'Name')][contains(@id,'Case')]")
+    private WebElement caseNameFilterCell;
+
     public void accessAssociatedInformationTab() {
         waits.waitForElementToBeClickableAndClick(associatedInformationTab);
     }
@@ -1055,6 +1058,17 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         associatedPartyNameFilterCell.clear();
         waits.waitForElementToBeClickableAndClick(associatedPartyNameFilterCell);
         associatedPartyNameFilterCell.sendKeys(scenarioDataContainer.getValue("assoPartyName"));
+        refreshButton.click();
+        waits.waitForElementVisibility(firstEntityRow);
+    }
+
+    public void searchRememberedCaseNameUsingSubsearcher() {
+        waits.waitForElementVisibility(caseNameFilterCell);
+        caseNameFilterCell.clear();
+        waits.waitForElementToBeClickable(caseNameFilterCell);
+        caseNameFilterCell.clear();
+        String displayedCaseName = scenarioDataContainer.getValue("caseName").substring(0, 25);
+        caseNameFilterCell.sendKeys(displayedCaseName);
         refreshButton.click();
         waits.waitForElementVisibility(firstEntityRow);
     }
