@@ -16,7 +16,7 @@ Feature: Verifying CPL Requestor Role features after merge to relevant groups
     When I send "<Message>" file from SVN to queue "GPE2FACP.SCT.SCREENING.REQ.QL"
 
     Examples:
-      | Message                                         |
+      | Message                                    |
 #      | EBE000320-3562#fraud#JB#L3Pending#1_DK.xml      |
 #      | EBE000320-3562#fraud#JB#L3Pending#1_FI.xml      |
 #      | EBE000320-3562#fraud#JB#L3Pending#1_NO.xml      |
@@ -47,42 +47,42 @@ Feature: Verifying CPL Requestor Role features after merge to relevant groups
 #      | EBE000320-3562#positive#JBSE#L3Pending#3_GB.xml |
 #      | EBE000320-3562#positive#JBSE#L3Pending#3_NO.xml |
 #      | EBE000320-3562#positive#JBSE#L3Pending#3_SE.xml |
-      | EBE000320-3562#fraud#L3Pending#1_CN.xml         |
-      | EBE000320-3562#fraud#L3Pending#1_DK.xml         |
-      | EBE000320-3562#fraud#L3Pending#1_FI.xml         |
-      | EBE000320-3562#fraud#L3Pending#1_GB.xml         |
-      | EBE000320-3562#fraud#L3Pending#1_NO.xml         |
-      | EBE000320-3562#fraud#L3Pending#1_SE.xml         |
-      | EBE000320-3562#fraud#L3Pending#2_DK.xml         |
-      | EBE000320-3562#fraud#L3Pending#2_FI.xml         |
-      | EBE000320-3562#fraud#L3Pending#2_NO.xml         |
-      | EBE000320-3562#fraud#L3Pending#2_SE.xml         |
-      | EBE000320-3562#fraud#L3Pending#3_DK.xml         |
-      | EBE000320-3562#fraud#L3Pending#3_FI.xml         |
-      | EBE000320-3562#fraud#L3Pending#3_NO.xml         |
-      | EBE000320-3562#fraud#L3Pending#3_SE.xml         |
-      | EBE000320-3562#positive#L3Pending#1_CN.xml      |
-      | EBE000320-3562#positive#L3Pending#1_DK.xml      |
-      | EBE000320-3562#positive#L3Pending#1_FI.xml      |
-      | EBE000320-3562#positive#L3Pending#1_GB.xml      |
-      | EBE000320-3562#positive#L3Pending#1_NO.xml      |
-      | EBE000320-3562#positive#L3Pending#1_SE.xml      |
-      | EBE000320-3562#positive#L3Pending#2_CN.xml      |
-      | EBE000320-3562#positive#L3Pending#2_DK.xml      |
-      | EBE000320-3562#positive#L3Pending#2_FI.xml      |
-      | EBE000320-3562#positive#L3Pending#2_GB.xml      |
-      | EBE000320-3562#positive#L3Pending#2_NO.xml      |
-      | EBE000320-3562#positive#L3Pending#2_SE.xml      |
-      | EBE000320-3562#positive#L3Pending#3_CN.xml      |
-      | EBE000320-3562#positive#L3Pending#3_DK.xml      |
-      | EBE000320-3562#positive#L3Pending#3_FI.xml      |
-      | EBE000320-3562#positive#L3Pending#3_GB.xml      |
-      | EBE000320-3562#positive#L3Pending#3_NO.xml      |
-      | EBE000320-3562#positive#L3Pending#3_SE.xml      |
+      | EBE000320-3562#fraud#L3Pending#1_CN.xml    |
+      | EBE000320-3562#fraud#L3Pending#1_DK.xml    |
+      | EBE000320-3562#fraud#L3Pending#1_FI.xml    |
+      | EBE000320-3562#fraud#L3Pending#1_GB.xml    |
+      | EBE000320-3562#fraud#L3Pending#1_NO.xml    |
+      | EBE000320-3562#fraud#L3Pending#1_SE.xml    |
+      | EBE000320-3562#fraud#L3Pending#2_DK.xml    |
+      | EBE000320-3562#fraud#L3Pending#2_FI.xml    |
+      | EBE000320-3562#fraud#L3Pending#2_NO.xml    |
+      | EBE000320-3562#fraud#L3Pending#2_SE.xml    |
+      | EBE000320-3562#fraud#L3Pending#3_DK.xml    |
+      | EBE000320-3562#fraud#L3Pending#3_FI.xml    |
+      | EBE000320-3562#fraud#L3Pending#3_NO.xml    |
+      | EBE000320-3562#fraud#L3Pending#3_SE.xml    |
+      | EBE000320-3562#positive#L3Pending#1_CN.xml |
+      | EBE000320-3562#positive#L3Pending#1_DK.xml |
+      | EBE000320-3562#positive#L3Pending#1_FI.xml |
+      | EBE000320-3562#positive#L3Pending#1_GB.xml |
+      | EBE000320-3562#positive#L3Pending#1_NO.xml |
+      | EBE000320-3562#positive#L3Pending#1_SE.xml |
+      | EBE000320-3562#positive#L3Pending#2_CN.xml |
+      | EBE000320-3562#positive#L3Pending#2_DK.xml |
+      | EBE000320-3562#positive#L3Pending#2_FI.xml |
+      | EBE000320-3562#positive#L3Pending#2_GB.xml |
+      | EBE000320-3562#positive#L3Pending#2_NO.xml |
+      | EBE000320-3562#positive#L3Pending#2_SE.xml |
+      | EBE000320-3562#positive#L3Pending#3_CN.xml |
+      | EBE000320-3562#positive#L3Pending#3_DK.xml |
+      | EBE000320-3562#positive#L3Pending#3_FI.xml |
+      | EBE000320-3562#positive#L3Pending#3_GB.xml |
+      | EBE000320-3562#positive#L3Pending#3_NO.xml |
+      | EBE000320-3562#positive#L3Pending#3_SE.xml |
 
   @102-helper-2
   Scenario: Change alert statuses helper
-    When I change alert statuses with at_txn_identifier value like "EBE000320-3562#fraud"
+    When I change alert statuses with at_txn_identifier value like "EBE000320-3562"
 
   @ignore
     @102-1
@@ -138,8 +138,10 @@ Feature: Verifying CPL Requestor Role features after merge to relevant groups
       | qa_l3_sanction_investigator_fi               | Cancel  | Cancel | Request adding to CPL/Cancel/qa_l3_sanction_investigator_fi               | EBE000320-3562#positive#L3Pending#1_FI |
       | qa_l3_sanction_investigator_fi               | Freeze  | Freeze | Request adding to CPL/Freeze/qa_l3_sanction_investigator_fi               | EBE000320-3562#positive#L3Pending#3_FI |
       | qa_international_units_investigator_gb_group | Cancel  | Cancel | Request adding to CPL/Cancel/qa_international_units_investigator_gb_group | EBE000320-3562#positive#L3Pending#1_GB |
+      | qa_international_units_investigator_gb_group | Seize   | Seize  | Request adding to CPL/Seize/qa_international_units_investigator_gb_group  | EBE000320-3562#fraud#L3Pending#1_GB    |
       | qa_international_units_investigator_gb_group | Freeze  | Freeze | Request adding to CPL/Freeze/qa_international_units_investigator_gb_group | EBE000320-3562#positive#L3Pending#3_GB |
       | qa_international_units_investigator_cn_group | Cancel  | Cancel | Request adding to CPL/Cancel/qa_international_units_investigator_cn_group | EBE000320-3562#positive#L3Pending#1_CN |
+      | qa_international_units_investigator_cn_group | Seize   | Seize  | Request adding to CPL/Seize/qa_international_units_investigator_cn_group  | EBE000320-3562#fraud#L3Pending#1_CN    |
       | qa_international_units_investigator_cn_group | Freeze  | Freeze | Request adding to CPL/Freeze/qa_international_units_investigator_cn_group | EBE000320-3562#positive#L3Pending#3_CN |
 
   @ignore
