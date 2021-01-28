@@ -34,10 +34,10 @@ import com.netreveal.pages.menuItems.watchlistManager.*;
 import com.netreveal.pages.userPages.UserDetailsPage;
 import com.netreveal.pages.userPages.UserGroupDetailsPage;
 import com.netreveal.pages.userPages.UserRoleDetailsPage;
-import com.netreveal.pages.workflowsRelatedPages.*;
 import com.netreveal.pages.workflowsRelatedPages.EimApproveDisclosurePage;
 import com.netreveal.pages.workflowsRelatedPages.EimDeclineDisclosurePage;
 import com.netreveal.pages.workflowsRelatedPages.EimSubmitDisclosureForReworkPage;
+import com.netreveal.pages.workflowsRelatedPages.*;
 import com.netreveal.support.*;
 import com.netreveal.support.pages.MatchExclusionRuleSet;
 import com.netreveal.support.pages.ReportBuilder;
@@ -1558,11 +1558,7 @@ public class StepDefs {
             + "Aml Sa Scenario Manager screen$")
     public void iCanSeeInHoveredForTheDataLabelsOrFullTextInForTheDataLabelOnAmlSaScenarioManagerScreen(String label) {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
-        if (amlScenarioManagerPage.getNumberOfLinesInForTheDataLabel() == 1) {
-            assertThat(amlScenarioManagerPage.getForTheDataLabel()).isEqualTo(label);
-        } else {
-            assertThat(amlScenarioManagerPage.getHoveredForTheDataLabel()).isEqualTo(label);
-        }
+        assertThat(amlScenarioManagerPage.getHoveredForTheDataLabel()).isEqualTo(label);
     }
 
     @Then("^I assert that I can see \"(.*)\" in scenario applies to data labels on AML Sa Scenario Manager screen$")
@@ -3325,7 +3321,8 @@ public class StepDefs {
     @Then("^I assert that following data is in All Matches section on Alert Details screen \"(.*)\"$")
     public void iAssertThatFollowingDataIsInAllMatchesSectionOnAlertDetailsScreen(String strinifiedJson) {
         Gson gson = new Gson();
-        Type type = new TypeToken<List<Map<String, String>>>() {}.getType();
+        Type type = new TypeToken<List<Map<String, String>>>() {
+        }.getType();
         AlertDetailsWlmSwiftPage alertDetails = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
         alertDetails.maximizeSection("all matches section");
         List<Map<String, String>> expected = gson.fromJson(strinifiedJson, type);
@@ -4516,9 +4513,11 @@ public class StepDefs {
             DataTable dataTable) {
         alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
         Map<String, String> actualHighlightedMatches = alertDetailsWlmSepaPage.getHighlightedParsedFieldsAsMap();
-        Map<String, String> expectedFieldsAsMap = Arrays.stream(dataTable.asList(String.class).get(0).split(","))
+        Map<String, String> expectedFieldsAsMap = Arrays.stream(dataTable.asList(String.class).get(0)
+                .split(",(?=\\w+=)"))
                 .map(s -> s.split("=", 2))
                 .collect(Collectors.toMap(s -> s[0], s -> s[1]));
+        System.out.println(expectedFieldsAsMap);
         assertThat(actualHighlightedMatches).containsExactlyEntriesIn(expectedFieldsAsMap);
     }
 
@@ -5620,7 +5619,7 @@ public class StepDefs {
         recordedMatchExclusionsPage = RecordedMatchExclusionsPage.initRecordedMatchExclusionsPage();
         List<String> columnValues = recordedMatchExclusionsPage.getValuesFromColumn(columnName);
         SoftAssert sa = new SoftAssert();
-        for (String actualValue: columnValues) {
+        for (String actualValue : columnValues) {
             sa.assertTrue(actualValue.matches(expectedMatch));
         }
         sa.assertAll();
@@ -5642,5 +5641,20 @@ public class StepDefs {
     public void iAssertThatISeeTheButtonInTheMyAlertsSectionOnTheMyAlertsScreen(String actionButton) {
         myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
         assertThat(myActiveAlertsPage.checkIfElementIsPresent(actionButton)).isTrue();
+    }
+
+    @Then("^I assert that following fields are visible in order on Parsed Fields section "
+            + "on WLM SEPA Alert Details screen: \"(.*)\"$")
+    public void iAssertThatFollowingFieldsAreVisibleInOrderOnParsedFieldsSectionOnWlmSepaAlertDetailsScreen(
+            List<String> expectedParsedFields) {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        List<String> actual = alertDetailsWlmSepaPage.getListOfParsedFieldKeys();
+        assertThat(actual).containsExactlyElementsIn(expectedParsedFields).inOrder();
+    }
+
+    @Then("^I assert that I can see \"(.*)\" in for the data labels on Aml Sa Scenario Manager screen$")
+    public void iAssertThatICanSeeInForTheDataLabelsOnAmlSaScenarioManagerScreen(String dataLabelCondition) {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        assertThat(amlScenarioManagerPage.getForTheDataLabel()).isEqualTo(dataLabelCondition);
     }
 }

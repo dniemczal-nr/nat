@@ -3,6 +3,7 @@
 
 Feature: Match exclusion rules helper
 
+  @MEHelperCreateSetAndRule
   Scenario Outline: Create match exclusion set and add rule
     Given I open NetReveal Environment
     When I log into NetReveal as "admin"
@@ -31,7 +32,7 @@ Feature: Match exclusion rules helper
       | ME set name             | Org unit | Domain                 | ME rule name          | Match Exclusion Term | List        | Data Source | Data Source Field | List Index                    | List Entity ID | Watchlist Expression |
       | Set for: EBE000320-3244 | Shared   | Filtering Transactions | EBE000320-3244 Rule 1 | Vojislav Seselj      | FACTIVA PFA | SWIFT_MX    | creditor_name     | tss_global_sanctions_ind_name | *              | Vojislav Seselj      |
 
-
+  @MEHelperAddRuleToSet
   Scenario Outline: Add rule to existing match exclusion set
     Given I open NetReveal Environment
     When I log into NetReveal as "admin"
@@ -53,6 +54,7 @@ Feature: Match exclusion rules helper
       | Set for: EBE000320-3244 | EBE000320-3244 Rule 2 | Milorad Dodik        | FACTIVA PFA | tss_global_sanctions_ind_name | *              | Milorad Dodik        |
       | Set for: EBE000320-3244 | EBE000320-3244 Rule 3 | Spiro Butka          | FACTIVA PFA | tss_global_sanctions_ind_name | *              | Milorad Dodik        |
 
+  @MEHelperEditRule
   Scenario Outline: Edit rule in existing match exclusion set
     Given I open NetReveal Environment
     When I log into NetReveal as "admin"
