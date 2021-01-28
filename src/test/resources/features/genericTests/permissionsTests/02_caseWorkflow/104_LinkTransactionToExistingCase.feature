@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
+@NetRevealGenericPermissionsCase1
 @GEN_104_LinkTransactionToExistingCase
 
 Feature: Permissions - 104 - Case - Link Transaction To Existing Case

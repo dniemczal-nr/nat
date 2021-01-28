@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
+@NetRevealGenericPermissionsCase1
 @GEN_096_LinkAccountToExistingCase
 
 Feature: Permissions - 096 - Case - Link Account(s) To Existing Case

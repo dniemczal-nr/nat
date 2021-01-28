@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
+@NetRevealGenericPermissionsCase1
 @GEN_072_RemoveDocument
 
 Feature: Permissions - 072 - Case - Remove Document

@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
+@NetRevealGenericPermissionsCase2
 @GEN_151_LinkToAnotherCase
 
 Feature: Permissions - 151 - Case - Link to Another Case

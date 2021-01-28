@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
+@NetRevealGenericPermissionsCase1
 @GEN_081_ChangeCaseTypeSubType
 
 Feature: Permissions - 081 - Case - Change Case Type/Sub-Type

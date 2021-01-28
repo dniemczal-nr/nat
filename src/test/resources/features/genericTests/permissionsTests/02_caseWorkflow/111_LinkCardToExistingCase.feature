@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
+@NetRevealGenericPermissionsCase2
 @GEN_111_LinkCardToExistingCase
 
 Feature: Permissions - 111 - Case - Link Card(s) To Existing Case
