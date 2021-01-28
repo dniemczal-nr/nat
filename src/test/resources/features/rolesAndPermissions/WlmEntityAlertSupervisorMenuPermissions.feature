@@ -10,6 +10,7 @@
 @UserRolesAccess
 @WlmEntityAlertSupervisor
 @AXAGC-991
+@AXAGC-1378
 
 Feature: NetReveal User Roles Access test - WLM Entity Alert Supervisor
 
