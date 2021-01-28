@@ -174,6 +174,7 @@ public class StepDefs {
     private StandardListsPage standardListsPage;
     private TaskDetailsPage taskDetailsPage;
     private TextNormalizationDataSourceRulesPage textNormalizationDataSourceRulesPage;
+    private TextNormalizationRuleSetsPage textNormalizationRuleSetsPage;
     private TextNormalizationWatchListRulesPage textNormalizationWatchListRulesPage;
     private TransactionFilteringMISAlertsPage transactionFilteringMISAlertsPage;
     private TransactionFilteringMISPage transactionFilteringMISPage;
@@ -5656,5 +5657,18 @@ public class StepDefs {
     public void iAssertThatICanSeeInForTheDataLabelsOnAmlSaScenarioManagerScreen(String dataLabelCondition) {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         assertThat(amlScenarioManagerPage.getForTheDataLabel()).isEqualTo(dataLabelCondition);
+    }
+
+    @When("^I perform the Rebuild Indexes action on the Text Normalization Rule Sets screen$")
+    public void iPerformTheRebuildIndexesActionOnTheTextNormalizationRuleSetsScreen() {
+        textNormalizationRuleSetsPage = TextNormalizationRuleSetsPage.initTextNormalizationRuleSetsPage();
+        textNormalizationRuleSetsPage.clickButton("Rebuild Indexes");
+        textNormalizationRuleSetsPage.clickButton("Rebuild");
+    }
+
+    @Then("^I assert that I see the \"(.*)\" action button on the Text Normalization Rule Sets screen$")
+    public void iAssertThatISeeTheActionButtonOnTheTextNormalizationRuleSetsScreen(String actionButton) {
+        textNormalizationRuleSetsPage = TextNormalizationRuleSetsPage.initTextNormalizationRuleSetsPage();
+        assertThat(textNormalizationRuleSetsPage.isButtonVisible(actionButton)).isTrue();
     }
 }

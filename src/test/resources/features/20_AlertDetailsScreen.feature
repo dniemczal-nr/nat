@@ -5201,12 +5201,74 @@ Feature: 20 Alert Details Screen
       | organisation:Nordea Bank London,remittance_additional_information:Djebel Amilah                       | [{'Check Name': 'Remittance Additional Information against Local Sanctions Ship Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB remittance_additional_information = Djebel Amilah Free Text Match >= 85% Djebel Amilah', 'Outcome Comment': ''}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 
   @ignore
-    @20-93
-    @P2
-    @WLM
-    @Sepa
-    @EBE000320-3252
-  Scenario Outline: 20-93 Verify that audit log doesn't contains <cm> tags
+  @20-93
+  @P3
+  @AML
+  @Screens
+  @Visibility
+  @Positive
+  @Functional
+  Scenario Outline: 20-93 Verify that the <Section> section is present on the SM AML Alert Details screen
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Generic"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value      |
+      | Created Between (From) | 01/01/2018 |
+      | Type/Sub-Type          | AML        |
+      | Alert Source           | SM         |
+      | Active/Inactive        | Active     |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that "<Section>" section is present on Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+  @EBE000320-3010
+    Examples:
+      | Section               |
+      | Historical AML Alerts |
+
+  @ignore
+  @20-94
+  @P3
+  @AML
+  @Screens
+  @Visibility
+  @Positive
+  @Functional
+  @EBE000320-3010
+  Scenario: 20-94 Verify that only required columns are present in the Historical AML Alerts table on the SM AML Alert Details screen
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Generic"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value      |
+      | Created Between (From) | 01/01/2018 |
+      | Type/Sub-Type          | AML        |
+      | Alert Source           | SM         |
+      | Active/Inactive        | Active     |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that only the following columns are present in the Historical AML Alerts table on the SM AML Alert Details screen:
+      | Alert ID    |
+      | Description |
+      | Age in Days |
+      | Priority    |
+      | Status      |
+      | Case ID     |
+      | Case Name   |
+      | Comment     |
+    And I am on Main Menu
+    And I log out
+
+  @ignore
+  @20-95
+  @P2
+  @WLM
+  @Sepa
+  @EBE000320-3252
+  Scenario Outline: 20-95 Verify that audit log doesn't contains <cm> tags
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
