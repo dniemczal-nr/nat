@@ -245,7 +245,6 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
             i++;
         }
         return found;
-
     }
 
     public void clickLinkCaseToExistingMinorGroupButton() {

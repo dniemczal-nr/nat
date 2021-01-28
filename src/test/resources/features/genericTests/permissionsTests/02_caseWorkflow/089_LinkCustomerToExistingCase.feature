@@ -18,11 +18,15 @@ Feature: Permissions - 089 - Case - Link Customer(s) To Existing Case
     And I get first Customer Name on Customers Page
     And I select first Customer checkbox on Customers Page
     And I link Customer To existing Case on Customers Page (Mass Action)
+    And I get Case Name on Case Details Page
     And I navigate to "Subjects" tab on Case Details Page
     And I navigate to "Customers" Tab in Subjects Tab on Case Details Page
     Then I assert that remembered Customer is present on Case Details Page
     When I select remembered Customer on Case Details Page
     And I navigate to "Cases" tab on Customer Details Page
+    And I wait for end of the processing
+    And I search remembered Case Name using subsearcher on Customer Details Page
+    And I wait for end of the processing
     Then I assert that Case with remembered Name is present on Customer Details Page
 
     Examples:

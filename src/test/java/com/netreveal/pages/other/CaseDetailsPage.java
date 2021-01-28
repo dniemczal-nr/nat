@@ -687,15 +687,29 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public boolean isRememberedAssociatedPartyPresent() {
-        waits.waitForElementVisibility(associatedPartySection);
-        if (utils.isElementPresent(noRecordsFoundLabel)) {
-            return false;
-        } else {
+        int i = 2;
+        Boolean found = false;
+        while (!found) {
+            waits.waitForElementVisibility(associatedPartySection);
+            String nextPagePath = "//a[contains(@aria-controls,'OtherAssociatedParties_interactiveListTable')]"
+                    + "[contains(text(),'" + i + "')]";
             String path = "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a[contains(text(),'"
                     + scenarioDataContainer.getValue("associatedPartyName") + "')]";
-            waits.waitForElementVisibility(firstEntitiesRow);
-            return utils.isElementPresent(By.xpath(path));
+            waits.waitForElementVisibility(associatedPartySection);
+            found = utils.isElementPresent(By.xpath(path));
+            if (found) {
+                break;
+            } else if (utils.isElementPresent(By.xpath(nextPagePath))) {
+                waits.waitForElementToBeClickableAndClick(By.xpath(nextPagePath));
+                String currentPagePath = "//a[contains(@aria-controls,'OtherAssociatedParties_interactiveListTable')]"
+                        + "[contains(@class,'ui-state-disabled')][contains(text(),'" + i + "')]";
+                waits.waitForElementVisibility(By.xpath(currentPagePath));
+            } else {
+                break;
+            }
+            i++;
         }
+        return found;
     }
 
     public void clickPersonIconToAddAssociatedParty(String option) {

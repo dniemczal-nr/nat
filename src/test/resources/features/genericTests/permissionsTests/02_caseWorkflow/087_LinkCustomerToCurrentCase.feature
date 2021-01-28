@@ -27,6 +27,9 @@ Feature: Permissions - 087 - Case - Link Customer(s) To Current Case
     Then I assert that remembered Customer is present on Case Details Page
     When I select remembered Customer on Case Details Page
     And I navigate to "Cases" tab on Customer Details Page
+    And I wait for end of the processing
+    And I search remembered Case Name using subsearcher on Customer Details Page
+    And I wait for end of the processing
     Then I assert that Case with remembered Name is present on Customer Details Page
 
     Examples:

@@ -1728,4 +1728,10 @@ public class BackOfficeStepDefs {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         customerDetailsPage.searchRememberedCaseNameUsingSubsearcher();
     }
+
+    @When("I get Case Name on Case Details Page")
+    public void iGetCaseNameOnCaseDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.getCaseName();
+    }
 }
