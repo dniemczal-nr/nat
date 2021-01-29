@@ -123,7 +123,7 @@ Feature: Verifying CPL Requestor Role features after merge to relevant groups
     And I search for requests with "New" status on CPL Requests screen
     And I filter results by "Comment" column with "<Comment>" value
     Then I assert that I see at least one request in Selected Requests table on CPL Requests screen
-    When I open request in the "1" row on by clicking on its ID on CPL Requests screen
+    And I open request in the "1" row on by clicking on its ID on CPL Requests screen
     And I am on Main Menu
     And I log out
 
@@ -170,7 +170,7 @@ Feature: Verifying CPL Requestor Role features after merge to relevant groups
     And I go to EIM: screen by clicking on "<Action>" button on Alert Details screen
     Then I assert that following options are not displayed on the EIM Action Comment screen
       | Request Adding to CPL |
-    When I click "Cancel" button on CPL Comment screen
+    And I click "Cancel" button on CPL Comment screen
     And I am on Main Menu
     And I log out
 
