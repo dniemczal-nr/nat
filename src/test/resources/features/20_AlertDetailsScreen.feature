@@ -5005,6 +5005,7 @@ Feature: 20 Alert Details Screen
     @WLM
     @Sepa
     @EBE000320-2511
+    @EBE000320-3252
   Scenario Outline: 20-87 Verify that audit log is properly populated for suppressed matches
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -5015,7 +5016,7 @@ Feature: 20 Alert Details Screen
       | field         | value                  |
       | Alert Source  | Real Time              |
       | Type/Sub-Type | Filtering Transactions |
-      | Message ID    | <Msg Id>               |
+      | Message ID    | %<Msg Id>              |
     And I open the first alert from the search results list on All Alerts screen
     And I open the "Audit Log" tab on the WLM SEPA RT Alert Details screen
     Then I assert that there are following audit log comments: "<Comments>"
@@ -5201,13 +5202,13 @@ Feature: 20 Alert Details Screen
       | organisation:Nordea Bank London,remittance_additional_information:Djebel Amilah                       | [{'Check Name': 'Remittance Additional Information against Local Sanctions Ship Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB remittance_additional_information = Djebel Amilah Free Text Match >= 85% Djebel Amilah', 'Outcome Comment': ''}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 
   @ignore
-  @20-93
-  @P3
-  @AML
-  @Screens
-  @Visibility
-  @Positive
-  @Functional
+    @20-93
+    @P3
+    @AML
+    @Screens
+    @Visibility
+    @Positive
+    @Functional
   Scenario Outline: 20-93 Verify that the <Section> section is present on the SM AML Alert Details screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -5224,7 +5225,7 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
-  @EBE000320-3010
+    @EBE000320-3010
     Examples:
       | Section               |
       | Historical AML Alerts |
@@ -5263,11 +5264,11 @@ Feature: 20 Alert Details Screen
     And I log out
 
   @ignore
-  @20-95
-  @P2
-  @WLM
-  @Sepa
-  @EBE000320-3252
+    @20-95
+    @P2
+    @WLM
+    @Sepa
+    @EBE000320-3252
   Scenario Outline: 20-95 Verify that audit log doesn't contains <cm> tags
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -5278,7 +5279,7 @@ Feature: 20 Alert Details Screen
       | field         | value                  |
       | Alert Source  | Real Time              |
       | Type/Sub-Type | Filtering Transactions |
-      | Message ID    | <Msg Id>               |
+      | Message ID    | %<Message ID>          |
     And I open the first alert from the search results list on All Alerts screen
     And I open the "Audit Log" tab on the WLM SEPA RT Alert Details screen
     Then I assert that none of the comments contain "<cm>" on WLM SEPA RT Alert Details screen
