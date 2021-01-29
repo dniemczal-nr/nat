@@ -9,6 +9,7 @@
 @GoldenGoal
 @TestCaseId:TESTAUTOAI-434
 @AXAGC-1114
+@AXAGC-1565
 
 Feature: As a AMLO/Delegate (L3) I want to perform actions for CDD/ODD alerts
 
