@@ -17,6 +17,7 @@ Feature: To check if workflow actions are working correctly for AML Entity Inves
     And I am on Main Menu
     And I open menu item: "My Work->Get Next AMM Alert"
     When I click on "Investigate (Escalate)" action button on Alert Details page
+    And I enter a comment "AT test comment" and submit on Action Comment section
     Then I assert that workflow action is completed successfully on All Alerts page
     And I assert that status of the alert is "Escalated" on Alert Details page
     When I log out
