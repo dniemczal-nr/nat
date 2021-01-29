@@ -1048,7 +1048,7 @@ public class BackOfficeStepDefs {
         transactionsPage = TransactionsPage.initTransactionsPage();
         transactionsPage.clickLinkTransactionToExistingCaseIcon();
         transactionsPage.findCaseById("%C%");
-        transactionsPage.getFirstCaseName();
+        transactionsPage.getFirstCaseId();
         transactionsPage.selectFirstCase();
     }
 
@@ -1057,7 +1057,7 @@ public class BackOfficeStepDefs {
         transactionDetailsPage = TransactionDetailsPage.initTransactionDetailsPage();
         transactionDetailsPage.clickMainActionButtonWithOption("Link to Existing Case");
         transactionDetailsPage.findCaseById("%C%");
-        transactionDetailsPage.getFirstCaseName();
+        transactionDetailsPage.getFirstCaseId();
         transactionDetailsPage.selectFirstCase();
     }
 
@@ -1739,5 +1739,17 @@ public class BackOfficeStepDefs {
     public void iSearchRememberedCaseNameUsingSubsearcherOnTransactionDetailsPage() {
         transactionDetailsPage = TransactionDetailsPage.initTransactionDetailsPage();
         transactionDetailsPage.searchRememberedCaseNameUsingSubsearcher();
+    }
+
+    @When("I search remembered Case ID using subsearcher on Transaction Details Page")
+    public void iSearchRememberedCaseIdUsingSubsearcherOnTransactionDetailsPage() {
+        transactionDetailsPage = TransactionDetailsPage.initTransactionDetailsPage();
+        transactionDetailsPage.searchRememberedCaseIdUsingSubsearcher();
+    }
+
+    @Then("I assert that Case with remembered ID is present on Transaction Details Page")
+    public void iAssertThatCaseWithRememberedIDIsPresentOnTransactionDetailsPage() {
+        transactionDetailsPage = TransactionDetailsPage.initTransactionDetailsPage();
+        assertThat(transactionDetailsPage.isRememberedCaseIdPresent()).isTrue();
     }
 }
