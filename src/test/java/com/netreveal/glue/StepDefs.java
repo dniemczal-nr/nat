@@ -3353,7 +3353,6 @@ public class StepDefs {
     @When("^I edit rule in match exclusion rule set on Match Exclusion Rules screen:$")
     public void iEditRuleInMatchExclusionRuleSetOnMatchExclusionRulesScreen(DataTable dataTable) throws Exception {
         matchExclusionRulesPage = MatchExclusionRulesPage.initMatchExclusionRulesPage();
-        matchExclusionRulesPage.selectRuleSetByName(ScenarioDataContainer.getInstance().getValue(meRuleSetName));
         simpleSupport = new SimpleSupport();
         simpleSupport.setMatchExclusionRule(dataTable.asMaps(String.class, String.class));
         matchExclusionRulesPage.editRule(simpleSupport.getMatchExclusionRule());
