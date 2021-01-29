@@ -27,6 +27,9 @@ Feature: Permissions - 101 - Case - Link Transaction(s) To Current Case
     Then I assert that remembered Transaction is present on Case Details Page
     When I select remembered Transaction on Case Details Page
     And I navigate to "Cases" tab on Transaction Details Page
+    And I wait for end of the processing
+    And I search remembered Case Name using subsearcher on Transaction Details Page
+    And I wait for end of the processing
     Then I assert that Case with remembered Name is present on Transaction Details Page
 
     Examples:

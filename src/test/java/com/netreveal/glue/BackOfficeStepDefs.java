@@ -1734,4 +1734,10 @@ public class BackOfficeStepDefs {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         customerDetailsPage.getCaseName();
     }
+
+    @When("I search remembered Case Name using subsearcher on Transaction Details Page")
+    public void iSearchRememberedCaseNameUsingSubsearcherOnTransactionDetailsPage() {
+        transactionDetailsPage = TransactionDetailsPage.initTransactionDetailsPage();
+        transactionDetailsPage.searchRememberedCaseNameUsingSubsearcher();
+    }
 }

@@ -68,6 +68,9 @@ public class TransactionDetailsPage extends CommonNetRevealPage<TransactionDetai
     @FindBy(xpath = "//td[contains(text(),'No records found')]")
     private WebElement noRecordsFound;
 
+    @FindBy(xpath = "//input[contains(@title,'Name')][contains(@id,'Case')]")
+    private WebElement caseNameFilterCell;
+
     public void clickLinkTransactionToNewAlertButton() {
         waits.waitForElementToBeClickableAndClick(linkTransactionToNewAlertButton);
     }
@@ -166,5 +169,14 @@ public class TransactionDetailsPage extends CommonNetRevealPage<TransactionDetai
         if (!utils.isElementPresent(noRecordsFound)) {
             waits.waitForElementVisibility(firstEntityRow);
         }
+    }
+
+    public void searchRememberedCaseNameUsingSubsearcher() {
+        waits.waitForElementVisibility(caseNameFilterCell);
+        caseNameFilterCell.clear();
+        waits.waitForElementToBeClickable(caseNameFilterCell);
+        caseNameFilterCell.clear();
+        caseNameFilterCell.sendKeys(scenarioDataContainer.getValue("caseName"));
+        refreshButton.click();
     }
 }
