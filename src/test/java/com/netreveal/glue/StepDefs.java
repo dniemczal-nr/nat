@@ -3322,8 +3322,7 @@ public class StepDefs {
     @Then("^I assert that following data is in All Matches section on Alert Details screen \"(.*)\"$")
     public void iAssertThatFollowingDataIsInAllMatchesSectionOnAlertDetailsScreen(String strinifiedJson) {
         Gson gson = new Gson();
-        Type type = new TypeToken<List<Map<String, String>>>() {
-        }.getType();
+        Type type = new TypeToken<List<Map<String, String>>>() {}.getType();
         AlertDetailsWlmSwiftPage alertDetails = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
         alertDetails.maximizeSection("all matches section");
         List<Map<String, String>> expected = gson.fromJson(strinifiedJson, type);
@@ -4517,7 +4516,6 @@ public class StepDefs {
                 .split(",(?=\\w+=)"))
                 .map(s -> s.split("=", 2))
                 .collect(Collectors.toMap(s -> s[0], s -> s[1]));
-        System.out.println(expectedFieldsAsMap);
         assertThat(actualHighlightedMatches).containsExactlyEntriesIn(expectedFieldsAsMap);
     }
 
@@ -5619,7 +5617,7 @@ public class StepDefs {
         recordedMatchExclusionsPage = RecordedMatchExclusionsPage.initRecordedMatchExclusionsPage();
         List<String> columnValues = recordedMatchExclusionsPage.getValuesFromColumn(columnName);
         SoftAssert sa = new SoftAssert();
-        for (String actualValue : columnValues) {
+        for (String actualValue: columnValues) {
             sa.assertTrue(actualValue.matches(expectedMatch));
         }
         sa.assertAll();
