@@ -190,7 +190,7 @@ Feature: L3 Fraud Investigator and L3 Sanction Investigator can perform Confirm 
 
   @88-2-SE
   @Negative
-  Scenario: As a L3 Sanction Investigator I should be not able to perform Confirm Review action on Sanctions matches for L3 Review Requested alerts
+  Scenario: As a L3 Sanction Investigator I should be not able to perform Confirm Review action on Fraud matches for L3 Review Requested alerts
     When I log into NetReveal as "qa_l3_sanction_investigator_se"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
