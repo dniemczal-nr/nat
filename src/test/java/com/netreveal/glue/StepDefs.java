@@ -984,6 +984,14 @@ public class StepDefs {
         }
     }
 
+    @Then("^I assert that following tabs are present on Customer Full Details Page:$")
+    public void iAssertThatFollowingTabsArePresentOnCustomerFullDetailsPage(DataTable dataTable) {
+        List<String> listOfTabs = dataTable.asList(String.class);
+        for (String tab : listOfTabs) {
+            assertThat(customerFullDetailsPage.getTabsList()).contains(tab);
+        }
+    }
+
     @Then("^I assert that field Subject ID has hyperlink as value on Alert Details page$")
     public void iAssertThatFieldSubjectIdHasHyperlinkAsValueOnAlertDetailsPage() {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
@@ -1421,5 +1429,13 @@ public class StepDefs {
     public void iEnterRescoreCommentAndSubmitOCddAlertDetailsPage(String text) {
         cddAlertDetailsPage = CddAlertDetailsPage.initCddAlertDetailsPage();
         cddAlertDetailsPage.enterRescoreCommentAndSubmit(text);
+    }
+
+    @Then("^I assert that following tabs are not present on CDD Case Details page:$")
+    public void iAssertThatFollowingTabsAreNotPresentOnCddCaseDetailsPage(DataTable dataTable) {
+        List<String> listOfTabs = dataTable.asList(String.class);
+        for (String tab : listOfTabs) {
+            assertThat(cddCaseDetailsPage.getTabsList()).doesNotContain(tab);
+        }
     }
 }

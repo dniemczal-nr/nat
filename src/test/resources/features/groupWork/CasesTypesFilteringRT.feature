@@ -36,5 +36,5 @@ Feature: Check if Case Type filtering have defined variables
       | Source Type     | WLM BATCH  |
     And I sort Case Age column table on Wlm Cases page
     And I open first available case on Wlm Cases page
-    Then I assert that the screen ID of the page contains: "WLM__iCaseDetails"
+    Then I assert that the screen ID of the page contains: "AXA_GC__WLM_iCaseDetails"
     And I log out

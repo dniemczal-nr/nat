@@ -65,7 +65,7 @@ Feature: As CoE Alert Supervisor L2 I want to unlink alert from the case
       | Case Name     | AXAGC-646-test |
       | Type/Sub-Type | WLM            |
     And I go to details of case from first row on All Alerts page
-    Then I assert that the screen ID of the page contains: "WLM__iCaseDetails"
+    Then I assert that the screen ID of the page contains: "AXA_GC__WLM_iCaseDetails"
     When I save case ID on WLM Case Details page
     And I go to details of alert from first row on WLM Case Details page
     And I click Unlink button on WLM Alert Details page

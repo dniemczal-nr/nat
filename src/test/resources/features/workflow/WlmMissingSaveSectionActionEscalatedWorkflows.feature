@@ -124,7 +124,7 @@ Feature: As admin I want to check if an action on Save section is not missing fo
     When I fill fields To and CC with example data to complete Create Email workflow
     And I click Send button on Create Email workflow
     Then I assert that workflow action is completed successfully on Case Details page
-    And I assert that the screen ID of the page contains: "WLM__iCaseDetails"
+    And I assert that the screen ID of the page contains: "AXA_GC__WLM_iCaseDetails"
     And I assert that status of the case is "<finalStatus>" on Case Details page
     And I log out
 

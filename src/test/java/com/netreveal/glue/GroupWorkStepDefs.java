@@ -285,6 +285,12 @@ public class GroupWorkStepDefs {
         assertThat(alertDetailsPage.isButtonDisplayed(buttonName)).isTrue();
     }
 
+    @Then("^I assert that there is \"(.*)\" button not displayed$")
+    public void iAssertThatThereIsButtonNotDisplayed(String buttonName) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        assertThat(alertDetailsPage.isButtonDisplayed(buttonName)).isFalse();
+    }
+
     @When("^I select action type: \"(.*)\"$")
     public void iSelectActionType(String action) {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
