@@ -10,6 +10,7 @@
 @UserRolesAccess
 @WlmEntityQaAnalyst
 @AXAGC-991
+@AXAGC-1472
 
 Feature: NetReveal User Roles Access test - WLM Entity QA Analyst
 

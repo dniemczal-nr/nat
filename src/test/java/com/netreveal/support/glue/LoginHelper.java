@@ -115,10 +115,6 @@ public class LoginHelper {
                 loginPage.loginToNetReveal(Config.getUserDataTestCoeSupervisorL2UserName(),
                         Config.getUserDataTestCoeSupervisorL2UserPassword(), 3);
                 break;
-            case "test_cdd_entity_alert_supervisor":
-                loginPage.loginToNetReveal(Config.getUserDataTestCddAlertSupervisorUserName(),
-                        Config.getUserDataTestCddAlertSupervisorPassword(), 3);
-                break;
             case "test_coe_qa_analyst":
                 loginPage.loginToNetReveal(Config.getUserDataTestCoeQaAnalystUserName(),
                         Config.getUserDataTestCoeQaAnalystPassword(), 3);
@@ -182,6 +178,10 @@ public class LoginHelper {
             case "test_aml_coe_qa_analyst":
                 loginPage.loginToNetReveal(Config.getUserDataTestAmlCoeQaAnalystUserName(),
                         Config.getUserDataTestAmlCoeQaAnalystUserPassword(), 3);
+                break;
+            case "test_cdd_entity_alert_supervisor":
+                loginPage.loginToNetReveal(Config.getUserDataTestCddEntityAlertSupervisorUserName(),
+                        Config.getUserDataTestCddEntityAlertSupervisorPassword(), 3);
                 break;
             default:
                 System.out.println("Enter the correct user type: [admin, investigator] " + userName);

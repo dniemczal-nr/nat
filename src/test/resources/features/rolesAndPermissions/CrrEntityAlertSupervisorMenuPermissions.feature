@@ -10,6 +10,7 @@
 @UserRolesAccess
 @CrrEntityAlertSupervisor
 @AXAGC-991
+@AXAGC-1415
 
 Feature: NetReveal User Roles Access test - CRR Entity Alert Supervisor
 
