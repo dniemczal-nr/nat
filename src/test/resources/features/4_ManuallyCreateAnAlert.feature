@@ -310,4 +310,4 @@ Feature: 4 Manually create an alert
   @EBE000320-1922
     Examples:
       | User Role             |
-      | AML Group CRO Role    |
+      | Group CRO             |

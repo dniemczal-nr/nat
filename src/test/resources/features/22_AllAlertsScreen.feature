@@ -74,21 +74,21 @@ Feature: 22 All Alerts Screen
   @EBE000320-1036
   @EBE000320-1918
     Examples:
-      | User Role          | Action             | View |
-#      | AML Supervisor     | Link to a new Case |      |
-      | AML Group CRO Role | Link to a new Case |      |
+      | User Role      | Action             | View |
+#      | AML Supervisor | Link to a new Case |      |
+      | Group CRO      | Link to a new Case |      |
   @EBE000320-1036
   @EBE000320-1919
     Examples:
-      | User Role          | Action                   | View |
-#      | AML Supervisor     | Link to an existing Case |      |
-      | AML Group CRO Role | Link to an existing Case |      |
+      | User Role      | Action                   | View |
+#      | AML Supervisor | Link to an existing Case |      |
+      | Group CRO      | Link to an existing Case |      |
   @EBE000320-1036
   @EBE000320-1920
     Examples:
-      | User Role          | Action                   | View |
-#      | AML Supervisor     | Link to the current Case |      |
-      | AML Group CRO Role | Link to the current Case |      |
+      | User Role      | Action                   | View |
+#      | AML Supervisor | Link to the current Case |      |
+      | Group CRO      | Link to the current Case |      |
   @EBE000320-2288
     Examples:
       | User Role     | Action                   | View               |
@@ -199,10 +199,10 @@ Feature: 22 All Alerts Screen
   @EBE000320-1036
   @EBE000320-1922
     Examples:
-      | User Role          | Status    | View | Type/Sub-Type |
-      | AML Group CRO Role | New       |      | AML           |
-      | AML Group CRO Role | Triage    |      | AML           |
-      | AML Group CRO Role | Escalated |      | AML           |
+      | User Role | Status    | View | Type/Sub-Type |
+      | Group CRO | New       |      | AML           |
+      | Group CRO | Triage    |      | AML           |
+      | Group CRO | Escalated |      | AML           |
   @EBE000320-2288
     Examples:
       | User Role     | Status     | View               | Type/Sub-Type |
@@ -323,10 +323,10 @@ Feature: 22 All Alerts Screen
   @EBE000320-1036
   @EBE000320-1922
     Examples:
-      | User Role          | Status Before | View | Status After | Type/Sub-Type | Source |
-      | AML Group CRO Role | New           |      | Triage       | AML           |        |
-      | AML Group CRO Role | Triage        |      | Triage       | AML           |        |
-      | AML Group CRO Role | Escalated     |      | Escalated    | AML           |        |
+      | User Role | Status Before | View | Status After | Type/Sub-Type | Source |
+      | Group CRO | New           |      | Triage       | AML           |        |
+      | Group CRO | Triage        |      | Triage       | AML           |        |
+      | Group CRO | Escalated     |      | Escalated    | AML           |        |
   @EBE000320-1630
     Examples:
       | User Role         | Status Before | View               | Status After | Type/Sub-Type          | Source |

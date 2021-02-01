@@ -50,7 +50,7 @@ public class LoginHelper {
             case "nordea local administrator":
                 loginPage.loginToNetReveal(Config.getUserDataAmlNordeaLocalAdministratorUsername());
                 break;
-            case "aml group cro role":
+            case "group cro":
                 loginPage.loginToNetReveal(Config.getUserDataAmlGroupCroRoleUsername());
                 break;
             case "command and control report builder":

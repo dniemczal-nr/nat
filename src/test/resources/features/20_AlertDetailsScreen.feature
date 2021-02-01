@@ -301,9 +301,9 @@ Feature: 20 Alert Details Screen
     @EBE000320-1216
     @EBE000320-1922
     Examples:
-      | User Role          | Active/Inactive | Status Before | Action           | Status After |
-      | AML Group CRO Role | Active          | Triage        | Escalate         | Escalated    |
-      | AML Group CRO Role | Active          | Escalated     | Revert to Triage | Triage       |
+      | User Role | Active/Inactive | Status Before | Action           | Status After |
+      | Group CRO | Active          | Triage        | Escalate         | Escalated    |
+      | Group CRO | Active          | Escalated     | Revert to Triage | Triage       |
 
   @ignore
   @20-7
@@ -396,10 +396,10 @@ Feature: 20 Alert Details Screen
     @EBE000320-1036
     @EBE000320-1922
     Examples:
-      | User Role          | Status    | Field       | NewValue |
-      | AML Group CRO Role | Triage    | Description | Test01   |
-      | AML Group CRO Role | Escalated | Description | Test01   |
-      | AML Group CRO Role | Linked    | Description | Test01   |
+      | User Role | Status    | Field       | NewValue |
+      | Group CRO | Triage    | Description | Test01   |
+      | Group CRO | Escalated | Description | Test01   |
+      | Group CRO | Linked    | Description | Test01   |
 
   @ignore
     @P2
@@ -603,10 +603,10 @@ Feature: 20 Alert Details Screen
     @EBE000320-1036
     @EBE000320-1922
     Examples:
-      | User 1 Role        | User 2 Name    | Status Before | Type | Alert Source | Status After |
-      | AML Group CRO Role | admin lastname | New           | AML  |              | Triage       |
-      | AML Group CRO Role | admin lastname | Triage        | AML  |              | Triage       |
-      | AML Group CRO Role | admin lastname | Escalated     | AML  |              | Escalated    |
+      | User 1 Role | User 2 Name    | Status Before | Type | Alert Source | Status After |
+      | Group CRO   | admin lastname | New           | AML  |              | Triage       |
+      | Group CRO   | admin lastname | Triage        | AML  |              | Triage       |
+      | Group CRO   | admin lastname | Escalated     | AML  |              | Escalated    |
 
   @ignore
     @P2
@@ -704,25 +704,25 @@ Feature: 20 Alert Details Screen
     @EBE000320-1036
     @EBE000320-1922
     Examples:
-      | User Role          | Active/Inactive | Type/Sub-Type | Source | Status                | Button                  |
-      | AML Group CRO Role | Active          | AML           |        | New                   | Close as Suspicious     |
-      | AML Group CRO Role | Active          | AML           |        | New                   | Close as Non Suspicious |
-      | AML Group CRO Role | Active          | AML           |        | New                   | Link to Existing Case   |
-      | AML Group CRO Role | Active          | AML           |        | New                   | Link to Current Case    |
-      | AML Group CRO Role | Active          | AML           |        | New                   | Link to New Case        |
-      | AML Group CRO Role | Active          | AML           |        | Triage                | Close as Suspicious     |
-      | AML Group CRO Role | Active          | AML           |        | Triage                | Close as Non Suspicious |
-      | AML Group CRO Role | Active          | AML           |        | Triage                | Link to Existing Case   |
-      | AML Group CRO Role | Active          | AML           |        | Triage                | Link to Current Case    |
-      | AML Group CRO Role | Active          | AML           |        | Triage                | Link to New Case        |
-      | AML Group CRO Role | Active          | AML           |        | Escalated             | Close as Suspicious     |
-      | AML Group CRO Role | Active          | AML           |        | Escalated             | Close as Non Suspicious |
-      | AML Group CRO Role | Active          | AML           |        | Escalated             | Link to Existing Case   |
-      | AML Group CRO Role | Active          | AML           |        | Escalated             | Link to Current Case    |
-      | AML Group CRO Role | Active          | AML           |        | Escalated             | Link to New Case        |
-      | AML Group CRO Role | Active          | AML           |        | Linked                | Unlink                  |
-      | AML Group CRO Role | Inactive        | AML           |        | Closed Suspicious     | Re-open                 |
-      | AML Group CRO Role | Inactive        | AML           |        | Closed Non Suspicious | Re-open                 |
+      | User Role | Active/Inactive | Type/Sub-Type | Source | Status                | Button                  |
+      | Group CRO | Active          | AML           |        | New                   | Close as Suspicious     |
+      | Group CRO | Active          | AML           |        | New                   | Close as Non Suspicious |
+      | Group CRO | Active          | AML           |        | New                   | Link to Existing Case   |
+      | Group CRO | Active          | AML           |        | New                   | Link to Current Case    |
+      | Group CRO | Active          | AML           |        | New                   | Link to New Case        |
+      | Group CRO | Active          | AML           |        | Triage                | Close as Suspicious     |
+      | Group CRO | Active          | AML           |        | Triage                | Close as Non Suspicious |
+      | Group CRO | Active          | AML           |        | Triage                | Link to Existing Case   |
+      | Group CRO | Active          | AML           |        | Triage                | Link to Current Case    |
+      | Group CRO | Active          | AML           |        | Triage                | Link to New Case        |
+      | Group CRO | Active          | AML           |        | Escalated             | Close as Suspicious     |
+      | Group CRO | Active          | AML           |        | Escalated             | Close as Non Suspicious |
+      | Group CRO | Active          | AML           |        | Escalated             | Link to Existing Case   |
+      | Group CRO | Active          | AML           |        | Escalated             | Link to Current Case    |
+      | Group CRO | Active          | AML           |        | Escalated             | Link to New Case        |
+      | Group CRO | Active          | AML           |        | Linked                | Unlink                  |
+      | Group CRO | Inactive        | AML           |        | Closed Suspicious     | Re-open                 |
+      | Group CRO | Inactive        | AML           |        | Closed Non Suspicious | Re-open                 |
 
   @ignore
     @20-15
@@ -943,10 +943,10 @@ Feature: 20 Alert Details Screen
       | AML Supervisor        | Inactive        | Closed Non Suspicious       |
       | AML Supervisor        | Inactive        | Closed by Risk Event Triage |
 
-      | AML Group CRO Role    | Inactive        | Linked Closed               |
-      | AML Group CRO Role    | Inactive        | Closed Suspicious           |
-      | AML Group CRO Role    | Inactive        | Closed Non Suspicious       |
-      | AML Group CRO Role    | Inactive        | Closed by Risk Event Triage |
+      | Group CRO             | Inactive        | Linked Closed               |
+      | Group CRO             | Inactive        | Closed Suspicious           |
+      | Group CRO             | Inactive        | Closed Non Suspicious       |
+      | Group CRO             | Inactive        | Closed by Risk Event Triage |
 
       | AML Read-Only         | Active          | Triage                      |
       | AML Read-Only         | Active          | Escalated                   |
@@ -1181,7 +1181,7 @@ Feature: 20 Alert Details Screen
       | User Role          | User Name           |
       | AML Investigator   | qa_aml_investigator |
       | AML Supervisor     | qa_aml_supervisor   |
-      | AML Group CRO Role | qa_group_cro        |
+      | Group CRO          | qa_group_cro        |
       | AML Read-Only      | qa_aml_read_only    |
     @EBE000320-1036
     @EBE000320-1934
@@ -1216,7 +1216,7 @@ Feature: 20 Alert Details Screen
       | User Role          |
       | AML Investigator   |
       | AML Supervisor     |
-      | AML Group CRO Role |
+      | Group CRO          |
     @EBE000320-1036
     @EBE000320-1933
     Examples:
