@@ -289,6 +289,13 @@ public class StepDefs {
         assertThat(caseDetailsPage.isOrgUnitOptionPresent(option)).isFalse();
     }
 
+
+    @Then("^I assert that the \"(.*)\" field option is visible on Case Details Page$")
+    public void iAssertThatThFieldOptionIsVisibleOnCaseDetailsPage(String option) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isFieldPresent(option)).isFalse();
+    }
+
     @Then("^I verify the list of Alert reasons$")
     public void iVerifyTheListOfAlertReasons(DataTable dataTable) {
         createAlertPage = CreateAlertPage.initCreateAlertPage();

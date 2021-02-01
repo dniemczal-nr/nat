@@ -137,4 +137,14 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             waits.waitForElementToBeClickableAndClick(caseManagementSectionExpander);
         }
     }
+
+    public boolean isFieldPresent(String option) {
+        try {
+            String xpath = "//span[contains(@class, '" + option + "']";
+            utils.isElementPresent(By.xpath(xpath));
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
+    }
 }

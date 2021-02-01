@@ -10,6 +10,7 @@
 @TestCaseId:TESTAUTOAI-499
 @AXAGC-678
 @AXAGC-1570
+@AXAGC-1446
 
 Feature: To check if AML alerts for Coe Alert Supervisor has correct AML workflow
 
