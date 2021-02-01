@@ -53,6 +53,9 @@ public class CardDetailsPage extends CommonNetRevealPage<CardDetailsPage> {
     @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'Alert')]")
     private WebElement alertsSection;
 
+    @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'ListCardAssocCases')]")
+    private WebElement caseSection;
+
     public void navigateToTab(String tab) {
         String path = "//a[contains(@id,'tab')][contains(text(),'" + tab + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
@@ -127,49 +130,27 @@ public class CardDetailsPage extends CommonNetRevealPage<CardDetailsPage> {
     }
 
     public boolean isRememberedCaseNamePresent() {
-        String caseName = scenarioDataContainer.getValue("caseName");
-        System.out.println(caseName);
-        String nextPage = "//a[@title='Go To Next Page']";
-        boolean isNextPagePresent = utils.isElementPresent(By.xpath(nextPage));
-        boolean nextPageTrigger = false;
-
-        if (isNextPagePresent) {
-            while (isNextPagePresent) {
-                if (nextPageTrigger) {
-                    driver.findElement(By.xpath(nextPage)).click();
-                    isNextPagePresent = utils.isElementPresent(By.xpath(nextPage));
-                    waits.waitForElementInvisibility(By.xpath(nextPage));
-                }
-                nextPageTrigger = true;
-                if (caseName.length() > 25) {
-                    String displayedCaseName = caseName.substring(0, 25);
-                    String path = "//td[contains(@class,'Case_Name')]/a[contains(text(),'"
-                            + displayedCaseName + "')]";
-                    System.out.println(path);
-                    if (utils.isElementPresent(By.xpath(path))) {
-                        return true;
-                    }
-                } else {
-                    String path = "//td[contains(@class,'Case_Name')]/a[contains(text(),'" + caseName + "')]";
-                    System.out.println(path);
-                    if (utils.isElementPresent(By.xpath(path))) {
-                        return true;
-                    }
-                }
-            }
-            return false;
-        } else {
-            if (caseName.length() > 25) {
-                String displayedCaseName = caseName.substring(0, 25);
-                String path = "//td[contains(@class,'Case_Name')]/a[contains(text(),'" + displayedCaseName + "')]";
-                System.out.println(path);
-                return utils.isElementPresent(By.xpath(path));
+        int i = 2;
+        Boolean found = false;
+        while (!found) {
+            waits.waitForElementVisibility(caseSection);
+            String displayedCaseName = scenarioDataContainer.getValue("caseName").substring(0,25);
+            String nextPagePath = "//a[contains(@title,'Go To Page')][contains(text(),'" + i + "')]";
+            String path = "//td[contains(@class,'Case_Name')]/a[contains(text(),'" + displayedCaseName + "')]";
+            waits.waitForElementVisibility(caseSection);
+            found = utils.isElementPresent(By.xpath(path));
+            if (found) {
+                break;
+            } else if (utils.isElementPresent(By.xpath(nextPagePath))) {
+                waits.waitForElementToBeClickableAndClick(By.xpath(nextPagePath));
+                String currentPagePath = "//span[contains(@class,'currentPageNumber')][contains(text(),'" + i + "')]";
+                waits.waitForElementVisibility(By.xpath(currentPagePath));
             } else {
-                String path = "//td[contains(@class,'Case_Name')]/a[contains(text(),'" + caseName + "')]";
-                System.out.println(path);
-                return utils.isElementPresent(By.xpath(path));
+                break;
             }
+            i++;
         }
+        return found;
     }
 
     public void clickLinkCardToCaseButton() {

@@ -985,7 +985,7 @@ public class BackOfficeStepDefs {
         accountsPage = AccountsPage.initAccountsPage();
         accountsPage.clickLinkAccountToExistingCaseIcon();
         accountsPage.findCaseById("%C%");
-        accountsPage.getFirstCaseName();
+        accountsPage.getFirstCaseId();
         accountsPage.selectFirstCase();
     }
 
