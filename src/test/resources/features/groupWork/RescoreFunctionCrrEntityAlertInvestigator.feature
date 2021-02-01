@@ -8,6 +8,7 @@
 @P2
 @GoldenGoal
 @AXAGC-1384
+@AXAGC-1570
 
 Feature: As a CRR Entity Alert Investigator I want to perform rescore function
 

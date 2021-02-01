@@ -13,14 +13,6 @@ Feature: To check if workflow actions are working correctly for AML Entity Inves
 
   Background:
     Given I open NetReveal Environment
-    When I log into NetReveal as "test_aml_alert_analyst"
-    And I am on Main Menu
-    And I open menu item: "My Work->Get Next AMM Alert"
-    When I click on "Investigate (Escalate)" action button on Alert Details page
-    And I enter a comment "AT test comment" and submit on Action Comment section
-    Then I assert that workflow action is completed successfully on All Alerts page
-    And I assert that status of the alert is "Escalated" on Alert Details page
-    When I log out
     And I log into NetReveal as "test_aml_entity_investigator"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
