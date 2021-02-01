@@ -331,19 +331,19 @@ Feature: 7 Open each item from menu
       | Nordea Local Administrator             | Watchlist Manager->Processing->Batch Processing              | Batch Processing                   |
       | Nordea Local Administrator             | Watchlist Manager->Processing->Business Area processing      | Business Area Processing           |
 
-      | Group CRO Role                         | Change Password                                              | Change Password                    |
-      | Group CRO Role                         | My Work->My Alerts->My Active Alerts                         | EIM: My Alerts                     |
-      | Group CRO Role                         | My Work->My Alerts->Create Alert                             | EIM: Create Alert                  |
-      | Group CRO Role                         | My Work->My Minor Groups->My Minor Groups                    | EIM: My Minor Groups               |
-      | Group CRO Role                         | My Work->My Minor Groups->Create Minor Group                 | EIM: Create Minor Group            |
-      | Group CRO Role                         | My Work->My Tasks->Daily View                                | EIM: My Tasks                      |
-      | Group CRO Role                         | My Work->My Tasks->Weekly View                               | EIM: My Tasks                      |
-      | Group CRO Role                         | My Work->My Tasks->Overdue                                   | EIM: My Tasks                      |
-      | Group CRO Role                         | Group Work->All Alerts                                       | EIM: Search Alerts                 |
-      | Group CRO Role                         | Group Work->All Minor Groups                                 | EIM: Search Minor Groups           |
-      | Group CRO Role                         | Group Work->All Disclosures                                  | EIM: Search Disclosures            |
-      | Group CRO Role                         | Back Office->Accounts                                        | EIM: Search Accounts               |
-      | Group CRO Role                         | Back Office->Transactions                                    | EIM: Search Transactions           |
+      | AML Group CRO Role                     | Change Password                                              | Change Password                    |
+      | AML Group CRO Role                     | My Work->My Alerts->My Active Alerts                         | EIM: My Alerts                     |
+      | AML Group CRO Role                     | My Work->My Alerts->Create Alert                             | EIM: Create Alert                  |
+      | AML Group CRO Role                     | My Work->My Minor Groups->My Minor Groups                    | EIM: My Minor Groups               |
+      | AML Group CRO Role                     | My Work->My Minor Groups->Create Minor Group                 | EIM: Create Minor Group            |
+      | AML Group CRO Role                     | My Work->My Tasks->Daily View                                | EIM: My Tasks                      |
+      | AML Group CRO Role                     | My Work->My Tasks->Weekly View                               | EIM: My Tasks                      |
+      | AML Group CRO Role                     | My Work->My Tasks->Overdue                                   | EIM: My Tasks                      |
+      | AML Group CRO Role                     | Group Work->All Alerts                                       | EIM: Search Alerts                 |
+      | AML Group CRO Role                     | Group Work->All Minor Groups                                 | EIM: Search Minor Groups           |
+      | AML Group CRO Role                     | Group Work->All Disclosures                                  | EIM: Search Disclosures            |
+      | AML Group CRO Role                     | Back Office->Accounts                                        | EIM: Search Accounts               |
+      | AML Group CRO Role                     | Back Office->Transactions                                    | EIM: Search Transactions           |
 
       | AML Investigator                       | Change Password                                              | Change Password                    |
       | AML Investigator                       | My Work->My Alerts->My Active Alerts                         | EIM: My Alerts                     |
@@ -437,19 +437,19 @@ Feature: 7 Open each item from menu
       | Nordea Local Administrator             | Watchlist Manager->Processing->Batch Processing              | Batch Processing                   |
       | Nordea Local Administrator             | Watchlist Manager->Processing->Business Area processing      | Business Area Processing           |
 
-      | Group CRO Role                         | Change Password                                              | Change Password                    |
-      | Group CRO Role                         | My Work->My Alerts->My Active Alerts                         | EIM: My Alerts                     |
-      | Group CRO Role                         | My Work->My Alerts->Create Alert                             | EIM: Create Alert                  |
-      | Group CRO Role                         | My Work->My Minor Groups->My Minor Groups                    | EIM: My Minor Groups               |
-      | Group CRO Role                         | My Work->My Minor Groups->Create Minor Group                 | EIM: Create Minor Group            |
-      | Group CRO Role                         | My Work->My Tasks->Daily View                                | EIM: My Tasks                      |
-      | Group CRO Role                         | My Work->My Tasks->Weekly View                               | EIM: My Tasks                      |
-      | Group CRO Role                         | My Work->My Tasks->Overdue                                   | EIM: My Tasks                      |
-      | Group CRO Role                         | Group Work->All Alerts                                       | EIM: Search Alerts                 |
-      | Group CRO Role                         | Group Work->All Minor Groups                                 | EIM: Search Minor Groups           |
-      | Group CRO Role                         | Group Work->All Disclosures                                  | EIM: Search Disclosures            |
-      | Group CRO Role                         | Back Office->Accounts                                        | EIM: Search Accounts               |
-      | Group CRO Role                         | Back Office->Transactions                                    | EIM: Search Transactions           |
+      | AML Group CRO Role                     | Change Password                                              | Change Password                    |
+      | AML Group CRO Role                     | My Work->My Alerts->My Active Alerts                         | EIM: My Alerts                     |
+      | AML Group CRO Role                     | My Work->My Alerts->Create Alert                             | EIM: Create Alert                  |
+      | AML Group CRO Role                     | My Work->My Minor Groups->My Minor Groups                    | EIM: My Minor Groups               |
+      | AML Group CRO Role                     | My Work->My Minor Groups->Create Minor Group                 | EIM: Create Minor Group            |
+      | AML Group CRO Role                     | My Work->My Tasks->Daily View                                | EIM: My Tasks                      |
+      | AML Group CRO Role                     | My Work->My Tasks->Weekly View                               | EIM: My Tasks                      |
+      | AML Group CRO Role                     | My Work->My Tasks->Overdue                                   | EIM: My Tasks                      |
+      | AML Group CRO Role                     | Group Work->All Alerts                                       | EIM: Search Alerts                 |
+      | AML Group CRO Role                     | Group Work->All Minor Groups                                 | EIM: Search Minor Groups           |
+      | AML Group CRO Role                     | Group Work->All Disclosures                                  | EIM: Search Disclosures            |
+      | AML Group CRO Role                     | Back Office->Accounts                                        | EIM: Search Accounts               |
+      | AML Group CRO Role                     | Back Office->Transactions                                    | EIM: Search Transactions           |
 
       | AML Investigator                       | Change Password                                              | Change Password                    |
       | AML Investigator                       | My Work->My Alerts->My Active Alerts                         | EIM: My Alerts                     |
@@ -1228,14 +1228,14 @@ Feature: 7 Open each item from menu
       | AML Investigator                  | My Work->My Notifications->Sent Items        | EIM_Notification_SentNotifications        |
       | AML Investigator                  | My Work->My Notifications->Deleted Items     | EIM_Notification_Deleted                  |
 
-      | Group CRO Role                    | Home Page                                    | NRK-HOM                                   |
-      | Group CRO Role                    | My Work->Home                                | NRK-HOM                                   |
-      | Group CRO Role                    | My Work->My Delegated Tasks->Daily View      | EIM_Task_DelegatedDailyView               |
-      | Group CRO Role                    | My Work->My Delegated Tasks->Weekly View     | EIM_Task_WeeklyDelegatedTasksShowSelected |
-      | Group CRO Role                    | My Work->My Delegated Tasks->Overdue         | EIM_Task_Delegated_OverdueMain            |
-      | Group CRO Role                    | My Work->My Notifications->Inbox             | EIM_Notification_MyNotifications          |
-      | Group CRO Role                    | My Work->My Notifications->Sent Items        | EIM_Notification_SentNotifications        |
-      | Group CRO Role                    | My Work->My Notifications->Deleted Items     | EIM_Notification_Deleted                  |
+      | AML Group CRO Role                | Home Page                                    | NRK-HOM                                   |
+      | AML Group CRO Role                | My Work->Home                                | NRK-HOM                                   |
+      | AML Group CRO Role                | My Work->My Delegated Tasks->Daily View      | EIM_Task_DelegatedDailyView               |
+      | AML Group CRO Role                | My Work->My Delegated Tasks->Weekly View     | EIM_Task_WeeklyDelegatedTasksShowSelected |
+      | AML Group CRO Role                | My Work->My Delegated Tasks->Overdue         | EIM_Task_Delegated_OverdueMain            |
+      | AML Group CRO Role                | My Work->My Notifications->Inbox             | EIM_Notification_MyNotifications          |
+      | AML Group CRO Role                | My Work->My Notifications->Sent Items        | EIM_Notification_SentNotifications        |
+      | AML Group CRO Role                | My Work->My Notifications->Deleted Items     | EIM_Notification_Deleted                  |
 
       | Command and Control Administrator | Command And Control->Configuration           | sys_cc_channel_list_screen                |
       | Command and Control Administrator | Command And Control->Export Configuration    | sys_cc_export_screen                      |
@@ -1263,9 +1263,9 @@ Feature: 7 Open each item from menu
     @EBE000320-1036
     Examples:
       | User Role             | Page                                      | Tab                           |
-      | Group CRO Role        | My Work->My Disclosures->Pending          | My Pending Disclosures        |
-      | Group CRO Role        | My Work->My Disclosures->Previous         | My Previous Disclosures       |
-      | Group CRO Role        | Back Office->Subjects->Counterparties     | Search for Counterparties     |
+      | AML Group CRO Role    | My Work->My Disclosures->Pending          | My Pending Disclosures        |
+      | AML Group CRO Role    | My Work->My Disclosures->Previous         | My Previous Disclosures       |
+      | AML Group CRO Role    | Back Office->Subjects->Counterparties     | Search for Counterparties     |
 
       | AML Supervisor        | My Work->My Disclosures->Pending          | My Pending Disclosure         |
       | AML Supervisor        | My Work->My Disclosures->Previous         | My Previous Disclosures       |

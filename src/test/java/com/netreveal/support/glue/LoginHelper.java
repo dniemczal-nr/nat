@@ -50,7 +50,7 @@ public class LoginHelper {
             case "nordea local administrator":
                 loginPage.loginToNetReveal(Config.getUserDataAmlNordeaLocalAdministratorUsername());
                 break;
-            case "group cro role":
+            case "aml group cro role":
                 loginPage.loginToNetReveal(Config.getUserDataAmlGroupCroRoleUsername());
                 break;
             case "command and control report builder":
@@ -327,6 +327,30 @@ public class LoginHelper {
             case "wlm supervisor report group":
                 loginPage.loginToNetReveal("qa_wlm_supervisor_report_group",
                         "Password123!", 3);
+                break;
+            case "aml investigator role":
+                loginPage.loginToNetReveal(Config.getUserDataAmlInvestigatorRoleUsername());
+                break;
+            case "aml supervisor role":
+                loginPage.loginToNetReveal(Config.getUserDataAmlSupervisorRoleUsername());
+                break;
+            case "aml read-only role":
+                loginPage.loginToNetReveal(Config.getUserDataAmlReadOnlyRoleUsername());
+                break;
+            case "aml quality assurance role":
+                loginPage.loginToNetReveal(Config.getUserDataAmlQualityAssuranceRoleUsername());
+                break;
+            case "group cro role":
+                loginPage.loginToNetReveal(Config.getUserDataGroupCroRoleUsername());
+                break;
+            case "mlro nordea bank group":
+                loginPage.loginToNetReveal(Config.getUserDataMlroNordeaBankGroupUsername());
+                break;
+            case "aml investigator nordea bank group":
+                loginPage.loginToNetReveal(Config.getUserDataAmlInvestigatorNordeaBankGroupUsername());
+                break;
+            case "aml supervisors group":
+                loginPage.loginToNetReveal(Config.getUserDataAmlSupervisorsGroupUsername());
                 break;
             default:
                 loginPage.loginToNetReveal(userName.toLowerCase());
