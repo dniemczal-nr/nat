@@ -1899,3 +1899,37 @@ Feature: 22 All Alerts Screen
       | TSS L3 Fraud Trainee         | Assign          | Watch List Manager Fraud     |
       | TSS L3 Supervisor            | Assign          | Generic                      |
       | TSS L3 Supervisor            | Assign          | Watch List Manager           |
+
+  @22-35
+  @ignore
+  @P3
+  @Functional
+  @Positive
+  @Permissions
+  @AML
+  @AmlAlert
+  @AmlCase
+  @LinkAlertToNewCaseMassAction
+  Scenario Outline: 22-35 Verify a possibility to perform the "Link alert(s) to a new case" mass action with the "<Option>" option on the "EIM: Search Alerts" screen
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value      |
+      | Created Between (From) | 01/01/2018 |
+      | Type/Sub-Type          | AML        |
+      | Active/Inactive        | Active     |
+      | Status                 | New        |
+    And I select "1" unlocked alerts on All Alerts screen
+    And I click on "Link to a new Case: <Option>" mass action button on All Alerts screen
+    And I add a comment and save changes on the EIM Action Comment screen
+    Then I assert that I see "CFG-20009 - Workflow action completed." success message
+    And I am on Main Menu
+    And I log out
+
+    @EBE000320-3502
+    Examples:
+      | User             | Option                      |
+      | AML Investigator | AML                         |
+      | AML Investigator | AML - Corresponding Banking |
+      | AML Investigator | AML - Suspicious Activity   |

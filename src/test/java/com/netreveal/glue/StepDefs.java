@@ -1709,8 +1709,8 @@ public class StepDefs {
         myActiveAlertsPage.fillSearchMyAlertsFields(simpleSupport.getMyAlerts());
     }
 
-    @When("^I click on the first not locked alert from the search results list on the My Alerts screen$")
-    public void iClickOnTheFirstNotLockedAlertFromTheSearchResultsListOnTheMyAlertsScreen() {
+    @When("^I select the first unlocked alert on the My Alerts screen$")
+    public void iSelectTheFirstUnlockedAlertOnTheMyAlertsScreen() {
         myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
         myActiveAlertsPage.checkAlertUnlocked();
     }

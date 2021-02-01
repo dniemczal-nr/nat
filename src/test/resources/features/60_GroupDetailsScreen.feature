@@ -2,6 +2,7 @@
 
 @60
 @GroupDetailsScreen
+@NetReveal
 
 Feature: 60 Group Details Screen
 
@@ -13,7 +14,6 @@ Feature: 60 Group Details Screen
   @OrganizationUnit
   @Positive
   @Functional
-  @NetReveal
   @P2
   @EBE000320-1520
   Scenario: 60-1 Verify that all required Organization Units are available in the Organization Unit dropdown in the Add New Role form on the Group Details screen
@@ -79,7 +79,6 @@ Feature: 60 Group Details Screen
   @OrganizationUnit
   @Positive
   @Functional
-  @NetReveal
   @P2
   @EBE000320-1520
   Scenario: 60-2 Verify that filtering by given Organization Unit works correctly in the Roles tab on the Group Details screen
@@ -143,7 +142,6 @@ Feature: 60 Group Details Screen
   @Roles
   @Positive
   @Functional
-  @NetReveal
   @P2
   @EBE000320-1520
   Scenario: 60-3 Verify that the Administrator - Nordea Group Level group contains all required roles
@@ -170,7 +168,6 @@ Feature: 60 Group Details Screen
   @Roles
   @Positive
   @Functional
-  @NetReveal
   @P2
   @EBE000320-1520
   @EBE000320-1903
@@ -213,7 +210,6 @@ Feature: 60 Group Details Screen
   @Roles
   @Positive
   @Functional
-  @NetReveal
   @P2
   @EBE000320-1520
   Scenario Outline: 60-5 Verify that the MLRO - Nordea Bank <CountryCode> group contains all required roles
@@ -255,7 +251,6 @@ Feature: 60 Group Details Screen
   @Roles
   @Positive
   @Functional
-  @NetReveal
   @P2
   @EBE000320-1520
   @EBE000320-1903
@@ -293,7 +288,6 @@ Feature: 60 Group Details Screen
   @Roles
   @Positive
   @Functional
-  @NetReveal
   @P2
   @EBE000320-1520
   @EBE000320-1903
@@ -329,7 +323,6 @@ Feature: 60 Group Details Screen
   @Roles
   @Positive
   @Functional
-  @NetReveal
   @P2
   @EBE000320-1520
   Scenario: 60-8 Verify that the Command & Control Administration - Nordea Group group contains all required roles
@@ -351,7 +344,6 @@ Feature: 60 Group Details Screen
   @Roles
   @Positive
   @Functional
-  @NetReveal
   @P2
   @EBE000320-1520
   Scenario: 60-9 Verify that the Command & Control Reports - Nordea Group group contains all required roles
@@ -373,7 +365,6 @@ Feature: 60 Group Details Screen
   @Roles
   @Positive
   @Functional
-  @NetReveal
   @P2
   @EBE000320-1520
   Scenario: 60-10 Verify that the Command & Control Administration - Nordic Group group contains all required roles
@@ -401,7 +392,6 @@ Feature: 60 Group Details Screen
   @Roles
   @Positive
   @Functional
-  @NetReveal
   @P2
   @EBE000320-1520
   Scenario: 60-11 Verify that the Command & Control Reports - Nordic Group group contains all required roles
@@ -429,7 +419,6 @@ Feature: 60 Group Details Screen
   @Roles
   @Positive
   @Functional
-  @NetReveal
   @P2
   @EBE000320-1520
   Scenario: 60-12 Verify that the FACP Admin and Support group contains all required roles
@@ -475,7 +464,6 @@ Feature: 60 Group Details Screen
   @Roles
   @Positive
   @Functional
-  @NetReveal
   @P2
   @EBE000320-1652
   @EBE000320-2387Regression
@@ -584,7 +572,6 @@ Feature: 60 Group Details Screen
   @Roles
   @Positive
   @Functional
-  @NetReveal
   @P2
   Scenario Outline: 60-14 Verify that SEPA R1 admin related groups contains all required roles
     When I log into NetReveal as "admin"
@@ -620,7 +607,6 @@ Feature: 60 Group Details Screen
   @Roles
   @Positive
   @Functional
-  @NetReveal
   @P2
   @EBE000320-2654
   Scenario: 60-15 Verify that the FACP Applications Support group contains all required roles
@@ -651,5 +637,28 @@ Feature: 60 Group Details Screen
       | WLM Supervisor                         | WLM       | Nordea Group           |
       | WLM Administration                     | WLM       | Nordea Group           |
       | Enterprise Investigation Administrator | Top Level | Nordea Group           |
+    And I am on Main Menu
+    And I log out
+
+  @60-16
+  @ignore
+  @P3
+  @Functional
+  @Positive
+  @BasePlat
+  @Groups
+  @Roles
+  @EBE000320-3439
+  Scenario: 60-16 Verify that the "AML Supervisors Group" group contains only required roles
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Administration->Authentication->Groups"
+    And I select a group with name: "AML Supervisors Group" on the Groups screen
+    Then I assert that the following roles are present in the Roles tab on the Group Details screen:
+      | Role             | Domain | Organization Unit |
+      | AML Supervisor   | AML    | Nordea Group      |
+      | EIM Case QA      | AML    | Nordea Group      |
+      | EIM Supervisor   | AML    | Nordea Group      |
+      | Queue Supervisor | AML    | Nordea Group      |
     And I am on Main Menu
     And I log out
