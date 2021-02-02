@@ -5674,4 +5674,12 @@ public class StepDefs {
         textNormalizationRuleSetsPage = TextNormalizationRuleSetsPage.initTextNormalizationRuleSetsPage();
         assertThat(textNormalizationRuleSetsPage.isButtonVisible(actionButton)).isTrue();
     }
+
+    @Then("^I assert that amount value in Original SWIFT Message section is equal to \"(.*)\" on Cancelled "
+            + "Payment List Entry screen$")
+    public void iAssertThatAmountValueInOriginalSwiftMessageSectionIsEqualToOnCancelledPaymentListEntryScreen(
+            String value) {
+        cancelledPaymentListEntry = CancelledPaymentListEntry.initCancelledPaymentListEntry();
+        assertThat(cancelledPaymentListEntry.getAmountFromOriginalMessageSection()).isEqualTo(value);
+    }
 }
