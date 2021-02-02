@@ -1,12 +1,12 @@
 #mvn clean verify -Dtags="@105" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.64 -Dheadless=true
 #mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@105" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.64
 
-@EBE000320-3307
+@EBE000320-3546
 @ignore
 @NetReveal
-@P2
+@P3
 @105
-@EBE000320-3450
+@EBE000320-3547
 
 Feature: Check that case buttons are hidden for SEPA L1 L2 L3 roles
 
@@ -26,7 +26,31 @@ Feature: Check that case buttons are hidden for SEPA L1 L2 L3 roles
     And I log out
 
     Examples:
-      | User |
+      | User                      |
+      | qa_l1_investigator_se     |
+      | qa_l1_investigator_no     |
+      | qa_l1_investigator_dk     |
+      | qa_l1_investigator_fi     |
+      | qa_l1_trainee_se          |
+      | qa_l1_trainee_no          |
+      | qa_l1_trainee_dk          |
+      | qa_l1_trainee_fi          |
+      | qa_l2_investigator_se     |
+      | qa_l2_investigator_no     |
+      | qa_l2_investigator_dk     |
+      | qa_l2_investigator_fi     |
+      | qa_l2_trainee_se          |
+      | qa_l2_trainee_no          |
+      | qa_l2_trainee_dk          |
+      | qa_l2_trainee_fi          |
+      | qa_l3_sanction_trainee_se |
+      | qa_l3_sanction_trainee_no |
+      | qa_l3_sanction_trainee_dk |
+      | qa_l3_sanction_trainee_fi |
+      | qa_l3_fraud_trainee_se    |
+      | qa_l3_fraud_trainee_no    |
+      | qa_l3_fraud_trainee_dk    |
+      | qa_l3_fraud_trainee_fi    |
 
   @105-2
     @negative

@@ -160,6 +160,7 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
                 + "/a/span[contains(text(), '" + buttonName + "')]");
         return utils.isElementPresent(xpath);
     }
+
     public boolean isToolbarButtonWithLabelPresent(String buttonLabel) {
         By xpath = By.xpath("(//div[contains(concat(' ',normalize-space(@class),' '),'cfgButtonRow')])"
                 + "/span//a[@title = '" + buttonLabel + "']");
