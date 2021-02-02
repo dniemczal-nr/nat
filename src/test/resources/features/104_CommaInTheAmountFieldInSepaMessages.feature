@@ -48,9 +48,8 @@ Feature: Comma in the amount field in SEPA messages should be automatically repl
     And I log out
 
     Examples:
-      | User                           | Requestor's comment               | Request message                            | Message ID                                 | Amount |
-      | qa_l3_sanction_investigator_no | CplRequestorCommentCommaReplace01 | EBE000320-3307#CommaReplaceByDotTest01.xml | EBE000320-3307#cplCommaReplaceByDotTestNo1 | 1,00   |
+      | User                           | Requestor's comment               | Request message                            | Message ID                                 | Amount        |
+      | qa_l3_sanction_investigator_no | CplRequestorCommentCommaReplace01 | EBE000320-3307#CommaReplaceByDotTest01.xml | EBE000320-3307#cplCommaReplaceByDotTestNo1 | 1,00          |
       | qa_l3_sanction_investigator_no | CplRequestorCommentCommaReplace02 | EBE000320-3307#CommaReplaceByDotTest02.xml | EBE000320-3307#cplCommaReplaceByDotTestNo2 | 2000.10       |
       | qa_l3_sanction_investigator_no | CplRequestorCommentCommaReplace03 | EBE000320-3307#CommaReplaceByDotTest03.xml | EBE000320-3307#cplCommaReplaceByDotTestNo3 | 100000.51     |
       | qa_l3_sanction_investigator_no | CplRequestorCommentCommaReplace04 | EBE000320-3307#CommaReplaceByDotTest04.xml | EBE000320-3307#cplCommaReplaceByDotTestNo4 | 9999999999.99 |
-    
