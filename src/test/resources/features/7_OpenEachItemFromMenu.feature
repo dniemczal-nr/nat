@@ -3,6 +3,8 @@
 @7
 @BasePlat
 @MainMenu
+@Permissions
+@NetReveal
 
 Feature: 7 Open each item from menu
 
@@ -11,7 +13,8 @@ Feature: 7 Open each item from menu
 
   @7-1
     @OpenJDK
-    @NetReveal
+    @Positive
+    @Functional
     @P1
   Scenario Outline: 7-1 Open <Page> item from menu and verify that its title is displayed correctly
     When I log into NetReveal as "admin"
@@ -233,7 +236,8 @@ Feature: 7 Open each item from menu
   @ignore
     @7-2
     @OpenJDK
-    @NetReveal
+    @Positive
+    @Functional
     @P1
   Scenario Outline: 7-2 Verify that user with <User> can open <Page> item from menu and verify that it is displayed correctly
     When I log into NetReveal as "<User>"
@@ -1182,10 +1186,43 @@ Feature: 7 Open each item from menu
       | CPL Administrator | Watchlist Manager->CPL Requests       | CPL Requests          |
       | CPL Administrator | Watchlist Manager->Add Payment to CPL | Request Adding to CPL |
 
+    @EBE000320-3537
+    Examples:
+      | User                       | Page                                      | Title                |
+      | AML Investigator Role      | Back Office->Subjects->Customers          | EIM: Search Subjects |
+      | AML Investigator Role      | Back Office->Subjects->Associated Parties | EIM: Search Subjects |
+      | AML Supervisor Role        | Back Office->Subjects->Customers          | EIM: Search Subjects |
+      | AML Supervisor Role        | Back Office->Subjects->Associated Parties | EIM: Search Subjects |
+      | AML Quality Assurance Role | Back Office->Subjects->Customers          | EIM: Search Subjects |
+      | AML Quality Assurance Role | Back Office->Subjects->Associated Parties | EIM: Search Subjects |
+      | AML Read-Only Role         | Back Office->Subjects->Customers          | EIM: Search Subjects |
+      | AML Read-Only Role         | Back Office->Subjects->Associated Parties | EIM: Search Subjects |
+      | Group CRO Role             | Back Office->Subjects->Customers          | EIM: Search Subjects |
+      | Group CRO Role             | Back Office->Subjects->Associated Parties | EIM: Search Subjects |
+
+    @EBE000320-3488
+    Examples:
+      | User                               | Page                                      | Title                |
+      | AML Investigator Nordea Bank Group | Back Office->Subjects->Customers          | EIM: Search Subjects |
+      | AML Investigator Nordea Bank Group | Back Office->Subjects->Associated Parties | EIM: Search Subjects |
+
+    @EBE000320-3478
+    Examples:
+      | User                  | Page                                      | Title                |
+      | AML Supervisors Group | Back Office->Subjects->Customers          | EIM: Search Subjects |
+      | AML Supervisors Group | Back Office->Subjects->Associated Parties | EIM: Search Subjects |
+
+    @EBE000320-3411
+    Examples:
+      | User                   | Page                                      | Title                |
+      | MLRO Nordea Bank Group | Back Office->Subjects->Customers          | EIM: Search Subjects |
+      | MLRO Nordea Bank Group | Back Office->Subjects->Associated Parties | EIM: Search Subjects |
+
   @ignore
     @7-3
     @OpenJDK
-    @NetReveal
+    @Positive
+    @Functional
     @P2
   Scenario Outline: 7-3 Open <Page> item from menu and verify that its footer is displayed correctly
     When I log into NetReveal as "<User Role>"
@@ -1250,7 +1287,8 @@ Feature: 7 Open each item from menu
   @ignore
     @7-4
     @OpenJDK
-    @NetReveal
+    @Positive
+    @Functional
     @P2
   Scenario Outline: 7-4 Open <Page> item from menu and verify that <Tab> tab is visible
     When I log into NetReveal as "<User Role>"
@@ -1286,3 +1324,72 @@ Feature: 7 Open each item from menu
       | AML Investigator      | Back Office->Subjects->Customers          | Search for Customers          |
       | AML Investigator      | Back Office->Subjects->Associated Parties | Search for Associated Parties |
       | AML Investigator      | Back Office->Subjects->Counterparties     | Search for Counterparties     |
+
+    @EBE000320-3537
+    Examples:
+      | User Role                  | Page                  | Tab                           |
+      | AML Investigator Role      | Back Office->Subjects | Search for Customers          |
+      | AML Investigator Role      | Back Office->Subjects | Search for Associated Parties |
+      | AML Supervisor Role        | Back Office->Subjects | Search for Customers          |
+      | AML Supervisor Role        | Back Office->Subjects | Search for Associated Parties |
+      | AML Quality Assurance Role | Back Office->Subjects | Search for Customers          |
+      | AML Quality Assurance Role | Back Office->Subjects | Search for Associated Parties |
+      | AML Read-Only Role         | Back Office->Subjects | Search for Customers          |
+      | AML Read-Only Role         | Back Office->Subjects | Search for Associated Parties |
+      | Group CRO Role             | Back Office->Subjects | Search for Customers          |
+      | Group CRO Role             | Back Office->Subjects | Search for Associated Parties |
+
+    @EBE000320-3488
+    Examples:
+      | User Role                          | Page                  | Tab                           |
+      | AML Investigator Nordea Bank Group | Back Office->Subjects | Search for Customers          |
+      | AML Investigator Nordea Bank Group | Back Office->Subjects | Search for Associated Parties |
+
+    @EBE000320-3478
+    Examples:
+      | User Role             | Page                  | Tab                           |
+      | AML Supervisors Group | Back Office->Subjects | Search for Customers          |
+      | AML Supervisors Group | Back Office->Subjects | Search for Associated Parties |
+
+    @EBE000320-3411
+    Examples:
+      | User Role              | Page                  | Tab                           |
+      | MLRO Nordea Bank Group | Back Office->Subjects | Search for Customers          |
+      | MLRO Nordea Bank Group | Back Office->Subjects | Search for Associated Parties |
+
+  @ignore
+    @7-5
+    @P3
+    @Negative
+    @Functional
+  Scenario Outline: 7-5 Open <Page> item from menu and verify that <Tab> tab is not visible
+    When I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "<Page>"
+    Then I assert that the page does not contain "<Tab>" tab
+    And I am on Main Menu
+    And I log out
+
+    @EBE000320-3537
+    Examples:
+      | User Role                  | Page                  | Tab                       |
+      | AML Investigator Role      | Back Office->Subjects | Search for Counterparties |
+      | AML Supervisor Role        | Back Office->Subjects | Search for Counterparties |
+      | AML Quality Assurance Role | Back Office->Subjects | Search for Counterparties |
+      | AML Read-Only Role         | Back Office->Subjects | Search for Counterparties |
+      | Group CRO Role             | Back Office->Subjects | Search for Counterparties |
+
+    @EBE000320-3488
+    Examples:
+      | User Role                          | Page                  | Tab                       |
+      | AML Investigator Nordea Bank Group | Back Office->Subjects | Search for Counterparties |
+
+    @EBE000320-3478
+    Examples:
+      | User Role             | Page                  | Tab                       |
+      | AML Supervisors Group | Back Office->Subjects | Search for Counterparties |
+
+    @EBE000320-3411
+    Examples:
+      | User Role              | Page                  | Tab                       |
+      | MLRO Nordea Bank Group | Back Office->Subjects | Search for Counterparties |
