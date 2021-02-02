@@ -22,7 +22,7 @@ Feature: Checks if new CDD Risk tab is displayed in Customer Detail screens
       | field       | value |
       | Customer ID | %1%   |
     And I click on first not locked account id link on Customers
-    Then I assert that the screen ID of the page contains: "<Screen ID>"
+    Then I assert that the screen ID of the page contains: "INS__PersonalCustomerSummary"
     And I assert that following tabs are present on Customer Full Details Page:
       | CDD Risk |
     And I log out
