@@ -58,7 +58,7 @@ Feature: Check that case buttons are hidden for SEPA L1 L2 L3 roles
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    Then I assert that screen ID of the page contains: "EIM__iMyAlertsSearch"
+    Then I assert that screen ID of the page contains: "EIM__iAlertsSearch"
     And I assert that toolbar does not contain "My Cases" button on Common NetReveal screen
     And I assert that toolbar does not contain button with label "Create New Case" on Common NetReveal screen
     And I am on Main Menu
