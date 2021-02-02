@@ -1705,8 +1705,8 @@ public class StepDefs {
         myActiveAlertsPage.fillSearchMyAlertsFields(simpleSupport.getMyAlerts());
     }
 
-    @When("^I click on the first not locked alert from the search results list on the My Alerts screen$")
-    public void iClickOnTheFirstNotLockedAlertFromTheSearchResultsListOnTheMyAlertsScreen() {
+    @When("^I select the first unlocked alert on the My Alerts screen$")
+    public void iSelectTheFirstUnlockedAlertOnTheMyAlertsScreen() {
         myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
         myActiveAlertsPage.checkAlertUnlocked();
     }
@@ -5667,5 +5667,13 @@ public class StepDefs {
     public void iAssertThatISeeTheActionButtonOnTheTextNormalizationRuleSetsScreen(String actionButton) {
         textNormalizationRuleSetsPage = TextNormalizationRuleSetsPage.initTextNormalizationRuleSetsPage();
         assertThat(textNormalizationRuleSetsPage.isButtonVisible(actionButton)).isTrue();
+    }
+
+    @Then("^I assert that amount value in Original SWIFT Message section is equal to \"(.*)\" on Cancelled "
+            + "Payment List Entry screen$")
+    public void iAssertThatAmountValueInOriginalSwiftMessageSectionIsEqualToOnCancelledPaymentListEntryScreen(
+            String value) {
+        cancelledPaymentListEntry = CancelledPaymentListEntry.initCancelledPaymentListEntry();
+        assertThat(cancelledPaymentListEntry.getAmountFromOriginalMessageSection()).isEqualTo(value);
     }
 }

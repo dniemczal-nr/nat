@@ -93,6 +93,18 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//a[not(contains(@class, 'disabledButton'))]//span[contains(@id,'CreateNewCaseLinkAlert')]//img")
     private WebElement linkToANewCaseButton;
 
+    @FindBy(xpath = "//a[contains(@id,'CreateNewCaseLinkAlert')]/img")
+    private WebElement linkToANewCaseDropdownArrow;
+
+    @FindBy(xpath = "//a[contains(@id,'CreateNewCaseLinkAlert')][@title='AML']")
+    private WebElement linkToANewCaseAmlOption;
+
+    @FindBy(xpath = "//a[contains(@id,'CreateNewCaseLinkAlert')][contains(@title,'Banking')]")
+    private WebElement linkToANewCaseAmlCorrespondentBankingOption;
+
+    @FindBy(xpath = "//a[contains(@id,'CreateNewCaseLinkAlert')][contains(@title,'Activity')]")
+    private WebElement linkToANewCaseAmlSuspiciousActivityOption;
+
     @FindBy(xpath = "//a[not(contains(@class, 'disabledButton'))]//span[contains(@id,'LinkToExistingCase')]//img")
     private WebElement linkToAnExistingCaseButton;
 
@@ -324,6 +336,18 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         switch (element) {
             case "Link to a new Case":
                 waits.waitForElementToBeClickableAndClick(linkToANewCaseButton);
+                break;
+            case "Link to a new Case: AML":
+                waits.waitForElementToBeClickableAndClick(linkToANewCaseDropdownArrow);
+                waits.waitForElementToBeClickableAndClick(linkToANewCaseAmlOption);
+                break;
+            case "Link to a new Case: AML - Corresponding Banking":
+                waits.waitForElementToBeClickableAndClick(linkToANewCaseDropdownArrow);
+                waits.waitForElementToBeClickableAndClick(linkToANewCaseAmlCorrespondentBankingOption);
+                break;
+            case "Link to a new Case: AML - Suspicious Activity":
+                waits.waitForElementToBeClickableAndClick(linkToANewCaseDropdownArrow);
+                waits.waitForElementToBeClickableAndClick(linkToANewCaseAmlSuspiciousActivityOption);
                 break;
             case "Link to an existing Case":
                 waits.waitForElementToBeClickableAndClick(linkToAnExistingCaseButton);
