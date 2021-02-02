@@ -38,7 +38,6 @@ Feature: NetReveal User Roles Access test - WLM CoE Alert Supervisor
       | Group Work->All Cases                                   | visible |
       | Group Work->All Minor Groups                            | visible |
       | Back Office->Subjects->Customers                        | visible |
-      | Back Office->Subjects->Associated Parties               | visible |
       | Back Office->Operations                                 | visible |
       | Back Office->Policies                                   | visible |
       | Dashboards->Customer Risk Dashboard                     | visible |

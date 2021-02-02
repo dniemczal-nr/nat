@@ -23,7 +23,6 @@ Feature: NetReveal User Roles Access test - AMM Entity Investigator
       | menuItem                                   | status  |
       | My Work->Home                              | visible |
       | My Work->My Alerts->My Active Alerts       | visible |
-      | My Work->Get Next Alert                    | visible |
       | My Work->My Cases->My Active Cases         | visible |
       | My Work->My Cases->Create Case             | visible |
       | My Work->My Tasks->Daily View              | visible |
@@ -38,7 +37,6 @@ Feature: NetReveal User Roles Access test - AMM Entity Investigator
       | Group Work->All Cases                      | visible |
       | Group Work->All Minor Groups               | visible |
       | Back Office->Subjects->Customers           | visible |
-      | Back Office->Subjects->Associated Parties  | visible |
       | Back Office->Operations                    | visible |
       | Back Office->Policies                      | visible |
       | Performance procedures->Session info (XML) | visible |

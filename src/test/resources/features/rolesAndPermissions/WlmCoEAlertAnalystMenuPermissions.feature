@@ -33,7 +33,6 @@ Feature: NetReveal User Roles Access test - WLM CoE Alert Analyst
       | My Work->My Notifications->Inbox           | visible |
       | My Work->My Notifications->Sent Items      | visible |
       | Back Office->Subjects->Customers           | visible |
-      | Back Office->Subjects->Associated Parties  | visible |
       | Watchlist Manager->Ad hoc Lookup           | visible |
       | Performance procedures->Session info (XML) | visible |
     And I log out

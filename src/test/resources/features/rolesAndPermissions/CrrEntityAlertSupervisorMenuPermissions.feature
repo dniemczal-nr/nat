@@ -24,7 +24,6 @@ Feature: NetReveal User Roles Access test - CRR Entity Alert Supervisor
       | menuItem                                   | status  |
       | My Work->Home                              | visible |
       | My Work->My Alerts->My Active Alerts       | visible |
-      | My Work->Get Next Alert                    | visible |
       | My Work->My Cases->My Active Cases         | visible |
       | My Work->My Tasks->Daily View              | visible |
       | My Work->My Tasks->Weekly View             | visible |
@@ -39,7 +38,6 @@ Feature: NetReveal User Roles Access test - CRR Entity Alert Supervisor
       | Group Work->All Cases                      | visible |
       | Group Work->All Minor Groups               | visible |
       | Back Office->Subjects->Customers           | visible |
-      | Back Office->Subjects->Associated Parties  | visible |
       | Back Office->Operations                    | visible |
       | Back Office->Policies                      | visible |
       | Dashboards->Customer Risk Dashboard        | visible |
