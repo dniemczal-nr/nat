@@ -33,7 +33,6 @@ Feature: NetReveal User Roles Access test - AMM Entity Investigator
       | My Work->My Delegated Tasks->Overdue       | visible |
       | My Work->My Notifications->Inbox           | visible |
       | My Work->My Notifications->Sent Items      | visible |
-      | My Work->My Notifications->Deleted Items   | visible |
       | Group Work->All Cases                      | visible |
       | Group Work->All Minor Groups               | visible |
       | Back Office->Subjects->Customers           | visible |

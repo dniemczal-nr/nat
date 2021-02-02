@@ -37,7 +37,6 @@ Feature: NetReveal User Roles Access test - WLM Entity Alert Supervisor
       | Group Work->All Alerts                     | visible |
       | Group Work->Alerting Subjects              | visible |
       | Group Work->All Cases                      | visible |
-      | Group Work->All Minor Groups               | visible |
       | Back Office->Subjects->Customers           | visible |
       | Back Office->Operations                    | visible |
       | Back Office->Policies                      | visible |
