@@ -78,7 +78,6 @@ public class CancelledPaymentListEntry extends CommonNetRevealPage<CancelledPaym
 
     public String getAmountFromOriginalMessageSection() {
         String originalSwiftMessage = getOriginalSwiftMessage();
-        System.out.println(originalSwiftMessage);
         Scanner scanner = new Scanner(originalSwiftMessage);
         while (scanner.hasNextLine()) {
             String line = scanner.nextLine();
