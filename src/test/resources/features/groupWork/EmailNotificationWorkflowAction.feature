@@ -2,7 +2,6 @@
 
 @GroupWork
 @NetReveal
-@NetRevealAxa
 @NetRevealNonSanity
 @P2
 
