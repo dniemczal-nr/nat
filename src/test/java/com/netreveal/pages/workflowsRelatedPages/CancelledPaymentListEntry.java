@@ -8,6 +8,7 @@ import org.openqa.selenium.support.FindBy;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Scanner;
 
 public class CancelledPaymentListEntry extends CommonNetRevealPage<CancelledPaymentListEntry> {
 
@@ -73,5 +74,21 @@ public class CancelledPaymentListEntry extends CommonNetRevealPage<CancelledPaym
     public void clearField(String fieldCaption) {
         WebElement field = cplEntryInfoSection.findElement(By.xpath(".//input[@name = '" + fieldCaption + "']"));
         field.clear();
+    }
+
+    public String getAmountFromOriginalMessageSection() {
+        String originalSwiftMessage = getOriginalSwiftMessage();
+        System.out.println(originalSwiftMessage);
+        Scanner scanner = new Scanner(originalSwiftMessage);
+        while (scanner.hasNextLine()) {
+            String line = scanner.nextLine();
+            if (line.contains("amount")) {
+                String[] strings = line.split("amount = ");
+                scanner.close();
+                return strings[1].trim();
+            }
+        }
+        scanner.close();
+        return "something went bad";
     }
 }
