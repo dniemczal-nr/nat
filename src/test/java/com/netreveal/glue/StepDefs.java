@@ -5676,4 +5676,10 @@ public class StepDefs {
         cancelledPaymentListEntry = CancelledPaymentListEntry.initCancelledPaymentListEntry();
         assertThat(cancelledPaymentListEntry.getAmountFromOriginalMessageSection()).isEqualTo(value);
     }
+
+    @When("^I open first customer from search results list on EIM Search Subjects screen$")
+    public void iOpenFirstCustomerFromSearchResultsListOnEimSearchSubjectsScreen() {
+        eimSearchSubjectsPage = EimSearchSubjectsPage.initEimSearchSubjectsPage();
+        eimSearchSubjectsPage.selectFirstMatchedCustomer();
+    }
 }
