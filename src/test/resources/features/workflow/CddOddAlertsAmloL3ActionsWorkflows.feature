@@ -58,6 +58,18 @@ Feature: As a AMLO/Delegate (L3) I want to perform actions for CDD/ODD alerts
     And I click on Save button on Create CDD Case page
     Then I assert that the screen ID of the page contains: "CDD__iCddCaseDetails_v41"
     And I assert that status of the case is "Under Investigation" on CDD Case Details page
+    And I log out
+    When I log into NetReveal as "test_cdd_investigator"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Cases"
+    Then I assert that the screen ID of the page contains: "EIM_Case_Search_1"
+    When I provide and submit a search criteria on All Alerts page:
+      | field              | value                     |
+      | Created Between To | /Today/                   |
+      | Type/Sub-Type      | CDD - Customer Acceptance |
+      | Status             | Under Investigation       |
+    And I click on first not locked case id link on All Cases page
+    Then I assert that the screen ID of the page contains: "CDD__iCddCaseDetails_v41"
     When I click on "Send for Review" action button on CDD Case Details page
     Then I assert that status of the case is "Ready for review" on CDD Case Details page
     When I log out

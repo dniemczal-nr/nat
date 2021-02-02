@@ -292,7 +292,7 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
     }
 
     public boolean isButtonDisplayed(String buttonName) {
-        String path = "//form[@name=\"EIM_AlertKeyActionForm\"]//span[text()=\"" + buttonName + "\"]";
+        String path = "//span[text()=\"" + buttonName + "\"]";
         return utils.isElementPresent(By.xpath(path));
     }
 

@@ -1441,6 +1441,7 @@ public class StepDefs {
     @Then("^I assert that following tabs are not present on CDD Case Details page:$")
     public void iAssertThatFollowingTabsAreNotPresentOnCddCaseDetailsPage(DataTable dataTable) {
         List<String> listOfTabs = dataTable.asList(String.class);
+        cddCaseDetailsPage = CddCaseDetailsPage.initCddCaseDetailsPage();
         for (String tab : listOfTabs) {
             assertThat(cddCaseDetailsPage.getTabsList()).doesNotContain(tab);
         }
