@@ -2,6 +2,7 @@ package com.netreveal.pages.menuItems.administration.authentication;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.pages.User;
+import org.checkerframework.checker.formatter.qual.ReturnsFormat;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
