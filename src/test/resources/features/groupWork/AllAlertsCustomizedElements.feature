@@ -147,3 +147,4 @@ Feature: Tests changes on All Alerts screen
     And I assert that listed operations have hyperlinks on Customer Operations Personal page
     And I assert that button to export to CSV is present on Customer Operations Personal page
     And I log out
+

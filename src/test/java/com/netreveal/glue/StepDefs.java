@@ -1305,6 +1305,12 @@ public class StepDefs {
         alertDetailsPage.clickAuditButton();
     }
 
+    @When("^I click on \"(.*)\" button on Alert Details page$")
+    public void iClickOnAuditButtonOnAlertDetailsPage(String buttonName) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        alertDetailsPage.clickSelectedButton(buttonName);
+    }
+
     @When("^I go to tab with label \"(.*)\" on Alert Details page$")
     public void iGoToTabWithLabelOnAlertDetailsPage(String tabName) {
         alertDetailsPage.goToTab(tabName);

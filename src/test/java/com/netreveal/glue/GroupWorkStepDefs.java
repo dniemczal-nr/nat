@@ -677,4 +677,24 @@ public class GroupWorkStepDefs {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.saveAlertIdOfFirstMatch();
     }
+
+    @When("^I navigate to \"(.*)\" tab on Alert Details Page$")
+    public void iNavigateToTabOnAlertDetailsPage(String tabName) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        alertDetailsPage.navigateToTab(tabName);
+    }
+
+    @When("^I navigate to \"(.*)\" Tab in Content Tab on Alert Details Page$")
+    public void iNavigateToTabInContentTabOnAlertDetailsPage(String tabName) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        alertDetailsPage.navigateToSpecifiedTabInContentTab(tabName);
+    }
+
+    @When("^I attach document on Alert Details Page$")
+    public void iAttachDocumentOnAlertDetailsPage() {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        alertDetailsPage.clickAttachFileButton();
+        alertDetailsPage.fillRequiredToAttachFileFields();
+        alertDetailsPage.clickSave();
+    }
 }

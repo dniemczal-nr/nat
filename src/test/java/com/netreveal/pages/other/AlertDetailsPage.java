@@ -8,6 +8,7 @@ import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 
 import java.util.*;
+import java.io.File;
 
 import static com.netreveal.support.ScenarioDataContainer.Property.alertId;
 
@@ -151,6 +152,15 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
 
     @FindBy(xpath = "//a[contains(text(), 'Alert Management')]")
     private WebElement alertManagementTab;
+
+    @FindBy(xpath = "//span[contains(@id,'AlertAttachFile')]/img")
+    private WebElement attachFileButton;
+
+    @FindBy(xpath = "//input[contains(@name,'DOCUMENT_NAME')]")
+    private WebElement documentNameField;
+
+    @FindBy(xpath = "//input[contains(@id,'AlertFileURL')]")
+    private WebElement chooseFileButton;
 
     public String getUpdatedByValue() {
         return updatedBy.getText();
@@ -485,6 +495,12 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
         waits.waitForElementToBeClickableAndClick(auditButton);
     }
 
+    public void clickSelectedButton(String buttonName) {
+        String xpath = "//span[contains(text(), '" + buttonName + "')]";
+        WebElement button = driver.findElement(By.xpath(xpath));
+        waits.waitForElementToBeClickableAndClick(button);
+    }
+
     public void goToTab(String tabName) {
         By xpath = By.xpath("//a[text() = '" + tabName + "']");
         waits.waitForElementToBeClickableAndClick(driver.findElement(xpath));
@@ -536,5 +552,37 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
         webElements.forEach(webElement -> listOfKeyActions.add(webElement.getText()));
         Collections.sort(listOfKeyActions);
         return listOfKeyActions;
+    }
+
+    public void navigateToTab(String tabName) {
+        if (tabName.equals("Task") || tabName.equals("Tasks")) {
+            tabName = "Work10";
+        } else if (tabName.equals("Alert Details")) {
+            tabName = "Summary";
+        }
+        String path = "//a[contains(@id,'AssembleViewAlertInformation')]/span[contains(@id,'" + tabName + "')]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+
+    public void navigateToSpecifiedTabInContentTab(String tabName) {
+        String path = "//a[contains(@id,'AlertContent')][contains(text(),'" + tabName + "')]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+
+    public void clickAttachFileButton() {
+        waits.waitForElementToBeClickableAndClick(attachFileButton);
+    }
+
+    public void fillRequiredToAttachFileFields() {
+        waits.waitForElementVisibility(documentNameField);
+        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        documentNameField.sendKeys(uniqueText);
+        File file = new File(".\\TestFiles\\attachments\\beast.jpg");
+        String absolutePath = file.getAbsolutePath();
+        chooseFileButton.sendKeys(absolutePath);
+    }
+
+    public void clickSave() {
+        waits.waitForElementToBeClickableAndClick(saveButton);
     }
 }
