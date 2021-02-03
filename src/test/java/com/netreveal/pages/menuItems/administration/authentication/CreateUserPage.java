@@ -2,6 +2,7 @@ package com.netreveal.pages.menuItems.administration.authentication;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.pages.User;
+import org.checkerframework.checker.formatter.qual.ReturnsFormat;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -38,6 +39,9 @@ public class CreateUserPage extends CommonNetRevealPage<CreateUserPage> {
 
     @FindBy(id = "base_UserCreateSection__LANGUAGE_CODE")
     private WebElement languageDropdown;
+
+    @FindBy(id = "//input[contains(@id, 'PwdExpiryPeriod')]")
+    private WebElement passwordExpiry;
 
     public void saveCreatedUser() {
         waits.waitForElementToBeClickableAndClick(saveButton);
@@ -95,5 +99,10 @@ public class CreateUserPage extends CommonNetRevealPage<CreateUserPage> {
     public void setEnglishLanguage() {
         waits.waitForElementToBeClickable(languageDropdown);
         utils.selectElementByVisibleText(languageDropdown, "English");
+    }
+
+    public void setPasswordExpiry(String s) {
+        passwordExpiry.clear();
+        passwordExpiry.sendKeys(s);
     }
 }
