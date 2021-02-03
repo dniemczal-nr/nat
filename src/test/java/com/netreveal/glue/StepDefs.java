@@ -371,7 +371,13 @@ public class StepDefs {
     @Then("^I assert that the page contains \"(.*)\" tab$")
     public void iAssertThatThePageContainsTab(String tabName) {
         Utils utils = new Utils();
-        utils.isTabVisible(tabName);
+        assertThat(utils.isTabVisible(tabName)).isTrue();
+    }
+
+    @Then("^I assert that the page does not contain \"(.*)\" tab$")
+    public void iAssertThatThePageDoesNotContainTab(String tabName) {
+        Utils utils = new Utils();
+        assertThat(utils.isTabVisible(tabName)).isFalse();
     }
 
     @When("^I search for \"(.*)\" using free text search$")

@@ -145,6 +145,15 @@ public class Constants {
     public static final String sUserDataTssL3FraudTraineeNoGroupUsername = "userDataTssL3FraudTraineeNoGroupUsername";
     public static final String sUserDataTssL3FraudTraineeNoGroupRrUsername =
             "userDataTssL3FraudTraineeNoGroupRrUsername";
+    public static final String sUserDataAmlInvestigatorRoleUsername = "userDataAmlInvestigatorRoleUsername";
+    public static final String sUserDataAmlSupervisorRoleUsername = "userDataAmlSupervisorRoleUsername";
+    public static final String sUserDataAmlReadOnlyRoleUsername = "userDataAmlReadOnlyRoleUsername";
+    public static final String sUserDataAmlQualityAssuranceRoleUsername = "userDataAmlQualityAssuranceRoleUsername";
+    public static final String sUserDataGroupCroRoleUsername = "userDataGroupCroRoleUsername";
+    public static final String sUserDataMlroNordeaBankGroupUsername = "userDataMlroNordeaBankGroupUsername";
+    public static final String sUserDataAmlInvestigatorNordeaBankGroupUsername =
+            "userDataAmlInvestigatorNordeaBankGroupUsername";
+    public static final String sUserDataAmlSupervisorsGroupUsername = "userDataAmlSupervisorsGroupUsername";
 
     public static final String sQueriesPath = "/com/netreveal/support/queries/";
     public static final String sMqUsername = "MqUsername";
