@@ -142,4 +142,12 @@ public class MyWorkStepDefs {
         List<String> notExpectedTabs = dataTable.asList(String.class);
         notExpectedTabs.forEach(tab -> assertThat(homePage.getListOfTabs()).doesNotContain(tab));
     }
+
+    @Then("^I assert that following tabs are present on Home page:$")
+    public void iAssertThatFollowingTabsArePresentOnHomePage(DataTable dataTable) {
+        homePage = HomePage.initHomePage();
+        List<String> expectedTabs = dataTable.asList(String.class);
+        assertThat(homePage.getListOfTabs()).contains(expectedTabs);
+    }
+
 }
