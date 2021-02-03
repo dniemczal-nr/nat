@@ -976,7 +976,7 @@ public class StepDefs {
     @Then("^I assert that Full Customer Record section contains following fields on "
             + "Corporate Customer Full Details Page:$")
     public void iAssertThatFullCustomerRecordContainsFollowingFieldsOnCorpCustomerFullDetailsPage(DataTable dataTable) {
-        customerFullDetailsPage = CustomerFullDetailsPage.initCorporateCustomerFullDetailsPage();
+        customerFullDetailsPage = CustomerFullDetailsPage.initCustomerFullDetailsPage();
         List<String> listOfFields = dataTable.asList(String.class);
         for (String field : listOfFields) {
             assertThat(customerFullDetailsPage.getFieldsList()).contains(field);
@@ -986,6 +986,7 @@ public class StepDefs {
     @Then("^I assert that following tabs are not present on Customer Full Details Page:$")
     public void iAssertThatFollowingTabsAreNotPresentOnCustomerFullDetailsPage(DataTable dataTable) {
         List<String> listOfTabs = dataTable.asList(String.class);
+        customerFullDetailsPage = CustomerFullDetailsPage.initCustomerFullDetailsPage();
         for (String tab : listOfTabs) {
             assertThat(customerFullDetailsPage.getTabsList()).doesNotContain(tab);
         }
@@ -994,6 +995,7 @@ public class StepDefs {
     @Then("^I assert that following tabs are present on Customer Full Details Page:$")
     public void iAssertThatFollowingTabsArePresentOnCustomerFullDetailsPage(DataTable dataTable) {
         List<String> listOfTabs = dataTable.asList(String.class);
+        customerFullDetailsPage = CustomerFullDetailsPage.initCustomerFullDetailsPage();
         for (String tab : listOfTabs) {
             assertThat(customerFullDetailsPage.getTabsList()).contains(tab);
         }

@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class CustomerFullDetailsPage extends CommonNetRevealPage<CustomerFullDetailsPage> {
-    public static CustomerFullDetailsPage initCorporateCustomerFullDetailsPage() {
+    public static CustomerFullDetailsPage initCustomerFullDetailsPage() {
         return new CustomerFullDetailsPage().get();
     }
 
