@@ -63,7 +63,7 @@ Feature: As a AMLO/Delegate (L3) I want to perform actions for CDD/ODD alerts
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     Then I assert that the screen ID of the page contains: "EIM_Case_Search_1"
-    When I provide and submit a search criteria on All Alerts page:
+    When I provide and submit a search criteria on All Cases page:
       | field              | value                     |
       | Created Between To | /Today/                   |
       | Type/Sub-Type      | CDD - Customer Acceptance |
