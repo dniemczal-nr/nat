@@ -60,6 +60,23 @@ Feature: NetReveal User Roles Access test - Homepage 06 permissions check
     And I log out
 
     Examples:
-      | USER                      |
-      | test_aml_alert_analyst    |
-      | test_aml_alert_supervisor |
+      | USER                         |
+      | test_aml_alert_analyst       |
+      | test_aml_alert_supervisor    |
+      | test_cdd_investigator        |
+      | test_aml_entity_investigator |
+
+  Scenario Outline: Test to check if Homepage, Customer and Lookup pages are correct for <USER>
+    When I log into NetReveal as "<USER>"
+    And I am on Main Menu
+    And I open menu item: "My Work->Home"
+    Then I assert that the screen ID of the page contains: "AXAGC_InvestigatorHomePage"
+    And I assert that there is no error message on Common NetReveal page
+    And I assert that following tabs are not present on Home page:
+      | My Open Cases |
+    And I log out
+
+    Examples:
+      | USER                         |
+      | test_cdd_investigator        |
+      | test_aml_entity_investigator |

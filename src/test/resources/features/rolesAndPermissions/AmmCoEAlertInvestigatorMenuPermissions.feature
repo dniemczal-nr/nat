@@ -34,7 +34,7 @@ Feature: NetReveal User Roles Access test - AMM Entity Investigator
       | My Work->My Notifications->Inbox           | visible |
       | My Work->My Notifications->Sent Items      | visible |
       | Group Work->All Cases                      | visible |
-      | Group Work->All Minor Groups               | visible |
+#      | Group Work->All Minor Groups               | visible |
       | Back Office->Subjects->Customers           | visible |
       | Back Office->Operations                    | visible |
       | Back Office->Policies                      | visible |
