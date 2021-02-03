@@ -5,6 +5,8 @@ import com.netreveal.support.pages.AlertDetails;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.remote.LocalFileDetector;
+import org.openqa.selenium.remote.RemoteWebElement;
 import org.openqa.selenium.support.FindBy;
 
 import java.io.File;
@@ -577,9 +579,12 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
         waits.waitForElementVisibility(documentNameField);
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
         documentNameField.sendKeys(uniqueText);
-        File file = new File(".\\TestFiles\\attachments\\beast.jpg");
+        File file = new File("TestFiles/attachments/beast.jpg");
         String absolutePath = file.getAbsolutePath();
-        chooseFileButton.sendKeys(absolutePath);
+        System.out.println(absolutePath);
+        WebElement addFile = driver.findElement(By.xpath("//input[contains(@id,'AlertFileURL')]"));
+        ((RemoteWebElement) addFile).setFileDetector(new LocalFileDetector());
+        addFile.sendKeys(absolutePath);
     }
 
     public void clickSave() {

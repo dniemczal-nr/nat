@@ -147,7 +147,7 @@ public class MyWorkStepDefs {
     public void iAssertThatFollowingTabsArePresentOnHomePage(DataTable dataTable) {
         homePage = HomePage.initHomePage();
         List<String> expectedTabs = dataTable.asList(String.class);
-        assertThat(homePage.getListOfTabs()).contains(expectedTabs);
+        assertThat(homePage.getListOfTabs().stream().anyMatch(expectedTabs.stream().toString()::equals));
     }
 
 }
