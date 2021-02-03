@@ -42,6 +42,7 @@ public class AdministrationStepDefs {
 
         createUserPage = CreateUserPage.initCreateUserPage();
         createUserPage.fillUserFields(username, password, confirmPassword, firstName, lastName);
+        createUserPage.setPasswordExpiry("0");
         createUserPage.checkNeverDisabledCheckbox();
         createUserPage.setEnglishLanguage();
         createUserPage.chooseHomePage(homePageNo);

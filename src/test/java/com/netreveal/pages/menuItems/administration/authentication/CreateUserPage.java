@@ -39,6 +39,9 @@ public class CreateUserPage extends CommonNetRevealPage<CreateUserPage> {
     @FindBy(id = "base_UserCreateSection__LANGUAGE_CODE")
     private WebElement languageDropdown;
 
+    @FindBy(id = "//input[contains(@id, 'PwdExpiryPeriod')]")
+    private WebElement passwordExpiry;
+
     public void saveCreatedUser() {
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
@@ -95,5 +98,10 @@ public class CreateUserPage extends CommonNetRevealPage<CreateUserPage> {
     public void setEnglishLanguage() {
         waits.waitForElementToBeClickable(languageDropdown);
         utils.selectElementByVisibleText(languageDropdown, "English");
+    }
+
+    public void setPasswordExpiry(String s) {
+        passwordExpiry.clear();
+        passwordExpiry.sendKeys(s);
     }
 }
