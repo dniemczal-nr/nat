@@ -7,8 +7,8 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 
-import java.util.*;
 import java.io.File;
+import java.util.*;
 
 import static com.netreveal.support.ScenarioDataContainer.Property.alertId;
 
