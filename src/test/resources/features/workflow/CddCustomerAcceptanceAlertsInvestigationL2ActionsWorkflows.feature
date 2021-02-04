@@ -88,8 +88,6 @@ Feature: As a CDD Supervisor L2 I want to perform Actions for CDD Cases as part 
     When I click on "Submit Case for Final Review" action button on CDD Case Details page
     And I search and select user "Cdd Supervisor_AT" on Assign Alert workflow
     And I enter a comment "test" and submit on Action Comment section
-    And I enter a comment "test" and submit on Action Comment section
-    And I enter a comment "test" and submit on Action Comment section
     Then I assert that the screen ID of the page contains: "CDD__iCddCaseDetails_v41"
     And I assert that status of the case is "Final Review" on CDD Case Details page
     When I click on Audit button on CDD Case Details page

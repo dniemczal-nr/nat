@@ -1001,6 +1001,15 @@ public class StepDefs {
         }
     }
 
+    @Then("^I assert that following tabs are present on Common NetReveal Page:$")
+    public void iAssertThatFollowingTabsArePresentOnCommonNetRevealPage(DataTable dataTable) {
+        List<String> listOfTabs = dataTable.asList(String.class);
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        for (String tab : listOfTabs) {
+            assertThat(commonNetRevealPage.getTabsList()).contains(tab);
+        }
+    }
+
     @Then("^I assert that field Subject ID has hyperlink as value on Alert Details page$")
     public void iAssertThatFieldSubjectIdHasHyperlinkAsValueOnAlertDetailsPage() {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();

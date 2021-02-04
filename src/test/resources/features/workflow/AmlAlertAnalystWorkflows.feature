@@ -29,6 +29,7 @@ Feature: To check if workflow actions are working correctly for AML Alert Analys
   Scenario: As AML Alert Analyst I want to perform Assign To Me key action on escalated alerts
     And I assert that status of the alert is "New" on Alert Details page
     When I click on "Investigate (Escalate)" action button on Alert Details page
+    And I enter a comment "AT Test" and submit on Action Comment section
     Then I assert that workflow action is completed successfully on All Alerts page
     And I assert that status of the alert is "Escalated" on Alert Details page
     And I assert that Key Actions section has no buttons on Alert Details page

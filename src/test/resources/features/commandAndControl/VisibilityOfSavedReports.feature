@@ -27,6 +27,6 @@ Feature: Visibility of out of the box any saved reports by other user than admin
       | user       | channel                   |
       | qatestuser | AML                       |
       | qatestuser | AML - Detection Reports   |
-      | qatestuser | CDD - Customer Acceptance |
-      | qatestuser | CDD - ODD                 |
+#      | qatestuser | CDD - Customer Acceptance |
+#      | qatestuser | CDD - ODD                 |
       | qatestuser | WLM                       |

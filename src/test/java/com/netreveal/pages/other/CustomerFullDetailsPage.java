@@ -23,7 +23,7 @@ public class CustomerFullDetailsPage extends CommonNetRevealPage<CustomerFullDet
     }
 
     public List<String> getTabsList() {
-        By xpath = By.xpath("//div[@id = 'outerSectionEIM_SubjectDetAlertsHeadAlerts']/div//li/a");
+        By xpath = By.xpath("//div[contains(@id,'Head')]/div//li/a");
         List<String> listOfTabs = new ArrayList<>();
         List<WebElement> listOfWebElements = driver.findElements(xpath);
         for (WebElement webElement : listOfWebElements) {

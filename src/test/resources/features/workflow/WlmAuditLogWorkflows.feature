@@ -22,11 +22,9 @@ Feature: As a CoE Alert Investigator and Analyst I have privileges to access the
     And I open menu item: "My Work->Get Next Alert"
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     And I assert that there are tabs with below labels on WLM Alert Details page:
-      | Audit Logs       |
       | All Matches      |
       | BO Relationships |
-      | Documents        |
-      | Audit Logs       |
+      | Notes            |
       | Subject Details  |
       | Alert Management |
     And I assert that there are labels with below names on WLM Alert Details page:
@@ -47,8 +45,6 @@ Feature: As a CoE Alert Investigator and Analyst I have privileges to access the
     And I am on Main Menu
     And I open menu item: "My Work->Get Next Alert"
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
-    And I assert that there are tabs with below labels on WLM Alert Details page:
-      | Audit Logs |
     And I assert that there are labels with below names on WLM Alert Details page:
       | Audit |
     And I log out
