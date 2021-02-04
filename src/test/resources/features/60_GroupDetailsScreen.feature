@@ -662,3 +662,39 @@ Feature: 60 Group Details Screen
       | Queue Supervisor | AML    | Nordea Group      |
     And I am on Main Menu
     And I log out
+
+  @60-17
+  @ignore
+  @P3
+  @Functional
+  @Positive
+  @BasePlat
+  @Groups
+  @Roles
+  @EBE000320-3476
+  Scenario Outline: 60-17 Verify that the AML Employee <CountryCode> group contains only required roles
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Administration->Authentication->Groups"
+    And I select a group with name: "AML Employee <CountryCode>" on the Groups screen
+    Then I assert that the following roles are present in the Roles tab on the Group Details screen:
+      | Role                                   | Domain | Organization Unit                |
+      | AML Investigator                       | AML    | Nordea Bank <Country> - Employee |
+      | AML Manual Alert/Case                  | AML    | Nordea Bank <Country> - Employee |
+      | EIM Alert Case Interface               | AML    | Nordea Bank <Country> - Employee |
+      | EIM Alert Investigator                 | AML    | Nordea Bank <Country> - Employee |
+      | EIM Associated Party Read Only         | AML    | Nordea Bank <Country> - Employee |
+      | EIM Case Investigator                  | AML    | Nordea Bank <Country> - Employee |
+      | Enterprise Investigation Administrator | AML    | Nordea Bank <Country> - Employee |
+      | Queue Subscriber                       | AML    | Nordea Bank <Country> - Employee |
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | CountryCode | Country |
+      | DK          | Denmark |
+      | EE          | Estonia |
+      | FI          | Finland |
+      | NO          | Norway  |
+      | PL          | Poland  |
+      | SE          | Sweden  |
