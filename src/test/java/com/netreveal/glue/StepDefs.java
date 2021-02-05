@@ -86,6 +86,7 @@ public class StepDefs {
     private AllMinorGroupsPage allMinorGroupsPage;
     private AllScreeningBatchesPage allScreeningBatchesPage;
     private AmlScenarioManagerPage amlScenarioManagerPage;
+    private AssociatedPartyDetailsPage associatedPartyDetailsPage;
     private BatchProcessingPage batchProcessingPage;
     private CancelledPaymentListEntry cancelledPaymentListEntry;
     private CaseAuditLogPage caseAuditLogPage;
@@ -5681,5 +5682,17 @@ public class StepDefs {
             String value) {
         cancelledPaymentListEntry = CancelledPaymentListEntry.initCancelledPaymentListEntry();
         assertThat(cancelledPaymentListEntry.getAmountFromOriginalMessageSection()).isEqualTo(value);
+    }
+
+    @When("^I open the \"(.*)\" tab on the Associated Party Details screen$")
+    public void iOpenTheTabOnTheAssociatedPartyDetailsScreen(String tabName) {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.openTab(tabName);
+    }
+
+    @When("^I switch the CDD view to: \"(.*)\" on the Associated Party Details screen$")
+    public void iSwitchTheCDDViewToOnTheAssociatedPartyDetailsScreen(String viewName) {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.switchCddView(viewName);
     }
 }
