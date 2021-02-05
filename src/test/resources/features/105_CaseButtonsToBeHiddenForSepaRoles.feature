@@ -112,35 +112,35 @@ Feature: Check that case buttons are hidden for SEPA L1 L2 L3 roles
     And I assert that button with title "Link selected customer(s) to the current case" is not present on Common NetReveal screen
     And I assert that button with title "Link customer(s) to an existing case" is not present on Common NetReveal screen
     Then I assert that below options in Main Action Button dropdown are not clickable on Common NetReveal screen:
-      | Link to New Alert     |
+      | Link to New Case      |
       | Link to Current Case  |
       | Link to Existing Case |
-#    When I click on tab with label: "Other Associated Parties"
-#    Then I assert that button with title "Create case on selected customer(s)" is not present on Common NetReveal screen
-#    And I assert that button with title "Link selected customer(s) to the current case" is not present on Common NetReveal screen
-#    And I assert that button with title "Link customer(s) to an existing case" is not present on Common NetReveal screen
-#    And I assert that below options in Main Action Button dropdown are not clickable on Common NetReveal screen:
-#      | Link to New Case      |
-#      | Link to Current Case  |
-#      | Link to Existing Case |
+    When I click on tab with label: "Other Associated Parties"
+    Then I assert that button with title "Create case on selected customer(s)" is not present on Common NetReveal screen
+    And I assert that button with title "Link selected customer(s) to the current case" is not present on Common NetReveal screen
+    And I assert that button with title "Link customer(s) to an existing case" is not present on Common NetReveal screen
+    And I assert that below options in Main Action Button dropdown are not clickable on Common NetReveal screen:
+      | Link to New Case      |
+      | Link to Current Case  |
+      | Link to Existing Case |
     And I am on Main Menu
     And I log out
 
     Examples:
       | User                      |
       | qa_l2_investigator_se     |
-#      | qa_l2_investigator_no     |
-#      | qa_l2_investigator_dk     |
-#      | qa_l2_investigator_fi     |
-#      | qa_l2_trainee_se          |
-#      | qa_l2_trainee_no          |
-#      | qa_l2_trainee_dk          |
-#      | qa_l2_trainee_fi          |
-#      | qa_l3_sanction_trainee_se |
-#      | qa_l3_sanction_trainee_no |
-#      | qa_l3_sanction_trainee_dk |
-#      | qa_l3_sanction_trainee_fi |
-#      | qa_l3_fraud_trainee_se    |
-#      | qa_l3_fraud_trainee_no    |
-#      | qa_l3_fraud_trainee_dk    |
-#      | qa_l3_fraud_trainee_fi    |
+      | qa_l2_investigator_no     |
+      | qa_l2_investigator_dk     |
+      | qa_l2_investigator_fi     |
+      | qa_l2_trainee_se          |
+      | qa_l2_trainee_no          |
+      | qa_l2_trainee_dk          |
+      | qa_l2_trainee_fi          |
+      | qa_l3_sanction_trainee_se |
+      | qa_l3_sanction_trainee_no |
+      | qa_l3_sanction_trainee_dk |
+      | qa_l3_sanction_trainee_fi |
+      | qa_l3_fraud_trainee_se    |
+      | qa_l3_fraud_trainee_no    |
+      | qa_l3_fraud_trainee_dk    |
+      | qa_l3_fraud_trainee_fi    |
