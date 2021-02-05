@@ -189,6 +189,7 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     public boolean isOptionFromMainActionButtonDropdownClickable(String option) {
         WebElement webElement = driver.findElement(By.xpath("(//img[@alt = 'MainActionButton'])[1]/ancestor::span"
                 + "[contains(@class, 'iconButtonDropdown')]//span[text() = '" + option + "']/parent::a"));
-        return webElement.isDisplayed() && webElement.isEnabled();
+        return webElement.getAttribute("onclick") != null
+                && !webElement.getAttribute("class").contains("disabled");
     }
 }
