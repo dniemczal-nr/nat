@@ -350,7 +350,7 @@ Feature: 15 Main Menu Negative
   @Permissions
   @Negative
   @Functional
-  Scenario Outline: 15-16 Verify that logged user with <User Role> role can't see <Menu item> menu items
+  Scenario Outline: 15-16 Verify that logged user with <User Role> role can't see <Menu Item> menu item
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     Then I assert that I cannot open menu item: "<Menu Item>"
@@ -1620,3 +1620,27 @@ Feature: 15 Main Menu Negative
     Examples:
       | User Role                  | Menu Item                                    |
       | qa_wlm_user_administration | Administration->Authentication->LDAP Servers |
+
+  @EBE000320-3537
+    Examples:
+      | User Role                  | Menu Item                             |
+      | AML Investigator Role      | Back Office->Subjects->Counterparties |
+      | AML Supervisor Role        | Back Office->Subjects->Counterparties |
+      | AML Quality Assurance Role | Back Office->Subjects->Counterparties |
+      | AML Read-Only Role         | Back Office->Subjects->Counterparties |
+      | Group CRO Role             | Back Office->Subjects->Counterparties |
+
+  @EBE000320-3488
+    Examples:
+      | User Role                          | Menu Item                             |
+      | AML Investigator Nordea Bank Group | Back Office->Subjects->Counterparties |
+
+  @EBE000320-3478
+    Examples:
+      | User Role             | Menu Item                             |
+      | AML Supervisors Group | Back Office->Subjects->Counterparties |
+
+  @EBE000320-3411
+    Examples:
+      | User Role              | Menu Item                             |
+      | MLRO Nordea Bank Group | Back Office->Subjects->Counterparties |

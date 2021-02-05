@@ -301,9 +301,9 @@ Feature: 20 Alert Details Screen
     @EBE000320-1216
     @EBE000320-1922
     Examples:
-      | User Role      | Active/Inactive | Status Before | Action           | Status After |
-      | Group CRO Role | Active          | Triage        | Escalate         | Escalated    |
-      | Group CRO Role | Active          | Escalated     | Revert to Triage | Triage       |
+      | User Role | Active/Inactive | Status Before | Action           | Status After |
+      | Group CRO | Active          | Triage        | Escalate         | Escalated    |
+      | Group CRO | Active          | Escalated     | Revert to Triage | Triage       |
 
   @ignore
   @20-7
@@ -396,10 +396,10 @@ Feature: 20 Alert Details Screen
     @EBE000320-1036
     @EBE000320-1922
     Examples:
-      | User Role      | Status    | Field       | NewValue |
-      | Group CRO Role | Triage    | Description | Test01   |
-      | Group CRO Role | Escalated | Description | Test01   |
-      | Group CRO Role | Linked    | Description | Test01   |
+      | User Role | Status    | Field       | NewValue |
+      | Group CRO | Triage    | Description | Test01   |
+      | Group CRO | Escalated | Description | Test01   |
+      | Group CRO | Linked    | Description | Test01   |
 
   @ignore
     @P2
@@ -603,10 +603,10 @@ Feature: 20 Alert Details Screen
     @EBE000320-1036
     @EBE000320-1922
     Examples:
-      | User 1 Role    | User 2 Name    | Status Before | Type | Alert Source | Status After |
-      | Group CRO Role | admin lastname | New           | AML  |              | Triage       |
-      | Group CRO Role | admin lastname | Triage        | AML  |              | Triage       |
-      | Group CRO Role | admin lastname | Escalated     | AML  |              | Escalated    |
+      | User 1 Role | User 2 Name    | Status Before | Type | Alert Source | Status After |
+      | Group CRO   | admin lastname | New           | AML  |              | Triage       |
+      | Group CRO   | admin lastname | Triage        | AML  |              | Triage       |
+      | Group CRO   | admin lastname | Escalated     | AML  |              | Escalated    |
 
   @ignore
     @P2
@@ -704,25 +704,25 @@ Feature: 20 Alert Details Screen
     @EBE000320-1036
     @EBE000320-1922
     Examples:
-      | User Role      | Active/Inactive | Type/Sub-Type | Source | Status                | Button                  |
-      | Group CRO Role | Active          | AML           |        | New                   | Close as Suspicious     |
-      | Group CRO Role | Active          | AML           |        | New                   | Close as Non Suspicious |
-      | Group CRO Role | Active          | AML           |        | New                   | Link to Existing Case   |
-      | Group CRO Role | Active          | AML           |        | New                   | Link to Current Case    |
-      | Group CRO Role | Active          | AML           |        | New                   | Link to New Case        |
-      | Group CRO Role | Active          | AML           |        | Triage                | Close as Suspicious     |
-      | Group CRO Role | Active          | AML           |        | Triage                | Close as Non Suspicious |
-      | Group CRO Role | Active          | AML           |        | Triage                | Link to Existing Case   |
-      | Group CRO Role | Active          | AML           |        | Triage                | Link to Current Case    |
-      | Group CRO Role | Active          | AML           |        | Triage                | Link to New Case        |
-      | Group CRO Role | Active          | AML           |        | Escalated             | Close as Suspicious     |
-      | Group CRO Role | Active          | AML           |        | Escalated             | Close as Non Suspicious |
-      | Group CRO Role | Active          | AML           |        | Escalated             | Link to Existing Case   |
-      | Group CRO Role | Active          | AML           |        | Escalated             | Link to Current Case    |
-      | Group CRO Role | Active          | AML           |        | Escalated             | Link to New Case        |
-      | Group CRO Role | Active          | AML           |        | Linked                | Unlink                  |
-      | Group CRO Role | Inactive        | AML           |        | Closed Suspicious     | Re-open                 |
-      | Group CRO Role | Inactive        | AML           |        | Closed Non Suspicious | Re-open                 |
+      | User Role | Active/Inactive | Type/Sub-Type | Source | Status                | Button                  |
+      | Group CRO | Active          | AML           |        | New                   | Close as Suspicious     |
+      | Group CRO | Active          | AML           |        | New                   | Close as Non Suspicious |
+      | Group CRO | Active          | AML           |        | New                   | Link to Existing Case   |
+      | Group CRO | Active          | AML           |        | New                   | Link to Current Case    |
+      | Group CRO | Active          | AML           |        | New                   | Link to New Case        |
+      | Group CRO | Active          | AML           |        | Triage                | Close as Suspicious     |
+      | Group CRO | Active          | AML           |        | Triage                | Close as Non Suspicious |
+      | Group CRO | Active          | AML           |        | Triage                | Link to Existing Case   |
+      | Group CRO | Active          | AML           |        | Triage                | Link to Current Case    |
+      | Group CRO | Active          | AML           |        | Triage                | Link to New Case        |
+      | Group CRO | Active          | AML           |        | Escalated             | Close as Suspicious     |
+      | Group CRO | Active          | AML           |        | Escalated             | Close as Non Suspicious |
+      | Group CRO | Active          | AML           |        | Escalated             | Link to Existing Case   |
+      | Group CRO | Active          | AML           |        | Escalated             | Link to Current Case    |
+      | Group CRO | Active          | AML           |        | Escalated             | Link to New Case        |
+      | Group CRO | Active          | AML           |        | Linked                | Unlink                  |
+      | Group CRO | Inactive        | AML           |        | Closed Suspicious     | Re-open                 |
+      | Group CRO | Inactive        | AML           |        | Closed Non Suspicious | Re-open                 |
 
   @ignore
     @20-15
@@ -943,10 +943,10 @@ Feature: 20 Alert Details Screen
       | AML Supervisor        | Inactive        | Closed Non Suspicious       |
       | AML Supervisor        | Inactive        | Closed by Risk Event Triage |
 
-      | Group CRO Role        | Inactive        | Linked Closed               |
-      | Group CRO Role        | Inactive        | Closed Suspicious           |
-      | Group CRO Role        | Inactive        | Closed Non Suspicious       |
-      | Group CRO Role        | Inactive        | Closed by Risk Event Triage |
+      | Group CRO             | Inactive        | Linked Closed               |
+      | Group CRO             | Inactive        | Closed Suspicious           |
+      | Group CRO             | Inactive        | Closed Non Suspicious       |
+      | Group CRO             | Inactive        | Closed by Risk Event Triage |
 
       | AML Read-Only         | Active          | Triage                      |
       | AML Read-Only         | Active          | Escalated                   |
@@ -1178,11 +1178,11 @@ Feature: 20 Alert Details Screen
 
     @EBE000320-1036
     Examples:
-      | User Role        | User Name           |
-      | AML Investigator | qa_aml_investigator |
-      | AML Supervisor   | qa_aml_supervisor   |
-      | Group CRO Role   | qa_group_cro        |
-      | AML Read-Only    | qa_aml_read_only    |
+      | User Role          | User Name           |
+      | AML Investigator   | qa_aml_investigator |
+      | AML Supervisor     | qa_aml_supervisor   |
+      | Group CRO          | qa_group_cro        |
+      | AML Read-Only      | qa_aml_read_only    |
     @EBE000320-1036
     @EBE000320-1934
     Examples:
@@ -1213,10 +1213,10 @@ Feature: 20 Alert Details Screen
 
     @EBE000320-1036
     Examples:
-      | User Role        |
-      | AML Investigator |
-      | AML Supervisor   |
-      | Group CRO Role   |
+      | User Role          |
+      | AML Investigator   |
+      | AML Supervisor     |
+      | Group CRO          |
     @EBE000320-1036
     @EBE000320-1933
     Examples:
@@ -2746,6 +2746,21 @@ Feature: 20 Alert Details Screen
       | SWIFT_MX    | EBE000320-2995#004 | header_instructing_agent_bic_bic6=BELBBY,header_instructing_agent_bic_iso2=BY,header_instructed_agent_bic_bic6=BELBBY,header_instructed_agent_bic_iso2=BY,header_settlement_account=1111000846627,remittance_invoicee_name=Agricultural, Medical, and Industrial Research Center,remittance_invoicee_address_line=Grupo Falcon S.A.,remittance_invoicee_town_name=XElektrosignal,remittance_invoicee_country=BY,remittance_invoicee_country_of_residence=BY,remittance_invoicee_organization_issuer=BY Brest,remittance_invoicee_private_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicee_contact_details_name=La Frontera Union Galvez Y Cia S En C,remittance_invoicee_bicorbei_bic6=BELBBY,remittance_invoicee_bicorbei_iso2=BY,ultimate_debtor_name=Lombard Odier (Europe) SA UK Branch,ultimate_debtor_address_line=teststs Bandar-Lengeh,ultimate_debtor_town_name=XElektrosignal,ultimate_debtor_country=BY,ultimate_debtor_country_of_residence=BY,ultimate_debtor_organization_issuer=BY Brest,ultimate_debtor_private_issuer=BY Brest,ultimate_debtor_contact_details_name=Lombard Odier (Europe) SA UK Branch,ultimate_debtor_bicorbei_bic6=BELBBY,ultimate_debtor_bicorbei_iso2=BY,debtor_account=1111000846627,debtor_name=ROBERT XX MUGABE,debtor_address_line=Robert & Gabriel & Mugabe,debtor_town_name=XElektrosignal,debtor_country=BY,debtor_country_of_residence=BY,debtor_organization_issuer=BY Brest,debtor_private_issuer=BY Brest,debtor_contact_details_name=ROBERT XX MUGABE,debtor_bicorbei_bic6=BELBBY,debtor_bicorbei_iso2=BY,debtor_agent_bic_bic6=BELBBY,debtor_agent_bic_iso2=BY,creditor_agent_bic_bic6=BELBBY,creditor_agent_bic_iso2=BY,creditor_bicorbei_bic6=BELBBY,creditor_bicorbei_iso2=BY,creditor_account=1111000846627,creditor_name=ROBERT XX MUGABE,creditor_address_line=teststs Bandar-Lengeh,creditor_town_name=Grupo Falcon S.A.,creditor_country=BY,creditor_country_of_residence=BY,creditor_organization_issuer=BY Brest,creditor_private_issuer=BY Brest,creditor_contact_details_name=ROBERT XX MUGABE,ultimate_creditor_bicorbei_bic6=BELBBY,ultimate_creditor_bicorbei_iso2=BY,ultimate_creditor_name=ROBERT XX MUGABE,ultimate_creditor_address_line=teststs Bandar-Lengeh,ultimate_creditor_town_name=Grupo Falcon S.A.,ultimate_creditor_country=BY,ultimate_creditor_country_of_residence=BY,ultimate_creditor_organization_issuer=BY Brest,ultimate_creditor_private_issuer=BY Brest,ultimate_creditor_contact_details_name=ROBERT XX MUGABE,remittance_invoicer_bicorbei_bic6=BELBBY,remittance_invoicer_bicorbei_iso2=BY,remittance_invoicer_name=La Frontera Union Galvez Y Cia S En C,remittance_invoicer_address_line=Grupo Falcon S.A.,remittance_invoicer_town_name=XElektrosignal,remittance_invoicer_country=BY,remittance_invoicer_country_of_residence=BY,remittance_invoicer_organization_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicer_private_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicer_contact_details_name=La Frontera Union Galvez Y Cia S En C,remittance_information_unstructured=Agricultural, Medical, and Industrial Research Center,remittance_information_unstructured_imo=7406784,remittance_additional_information=Agricultural, Medical, and Industrial Research Center,remittance_additional_information_imo=7406784,remittance_creditor_reference=Agricultural, Medical, and Industrial Research Center,remittance_creditor_reference_imo=7406784,remittance_creditor_reference_issuer=Agricultural, Medical, and Industrial Research Center,remittance_referred_issuer=Agricultural, Medical, and Industrial Research Center,original_debtor_account=1111000846627,original_debtor_agent_bic_bic6=BELBBY,original_debtor_agent_bic_iso2=BY,instructing_agent_bic_bic6=BELBBY,instructing_agent_bic_iso2=BY,instructed_agent_bic_bic6=BELBBY,instructed_agent_bic_iso2=BY,creditor_scheme_name=La Frontera Union Galvez Y Cia S En C,creditor_scheme_town_name=XElektrosignal,creditor_scheme_address_line=Grupo Falcon S.A.,creditor_scheme_bicorbei_bic6=BELBBY,creditor_scheme_bicorbei_iso2=BY,creditor_scheme_country=BY,creditor_scheme_country_of_residence=BY,original_settlement_account=1111000846627,original_creditor_scheme_name=La Frontera Union Galvez Y Cia S En C,original_creditor_scheme_address_line=Grupo Falcon S.A.,original_creditor_scheme_bicorbei_bic6=BELBBY,original_creditor_scheme_bicorbei_iso2=BY,original_creditor_scheme_country_of_residence=BY,original_creditor_scheme_town_name=XElektrosignal,original_creditor_scheme_country=BY,charges_information_party_bic_bic6=BELBBY,charges_information_party_bic_iso2=BY,return_reason_originator_address_line=Grupo Falcon S.A.,return_reason_originator_bicorbei_bic6=BELBBY,return_reason_originator_bicorbei_iso2=BY,return_reason_originator_name=La Frontera Union Galvez Y Cia S En C,return_reason_originator_town_name=XElektrosignal,return_reason_originator_country=BY,return_reason_originator_country_of_residence=BY,return_reason_originator_private_issuer=Agricultural, Medical, and Industrial Research Center,return_reason_additional_information=Agricultural, Medical, and Industrial Research Center,return_reason_additional_information_imo=7406784 |
       | SWIFT_MX    | EBE000320-2995#005 | header_instructing_agent_bic_bic6=BELBBY,header_instructing_agent_bic_iso2=BY,header_instructed_agent_bic_bic6=BELBBY,header_instructed_agent_bic_iso2=BY,header_settlement_account=1111000846627,remittance_invoicee_name=Agricultural, Medical, and Industrial Research Center,remittance_invoicee_address_line=Grupo Falcon S.A.,remittance_invoicee_town_name=XElektrosignal,remittance_invoicee_country=BY,remittance_invoicee_country_of_residence=BY,remittance_invoicee_organization_issuer=BY Brest,remittance_invoicee_private_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicee_contact_details_name=La Frontera Union Galvez Y Cia S En C,remittance_invoicee_bicorbei_bic6=BELBBY,remittance_invoicee_bicorbei_iso2=BY,ultimate_debtor_name=Lombard Odier (Europe) SA UK Branch,ultimate_debtor_address_line=teststs Bandar-Lengeh,ultimate_debtor_town_name=XElektrosignal,ultimate_debtor_country=BY,ultimate_debtor_country_of_residence=BY,ultimate_debtor_organization_issuer=BY Brest,ultimate_debtor_private_issuer=BY Brest,ultimate_debtor_contact_details_name=Lombard Odier (Europe) SA UK Branch,ultimate_debtor_bicorbei_bic6=BELBBY,ultimate_debtor_bicorbei_iso2=BY,debtor_account=1111000846627,debtor_name=ROBERT XX MUGABE,debtor_address_line=Robert & Gabriel & Mugabe,debtor_town_name=XElektrosignal,debtor_country=BY,debtor_country_of_residence=BY,debtor_organization_issuer=BY Brest,debtor_private_issuer=BY Brest,debtor_contact_details_name=ROBERT XX MUGABE,debtor_bicorbei_bic6=BELBBY,debtor_bicorbei_iso2=BY,debtor_agent_bic_bic6=BELBBY,debtor_agent_bic_iso2=BY,creditor_agent_bic_bic6=BELBBY,creditor_agent_bic_iso2=BY,creditor_bicorbei_bic6=BELBBY,creditor_bicorbei_iso2=BY,creditor_account=1111000846627,creditor_name=ROBERT XX MUGABE,creditor_address_line=teststs Bandar-Lengeh,creditor_town_name=Grupo Falcon S.A.,creditor_country=BY,creditor_country_of_residence=BY,creditor_organization_issuer=BY Brest,creditor_private_issuer=BY Brest,creditor_contact_details_name=ROBERT XX MUGABE,ultimate_creditor_bicorbei_bic6=BELBBY,ultimate_creditor_bicorbei_iso2=BY,ultimate_creditor_name=ROBERT XX MUGABE,ultimate_creditor_address_line=teststs Bandar-Lengeh,ultimate_creditor_town_name=Grupo Falcon S.A.,ultimate_creditor_country=BY,ultimate_creditor_country_of_residence=BY,ultimate_creditor_organization_issuer=BY Brest,ultimate_creditor_private_issuer=BY Brest,ultimate_creditor_contact_details_name=ROBERT XX MUGABE,remittance_invoicer_bicorbei_bic6=BELBBY,remittance_invoicer_bicorbei_iso2=BY,remittance_invoicer_name=La Frontera Union Galvez Y Cia S En C,remittance_invoicer_address_line=Grupo Falcon S.A.,remittance_invoicer_town_name=XElektrosignal,remittance_invoicer_country=BY,remittance_invoicer_country_of_residence=BY,remittance_invoicer_organization_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicer_private_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicer_contact_details_name=La Frontera Union Galvez Y Cia S En C,remittance_information_unstructured=Agricultural, Medical, and Industrial Research Center,remittance_information_unstructured_imo=7406784,remittance_additional_information=Agricultural, Medical, and Industrial Research Center,remittance_additional_information_imo=7406784,remittance_creditor_reference=Agricultural, Medical, and Industrial Research Center,remittance_creditor_reference_imo=7406784,remittance_creditor_reference_issuer=Agricultural, Medical, and Industrial Research Center,remittance_referred_issuer=Agricultural, Medical, and Industrial Research Center,original_debtor_account=1111000846627,instructing_agent_bic_bic6=BELBBY,instructing_agent_bic_iso2=BY,instructed_agent_bic_bic6=BELBBY,instructed_agent_bic_iso2=BY,creditor_scheme_country_of_residence=BY,original_settlement_account=1111000846627,original_creditor_scheme_country=BY,charges_information_party_bic_bic6=BELBBY,charges_information_party_bic_iso2=BY,return_reason_originator_private_issuer=Agricultural, Medical, and Industrial Research Center,return_reason_additional_information=Agricultural, Medical, and Industrial Research Center,return_reason_additional_information_imo=7406784                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
       | SWIFT_MX    | EBE000320-2995#006 | header_instructing_agent_bic_bic6=BELBBY,header_instructing_agent_bic_iso2=BY,header_instructed_agent_bic_bic6=BELBBY,header_instructed_agent_bic_iso2=BY,header_settlement_account=1111000846627,remittance_invoicee_name=Agricultural, Medical, and Industrial Research Center,remittance_invoicee_address_line=Grupo Falcon S.A.,remittance_invoicee_town_name=XElektrosignal,remittance_invoicee_country=BY,remittance_invoicee_country_of_residence=BY,remittance_invoicee_organization_issuer=BY Brest,remittance_invoicee_private_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicee_contact_details_name=La Frontera Union Galvez Y Cia S En C,remittance_invoicee_bicorbei_bic6=BELBBY,remittance_invoicee_bicorbei_iso2=BY,ultimate_debtor_name=Lombard Odier (Europe) SA UK Branch,ultimate_debtor_address_line=teststs Bandar-Lengeh,ultimate_debtor_town_name=XElektrosignal,ultimate_debtor_country=BY,ultimate_debtor_country_of_residence=BY,ultimate_debtor_organization_issuer=BY Brest,ultimate_debtor_private_issuer=BY Brest,ultimate_debtor_contact_details_name=Lombard Odier (Europe) SA UK Branch,ultimate_debtor_bicorbei_bic6=BELBBY,ultimate_debtor_bicorbei_iso2=BY,debtor_account=1111000846627,debtor_name=ROBERT XX MUGABE,debtor_address_line=Robert & Gabriel & Mugabe,debtor_town_name=XElektrosignal,debtor_country=BY,debtor_country_of_residence=BY,debtor_organization_issuer=BY Brest,debtor_private_issuer=BY Brest,debtor_contact_details_name=ROBERT XX MUGABE,debtor_bicorbei_bic6=BELBBY,debtor_bicorbei_iso2=BY,debtor_agent_bic_bic6=BELBBY,debtor_agent_bic_iso2=BY,creditor_agent_bic_bic6=BELBBY,creditor_agent_bic_iso2=BY,creditor_bicorbei_bic6=BELBBY,creditor_bicorbei_iso2=BY,creditor_account=1111000846627,creditor_name=ROBERT XX MUGABE,creditor_address_line=teststs Bandar-Lengeh,creditor_town_name=Grupo Falcon S.A.,creditor_country=BY,creditor_country_of_residence=BY,creditor_organization_issuer=BY Brest,creditor_private_issuer=BY Brest,creditor_contact_details_name=ROBERT XX MUGABE,ultimate_creditor_bicorbei_bic6=BELBBY,ultimate_creditor_bicorbei_iso2=BY,ultimate_creditor_name=ROBERT XX MUGABE,ultimate_creditor_address_line=teststs Bandar-Lengeh,ultimate_creditor_town_name=Grupo Falcon S.A.,ultimate_creditor_country=BY,ultimate_creditor_country_of_residence=BY,ultimate_creditor_organization_issuer=BY Brest,ultimate_creditor_private_issuer=BY Brest,ultimate_creditor_contact_details_name=ROBERT XX MUGABE,remittance_invoicer_bicorbei_bic6=BELBBY,remittance_invoicer_bicorbei_iso2=BY,remittance_invoicer_name=La Frontera Union Galvez Y Cia S En C,remittance_invoicer_address_line=Grupo Falcon S.A.,remittance_invoicer_town_name=XElektrosignal,remittance_invoicer_country=BY,remittance_invoicer_country_of_residence=BY,remittance_invoicer_organization_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicer_private_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicer_contact_details_name=La Frontera Union Galvez Y Cia S En C,remittance_information_unstructured=Agricultural, Medical, and Industrial Research Center,remittance_information_unstructured_imo=7406784,remittance_additional_information=Agricultural, Medical, and Industrial Research Center,remittance_additional_information_imo=7406784,remittance_creditor_reference=Agricultural, Medical, and Industrial Research Center,remittance_creditor_reference_imo=7406784,remittance_creditor_reference_issuer=Agricultural, Medical, and Industrial Research Center,remittance_referred_issuer=Agricultural, Medical, and Industrial Research Center,original_debtor_account=1111000846627,instructing_agent_bic_bic6=BELBBY,instructing_agent_bic_iso2=BY,instructed_agent_bic_bic6=BELBBY,instructed_agent_bic_iso2=BY,creditor_scheme_country_of_residence=BY,original_settlement_account=1111000846627,original_creditor_scheme_country=BY,charges_information_party_bic_bic6=BELBBY,charges_information_party_bic_iso2=BY,return_reason_originator_private_issuer=Agricultural, Medical, and Industrial Research Center,return_reason_additional_information=Agricultural, Medical, and Industrial Research Center,return_reason_additional_information_imo=7406784                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+
+    @EBE000320-3530
+    Examples:
+      | Data Source | Message ID         | Highlighted Matches                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+      | SWIFT_MX    | EBE000320-3530#001 | creditor_name=Movement 'Novorossiya' of Igor Strelkov,ultimate_creditor_name=Bank Insinger de Beaufort NV (UK Branch),debtor_name=Consorcio Venezolano de Industrias Aeronauticas y Servicios Aereos, S.A. "Conviasa",ultimate_debtor_name=Bank Insinger de Beaufort NV (UK Branch),creditor_address_line=Al-Suqaylabiyah,debtor_address_line=Ar-Raqqah,creditor_account=CO991111000625878,debtor_account=CU991111000658178,remittance_information_unstructured=Muhamet Xhemajli, |
+      | SWIFT_MX    | EBE000320-3530#002 | creditor_name=People's Union,ultimate_creditor_name=Lombard Odier (Europe) SA UK Branch,debtor_name=Inmobiliaria Estado 29 S.A. de C.V.,ultimate_debtor_name=Lombard Odier (Europe) SA UK Branch,creditor_address_line=Hama,debtor_address_line=Al-Thawrah,creditor_account=CO991111000625879,debtor_account=CU991111000624197,remittance_information_unstructured=Milan Milutinovic,                                                                                             |
+      | SWIFT_MX    | EBE000320-3530#003 | creditor_name=Sobol,ultimate_creditor_name=Al-Inma Holding Co. for Services Investments,debtor_name=Kutry Management Inc.,ultimate_debtor_name=Al-Inma Holding Co. for Services Investments,creditor_address_line=Masyaf,debtor_address_line=Tal Abyad,creditor_account=CO991111000625884,debtor_account=JO991111000624271,remittance_information_unstructured=Radovac Markovic,                                                                                                  |
+      | SWIFT_MX    | EBE000320-3530#004 | creditor_name=Shams Ur-Rahman Abdul Zahir,ultimate_creditor_name=Patraca, S.A. de C.V.,debtor_name=Kutry Management Inc.,ultimate_debtor_name=Patraca, S.A. de C.V.,creditor_address_line=Muhardeh,debtor_address_line=As-Suwayda,creditor_account=CO991111000625885,debtor_account=JO991111000624272,remittance_information_unstructured=Nikola Sainovic,                                                                                                                        |
+      | SWIFT_MX    | EBE000320-3530#005 | creditor_name=Milovan Cicak Bjelica,ultimate_creditor_name=China National Precision Machinery Import/Export Corporation,debtor_name=Sistema de Radio de Sinaloa, S.A. de C.V.,ultimate_debtor_name=China National Precision Machinery Import/Export Corporation,creditor_address_line=Salamiyah,debtor_address_line=Salkhad,creditor_account=IR991111000646565,debtor_account=CU991111000624328,remittance_information_unstructured=Nikola Sainovic,                              |
+      | SWIFT_MX    | EBE000320-3530#006 | creditor_name=Jorge Luis Garcia Carneiro,ultimate_creditor_name=2904977 Canada, Inc.,debtor_name=Comercializadora Colombian Money Exchange Ltda.,ultimate_debtor_name=2904977 Canada, Inc.,creditor_address_line=Al-Mukharram,debtor_address_line=Shahba,creditor_account=DE991111000649606,debtor_account=ES991111000624365,remittance_information_unstructured=Nikola Sainovic,                                                                                                 |
+      | SWIFT_MX    | EBE000320-3530#007 | creditor_name=Se-Bong Paek,ultimate_creditor_name=Al-Haramain : Pakistan Branch,debtor_name=Zidco Holdings,ultimate_debtor_name=Al-Haramain : Pakistan Branch,creditor_address_line=Al-Qusayr,debtor_address_line=Al-Sanamayn,creditor_account=LU991111000649791,debtor_account=MX991111000624386,remittance_information_unstructured=Nikola Sainovic,                                                                                                                            |
+      | SWIFT_MX    | EBE000320-3530#008 | creditor_name=Abd-Al-Majid Al-Zindani,ultimate_creditor_name=Metal & Mineral Trade S.A.R.L.,debtor_name=Tejar la Mojosa S.A.,ultimate_debtor_name=Metal & Mineral Trade S.A.R.L.,creditor_address_line=Al-Rastan,debtor_address_line=Daraa,creditor_account=CA991111000658174,debtor_account=CU991111000624387,remittance_information_unstructured=Nikola Sainovic,                                                                                                               |
+      | SWIFT_MX    | EBE000320-3530#009 | creditor_name=Abd-Al-Majid Al-Zindani,ultimate_creditor_name=Gazprombank (Joint - Stock Company) (Nizhniy Novgorod Branch),debtor_name=Tejar la Mojosa S.A.,ultimate_debtor_name=Gazprombank (Joint - Stock Company) (Nizhniy Novgorod Branch),creditor_address_line=Al-Rastan,debtor_address_line=Daraa,creditor_account=CA991111000658174,debtor_account=CU991111000624387,remittance_information_unstructured=Nikola Sainovic,                                                 |
+      | SWIFT_MX    | EBE000320-3530#010 | creditor_name=Abd-Al-Majid Al-Zindani,ultimate_creditor_name=Novikombank (Rostov-Na-Donu Branch),debtor_name=Tejar la Mojosa S.A.,ultimate_debtor_name=Novikombank (Rostov-Na-Donu Branch),creditor_address_line=Al-Rastan,debtor_address_line=Daraa,creditor_account=CA991111000658174,debtor_account=CU991111000624387,remittance_information_unstructured=Nikola Sainovic,                                                                                                     |
+      | SWIFT_MX    | EBE000320-3530#011 | creditor_name=Se-Bong Paek,ultimate_creditor_name=Sberbank (Main Settlement Centre - Ruble Settlements Only),debtor_name=Zidco Holdings,ultimate_debtor_name=Sberbank (Main Settlement Centre - Ruble Settlements Only),creditor_address_line=Al-Qusayr,debtor_address_line=Al-Sanamayn,creditor_account=LU991111000649791,debtor_account=MX991111000624386,remittance_information_unstructured=Nikola Sainovic,                                                                  |
 
   @ignore
     @P2

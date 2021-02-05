@@ -157,8 +157,8 @@ Feature: 51 Create Case Screen
   @EBE000320-1036
   @EBE000320-1922
     Examples:
-      | User Role      |
-      | Group CRO Role |
+      | User Role |
+      | Group CRO |
 
   @ignore
   @51-3
