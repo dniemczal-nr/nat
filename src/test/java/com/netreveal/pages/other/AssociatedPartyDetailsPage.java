@@ -333,6 +333,9 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     @FindBy(xpath = "//input[contains(@title,'Name')]")
     private WebElement associatedPartyNameFilterCell;
 
+    @FindBy(xpath = "//a[contains(@id,'interactiveListTable_next')]")
+    private WebElement nextResultPage;
+
     public static AssociatedPartyDetailsPage initAssociatedPartyDetailsPage() {
         return new AssociatedPartyDetailsPage().get();
     }
@@ -1045,5 +1048,18 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         searchDataFrom.clear();
         searchDataFrom.sendKeys("01/05/2009");
         searchButton.click();
+    }
+
+    public void selectTheFirstNotLockedAssociatedParty() {
+        By firstAssociatedParty = By.xpath("(//td[contains(concat(' ',normalize-space(@class),' '),"
+                + "'ASSOCIATED_PARTY_NAME')]/a)[1]");
+        By firstNotLockedAssociatedParty = By.xpath("(//tr[not(child::td/child::img)]/td[contains(concat(' ',"
+                + "normalize-space(@class),' '),'ASSOCIATED_PARTY_NAME')]/a)[1]");
+
+        waits.waitForElementToBeClickable(firstAssociatedParty);
+        while (!utils.isElementPresent(firstNotLockedAssociatedParty)) {
+            waits.waitForElementToBeClickableAndClick(nextResultPage);
+        }
+        waits.waitForElementToBeClickableAndClick(firstNotLockedAssociatedParty);
     }
 }

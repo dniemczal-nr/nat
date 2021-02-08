@@ -1681,7 +1681,7 @@ public class BackOfficeStepDefs {
         associatedPartyDetailsPage.searchRememberedAssociatedPartyNameUsingSubsearcher();
     }
 
-    @When("I naviagte to the {string} page of the search results if it is possible on Associated Party Details Page")
+    @When("I navigate to the {string} page of the search results if it is possible on Associated Party Details Page")
     public void iNavigateToThePageOfTheSearchResultsIfItIsPossibleOnAssociatedPartyDetailsPage(String pageNumber) {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
         associatedPartyDetailsPage.navigateToThePageOfTheSearchResultsIfItIsPossible(pageNumber);
@@ -1751,5 +1751,11 @@ public class BackOfficeStepDefs {
     public void iAssertThatCaseWithRememberedIDIsPresentOnTransactionDetailsPage() {
         transactionDetailsPage = TransactionDetailsPage.initTransactionDetailsPage();
         assertThat(transactionDetailsPage.isRememberedCaseIdPresent()).isTrue();
+    }
+
+    @When("I select the first not locked Associated Party on Associated Parties Page")
+    public void iSelectTheFirstNotLockedAssociatedPartyOnAssociatedPartiesPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.selectTheFirstNotLockedAssociatedParty();
     }
 }

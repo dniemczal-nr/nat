@@ -15,7 +15,7 @@ Feature: Permissions - 129 - Case - Link Associated Party To New Case
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Associated Parties"
     And I search any Associated Party on Associated Parties Page
-    And I select the first available Associated Party on Associated Parties Page
+    And I select the first not locked Associated Party on Associated Parties Page
     And I get Associated Party Name on Associated Party Details Page
     And I link Associated Party to new Case in Case tab on Associated Party Details Page
     Then I assert that Case is linked to Associated Party in Case tab on Associated Party Details Page

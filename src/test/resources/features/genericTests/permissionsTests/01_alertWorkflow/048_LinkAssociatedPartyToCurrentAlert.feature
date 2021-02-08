@@ -20,7 +20,7 @@ Feature: Permissions - 048 - Alert - Link Associated Party To Current Alert
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Associated Parties"
     And I search any Associated Party on Associated Parties Page
-    And I select the first available Associated Party on Associated Parties Page
+    And I select the first not locked Associated Party on Associated Parties Page
     And I get Associated Party Name on Associated Party Details Page
     And I link Associated Party to current Alert on Associated Party Details Page
     And I navigate to "Alert Management" tab on Alert Details Page
