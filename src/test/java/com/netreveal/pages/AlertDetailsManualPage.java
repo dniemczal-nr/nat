@@ -596,6 +596,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             tabName = "Summary";
         }
         String path = "//a[contains(@id,'AssembleViewAlertInformation')]/span[contains(@id,'" + tabName + "')]";
+        if (tabName.equals("Alert Management")) {
+            path = "//a[contains(@id,'AlertManagement')][contains(text(),'Alert Management')]";
+        }
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
@@ -1586,5 +1589,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         accountIdFilterCell.sendKeys(scenarioDataContainer.getValue("accountId"));
         refreshButton.click();
         waits.waitForElementVisibility(firstEntityRow);
+    }
+
+    public void unlinkRememberedTransaction() {
+        String path = "//tr[contains(@id,'" + scenarioDataContainer.getValue("transactionId")
+                + "')]/td[contains(@class,'UNLINK')]/a";
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 }
