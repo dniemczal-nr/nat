@@ -21,9 +21,10 @@ Feature: Check that case related menu items are hidden for SEPA roles
     Then I assert that I cannot open menu item: "My Work->My Cases->My Active Cases"
     And I assert that I cannot open menu item: "My Work->My Cases->Create Case"
     And I assert that I cannot open menu item: "Group Work->All Cases"
+    And I log out
 
     Examples:
-      | User |
+      | User                           |
       | qa_l1_investigator_se          |
       | qa_l1_investigator_no          |
       | qa_l1_investigator_dk          |
@@ -32,6 +33,10 @@ Feature: Check that case related menu items are hidden for SEPA roles
       | qa_l1_trainee_no               |
       | qa_l1_trainee_dk               |
       | qa_l1_trainee_fi               |
+      | qa_l1_supervisor_se            |
+      | qa_l1_supervisor_no            |
+      | qa_l1_supervisor_dk            |
+      | qa_l1_supervisor_fi            |
       | qa_l2_investigator_se          |
       | qa_l2_investigator_no          |
       | qa_l2_investigator_dk          |
@@ -40,6 +45,10 @@ Feature: Check that case related menu items are hidden for SEPA roles
       | qa_l2_trainee_no               |
       | qa_l2_trainee_dk               |
       | qa_l2_trainee_fi               |
+      | qa_l2_supervisor_se            |
+      | qa_l2_supervisor_no            |
+      | qa_l2_supervisor_dk            |
+      | qa_l2_supervisor_fi            |
       | qa_l3_sanction_trainee_se      |
       | qa_l3_sanction_trainee_no      |
       | qa_l3_sanction_trainee_dk      |
@@ -56,3 +65,7 @@ Feature: Check that case related menu items are hidden for SEPA roles
       | qa_l3_fraud_investigator_no    |
       | qa_l3_fraud_investigator_dk    |
       | qa_l3_fraud_investigator_fi    |
+      | qa_l3_supervisor_se            |
+      | qa_l3_supervisor_no            |
+      | qa_l3_supervisor_dk            |
+      | qa_l3_supervisor_fi            |
