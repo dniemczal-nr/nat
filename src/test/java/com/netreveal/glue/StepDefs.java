@@ -1203,6 +1203,12 @@ public class StepDefs {
         eimActionCommentPage.addCommentAndStayOnAlert("AutoTest");
     }
 
+    @When("^I add comment: \"(.*)\" in Action Comment Section and click Save button$")
+    public void iAddCommentInActionCommentSectionAndClickSaveButton(String comment) {
+        eimActionCommentPage = EimActionCommentPage.initEimActionCommentPage();
+        eimActionCommentPage.addCommentAndSave(comment);
+    }
+
     @When("^I add comment in Action Comment Section without changing Action on Save and click Save button$")
     public void iAddCommentInActionCommentSectionWithoutChangingActionOnSaveAndClickSaveButton() {
         eimActionCommentPage = EimActionCommentPage.initEimActionCommentPage();
@@ -5681,5 +5687,32 @@ public class StepDefs {
             String value) {
         cancelledPaymentListEntry = CancelledPaymentListEntry.initCancelledPaymentListEntry();
         assertThat(cancelledPaymentListEntry.getAmountFromOriginalMessageSection()).isEqualTo(value);
+    }
+
+    @When("^I add comment: \"(.*)\" in Action Comment Section with \"(.*)\" action and click Save button "
+            + "on Eim Action Screen$")
+    public void iAddCommentInActionCommentSectionWithActionAndClickSaveButtonOnEimActionScreen(
+            String comment, String saveAction) {
+        eimActionCommentPage = EimActionCommentPage.initEimActionCommentPage();
+        eimActionCommentPage.addCommentWithSaveAction(comment, saveAction);
+    }
+
+    @Then("^I assert that audit log contains following data on Eim Audit Log Search screen:$")
+    public void iAssertThatAuditLogContainsFollowingDataOnEimAuditLogSearchScreen(DataTable dataTable) {
+        eimAuditLogSearchPage = EimAuditLogSearchPage.initPage();
+        List<Map<String, String>> expected = dataTable.asMaps(String.class, String.class);
+        assertThat(eimAuditLogSearchPage.getCommonRowsInAuditLogTable(expected)).containsAllIn(expected);
+    }
+
+    @Then("^I assert that \"(.*)\" column contains \"(.*)\" on \"(.*)\" tab on AML Alerts Details screen$")
+    public void iAssertThatColumnContainsOnTabOnAMLAlertsDetailsScreen(String column, String value, String tab) {
+        alertDetailsAmlPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
+        assertThat(alertDetailsAmlPage.getValuesFromColumnOnTab(column, tab)).contains(value);
+    }
+
+    @When("^I open \"(.*)\" tab without maximizing section on Alert Details screen$")
+    public void iOpenTabWithoutMaximizingSectionOnAlertDetailsScreen(String tab) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        alertDetailsPage.openTabWithoutMaximizing(tab);
     }
 }

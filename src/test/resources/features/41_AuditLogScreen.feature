@@ -87,3 +87,90 @@ Feature: 41 Audit Log Screen
       | workflow-action-function.DISC_ReworkChangeCase.auditComment             |
     And I am on Main Menu
     And I log out
+
+  @41-3
+    @Positive
+    @AuditLogScreen
+    @Functional
+    @ignore
+    @P3
+    @EBE000320-3592
+  Scenario Outline: 41-3 Verify that Audit Log comment on AML alert for close action is equal to comment provided while closing Alert
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value      |
+      | Type/Sub-Type          | AML        |
+      | Created Between (From) | 01/01/2018 |
+      | Active/Inactive        | Active     |
+      | Status                 | New        |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I go to EIM: screen by clicking on "Assign" button on Alert Details screen
+    And I add comment in Action Comment Section and click Save button
+    And I search for "admin lastname" Name in Find User section on EIM Search User screen
+    And I select "admin lastname" from search results list in Matching Users section on EIM Search User screen
+    And I go to EIM: screen by clicking on "<Close Action>" button on Alert Details screen
+    And I add comment: "<Comment>" in Action Comment Section with "Stay on this alert" action and click Save button on Eim Action Screen
+    And I open "AML Alerts" tab without maximizing section on Alert Details screen
+    Then I assert that "Comment" column contains "<Comment>" on "AML Alerts" tab on AML Alerts Details screen
+    When I open "Audit" tab on Alert Details screen
+    And I provide and submit a search criteria on EIM Audit Log Search screen:
+      | field                  | value      |
+      | Performed Between From | 03/02/2021 |
+    Then I assert that audit log contains following data on Eim Audit Log Search screen:
+      | Action         | Comment   | Performed By   |
+      | <Close Action> | <Comment> | admin lastname |
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | Close Action            | Comment                                         |
+      | Close as Non Suspicious | [TestAuto] Closing alert and its not Suspicious |
+      | Close Suspicious        | [TestAuto] Closing alert very Suspicious        |
+
+  @41-4
+    @Positive
+    @AuditLogScreen
+    @Functional
+    @ignore
+    @P3
+    @EBE000320-3592
+  Scenario Outline: 41-4 Verify that Audit Log comment on AML alert for close action is equal to comment provided while closing Alert
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value      |
+      | Type/Sub-Type          | AML        |
+      | Created Between (From) | 01/01/2018 |
+      | Active/Inactive        | Active     |
+      | Status                 | New        |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I go to EIM: screen by clicking on "Link to New Case" button on Alert Details screen
+    And I add comment in Action Comment Section without changing Action on Save and click Save button
+    And I create a new case with the following data:
+      | field             | value                     |
+      | Name              | <CaseName>                |
+      | Description       | Desc                      |
+      | Type/Sub-Type     | AML - Suspicious Activity |
+      | Organization Unit | Nordea Bank Finland       |
+    And In Key Actions section I click on "Close" button on Case Details screen
+    And I add comment: "<Comment>" in Action Comment Section and click Save button
+    And I go to the previous screen by clicking Back button
+    Then I assert that I see alert in status "Linked Closed" on Alert Details screen
+    When I open "AML Alerts" tab without maximizing section on Alert Details screen
+    Then I assert that "Comment" column contains "<Comment>" on "AML Alerts" tab on AML Alerts Details screen
+    When I open "Audit" tab on Alert Details screen
+    And I provide and submit a search criteria on EIM Audit Log Search screen:
+      | field                  | value      |
+      | Performed Between From | 03/02/2021 |
+    Then I assert that audit log contains following data on Eim Audit Log Search screen:
+      | Action         | Comment   | Performed By   |
+      | <Close Action> | <Comment> | admin lastname |
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | Case Name             | Close Action  | Comment                                         |
+      | [EBE000320-3592] Case | Linked Closed | [TestAuto] Closing alert and its not Suspicious |

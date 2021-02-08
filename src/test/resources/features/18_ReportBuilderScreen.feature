@@ -110,7 +110,7 @@ Feature: 18 Report Builder screen
     @ignore
     @NetReveal
     @P2
-  Scenario Outline: Verify that this report can be created (button Plot) and correct data is displayed on Summary and Detailed Views
+    Scenario Outline: Verify that this report can be created (button Plot) and correct data is displayed on Summary and Detailed Views
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Command And Control->Report Builder"
