@@ -1050,16 +1050,20 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     }
 
     public void searchRememberedCustomerIdUsingSubsearcher() {
+        waits.waitForElementVisibility(customerIdFilterCell);
         customerIdFilterCell.clear();
         waits.waitForElementToBeClickableAndClick(customerIdFilterCell);
+        customerIdFilterCell.clear();
         customerIdFilterCell.sendKeys(scenarioDataContainer.getValue("customerId"));
         refreshButton.click();
         waits.waitForElementVisibility(firstEntityRow);
     }
 
     public void searchRememberedAssociatedPartyNameUsingSubsearcher() {
+        waits.waitForElementVisibility(associatedPartyNameFilterCell);
         associatedPartyNameFilterCell.clear();
-        waits.waitForElementToBeClickableAndClick(associatedPartyNameFilterCell);
+        waits.waitForElementToBeClickable(associatedPartyNameFilterCell);
+        associatedPartyNameFilterCell.clear();
         associatedPartyNameFilterCell.sendKeys(scenarioDataContainer.getValue("assoPartyName"));
         refreshButton.click();
         waits.waitForElementVisibility(firstEntityRow);

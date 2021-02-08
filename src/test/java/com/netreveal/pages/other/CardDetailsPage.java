@@ -134,7 +134,10 @@ public class CardDetailsPage extends CommonNetRevealPage<CardDetailsPage> {
         Boolean found = false;
         while (!found) {
             waits.waitForElementVisibility(caseSection);
-            String displayedCaseName = scenarioDataContainer.getValue("caseName").substring(0,25);
+            String displayedCaseName = scenarioDataContainer.getValue("caseName");
+            if (displayedCaseName.length() > 25) {
+                displayedCaseName = displayedCaseName.substring(0,25);
+            }
             String nextPagePath = "//a[contains(@title,'Go To Page')][contains(text(),'" + i + "')]";
             String path = "//td[contains(@class,'Case_Name')]/a[contains(text(),'" + displayedCaseName + "')]";
             waits.waitForElementVisibility(caseSection);

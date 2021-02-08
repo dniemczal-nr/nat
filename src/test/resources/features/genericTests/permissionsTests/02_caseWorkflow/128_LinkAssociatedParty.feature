@@ -30,6 +30,6 @@ Feature: Permissions - 128 - Case - Link An Associated Party
     Examples:
       | user                          |
 	  | ISP L2 Supervisor             |
-#	  | ISP L2 Analyst                |
-#	  | ISP Competence Center Manager |
-#	  | ISP QA Team                   |
+	  | ISP L2 Analyst                |
+	  | ISP Competence Center Manager |
+	  | ISP QA Team                   |

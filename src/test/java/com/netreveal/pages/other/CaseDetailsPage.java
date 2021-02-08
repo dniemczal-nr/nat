@@ -962,10 +962,6 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         waits.waitForElementToBeClickableAndClick(firstAssociatedParty);
     }
 
-    public void selectAssociatedParty() {
-        waits.waitForElementToBeClickableAndClick(selectFirstAssociatedParty);
-    }
-
     public void clickMainActionButtonWithOption(String option) {
         String path = "//span[contains(@id,'MainActionButton')][contains(text(),'" + option + "')]";
         waits.waitForElementToBeClickableAndClick(mainActionButton);
@@ -977,7 +973,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void getFirstSelectAssociatedPartyName() {
-        String associatedPartyName = selectFirstAssociatedParty.getText();
+        String associatedPartyName = firstAssociatedParty.getText();
         String selectedAssociatedParty = associatedPartyName.substring(7);
         scenarioDataContainer.putValue("associatedPartyName", selectedAssociatedParty);
     }

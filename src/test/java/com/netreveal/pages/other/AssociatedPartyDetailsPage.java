@@ -90,6 +90,9 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
     private WebElement searchButton;
 
+    @FindBy(xpath = "//a[contains(@title,'Minimise')]")
+    private WebElement minimiseButton;
+
     @FindBy(xpath = "//a[contains(@title,'Maximise')]")
     private WebElement maximiseButton;
 
@@ -1014,8 +1017,10 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     }
 
     public void searchRememberedAssociatedPartyNameUsingSubsearcher() {
+        waits.waitForElementVisibility(associatedPartyNameFilterCell);
         associatedPartyNameFilterCell.clear();
         waits.waitForElementToBeClickableAndClick(associatedPartyNameFilterCell);
+        associatedPartyNameFilterCell.clear();
         associatedPartyNameFilterCell.sendKeys(scenarioDataContainer.getValue("associatedPartyName"));
         refreshButton.click();
         waits.waitForElementVisibility(firstEntityRow);
@@ -1031,8 +1036,8 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     }
 
     public void searchForRememberedAlert() {
-        if (utils.isElementPresent(maximiseButton)) {
-            waits.waitForElementToBeClickableAndClick(maximiseButton);
+        if (utils.isElementPresent(minimiseButton)) {
+            waits.waitForElementToBeClickableAndClick(minimiseButton);
         }
         waits.waitForElementVisibility(searchAlertId);
         searchAlertId.clear();
