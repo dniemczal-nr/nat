@@ -1339,4 +1339,10 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.searchRememberedAccountIdUsingSubsearcher();
     }
+
+    @When("I unlink remembered Transaction on Alert Details Page")
+    public void iUnlinkRememberedTransactionOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.unlinkRememberedTransaction();
+    }
 }
