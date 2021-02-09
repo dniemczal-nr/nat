@@ -536,7 +536,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         assertThat(commonNetRevealPage.isToolbarButtonWithLabelPresent(buttonLabel)).isFalse();
     }
 
-    @When("^I assert that button with title \"(.*)\" is not present on Common NetReveal screen$")
+    @Then("^I assert that button with title \"(.*)\" is not present on Common NetReveal screen$")
     public void iAssertThatButtonWithTitleIsNotPresentOnCommonNetRevealScreen(String buttonTitle) {
         commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
         assertThat(commonNetRevealPage.isButtonWithTitlePresent(buttonTitle)).isFalse();
