@@ -4516,7 +4516,12 @@ public class StepDefs {
                 .split(",(?=\\w+=)"))
                 .map(s -> s.split("=", 2))
                 .collect(Collectors.toMap(s -> s[0], s -> s[1]));
-        assertThat(actualHighlightedMatches).containsExactlyEntriesIn(expectedFieldsAsMap);
+        SoftAssert sa = new SoftAssert();
+        for (String key: expectedFieldsAsMap.keySet()) {
+            sa.assertEquals(actualHighlightedMatches.get(key), expectedFieldsAsMap.get(key),
+                    String.format("Comparing key: [%s] ", key));
+        }
+        sa.assertAll();
     }
 
     @When("^I open \"(.*)\" tab on Alert Details screen$")
