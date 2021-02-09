@@ -127,7 +127,7 @@ Feature: Check that case buttons are hidden for SEPA L1 L2 L3 roles
     Then I assert that button with title "Create case on selected customer(s)" is not present on Common NetReveal screen
     And I assert that button with title "Link selected customer(s) to the current case" is not present on Common NetReveal screen
     And I assert that button with title "Link customer(s) to an existing case" is not present on Common NetReveal screen
-    Then I assert that below options in Main Action Button dropdown are not clickable on Common NetReveal screen:
+    And I assert that below options in Main Action Button dropdown are not clickable on Common NetReveal screen:
       | Link to New Case      |
       | Link to Current Case  |
       | Link to Existing Case |
