@@ -1,50 +1,128 @@
 #mvn clean verify -Dtags="@69" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@AssociatedParties
 @69
+@AssociatedPartiesDetailsScreen
+@AssociatedParties
+@NetReveal
+
 Feature: 69 Associated Parties Details Screen
 
   Background:
     Given I open NetReveal Environment
 
-  @ignore
   @69-1
-  @Screens
-  @BasePlat
-  @Positive
-  @NetReveal
-  @P1
-  Scenario Outline: Verify that "<User>" can open associated parties details screen
+    @ignore
+    @P3
+    @Functional
+    @Positive
+    @Permissions
+    @Screens
+    @BasePlat
+  Scenario Outline: 69-1 Verify that "<User>" can open associated parties details screen
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Associated Parties"
     And I provide and submit a search criteria on EIM Search Subjects screen:
-      | field                 | value            |
-      | Associated Party Name | k%               |
-      | Subject Type          | Associated Party |
+      | field                     | value            |
+      | Associated Party Name     | <Name>           |
+      | Associated Party Type     | <Type>           |
+      | Associated Party Category | <Category>       |
+      | Subject Type              | Associated Party |
     And I select first matched associated party on EIM Search Subjects screen
     Then I assert that I do not see any error or warning message
+    And I assert that the title of the page contains: "EIM: Associated Party:"
     And I am on Main Menu
     And I log out
 
-  @EBE000320-1630
+    @EBE000320-1630
     Examples:
-      | User                         |
-      | TSS L2 Investigator          |
-      | TSS L2 Trainee               |
-      | TSS L3 Sanction Investigator |
-      | TSS L3 Fraud Investigator    |
-      | TSS L3 Sanction Trainee      |
-      | TSS L3 Fraud Trainee         |
+      | User                         | Name | Type | Category |
+      | TSS L2 Investigator          | k%   |      |          |
+      | TSS L2 Trainee               | k%   |      |          |
+      | TSS L3 Sanction Investigator | k%   |      |          |
+      | TSS L3 Fraud Investigator    | k%   |      |          |
+      | TSS L3 Sanction Trainee      | k%   |      |          |
+      | TSS L3 Fraud Trainee         | k%   |      |          |
 
-  @EBE000320-1652
+    @EBE000320-1652
     Examples:
-      | User                                          |
-      | TSS L2 Investigator DK group                  |
-      | TSS L2 Trainee DK group                       |
-      | Sanctions Response Unit Investigator DK group |
-      | Fraud Response Unit Investigator DK group     |
-      | TSS L3 Sanction Trainee DK group              |
-      | TSS L3 Fraud Trainee DK group                 |
-      | International Units Investigator GB group     |
-      | International Units Investigator CN group     |
+      | User                                          | Name | Type | Category |
+      | TSS L2 Investigator DK group                  | k%   |      |          |
+      | TSS L2 Trainee DK group                       | k%   |      |          |
+      | Sanctions Response Unit Investigator DK group | k%   |      |          |
+      | Fraud Response Unit Investigator DK group     | k%   |      |          |
+      | TSS L3 Sanction Trainee DK group              | k%   |      |          |
+      | TSS L3 Fraud Trainee DK group                 | k%   |      |          |
+      | International Units Investigator GB group     | k%   |      |          |
+      | International Units Investigator CN group     | k%   |      |          |
+
+    @EBE000320-3408
+    Examples:
+      | User                   | Name | Type      | Category        |
+      | MLRO Nordea Bank Group | %a%  | Personal  | Other           |
+      | MLRO Nordea Bank Group | %a%  | Corporate | Other           |
+      | MLRO Nordea Bank Group | %a%  | Personal  | Connected Party |
+      | MLRO Nordea Bank Group | %a%  | Corporate | Connected Party |
+
+  @69-2
+    @ignore
+    @P3
+    @Functional
+    @Positive
+    @Permissions
+    @Screens
+    @BasePlat
+  Scenario Outline: 69-2 Verify that the "<User>" user can open the "<Tab>" tab on the Associated Party Details screen
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Back Office->Subjects->Associated Parties"
+    And I provide and submit a search criteria on EIM Search Subjects screen:
+      | field                     | value            |
+      | Associated Party Name     | %a%              |
+      | Associated Party Category | Connected Party  |
+      | Subject Type              | Associated Party |
+    And I select first matched associated party on EIM Search Subjects screen
+    And I open the "<Tab>" tab on the Associated Party Details screen
+    Then I assert that I do not see any error or warning message
+    And I assert that the footer of the page contains: "<Footer>"
+    And I am on Main Menu
+    And I log out
+
+    @EBE000320-3408
+    Examples:
+      | User                   | Tab       | Footer                              |
+      | MLRO Nordea Bank Group | Alerts    | EIM_AssociatedParties_AlertsScreen  |
+      | MLRO Nordea Bank Group | Content   | EIM_AssociatedParty_Content         |
+      | MLRO Nordea Bank Group | Subjects  | EIM_AssociatedParty_SummarySubjects |
+      | MLRO Nordea Bank Group | CDD Risk  | CDD_AssocPartyCDDRisk               |
+      | MLRO Nordea Bank Group | Audit Log | EIM_AssociatedParty_AuditLog        |
+      | MLRO Nordea Bank Group | Network   | EIM__AssocParty_Keylines            |
+
+  @69-3
+    @ignore
+    @P3
+    @Functional
+    @Positive
+    @Permissions
+    @Screens
+    @BasePlat
+  Scenario Outline: 69-3 Verify that the "<User>" user can switch the CDD view to: "<View>" on the Associated Party Details screen
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Back Office->Subjects->Associated Parties"
+    And I provide and submit a search criteria on EIM Search Subjects screen:
+      | field                     | value            |
+      | Associated Party Name     | %a%              |
+      | Associated Party Category | Connected Party  |
+      | Subject Type              | Associated Party |
+    And I select first matched associated party on EIM Search Subjects screen
+    And I open the "CDD Risk" tab on the Associated Party Details screen
+    And I switch the CDD view to: "<View>" on the Associated Party Details screen
+    Then I assert that the footer of the page contains: "<Footer>"
+    And I am on Main Menu
+    And I log out
+
+    @EBE000320-3408
+    Examples:
+      | User                   | View                | Footer                      |
+      | MLRO Nordea Bank Group | Risk Score Analysis | CDD__AssocPartyRiskAnalysis |
