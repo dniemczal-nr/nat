@@ -5697,7 +5697,7 @@ public class StepDefs {
     }
 
     @When("^I switch the CDD view to: \"(.*)\" on the Associated Party Details screen$")
-    public void iSwitchTheCDDViewToOnTheAssociatedPartyDetailsScreen(String viewName) {
+    public void iSwitchTheCddViewToOnTheAssociatedPartyDetailsScreen(String viewName) {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
         associatedPartyDetailsPage.switchCddView(viewName);
     }
