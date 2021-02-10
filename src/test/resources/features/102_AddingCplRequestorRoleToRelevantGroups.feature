@@ -128,21 +128,21 @@ Feature: Verifying CPL Requestor Role features after merge to relevant groups
     And I log out
 
     Examples:
-      | User                                         | Outcome | Action | Comment                                                                   | Msg Id                                 |
-      | qa_l3_sanction_investigator_no               | Cancel  | Cancel | Request adding to CPL/Cancel/qa_l3_sanction_investigator_no               | EBE000320-3562#positive#L3Pending#1_NO |
-      | qa_l3_sanction_investigator_no               | Freeze  | Freeze | Request adding to CPL/Freeze/qa_l3_sanction_investigator_no               | EBE000320-3562#positive#L3Pending#3_NO |
-      | qa_l3_sanction_investigator_se               | Cancel  | Cancel | Request adding to CPL/Cancel/qa_l3_sanction_investigator_se               | EBE000320-3562#positive#L3Pending#1_SE |
-      | qa_l3_sanction_investigator_se               | Freeze  | Freeze | Request adding to CPL/Freeze/qa_l3_sanction_investigator_se               | EBE000320-3562#positive#L3Pending#3_SE |
-      | qa_l3_sanction_investigator_dk               | Cancel  | Cancel | Request adding to CPL/Cancel/qa_l3_sanction_investigator_dk               | EBE000320-3562#positive#L3Pending#1_Dk |
-      | qa_l3_sanction_investigator_dk               | Freeze  | Freeze | Request adding to CPL/Freeze/qa_l3_sanction_investigator_dk               | EBE000320-3562#positive#L3Pending#3_Dk |
-      | qa_l3_sanction_investigator_fi               | Cancel  | Cancel | Request adding to CPL/Cancel/qa_l3_sanction_investigator_fi               | EBE000320-3562#positive#L3Pending#1_FI |
-      | qa_l3_sanction_investigator_fi               | Freeze  | Freeze | Request adding to CPL/Freeze/qa_l3_sanction_investigator_fi               | EBE000320-3562#positive#L3Pending#2_FI |
-      | qa_international_units_investigator_gb_group | Cancel  | Cancel | Request adding to CPL/Cancel/qa_international_units_investigator_gb_group | EBE000320-3562#positive#L3Pending#2_GB |
-      | qa_international_units_investigator_gb_group | Seize   | Seize  | Request adding to CPL/Seize/qa_international_units_investigator_gb_group  | EBE000320-3562#fraud#L3Pending#1_GB    |
-      | qa_international_units_investigator_gb_group | Freeze  | Freeze | Request adding to CPL/Freeze/qa_international_units_investigator_gb_group | EBE000320-3562#positive#L3Pending#3_GB |
-      | qa_international_units_investigator_cn_group | Cancel  | Cancel | Request adding to CPL/Cancel/qa_international_units_investigator_cn_group | EBE000320-3562#positive#L3Pending#1_CN |
-      | qa_international_units_investigator_cn_group | Seize   | Seize  | Request adding to CPL/Seize/qa_international_units_investigator_cn_group  | EBE000320-3562#fraud#L3Pending#1_CN    |
-      | qa_international_units_investigator_cn_group | Freeze  | Freeze | Request adding to CPL/Freeze/qa_international_units_investigator_cn_group | EBE000320-3562#positive#L3Pending#3_CN |
+      | User                                         | Outcome | Action | Comment                                                                   | Msg Id                                  |
+      | qa_l3_sanction_investigator_no               | Cancel  | Cancel | Request adding to CPL/Cancel/qa_l3_sanction_investigator_no               | %EBE000320-3562#positive#L3Pending#1_NO |
+      | qa_l3_sanction_investigator_no               | Freeze  | Freeze | Request adding to CPL/Freeze/qa_l3_sanction_investigator_no               | %EBE000320-3562#positive#L3Pending#3_NO |
+      | qa_l3_sanction_investigator_se               | Cancel  | Cancel | Request adding to CPL/Cancel/qa_l3_sanction_investigator_se               | %EBE000320-3562#positive#L3Pending#1_SE |
+      | qa_l3_sanction_investigator_se               | Freeze  | Freeze | Request adding to CPL/Freeze/qa_l3_sanction_investigator_se               | %EBE000320-3562#positive#L3Pending#3_SE |
+      | qa_l3_sanction_investigator_dk               | Cancel  | Cancel | Request adding to CPL/Cancel/qa_l3_sanction_investigator_dk               | %EBE000320-3562#positive#L3Pending#1_Dk |
+      | qa_l3_sanction_investigator_dk               | Freeze  | Freeze | Request adding to CPL/Freeze/qa_l3_sanction_investigator_dk               | %EBE000320-3562#positive#L3Pending#3_Dk |
+      | qa_l3_sanction_investigator_fi               | Cancel  | Cancel | Request adding to CPL/Cancel/qa_l3_sanction_investigator_fi               | %EBE000320-3562#positive#L3Pending#1_FI |
+      | qa_l3_sanction_investigator_fi               | Freeze  | Freeze | Request adding to CPL/Freeze/qa_l3_sanction_investigator_fi               | %EBE000320-3562#positive#L3Pending#2_FI |
+      | qa_international_units_investigator_gb_group | Cancel  | Cancel | Request adding to CPL/Cancel/qa_international_units_investigator_gb_group | %EBE000320-3562#positive#L3Pending#2_GB |
+      | qa_international_units_investigator_gb_group | Seize   | Seize  | Request adding to CPL/Seize/qa_international_units_investigator_gb_group  | %EBE000320-3562#fraud#L3Pending#1_GB    |
+      | qa_international_units_investigator_gb_group | Freeze  | Freeze | Request adding to CPL/Freeze/qa_international_units_investigator_gb_group | %EBE000320-3562#positive#L3Pending#3_GB |
+      | qa_international_units_investigator_cn_group | Cancel  | Cancel | Request adding to CPL/Cancel/qa_international_units_investigator_cn_group | %EBE000320-3562#positive#L3Pending#1_CN |
+      | qa_international_units_investigator_cn_group | Seize   | Seize  | Request adding to CPL/Seize/qa_international_units_investigator_cn_group  | %EBE000320-3562#fraud#L3Pending#1_CN    |
+      | qa_international_units_investigator_cn_group | Freeze  | Freeze | Request adding to CPL/Freeze/qa_international_units_investigator_cn_group | %EBE000320-3562#positive#L3Pending#3_CN |
 
   @ignore
     @102-2
@@ -175,12 +175,12 @@ Feature: Verifying CPL Requestor Role features after merge to relevant groups
     And I log out
 
     Examples:
-      | User                        | Outcome | Action | Msg Id                              |
-      | qa_l3_fraud_investigator_no | Cancel  | Cancel | EBE000320-3562#fraud#L3Pending#1_NO |
-      | qa_l3_fraud_investigator_no | Seize   | Seize  | EBE000320-3562#fraud#L3Pending#2_NO |
-      | qa_l3_fraud_investigator_se | Cancel  | Cancel | EBE000320-3562#fraud#L3Pending#1_SE |
-      | qa_l3_fraud_investigator_se | Seize   | Seize  | EBE000320-3562#fraud#L3Pending#2_SE |
-      | qa_l3_fraud_investigator_dk | Cancel  | Cancel | EBE000320-3562#fraud#L3Pending#1_DK |
-      | qa_l3_fraud_investigator_dk | Seize   | Seize  | EBE000320-3562#fraud#L3Pending#2_DK |
-      | qa_l3_fraud_investigator_fi | Cancel  | Cancel | EBE000320-3562#fraud#L3Pending#1_FI |
-      | qa_l3_fraud_investigator_fi | Seize   | Seize  | EBE000320-3562#fraud#L3Pending#2_FI |
+      | User                        | Outcome | Action | Msg Id                               |
+      | qa_l3_fraud_investigator_no | Cancel  | Cancel | %EBE000320-3562#fraud#L3Pending#1_NO |
+      | qa_l3_fraud_investigator_no | Seize   | Seize  | %EBE000320-3562#fraud#L3Pending#2_NO |
+      | qa_l3_fraud_investigator_se | Cancel  | Cancel | %EBE000320-3562#fraud#L3Pending#1_SE |
+      | qa_l3_fraud_investigator_se | Seize   | Seize  | %EBE000320-3562#fraud#L3Pending#2_SE |
+      | qa_l3_fraud_investigator_dk | Cancel  | Cancel | %EBE000320-3562#fraud#L3Pending#1_DK |
+      | qa_l3_fraud_investigator_dk | Seize   | Seize  | %EBE000320-3562#fraud#L3Pending#2_DK |
+      | qa_l3_fraud_investigator_fi | Cancel  | Cancel | %EBE000320-3562#fraud#L3Pending#1_FI |
+      | qa_l3_fraud_investigator_fi | Seize   | Seize  | %EBE000320-3562#fraud#L3Pending#2_FI |
