@@ -1178,11 +1178,11 @@ Feature: 20 Alert Details Screen
 
     @EBE000320-1036
     Examples:
-      | User Role          | User Name           |
-      | AML Investigator   | qa_aml_investigator |
-      | AML Supervisor     | qa_aml_supervisor   |
-      | Group CRO          | qa_group_cro        |
-      | AML Read-Only      | qa_aml_read_only    |
+      | User Role        | User Name           |
+      | AML Investigator | qa_aml_investigator |
+      | AML Supervisor   | qa_aml_supervisor   |
+      | Group CRO        | qa_group_cro        |
+      | AML Read-Only    | qa_aml_read_only    |
     @EBE000320-1036
     @EBE000320-1934
     Examples:
@@ -1213,10 +1213,10 @@ Feature: 20 Alert Details Screen
 
     @EBE000320-1036
     Examples:
-      | User Role          |
-      | AML Investigator   |
-      | AML Supervisor     |
-      | Group CRO          |
+      | User Role        |
+      | AML Investigator |
+      | AML Supervisor   |
+      | Group CRO        |
     @EBE000320-1036
     @EBE000320-1933
     Examples:
@@ -5216,25 +5216,25 @@ Feature: 20 Alert Details Screen
       | organisation:Nordea Bank Denmark,remittance_additional_information:Transflot 02                       | [{'Check Name': 'Remittance Additional Information against Global Sanctions Ship Name', 'Match Data': 'remittance_additional_information = Transflot 02 Free Text Match >= 85% Transflot 02', 'Outcome Comment': ''}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
       | organisation:Nordea Bank London,remittance_additional_information:Djebel Amilah                       | [{'Check Name': 'Remittance Additional Information against Local Sanctions Ship Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB remittance_additional_information = Djebel Amilah Free Text Match >= 85% Djebel Amilah', 'Outcome Comment': ''}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 
-  @ignore
-    @20-93
+  @20-93
+    @ignore
     @P3
+    @Functional
+    @Positive
     @AML
     @Screens
     @Visibility
-    @Positive
-    @Functional
-  Scenario Outline: 20-93 Verify that the <Section> section is present on the SM AML Alert Details screen
+  Scenario Outline: 20-93 Verify that the "<Section>" section is present on the <Alert Source> AML Alert Details screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Generic"
     And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value      |
-      | Created Between (From) | 01/01/2018 |
-      | Type/Sub-Type          | AML        |
-      | Alert Source           | SM         |
-      | Active/Inactive        | Active     |
+      | field                  | value          |
+      | Created Between (From) | 01/01/2018     |
+      | Type/Sub-Type          | AML            |
+      | Alert Source           | <Alert Source> |
+      | Active/Inactive        | Active         |
     And I open the first not locked alert from the search results list on All Alerts screen
     Then I assert that "<Section>" section is present on Alert Details screen
     And I am on Main Menu
@@ -5242,41 +5242,47 @@ Feature: 20 Alert Details Screen
 
     @EBE000320-3010
     Examples:
-      | Section               |
-      | Historical AML Alerts |
+      | Section               | Alert Source |
+      | Historical AML Alerts | SM           |
+      | Historical AML Alerts | MANUAL       |
 
-  @ignore
   @20-94
-  @P3
-  @AML
-  @Screens
-  @Visibility
-  @Positive
-  @Functional
-  @EBE000320-3010
-  Scenario: 20-94 Verify that only required columns are present in the Historical AML Alerts table on the SM AML Alert Details screen
+    @ignore
+    @P3
+    @Functional
+    @Positive
+    @AML
+    @Screens
+    @Visibility
+    @EBE000320-3010
+  Scenario Outline: 20-94 Verify that only required columns are present in the Historical AML Alerts section on the <Alert Source> AML Alert Details screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Generic"
     And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value      |
-      | Created Between (From) | 01/01/2018 |
-      | Type/Sub-Type          | AML        |
-      | Alert Source           | SM         |
-      | Active/Inactive        | Active     |
+      | field                  | value          |
+      | Created Between (From) | 01/01/2018     |
+      | Type/Sub-Type          | AML            |
+      | Alert Source           | <Alert Source> |
+      | Active/Inactive        | Active         |
     And I open the first not locked alert from the search results list on All Alerts screen
-    Then I assert that only the following columns are present in the Historical AML Alerts table on the SM AML Alert Details screen:
-      | Alert ID    |
-      | Description |
-      | Age in Days |
-      | Priority    |
-      | Status      |
-      | Case ID     |
-      | Case Name   |
-      | Comment     |
+    Then I assert that only the following columns are present in the Historical AML Alerts table on the AML Alert Details screen:
+      | Alert Identifier |
+      | Description      |
+      | Age in days      |
+      | Priority         |
+      | Status           |
+      | Case ID          |
+      | Case Name        |
+      | Comment          |
     And I am on Main Menu
     And I log out
+
+    Examples:
+      | Alert Source |
+      | SM           |
+      | MANUAL       |
 
   @ignore
     @20-95
@@ -5319,3 +5325,32 @@ Feature: 20 Alert Details Screen
       | EBE000320-2511#013#p8 |
       | EBE000320-2511#014#p4 |
       | EBE000320-2511#015#p3 |
+
+  @20-96
+    @ignore
+    @P3
+    @Functional
+    @Positive
+    @AML
+    @Screens
+    @Visibility
+    @EBE000320-3010
+  Scenario Outline: 20-96 Verify that correct alert values are present in the Historical AML Alerts section on the <Alert Source> AML Alert Details screen
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Generic"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field    | value      |
+      | Alert ID | <Alert ID> |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that correct alert values are present in the Historical AML Alerts table on the AML Alert Details screen:
+      | Alert Identifier   | Description   | Age in days   | Priority   | Status   | Case ID   | Case Name   | Comment   |
+      | <Alert Identifier> | <Description> | <Age In Days> | <Priority> | <Status> | <Case ID> | <Case Name> | <Comment> |
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | Alert ID      | Alert Source | Alert Identifier | Description                                          | Age In Days | Priority | Status | Case ID    | Case Name               | Comment      |
+      | A202007065039 | SM           | 15589            | DS21 : 5001 euro deposited in cash in 2 transaction… | 1,722       | High     | Linked | C160301281 | New prevoius alert case | Update Cases |
+      | A2102151115   | MANUAL       | A20160512034388  | NS08: There were 12 structured cash withdrawals wit… | 1,733       | High     | Linked | C170301405 | 768                     | Update Cases |

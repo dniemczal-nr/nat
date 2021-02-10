@@ -91,7 +91,7 @@ public class HistoricalAmlAlertDetailsPage extends CommonNetRevealPage<Historica
 
     public boolean isStoredValueEqualToActualValue(String value) throws Exception {
         switch (value) {
-            case "Alert ID":
+            case "Alert Identifier": case "Alert ID":
                 return scenarioDataContainer.getValue(alertId).toLowerCase()
                         .equals(alertIdValue.getText().toLowerCase());
             case "Case Name":

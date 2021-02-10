@@ -475,6 +475,10 @@ public class Config {
         return getProperty(sUserDataAmlSupervisorsGroupUsername, false);
     }
 
+    public static String getUserDataWlmUserAdministratorGroupUsername() {
+        return getProperty(sUserDataWlmUserAdministratorGroupUsername, false);
+    }
+
     public static String getNordeaDevHostname() {
         return getProperty(sNordeaDevHostname, true);
     }

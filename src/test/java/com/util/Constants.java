@@ -154,6 +154,7 @@ public class Constants {
     public static final String sUserDataAmlInvestigatorNordeaBankGroupUsername =
             "userDataAmlInvestigatorNordeaBankGroupUsername";
     public static final String sUserDataAmlSupervisorsGroupUsername = "userDataAmlSupervisorsGroupUsername";
+    public static final String sUserDataWlmUserAdministratorGroupUsername = "userDataWlmUserAdministratorGroupUsername";
 
     public static final String sQueriesPath = "/com/netreveal/support/queries/";
     public static final String sMqUsername = "MqUsername";
