@@ -53,4 +53,3 @@ Feature: Comma in the amount field in SEPA messages should be automatically repl
       | CplRequestorCommentCommaReplace0003 | EBE000320-3307#CommaReplaceByDotTest003.xml | EBE000320-3307#cplCommaReplaceByDotTestNo03 | 100000.51     |
       | CplRequestorCommentCommaReplace0004 | EBE000320-3307#CommaReplaceByDotTest004.xml | EBE000320-3307#cplCommaReplaceByDotTestNo04 | 9999999999.99 |
       | CplRequestorCommentCommaReplace0005 | EBE000320-3307#CommaReplaceByDotTest005.xml | EBE000320-3307#cplCommaReplaceByDotTestNo05 | 101515778.26  |
-  0
