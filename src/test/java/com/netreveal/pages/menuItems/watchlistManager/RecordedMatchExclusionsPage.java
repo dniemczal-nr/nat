@@ -35,8 +35,6 @@ public class RecordedMatchExclusionsPage extends CommonNetRevealPage<RecordedMat
         waits.waitForElementVisibility(recordedMatchExclusionsTableBody);
         List<Map<String, String>> recordedMatchExclusionTable = utils.getMapsFromTable(
                 recordedMatchExclusionsTableBody, recordedMatchExclusionsTableHead);
-        System.out.println("READ FROM HTML");
-        System.out.println(recordedMatchExclusionTable);
         return utils.getCommonRowsFromTwoMapLists(recordedMatchExclusionTable, expected);
     }
 
