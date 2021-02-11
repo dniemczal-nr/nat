@@ -173,11 +173,11 @@ Feature: 26 Case Details Screen
     And I log out
 
   @ignore
-  @26-5
-  @P2
-  @Aml
-  @Positive
-  @Workflows
+    @26-5
+    @P2
+    @Aml
+    @Positive
+    @Workflows
   Scenario Outline: 26-5 Verify that logged user with <User Role> role is able to to see cases in status 'Case QA'
     And I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -191,18 +191,18 @@ Feature: 26 Case Details Screen
     And I am on Main Menu
     And I log out
 
-  @EBE000320-1036
+    @EBE000320-1036
     Examples:
       | User Role             | Type/Sub-Type             |
       | AML Quality Assurance | AML - Suspicious Activity |
 
   @ignore
-  @26-6
-  @P2
-  @Aml
-  @Negative
-  @Workflows
-  @KeyActionsSection
+    @26-6
+    @P2
+    @Aml
+    @Negative
+    @Workflows
+    @KeyActionsSection
   Scenario Outline: 26-6 Verify that user logged with <User 2 Role> role can't perform any workflow action on cases
     When I log into NetReveal as "<User 1 Role>"
     And I am on Main Menu
@@ -228,14 +228,15 @@ Feature: 26 Case Details Screen
     And I am on Main Menu
     And I log out
 
-  @EBE000320-1036
-  @EBE000320-1924
+    @EBE000320-1036
+    @EBE000320-1924
     Examples:
       | User 1 Role | User 2 Role   | Case Name             | Type/Sub-Type             | Organization Unit   |
       | admin       | AML Read-Only | testAmlSaCaseReadOnly | AML - Suspicious Activity | Nordea Bank Finland |
 
   @26-7
   @EBE000320-1218
+  @EBE000320-3402Regression
   @Positive
   @LinkCustomerToCase
   @Functional
@@ -268,6 +269,7 @@ Feature: 26 Case Details Screen
 
   @26-8
   @EBE000320-1218
+  @EBE000320-3402Regression
   @Positive
   @LinkTransactionToCase
   @Functional
@@ -302,6 +304,7 @@ Feature: 26 Case Details Screen
 
   @26-9
   @EBE000320-1218
+  @EBE000320-3402Regression
   @Positive
   @LinkAccountToCase
   @Functional
@@ -333,6 +336,7 @@ Feature: 26 Case Details Screen
 
   @26-10
   @EBE000320-1218
+  @EBE000320-3402Regression
   @Positive
   @Disclosures
   @CreateDisclosure
@@ -370,14 +374,15 @@ Feature: 26 Case Details Screen
     And I log out
 
   @26-11
-  @EBE000320-1218
-  @Negative
-  @Disclosures
-  @CreateDisclosure
-  @Functional
-  @ignore
-  @NetReveal
-  @P2
+    @EBE000320-1218
+    @EBE000320-3402Regression
+    @Negative
+    @Disclosures
+    @CreateDisclosure
+    @Functional
+    @ignore
+    @NetReveal
+    @P2
   Scenario Outline: 26-11 Verify that logged user can't perform Create 'NORDEA' type disclousure action on AML case with <Status> status
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -404,14 +409,15 @@ Feature: 26 Case Details Screen
       | Reported/Closed       |
 
   @26-12
-  @EBE000320-1218
-  @Negative
-  @Disclosures
-  @CreateDisclosure
-  @Functional
-  @ignore
-  @NetReveal
-  @P2
+    @EBE000320-1218
+    @EBE000320-3402Regression
+    @Negative
+    @Disclosures
+    @CreateDisclosure
+    @Functional
+    @ignore
+    @NetReveal
+    @P2
   Scenario Outline: 26-12 Verify that logged user can't perform Create 'FINCEN' type disclousure action on AML case with <Status> status
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -439,6 +445,7 @@ Feature: 26 Case Details Screen
 
   @26-13
   @EBE000320-1218
+  @EBE000320-3402Regression
   @Positive
   @Disclosures
   @DisclosureScreens
@@ -470,12 +477,12 @@ Feature: 26 Case Details Screen
     And I log out
 
   @ignore
-  @26-14
-  @P2
-  @AML
-  @Permissions
-  @Functional
-  @Positive
+    @26-14
+    @P2
+    @AML
+    @Permissions
+    @Functional
+    @Positive
   Scenario Outline: 26-14 Verify that user logged with <User Role> role can access Case Details screen from My Active Cases screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -503,35 +510,35 @@ Feature: 26 Case Details Screen
     And I am on Main Menu
     And I log out
 
-  @EBE000320-1036
+    @EBE000320-1036
     Examples:
       | User Role             | User Name                      |
       | AML Investigator      | aml_investigator lastname      |
       | AML Quality Assurance | aml_quality_assurance lastname |
-  @EBE000320-1036
-  @EBE000320-1933
-  @EBE000320-1924
+    @EBE000320-1036
+    @EBE000320-1933
+    @EBE000320-1924
     Examples:
       | User Role     | User Name                 |
       | AML Read-Only | qa_aml_read_only lastname |
-  @EBE000320-1036
-  @EBE000320-1923
+    @EBE000320-1036
+    @EBE000320-1923
     Examples:
       | User Role      | User Name                  |
       | AML Supervisor | qa_aml_supervisor lastname |
-  @EBE000320-1036
-  @EBE000320-1922
+    @EBE000320-1036
+    @EBE000320-1922
     Examples:
       | User Role      | User Name             |
       | Group CRO Role | qa_group_cro lastname |
 
   @ignore
-  @26-15
-  @P2
-  @AML
-  @Permissions
-  @Functional
-  @Positive
+    @26-15
+    @P2
+    @AML
+    @Permissions
+    @Functional
+    @Positive
   Scenario Outline: 26-15 Verify that user logged with <User Role> role can access Case Details screen from All Cases screen
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -545,30 +552,32 @@ Feature: 26 Case Details Screen
     And I am on Main Menu
     And I log out
 
-  @EBE000320-1036
+    @EBE000320-1036
     Examples:
       | User Role             |
       | AML Investigator      |
       | AML Quality Assurance |
-  @EBE000320-1036
-  @EBE000320-1924
-  @EBE000320-1933
+    @EBE000320-1036
+    @EBE000320-1924
+    @EBE000320-1933
     Examples:
       | User Role     |
       | AML Read-Only |
-  @EBE000320-1036
-  @EBE000320-1923
+    @EBE000320-1036
+    @EBE000320-1923
     Examples:
       | User Role      |
       | AML Supervisor |
-  @EBE000320-1036
-  @EBE000320-1922
+    @EBE000320-1036
+    @EBE000320-1922
     Examples:
       | User Role      |
       | Group CRO Role |
 
   @26-16
   @EBE000320-1218
+  @EBE000320-3402Regression
+  @EBE000320-3402
   @EBE000320-1892
   @Positive
   @Disclosures
@@ -577,7 +586,7 @@ Feature: 26 Case Details Screen
   @ignore
   @NetReveal
   @P2
-  Scenario: Verify that update action on Disclosed disclosure is possible on case in status Under Investigation
+  Scenario: Verify that there is no update action on Disclosed disclosure on reopened case
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Disclosures"
@@ -586,18 +595,10 @@ Feature: 26 Case Details Screen
       | Disclosure Status | Disclosed |
     And I open the first not locked case from matching disclosures on EIM Search Disclosures screen
     Then I assert that I cannot see "Create Disclosure" button in Key Actions sections on Case Details screen
-    When In Key Actions section I click on "Reopen" button on Case Details screen
+    When In Key Actions section I click on "Re-Open" button on Case Details screen
     And I populate mandatory fields on Action Comment Section and click Save button
     And I click on link with text: "Content"
     And I click on link with text: "Disclosures"
-    Then I assert that I can see link with text "Update"
-    When I start to edit first disclosure in case on Case Details screen
-    And I edit disclosure with following values on Disclosure Narrative screen
-      | field                     | value          |
-      | Script                    | Case Narrative |
-      | Explanation / Description | 26-14 Test     |
-    And I click on link with text: "Cancel"
-    And I click on link with text: "Case Details"
-    Then I assert that case description is equal to "26-14 Test" on Case Details screen
+    Then I assert that I can't see link with text "Update"
     And I am on Main Menu
     And I log out
