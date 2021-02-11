@@ -443,6 +443,42 @@ public class Config {
         return getProperty(sUserDataWlmReportingAdministrationNordicGroupPassword, false);
     }
 
+    public static String getUserDataAmlInvestigatorRoleUsername() {
+        return getProperty(sUserDataAmlInvestigatorRoleUsername, false);
+    }
+
+    public static String getUserDataAmlSupervisorRoleUsername() {
+        return getProperty(sUserDataAmlSupervisorRoleUsername, false);
+    }
+
+    public static String getUserDataAmlReadOnlyRoleUsername() {
+        return getProperty(sUserDataAmlReadOnlyRoleUsername, false);
+    }
+
+    public static String getUserDataAmlQualityAssuranceRoleUsername() {
+        return getProperty(sUserDataAmlQualityAssuranceRoleUsername, false);
+    }
+
+    public static String getUserDataGroupCroRoleUsername() {
+        return getProperty(sUserDataGroupCroRoleUsername, false);
+    }
+
+    public static String getUserDataMlroNordeaBankGroupUsername() {
+        return getProperty(sUserDataMlroNordeaBankGroupUsername, false);
+    }
+
+    public static String getUserDataAmlInvestigatorNordeaBankGroupUsername() {
+        return getProperty(sUserDataAmlInvestigatorNordeaBankGroupUsername, false);
+    }
+
+    public static String getUserDataAmlSupervisorsGroupUsername() {
+        return getProperty(sUserDataAmlSupervisorsGroupUsername, false);
+    }
+
+    public static String getUserDataWlmUserAdministratorGroupUsername() {
+        return getProperty(sUserDataWlmUserAdministratorGroupUsername, false);
+    }
+
     public static String getNordeaDevHostname() {
         return getProperty(sNordeaDevHostname, true);
     }

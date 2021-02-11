@@ -2,6 +2,8 @@ package com.netreveal.support.pages;
 
 public class EimSearchSubjects {
     private String associatedPartyName = "";
+    private String associatedPartyType = "";
+    private String associatedPartyCategory = "";
     private String counterpartName = "";
     private String customerName = "";
     private String customerType = "";
@@ -14,6 +16,12 @@ public class EimSearchSubjects {
                 break;
             case "Associated Party Name":
                 associatedPartyName = value;
+                break;
+            case "Associated Party Type":
+                associatedPartyType = value;
+                break;
+            case "Associated Party Category":
+                associatedPartyCategory = value;
                 break;
             case "Customer Name":
                 customerName = value;
@@ -35,6 +43,14 @@ public class EimSearchSubjects {
 
     public String getAssociatedPartyName() {
         return associatedPartyName;
+    }
+
+    public String getAssociatedPartyType() {
+        return associatedPartyType;
+    }
+
+    public String getAssociatedPartyCategory() {
+        return associatedPartyCategory;
     }
 
     public String getCustomerName() {

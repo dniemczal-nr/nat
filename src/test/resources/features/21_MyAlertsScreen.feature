@@ -123,7 +123,7 @@ Feature: 21 My Alerts Screen
       | field                  | value      |
       | Created Between (From) | 01/01/2018 |
       | Status                 | Triage     |
-    And I click on the first not locked alert from the search results list on the My Alerts screen
+    And I select the first unlocked alert on the My Alerts screen
     And I click on "Assign" mass action button on My Alerts screen
     And I search for "admin lastname" Name in Find User section on EIM Search User screen
     And I select "admin lastname" from search results list in Matching Users section on EIM Search User screen
@@ -1019,3 +1019,36 @@ Feature: 21 My Alerts Screen
       | TSS L3 Fraud Investigator    | Assign          | Watch List Manager |
       | TSS L3 Fraud Trainee         | Assign          | Generic            |
       | TSS L3 Fraud Trainee         | Assign          | Watch List Manager |
+
+  @21-24
+  @ignore
+  @P3
+  @Functional
+  @Positive
+  @Permissions
+  @AML
+  @AmlAlert
+  @AmlCase
+  @LinkAlertToNewCaseMassAction
+  Scenario Outline: 21-24 Verify a possibility to perform the "Link alert(s) to a new case" mass action with the "<Option>" option on the "EIM: My Alerts" screen
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Alerts->My Active Alerts"
+    And I provide and submit a search criteria on My Alerts screen:
+      | field                  | value      |
+      | Created Between (From) | 01/01/2018 |
+      | Type/Sub-Type          | AML        |
+      | Status                 | Triage     |
+    And I select the first unlocked alert on the My Alerts screen
+    And I click on "Link to a new Case: <Option>" mass action button on My Alerts screen
+    And I add a comment and save changes on the EIM Action Comment screen
+    Then I assert that I see "CFG-20009 - Workflow action completed." success message
+    And I am on Main Menu
+    And I log out
+
+  @EBE000320-3502
+    Examples:
+      | User             | Option                      |
+      | AML Investigator | AML                         |
+      | AML Investigator | AML - Corresponding Banking |
+      | AML Investigator | AML - Suspicious Activity   |

@@ -301,9 +301,9 @@ Feature: 20 Alert Details Screen
     @EBE000320-1216
     @EBE000320-1922
     Examples:
-      | User Role      | Active/Inactive | Status Before | Action           | Status After |
-      | Group CRO Role | Active          | Triage        | Escalate         | Escalated    |
-      | Group CRO Role | Active          | Escalated     | Revert to Triage | Triage       |
+      | User Role | Active/Inactive | Status Before | Action           | Status After |
+      | Group CRO | Active          | Triage        | Escalate         | Escalated    |
+      | Group CRO | Active          | Escalated     | Revert to Triage | Triage       |
 
   @ignore
   @20-7
@@ -396,10 +396,10 @@ Feature: 20 Alert Details Screen
     @EBE000320-1036
     @EBE000320-1922
     Examples:
-      | User Role      | Status    | Field       | NewValue |
-      | Group CRO Role | Triage    | Description | Test01   |
-      | Group CRO Role | Escalated | Description | Test01   |
-      | Group CRO Role | Linked    | Description | Test01   |
+      | User Role | Status    | Field       | NewValue |
+      | Group CRO | Triage    | Description | Test01   |
+      | Group CRO | Escalated | Description | Test01   |
+      | Group CRO | Linked    | Description | Test01   |
 
   @ignore
     @P2
@@ -603,10 +603,10 @@ Feature: 20 Alert Details Screen
     @EBE000320-1036
     @EBE000320-1922
     Examples:
-      | User 1 Role    | User 2 Name    | Status Before | Type | Alert Source | Status After |
-      | Group CRO Role | admin lastname | New           | AML  |              | Triage       |
-      | Group CRO Role | admin lastname | Triage        | AML  |              | Triage       |
-      | Group CRO Role | admin lastname | Escalated     | AML  |              | Escalated    |
+      | User 1 Role | User 2 Name    | Status Before | Type | Alert Source | Status After |
+      | Group CRO   | admin lastname | New           | AML  |              | Triage       |
+      | Group CRO   | admin lastname | Triage        | AML  |              | Triage       |
+      | Group CRO   | admin lastname | Escalated     | AML  |              | Escalated    |
 
   @ignore
     @P2
@@ -704,25 +704,25 @@ Feature: 20 Alert Details Screen
     @EBE000320-1036
     @EBE000320-1922
     Examples:
-      | User Role      | Active/Inactive | Type/Sub-Type | Source | Status                | Button                  |
-      | Group CRO Role | Active          | AML           |        | New                   | Close as Suspicious     |
-      | Group CRO Role | Active          | AML           |        | New                   | Close as Non Suspicious |
-      | Group CRO Role | Active          | AML           |        | New                   | Link to Existing Case   |
-      | Group CRO Role | Active          | AML           |        | New                   | Link to Current Case    |
-      | Group CRO Role | Active          | AML           |        | New                   | Link to New Case        |
-      | Group CRO Role | Active          | AML           |        | Triage                | Close as Suspicious     |
-      | Group CRO Role | Active          | AML           |        | Triage                | Close as Non Suspicious |
-      | Group CRO Role | Active          | AML           |        | Triage                | Link to Existing Case   |
-      | Group CRO Role | Active          | AML           |        | Triage                | Link to Current Case    |
-      | Group CRO Role | Active          | AML           |        | Triage                | Link to New Case        |
-      | Group CRO Role | Active          | AML           |        | Escalated             | Close as Suspicious     |
-      | Group CRO Role | Active          | AML           |        | Escalated             | Close as Non Suspicious |
-      | Group CRO Role | Active          | AML           |        | Escalated             | Link to Existing Case   |
-      | Group CRO Role | Active          | AML           |        | Escalated             | Link to Current Case    |
-      | Group CRO Role | Active          | AML           |        | Escalated             | Link to New Case        |
-      | Group CRO Role | Active          | AML           |        | Linked                | Unlink                  |
-      | Group CRO Role | Inactive        | AML           |        | Closed Suspicious     | Re-open                 |
-      | Group CRO Role | Inactive        | AML           |        | Closed Non Suspicious | Re-open                 |
+      | User Role | Active/Inactive | Type/Sub-Type | Source | Status                | Button                  |
+      | Group CRO | Active          | AML           |        | New                   | Close as Suspicious     |
+      | Group CRO | Active          | AML           |        | New                   | Close as Non Suspicious |
+      | Group CRO | Active          | AML           |        | New                   | Link to Existing Case   |
+      | Group CRO | Active          | AML           |        | New                   | Link to Current Case    |
+      | Group CRO | Active          | AML           |        | New                   | Link to New Case        |
+      | Group CRO | Active          | AML           |        | Triage                | Close as Suspicious     |
+      | Group CRO | Active          | AML           |        | Triage                | Close as Non Suspicious |
+      | Group CRO | Active          | AML           |        | Triage                | Link to Existing Case   |
+      | Group CRO | Active          | AML           |        | Triage                | Link to Current Case    |
+      | Group CRO | Active          | AML           |        | Triage                | Link to New Case        |
+      | Group CRO | Active          | AML           |        | Escalated             | Close as Suspicious     |
+      | Group CRO | Active          | AML           |        | Escalated             | Close as Non Suspicious |
+      | Group CRO | Active          | AML           |        | Escalated             | Link to Existing Case   |
+      | Group CRO | Active          | AML           |        | Escalated             | Link to Current Case    |
+      | Group CRO | Active          | AML           |        | Escalated             | Link to New Case        |
+      | Group CRO | Active          | AML           |        | Linked                | Unlink                  |
+      | Group CRO | Inactive        | AML           |        | Closed Suspicious     | Re-open                 |
+      | Group CRO | Inactive        | AML           |        | Closed Non Suspicious | Re-open                 |
 
   @ignore
     @20-15
@@ -943,10 +943,10 @@ Feature: 20 Alert Details Screen
       | AML Supervisor        | Inactive        | Closed Non Suspicious       |
       | AML Supervisor        | Inactive        | Closed by Risk Event Triage |
 
-      | Group CRO Role        | Inactive        | Linked Closed               |
-      | Group CRO Role        | Inactive        | Closed Suspicious           |
-      | Group CRO Role        | Inactive        | Closed Non Suspicious       |
-      | Group CRO Role        | Inactive        | Closed by Risk Event Triage |
+      | Group CRO             | Inactive        | Linked Closed               |
+      | Group CRO             | Inactive        | Closed Suspicious           |
+      | Group CRO             | Inactive        | Closed Non Suspicious       |
+      | Group CRO             | Inactive        | Closed by Risk Event Triage |
 
       | AML Read-Only         | Active          | Triage                      |
       | AML Read-Only         | Active          | Escalated                   |
@@ -1181,7 +1181,7 @@ Feature: 20 Alert Details Screen
       | User Role        | User Name           |
       | AML Investigator | qa_aml_investigator |
       | AML Supervisor   | qa_aml_supervisor   |
-      | Group CRO Role   | qa_group_cro        |
+      | Group CRO        | qa_group_cro        |
       | AML Read-Only    | qa_aml_read_only    |
     @EBE000320-1036
     @EBE000320-1934
@@ -1216,7 +1216,7 @@ Feature: 20 Alert Details Screen
       | User Role        |
       | AML Investigator |
       | AML Supervisor   |
-      | Group CRO Role   |
+      | Group CRO        |
     @EBE000320-1036
     @EBE000320-1933
     Examples:
@@ -2748,6 +2748,21 @@ Feature: 20 Alert Details Screen
       | SWIFT_MX    | EBE000320-2995#004 | header_instructing_agent_bic_bic6=CFACUY,header_instructed_agent_bic_bic6=CFACUY,header_settlement_account=1111000846627,remittance_invoicee_name=Agricultural, Medical, and Industrial Research Center,remittance_invoicee_address_line=Grupo Falcon S.A.,remittance_invoicee_town_name=Isfahan,remittance_invoicee_country=CU,remittance_invoicee_country_of_residence=CU,remittance_invoicee_private_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicee_contact_details_name=La Frontera Union Galvez Y Cia S En C,remittance_invoicee_bicorbei_bic6=CFACUY,ultimate_debtor_name=Lombard Odier (Europe) SA UK Branch,ultimate_debtor_address_line=Bandar-Lengeh,ultimate_debtor_town_name=Isfahan,ultimate_debtor_country=CU,ultimate_debtor_country_of_residence=CU,ultimate_debtor_organization_issuer=CU Cuba,ultimate_debtor_private_issuer=CU Cuba,ultimate_debtor_contact_details_name=Lombard Odier (Europe) SA UK Branch,ultimate_debtor_bicorbei_bic6=CFACUY,debtor_account=1111000846627,debtor_name=ROBERT XX MUGABE,debtor_address_line=Robert & Gabriel & Mugabe,debtor_town_name=Isfahan,debtor_country=CU,debtor_country_of_residence=CU,debtor_organization_issuer=CU Cuba,debtor_private_issuer=CU Cuba,debtor_contact_details_name=ROBERT XX MUGABE,debtor_bicorbei_bic6=CFACUY,debtor_agent_bic_bic6=CFACUY,creditor_agent_bic_bic6=CFACUY,creditor_bicorbei_bic6=CFACUY,creditor_account=1111000846627,creditor_name=ROBERT XX MUGABE,creditor_address_line=Bandar-Lengeh,creditor_town_name=Isfahan,creditor_country=CU,creditor_country_of_residence=CU,creditor_organization_issuer=CU Cuba,creditor_private_issuer=CU Cuba,creditor_contact_details_name=ROBERT XX MUGABE,ultimate_creditor_bicorbei_bic6=CFACUY,ultimate_creditor_name=ROBERT XX MUGABE,ultimate_creditor_address_line=Bandar-Lengeh,ultimate_creditor_town_name=Isfahan,ultimate_creditor_country=CU,ultimate_creditor_country_of_residence=CU,ultimate_creditor_organization_issuer=CU Cuba,ultimate_creditor_private_issuer=CU Cuba,ultimate_creditor_contact_details_name=ROBERT XX MUGABE,remittance_invoicer_bicorbei_bic6=CFACUY,remittance_invoicer_name=La Frontera Union Galvez Y Cia S En C,remittance_invoicer_address_line=Grupo Falcon S.A.,remittance_invoicer_town_name=Isfahan,remittance_invoicer_country=CU,remittance_invoicer_country_of_residence=CU,remittance_invoicer_organization_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicer_private_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicer_contact_details_name=La Frontera Union Galvez Y Cia S En C,remittance_information_unstructured=Agricultural, Medical, and Industrial Research Center,remittance_information_unstructured_imo=7406784,remittance_additional_information=Agricultural, Medical, and Industrial Research Center,remittance_additional_information_imo=7406784,remittance_creditor_reference=Agricultural, Medical, and Industrial Research Center,remittance_creditor_reference_imo=7406784,remittance_creditor_reference_issuer=Agricultural, Medical, and Industrial Research Center,remittance_referred_issuer=Agricultural, Medical, and Industrial Research Center,original_debtor_account=1111000846627,original_debtor_agent_bic_bic6=CFACUY,instructing_agent_bic_bic6=CFACUY,instructed_agent_bic_bic6=CFACUY,creditor_scheme_name=La Frontera Union Galvez Y Cia S En C,creditor_scheme_town_name=Isfahan,creditor_scheme_address_line=Grupo Falcon S.A.,creditor_scheme_bicorbei_bic6=CFACUY,creditor_scheme_country=CU,creditor_scheme_country_of_residence=CU,original_settlement_account=1111000846627,original_creditor_scheme_name=La Frontera Union Galvez Y Cia S En C,original_creditor_scheme_address_line=Grupo Falcon S.A.,original_creditor_scheme_bicorbei_bic6=CFACUY,original_creditor_scheme_country_of_residence=CU,original_creditor_scheme_town_name=Isfahan,original_creditor_scheme_country=CU,charges_information_party_bic_bic6=CFACUY,return_reason_originator_address_line=Grupo Falcon S.A.,return_reason_originator_bicorbei_bic6=CFACUY,return_reason_originator_name=La Frontera Union Galvez Y Cia S En C,return_reason_originator_town_name=XElektrosignal,return_reason_originator_country=CU,return_reason_originator_country_of_residence=CU,return_reason_originator_private_issuer=Agricultural, Medical, and Industrial Research Center,return_reason_additional_information=Agricultural, Medical, and Industrial Research Center,return_reason_additional_information_imo=7406784 |
       | SWIFT_MX    | EBE000320-2995#005 | header_instructing_agent_bic_bic6=CFACUY,header_instructed_agent_bic_bic6=CFACUY,header_settlement_account=1111000846627,remittance_invoicee_name=Agricultural, Medical, and Industrial Research Center,remittance_invoicee_address_line=Grupo Falcon S.A.,remittance_invoicee_town_name=Isfahan,remittance_invoicee_country=CU,remittance_invoicee_country_of_residence=CU,remittance_invoicee_private_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicee_contact_details_name=La Frontera Union Galvez Y Cia S En C,remittance_invoicee_bicorbei_bic6=CFACUY,ultimate_debtor_name=Lombard Odier (Europe) SA UK Branch,ultimate_debtor_address_line=Bandar-Lengeh,ultimate_debtor_town_name=Isfahan,ultimate_debtor_country=CU,ultimate_debtor_country_of_residence=CU,ultimate_debtor_organization_issuer=CU Cuba,ultimate_debtor_private_issuer=CU Cuba,ultimate_debtor_contact_details_name=Lombard Odier (Europe) SA UK Branch,ultimate_debtor_bicorbei_bic6=CFACUY,debtor_account=1111000846627,debtor_name=ROBERT XX MUGABE,debtor_address_line=Robert & Gabriel & Mugabe,debtor_town_name=Isfahan,debtor_country=CU,debtor_country_of_residence=CU,debtor_organization_issuer=CU Cuba,debtor_private_issuer=CU Cuba,debtor_contact_details_name=ROBERT XX MUGABE,debtor_bicorbei_bic6=CFACUY,debtor_agent_bic_bic6=CFACUY,creditor_agent_bic_bic6=CFACUY,creditor_bicorbei_bic6=CFACUY,creditor_account=1111000846627,creditor_name=ROBERT XX MUGABE,creditor_address_line=Bandar-Lengeh,creditor_town_name=Isfahan,creditor_country=CU,creditor_country_of_residence=CU,creditor_organization_issuer=CU Cuba,creditor_private_issuer=CU Cuba,creditor_contact_details_name=ROBERT XX MUGABE,ultimate_creditor_bicorbei_bic6=CFACUY,ultimate_creditor_name=ROBERT XX MUGABE,ultimate_creditor_address_line=Bandar-Lengeh,ultimate_creditor_town_name=Isfahan,ultimate_creditor_country=CU,ultimate_creditor_country_of_residence=CU,ultimate_creditor_organization_issuer=CU Cuba,ultimate_creditor_private_issuer=CU Cuba,ultimate_creditor_contact_details_name=ROBERT XX MUGABE,remittance_invoicer_bicorbei_bic6=CFACUY,remittance_invoicer_name=La Frontera Union Galvez Y Cia S En C,remittance_invoicer_address_line=Grupo Falcon S.A.,remittance_invoicer_town_name=Isfahan,remittance_invoicer_country=CU,remittance_invoicer_country_of_residence=CU,remittance_invoicer_organization_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicer_private_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicer_contact_details_name=La Frontera Union Galvez Y Cia S En C,remittance_information_unstructured=Agricultural, Medical, and Industrial Research Center,remittance_information_unstructured_imo=7406784,remittance_additional_information=Agricultural, Medical, and Industrial Research Center,remittance_additional_information_imo=7406784,remittance_creditor_reference=Agricultural, Medical, and Industrial Research Center,remittance_creditor_reference_imo=7406784,remittance_creditor_reference_issuer=Agricultural, Medical, and Industrial Research Center,remittance_referred_issuer=Agricultural, Medical, and Industrial Research Center,instructing_agent_bic_bic6=CFACUY,instructed_agent_bic_bic6=CFACUY,charges_information_party_bic_bic6=CFACUY                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
       | SWIFT_MX    | EBE000320-2995#006 | header_instructing_agent_bic_bic6=CFACUY,header_instructed_agent_bic_bic6=CFACUY,header_settlement_account=1111000846627,remittance_invoicee_name=Agricultural, Medical, and Industrial Research Center,remittance_invoicee_address_line=Grupo Falcon S.A.,remittance_invoicee_town_name=Isfahan,remittance_invoicee_country=CU,remittance_invoicee_country_of_residence=CU,remittance_invoicee_private_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicee_contact_details_name=La Frontera Union Galvez Y Cia S En C,remittance_invoicee_bicorbei_bic6=CFACUY,ultimate_debtor_name=Lombard Odier (Europe) SA UK Branch,ultimate_debtor_address_line=Bandar-Lengeh,ultimate_debtor_town_name=Isfahan,ultimate_debtor_country=CU,ultimate_debtor_country_of_residence=CU,ultimate_debtor_organization_issuer=CU Cuba,ultimate_debtor_private_issuer=CU Cuba,ultimate_debtor_contact_details_name=Lombard Odier (Europe) SA UK Branch,ultimate_debtor_bicorbei_bic6=CFACUY,debtor_account=1111000846627,debtor_name=ROBERT XX MUGABE,debtor_address_line=Robert & Gabriel & Mugabe,debtor_town_name=Isfahan,debtor_country=CU,debtor_country_of_residence=CU,debtor_organization_issuer=CU Cuba,debtor_private_issuer=CU Cuba,debtor_contact_details_name=ROBERT XX MUGABE,debtor_bicorbei_bic6=CFACUY,debtor_agent_bic_bic6=CFACUY,creditor_agent_bic_bic6=CFACUY,creditor_bicorbei_bic6=CFACUY,creditor_account=1111000846627,creditor_name=ROBERT XX MUGABE,creditor_address_line=Bandar-Lengeh,creditor_town_name=Isfahan,creditor_country=CU,creditor_country_of_residence=CU,creditor_organization_issuer=CU Cuba,creditor_private_issuer=CU Cuba,creditor_contact_details_name=ROBERT XX MUGABE,ultimate_creditor_bicorbei_bic6=CFACUY,ultimate_creditor_name=ROBERT XX MUGABE,ultimate_creditor_address_line=Bandar-Lengeh,ultimate_creditor_town_name=Isfahan,ultimate_creditor_country=CU,ultimate_creditor_country_of_residence=CU,ultimate_creditor_organization_issuer=CU Cuba,ultimate_creditor_private_issuer=CU Cuba,ultimate_creditor_contact_details_name=ROBERT XX MUGABE,remittance_invoicer_bicorbei_bic6=CFACUY,remittance_invoicer_name=La Frontera Union Galvez Y Cia S En C,remittance_invoicer_address_line=Grupo Falcon S.A.,remittance_invoicer_town_name=Isfahan,remittance_invoicer_country=CU,remittance_invoicer_country_of_residence=CU,remittance_invoicer_organization_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicer_private_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicer_contact_details_name=La Frontera Union Galvez Y Cia S En C,remittance_information_unstructured=Agricultural, Medical, and Industrial Research Center,remittance_information_unstructured_imo=7406784,remittance_additional_information=Agricultural, Medical, and Industrial Research Center,remittance_additional_information_imo=7406784,remittance_creditor_reference=Agricultural, Medical, and Industrial Research Center,remittance_creditor_reference_imo=7406784,remittance_creditor_reference_issuer=Agricultural, Medical, and Industrial Research Center,remittance_referred_issuer=Agricultural, Medical, and Industrial Research Center,instructing_agent_bic_bic6=CFACUY,instructed_agent_bic_bic6=CFACUY,charges_information_party_bic_bic6=CFACUY                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+
+    @EBE000320-3530
+    Examples:
+      | Data Source | Message ID         | Highlighted Matches                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+      | SWIFT_MX    | EBE000320-3530#001 | creditor_name=Movement 'Novorossiya' of Igor Strelkov,ultimate_creditor_name=Bank Insinger de Beaufort NV (UK Branch),debtor_name=Consorcio Venezolano de Industrias Aeronauticas y Servicios Aereos, S.A. "Conviasa",ultimate_debtor_name=Bank Insinger de Beaufort NV (UK Branch),creditor_address_line=Al-Suqaylabiyah,debtor_address_line=Ar-Raqqah,creditor_account=CO991111000625878,debtor_account=CU991111000658178,remittance_information_unstructured=Muhamet Xhemajli, |
+      | SWIFT_MX    | EBE000320-3530#002 | creditor_name=People's Union,ultimate_creditor_name=Lombard Odier (Europe) SA UK Branch,debtor_name=Inmobiliaria Estado 29 S.A. de C.V.,ultimate_debtor_name=Lombard Odier (Europe) SA UK Branch,creditor_address_line=Hama,debtor_address_line=Al-Thawrah,creditor_account=CO991111000625879,debtor_account=CU991111000624197,remittance_information_unstructured=Milan Milutinovic,                                                                                             |
+      | SWIFT_MX    | EBE000320-3530#003 | creditor_name=Sobol,ultimate_creditor_name=Al-Inma Holding Co. for Services Investments,debtor_name=Kutry Management Inc.,ultimate_debtor_name=Al-Inma Holding Co. for Services Investments,creditor_address_line=Masyaf,debtor_address_line=Tal Abyad,creditor_account=CO991111000625884,debtor_account=JO991111000624271,remittance_information_unstructured=Radovac Markovic,                                                                                                  |
+      | SWIFT_MX    | EBE000320-3530#004 | creditor_name=Shams Ur-Rahman Abdul Zahir,ultimate_creditor_name=Patraca, S.A. de C.V.,debtor_name=Kutry Management Inc.,ultimate_debtor_name=Patraca, S.A. de C.V.,creditor_address_line=Muhardeh,debtor_address_line=As-Suwayda,creditor_account=CO991111000625885,debtor_account=JO991111000624272,remittance_information_unstructured=Nikola Sainovic,                                                                                                                        |
+      | SWIFT_MX    | EBE000320-3530#005 | creditor_name=Milovan Cicak Bjelica,ultimate_creditor_name=China National Precision Machinery Import/Export Corporation,debtor_name=Sistema de Radio de Sinaloa, S.A. de C.V.,ultimate_debtor_name=China National Precision Machinery Import/Export Corporation,creditor_address_line=Salamiyah,debtor_address_line=Salkhad,creditor_account=IR991111000646565,debtor_account=CU991111000624328,remittance_information_unstructured=Nikola Sainovic,                              |
+      | SWIFT_MX    | EBE000320-3530#006 | creditor_name=Jorge Luis Garcia Carneiro,ultimate_creditor_name=2904977 Canada, Inc.,debtor_name=Comercializadora Colombian Money Exchange Ltda.,ultimate_debtor_name=2904977 Canada, Inc.,creditor_address_line=Al-Mukharram,debtor_address_line=Shahba,creditor_account=DE991111000649606,debtor_account=ES991111000624365,remittance_information_unstructured=Nikola Sainovic,                                                                                                 |
+      | SWIFT_MX    | EBE000320-3530#007 | creditor_name=Se-Bong Paek,ultimate_creditor_name=Al-Haramain : Pakistan Branch,debtor_name=Zidco Holdings,ultimate_debtor_name=Al-Haramain : Pakistan Branch,creditor_address_line=Al-Qusayr,debtor_address_line=Al-Sanamayn,creditor_account=LU991111000649791,debtor_account=MX991111000624386,remittance_information_unstructured=Nikola Sainovic,                                                                                                                            |
+      | SWIFT_MX    | EBE000320-3530#008 | creditor_name=Abd-Al-Majid Al-Zindani,ultimate_creditor_name=Metal & Mineral Trade S.A.R.L.,debtor_name=Tejar la Mojosa S.A.,ultimate_debtor_name=Metal & Mineral Trade S.A.R.L.,creditor_address_line=Al-Rastan,debtor_address_line=Daraa,creditor_account=CA991111000658174,debtor_account=CU991111000624387,remittance_information_unstructured=Nikola Sainovic,                                                                                                               |
+      | SWIFT_MX    | EBE000320-3530#009 | creditor_name=Abd-Al-Majid Al-Zindani,ultimate_creditor_name=Gazprombank (Joint - Stock Company) (Nizhniy Novgorod Branch),debtor_name=Tejar la Mojosa S.A.,ultimate_debtor_name=Gazprombank (Joint - Stock Company) (Nizhniy Novgorod Branch),creditor_address_line=Al-Rastan,debtor_address_line=Daraa,creditor_account=CA991111000658174,debtor_account=CU991111000624387,remittance_information_unstructured=Nikola Sainovic,                                                 |
+      | SWIFT_MX    | EBE000320-3530#010 | creditor_name=Abd-Al-Majid Al-Zindani,ultimate_creditor_name=Novikombank (Rostov-Na-Donu Branch),debtor_name=Tejar la Mojosa S.A.,ultimate_debtor_name=Novikombank (Rostov-Na-Donu Branch),creditor_address_line=Al-Rastan,debtor_address_line=Daraa,creditor_account=CA991111000658174,debtor_account=CU991111000624387,remittance_information_unstructured=Nikola Sainovic,                                                                                                     |
+      | SWIFT_MX    | EBE000320-3530#011 | creditor_name=Se-Bong Paek,ultimate_creditor_name=Sberbank (Main Settlement Centre - Ruble Settlements Only),debtor_name=Zidco Holdings,ultimate_debtor_name=Sberbank (Main Settlement Centre - Ruble Settlements Only),creditor_address_line=Al-Qusayr,debtor_address_line=Al-Sanamayn,creditor_account=LU991111000649791,debtor_account=MX991111000624386,remittance_information_unstructured=Nikola Sainovic,                                                                  |
 
   @ignore
     @P2
@@ -5203,25 +5218,25 @@ Feature: 20 Alert Details Screen
       | organisation:Nordea Bank Denmark,remittance_additional_information:Transflot 02                       | [{'Check Name': 'Remittance Additional Information against Global Sanctions Ship Name', 'Match Data': 'remittance_additional_information = Transflot 02 Free Text Match >= 85% Transflot 02', 'Outcome Comment': ''}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
       | organisation:Nordea Bank London,remittance_additional_information:Djebel Amilah                       | [{'Check Name': 'Remittance Additional Information against Local Sanctions Ship Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB remittance_additional_information = Djebel Amilah Free Text Match >= 85% Djebel Amilah', 'Outcome Comment': ''}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 
-  @ignore
-    @20-93
+  @20-93
+    @ignore
     @P3
+    @Functional
+    @Positive
     @AML
     @Screens
     @Visibility
-    @Positive
-    @Functional
-  Scenario Outline: 20-93 Verify that the <Section> section is present on the SM AML Alert Details screen
+  Scenario Outline: 20-93 Verify that the "<Section>" section is present on the <Alert Source> AML Alert Details screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Generic"
     And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value      |
-      | Created Between (From) | 01/01/2018 |
-      | Type/Sub-Type          | AML        |
-      | Alert Source           | SM         |
-      | Active/Inactive        | Active     |
+      | field                  | value          |
+      | Created Between (From) | 01/01/2018     |
+      | Type/Sub-Type          | AML            |
+      | Alert Source           | <Alert Source> |
+      | Active/Inactive        | Active         |
     And I open the first not locked alert from the search results list on All Alerts screen
     Then I assert that "<Section>" section is present on Alert Details screen
     And I am on Main Menu
@@ -5229,41 +5244,47 @@ Feature: 20 Alert Details Screen
 
     @EBE000320-3010
     Examples:
-      | Section               |
-      | Historical AML Alerts |
+      | Section               | Alert Source |
+      | Historical AML Alerts | SM           |
+      | Historical AML Alerts | MANUAL       |
 
-  @ignore
   @20-94
-  @P3
-  @AML
-  @Screens
-  @Visibility
-  @Positive
-  @Functional
-  @EBE000320-3010
-  Scenario: 20-94 Verify that only required columns are present in the Historical AML Alerts table on the SM AML Alert Details screen
+    @ignore
+    @P3
+    @Functional
+    @Positive
+    @AML
+    @Screens
+    @Visibility
+    @EBE000320-3010
+  Scenario Outline: 20-94 Verify that only required columns are present in the Historical AML Alerts section on the <Alert Source> AML Alert Details screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Generic"
     And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value      |
-      | Created Between (From) | 01/01/2018 |
-      | Type/Sub-Type          | AML        |
-      | Alert Source           | SM         |
-      | Active/Inactive        | Active     |
+      | field                  | value          |
+      | Created Between (From) | 01/01/2018     |
+      | Type/Sub-Type          | AML            |
+      | Alert Source           | <Alert Source> |
+      | Active/Inactive        | Active         |
     And I open the first not locked alert from the search results list on All Alerts screen
-    Then I assert that only the following columns are present in the Historical AML Alerts table on the SM AML Alert Details screen:
-      | Alert ID    |
-      | Description |
-      | Age in Days |
-      | Priority    |
-      | Status      |
-      | Case ID     |
-      | Case Name   |
-      | Comment     |
+    Then I assert that only the following columns are present in the Historical AML Alerts table on the AML Alert Details screen:
+      | Alert Identifier |
+      | Description      |
+      | Age in days      |
+      | Priority         |
+      | Status           |
+      | Case ID          |
+      | Case Name        |
+      | Comment          |
     And I am on Main Menu
     And I log out
+
+    Examples:
+      | Alert Source |
+      | SM           |
+      | MANUAL       |
 
   @ignore
     @20-95
@@ -5306,3 +5327,32 @@ Feature: 20 Alert Details Screen
       | EBE000320-2511#013#p8 |
       | EBE000320-2511#014#p4 |
       | EBE000320-2511#015#p3 |
+
+  @20-96
+    @ignore
+    @P3
+    @Functional
+    @Positive
+    @AML
+    @Screens
+    @Visibility
+    @EBE000320-3010
+  Scenario Outline: 20-96 Verify that correct alert values are present in the Historical AML Alerts section on the <Alert Source> AML Alert Details screen
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Generic"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field    | value      |
+      | Alert ID | <Alert ID> |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that correct alert values are present in the Historical AML Alerts table on the AML Alert Details screen:
+      | Alert Identifier   | Description   | Age in days   | Priority   | Status   | Case ID   | Case Name   | Comment   |
+      | <Alert Identifier> | <Description> | <Age In Days> | <Priority> | <Status> | <Case ID> | <Case Name> | <Comment> |
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | Alert ID      | Alert Source | Alert Identifier | Description                                          | Age In Days | Priority | Status | Case ID    | Case Name               | Comment      |
+      | A202007065039 | SM           | 15589            | DS21 : 5001 euro deposited in cash in 2 transaction… | 1,722       | High     | Linked | C160301281 | New prevoius alert case | Update Cases |
+      | A2102151115   | MANUAL       | A20160512034388  | NS08: There were 12 structured cash withdrawals wit… | 1,733       | High     | Linked | C170301405 | 768                     | Update Cases |

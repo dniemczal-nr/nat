@@ -35,7 +35,7 @@ public class HistoricalAmlCaseDetailsPage extends CommonNetRevealPage<Historical
 
     public boolean isStoredValueEqualToActualValue(String value) throws Exception {
         switch (value) {
-            case "Case Identifier":
+            case "Case Identifier": case "Case ID":
                 return scenarioDataContainer.getValue(caseId).toLowerCase()
                         .equals(caseIdentifierValue.getText().toLowerCase());
             case "Case Name":

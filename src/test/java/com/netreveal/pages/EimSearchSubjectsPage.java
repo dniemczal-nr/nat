@@ -28,6 +28,12 @@ public class EimSearchSubjectsPage extends CommonNetRevealPage<EimSearchSubjects
     @FindBy(xpath = "//input[contains(@id, 'PartyName')]")
     private WebElement associatedPartyNameField;
 
+    @FindBy(xpath = "//select[contains(@id,'TYPE')]")
+    private WebElement associatedPartyTypeDropdown;
+
+    @FindBy(xpath = "//select[contains(@id,'CATEGORY')]")
+    private WebElement associatedPartyCategoryDropdown;
+
     @FindBy(xpath = "//input[contains(@id, 'Counterparty_Name')]")
     private WebElement counterpartyNameField;
 
@@ -69,6 +75,9 @@ public class EimSearchSubjectsPage extends CommonNetRevealPage<EimSearchSubjects
         waits.waitForElementVisibility(associatedPartyNameField);
         openSupplementaryAttributesSection();
         utils.fillTextField(associatedPartyNameField, eimSearchSubjects.getAssociatedPartyName());
+        utils.selectElementByVisibleText(associatedPartyTypeDropdown, eimSearchSubjects.getAssociatedPartyType());
+        utils.selectElementByVisibleText(associatedPartyCategoryDropdown,
+                eimSearchSubjects.getAssociatedPartyCategory());
     }
 
     private void fillSearchCounterPartiesForm(EimSearchSubjects eimSearchSubjects) {

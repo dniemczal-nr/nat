@@ -529,8 +529,8 @@ Feature: 26 Case Details Screen
     @EBE000320-1036
     @EBE000320-1922
     Examples:
-      | User Role      | User Name             |
-      | Group CRO Role | qa_group_cro lastname |
+      | User Role | User Name             |
+      | Group CRO | qa_group_cro lastname |
 
   @ignore
     @26-15
@@ -571,8 +571,8 @@ Feature: 26 Case Details Screen
     @EBE000320-1036
     @EBE000320-1922
     Examples:
-      | User Role      |
-      | Group CRO Role |
+      | User Role |
+      | Group CRO |
 
   @26-16
   @EBE000320-1218

@@ -86,6 +86,7 @@ public class StepDefs {
     private AllMinorGroupsPage allMinorGroupsPage;
     private AllScreeningBatchesPage allScreeningBatchesPage;
     private AmlScenarioManagerPage amlScenarioManagerPage;
+    private AssociatedPartyDetailsPage associatedPartyDetailsPage;
     private BatchProcessingPage batchProcessingPage;
     private CancelledPaymentListEntry cancelledPaymentListEntry;
     private CaseAuditLogPage caseAuditLogPage;
@@ -371,7 +372,13 @@ public class StepDefs {
     @Then("^I assert that the page contains \"(.*)\" tab$")
     public void iAssertThatThePageContainsTab(String tabName) {
         Utils utils = new Utils();
-        utils.isTabVisible(tabName);
+        assertThat(utils.isTabVisible(tabName)).isTrue();
+    }
+
+    @Then("^I assert that the page does not contain \"(.*)\" tab$")
+    public void iAssertThatThePageDoesNotContainTab(String tabName) {
+        Utils utils = new Utils();
+        assertThat(utils.isTabVisible(tabName)).isFalse();
     }
 
     @When("^I search for \"(.*)\" using free text search$")
@@ -1705,8 +1712,8 @@ public class StepDefs {
         myActiveAlertsPage.fillSearchMyAlertsFields(simpleSupport.getMyAlerts());
     }
 
-    @When("^I click on the first not locked alert from the search results list on the My Alerts screen$")
-    public void iClickOnTheFirstNotLockedAlertFromTheSearchResultsListOnTheMyAlertsScreen() {
+    @When("^I select the first unlocked alert on the My Alerts screen$")
+    public void iSelectTheFirstUnlockedAlertOnTheMyAlertsScreen() {
         myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
         myActiveAlertsPage.checkAlertUnlocked();
     }
@@ -5679,5 +5686,61 @@ public class StepDefs {
     public void iAssertThatICantSeeLinkWithText(String linkText) {
         commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
         assertThat(commonNetRevealPage.isLinkVisible(linkText)).isFalse();
+    }
+
+    @Then("^I assert that amount value in Original SWIFT Message section is equal to \"(.*)\" on Cancelled "
+            + "Payment List Entry screen$")
+    public void iAssertThatAmountValueInOriginalSwiftMessageSectionIsEqualToOnCancelledPaymentListEntryScreen(
+            String value) {
+        cancelledPaymentListEntry = CancelledPaymentListEntry.initCancelledPaymentListEntry();
+        assertThat(cancelledPaymentListEntry.getAmountFromOriginalMessageSection()).isEqualTo(value);
+    }
+
+    @When("^I open first customer from search results list on EIM Search Subjects screen$")
+    public void iOpenFirstCustomerFromSearchResultsListOnEimSearchSubjectsScreen() {
+        eimSearchSubjectsPage = EimSearchSubjectsPage.initEimSearchSubjectsPage();
+        eimSearchSubjectsPage.selectFirstMatchedCustomer();
+    }
+
+    @When("^I open the \"(.*)\" tab on the Associated Party Details screen$")
+    public void iOpenTheTabOnTheAssociatedPartyDetailsScreen(String tabName) {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.openTab(tabName);
+    }
+
+    @When("^I switch the CDD view to: \"(.*)\" on the Associated Party Details screen$")
+    public void iSwitchTheCddViewToOnTheAssociatedPartyDetailsScreen(String viewName) {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.switchCddView(viewName);
+    }
+
+    @Then("^I assert that only the following columns are present in the Historical AML Alerts table"
+            + " on the AML Alert Details screen:$")
+    public void iAssertThatOnlyTheFollowingColumnsArePresentInTheHistoricalAmlAlertsTableOnTheAmlAlertDetailsScreen(
+            DataTable dataTable) {
+        List<String> columns = dataTable.asList(String.class);
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        assertThat(alertDetailsPage.getColumnNamesFromHistoricalAmlAlertsTable()).containsExactlyElementsIn(columns);
+    }
+
+    @When("^I copy the first \"(.*)\" value from the Historical AML Alerts table on the AML Alert Details screen$")
+    public void iCopyTheFirstValueFromTheHistoricalAmlAlertsTableOnTheAmlAlertDetailsScreen(String value) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        alertDetailsPage.storeFirstValueFromHistoricalAmlAlertsTable(value);
+    }
+
+    @When("^I click on the first \"(.*)\" value in the Historical AML Alerts table on the AML Alert Details screen$")
+    public void iClickOnTheFirstValueInTheHistoricalAmlAlertsTableOnTheAmlAlertDetailsScreen(String value) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        alertDetailsPage.clickOnFirstValueInHistoricalAmlAlertsTable(value);
+    }
+
+    @Then("^I assert that correct alert values are present in the Historical AML Alerts table"
+            + " on the AML Alert Details screen:$")
+    public void iAssertThatCorrectAlertValuesArePresentInTheHistoricalAmlAlertsTableOnTheAmlAlertDetailsScreen(
+            DataTable dataTable) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        List<Map<String, String>> expected = dataTable.asMaps(String.class, String.class);
+        assertThat(alertDetailsPage.getCommonRowsFromHistoricalAmlAlertsTable(expected)).containsAllIn(expected);
     }
 }
