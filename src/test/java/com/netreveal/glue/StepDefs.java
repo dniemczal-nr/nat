@@ -20,6 +20,7 @@ import com.netreveal.pages.menuItems.administration.*;
 import com.netreveal.pages.menuItems.backOffice.AccountsPage;
 import com.netreveal.pages.menuItems.backOffice.CounterpartiesPage;
 import com.netreveal.pages.menuItems.backOffice.CustomersPage;
+import com.netreveal.pages.menuItems.backOffice.TransactionsPage;
 import com.netreveal.pages.menuItems.commandAndControl.ConfigurationPage;
 import com.netreveal.pages.menuItems.commandAndControl.ReportBuilderPage;
 import com.netreveal.pages.menuItems.dashboards.AlertsDashboardPage;
@@ -177,8 +178,10 @@ public class StepDefs {
     private TextNormalizationDataSourceRulesPage textNormalizationDataSourceRulesPage;
     private TextNormalizationRuleSetsPage textNormalizationRuleSetsPage;
     private TextNormalizationWatchListRulesPage textNormalizationWatchListRulesPage;
+    private TransactionDetailsPage transactionDetailsPage;
     private TransactionFilteringMISAlertsPage transactionFilteringMISAlertsPage;
     private TransactionFilteringMISPage transactionFilteringMISPage;
+    private TransactionsPage transactionsPage;
     private TransactionWorklistPage transactionWorklistPage;
     private TransactionWorklistPreferencesPage transactionWorklistPreferencesPage;
     private UserDetailsPage userDetailsPage;
@@ -5730,5 +5733,33 @@ public class StepDefs {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         List<Map<String, String>> expected = dataTable.asMaps(String.class, String.class);
         assertThat(alertDetailsPage.getCommonRowsFromHistoricalAmlAlertsTable(expected)).containsAllIn(expected);
+    }
+
+    @When("^I provide and submit a search criteria on the Transactions screen:$")
+    public void iProvideAndSubmitASearchCriteriaOnTheTransactionsScreen(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setTransactions(list);
+        transactionsPage = TransactionsPage.initTransactionsPage();
+        transactionsPage.fillInSearchFields(simpleSupport.getTransactions());
+        transactionsPage.clickOnSearch();
+    }
+
+    @When("^I click on the first \"(.*)\" value in the transactions table on the Transactions screen$")
+    public void iClickOnTheFirstValueInTheTransactionsTableOnTheTransactionsScreen(String value) {
+        transactionsPage = TransactionsPage.initTransactionsPage();
+        transactionsPage.clickOnFirstValueInTransactionsTable(value);
+    }
+
+    @When("^I open the \"(.*)\" tab on the Transaction Details screen$")
+    public void iOpenTheTabOnTheTransactionDetailsScreen(String tabName) {
+        transactionDetailsPage = TransactionDetailsPage.initTransactionDetailsPage();
+        transactionDetailsPage.openTab(tabName);
+    }
+
+    @Then("^I assert that the \"(.*)\" action is unavailable on the Transaction Details screen$")
+    public void iAssertThatTheActionIsUnavailableOnTheTransactionDetailsScreen(String actionName) {
+        transactionDetailsPage = TransactionDetailsPage.initTransactionDetailsPage();
+        assertThat(transactionDetailsPage.isActionAvailable(actionName)).isFalse();
     }
 }
