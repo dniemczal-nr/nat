@@ -3886,6 +3886,7 @@ public class StepDefs {
     @When("^I select first matched customer and save its name on EIM Search Subjects screen$")
     public void iSelectFirstMatchedCustomerAndSaveItsNameOnEimSearchSubjectsScreen() {
         eimSearchSubjectsPage = EimSearchSubjectsPage.initEimSearchSubjectsPage();
+        eimSearchSubjectsPage.saveFirstMatchedCustomerName();
         eimSearchSubjectsPage.selectFirstMatchedCustomer();
     }
 
@@ -5672,5 +5673,11 @@ public class StepDefs {
     public void iAssertThatISeeTheActionButtonOnTheTextNormalizationRuleSetsScreen(String actionButton) {
         textNormalizationRuleSetsPage = TextNormalizationRuleSetsPage.initTextNormalizationRuleSetsPage();
         assertThat(textNormalizationRuleSetsPage.isButtonVisible(actionButton)).isTrue();
+    }
+
+    @Then("^I assert that I can't see link with text \"(.*)\"$")
+    public void iAssertThatICantSeeLinkWithText(String linkText) {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        assertThat(commonNetRevealPage.isLinkVisible(linkText)).isFalse();
     }
 }

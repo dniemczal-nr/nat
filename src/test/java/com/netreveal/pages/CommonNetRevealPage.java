@@ -126,7 +126,7 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     }
 
     public boolean isLinkVisible(String linkText) {
-        return utils.isElementPresent(By.partialLinkText(linkText));
+        return utils.isElementPresent(By.linkText(linkText));
     }
 
     public void clickBackButton() {
