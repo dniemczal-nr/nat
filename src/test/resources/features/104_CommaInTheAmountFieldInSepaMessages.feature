@@ -16,7 +16,7 @@ Feature: Comma in the amount field in SEPA messages should be automatically repl
   Scenario Outline:  Add payment to CPL and verify that comma is replaced by dot plus Cancelled Payment List Entry Info contains value for amount field
     Given I have file "<Request message>" available in SVN
     And I open NetReveal Environment
-    When I log into NetReveal as "<User>"
+    When I log into NetReveal as "qa_l3_sanction_investigator_no"
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Add Payment to CPL"
     And I insert request message from SVN "<Request message>" file into message box on Add Payment to CPL screen
@@ -33,8 +33,7 @@ Feature: Comma in the amount field in SEPA messages should be automatically repl
     Then I assert that I see at least one request in Selected Requests table on CPL Requests screen
     When I note ID of the request in the "1" row on CPL Requests screen
     And I open request in the "1" row on by clicking on its ID on CPL Requests screen
-    Then I assert that amount value in Original SWIFT Message section is equal to "<Amount>" on Cancelled Payment List Entry screen
-    And I assert that original message is correctly mapped on Cancelled Payment List Entry screen
+    Then I assert that original message is correctly mapped on Cancelled Payment List Entry screen
       | DATA_SOURCE_NAME: | SWIFT_MX       |
       | MESSAGE_ID:       | <Message ID>   |
       | AMOUNT:           | <Amount>       |
@@ -48,8 +47,9 @@ Feature: Comma in the amount field in SEPA messages should be automatically repl
     And I log out
 
     Examples:
-      | User                           | Requestor's comment               | Request message                            | Message ID                                 | Amount        |
-      | qa_l3_sanction_investigator_no | CplRequestorCommentCommaReplace01 | EBE000320-3307#CommaReplaceByDotTest01.xml | EBE000320-3307#cplCommaReplaceByDotTestNo1 | 1,00          |
-      | qa_l3_sanction_investigator_no | CplRequestorCommentCommaReplace02 | EBE000320-3307#CommaReplaceByDotTest02.xml | EBE000320-3307#cplCommaReplaceByDotTestNo2 | 2000.10       |
-      | qa_l3_sanction_investigator_no | CplRequestorCommentCommaReplace03 | EBE000320-3307#CommaReplaceByDotTest03.xml | EBE000320-3307#cplCommaReplaceByDotTestNo3 | 100000.51     |
-      | qa_l3_sanction_investigator_no | CplRequestorCommentCommaReplace04 | EBE000320-3307#CommaReplaceByDotTest04.xml | EBE000320-3307#cplCommaReplaceByDotTestNo4 | 9999999999.99 |
+      | Requestor's comment                | Request message                            | Message ID                                 | Amount        |
+      | CplRequestorCommentCommaReplace001 | EBE000320-3307#CommaReplaceByDotTest01.xml | EBE000320-3307#cplCommaReplaceByDotTestNo1 | 1             |
+      | CplRequestorCommentCommaReplace002 | EBE000320-3307#CommaReplaceByDotTest02.xml | EBE000320-3307#cplCommaReplaceByDotTestNo2 | 2000.1        |
+      | CplRequestorCommentCommaReplace003 | EBE000320-3307#CommaReplaceByDotTest03.xml | EBE000320-3307#cplCommaReplaceByDotTestNo3 | 100000.51     |
+      | CplRequestorCommentCommaReplace004 | EBE000320-3307#CommaReplaceByDotTest04.xml | EBE000320-3307#cplCommaReplaceByDotTestNo4 | 9999999999.99 |
+      | CplRequestorCommentCommaReplace005 | EBE000320-3307#CommaReplaceByDotTest05.xml | EBE000320-3307#cplCommaReplaceByDotTestNo5 | 101515778.26  |
