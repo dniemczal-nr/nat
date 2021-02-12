@@ -33,12 +33,12 @@ Feature: Comma in the amount field in SEPA messages should be automatically repl
     Then I assert that I see at least one request in Selected Requests table on CPL Requests screen
     When I note ID of the request in the "1" row on CPL Requests screen
     And I open request in the "1" row on by clicking on its ID on CPL Requests screen
-    Then I assert that original message is correctly mapped on Cancelled Payment List Entry screen
-      | DATA_SOURCE_NAME: | SWIFT_MX       |
-      | MESSAGE_ID:       | <Message ID>   |
-      | AMOUNT:           | <Amount>       |
-      | CURRENCY:         | EUR            |
-      | ORDERING_NAME:    | Antonio Antoni |
+    Then I assert that original message contains expected entries on Cancelled Payment List Entry screen
+      | DATA_SOURCE_NAME: | SWIFT_MX        |
+      | MESSAGE_ID:       | <Message ID>    |
+      | AMOUNT:           | <Amount>        |
+      | CURRENCY:         | EUR             |
+      | ORDERING_NAME:    | <Ordering Name> |
     And I assert that 'AT_ID' value equals already stored ID on Cancelled Payment List Entry screen
     And I assert that 'VALID_TO_DATE' value equals today's date plus "90" days on Cancelled Payment List Entry screen
     And I assert that comment "<Requestor's comment>" from a requestor is present on Cancelled Payment List Entry screen

@@ -4401,6 +4401,18 @@ public class StepDefs {
         assertThat(actual).containsExactlyEntriesIn(expected);
     }
 
+    @Then("^I assert that original message contains expected entries on Cancelled Payment List Entry screen$")
+    public void iAssertThatOriginalMessageContainsExpectedEntriesOnCancelledPaymentListEntryScreen(
+            DataTable dataTable) {
+        Map<String, String> expected = dataTable.asMap(String.class, String.class);
+        cancelledPaymentListEntry = CancelledPaymentListEntry.initCancelledPaymentListEntry();
+        Map<String, String> actual = cancelledPaymentListEntry
+                .getCancelledPaymentListEntryInfoMappedMessageWithoutAtIdAndValidToDate();
+        for (Map.Entry<String, String> entry : expected.entrySet()) {
+            assertThat(actual).containsEntry(entry.getKey(), entry.getValue());
+        }
+    }
+
     @Then("^I assert that 'AT_ID' value equals already stored ID on Cancelled Payment List Entry screen$")
     public void iAssertThatAtIdValueEqualsAlreadyStoredIdOnCancelledPaymentListEntryScreen()
             throws Exception {
