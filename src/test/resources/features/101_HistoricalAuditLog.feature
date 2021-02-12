@@ -43,18 +43,18 @@ Feature: 101 Historical Audit Log screen
     And I am on Main Menu
     And I open menu item: "Group Work->All Historical AML Alerts"
     And I provide and submit a search criteria on the All Historical AML Alerts screen:
-      | field    | value           |
-      | Alert ID | A20150901001254 |
+      | field    | value      |
+      | Alert ID | <Alert ID> |
     And I click on the first "Alert ID" value in the alerts table on the All Historical AML Alerts screen
     And I go to the "Audit Log" screen from the Historical AML Alert Details screen
     And I provide and submit a search criteria on EIM Audit Log Search screen:
       | field        | value |
       | Performed By | %     |
     Then I assert that audit log contains following data on Eim Audit Log Search screen:
-      | Action         | Comment   | Performed By   |
-      | <Close Action> | <Comment> | admin lastname |
+      | Action   | Comment   | Performed By   |
+      | <Action> | <Comment> | admin lastname |
 
     @EBE000320-3592
     Examples:
-      | Comment | Alert ID | Action |
-      |         |          |        |
+      | Comment | Alert ID    | Action                 |
+      | test    | A1701117397 | Alert Close ( Triage ) |

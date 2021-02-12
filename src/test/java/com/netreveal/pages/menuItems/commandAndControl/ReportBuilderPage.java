@@ -22,8 +22,14 @@ public class ReportBuilderPage extends CommonNetRevealPage<ReportBuilderPage> {
     @FindBy(xpath = "//table[contains(@id, 'detailed')]/tbody/tr[contains(@id, 'Header')]")
     private WebElement detailedViewTableHeader;
 
+    @FindBy(xpath = "//select[contains(@id, 'DIMENSION')]")
+    private WebElement dimensionDropdown;
+
     @FindBy(xpath = "//select[contains(@id, 'GRAPH')]")
     private WebElement graphType;
+
+    @FindBy(xpath = "//select[contains(@id, 'METRIC')]")
+    private WebElement metricDropdown;
 
     @FindBy(xpath = "//a[text()='Next']")
     private WebElement nextLink;
@@ -55,12 +61,6 @@ public class ReportBuilderPage extends CommonNetRevealPage<ReportBuilderPage> {
     @FindBy(xpath = "//div[contains(@class, 'Content')]/table/tbody")
     private WebElement summaryViewTable;
 
-    @FindBy(xpath = "//select[contains(@id, 'DIMENSION')]")
-    private WebElement dimensionDropdown;
-
-    @FindBy(xpath = "//select[contains(@id, 'METRIC')]")
-    private WebElement metricDropdown;
-
     public static ReportBuilderPage initReportBuilderPage() {
         return new ReportBuilderPage().get();
     }
@@ -80,6 +80,7 @@ public class ReportBuilderPage extends CommonNetRevealPage<ReportBuilderPage> {
     public void fillSavedReportsForm(ReportBuilder reportBuilder) {
         waits.waitForElementVisibility(sectionForm);
         utils.selectElementByVisibleText(channelDropdown, reportBuilder.getChannel());
+        utils.fillTextField(reportNameField, reportBuilder.getName());
         waits.waitForElementToBeClickableAndClick(searchButton);
     }
 
