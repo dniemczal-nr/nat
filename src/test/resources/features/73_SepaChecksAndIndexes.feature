@@ -681,7 +681,6 @@ Feature: 73 SEPA Checks and Indexes
       | EBE000320-3557#006 | Remittance Additional Information against Global Sanctions Entity BIC6     | tss_g_sanc_ent_bic6     |
       | EBE000320-3557#006 | Remittance Additional Information against Global Sanctions Aircraft MSN    | tss_g_sanc_aircraft_msn |
 
-
   @73-2
     @Positive
     @Functional
