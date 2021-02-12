@@ -106,6 +106,7 @@ public class StepDefs {
     private CreateUserPage createUserPage;
     private CustomersPage customersPage;
     private DataSourceManagerPage dataSourceManagerPage;
+    private DelegateTaskToPage delegateTaskToPage;
     private DeletedNotificationsPage deletedNotificationsPage;
     private DisclosureNarrativePage disclosureNarrativePage;
     private DowJonesPFAPage dowJonesPFAPage;
@@ -157,9 +158,14 @@ public class StepDefs {
     private MinorGroupDetailsPage minorGroupDetailsPage;
     private MyActiveAlertsPage myActiveAlertsPage;
     private MyActiveCasesPage myActiveCasesPage;
+    private MyDelegatedTasksDailyViewPage myDelegatedTasksDailyViewPage;
+    private MyDelegatedTasksOverduePage myDelegatedTasksOverduePage;
+    private MyDelegatedTasksWeeklyViewPage myDelegatedTasksWeeklyViewPage;
     private MyDisclosuresPage myDisclosuresPage;
     private MyNotificationsPage myNotificationsPage;
     private MyTasksDailyViewPage myTasksDailyViewPage;
+    private MyTasksOverduePage myTasksOverduePage;
+    private MyTasksWeeklyViewPage myTasksWeeklyViewPage;
     private NotificationDetailsPage notificationDetailsPage;
     private RecordedMatchExclusionsPage recordedMatchExclusionsPage;
     private ReloadMatchExclusionConfigurationPage reloadMatchExclusionConfigurationPage;
@@ -5761,5 +5767,55 @@ public class StepDefs {
     public void iAssertThatTheActionIsUnavailableOnTheTransactionDetailsScreen(String actionName) {
         transactionDetailsPage = TransactionDetailsPage.initTransactionDetailsPage();
         assertThat(transactionDetailsPage.isActionAvailable(actionName)).isFalse();
+    }
+
+    @When("^I click on the \"(.*)\" action button on the My Tasks Daily View screen$")
+    public void iClickOnTheActionButtonOnTheMyTasksDailyViewScreen(String actionName) {
+        myTasksDailyViewPage = MyTasksDailyViewPage.initMyTasksDailyViewPage();
+        myTasksDailyViewPage.clickOnActionButton(actionName);
+    }
+
+    @When("^I click on the \"(.*)\" action button in the \"(.*)\" section on the My Tasks Weekly View screen$")
+    public void iClickOnTheActionButtonInTheSectionOnTheMyTasksWeeklyViewScreen(String actionName, String sectionName) {
+        myTasksWeeklyViewPage = MyTasksWeeklyViewPage.initMyTasksWeeklyViewPage();
+        myTasksWeeklyViewPage.clickOnActionButtonInSection(actionName, sectionName);
+    }
+
+    @When("^I click on the \"(.*)\" action button on the My Tasks Overdue screen$")
+    public void iClickOnTheActionButtonOnTheMyTasksOverdueScreen(String actionName) {
+        myTasksOverduePage = MyTasksOverduePage.initMyTasksOverduePage();
+        myTasksOverduePage.clickOnActionButton(actionName);
+    }
+
+    @When("^I click on the \"(.*)\" action button on the My Delegated Tasks Daily View screen$")
+    public void iClickOnTheActionButtonOnTheMyDelegatedTasksDailyViewScreen(String actionName) {
+        myDelegatedTasksDailyViewPage = MyDelegatedTasksDailyViewPage.initMyDelegatedTasksDailyViewPage();
+        myDelegatedTasksDailyViewPage.clickOnActionButton(actionName);
+    }
+
+    @When("^I click on the \"(.*)\" action button in the \"(.*)\" section"
+            + " on the My Delegated Tasks Weekly View screen$")
+    public void iClickOnTheActionButtonInTheSectionOnTheMyDelegatedTasksWeeklyViewScreen(
+            String actionName, String sectionName) {
+        myDelegatedTasksWeeklyViewPage = MyDelegatedTasksWeeklyViewPage.initMyDelegatedTasksWeeklyViewPage();
+        myDelegatedTasksWeeklyViewPage.clickOnActionButtonInSection(actionName, sectionName);
+    }
+
+    @When("^I click on the \"(.*)\" action button on the My Delegated Tasks Overdue screen$")
+    public void iClickOnTheActionButtonOnTheMyDelegatedTasksOverdueScreen(String actionName) {
+        myDelegatedTasksOverduePage = MyDelegatedTasksOverduePage.initMyDelegatedTasksOverduePage();
+        myDelegatedTasksOverduePage.clickOnActionButton(actionName);
+    }
+
+    @When("^I search for a user with name: \"(.*)\" on the Delegate Task To screen$")
+    public void iSearchForAUserWithNameOnTheDelegateTaskToScreen(String userName) {
+        delegateTaskToPage = DelegateTaskToPage.initDelegateTaskToPage();
+        delegateTaskToPage.searchByUserName(userName);
+    }
+
+    @When("^I select the first user in the Matching Users section on the Delegate Task To screen$")
+    public void iSelectTheFirstUserInTheMatchingUsersSectionOnTheDelegateTaskToScreen() {
+        delegateTaskToPage = DelegateTaskToPage.initDelegateTaskToPage();
+        delegateTaskToPage.selectFirstMatchedUser();
     }
 }
