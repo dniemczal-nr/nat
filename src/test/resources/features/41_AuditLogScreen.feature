@@ -19,6 +19,7 @@ Feature: 41 Audit Log Screen
   @NetReveal
   @P2
   @EBE000320-1218
+  @EBE000320-3402Regression
   Scenario: 41-1 Verify that Audit Log screen contains expected elements
     When I log into NetReveal as "AML Investigator"
     And I am on Main Menu
@@ -31,7 +32,7 @@ Feature: 41 Audit Log Screen
       | field                  | value      |
       | Performed Between From | 01/05/2020 |
     Then I assert that I can see following columns in Audit Log table on Audit Log screen:
-      | Date         |
+      | Date  1      |
       | Action       |
       | Performed By |
       | From Status  |
@@ -67,6 +68,7 @@ Feature: 41 Audit Log Screen
   @NetReveal
   @P2
   @EBE000320-1218
+  @EBE000320-3402Regression
   @EBE000320-1871
   Scenario: 41-2 Verify that comments with technical strings are not visible on audit log for case
     When I log into NetReveal as "AML Investigator"

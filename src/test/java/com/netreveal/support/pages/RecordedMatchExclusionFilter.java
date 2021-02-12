@@ -6,7 +6,7 @@ public class RecordedMatchExclusionFilter {
 
     public void setValues(String field, String value) {
         switch (field) {
-            case "exclusionText":
+            case "Exclusion Text":
                 exclusionText = value;
                 break;
             default:
