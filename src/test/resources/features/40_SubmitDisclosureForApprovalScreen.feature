@@ -19,6 +19,7 @@ Feature: 40 Submit Disclosure For Approval Screen
   @NetReveal
   @P2
   @EBE000320-1218
+  @EBE000320-3402Regression
   Scenario: 40-1 Verify that Submit Disclosure for Approval screen contains expected elements
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -54,6 +55,7 @@ Feature: 40 Submit Disclosure For Approval Screen
   @NetReveal
   @P2
   @EBE000320-1218
+  @EBE000320-3402Regression
   @EBE000320-1897
   Scenario: 40-2 Verify that user cannot send disclosure for approval to himself
     When I log into NetReveal as "MLRO"

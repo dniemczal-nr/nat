@@ -431,6 +431,6 @@ Feature: 29 Match Exclusion
 
     Examples:
       | Exclusion Text  | List Entity ID | Match pattern |
-      | Vojislav Seselj | 34291          | WSR.*         |
-      | Milorad Dodik   | 43429          |               |
-      | Spiro Butka     | 565144         |               |
+      | vojislav seselj | 34291          | WSR.*         |
+      | milorad dodik   | 43429          |               |
+      | spiro butka     | 565144         |               |

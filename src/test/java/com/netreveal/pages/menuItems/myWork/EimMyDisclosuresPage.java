@@ -29,7 +29,7 @@ public class EimMyDisclosuresPage extends CommonNetRevealPage<EimMyDisclosuresPa
         waits.waitForElementVisibility(disclosureTable);
         saveNameOfFirstEditableCase();
         waits.waitForElementToBeClickableAndClick(disclosureTable.findElement(By.xpath("//tr[not(descendant::img)]"
-                + "[1]//a[text() ='Edit']")));
+                + "//a[text() ='Edit']")));
     }
 
     public void startEditingFirstNotLockedDisclosureOf(String username) {
@@ -55,7 +55,7 @@ public class EimMyDisclosuresPage extends CommonNetRevealPage<EimMyDisclosuresPa
     public void saveNameOfFirstEditableCase() {
         waits.waitForElementVisibility(disclosureTable);
         scenarioDataContainer.putValue(caseName, disclosureTable.findElement(By.xpath("//tr[not(descendant::img)]"
-                + "[1]//td[contains(@class, 'caseName')]")).getText());
+                + "//td[contains(@class, 'caseName')]")).getText());
     }
 
     public List<String> getDisclosuresIds() {

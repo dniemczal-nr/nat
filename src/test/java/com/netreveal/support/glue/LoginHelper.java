@@ -350,6 +350,9 @@ public class LoginHelper {
             case "aml supervisors group":
                 loginPage.loginToNetReveal(Config.getUserDataAmlSupervisorsGroupUsername());
                 break;
+            case "wlm user administrator group":
+                loginPage.loginToNetReveal(Config.getUserDataWlmUserAdministratorGroupUsername());
+                break;
             default:
                 loginPage.loginToNetReveal(userName.toLowerCase());
                 break;

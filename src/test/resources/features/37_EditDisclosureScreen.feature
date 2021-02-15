@@ -20,6 +20,7 @@ Feature: 37 Edit Disclosure Screen
   @NetReveal
   @P2
   @EBE000320-1218
+  @EBE000320-3402Regression
   Scenario: 37-1 Verify that logged can edit disclosure in status "New Disclosure"
     When I log into NetReveal as "AML Investigator"
     And I am on Main Menu
@@ -50,6 +51,7 @@ Feature: 37 Edit Disclosure Screen
   @NetReveal
   @P2
   @EBE000320-1218
+  @EBE000320-3402Regression
   Scenario: 37-2 Verify that logged user in MLRO group can edit disclosure in status <Disclosure Pending Approval> from Pending Disclosures screen
     When I log into NetReveal as "MLRO"
     And I am on Main Menu
@@ -75,6 +77,7 @@ Feature: 37 Edit Disclosure Screen
   @NetReveal
   @P2
   @EBE000320-1218
+  @EBE000320-3402Regression
   @EBE000320-1896
   Scenario: 37-3 Verify that logged role can delete disclosure in status New
     When I log into NetReveal as "AML Investigator"
@@ -104,14 +107,15 @@ Feature: 37 Edit Disclosure Screen
     And I log out
 
   @37-4
-  @Negative
-  @Disclosures
-  @DeleteDisclosure
-  @Functional
-  @ignore
-  @NetReveal
-  @P2
-  @EBE000320-1218
+    @Negative
+    @Disclosures
+    @DeleteDisclosure
+    @Functional
+    @ignore
+    @NetReveal
+    @P2
+    @EBE000320-1218
+    @EBE000320-3402Regression
   Scenario Outline: 37-4 Verify that disclosure in status <Status> can not be deleted
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -132,14 +136,15 @@ Feature: 37 Edit Disclosure Screen
 
 
   @37-4
-  @Negative
-  @Disclosures
-  @DeleteDisclosure
-  @Functional
-  @ignore
-  @NetReveal
-  @P2
-  @EBE000320-1218
+    @Negative
+    @Disclosures
+    @DeleteDisclosure
+    @Functional
+    @ignore
+    @NetReveal
+    @P2
+    @EBE000320-1218
+    @EBE000320-3402Regression
   Scenario Outline: 37-4 Verify that disclosure in status <Status> can not be deleted
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -168,6 +173,7 @@ Feature: 37 Edit Disclosure Screen
   @NetReveal
   @P2
   @EBE000320-1218
+  @EBE000320-3402Regression
   @EBE000320-1874
   Scenario: 37-5 Verify that it is possible to send the disclosure in status New for approval
     When I log into NetReveal as "admin"
@@ -215,12 +221,13 @@ Feature: 37 Edit Disclosure Screen
   @NetReveal
   @P2
   @EBE000320-1218
-  Scenario: 37-6 Verify that Approver is able to ask to rework the disclosure by using the 'Rework' button on Edit Disclosure screen when Disclosure is in status 'Disclosure Pending Approval'
+  @EBE000320-3402Regression
+  Scenario: 37-6 Verify that Approver is able to ask to rework the disclosure by using the 'Rework' button on Edit Disclosure screen when Disclosure is in status 'Disclosure Pending Approval'
     When I log into NetReveal as "MLRO"
     And I am on Main Menu
     And I open menu item: "My Work->My Disclosures->Pending"
-    And I save first editable disclosure ID of "AML Investigator" on My Pending Disclosures screen
-    And I start editing the first not locked disclosure of "AML Investigator" on My Pending Disclosures screen
+    And I save first editable disclosure ID of "qa_aml_investigator lastname" on My Pending Disclosures screen
+    And I start editing the first not locked disclosure of "qa_aml_investigator lastname" on My Pending Disclosures screen
     And I click "Rework Disclosure" on key action section on Edit Disclosure screen
     And I fill rework form with following data on EIM Submit Disclosure for Rework screen:
       | field   | value          |
@@ -253,12 +260,13 @@ Feature: 37 Edit Disclosure Screen
   @NetReveal
   @P2
   @EBE000320-1218
+  @EBE000320-3402Regression
   Scenario: 37-7 Verify that Approver is able to decline the disclosure by using the 'Decline' button on Edit Disclosure screen when Disclosure is in status 'Disclosure Pending Approval'
     When I log into NetReveal as "MLRO"
     And I am on Main Menu
     And I open menu item: "My Work->My Disclosures->Pending"
-    And I save first editable disclosure ID of "AML Investigator" on My Pending Disclosures screen
-    And I start editing the first not locked disclosure of "AML Investigator" on My Pending Disclosures screen
+    And I save first editable disclosure ID of "qa_aml_investigator lastname" on My Pending Disclosures screen
+    And I start editing the first not locked disclosure of "qa_aml_investigator lastname" on My Pending Disclosures screen
     And I click "Decline Disclosure" on key action section on Edit Disclosure screen
     And I fill decline form with following data on EIM Decline Disclosure screen:
       | field   | value                 |
@@ -294,12 +302,13 @@ Feature: 37 Edit Disclosure Screen
   @NetReveal
   @P2
   @EBE000320-1218
+  @EBE000320-3402Regression
   Scenario: 37-8 Verify that Approver is able to approve the disclosure by using the 'Approve' button on Edit Disclosure screen when Disclosure is in status 'Disclosure Pending Approval'
     When I log into NetReveal as "MLRO"
     And I am on Main Menu
     And I open menu item: "My Work->My Disclosures->Pending"
-    And I save first editable disclosure ID of "AML Investigator" on My Pending Disclosures screen
-    And I start editing the first not locked disclosure of "AML Investigator" on My Pending Disclosures screen
+    And I save first editable disclosure ID of "qa_aml_investigator lastname" on My Pending Disclosures screen
+    And I start editing the first not locked disclosure of "qa_aml_investigator lastname" on My Pending Disclosures screen
     And I click "Approve Disclosure" on key action section on Edit Disclosure screen
     And I fill approve form with following data on EIM Decline Disclosure screen:
       | field   | value              |
@@ -335,6 +344,7 @@ Feature: 37 Edit Disclosure Screen
   @NetReveal
   @P2
   @EBE000320-1218
+  @EBE000320-3402Regression
   Scenario: 37-9 Verify that Edit Disclosure screen contains expected elements
     When I log into NetReveal as "AML Investigator"
     And I am on Main Menu

@@ -22,6 +22,7 @@ Feature: 38 Pending Disclosures Screen
   @NetReveal
   @P2
   @EBE000320-1218
+  @EBE000320-3402Regression
   Scenario: Verify that user with role MLRO is able to perform 'Rework' mass action on Pending Disclosures
     When I log into NetReveal as "mlro"
     And I am on Main Menu
@@ -48,6 +49,7 @@ Feature: 38 Pending Disclosures Screen
   @NetReveal
   @P2
   @EBE000320-1218
+  @EBE000320-3402Regression
   Scenario: Verify that user with role MLRO is able to perform 'Decline' mass action on Pending Disclosures
     When I log into NetReveal as "mlro"
     And I am on Main Menu
@@ -83,6 +85,7 @@ Feature: 38 Pending Disclosures Screen
   @NetReveal
   @P2
   @EBE000320-1218
+  @EBE000320-3402Regression
   Scenario: Verify that user with role MLRO is able to perform 'Approve' mass action on Pending Disclosures
     When I log into NetReveal as "mlro"
     And I am on Main Menu
@@ -117,6 +120,7 @@ Feature: 38 Pending Disclosures Screen
   @NetReveal
   @P2
   @EBE000320-1218
+  @EBE000320-3402Regression
   Scenario: Verify that user with role MLRO is able to access Pending Disclosures screen and that screen contains expected elements
     When I log into NetReveal as "mlro"
     And I am on Main Menu
@@ -128,13 +132,13 @@ Feature: 38 Pending Disclosures Screen
       | Rework  |
     And I assert that toolbar contains button with label "Export to CSV" on My Disclosures screen
     And I assert that disclosures table contains columns with following names on My Disclosures screen:
-      | Disclosure ID |
-      | Date Created  |
-      | Main Subject  |
-      | Case Name     |
-      | Created By    |
-      | Last Updated  |
-      | Form          |
+      | Disclosure ID   |
+      | Date Created  1 |
+      | Main Subject    |
+      | Case Name       |
+      | Created By      |
+      | Last Updated    |
+      | Form            |
     And I assert that Pending Disclosures List contains two columns with name "Action" on My Disclosures screen
     And I assert that table contains hyperlinks in cells for following columns on My Disclosures screen:
       | Case Name              |
@@ -164,8 +168,9 @@ Feature: 38 Pending Disclosures Screen
   @NetReveal
   @P2
   @EBE000320-1218
+  @EBE000320-3402Regression
   Scenario: Verify that user with role AML Investigator is not able to access Pending Disclosures screen
-    When I log into NetReveal as "amlinvestigator"
+    When I log into NetReveal as "AML Investigator"
     And I am on Main Menu
     Then I assert that I cannot open menu item: "My Work->My Disclosures"
     And I log out

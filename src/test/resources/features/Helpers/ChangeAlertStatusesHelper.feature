@@ -4,4 +4,4 @@ Feature: Change Alert Statuses
 
   @ChangeAlertStatuses
   Scenario: Convert alerts to alerts in different statuses
-    When I change alert statuses with at_txn_identifier value like "%EBE000320-2985%"
+    When I change alert statuses with at_txn_identifier value like "%sanctions%"

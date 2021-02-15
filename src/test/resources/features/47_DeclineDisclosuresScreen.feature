@@ -20,6 +20,7 @@ Feature: 47 Decline Disclosures Screen
   @NetReveal
   @P2
   @EBE000320-1218
+  @EBE000320-3402Regression
   Scenario: 47-1 Verify that Approve Disclosure screen contains expected elements
     When I log into NetReveal as "MLRO"
     And I am on Main Menu
@@ -49,7 +50,8 @@ Feature: 47 Decline Disclosures Screen
   @NetReveal
   @P2
   @EBE000320-1218
-    Scenario: 47-2 Verify that Decline Disclosure is not available for a user with Investigator permissions
+  @EBE000320-3402Regression
+  Scenario: 47-2 Verify that Decline Disclosure is not available for a user with Investigator permissions
     When I log into NetReveal as "AML Investigator"
     And I am on Main Menu
     And I open menu item: "Group Work->All Disclosures"
