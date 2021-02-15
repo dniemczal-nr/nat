@@ -39,7 +39,7 @@ public class CreateUserPage extends CommonNetRevealPage<CreateUserPage> {
     @FindBy(id = "base_UserCreateSection__LANGUAGE_CODE")
     private WebElement languageDropdown;
 
-    @FindBy(id = "//input[contains(@id, 'PwdExpiryPeriod')]")
+    @FindBy(xpath = "//input[contains(@id, 'PwdExpiryPeriod')]")
     private WebElement passwordExpiry;
 
     public void saveCreatedUser() {
