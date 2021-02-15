@@ -7,7 +7,6 @@ import org.openqa.selenium.support.FindBy;
 
 import java.util.List;
 
-import static com.netreveal.support.ScenarioDataContainer.Property.customerId;
 import static com.netreveal.support.ScenarioDataContainer.Property.customerName;
 
 public class EimSearchSubjectsPage extends CommonNetRevealPage<EimSearchSubjectsPage> {
@@ -68,7 +67,6 @@ public class EimSearchSubjectsPage extends CommonNetRevealPage<EimSearchSubjects
 
     private void fillSearchCustomersForm(EimSearchSubjects eimSearchSubjects) {
         waits.waitForElementVisibility(customerNameField);
-        openSupplementaryAttributesSection();
         utils.fillTextField(customerNameField, eimSearchSubjects.getCustomerName());
         utils.selectElementByVisibleText(customerTypeSelect, eimSearchSubjects.getCustomerType());
     }
@@ -96,8 +94,6 @@ public class EimSearchSubjectsPage extends CommonNetRevealPage<EimSearchSubjects
 
     public void selectFirstMatchedCustomer() {
         waits.waitForElementVisibility(customerSearchTableBody.findElement(By.xpath(".//tr")));
-        scenarioDataContainer.putValue(customerId, customerSearchTableBody
-                .findElement(By.xpath("(//td[contains(@class, 'CUSTOMER_SOURCE')])[1]")).getText());
         customerSearchTableBody.findElement(By.xpath(".//tr[1]//a")).click();
     }
 

@@ -20,23 +20,24 @@ Feature: 44 Previous Disclosures Screen
   @NetReveal
   @P2
   @EBE000320-1218
+  @EBE000320-3402Regression
   Scenario: 44-1 Verify that Previous Disclosures screen contains expected elements
     When I log into NetReveal as "MLRO"
     And I am on Main Menu
     And I open menu item: "My Work->My Disclosures->Previous"
     Then I assert that I can see following columns in disclosures table on EIM My Disclosures screen:
-      | Disclosure ID |
-      | Date Created  |
-      | Main Subject  |
-      | Date Filed    |
-      | Case Name     |
-      | Decision      |
-      | Decision Date |
-      | Status        |
-      | Created By    |
-      | Last Updated  |
-      | Form          |
-      | View          |
+      | Disclosure ID   |
+      | Date Created  1 |
+      | Customer Name   |
+      | Date Filed      |
+      | Case Name       |
+      | Decision        |
+      | Decision Date   |
+      | Status          |
+      | Created By      |
+      | Last Updated    |
+      | Form            |
+      | View            |
     And I assert that I can see link with text "Search Disclosures"
     And I am on Main Menu
     And I log out
@@ -51,6 +52,7 @@ Feature: 44 Previous Disclosures Screen
   @NetReveal
   @P2
   @EBE000320-1218
+  @EBE000320-3402Regression
   Scenario: 44-2 Verify that Previous Disclosures is not available for a user with Investigator permissions
     When I log into NetReveal as "AML Investigator"
     And I am on Main Menu

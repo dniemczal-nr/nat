@@ -20,6 +20,7 @@ Feature: 46 Rework Disclosures Screen
   @NetReveal
   @P2
   @EBE000320-1218
+  @EBE000320-3402Regression
   Scenario: 46-1 Verify that Approve Disclosure screen contains expected elements
     When I log into NetReveal as "MLRO"
     And I am on Main Menu
@@ -51,8 +52,9 @@ Feature: 46 Rework Disclosures Screen
   @ignore
   @NetReveal
   @EBE000320-1218
+  @EBE000320-3402Regression
   @P2
-    Scenario: 46-2 Verify that Rework Disclosure is not available for a user with Investigator permissions
+  Scenario: 46-2 Verify that Rework Disclosure is not available for a user with Investigator permissions
     When I log into NetReveal as "AML Investigator"
     And I am on Main Menu
     And I open menu item: "Group Work->All Disclosures"

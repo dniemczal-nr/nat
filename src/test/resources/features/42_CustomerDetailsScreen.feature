@@ -18,6 +18,7 @@ Feature: 42 Customer Details Screen
   @NetReveal
   @P2
   @EBE000320-1218
+  @EBE000320-3402Regression
   @EBE000320-1872
   @EBE000320-1878
   Scenario: 42-1 Verify that Customer screens – Disclosures section contains expected elements
@@ -62,12 +63,12 @@ Feature: 42 Customer Details Screen
     And I log out
 
   @ignore
-  @42-2
-  @Screens
-  @BasePlat
-  @Positive
-  @NetReveal
-  @P1
+    @42-2
+    @Screens
+    @BasePlat
+    @Positive
+    @NetReveal
+    @P1
   Scenario Outline: Verify that "<User>" can open customer details screen
     When I log into NetReveal as "<User>"
     And I am on Main Menu
@@ -81,12 +82,12 @@ Feature: 42 Customer Details Screen
     And I am on Main Menu
     And I log out
 
-  @42-2-1
+    @42-2-1
     Examples:
       | User  |
       | admin |
 
-  @EBE000320-1630
+    @EBE000320-1630
     Examples:
       | User                         |
       | TSS L2 Investigator          |
@@ -96,7 +97,7 @@ Feature: 42 Customer Details Screen
       | TSS L3 Sanction Trainee      |
       | TSS L3 Fraud Trainee         |
 
-  @EBE000320-1652
+    @EBE000320-1652
     Examples:
       | User                                          |
       | TSS L2 Investigator DK group                  |

@@ -20,14 +20,15 @@ Feature: 39 File Disclosure Screen
   @NetReveal
   @P2
   @EBE000320-1218
+  @EBE000320-3402Regression
   Scenario: 39-1 Verify that it is possible to File Disclousure in status 'Disclosure Approved'
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Disclosures"
     And I provide and submit a search criteria on EIM Search Disclosures screen:
-      | field             | value               |
-      | Disclosure Status | Disclosure Approved |
-      | Created By        | AML Investigator    |
+      | field             | value                        |
+      | Disclosure Status | Disclosure Approved          |
+      | Created By        | qa_aml_investigator lastname |
     And I open the first not locked case from matching disclosures on EIM Search Disclosures screen
     And I click on link with text: "Content"
     And I click on link with text: "Disclosures"
@@ -53,15 +54,16 @@ Feature: 39 File Disclosure Screen
   @NetReveal
   @P2
   @EBE000320-1218
+  @EBE000320-3402Regression
   @EBE000320-1877
   Scenario: 39-2 Verify that File Disclosure screen contains expected elements
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Disclosures"
     And I provide and submit a search criteria on EIM Search Disclosures screen:
-      | field             | value               |
-      | Disclosure Status | Disclosure Approved |
-      | Created By        | AML Investigator    |
+      | field             | value                        |
+      | Disclosure Status | Disclosure Approved          |
+      | Created By        | qa_aml_investigator lastname |
     And I open the first not locked case from matching disclosures on EIM Search Disclosures screen
     And I click on link with text: "Content"
     And I click on link with text: "Disclosures"

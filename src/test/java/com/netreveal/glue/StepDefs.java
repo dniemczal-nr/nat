@@ -3902,6 +3902,7 @@ public class StepDefs {
     @When("^I select first matched customer and save its name on EIM Search Subjects screen$")
     public void iSelectFirstMatchedCustomerAndSaveItsNameOnEimSearchSubjectsScreen() {
         eimSearchSubjectsPage = EimSearchSubjectsPage.initEimSearchSubjectsPage();
+        eimSearchSubjectsPage.saveFirstMatchedCustomerName();
         eimSearchSubjectsPage.selectFirstMatchedCustomer();
     }
 
@@ -4532,7 +4533,12 @@ public class StepDefs {
                 .split(",(?=\\w+=)"))
                 .map(s -> s.split("=", 2))
                 .collect(Collectors.toMap(s -> s[0], s -> s[1]));
-        assertThat(actualHighlightedMatches).containsExactlyEntriesIn(expectedFieldsAsMap);
+        SoftAssert sa = new SoftAssert();
+        for (String key: expectedFieldsAsMap.keySet()) {
+            sa.assertEquals(actualHighlightedMatches.get(key), expectedFieldsAsMap.get(key),
+                    String.format("Comparing key: [%s] ", key));
+        }
+        sa.assertAll();
     }
 
     @When("^I open \"(.*)\" tab on Alert Details screen$")
@@ -5683,6 +5689,12 @@ public class StepDefs {
     public void iAssertThatISeeTheActionButtonOnTheTextNormalizationRuleSetsScreen(String actionButton) {
         textNormalizationRuleSetsPage = TextNormalizationRuleSetsPage.initTextNormalizationRuleSetsPage();
         assertThat(textNormalizationRuleSetsPage.isButtonVisible(actionButton)).isTrue();
+    }
+
+    @Then("^I assert that I can't see link with text \"(.*)\"$")
+    public void iAssertThatICantSeeLinkWithText(String linkText) {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        assertThat(commonNetRevealPage.isLinkVisible(linkText)).isFalse();
     }
 
     @Then("^I assert that amount value in Original SWIFT Message section is equal to \"(.*)\" on Cancelled "
