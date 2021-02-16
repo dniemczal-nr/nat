@@ -19,9 +19,13 @@ Feature: Permissions - 053 - Alert - Unlink Transaction from Alert
     And I select the first not locked alert on All Alerts Page
     And I navigate to "Entities" tab on Alert Details Page
     And I navigate to "Transactions" Tab in Entities Tab on Alert Details Page
-    And I link Transaction if there is no Transaction linked in Entities Tab on Alert Details Page
-    And I get first available Transaction Id in Transactions Tab on Alert Details Page
+    And I link Transaction To current Alert in Transactions tab on Alert Details Page
+    And I navigate to "Entities" tab on Alert Details Page
+    And I navigate to "Transactions" Tab in Entities Tab on Alert Details Page
+    And I wait for end of the processing
+    And I search remembered Transaction ID using subsearcher in Transactions tab on Alert Details Page
     And I unlink first available record on Alert Details Page
+    And I wait for end of the processing
     Then I assert that remembered Transaction is not present in Transactions Tab on Alert Details Page
 
     Examples:

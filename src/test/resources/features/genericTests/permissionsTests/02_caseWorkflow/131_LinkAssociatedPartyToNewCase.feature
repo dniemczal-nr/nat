@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
+@NetRevealGenericPermissionsCase2
 @GEN_131_LinkAssociatedPartyToNewCase
 
 Feature: Permissions - 131 - Case - Link Associated Party To New Case
@@ -14,7 +15,7 @@ Feature: Permissions - 131 - Case - Link Associated Party To New Case
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Associated Parties"
     And I search any Associated Party on Associated Parties Page
-    And I select the first available Associated Party on Associated Parties Page
+    And I select the first not locked Associated Party on Associated Parties Page
     And I get Associated Party Name on Associated Party Details Page
     And I link Associated Party to new Case on Associated Party Details Page
     And I navigate to "Subjects" tab on Case Details Page

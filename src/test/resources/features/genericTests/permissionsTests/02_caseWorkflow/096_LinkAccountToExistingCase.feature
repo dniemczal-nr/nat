@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
+@NetRevealGenericPermissionsCase1
 @GEN_096_LinkAccountToExistingCase
 
 Feature: Permissions - 096 - Case - Link Account(s) To Existing Case
@@ -17,11 +18,11 @@ Feature: Permissions - 096 - Case - Link Account(s) To Existing Case
     And I get first Account Id on Accounts Page
     And I select first Account checkbox on Accounts Page
     And I link Account to existing Case on Accounts Page (Mass Action)
+    And I get Case Name on Case Details Page
     And I navigate to "Entities" tab on Case Details Page
     And I navigate to "Accounts" Tab in Entities Tab on Case Details Page
     Then I assert that remembered Account is present on Case Details Page
     When I select remembered Account on Case Details Page
-    And I navigate to "Summary" tab on Account Details Page
     Then I assert that Case with remembered Name is present on Account Details Page
 
     Examples:

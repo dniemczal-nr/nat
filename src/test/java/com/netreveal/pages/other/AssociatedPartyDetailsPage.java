@@ -90,6 +90,9 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
     private WebElement searchButton;
 
+    @FindBy(xpath = "//a[contains(@title,'Minimise')]")
+    private WebElement minimiseButton;
+
     @FindBy(xpath = "//a[contains(@title,'Maximise')]")
     private WebElement maximiseButton;
 
@@ -329,6 +332,9 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
 
     @FindBy(xpath = "//input[contains(@title,'Name')]")
     private WebElement associatedPartyNameFilterCell;
+
+    @FindBy(xpath = "//a[contains(@id,'interactiveListTable_next')]")
+    private WebElement nextResultPage;
 
     public static AssociatedPartyDetailsPage initAssociatedPartyDetailsPage() {
         return new AssociatedPartyDetailsPage().get();
@@ -1014,8 +1020,10 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     }
 
     public void searchRememberedAssociatedPartyNameUsingSubsearcher() {
+        waits.waitForElementVisibility(associatedPartyNameFilterCell);
         associatedPartyNameFilterCell.clear();
         waits.waitForElementToBeClickableAndClick(associatedPartyNameFilterCell);
+        associatedPartyNameFilterCell.clear();
         associatedPartyNameFilterCell.sendKeys(scenarioDataContainer.getValue("associatedPartyName"));
         refreshButton.click();
         waits.waitForElementVisibility(firstEntityRow);
@@ -1024,5 +1032,34 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     public void navigateToThePageOfTheSearchResultsIfItIsPossible(String pageNumber) {
         String path = "//a[contains(@aria-controls,'interactiveListTable')][contains(text(),'" + pageNumber + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+
+    public void searchForAllAlerts(String id) {
+        searchAnyAlert(id);
+    }
+
+    public void searchForRememberedAlert() {
+        if (utils.isElementPresent(minimiseButton)) {
+            waits.waitForElementToBeClickableAndClick(minimiseButton);
+        }
+        waits.waitForElementVisibility(searchAlertId);
+        searchAlertId.clear();
+        searchAlertId.sendKeys(scenarioDataContainer.getValue("alertId"));
+        searchDataFrom.clear();
+        searchDataFrom.sendKeys("01/05/2009");
+        searchButton.click();
+    }
+
+    public void selectTheFirstNotLockedAssociatedParty() {
+        By firstAssociatedParty = By.xpath("(//td[contains(concat(' ',normalize-space(@class),' '),"
+                + "'ASSOCIATED_PARTY_NAME')]/a)[1]");
+        By firstNotLockedAssociatedParty = By.xpath("(//tr[not(child::td/child::img)]/td[contains(concat(' ',"
+                + "normalize-space(@class),' '),'ASSOCIATED_PARTY_NAME')]/a)[1]");
+
+        waits.waitForElementToBeClickable(firstAssociatedParty);
+        while (!utils.isElementPresent(firstNotLockedAssociatedParty)) {
+            waits.waitForElementToBeClickableAndClick(nextResultPage);
+        }
+        waits.waitForElementToBeClickableAndClick(firstNotLockedAssociatedParty);
     }
 }

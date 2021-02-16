@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
+@NetRevealGenericPermissionsCase2
 @GEN_134_LinkAssociatedPartyToExistingCase
 
 Feature: Permissions - 134 - Case - Link Associated Party(s) To Existing Case

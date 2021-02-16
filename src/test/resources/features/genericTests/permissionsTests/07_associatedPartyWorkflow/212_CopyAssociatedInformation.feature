@@ -15,7 +15,7 @@ Feature: Permissions - 212 - Associated Party - Copy Associated Information
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Associated Parties"
     And I search any Associated Party on Associated Parties Page
-    And I select the first available Associated Party on Associated Parties Page
+    And I select the first not locked Associated Party on Associated Parties Page
     And I navigate to "Associated Information" tab on Associated Party Details Page
     And I add Associated Information about Arrest Details if there is no added on Associated Party Details Page
     And I count number of Arrest Details Associated Information on Associated Party Details Page

@@ -985,7 +985,7 @@ public class BackOfficeStepDefs {
         accountsPage = AccountsPage.initAccountsPage();
         accountsPage.clickLinkAccountToExistingCaseIcon();
         accountsPage.findCaseById("%C%");
-        accountsPage.getFirstCaseName();
+        accountsPage.getFirstCaseId();
         accountsPage.selectFirstCase();
     }
 
@@ -1048,7 +1048,7 @@ public class BackOfficeStepDefs {
         transactionsPage = TransactionsPage.initTransactionsPage();
         transactionsPage.clickLinkTransactionToExistingCaseIcon();
         transactionsPage.findCaseById("%C%");
-        transactionsPage.getFirstCaseName();
+        transactionsPage.getFirstCaseId();
         transactionsPage.selectFirstCase();
     }
 
@@ -1057,7 +1057,7 @@ public class BackOfficeStepDefs {
         transactionDetailsPage = TransactionDetailsPage.initTransactionDetailsPage();
         transactionDetailsPage.clickMainActionButtonWithOption("Link to Existing Case");
         transactionDetailsPage.findCaseById("%C%");
-        transactionDetailsPage.getFirstCaseName();
+        transactionDetailsPage.getFirstCaseId();
         transactionDetailsPage.selectFirstCase();
     }
 
@@ -1651,10 +1651,10 @@ public class BackOfficeStepDefs {
         customerDetailsPage.makeSureThatTheSortIsAscendingByName();
     }
 
-    @When("I search remembered Alert in All Alerts tab on Customer Details Page")
-    public void iSearchRememberedAlertInAllAlertsTabOnCustomerDetailsPage() {
+    @When("I search remembered Alert ID using subsearcher on Customer Details Page")
+    public void iSearchRememberedAlertIdUsingSubsearcherOnCustomerDetailsPage() {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
-        customerDetailsPage.searchRememberedAlertInAllAlertsTab();
+        customerDetailsPage.searchRememberedAlertIdUsingSubsearcher();
     }
 
     @When("I search remembered Alert description using subsearcher on Transaction Details Page")
@@ -1681,7 +1681,7 @@ public class BackOfficeStepDefs {
         associatedPartyDetailsPage.searchRememberedAssociatedPartyNameUsingSubsearcher();
     }
 
-    @When("I naviagte to the {string} page of the search results if it is possible on Associated Party Details Page")
+    @When("I navigate to the {string} page of the search results if it is possible on Associated Party Details Page")
     public void iNavigateToThePageOfTheSearchResultsIfItIsPossibleOnAssociatedPartyDetailsPage(String pageNumber) {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
         associatedPartyDetailsPage.navigateToThePageOfTheSearchResultsIfItIsPossible(pageNumber);
@@ -1691,5 +1691,71 @@ public class BackOfficeStepDefs {
     public void iSearchRememberedAlertDescriptionUsingSubsearcherOnAccountDetailsPage() {
         accountDetailPage = AccountDetailsPage.initAccountDetailsPage();
         accountDetailPage.searchRememberedAlertDescriptionUsingSubsearcher();
+    }
+
+    @When("I search remembered Alert ID using subsearcher on Account Details Page")
+    public void iSearchRememberedAlertIdUsingSubsearcherOnAccountDetailsPage() {
+        accountDetailPage = AccountDetailsPage.initAccountDetailsPage();
+        accountDetailPage.searchRememberedAlertIdUsingSubsearcher();
+    }
+
+    @When("I am searching for all alerts on Associated Party Details Page")
+    public void iAmSearchingForAllAlertsOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.searchForAllAlerts("%A%");
+    }
+
+    @When("I am searching for remembered alert on Associated Party Details Page")
+    public void iAmSearchingForRememberedAlertOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.searchForRememberedAlert();
+    }
+
+    @When("I am searching for remembered alert on Account Details Page")
+    public void iAmSearchingForRememberedAlertOnAccountDetailsPage() {
+        accountDetailPage = AccountDetailsPage.initAccountDetailsPage();
+        accountDetailPage.searchForRememberedAlert();
+    }
+
+    @When("I search remembered Alert ID using subsearcher on Transaction Details Page")
+    public void iSearchRememberedAlertIDUsingSubsearcherOnTransactionDetailsPage() {
+        transactionDetailsPage = TransactionDetailsPage.initTransactionDetailsPage();
+        transactionDetailsPage.searchRememberedAlertIDUsingSubsearcher();
+    }
+
+    @When("I search remembered Case Name using subsearcher on Customer Details Page")
+    public void iSearchRememberedCaseNameUsingSubsearcherOnCustomerDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.searchRememberedCaseNameUsingSubsearcher();
+    }
+
+    @When("I get Case Name on Case Details Page")
+    public void iGetCaseNameOnCaseDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.getCaseName();
+    }
+
+    @When("I search remembered Case Name using subsearcher on Transaction Details Page")
+    public void iSearchRememberedCaseNameUsingSubsearcherOnTransactionDetailsPage() {
+        transactionDetailsPage = TransactionDetailsPage.initTransactionDetailsPage();
+        transactionDetailsPage.searchRememberedCaseNameUsingSubsearcher();
+    }
+
+    @When("I search remembered Case ID using subsearcher on Transaction Details Page")
+    public void iSearchRememberedCaseIdUsingSubsearcherOnTransactionDetailsPage() {
+        transactionDetailsPage = TransactionDetailsPage.initTransactionDetailsPage();
+        transactionDetailsPage.searchRememberedCaseIdUsingSubsearcher();
+    }
+
+    @Then("I assert that Case with remembered ID is present on Transaction Details Page")
+    public void iAssertThatCaseWithRememberedIDIsPresentOnTransactionDetailsPage() {
+        transactionDetailsPage = TransactionDetailsPage.initTransactionDetailsPage();
+        assertThat(transactionDetailsPage.isRememberedCaseIdPresent()).isTrue();
+    }
+
+    @When("I select the first not locked Associated Party on Associated Parties Page")
+    public void iSelectTheFirstNotLockedAssociatedPartyOnAssociatedPartiesPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.selectTheFirstNotLockedAssociatedParty();
     }
 }

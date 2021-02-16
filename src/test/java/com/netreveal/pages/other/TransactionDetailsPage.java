@@ -48,7 +48,7 @@ public class TransactionDetailsPage extends CommonNetRevealPage<TransactionDetai
     private WebElement caseIdField;
 
     @FindBy(xpath = "(//td[contains(@class,'SELECT_CASE')]/a)[1]")
-    private WebElement firstCaseName;
+    private WebElement firstCaseId;
 
     @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
     private WebElement searchButton;
@@ -61,6 +61,18 @@ public class TransactionDetailsPage extends CommonNetRevealPage<TransactionDetai
 
     @FindBy(xpath = "//img[contains(@alt,'Refresh')]")
     private WebElement refreshButton;
+
+    @FindBy(xpath = "//input[contains(@title,'Alert Identifier')]")
+    private WebElement alertIdentifierFilterCell;
+
+    @FindBy(xpath = "//td[contains(text(),'No records found')]")
+    private WebElement noRecordsFound;
+
+    @FindBy(xpath = "//input[contains(@title,'Name')][contains(@id,'Case')]")
+    private WebElement caseNameFilterCell;
+
+    @FindBy(xpath = "//input[contains(@title,'ID')][contains(@id,'Case')]")
+    private WebElement caseIdFilterCell;
 
     public void clickLinkTransactionToNewAlertButton() {
         waits.waitForElementToBeClickableAndClick(linkTransactionToNewAlertButton);
@@ -128,14 +140,14 @@ public class TransactionDetailsPage extends CommonNetRevealPage<TransactionDetai
         searchButton.click();
     }
 
-    public void getFirstCaseName() {
-        String caseName = firstCaseName.getText();
-        String selectedCaseName = caseName.substring(7);
-        scenarioDataContainer.putValue("caseName", selectedCaseName);
+    public void getFirstCaseId() {
+        String caseId = firstCaseId.getText();
+        String selectedCaseId = caseId.substring(7);
+        scenarioDataContainer.putValue("caseId", selectedCaseId);
     }
 
     public void selectFirstCase() {
-        waits.waitForElementToBeClickableAndClick(firstCaseName);
+        waits.waitForElementToBeClickableAndClick(firstCaseId);
     }
 
     public void selectFirstAvailableAlert() {
@@ -143,10 +155,46 @@ public class TransactionDetailsPage extends CommonNetRevealPage<TransactionDetai
     }
 
     public void searchRememberedAlertDescriptionUsingSubsearcher() {
+        waits.waitForElementVisibility(alertDescriptionFilterCell);
         alertDescriptionFilterCell.clear();
-        waits.waitForElementToBeClickableAndClick(alertDescriptionFilterCell);
+        waits.waitForElementToBeClickable(alertDescriptionFilterCell);
+        alertDescriptionFilterCell.clear();
         alertDescriptionFilterCell.sendKeys(scenarioDataContainer.getValue("sampleText"));
         refreshButton.click();
         waits.waitForElementVisibility(firstEntityRow);
+    }
+
+    public void searchRememberedAlertIDUsingSubsearcher() {
+        waits.waitForElementToBeClickable(alertIdentifierFilterCell);
+        alertIdentifierFilterCell.clear();
+        waits.waitForElementToBeClickable(alertIdentifierFilterCell);
+        alertIdentifierFilterCell.sendKeys(scenarioDataContainer.getValue("alertId"));
+        if (!utils.isElementPresent(noRecordsFound)) {
+            waits.waitForElementVisibility(firstEntityRow);
+        }
+    }
+
+    public void searchRememberedCaseNameUsingSubsearcher() {
+        waits.waitForElementVisibility(caseNameFilterCell);
+        caseNameFilterCell.clear();
+        waits.waitForElementToBeClickable(caseNameFilterCell);
+        caseNameFilterCell.clear();
+        caseNameFilterCell.sendKeys(scenarioDataContainer.getValue("caseName"));
+        refreshButton.click();
+    }
+
+    public void searchRememberedCaseIdUsingSubsearcher() {
+        waits.waitForElementVisibility(caseIdFilterCell);
+        caseIdFilterCell.clear();
+        waits.waitForElementToBeClickable(caseIdFilterCell);
+        caseIdFilterCell.clear();
+        caseIdFilterCell.sendKeys(scenarioDataContainer.getValue("caseId"));
+        refreshButton.click();
+    }
+
+    public boolean isRememberedCaseIdPresent() {
+        String path = "//td[contains(@class,'CASE_IDENTIFIER')]/a[contains(text(),'"
+                + scenarioDataContainer.getValue("caseId") + "')]";
+        return utils.isElementPresent(By.xpath(path));
     }
 }

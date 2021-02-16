@@ -21,10 +21,13 @@ Feature: Permissions - 015 - Alert - Link Customer To New Alert
     And I link Customer to new Alert on Customer Details Page
     And I am getting Alert ID from main content on Alert Details Page
     And I navigate to "Subjects" tab on Alert Details Page
+    And I search remembered Customer Name using subsearcher in Customers tab on Alert Details Page
+    And I wait for end of the processing
     Then I assert that remembered Customer is present on Alert Details Page
     When I select remembered Customer on Alert Details Page
     And I navigate to "Alerts" tab on Customer Details Page
-    And I search remembered Alert in All Alerts tab on Customer Details Page
+    And I search remembered Alert ID using subsearcher on Customer Details Page
+    And I wait for end of the processing
     Then I assert that remembered alert description is present on Customer Details Page
 
     Examples:

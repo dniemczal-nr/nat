@@ -15,7 +15,7 @@ Feature: Permissions - 209 - Associated Party - Add Associated Information
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Associated Parties"
     And I search any Associated Party on Associated Parties Page
-    And I select the first available Associated Party on Associated Parties Page
+    And I select the first not locked Associated Party on Associated Parties Page
     And I navigate to "Associated Information" tab on Associated Party Details Page
     And I add Associated Information about Arrest Details on Associated Party Details Page
     Then I assert that correct Associated Information about Arrest Details is present on Associated Party Details Page

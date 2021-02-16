@@ -20,7 +20,7 @@ Feature: Permissions - 060 - Alert - Change relationship type of Customer to Ale
     And I navigate to "Subjects" tab on Alert Details Page
     And I navigate to "Customers" Tab in Subjects Tab on Alert Details Page
     And I link Customer To current Alert in Customers tab on Alert Details Page
-    And I search remembered Customer Name in Customers tab on Alert Details Page
+    And I search remembered Customer Name using subsearcher in Customers tab on Alert Details Page
     And I change relationship type on Alert Details Page
     Then I assert that remembered relationship type is present on Alert Details Page
 

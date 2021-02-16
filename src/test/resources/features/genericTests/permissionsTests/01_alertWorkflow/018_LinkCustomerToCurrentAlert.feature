@@ -20,11 +20,13 @@ Feature: Permissions - 018 - Alert - Link Customer To Current Alert
     And I am getting Alert ID from main content on Alert Details Page
     And I navigate to "Subjects" tab on Alert Details Page
     And I link Customer To current Alert in Customers tab on Alert Details Page
-    And I search remembered Customer Name in Customers tab on Alert Details Page
+    And I search remembered Customer Name using subsearcher in Customers tab on Alert Details Page
+    And I wait for end of the processing
     Then I assert that remembered Customer is present on Alert Details Page
     When I select remembered Customer on Alert Details Page
     And I navigate to "Alerts" tab on Customer Details Page
-    And I search remembered Alert in All Alerts tab on Customer Details Page
+    And I search remembered Alert ID using subsearcher on Customer Details Page
+    And I wait for end of the processing
     Then I assert that Alert with remembered id is present on Customer Details Page
 
     Examples:

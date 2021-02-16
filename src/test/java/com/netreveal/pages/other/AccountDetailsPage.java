@@ -73,8 +73,23 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
     @FindBy(xpath = "//input[contains(@title,'Description')]")
     private WebElement alertDescriptionFilterCell;
 
+    @FindBy(xpath = "//input[contains(@title,'Alert Identifier')]")
+    private WebElement alertIdFilterCell;
+
     @FindBy(xpath = "//img[contains(@alt,'Refresh')]")
     private WebElement refreshButton;
+
+    @FindBy(xpath = "//a[contains(@title,'Maximise')]")
+    private WebElement maximiseButton;
+
+    @FindBy(xpath = "//input[contains(@id,'AlertSubjectSearch_ID')]")
+    private WebElement searchAlertId;
+
+    @FindBy(xpath = "(//input[contains(@id,'SearchAlertCreatedBetween')])[1]")
+    private WebElement searchDataFrom;
+
+    @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'SubjectAccountCases')]")
+    private WebElement caseSection;
 
     public void navigateToTab(String tab) {
         String path = "//a[contains(@id,'tab')][contains(text(),'" + tab + "')]";
@@ -162,49 +177,30 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
     }
 
     public boolean isRememberedCaseNamePresent() {
-        String caseName = scenarioDataContainer.getValue("caseName");
-        System.out.println(caseName);
-        String nextPage = "//a[@title='Go To Next Page']";
-        boolean isNextPagePresent = utils.isElementPresent(By.xpath(nextPage));
-        boolean nextPageTrigger = false;
-
-        if (isNextPagePresent) {
-            while (isNextPagePresent) {
-                if (nextPageTrigger) {
-                    driver.findElement(By.xpath(nextPage)).click();
-                    isNextPagePresent = utils.isElementPresent(By.xpath(nextPage));
-                    waits.waitForElementInvisibility(By.xpath(nextPage));
-                }
-                nextPageTrigger = true;
-                if (caseName.length() > 25) {
-                    String displayedCaseName = caseName.substring(0, 25);
-                    String path = "//td[contains(@class,'Case_Name')]/a[contains(text(),'"
-                            + displayedCaseName + "')]";
-                    System.out.println(path);
-                    if (utils.isElementPresent(By.xpath(path))) {
-                        return true;
-                    }
-                } else {
-                    String path = "//td[contains(@class,'Case_Name')]/a[contains(text(),'" + caseName + "')]";
-                    System.out.println(path);
-                    if (utils.isElementPresent(By.xpath(path))) {
-                        return true;
-                    }
-                }
-            }
-            return false;
-        } else {
+        int i = 2;
+        Boolean found = false;
+        while (!found) {
+            waits.waitForElementVisibility(caseSection);
+            String caseName = scenarioDataContainer.getValue("caseName");
             if (caseName.length() > 25) {
-                String displayedCaseName = caseName.substring(0, 25);
-                String path = "//td[contains(@class,'Case_Name')]/a[contains(text(),'" + displayedCaseName + "')]";
-                System.out.println(path);
-                return utils.isElementPresent(By.xpath(path));
-            } else {
-                String path = "//td[contains(@class,'Case_Name')]//span[contains(text(),'" + caseName + "')]";
-                System.out.println(path);
-                return utils.isElementPresent(By.xpath(path));
+                caseName = scenarioDataContainer.getValue("caseName").substring(0,25);
             }
+            String nextPagePath = "//a[contains(@title,'Go To Page')][contains(text(),'" + i + "')]";
+            String path = "//td[contains(@class,'Case_Name')]/a[contains(text(),'" + caseName + "')]";
+            waits.waitForElementVisibility(caseSection);
+            found = utils.isElementPresent(By.xpath(path));
+            if (found) {
+                break;
+            } else if (utils.isElementPresent(By.xpath(nextPagePath))) {
+                waits.waitForElementToBeClickableAndClick(By.xpath(nextPagePath));
+                String currentPagePath = "//span[contains(@class,'currentPageNumber')][contains(text(),'" + i + "')]";
+                waits.waitForElementVisibility(By.xpath(currentPagePath));
+            } else {
+                break;
+            }
+            i++;
         }
+        return found;
     }
 
     public void clickContinue() {
@@ -233,10 +229,31 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
     }
 
     public void searchRememberedAlertDescriptionUsingSubsearcher() {
+        waits.waitForElementVisibility(alertDescriptionFilterCell);
+        waits.waitForElementToBeClickable(alertDescriptionFilterCell);
         alertDescriptionFilterCell.clear();
-        waits.waitForElementToBeClickableAndClick(alertDescriptionFilterCell);
         alertDescriptionFilterCell.sendKeys(scenarioDataContainer.getValue("sampleText"));
         refreshButton.click();
         waits.waitForElementVisibility(firstEntityRow);
+    }
+
+    public void searchRememberedAlertIdUsingSubsearcher() {
+        waits.waitForElementVisibility(alertIdFilterCell);
+        waits.waitForElementToBeClickable(alertIdFilterCell);
+        alertIdFilterCell.clear();
+        alertIdFilterCell.sendKeys(scenarioDataContainer.getValue("alertId"));
+        refreshButton.click();
+    }
+
+    public void searchForRememberedAlert() {
+        if (utils.isElementPresent(maximiseButton)) {
+            waits.waitForElementToBeClickableAndClick(maximiseButton);
+        }
+        waits.waitForElementVisibility(searchAlertId);
+        searchAlertId.clear();
+        searchAlertId.sendKeys(scenarioDataContainer.getValue("alertId"));
+        searchDataFrom.clear();
+        searchDataFrom.sendKeys("01/05/2009");
+        searchButton.click();
     }
 }

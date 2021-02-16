@@ -59,7 +59,7 @@ public class AccountsPage extends CommonNetRevealPage<AccountsPage> {
     private WebElement caseIdField;
 
     @FindBy(xpath = "(//td[contains(@class,'SELECT_CASE')]/a)[1]")
-    private WebElement firstCaseName;
+    private WebElement firstCaseId;
 
     @FindBy(xpath = "//a[contains(@id,'Attributes')]/img[contains(@src,'minus')]")
     private WebElement otherAccountAttributesMinusSign;
@@ -176,14 +176,14 @@ public class AccountsPage extends CommonNetRevealPage<AccountsPage> {
         searchButton.click();
     }
 
-    public void getFirstCaseName() {
-        String caseName = firstCaseName.getText();
-        String selectedCaseName = caseName.substring(7);
-        scenarioDataContainer.putValue("caseName", selectedCaseName);
+    public void getFirstCaseId() {
+        String caseId = firstCaseId.getText();
+        String selectedCaseId = caseId.substring(7);
+        scenarioDataContainer.putValue("caseId", selectedCaseId);
     }
 
     public void selectFirstCase() {
-        waits.waitForElementToBeClickableAndClick(firstCaseName);
+        waits.waitForElementToBeClickableAndClick(firstCaseId);
     }
 
     public void maximiseOtherAccountAttributesSection() {

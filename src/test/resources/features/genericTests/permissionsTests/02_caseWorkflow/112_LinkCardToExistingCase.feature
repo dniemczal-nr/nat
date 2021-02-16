@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
+@NetRevealGenericPermissionsCase2
 @GEN_112_LinkCardToExistingCase
 
 Feature: Permissions - 112 - Case - Link Card To Existing Case
@@ -17,11 +18,11 @@ Feature: Permissions - 112 - Case - Link Card To Existing Case
     And I get first available Card Number on Cards Page
     And I access first available Card on Cards Page
     And I link Card to existing Case on Card Details Page
+    And I get Case Name on Case Details Page
     And I navigate to "Entities" tab on Case Details Page
     And I navigate to "Cards" Tab in Entities Tab on Case Details Page
     Then I assert that Card is linked to Case in Cards Tab on Case Details Page
     When I select remembered Card on Case Details Page
-    And I navigate to "Summary" tab on Card Details Page
     Then I assert that Case with remembered Name is present on Card Details Page
 
     Examples:

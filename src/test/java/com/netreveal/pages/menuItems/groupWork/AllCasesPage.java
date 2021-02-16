@@ -124,6 +124,9 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     @FindBy(xpath = "//a[contains(@id,'back')]")
     private WebElement backButton;
 
+    @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'MinorGroups')]")
+    private WebElement minorGroupsSection;
+
     public void openSupplementaryAttributesSection() {
         supplementaryAttributesLabel.click();
     }
@@ -221,10 +224,27 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     }
 
     public boolean isNewMinorGroupLinked() {
-        String path = "//td[contains(@class,'CaseEntities')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("sampleText") + "')]";
-        waits.waitForElementVisibility(minorGroupNameColumn);
-        return utils.isElementPresent(By.xpath(path));
+        int i = 2;
+        Boolean found = false;
+        while (!found) {
+            waits.waitForElementVisibility(minorGroupsSection);
+            String nextPagePath = "//a[contains(@onclick,'GotoPage')][contains(text(),'" + i + "')]";
+            String path = "//td[contains(@class,'CaseEntities')]/a[contains(text(),'"
+                    + scenarioDataContainer.getValue("sampleText") + "')]";
+            waits.waitForElementVisibility(minorGroupNameColumn);
+            found = utils.isElementPresent(By.xpath(path));
+            if (found) {
+                break;
+            } else if (utils.isElementPresent(By.xpath(nextPagePath))) {
+                waits.waitForElementToBeClickableAndClick(By.xpath(nextPagePath));
+                String currentPagePath = "//span[contains(@class,'currentPageNumber')][contains(text(),'" + i + "')]";
+                waits.waitForElementVisibility(By.xpath(currentPagePath));
+            } else {
+                break;
+            }
+            i++;
+        }
+        return found;
     }
 
     public void clickLinkCaseToExistingMinorGroupButton() {

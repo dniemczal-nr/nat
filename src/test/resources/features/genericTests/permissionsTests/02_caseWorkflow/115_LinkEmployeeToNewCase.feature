@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
+@NetRevealGenericPermissionsCase2
 @GEN_115_LinkAnEmployeeToNewCase
 
 Feature:  Permissions - 115 - Case - Link An Employee to New Case

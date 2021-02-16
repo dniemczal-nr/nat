@@ -17,6 +17,7 @@ Feature: Permissions - 034 - Alert - Link Transaction(s) To Current Alert
     And I open menu item: "Group Work->All Alerts"
     And I am searching for all alerts on All Alerts Page
     And I select the first not locked alert on All Alerts Page
+    And I navigate to "Alert Management" tab on Alert Details Page
     And I am getting Alert ID from main content on Alert Details Page
     And I am on Main Menu
     And I open menu item: "Back Office->Transactions"
@@ -30,6 +31,9 @@ Feature: Permissions - 034 - Alert - Link Transaction(s) To Current Alert
     Then I assert that remembered Transaction is present on Alert Details Page
     When I select remembered Transaction on Alert Details Page
     And I navigate to "Alerts" tab on Card Details Page
+    And I clear all filters on interactive section
+    And I search remembered Alert ID using subsearcher on Transaction Details Page
+    And I wait for end of the processing
     Then I assert that Alert with remembered id is present on Transaction Details Page
 
     Examples:

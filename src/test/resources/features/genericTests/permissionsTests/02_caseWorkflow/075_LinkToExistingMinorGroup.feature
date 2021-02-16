@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
+@NetRevealGenericPermissionsCase1
 @GEN_075_LinkCaseToExistingMinorGroup
 
 Feature:  Permissions - 075 - Case - Link to a Existing Minor Group

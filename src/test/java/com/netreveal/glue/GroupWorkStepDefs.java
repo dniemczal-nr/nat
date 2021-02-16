@@ -826,7 +826,7 @@ public class GroupWorkStepDefs {
     public void iLinkTransactionToCurrentAlertInTransactionsTabOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.clickLinkAnotherTransactionToAlertButton();
-        alertDetailsManualPage.fillSearchCardholderNameField("%T%");
+        alertDetailsManualPage.fillSearchCardholderNameField("TXN%");
         alertDetailsManualPage.clickSearch();
         alertDetailsManualPage.chooseFirstCheckbox();
         alertDetailsManualPage.getFirstTransactionId();
@@ -1316,15 +1316,33 @@ public class GroupWorkStepDefs {
         minorGroupDetailsPage.linkCaseIfThereIsNoCaseLinked();
     }
 
-    @When("I search remembered Customer Name in Customers tab on Alert Details Page")
-    public void iSearchRememberedCustomerNameInCustomersTabOnAlertDetailsPage() {
+    @When("I search remembered Customer Name using subsearcher in Customers tab on Alert Details Page")
+    public void iSearchRememberedCustomerNameUsingSubsearcherInCustomersTabOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.searchRememberedCustomerNameInCustomersTab();
+        alertDetailsManualPage.searchRememberedCustomerNameUsingSubsearcher();
     }
 
-    @When("I search remembered Associated Party Name using subsearcher on on Alert Details Page")
-    public void iSearchRememberedAssociatedPartyNameUsingSubsearcherOnOnAlertDetailsPage() {
+    @When("I search remembered Associated Party Name using subsearcher in Associated Party tab on Alert Details Page")
+    public void iSearchRememberedAssociatedPartyNameUsingSubsearcherInAssociatedPartyTabOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.searchRememberedAssociatedPartyNameUsingSubsearcher();
+    }
+
+    @When("I search remembered Transaction ID using subsearcher in Transactions tab on Alert Details Page")
+    public void iSearchRememberedTransactionIdUsingSubsearcherInTransactionsTabOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.searchRememberedTransactionIdUsingSubsearcher();
+    }
+
+    @When("I search remembered Account ID using subsearcher in Account tab on Alert Details Page")
+    public void iSearchRememberedAccountIdUsingSubsearcherInAccountTabOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.searchRememberedAccountIdUsingSubsearcher();
+    }
+
+    @When("I unlink remembered Transaction on Alert Details Page")
+    public void iUnlinkRememberedTransactionOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.unlinkRememberedTransaction();
     }
 }

@@ -363,8 +363,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@id,'NewTask')]")
     private WebElement addTaskButton;
 
-    @FindBy(xpath = "//input[contains(@id,'CustomerName_filterCell')]")
+    @FindBy(xpath = "//input[contains(@title,'Name')]")
     private WebElement customerNameFilterCell;
+
+    @FindBy(xpath = "//input[contains(@title,'ID')]")
+    private WebElement customerIdFilterCell;
 
     @FindBy(xpath = "//a[contains(@id,'OtherEmployeeAttributes')]/img[contains(@src,'plus')]")
     private WebElement otherEmployeeAttributesSectionPlusIcon;
@@ -380,6 +383,15 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     @FindBy(xpath = "//input[contains(@title,'Name')]")
     private WebElement associatedPartyNameFilterCell;
+
+    @FindBy(xpath = "//input[contains(@title,'Transaction ID')]")
+    private WebElement transactionIdFilterCell;
+
+    @FindBy(xpath = "//input[contains(@title,'Account ID')]")
+    private WebElement accountIdFilterCell;
+
+    @FindBy(xpath = "//td[contains(text(),'No records found')]")
+    private WebElement noRecordsFound;
 
     private String succesLabelCorrect = "CFG-20009 - Workflow action completed.";
 
@@ -584,6 +596,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             tabName = "Summary";
         }
         String path = "//a[contains(@id,'AssembleViewAlertInformation')]/span[contains(@id,'" + tabName + "')]";
+        if (tabName.equals("Alert Management")) {
+            path = "//a[contains(@id,'AlertManagement')][contains(text(),'Alert Management')]";
+        }
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
@@ -700,7 +715,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementVisibility(newAssociatedPartyHeader);
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
         associatedPartyLastNameField.sendKeys(uniqueText);
-        scenarioDataContainer.putValue("sampleText", uniqueText);
+        scenarioDataContainer.putValue("associatedPartyName", uniqueText);
     }
 
     public void clickSubmit() {
@@ -709,7 +724,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public boolean isAssociatedPartyContainsDataEnteredDuringCreating() {
         String path = "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("sampleText") + "')]";
+                + scenarioDataContainer.getValue("associatedPartyName") + "')]";
         waits.waitForElementVisibility(endOfAssoPartyTable);
         return utils.isElementPresent(By.xpath(path));
     }
@@ -1524,12 +1539,16 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         }
     }
 
-    public void searchRememberedCustomerNameInCustomersTab() {
-        waits.waitForElementVisibility(customerNameFilterCell);
+    public void searchRememberedCustomerNameUsingSubsearcher() {
+        waits.waitForElementToBeClickable(customerIdFilterCell);
+        customerIdFilterCell.clear();
         waits.waitForElementToBeClickable(customerNameFilterCell);
-        customerNameFilterCell.click();
         customerNameFilterCell.clear();
+        waits.waitForElementToBeClickable(customerNameFilterCell);
         customerNameFilterCell.sendKeys(scenarioDataContainer.getValue("customerName"));
+        if (!utils.isElementPresent(noRecordsFound)) {
+            waits.waitForElementVisibility(firstEntityRow);
+        }
     }
 
     public void openOtherEmployeeAttributesSection() {
@@ -1546,10 +1565,35 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void searchRememberedAssociatedPartyNameUsingSubsearcher() {
         waits.waitForElementVisibility(associatedPartyNameFilterCell);
+        associatedPartyNameFilterCell.clear();
+        refreshButton.click();
         waits.waitForElementToBeClickable(associatedPartyNameFilterCell);
         associatedPartyNameFilterCell.clear();
-        associatedPartyNameFilterCell.sendKeys(scenarioDataContainer.getValue("sampleText"));
+        associatedPartyNameFilterCell.sendKeys(scenarioDataContainer.getValue("associatedPartyName"));
+        refreshButton.click();
+    }
+
+    public void searchRememberedTransactionIdUsingSubsearcher() {
+        waits.waitForElementVisibility(transactionIdFilterCell);
+        waits.waitForElementToBeClickable(transactionIdFilterCell);
+        transactionIdFilterCell.clear();
+        transactionIdFilterCell.sendKeys(scenarioDataContainer.getValue("transactionId"));
         refreshButton.click();
         waits.waitForElementVisibility(firstEntityRow);
+    }
+
+    public void searchRememberedAccountIdUsingSubsearcher() {
+        waits.waitForElementVisibility(accountIdFilterCell);
+        waits.waitForElementToBeClickable(accountIdFilterCell);
+        accountIdFilterCell.clear();
+        accountIdFilterCell.sendKeys(scenarioDataContainer.getValue("accountId"));
+        refreshButton.click();
+        waits.waitForElementVisibility(firstEntityRow);
+    }
+
+    public void unlinkRememberedTransaction() {
+        String path = "//tr[contains(@id,'" + scenarioDataContainer.getValue("transactionId")
+                + "')]/td[contains(@class,'UNLINK')]/a";
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 }
