@@ -235,7 +235,6 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
         String caseId = firstCaseId.getText();
         String selectedCaseId = caseId.substring(7);
         scenarioDataContainer.putValue("caseId", selectedCaseId);
-        System.out.println("RRR caseId:" + scenarioDataContainer.getValue("caseId") + ".");
     }
 
     public void selectFirstCase() {

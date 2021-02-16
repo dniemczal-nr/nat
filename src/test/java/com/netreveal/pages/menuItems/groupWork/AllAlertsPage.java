@@ -175,6 +175,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//span[contains(@class,'MessageBody')]/textarea[contains(@name,'MESSAGE_BODY')]")
     private WebElement messageBodyField;
 
+    @FindBy(xpath = "//div[contains(@class,'warning')][contains(text(),'has been locked')]")
+    private WebElement lockWarning;
+
     public void clickSearch() {
         if (utils.isElementPresent(searchButton)) {
             searchButton.click();
@@ -449,16 +452,23 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void openFirstNotLockedAlert() {
+        Boolean found = false;
         By firstAlert = By.xpath("(//td[contains(concat(' ',normalize-space(@class),' '),"
                 + "'ALERT_IDENTIFIER')]/a)[1]");
         By firstNotLockedAlert = By.xpath("(//table[contains(@id, 'AlertsSearchResults')]//tbody//tr[not(child::td"
                 + "/child::img)]//td[contains(concat(' ',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]");
-
-        waits.waitForElementToBeClickable(firstAlert);
-        while (!utils.isElementPresent(firstNotLockedAlert)) {
-            waits.waitForElementToBeClickableAndClick(nextResultPage);
+        while (!found) {
+            waits.waitForElementToBeClickable(firstAlert);
+            while (!utils.isElementPresent(firstNotLockedAlert)) {
+                waits.waitForElementToBeClickableAndClick(nextResultPage);
+            }
+            waits.waitForElementToBeClickableAndClick(firstNotLockedAlert);
+            if (utils.isElementPresent(lockWarning)) {
+                waits.waitForElementToBeClickableAndClick(backButton);
+            } else {
+                found = true;
+            }
         }
-        waits.waitForElementToBeClickableAndClick(firstNotLockedAlert);
     }
 
     public void selectType(String type) {
