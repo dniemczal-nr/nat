@@ -756,10 +756,15 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         scenarioDataContainer.putValue("firstAlertId", firstAlertId);
     }
 
-    public boolean isCorrectTaskLinked() {
+    private void iWaitHereForSeconds(String time) throws InterruptedException {
+        Thread.sleep(1000 * Integer.parseInt(time));
+    }
+
+    public boolean isCorrectTaskLinked() throws InterruptedException {
         int i = 2;
         Boolean found = false;
         while (!found) {
+            iWaitHereForSeconds("2");
             String nextPagePath = "//a[contains(@onclick,'GotoPage')][contains(text(),'" + i + "')]";
             String path = "//td[contains(@class,'Task')]/a[contains(text(),'"
                     + scenarioDataContainer.getValue("sampleText") + "')]";

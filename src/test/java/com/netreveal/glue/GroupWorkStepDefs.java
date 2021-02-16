@@ -650,7 +650,7 @@ public class GroupWorkStepDefs {
     }
 
     @Then("^I assert that selected Task is linked on Alert Details Page$")
-    public void iAssertThatSelectedTaskIsLinkedOnAlertDetailsPage() {
+    public void iAssertThatSelectedTaskIsLinkedOnAlertDetailsPage() throws InterruptedException {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isThereSuccessLabel()).isTrue();
         assertThat(alertDetailsManualPage.isCorrectTaskLinked()).isTrue();
