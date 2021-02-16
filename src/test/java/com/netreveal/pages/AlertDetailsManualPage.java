@@ -765,10 +765,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         Boolean found = false;
         while (!found) {
             iWaitHereForSeconds("2");
-            String nextPagePath = "//a[contains(@onclick,'GotoPage')][contains(text(),'" + i + "')]";
             String path = "//td[contains(@class,'Task')]/a[contains(text(),'"
                     + scenarioDataContainer.getValue("sampleText") + "')]";
             System.out.println("RRR path:" + path);
+            String nextPagePath = "//a[contains(@onclick,'GotoPage')][contains(text(),'" + i + "')]";
             waits.waitForElementVisibility(tasksSection);
             found = utils.isElementPresent(By.xpath(path));
             if (found) {
