@@ -826,7 +826,7 @@ public class GroupWorkStepDefs {
     public void iLinkTransactionToCurrentAlertInTransactionsTabOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.clickLinkAnotherTransactionToAlertButton();
-        alertDetailsManualPage.fillSearchCardholderNameField("%T%");
+        alertDetailsManualPage.fillSearchCardholderNameField("TXN%");
         alertDetailsManualPage.clickSearch();
         alertDetailsManualPage.chooseFirstCheckbox();
         alertDetailsManualPage.getFirstTransactionId();
@@ -1344,5 +1344,29 @@ public class GroupWorkStepDefs {
     public void iUnlinkRememberedTransactionOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.unlinkRememberedTransaction();
+    }
+
+    @When("I select first not locked Minor Group on All Minor Groups Page")
+    public void iSelectFirstNotLockedMinorGroupOnAllMinorGroupsPage() {
+        allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
+        allMinorGroupsPage.selectFirstNotLockedMinorGroup();
+    }
+
+    @When("I select first not locked Minor Group checkbox on All Minor Groups Page")
+    public void iSelectFirstNotLockedMinorGroupCheckboxOnAllMinorGroupsPage() {
+        allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
+        allMinorGroupsPage.selectFirstNotLockedMinorGroupCheckbox();
+    }
+
+    @When("I click Assign icon \\(Mass Action) on All Minor Groups Page")
+    public void iClickAssignIconMassActionOnAllMinorGroupsPage() {
+        allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
+        allMinorGroupsPage.chooseAssignIcon();
+    }
+
+    @When("I count how many records are displaying on Alert Details Page")
+    public void iCountHowManyRecordsAreDisplayingOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.countHowManyRecordsAreDisplaying();
     }
 }
