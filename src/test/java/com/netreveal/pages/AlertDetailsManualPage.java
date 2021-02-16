@@ -393,6 +393,18 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//td[contains(text(),'No records found')]")
     private WebElement noRecordsFound;
 
+    @FindBy(xpath = "//div[contains(@id,'AlertInformation')]/div[contains(@class,'collapsibleButtons')]")
+    private WebElement collapsibleButtons;
+
+    @FindBy(xpath = "//a[contains(@title,'Select View')]/img")
+    private WebElement selectTransactionViewArrow;
+
+    @FindBy(xpath = "//a[contains(@title,'Select Transactions')]/span")
+    private WebElement standardTransactionOption;
+
+    @FindBy(xpath = "//a[contains(@title,'Correspondent Banking Transactions')]/span")
+    private WebElement cbTransactionOption;
+
     private String succesLabelCorrect = "CFG-20009 - Workflow action completed.";
 
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
@@ -590,6 +602,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void navigateToTab(String tabName) {
+        new Actions(driver).pause(2000)
+                .moveToElement(collapsibleButtons)
+                .click()
+                .build()
+                .perform();
         if (tabName.equals("Task") || tabName.equals("Tasks")) {
             tabName = "Work10";
         } else if (tabName.equals("Alert Details")) {
@@ -1575,6 +1592,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void searchRememberedTransactionIdUsingSubsearcher() {
         waits.waitForElementVisibility(transactionIdFilterCell);
+        transactionIdFilterCell.clear();
         waits.waitForElementToBeClickable(transactionIdFilterCell);
         transactionIdFilterCell.clear();
         transactionIdFilterCell.sendKeys(scenarioDataContainer.getValue("transactionId"));
@@ -1595,5 +1613,22 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         String path = "//tr[contains(@id,'" + scenarioDataContainer.getValue("transactionId")
                 + "')]/td[contains(@class,'UNLINK')]/a";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+
+    public void countHowManyRecordsAreDisplaying() {
+        int counter = 0;
+        String path = "//div[contains(@id,'EntityAlertTransactions')]//tr/td[contains(@class,'SOURCE_TXN_NUM')]"
+                + "/a[contains(text(),'')]";
+        counter = driver.findElements(By.xpath(path)).size();
+        System.out.println("RRR count:" + counter);
+    }
+
+    public void makeSureThatTransactionViewIsSetTo(String view) {
+        waits.waitForElementToBeClickableAndClick(selectTransactionViewArrow);
+        if (view.equals("Transactions")) {
+            waits.waitForElementToBeClickableAndClick(standardTransactionOption);
+        } else if (view.equals("CB Transactions")) {
+            waits.waitForElementToBeClickableAndClick(cbTransactionOption);
+        }
     }
 }

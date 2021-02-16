@@ -826,6 +826,7 @@ public class GroupWorkStepDefs {
     public void iLinkTransactionToCurrentAlertInTransactionsTabOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.clickLinkAnotherTransactionToAlertButton();
+        alertDetailsManualPage.makeSureThatTransactionViewIsSetTo("Transactions");
         alertDetailsManualPage.fillSearchCardholderNameField("TXN%");
         alertDetailsManualPage.clickSearch();
         alertDetailsManualPage.chooseFirstCheckbox();
