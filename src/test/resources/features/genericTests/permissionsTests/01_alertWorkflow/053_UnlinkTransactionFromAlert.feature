@@ -22,7 +22,9 @@ Feature: Permissions - 053 - Alert - Unlink Transaction from Alert
     And I link Transaction To current Alert in Transactions tab on Alert Details Page
     And I navigate to "Entities" tab on Alert Details Page
     And I navigate to "Transactions" Tab in Entities Tab on Alert Details Page
-    And I unlink remembered Transaction on Alert Details Page
+    And I wait for end of the processing
+    And I search remembered Transaction ID using subsearcher in Transactions tab on Alert Details Page
+    And I unlink first available record on Alert Details Page
     And I wait for end of the processing
     Then I assert that remembered Transaction is not present in Transactions Tab on Alert Details Page
 
