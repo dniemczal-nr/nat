@@ -1758,4 +1758,10 @@ public class BackOfficeStepDefs {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
         associatedPartyDetailsPage.selectTheFirstNotLockedAssociatedParty();
     }
+
+    @When("I select the first not locked Customer on Customers Page")
+    public void iSelectTheFirstNotLockedCustomerOnCustomersPage() {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.selectTheFirstNotLockedCustomer();
+    }
 }

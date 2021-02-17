@@ -43,7 +43,7 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     private WebElement scoreField;
 
     @FindBy(xpath = "//a[contains(@id,'back')]/img")
-    private WebElement goBackButton;
+    private WebElement backButton;
 
     @FindBy(xpath = "(//td[contains(@class,'check')]/input[contains(@type,'checkbox')])[1]")
     private WebElement firstIndividualCheckbox;
@@ -123,6 +123,15 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     @FindBy(xpath = "//table[contains(@id,'CustomersMatching')]")
     private WebElement matchingCustomersTable;
 
+    @FindBy(xpath = "//div[contains(text(), 'locked')]")
+    private WebElement lockedWarning;
+
+    @FindBy(xpath = "//a[contains(@id,'interactiveListTable_next')]")
+    private WebElement nextButton;
+
+    @FindBy(xpath = "//div[contains(@id,'interactiveListTable')]/a[contains(@id,'previous')]")
+    private WebElement endOfInteractiveTable;
+
     public void findCustomerById(String customerId) {
         waits.waitForElementVisibility(customerIdField);
         customerIdField.clear();
@@ -148,7 +157,7 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         waits.waitForElementToBeClickableAndClick(continueButton);
         scoreField.sendKeys("5");
         waits.waitForElementToBeClickableAndClick(saveButton);
-        waits.waitForElementToBeClickableAndClick(goBackButton);
+        waits.waitForElementToBeClickableAndClick(backButton);
     }
 
     public void chooseFirstAlertCheckBox() {
@@ -323,6 +332,38 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         waits.waitForElementVisibility(matchingCustomersTable);
         if (!utils.isElementPresent(riskSourceSortingAscending)) {
             waits.waitForElementToBeClickableAndClick(riskSourceSorting);
+        }
+    }
+
+    public int countDisplayedRows() {
+        int counter = 0;
+        String path = "//div[contains(@id,'CustomersMatching_interactiveListTable')]//tr"
+                + "/td[contains(@class,'CUSTOMER_NAME')]/a[contains(text(),'')]";
+        counter = driver.findElements(By.xpath(path)).size();
+        return counter;
+    }
+
+    public void selectTheFirstNotLockedCustomer() {
+        boolean found = false;
+        waits.waitForElementVisibility(endOfInteractiveTable);
+        int amountOfRows = countDisplayedRows();
+        while (!found) {
+            waits.waitForElementVisibility(endOfInteractiveTable);
+            for (int i = 1; i < amountOfRows; i++) {
+                By customer = By.xpath("(//td[contains(concat(' ',normalize-space(@class),' '),"
+                        + "'CUSTOMER_NAME')]/a)[" + i + "]");
+                waits.waitForElementToBeClickableAndClick(customer);
+                if (utils.isElementPresent(lockedWarning)) {
+                    backButton.click();
+                    if (i == 20 && utils.isElementPresent(nextButton)) {
+                        nextButton.click();
+                        amountOfRows = countDisplayedRows();
+                    }
+                } else {
+                    found = true;
+                    break;
+                }
+            }
         }
     }
 }
