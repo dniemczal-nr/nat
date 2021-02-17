@@ -15,7 +15,7 @@ Feature: Permissions - 198 - Customer - Link To Another Customer
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
     And I am searching for all customers
-    And I select the first available Customer on Customers Page
+    And I select the first not locked Customer on Customers Page
     And I navigate to "Subject" tab on Customer Details Page
     And I link another "Personal" Customer on Customer Details Page
     Then I assert that selected Customer is linked to Customer on Customer Details Page

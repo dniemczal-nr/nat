@@ -15,7 +15,7 @@ Feature: Permissions - 191 - Customer - Copy Associated Information
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
     And I am searching for all customers
-    And I select the first available Customer on Customers Page
+    And I select the first not locked Customer on Customers Page
     And I access Associated Information tab on Customer Details Page
     And I add Associated Information about Arrest Details if there is no added on Customer Details Page
     And I count number of Arrest Details Associated Information on Customer Details Page

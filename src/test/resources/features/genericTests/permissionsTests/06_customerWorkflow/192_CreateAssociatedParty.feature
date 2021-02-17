@@ -15,7 +15,7 @@ Feature: Permissions - 192 - Customer - Create Associated Party
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
     And I am searching for all customers
-    And I select the first available Customer on Customers Page
+    And I select the first not locked Customer on Customers Page
     And I navigate to "Subject" tab on Customer Details Page
     And I navigate to "Associated Parties" tab in Subject tab on Customer Details Page
     And I create new Personal Associated Party in Subject tab on Customer Details Page
