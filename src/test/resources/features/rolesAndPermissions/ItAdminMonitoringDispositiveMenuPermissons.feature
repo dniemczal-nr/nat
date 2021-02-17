@@ -20,7 +20,6 @@ Feature: NetReveal User Roles Access test - IT admin monitoring/dispositive
     And I am on Main Menu
     And I assert that menu items are:
       | menuItem                                                   | status  |
-      | My Work->My Notifications->Deleted Items                   | visible |
       | Group Work->All Screening Batches                          | visible |
       | Administration->Connectivity->Dynamic DataSources          | visible |
       | Administration->Connectivity->DataSource Parameters        | visible |
