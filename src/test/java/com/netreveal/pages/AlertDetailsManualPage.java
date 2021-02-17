@@ -7,6 +7,7 @@ import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 
 import java.io.File;
+import java.util.concurrent.TimeUnit;
 
 public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManualPage> {
 
@@ -756,15 +757,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         scenarioDataContainer.putValue("firstAlertId", firstAlertId);
     }
 
-    private void iWaitHereForSeconds(String time) throws InterruptedException {
-        Thread.sleep(1000 * Integer.parseInt(time));
-    }
-
     public boolean isCorrectTaskLinked() throws InterruptedException {
         int i = 2;
         Boolean found = false;
         while (!found) {
-            iWaitHereForSeconds("2");
+            TimeUnit.SECONDS.sleep(2);
             String path = "//td[contains(@class,'Task')]/a[contains(text(),'"
                     + scenarioDataContainer.getValue("sampleText") + "')]";
             System.out.println("RRR path:" + path);
