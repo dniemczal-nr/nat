@@ -9,7 +9,7 @@
 @GoldenGoal
 @TestCaseId:TESTAUTOAI-436
 @AXAGC-1104
-@AXAGC-1566
+@AXAGC-1574
 
 Feature: As a CDD Investigator I want to perform Ready for Review for CDD/ODD Cases as part of investigation from All Cases
 
