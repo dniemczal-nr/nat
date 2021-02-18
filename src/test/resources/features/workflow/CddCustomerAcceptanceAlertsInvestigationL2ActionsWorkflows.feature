@@ -10,7 +10,8 @@
 @TestCaseId:TESTAUTOAI-435
 @AXAGC-1109
 @AXAGC-1415
-
+@AXAGC-1566
+  
 Feature: As a CDD Supervisor L2 I want to perform Actions for CDD Cases as part of investigation from All Cases
 
   Background:
