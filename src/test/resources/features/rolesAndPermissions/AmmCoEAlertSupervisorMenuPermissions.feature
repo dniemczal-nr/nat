@@ -10,6 +10,7 @@
 @UserRolesAccess
 @AmmAlertSupervisor
 @AXAGC-991
+@AXAGC-1582
 
 Feature: NetReveal User Roles Access test - AMM Alert Supervisor
 
