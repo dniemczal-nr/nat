@@ -25,7 +25,6 @@ Feature: As a CDD Investigator I want to perform Ready for Review for CDD/ODD Ca
     And I assert that status of the alert is "Under Investigation" on CDD Alert Details page
     When I click on "Send for Review" action button on CDD Alert Details page
     Then I assert that workflow action is completed successfully on CDD Alert Details page
-    And I search and select user "Cdd Supervisor_AT" on Assign Alert workflow
     And I assert that status of the alert is "Ready for review" on CDD Alert Details page
     And I log out
     When I log into NetReveal as "test_cdd_entity_alert_supervisor"
@@ -103,7 +102,7 @@ Feature: As a CDD Investigator I want to perform Ready for Review for CDD/ODD Ca
     Then I assert that the screen ID of the page contains: "CDD__iCddCaseDetails_v41"
     And I assert that status of the case is "Ready for review" on CDD Case Details page
     When I click on Audit button on CDD Case Details page
-    Then I assert that the screen ID of the page contains: "EIM_Alert_AuditLog"
+    Then I assert that the screen ID of the page contains: "EIM_Case_AuditLog"
     When I provide and submit a search criteria on Alert Audit Log page:
       | field                  | value      |
       | Performed Between From | 01/01/2000 |
@@ -144,7 +143,7 @@ Feature: As a CDD Investigator I want to perform Ready for Review for CDD/ODD Ca
     Then I assert that the screen ID of the page contains: "CDD__iCddCaseDetails_v41"
     And I assert that status of the case is "Ready for review" on CDD Case Details page
     When I click on Audit button on CDD Case Details page
-    Then I assert that the screen ID of the page contains: "EIM_Alert_AuditLog"
+    Then I assert that the screen ID of the page contains: "EIM_Case_AuditLog"
     When I provide and submit a search criteria on Alert Audit Log page:
       | field                  | value      |
       | Performed Between From | 01/01/2000 |

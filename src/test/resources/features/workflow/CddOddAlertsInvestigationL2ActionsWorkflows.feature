@@ -91,7 +91,7 @@ Feature: As a CDD Supervisor L2 I want to perform Actions for ODD Cases as part 
     Then I assert that the screen ID of the page contains: "CDD__iCddTlCaseDetails"
     And I assert that status of the case is "Final Review" on CDD Case Details page
     When I click on Audit button on CDD Case Details page
-    Then I assert that the screen ID of the page contains: "EIM_Alert_AuditLog"
+    Then I assert that the screen ID of the page contains: "EIM_Case_AuditLog"
     When I provide and submit a search criteria on Case Audit Log page:
       | field                  | value      |
       | Performed Between From | 01/01/2000 |

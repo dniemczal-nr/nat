@@ -336,43 +336,43 @@ Feature: As a Local Entity Supervisor I want to perform actions for CDD/ODD aler
       | CDD - ODD                 | Link alert to existing ODD Case |
       | CDD - Customer Acceptance | Link alert to existing CDD Case |
 
-  Scenario Outline: As a Local Entity Supervisor I want to unlink CDD/ODD alerts to from CDD/ODD cases
-    When I log into NetReveal as "test_cdd_entity_alert_supervisor"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
-    When I provide and submit a search criteria on All Alerts page:
-      | field           | value            |
-      | Date From       | 01/10/2009       |
-      | Type/Sub-Type   | <Type/Sub-Type>  |
-      | Active/Inactive | Active           |
-      | Status          | Linked/Confirmed |
-    And I click on first not locked alert id link on All Alerts page
-    Then I assert that the screen ID of the page contains: "AXAGC__iCDDAlertDetailsSM"
-    And I assert that status of the alert is "Linked/Confirmed" on CDD Alert Details page
-    When I click on "<Action>" action button on CDD Alert Details page
-    Then I assert that the screen ID of the page contains: "EIM_SelectReasonAndComment_Edit"
-    When I enter a comment "AT unlinking alert from case" and submit on Action Comment section
-    Then I assert that the screen ID of the page contains: "AXAGC__iCDDAlertDetailsSM"
-    And I assert that status of the alert is "Closed Accepted" on CDD Alert Details page
-    When I click on Audit button on CDD Alert Details page
-    Then I assert that the screen ID of the page contains: "EIM_Alert_AuditLog"
-    When I provide and submit a search criteria on Alert Audit Log page:
-      | field                  | value      |
-      | Performed Between From | 01/01/2000 |
-    Then I assert that following keys and values are present in audit log entries on Alert Audit Log page:
-      | Comment      | AT unlinking alert from case |
-      | Performed By | Cdd Supervisor_AT            |
-      | Action       | Unlink from Case             |
-      | From Status  | Linked/Confirmed             |
-      | To Status    | Closed Accepted              |
-      | Reason       |                              |
-    When I click on Alert Details button on Alert Audit Log page
-    And I go to tab with label "Alert Management" on CDD Alert Details page
-    Then I assert that alert is assigned to " " on CDD Alert Details page
-    And I log out
-
-    Examples:
-      | Type/Sub-Type             | Action           |
-      | CDD - Customer Acceptance | Unlink from Case |
-      | CDD - ODD                 | Unlink from Case |
+#  Scenario Outline: As a Local Entity Supervisor I want to unlink CDD/ODD alerts to from CDD/ODD cases
+#    When I log into NetReveal as "test_cdd_entity_alert_supervisor"
+#    And I am on Main Menu
+#    And I open menu item: "Group Work->All Alerts"
+#    Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
+#    When I provide and submit a search criteria on All Alerts page:
+#      | field           | value            |
+#      | Date From       | 01/10/2009       |
+#      | Type/Sub-Type   | <Type/Sub-Type>  |
+#      | Active/Inactive | Active           |
+#      | Status          | Linked/Confirmed |
+#    And I click on first not locked alert id link on All Alerts page
+#    Then I assert that the screen ID of the page contains: "AXAGC__iCDDAlertDetailsSM"
+#    And I assert that status of the alert is "Linked/Confirmed" on CDD Alert Details page
+#    When I click on "<Action>" action button on CDD Alert Details page
+#    Then I assert that the screen ID of the page contains: "EIM_SelectReasonAndComment_Edit"
+#    When I enter a comment "AT unlinking alert from case" and submit on Action Comment section
+#    Then I assert that the screen ID of the page contains: "AXAGC__iCDDAlertDetailsSM"
+#    And I assert that status of the alert is "Closed Accepted" on CDD Alert Details page
+#    When I click on Audit button on CDD Alert Details page
+#    Then I assert that the screen ID of the page contains: "EIM_Alert_AuditLog"
+#    When I provide and submit a search criteria on Alert Audit Log page:
+#      | field                  | value      |
+#      | Performed Between From | 01/01/2000 |
+#    Then I assert that following keys and values are present in audit log entries on Alert Audit Log page:
+#      | Comment      | AT unlinking alert from case |
+#      | Performed By | Cdd Supervisor_AT            |
+#      | Action       | Unlink from Case             |
+#      | From Status  | Linked/Confirmed             |
+#      | To Status    | Closed Accepted              |
+#      | Reason       |                              |
+#    When I click on Alert Details button on Alert Audit Log page
+#    And I go to tab with label "Alert Management" on CDD Alert Details page
+#    Then I assert that alert is assigned to " " on CDD Alert Details page
+#    And I log out
+#
+#    Examples:
+#      | Type/Sub-Type             | Action           |
+#      | CDD - Customer Acceptance | Unlink from Case |
+#      | CDD - ODD                 | Unlink from Case |

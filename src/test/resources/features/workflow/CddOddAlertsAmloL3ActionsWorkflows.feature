@@ -10,7 +10,7 @@
 @TestCaseId:TESTAUTOAI-434
 @AXAGC-1114
 @AXAGC-1565
-@AXAGC-1566
+@AXAGC-1574
 
 Feature: As a AMLO/Delegate (L3) I want to perform actions for CDD/ODD alerts
 
@@ -72,7 +72,7 @@ Feature: As a AMLO/Delegate (L3) I want to perform actions for CDD/ODD alerts
     And I click on first not locked case id link on All Cases page
     Then I assert that the screen ID of the page contains: "CDD__iCddCaseDetails_v41"
     When I click on "Send for Review" action button on CDD Case Details page
-    And I search and select user "Cdd Amlo_AT" on Assign Alert workflow
+    And I search and select user "Cdd Supervisor_AT" on Assign Alert workflow
     Then I assert that status of the case is "Ready for review" on CDD Case Details page
     When I log out
     And I log into NetReveal as "test_cdd_entity_alert_supervisor"
@@ -88,7 +88,7 @@ Feature: As a AMLO/Delegate (L3) I want to perform actions for CDD/ODD alerts
     Then I assert that the screen ID of the page contains: "CDD__iCddCaseDetails_v41"
     And I assert that status of the case is "Ready for review" on CDD Case Details page
     When I click on "Submit Case for Final Review" action button on CDD Case Details page
-    And I search and select user "Cdd Amlo_AT" on Assign Alert workflow
+    And I search and select user "Cdd Supervisor_AT" on Assign Alert workflow
     And I enter a comment "test" and submit on Action Comment section
     Then I assert that the screen ID of the page contains: "CDD__iCddCaseDetails_v41"
     And I assert that status of the case is "Final Review" on CDD Case Details page
