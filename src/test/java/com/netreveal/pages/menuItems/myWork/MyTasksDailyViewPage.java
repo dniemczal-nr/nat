@@ -12,8 +12,17 @@ public class MyTasksDailyViewPage extends CommonNetRevealPage<MyTasksDailyViewPa
     @FindBy(xpath = "//input[@name = 'allbox']")
     private WebElement allbox;
 
-    @FindBy(xpath = "//span[text() = 'Mark as Done']")
+    @FindBy(xpath = "//a[not(contains(@class,'disabled'))][contains(@id,'Done')]//img")
     private WebElement markAsDoneButton;
+
+    @FindBy(xpath = "//a[not(contains(@class,'disabled'))][contains(@id,'ToDo')]//img")
+    private WebElement markAsToDoButton;
+
+    @FindBy(xpath = "//a[not(contains(@class,'disabled'))][contains(@id,'Delete')]//img")
+    private WebElement deleteButton;
+
+    @FindBy(xpath = "//a[not(contains(@class,'disabled'))][contains(@id,'New')]//img")
+    private WebElement createNewTaskButton;
 
     @FindBy(xpath = "//input[contains(@id, 'dueDate')]")
     private WebElement tasksForInputField;
@@ -44,5 +53,25 @@ public class MyTasksDailyViewPage extends CommonNetRevealPage<MyTasksDailyViewPa
     public boolean isTaskWithDescriptionPresent(String description) {
         By xpath = By.xpath("(//td[contains(@class, 'TaskDaily')]/a[text() = '" + description + "'])[1]");
         return utils.isElementPresent(xpath);
+    }
+
+    public void clickOnActionButton(String actionName) {
+        switch (actionName) {
+            case "Create New Task":
+                waits.waitForElementToBeClickableAndClick(createNewTaskButton);
+                break;
+            case "Mark as Done":
+                waits.waitForElementToBeClickableAndClick(markAsDoneButton);
+                break;
+            case "Mark as To Do":
+                waits.waitForElementToBeClickableAndClick(markAsToDoButton);
+                break;
+            case "Delete":
+                waits.waitForElementToBeClickableAndClick(deleteButton);
+                break;
+            default:
+                System.out.println("Invalid action name");
+                throw new IllegalArgumentException();
+        }
     }
 }

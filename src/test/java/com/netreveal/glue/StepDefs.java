@@ -20,6 +20,7 @@ import com.netreveal.pages.menuItems.administration.*;
 import com.netreveal.pages.menuItems.backOffice.AccountsPage;
 import com.netreveal.pages.menuItems.backOffice.CounterpartiesPage;
 import com.netreveal.pages.menuItems.backOffice.CustomersPage;
+import com.netreveal.pages.menuItems.backOffice.TransactionsPage;
 import com.netreveal.pages.menuItems.commandAndControl.ConfigurationPage;
 import com.netreveal.pages.menuItems.commandAndControl.ReportBuilderPage;
 import com.netreveal.pages.menuItems.dashboards.AlertsDashboardPage;
@@ -105,6 +106,7 @@ public class StepDefs {
     private CreateUserPage createUserPage;
     private CustomersPage customersPage;
     private DataSourceManagerPage dataSourceManagerPage;
+    private DelegateTaskToPage delegateTaskToPage;
     private DeletedNotificationsPage deletedNotificationsPage;
     private DisclosureNarrativePage disclosureNarrativePage;
     private DowJonesPFAPage dowJonesPFAPage;
@@ -156,9 +158,14 @@ public class StepDefs {
     private MinorGroupDetailsPage minorGroupDetailsPage;
     private MyActiveAlertsPage myActiveAlertsPage;
     private MyActiveCasesPage myActiveCasesPage;
+    private MyDelegatedTasksDailyViewPage myDelegatedTasksDailyViewPage;
+    private MyDelegatedTasksOverduePage myDelegatedTasksOverduePage;
+    private MyDelegatedTasksWeeklyViewPage myDelegatedTasksWeeklyViewPage;
     private MyDisclosuresPage myDisclosuresPage;
     private MyNotificationsPage myNotificationsPage;
     private MyTasksDailyViewPage myTasksDailyViewPage;
+    private MyTasksOverduePage myTasksOverduePage;
+    private MyTasksWeeklyViewPage myTasksWeeklyViewPage;
     private NotificationDetailsPage notificationDetailsPage;
     private RecordedMatchExclusionsPage recordedMatchExclusionsPage;
     private ReloadMatchExclusionConfigurationPage reloadMatchExclusionConfigurationPage;
@@ -177,8 +184,10 @@ public class StepDefs {
     private TextNormalizationDataSourceRulesPage textNormalizationDataSourceRulesPage;
     private TextNormalizationRuleSetsPage textNormalizationRuleSetsPage;
     private TextNormalizationWatchListRulesPage textNormalizationWatchListRulesPage;
+    private TransactionDetailsPage transactionDetailsPage;
     private TransactionFilteringMISAlertsPage transactionFilteringMISAlertsPage;
     private TransactionFilteringMISPage transactionFilteringMISPage;
+    private TransactionsPage transactionsPage;
     private TransactionWorklistPage transactionWorklistPage;
     private TransactionWorklistPreferencesPage transactionWorklistPreferencesPage;
     private UserDetailsPage userDetailsPage;
@@ -3893,6 +3902,7 @@ public class StepDefs {
     @When("^I select first matched customer and save its name on EIM Search Subjects screen$")
     public void iSelectFirstMatchedCustomerAndSaveItsNameOnEimSearchSubjectsScreen() {
         eimSearchSubjectsPage = EimSearchSubjectsPage.initEimSearchSubjectsPage();
+        eimSearchSubjectsPage.saveFirstMatchedCustomerName();
         eimSearchSubjectsPage.selectFirstMatchedCustomer();
     }
 
@@ -4535,7 +4545,12 @@ public class StepDefs {
                 .split(",(?=\\w+=)"))
                 .map(s -> s.split("=", 2))
                 .collect(Collectors.toMap(s -> s[0], s -> s[1]));
-        assertThat(actualHighlightedMatches).containsExactlyEntriesIn(expectedFieldsAsMap);
+        SoftAssert sa = new SoftAssert();
+        for (String key: expectedFieldsAsMap.keySet()) {
+            sa.assertEquals(actualHighlightedMatches.get(key), expectedFieldsAsMap.get(key),
+                    String.format("Comparing key: [%s] ", key));
+        }
+        sa.assertAll();
     }
 
     @When("^I open \"(.*)\" tab on Alert Details screen$")
@@ -5688,6 +5703,12 @@ public class StepDefs {
         assertThat(textNormalizationRuleSetsPage.isButtonVisible(actionButton)).isTrue();
     }
 
+    @Then("^I assert that I can't see link with text \"(.*)\"$")
+    public void iAssertThatICantSeeLinkWithText(String linkText) {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        assertThat(commonNetRevealPage.isLinkVisible(linkText)).isFalse();
+    }
+
     @Then("^I assert that amount value in Original SWIFT Message section is equal to \"(.*)\" on Cancelled "
             + "Payment List Entry screen$")
     public void iAssertThatAmountValueInOriginalSwiftMessageSectionIsEqualToOnCancelledPaymentListEntryScreen(
@@ -5742,5 +5763,83 @@ public class StepDefs {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         List<Map<String, String>> expected = dataTable.asMaps(String.class, String.class);
         assertThat(alertDetailsPage.getCommonRowsFromHistoricalAmlAlertsTable(expected)).containsAllIn(expected);
+    }
+
+    @When("^I provide and submit a search criteria on the Transactions screen:$")
+    public void iProvideAndSubmitASearchCriteriaOnTheTransactionsScreen(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setTransactions(list);
+        transactionsPage = TransactionsPage.initTransactionsPage();
+        transactionsPage.fillInSearchFields(simpleSupport.getTransactions());
+        transactionsPage.clickOnSearch();
+    }
+
+    @When("^I click on the first \"(.*)\" value in the transactions table on the Transactions screen$")
+    public void iClickOnTheFirstValueInTheTransactionsTableOnTheTransactionsScreen(String value) {
+        transactionsPage = TransactionsPage.initTransactionsPage();
+        transactionsPage.clickOnFirstValueInTransactionsTable(value);
+    }
+
+    @When("^I open the \"(.*)\" tab on the Transaction Details screen$")
+    public void iOpenTheTabOnTheTransactionDetailsScreen(String tabName) {
+        transactionDetailsPage = TransactionDetailsPage.initTransactionDetailsPage();
+        transactionDetailsPage.openTab(tabName);
+    }
+
+    @Then("^I assert that the \"(.*)\" action is unavailable on the Transaction Details screen$")
+    public void iAssertThatTheActionIsUnavailableOnTheTransactionDetailsScreen(String actionName) {
+        transactionDetailsPage = TransactionDetailsPage.initTransactionDetailsPage();
+        assertThat(transactionDetailsPage.isActionAvailable(actionName)).isFalse();
+    }
+
+    @When("^I click on the \"(.*)\" action button on the My Tasks Daily View screen$")
+    public void iClickOnTheActionButtonOnTheMyTasksDailyViewScreen(String actionName) {
+        myTasksDailyViewPage = MyTasksDailyViewPage.initMyTasksDailyViewPage();
+        myTasksDailyViewPage.clickOnActionButton(actionName);
+    }
+
+    @When("^I click on the \"(.*)\" action button in the \"(.*)\" section on the My Tasks Weekly View screen$")
+    public void iClickOnTheActionButtonInTheSectionOnTheMyTasksWeeklyViewScreen(String actionName, String sectionName) {
+        myTasksWeeklyViewPage = MyTasksWeeklyViewPage.initMyTasksWeeklyViewPage();
+        myTasksWeeklyViewPage.clickOnActionButtonInSection(actionName, sectionName);
+    }
+
+    @When("^I click on the \"(.*)\" action button on the My Tasks Overdue screen$")
+    public void iClickOnTheActionButtonOnTheMyTasksOverdueScreen(String actionName) {
+        myTasksOverduePage = MyTasksOverduePage.initMyTasksOverduePage();
+        myTasksOverduePage.clickOnActionButton(actionName);
+    }
+
+    @When("^I click on the \"(.*)\" action button on the My Delegated Tasks Daily View screen$")
+    public void iClickOnTheActionButtonOnTheMyDelegatedTasksDailyViewScreen(String actionName) {
+        myDelegatedTasksDailyViewPage = MyDelegatedTasksDailyViewPage.initMyDelegatedTasksDailyViewPage();
+        myDelegatedTasksDailyViewPage.clickOnActionButton(actionName);
+    }
+
+    @When("^I click on the \"(.*)\" action button in the \"(.*)\" section"
+            + " on the My Delegated Tasks Weekly View screen$")
+    public void iClickOnTheActionButtonInTheSectionOnTheMyDelegatedTasksWeeklyViewScreen(
+            String actionName, String sectionName) {
+        myDelegatedTasksWeeklyViewPage = MyDelegatedTasksWeeklyViewPage.initMyDelegatedTasksWeeklyViewPage();
+        myDelegatedTasksWeeklyViewPage.clickOnActionButtonInSection(actionName, sectionName);
+    }
+
+    @When("^I click on the \"(.*)\" action button on the My Delegated Tasks Overdue screen$")
+    public void iClickOnTheActionButtonOnTheMyDelegatedTasksOverdueScreen(String actionName) {
+        myDelegatedTasksOverduePage = MyDelegatedTasksOverduePage.initMyDelegatedTasksOverduePage();
+        myDelegatedTasksOverduePage.clickOnActionButton(actionName);
+    }
+
+    @When("^I search for a user with name: \"(.*)\" on the Delegate Task To screen$")
+    public void iSearchForAUserWithNameOnTheDelegateTaskToScreen(String userName) {
+        delegateTaskToPage = DelegateTaskToPage.initDelegateTaskToPage();
+        delegateTaskToPage.searchByUserName(userName);
+    }
+
+    @When("^I select the first user in the Matching Users section on the Delegate Task To screen$")
+    public void iSelectTheFirstUserInTheMatchingUsersSectionOnTheDelegateTaskToScreen() {
+        delegateTaskToPage = DelegateTaskToPage.initDelegateTaskToPage();
+        delegateTaskToPage.selectFirstMatchedUser();
     }
 }

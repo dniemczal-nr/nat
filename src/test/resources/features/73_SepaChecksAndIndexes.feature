@@ -617,6 +617,70 @@ Feature: 73 SEPA Checks and Indexes
       | 105-CrdtrNm-tss_l_sanc_ind_alias#p4         | Creditor Name against Local Sanctions Individual Name                   | tss_l_sanc_ind_alias |
       | 37-RemitInfUnstrctrd-tss_l_sanc_ent_bic6#p8 | Remittance Information Unstructured against Local Sanctions Entity BIC6 | tss_l_sanc_ent_bic6  |
 
+    @EBE000320-3557
+    Examples:
+      | Message Id         | Check                                                                      | Index                   |
+      | EBE000320-3557#001 | Remittance Information Unstructured against Local Sanctions Ship MMSI      | tss_l_sanc_ship_mmsi    |
+      | EBE000320-3557#001 | Remittance Information Unstructured against Local Sanctions Entity BIC6    | tss_l_sanc_ent_bic6     |
+      | EBE000320-3557#001 | Remittance Information Unstructured against Local Sanctions Aircraft MSN   | tss_l_sanc_aircraft_msn |
+      | EBE000320-3557#001 | Remittance Creditor Reference against Local Sanctions Ship MMSI            | tss_l_sanc_ship_mmsi    |
+      | EBE000320-3557#001 | Remittance Creditor Reference against Local Sanctions Entity BIC6          | tss_l_sanc_ent_bic6     |
+      | EBE000320-3557#001 | Remittance Creditor Reference against Local Sanctions Aircraft MSN         | tss_l_sanc_aircraft_msn |
+      | EBE000320-3557#001 | Remittance Additional Information against Local Sanctions Ship MMSI        | tss_l_sanc_ship_mmsi    |
+      | EBE000320-3557#001 | Remittance Additional Information against Local Sanctions Entity BIC6      | tss_l_sanc_ent_bic6     |
+      | EBE000320-3557#001 | Remittance Additional Information against Local Sanctions Aircraft MSN     | tss_l_sanc_aircraft_msn |
+      | EBE000320-3557#002 | Remittance Information Unstructured against Local Sanctions Ship MMSI      | tss_l_sanc_ship_mmsi    |
+      | EBE000320-3557#002 | Remittance Information Unstructured against Local Sanctions Entity BIC6    | tss_l_sanc_ent_bic6     |
+      | EBE000320-3557#002 | Remittance Information Unstructured against Local Sanctions Aircraft MSN   | tss_l_sanc_aircraft_msn |
+      | EBE000320-3557#002 | Remittance Creditor Reference against Local Sanctions Ship MMSI            | tss_l_sanc_ship_mmsi    |
+      | EBE000320-3557#002 | Remittance Creditor Reference against Local Sanctions Entity BIC6          | tss_l_sanc_ent_bic6     |
+      | EBE000320-3557#002 | Remittance Creditor Reference against Local Sanctions Aircraft MSN         | tss_l_sanc_aircraft_msn |
+      | EBE000320-3557#002 | Remittance Additional Information against Local Sanctions Ship MMSI        | tss_l_sanc_ship_mmsi    |
+      | EBE000320-3557#002 | Remittance Additional Information against Local Sanctions Entity BIC6      | tss_l_sanc_ent_bic6     |
+      | EBE000320-3557#002 | Remittance Additional Information against Local Sanctions Aircraft MSN     | tss_l_sanc_aircraft_msn |
+      | EBE000320-3557#002 | Return Reason Additional Information against Local Sanctions Ship MMSI     | tss_l_sanc_ship_mmsi    |
+      | EBE000320-3557#002 | Return Reason Additional Information against Local Sanctions Entity BIC6   | tss_l_sanc_ent_bic6     |
+      | EBE000320-3557#002 | Return Reason Additional Information against Local Sanctions Aircraft MSN  | tss_l_sanc_aircraft_msn |
+      | EBE000320-3557#003 | Remittance Information Unstructured against Local Sanctions Ship MMSI      | tss_l_sanc_ship_mmsi    |
+      | EBE000320-3557#003 | Remittance Information Unstructured against Local Sanctions Entity BIC6    | tss_l_sanc_ent_bic6     |
+      | EBE000320-3557#003 | Remittance Information Unstructured against Local Sanctions Aircraft MSN   | tss_l_sanc_aircraft_msn |
+      | EBE000320-3557#003 | Remittance Creditor Reference against Local Sanctions Ship MMSI            | tss_l_sanc_ship_mmsi    |
+      | EBE000320-3557#003 | Remittance Creditor Reference against Local Sanctions Entity BIC6          | tss_l_sanc_ent_bic6     |
+      | EBE000320-3557#003 | Remittance Creditor Reference against Local Sanctions Aircraft MSN         | tss_l_sanc_aircraft_msn |
+      | EBE000320-3557#003 | Remittance Additional Information against Local Sanctions Ship MMSI        | tss_l_sanc_ship_mmsi    |
+      | EBE000320-3557#003 | Remittance Additional Information against Local Sanctions Entity BIC6      | tss_l_sanc_ent_bic6     |
+      | EBE000320-3557#003 | Remittance Additional Information against Local Sanctions Aircraft MSN     | tss_l_sanc_aircraft_msn |
+      | EBE000320-3557#004 | Remittance Information Unstructured against Global Sanctions Ship MMSI     | tss_g_sanc_ship_mmsi    |
+      | EBE000320-3557#004 | Remittance Information Unstructured against Global Sanctions Entity BIC6   | tss_g_sanc_ent_bic6     |
+      | EBE000320-3557#004 | Remittance Information Unstructured against Global Sanctions Aircraft MSN  | tss_g_sanc_aircraft_msn |
+      | EBE000320-3557#004 | Remittance Creditor Reference against Global Sanctions Ship MMSI           | tss_g_sanc_ship_mmsi    |
+      | EBE000320-3557#004 | Remittance Creditor Reference against Global Sanctions Entity BIC6         | tss_g_sanc_ent_bic6     |
+      | EBE000320-3557#004 | Remittance Creditor Reference against Global Sanctions Aircraft MSN        | tss_g_sanc_aircraft_msn |
+      | EBE000320-3557#004 | Remittance Additional Information against Global Sanctions Ship MMSI       | tss_g_sanc_ship_mmsi    |
+      | EBE000320-3557#004 | Remittance Additional Information against Global Sanctions Entity BIC6     | tss_g_sanc_ent_bic6     |
+      | EBE000320-3557#004 | Remittance Additional Information against Global Sanctions Aircraft MSN    | tss_g_sanc_aircraft_msn |
+      | EBE000320-3557#005 | Remittance Information Unstructured against Global Sanctions Ship MMSI     | tss_g_sanc_ship_mmsi    |
+      | EBE000320-3557#005 | Remittance Information Unstructured against Global Sanctions Entity BIC6   | tss_g_sanc_ent_bic6     |
+      | EBE000320-3557#005 | Remittance Information Unstructured against Global Sanctions Aircraft MSN  | tss_g_sanc_aircraft_msn |
+      | EBE000320-3557#005 | Remittance Creditor Reference against Global Sanctions Ship MMSI           | tss_g_sanc_ship_mmsi    |
+      | EBE000320-3557#005 | Remittance Creditor Reference against Global Sanctions Entity BIC6         | tss_g_sanc_ent_bic6     |
+      | EBE000320-3557#005 | Remittance Creditor Reference against Global Sanctions Aircraft MSN        | tss_g_sanc_aircraft_msn |
+      | EBE000320-3557#005 | Remittance Additional Information against Global Sanctions Ship MMSI       | tss_g_sanc_ship_mmsi    |
+      | EBE000320-3557#005 | Remittance Additional Information against Global Sanctions Entity BIC6     | tss_g_sanc_ent_bic6     |
+      | EBE000320-3557#005 | Remittance Additional Information against Global Sanctions Aircraft MSN    | tss_g_sanc_aircraft_msn |
+      | EBE000320-3557#005 | Return Reason Additional Information against Global Sanctions Ship MMSI    | tss_g_sanc_ship_mmsi    |
+      | EBE000320-3557#005 | Return Reason Additional Information against Global Sanctions Entity BIC6  | tss_g_sanc_ent_bic6     |
+      | EBE000320-3557#005 | Return Reason Additional Information against Global Sanctions Aircraft MSN | tss_g_sanc_aircraft_msn |
+      | EBE000320-3557#006 | Remittance Information Unstructured against Global Sanctions Ship MMSI     | tss_g_sanc_ship_mmsi    |
+      | EBE000320-3557#006 | Remittance Information Unstructured against Global Sanctions Entity BIC6   | tss_g_sanc_ent_bic6     |
+      | EBE000320-3557#006 | Remittance Information Unstructured against Global Sanctions Aircraft MSN  | tss_g_sanc_aircraft_msn |
+      | EBE000320-3557#006 | Remittance Creditor Reference against Global Sanctions Ship MMSI           | tss_g_sanc_ship_mmsi    |
+      | EBE000320-3557#006 | Remittance Creditor Reference against Global Sanctions Entity BIC6         | tss_g_sanc_ent_bic6     |
+      | EBE000320-3557#006 | Remittance Creditor Reference against Global Sanctions Aircraft MSN        | tss_g_sanc_aircraft_msn |
+      | EBE000320-3557#006 | Remittance Additional Information against Global Sanctions Ship MMSI       | tss_g_sanc_ship_mmsi    |
+      | EBE000320-3557#006 | Remittance Additional Information against Global Sanctions Entity BIC6     | tss_g_sanc_ent_bic6     |
+      | EBE000320-3557#006 | Remittance Additional Information against Global Sanctions Aircraft MSN    | tss_g_sanc_aircraft_msn |
+
   @73-2
     @Positive
     @Functional
