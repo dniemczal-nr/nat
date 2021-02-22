@@ -89,7 +89,7 @@ public class StepDefs {
     private AmlScenarioManagerPage amlScenarioManagerPage;
     private AssociatedPartyDetailsPage associatedPartyDetailsPage;
     private BatchProcessingPage batchProcessingPage;
-    private CancelledPaymentListEntry cancelledPaymentListEntry;
+    private CancelledPaymentListEntryPage cancelledPaymentListEntryPage;
     private CaseAuditLogPage caseAuditLogPage;
     private CaseDetailsAmlPage caseDetailsAmlPage;
     private CaseDetailsPage caseDetailsPage;
@@ -4327,8 +4327,8 @@ public class StepDefs {
 
     @When("^I perform \"(.*)\" key action on Cancelled Payment List Entry screen$")
     public void iPerformKeyActionOnCancelledPaymentListEntryScreen(String actionButton) {
-        cancelledPaymentListEntry = CancelledPaymentListEntry.initCancelledPaymentListEntry();
-        cancelledPaymentListEntry.perfomAction(actionButton);
+        cancelledPaymentListEntryPage = CancelledPaymentListEntryPage.initCancelledPaymentListEntryPage();
+        cancelledPaymentListEntryPage.perfomAction(actionButton);
     }
 
     @When("^I select Request Adding to CPL action and Click Save on EIM Action Comment screen$")
@@ -4353,8 +4353,8 @@ public class StepDefs {
 
     @When("^I assert that comment \"(.*)\" from a requestor is present on Cancelled Payment List Entry screen$")
     public void iAssertThatCommentFromARequestorIsPresentOnCancelledPaymentListEntryScreen(String comment) {
-        cancelledPaymentListEntry = CancelledPaymentListEntry.initCancelledPaymentListEntry();
-        assertThat(cancelledPaymentListEntry.getComment()).isEqualTo(comment);
+        cancelledPaymentListEntryPage = CancelledPaymentListEntryPage.initCancelledPaymentListEntryPage();
+        assertThat(cancelledPaymentListEntryPage.getComment()).isEqualTo(comment);
     }
 
     @Then("^I assert that \"(.*)\" section is not present on Alert Details screen$")
@@ -4405,8 +4405,8 @@ public class StepDefs {
     @Then("^I assert that original message is correctly mapped on Cancelled Payment List Entry screen$")
     public void iAssertThatOriginalMessageIsCorrectlyMappedOnCancelledPaymentListEntryScreen(DataTable dataTable) {
         Map<String, String> expected = dataTable.asMap(String.class, String.class);
-        cancelledPaymentListEntry = CancelledPaymentListEntry.initCancelledPaymentListEntry();
-        Map<String, String> actual = cancelledPaymentListEntry
+        cancelledPaymentListEntryPage = CancelledPaymentListEntryPage.initCancelledPaymentListEntryPage();
+        Map<String, String> actual = cancelledPaymentListEntryPage
                 .getCancelledPaymentListEntryInfoMappedMessageWithoutAtIdAndValidToDate();
         assertThat(actual).containsExactlyEntriesIn(expected);
     }
@@ -4415,8 +4415,8 @@ public class StepDefs {
     public void iAssertThatOriginalMessageContainsExpectedEntriesOnCancelledPaymentListEntryScreen(
             DataTable dataTable) {
         Map<String, String> expected = dataTable.asMap(String.class, String.class);
-        cancelledPaymentListEntry = CancelledPaymentListEntry.initCancelledPaymentListEntry();
-        Map<String, String> actual = cancelledPaymentListEntry
+        cancelledPaymentListEntryPage = CancelledPaymentListEntryPage.initCancelledPaymentListEntryPage();
+        Map<String, String> actual = cancelledPaymentListEntryPage
                 .getCancelledPaymentListEntryInfoMappedMessageWithoutAtIdAndValidToDate();
         for (Map.Entry<String, String> entry : expected.entrySet()) {
             assertThat(actual).containsEntry(entry.getKey(), entry.getValue());
@@ -4426,9 +4426,9 @@ public class StepDefs {
     @Then("^I assert that 'AT_ID' value equals already stored ID on Cancelled Payment List Entry screen$")
     public void iAssertThatAtIdValueEqualsAlreadyStoredIdOnCancelledPaymentListEntryScreen()
             throws Exception {
-        cancelledPaymentListEntry = CancelledPaymentListEntry.initCancelledPaymentListEntry();
-        assertThat(cancelledPaymentListEntry.getValueFromFieldFromCplEntryInfoSection("AT_ID"))
-                .isEqualTo(cancelledPaymentListEntry.scenarioDataContainer.getValue(requestId));
+        cancelledPaymentListEntryPage = CancelledPaymentListEntryPage.initCancelledPaymentListEntryPage();
+        assertThat(cancelledPaymentListEntryPage.getValueFromFieldFromCplEntryInfoSection("AT_ID"))
+                .isEqualTo(cancelledPaymentListEntryPage.scenarioDataContainer.getValue(requestId));
     }
 
     @Then("^I assert that I can't see following values in data source dropdown on My Alerts screen:$")
@@ -5002,9 +5002,9 @@ public class StepDefs {
     @Then("^I assert that 'VALID_TO_DATE' value equals today's date plus \"(.*)\" days on Cancelled Payment List Entry "
             + "screen$")
     public void iAssertThatValidToDateValueEqualsTodaysDatePlusDaysOnCancelledPaymentListEntryScreen(int days) {
-        cancelledPaymentListEntry = CancelledPaymentListEntry.initCancelledPaymentListEntry();
+        cancelledPaymentListEntryPage = CancelledPaymentListEntryPage.initCancelledPaymentListEntryPage();
         SimpleSupport simpleSupport = new SimpleSupport();
-        assertThat(cancelledPaymentListEntry.getValueFromFieldFromCplEntryInfoSection("VALID_TO_DATE"))
+        assertThat(cancelledPaymentListEntryPage.getValueFromFieldFromCplEntryInfoSection("VALID_TO_DATE"))
                 .isEqualTo(simpleSupport.getDateString(simpleSupport.dateTodayAfterDays(days)));
     }
 
@@ -5200,14 +5200,14 @@ public class StepDefs {
 
     @When("^I clear value of \"(.*)\" field on Cancelled Payment List Entry screen$")
     public void iClearValueOfFieldOnCancelledPaymentListEntryScreen(String fieldCaption) {
-        cancelledPaymentListEntry = CancelledPaymentListEntry.initCancelledPaymentListEntry();
-        cancelledPaymentListEntry.clearField(fieldCaption);
+        cancelledPaymentListEntryPage = CancelledPaymentListEntryPage.initCancelledPaymentListEntryPage();
+        cancelledPaymentListEntryPage.clearField(fieldCaption);
     }
 
     @Then("^I assert that \"(.*)\" field is empty on Cancelled Payment List Entry screen$")
     public void iAssertThatFieldIsEmptyOnCancelledPaymentListEntryScreen(String fieldCaption) {
-        cancelledPaymentListEntry = CancelledPaymentListEntry.initCancelledPaymentListEntry();
-        assertThat(cancelledPaymentListEntry.getValueFromFieldFromCplEntryInfoSection(fieldCaption)).isEmpty();
+        cancelledPaymentListEntryPage = CancelledPaymentListEntryPage.initCancelledPaymentListEntryPage();
+        assertThat(cancelledPaymentListEntryPage.getValueFromFieldFromCplEntryInfoSection(fieldCaption)).isEmpty();
     }
 
     @When("^I provide and submit a search criteria on the All Historical AML Alerts screen:$")
@@ -5713,8 +5713,8 @@ public class StepDefs {
             + "Payment List Entry screen$")
     public void iAssertThatAmountValueInOriginalSwiftMessageSectionIsEqualToOnCancelledPaymentListEntryScreen(
             String value) {
-        cancelledPaymentListEntry = CancelledPaymentListEntry.initCancelledPaymentListEntry();
-        assertThat(cancelledPaymentListEntry.getAmountFromOriginalMessageSection()).isEqualTo(value);
+        cancelledPaymentListEntryPage = CancelledPaymentListEntryPage.initCancelledPaymentListEntryPage();
+        assertThat(cancelledPaymentListEntryPage.getAmountFromOriginalMessageSection()).isEqualTo(value);
     }
 
     @When("^I open first customer from search results list on EIM Search Subjects screen$")
