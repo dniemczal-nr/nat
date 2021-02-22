@@ -94,7 +94,7 @@ Feature: 69 Associated Parties Details Screen
       | MLRO Nordea Bank Group | Alerts    | EIM_AssociatedParties_AlertsScreen  |
       | MLRO Nordea Bank Group | Content   | EIM_AssociatedParty_Content         |
       | MLRO Nordea Bank Group | Subjects  | EIM_AssociatedParty_SummarySubjects |
-      | MLRO Nordea Bank Group | CDD Risk  | CDD_AssocPartyCDDRisk               |
+      | MLRO Nordea Bank Group | CDD Risk  | CDD__AssocPartyCDDRisk              |
       | MLRO Nordea Bank Group | Audit Log | EIM_AssociatedParty_AuditLog        |
       | MLRO Nordea Bank Group | Network   | EIM__AssocParty_Keylines            |
 
