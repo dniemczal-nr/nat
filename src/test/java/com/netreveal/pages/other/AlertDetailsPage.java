@@ -581,7 +581,6 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
         documentNameField.sendKeys(uniqueText);
         File file = new File("TestFiles/attachments/beast.jpg");
         String absolutePath = file.getAbsolutePath();
-        System.out.println(absolutePath);
         WebElement addFile = driver.findElement(By.xpath("//input[contains(@id,'AlertFileURL')]"));
         ((RemoteWebElement) addFile).setFileDetector(new LocalFileDetector());
         addFile.sendKeys(absolutePath);

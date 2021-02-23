@@ -13,7 +13,7 @@ Feature: To check if workflow actions are working correctly for AML Entity Inves
 
   Background:
     Given I open NetReveal Environment
-    And I log into NetReveal as "test_aml_entity_investigator"
+    When I log into NetReveal as "test_aml_entity_investigator"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
