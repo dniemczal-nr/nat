@@ -4546,7 +4546,7 @@ public class StepDefs {
                 .map(s -> s.split("=", 2))
                 .collect(Collectors.toMap(s -> s[0], s -> s[1]));
         SoftAssert sa = new SoftAssert();
-        for (String key: expectedFieldsAsMap.keySet()) {
+        for (String key : expectedFieldsAsMap.keySet()) {
             sa.assertEquals(actualHighlightedMatches.get(key), expectedFieldsAsMap.get(key),
                     String.format("Comparing key: [%s] ", key));
         }
@@ -5651,7 +5651,7 @@ public class StepDefs {
         recordedMatchExclusionsPage = RecordedMatchExclusionsPage.initRecordedMatchExclusionsPage();
         List<String> columnValues = recordedMatchExclusionsPage.getValuesFromColumn(columnName);
         SoftAssert sa = new SoftAssert();
-        for (String actualValue: columnValues) {
+        for (String actualValue : columnValues) {
             sa.assertTrue(actualValue.matches(expectedMatch));
         }
         sa.assertAll();
@@ -5841,5 +5841,17 @@ public class StepDefs {
     public void iSelectTheFirstUserInTheMatchingUsersSectionOnTheDelegateTaskToScreen() {
         delegateTaskToPage = DelegateTaskToPage.initDelegateTaskToPage();
         delegateTaskToPage.selectFirstMatchedUser();
+    }
+
+    @Then("^I assert that Rebuild Indexes button is present on DowJones PFA screen$")
+    public void iAssertThatRebuildIndexesButtonIsPresentOnDowJonesPfaScreen() {
+        dowJonesPFAPage = DowJonesPFAPage.initDowJonesPFAPage();
+        assertThat(dowJonesPFAPage.isRebuildIndexesButtonPresent()).isTrue();
+    }
+
+    @Then("^I assert that Rebuild Indexes button is present on Standard Lists screen$")
+    public void iAssertThatRebuildIndexesButtonIsPresentOnStandardListsScreen() {
+        standardListsPage = StandardListsPage.initStandardListsPage();
+        assertThat(standardListsPage.isRebuildIndexesButtonPresent()).isTrue();
     }
 }
