@@ -58,7 +58,6 @@ Feature: Tests changes on All Alerts screen
       | CDD Risk     |
       | Exemptions   |
       | Monitors     |
-      | Events       |
       | Audit Log    |
       | Web Events   |
       | Applications |
@@ -115,7 +114,6 @@ Feature: Tests changes on All Alerts screen
       | CDD Risk     |
       | Exemptions   |
       | Monitors     |
-      | Events       |
       | Audit Log    |
     And I assert that following tabs are not present on Customer Operations Personal page:
       | Transactions    |
@@ -147,3 +145,4 @@ Feature: Tests changes on All Alerts screen
     And I assert that listed operations have hyperlinks on Customer Operations Personal page
     And I assert that button to export to CSV is present on Customer Operations Personal page
     And I log out
+

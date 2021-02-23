@@ -40,9 +40,8 @@ Feature: To check if privilege to unlink alert for CoE Supervisor is visible
       | Status          | New        |
     And I click on first not locked alert id link on All Alerts page
     Then I assert that the screen ID of the page contains: "INS__iAlertDetails_SM_v45"
-    When I click on "Assign To Me" action button on Alert Details page
-    Then I assert that workflow action is completed successfully on All Alerts page
     When I click on "Investigate (Escalate)" action button on Alert Details page
+    And I enter a comment "AT Test" and submit on Action Comment section
     Then I assert that workflow action is completed successfully on All Alerts page
     And I assert that status of the alert is "Escalated" on Alert Details page
     When I log out
@@ -127,9 +126,8 @@ Feature: To check if privilege to unlink alert for CoE Supervisor is visible
       | Status          | New        |
     And I click on first not locked alert id link on All Alerts page
     Then I assert that the screen ID of the page contains: "INS__iAlertDetails_SM_v45"
-    When I click on "Assign To Me" action button on Alert Details page
-    Then I assert that workflow action is completed successfully on All Alerts page
     When I click on "Investigate (Escalate)" action button on Alert Details page
+    And I enter a comment "AT Test" and submit on Action Comment section
     Then I assert that workflow action is completed successfully on All Alerts page
     And I assert that status of the alert is "Escalated" on Alert Details page
     When I log out

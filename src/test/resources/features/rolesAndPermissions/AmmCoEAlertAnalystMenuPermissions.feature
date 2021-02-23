@@ -10,6 +10,7 @@
 @UserRolesAccess
 @AmmAlertAnalyst
 @AXAGC-991
+@AXAGC-1582
 
 Feature: NetReveal User Roles Access test - AMM Alert Analyst
 
@@ -33,6 +34,5 @@ Feature: NetReveal User Roles Access test - AMM Alert Analyst
       | My Work->My Notifications->Inbox           | visible |
       | My Work->My Notifications->Sent Items      | visible |
       | Back Office->Subjects->Customers           | visible |
-      | Back Office->Subjects->Associated Parties  | visible |
       | Performance procedures->Session info (XML) | visible |
     And I log out

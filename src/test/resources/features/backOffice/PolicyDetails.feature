@@ -121,7 +121,7 @@ Feature: Tests changes for Alert Details -> Policy Details
     Then I assert that the screen ID of the page contains: "INS_PolicySearch"
     When I provide and submit a search criteria on Policy Search page:
       | field          | value       |
-      | Policy Number  | %1%         |
+      | Policy Number  | %0%         |
       | Policy Status  | Surrendered |
       | Inception date | 01/12/2010  |
     And I go to details of policy from first row on Policy Search page

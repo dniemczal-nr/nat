@@ -37,11 +37,10 @@ Feature: NetReveal User Roles Access test - Group Compliance
       | Group Work->All Alerts                                  | visible |
       | Group Work->Alerting Subjects                           | visible |
       | Group Work->All Cases                                   | visible |
-      | Group Work->All Minor Groups                            | visible |
+#      | Group Work->All Minor Groups                            | visible |
       | Group Work->All Screening Batches                       | visible |
       | Administration->Queuing and Routing->Manage Queues      | visible |
       | Back Office->Subjects->Customers                        | visible |
-      | Back Office->Subjects->Associated Parties               | visible |
       | Back Office->Operations                                 | visible |
       | Back Office->Policies                                   | visible |
       | Dashboards->Customer Risk Dashboard                     | visible |

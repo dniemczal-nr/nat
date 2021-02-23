@@ -6,6 +6,9 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class PersonalCustomerSummaryPage extends CommonNetRevealPage<PersonalCustomerSummaryPage> {
     public static PersonalCustomerSummaryPage initPersonalCustomerSummaryPage() {
         return new PersonalCustomerSummaryPage().get();
@@ -151,5 +154,15 @@ public class PersonalCustomerSummaryPage extends CommonNetRevealPage<PersonalCus
     public boolean isFieldVisible(String field) {
         return driver.findElement(By.xpath("//form[@name=\"EIM_FullCustomerRecordPersonalForm\"]"
                 + "//label[contains(text(),\"" + field + "\")]")).isDisplayed();
+    }
+
+    public List<String> getTabsList() {
+        By xpath = By.xpath("//div[contains(@id,'Head')]/div//li/a");
+        List<String> listOfTabs = new ArrayList<>();
+        List<WebElement> listOfWebElements = driver.findElements(xpath);
+        for (WebElement webElement : listOfWebElements) {
+            listOfTabs.add(webElement.getText());
+        }
+        return listOfTabs;
     }
 }

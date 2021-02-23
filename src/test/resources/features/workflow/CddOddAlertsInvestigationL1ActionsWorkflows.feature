@@ -9,6 +9,7 @@
 @GoldenGoal
 @TestCaseId:TESTAUTOAI-436
 @AXAGC-1104
+@AXAGC-1574
 
 Feature: As a CDD Investigator I want to perform Ready for Review for CDD/ODD Cases as part of investigation from All Cases
 
@@ -68,6 +69,7 @@ Feature: As a CDD Investigator I want to perform Ready for Review for CDD/ODD Ca
     And I click on first not locked case id link on All Cases page
     Then I assert that status of the case is "Under Investigation" on CDD Case Details page
     When I click on "Send for Review" action button on CDD Case Details page
+    And I search and select user "Cdd Supervisor_AT" on Assign Alert workflow
     Then I assert that status of the case is "Ready for review" on CDD Case Details page
     And I assert that Key Actions section has no buttons on CDD Case Details page
     And I log out
@@ -85,6 +87,7 @@ Feature: As a CDD Investigator I want to perform Ready for Review for CDD/ODD Ca
     And I assert that status of the case is "Under Investigation" on CDD Case Details page
     When I save case ID on CDD Case Details page
     And I click on "Send for Review" action button on CDD Case Details page
+    And I search and select user "Cdd Supervisor_AT" on Assign Alert workflow
     Then I assert that status of the case is "Ready for review" on CDD Case Details page
     And I assert that Key Actions section has no buttons on CDD Case Details page
     And I log out
@@ -99,7 +102,7 @@ Feature: As a CDD Investigator I want to perform Ready for Review for CDD/ODD Ca
     Then I assert that the screen ID of the page contains: "CDD__iCddCaseDetails_v41"
     And I assert that status of the case is "Ready for review" on CDD Case Details page
     When I click on Audit button on CDD Case Details page
-    Then I assert that the screen ID of the page contains: "EIM_Alert_AuditLog"
+    Then I assert that the screen ID of the page contains: "EIM_Case_AuditLog"
     When I provide and submit a search criteria on Alert Audit Log page:
       | field                  | value      |
       | Performed Between From | 01/01/2000 |
@@ -125,6 +128,7 @@ Feature: As a CDD Investigator I want to perform Ready for Review for CDD/ODD Ca
     And I assert that status of the case is "Under Investigation" on CDD Case Details page
     When I save case ID on CDD Case Details page
     And I click on "Send for Review" action button on CDD Case Details page
+    And I search and select user "Cdd Supervisor_AT" on Assign Alert workflow
     Then I assert that status of the case is "Ready for review" on CDD Case Details page
     And I assert that Key Actions section has no buttons on CDD Case Details page
     And I log out
@@ -139,7 +143,7 @@ Feature: As a CDD Investigator I want to perform Ready for Review for CDD/ODD Ca
     Then I assert that the screen ID of the page contains: "CDD__iCddCaseDetails_v41"
     And I assert that status of the case is "Ready for review" on CDD Case Details page
     When I click on Audit button on CDD Case Details page
-    Then I assert that the screen ID of the page contains: "EIM_Alert_AuditLog"
+    Then I assert that the screen ID of the page contains: "EIM_Case_AuditLog"
     When I provide and submit a search criteria on Alert Audit Log page:
       | field                  | value      |
       | Performed Between From | 01/01/2000 |

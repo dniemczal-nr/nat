@@ -285,6 +285,12 @@ public class GroupWorkStepDefs {
         assertThat(alertDetailsPage.isButtonDisplayed(buttonName)).isTrue();
     }
 
+    @Then("^I assert that there is \"(.*)\" button not displayed$")
+    public void iAssertThatThereIsButtonNotDisplayed(String buttonName) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        assertThat(alertDetailsPage.isButtonDisplayed(buttonName)).isFalse();
+    }
+
     @When("^I select action type: \"(.*)\"$")
     public void iSelectActionType(String action) {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
@@ -670,5 +676,25 @@ public class GroupWorkStepDefs {
     public void iSaveAlertIdentifierValueForFirstMatchOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.saveAlertIdOfFirstMatch();
+    }
+
+    @When("^I navigate to \"(.*)\" tab on Alert Details Page$")
+    public void iNavigateToTabOnAlertDetailsPage(String tabName) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        alertDetailsPage.navigateToTab(tabName);
+    }
+
+    @When("^I navigate to \"(.*)\" Tab in Content Tab on Alert Details Page$")
+    public void iNavigateToTabInContentTabOnAlertDetailsPage(String tabName) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        alertDetailsPage.navigateToSpecifiedTabInContentTab(tabName);
+    }
+
+    @When("^I attach document on Alert Details Page$")
+    public void iAttachDocumentOnAlertDetailsPage() {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        alertDetailsPage.clickAttachFileButton();
+        alertDetailsPage.fillRequiredToAttachFileFields();
+        alertDetailsPage.clickSave();
     }
 }

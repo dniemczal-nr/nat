@@ -16,8 +16,7 @@ public class WlmCaseDetailsPage extends CommonNetRevealPage<WlmCaseDetailsPage> 
     @FindBy(xpath = "//div[contains(@class, 'success')]")
     private WebElement workflowActionSuccess;
 
-    @FindBy(xpath = "//div[@id = 'WLM_CaseDetails']//span[contains(concat(' ',normalize-space(@class),' '),"
-            + "'pairRight fieldspan_EIM_CaseSummary_Identifier ')]")
+    @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_EIM_CaseSummary_Identifier')]")
     private WebElement caseIdField;
 
     @FindBy(xpath = "(//table[@id = 'EIM_CaseEntitiesAlerts_interactiveListTable']"

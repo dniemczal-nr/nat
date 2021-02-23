@@ -10,6 +10,7 @@
 @UserRolesAccess
 @AmmEntityInvestigator
 @AXAGC-991
+@AXAGC-1582
 
 Feature: NetReveal User Roles Access test - AMM Entity Investigator
 
@@ -23,7 +24,6 @@ Feature: NetReveal User Roles Access test - AMM Entity Investigator
       | menuItem                                   | status  |
       | My Work->Home                              | visible |
       | My Work->My Alerts->My Active Alerts       | visible |
-      | My Work->Get Next Alert                    | visible |
       | My Work->My Cases->My Active Cases         | visible |
       | My Work->My Cases->Create Case             | visible |
       | My Work->My Tasks->Daily View              | visible |
@@ -34,11 +34,9 @@ Feature: NetReveal User Roles Access test - AMM Entity Investigator
       | My Work->My Delegated Tasks->Overdue       | visible |
       | My Work->My Notifications->Inbox           | visible |
       | My Work->My Notifications->Sent Items      | visible |
-      | My Work->My Notifications->Deleted Items   | visible |
       | Group Work->All Cases                      | visible |
-      | Group Work->All Minor Groups               | visible |
+#      | Group Work->All Minor Groups               | visible |
       | Back Office->Subjects->Customers           | visible |
-      | Back Office->Subjects->Associated Parties  | visible |
       | Back Office->Operations                    | visible |
       | Back Office->Policies                      | visible |
       | Performance procedures->Session info (XML) | visible |

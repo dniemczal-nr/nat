@@ -9,6 +9,8 @@
 @GoldenGoal
 @TestCaseId:TESTAUTOAI-435
 @AXAGC-1109
+@AXAGC-1415
+@AXAGC-1574
 
 Feature: As a CDD Supervisor L2 I want to perform Actions for CDD Cases as part of investigation from All Cases
 
@@ -68,6 +70,7 @@ Feature: As a CDD Supervisor L2 I want to perform Actions for CDD Cases as part 
     Then I assert that the screen ID of the page contains: "CDD__iCddTlCaseDetails"
     And I assert that status of the case is "Under Investigation" on CDD Case Details page
     When I click on "Send for Review" action button on CDD Case Details page
+    And I search and select user "Cdd Supervisor_AT" on Assign Alert workflow
     Then I assert that status of the case is "Ready for review" on CDD Case Details page
     When I log out
     And I log into NetReveal as "test_cdd_entity_alert_supervisor"
@@ -87,12 +90,10 @@ Feature: As a CDD Supervisor L2 I want to perform Actions for CDD Cases as part 
     When I click on "Submit Case for Final Review" action button on CDD Case Details page
     And I search and select user "Cdd Supervisor_AT" on Assign Alert workflow
     And I enter a comment "test" and submit on Action Comment section
-    And I enter a comment "test" and submit on Action Comment section
-    And I enter a comment "test" and submit on Action Comment section
     Then I assert that the screen ID of the page contains: "CDD__iCddCaseDetails_v41"
     And I assert that status of the case is "Final Review" on CDD Case Details page
     When I click on Audit button on CDD Case Details page
-    Then I assert that the screen ID of the page contains: "EIM_Alert_AuditLog"
+    Then I assert that the screen ID of the page contains: "EIM_Case_AuditLog"
     When I provide and submit a search criteria on Case Audit Log page:
       | field                  | value      |
       | Performed Between From | 01/01/2000 |
@@ -104,7 +105,7 @@ Feature: As a CDD Supervisor L2 I want to perform Actions for CDD Cases as part 
       | To Status    | Final Review                 |
       | Reason       | Other                        |
     When I click Case Details button on Case Audit Log page
-    Then I assert that case is assigned to "Cdd Amlo_AT" on CDD Case Details page
+    Then I assert that case is assigned to " " on CDD Case Details page
     And I log out
 
   Scenario: As a CDD Supervisor L2 I want to perform Rework needed Action for CDD - Customer Acceptance Cases as part of investigation from All Cases

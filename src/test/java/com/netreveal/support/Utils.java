@@ -19,6 +19,7 @@ import org.w3c.dom.NodeList;
 
 import java.io.*;
 import java.nio.file.Path;
+import java.sql.Timestamp;
 import java.time.LocalDate;
 import java.time.Period;
 import java.util.*;
@@ -431,5 +432,15 @@ public class Utils extends BasePage<Utils> {
 
     public boolean containsName(final List<WebElement> list, final String name) {
         return list.stream().anyMatch(o -> o.getText().contains(name));
+    }
+
+    public String getTextWithUniqueTimestamp(String text) {
+        Timestamp timestamp = new Timestamp(System.currentTimeMillis());
+        if (text.equals("")) {
+            return timestamp.toString();
+        } else {
+            String result = text + " " + timestamp.toString();
+            return result;
+        }
     }
 }

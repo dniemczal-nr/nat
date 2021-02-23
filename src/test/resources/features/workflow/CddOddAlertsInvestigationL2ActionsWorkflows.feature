@@ -9,6 +9,7 @@
 @GoldenGoal
 @TestCaseId:TESTAUTOAI-435
 @AXAGC-1109
+@AXAGC-1415
 
 Feature: As a CDD Supervisor L2 I want to perform Actions for ODD Cases as part of investigation from All Cases
 
@@ -65,7 +66,7 @@ Feature: As a CDD Supervisor L2 I want to perform Actions for ODD Cases as part 
       | Active/Inactive      | Active              |
       | Status               | Under Investigation |
     And I click on first not locked case id link on All Cases page
-    Then I assert that the screen ID of the page contains: "CDD__iCddTlCaseDetails"
+    Then I assert that the screen ID of the page contains: "AXAGC__iCDDAlertDetailsSM "
     And I assert that status of the case is "Under Investigation" on CDD Case Details page
     When I click on "Send for Review" action button on CDD Case Details page
     Then I assert that status of the case is "Ready for review" on CDD Case Details page
@@ -82,7 +83,7 @@ Feature: As a CDD Supervisor L2 I want to perform Actions for ODD Cases as part 
       | Type/Sub-Type        | CDD - ODD        |
       | Status               | Ready for review |
     And I click on first not locked case id link on All Cases page
-    Then I assert that the screen ID of the page contains: "CDD__iCddTlCaseDetails"
+    Then I assert that the screen ID of the page contains: "AXAGC__iCDDAlertDetailsSM"
     And I assert that status of the case is "Ready for review" on CDD Case Details page
     When I click on "Submit Case for Final Review" action button on CDD Case Details page
     And I search and select user "Amlo" on Assign Alert workflow
@@ -90,7 +91,7 @@ Feature: As a CDD Supervisor L2 I want to perform Actions for ODD Cases as part 
     Then I assert that the screen ID of the page contains: "CDD__iCddTlCaseDetails"
     And I assert that status of the case is "Final Review" on CDD Case Details page
     When I click on Audit button on CDD Case Details page
-    Then I assert that the screen ID of the page contains: "EIM_Alert_AuditLog"
+    Then I assert that the screen ID of the page contains: "EIM_Case_AuditLog"
     When I provide and submit a search criteria on Case Audit Log page:
       | field                  | value      |
       | Performed Between From | 01/01/2000 |

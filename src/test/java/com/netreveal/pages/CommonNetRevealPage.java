@@ -8,6 +8,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
+import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
@@ -135,5 +136,15 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
 
     public boolean isErrorOrWarningMessagePresent() {
         return utils.isElementPresent(errorOrWarningMessage);
+    }
+
+    public List<String> getTabsList() {
+        By xpath = By.xpath("//div[contains(@id,'Head')]/div//li/a");
+        List<String> listOfTabs = new ArrayList<>();
+        List<WebElement> listOfWebElements = driver.findElements(xpath);
+        for (WebElement webElement : listOfWebElements) {
+            listOfTabs.add(webElement.getText());
+        }
+        return listOfTabs;
     }
 }

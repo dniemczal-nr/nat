@@ -34,7 +34,6 @@ Feature: Tests if RT Alert source filter is working correctly
       | test_coe_supervisor_l2           |
       | test_entity_alert_supervisor     |
       | test_aml_alert_supervisor        |
-      | test_aml_entity_investigator     |
       | test_aml_entity_alert_supervisor |
       | test_cdd_investigator            |
       | test_cdd_entity_alert_supervisor |

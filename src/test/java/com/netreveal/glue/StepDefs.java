@@ -289,6 +289,13 @@ public class StepDefs {
         assertThat(caseDetailsPage.isOrgUnitOptionPresent(option)).isFalse();
     }
 
+
+    @Then("^I assert that the \"(.*)\" field option is visible on Case Details Page$")
+    public void iAssertThatThFieldOptionIsVisibleOnCaseDetailsPage(String option) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isFieldPresent(option)).isFalse();
+    }
+
     @Then("^I verify the list of Alert reasons$")
     public void iVerifyTheListOfAlertReasons(DataTable dataTable) {
         createAlertPage = CreateAlertPage.initCreateAlertPage();
@@ -969,7 +976,7 @@ public class StepDefs {
     @Then("^I assert that Full Customer Record section contains following fields on "
             + "Corporate Customer Full Details Page:$")
     public void iAssertThatFullCustomerRecordContainsFollowingFieldsOnCorpCustomerFullDetailsPage(DataTable dataTable) {
-        customerFullDetailsPage = CustomerFullDetailsPage.initCorporateCustomerFullDetailsPage();
+        customerFullDetailsPage = CustomerFullDetailsPage.initCustomerFullDetailsPage();
         List<String> listOfFields = dataTable.asList(String.class);
         for (String field : listOfFields) {
             assertThat(customerFullDetailsPage.getFieldsList()).contains(field);
@@ -979,8 +986,27 @@ public class StepDefs {
     @Then("^I assert that following tabs are not present on Customer Full Details Page:$")
     public void iAssertThatFollowingTabsAreNotPresentOnCustomerFullDetailsPage(DataTable dataTable) {
         List<String> listOfTabs = dataTable.asList(String.class);
+        customerFullDetailsPage = CustomerFullDetailsPage.initCustomerFullDetailsPage();
         for (String tab : listOfTabs) {
             assertThat(customerFullDetailsPage.getTabsList()).doesNotContain(tab);
+        }
+    }
+
+    @Then("^I assert that following tabs are present on Customer Full Details Page:$")
+    public void iAssertThatFollowingTabsArePresentOnCustomerFullDetailsPage(DataTable dataTable) {
+        List<String> listOfTabs = dataTable.asList(String.class);
+        customerFullDetailsPage = CustomerFullDetailsPage.initCustomerFullDetailsPage();
+        for (String tab : listOfTabs) {
+            assertThat(customerFullDetailsPage.getTabsList()).contains(tab);
+        }
+    }
+
+    @Then("^I assert that following tabs are present on Common NetReveal Page:$")
+    public void iAssertThatFollowingTabsArePresentOnCommonNetRevealPage(DataTable dataTable) {
+        List<String> listOfTabs = dataTable.asList(String.class);
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        for (String tab : listOfTabs) {
+            assertThat(commonNetRevealPage.getTabsList()).contains(tab);
         }
     }
 
@@ -1288,6 +1314,12 @@ public class StepDefs {
         alertDetailsPage.clickAuditButton();
     }
 
+    @When("^I click on \"(.*)\" button on Alert Details page$")
+    public void iClickOnAuditButtonOnAlertDetailsPage(String buttonName) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        alertDetailsPage.clickSelectedButton(buttonName);
+    }
+
     @When("^I go to tab with label \"(.*)\" on Alert Details page$")
     public void iGoToTabWithLabelOnAlertDetailsPage(String tabName) {
         alertDetailsPage.goToTab(tabName);
@@ -1421,5 +1453,14 @@ public class StepDefs {
     public void iEnterRescoreCommentAndSubmitOCddAlertDetailsPage(String text) {
         cddAlertDetailsPage = CddAlertDetailsPage.initCddAlertDetailsPage();
         cddAlertDetailsPage.enterRescoreCommentAndSubmit(text);
+    }
+
+    @Then("^I assert that following tabs are not present on CDD Case Details page:$")
+    public void iAssertThatFollowingTabsAreNotPresentOnCddCaseDetailsPage(DataTable dataTable) {
+        List<String> listOfTabs = dataTable.asList(String.class);
+        cddCaseDetailsPage = CddCaseDetailsPage.initCddCaseDetailsPage();
+        for (String tab : listOfTabs) {
+            assertThat(cddCaseDetailsPage.getTabsList()).doesNotContain(tab);
+        }
     }
 }

@@ -7,6 +7,9 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import static com.netreveal.support.ScenarioDataContainer.Property.alertId;
 
 public class CddCaseDetailsPage extends CommonNetRevealPage<CddCaseDetailsPage> {
@@ -114,5 +117,15 @@ public class CddCaseDetailsPage extends CommonNetRevealPage<CddCaseDetailsPage> 
     public String getAssignedUsername() {
         waits.waitForElementVisibility(assignedToValue);
         return assignedToValue.getText();
+    }
+
+    public List<String> getTabsList() {
+        By xpath = By.xpath("//div[@id = 'outerSectionCDD_CaseEntitiesAlerts']/div//li/a");
+        List<String> listOfTabs = new ArrayList<>();
+        List<WebElement> listOfWebElements = driver.findElements(xpath);
+        for (WebElement webElement : listOfWebElements) {
+            listOfTabs.add(webElement.getText());
+        }
+        return listOfTabs;
     }
 }
