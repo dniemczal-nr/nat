@@ -96,11 +96,11 @@ Feature: 41 Audit Log Screen
     @Functional
     @ignore
     @P3
-    @EBE000320-3592
   Scenario Outline: 41-3 Verify that Audit Log comment on AML alert for close action is equal to comment provided while closing Alert
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Generic"
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value      |
       | Type/Sub-Type          | AML        |
@@ -109,7 +109,7 @@ Feature: 41 Audit Log Screen
       | Status                 | New        |
       | Alert Source           | SM         |
     And I open the first not locked alert from the search results list on All Alerts screen
-    And I go to EIM: screen by clicking on "Assign" button on Alert Details screen
+    And I click on link with text: "Assign"
     And I add comment in Action Comment Section and click Save button
     And I search for "admin lastname" Name in Find User section on EIM Search User screen
     And I select "admin lastname" from search results list in Matching Users section on EIM Search User screen
@@ -130,7 +130,7 @@ Feature: 41 Audit Log Screen
     Examples:
       | Close Action            | Comment                                         | Alert Source |
       | Close as Non Suspicious | [TestAuto] Closing alert and its not Suspicious | SM           |
-      | Close Suspicious        | [TestAuto] Closing alert very Suspicious        | SM           |
+      | Close as Suspicious     | [TestAuto] Closing alert very Suspicious        | SM           |
 
   @41-4
     @Positive
@@ -143,12 +143,13 @@ Feature: 41 Audit Log Screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Generic"
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value      |
       | Type/Sub-Type          | AML        |
       | Created Between (From) | 01/01/2018 |
       | Active/Inactive        | Active     |
-      | Status                 | New        |
+      | Status                 | Triage     |
       | Alert Source           | MANUAL     |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I go to EIM: screen by clicking on "Assign" button on Alert Details screen
@@ -168,8 +169,9 @@ Feature: 41 Audit Log Screen
     And I log out
 
     Examples:
-      | Close as Non Suspicious | [TestAuto] Closing alert and its not Suspicious | MANUAL |
-      | Close Suspicious        | [TestAuto] Closing alert very Suspicious        | MANUAL |
+      | Close Action            | Comment                                         |
+      | Close as Non Suspicious | [TestAuto] Closing alert and its not Suspicious |
+      | Close Suspicious        | [TestAuto] Closing alert very Suspicious        |
 
 # Use dev enviroment
   @41-5

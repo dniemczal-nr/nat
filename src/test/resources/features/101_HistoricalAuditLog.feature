@@ -51,10 +51,10 @@ Feature: 101 Historical Audit Log screen
       | field        | value |
       | Performed By | %     |
     Then I assert that audit log contains following data on Eim Audit Log Search screen:
-      | Action   | Comment   | Performed By   |
-      | <Action> | <Comment> | admin lastname |
+      | Action   | Comment Text | Performed By   |
+      | <Action> | <Comment>    | admin lastname |
 
-    @EBE000320-3592
+#    @EBE000320-3592
     Examples:
       | Comment | Alert ID    | Action                 |
       | test    | A1701117397 | Alert Close ( Triage ) |

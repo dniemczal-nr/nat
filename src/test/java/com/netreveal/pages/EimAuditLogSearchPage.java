@@ -35,7 +35,7 @@ public class EimAuditLogSearchPage extends CommonNetRevealPage<EimAuditLogSearch
     }
 
     public void fillSearchForm(EimAuditLogSearch eimAuditLogSearch) {
-        waits.waitForElementVisibility(performedBy);
+        waits.waitForElementToBeClickable(performedBy);
         utils.fillTextField(performedBy, eimAuditLogSearch.getPerformedBy());
         utils.fillTextField(performedBetweenFrom, eimAuditLogSearch.getPerformedBetweenFrom());
         utils.fillTextField(performedBetweenTo, eimAuditLogSearch.getPerformedBetweenTo());
