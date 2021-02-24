@@ -160,4 +160,9 @@ public class StandardListsPage extends CommonNetRevealPage<StandardListsPage> {
         waits.waitForElementToBeClickableAndClick(rebuildAllIndexesButton);
         waits.waitForElementToBeClickableAndClick(driver.findElement(By.linkText("Rebuild Indexes")));
     }
+
+    public boolean isRebuildIndexesButtonPresent() {
+        waits.waitForElementVisibility(By.xpath("//a[text() = 'List Filters']"));
+        return utils.isElementPresent(rebuildAllIndexesButton);
+    }
 }
