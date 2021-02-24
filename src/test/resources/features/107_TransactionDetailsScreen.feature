@@ -34,6 +34,17 @@ Feature: 107 Transaction Details Screen
       | User               |
       | AML Read-Only role |
 
+    @EBE000320-3795
+    Examples:
+      | User                  |
+      | AML Investigator role |
+      | AML Supervisor role   |
+
+    @EBE000320-3796
+    Examples:
+      | User           |
+      | Group CRO role |
+
   @107-2
     @ignore
     @P3
@@ -59,6 +70,20 @@ Feature: 107 Transaction Details Screen
       | User               | Tab    | Footer                 |
       | AML Read-Only role | Alerts | EIM_Transaction_Alerts |
       | AML Read-Only role | Cases  | EIM_Transaction_Cases  |
+
+    @EBE000320-3795
+    Examples:
+      | User                  | Tab    | Footer                 |
+      | AML Investigator role | Alerts | EIM_Transaction_Alerts |
+      | AML Investigator role | Cases  | EIM_Transaction_Cases  |
+      | AML Supervisor role   | Alerts | EIM_Transaction_Alerts |
+      | AML Supervisor role   | Cases  | EIM_Transaction_Cases  |
+
+    @EBE000320-3796
+    Examples:
+      | User           | Tab    | Footer                 |
+      | Group CRO role | Alerts | EIM_Transaction_Alerts |
+      | Group CRO role | Cases  | EIM_Transaction_Cases  |
 
   @107-3
     @ignore
