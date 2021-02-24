@@ -1164,6 +1164,11 @@ Feature: 7 Open each item from menu
       | MLRO Nordea Bank Group | Back Office->Subjects->Customers          | EIM: Search Subjects |
       | MLRO Nordea Bank Group | Back Office->Subjects->Associated Parties | EIM: Search Subjects |
 
+    @EBE000320-3796
+    Examples:
+      | User           | Page                      | Title                    |
+      | Group CRO role | Back Office->Transactions | EIM: Search Transactions |
+
   @ignore
     @7-3
     @OpenJDK
