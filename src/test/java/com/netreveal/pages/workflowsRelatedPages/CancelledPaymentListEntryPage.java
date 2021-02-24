@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
 
-public class CancelledPaymentListEntry extends CommonNetRevealPage<CancelledPaymentListEntry> {
+public class CancelledPaymentListEntryPage extends CommonNetRevealPage<CancelledPaymentListEntryPage> {
 
     @FindBy(xpath = "//div[contains(@id, 'outerSection') and contains(@id,'EntryKeyActions')]")
     private WebElement cplKeyActionsSection;
@@ -30,8 +30,8 @@ public class CancelledPaymentListEntry extends CommonNetRevealPage<CancelledPaym
     @FindBy(xpath = "//span[text()='Add']")
     private WebElement addButton;
 
-    public static CancelledPaymentListEntry initCancelledPaymentListEntry() {
-        return new CancelledPaymentListEntry().get();
+    public static CancelledPaymentListEntryPage initCancelledPaymentListEntryPage() {
+        return new CancelledPaymentListEntryPage().get();
     }
 
     public void perfomAction(String actionButton) {

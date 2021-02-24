@@ -214,10 +214,10 @@ public class LoginHelper {
                 loginPage.loginToNetReveal("QA_l3_f_i_cpl_requestor");
                 break;
             case "cpl requestor":
-                loginPage.loginToNetReveal("QA_cpl_requestor");
+                loginPage.loginToNetReveal("QA_cpl_requestor_2");
                 break;
             case "cpl administrator":
-                loginPage.loginToNetReveal("QA_cpl_administrator");
+                loginPage.loginToNetReveal("QA_cpl_administrator_2");
                 break;
             case "tss l3 supervisor no group":
                 loginPage.loginToNetReveal("qa_tasks_l3_supervisor_3_no");
