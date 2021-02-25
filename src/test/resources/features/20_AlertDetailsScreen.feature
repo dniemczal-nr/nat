@@ -5245,15 +5245,16 @@ Feature: 20 Alert Details Screen
       | Alert Source           | <Alert Source> |
       | Active/Inactive        | Active         |
     And I open the first not locked alert from the search results list on All Alerts screen
-    Then I assert that "<Section>" section is present on Alert Details screen
+    Then I assert that screen ID of the page contains: "<Screen ID>"
+    And I assert that "<Section>" section is present on Alert Details screen
     And I am on Main Menu
     And I log out
 
     @EBE000320-3010
     Examples:
-      | Section               | Alert Source |
-      | Historical AML Alerts | SM           |
-      | Historical AML Alerts | MANUAL       |
+      | Section               | Alert Source | Screen ID                     |
+      | Historical AML Alerts | SM           | AMLNORD__iAlertDetails_SM_v45 |
+      | Historical AML Alerts | MANUAL       | AML__iAlertDetails_Manual_v32 |
 
   @20-94
     @ignore
@@ -5276,7 +5277,8 @@ Feature: 20 Alert Details Screen
       | Alert Source           | <Alert Source> |
       | Active/Inactive        | Active         |
     And I open the first not locked alert from the search results list on All Alerts screen
-    Then I assert that only the following columns are present in the Historical AML Alerts table on the AML Alert Details screen:
+    Then I assert that screen ID of the page contains: "<Screen ID>"
+    And I assert that only the following columns are present in the Historical AML Alerts table on the AML Alert Details screen:
       | Alert Identifier |
       | Description      |
       | Age in days      |
@@ -5289,9 +5291,9 @@ Feature: 20 Alert Details Screen
     And I log out
 
     Examples:
-      | Alert Source |
-      | SM           |
-      | MANUAL       |
+      | Alert Source | Screen ID                     |
+      | SM           | AMLNORD__iAlertDetails_SM_v45 |
+      | MANUAL       | AML__iAlertDetails_Manual_v32 |
 
   @ignore
     @20-95
@@ -5343,7 +5345,6 @@ Feature: 20 Alert Details Screen
     @AML
     @Screens
     @Visibility
-    @EBE000320-3010
   Scenario Outline: 20-96 Verify that correct alert values are present in the Historical AML Alerts section on the <Alert Source> AML Alert Details screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -5353,13 +5354,15 @@ Feature: 20 Alert Details Screen
       | field    | value      |
       | Alert ID | <Alert ID> |
     And I open the first not locked alert from the search results list on All Alerts screen
-    Then I assert that correct alert values are present in the Historical AML Alerts table on the AML Alert Details screen:
+    Then I assert that screen ID of the page contains: "<Screen ID>"
+    And I assert that correct alert values are present in the Historical AML Alerts table on the AML Alert Details screen:
       | Alert Identifier   | Description   | Age in days   | Priority   | Status   | Case ID   | Case Name   | Comment   |
       | <Alert Identifier> | <Description> | <Age In Days> | <Priority> | <Status> | <Case ID> | <Case Name> | <Comment> |
     And I am on Main Menu
     And I log out
 
+    @EBE000320-3010
     Examples:
-      | Alert ID      | Alert Source | Alert Identifier | Description                                          | Age In Days | Priority | Status | Case ID    | Case Name               | Comment      |
-      | A202007065039 | SM           | 15589            | DS21 : 5001 euro deposited in cash in 2 transaction… | 1,722       | High     | Linked | C160301281 | New prevoius alert case | Update Cases |
-      | A2102151115   | MANUAL       | A20160512034388  | NS08: There were 12 structured cash withdrawals wit… | 1,733       | High     | Linked | C170301405 | 768                     | Update Cases |
+      | Alert ID       | Alert Source | Screen ID                     | Alert Identifier | Description      | Age In Days | Priority | Status | Case ID    | Case Name           | Comment                                |
+      | A2021021922340 | SM           | AMLNORD__iAlertDetails_SM_v45 | A2102139944      | Historical alert | 0           | Medium   | Linked | C210201456 | Historical case 123 | Copying Entity Link from Alert to Case |
+      | A2102022363    | MANUAL       | AML__iAlertDetails_Manual_v32 | A2102139944      | Historical alert | 0           | Medium   | Linked | C210201456 | Historical case 123 | Copying Entity Link from Alert to Case |

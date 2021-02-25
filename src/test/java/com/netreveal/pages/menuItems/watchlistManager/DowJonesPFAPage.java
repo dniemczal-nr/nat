@@ -22,6 +22,9 @@ public class DowJonesPFAPage extends CommonNetRevealPage<DowJonesPFAPage> {
     @FindBy(css = "select[name='LIST_LOAD_METHOD']")
     WebElement loadMethodsSelect;
 
+    @FindBy(xpath = "//img[@alt='Rebuild Indexes']")
+    private WebElement rebuildIndexesButton;
+
     public static DowJonesPFAPage initDowJonesPFAPage() {
         return new DowJonesPFAPage().get();
     }
@@ -42,5 +45,10 @@ public class DowJonesPFAPage extends CommonNetRevealPage<DowJonesPFAPage> {
             e.printStackTrace();
         }
         return utils.isElementPresent(successfulMessage);
+    }
+
+    public boolean isRebuildIndexesButtonPresent() {
+        waits.waitForElementVisibility(By.xpath("//a[text() = 'List Filters']"));
+        return utils.isElementPresent(rebuildIndexesButton);
     }
 }

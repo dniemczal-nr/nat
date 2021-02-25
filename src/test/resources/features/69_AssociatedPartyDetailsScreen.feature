@@ -64,6 +64,14 @@ Feature: 69 Associated Parties Details Screen
       | MLRO Nordea Bank Group | %a%  | Personal  | Connected Party |
       | MLRO Nordea Bank Group | %a%  | Corporate | Connected Party |
 
+    @EBE000320-3793
+    Examples:
+      | User                  | Name | Type      | Category        |
+      | AML Investigator role | %a%  | Personal  | Other           |
+      | AML Investigator role | %a%  | Corporate | Other           |
+      | AML Investigator role | %a%  | Personal  | Connected Party |
+      | AML Investigator role | %a%  | Corporate | Connected Party |
+
   @69-2
     @ignore
     @P3
@@ -94,9 +102,19 @@ Feature: 69 Associated Parties Details Screen
       | MLRO Nordea Bank Group | Alerts    | EIM_AssociatedParties_AlertsScreen  |
       | MLRO Nordea Bank Group | Content   | EIM_AssociatedParty_Content         |
       | MLRO Nordea Bank Group | Subjects  | EIM_AssociatedParty_SummarySubjects |
-      | MLRO Nordea Bank Group | CDD Risk  | CDD_AssocPartyCDDRisk               |
+      | MLRO Nordea Bank Group | CDD Risk  | CDD__AssocPartyCDDRisk              |
       | MLRO Nordea Bank Group | Audit Log | EIM_AssociatedParty_AuditLog        |
       | MLRO Nordea Bank Group | Network   | EIM__AssocParty_Keylines            |
+
+    @EBE000320-3793
+    Examples:
+      | User                  | Tab       | Footer                              |
+      | AML Investigator role | Alerts    | EIM_AssociatedParties_AlertsScreen  |
+      | AML Investigator role | Content   | EIM_AssociatedParty_Content         |
+      | AML Investigator role | Subjects  | EIM_AssociatedParty_SummarySubjects |
+      | AML Investigator role | CDD Risk  | CDD__AssocPartyCDDRisk              |
+      | AML Investigator role | Audit Log | EIM_AssociatedParty_AuditLog        |
+      | AML Investigator role | Network   | EIM__AssocParty_Keylines            |
 
   @69-3
     @ignore
@@ -126,3 +144,8 @@ Feature: 69 Associated Parties Details Screen
     Examples:
       | User                   | View                | Footer                      |
       | MLRO Nordea Bank Group | Risk Score Analysis | CDD__AssocPartyRiskAnalysis |
+
+    @EBE000320-3793
+    Examples:
+      | User                  | View                | Footer                      |
+      | AML Investigator role | Risk Score Analysis | CDD__AssocPartyRiskAnalysis |

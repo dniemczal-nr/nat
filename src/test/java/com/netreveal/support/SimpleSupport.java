@@ -44,6 +44,7 @@ public class SimpleSupport {
     private RecordedMatchExclusionFilter recordedMatchExclusionFilter;
     private ReportBuilder reportBuilder;
     private StandardListRow standardListRow;
+    private Transactions transactions;
     private TransactionWorklist transactionWorklist;
     private User user;
     private UserGroup userGroup;
@@ -582,6 +583,19 @@ public class SimpleSupport {
             String field = aList.get("field");
             String value = aList.get("value");
             recordedMatchExclusionFilter.setValues(field, value);
+        }
+    }
+
+    public Transactions getTransactions() {
+        return transactions;
+    }
+
+    public void setTransactions(List<Map<String, String>> list) {
+        transactions = new Transactions();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            transactions.setValues(field, value);
         }
     }
 }

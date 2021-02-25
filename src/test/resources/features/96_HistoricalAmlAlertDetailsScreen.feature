@@ -89,7 +89,6 @@ Feature: 96 Historical AML Alert Details Screen
   @Functional
   @Positive
   @Screens
-  @EBE000320-3010
   Scenario Outline: 96-4 Verify that clicking on the Alert ID value in the Historical AML Alerts table on the <Alert Source> AML Alert Details screen leads to the Historical AML Alert Details screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -99,14 +98,16 @@ Feature: 96 Historical AML Alert Details Screen
       | field    | value      |
       | Alert ID | <Alert ID> |
     And I open the first not locked alert from the search results list on All Alerts screen
-    And I copy the first "Alert Identifier" value from the Historical AML Alerts table on the AML Alert Details screen
+    Then I assert that screen ID of the page contains: "<Screen ID>"
+    When I copy the first "Alert Identifier" value from the Historical AML Alerts table on the AML Alert Details screen
     And I click on the first "Alert Identifier" value in the Historical AML Alerts table on the AML Alert Details screen
     Then I assert that the Historical AML Alert Details screen is displayed
     And I assert that the "Alert Identifier" value is correct on the Historical AML Alert Details screen
     And I am on Main Menu
     And I log out
 
+  @EBE000320-3010
     Examples:
-      | Alert ID      | Alert Source |
-      | A202007065039 | SM           |
-      | A2102151115   | MANUAL       |
+      | Alert ID       | Alert Source | Screen ID                     |
+      | A2021021922340 | SM           | AMLNORD__iAlertDetails_SM_v45 |
+      | A2102022363    | MANUAL       | AML__iAlertDetails_Manual_v32 |
