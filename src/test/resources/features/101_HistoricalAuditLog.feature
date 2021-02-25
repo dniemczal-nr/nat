@@ -54,7 +54,7 @@ Feature: 101 Historical Audit Log screen
       | Action   | Comment Text | Performed By   |
       | <Action> | <Comment>    | admin lastname |
 
-#    @EBE000320-3592
+    @EBE000320-3592
     Examples:
       | Comment | Alert ID    | Action                 |
       | test    | A1701117397 | Alert Close ( Triage ) |
