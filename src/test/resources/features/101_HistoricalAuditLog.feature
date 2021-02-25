@@ -53,6 +53,8 @@ Feature: 101 Historical Audit Log screen
     Then I assert that audit log contains following data on Eim Audit Log Search screen:
       | Action   | Comment Text | Performed By   |
       | <Action> | <Comment>    | admin lastname |
+    And I am on Main Menu
+    And I log out
 
     @EBE000320-3592
     Examples:

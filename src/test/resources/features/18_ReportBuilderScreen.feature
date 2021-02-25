@@ -199,7 +199,6 @@ Feature: 18 Report Builder screen
       | WLM Reporting Administration Nordea Group | WLM001,WLM003,WLM005,WLM014,WLM017,WLM101,WLM103,WLM010,WLM019,WLM020,WLM021,WLM022,WLM023,WLM027,WLM029,WLM110,WLM113,WLM018 |
       | WLM Reporting Administration Nordic Group | WLM001,WLM003,WLM005,WLM014,WLM017,WLM101,WLM103,WLM010,WLM019,WLM020,WLM021,WLM022,WLM023,WLM027,WLM029,WLM110,WLM113,WLM018 |
 
-
   @18-6
     @Positive
     @Functional
@@ -211,13 +210,13 @@ Feature: 18 Report Builder screen
     And I am on Main Menu
     And I open menu item: "Command And Control->Report Builder"
     And I click on link with text: "Saved Reports"
-    When I provide and submit a search criteria on Report Builder saved reports screen:
+    And I provide and submit a search criteria on Report Builder saved reports screen:
       | field   | value               |
       | Channel | <Channel>           |
       | Name    | <Saved report name> |
     Then I assert that I can open following saved reports:
       | <Saved report name> |
-    And I click on link with text: "Summary View"
+    When I click on link with text: "Summary View"
     Then I assert that Summary View table contains correct data on Report Builder screen
     When I click on link with text: "Detailed View"
     Then I assert that I can see following columns in table Detailed View on Report Builder screen:

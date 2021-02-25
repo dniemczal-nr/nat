@@ -5877,7 +5877,7 @@ public class StepDefs {
     }
 
     @Then("^I assert that \"(.*)\" column contains \"(.*)\" on \"(.*)\" tab on AML Alerts Details screen$")
-    public void iAssertThatColumnContainsOnTabOnAMLAlertsDetailsScreen(String column, String value, String tab) {
+    public void iAssertThatColumnContainsOnTabOnAmlAlertsDetailsScreen(String column, String value, String tab) {
         alertDetailsAmlPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
         assertThat(alertDetailsAmlPage.getValuesFromColumnOnTab(column, tab)).contains(value);
     }
