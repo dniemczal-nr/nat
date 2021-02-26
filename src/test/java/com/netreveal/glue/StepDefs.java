@@ -113,4 +113,11 @@ public class StepDefs {
         simpleSupport = new SimpleSupport();
         simpleSupport.getLoginHelper().iLogIntoNetRevealAsISP(userType, loginPage);
     }
+
+    @Then("I assert that menu is displayed correctly")
+    public void iAssertThatMenuIsDisplayedCorrectly() {
+        mainMenuPage = MainMenuPage.initMainMenuPage();
+        assertThat(mainMenuPage.isLoginAuthenticationFailedWarningDisplayed()).isFalse();
+        assertThat(mainMenuPage.isMenuDisplayedCorrectly()).isTrue();
+    }
 }
