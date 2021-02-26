@@ -283,11 +283,12 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
         boolean found = false;
         while (!found) {
             waits.waitForElementVisibility(firstTask);
-            String nextPagePath = "//a[contains(@onclick,'GotoPage')][contains(text(),'" + i + "')]";
             String path = "//td[contains(@class,'Task')]/a[contains(text(),'"
                     + scenarioDataContainer.getValue("taskDescription") + "')]";
             waits.waitForElementVisibility(descriptionColumn);
             found = utils.isElementPresent(By.xpath(path));
+            System.out.println("RRR path: " + path);
+            String nextPagePath = "//a[contains(@onclick,'GotoPage')][contains(text(),'" + i + "')]";
             if (found) {
                 break;
             } else if (utils.isElementPresent(By.xpath(nextPagePath))) {
