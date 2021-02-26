@@ -432,24 +432,25 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
             if (utils.isElementPresent(mondayNoRowsFoundLabel)) {
                 break;
             } else {
-            waits.waitForElementVisibility(firstTask);
-            String nextPagePath = "//a[contains(@onclick,'GotoPage')][contains(@onclick,'Monday')][contains(text(),'"
-                    + i + "')]";
-            String path = "//tr[contains(@id,'Monday')]/td[contains(@class,'Task')]/a[contains(text(),'"
-                    + scenarioDataContainer.getValue("taskDescription") + "')]";
-            waits.waitForElementVisibility(descriptionColumn);
-            found = utils.isElementPresent(By.xpath(path));
-            if (found) {
-                break;
-            } else if (utils.isElementPresent(By.xpath(nextPagePath))) {
-                waits.waitForElementToBeClickableAndClick(By.xpath(nextPagePath));
-                String currentPagePath = "//form[contains(@onsubmit,'Monday')]"
-                        + "//span[contains(@class,'currentPageNumber')][contains(text(),'" + i + "')]";
-                waits.waitForElementVisibility(By.xpath(currentPagePath));
-            } else {
-                break;
+                waits.waitForElementVisibility(firstTask);
+                String nextPagePath = "//a[contains(@onclick,'GotoPage')][contains(@onclick,'Monday')][contains(text(),'"
+                        + i + "')]";
+                String path = "//tr[contains(@id,'Monday')]/td[contains(@class,'Task')]/a[contains(text(),'"
+                        + scenarioDataContainer.getValue("taskDescription") + "')]";
+                waits.waitForElementVisibility(descriptionColumn);
+                found = utils.isElementPresent(By.xpath(path));
+                if (found) {
+                    break;
+                } else if (utils.isElementPresent(By.xpath(nextPagePath))) {
+                    waits.waitForElementToBeClickableAndClick(By.xpath(nextPagePath));
+                    String currentPagePath = "//form[contains(@onsubmit,'Monday')]"
+                            + "//span[contains(@class,'currentPageNumber')][contains(text(),'" + i + "')]";
+                    waits.waitForElementVisibility(By.xpath(currentPagePath));
+                } else {
+                    break;
+                }
+                i++;
             }
-            i++;}
         }
         return found;
     }
