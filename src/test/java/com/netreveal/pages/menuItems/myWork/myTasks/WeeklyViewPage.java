@@ -136,6 +136,9 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
     @FindBy(xpath = "(//table/tbody/tr/th[4])[1]")
     private WebElement descriptionColumn;
 
+    @FindBy(xpath = "//div[contains(@id,'Monday')]//div[contains(text(),'no rows found')]")
+    private WebElement mondayNoRowsFoundLabel;
+
     public void createNewWeeklyTask() {
         waits.waitForElementToBeClickableAndClick(newTaskButton);
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
@@ -426,6 +429,9 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
         int i = 2;
         boolean found = false;
         while (!found) {
+            if (utils.isElementPresent(mondayNoRowsFoundLabel)) {
+                break;
+            } else {
             waits.waitForElementVisibility(firstTask);
             String nextPagePath = "//a[contains(@onclick,'GotoPage')][contains(@onclick,'Monday')][contains(text(),'"
                     + i + "')]";
@@ -443,7 +449,7 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
             } else {
                 break;
             }
-            i++;
+            i++;}
         }
         return found;
     }
