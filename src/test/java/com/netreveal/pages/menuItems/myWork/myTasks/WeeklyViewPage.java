@@ -34,6 +34,9 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
     @FindBy(xpath = "(//tr[contains(@id,'Friday')]/td/input[contains(@type,'checkbox')])[1]")
     private WebElement firstFridayTask;
 
+    @FindBy(xpath = "//span[contains(@id,'Delete')][contains(@id,'Task')]")
+    private WebElement deleteButton;
+
     @FindBy(xpath = "//a[contains(@id,'Monday')]/span[contains(@id,'delete')]")
     private WebElement mondayTrash;
 
@@ -115,29 +118,35 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
     @FindBy(xpath = "(//td[contains(@class,'UserNameResults')]/a)[1]")
     private WebElement userGroupResult;
 
-    @FindBy(xpath = "//div[contains(text(),'no rows found')]")
-    private WebElement noRowsFoundLabel;
-
     @FindBy(xpath = "//tr[contains(@id,'ListTask')]")
     private WebElement taskRecord;
 
     @FindBy(xpath = "//a[contains(@title,'Go To Next Page')]")
     private WebElement nextResultPage;
 
-    @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'ListTask')]")
-    private WebElement listOfTaskSection;
+    @FindBy(xpath = "(//table/tbody/tr/td[contains(@class,'Task')]/a)[1]")
+    private WebElement firstTask;
+
+    @FindBy(xpath = "//div[contains(text(),'locked')]")
+    private WebElement lockedWarning;
+
+    @FindBy(xpath = "//a[contains(@id,'back')]")
+    private WebElement backButton;
+
+    @FindBy(xpath = "(//table/tbody/tr/th[4])[1]")
+    private WebElement descriptionColumn;
 
     public void createNewWeeklyTask() {
         waits.waitForElementToBeClickableAndClick(newTaskButton);
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
         descriptionField.sendKeys(uniqueText);
-        scenarioDataContainer.putValue("sampleText", uniqueText);
+        scenarioDataContainer.putValue("taskDescription", uniqueText);
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
 
     public boolean isNewTaskPresent() {
         String path = "//td[contains(@class,'Task')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("sampleText") + "')]";
+                + scenarioDataContainer.getValue("taskDescription") + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -227,6 +236,37 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
         }
     }
 
+    private String getTaskDescription(int i) {
+        String taskDescription = driver.findElement(By.xpath("//table/tbody/tr[" + i + "]/td[4]/a")).getText();
+        scenarioDataContainer.putValue("taskDescription", taskDescription);
+        return taskDescription;
+    }
+
+    public void selectFirstNotLockedTask() {
+        boolean found = false;
+        while (!found) {
+            for (int i = 2; i < 7; i++) {
+                By firstNotLockedTaskPath = By.xpath("//table[contains(@id,'ListTaskMonday')]/tbody/tr[" + i
+                        + "][not(.//img)]/td");
+                By firstNotLockedCheckboxPath = By.xpath("//table/tbody/tr[" + i + "]/td[1]/input");
+                waits.waitForElementToBeClickable(firstTask);
+                while (!utils.isElementPresent(firstNotLockedTaskPath) && i == 6) {
+                    waits.waitForElementToBeClickableAndClick(nextResultPage);
+                }
+                if (utils.isElementPresent(firstNotLockedTaskPath)) {
+                    waits.waitForElementToBeClickableAndClick(firstNotLockedCheckboxPath);
+                    getTaskDescription(i);
+                    found = true;
+                    break;
+                }
+            }
+        }
+    }
+
+    public void clickMarkAsDoneHyperlink() {
+        waits.waitForElementToBeClickableAndClick(mondayMarkAsDoneHyperlink);
+    }
+
     public void accessFirstTaskDetails() {
         if (utils.isElementPresent(firstMondayTask)) {
             waits.waitForElementToBeClickableAndClick(firstMondayTaskDescription);
@@ -255,7 +295,7 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
                     waits.waitForElementVisibility(By.xpath(currentPage));
                 }
                 String path = "//td[contains(@class,'Task')]/a[contains(text(),'"
-                        + scenarioDataContainer.getValue("sampleText") + "')]";
+                        + scenarioDataContainer.getValue("taskDescription") + "')]";
                 found = utils.isElementPresent(By.xpath(path));
                 counter++;
                 if (found) {
@@ -314,7 +354,7 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
         return utils.isElementPresent(workflowActionCompletedLabel);
     }
 
-    public boolean isTaskDescriptionContainsTextEnteredDuringUpdating() {
+    public boolean isTaskDescriptionContainsRememberedText() {
         String path = "//textarea[contains(@id,'EditDescription')][contains(text(),'"
                 + scenarioDataContainer.getValue("sampleText") + "')]";
         return utils.isElementPresent(By.xpath(path));
@@ -341,5 +381,70 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
             scenarioDataContainer.putValue("sampleText", uniqueText);
             waits.waitForElementToBeClickableAndClick(saveButton);
         }
+    }
+
+    public void changeTaskStatus(String status) {
+        if (status.equals("Done") || status.equals("done")) {
+            waits.waitForElementToBeClickableAndClick(mondayMarkAsDoneHyperlink);
+        } else if (status.equals("To Do") || status.equals("to do") || status.equals("To do")) {
+            waits.waitForElementToBeClickableAndClick(mondayMarkAsToDoHyperlink);
+        }
+    }
+
+    public void getTaskDescriptionFromTaskDetails() {
+        String taskDescription = editableDescriptionField.getText();
+        scenarioDataContainer.putValue("taskDescription", taskDescription);
+    }
+
+    public void accessFirstNotLockedTask() {
+        boolean found = false;
+        while (!found) {
+            for (int i = 2; i < 7; i++) {
+                By firstNotLockedTaskDescriptionPath = By.xpath("//table[contains(@id,'ListTaskMonday')]/tbody/tr[" + i
+                        + "][not(.//img)]/td/a");
+                waits.waitForElementToBeClickable(firstTask);
+                found = utils.isElementPresent(firstNotLockedTaskDescriptionPath);
+                if (!utils.isElementPresent(firstNotLockedTaskDescriptionPath) && i == 6) {
+                    waits.waitForElementToBeClickableAndClick(nextResultPage);
+                } else if (found) {
+                    waits.waitForElementToBeClickableAndClick(firstNotLockedTaskDescriptionPath);
+                    if (utils.isElementPresent(lockedWarning)) {
+                        backButton.click();
+                    } else {
+                        break;
+                    }
+                }
+            }
+        }
+    }
+
+    public void clickDeleteButton() {
+        waits.waitForElementToBeClickableAndClick(deleteButton);
+    }
+
+    public boolean isRememberedTaskPresent() {
+        int i = 2;
+        boolean found = false;
+        while (!found) {
+            waits.waitForElementVisibility(firstTask);
+            String nextPagePath = "//a[contains(@onclick,'GotoPage')][contains(@onclick,'Monday')][contains(text(),'"
+                    + i + "')]";
+            String path = "//tr[contains(@id,'Monday')]/td[contains(@class,'Task')]/a[contains(text(),'"
+                    + scenarioDataContainer.getValue("taskDescription") + "')]";
+            waits.waitForElementVisibility(descriptionColumn);
+            found = utils.isElementPresent(By.xpath(path));
+            if (found) {
+                break;
+            } else if (utils.isElementPresent(By.xpath(nextPagePath))) {
+                waits.waitForElementToBeClickableAndClick(By.xpath(nextPagePath));
+                String currentPagePath = "//form[contains(@onsubmit,'Monday')]"
+                        + "//span[contains(@class,'currentPageNumber')][contains(text(),'" + i + "')]";
+                waits.waitForElementVisibility(By.xpath(currentPagePath));
+            } else {
+                break;
+            }
+            i++;
+        }
+        return found;
     }
 }

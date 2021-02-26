@@ -14,20 +14,20 @@ Feature:  Permissions - 179 - Tasks - Delegate
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "My Work->My Tasks->Daily View"
-    And I create a new Daily Task if there is no Daily Task assigned to "<user>" added on Daily Tasks Page
-    And I access first Task assigned to "<user>" by clicking Task description on Daily Tasks Page
+    And I create a new Daily Task on Daily Tasks Page
+    And I access first not locked Task assigned to "<user>" by clicking Task description on Daily Tasks Page
     And I delegate Task to "admin lastname" on Daily Tasks Page
     Then I assert that task is delegate to "admin lastname" on Daily Tasks Page
     When I am on Main Menu
     And I open menu item: "My Work->My Tasks->Weekly View"
     And I create a new Weekly Task on Weekly Tasks Page
-    And I access remembered Weekly Task by clicking Task description on Weekly Tasks Page
+    And I access first not locked Weekly Task by clicking Task description on Weekly Tasks Page
     And I delegate Weekly Task to "admin lastname" on Weekly Tasks Page
     Then I assert that Weekly task is delegate to "admin lastname" on Weekly Tasks Page
     When I am on Main Menu
     And I open menu item: "My Work->My Tasks->Overdue"
-    And I create a new Overdue Task if there is no Overdue Task assigned to "<user>" added on Overdue Tasks Page
-    And I access first Overdue Task assigned to "<user>" by clicking Task description on Overdue Tasks Page
+    And I create a new Overdue Task on Overdue Tasks Page
+    And I access first not locked Overdue Task assigned to "<user>" by clicking Task description on Overdue Tasks Page
     And I delegate Overdue Task to "admin lastname" on Overdue Tasks Page
     Then I assert that Overdue task is delegate to "admin lastname" on Overdue Tasks Page
     Examples:
