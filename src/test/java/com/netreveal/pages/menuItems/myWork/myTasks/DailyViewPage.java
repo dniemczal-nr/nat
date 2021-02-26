@@ -296,7 +296,8 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
                     break;
                 } else if (utils.isElementPresent(By.xpath(nextPagePath))) {
                     waits.waitForElementToBeClickableAndClick(By.xpath(nextPagePath));
-                    String currentPagePath = "//span[contains(@class,'currentPageNumber')][contains(text(),'" + i + "')]";
+                    String currentPagePath = "//span[contains(@class,'currentPageNumber')][contains(text(),'"
+                            + i + "')]";
                     waits.waitForElementVisibility(By.xpath(currentPagePath));
                 } else {
                     break;

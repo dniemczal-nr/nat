@@ -433,8 +433,8 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
                 break;
             } else {
                 waits.waitForElementVisibility(firstTask);
-                String nextPagePath = "//a[contains(@onclick,'GotoPage')][contains(@onclick,'Monday')][contains(text(),'"
-                        + i + "')]";
+                String nextPagePath = "//a[contains(@onclick,'GotoPage')][contains(@onclick,'Monday')]"
+                        + "[contains(text(),'" + i + "')]";
                 String path = "//tr[contains(@id,'Monday')]/td[contains(@class,'Task')]/a[contains(text(),'"
                         + scenarioDataContainer.getValue("taskDescription") + "')]";
                 waits.waitForElementVisibility(descriptionColumn);
