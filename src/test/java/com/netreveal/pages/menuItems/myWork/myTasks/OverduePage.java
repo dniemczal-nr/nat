@@ -110,22 +110,26 @@ public class OverduePage extends CommonNetRevealPage<OverduePage> {
         int i = 2;
         boolean found = false;
         while (!found) {
-            waits.waitForElementVisibility(firstTask);
-            String nextPagePath = "//a[contains(@onclick,'GotoPage')][contains(text(),'" + i + "')]";
-            String path = "//td[contains(@class,'Task')]/a[contains(text(),'"
-                    + scenarioDataContainer.getValue("taskDescription") + "')]";
-            waits.waitForElementVisibility(descriptionColumn);
-            found = utils.isElementPresent(By.xpath(path));
-            if (found) {
+            if (utils.isElementPresent(noRowsFoundLabel)) {
                 break;
-            } else if (utils.isElementPresent(By.xpath(nextPagePath))) {
-                waits.waitForElementToBeClickableAndClick(By.xpath(nextPagePath));
-                String currentPagePath = "//span[contains(@class,'currentPageNumber')][contains(text(),'" + i + "')]";
-                waits.waitForElementVisibility(By.xpath(currentPagePath));
             } else {
-                break;
+                waits.waitForElementVisibility(firstTask);
+                String nextPagePath = "//a[contains(@onclick,'GotoPage')][contains(text(),'" + i + "')]";
+                String path = "//td[contains(@class,'Task')]/a[contains(text(),'"
+                        + scenarioDataContainer.getValue("taskDescription") + "')]";
+                waits.waitForElementVisibility(descriptionColumn);
+                found = utils.isElementPresent(By.xpath(path));
+                if (found) {
+                    break;
+                } else if (utils.isElementPresent(By.xpath(nextPagePath))) {
+                    waits.waitForElementToBeClickableAndClick(By.xpath(nextPagePath));
+                    String currentPagePath = "//span[contains(@class,'currentPageNumber')][contains(text(),'" + i + "')]";
+                    waits.waitForElementVisibility(By.xpath(currentPagePath));
+                } else {
+                    break;
+                }
+                i++;
             }
-            i++;
         }
         return found;
     }
