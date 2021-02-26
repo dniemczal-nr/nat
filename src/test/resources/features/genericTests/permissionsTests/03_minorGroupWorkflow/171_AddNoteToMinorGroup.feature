@@ -15,7 +15,7 @@ Feature: Permissions - 171 - Minor Groups - Add Note to Minor Group
     And I am on Main Menu
     And I open menu item: "Group Work->All Minor Groups"
     And I search all Minor Groups in status "New" on All Minor Groups Page
-    And I select first available Minor Group
+    And I select first not locked Minor Group on All Minor Groups Page
     And I select Notes button from Assemble and View Information section on Minor Groups Details Page
     And I am adding a note to Minor Group on Minor Groups Details Page
     Then I assert that Minor Group has added note with the specific text

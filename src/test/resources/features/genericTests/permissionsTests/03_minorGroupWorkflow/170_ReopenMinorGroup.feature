@@ -15,7 +15,7 @@ Feature: Permissions - 170 - Minor Groups - Reopen Minor Group
     And I am on Main Menu
     And I open menu item: "Group Work->All Minor Groups"
     And I search all Minor Groups in status "Closed" on All Minor Groups Page
-    And I select first available Minor Group
+    And I select first not locked Minor Group on All Minor Groups Page
     And I select key action type: "Reopen" on Minor Groups Details Page
     Then I assert that Minor Group status is "New"
 

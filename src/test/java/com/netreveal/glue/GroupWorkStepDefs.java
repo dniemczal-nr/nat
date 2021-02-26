@@ -614,6 +614,7 @@ public class GroupWorkStepDefs {
         minorGroupDetailsPage = MinorGroupDetailsPage.initMinorGroupDetailsPage();
         minorGroupDetailsPage.clickLinkAnotherCaseToThisMinorGroupButton();
         minorGroupDetailsPage.fillSearchCaseIdField("%C%");
+        minorGroupDetailsPage.fillAssignedToField("%a%");
         minorGroupDetailsPage.clickSearch();
         minorGroupDetailsPage.getFirstCaseId();
         minorGroupDetailsPage.selectFirstAvailableCase();
@@ -1345,5 +1346,35 @@ public class GroupWorkStepDefs {
     public void iUnlinkRememberedTransactionOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.unlinkRememberedTransaction();
+    }
+
+    @When("I select first not locked Minor Group on All Minor Groups Page")
+    public void iSelectFirstNotLockedMinorGroupOnAllMinorGroupsPage() {
+        allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
+        allMinorGroupsPage.selectFirstNotLockedMinorGroup();
+    }
+
+    @When("I select first not locked Minor Group checkbox on All Minor Groups Page")
+    public void iSelectFirstNotLockedMinorGroupCheckboxOnAllMinorGroupsPage() {
+        allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
+        allMinorGroupsPage.selectFirstNotLockedMinorGroupCheckbox();
+    }
+
+    @When("I click Assign icon \\(Mass Action) on All Minor Groups Page")
+    public void iClickAssignIconMassActionOnAllMinorGroupsPage() {
+        allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
+        allMinorGroupsPage.chooseAssignIcon();
+    }
+
+    @When("I count how many records are displaying on Alert Details Page")
+    public void iCountHowManyRecordsAreDisplayingOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.countHowManyRecordsAreDisplaying();
+    }
+
+    @When("I select remembered Minor Group on All Minor Groups Page")
+    public void iSelectRememberedMinorGroupOnAllMinorGroupsPage() {
+        allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
+        allMinorGroupsPage.selectRememberedMinorGroup();
     }
 }
