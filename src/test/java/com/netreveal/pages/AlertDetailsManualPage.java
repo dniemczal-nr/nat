@@ -764,7 +764,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             TimeUnit.SECONDS.sleep(2);
             String path = "//td[contains(@class,'Task')]/a[contains(text(),'"
                     + scenarioDataContainer.getValue("sampleText") + "')]";
-            System.out.println("RRR path:" + path);
             String nextPagePath = "//a[contains(@onclick,'GotoPage')][contains(text(),'" + i + "')]";
             waits.waitForElementVisibility(tasksSection);
             found = utils.isElementPresent(By.xpath(path));
@@ -1623,7 +1622,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         String path = "//div[contains(@id,'EntityAlertTransactions')]//tr/td[contains(@class,'SOURCE_TXN_NUM')]"
                 + "/a[contains(text(),'')]";
         counter = driver.findElements(By.xpath(path)).size();
-        System.out.println("RRR count:" + counter);
     }
 
     public void makeSureThatTransactionViewIsSetTo(String view) {
