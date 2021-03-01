@@ -85,10 +85,11 @@ public class OverduePage extends CommonNetRevealPage<OverduePage> {
     private WebElement descriptionColumn;
 
     public void createNewOverdueTask() {
+        Thread currentThread = Thread.currentThread();
         waits.waitForElementToBeClickableAndClick(newTaskButton);
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
         descriptionField.sendKeys(uniqueText);
-        scenarioDataContainer.putValue("taskDescription", uniqueText);
+        scenarioDataContainer.putValue("taskDescription" + currentThread.getId(), uniqueText);
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
 
@@ -107,6 +108,7 @@ public class OverduePage extends CommonNetRevealPage<OverduePage> {
     }
 
     public boolean isRememberedTaskPresent() {
+        Thread currentThread = Thread.currentThread();
         int i = 2;
         boolean found = false;
         while (!found) {
@@ -116,7 +118,7 @@ public class OverduePage extends CommonNetRevealPage<OverduePage> {
                 waits.waitForElementVisibility(firstTask);
                 String nextPagePath = "//a[contains(@onclick,'GotoPage')][contains(text(),'" + i + "')]";
                 String path = "//td[contains(@class,'Task')]/a[contains(text(),'"
-                        + scenarioDataContainer.getValue("taskDescription") + "')]";
+                        + scenarioDataContainer.getValue("taskDescription" + currentThread.getId()) + "')]";
                 waits.waitForElementVisibility(descriptionColumn);
                 found = utils.isElementPresent(By.xpath(path));
                 if (found) {

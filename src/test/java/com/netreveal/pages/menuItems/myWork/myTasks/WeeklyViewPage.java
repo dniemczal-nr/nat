@@ -140,10 +140,11 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
     private WebElement mondayNoRowsFoundLabel;
 
     public void createNewWeeklyTask() {
+        Thread currentThread = Thread.currentThread();
         waits.waitForElementToBeClickableAndClick(newTaskButton);
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
         descriptionField.sendKeys(uniqueText);
-        scenarioDataContainer.putValue("taskDescription", uniqueText);
+        scenarioDataContainer.putValue("taskDescription" + currentThread.getId(), uniqueText);
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
 
@@ -426,6 +427,7 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
     }
 
     public boolean isRememberedTaskPresent() {
+        Thread currentThread = Thread.currentThread();
         int i = 2;
         boolean found = false;
         while (!found) {
@@ -436,7 +438,7 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
                 String nextPagePath = "//a[contains(@onclick,'GotoPage')][contains(@onclick,'Monday')]"
                         + "[contains(text(),'" + i + "')]";
                 String path = "//tr[contains(@id,'Monday')]/td[contains(@class,'Task')]/a[contains(text(),'"
-                        + scenarioDataContainer.getValue("taskDescription") + "')]";
+                        + scenarioDataContainer.getValue("taskDescription" + currentThread.getId()) + "')]";
                 waits.waitForElementVisibility(descriptionColumn);
                 found = utils.isElementPresent(By.xpath(path));
                 if (found) {
