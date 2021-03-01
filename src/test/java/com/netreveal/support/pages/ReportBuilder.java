@@ -3,11 +3,12 @@ package com.netreveal.support.pages;
 public class ReportBuilder {
     private String channel = "";
     private String dataSource = "";
+    private String dimension = "";
     private String graphType = "";
     private String measure = "";
-    private String series = "";
-    private String dimension = "";
     private String metric = "";
+    private String name = "";
+    private String series = "";
 
     public void setValues(String field, String value) {
         switch (field) {
@@ -31,6 +32,9 @@ public class ReportBuilder {
                 break;
             case "Measure":
                 measure = value;
+                break;
+            case "Name":
+                name = value;
                 break;
             default:
                 break;
@@ -63,5 +67,9 @@ public class ReportBuilder {
 
     public String getMeasure() {
         return measure;
+    }
+
+    public String getName() {
+        return name;
     }
 }

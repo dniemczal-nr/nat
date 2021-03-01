@@ -199,6 +199,13 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
         utils.waitForTableProcessingToFinish();
     }
 
+    public void openTabWithoutMaximizing(String tabName) {
+        WebElement tab = driver.findElement(By.partialLinkText(tabName));
+        waits.waitForElementToBeClickableAndClick(tab);
+        tab = driver.findElement(By.partialLinkText((tabName)));
+        utils.waitForTableProcessingToFinish();
+    }
+
     public List<String> getListOfEmailDates() {
         utils.maximiseSection(alertDetailsAllMatchesSection);
         return alertEmailDatesList.stream().map(WebElement::getText).collect(Collectors.toList());
