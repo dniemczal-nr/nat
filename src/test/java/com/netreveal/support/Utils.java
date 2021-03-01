@@ -765,4 +765,11 @@ public class Utils extends BasePage<Utils> {
         boolean isNotDisabled = !element.getAttribute("class").contains("disabled");
         return element.isEnabled() && element.isDisplayed() && isNotDisabled;
     }
+
+    public List<String> getValuesOfColumn(List<Map<String, String>> maps, String column) {
+        return maps
+                .stream()
+                .map(row -> row.get(column))
+                .collect(Collectors.toList());
+    }
 }

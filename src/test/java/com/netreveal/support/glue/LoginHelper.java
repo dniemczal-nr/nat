@@ -313,12 +313,10 @@ public class LoginHelper {
                 loginPage.loginToNetReveal(Config.getUserDataWlmReportingGbUsername());
                 break;
             case "wlm reporting administration nordea group":
-                loginPage.loginToNetReveal(Config.getUserDataWlmReportingAdministrationNordeaGroupUsername(),
-                        Config.getUserDataWlmReportingAdministrationNordeaGroupPassword(), 3);
+                loginPage.loginToNetReveal(Config.getUserDataWlmReportingAdministrationNordeaGroupUsername(), 3);
                 break;
             case "wlm reporting administration nordic group":
-                loginPage.loginToNetReveal(Config.getUserDataWlmReportingAdministrationNordicGroupUsername(),
-                        Config.getUserDataWlmReportingAdministrationNordicGroupPassword(), 3);
+                loginPage.loginToNetReveal(Config.getUserDataWlmReportingAdministrationNordicGroupUsername(), 3);
                 break;
             case "wlm investigator report group":
                 loginPage.loginToNetReveal("qa_wlm_investigator_report_group",

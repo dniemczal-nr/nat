@@ -62,6 +62,7 @@ Feature: 18 Report Builder screen
 
     @EBE000320-2287
     @EBE000320-2287UC1
+    @EBE000320-3441Regression
     Examples:
       | User                       | Channel | Data Source                   | Category Options                                                          | X-axis Options                                                                                                                  | Y-axis Options                                                              | Series Options                                                                                                             |
       | TSS L1 Supervisor DK group | WLM     | Cases                         | Open WLM Cases,Previous 12 months closed cases,WLM Cases,WLM Closed Cases | Assigned By,Assigned To,Case Age,Case Priority,Case Risk,Case Status,Closed Date,Created By,Creation Date,Orgunit,Sub Type,Time | Count of Cases                                                              | Assigned By,Assigned To,Case Age,Case Priority,Case Risk,Case Status,Closed Date,Created By,Creation Date,Orgunit,Sub Type |
@@ -97,12 +98,13 @@ Feature: 18 Report Builder screen
 
     @EBE000320-2287
     @EBE000320-2287UC1
+    @EBE000320-3441Regression
     Examples:
-      | User                       | Channel | Channel Options | Data Source Options                                                                                                                                                                                       |
-      | TSS L1 Supervisor DK group | WLM     | WLM             | Alerted Subjects by Watchlist,Alerted Transactions,Alerted Transactions by Check,Alerted Transactions by Watchlist,Alerts,Cases,Detections,Matches,SSI CI Orgunits,SSU CI Alerts,Sanctions,Sanctions List |
-      | TSS L2 Supervisor DK group | WLM     | WLM             | Alerted Subjects by Watchlist,Alerted Transactions,Alerted Transactions by Check,Alerted Transactions by Watchlist,Alerts,Cases,Detections,Matches,SSI CI Orgunits,SSU CI Alerts,Sanctions,Sanctions List |
-      | TSS L3 Supervisor DK group | WLM     | WLM             | Alerted Subjects by Watchlist,Alerted Transactions,Alerted Transactions by Check,Alerted Transactions by Watchlist,Alerts,Cases,Detections,Matches,SSI CI Orgunits,SSU CI Alerts,Sanctions,Sanctions List |
-      | WLM Reporting GB group     | WLM     | WLM             | Alerted Subjects by Watchlist,Alerted Transactions,Alerted Transactions by Check,Alerted Transactions by Watchlist,Alerts,Cases,Detections,Matches,SSI CI Orgunits,SSU CI Alerts,Sanctions,Sanctions List |
+      | User                       | Channel | Channel Options | Data Source Options                                                                                                                                                                                                      |
+      | TSS L1 Supervisor DK group | WLM     | WLM             | Alerted Subjects by Watchlist,Alerted Transactions,Alerted Transactions by Check,Alerted Transactions by Watchlist,Alerts,Cases,Detections,Matches,SSI CI Orgunits,SSU CI Alerts,Sanctions,Sanctions List,Reconciliation |
+      | TSS L2 Supervisor DK group | WLM     | WLM             | Alerted Subjects by Watchlist,Alerted Transactions,Alerted Transactions by Check,Alerted Transactions by Watchlist,Alerts,Cases,Detections,Matches,SSI CI Orgunits,SSU CI Alerts,Sanctions,Sanctions List,Reconciliation |
+      | TSS L3 Supervisor DK group | WLM     | WLM             | Alerted Subjects by Watchlist,Alerted Transactions,Alerted Transactions by Check,Alerted Transactions by Watchlist,Alerts,Cases,Detections,Matches,SSI CI Orgunits,SSU CI Alerts,Sanctions,Sanctions List,Reconciliation |
+      | WLM Reporting GB group     | WLM     | WLM             | Alerted Subjects by Watchlist,Alerted Transactions,Alerted Transactions by Check,Alerted Transactions by Watchlist,Alerts,Cases,Detections,Matches,SSI CI Orgunits,SSU CI Alerts,Sanctions,Sanctions List,Reconciliation |
 
   @18-4
     @Positive
@@ -110,6 +112,7 @@ Feature: 18 Report Builder screen
     @ignore
     @NetReveal
     @P2
+    @EBE000320-3441Regression
   Scenario Outline: Verify that this report can be created (button Plot) and correct data is displayed on Summary and Detailed Views
     When I log into NetReveal as "<User>"
     And I am on Main Menu
@@ -132,6 +135,7 @@ Feature: 18 Report Builder screen
 
     @EBE000320-2287
     @EBE000320-2287UC3
+    @EBE000320-3441Regression
     Examples:
       | User  | Channel | Data Source                   | X-Axis           | Y-Axis                | Series            | Detailed View Columns                                                                                                                                                                                                                                                      |
       | admin | WLM     | Alerted Transactions          | Origin           | Count of Transactions | Origin            | Alerting Transaction Id,Message Type,Data Source,Orgunit,Orgunit Id,Last Alert Time,Response,Domain,Direction,Origin                                                                                                                                                       |
@@ -161,7 +165,7 @@ Feature: 18 Report Builder screen
       | admin | WLM     | Alerts                        | Escalation Level | Count of Alerts       | Category Purpose  | Alert Score,Number of Matches,Alert Identifier,Domain,Alert Date,Source System,Assigned By,Assigned To,Alert Status,Orgunit,Created By,Subject Name,Alert Age,Detection Check,Data Source,Batch Name,Group Name,Payment Category,Category Purpose,Outcome,Escalation Level |
       | admin | WLM     | Alerts                        | Escalation Level | Count of Alerts       | Outcome           | Alert Score,Number of Matches,Alert Identifier,Domain,Alert Date,Source System,Assigned By,Assigned To,Alert Status,Orgunit,Created By,Subject Name,Alert Age,Detection Check,Data Source,Batch Name,Group Name,Payment Category,Category Purpose,Outcome,Escalation Level |
       | admin | WLM     | Alerts                        | Escalation Level | Count of Alerts       | Escalation Level  | Alert Score,Number of Matches,Alert Identifier,Domain,Alert Date,Source System,Assigned By,Assigned To,Alert Status,Orgunit,Created By,Subject Name,Alert Age,Detection Check,Data Source,Batch Name,Group Name,Payment Category,Category Purpose,Outcome,Escalation Level |
-      | admin | WLM     | Sanctions                     | Entity           | Count of Alerts       | Organization Unit | Blocked,Alerted Entities,Entity,Comments,Pending after cut-off,Screened,Reported to FIU,Date,Organization Unit,Domain,Mass Actioned,Alerts,Assigned MLRO,Category                                                                                                          |
+      | admin | WLM     | Sanctions                     | Entity           | Alerts                | Organization Unit | Blocked,Alerted Entities,Entity,Comments,Pending after cut-off,Screened,Reported to FIU,Date,Organization Unit,Domain,Mass Actioned,Alerts,Assigned MLRO,Category                                                                                                          |
       | admin | WLM     | Sanctions List                | List             | Count of Alerts       | Organization Unit | Domain,Organization Unit,Single Hit Alerts,List,Direction / Check,Type,Alerts,Date,Entity,Category                                                                                                                                                                         |
       | admin | WLM     | SSI CI Orgunits               |                  | Id                    |                   | Orgunit Code,Id                                                                                                                                                                                                                                                            |
 
@@ -194,3 +198,37 @@ Feature: 18 Report Builder screen
       | WLM Reporting GB group                    | WLM001,WLM003,WLM005,WLM014,WLM017,WLM101,WLM103,WLM010,WLM019,WLM020,WLM021,WLM022,WLM023,WLM027,WLM029,WLM110,WLM113,WLM018 |
       | WLM Reporting Administration Nordea Group | WLM001,WLM003,WLM005,WLM014,WLM017,WLM101,WLM103,WLM010,WLM019,WLM020,WLM021,WLM022,WLM023,WLM027,WLM029,WLM110,WLM113,WLM018 |
       | WLM Reporting Administration Nordic Group | WLM001,WLM003,WLM005,WLM014,WLM017,WLM101,WLM103,WLM010,WLM019,WLM020,WLM021,WLM022,WLM023,WLM027,WLM029,WLM110,WLM113,WLM018 |
+
+  @18-6
+    @Positive
+    @Functional
+    @ignore
+    @NetReveal
+    @P2
+  Scenario Outline: 18-6 Verify that correct data is displayed on Summary and Detailed Views for saved report <Saved report name>
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Command And Control->Report Builder"
+    And I click on link with text: "Saved Reports"
+    And I provide and submit a search criteria on Report Builder saved reports screen:
+      | field   | value               |
+      | Channel | <Channel>           |
+      | Name    | <Saved report name> |
+    Then I assert that I can open following saved reports:
+      | <Saved report name> |
+    When I click on link with text: "Summary View"
+    Then I assert that Summary View table contains correct data on Report Builder screen
+    When I click on link with text: "Detailed View"
+    Then I assert that I can see following columns in table Detailed View on Report Builder screen:
+      | <Detailed View Columns> |
+    And I am on Main Menu
+    And I log out
+
+    @EBE000320-3441
+    Examples:
+      | Saved report name | Channel | Detailed View Columns                                                                                                                                                                                                                                                      |
+      | WLM003            | WLM     | Alert Identifier,Domain,Alert Date,Source System,Assigned By,Assigned To,Alert Status,Orgunit,Created By,Subject Name,Alert Age,Detection Check,Data Source,Batch Name,Group Name,Payment Category,Category Purpose,Outcome,Escalation Level,Alert Score,Number of Matches |
+      | WLM101            | WLM     | Alert Identifier,Domain,Alert Date,Source System,Assigned By,Assigned To,Alert Status,Orgunit,Created By,Subject Name,Alert Age,Detection Check,Data Source,Batch Name,Group Name,Payment Category,Category Purpose,Outcome,Escalation Level,Alert Score,Number of Matches |
+      | WLM103            | WLM     | Alert Identifier,Domain,Alert Date,Source System,Assigned By,Assigned To,Alert Status,Orgunit,Created By,Subject Name,Alert Age,Detection Check,Data Source,Batch Name,Group Name,Payment Category,Category Purpose,Outcome,Escalation Level,Alert Score,Number of Matches |
+      | WLM110            | WLM     | Alert Identifier,Domain,Alert Date,Source System,Assigned By,Assigned To,Alert Status,Orgunit,Created By,Subject Name,Alert Age,Detection Check,Data Source,Batch Name,Group Name,Payment Category,Category Purpose,Outcome,Escalation Level,Alert Score,Number of Matches |
+      | WLM113            | WLM     | Alert Identifier,Domain,Alert Date,Source System,Assigned By,Assigned To,Alert Status,Orgunit,Created By,Subject Name,Alert Age,Detection Check,Data Source,Batch Name,Group Name,Payment Category,Category Purpose,Outcome,Escalation Level,Alert Score,Number of Matches |

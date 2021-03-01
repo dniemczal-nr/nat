@@ -6,54 +6,20 @@ import org.openqa.selenium.InvalidArgumentException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
+import java.util.LinkedList;
 import java.util.List;
+import java.util.Map;
 
 public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
-
-    @FindBy(xpath = "//input[contains(@id, 'TimePeriod')]")
-    private WebElement timePeriodFilter;
-
-    @FindBy(xpath = "//input[contains(@id,\"ScenarioName\")]")
-    private WebElement scenarioNameFilter;
 
     @FindBy(xpath = "//input[contains(@id,\"Account\")]")
     private WebElement accountIdFilter;
 
-    @FindBy(xpath = "//tr[1]/td[contains(@class,\"REASON_TIME_PERIOD\")]")
-    private WebElement firstMatchingTimePeriod;
+    @FindBy(xpath = "//span[contains(@id,\"Notes\")][contains(@id,\"AddNote\")]")
+    private WebElement addNoteIcon;
 
-    @FindBy(xpath = "//tr[1]/td[contains(@class,\"REASON_NAME\")]")
-    private WebElement firstMatchingScenarioName;
-
-    @FindBy(xpath = "//tr[1]/td[contains(@class,\"ACCOUNT_SOURCE_REF_ID\")]")
-    private WebElement firstMatchingAccountId;
-
-    @FindBy(xpath = "//tr[1]/td[contains(@class,\"TRANSACTIONS\")]//a")
-    private WebElement firstMatchingContributingTransactionsView;
-
-    @FindBy(xpath = "//tr[1]/td[contains(@class,\"SOURCE_TXN_NUM\")]")
-    private WebElement firstMatchingIdFromContributingTransactions;
-
-    @FindBy(xpath = "//tr[1]/td[contains(@class,\"LINK_TYPE\")]")
-    private WebElement firstMatchingLinkedAsFromContributingTransactions;
-
-    @FindBy(xpath = "//tr[1]/td[contains(@class,\"UNLINK_IMG_SRC_IMG\")]")
-    private WebElement firstMatchingUnlinkFromContributingTransactions;
-
-    @FindBy(xpath = "//span[contains(@id,\"LinkTransactionsToCurrentAlert\")]")
-    private WebElement linkTransactionsToCurrentAlert;
-
-    @FindBy(xpath = "//img[contains(@id,\"Unlink\")]")
-    private WebElement unlinkTransactionFromAlertIcon;
-
-    @FindBy(xpath = "//tr[1]/td[contains(@class,\"check\")]")
-    private WebElement firstMatchingContributingTransactionsCheckbox;
-
-    @FindBy(id = "EIM_buttonSection_14_AlertsEIM_Toolbar_Item_1684_button20")
-    private WebElement toolbarCreateNewCaseButton;
-
-    @FindBy(id = "EIM_buttonSection_14_AlertsEIM_Toolbar_Item_1683_button50_spanicon")
-    private WebElement toolbarMyCases;
+    @FindBy(xpath = "//textarea[contains(@id,\"Note\")][contains(@id,\"AddNote\")]")
+    private WebElement addNotePopupText;
 
     @FindBy(xpath = "//a[contains(@id,\"AML__SMAlertManagement\")][contains(@id,\"tab\")]")
     private WebElement alertManagementTab;
@@ -64,38 +30,77 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
     @FindBy(xpath = "//span[contains(@class, \"fieldspan\")][contains(@class, \"Status\")]")
     private WebElement alertsStatus;
 
+    @FindBy(xpath = "//table[contains(@id, 'AMLOpenForCust')]")
+    private WebElement amlAlertsTabTable;
+
     @FindBy(xpath = "//span[contains(@class, \"fieldspan\")][contains(@class, \"AssignedTo\")]")
     private WebElement assignedTo;
 
     @FindBy(xpath = "//span[contains(@class,\"fieldspan\")][contains(@class,\"CaseName\")]")
     private WebElement caseName;
 
-    @FindBy(xpath = "//a[contains(@id,\"PeopleAndDates\")]")
-    private WebElement peopleAndDatesDivider;
+    @FindBy(xpath = "//input[@name=\"DUE_DATE\")]")
+    private WebElement dueDate;
 
-    @FindBy(id = "EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_Work10")
-    private WebElement tasksButton;
+    @FindBy(xpath = "//tr[1]/td[contains(@class,\"ACCOUNT_SOURCE_REF_ID\")]")
+    private WebElement firstMatchingAccountId;
+
+    @FindBy(xpath = "//tr[1]/td[contains(@class,\"check\")]")
+    private WebElement firstMatchingContributingTransactionsCheckbox;
+
+    @FindBy(xpath = "//tr[1]/td[contains(@class,\"TRANSACTIONS\")]//a")
+    private WebElement firstMatchingContributingTransactionsView;
+
+    @FindBy(xpath = "//tr[1]/td[contains(@class,\"SOURCE_TXN_NUM\")]")
+    private WebElement firstMatchingIdFromContributingTransactions;
+
+    @FindBy(xpath = "//tr[1]/td[contains(@class,\"LINK_TYPE\")]")
+    private WebElement firstMatchingLinkedAsFromContributingTransactions;
+
+    @FindBy(xpath = "//tr[1]/td[contains(@class,\"REASON_NAME\")]")
+    private WebElement firstMatchingScenarioName;
+
+    @FindBy(xpath = "//tr[1]/td[contains(@class,\"REASON_TIME_PERIOD\")]")
+    private WebElement firstMatchingTimePeriod;
+
+    @FindBy(xpath = "//tr[1]/td[contains(@class,\"UNLINK_IMG_SRC_IMG\")]")
+    private WebElement firstMatchingUnlinkFromContributingTransactions;
+
+    @FindBy(xpath = "//span[contains(@id,\"LinkTransactionsToCurrentAlert\")]")
+    private WebElement linkTransactionsToCurrentAlert;
 
     @FindBy(xpath = "//a[contains(@id, \"Notes\")][contains(@id, \"tab\")]")
     private WebElement notesTab;
 
-    @FindBy(xpath = "//span[contains(@id,\"Notes\")][contains(@id,\"AddNote\")]")
-    private WebElement addNoteIcon;
+    @FindBy(xpath = "//table[contains(@id,\"Notes\")]//tbody")
+    private WebElement notesTable;
 
-    @FindBy(xpath = "//textarea[contains(@id,\"Note\")][contains(@id,\"AddNote\")]")
-    private WebElement addNotePopupText;
+    @FindBy(xpath = "//span[contains(@class, 'OrgUnit') and not(label)]")
+    private WebElement orgUnitValue;
+
+    @FindBy(xpath = "//a[contains(@id,\"PeopleAndDates\")]")
+    private WebElement peopleAndDatesDivider;
 
     @FindBy(xpath = "//span[contains(@id,\"Note\")][text()=\"Save\"]")
     private WebElement saveNoteButton;
 
-    @FindBy(xpath = "//table[contains(@id,\"Notes\")]//tbody")
-    private WebElement notesTable;
+    @FindBy(xpath = "//input[contains(@id,\"ScenarioName\")]")
+    private WebElement scenarioNameFilter;
 
-    @FindBy(xpath = "//input[@name=\"DUE_DATE\")]")
-    private WebElement dueDate;
+    @FindBy(id = "EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_Work10")
+    private WebElement tasksButton;
 
-    @FindBy(xpath = "//span[contains(@class, 'OrgUnit') and not(label)]")
-    private WebElement orgUnitValue;
+    @FindBy(xpath = "//input[contains(@id, 'TimePeriod')]")
+    private WebElement timePeriodFilter;
+
+    @FindBy(id = "EIM_buttonSection_14_AlertsEIM_Toolbar_Item_1684_button20")
+    private WebElement toolbarCreateNewCaseButton;
+
+    @FindBy(id = "EIM_buttonSection_14_AlertsEIM_Toolbar_Item_1683_button50_spanicon")
+    private WebElement toolbarMyCases;
+
+    @FindBy(xpath = "//img[contains(@id,\"Unlink\")]")
+    private WebElement unlinkTransactionFromAlertIcon;
 
     public static AlertDetailsAmlPage initAlertDetailsAmlPage() {
         return new AlertDetailsAmlPage().get();
@@ -322,5 +327,21 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
     @Override
     public int getNumberOfMatches() {
         return 0;
+    }
+
+    public List<String> getValuesFromColumnOnTab(String column, String tab) {
+        List<String> values = new LinkedList<>();
+        switch (tab) {
+            case "AML Alerts":
+                waits.waitForElementToBeClickable(amlAlertsTabTable);
+                List<Map<String, String>> maps = utils.getMapsFromTable(amlAlertsTabTable,
+                        amlAlertsTabTable.findElement(By.tagName("thead")));
+                values = utils.getValuesOfColumn(maps, column);
+                break;
+            default:
+                break;
+        }
+        System.out.println("Returning Values " + values);
+        return values;
     }
 }

@@ -7,6 +7,7 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 public class EimAuditLogSearchPage extends CommonNetRevealPage<EimAuditLogSearchPage> {
@@ -23,7 +24,7 @@ public class EimAuditLogSearchPage extends CommonNetRevealPage<EimAuditLogSearch
     @FindBy(xpath = "//input[contains(@id, 'TO')]")
     private WebElement performedBetweenTo;
 
-    @FindBy(xpath = "//input[contains(@id, 'PerformedBy')]")
+    @FindBy(xpath = "//input[contains(@id, 'formedBy')]")
     private WebElement performedBy;
 
     @FindBy(xpath = "//span[text()= 'Search']")
@@ -34,7 +35,7 @@ public class EimAuditLogSearchPage extends CommonNetRevealPage<EimAuditLogSearch
     }
 
     public void fillSearchForm(EimAuditLogSearch eimAuditLogSearch) {
-        waits.waitForElementVisibility(performedBy);
+        waits.waitForElementToBeClickable(performedBy);
         utils.fillTextField(performedBy, eimAuditLogSearch.getPerformedBy());
         utils.fillTextField(performedBetweenFrom, eimAuditLogSearch.getPerformedBetweenFrom());
         utils.fillTextField(performedBetweenTo, eimAuditLogSearch.getPerformedBetweenTo());
@@ -78,5 +79,12 @@ public class EimAuditLogSearchPage extends CommonNetRevealPage<EimAuditLogSearch
                 .stream()
                 .map(WebElement::getText)
                 .collect(Collectors.toList());
+    }
+
+    public List<Map<String, String>> getCommonRowsInAuditLogTable(List<Map<String, String>> expected) {
+        waits.waitForElementVisibility(auditLogTable);
+        List<Map<String, String>> matchesTable = utils.getMapsFromTable(auditLogTable,
+                auditLogTable.findElement(By.xpath(".//tr[contains(@id, 'Header')]")));
+        return utils.getCommonRowsFromTwoMapLists(matchesTable, expected);
     }
 }
