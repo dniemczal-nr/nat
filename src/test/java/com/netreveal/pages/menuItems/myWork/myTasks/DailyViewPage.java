@@ -87,6 +87,7 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
         descriptionField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("taskDescription", uniqueText);
+        System.out.println("RRR tworzony task: " + uniqueText);
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
 
@@ -291,6 +292,7 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
                 waits.waitForElementVisibility(firstTask);
                 String path = "//td[contains(@class,'Task')]/a[contains(text(),'"
                         + scenarioDataContainer.getValue("taskDescription") + "')]";
+                System.out.println("RRR szukany xpath: " + path);
                 waits.waitForElementVisibility(descriptionColumn);
                 found = utils.isElementPresent(By.xpath(path));
                 System.out.println("RRR path: " + path);
@@ -299,9 +301,13 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
                     break;
                 } else if (utils.isElementPresent(By.xpath(nextPagePath))) {
                     waits.waitForElementToBeClickableAndClick(By.xpath(nextPagePath));
-                    String currentPagePath = "//span[contains(@class,'currentPageNumber')][contains(text(),'"
-                            + i + "')]";
-                    waits.waitForElementVisibility(By.xpath(currentPagePath));
+                    if (utils.isElementPresent(noRowsFoundLabel)) {
+                        break;
+                    } else {
+                        String currentPagePath = "//span[contains(@class,'currentPageNumber')][contains(text(),'"
+                                + i + "')]";
+                        waits.waitForElementVisibility(By.xpath(currentPagePath));
+                    }
                 } else {
                     break;
                 }

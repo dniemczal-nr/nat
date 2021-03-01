@@ -446,9 +446,13 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
                     break;
                 } else if (utils.isElementPresent(By.xpath(nextPagePath))) {
                     waits.waitForElementToBeClickableAndClick(By.xpath(nextPagePath));
-                    String currentPagePath = "//form[contains(@onsubmit,'Monday')]"
-                            + "//span[contains(@class,'currentPageNumber')][contains(text(),'" + i + "')]";
-                    waits.waitForElementVisibility(By.xpath(currentPagePath));
+                    if (utils.isElementPresent(mondayNoRowsFoundLabel)) {
+                        break;
+                    } else {
+                        String currentPagePath = "//form[contains(@onsubmit,'Monday')]"
+                                + "//span[contains(@class,'currentPageNumber')][contains(text(),'" + i + "')]";
+                        waits.waitForElementVisibility(By.xpath(currentPagePath));
+                    }
                 } else {
                     break;
                 }
