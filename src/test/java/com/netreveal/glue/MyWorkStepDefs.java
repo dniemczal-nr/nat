@@ -220,7 +220,7 @@ public class MyWorkStepDefs {
     }
 
     @Then("^I assert that task is deleted on Overdue Task Page$")
-    public void iAssertThatTaskIsDeletedOnOverdueTaskPage() {
+    public void iAssertThatTaskIsDeletedOnOverdueTaskPage() throws InterruptedException {
         overduePage = OverduePage.initMyTasksOverduePage();
         assertThat(overduePage.isRememberedTaskPresent()).isFalse();
     }
@@ -681,7 +681,7 @@ public class MyWorkStepDefs {
     }
 
     @Then("I assert that remembered Overdue Task is present on Overdue Tasks Page")
-    public void iAssertThatRememberedOverdueTaskIsPresentOnOverdueTasksPage() {
+    public void iAssertThatRememberedOverdueTaskIsPresentOnOverdueTasksPage() throws InterruptedException {
         overduePage = OverduePage.initMyTasksOverduePage();
         assertThat(overduePage.isRememberedTaskPresent()).isTrue();
     }
