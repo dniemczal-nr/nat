@@ -289,8 +289,9 @@ public class OverduePage extends CommonNetRevealPage<OverduePage> {
     }
 
     private String getTaskDescription(int i) {
+        Thread currentThread = Thread.currentThread();
         String taskDescription = driver.findElement(By.xpath("//table/tbody/tr[" + i + "]/td[6]/a")).getText();
-        scenarioDataContainer.putValue("taskDescription", taskDescription);
+        scenarioDataContainer.putValue("taskDescription" + currentThread.getId(), taskDescription);
         return taskDescription;
     }
 

@@ -241,8 +241,9 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
     }
 
     private String getTaskDescription(int i) {
+        Thread currentThread = Thread.currentThread();
         String taskDescription = driver.findElement(By.xpath("//table/tbody/tr[" + i + "]/td[4]/a")).getText();
-        scenarioDataContainer.putValue("taskDescription", taskDescription);
+        scenarioDataContainer.putValue("taskDescription" + currentThread.getId(), taskDescription);
         return taskDescription;
     }
 
@@ -289,6 +290,7 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
 
 
     public void accessRememberedTaskDetails() {
+        Thread currentThread = Thread.currentThread();
         Boolean found = false;
         int counter = 1;
         try {
@@ -299,7 +301,7 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
                     waits.waitForElementVisibility(By.xpath(currentPage));
                 }
                 String path = "//td[contains(@class,'Task')]/a[contains(text(),'"
-                        + scenarioDataContainer.getValue("taskDescription") + "')]";
+                        + scenarioDataContainer.getValue("taskDescription" + currentThread.getId()) + "')]";
                 found = utils.isElementPresent(By.xpath(path));
                 counter++;
                 if (found) {

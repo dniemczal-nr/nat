@@ -118,9 +118,10 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
     }
 
     private String getTaskDescription(int i) {
+        Thread currentThread = Thread.currentThread();
         String taskDescription = driver.findElement(By.xpath("//table/tbody/tr[" + i + "]/td[4]/a"))
                 .getText();
-        scenarioDataContainer.putValue("taskDescription", taskDescription);
+        scenarioDataContainer.putValue("taskDescription" + currentThread.getId(), taskDescription);
         return taskDescription;
     }
 
@@ -267,7 +268,9 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
     }
 
     public void accessRememberedTaskDetails() {
-        String rememberedTaskDescription = scenarioDataContainer.getValue("taskDescription");
+        Thread currentThread = Thread.currentThread();
+        String rememberedTaskDescription = scenarioDataContainer.getValue("taskDescription"
+                + currentThread.getId());
         By rememberedTask = By.xpath("//table/tbody/tr/td/a[contains(text(),'" + rememberedTaskDescription + "')]");
         waits.waitForElementToBeClickableAndClick(rememberedTask);
     }
