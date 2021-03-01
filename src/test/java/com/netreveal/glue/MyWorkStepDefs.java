@@ -214,7 +214,7 @@ public class MyWorkStepDefs {
     }
 
     @When("^I assert that task is deleted on Weekly Task Page$")
-    public void iAssertThatTaskIsDeletedOnWeeklyTaskPage() {
+    public void iAssertThatTaskIsDeletedOnWeeklyTaskPage() throws InterruptedException {
         weeklyViewPage = WeeklyViewPage.initMyTasksWeeklyViewPage();
         assertThat(weeklyViewPage.isRememberedTaskPresent()).isFalse();
     }
@@ -675,7 +675,7 @@ public class MyWorkStepDefs {
     }
 
     @Then("I assert that remembered Weekly Task is present on Weekly Tasks Page")
-    public void iAssertThatRememberedWeeklyTaskIsPresentOnWeeklyTasksPage() {
+    public void iAssertThatRememberedWeeklyTaskIsPresentOnWeeklyTasksPage() throws InterruptedException {
         weeklyViewPage = WeeklyViewPage.initMyTasksWeeklyViewPage();
         assertThat(weeklyViewPage.isRememberedTaskPresent()).isTrue();
     }
