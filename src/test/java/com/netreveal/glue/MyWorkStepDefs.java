@@ -669,7 +669,7 @@ public class MyWorkStepDefs {
     }
 
     @Then("I assert that remembered Task is present on Daily Tasks Page")
-    public void iAssertThatRememberedTaskIsPresentOnDailyTasksPage() {
+    public void iAssertThatRememberedTaskIsPresentOnDailyTasksPage() throws InterruptedException {
         dailyViewPage = DailyViewPage.initMyTasksDailyViewPage();
         assertThat(dailyViewPage.isRememberedTaskPresent()).isTrue();
     }
