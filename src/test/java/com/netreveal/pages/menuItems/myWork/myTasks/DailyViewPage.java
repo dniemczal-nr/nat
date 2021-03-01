@@ -87,7 +87,7 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
         Thread currentThread = Thread.currentThread();
         System.out.println("RRR: Executing  thread : " + currentThread.getName()) ;
         System.out.println("RRR: id of the thread is " + currentThread.getId());
-        scenarioDataContainer.putValue("taskDescription", uniqueText);
+        scenarioDataContainer.putValue("taskDescription" + currentThread.getId(), uniqueText);
         System.out.println("RRR tworzony task: " + uniqueText);
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
@@ -283,6 +283,7 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
     }
 
     public boolean isRememberedTaskPresent() {
+        Thread currentThread = Thread.currentThread();
         int i = 2;
         boolean found = false;
         while (!found) {
@@ -291,7 +292,7 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
             } else {
                 waits.waitForElementVisibility(firstTask);
                 String path = "//td[contains(@class,'Task')]/a[contains(text(),'"
-                        + scenarioDataContainer.getValue("taskDescription") + "')]";
+                        + scenarioDataContainer.getValue("taskDescription" + currentThread.getId()) + "')]";
                 System.out.println("RRR szukany xpath: " + path);
                 waits.waitForElementVisibility(descriptionColumn);
                 found = utils.isElementPresent(By.xpath(path));
