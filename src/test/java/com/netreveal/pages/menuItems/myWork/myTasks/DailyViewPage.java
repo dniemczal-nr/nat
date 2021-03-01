@@ -5,6 +5,8 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
+import java.util.concurrent.TimeUnit;
+
 public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
 
     @FindBy(xpath = "//span[contains(@id,'CaseTaskNewTask')]")
@@ -278,10 +280,11 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
         waits.waitForElementToBeClickableAndClick(deleteButton);
     }
 
-    public boolean isRememberedTaskPresent() {
+    public boolean isRememberedTaskPresent() throws InterruptedException {
         int i = 2;
         boolean found = false;
         while (!found) {
+            TimeUnit.SECONDS.sleep(2);
             if (utils.isElementPresent(noRowsFoundLabel)) {
                 break;
             } else {

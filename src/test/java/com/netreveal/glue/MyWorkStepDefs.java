@@ -208,7 +208,7 @@ public class MyWorkStepDefs {
     }
 
     @Then("^I assert that remembered task is deleted on Daily Task Page$")
-    public void iAssertThatRememberedTaskIsDeletedOnDailyTaskPage() {
+    public void iAssertThatRememberedTaskIsDeletedOnDailyTaskPage() throws InterruptedException {
         dailyViewPage = DailyViewPage.initMyTasksDailyViewPage();
         assertThat(dailyViewPage.isRememberedTaskPresent()).isFalse();
     }
