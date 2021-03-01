@@ -12,7 +12,6 @@ Feature:  Permissions - 175 - Tasks - Delete Task
 
   Scenario Outline: Checking if user with permissions can Delete a Daily Task
     When I log into NetReveal as "<user>" - ISP
-
     And I am on Main Menu
     And I open menu item: "My Work->My Tasks->Daily View"
     And I create a new Daily Task on Daily Tasks Page

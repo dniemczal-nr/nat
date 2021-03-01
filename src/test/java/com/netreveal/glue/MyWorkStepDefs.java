@@ -383,15 +383,15 @@ public class MyWorkStepDefs {
         assertThat(dailyViewPage.isTaskDescriptionContainsRememberedText()).isTrue();
     }
 
-    @Then("^I assert that first Weekly task description contains text entered during updating on Weekly Tasks Page$")
-    public void iAssertThatFirstWeeklyTaskDescriptionContainsTextEnteredDuringUpdatingOnWeeklyTasksPage() {
+    @Then("^I assert that Weekly task description contains text entered during updating on Weekly Tasks Page$")
+    public void iAssertThatWeeklyTaskDescriptionContainsTextEnteredDuringUpdatingOnWeeklyTasksPage() {
         weeklyViewPage = WeeklyViewPage.initMyTasksWeeklyViewPage();
         assertThat(weeklyViewPage.isWorkflowActionCompletedLabelPresent()).isTrue();
         assertThat(weeklyViewPage.isTaskDescriptionContainsRememberedText()).isTrue();
     }
 
-    @Then("^I assert that first Overdue task description contains text entered during updating on Overdue Tasks Page$")
-    public void iAssertThatFirstOverdueTaskDescriptionContainsTextEnteredDuringUpdatingOnOverdueTasksPage() {
+    @Then("^I assert that Overdue task description contains text entered during updating on Overdue Tasks Page$")
+    public void iAssertThatOverdueTaskDescriptionContainsTextEnteredDuringUpdatingOnOverdueTasksPage() {
         overduePage = OverduePage.initMyTasksOverduePage();
         assertThat(overduePage.isWorkflowActionCompletedLabelPresent()).isTrue();
         assertThat(overduePage.isTaskDescriptionContainsRememberedText()).isTrue();

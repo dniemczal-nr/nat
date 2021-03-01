@@ -23,13 +23,13 @@ Feature:  Permissions - 178 - Tasks - Update
     And I create a new Weekly Task on Weekly Tasks Page
     And I access first not locked Weekly Task by clicking Task description on Weekly Tasks Page
     And I update Weekly Task description on Weekly Tasks Page
-    Then I assert that first Weekly task description contains text entered during updating on Weekly Tasks Page
+    Then I assert that Weekly task description contains text entered during updating on Weekly Tasks Page
     When I am on Main Menu
     And I open menu item: "My Work->My Tasks->Overdue"
     And I create a new Overdue Task on Overdue Tasks Page
     And I access first not locked Overdue Task assigned to "<user>" by clicking Task description on Overdue Tasks Page
     And I update Overdue Task description on Overdue Tasks Page
-    Then I assert that first Overdue task description contains text entered during updating on Overdue Tasks Page
+    Then I assert that Overdue task description contains text entered during updating on Overdue Tasks Page
 
     Examples:
       | user                          |
