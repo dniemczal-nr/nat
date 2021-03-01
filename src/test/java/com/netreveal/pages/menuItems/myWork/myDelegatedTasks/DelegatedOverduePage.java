@@ -35,10 +35,11 @@ public class DelegatedOverduePage extends CommonNetRevealPage<DelegatedOverduePa
     private WebElement descriptionColumn;
 
     public void createNewTask() {
+        Thread currentThread = Thread.currentThread();
         waits.waitForElementToBeClickableAndClick(newTaskButton);
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
         descriptionField.sendKeys(uniqueText);
-        scenarioDataContainer.putValue("taskDescription", uniqueText);
+        scenarioDataContainer.putValue("taskDescription" + currentThread.getId(), uniqueText);
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
 
@@ -57,8 +58,9 @@ public class DelegatedOverduePage extends CommonNetRevealPage<DelegatedOverduePa
     }
 
     public void accessSpecifiedTask() {
+        Thread currentThread = Thread.currentThread();
         String path = "//td[contains(@class,'Task')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("taskDescription") + "')]";
+                + scenarioDataContainer.getValue("taskDescription" + currentThread.getId()) + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
@@ -68,13 +70,14 @@ public class DelegatedOverduePage extends CommonNetRevealPage<DelegatedOverduePa
     }
 
     public boolean isRememberedTaskPresent() {
+        Thread currentThread = Thread.currentThread();
         int i = 2;
         boolean found = false;
         while (!found) {
             waits.waitForElementVisibility(firstTask);
             String nextPagePath = "//a[contains(@onclick,'GotoPage')][contains(text(),'" + i + "')]";
             String path = "//td[contains(@class,'Task')]/a[contains(text(),'"
-                    + scenarioDataContainer.getValue("taskDescription") + "')]";
+                    + scenarioDataContainer.getValue("taskDescription" + currentThread.getId()) + "')]";
             waits.waitForElementVisibility(descriptionColumn);
             found = utils.isElementPresent(By.xpath(path));
             if (found) {
