@@ -84,6 +84,9 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
         waits.waitForElementToBeClickableAndClick(newTaskButton);
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
         descriptionField.sendKeys(uniqueText);
+        Thread currentThread = Thread.currentThread();
+        System.out.println("RRR: Executing  thread : " + currentThread.getName()) ;
+        System.out.println("RRR: id of the thread is " + currentThread.getId());
         scenarioDataContainer.putValue("taskDescription", uniqueText);
         System.out.println("RRR tworzony task: " + uniqueText);
         waits.waitForElementToBeClickableAndClick(saveButton);
