@@ -5,8 +5,6 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
-import java.util.concurrent.TimeUnit;
-
 public class OverduePage extends CommonNetRevealPage<OverduePage> {
 
     public static OverduePage initMyTasksOverduePage() {
@@ -108,11 +106,10 @@ public class OverduePage extends CommonNetRevealPage<OverduePage> {
         waits.waitForElementToBeClickableAndClick(trashIcon);
     }
 
-    public boolean isRememberedTaskPresent() throws InterruptedException {
+    public boolean isRememberedTaskPresent() {
         int i = 2;
         boolean found = false;
         while (!found) {
-            TimeUnit.SECONDS.sleep(2);
             if (utils.isElementPresent(noRowsFoundLabel)) {
                 break;
             } else {

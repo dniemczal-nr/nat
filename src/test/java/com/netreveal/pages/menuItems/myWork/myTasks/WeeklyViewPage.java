@@ -5,8 +5,6 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
-import java.util.concurrent.TimeUnit;
-
 public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
     public static WeeklyViewPage initMyTasksWeeklyViewPage() {
         return new WeeklyViewPage().get();
@@ -427,11 +425,10 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
         waits.waitForElementToBeClickableAndClick(deleteButton);
     }
 
-    public boolean isRememberedTaskPresent() throws InterruptedException {
+    public boolean isRememberedTaskPresent() {
         int i = 2;
         boolean found = false;
         while (!found) {
-            TimeUnit.SECONDS.sleep(2);
             if (utils.isElementPresent(mondayNoRowsFoundLabel)) {
                 break;
             } else {

@@ -208,19 +208,19 @@ public class MyWorkStepDefs {
     }
 
     @Then("^I assert that remembered task is deleted on Daily Task Page$")
-    public void iAssertThatRememberedTaskIsDeletedOnDailyTaskPage() throws InterruptedException {
+    public void iAssertThatRememberedTaskIsDeletedOnDailyTaskPage() {
         dailyViewPage = DailyViewPage.initMyTasksDailyViewPage();
         assertThat(dailyViewPage.isRememberedTaskPresent()).isFalse();
     }
 
     @When("^I assert that task is deleted on Weekly Task Page$")
-    public void iAssertThatTaskIsDeletedOnWeeklyTaskPage() throws InterruptedException {
+    public void iAssertThatTaskIsDeletedOnWeeklyTaskPage() {
         weeklyViewPage = WeeklyViewPage.initMyTasksWeeklyViewPage();
         assertThat(weeklyViewPage.isRememberedTaskPresent()).isFalse();
     }
 
     @Then("^I assert that task is deleted on Overdue Task Page$")
-    public void iAssertThatTaskIsDeletedOnOverdueTaskPage() throws InterruptedException {
+    public void iAssertThatTaskIsDeletedOnOverdueTaskPage() {
         overduePage = OverduePage.initMyTasksOverduePage();
         assertThat(overduePage.isRememberedTaskPresent()).isFalse();
     }
@@ -669,19 +669,19 @@ public class MyWorkStepDefs {
     }
 
     @Then("I assert that remembered Task is present on Daily Tasks Page")
-    public void iAssertThatRememberedTaskIsPresentOnDailyTasksPage() throws InterruptedException {
+    public void iAssertThatRememberedTaskIsPresentOnDailyTasksPage() {
         dailyViewPage = DailyViewPage.initMyTasksDailyViewPage();
         assertThat(dailyViewPage.isRememberedTaskPresent()).isTrue();
     }
 
     @Then("I assert that remembered Weekly Task is present on Weekly Tasks Page")
-    public void iAssertThatRememberedWeeklyTaskIsPresentOnWeeklyTasksPage() throws InterruptedException {
+    public void iAssertThatRememberedWeeklyTaskIsPresentOnWeeklyTasksPage() {
         weeklyViewPage = WeeklyViewPage.initMyTasksWeeklyViewPage();
         assertThat(weeklyViewPage.isRememberedTaskPresent()).isTrue();
     }
 
     @Then("I assert that remembered Overdue Task is present on Overdue Tasks Page")
-    public void iAssertThatRememberedOverdueTaskIsPresentOnOverdueTasksPage() throws InterruptedException {
+    public void iAssertThatRememberedOverdueTaskIsPresentOnOverdueTasksPage() {
         overduePage = OverduePage.initMyTasksOverduePage();
         assertThat(overduePage.isRememberedTaskPresent()).isTrue();
     }
