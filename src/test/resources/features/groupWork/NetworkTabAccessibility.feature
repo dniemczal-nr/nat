@@ -97,7 +97,7 @@ Feature: To check if alerts for users can see Network Tab
       | field       | value |
       | Customer ID | %1%   |
     And I click on first not locked account id link on Customers
-    Then I assert that the screen ID of the page contains: "Customer"
+    Then I assert that the screen ID of the page contains: "CustomerSummary"
     When I select "Network" tab on Personal Customer Summary screen
     And I log out
 
