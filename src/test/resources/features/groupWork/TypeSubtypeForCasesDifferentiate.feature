@@ -8,6 +8,7 @@
 @P2
 @ReportedDefects
 @AXAGC-1511
+@AXAGC-1588
 
 Feature: Type/subType for cases not differentiate between Sanction and PEP
 
@@ -36,4 +37,6 @@ Feature: Type/subType for cases not differentiate between Sanction and PEP
     Then I assert that the screen ID of the page contains: "EIM_Case_Search_1"
     When I click on first not locked case id link on All Cases page
     Then I assert that the "AlertSourceSystem" field option is visible on Case Details Page
+    And I assert that the "TypeSubType" field option is visible on Case Details Page
+    And I assert that the value of Type field option is correct on Case Details Page
     And I log out
