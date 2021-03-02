@@ -58,7 +58,8 @@ public class AllMinorGroupsPage extends CommonNetRevealPage<AllMinorGroupsPage> 
 
     public void fillRequiredFields() {
         waits.waitForElementVisibility(getHeader());
-        nameField.sendKeys("BEAST-TEST");
+        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST ");
+        nameField.sendKeys(uniqueText);
     }
 
     public void clickSave() {
@@ -159,12 +160,14 @@ public class AllMinorGroupsPage extends CommonNetRevealPage<AllMinorGroupsPage> 
     }
 
     private String getMinorGroupName(int i) {
+        Thread currentThread = Thread.currentThread();
         String minorGroupName = driver.findElement(By.xpath("//table/tbody/tr[" + i + "]/td[3]/a")).getText();
-        scenarioDataContainer.putValue("minorGroupName", minorGroupName);
+        scenarioDataContainer.putValue("minorGroupName" + currentThread.getId(), minorGroupName);
         return minorGroupName;
     }
 
     public void selectRememberedMinorGroup() {
+        Thread currentThread = Thread.currentThread();
         Boolean found = false;
         int counter = 1;
         try {
@@ -175,7 +178,7 @@ public class AllMinorGroupsPage extends CommonNetRevealPage<AllMinorGroupsPage> 
                     waits.waitForElementVisibility(By.xpath(currentPage));
                 }
                 String path = "//td[contains(@class,'Name')]/a[contains(text(),'"
-                        + scenarioDataContainer.getValue("minorGroupName") + "')]";
+                        + scenarioDataContainer.getValue("minorGroupName" + currentThread.getId()) + "')]";
                 found = utils.isElementPresent(By.xpath(path));
                 counter++;
                 if (found) {
