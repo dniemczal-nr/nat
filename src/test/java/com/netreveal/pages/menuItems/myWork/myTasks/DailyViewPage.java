@@ -85,9 +85,7 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
         waits.waitForElementToBeClickableAndClick(newTaskButton);
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
         descriptionField.sendKeys(uniqueText);
-        System.out.println("RRR: id of the thread is " + currentThread.getId());
         scenarioDataContainer.putValue("taskDescription" + currentThread.getId(), uniqueText);
-        System.out.println("RRR tworzony task: " + uniqueText);
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
 
@@ -298,10 +296,8 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
                 waits.waitForElementVisibility(firstTask);
                 String path = "//td[contains(@class,'Task')]/a[contains(text(),'"
                         + scenarioDataContainer.getValue("taskDescription" + currentThread.getId()) + "')]";
-                System.out.println("RRR szukany xpath: " + path);
                 waits.waitForElementVisibility(descriptionColumn);
                 found = utils.isElementPresent(By.xpath(path));
-                System.out.println("RRR path: " + path);
                 String nextPagePath = "//a[contains(@onclick,'GotoPage')][contains(text(),'" + i + "')]";
                 if (found) {
                     break;
