@@ -57,6 +57,19 @@ Feature: To check if alerts for users can see Network Tab
     Examples:
       | USER                             |
       | test_coe_analyst                 |
+
+
+
+  Scenario Outline: To check if user <USER> can see Network Tab on Alert Details Page
+    When I log into NetReveal as "<USER>"
+    And I am on Main Menu
+    And I open menu item: "My Work->Get Next AMM Alert"
+    Then I assert that the screen ID of the page contains: "AlertDetails"
+    When I navigate to "Network" tab on Alert Details Page
+    And I log out
+
+    Examples:
+      | USER                             |
       | test_aml_alert_analyst           |
 
   Scenario Outline: To check if user <USER> can see Network Tab on Case Details Page
