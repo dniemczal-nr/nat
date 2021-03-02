@@ -158,7 +158,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     
     public boolean isTypeValueCorrect() {
         String typeSubTypeValue = typeSubTypeValueField.getText();
-        return typeSubTypeValue.equals("Sanctions") || typeSubTypeValue.equals("PEP") ||
-                typeSubTypeValue.equals("Other");
+        return typeSubTypeValue.equals("Sanctions") || typeSubTypeValue.equals("PEP")
+                || typeSubTypeValue.equals("Other");
     }
 }
