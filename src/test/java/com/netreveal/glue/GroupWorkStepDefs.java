@@ -706,7 +706,7 @@ public class GroupWorkStepDefs {
         alertDetailsPage.clickSave();
     }
 
-    @And("^I send email on Alert Details Page$")
+    @When("^I send email on Alert Details Page$")
     public void iSendEmailOnAlertDetailsPage() {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         alertDetailsPage.clickSendEmailButton();
