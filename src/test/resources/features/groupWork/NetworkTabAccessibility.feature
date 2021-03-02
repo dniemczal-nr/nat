@@ -24,7 +24,7 @@ Feature: To check if alerts for users can see Network Tab
       | Active/Inactive | Active     |
       | Status          | New        |
     And I click on first not locked alert id link on All Alerts page
-    Then I assert that the screen ID of the page contains: "INS__iAlertDetails_SM_v45"
+    Then I assert that the screen ID of the page contains: "AlertDetails"
     When I navigate to "Network" tab on Alert Details Page
     And I log out
 
@@ -97,7 +97,7 @@ Feature: To check if alerts for users can see Network Tab
       | field       | value |
       | Customer ID | %1%   |
     And I click on first not locked account id link on Customers
-    Then I assert that the screen ID of the page contains: "CustomerSummary"
+    Then I assert that the screen ID of the page contains: "Customer"
     When I select "Network" tab on Personal Customer Summary screen
     And I log out
 
