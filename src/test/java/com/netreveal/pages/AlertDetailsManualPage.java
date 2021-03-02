@@ -406,6 +406,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//a[contains(@title,'Correspondent Banking Transactions')]/span")
     private WebElement cbTransactionOption;
 
+    @FindBy(xpath = "//div[contains(text(), 'locked')]")
+    private WebElement lockedWarning;
+
     private String succesLabelCorrect = "CFG-20009 - Workflow action completed.";
 
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
@@ -625,10 +628,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void fillRequiredToCreateNewTaskFields() {
+        Thread currentThread = Thread.currentThread();
         waits.waitForElementVisibility(taskDescriptionField);
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
         taskDescriptionField.sendKeys(uniqueText);
-        scenarioDataContainer.putValue("sampleText", uniqueText);
+        scenarioDataContainer.putValue("sampleText" + currentThread.getId(), uniqueText);
         waits.waitForElementVisibility(taskDueDateTime);
         taskDueDateTime.sendKeys(utils.getSampleDate());
     }
@@ -752,18 +756,20 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void getFirstSelectAlertId() {
+        Thread currentThread = Thread.currentThread();
         waits.waitForElementVisibility(firstAlertToSelect);
         String firstAlertId = firstAlertToSelect.getText().substring(7);
-        scenarioDataContainer.putValue("firstAlertId", firstAlertId);
+        scenarioDataContainer.putValue("firstAlertId" + currentThread.getId(), firstAlertId);
     }
 
     public boolean isCorrectTaskLinked() throws InterruptedException {
+        Thread currentThread = Thread.currentThread();
         int i = 2;
         Boolean found = false;
         while (!found) {
             TimeUnit.SECONDS.sleep(2);
             String path = "//td[contains(@class,'Task')]/a[contains(text(),'"
-                    + scenarioDataContainer.getValue("sampleText") + "')]";
+                    + scenarioDataContainer.getValue("sampleText" + currentThread.getId()) + "')]";
             String nextPagePath = "//a[contains(@onclick,'GotoPage')][contains(text(),'" + i + "')]";
             waits.waitForElementVisibility(tasksSection);
             found = utils.isElementPresent(By.xpath(path));
@@ -821,9 +827,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public boolean isAlertLinked() {
+        Thread currentThread = Thread.currentThread();
         waits.waitForElementVisibility(previousButton);
         String path = "//td[contains(@class,'ALERT_IDENTIFIER')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("firstAlertId") + "')]";
+                + scenarioDataContainer.getValue("firstAlertId" + currentThread.getId()) + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -1254,9 +1261,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     private void createNewTask() {
+        Thread currentThread = Thread.currentThread();
         waits.waitForElementToBeClickableAndClick(newTaskButton);
         waits.waitForElementVisibility(taskDescriptionField);
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text" + currentThread.getId());
         taskDescriptionField.sendKeys(uniqueText);
         waits.waitForElementVisibility(taskDueDateTime);
         taskDueDateTime.sendKeys(utils.getSampleDate());
@@ -1505,6 +1513,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void getTaskDescriptionFromFirstAvailableTaskAssignedToUser(String user) {
+        Thread currentThread = Thread.currentThread();
         Boolean found = false;
         int counter = 1;
         while (!found) {
@@ -1521,7 +1530,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                     String taskDescriptionPath = "//tr[contains(@id,'AlertTask')][contains(@id,'"
                             + (i - 2) + "')]/td[5]/a";
                     WebElement taskDescription = driver.findElement(By.xpath(taskDescriptionPath));
-                    scenarioDataContainer.putValue("taskDescription", taskDescription.getText());
+                    scenarioDataContainer.putValue("taskDescription"
+                            + currentThread.getId(), taskDescription.getText());
                     break;
                 }
             }
@@ -1532,6 +1542,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void deleteRememberedTaskUsingTrashIcon() {
+        Thread currentThread = Thread.currentThread();
         Boolean found = false;
         int counter = 1;
         while (!found) {
@@ -1542,7 +1553,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             }
             for (int i = 2; i < 7; i++) {
                 String userPath = "//table/tbody/tr[" + i + "]/td[5]/a[contains(text(),'"
-                        + scenarioDataContainer.getValue("taskDescription") + "')]";
+                        + scenarioDataContainer.getValue("taskDescription" + currentThread.getId()) + "')]";
                 waits.waitForElementVisibility(firstTaskResultRow);
                 found = utils.isElementPresent(By.xpath(userPath));
                 if (found) {
@@ -1630,6 +1641,30 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             waits.waitForElementToBeClickableAndClick(standardTransactionOption);
         } else if (view.equals("CB Transactions")) {
             waits.waitForElementToBeClickableAndClick(cbTransactionOption);
+        }
+    }
+
+    public void accessFirstNotLockedTask() {
+        boolean found = false;
+        while (!found) {
+            for (int i = 2; i < 7; i++) {
+                By firstNotLockedUserPath = By.xpath("(//table[contains(@id,'Task')]/tbody/tr[" + i
+                        + "]/td[2][not(.//img)])[1]");
+                By firstNotLockedDescriptionPath = By.xpath("(//table/tbody/tr[" + i + "]/td[5]/a)[1]");
+                waits.waitForElementToBeClickable(firstTaskResultRow);
+                while (!utils.isElementPresent(firstNotLockedUserPath) && i == 6) {
+                    waits.waitForElementToBeClickableAndClick(nextResultPage);
+                }
+                if (utils.isElementPresent(firstNotLockedUserPath)) {
+                    waits.waitForElementToBeClickableAndClick(firstNotLockedDescriptionPath);
+                    if (utils.isElementPresent(lockedWarning)) {
+                        backButton.click();
+                    } else {
+                        found = true;
+                        break;
+                    }
+                }
+            }
         }
     }
 }

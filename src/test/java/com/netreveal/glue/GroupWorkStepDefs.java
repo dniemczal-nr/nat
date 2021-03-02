@@ -1377,4 +1377,10 @@ public class GroupWorkStepDefs {
         allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
         allMinorGroupsPage.selectRememberedMinorGroup();
     }
+
+    @When("I access first not locked Task by clicking Task description on Alert Details Page")
+    public void iAccessFirstNotLockedTaskByClickingTaskDescriptionOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.accessFirstNotLockedTask();
+    }
 }
