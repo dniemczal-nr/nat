@@ -45,17 +45,27 @@ Feature: To check if alerts for users can see Network Tab
       | test_coe_qa_analyst              |
       | test_entity_alert_supervisor     |
       | test_entity_qa_analyst           |
-    
+
+
+  Scenario Outline: To check if user <USER> can see Network Tab on Alert Details Page
+    When I log into NetReveal as "<USER>"
+    And I am on Main Menu
+    And I open menu item: "My Work->Get Next Alert"
+    Then I assert that the screen ID of the page contains: "AlertDetails"
+    When I navigate to "Network" tab on Alert Details Page
+    Then I assert that there is no error message on Common NetReveal page
+    And I log out
+
+    Examples:
+      | USER                             |
+      | test_coe_analyst                 |
+      | test_aml_alert_analyst           |
+
   Scenario Outline: To check if user <USER> can see Network Tab on Case Details Page
     When I log into NetReveal as "<USER>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     Then I assert that the screen ID of the page contains: "EIM_Case_Search_1"
-    When I provide and submit a search criteria on All Cases page:
-      | field           | value      |
-      | Date From       | 01/10/2009 |
-      | Active/Inactive | Active     |
-      | Status          | New        |
     And I click on first not locked case id link on All Cases page
     Then I assert that the screen ID of the page contains: "CaseDetails"
     When I navigate to "Network" tab on Case Details Page
