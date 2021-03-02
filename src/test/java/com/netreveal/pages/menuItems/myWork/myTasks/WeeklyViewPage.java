@@ -398,8 +398,9 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
     }
 
     public void getTaskDescriptionFromTaskDetails() {
+        Thread currentThread = Thread.currentThread();
         String taskDescription = editableDescriptionField.getText();
-        scenarioDataContainer.putValue("taskDescription", taskDescription);
+        scenarioDataContainer.putValue("taskDescription" + currentThread.getId(), taskDescription);
     }
 
     public void accessFirstNotLockedTask() {
