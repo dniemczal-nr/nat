@@ -26,7 +26,6 @@ Feature: To check if alerts for users can see Network Tab
     And I click on first not locked alert id link on All Alerts page
     Then I assert that the screen ID of the page contains: "INS__iAlertDetails_SM_v45"
     When I navigate to "Network" tab on Alert Details Page
-    Then I assert that there is no error message on Common NetReveal page
     And I log out
 
     Examples:
@@ -53,7 +52,6 @@ Feature: To check if alerts for users can see Network Tab
     And I open menu item: "My Work->Get Next Alert"
     Then I assert that the screen ID of the page contains: "AlertDetails"
     When I navigate to "Network" tab on Alert Details Page
-    Then I assert that there is no error message on Common NetReveal page
     And I log out
 
     Examples:
@@ -69,7 +67,6 @@ Feature: To check if alerts for users can see Network Tab
     And I click on first not locked case id link on All Cases page
     Then I assert that the screen ID of the page contains: "CaseDetails"
     When I navigate to "Network" tab on Case Details Page
-    Then I assert that there is no error message on Common NetReveal page
     And I log out
 
     Examples:
@@ -84,7 +81,6 @@ Feature: To check if alerts for users can see Network Tab
       | test_cdd_investigator            |
       | test_cdd_entity_alert_supervisor |
       | test_cdd_entity_qa_analyst       |
-      | test_coe_analyst                 |
       | test_coe_investigator            |
       | test_coe_supervisor_l2           |
       | test_coe_qa_analyst              |
