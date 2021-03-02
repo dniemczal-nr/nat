@@ -697,4 +697,19 @@ public class GroupWorkStepDefs {
         alertDetailsPage.fillRequiredToAttachFileFields();
         alertDetailsPage.clickSave();
     }
+
+    @When("^I add notes on Alert Details Page$")
+    public void iAddNotesOnAlertDetailsPage() {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        alertDetailsPage.clickAddNotesButton();
+        alertDetailsPage.fillRequiredToAddNotesFields("Note AT-1589");
+        alertDetailsPage.clickSave();
+    }
+
+    @And("^I send email on Alert Details Page$")
+    public void iSendEmailOnAlertDetailsPage() {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        alertDetailsPage.clickSendEmailButton();
+        alertDetailsPage.fillRequiredToSendEmailFieldsAndSend();
+    }
 }

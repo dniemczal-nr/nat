@@ -1,5 +1,6 @@
 package com.netreveal.glue;
 
+import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.pages.HomePage;
 import com.netreveal.pages.menuItems.myWork.MyActiveCasesPage;
 import com.netreveal.pages.menuItems.myWork.myAlerts.MyAlertsPage;
@@ -19,6 +20,7 @@ import static com.google.common.truth.Truth.assertThat;
 
 public class MyWorkStepDefs {
 
+    private CommonNetRevealPage commonNetRevealPage;
     private DatabaseOperations databaseOperations;
     private HomePage homePage;
     private MyActiveCasesPage myActiveCasesPage;
@@ -148,6 +150,13 @@ public class MyWorkStepDefs {
         homePage = HomePage.initHomePage();
         List<String> expectedTabs = dataTable.asList(String.class);
         assertThat(homePage.getListOfTabs().stream().anyMatch(expectedTabs.stream().toString()::equals));
+    }
+
+    @Then("^I assert that following sections are present on Home page:$")
+    public void iAssertThatFollowingSectionsArePresentOnHomePage(DataTable dataTable) {
+        homePage = HomePage.initHomePage();
+        List<String> expectedTabs = dataTable.asList(String.class);
+        assertThat(homePage.getListOfSections().stream().anyMatch(expectedTabs.stream().toString()::equals));
     }
 
 }

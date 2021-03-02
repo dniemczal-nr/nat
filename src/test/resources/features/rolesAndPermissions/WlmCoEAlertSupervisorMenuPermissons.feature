@@ -10,6 +10,7 @@
 @UserRolesAccess
 @WlmCoeSupervisor
 @AXAGC-991
+@AXAGC-1587
 
 Feature: NetReveal User Roles Access test - WLM CoE Alert Supervisor
 
@@ -48,4 +49,6 @@ Feature: NetReveal User Roles Access test - WLM CoE Alert Supervisor
       | Administration->Queuing and Routing->Manage Subscribers | visible |
       | Watchlist Manager->Ad hoc Lookup                        | visible |
       | Performance procedures->Session info (XML)              | visible |
+    Then I assert that following sections are present on Home page:
+      | My Open Alerts |
     And I log out

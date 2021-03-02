@@ -158,11 +158,29 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
     @FindBy(xpath = "//span[contains(@id,'AlertAttachFile')]/img")
     private WebElement attachFileButton;
 
+    @FindBy(xpath = "//span[contains(@id,'Alert_AddNote')]/img")
+    private WebElement addNoteButton;
+
+    @FindBy(xpath = "//textarea[contains(@id,'Alert_AddNote')]")
+    private WebElement addNoteTextarea;
+
     @FindBy(xpath = "//input[contains(@name,'DOCUMENT_NAME')]")
     private WebElement documentNameField;
 
     @FindBy(xpath = "//input[contains(@id,'AlertFileURL')]")
     private WebElement chooseFileButton;
+
+    @FindBy(xpath = "//a[contains(@id, 'Send_email')]/img")
+    private WebElement sendEmailButton;
+
+    @FindBy(xpath = "//input[contains(@id, 'EmailToUser')]")
+    private WebElement emailToUser;
+
+    @FindBy(xpath = "//textarea[contains(@id, 'MessageBody')]")
+    private WebElement emailMessageBody;
+
+    @FindBy(xpath = "//a[contains(@id, 'SendMail')]/span")
+    private WebElement sendEmailToUserButton;
 
     public String getUpdatedByValue() {
         return updatedBy.getText();
@@ -588,5 +606,26 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
 
     public void clickSave() {
         waits.waitForElementToBeClickableAndClick(saveButton);
+    }
+
+    public void clickAddNotesButton() {
+        waits.waitForElementToBeClickableAndClick(addNoteButton);
+    }
+
+    public void fillRequiredToAddNotesFields(String note) {
+        waits.waitForElementVisibility(addNoteTextarea);
+        addNoteTextarea.sendKeys(note);
+    }
+
+    public void clickSendEmailButton() {
+        waits.waitForElementToBeClickableAndClick(sendEmailButton);
+    }
+
+    public void fillRequiredToSendEmailFieldsAndSend() {
+        waits.waitForElementVisibility(emailToUser);
+        emailToUser.sendKeys("test@axagctesttest.com");
+        waits.waitForElementVisibility(emailMessageBody);
+        emailMessageBody.sendKeys("AT-1589");
+        waits.waitForElementToBeClickableAndClick(sendEmailToUserButton);
     }
 }

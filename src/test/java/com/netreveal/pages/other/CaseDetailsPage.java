@@ -147,4 +147,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             return false;
         }
     }
+
+    public void navigateToTab(String tabName) {
+        String path = "//a[contains(@id,'Case')]/span[contains(@id,'" + tabName + "')]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
 }
