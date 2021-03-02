@@ -83,6 +83,25 @@ public class AllCases {
                 break;
             case "Employee Name":
                 employeeName = value;
+
+    private String typeSubType;
+    private String assignedTo;
+    private String caseStatus;
+    private String caseOrgUnit;
+
+    public void setValues(String field, String value) {
+        switch (field) {
+            case "Assigned to":
+                assignedTo = value;
+                break;
+            case "Type/Sub-Type":
+                typeSubType = value;
+                break;
+            case "Status":
+                caseStatus = value;
+                break;
+            case "Organization Unit":
+                caseOrgUnit = value;
                 break;
             default:
                 break;
@@ -169,4 +188,11 @@ public class AllCases {
         return employeeId;
     }
 
+    public String getCaseStatus() {
+        return caseStatus;
+    }
+
+    public String getCaseOrgUnit() {
+        return caseOrgUnit;
+    }
 }

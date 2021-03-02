@@ -2,6 +2,7 @@ package com.netreveal.support;
 
 import com.frameworkium.core.ui.pages.BasePage;
 import org.openqa.selenium.By;
+import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -9,7 +10,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 public class Waits extends BasePage<Waits> {
 
     public void waitForElementVisibility(WebElement locator) {
-        new WebDriverWait(driver, 30)
+        new WebDriverWait(driver, 120)
                 .until(ExpectedConditions.visibilityOf(locator));
     }
 
@@ -19,7 +20,7 @@ public class Waits extends BasePage<Waits> {
     }
 
     public void waitForElementVisibility(By locator) {
-        new WebDriverWait(driver, 30)
+        new WebDriverWait(driver, 120)
                 .until(ExpectedConditions.visibilityOfElementLocated(locator));
     }
 
@@ -29,7 +30,7 @@ public class Waits extends BasePage<Waits> {
     }
 
     public void waitForElementInvisibility(WebElement locator) {
-        new WebDriverWait(driver, 30)
+        new WebDriverWait(driver, 120)
                 .until(ExpectedConditions.invisibilityOf(locator));
     }
 
@@ -39,7 +40,7 @@ public class Waits extends BasePage<Waits> {
     }
 
     public void waitForElementInvisibility(By locator) {
-        new WebDriverWait(driver, 30)
+        new WebDriverWait(driver, 120)
                 .until(ExpectedConditions.invisibilityOfElementLocated(locator));
     }
 
@@ -49,7 +50,7 @@ public class Waits extends BasePage<Waits> {
     }
 
     public void waitForElementToBeClickable(WebElement locator) {
-        new WebDriverWait(driver, 30)
+        new WebDriverWait(driver, 120)
                 .until(ExpectedConditions.elementToBeClickable(locator));
     }
 
@@ -59,7 +60,7 @@ public class Waits extends BasePage<Waits> {
     }
 
     public void waitForElementToBeClickable(By locator) {
-        new WebDriverWait(driver, 30)
+        new WebDriverWait(driver, 120)
                 .until(ExpectedConditions.elementToBeClickable(locator));
     }
 
@@ -69,13 +70,13 @@ public class Waits extends BasePage<Waits> {
     }
 
     public void waitForElementToBeClickableAndClick(WebElement locator) {
-        new WebDriverWait(driver, 30)
+        new WebDriverWait(driver, 120)
                 .until(ExpectedConditions.elementToBeClickable(locator));
         locator.click();
     }
 
     public void waitForElementToBeClickableAndClick(By locator) {
-        new WebDriverWait(driver, 30)
+        new WebDriverWait(driver, 120)
                 .until(ExpectedConditions.elementToBeClickable(locator));
         driver.findElement(locator).click();
     }
@@ -83,5 +84,39 @@ public class Waits extends BasePage<Waits> {
     public void waitForTextToBePresentInElement(WebElement locator, String text) {
         new WebDriverWait(driver, 10)
                 .until(ExpectedConditions.textToBePresentInElement(locator, text));
+    }
+
+    public void waitForProcessingToFinish(WebElement processingField) {
+        try {
+            waitForElementVisibility(processingField, 5);
+            waitForElementInvisibility(processingField);
+        } catch (Exception ignored) {
+        }
+    }
+
+    public WebElement getElementWithWaitForElementVisibility(By locator) {
+        try {
+            return new WebDriverWait(driver, 30).until(ExpectedConditions.presenceOfElementLocated(locator));
+        } catch (Exception e) {
+            if (e instanceof NoSuchElementException) {
+                throw new NoSuchElementException("[BEAST can't locate the element: " + locator.toString()
+                        + "]/n " + e.getMessage());
+            } else {
+                throw e;
+            }
+        }
+    }
+
+    public WebElement getElementWithWaitForElementVisibility(By locator, Integer timeOut) {
+        try {
+            return new WebDriverWait(driver, timeOut).until(ExpectedConditions.presenceOfElementLocated(locator));
+        } catch (Exception e) {
+            if (e instanceof NoSuchElementException) {
+                throw new NoSuchElementException("[BEAST can't locate the element: " + locator.toString() + "]/n "
+                        + e.getMessage());
+            } else {
+                throw e;
+            }
+        }
     }
 }

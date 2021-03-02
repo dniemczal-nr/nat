@@ -6,13 +6,12 @@ import com.ibm.msg.client.jms.JmsFactoryFactory;
 import com.ibm.msg.client.wmq.WMQConstants;
 import net.lingala.zip4j.core.ZipFile;
 import net.lingala.zip4j.exception.ZipException;
-import org.apache.commons.configuration.PropertiesConfiguration;
 import org.apache.commons.io.FileUtils;
-import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.WebElement;
+import org.openqa.selenium.*;
+import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.Select;
+import org.testng.Assert;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
@@ -36,12 +35,47 @@ import javax.xml.xpath.XPath;
 import javax.xml.xpath.XPathConstants;
 import javax.xml.xpath.XPathFactory;
 
+import static java.lang.Thread.sleep;
+
 public class Utils extends BasePage<Utils> {
     private Waits waits = new Waits();
-
     private Hashtable<String, String> replacementContainer = new Hashtable<>();
+    private Properties locatorProperties = new Properties();
+    private Properties configurationProperties = new Properties();
 
     public Utils() {
+        String appVersion = System.getProperty("appVersion");
+        String baseLocatorsFile = "config/generic/locators.properties";
+        String projectTestPropertiesFile = "config/generic/projectConfiguration.properties";
+
+        try {
+            InputStream inputStream = getClass().getClassLoader().getResourceAsStream(baseLocatorsFile);
+            locatorProperties.load(inputStream);
+        } catch (Exception e) {
+            logger.error("Base locators file was not found.");
+        }
+
+        if (System.getProperty("appVersion") != null) {
+            Properties appDedicatedProperties = new Properties();
+            String appDedicatedLocatorsFile = String.format("locators_%1$s.properties", appVersion);
+            InputStream dedicatedPropStream = getClass().getClassLoader().getResourceAsStream(appDedicatedLocatorsFile);
+
+            try {
+                appDedicatedProperties.load(dedicatedPropStream);
+                locatorProperties.putAll(appDedicatedProperties);
+            } catch (Exception e) {
+                logger.info(String.format("Locators file for app version = %1$s was not found.", appVersion));
+            }
+        }
+
+        try {
+            InputStream inputStream = getClass().getClassLoader().getResourceAsStream(projectTestPropertiesFile);
+            Properties projectDedicatedProperties = new Properties();
+            projectDedicatedProperties.load(inputStream);
+            configurationProperties.putAll(projectDedicatedProperties);
+        } catch (Exception e) {
+            logger.info("Project configuration file was not found.");
+        }
     }
 
     public String getVariable(String variable) {
@@ -53,6 +87,25 @@ public class Utils extends BasePage<Utils> {
             replacementContainer.replace(variable, value);
         } else {
             replacementContainer.put(variable, value);
+        }
+    }
+
+    public void goToMainMenuSection() throws InterruptedException {
+        try {
+            waits.waitForElementVisibility(By.xpath(getLocatorPropValue("XPATH_MENU_SHOW_BUTTON")));
+            JavascriptExecutor executor = (JavascriptExecutor) driver;
+            executor.executeScript("arguments[0].click();", driver.findElement(By.xpath(
+                    getLocatorPropValue("XPATH_MENU_SHOW_BUTTON"))));
+            sleep(2000);
+        } catch (ScriptTimeoutException e) {
+            if (driver.findElements(By.xpath(
+                    ".//div[@id='displayApplicationMenu' and contains(@style,'display: block')]")).size() == 0) {
+                waits.waitForElementVisibility(By.xpath(getLocatorPropValue("XPATH_MENU_SHOW_BUTTON")));
+                JavascriptExecutor executor = (JavascriptExecutor) driver;
+                executor.executeScript("arguments[0].click();", driver.findElement(By.xpath(
+                        getLocatorPropValue("XPATH_MENU_SHOW_BUTTON"))));
+                sleep(2000);
+            }
         }
     }
 
@@ -84,18 +137,11 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
-    public void hoverActionForElement(WebElement element, String menuElementToWaitFor) {
+    private void clickActionForElement(WebElement element, String menuElementToWaitFor) {
         ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", element);
         Actions action = new Actions(driver);
         action.moveToElement(element).perform();
-        waits.waitForElementToBeClickable(By.xpath(menuElementToWaitFor));
-    }
-
-    public void hoverActionForElement(WebElement element, WebElement menuElementToWaitFor) {
-        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", element);
-        Actions action = new Actions(driver);
-        action.moveToElement(element).perform();
-        waits.waitForElementToBeClickable(menuElementToWaitFor);
+        waits.waitForElementToBeClickable(By.linkText(menuElementToWaitFor));
     }
 
     public void callScreen(String menuOption) {
@@ -124,66 +170,20 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
-    /**
-     * <p>
-     * It returns the text of the message from the file. The file can contain the path which is relative to the
-     * BROWSER_CONTAINER_DIRECTORY parameter from mainParameters.properties.
-     * The browser validate the absolute file path on the server where the test (maven) is running.
-     * In our case browser is running as a docker container with maven on the same server. If these are not on the same
-     * VM it can't locate the file.
-     * As the browser runs as the container, the file must be copied before test to the mapped directory on VM,
-     * e.g. /tmp/downloads. Additionally, it sets
-     * the variable MESSAGE_ID with Id
-     * </p>
-     * <p>The file must be well-formed XML, e.g. </p>
-     * <p>
-     * {@code
-     * <Messages>
-     * <Message>
-     * <Id><![CDATA[IBOFE11E2DXX103WBK#0#367E2286FFFFE02E#0]]></Id>
-     * <Type><![CDATA[SWIFT]]></Type>
-     * <Channel><![CDATA[SWIFT_DK]]></Channel>
-     * <Data><![CDATA[{1:F01PTSAIETTAXXX0071016900}{2:I103BOFE11E2XDXXN}{X:{IUN:None}}{4:
-     * :20:WBK
-     * :23B:1234
-     * :32A:111112QQQ4432412412412,
-     * :50K:REVOLUTIONARY ORGANIZATION 17 NOVEMBER
-     * :59:AL-JABBURI Sadi Tuma Abbas
-     * :71A:AAA
-     * -}]]>
-     * </Data>
-     * </Message>
-     * <Message>
-     * <Id><![CDATA[IBOFE11E2DXX103WBK#0#367E2286FFFFE02E#0]]></Id>
-     * <Type><![CDATA[SWIFT]]></Type>
-     * <Channel><![CDATA[SWIFT_CN]]></Channel>
-     * <Data><![CDATA[{1:F01PTSAIETTAXXX0071016900}{2:I103BOFE11E2XDXXN}{X:{IUN:None}}{4:
-     * :20:WBK
-     * :23B:1234
-     * :32A:111112QQQ4432412412412,
-     * :50K:Maciej Mizgajski
-     * :59:REVOLUTIONARY ORGANIZATION 18 NOVEMBER
-     * :71A:AAA
-     * -}]]>
-     * </Data>
-     * </Message>
-     * <Message>
-     * .....
-     * .....
-     * </Message>
-     *
-     * <Messages>
-     * }
-     * </p>
-     * <p>Depending on the searchType, it returns n-th message in the file or the message having giving Id</p>
-     *
-     * @param fileName      e.g. fileName="WLM_trx_20181325.txt"
-     * @param messageToFind e.g. messageToFind="1" if searchType="number" or messageToFind="4_ACR#C#0001#003g"
-     *                      if searchType="id"
-     * @param searchType    e.g. searchType="number" or searchType="id"
-     * @return message content
-     * @throws Exception exception
-     */
+    public void hoverActionForElement(WebElement element, String menuElementToWaitFor) {
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", element);
+        Actions action = new Actions(driver);
+        action.moveToElement(element).perform();
+        waits.waitForElementToBeClickable(By.xpath(menuElementToWaitFor));
+    }
+
+    public void hoverActionForElement(WebElement element, WebElement menuElementToWaitFor) {
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", element);
+        Actions action = new Actions(driver);
+        action.moveToElement(element).perform();
+        waits.waitForElementToBeClickable(menuElementToWaitFor);
+    }
+
     public String findMessage(String fileName, String messageToFind, String searchType) throws Throwable {
         StringWriter sw = new StringWriter();
         String xpath;
@@ -194,8 +194,7 @@ public class Utils extends BasePage<Utils> {
         } else {
             throw new IllegalArgumentException("searchType=[" + searchType + "] is illegal!");
         }
-        String atFilesDir = getPropertyValue("BROWSER_CONTAINER_DIRECTORY");
-        String canonicalFileName = new File(atFilesDir + "/" + fileName).getCanonicalPath();
+        String canonicalFileName = "../messages/" + fileName;
         DocumentBuilder dBuilder = DocumentBuilderFactory.newInstance().newDocumentBuilder();
         Document doc = dBuilder.parse(canonicalFileName);
         XPath xPath = XPathFactory.newInstance().newXPath();
@@ -207,8 +206,8 @@ public class Utils extends BasePage<Utils> {
             throw new NoSuchElementException("Message[" + getOrConvertValue(messageToFind) + "] not found: ");
         }
         if (searchType.equalsIgnoreCase("number")) {
-            String id = ((NodeList) xPath.compile(".//Id").evaluate(node, XPathConstants.NODESET))
-                    .item(0).getTextContent();
+            String id = ((NodeList) xPath.compile(".//Id").evaluate(node,
+                    XPathConstants.NODESET)).item(0).getTextContent();
             id = id.replaceAll("(\\r|\\n|\\t)", "").trim();
             putVariable("MESSAGE_ID", id);
         }
@@ -220,40 +219,38 @@ public class Utils extends BasePage<Utils> {
         InputStream inputStream = null;
         try {
             Properties prop = new Properties();
-            String propFileName = new File(System.getProperty("workspace") + "/"
-                    + System.getProperty("projectName") + "/properties/mainParameters.properties").getCanonicalPath();
+            String propFileName = "config/generic/mainParameters.properties";
+            inputStream = Utils.class.getClassLoader().getResourceAsStream(propFileName);
 
-            //inputStream = getClass().getClassLoader().getResourceAsStream(propFileName);
-            inputStream = new FileInputStream(propFileName);
-            prop.load(inputStream);
+            if (inputStream != null) {
+                prop.load(inputStream);
+            } else {
+                throw new FileNotFoundException("property file '"
+                        + propFileName
+                        + "' not found in the path:"
+                        + propFileName);
+            }
             result = prop.getProperty(propertyName);
-
         } catch (Exception e) {
             System.out.println("Exception: " + e);
         } finally {
-            if (inputStream != null) {
-                inputStream.close();
-            }
+            inputStream.close();
         }
         return result;
     }
 
     private JmsConnectionFactory prepareJMSCF() throws Throwable {
+        String host = getPropertyValue("MQ_HOST_NAME");
+        int PORT = Integer.parseInt(getPropertyValue("MQ_PORT"));
+        String channel = "SYSTEM.ADMIN.SVRCONN";
+        String qmgr = getPropertyValue("MQ_MANAGER_NAME");
+        String appUser = getPropertyValue("MQ_USER");
+        String appPassword = getPropertyValue("MQ_PASSW");
 
-        // Create variables for the connection to MQ
-        String HOST = getPropertyValue("MQ_HOST_NAME"); // Host name or IP address
-        int PORT = Integer.parseInt(getPropertyValue("MQ_PORT")); // Listener port for your queue manager
-        String channel = "SYSTEM.ADMIN.SVRCONN"; // Channel name
-        String qmgr = getPropertyValue("MQ_MANAGER_NAME"); // Queue manager name
-        String appUser = getPropertyValue("MQ_USER"); // User name that application uses to connect to MQ
-        String appPassword = getPropertyValue("MQ_PASSW"); // Password that the application uses
-
-        // Create a connection factory
         JmsFactoryFactory ff = JmsFactoryFactory.getInstance(WMQConstants.WMQ_PROVIDER);
         JmsConnectionFactory cf = ff.createConnectionFactory();
 
-        // Set the properties
-        cf.setStringProperty(WMQConstants.WMQ_HOST_NAME, HOST);
+        cf.setStringProperty(WMQConstants.WMQ_HOST_NAME, host);
         cf.setIntProperty(WMQConstants.WMQ_PORT, PORT);
         cf.setStringProperty(WMQConstants.WMQ_CHANNEL, channel);
         cf.setIntProperty(WMQConstants.WMQ_CONNECTION_MODE, WMQConstants.WMQ_CM_CLIENT);
@@ -266,15 +263,13 @@ public class Utils extends BasePage<Utils> {
     }
 
     public String getMsgFromQueue(String queueName) throws Throwable {
-
         JMSContext context = prepareJMSCF().createContext();
         Destination destination = context.createQueue("queue:///" + queueName);
-        JMSConsumer consumer = context.createConsumer(destination); // autoclosable
-        return consumer.receiveBody(String.class, 5000);
+        JMSConsumer consumer = context.createConsumer(destination); // auto closable
+        return consumer.receiveBody(String.class, 5000); // in ms or 15 seconds
     }
 
     public void putMsgToQueue(String queueName, String msgText) throws Throwable {
-
         JMSContext context = prepareJMSCF().createContext();
         Destination destination = context.createQueue("queue:///" + queueName);
         JMSProducer producer = context.createProducer();
@@ -283,7 +278,6 @@ public class Utils extends BasePage<Utils> {
     }
 
     public void clearAllMsgFromQueue(String queueName) throws Throwable {
-
         JMSContext context = prepareJMSCF().createContext();
         Destination destination = context.createQueue("queue:///" + queueName);
         JMSConsumer consumer = context.createConsumer(destination); // autoclosable
@@ -420,6 +414,112 @@ public class Utils extends BasePage<Utils> {
     public void debuggingHighlightElement(WebElement element) {
         ((JavascriptExecutor) driver).executeScript("arguments[0].set Attribute(arguments[1], arguments[2])",
                 element, "style", "border: 2px solid yellow; color: yellow; font-weight: bold;");
+    }
+
+    public String getTextWithUniqueTimestamp(String text) {
+        Timestamp timestamp = new Timestamp(System.currentTimeMillis());
+        if (text.equals("")) {
+            return timestamp.toString();
+        } else {
+            String result = text + " " + timestamp.toString();
+            return result;
+        }
+    }
+
+    public String getSampleDate() {
+        String date = "30/04/2025 00:00:00";
+        return date;
+    }
+
+
+    // GENERIC //
+    public WebElement getSectionByName(String sectionName) {
+        try {
+            String xpath = ".//h3/a[text()='" + sectionName + "']/ancestor::div";
+            waits.waitForElementVisibility(By.xpath(xpath));
+            return driver.findElement(By.xpath(xpath));
+        } catch (NoSuchElementException ex) {
+            String xpath = ".//h3/a[contains(text(),'" + sectionName + "')]/ancestor::div";
+            waits.waitForElementVisibility(By.xpath(xpath));
+            return driver.findElement(By.xpath(xpath));
+        }
+    }
+
+    public WebElement getPopupSectionByName(String sectionName) {
+        if (sectionName.isEmpty()) {
+            waits.waitForElementVisibility(By.xpath(getLocatorPropValue("XPATH_POPUPSECTION")));
+            return driver.findElement(By.xpath(getLocatorPropValue("XPATH_POPUPSECTION")));
+        }
+        try {
+            String xpath = ".//div[@aria-describedby='screenPopupContainer']//span[text()='"
+                    + sectionName + "']/../..//div[@class='sectionContent']/..";
+            waits.waitForElementVisibility(By.xpath(xpath));
+            return driver.findElement(By.xpath(xpath));
+        } catch (NoSuchElementException ex) {
+            String xpath = ".//div[@aria-describedby='screenPopupContainer']//span[contains(text(),'"
+                    + sectionName + "')]/../..//div[@class='sectionContent']/..";
+            waits.waitForElementVisibility(By.xpath(xpath));
+            return driver.findElement(By.xpath(xpath));
+        }
+    }
+
+    public WebElement getSectionById(String sectionId) {
+        String xpath = ".//div[@id='" + sectionId + "']/ancestor::div";
+        waits.waitForElementVisibility(By.xpath(xpath));
+        return driver.findElement(By.xpath(xpath));
+    }
+
+    public String getMessagesFileContent(String fileName) throws Throwable {
+        String canonicalFileName = "../messages/" + fileName;
+        DocumentBuilder dBuilder = DocumentBuilderFactory.newInstance().newDocumentBuilder();
+        Document doc = dBuilder.parse(canonicalFileName);
+
+        String messages;
+        try {
+            StringWriter sw = new StringWriter();
+            TransformerFactory tf = TransformerFactory.newInstance();
+            Transformer transformer = tf.newTransformer();
+            transformer.setOutputProperty(OutputKeys.OMIT_XML_DECLARATION, "yes");
+            transformer.setOutputProperty(OutputKeys.METHOD, "xml");
+            transformer.setOutputProperty(OutputKeys.INDENT, "yes");
+            transformer.setOutputProperty(OutputKeys.ENCODING, "UTF-8");
+
+            transformer.transform(new DOMSource(doc), new StreamResult(sw));
+            messages = sw.toString();
+        } catch (Exception ex) {
+            throw new RuntimeException("Error converting to String", ex);
+        }
+
+        return messages;
+    }
+
+    public String isAttribtuePresent(WebElement element, String attribute) {
+        String result = "Attribute not found";
+        try {
+            String value = element.getAttribute(attribute);
+            if (value != null) {
+                result = attribute;
+            }
+        } catch (Exception e) {
+            //ignore
+        }
+        return result;
+    }
+
+    public String getLocatorPropValue(String locatorName) {
+        if (locatorProperties.getProperty(locatorName) != null) {
+            return locatorProperties.getProperty(locatorName);
+        }
+        Assert.fail(String.format("Locator with name %1$s was not found", locatorName));
+        return String.format("Locator with name %1$s was not found", locatorName);
+    }
+
+    public String getConfiguration(String configParameterName) {
+        if (configurationProperties.getProperty(configParameterName) != null) {
+            return configurationProperties.getProperty(configParameterName);
+        }
+        Assert.fail(String.format("Configuration parameter with name %1$s was not found", configParameterName));
+        return String.format("Configuration parameter with name %1$s was not found", configParameterName);
     }
 
     public int calculateAge(LocalDate birthDate, LocalDate currentDate) {

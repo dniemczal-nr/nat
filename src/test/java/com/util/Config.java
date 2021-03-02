@@ -8,13 +8,14 @@ import java.util.Locale;
 import java.util.ResourceBundle;
 
 import static com.util.Constants.*;
+import static com.util.Constants.sDBDriverName;
 
 public class Config {
 
     private static final String properties = System.getProperty(propertyFileKey, sDefaultPropertyFilePath);
     private static final String appHostName = System.getProperty(appHostnameKey, sDefaultAppHostname);
     private static final String appPort = System.getProperty(appPortKey, sDefaultAppPort);
-    private static ResourceBundle bundle = ResourceBundle.getBundle(properties);
+    private static ResourceBundle bundle;
 
     private static ResourceBundle getResourceBundle() {
         System.out.println("Loading Properties File: '" + properties + "'");
@@ -56,21 +57,31 @@ public class Config {
     }
 
     public static String getLoginURL() {
-        String loginURL = "http://" + getAppHostName() + ":" + getAppPort() + appsLoginURL;
+        String loginURL = "http://" + appHostName + ":" + getAppPort() + appsLoginURL;
         System.out.println("Login URL: " + loginURL);
         return loginURL;
     }
 
+    public static String getLogoutURL() {
+        String logoutURL = "http://" + appHostName + ":" + getAppPort() + appsLogoutURL;
+        System.out.println("Logout URL: " + logoutURL);
+        return logoutURL;
+    }
+
     public static String getDBConnectString() {
-        return getProperty(sDBConnectionString, true);
+        return getProperty(sDBConnectionString, false);
     }
 
     public static String getDBUserName() {
-        return getProperty(sDBUsername, true);
+        return getProperty(sDBUsername, false);
     }
 
     public static String getDBPassword() {
-        return getProperty(sDBPassword, true);
+        return getProperty(sDBPassword, false);
+    }
+
+    public static String getDBDriverName() {
+        return getProperty(sDBDriverName, false);
     }
 
     public static String getAppHostName() {
@@ -191,7 +202,7 @@ public class Config {
     public static String getUserDataTestAsiaWlmSupUsername() {
         return getProperty(sUserDataTestAsiaWlmSupUsername, false);
     }
-    
+
     public static String getUserDataTestAsiaWlmSupPassword() {
         return getProperty(sUserDataTestAsiaWlmSupPassword, false);
     }

@@ -3,12 +3,14 @@
 ## Introduction
 
 NetReveal BEAST
-This is alpha version of NetReveal BEAST. Please report bugs here and we will fix them as soon as possible.
+This is alpha version of NetReveal BEAST 3.0. Please report bugs here and we will fix them as soon as possible.
 
 The project unifies previously created BAE Systems AI Technologies for Test Automation.
 
-It is created on the basis of Cucumber implementation of [Frameworkium][frameworkium] v3 beta version,
-it utilises [frameworkium-core][core] with an added BDD layer, provided by the Cucumber-JVM framework, to give you a BDD Automation solution.
+[BEAST Confluence Page](https://engineering/confluence/display/TESTAUTOAI)
+
+It is created on the basis of Cucumber implementation of Frameworkium v3 beta version,
+it utilises Core with an added BDD layer, provided by the Cucumber-JVM framework, to give you a BDD Automation solution.
 
 ## Requirements
 
@@ -98,24 +100,24 @@ Required to:
 - add a `env` parameter to provide the environment address for testing
 - add a `NRversion` parameter to select the appropriate version of the environment for testing
 
-Adding a `tags` parameter allows you to select the cucumber tests you to run e.g. @NetReveal.
+Adding a `cucumber.filter.tags` parameter allows you to select the cucumber tests you to run e.g. @NetReveal.
 To see full list of command line options check [Frameworkium docs](https://frameworkium.github.io/#_pages/Command-Line-Options.md)
 
 #### Examples
 
 Run all tests with the @NetReveal tag
 ```
-mvn clean verify -Dtags=@NetReveal
+mvn clean verify -Dcucumber.filter.tags="@NetReveal"
 ```
 
 Run all test that DO NOT have the tag @present
 ```
-mvn clean verify -Dtags=~@present
+mvn clean verify -Dcucumber.filter.tags="not @present"
 ```
 
 Run all test that have the tag @user OR @app
 ```
-mvn clean verify -Dtags=@user,@app
+mvn clean verify -Dcucumber.filter.tags="@user and @app"
 ```
 
 Comprehensive docs on cucumber tagging can be found on the official

@@ -1,8 +1,9 @@
 package com.netreveal.glue;
 
 import com.netreveal.pages.menuItems.servicesManager.SendTestMessagePage;
-import cucumber.api.java.en.Then;
-import cucumber.api.java.en.When;
+import io.cucumber.java.en.When;
+import io.cucumber.java.en.Then;
+
 
 import static com.google.common.truth.Truth.assertThat;
 

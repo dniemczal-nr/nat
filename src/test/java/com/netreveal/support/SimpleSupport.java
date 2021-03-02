@@ -2,6 +2,7 @@ package com.netreveal.support;
 
 import com.netreveal.support.glue.LoginHelper;
 import com.netreveal.support.pages.*;
+import io.qameta.allure.Step;
 
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
@@ -333,5 +334,27 @@ public class SimpleSupport {
             }
             operationSearch.setValues(field, value);
         }
+    }
+
+    private AllCases allCases;
+
+    public AllCases getAllCases() {
+        return allCases;
+    }
+
+    public void setAllCases(List<Map<String, String>> list) {
+        allCases = new AllCases();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            allCases.setValues(field, value);
+        }
+    }
+
+    private LoginHelper loginHelper;
+
+    @Step
+    public LoginHelper getLoginHelper() {
+        return new LoginHelper();
     }
 }

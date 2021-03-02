@@ -15,11 +15,17 @@ public class LoginPage extends BasePage<LoginPage> {
     @FindBy(xpath = "//input[contains(@name,\'username\')]")
     private WebElement usernameField;
 
+    @FindBy(xpath = "//input[@name='swauserid']")
+    private WebElement usernameFieldIsp;
+
     @FindBy(xpath = "//input[contains(@name,\'password\')]")
     private WebElement passwordField;
 
-    @FindBy(xpath = "//form[contains(@name,\'loginForm\')]//button[contains(@type,\'submit\')]")
+    @FindBy(xpath = "//button[@type = 'submit']")
     private WebElement loginButton;
+
+    @FindBy(xpath = "//input[@value='Login']")
+    private WebElement loginButtonISP;
 
     @FindBy(xpath = "/html/body/h1")
     private WebElement loginFormTitle;
@@ -30,6 +36,12 @@ public class LoginPage extends BasePage<LoginPage> {
     @FindBy(xpath = ("//button[@title='Search']"))
     private WebElement searchButton;
 
+    @FindBy(xpath = ("//a[contains(text(),'NetReveal')]"))
+    private WebElement netRevealHyperLinkISP;
+
+    @FindBy(xpath = ("//b[contains(text(),'swa Simulation Login Form')]"))
+    private WebElement swaSimulationLoginTextISP;
+
     @FindBy(xpath = "//span[contains(text(), 'Ok')]")
     private WebElement licenceOk;
 
@@ -38,6 +50,10 @@ public class LoginPage extends BasePage<LoginPage> {
 
     protected Waits waits = new Waits();
     private Utils utils = new Utils();
+
+    public static LoginPage initLoginPage() {
+        return new LoginPage();
+    }
 
     private void fillUsernameAndPassword(String username, String password) {
         waits.waitForElementToBeClickableAndClick(usernameField);
@@ -49,11 +65,13 @@ public class LoginPage extends BasePage<LoginPage> {
         passwordField.sendKeys(password);
     }
 
-    public static LoginPage initLoginPage() {
-        return new LoginPage();
+    private void fillIspUsername(String username) {
+        waits.waitForElementToBeClickableAndClick(usernameFieldIsp);
+        usernameFieldIsp.clear();
+        usernameFieldIsp.sendKeys(username);
     }
 
-    public LoginPage open(String website) {
+    public static LoginPage open(String website) {
         return new LoginPage().get(website);
     }
 
@@ -91,9 +109,9 @@ public class LoginPage extends BasePage<LoginPage> {
     }
 
     /**
-     * @deprecated Replaced by {@link #loginToNetReveal(String username, String password, int tries)}
      * @param username - username
      * @param password - password
+     * @deprecated Replaced by {@link #loginToNetReveal(String username, String password, int tries)}
      */
     @Deprecated
     public void loginToNetReveal(String username, String password) {
@@ -123,5 +141,19 @@ public class LoginPage extends BasePage<LoginPage> {
     public boolean isLoginButtonPresent() {
         return utils.isElementPresent(loginButton);
     }
-}
 
+    public void loginToNetRevealISP(String username, int tries) {
+        boolean success = false;
+        while (!success && tries > 0) {
+            waits.waitForElementVisibility(swaSimulationLoginTextISP);
+            fillIspUsername(username);
+            loginButtonISP.click();
+            waits.waitForElementToBeClickableAndClick(netRevealHyperLinkISP);
+            success = wasLoginSuccessful();
+            tries -= 1;
+        }
+        if (!success) {
+            throw new IllegalStateException("Login Failed");
+        }
+    }
+}

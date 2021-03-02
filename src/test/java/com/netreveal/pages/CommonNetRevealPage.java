@@ -29,10 +29,10 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     @FindBy(id = "screenId")
     private WebElement footer;
 
-    @FindBy(xpath = "//div[@class=\"pi-button-body\"]")
+    @FindBy(xpath = "//div[@class='pi-button-body']")
     private WebElement ftsSearchButton;
 
-    @FindBy(xpath = "//input[@class=\"nw-search-box-input pi-text-box\"]")
+    @FindBy(xpath = "//input[@class='nw-search-box-input pi-text-box']")
     private WebElement ftsSearchTextBox;
 
     @FindBy(id = "back")
@@ -43,6 +43,9 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
 
     @FindBy(xpath = "(//div[contains(@class, 'error' ) or contains(@class, 'warning')])")
     private WebElement errorOrWarningMessage;
+
+    @FindBy(xpath = "//div[contains(@class, 'ab-notification')]")
+    private WebElement notificationMessage;
 
     public ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     public Utils utils = new Utils();
@@ -136,6 +139,10 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
 
     public boolean isErrorOrWarningMessagePresent() {
         return utils.isElementPresent(errorOrWarningMessage);
+    }
+
+    public String getNotificationMessage() {
+        return notificationMessage.getText();
     }
 
     public List<String> getTabsList() {

@@ -3,7 +3,7 @@ package com.netreveal.pages;
 import com.frameworkium.core.ui.pages.BasePage;
 import com.netreveal.support.Utils;
 import com.netreveal.support.Waits;
-import cucumber.api.DataTable;
+import io.cucumber.datatable.DataTable;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
@@ -61,14 +61,14 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
     @FindBy(id = "cbp_logout")
     private WebElement logoutButton;
 
-    @FindBy(css = "form[name=\'loginForm\'] button[type=\'submit\']")
+    @FindBy(css = "form[name='loginForm'] button[type='submit']")
     private WebElement submitButton;
 
     private static final String sMainMenuButtonCssString = "div#menu-trigger";
     @FindBy(css = sMainMenuButtonCssString)
     private WebElement mainMenuButton;
 
-    @FindBy(xpath = "//span[@class=\"headerMenuTitle\"]")
+    @FindBy(xpath = "//span[@class='headerMenuTitle']")
     private WebElement mainMenuHeader;
 
     @FindBy(xpath = "//li[@id = 'menu_0.li0']")
@@ -83,6 +83,13 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
 
     public void goToMainMenuSection() {
         new Actions(driver).sendKeys(Keys.chord(Keys.F9)).build().perform();
+    }
+
+    public LoginPage clickOnLogout() {
+        waits.waitForElementToBeClickableAndClick(userMenuButton);
+        waits.waitForElementVisibility(logoutButton);
+        waits.waitForElementToBeClickableAndClick(logoutButton);
+        return new LoginPage().get();
     }
 
     @Deprecated
@@ -123,7 +130,7 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
             return true;
         }
         String nextElementText = stack.pop();
-        WebElement nextElement = currentElement.findElement(By.xpath("//li[contains(.,\"" + nextElementText + "\")]"));
+        WebElement nextElement = currentElement.findElement(By.xpath("//li[contains(.,'" + nextElementText + "')]"));
         if (!utils.isElementPresent(nextElement)) {
             return false;
         }
@@ -148,12 +155,5 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
             }
         }
         return true;
-    }
-
-    public LoginPage clickOnLogout() {
-        waits.waitForElementToBeClickableAndClick(userMenuButton);
-        waits.waitForElementVisibility(logoutButton);
-        waits.waitForElementToBeClickableAndClick(logoutButton);
-        return new LoginPage().get();
     }
 }

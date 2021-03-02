@@ -5,14 +5,17 @@ public class Constants {
     public static final String propertyFileKey = "prop.file";
     public static final String appHostnameKey = "application.hostname";
     public static final String appPortKey = "application.port";
+    public static final String sQueriesPath = "/com/netreveal/support/queries/";
     public static final String sDefaultAppHostname = "10.227.7.159";
     public static final String sDefaultAppPort = "8080";
     public static final String appsLoginURL = "/netreveal/login.do";
+    public static final String appsLogoutURL = "/netreveal/logout.do";
 
     public static final String sDefaultPropertyFilePath = "config/environment";
-    public static final String sDBConnectionString = "DBConnectionString";
-    public static final String sDBUsername = "DBUsername";
-    public static final String sDBPassword = "DBPassword";
+    public static final String sDBConnectionString = "DbConnectionString";
+    public static final String sDBUsername = "DbUsername";
+    public static final String sDBPassword = "DbPassword";
+    public static final String sDBDriverName = "DbDriverName";
 
     public static final String sSVNUsername = "svnUsername";
     public static final String sSVNPassword = "svnPassword";
@@ -76,9 +79,6 @@ public class Constants {
     public static final String sUserDataTestEuropeWlmInvPassword = "userDataTestPassword";
 
     public static final String sUserDataTestPassword = "userDataTestPassword";
-
-    public static final String sQueriesPath = "/com/netreveal/support/queries/";
-
     public static final String serverHostName = "application.serverIP";
     public static final String serverUserName = "application.serverUserName";
     public static final String serverSSHPassword = "application.serverSSHPassword";

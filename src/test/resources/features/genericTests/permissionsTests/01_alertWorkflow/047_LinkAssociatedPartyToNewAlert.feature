@@ -1,0 +1,34 @@
+#mvn clean verify -Dtags="@GEN_047_LinkAssociatedPartyToNewAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+#Not working as intended
+
+@NetRevealGenericPermissions
+@NetRevealGenericPermissionsAlert
+@GEN_047_LinkAssociatedPartyToNewAlert
+@ignore
+
+Feature: Permissions - 047 - Alert - Link Associated Party To New Alert
+
+  Background:
+    Given I open NetReveal Environment
+
+  Scenario Outline: Checking if user with permissions can link associated party to new alert (from main associated party details page)
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Back Office->Subjects->Associated Parties"
+    And I search any Associated Party on Associated Parties Page
+    And I select the first available Associated Party on Associated Parties Page
+    And I get Associated Party Name on Associated Party Details Page
+    And I link Associated Party to new Alert on Associated Party Details Page
+    And I am getting Alert ID from main content on Alert Details Page
+    And I navigate to "Subjects" tab on Alert Details Page
+    And I navigate to "Other Associated Parties" Tab in Subjects Tab on Alert Details Page
+    And I select first checkbox on Alert Details Page
+    Then I assert that remembered Associated Party is present on Alert Details Page
+    When I select remembered Associated Party on Alert Details Page
+    And I navigate to "Alerts" tab on Associated Party Details Page
+    Then I assert that Alert with remembered id is present on Associated Party Details Page
+
+    Examples:
+      | user  |
+      | admin |

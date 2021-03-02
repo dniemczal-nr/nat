@@ -1,24 +1,27 @@
+import com.frameworkium.core.ui.UITestLifecycle;
 import com.frameworkium.core.ui.tests.BaseUITest;
-import cucumber.api.CucumberOptions;
-import cucumber.api.testng.CucumberFeatureWrapper;
-import cucumber.api.testng.TestNGCucumberRunner;
+import io.cucumber.testng.CucumberOptions;
+import io.cucumber.testng.FeatureWrapper;
+import io.cucumber.testng.PickleWrapper;
+import io.cucumber.testng.TestNGCucumberRunner;
 import org.testng.annotations.*;
 
 @Test
 @CucumberOptions(
-        strict = true,
         features = {"src/test/resources/features"},
-        plugin = {"com.frameworkium.bdd.CucumberZephyrListener"},
         monochrome = true,
-        tags = {"@Test123"},
+        tags = "@Sanity",
         // NB: change these to match your glue packages.
-        glue = {"com.tfl.glue", "org.seleniumhq.glue", "com.netreveal.glue"})
+        glue = {"com.netreveal.glue"}
+)
 public class DebuggingRunner extends BaseUITest {
     private TestNGCucumberRunner testNGCucumberRunner;
 
     @BeforeClass(alwaysRun = true)
     public void setUpClass() {
         testNGCucumberRunner = new TestNGCucumberRunner(this.getClass());
+        // This is the only UI Test Class so no need for separate @BeforeSuite
+        UITestLifecycle.get().beforeSuite();
     }
 
     @AfterClass(alwaysRun = true)
@@ -27,15 +30,15 @@ public class DebuggingRunner extends BaseUITest {
     }
 
     @Test(groups = {"cucumber"},
-            description = "Runs Cucumber Feature",
-            dataProvider = "features")
-    public void feature(CucumberFeatureWrapper cucumberFeature) {
-        this.testNGCucumberRunner.runCucumber(cucumberFeature.getCucumberFeature());
+            description = "Runs Cucumber Scenarios",
+            dataProvider = "scenarios")
+    public void scenario(PickleWrapper pickleWrapper, FeatureWrapper featureWrapper) throws Throwable {
+        // the 'featureWrapper' parameter solely exists to display the feature file in a test report
+        testNGCucumberRunner.runScenario(pickleWrapper.getPickle());
     }
 
     @DataProvider
-    public Object[][] features() {
-        return this.testNGCucumberRunner.provideFeatures();
+    public Object[][] scenarios() {
+        return this.testNGCucumberRunner.provideScenarios();
     }
-
 }

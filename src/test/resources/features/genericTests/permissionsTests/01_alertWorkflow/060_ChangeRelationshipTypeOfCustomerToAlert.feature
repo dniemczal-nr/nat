@@ -1,0 +1,26 @@
+#mvn clean verify -Dtags="@GEN_060_ChangeRelationshipTypeOfCustomerToAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@NetRevealGenericPermissions
+@NetRevealGenericPermissionsAlert
+@GEN_060_ChangeRelationshipTypeOfCustomerToAlert
+
+Feature: Permissions - 060 - Alert - Change relationship type of Customer to Alert
+
+  Background:
+    Given I open NetReveal Environment
+
+  Scenario Outline: Checking if user with permissions change relationship type of customer to alert
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am searching for all alerts on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
+    And I navigate to "Subjects" tab on Alert Details Page
+    And I navigate to "Customers" Tab in Subjects Tab on Alert Details Page
+    And I link Customer if there is no Customer linked in Customers Tab on Alert Details Page
+    And I change relationship type on Alert Details Page
+    Then I assert that remembered relationship type is present on Alert Details Page
+
+    Examples:
+      | user  |
+      | admin |

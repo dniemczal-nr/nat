@@ -14,10 +14,6 @@ import com.netreveal.pages.workflows.createCase.CreateCddCasePage;
 import com.netreveal.support.DatabaseOperations;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
-import cucumber.api.DataTable;
-import cucumber.api.java.en.Given;
-import cucumber.api.java.en.Then;
-import cucumber.api.java.en.When;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -29,6 +25,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.logging.Logger;
 import java.util.stream.Collectors;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+import io.qameta.allure.Step;
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.util.Config.getLoginURL;
@@ -57,12 +57,15 @@ public class StepDefs {
     private CreateMinorGroupPage createMinorGroupPage;
     private CustomerOperationsPage customerOperationsPage;
     private DatabaseOperations databaseOperations;
+    private CounterpartsFSGsDetailPage counterpartsFSGsDetailPage;
+    private EimCounterpartPage eimCounterpartPage;
     private FreeTextSearchPage freeTextSearchPage;
     private HomePage homePage;
     private LoginPage loginPage;
     private MainMenuPage mainMenuPage;
     private MatchingWatchpersonPage matchingWatchpersonPage;
     private OperationCaseDetailsPage operationCaseDetailsPage;
+    private PersonalCustomerSummaryPage personalCustomerSummaryPage;
     private SearchCasePage searchCasePage;
     private SelectReasonAndCommentPage selectReasonAndCommentPage;
     private SimpleSupport simpleSupport;
@@ -73,19 +76,20 @@ public class StepDefs {
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
-        loginPage = LoginPage.initLoginPage();
-        loginPage = loginPage.get().open(getLoginURL());
+        loginPage = LoginPage.open(getLoginURL());
     }
 
     @Then("^I am on the NetReveal LoginPage$")
     public void iAmOnTheNetRevealLoginPage() {
-        assertThat(loginPage.isLoginButtonPresent()).isTrue();
+        assertThat(loginPage.getLoginFormTitle())
+                .contains("Login");
     }
 
+    @Step
     @When("^I log into NetReveal as \"(.*)\"$")
-    public void iLogIntoNetRevealAs(String userName) {
+    public void iLogIntoNetRevealAs(String userType) {
         simpleSupport = new SimpleSupport();
-        simpleSupport.getLoginHelper().loginAsUser(userName, loginPage);
+        simpleSupport.getLoginHelper().iLogIntoNetRevealAs(userType, loginPage);
     }
 
     @When("^I am on Main Menu$")
@@ -103,6 +107,21 @@ public class StepDefs {
     public void iLogOut() {
         mainMenuPage = MainMenuPage.initMainMenuPage();
         loginPage = mainMenuPage.clickOnLogout();
+    }
+
+    @Step
+    @When("^I \"(.*)\" able to create a manual alert on the home page")
+    public void iAbleToCreateManualAlertOnHomePage(String ableToDoSo) {
+        try {
+            homePage = HomePage.initHomePage();
+            if (ableToDoSo.equals("am")) {
+                assertThat(homePage.isCreateNewAlertOptionPresent()).isTrue();
+            } else {
+                assertThat(homePage.isCreateNewAlertOptionPresent()).isFalse();
+            }
+        } catch (Exception e) {
+            assertThat(true).isFalse();
+        }
     }
 
     @When("^I open menu item: \"(.*)\"$")
@@ -1462,5 +1481,23 @@ public class StepDefs {
         for (String tab : listOfTabs) {
             assertThat(cddCaseDetailsPage.getTabsList()).doesNotContain(tab);
         }
+    }
+
+    @Then("^I assert that case cannot be create$")
+    public void iAssertThatCaseCannotBeCreate() {
+        homePage = HomePage.initHomePage();
+        assertThat(homePage.isCreateNewCaseOptionPresent()).isFalse();
+    }
+
+    @Then("^I am not able to access all cases as business group accessed from a Home Page$")
+    public void iAmNotAbleToAccessAllCasesAsBusinessGroupAccessedFromAHomePage() {
+        homePage = HomePage.initHomePage();
+        assertThat(homePage.isAllCasesOptionPresent()).isFalse();
+    }
+
+    @When("^I log into NetReveal as \"(.*)\" - ISP$")
+    public void iLogIntoNetRevealAsISP(String userType) {
+        simpleSupport = new SimpleSupport();
+        simpleSupport.getLoginHelper().iLogIntoNetRevealAsISP(userType, loginPage);
     }
 }

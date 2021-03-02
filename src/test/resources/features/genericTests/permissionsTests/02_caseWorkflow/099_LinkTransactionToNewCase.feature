@@ -1,0 +1,29 @@
+#mvn clean verify -Dcucumber.filter.tags="@GEN_099_LinkTransactionToNewCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@NetRevealGenericPermissions
+@NetRevealGenericPermissionsCase
+@GEN_099_LinkTransactionToNewCase
+
+Feature: Permissions - 099 - Case - Link Transaction(s) To New Case
+
+  Background:
+    Given I open NetReveal Environment
+
+  Scenario Outline: Checking if user with permissions can link transaction(s) to new case (mass action)
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Back Office->Transactions"
+    And I search all Transactions on Transactions Page
+    And I get first available Transactions Id on Transactions Page
+    And I select first available Transactions checkbox on Transactions Page
+    And I link Transaction to new Case on Transactions Page (Mass Action)
+    And I navigate to "Entities" tab on Case Details Page
+    And I navigate to "Transactions" Tab in Entities Tab on Case Details Page
+    Then I assert that remembered Transaction is present on Case Details Page
+    When I select remembered Transaction on Case Details Page
+    And I navigate to "Cases" tab on Transaction Details Page
+    Then I assert that Case with remembered Name is present on Transaction Details Page
+
+    Examples:
+      | user  |
+      | admin |
