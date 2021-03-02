@@ -179,15 +179,17 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
     public void updateTaskDescription() {
         waits.waitForElementVisibility(editableDescriptionField);
         editableDescriptionField.clear();
+        Thread currentThread = Thread.currentThread();
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
         editableDescriptionField.sendKeys(uniqueText);
-        scenarioDataContainer.putValue("sampleText", uniqueText);
+        scenarioDataContainer.putValue("sampleText" + currentThread.getId(), uniqueText);
         waits.waitForElementToBeClickableAndClick(saveWhileEditingButton);
     }
 
     public boolean isTaskDescriptionContainsRememberedText() {
+        Thread currentThread = Thread.currentThread();
         String path = "//textarea[contains(@id,'EditDescription')][contains(text(),'"
-                + scenarioDataContainer.getValue("sampleText") + "')]";
+                + scenarioDataContainer.getValue("sampleText" + currentThread.getId()) + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
 
