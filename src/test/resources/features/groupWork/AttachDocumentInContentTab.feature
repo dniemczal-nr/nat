@@ -26,7 +26,7 @@ Feature: To check if AML alerts for AMM users can perform actions on Content Tab
       | Active/Inactive | Active     |
       | Status          | New        |
     And I click on first not locked alert id link on All Alerts page
-    Then I assert that the screen ID of the page contains: "INS__iAlertDetails_SM_v45"
+    Then I assert that the screen ID of the page contains: "iAlertDetails"
     And I assert that status of the alert is "New" on Alert Details page
     When I navigate to "Content" tab on Alert Details Page
     And I navigate to "Attached Files" Tab in Content Tab on Alert Details Page
@@ -52,7 +52,7 @@ Feature: To check if AML alerts for AMM users can perform actions on Content Tab
       | Active/Inactive | Active     |
       | Status          | New        |
     And I click on first not locked alert id link on All Alerts page
-    Then I assert that the screen ID of the page contains: "INS__iAlertDetails_SM_v45"
+    Then I assert that the screen ID of the page contains: "iAlertDetails"
     And I assert that status of the alert is "New" on Alert Details page
     When I navigate to "Content" tab on Alert Details Page
     And I navigate to "Notes" Tab in Content Tab on Alert Details Page
@@ -78,7 +78,7 @@ Feature: To check if AML alerts for AMM users can perform actions on Content Tab
       | Active/Inactive | Active     |
       | Status          | New        |
     And I click on first not locked alert id link on All Alerts page
-    Then I assert that the screen ID of the page contains: "INS__iAlertDetails_SM_v45"
+    Then I assert that the screen ID of the page contains: "iAlertDetails"
     And I assert that status of the alert is "New" on Alert Details page
     When I navigate to "Content" tab on Alert Details Page
     And I navigate to "Email" Tab in Content Tab on Alert Details Page
@@ -105,7 +105,7 @@ Feature: To check if AML alerts for AMM users can perform actions on Content Tab
       | Active/Inactive | Active     |
       | Status          | New        |
     And I click on first not locked alert id link on All Alerts page
-    Then I assert that the screen ID of the page contains: "INS__iAlertDetails_SM_v45"
+    Then I assert that the screen ID of the page contains: "iAlertDetails"
     And I assert that status of the alert is "New" on Alert Details page
     When I navigate to "Content" tab on Alert Details Page
     And I navigate to "Commentary" Tab in Content Tab on Alert Details Page
