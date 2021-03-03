@@ -72,9 +72,6 @@ public class OverduePage extends CommonNetRevealPage<OverduePage> {
     @FindBy(xpath = "//div[contains(text(), 'locked')]")
     private WebElement lockedWarning;
 
-    @FindBy(xpath = "//a[contains(@id,'back')]")
-    private WebElement backButton;
-
     @FindBy(xpath = "//a[contains(@title,'Go To Next Page')]")
     private WebElement nextResultPage;
 
@@ -259,7 +256,7 @@ public class OverduePage extends CommonNetRevealPage<OverduePage> {
                 if (utils.isElementPresent(firstNotLockedUserPath)) {
                     waits.waitForElementToBeClickableAndClick(firstNotLockedDescriptionPath);
                     if (utils.isElementPresent(lockedWarning)) {
-                        backButton.click();
+                        clickBackButton();
                     } else {
                         found = true;
                         break;
