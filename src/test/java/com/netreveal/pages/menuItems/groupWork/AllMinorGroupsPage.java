@@ -106,7 +106,7 @@ public class AllMinorGroupsPage extends CommonNetRevealPage<AllMinorGroupsPage> 
         waits.waitForElementToBeClickableAndClick(firstAvailableCheckbox);
     }
 
-    public void chooseAssignIcon() {
+    public void clickAssignIcon() {
         waits.waitForElementToBeClickableAndClick(assignIcon);
     }
 

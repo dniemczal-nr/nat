@@ -414,7 +414,7 @@ public class GroupWorkStepDefs {
     public void iSelectFirstMinorGroupCheckboxAndChooseAssignIconMassAction() {
         allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
         allMinorGroupsPage.selectFirstCheckbox();
-        allMinorGroupsPage.chooseAssignIcon();
+        allMinorGroupsPage.clickAssignIcon();
     }
 
     @Then("^I assert that Minor Group is assigned to \"(.*)\" on Minor Group Details Page$")
@@ -651,7 +651,7 @@ public class GroupWorkStepDefs {
     }
 
     @Then("^I assert that selected Task is linked on Alert Details Page$")
-    public void iAssertThatSelectedTaskIsLinkedOnAlertDetailsPage() throws InterruptedException {
+    public void iAssertThatSelectedTaskIsLinkedOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isThereSuccessLabel()).isTrue();
         assertThat(alertDetailsManualPage.isCorrectTaskLinked()).isTrue();
@@ -1363,13 +1363,13 @@ public class GroupWorkStepDefs {
     @When("I click Assign icon \\(Mass Action) on All Minor Groups Page")
     public void iClickAssignIconMassActionOnAllMinorGroupsPage() {
         allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
-        allMinorGroupsPage.chooseAssignIcon();
+        allMinorGroupsPage.clickAssignIcon();
     }
 
     @When("I count how many records are displaying on Alert Details Page")
     public void iCountHowManyRecordsAreDisplayingOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.countHowManyRecordsAreDisplaying();
+        alertDetailsManualPage.countDisplayingRecords();
     }
 
     @When("I select remembered Minor Group on All Minor Groups Page")

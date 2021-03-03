@@ -7,7 +7,6 @@ import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 
 import java.io.File;
-import java.util.concurrent.TimeUnit;
 
 public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManualPage> {
 
@@ -762,12 +761,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         scenarioDataContainer.putValue("firstAlertId" + currentThread.getId(), firstAlertId);
     }
 
-    public boolean isCorrectTaskLinked() throws InterruptedException {
+    public boolean isCorrectTaskLinked() {
         Thread currentThread = Thread.currentThread();
         int i = 2;
         Boolean found = false;
         while (!found) {
-            TimeUnit.SECONDS.sleep(2);
             String path = "//td[contains(@class,'Task')]/a[contains(text(),'"
                     + scenarioDataContainer.getValue("sampleText" + currentThread.getId()) + "')]";
             String nextPagePath = "//a[contains(@onclick,'GotoPage')][contains(text(),'" + i + "')]";
@@ -1628,7 +1626,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
-    public void countHowManyRecordsAreDisplaying() {
+    public void countDisplayingRecords() {
         int counter = 0;
         String path = "//div[contains(@id,'EntityAlertTransactions')]//tr/td[contains(@class,'SOURCE_TXN_NUM')]"
                 + "/a[contains(text(),'')]";

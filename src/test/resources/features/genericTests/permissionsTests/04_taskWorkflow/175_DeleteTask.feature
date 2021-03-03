@@ -25,14 +25,14 @@ Feature:  Permissions - 175 - Tasks - Delete Task
     And I access first not locked Weekly Task by clicking Task description on Weekly Tasks Page
     And I get task description from Task Details on Weekly Tasks Page
     And I delete Task on Weekly Task Page
-    Then I assert that task is deleted on Weekly Task Page
+    Then I assert that remembered task is deleted on Weekly Task Page
     When I am on Main Menu
     And I open menu item: "My Work->My Tasks->Overdue"
     And I create a new Overdue Task on Overdue Tasks Page
     And I access first not locked Overdue Task assigned to "<user>" by clicking Task description on Overdue Tasks Page
     And I get task description from Task Details on Overdue Tasks Page
     And I delete Task on Overdue Task Page
-    Then I assert that task is deleted on Overdue Task Page
+    Then I assert that remembered task is deleted on Overdue Task Page
 
     Examples:
       | user                          |

@@ -213,14 +213,14 @@ public class MyWorkStepDefs {
         assertThat(dailyViewPage.isRememberedTaskPresent()).isFalse();
     }
 
-    @When("^I assert that task is deleted on Weekly Task Page$")
-    public void iAssertThatTaskIsDeletedOnWeeklyTaskPage() {
+    @When("^I assert that remembered task is deleted on Weekly Task Page$")
+    public void iAssertThatRememberedTaskIsDeletedOnWeeklyTaskPage() {
         weeklyViewPage = WeeklyViewPage.initMyTasksWeeklyViewPage();
         assertThat(weeklyViewPage.isRememberedTaskPresent()).isFalse();
     }
 
-    @Then("^I assert that task is deleted on Overdue Task Page$")
-    public void iAssertThatTaskIsDeletedOnOverdueTaskPage() {
+    @Then("^I assert that remembered task is deleted on Overdue Task Page$")
+    public void iAssertThatRememberedTaskIsDeletedOnOverdueTaskPage() {
         overduePage = OverduePage.initMyTasksOverduePage();
         assertThat(overduePage.isRememberedTaskPresent()).isFalse();
     }
