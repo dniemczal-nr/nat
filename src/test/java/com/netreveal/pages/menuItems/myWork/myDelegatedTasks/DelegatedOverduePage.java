@@ -28,10 +28,10 @@ public class DelegatedOverduePage extends CommonNetRevealPage<DelegatedOverduePa
     @FindBy(xpath = "(//td[contains(@class,'UserNameResults')]/a)[1]")
     private WebElement firstDelegationResult;
 
-    @FindBy(xpath = "(//table/tbody/tr/td[contains(@class,'Task')]/a)[1]")
+    @FindBy(xpath = "(//table//td[contains(@class,'Task')]/a)[1]")
     private WebElement firstTask;
 
-    @FindBy(xpath = "(//table/tbody/tr/th[contains(@class,'Description')])[1]")
+    @FindBy(xpath = "(//table//th[contains(@class,'Description')])[1]")
     private WebElement descriptionColumn;
 
     public void createNewTask() {
