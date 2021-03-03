@@ -99,7 +99,7 @@ Feature: As a CDD Investigator I want to perform Ready for Review for CDD/ODD Ca
       | field           | value |
       | Case Identifier | saved |
     And I click on first not locked case id link on All Cases page
-    Then I assert that the screen ID of the page contains: "CDD__iCddCaseDetails_v41"
+    Then I assert that the screen ID of the page contains: "CaseDetails"
     And I assert that status of the case is "Ready for review" on CDD Case Details page
     When I click on Audit button on CDD Case Details page
     Then I assert that the screen ID of the page contains: "EIM_Case_AuditLog"
@@ -140,7 +140,7 @@ Feature: As a CDD Investigator I want to perform Ready for Review for CDD/ODD Ca
       | field           | value |
       | Case Identifier | saved |
     And I click on first not locked case id link on All Cases page
-    Then I assert that the screen ID of the page contains: "CDD__iCddCaseDetails_v41"
+    Then I assert that the screen ID of the page contains: "CaseDetails"
     And I assert that status of the case is "Ready for review" on CDD Case Details page
     When I click on Audit button on CDD Case Details page
     Then I assert that the screen ID of the page contains: "EIM_Case_AuditLog"

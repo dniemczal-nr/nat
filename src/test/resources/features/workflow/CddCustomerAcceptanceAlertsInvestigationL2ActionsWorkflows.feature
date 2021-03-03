@@ -105,7 +105,7 @@ Feature: As a CDD Supervisor L2 I want to perform Actions for CDD Cases as part 
       | To Status    | Final Review                 |
       | Reason       | Other                        |
     When I click Case Details button on Case Audit Log page
-    Then I assert that case is assigned to " " on CDD Case Details page
+    Then I assert that case is assigned to "Cdd Supervisor_AT" on CDD Case Details page
     And I log out
 
   Scenario: As a CDD Supervisor L2 I want to perform Rework needed Action for CDD - Customer Acceptance Cases as part of investigation from All Cases

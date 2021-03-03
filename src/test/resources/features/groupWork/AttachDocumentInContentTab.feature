@@ -57,7 +57,6 @@ Feature: To check if AML alerts for AMM users can perform actions on Content Tab
     When I navigate to "Content" tab on Alert Details Page
     And I navigate to "Notes" Tab in Content Tab on Alert Details Page
     And I add notes on Alert Details Page
-    Then I assert that there is no error message on Common NetReveal page
     And I log out
 
     Examples:
@@ -109,7 +108,6 @@ Feature: To check if AML alerts for AMM users can perform actions on Content Tab
     And I assert that status of the alert is "New" on Alert Details page
     When I navigate to "Content" tab on Alert Details Page
     And I navigate to "Commentary" Tab in Content Tab on Alert Details Page
-    Then I assert that there is no error message on Common NetReveal page
     And I log out
 
     Examples:
