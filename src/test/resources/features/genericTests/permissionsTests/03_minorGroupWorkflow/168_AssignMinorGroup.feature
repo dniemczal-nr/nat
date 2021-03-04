@@ -15,9 +15,7 @@ Feature: Permissions - 168 - Minor Groups - Assign Minor Group (Mass Action)
     And I am on Main Menu
     And I open menu item: "Group Work->All Minor Groups"
     And I search all Minor Groups in status "New" on All Minor Groups Page
-    And I select first not locked Minor Group checkbox on All Minor Groups Page
-    And I click Assign icon (Mass Action) on All Minor Groups Page
-    And I select group "<user>" to whom the Minor Group will be assigned
+    And I assign Minor Group (Mass Action) to "<user>" on All Minor Groups Page
     And I select remembered Minor Group on All Minor Groups Page
     Then I assert that Minor Group is assigned to "<user>" on Minor Group Details Page
 

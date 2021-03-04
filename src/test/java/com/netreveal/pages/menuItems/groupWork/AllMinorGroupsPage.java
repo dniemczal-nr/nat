@@ -123,7 +123,7 @@ public class AllMinorGroupsPage extends CommonNetRevealPage<AllMinorGroupsPage> 
             }
             waits.waitForElementToBeClickableAndClick(firstNotLockedMinorGroup);
             if (utils.isElementPresent(lockedWarning)) {
-                backButton.click();
+                clickBackButton();
             } else {
                 found = true;
             }
@@ -190,6 +190,41 @@ public class AllMinorGroupsPage extends CommonNetRevealPage<AllMinorGroupsPage> 
             }
         } catch (Exception e) {
             System.out.println(e);
+        }
+    }
+
+    public void assignMinorGroupToUserMassAction(String user) {
+        boolean found = false;
+        int counter = 1;
+        while (!found) {
+            if (utils.isElementPresent(noRowsFoundLabel)) {
+                break;
+            } else {
+                for (int i = 3; i < 23; i++) {
+                    waits.waitForElementVisibility(firstMinorGroupName);
+                    if (utils.isElementPresent(nextResultPage)) {
+                        String currentPage = "//span[contains(@class,'currentPageNumber')][contains(text(),'"
+                                + counter + "')]";
+                        waits.waitForElementVisibility(By.xpath(currentPage));
+                    }
+                    By firstNotLockedCheckboxPath = By.xpath("//table/tbody/tr[" + i + "][not(.//img)]/td[1]/input");
+                    found = utils.isElementPresent(firstNotLockedCheckboxPath);
+                    if (found) {
+                        getMinorGroupName(i);
+                        waits.waitForElementToBeClickableAndClick(firstNotLockedCheckbox);
+                        clickAssignIcon();
+                        selectGroupToWhomTheAlertWillBeAssigned(user);
+                        if (isErrorOrWarningMessagePresent()) {
+                            clickCancelButton();
+                        } else {
+                            break;
+                        }
+                    } else if (utils.isElementPresent(nextResultPage) && i == 22) {
+                        waits.waitForElementToBeClickableAndClick(nextResultPage);
+                        counter++;
+                    }
+                }
+            }
         }
     }
 }
