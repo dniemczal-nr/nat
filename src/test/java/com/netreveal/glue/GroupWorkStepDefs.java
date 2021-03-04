@@ -1384,8 +1384,8 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.accessFirstNotLockedTask();
     }
 
-    @When("I assign Minor Group \\(Mass Action) to {string} on All Minor Groups Page")
-    public void iAssignMinorGroupMassActionToOnAllMinorGroupsPage(String user) {
+    @When("I assign Minor Group to {string} on All Minor Groups Page \\(Mass Action)")
+    public void iAssignMinorGroupToOnAllMinorGroupsPageMassAction(String user) {
         allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
         allMinorGroupsPage.assignMinorGroupToUserMassAction(user);
     }

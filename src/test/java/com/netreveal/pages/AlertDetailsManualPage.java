@@ -405,8 +405,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//a[contains(@title,'Correspondent Banking Transactions')]/span")
     private WebElement cbTransactionOption;
 
-    @FindBy(xpath = "//div[contains(text(), 'locked')]")
+    @FindBy(xpath = "//div[contains(text(),'locked')]")
     private WebElement lockedWarning;
+
+    @FindBy(xpath = "(//table//th[contains(@class,'Description')])[1]")
+    private WebElement taskDescriptionColumn;
 
     private String succesLabelCorrect = "CFG-20009 - Workflow action completed.";
 
@@ -424,9 +427,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void getAlertIdFromMainContent() {
+        Thread currentThread = Thread.currentThread();
         waits.waitForElementVisibility(getHeader());
         String alertId = alertIdentifier.getAttribute("value");
-        scenarioDataContainer.putValue("alertId", alertId);
+        scenarioDataContainer.putValue("alertId" + currentThread.getId(), alertId);
     }
 
     public void comeBackToAllAlertsPage() {
@@ -637,25 +641,34 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public boolean isCorrectTaskPresent() {
+        Thread currentThread = Thread.currentThread();
+        int i = 2;
         boolean found = false;
-        if (utils.isElementPresent(noRowsFoundLabel)) {
-            return false;
-        }
         while (!found) {
-            waits.waitForElementVisibility(firstTaskResultRow);
-            for (int row = 0; row < 5; row++) {
-                String path = "//tr[contains(@id,'EIM_AlertTasksrow" + row + "')]"
-                        + "/td[contains(@class,'AlertTasks_Description')]"
-                        + "/a[contains(text(),'" + scenarioDataContainer.getValue("taskDescription") + "')]";
+            if (utils.isElementPresent(noRowsFoundLabel)) {
+                break;
+            } else {
+                waits.waitForElementVisibility(firstTaskResultRow);
+                String path = "//td[contains(@class,'Task')]/a[contains(text(),'"
+                        + scenarioDataContainer.getValue("taskDescription" + currentThread.getId()) + "')]";
+                waits.waitForElementVisibility(taskDescriptionColumn);
                 found = utils.isElementPresent(By.xpath(path));
+                String nextPagePath = "//a[contains(@onclick,'GotoPage')][contains(text(),'" + i + "')]";
                 if (found) {
                     break;
+                } else if (utils.isElementPresent(By.xpath(nextPagePath))) {
+                    waits.waitForElementToBeClickableAndClick(By.xpath(nextPagePath));
+                    if (utils.isElementPresent(noRowsFoundLabel)) {
+                        break;
+                    } else {
+                        String currentPagePath = "//span[contains(@class,'currentPageNumber')][contains(text(),'"
+                                + i + "')]";
+                        waits.waitForElementVisibility(By.xpath(currentPagePath));
+                    }
+                } else {
+                    break;
                 }
-            }
-            if (!found && utils.isElementPresent(nextResultPage)) {
-                nextResultPage.click();
-            } else {
-                break;
+                i++;
             }
         }
         return found;
@@ -867,16 +880,18 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         if (utils.isElementPresent(noRecordsFoundLabel)) {
             return false;
         } else {
+            Thread currentThread = Thread.currentThread();
             String path = "//td[contains(@class,'CUSTOMER_NAME')]/a[contains(text(),'"
-                    + scenarioDataContainer.getValue("customerName") + "')]";
+                    + scenarioDataContainer.getValue("customerName" + currentThread.getId()) + "')]";
             waits.waitForElementVisibility(firstAlertEntitiesRow);
             return utils.isElementPresent(By.xpath(path));
         }
     }
 
     public void selectRememberedCustomer() {
+        Thread currentThread = Thread.currentThread();
         String path = "//td[contains(@class,' CUSTOMER_NAME')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("customerName") + "')]";
+                + scenarioDataContainer.getValue("customerName" + currentThread.getId()) + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
@@ -1512,6 +1527,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void getTaskDescriptionFromFirstAvailableTaskAssignedToUser(String user) {
         Thread currentThread = Thread.currentThread();
+        if (user.equals("L1 Analyst - external CC") || user.equals("L1 Supervisor - external CC")) {
+            user = "ISP " + user;
+        }
         Boolean found = false;
         int counter = 1;
         while (!found) {
@@ -1521,7 +1539,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 waits.waitForElementVisibility(By.xpath(currentPage));
             }
             for (int i = 2; i < 7; i++) {
-                String userPath = "//table/tbody/tr[" + i + "]/td[7][contains(text(),'" + user + "')]";
+                String userPath = "//table/tbody/tr[" + i + "]/td[7][text()='" + user + "']";
                 waits.waitForElementVisibility(firstTaskResultRow);
                 found = utils.isElementPresent(By.xpath(userPath));
                 if (found) {
@@ -1573,7 +1591,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickable(customerNameFilterCell);
         customerNameFilterCell.clear();
         waits.waitForElementToBeClickable(customerNameFilterCell);
-        customerNameFilterCell.sendKeys(scenarioDataContainer.getValue("customerName"));
+        Thread currentThread = Thread.currentThread();
+        customerNameFilterCell.sendKeys(scenarioDataContainer.getValue("customerName"
+                + currentThread.getId()));
         if (!utils.isElementPresent(noRecordsFound)) {
             waits.waitForElementVisibility(firstEntityRow);
         }
