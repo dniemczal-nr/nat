@@ -1758,4 +1758,24 @@ public class BackOfficeStepDefs {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
         associatedPartyDetailsPage.selectTheFirstNotLockedAssociatedParty();
     }
+
+    @When("I select the first not locked Customer on Customers Page")
+    public void iSelectTheFirstNotLockedCustomerOnCustomersPage() {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.selectTheFirstNotLockedCustomer();
+    }
+
+    @When("I select first not locked Customer checkbox and link Customer To new Alert on Customers Page "
+            + "\\(Mass Action)")
+    public void iSelectFirstNotLockedCustomerCheckboxAndLinkCustomerToNewAlertOnCustomersPageMassAction() {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.selectFirstNotLockedCustomerCheckboxAndLinkCustomerToNewAlertMassAction();
+
+    }
+
+    @When("I access first not locked Customer on Customers Page")
+    public void iAccessFirstNotLockedCustomerOnCustomersPage() {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.accessFirstNotLockedCustomer();
+    }
 }

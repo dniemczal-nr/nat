@@ -58,6 +58,12 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
     @FindBy(id = "home.services:send_test_message")
     private WebElement sendTestMessage;
 
+    @FindBy(xpath = "//div[contains(@id,'messages')]/div[contains(@class,'success')]")
+    private WebElement loginAuthenticationFailedWarning;
+
+    @FindBy(id = "displayApplicationMenu")
+    private WebElement mainMenuPanel;
+
     private static final String sMainMenuButton = "#dd-trigger";
     @FindBy(css = sMainMenuButton)
     private WebElement mainMenuButton;
@@ -140,5 +146,13 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
             }
         }
         return true;
+    }
+
+    public boolean isLoginAuthenticationFailedWarningDisplayed() {
+        return utils.isElementPresent(loginAuthenticationFailedWarning);
+    }
+
+    public boolean isMenuDisplayedCorrectly() {
+        return utils.isElementPresent(mainMenuPanel);
     }
 }

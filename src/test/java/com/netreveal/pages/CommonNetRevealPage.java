@@ -41,6 +41,9 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     @FindBy(xpath = "//a[contains(@title,'Refresh')]")
     private WebElement refreshButton;
 
+    @FindBy(xpath = "//span[contains(text(),'Cancel')]")
+    private WebElement cancelButton;
+
     @FindBy(xpath = "(//div[contains(@class,'error') or contains(@class,'warning')])")
     private WebElement errorOrWarningMessage;
 
@@ -111,6 +114,10 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
 
     public void clickRefreshButton() {
         waits.waitForElementToBeClickableAndClick(refreshButton);
+    }
+
+    public void clickCancelButton() {
+        waits.waitForElementToBeClickableAndClick(cancelButton);
     }
 
     public void expandAllCollapsedElementsOnPageWithIterator() {

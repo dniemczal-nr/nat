@@ -14,6 +14,7 @@ Feature: NetReveal login permission procedure tests per user D2
   Scenario Outline: A test for NetReveal Login for D2 users
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
+    Then I assert that menu is displayed correctly
 
     Examples:
       | user                          |

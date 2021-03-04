@@ -15,11 +15,10 @@ Feature: Permissions - 201 - Customer - Remove Customer Associated Party Link
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
     And I am searching for all customers
-    And I select the first available Customer on Customers Page
+    And I select the first not locked Customer on Customers Page
     And I navigate to "Subject" tab on Customer Details Page
     And I navigate to "Associated Parties" tab in Subject tab on Customer Details Page
     And I link Associated Party to Customer on Customer Details Page
-    #And I get first available Associated Party Name on Customer Details Page
     And I search remembered Associated Party Name using subsearcher on Customer Details Page
     And I unlink first available record on Customer Details Page
     Then I assert that selected Associated Party is unlinked on Customer Details Page

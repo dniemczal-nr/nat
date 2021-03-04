@@ -15,7 +15,7 @@ Feature: Permissions - 195 - Customer - Change Relationship Type of Customer to 
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
     And I am searching for all customers
-    And I select the first available Customer on Customers Page
+    And I select the first not locked Customer on Customers Page
     And I navigate to "Subject" tab on Customer Details Page
     And I navigate to "Customers" tab in Subject tab on Customer Details Page
     And I link another "Personal" Customer if there is no customer linked on Customer Details Page

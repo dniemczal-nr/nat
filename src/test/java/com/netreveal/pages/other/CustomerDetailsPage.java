@@ -536,9 +536,10 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     }
 
     public boolean isRememberedAlertDescriptionPresent() {
+        Thread currentThread = Thread.currentThread();
         waits.waitForElementVisibility(endOfInteractiveTable);
         String path = "//td[contains(@class,'DESCRIPTION')][contains(text(),'"
-                + scenarioDataContainer.getValue("sampleText") + "')]";
+                + scenarioDataContainer.getValue("sampleText" + currentThread.getId()) + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -1043,7 +1044,8 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         waits.waitForElementToBeClickable(alertIdentifierFilterCell);
         alertIdentifierFilterCell.clear();
         waits.waitForElementToBeClickable(alertIdentifierFilterCell);
-        alertIdentifierFilterCell.sendKeys(scenarioDataContainer.getValue("alertId"));
+        Thread currentThread = Thread.currentThread();
+        alertIdentifierFilterCell.sendKeys(scenarioDataContainer.getValue("alertId" + currentThread.getId()));
         if (!utils.isElementPresent(noRecordsFound)) {
             waits.waitForElementVisibility(firstEntityRow);
         }

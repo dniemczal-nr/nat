@@ -15,7 +15,7 @@ Feature: Permissions - 166 - Minor Groups - Close Minor Group
     And I am on Main Menu
     And I open menu item: "Group Work->All Minor Groups"
     And I search all Minor Groups in status "New" on All Minor Groups Page
-    And I select first available Minor Group
+    And I select first not locked Minor Group on All Minor Groups Page
     And I select key action type: "Close" on Minor Groups Details Page
     Then I assert that Minor Group status is "Closed"
 

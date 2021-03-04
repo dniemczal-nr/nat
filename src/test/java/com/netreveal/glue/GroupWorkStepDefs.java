@@ -414,7 +414,7 @@ public class GroupWorkStepDefs {
     public void iSelectFirstMinorGroupCheckboxAndChooseAssignIconMassAction() {
         allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
         allMinorGroupsPage.selectFirstCheckbox();
-        allMinorGroupsPage.chooseAssignIcon();
+        allMinorGroupsPage.clickAssignIcon();
     }
 
     @Then("^I assert that Minor Group is assigned to \"(.*)\" on Minor Group Details Page$")
@@ -614,6 +614,7 @@ public class GroupWorkStepDefs {
         minorGroupDetailsPage = MinorGroupDetailsPage.initMinorGroupDetailsPage();
         minorGroupDetailsPage.clickLinkAnotherCaseToThisMinorGroupButton();
         minorGroupDetailsPage.fillSearchCaseIdField("%C%");
+        minorGroupDetailsPage.fillAssignedToField("%a%");
         minorGroupDetailsPage.clickSearch();
         minorGroupDetailsPage.getFirstCaseId();
         minorGroupDetailsPage.selectFirstAvailableCase();
@@ -826,6 +827,7 @@ public class GroupWorkStepDefs {
     public void iLinkTransactionToCurrentAlertInTransactionsTabOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.clickLinkAnotherTransactionToAlertButton();
+        alertDetailsManualPage.makeSureThatTransactionViewIsSetTo("Transactions");
         alertDetailsManualPage.fillSearchCardholderNameField("TXN%");
         alertDetailsManualPage.clickSearch();
         alertDetailsManualPage.chooseFirstCheckbox();
@@ -1344,5 +1346,47 @@ public class GroupWorkStepDefs {
     public void iUnlinkRememberedTransactionOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.unlinkRememberedTransaction();
+    }
+
+    @When("I select first not locked Minor Group on All Minor Groups Page")
+    public void iSelectFirstNotLockedMinorGroupOnAllMinorGroupsPage() {
+        allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
+        allMinorGroupsPage.selectFirstNotLockedMinorGroup();
+    }
+
+    @When("I select first not locked Minor Group checkbox on All Minor Groups Page")
+    public void iSelectFirstNotLockedMinorGroupCheckboxOnAllMinorGroupsPage() {
+        allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
+        allMinorGroupsPage.selectFirstNotLockedMinorGroupCheckbox();
+    }
+
+    @When("I click Assign icon \\(Mass Action) on All Minor Groups Page")
+    public void iClickAssignIconMassActionOnAllMinorGroupsPage() {
+        allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
+        allMinorGroupsPage.clickAssignIcon();
+    }
+
+    @When("I count how many records are displaying on Alert Details Page")
+    public void iCountHowManyRecordsAreDisplayingOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.countDisplayingRecords();
+    }
+
+    @When("I select remembered Minor Group on All Minor Groups Page")
+    public void iSelectRememberedMinorGroupOnAllMinorGroupsPage() {
+        allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
+        allMinorGroupsPage.selectRememberedMinorGroup();
+    }
+
+    @When("I access first not locked Task by clicking Task description on Alert Details Page")
+    public void iAccessFirstNotLockedTaskByClickingTaskDescriptionOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.accessFirstNotLockedTask();
+    }
+
+    @When("I assign Minor Group to {string} on All Minor Groups Page \\(Mass Action)")
+    public void iAssignMinorGroupToOnAllMinorGroupsPageMassAction(String user) {
+        allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
+        allMinorGroupsPage.assignMinorGroupToUserMassAction(user);
     }
 }

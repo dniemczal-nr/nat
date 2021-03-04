@@ -15,7 +15,7 @@ Feature: Permissions - 167 - Minor Groups - Assign Minor Group Single Action
     And I am on Main Menu
     And I open menu item: "Group Work->All Minor Groups"
     And I search all Minor Groups in status "New" on All Minor Groups Page
-    And I select first available Minor Group
+    And I select first not locked Minor Group on All Minor Groups Page
     And I select key action type: "Assign" on Minor Groups Details Page
     And I select group "<user>" to whom the Minor Group will be assigned
     Then I assert that Minor Group is assigned to "<user>" on Minor Group Details Page
