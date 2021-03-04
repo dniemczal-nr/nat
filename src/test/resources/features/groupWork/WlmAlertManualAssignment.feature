@@ -54,4 +54,4 @@ Feature: As CoE Supervisor should be able to assign manually alerts to the Analy
     Examples:
       | User                  | Alert Status | User Details        |
       | test_coe_analyst      | New          | Coe Analyst_AT      |
-      | test_coe_investigator | Escalated    | Coe Investigator_AT |
+      | test_coe_investigator | New          | Coe Investigator_AT |

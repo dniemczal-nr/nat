@@ -66,28 +66,28 @@ Feature: To check if workflow actions are working correctly for AML Entity Inves
       | Reason       | Already Investigated                                                               |
     And I log out
 
-  Scenario: As AML Entity Investigator I want to perform Review the alert action (back to L1) on escalated alerts
-    When I click on "Rework Needed" action button on Alert Details page
-    Then I assert that workflow action is completed successfully on All Alerts page
-    And I assert that the screen ID of the page contains: "INS__iAlertDetails_SM_v45"
-    And I assert that status of the alert is "New" on Alert Details page
-    When I click on Alert Details button on Alert Details page
-    And I click on Alert Management tab on Alert Details page
-    And I expand People And Dates section on Alert Details page
-    Then I assert that alert is assigned to " " on Alert Details page
-    When I click on Audit button on Alert Details page
-    Then I assert that the screen ID of the page contains: "EIM_Alert_AuditLog"
-    When I provide and submit a search criteria on Alert Audit Log page:
-      | field                  | value      |
-      | Performed Between From | 01/01/2000 |
-    Then I assert that following keys and values are present in audit log entries on Alert Audit Log page:
-      | Comment      | Rework needed       |
-      | Performed By | AML Investigator_AT |
-      | Action       | Rework Needed       |
-      | From Status  | Escalated           |
-      | To Status    | New                 |
-      | Reason       | Not True Match      |
-    And I log out
+#  Scenario: As AML Entity Investigator I want to perform Review the alert action (back to L1) on escalated alerts
+#    When I click on "Rework Needed" action button on Alert Details page
+#    Then I assert that workflow action is completed successfully on All Alerts page
+#    And I assert that the screen ID of the page contains: "INS__iAlertDetails_SM_v45"
+#    And I assert that status of the alert is "New" on Alert Details page
+#    When I click on Alert Details button on Alert Details page
+#    And I click on Alert Management tab on Alert Details page
+#    And I expand People And Dates section on Alert Details page
+#    Then I assert that alert is assigned to " " on Alert Details page
+#    When I click on Audit button on Alert Details page
+#    Then I assert that the screen ID of the page contains: "EIM_Alert_AuditLog"
+#    When I provide and submit a search criteria on Alert Audit Log page:
+#      | field                  | value      |
+#      | Performed Between From | 01/01/2000 |
+#    Then I assert that following keys and values are present in audit log entries on Alert Audit Log page:
+#      | Comment      | Rework needed       |
+#      | Performed By | AML Investigator_AT |
+#      | Action       | Rework Needed       |
+#      | From Status  | Escalated           |
+#      | To Status    | New                 |
+#      | Reason       | Not True Match      |
+#    And I log out
 
   Scenario: As AML Entity Investigator I want to perform Link alert to new case action (back to L1) on escalated alerts
     When I click on "Link alert to new case" action button on Alert Details page
