@@ -1385,9 +1385,15 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.accessFirstNotLockedTask();
     }
 
-    @When("I assign first not locked Minor Group to {string} on All Minor Groups Page \\(Mass Action)")
-    public void iAssignFirstNotLockedMinorGroupToOnAllMinorGroupsPageMassAction(String user) {
+    @When("I assign not locked Minor Group to {string} on All Minor Groups Page \\(Mass Action)")
+    public void iAssignNotLockedMinorGroupToOnAllMinorGroupsPageMassAction(String user) {
         allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
-        allMinorGroupsPage.assignFirstNotLockedMinorGroupToUserMassAction(user);
+        allMinorGroupsPage.assignNotLockedMinorGroupToUserMassAction(user);
+    }
+
+    @Then("I assert that remembered Minor Group is assigned to {string} on All Minor Groups Page")
+    public void iAssertThatRememberedMinorGroupIsAssignedToOnAllMinorGroupsPage(String assignment) {
+        allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
+        assertThat(allMinorGroupsPage.isCorrectAssignmentPresent(assignment)).isTrue();
     }
 }

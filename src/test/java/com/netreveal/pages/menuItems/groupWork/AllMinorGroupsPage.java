@@ -193,7 +193,7 @@ public class AllMinorGroupsPage extends CommonNetRevealPage<AllMinorGroupsPage> 
         }
     }
 
-    public void assignFirstNotLockedMinorGroupToUserMassAction(String user) {
+    public void assignNotLockedMinorGroupToUserMassAction(String user) {
         boolean found = false;
         int counter = 1;
         while (!found) {
@@ -226,5 +226,42 @@ public class AllMinorGroupsPage extends CommonNetRevealPage<AllMinorGroupsPage> 
                 }
             }
         }
+    }
+
+    public boolean isCorrectAssignmentPresent(String assignment) {
+        Thread currentThread = Thread.currentThread();
+        String minorGroupName = scenarioDataContainer.getValue("minorGroupName" + currentThread.getId());
+        boolean minorGroupFound = false;
+        boolean correctAssignmentFound = false;
+        int counter = 1;
+        while (!minorGroupFound) {
+            if (utils.isElementPresent(noRowsFoundLabel)) {
+                break;
+            } else {
+                for (int i = 3; i < 19; i++) {
+                    waits.waitForElementVisibility(firstMinorGroupName);
+                    if (utils.isElementPresent(nextResultPage)) {
+                        String currentPage = "//span[contains(@class,'currentPageNumber')][contains(text(),'"
+                                + counter + "')]";
+                        waits.waitForElementVisibility(By.xpath(currentPage));
+                    }
+                    By rememberedMinorGroup = By.xpath("//table/tbody/tr[" + i + "]/td/a[contains(text(),'"
+                            + minorGroupName + "')]");
+                    System.out.println("RRR rememberedMinorGroup: " + rememberedMinorGroup);
+                    minorGroupFound = utils.isElementPresent(rememberedMinorGroup);
+                    if (minorGroupFound) {
+                        By correctAssignment = By.xpath("//table/tbody/tr[" + i + "]/td[contains(text(),'"
+                                + assignment + "')]");
+                        System.out.println("RRR correctAssignment: " + correctAssignment);
+                        correctAssignmentFound = utils.isElementPresent(correctAssignment);
+                        return correctAssignmentFound;
+                    } else if (utils.isElementPresent(nextResultPage) && i == 18) {
+                        waits.waitForElementToBeClickableAndClick(nextResultPage);
+                        counter++;
+                    }
+                }
+            }
+        }
+        return correctAssignmentFound;
     }
 }
