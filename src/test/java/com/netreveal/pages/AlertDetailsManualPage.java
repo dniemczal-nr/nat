@@ -411,6 +411,15 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "(//table//th[contains(@class,'Description')])[1]")
     private WebElement taskDescriptionColumn;
 
+    @FindBy(xpath = "//a[contains(text(),'Manual Alert Details')]")
+    private WebElement manualAlertDetailHeader;
+
+    @FindBy(xpath = "//li/h3/a[contains(text(),'Alert Score')]")
+    private WebElement alertScoreTabSelected;
+
+    @FindBy(xpath = "//a[contains(@id,'AlertManagement')][contains(@id,'tab')]")
+    private WebElement alertManagementTab;
+
     private String succesLabelCorrect = "CFG-20009 - Workflow action completed.";
 
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
@@ -1683,6 +1692,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                     }
                 }
             }
+        }
+    }
+
+    public void makeSureThatAlertDetialsAreDespalyed() {
+        if (!utils.isElementPresent(manualAlertDetailHeader) || utils.isElementPresent(alertScoreTabSelected)) {
+            waits.waitForElementToBeClickableAndClick(alertManagementTab);
         }
     }
 }

@@ -236,6 +236,7 @@ public class GroupWorkStepDefs {
     @When("^I am getting Alert ID from main content on Alert Details Page$")
     public void iAmGettingAlertIDFromMainContentOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.makeSureThatAlertDetialsAreDespalyed();
         alertDetailsManualPage.getAlertIdFromMainContent();
     }
 
@@ -1384,9 +1385,9 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.accessFirstNotLockedTask();
     }
 
-    @When("I assign Minor Group to {string} on All Minor Groups Page \\(Mass Action)")
-    public void iAssignMinorGroupToOnAllMinorGroupsPageMassAction(String user) {
+    @When("I assign first not locked Minor Group to {string} on All Minor Groups Page \\(Mass Action)")
+    public void iAssignFirstNotLockedMinorGroupToOnAllMinorGroupsPageMassAction(String user) {
         allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
-        allMinorGroupsPage.assignMinorGroupToUserMassAction(user);
+        allMinorGroupsPage.assignFirstNotLockedMinorGroupToUserMassAction(user);
     }
 }

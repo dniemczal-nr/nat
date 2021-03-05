@@ -193,7 +193,7 @@ public class AllMinorGroupsPage extends CommonNetRevealPage<AllMinorGroupsPage> 
         }
     }
 
-    public void assignMinorGroupToUserMassAction(String user) {
+    public void assignFirstNotLockedMinorGroupToUserMassAction(String user) {
         boolean found = false;
         int counter = 1;
         while (!found) {
@@ -210,13 +210,13 @@ public class AllMinorGroupsPage extends CommonNetRevealPage<AllMinorGroupsPage> 
                     By firstNotLockedCheckboxPath = By.xpath("//table/tbody/tr[" + i + "][not(.//img)]/td[1]/input");
                     found = utils.isElementPresent(firstNotLockedCheckboxPath);
                     if (found) {
-                        getMinorGroupName(i);
                         waits.waitForElementToBeClickableAndClick(firstNotLockedCheckbox);
                         clickAssignIcon();
                         selectGroupToWhomTheAlertWillBeAssigned(user);
                         if (isErrorOrWarningMessagePresent()) {
                             clickCancelButton();
                         } else {
+                            getMinorGroupName(i);
                             break;
                         }
                     } else if (utils.isElementPresent(nextResultPage) && i == 22) {
