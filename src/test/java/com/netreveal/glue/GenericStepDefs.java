@@ -550,4 +550,10 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         options.forEach(option -> assertThat(
                 commonNetRevealPage.isOptionFromMainActionButtonDropdownClickable(option)).isFalse());
     }
+
+    @Then("^I assert that tab with label \"(.*)\" is not present on Common NetReveal screen$")
+    public void iAssertThatTabWithLabelIsNotPresentOnCommonNetRevealScreen(String label) {
+        By xpath = By.xpath("//a[text()='" + label + "']");
+        assertThat(utils.isElementPresent(xpath)).isFalse();
+    }
 }

@@ -88,6 +88,7 @@ public class StepDefs {
     private AllScreeningBatchesPage allScreeningBatchesPage;
     private AmlScenarioManagerPage amlScenarioManagerPage;
     private AssociatedPartyDetailsPage associatedPartyDetailsPage;
+    private AuditLogSearchPage auditLogSearchPage;
     private BatchProcessingPage batchProcessingPage;
     private CancelledPaymentListEntryPage cancelledPaymentListEntryPage;
     private CaseAuditLogPage caseAuditLogPage;
@@ -3344,7 +3345,8 @@ public class StepDefs {
     @Then("^I assert that following data is in All Matches section on Alert Details screen \"(.*)\"$")
     public void iAssertThatFollowingDataIsInAllMatchesSectionOnAlertDetailsScreen(String strinifiedJson) {
         Gson gson = new Gson();
-        Type type = new TypeToken<List<Map<String, String>>>() {}.getType();
+        Type type = new TypeToken<List<Map<String, String>>>() {
+        }.getType();
         AlertDetailsWlmSwiftPage alertDetails = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
         alertDetails.maximizeSection("all matches section");
         List<Map<String, String>> expected = gson.fromJson(strinifiedJson, type);
@@ -5886,5 +5888,28 @@ public class StepDefs {
     public void iOpenTabWithoutMaximizingSectionOnAlertDetailsScreen(String tab) {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         alertDetailsPage.openTabWithoutMaximizing(tab);
+    }
+
+    @Then("^I assert that \"(.*)\" as \"(.*)\" is present on Free Text Search screen$")
+    public void iAssertThatAsIsPresentOnFreeTextSearchScreen(String name, String type) {
+        freeTextSearchPage = FreeTextSearchPage.initFreeTextSearchPage();
+        Map<String, String> expectedMap = new HashMap<>();
+        expectedMap.put("name", name);
+        expectedMap.put("type", type);
+        List<Map<String, String>> results = freeTextSearchPage.getNameAndTypeMapFromSearchResults();
+        assertThat(results).contains(expectedMap);
+    }
+
+    @When("^I search for all recorded logs on Audit Log Search screen$")
+    public void iSearchForAllRecordedLogsOnAuditLogSearchScreen() {
+        auditLogSearchPage = AuditLogSearchPage.initAuditLogSearchPage();
+        auditLogSearchPage.selectCurrentDateAndTimeForDateTimeRangeField();
+        auditLogSearchPage.clickOnSearchButton();
+    }
+
+    @Then("^I assert that results are found in User Activity table on Audit Log Search screen$")
+    public void iAssertThatResultsAreFoundInUserActivityTableOnAuditLogSearchScreen() {
+        auditLogSearchPage = AuditLogSearchPage.initAuditLogSearchPage();
+        assertThat(auditLogSearchPage.isAnyRowFoundInUserActivityTable()).isTrue();
     }
 }

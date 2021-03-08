@@ -22,7 +22,7 @@ Feature: 5 Verify free text search
   @P1
   Scenario Outline: 5-1 Verify searching for <name> via free text search
     When I search for "<name>" using free text search
-    Then I assert that I see "<name>" as "<type>" on search results
+    Then I assert that "<name>" as "<type>" is present on Free Text Search screen
     And I assert that I am able to open and close the show more section of the free text search
     And I am on Main Menu
     And I log out
