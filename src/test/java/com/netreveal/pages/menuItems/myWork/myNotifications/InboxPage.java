@@ -39,8 +39,9 @@ public class InboxPage extends CommonNetRevealPage<InboxPage> {
     }
 
     public boolean isNotificationPresent() {
+        Thread currentThread = Thread.currentThread();
         String path = "//td[contains(@class,'FirstLineOfNotification')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("sampleText") + "')]";
+                + scenarioDataContainer.getValue("sampleText" + currentThread.getId()) + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
 
