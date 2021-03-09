@@ -5,6 +5,8 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
+import java.util.concurrent.TimeUnit;
+
 public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage> {
 
     public static CustomerDetailsPage initCustomerDetailsPage() {
@@ -296,6 +298,9 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
 
     @FindBy(xpath = "//input[contains(@name,'CASE_NAME')]")
     private WebElement caseNameInputField;
+
+    @FindBy(xpath = "(//img[contains(@alt,'locked')])[1]")
+    private WebElement firstLockIcon;
 
     public void accessAssociatedInformationTab() {
         waits.waitForElementToBeClickableAndClick(associatedInformationTab);
@@ -1148,6 +1153,13 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
                 break;
             default:
                 break;
+        }
+    }
+
+    public void makeSureThatCustomerToUnlinkIsNotLocked() throws InterruptedException {
+        if (utils.isElementPresent(firstLockIcon)) {
+            TimeUnit.SECONDS.sleep(5);
+            clickRefreshButton();
         }
     }
 }

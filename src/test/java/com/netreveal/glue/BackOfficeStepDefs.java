@@ -1785,4 +1785,10 @@ public class BackOfficeStepDefs {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         customerDetailsPage.countDisplayingRecords();
     }
+
+    @When("I make sure that customer to unlink is not locked on Customer Details Page")
+    public void iMakeSureThatCustomerToUnlinkIsNotLockedOnCustomerDetailsPage() throws InterruptedException {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.makeSureThatCustomerToUnlinkIsNotLocked();
+    }
 }
