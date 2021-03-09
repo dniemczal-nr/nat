@@ -17,7 +17,7 @@ Feature: Permissions - 200 - Customer - Unlink Associated Customer
     And I am searching for all customers
     And I select the first not locked Customer on Customers Page
     And I navigate to "Subject" tab on Customer Details Page
-    And I link another "Personal" Customer on Customer Details Page
+    And I link another "Corporate" Customer on Customer Details Page
     And I search remembered Customer ID using subsearcher on Customer Details Page
     And I wait for end of the processing
     And I make sure that customer to unlink is not locked on Customer Details Page
