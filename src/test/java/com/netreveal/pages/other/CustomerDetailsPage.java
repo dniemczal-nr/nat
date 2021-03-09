@@ -89,6 +89,19 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//select[contains(@id,'LINKED')]")
     private WebElement relationshipTypeDropdown;
 
+    @FindBy(xpath = "//select[contains(@id,'RELATIONSHIP_STATUS')]")
+    private WebElement relationshipStatusDropdown;
+
+    @FindBy(xpath = "//select[contains(@id,'RELATIONSHIP_STATUS')]/option[contains(@value,'C')]"
+            + "[contains(@selected,'selected')]")
+    private WebElement currentRelationshipStatusOptionSelected;
+
+    @FindBy(xpath = "//select[contains(@id,'RELATIONSHIP_STATUS')]/option[contains(@value,'C')]")
+    private WebElement currentRelationshipStatusOption;
+
+    @FindBy(xpath = "//select[contains(@id,'RELATIONSHIP_STATUS')]/option[contains(@value,'P')]")
+    private WebElement pastRelationshipStatusOption;
+
     @FindBy(xpath = "//select[contains(@id,'LINKED')]/option[contains(text(),'Business')]")
     private WebElement businessRelationshipType;
 
@@ -554,20 +567,22 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     }
 
     public boolean isRememberedAlertIdPresent() {
+        Thread currentThread = Thread.currentThread();
         String path = "//td[contains(@class,'ALERT_IDENTIFIER')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("alertId") + "')]";
+                + scenarioDataContainer.getValue("alertId" + currentThread.getId()) + "')]";
         String path2 = "//td[contains(@class,'ALERT_IDENTIFIER')][contains(text(),'"
-                + scenarioDataContainer.getValue("alertId") + "')]";
+                + scenarioDataContainer.getValue("alertId" + currentThread.getId()) + "')]";
         waits.waitForElementVisibility(firstEntityRow);
         Boolean result = utils.isElementPresent(By.xpath(path)) || utils.isElementPresent(By.xpath(path2));
         return result;
     }
 
     public void fillRequiredToCreateNewAlertFields() {
+        Thread currentThread = Thread.currentThread();
         waits.waitForElementVisibility(descriptionField);
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
         descriptionField.sendKeys(uniqueText);
-        scenarioDataContainer.putValue("sampleText", uniqueText);
+        scenarioDataContainer.putValue("sampleText" + currentThread.getId(), uniqueText);
         waits.waitForElementToBeClickableAndClick(continueButton);
         scoreField.sendKeys("5");
         waits.waitForElementToBeClickableAndClick(saveButton);
@@ -1078,7 +1093,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         caseNameFilterCell.clear();
         String displayedCaseName = scenarioDataContainer.getValue("caseName");
         if (displayedCaseName.length() > 25) {
-            displayedCaseName = displayedCaseName.substring(0,25);
+            displayedCaseName = displayedCaseName.substring(0, 25);
         }
         caseNameFilterCell.sendKeys(displayedCaseName);
         refreshButton.click();
@@ -1088,5 +1103,51 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     public void getCaseName() {
         String caseName = caseNameInputField.getAttribute("value");
         scenarioDataContainer.putValue("caseName", caseName);
+    }
+
+    public void countDisplayingRecords() {
+        Thread currentThread = Thread.currentThread();
+        int counter = 0;
+        String path = "//div[contains(@id,'CustomerAssociatedCustomers')]//tr"
+                + "/td[contains(@class,'CUSTOMER_SOURCE_REF_ID')][contains(text(),'"
+                + scenarioDataContainer.getValue("customerId") + "')]";
+        counter = driver.findElements(By.xpath(path)).size();
+        String stringCounter = String.valueOf(counter);
+        scenarioDataContainer.putValue("numberOfRecords" + currentThread.getId(), stringCounter);
+    }
+
+    public boolean isCorrectNumberOfRecordsPresent() {
+        Thread currentThread = Thread.currentThread();
+        String stringNumberOfRecords = scenarioDataContainer.getValue("numberOfRecords" + currentThread.getId());
+        Integer numberOfRecords = Integer.valueOf(stringNumberOfRecords);
+        int counter = 0;
+        String path = "//div[contains(@id,'CustomerAssociatedCustomers')]//tr"
+                + "/td[contains(@class,'CUSTOMER_SOURCE_REF_ID')][contains(text(),'"
+                + scenarioDataContainer.getValue("customerId") + "')]";
+        counter = driver.findElements(By.xpath(path)).size();
+        return (counter == numberOfRecords - 1);
+    }
+
+    public void makeSureThatFirstRecordHasCorrectReltionsipStatus(String relationshipStatus) {
+        waits.waitForElementToBeClickableAndClick(firstRelatedAsButton);
+        waits.waitForElementVisibility(typeOfRelationshipHeader);
+        switch (relationshipStatus) {
+            case "Current":
+                if (!utils.isElementPresent(currentRelationshipStatusOptionSelected)) {
+                    waits.waitForElementToBeClickableAndClick(relationshipStatusDropdown);
+                    waits.waitForElementToBeClickableAndClick(currentRelationshipStatusOption);
+                }
+                waits.waitForElementToBeClickableAndClick(saveRelationshipStatusButton);
+                break;
+            case "Past":
+                if (utils.isElementPresent(currentRelationshipStatusOptionSelected)) {
+                    waits.waitForElementToBeClickableAndClick(relationshipStatusDropdown);
+                    waits.waitForElementToBeClickableAndClick(pastRelationshipStatusOption);
+                }
+                waits.waitForElementToBeClickableAndClick(saveRelationshipStatusButton);
+                break;
+            default:
+                break;
+        }
     }
 }

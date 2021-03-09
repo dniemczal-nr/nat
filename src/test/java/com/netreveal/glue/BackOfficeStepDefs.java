@@ -332,6 +332,7 @@ public class BackOfficeStepDefs {
     @When("^I unlink first available record on Customer Details Page$")
     public void iUnlinkFirstAvailableRecordOnCustomerDetailsPage() {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.makeSureThatFirstRecordHasCorrectReltionsipStatus("Current");
         customerDetailsPage.clickUnlinkButton();
     }
 
@@ -339,7 +340,7 @@ public class BackOfficeStepDefs {
     public void iAssertThatSelectedCustomerIsUnlinkedOnCustomerDetailsPage() {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         assertThat(customerDetailsPage.isWorkflowActionCompletedLabelPresent()).isTrue();
-        assertThat(customerDetailsPage.isSelectedCustomerLinked()).isFalse();
+        assertThat(customerDetailsPage.isCorrectNumberOfRecordsPresent()).isTrue();
     }
 
     @When("^I get first available Associated Party Name on Customer Details Page$")
@@ -1777,5 +1778,11 @@ public class BackOfficeStepDefs {
     public void iAccessFirstNotLockedCustomerOnCustomersPage() {
         customersPage = CustomersPage.initCustomersPage();
         customersPage.accessFirstNotLockedCustomer();
+    }
+
+    @When("I count how many records are displaying on Customer Details Page")
+    public void iCountHowManyRecordsAreDisplayingOnCustomerDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.countDisplayingRecords();
     }
 }

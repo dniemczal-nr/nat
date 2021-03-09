@@ -19,7 +19,10 @@ Feature: Permissions - 200 - Customer - Unlink Associated Customer
     And I navigate to "Subject" tab on Customer Details Page
     And I link another "Personal" Customer on Customer Details Page
     And I search remembered Customer ID using subsearcher on Customer Details Page
+    And I wait for end of the processing
+    And I count how many records are displaying on Customer Details Page
     And I unlink first available record on Customer Details Page
+    And I wait for end of the processing
     Then I assert that selected Customer is unlinked on Customer Details Page
 
     Examples:

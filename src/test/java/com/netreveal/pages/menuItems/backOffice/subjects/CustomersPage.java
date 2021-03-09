@@ -419,14 +419,11 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
                 By customerPath = By.xpath("//table/tbody/tr[" + i + "][not(.//img)]/td[4]/a");
                 found = utils.isElementPresent(customerPath);
                 if (found) {
-                    System.out.println("RRR found");
                     getCustomerName(i);
                     waits.waitForElementToBeClickableAndClick(customerPath);
                     if (isErrorOrWarningMessagePresent()) {
-                        System.out.println("RRR WarningMessagePresent");
                         clickBackButton();
                     } else {
-                        System.out.println("RRR break");
                         break;
                     }
                 } else if (utils.isElementPresent(nextButton) && i == 20) {
