@@ -15,6 +15,7 @@ Feature: Checking access to Audit Log Search
     Given I open NetReveal Environment
 
   @118-1
+    @positive
   Scenario Outline: Check if <User> has access to Audit Log Search screen
     When I log into NetReveal as "<User>"
     And I am on Main Menu
@@ -44,6 +45,7 @@ Feature: Checking access to Audit Log Search
       | QA_International_Units_Investigator_GB_group |
 
   @118-2
+    @negative
   Scenario Outline: Check if <User> do not see tab with label "System Activity"
     When I log into NetReveal as "<User>"
     And I am on Main Menu

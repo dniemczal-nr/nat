@@ -28,17 +28,17 @@ Feature: Checking access to free text search for admin roles
 
     @EBE000320-2562
     Examples:
-      | user                                | name        | type     |
-      | qa_admin_at                         | CLARA RAMBO | Customer |
-      | qa_administrator_nordea_group_level | CLARA RAMBO | Customer |
-#      | qa_local_administrator_nordea_bank_cn | CLARA RAMBO | Customer |
-#      | qa_local_administrator_nordea_bank_gb | CLARA RAMBO | Customer |
-#      | qa_local_administrator_nordea_bank_dk | CLARA RAMBO | Customer |
-#      | qa_local_administrator_nordea_bank_fi | CLARA RAMBO | Customer |
-#      | qa_local_administrator_nordea_bank_se | CLARA RAMBO | Customer |
-#      | qa_local_administrator_nordea_bank_no | CLARA RAMBO | Customer |
-#      | qa_facp_admin_and_support             | CLARA RAMBO | Customer |
-#      | qa_facp_applications_support          | CLARA RAMBO | Customer |
+      | user                                  | name        | type     |
+#      | qa_admin_at                           | CLARA RAMBO | Customer |
+      | qa_administrator_nordea_group_level   | CLARA RAMBO | Customer |
+      | qa_local_administrator_nordea_bank_cn | CLARA RAMBO | Customer |
+      | qa_local_administrator_nordea_bank_gb | CLARA RAMBO | Customer |
+      | qa_local_administrator_nordea_bank_dk | CLARA RAMBO | Customer |
+      | qa_local_administrator_nordea_bank_fi | CLARA RAMBO | Customer |
+      | qa_local_administrator_nordea_bank_se | CLARA RAMBO | Customer |
+      | qa_local_administrator_nordea_bank_no | CLARA RAMBO | Customer |
+      | qa_facp_admin_and_support             | CLARA RAMBO | Customer |
+      | qa_facp_applications_support          | CLARA RAMBO | Customer |
 
   @117-2
   Scenario Outline: Verify searching for Account via free text search
