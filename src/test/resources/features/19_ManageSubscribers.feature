@@ -114,15 +114,16 @@ Feature: 19 Manage Subscribers
 
     @EBE000320-3404
     Examples:
-      | User                                |
-      | AML Supervisor Nordea Bank CN group |
-      | AML Supervisor Nordea Bank DE group |
-      | AML Supervisor Nordea Bank EE group |
-      | AML Supervisor Nordea Bank FI group |
-      | AML Supervisor Nordea Bank GB group |
-      | AML Supervisor Nordea Bank LU group |
-      | AML Supervisor Nordea Bank NO group |
-      | AML Supervisor Nordea Bank PL group |
-      | AML Supervisor Nordea Bank SE group |
-      | AML Supervisor Nordea Bank SG group |
-      | MLRO group                          |
+      | User                                   |
+      | AML Supervisor Nordea Bank CN group    |
+      | AML Supervisor Nordea Bank DE group    |
+      | AML Supervisor Nordea Bank DK group    |
+      | AML Supervisor Nordea Bank FCIIA group |
+      | AML Supervisor Nordea Bank FI group    |
+      | AML Supervisor Nordea Bank GB group    |
+      | AML Supervisor Nordea Bank LU group    |
+      | AML Supervisor Nordea Bank NO group    |
+      | AML Supervisor Nordea Bank PL group    |
+      | AML Supervisor Nordea Bank SE group    |
+      | AML Supervisor Nordea Bank SG group    |
+      | MLRO group                             |

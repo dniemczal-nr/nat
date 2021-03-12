@@ -108,3 +108,36 @@ Feature: 33 User Group
     Examples:
       | User                         | Name              | Description |
       | WLM User Administrator group | Create Group Test | Test        |
+
+  @33-4
+  @ignore
+  @P3
+  @Functional
+  @Negative
+  @Administration
+  @Authentication
+  @GroupUnavailable
+  Scenario Outline: 33-4 Verify that the "<Group>" group is not present in the Groups table on the Groups screen
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Administration->Authentication->Groups"
+    Then I assert that the following groups are not present in the Groups table on Group screen:
+      | <Group> |
+    And I am on Main Menu
+    And I log out
+
+    @EBE000320-3738
+    Examples:
+      | Group                 |
+      | MLRO - Nordea Bank CN |
+      | MLRO - Nordea Bank DE |
+      | MLRO - Nordea Bank DK |
+      | MLRO - Nordea Bank EE |
+      | MLRO - Nordea Bank FI |
+      | MLRO - Nordea Bank GB |
+      | MLRO - Nordea Bank LU |
+      | MLRO - Nordea Bank NO |
+      | MLRO - Nordea Bank PL |
+      | MLRO - Nordea Bank SE |
+      | MLRO - Nordea Bank SG |
+      | AML Supervisors Group |
