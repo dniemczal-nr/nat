@@ -144,6 +144,7 @@ Feature: 42 Customer Details Screen
     And I log out
 
     @EBE000320-3792
+    @EBE000320-3855
     Examples:
       | User                  | Tab                         | Screen ID                          |
       | AML Investigator role | Transactions                | EIMNORD_Customer_TransPersonal     |

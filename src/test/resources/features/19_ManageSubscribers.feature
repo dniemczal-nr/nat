@@ -3,8 +3,10 @@
 @19
 @WLM
 @Permissions
-@AlertDetailsScreen
+@ManageSubscribersScreen
 @BasePlat
+@NetReveal
+@ManageSubscribers
 
 Feature: 19 Manage Subscribers
 
@@ -12,15 +14,15 @@ Feature: 19 Manage Subscribers
     Given I open NetReveal Environment
 
   @ignore
-  @19-1
-  @NetReveal
-  @P2
-  @Visibility
-  @TssLevel1
-  @Screens
-  @Positive
-  @ManageSubscribers
-  @Subscribe
+    @19-1
+    @NetReveal
+    @P2
+    @Visibility
+    @TssLevel1
+    @Screens
+    @Positive
+    @ManageSubscribers
+    @Subscribe
   Scenario Outline: 19-1 Verify that logged <User1> can search and subscribe <User2> in WLM Investigator Group to queue <Queue>
     When I log into NetReveal as "<User1>"
     And I am on Main Menu
@@ -34,35 +36,35 @@ Feature: 19 Manage Subscribers
     And I am on Main Menu
     And I log out
 
-  @EBE000320-625
+    @EBE000320-625
     Examples:
       | User1                       | User2            | Queue                            |
       | WLM Real-Time L1 Supervisor | wlm investigator | TF Real time Investigation Queue |
 
-  @EBE000320-1630
+    @EBE000320-1630
     Examples:
       | User1                                 | User2            | Queue                            |
       | TSS L1 Supervisor                     | wlm investigator | TF Real time Investigation Queue |
       | TSS L2 Supervisor                     | wlm investigator | TF Real time Investigation Queue |
       | WLM Alert Investigation Administrator | wlm investigator | TF Real time Investigation Queue |
 
-  @EBE000320-1652
+    @EBE000320-1652
     Examples:
       | User1                      | User2            | Queue                            |
       | TSS L1 Supervisor DK group | wlm investigator | TF Real time Investigation Queue |
       | TSS L2 Supervisor DK group | wlm investigator | TF Real time Investigation Queue |
 
   @ignore
-  @19-2
-  @NetReveal
-  @P2
-  @Visibility
-  @TssLevel1
-  @Screens
-  @Positive
-  @ManageSubscribers
-  @Unsubscribe
-  @EBE000320-625
+    @19-2
+    @NetReveal
+    @P2
+    @Visibility
+    @TssLevel1
+    @Screens
+    @Positive
+    @ManageSubscribers
+    @Unsubscribe
+    @EBE000320-625
   Scenario Outline: 19-2 Verify that logged <User1> can search and unsubscribe <User2> in WLM Investigator Group to queue <Queue>
     When I log into NetReveal as "<User1>"
     And I am on Main Menu
@@ -76,20 +78,51 @@ Feature: 19 Manage Subscribers
     And I am on Main Menu
     And I log out
 
-  @EBE000320-625
+    @EBE000320-625
     Examples:
       | User1                       | User2          | Queue                            |
       | WLM Real-Time L1 Supervisor | wlm supervisor | TF Real time Investigation Queue |
 
-  @EBE000320-1630
+    @EBE000320-1630
     Examples:
       | User1                                 | User2            | Queue                            |
       | TSS L1 Supervisor                     | wlm investigator | TF Real time Investigation Queue |
       | TSS L2 Supervisor                     | wlm investigator | TF Real time Investigation Queue |
       | WLM Alert Investigation Administrator | wlm investigator | TF Real time Investigation Queue |
 
-  @EBE000320-1652
+    @EBE000320-1652
     Examples:
       | User1                      | User2            | Queue                            |
       | TSS L1 Supervisor DK group | wlm investigator | TF Real time Investigation Queue |
       | TSS L2 Supervisor DK group | wlm investigator | TF Real time Investigation Queue |
+
+  @19-3
+    @ignore
+    @P3
+    @Functional
+    @Negative
+    @QueuesUnavailable
+  Scenario Outline: 19-3 Verify that the "<User>" user cannot be subscribed to any queue
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Administration->Queuing and Routing->Manage Subscribers"
+    And I search for user "<User>" on Manage Subscribers screen
+    Then I assert that there are no subscribed queues on the Manage Subscribers screen
+    And I assert that there are no candidate queues on the Manage Subscribers screen
+    And I am on Main Menu
+    And I log out
+
+    @EBE000320-3404
+    Examples:
+      | User                                |
+      | AML Supervisor Nordea Bank CN group |
+      | AML Supervisor Nordea Bank DE group |
+      | AML Supervisor Nordea Bank EE group |
+      | AML Supervisor Nordea Bank FI group |
+      | AML Supervisor Nordea Bank GB group |
+      | AML Supervisor Nordea Bank LU group |
+      | AML Supervisor Nordea Bank NO group |
+      | AML Supervisor Nordea Bank PL group |
+      | AML Supervisor Nordea Bank SE group |
+      | AML Supervisor Nordea Bank SG group |
+      | MLRO group                          |

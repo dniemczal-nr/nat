@@ -1644,3 +1644,29 @@ Feature: 15 Main Menu Negative
     Examples:
       | User Role              | Menu Item                             |
       | MLRO Nordea Bank Group | Back Office->Subjects->Counterparties |
+
+  @EBE000320-3404
+    Examples:
+      | User Role                           | Menu Item                  |
+      | AML Supervisor Nordea Bank CN group | My Work->Get Next Alert    |
+      | AML Supervisor Nordea Bank CN group | My Work->Get Next TF Alert |
+      | AML Supervisor Nordea Bank DE group | My Work->Get Next Alert    |
+      | AML Supervisor Nordea Bank DE group | My Work->Get Next TF Alert |
+      | AML Supervisor Nordea Bank EE group | My Work->Get Next Alert    |
+      | AML Supervisor Nordea Bank EE group | My Work->Get Next TF Alert |
+      | AML Supervisor Nordea Bank FI group | My Work->Get Next Alert    |
+      | AML Supervisor Nordea Bank FI group | My Work->Get Next TF Alert |
+      | AML Supervisor Nordea Bank GB group | My Work->Get Next Alert    |
+      | AML Supervisor Nordea Bank GB group | My Work->Get Next TF Alert |
+      | AML Supervisor Nordea Bank LU group | My Work->Get Next Alert    |
+      | AML Supervisor Nordea Bank LU group | My Work->Get Next TF Alert |
+      | AML Supervisor Nordea Bank NO group | My Work->Get Next Alert    |
+      | AML Supervisor Nordea Bank NO group | My Work->Get Next TF Alert |
+      | AML Supervisor Nordea Bank PL group | My Work->Get Next Alert    |
+      | AML Supervisor Nordea Bank PL group | My Work->Get Next TF Alert |
+      | AML Supervisor Nordea Bank SE group | My Work->Get Next Alert    |
+      | AML Supervisor Nordea Bank SE group | My Work->Get Next TF Alert |
+      | AML Supervisor Nordea Bank SG group | My Work->Get Next Alert    |
+      | AML Supervisor Nordea Bank SG group | My Work->Get Next TF Alert |
+      | MLRO group                          | My Work->Get Next Alert    |
+      | MLRO group                          | My Work->Get Next TF Alert |
