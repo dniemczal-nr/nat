@@ -11,6 +11,7 @@
 @CrrEntityAlertSupervisor
 @AXAGC-991
 @AXAGC-1415
+@AXAGC-1587
 
 Feature: NetReveal User Roles Access test - CRR Entity Alert Supervisor
 
@@ -45,4 +46,6 @@ Feature: NetReveal User Roles Access test - CRR Entity Alert Supervisor
       | Dashboards->Sanction PEP MIS Alerts        | visible |
       | Watchlist Manager->Ad hoc Lookup           | visible |
       | Performance procedures->Session info (XML) | visible |
+    Then I assert that following sections are present on Home page:
+      | My Open Alerts |
     And I log out

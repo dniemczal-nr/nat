@@ -10,6 +10,7 @@
 @UserRolesAccess
 @AmloDelegate
 @AXAGC-991
+@AXAGC-1587
 
 Feature: NetReveal User Roles Access test - AMLO Delegate
 
@@ -49,4 +50,6 @@ Feature: NetReveal User Roles Access test - AMLO Delegate
       | Watchlist Manager->Administration->View Coverage Report | visible |
       | Watchlist Manager->Ad hoc Lookup                        | visible |
       | Performance procedures->Session info (XML)              | visible |
+    Then I assert that following sections are present on Home page:
+      | My Open Alerts |
     And I log out

@@ -23,6 +23,9 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     @FindBy(xpath = "//ul[contains(@class, 'multipleTabs')]//a")
     private List<WebElement> tabs;
 
+    @FindBy(xpath = "//h3/a[contains(@id, '1tab')]")
+    private List<WebElement> sections;
+
     public boolean isCompareButtonVisible() {
         return utils.isElementPresent(compareButton);
     }
@@ -46,5 +49,9 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
 
     public List<String> getListOfTabs() {
         return tabs.stream().map(WebElement::getText).collect(Collectors.toList());
+    }
+
+    public List<String> getListOfSections() {
+        return sections.stream().map(WebElement::getText).collect(Collectors.toList());
     }
 }

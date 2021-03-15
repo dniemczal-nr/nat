@@ -11,6 +11,7 @@
 @WlmEntityQaAnalyst
 @AXAGC-991
 @AXAGC-1582
+@AXAGC-1587
 
 Feature: NetReveal User Roles Access test - AMM CoE QA Analyst
 
@@ -45,4 +46,6 @@ Feature: NetReveal User Roles Access test - AMM CoE QA Analyst
       | Dashboards->Alerts Dashboard               | visible |
       | Dashboards->Cases Dashboard                | visible |
       | Performance procedures->Session info (XML) | visible |
+    Then I assert that following sections are present on Home page:
+      | My Open Alerts |
     And I log out

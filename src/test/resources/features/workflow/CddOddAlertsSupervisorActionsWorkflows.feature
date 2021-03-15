@@ -286,7 +286,7 @@ Feature: As a Local Entity Supervisor I want to perform actions for CDD/ODD aler
       | Type/Sub-Type | <Type/Sub-Type>     |
     And I select first case link on Search Case page
     Then I assert that workflow action is completed successfully on CDD Case Details page
-    And I assert that the screen ID of the page contains: "CDD__iCddTlCaseDetails"
+    And I assert that the screen ID of the page contains: "CaseDetails"
     When I click on Audit button on CDD Case Details page
     Then I assert that the screen ID of the page contains: "EIM_Case_AuditLog"
     When I provide and submit a search criteria on Case Audit Log page:

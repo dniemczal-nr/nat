@@ -1463,4 +1463,16 @@ public class StepDefs {
             assertThat(cddCaseDetailsPage.getTabsList()).doesNotContain(tab);
         }
     }
+
+    @When("^I navigate to \"(.*)\" tab on Case Details Page$")
+    public void iNavigateToTabOnCaseDetailsPage(String tabName) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.navigateToTab(tabName);
+    }
+
+    @Then("^I assert that the value of Type field option is correct on Case Details Page$")
+    public void iAssertThatTheValueOfTypeFieldOptionIsCorrectOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isTypeValueCorrect()).isTrue();
+    }
 }

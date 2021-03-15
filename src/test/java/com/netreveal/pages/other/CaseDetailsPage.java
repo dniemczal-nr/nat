@@ -56,6 +56,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//a[contains(@id, 'CaseManagement')]")
     private WebElement caseManagementSectionExpander;
 
+    @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_AXA_GC_WLMTypeSubTypeCode')]/span")
+    private WebElement typeSubTypeValueField;
+
     public boolean isOrgUnitOptionPresent(String option) {
         try {
             new Select(organizationUnitDropDown).selectByVisibleText(option);
@@ -146,5 +149,16 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         } catch (Exception e) {
             return false;
         }
+    }
+
+    public void navigateToTab(String tabName) {
+        String path = "//a[contains(@id,'Case')]/span[contains(@id,'" + tabName + "')]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+    
+    public boolean isTypeValueCorrect() {
+        String typeSubTypeValue = typeSubTypeValueField.getText();
+        return typeSubTypeValue.equals("Sanctions") || typeSubTypeValue.equals("PEP")
+                || typeSubTypeValue.equals("Other");
     }
 }

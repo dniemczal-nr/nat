@@ -11,6 +11,7 @@
 @WlmEntityQaAnalyst
 @AXAGC-991
 @AXAGC-1386
+@AXAGC-1587
 
 Feature: NetReveal User Roles Access test - CRR Entity QA Analyst
 
@@ -47,4 +48,6 @@ Feature: NetReveal User Roles Access test - CRR Entity QA Analyst
       | Dashboards->Sanction PEP MIS Alerts        | visible |
       | Watchlist Manager->Ad hoc Lookup           | visible |
       | Performance procedures->Session info (XML) | visible |
+    Then I assert that following sections are present on Home page:
+      | My Open Alerts |
     And I log out

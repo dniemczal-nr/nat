@@ -66,9 +66,10 @@ Feature: As a CDD Supervisor L2 I want to perform Actions for ODD Cases as part 
       | Active/Inactive      | Active              |
       | Status               | Under Investigation |
     And I click on first not locked case id link on All Cases page
-    Then I assert that the screen ID of the page contains: "AXAGC__iCDDAlertDetailsSM "
+    Then I assert that the screen ID of the page contains: "CDD__iCddTlCaseDetails"
     And I assert that status of the case is "Under Investigation" on CDD Case Details page
     When I click on "Send for Review" action button on CDD Case Details page
+    And I search and select user "Cdd Supervisor_AT" on Assign Alert workflow
     Then I assert that status of the case is "Ready for review" on CDD Case Details page
     When I log out
     And I log into NetReveal as "test_cdd_entity_alert_supervisor"

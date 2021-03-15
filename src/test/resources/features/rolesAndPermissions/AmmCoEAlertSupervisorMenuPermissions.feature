@@ -11,6 +11,7 @@
 @AmmAlertSupervisor
 @AXAGC-991
 @AXAGC-1582
+@AXAGC-1587
 
 Feature: NetReveal User Roles Access test - AMM Alert Supervisor
 
@@ -47,4 +48,6 @@ Feature: NetReveal User Roles Access test - AMM Alert Supervisor
       | Administration->Queuing and Routing->Manage Queues      | visible |
       | Administration->Queuing and Routing->Manage Subscribers | visible |
       | Performance procedures->Session info (XML)              | visible |
+    Then I assert that following sections are present on Home page:
+      | My Open Alerts |
     And I log out
