@@ -17,7 +17,7 @@ Feature: Check that L3 Sanction Investigators can perform Confirm Review key act
     @AddRequestToCpl
   Scenario Outline: Create CPL request and add request to CPL
     Given I have file "<Request message>" available in SVN
-    When I log into NetReveal as "admin"
+    When I log into NetReveal as "qa_cpl_requestor_2"
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Add Payment to CPL"
     Then I assert that screen ID of the page contains: "NORDWLM_AddPaymentToCPL"
