@@ -161,7 +161,7 @@ public class SimpleSupport {
         return allCases;
     }
 
-    public void setAllCases(List<Map<String, String>> list) {
+    public void setAllCases(List<Map<String, String>> list) throws Exception {
         allCases = new AllCases();
         for (Map<String, String> aList : list) {
             String field = aList.get("field");

@@ -154,4 +154,14 @@ public class MyDisclosuresPage extends CommonNetRevealPage<MyDisclosuresPage> {
     public void clickSearchDisclosuresButton() {
         waits.waitForElementToBeClickableAndClick(searchDisclosuresButton);
     }
+
+    public void clickOnEditActionForSavedCaseName(String caseName) {
+        By xpath = By.xpath("//a[text() = '" + caseName + "']/following::td/a[text() = 'Edit']");
+        waits.waitForElementToBeClickableAndClick(xpath);
+    }
+
+    public void clickOnEditActionForFirstDisclosure() {
+        By xpath = By.xpath("(//a[text() = 'Edit'])[1]");
+        waits.waitForElementToBeClickableAndClick(xpath);
+    }
 }

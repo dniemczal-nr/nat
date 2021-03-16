@@ -492,6 +492,12 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         assertThat(webElements.size()).isEqualTo(amount);
     }
 
+    @When("^I enter a comment \"(.*)\" on Common NetReveal screen$")
+    public void iEnterACommentOnCommonNetRevealScreen(String text) {
+        By commentFieldXpath = By.xpath("//textarea[@name = 'COMMENT' or @name = 'Comment' or @name = 'comment']");
+        utils.fillTextField(driver.findElement(commentFieldXpath), text);
+    }
+
     @When("^I enter a comment \"(.*)\" and submit on Common NetReveal screen$")
     public void iEnterACommentAndSubmitOnCommonNetRevealScreen(String text) {
         By commentFieldXpath = By.xpath("//textarea[@name = 'COMMENT' or @name = 'Comment' or @name = 'comment']");
