@@ -1,4 +1,4 @@
-#mvn clean verify -Dcucumber.filter.tags="@GEN_200_UnlinkAssociatedCustomer" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver87.exe"
+#mvn clean verify -Dcucumber.filter.tags="@GEN_200_UnlinkAssociatedCustomer" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCustomer
@@ -20,8 +20,7 @@ Feature: Permissions - 200 - Customer - Unlink Associated Customer
     And I link another "Corporate" Customer on Customer Details Page
     And I search remembered Customer ID using subsearcher on Customer Details Page
     And I wait for end of the processing
-    #And I make sure that customer to unlink is not locked on Customer Details Page
-    And I count how many records are displaying on Customer Details Page
+    And I count how many "Customer" records are displaying on Customer Details Page
     And I unlink first available record on Customer Details Page
     And I wait for end of the processing
     Then I assert that selected Customer is unlinked on Customer Details Page

@@ -353,7 +353,7 @@ public class BackOfficeStepDefs {
     public void iAssertThatSelectedAssociatedPartyIsUnlinkedOnCustomerDetailsPage() {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         assertThat(customerDetailsPage.isWorkflowActionCompletedLabelPresent()).isTrue();
-        assertThat(customerDetailsPage.isSelectedAssociatedPartyLinked()).isFalse();
+        assertThat(customerDetailsPage.isCorrectNumberOfRecordsPresent()).isTrue();
     }
 
     @When("^I fill required fields and save to update Customer Exemption status on Customer Details Page$")
@@ -1780,15 +1780,15 @@ public class BackOfficeStepDefs {
         customersPage.accessFirstNotLockedCustomer();
     }
 
-    @When("I count how many records are displaying on Customer Details Page")
-    public void iCountHowManyRecordsAreDisplayingOnCustomerDetailsPage() {
+    @When("I count how many {string} records are displaying on Customer Details Page")
+    public void iCountHowManyRecordsAreDisplayingOnCustomerDetailsPage(String entity) {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
-        customerDetailsPage.countDisplayingRecords();
+        customerDetailsPage.countDisplayingRecords(entity);
     }
 
-    @When("I make sure that customer to unlink is not locked on Customer Details Page")
-    public void iMakeSureThatCustomerToUnlinkIsNotLockedOnCustomerDetailsPage() throws InterruptedException {
+    @Then("I assert that the number of Arrest Details records decreased by one on Customer Details Page")
+    public void iAssertThatTheNumberOfArrestDetailsRecordsDecreasedByOneOnCustomerDetailsPage() {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
-        customerDetailsPage.makeSureThatCustomerToUnlinkIsNotLocked();
+        assertThat(customerDetailsPage.isNumberOfArrestDetailsRecordsDecreasedByOne()).isTrue();
     }
 }
