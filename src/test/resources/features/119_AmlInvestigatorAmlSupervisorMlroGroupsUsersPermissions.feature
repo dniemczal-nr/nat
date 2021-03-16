@@ -293,7 +293,7 @@ Feature: AML Investigator, AML Supervisor, MLRO Groups Users permissions as in 6
       | qa_aml_supervisor |
 
   @119-8
-    @positive
+    @negative
   Scenario Outline: Verify action permissions for disclosure's Approval/Rework/Decline is not available for <User>
     When I log into NetReveal as "<User>"
     And I am on Main Menu
