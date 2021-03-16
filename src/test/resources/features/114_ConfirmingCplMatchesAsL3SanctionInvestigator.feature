@@ -45,7 +45,7 @@ Feature: Check that L3 Sanction Investigators can perform Confirm Review key act
 
   @114-helper-2
   Scenario: Convert alerts to alerts in different statuses
-    When I change alert statuses with at_txn_identifier value like "EBE000320-3493%"
+    When I change alert statuses with at_txn_identifier value like "%EBE000320-3493%"
 
   @114-1
     @positive
