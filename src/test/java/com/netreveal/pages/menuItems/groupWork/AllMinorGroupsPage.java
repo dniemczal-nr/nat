@@ -247,12 +247,10 @@ public class AllMinorGroupsPage extends CommonNetRevealPage<AllMinorGroupsPage> 
                     }
                     By rememberedMinorGroup = By.xpath("//table/tbody/tr[" + i + "]/td/a[contains(text(),'"
                             + minorGroupName + "')]");
-                    System.out.println("RRR rememberedMinorGroup: " + rememberedMinorGroup);
                     minorGroupFound = utils.isElementPresent(rememberedMinorGroup);
                     if (minorGroupFound) {
                         By correctAssignment = By.xpath("//table/tbody/tr[" + i + "]/td[contains(text(),'"
                                 + assignment + "')]");
-                        System.out.println("RRR correctAssignment: " + correctAssignment);
                         correctAssignmentFound = utils.isElementPresent(correctAssignment);
                         return correctAssignmentFound;
                     } else if (utils.isElementPresent(nextResultPage) && i == 18) {
