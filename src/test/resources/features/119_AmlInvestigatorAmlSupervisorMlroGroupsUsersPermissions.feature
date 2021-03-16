@@ -8,6 +8,7 @@
 @Functional
 @P3
 @119
+@AML
 @EBE000320-3853
 
 Feature: AML Investigator, AML Supervisor, MLRO Groups Users permissions as in 6.1 for disclosures
