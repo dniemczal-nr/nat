@@ -238,7 +238,6 @@ public class BackOfficeStepDefs {
             + "on Customer Details Page$")
     public void iAssertThatAssociatedPartyIsCreatedAndContainsDataEnteredDuringCreationOnCustomerDetailsPage() {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
-        assertThat(customerDetailsPage.isWorkflowActionCompletedLabelPresent()).isTrue();
         assertThat(customerDetailsPage.isAssociatedPartyContainsDataEnteredDuringCreating()).isTrue();
     }
 

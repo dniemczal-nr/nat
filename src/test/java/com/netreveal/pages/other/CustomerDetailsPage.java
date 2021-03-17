@@ -147,6 +147,9 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "(//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a)[1]")
     private WebElement firstAssociatedPartyName;
 
+    @FindBy(xpath = "(//th[contains(@class,'ASSOCIATED_PARTY_NAME')]/div)[1]")
+    private WebElement associatedPartyNameColumn;
+
     @FindBy(xpath = "(//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a)[1]")
     private WebElement firstAssociatedPartyNameOnCustDetails;
 
@@ -391,10 +394,11 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     }
 
     public void fillRequiredField() {
+        Thread currentThread = Thread.currentThread();
         waits.waitForElementVisibility(newAssociatedPartyHeader);
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
         associatedPartyLastNameField.sendKeys(uniqueText);
-        scenarioDataContainer.putValue("sampleText", uniqueText);
+        scenarioDataContainer.putValue("assoPartyName" + currentThread.getId(), uniqueText);
     }
 
     public boolean isWorkflowActionCompletedLabelPresent() {
@@ -402,8 +406,10 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     }
 
     public boolean isAssociatedPartyContainsDataEnteredDuringCreating() {
+        Thread currentThread = Thread.currentThread();
         String path = "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]"
-                + "/a[contains(text(),'" + scenarioDataContainer.getValue("sampleText") + "')]";
+                + "/a[contains(text(),'" + scenarioDataContainer.getValue("assoPartyName"
+                + currentThread.getId()) + "')]";
         waits.waitForElementVisibility(endOfAssoPartyTable);
         return utils.isElementPresent(By.xpath(path));
     }
@@ -491,9 +497,10 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     }
 
     public void getAssociatedPartyNameFromFirstAvailableRecordWhileSearching() {
+        Thread currentThread = Thread.currentThread();
         String associatedPartyName = firstAssociatedPartyName.getText();
         String assoPartyName = associatedPartyName.substring(7);
-        scenarioDataContainer.putValue("assoPartyName", assoPartyName);
+        scenarioDataContainer.putValue("assoPartyName" + currentThread.getId(), assoPartyName);
     }
 
     public void selectFirstAvailableAssociatedParty() {
@@ -1084,7 +1091,9 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         associatedPartyNameFilterCell.clear();
         waits.waitForElementToBeClickable(associatedPartyNameFilterCell);
         associatedPartyNameFilterCell.clear();
-        associatedPartyNameFilterCell.sendKeys(scenarioDataContainer.getValue("assoPartyName"));
+        Thread currentThread = Thread.currentThread();
+        associatedPartyNameFilterCell.sendKeys(scenarioDataContainer.getValue("assoPartyName"
+                + currentThread.getId()));
         refreshButton.click();
         waits.waitForElementVisibility(firstEntityRow);
     }
