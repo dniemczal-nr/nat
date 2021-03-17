@@ -331,7 +331,7 @@ public class BackOfficeStepDefs {
     @When("^I unlink first available record on Customer Details Page$")
     public void iUnlinkFirstAvailableRecordOnCustomerDetailsPage() {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
-        customerDetailsPage.makeSureThatFirstRecordHasCorrectReltionsipStatus("Current");
+        customerDetailsPage.makeSureThatFirstRecordHasCorrectRelationshipStatus("Current");
         customerDetailsPage.clickUnlinkButton();
     }
 
@@ -339,7 +339,7 @@ public class BackOfficeStepDefs {
     public void iAssertThatSelectedCustomerIsUnlinkedOnCustomerDetailsPage() {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         assertThat(customerDetailsPage.isWorkflowActionCompletedLabelPresent()).isTrue();
-        assertThat(customerDetailsPage.isCorrectNumberOfRecordsPresent()).isTrue();
+        assertThat(customerDetailsPage.isCorrectNumberOfRecordsPresent("Customer")).isTrue();
     }
 
     @When("^I get first available Associated Party Name on Customer Details Page$")
@@ -352,7 +352,7 @@ public class BackOfficeStepDefs {
     public void iAssertThatSelectedAssociatedPartyIsUnlinkedOnCustomerDetailsPage() {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         assertThat(customerDetailsPage.isWorkflowActionCompletedLabelPresent()).isTrue();
-        assertThat(customerDetailsPage.isCorrectNumberOfRecordsPresent()).isTrue();
+        assertThat(customerDetailsPage.isCorrectNumberOfRecordsPresent("Associated Party")).isTrue();
     }
 
     @When("^I fill required fields and save to update Customer Exemption status on Customer Details Page$")
