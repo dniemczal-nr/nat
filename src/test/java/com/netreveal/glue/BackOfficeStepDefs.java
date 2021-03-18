@@ -335,24 +335,10 @@ public class BackOfficeStepDefs {
         customerDetailsPage.clickUnlinkButton();
     }
 
-    @Then("^I assert that selected Customer is unlinked on Customer Details Page$")
-    public void iAssertThatSelectedCustomerIsUnlinkedOnCustomerDetailsPage() {
-        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
-        assertThat(customerDetailsPage.isWorkflowActionCompletedLabelPresent()).isTrue();
-        assertThat(customerDetailsPage.isCorrectNumberOfRecordsPresent("Customer")).isTrue();
-    }
-
     @When("^I get first available Associated Party Name on Customer Details Page$")
     public void iGetFirstAvailableAssociatedPartyNameOnCustomerDetailsPage() {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         customerDetailsPage.getAssociatedPartyNameFromFirstAvailableRecord();
-    }
-
-    @Then("^I assert that selected Associated Party is unlinked on Customer Details Page$")
-    public void iAssertThatSelectedAssociatedPartyIsUnlinkedOnCustomerDetailsPage() {
-        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
-        assertThat(customerDetailsPage.isWorkflowActionCompletedLabelPresent()).isTrue();
-        assertThat(customerDetailsPage.isCorrectNumberOfRecordsPresent("Associated Party")).isTrue();
     }
 
     @When("^I fill required fields and save to update Customer Exemption status on Customer Details Page$")
@@ -1785,9 +1771,9 @@ public class BackOfficeStepDefs {
         customerDetailsPage.countDisplayingRecords(entity);
     }
 
-    @Then("I assert that the number of Arrest Details records decreased by one on Customer Details Page")
-    public void iAssertThatTheNumberOfArrestDetailsRecordsDecreasedByOneOnCustomerDetailsPage() {
+    @Then("I assert that one {string} is removed on Customer Details Page")
+    public void iAssertThatOneIsRemovedOnCustomerDetailsPage(String entity) {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
-        assertThat(customerDetailsPage.isNumberOfArrestDetailsRecordsDecreasedByOne()).isTrue();
+        assertThat(customerDetailsPage.isNumberOfRecordsDecreasedByOne(entity)).isTrue();
     }
 }

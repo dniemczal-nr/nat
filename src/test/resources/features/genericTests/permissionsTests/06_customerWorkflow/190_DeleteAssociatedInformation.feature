@@ -21,7 +21,7 @@ Feature: Permissions - 190 - Customer - Delete Associated Information
     And I navigate to Arrest Details editing section on Customer Details Page
     And I count how many "Arrest Details" records are displaying on Customer Details Page
     And I delete Associated Information about Arrest Details on Customer Details Page
-    Then I assert that the number of Arrest Details records decreased by one on Customer Details Page
+    Then I assert that one "Arrest Detail Information" is removed on Customer Details Page
 
     Examples:
       | user                          |
