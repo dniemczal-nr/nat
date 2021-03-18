@@ -480,8 +480,9 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     }
 
     public boolean isSelectedCustomerLinked() {
+        Thread currentThread = Thread.currentThread();
         String path = "//td[contains(@class,'ID')][contains(text(),'"
-                + scenarioDataContainer.getValue("customerId") + "')]";
+                + scenarioDataContainer.getValue("customerId" + currentThread.getId()) + "')]";
         waits.waitForElementVisibility(endOfInteractiveTable);
         return utils.isElementPresent(By.xpath(path));
     }
