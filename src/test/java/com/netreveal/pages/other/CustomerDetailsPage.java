@@ -473,9 +473,10 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     }
 
     public void getCustomerIdFromFirstAvailableCustomer() {
+        Thread currentThread = Thread.currentThread();
         waits.waitForElementVisibility(firstCustomerId);
         String customerId = firstCustomerId.getText();
-        scenarioDataContainer.putValue("customerId", customerId);
+        scenarioDataContainer.putValue("customerId" + currentThread.getId(), customerId);
     }
 
     public boolean isSelectedCustomerLinked() {
@@ -1082,7 +1083,8 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         customerIdFilterCell.clear();
         waits.waitForElementToBeClickableAndClick(customerIdFilterCell);
         customerIdFilterCell.clear();
-        customerIdFilterCell.sendKeys(scenarioDataContainer.getValue("customerId"));
+        Thread currentThread = Thread.currentThread();
+        customerIdFilterCell.sendKeys(scenarioDataContainer.getValue("customerId" + currentThread.getId()));
         refreshButton.click();
         waits.waitForElementVisibility(firstEntityRow);
     }
@@ -1152,7 +1154,6 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         Thread currentThread = Thread.currentThread();
         String stringNumberOfRecords = scenarioDataContainer.getValue("numberOfRecords" + currentThread.getId());
         Integer numberOfRecords = Integer.valueOf(stringNumberOfRecords);
-        System.out.println("RRR wczescniejsza policzona liczba rekordow: " + numberOfRecords);
         int counter = 0;
         String customerPath = "//div[contains(@id,'CustomerAssociatedCustomers')]//tr"
                 + "/td[contains(@class,'CUSTOMER_SOURCE_REF_ID')][contains(text(),'"
@@ -1172,7 +1173,6 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
                 break;
         }
         counter = driver.findElements(By.xpath(path)).size();
-        System.out.println("RRR counter na koncu: " + counter);
         return (counter == numberOfRecords - 1);
     }
 
