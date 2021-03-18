@@ -24,7 +24,7 @@ Feature: Permissions - 201 - Customer - Remove Customer Associated Party Link
     And I count how many "Associated Party" records are displaying on Customer Details Page
     And I unlink first available record on Customer Details Page
     And I wait for end of the processing
-    Then I assert that one "Associated Party" is removed on Customer Details Page
+    Then I assert that one "Associated Party" record is removed on Customer Details Page
 
     Examples:
       | user                          |

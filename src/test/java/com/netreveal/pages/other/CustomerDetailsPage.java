@@ -675,20 +675,14 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     }
 
     public boolean isOneMoreArrestDetailsAssociatedInformation() {
-        Integer counter = 0;
-        Integer row = 1;
-        while (true) {
-            String path = "(//a[contains(text(),'Date Charged:')])[" + row + "]";
-            if (utils.isElementPresent(By.xpath(path))) {
-                counter++;
-                row++;
-            } else {
-                break;
-            }
-        }
-        String amountOfInfoBeforeCopy = scenarioDataContainer.getValue("counter");
-        int inyAmountOfInfoBeforeCopy = Integer.parseInt(amountOfInfoBeforeCopy);
-        return (inyAmountOfInfoBeforeCopy + 1 == counter);
+        Thread currentThread = Thread.currentThread();
+        String stringNumberOfRecords = scenarioDataContainer.getValue("numberOfRecords" + currentThread.getId());
+        Integer numberOfRecords = Integer.valueOf(stringNumberOfRecords);
+        int counter = 0;
+        String arrestDetailsPath = "//div[contains(@id,'AssocInfo_TreeView')]//div[contains(@id,'Arrest Details')]"
+                + "/div/a[contains(text(),'Date Charged:')]";
+        counter = driver.findElements(By.xpath(arrestDetailsPath)).size();
+        return (counter == numberOfRecords + 1);
     }
 
     public void clickSaveAssociatedPartyButton() {
@@ -1235,7 +1229,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
             case "associated party":
                 path = assoPartyPath;
                 break;
-            case "arrest detail information":
+            case "arrest detail":
                 path = arrestDetailsPath;
                 break;
             default:

@@ -1771,8 +1771,8 @@ public class BackOfficeStepDefs {
         customerDetailsPage.countDisplayingRecords(entity);
     }
 
-    @Then("I assert that one {string} is removed on Customer Details Page")
-    public void iAssertThatOneIsRemovedOnCustomerDetailsPage(String entity) {
+    @Then("I assert that one {string} record is removed on Customer Details Page")
+    public void iAssertThatOneRecordIsRemovedOnCustomerDetailsPage(String entity) {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         assertThat(customerDetailsPage.isNumberOfRecordsDecreasedByOne(entity)).isTrue();
     }

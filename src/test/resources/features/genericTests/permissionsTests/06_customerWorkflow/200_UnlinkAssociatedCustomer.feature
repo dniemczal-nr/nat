@@ -23,7 +23,7 @@ Feature: Permissions - 200 - Customer - Unlink Associated Customer
     And I count how many "Customer" records are displaying on Customer Details Page
     And I unlink first available record on Customer Details Page
     And I wait for end of the processing
-    Then I assert that one "Customer" is removed on Customer Details Page
+    Then I assert that one "Customer" record is removed on Customer Details Page
 
     Examples:
       | user                          |
