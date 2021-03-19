@@ -658,22 +658,6 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         }
     }
 
-    public void countNumberOfArrestDetailsInformation() {
-        Integer counter = 0;
-        Integer row = 1;
-        while (true) {
-            String path = "(//a[contains(text(),'Date Charged:')])[" + row + "]";
-            if (utils.isElementPresent(By.xpath(path))) {
-                counter++;
-                row++;
-            } else {
-                String stringCounter = String.valueOf(counter);
-                scenarioDataContainer.putValue("counter", stringCounter);
-                break;
-            }
-        }
-    }
-
     public boolean isOneMoreArrestDetailsAssociatedInformation() {
         Thread currentThread = Thread.currentThread();
         String stringNumberOfRecords = scenarioDataContainer.getValue("numberOfRecords" + currentThread.getId());
@@ -1148,32 +1132,6 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         scenarioDataContainer.putValue("numberOfRecords" + currentThread.getId(), stringCounter);
     }
 
-    public boolean isCorrectNumberOfRecordsPresent(String entity) {
-        Thread currentThread = Thread.currentThread();
-        String stringNumberOfRecords = scenarioDataContainer.getValue("numberOfRecords" + currentThread.getId());
-        Integer numberOfRecords = Integer.valueOf(stringNumberOfRecords);
-        int counter = 0;
-        String customerPath = "//div[contains(@id,'CustomerAssociatedCustomers')]//tr"
-                + "/td[contains(@class,'CUSTOMER_SOURCE_REF_ID')][contains(text(),'"
-                + scenarioDataContainer.getValue("customerId" + currentThread.getId()) + "')]";
-        String assoPartyPath = "//div[contains(@id,'CustomerOtherAssociatedParties')]//tr"
-                + "/td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("assoPartyName" + currentThread.getId()) + "')]";
-        String path = "";
-        switch (entity.toLowerCase()) {
-            case "customer":
-                path = customerPath;
-                break;
-            case "associated party":
-                path = assoPartyPath;
-                break;
-            default:
-                break;
-        }
-        counter = driver.findElements(By.xpath(path)).size();
-        return (counter == numberOfRecords - 1);
-    }
-
     public void makeSureThatFirstRecordHasCorrectRelationshipStatus(String relationshipStatus) {
         waits.waitForElementToBeClickableAndClick(firstRelatedAsButton);
         waits.waitForElementVisibility(typeOfRelationshipHeader);
@@ -1195,17 +1153,6 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
             default:
                 break;
         }
-    }
-
-    public boolean isNumberOfArrestDetailsRecordsDecreasedByOne() {
-        Thread currentThread = Thread.currentThread();
-        String stringNumberOfRecords = scenarioDataContainer.getValue("numberOfRecords" + currentThread.getId());
-        Integer numberOfRecords = Integer.valueOf(stringNumberOfRecords);
-        int counter = 0;
-        String arrestDetailsPath = "//div[contains(@id,'AssocInfo_TreeView')]//div[contains(@id,'Arrest Details')]"
-                + "/div/a[contains(text(),'Date Charged:')]";
-        counter = driver.findElements(By.xpath(arrestDetailsPath)).size();
-        return (counter == numberOfRecords - 1);
     }
 
     public boolean isNumberOfRecordsDecreasedByOne(String entity) {

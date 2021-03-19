@@ -1197,12 +1197,6 @@ public class BackOfficeStepDefs {
         customerDetailsPage.linkAnotherCustomerIfThereIsNoCustomerLinked(customerType);
     }
 
-    @When("^I count number of Arrest Details Associated Information on Customer Details Page$")
-    public void iCountNumberOfArrestDetailsAssociatedInformationOnCustomerDetailsPage() {
-        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
-        customerDetailsPage.countNumberOfArrestDetailsInformation();
-    }
-
     @Then("^I assert that there is one more Arrest Details Associated Information after copy on Customer Details Page$")
     public void iAssertThatThereIsOneMoreArrestDetailsAssociatedInformationAfterCopyOnCustomerDetailsPage() {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
