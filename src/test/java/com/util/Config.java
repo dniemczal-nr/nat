@@ -479,6 +479,74 @@ public class Config {
         return getProperty(sUserDataWlmUserAdministratorGroupUsername, false);
     }
 
+    public static String getUserDataFacpAdminAndSupportGroupUsername() {
+        return getProperty(sUserDataFacpAdminAndSupportGroupUsername, false);
+    }
+
+    public static String getUserDataFacpApplicationSupportGroupUsername() {
+        return getProperty(sUserDataFacpApplicationSupportGroupUsername, false);
+    }
+
+    public static String getUserDataAmlSupervisorNordeaBankCnGroupUsername() {
+        return getProperty(sUserDataAmlSupervisorNordeaBankCnGroupUsername, false);
+    }
+
+    public static String getUserDataAmlSupervisorNordeaBankDeGroupUsername() {
+        return getProperty(sUserDataAmlSupervisorNordeaBankDeGroupUsername, false);
+    }
+
+    public static String getUserDataAmlSupervisorNordeaBankDkGroupUsername() {
+        return getProperty(sUserDataAmlSupervisorNordeaBankDkGroupUsername, false);
+    }
+
+    public static String getUserDataAmlSupervisorNordeaBankFciiaGroupUsername() {
+        return getProperty(sUserDataAmlSupervisorNordeaBankFciiaGroupUsername, false);
+    }
+
+    public static String getUserDataAmlSupervisorNordeaBankFiGroupUsername() {
+        return getProperty(sUserDataAmlSupervisorNordeaBankFiGroupUsername, false);
+    }
+
+    public static String getUserDataAmlSupervisorNordeaBankGbGroupUsername() {
+        return getProperty(sUserDataAmlSupervisorNordeaBankGbGroupUsername, false);
+    }
+
+    public static String getUserDataAmlSupervisorNordeaBankLuGroupUsername() {
+        return getProperty(sUserDataAmlSupervisorNordeaBankLuGroupUsername, false);
+    }
+
+    public static String getUserDataAmlSupervisorNordeaBankNoGroupUsername() {
+        return getProperty(sUserDataAmlSupervisorNordeaBankNoGroupUsername, false);
+    }
+
+    public static String getUserDataAmlSupervisorNordeaBankPlGroupUsername() {
+        return getProperty(sUserDataAmlSupervisorNordeaBankPlGroupUsername, false);
+    }
+
+    public static String getUserDataAmlSupervisorNordeaBankSeGroupUsername() {
+        return getProperty(sUserDataAmlSupervisorNordeaBankSeGroupUsername, false);
+    }
+
+    public static String getUserDataAmlSupervisorNordeaBankSgGroupUsername() {
+        return getProperty(sUserDataAmlSupervisorNordeaBankSgGroupUsername, false);
+    }
+
+    public static String getUserDataAmlSupervisorNordeaBankGroupUsername() {
+        return getProperty(sUserDataAmlSupervisorNordeaBankGroupUsername, false);
+    }
+
+    public static String getUserDataAmlReadOnlyNordeaBankGroupUsername() {
+        return getProperty(sUserDataAmlReadOnlyNordeaBankGroupUsername, false);
+    }
+
+    public static String getUserDataAmlEmployeeGroupUsername() {
+        return getProperty(sUserDataAmlEmployeeGroupUsername, false);
+    }
+
+    public static String getUserDataMlroGroupUsername() {
+        return getProperty(sUserDataMlroGroupUsername, false);
+    }
+
     public static String getNordeaDevHostname() {
         return getProperty(sNordeaDevHostname, true);
     }

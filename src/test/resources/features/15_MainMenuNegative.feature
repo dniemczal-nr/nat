@@ -1672,3 +1672,8 @@ Feature: 15 Main Menu Negative
       | AML Supervisor Nordea Bank SG group    | My Work->Get Next TF Alert |
       | MLRO group                             | My Work->Get Next Alert    |
       | MLRO group                             | My Work->Get Next TF Alert |
+
+    @EBE000320-3430
+    Examples:
+      | User Role                      | Menu Item  |
+      | FACP Application Support group | Group Work |

@@ -102,11 +102,11 @@ Feature: 19 Manage Subscribers
     @Functional
     @Negative
     @QueuesUnavailable
-  Scenario Outline: 19-3 Verify that the "<User>" user cannot be subscribed to any queue
+  Scenario Outline: 19-3 Verify that the "<User Name>" user cannot be subscribed to any queue
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Administration->Queuing and Routing->Manage Subscribers"
-    And I search for user "<User>" on Manage Subscribers screen
+    And I search for user "<User Name>" on Manage Subscribers screen
     Then I assert that there are no subscribed queues on the Manage Subscribers screen
     And I assert that there are no candidate queues on the Manage Subscribers screen
     And I am on Main Menu
@@ -114,16 +114,16 @@ Feature: 19 Manage Subscribers
 
     @EBE000320-3404
     Examples:
-      | User                                   |
-      | AML Supervisor Nordea Bank CN group    |
-      | AML Supervisor Nordea Bank DE group    |
-      | AML Supervisor Nordea Bank DK group    |
-      | AML Supervisor Nordea Bank FCIIA group |
-      | AML Supervisor Nordea Bank FI group    |
-      | AML Supervisor Nordea Bank GB group    |
-      | AML Supervisor Nordea Bank LU group    |
-      | AML Supervisor Nordea Bank NO group    |
-      | AML Supervisor Nordea Bank PL group    |
-      | AML Supervisor Nordea Bank SE group    |
-      | AML Supervisor Nordea Bank SG group    |
-      | MLRO group                             |
+      | User Name                              |
+      | AML Supervisor Nordea Bank CN Group    |
+      | AML Supervisor Nordea Bank DE Group    |
+      | AML Supervisor Nordea Bank DK Group    |
+      | AML Supervisor Nordea Bank FCIIA Group |
+      | AML Supervisor Nordea Bank FI Group    |
+      | AML Supervisor Nordea Bank GB Group    |
+      | AML Supervisor Nordea Bank LU Group    |
+      | AML Supervisor Nordea Bank NO Group    |
+      | AML Supervisor Nordea Bank PL Group    |
+      | AML Supervisor Nordea Bank SE Group    |
+      | AML Supervisor Nordea Bank SG Group    |
+      | MLRO Group                             |
