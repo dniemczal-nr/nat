@@ -236,6 +236,7 @@ public class GroupWorkStepDefs {
     @When("^I am getting Alert ID from main content on Alert Details Page$")
     public void iAmGettingAlertIDFromMainContentOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.makeSureThatAlertDetialsAreDespalyed();
         alertDetailsManualPage.getAlertIdFromMainContent();
     }
 
@@ -841,8 +842,7 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.clickLinkEmployeeButton();
         alertDetailsManualPage.fillSearchEmployeeIdField("%0%");
         alertDetailsManualPage.clickSearch();
-        alertDetailsManualPage.getFirstEmployeeName();
-        alertDetailsManualPage.selectFirstSearchedEmployee();
+        alertDetailsManualPage.selectFirstNotLockedEmployee();
     }
 
     @When("^I link Employee with Org Unit \"(.*)\" to Alert in Employee Section on Alert Details Page$")
@@ -982,7 +982,7 @@ public class GroupWorkStepDefs {
     @Then("^I assert that remembered Employee is not present in Employees Tab on Alert Details Page$")
     public void iAssertThatRememberedEmployeeIsNotPresentInEmployeesTabOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        assertThat(alertDetailsManualPage.isRememberedEmployeePresent()).isFalse();
+        assertThat(alertDetailsManualPage.isCorrectNumberOfRecordsPresent("Employee")).isTrue();
     }
 
     @When("^I get first available Associated Party Name in Associated Parties Tab on Alert Details Page$")
@@ -1366,12 +1366,6 @@ public class GroupWorkStepDefs {
         allMinorGroupsPage.clickAssignIcon();
     }
 
-    @When("I count how many records are displaying on Alert Details Page")
-    public void iCountHowManyRecordsAreDisplayingOnAlertDetailsPage() {
-        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.countDisplayingRecords();
-    }
-
     @When("I select remembered Minor Group on All Minor Groups Page")
     public void iSelectRememberedMinorGroupOnAllMinorGroupsPage() {
         allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
@@ -1384,9 +1378,27 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.accessFirstNotLockedTask();
     }
 
-    @When("I assign Minor Group to {string} on All Minor Groups Page \\(Mass Action)")
-    public void iAssignMinorGroupToOnAllMinorGroupsPageMassAction(String user) {
+    @When("I assign not locked Minor Group to {string} on All Minor Groups Page \\(Mass Action)")
+    public void iAssignNotLockedMinorGroupToOnAllMinorGroupsPageMassAction(String user) {
         allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
-        allMinorGroupsPage.assignMinorGroupToUserMassAction(user);
+        allMinorGroupsPage.assignNotLockedMinorGroupToUserMassAction(user);
+    }
+
+    @Then("I assert that remembered Minor Group is assigned to {string} on All Minor Groups Page")
+    public void iAssertThatRememberedMinorGroupIsAssignedToOnAllMinorGroupsPage(String assignment) {
+        allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
+        assertThat(allMinorGroupsPage.isCorrectAssignmentPresent(assignment)).isTrue();
+    }
+
+    @When("I search remembered Employee Name using subsearcher on Alert Details Page")
+    public void iSearchRememberedEmployeeNameUsingSubsearcherOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.searchRememberedEmployeeNameUsingSubsearcher();
+    }
+
+    @When("I count how many {string} records are displaying on Alert Details Page")
+    public void iCountHowManyRecordsAreDisplayingOnAlertDetailsPage(String entity) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.countDisplayedRecords(entity);
     }
 }

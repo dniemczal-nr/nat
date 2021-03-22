@@ -390,6 +390,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//input[contains(@title,'Account ID')]")
     private WebElement accountIdFilterCell;
 
+    @FindBy(xpath = "//input[contains(@title,'Employee ID')]")
+    private WebElement employeeIdFilterCell;
+
+    @FindBy(xpath = "//input[contains(@id,'EmployeeName')]")
+    private WebElement employeeNameFilterCell;
+
     @FindBy(xpath = "//td[contains(text(),'No records found')]")
     private WebElement noRecordsFound;
 
@@ -408,8 +414,23 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//div[contains(text(),'locked')]")
     private WebElement lockedWarning;
 
+    @FindBy(xpath = "//a[contains(@id,'interactiveListTable_next')]")
+    private WebElement nextButton;
+
+    @FindBy(xpath = "//div[contains(@id,'interactiveListTable')]/a[contains(@id,'previous')]")
+    private WebElement endOfInteractiveTable;
+
     @FindBy(xpath = "(//table//th[contains(@class,'Description')])[1]")
     private WebElement taskDescriptionColumn;
+
+    @FindBy(xpath = "//a[contains(text(),'Manual Alert Details')]")
+    private WebElement manualAlertDetailHeader;
+
+    @FindBy(xpath = "//li/h3/a[contains(text(),'Alert Score')]")
+    private WebElement alertScoreTabSelected;
+
+    @FindBy(xpath = "//a[contains(@id,'AlertManagement')][contains(@id,'tab')]")
+    private WebElement alertManagementTab;
 
     private String succesLabelCorrect = "CFG-20009 - Workflow action completed.";
 
@@ -1056,12 +1077,13 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public boolean isRememberedEmployeePresent() {
+        Thread currentThread = Thread.currentThread();
         waits.waitForElementVisibility(employeeSection);
         if (utils.isElementPresent(noRecordsFoundLabel)) {
             return false;
         } else {
             String path = "//td[contains(@class,'EMPLOYEE_NAME')]/a[contains(text(),'"
-                    + scenarioDataContainer.getValue("employeeName") + "')]";
+                    + scenarioDataContainer.getValue("employeeName" + currentThread.getId()) + "')]";
             waits.waitForElementVisibility(firstAvailableEmployeeName);
             return utils.isElementPresent(By.xpath(path));
         }
@@ -1684,5 +1706,123 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 }
             }
         }
+    }
+
+    public void makeSureThatAlertDetialsAreDespalyed() {
+        if (!utils.isElementPresent(manualAlertDetailHeader) || utils.isElementPresent(alertScoreTabSelected)) {
+            waits.waitForElementToBeClickableAndClick(alertManagementTab);
+        }
+    }
+
+    public void selectFirstNotLockedEmployee() {
+        waits.waitForElementVisibility(endOfInteractiveTable);
+        int amountOfRows = countDisplayedEmployeeRows();
+        boolean found = false;
+        Thread currentThread = Thread.currentThread();
+        while (!found) {
+            waits.waitForElementVisibility(endOfInteractiveTable);
+            for (int i = 1; i < amountOfRows; i++) {
+                String employeeNamePath = "(//td[contains(concat(' ',normalize-space(@class),' '),"
+                        + "'EMPLOYEE')]/a)[" + i + "]";
+                waits.waitForElementVisibility(By.xpath(employeeNamePath));
+                WebElement employeeName = driver.findElement(By.xpath(employeeNamePath));
+                String temp = employeeName.getText();
+                scenarioDataContainer.putValue("employeeName" + currentThread.getId(),
+                        employeeName.getText().substring(7));
+                waits.waitForElementToBeClickableAndClick(By.xpath(employeeNamePath));
+                if (isErrorOrWarningMessagePresent()) {
+                    waits.waitForElementToBeClickableAndClick(searchButton);
+                    if (i == 20 && utils.isElementPresent(nextButton)) {
+                        nextButton.click();
+                        amountOfRows = countDisplayedEmployeeRows();
+                    }
+                } else {
+                    found = true;
+                    break;
+                }
+            }
+        }
+    }
+
+    public int countDisplayedEmployeeRows() {
+        int counter = 0;
+        String path = "//div[contains(@id,'EmployeeSearch')]//tr/td[contains(@class,'EMPLOYEE')]"
+                + "/a[contains(text(),'')]";
+        counter = driver.findElements(By.xpath(path)).size();
+        return counter;
+    }
+
+    public void searchRememberedEmployeeNameUsingSubsearcher() {
+        waits.waitForElementToBeClickable(employeeIdFilterCell);
+        employeeIdFilterCell.clear();
+        waits.waitForElementToBeClickable(employeeNameFilterCell);
+        employeeNameFilterCell.clear();
+        waits.waitForElementToBeClickable(employeeNameFilterCell);
+        Thread currentThread = Thread.currentThread();
+        employeeNameFilterCell.sendKeys(scenarioDataContainer.getValue("employeeName" + currentThread.getId()));
+    }
+
+    public void countDisplayedRecords(String entity) {
+        int counter = 0;
+        Thread currentThread = Thread.currentThread();
+        String customerPath = "//div[contains(@id,'AlertCustomers')]//tr"
+                + "/td[contains(@class,'CUSTOMER_SOURCE_REF_ID')][contains(text(),'"
+                + scenarioDataContainer.getValue("customerId" + currentThread.getId()) + "')]";
+        String assoPartyPath = "//div[contains(@id,'AssociatedParties')]//tr"
+                + "/td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a[contains(text(),'"
+                + scenarioDataContainer.getValue("assoPartyName" + currentThread.getId()) + "')]";
+        String employeePath = "//tr/td[contains(@class,'EMPLOYEE_NAME')]"
+                + "/a[contains(text(),'" + scenarioDataContainer.getValue("employeeName"
+                + currentThread.getId()) + "')]";
+        String path = "";
+        switch (entity.toLowerCase()) {
+            case "customer":
+                path = customerPath;
+                break;
+            case "associated party":
+                path = assoPartyPath;
+                break;
+            case "employee":
+                path = employeePath;
+                System.out.println("EEE empl path: " + employeePath);
+                break;
+            default:
+                break;
+        }
+        counter = driver.findElements(By.xpath(path)).size();
+        String stringCounter = String.valueOf(counter);
+        scenarioDataContainer.putValue("numberOfRecords" + currentThread.getId(), stringCounter);
+    }
+
+    public boolean isCorrectNumberOfRecordsPresent(String entity) {
+        Thread currentThread = Thread.currentThread();
+        int counter = 0;
+        String customerPath = "//div[contains(@id,'AlertCustomers')]//tr"
+                + "/td[contains(@class,'CUSTOMER_SOURCE_REF_ID')][contains(text(),'"
+                + scenarioDataContainer.getValue("customerId" + currentThread.getId()) + "')]";
+        String assoPartyPath = "//div[contains(@id,'AssociatedParties')]//tr"
+                + "/td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a[contains(text(),'"
+                + scenarioDataContainer.getValue("assoPartyName" + currentThread.getId()) + "')]";
+        String employeePath = "//div[contains(@id,'employee')]//tr/td[contains(@class,'EMPLOYEE_NAME')]"
+                + "/a[contains(text(),'" + scenarioDataContainer.getValue("employeeName"
+                + currentThread.getId()) + "')]";
+        String path = "";
+        switch (entity.toLowerCase()) {
+            case "customer":
+                path = customerPath;
+                break;
+            case "associated party":
+                path = assoPartyPath;
+                break;
+            case "employee":
+                path = employeePath;
+                break;
+            default:
+                break;
+        }
+        String stringNumberOfRecords = scenarioDataContainer.getValue("numberOfRecords" + currentThread.getId());
+        Integer numberOfRecords = Integer.valueOf(stringNumberOfRecords);
+        counter = driver.findElements(By.xpath(path)).size();
+        return (counter == numberOfRecords - 1);
     }
 }

@@ -1,4 +1,4 @@
-#mvn clean verify -Dcucumber.filter.tags="@GEN_152_LinkToAnotherCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver87.exe"
+#mvn clean verify -Dcucumber.filter.tags="@GEN_152_LinkToAnotherCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
@@ -24,6 +24,7 @@ Feature: Permissions - 152 - Case - Link to Another Case
     And I navigate to "Entities" tab on Case Details Page
     And I navigate to "Related Cases" Tab in Entities Tab on Case Details Page
     And I search remembered Case using filter cell on Case Details Page
+    And I wait for end of the processing
     Then I assert that remembered Case is present on Case Details Page
 
     Examples:

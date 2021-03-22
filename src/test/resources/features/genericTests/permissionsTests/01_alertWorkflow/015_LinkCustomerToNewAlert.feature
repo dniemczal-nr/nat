@@ -1,4 +1,4 @@
-#mvn clean verify -Dcucumber.filter.tags="@GEN_015_LinkCustomerToNewAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver87.exe"
+#mvn clean verify -Dcucumber.filter.tags="@GEN_015_LinkCustomerToNewAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
@@ -16,8 +16,7 @@ Feature: Permissions - 015 - Alert - Link Customer To New Alert
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
     And I am searching for all customers
-    And I get first Customer Name on Customers Page
-    And I select the first available Customer on Customers Page
+    And I access first not locked Customer on Customers Page
     And I link Customer to new Alert on Customer Details Page
     And I am getting Alert ID from main content on Alert Details Page
     And I navigate to "Subjects" tab on Alert Details Page

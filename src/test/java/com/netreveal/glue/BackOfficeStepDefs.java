@@ -238,7 +238,6 @@ public class BackOfficeStepDefs {
             + "on Customer Details Page$")
     public void iAssertThatAssociatedPartyIsCreatedAndContainsDataEnteredDuringCreationOnCustomerDetailsPage() {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
-        assertThat(customerDetailsPage.isWorkflowActionCompletedLabelPresent()).isTrue();
         assertThat(customerDetailsPage.isAssociatedPartyContainsDataEnteredDuringCreating()).isTrue();
     }
 
@@ -332,27 +331,14 @@ public class BackOfficeStepDefs {
     @When("^I unlink first available record on Customer Details Page$")
     public void iUnlinkFirstAvailableRecordOnCustomerDetailsPage() {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.makeSureThatFirstRecordHasCorrectRelationshipStatus("Current");
         customerDetailsPage.clickUnlinkButton();
-    }
-
-    @Then("^I assert that selected Customer is unlinked on Customer Details Page$")
-    public void iAssertThatSelectedCustomerIsUnlinkedOnCustomerDetailsPage() {
-        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
-        assertThat(customerDetailsPage.isWorkflowActionCompletedLabelPresent()).isTrue();
-        assertThat(customerDetailsPage.isSelectedCustomerLinked()).isFalse();
     }
 
     @When("^I get first available Associated Party Name on Customer Details Page$")
     public void iGetFirstAvailableAssociatedPartyNameOnCustomerDetailsPage() {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         customerDetailsPage.getAssociatedPartyNameFromFirstAvailableRecord();
-    }
-
-    @Then("^I assert that selected Associated Party is unlinked on Customer Details Page$")
-    public void iAssertThatSelectedAssociatedPartyIsUnlinkedOnCustomerDetailsPage() {
-        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
-        assertThat(customerDetailsPage.isWorkflowActionCompletedLabelPresent()).isTrue();
-        assertThat(customerDetailsPage.isSelectedAssociatedPartyLinked()).isFalse();
     }
 
     @When("^I fill required fields and save to update Customer Exemption status on Customer Details Page$")
@@ -1211,12 +1197,6 @@ public class BackOfficeStepDefs {
         customerDetailsPage.linkAnotherCustomerIfThereIsNoCustomerLinked(customerType);
     }
 
-    @When("^I count number of Arrest Details Associated Information on Customer Details Page$")
-    public void iCountNumberOfArrestDetailsAssociatedInformationOnCustomerDetailsPage() {
-        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
-        customerDetailsPage.countNumberOfArrestDetailsInformation();
-    }
-
     @Then("^I assert that there is one more Arrest Details Associated Information after copy on Customer Details Page$")
     public void iAssertThatThereIsOneMoreArrestDetailsAssociatedInformationAfterCopyOnCustomerDetailsPage() {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
@@ -1777,5 +1757,17 @@ public class BackOfficeStepDefs {
     public void iAccessFirstNotLockedCustomerOnCustomersPage() {
         customersPage = CustomersPage.initCustomersPage();
         customersPage.accessFirstNotLockedCustomer();
+    }
+
+    @When("I count how many {string} records are displaying on Customer Details Page")
+    public void iCountHowManyRecordsAreDisplayingOnCustomerDetailsPage(String entity) {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.countDisplayingRecords(entity);
+    }
+
+    @Then("I assert that one {string} record is removed on Customer Details Page")
+    public void iAssertThatOneRecordIsRemovedOnCustomerDetailsPage(String entity) {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        assertThat(customerDetailsPage.isNumberOfRecordsDecreasedByOne(entity)).isTrue();
     }
 }

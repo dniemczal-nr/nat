@@ -50,6 +50,12 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     @FindBy(xpath = "//div[contains(@class,'ab-notification')]")
     private WebElement notificationMessage;
 
+    @FindBy(xpath = "//div[contains(text(),'no rows found')]")
+    private WebElement noRowsFoundLabel;
+
+    @FindBy(xpath = "//td[contains(text(),'No records found')]")
+    private WebElement noRecordsFoundLabel;
+
     public ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     public Utils utils = new Utils();
     public Waits waits = new Waits();
@@ -150,6 +156,14 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
 
     public boolean isErrorOrWarningMessagePresent() {
         return utils.isElementPresent(errorOrWarningMessage);
+    }
+
+    public boolean isNoRowsFoundLabelPresent() {
+        return utils.isElementPresent(noRowsFoundLabel);
+    }
+
+    public boolean isNoRecordsFoundLabelPresent() {
+        return utils.isElementPresent(noRecordsFoundLabel);
     }
 
     public String getNotificationMessage() {

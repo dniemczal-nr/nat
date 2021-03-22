@@ -89,6 +89,19 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//select[contains(@id,'LINKED')]")
     private WebElement relationshipTypeDropdown;
 
+    @FindBy(xpath = "//select[contains(@id,'RELATIONSHIP_STATUS')]")
+    private WebElement relationshipStatusDropdown;
+
+    @FindBy(xpath = "//select[contains(@id,'RELATIONSHIP_STATUS')]/option[contains(@value,'C')]"
+            + "[contains(@selected,'selected')]")
+    private WebElement currentRelationshipStatusOptionSelected;
+
+    @FindBy(xpath = "//select[contains(@id,'RELATIONSHIP_STATUS')]/option[contains(@value,'C')]")
+    private WebElement currentRelationshipStatusOption;
+
+    @FindBy(xpath = "//select[contains(@id,'RELATIONSHIP_STATUS')]/option[contains(@value,'P')]")
+    private WebElement pastRelationshipStatusOption;
+
     @FindBy(xpath = "//select[contains(@id,'LINKED')]/option[contains(text(),'Business')]")
     private WebElement businessRelationshipType;
 
@@ -133,6 +146,9 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
 
     @FindBy(xpath = "(//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a)[1]")
     private WebElement firstAssociatedPartyName;
+
+    @FindBy(xpath = "(//th[contains(@class,'ASSOCIATED_PARTY_NAME')]/div)[1]")
+    private WebElement associatedPartyNameColumn;
 
     @FindBy(xpath = "(//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a)[1]")
     private WebElement firstAssociatedPartyNameOnCustDetails;
@@ -284,6 +300,9 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//input[contains(@name,'CASE_NAME')]")
     private WebElement caseNameInputField;
 
+    @FindBy(xpath = "(//img[contains(@alt,'locked')])[1]")
+    private WebElement firstLockIcon;
+
     public void accessAssociatedInformationTab() {
         waits.waitForElementToBeClickableAndClick(associatedInformationTab);
     }
@@ -303,7 +322,8 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         waits.waitForElementVisibility(chargedOffenceField);
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
         chargedOffenceField.sendKeys(uniqueText);
-        scenarioDataContainer.putValue("sampleText", uniqueText);
+        Thread currentThread = Thread.currentThread();
+        scenarioDataContainer.putValue("sampleText" + currentThread.getId(), uniqueText);
     }
 
     public void clickSaveInformationButton() {
@@ -311,8 +331,9 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     }
 
     public boolean isCorrectAssociatedInformationAboutArrestDetailsPresent() {
+        Thread currentThread = Thread.currentThread();
         String path = "//div[contains(@id,'Arrest Details')]/div/a[contains(text(),'"
-                + scenarioDataContainer.getValue("sampleText") + "')]";
+                + scenarioDataContainer.getValue("sampleText" + currentThread.getId()) + "')]";
         waits.waitForElementVisibility(associatedInformationTreeView);
         return utils.isElementPresent(By.xpath(path));
     }
@@ -332,7 +353,8 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         chargedOffenceField.clear();
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
         chargedOffenceField.sendKeys(uniqueText);
-        scenarioDataContainer.putValue("sampleText", uniqueText);
+        Thread currentThread = Thread.currentThread();
+        scenarioDataContainer.putValue("sampleText" + currentThread.getId(), uniqueText);
     }
 
     public void clickDeleteButton() {
@@ -375,10 +397,11 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     }
 
     public void fillRequiredField() {
+        Thread currentThread = Thread.currentThread();
         waits.waitForElementVisibility(newAssociatedPartyHeader);
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
         associatedPartyLastNameField.sendKeys(uniqueText);
-        scenarioDataContainer.putValue("sampleText", uniqueText);
+        scenarioDataContainer.putValue("assoPartyName" + currentThread.getId(), uniqueText);
     }
 
     public boolean isWorkflowActionCompletedLabelPresent() {
@@ -386,8 +409,10 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     }
 
     public boolean isAssociatedPartyContainsDataEnteredDuringCreating() {
+        Thread currentThread = Thread.currentThread();
         String path = "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]"
-                + "/a[contains(text(),'" + scenarioDataContainer.getValue("sampleText") + "')]";
+                + "/a[contains(text(),'" + scenarioDataContainer.getValue("assoPartyName"
+                + currentThread.getId()) + "')]";
         waits.waitForElementVisibility(endOfAssoPartyTable);
         return utils.isElementPresent(By.xpath(path));
     }
@@ -451,14 +476,16 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     }
 
     public void getCustomerIdFromFirstAvailableCustomer() {
+        Thread currentThread = Thread.currentThread();
         waits.waitForElementVisibility(firstCustomerId);
         String customerId = firstCustomerId.getText();
-        scenarioDataContainer.putValue("customerId", customerId);
+        scenarioDataContainer.putValue("customerId" + currentThread.getId(), customerId);
     }
 
     public boolean isSelectedCustomerLinked() {
+        Thread currentThread = Thread.currentThread();
         String path = "//td[contains(@class,'ID')][contains(text(),'"
-                + scenarioDataContainer.getValue("customerId") + "')]";
+                + scenarioDataContainer.getValue("customerId" + currentThread.getId()) + "')]";
         waits.waitForElementVisibility(endOfInteractiveTable);
         return utils.isElementPresent(By.xpath(path));
     }
@@ -475,9 +502,10 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     }
 
     public void getAssociatedPartyNameFromFirstAvailableRecordWhileSearching() {
+        Thread currentThread = Thread.currentThread();
         String associatedPartyName = firstAssociatedPartyName.getText();
         String assoPartyName = associatedPartyName.substring(7);
-        scenarioDataContainer.putValue("assoPartyName", assoPartyName);
+        scenarioDataContainer.putValue("assoPartyName" + currentThread.getId(), assoPartyName);
     }
 
     public void selectFirstAvailableAssociatedParty() {
@@ -485,8 +513,9 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     }
 
     public boolean isSelectedAssociatedPartyLinked() {
+        Thread currentThread = Thread.currentThread();
         String path = "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("assoPartyName") + "')]";
+                + scenarioDataContainer.getValue("assoPartyName" + currentThread.getId()) + "')]";
         waits.waitForElementVisibility(nextButton);
         return utils.isElementPresent(By.xpath(path));
     }
@@ -554,20 +583,22 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     }
 
     public boolean isRememberedAlertIdPresent() {
+        Thread currentThread = Thread.currentThread();
         String path = "//td[contains(@class,'ALERT_IDENTIFIER')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("alertId") + "')]";
+                + scenarioDataContainer.getValue("alertId" + currentThread.getId()) + "')]";
         String path2 = "//td[contains(@class,'ALERT_IDENTIFIER')][contains(text(),'"
-                + scenarioDataContainer.getValue("alertId") + "')]";
+                + scenarioDataContainer.getValue("alertId" + currentThread.getId()) + "')]";
         waits.waitForElementVisibility(firstEntityRow);
         Boolean result = utils.isElementPresent(By.xpath(path)) || utils.isElementPresent(By.xpath(path2));
         return result;
     }
 
     public void fillRequiredToCreateNewAlertFields() {
+        Thread currentThread = Thread.currentThread();
         waits.waitForElementVisibility(descriptionField);
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
         descriptionField.sendKeys(uniqueText);
-        scenarioDataContainer.putValue("sampleText", uniqueText);
+        scenarioDataContainer.putValue("sampleText" + currentThread.getId(), uniqueText);
         waits.waitForElementToBeClickableAndClick(continueButton);
         scoreField.sendKeys("5");
         waits.waitForElementToBeClickableAndClick(saveButton);
@@ -627,37 +658,15 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         }
     }
 
-    public void countNumberOfArrestDetailsInformation() {
-        Integer counter = 0;
-        Integer row = 1;
-        while (true) {
-            String path = "(//a[contains(text(),'Date Charged:')])[" + row + "]";
-            if (utils.isElementPresent(By.xpath(path))) {
-                counter++;
-                row++;
-            } else {
-                String stringCounter = String.valueOf(counter);
-                scenarioDataContainer.putValue("counter", stringCounter);
-                break;
-            }
-        }
-    }
-
     public boolean isOneMoreArrestDetailsAssociatedInformation() {
-        Integer counter = 0;
-        Integer row = 1;
-        while (true) {
-            String path = "(//a[contains(text(),'Date Charged:')])[" + row + "]";
-            if (utils.isElementPresent(By.xpath(path))) {
-                counter++;
-                row++;
-            } else {
-                break;
-            }
-        }
-        String amountOfInfoBeforeCopy = scenarioDataContainer.getValue("counter");
-        int inyAmountOfInfoBeforeCopy = Integer.parseInt(amountOfInfoBeforeCopy);
-        return (inyAmountOfInfoBeforeCopy + 1 == counter);
+        Thread currentThread = Thread.currentThread();
+        String stringNumberOfRecords = scenarioDataContainer.getValue("numberOfRecords" + currentThread.getId());
+        Integer numberOfRecords = Integer.valueOf(stringNumberOfRecords);
+        int counter = 0;
+        String arrestDetailsPath = "//div[contains(@id,'AssocInfo_TreeView')]//div[contains(@id,'Arrest Details')]"
+                + "/div/a[contains(text(),'Date Charged:')]";
+        counter = driver.findElements(By.xpath(arrestDetailsPath)).size();
+        return (counter == numberOfRecords + 1);
     }
 
     public void clickSaveAssociatedPartyButton() {
@@ -1056,7 +1065,8 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         customerIdFilterCell.clear();
         waits.waitForElementToBeClickableAndClick(customerIdFilterCell);
         customerIdFilterCell.clear();
-        customerIdFilterCell.sendKeys(scenarioDataContainer.getValue("customerId"));
+        Thread currentThread = Thread.currentThread();
+        customerIdFilterCell.sendKeys(scenarioDataContainer.getValue("customerId" + currentThread.getId()));
         refreshButton.click();
         waits.waitForElementVisibility(firstEntityRow);
     }
@@ -1066,7 +1076,9 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         associatedPartyNameFilterCell.clear();
         waits.waitForElementToBeClickable(associatedPartyNameFilterCell);
         associatedPartyNameFilterCell.clear();
-        associatedPartyNameFilterCell.sendKeys(scenarioDataContainer.getValue("assoPartyName"));
+        Thread currentThread = Thread.currentThread();
+        associatedPartyNameFilterCell.sendKeys(scenarioDataContainer.getValue("assoPartyName"
+                + currentThread.getId()));
         refreshButton.click();
         waits.waitForElementVisibility(firstEntityRow);
     }
@@ -1078,7 +1090,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         caseNameFilterCell.clear();
         String displayedCaseName = scenarioDataContainer.getValue("caseName");
         if (displayedCaseName.length() > 25) {
-            displayedCaseName = displayedCaseName.substring(0,25);
+            displayedCaseName = displayedCaseName.substring(0, 25);
         }
         caseNameFilterCell.sendKeys(displayedCaseName);
         refreshButton.click();
@@ -1088,5 +1100,89 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     public void getCaseName() {
         String caseName = caseNameInputField.getAttribute("value");
         scenarioDataContainer.putValue("caseName", caseName);
+    }
+
+    public void countDisplayingRecords(String entity) {
+        int counter = 0;
+        Thread currentThread = Thread.currentThread();
+        String customerPath = "//div[contains(@id,'CustomerAssociatedCustomers')]//tr"
+                + "/td[contains(@class,'CUSTOMER_SOURCE_REF_ID')][contains(text(),'"
+                + scenarioDataContainer.getValue("customerId" + currentThread.getId()) + "')]";
+        String assoPartyPath = "//div[contains(@id,'CustomerOtherAssociatedParties')]//tr"
+                + "/td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a[contains(text(),'"
+                + scenarioDataContainer.getValue("assoPartyName" + currentThread.getId()) + "')]";
+        String arrestDetailsPath = "//div[contains(@id,'AssocInfo_TreeView')]//div[contains(@id,'Arrest Details')]"
+                + "/div/a[contains(text(),'Date Charged:')]";
+        String path = "";
+        switch (entity.toLowerCase()) {
+            case "customer":
+                path = customerPath;
+                break;
+            case "associated party":
+                path = assoPartyPath;
+                break;
+            case "arrest details":
+                path = arrestDetailsPath;
+                break;
+            default:
+                break;
+        }
+        counter = driver.findElements(By.xpath(path)).size();
+        String stringCounter = String.valueOf(counter);
+        scenarioDataContainer.putValue("numberOfRecords" + currentThread.getId(), stringCounter);
+    }
+
+    public void makeSureThatFirstRecordHasCorrectRelationshipStatus(String relationshipStatus) {
+        waits.waitForElementToBeClickableAndClick(firstRelatedAsButton);
+        waits.waitForElementVisibility(typeOfRelationshipHeader);
+        switch (relationshipStatus) {
+            case "Current":
+                if (!utils.isElementPresent(currentRelationshipStatusOptionSelected)) {
+                    waits.waitForElementToBeClickableAndClick(relationshipStatusDropdown);
+                    waits.waitForElementToBeClickableAndClick(currentRelationshipStatusOption);
+                }
+                waits.waitForElementToBeClickableAndClick(saveRelationshipStatusButton);
+                break;
+            case "Past":
+                if (utils.isElementPresent(currentRelationshipStatusOptionSelected)) {
+                    waits.waitForElementToBeClickableAndClick(relationshipStatusDropdown);
+                    waits.waitForElementToBeClickableAndClick(pastRelationshipStatusOption);
+                }
+                waits.waitForElementToBeClickableAndClick(saveRelationshipStatusButton);
+                break;
+            default:
+                break;
+        }
+    }
+
+    public boolean isNumberOfRecordsDecreasedByOne(String entity) {
+        Thread currentThread = Thread.currentThread();
+        String stringNumberOfRecords = scenarioDataContainer.getValue("numberOfRecords" + currentThread.getId());
+        Integer numberOfRecords = Integer.valueOf(stringNumberOfRecords);
+        int counter = 0;
+        String customerPath = "//div[contains(@id,'CustomerAssociatedCustomers')]//tr"
+                + "/td[contains(@class,'CUSTOMER_SOURCE_REF_ID')][contains(text(),'"
+                + scenarioDataContainer.getValue("customerId" + currentThread.getId()) + "')]";
+        String assoPartyPath = "//div[contains(@id,'CustomerOtherAssociatedParties')]//tr"
+                + "/td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a[contains(text(),'"
+                + scenarioDataContainer.getValue("assoPartyName" + currentThread.getId()) + "')]";
+        String arrestDetailsPath = "//div[contains(@id,'AssocInfo_TreeView')]//div[contains(@id,'Arrest Details')]"
+                + "/div/a[contains(text(),'Date Charged:')]";
+        String path = "";
+        switch (entity.toLowerCase()) {
+            case "customer":
+                path = customerPath;
+                break;
+            case "associated party":
+                path = assoPartyPath;
+                break;
+            case "arrest detail":
+                path = arrestDetailsPath;
+                break;
+            default:
+                break;
+        }
+        counter = driver.findElements(By.xpath(path)).size();
+        return (counter == numberOfRecords - 1);
     }
 }

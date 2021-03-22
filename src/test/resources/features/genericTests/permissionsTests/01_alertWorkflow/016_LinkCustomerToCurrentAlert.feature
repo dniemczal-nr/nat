@@ -1,4 +1,4 @@
-#mvn clean verify -Dcucumber.filter.tags="@GEN_016_LinkCustomerToCurrentAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver87.exe"
+#mvn clean verify -Dcucumber.filter.tags="@GEN_016_LinkCustomerToCurrentAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
@@ -21,8 +21,7 @@ Feature: Permissions - 016 - Alert - Link Customer To Current Alert
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
     And I am searching for all customers
-    And I get first Customer Name on Customers Page
-    And I select the first available Customer on Customers Page
+    And I access first not locked Customer on Customers Page
     And I link Customer to current Alert on Customer Details Page
     And I navigate to "Subjects" tab on Alert Details Page
     And I search remembered Customer Name using subsearcher in Customers tab on Alert Details Page

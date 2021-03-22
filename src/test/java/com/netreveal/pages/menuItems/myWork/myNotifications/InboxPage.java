@@ -39,8 +39,9 @@ public class InboxPage extends CommonNetRevealPage<InboxPage> {
     }
 
     public boolean isNotificationPresent() {
+        Thread currentThread = Thread.currentThread();
         String path = "//td[contains(@class,'FirstLineOfNotification')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("sampleText") + "')]";
+                + scenarioDataContainer.getValue("sampleText" + currentThread.getId()) + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -49,12 +50,15 @@ public class InboxPage extends CommonNetRevealPage<InboxPage> {
     }
 
     public void getFirstAvailableNotificationText() {
-        scenarioDataContainer.putValue("firstNotificationText", firstAvailableNotification.getText());
+        Thread currentThread = Thread.currentThread();
+        scenarioDataContainer.putValue("firstNotificationText"
+                + currentThread.getId(), firstAvailableNotification.getText());
     }
 
     public boolean isNotificationReadable() {
+        Thread currentThread = Thread.currentThread();
         String path = "//span[contains(@class,'EIM_Notification')][contains(text(),'"
-                + scenarioDataContainer.getValue("firstNotificationText") + "')]";
+                + scenarioDataContainer.getValue("firstNotificationText" + currentThread.getId()) + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
 

@@ -2044,4 +2044,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             Assert.fail(redundantAlerts + missingAlerts);
         }
     }
+
+    @When("I clean filters in subsearcher")
+    public void iCleanFiltersInSubsearcher() {
+        By subsearcherFiltersButton = By.xpath("//div/div/a[contains(@class,'button')]"
+                + "/span[contains(text(),'Filters')]");
+        waits.waitForElementToBeClickableAndClick(subsearcherFiltersButton);
+        By cleanFiltersButton = By.xpath("//div/a[contains(@class,'button')]/span[contains(text(),'Clear Filters')]");
+        waits.waitForElementToBeClickableAndClick(cleanFiltersButton);
+    }
 }

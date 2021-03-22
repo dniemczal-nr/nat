@@ -1,4 +1,4 @@
-#mvn clean verify -Dcucumber.filter.tags="@GEN_190_DeleteAssociatedInformation" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver87.exe"
+#mvn clean verify -Dcucumber.filter.tags="@GEN_190_DeleteAssociatedInformation" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCustomer
@@ -19,9 +19,9 @@ Feature: Permissions - 190 - Customer - Delete Associated Information
     And I access Associated Information tab on Customer Details Page
     And I add Associated Information about Arrest Details if there is no added on Customer Details Page
     And I navigate to Arrest Details editing section on Customer Details Page
-    And I get data from Charged Offence Field on Customer Details Page
+    And I count how many "Arrest Details" records are displaying on Customer Details Page
     And I delete Associated Information about Arrest Details on Customer Details Page
-    Then I assert that Associated Information about Arrest Details is deleted on Customer Details Page
+    Then I assert that one "Arrest Detail" record is removed on Customer Details Page
 
     Examples:
       | user                          |

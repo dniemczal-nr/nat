@@ -64,10 +64,11 @@ public class SentItemsPage extends CommonNetRevealPage<SentItemsPage> {
     }
 
     public void fillNotificationMessage() {
+        Thread currentThread = Thread.currentThread();
         waits.waitForElementVisibility(notificationMessageField);
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
         notificationMessageField.sendKeys(uniqueText);
-        scenarioDataContainer.putValue("sampleText", uniqueText);
+        scenarioDataContainer.putValue("sampleText" + currentThread.getId(), uniqueText);
     }
 
     public void clickSend() {
@@ -75,8 +76,9 @@ public class SentItemsPage extends CommonNetRevealPage<SentItemsPage> {
     }
 
     public boolean isNotificationPresent() {
+        Thread currentThread = Thread.currentThread();
         String path = "//td[contains(@class,'FirstLineOfNotification')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("sampleText") + "')]";
+                + scenarioDataContainer.getValue("sampleText" + currentThread.getId()) + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
 }

@@ -590,8 +590,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void fillAlertIdFieldWithRememberedValue() {
+        Thread currentThread = Thread.currentThread();
         searchAlertId.clear();
-        searchAlertId.sendKeys(scenarioDataContainer.getValue("alertId"));
+        searchAlertId.sendKeys(scenarioDataContainer.getValue("alertId" + currentThread.getId()));
     }
 
     public void clickSendNotificationIcon() {

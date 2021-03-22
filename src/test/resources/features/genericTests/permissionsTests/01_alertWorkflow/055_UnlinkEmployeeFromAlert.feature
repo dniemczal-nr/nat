@@ -1,4 +1,4 @@
-#mvn clean verify -Dcucumber.filter.tags="@GEN_055_UnlinkEmployeeFromAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver87.exe"
+#mvn clean verify -Dcucumber.filter.tags="@GEN_055_UnlinkEmployeeFromAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
@@ -19,9 +19,10 @@ Feature: Permissions - 055 - Alert - Unlink Employee from Alert
     And I select the first not locked alert on All Alerts Page
     And I navigate to "Subjects" tab on Alert Details Page
     And I navigate to "Employees" Tab in Subjects Tab on Alert Details Page
-    And I link Employee if there is no Employee linked in Entities Tab on Alert Details Page
-    And I get first available Employee Name in Employees Tab on Alert Details Page
+    And I link Employee to Alert in Employee Section on Alert Details Page
+    And I count how many "Employee" records are displaying on Alert Details Page
     And I unlink first available record on Alert Details Page
+    And I wait for end of the processing
     Then I assert that remembered Employee is not present in Employees Tab on Alert Details Page
 
     Examples:

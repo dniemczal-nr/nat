@@ -1,4 +1,4 @@
-#mvn clean verify -Dcucumber.filter.tags="@GEN_192_CreateAssociatedInformation" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver87.exe"
+#mvn clean verify -Dcucumber.filter.tags="@GEN_192_CreateAssociatedInformation" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCustomer
@@ -20,6 +20,9 @@ Feature: Permissions - 192 - Customer - Create Associated Party
     And I navigate to "Associated Parties" tab in Subject tab on Customer Details Page
     And I create new Personal Associated Party in Subject tab on Customer Details Page
     And I fill required fields and save to create a new Personal Associated Party on Customer Details Page
+    And I wait for end of the processing
+    And I search remembered Associated Party Name using subsearcher on Customer Details Page
+    And I wait for end of the processing
     Then I assert that Associated Party is created and contains data entered during creation on Customer Details Page
 
     Examples:

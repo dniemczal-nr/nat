@@ -1,4 +1,4 @@
-#mvn clean verify -Dcucumber.filter.tags="@GEN_168_AssignMinorGroup" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver87.exe"
+#mvn clean verify -Dcucumber.filter.tags="@GEN_168_AssignMinorGroup" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsMinorGroup
@@ -15,9 +15,8 @@ Feature: Permissions - 168 - Minor Groups - Assign Minor Group (Mass Action)
     And I am on Main Menu
     And I open menu item: "Group Work->All Minor Groups"
     And I search all Minor Groups in status "New" on All Minor Groups Page
-    And I assign Minor Group to "<user>" on All Minor Groups Page (Mass Action)
-    And I select remembered Minor Group on All Minor Groups Page
-    Then I assert that Minor Group is assigned to "<user>" on Minor Group Details Page
+    And I assign not locked Minor Group to "<user>" on All Minor Groups Page (Mass Action)
+    Then I assert that remembered Minor Group is assigned to "<user>" on All Minor Groups Page
 
     Examples:
       | user                          |
