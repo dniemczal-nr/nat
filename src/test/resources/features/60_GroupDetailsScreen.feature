@@ -414,6 +414,7 @@ Feature: 60 Group Details Screen
   @P3
   @EBE000320-1520
   @EBE000320-3430
+  @EBE000320-3477
   Scenario: 60-12 Verify that the "FACP Admin and Support" group contains only required roles
     When I log into NetReveal as "admin"
     And I am on Main Menu

@@ -5899,4 +5899,11 @@ public class StepDefs {
         manageSubscribersPage = ManageSubscribersPage.initManageSubscribersPage();
         assertThat(manageSubscribersPage.isCandidateQueuesSectionEmpty()).isTrue();
     }
+
+    @Then("^I assert that the \"(.*)\" user is present on the Approver list"
+            + " on the EIM: Submit Disclosure for Approval screen$")
+    public void iAssertThatTheUserIsPresentOnTheApproverListOnTheEimSubmitDisclosureForApprovalScreen(String userName) {
+        eimSubmitDisclosureForApprovalPage = EimSubmitDisclosureForApprovalPage.initPage();
+        assertThat(eimSubmitDisclosureForApprovalPage.getUsersFromApproverDropdown()).contains(userName);
+    }
 }
