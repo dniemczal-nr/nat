@@ -28,7 +28,7 @@ Feature:  Permissions - 174 - Tasks - Mark as Done
     And I open menu item: "My Work->My Tasks->Overdue"
     And I create a new Overdue Task on Overdue Tasks Page
     And I mark first not locked Overdue Task as "Done" on Overdue Tasks Page
-    Then I assert that task is deleted on Overdue Task Page
+    Then I assert that remembered task is deleted on Overdue Task Page
 
     Examples:
       | user                          |

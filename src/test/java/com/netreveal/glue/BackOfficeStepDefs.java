@@ -1302,7 +1302,7 @@ public class BackOfficeStepDefs {
     @When("^I link Customer if there is no Customer linked on Associated Party Details Page$")
     public void iLinkCustomerIfThereIsNoCustomerLinkedOnAssociatedPartyDetailsPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
-        associatedPartyDetailsPage.linkCustomerIfThereIsNoCustomerLinked("%C%");
+        associatedPartyDetailsPage.linkCustomerIfThereIsNoCustomerLinked("%CUST%");
     }
 
     @When("^I get first Customer name on Associated Party Details Page$")
@@ -1769,5 +1769,17 @@ public class BackOfficeStepDefs {
     public void iAssertThatOneRecordIsRemovedOnCustomerDetailsPage(String entity) {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         assertThat(customerDetailsPage.isNumberOfRecordsDecreasedByOne(entity)).isTrue();
+    }
+
+    @Then("I assert that one {string} record is removed on Associated Party Details Page")
+    public void iAssertThatOneRecordIsRemovedOnAssociatedPartyDetailsPage(String entity) {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        assertThat(associatedPartyDetailsPage.isNumberOfRecordsDecreasedByOne(entity)).isTrue();
+    }
+
+    @When("I count how many {string} records are displaying on Associated Party Details Page")
+    public void iCountHowManyRecordsAreDisplayingOnAssociatedPartyDetailsPage(String entity) {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.countDisplayingRecords(entity);
     }
 }

@@ -85,6 +85,9 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
     @FindBy(xpath = "//div[contains(@id,'AlertsSearch')]/ul/li/a[contains(@title,'Minimise')]")
     private WebElement alertsSearchMinimiseButton;
 
+    @FindBy(xpath = "//div[contains(@id,'AlertLinkAccounts')]//a[contains(text(),'Matching Alerts')]")
+    private WebElement matchingAlertSection;
+
     @FindBy(xpath = "//input[contains(@id,'AlertSubjectSearch_ID')]")
     private WebElement searchAlertId;
 
@@ -250,6 +253,7 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
     }
 
     public void searchForRememberedAlert() {
+        waits.waitForElementVisibility(matchingAlertSection);
         if (utils.isElementPresent(alertsSearchMinimiseButton)) {
             waits.waitForElementToBeClickableAndClick(alertsSearchMinimiseButton);
         }

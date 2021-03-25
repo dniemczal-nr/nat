@@ -1064,4 +1064,55 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         }
         waits.waitForElementToBeClickableAndClick(firstNotLockedAssociatedParty);
     }
+
+    public boolean isNumberOfRecordsDecreasedByOne(String entity) {
+
+        String customerPath = "//div[contains(@id,'AssociatedParty_AssociatedCustomers')]//tr"
+                + "/td[contains(@class,' CUSTOMER_NAME')]/a[contains(text(),'"
+                + scenarioDataContainer.getValue("customerName") + "')]";
+        String assoPartyPath = "//div[contains(@id,'AssociatedParties')]//tr"
+                + "/td[contains(@class,'LINKED_ASSOCIATED_PARTY_NAME')]/a[contains(text(),'"
+                + scenarioDataContainer.getValue("associatedPartyName") + "')]";
+        String path = "";
+        switch (entity.toLowerCase()) {
+            case "customer":
+                path = customerPath;
+                break;
+            case "associated party":
+                path = assoPartyPath;
+                break;
+            default:
+                break;
+        }
+        String stringNumberOfRecords = scenarioDataContainer.getValue("numberOfRecords");
+        Integer numberOfRecords = Integer.valueOf(stringNumberOfRecords);
+        int counter = 0;
+        counter = driver.findElements(By.xpath(path)).size();
+        return (counter == numberOfRecords - 1);
+    }
+
+    public void countDisplayingRecords(String entity) {
+        int counter = 0;
+        String customerPath = "//div[contains(@id,'AssociatedParty_AssociatedCustomers')]//tr"
+                + "/td[contains(@class,' CUSTOMER_NAME')]/a[contains(text(),'"
+                + scenarioDataContainer.getValue("customerName") + "')]";
+        String assoPartyPath = "//div[contains(@id,'AssociatedParties')]//tr"
+                + "/td[contains(@class,'LINKED_ASSOCIATED_PARTY_NAME')]/a[contains(text(),'"
+                + scenarioDataContainer.getValue("associatedPartyName") + "')]";
+        String path = "";
+        switch (entity.toLowerCase()) {
+            case "customer":
+                path = customerPath;
+                break;
+            case "associated party":
+                path = assoPartyPath;
+                break;
+            default:
+                break;
+        }
+        counter = driver.findElements(By.xpath(path)).size();
+        String stringCounter = String.valueOf(counter);
+        scenarioDataContainer.putValue("numberOfRecords", stringCounter);
+    }
+
 }
