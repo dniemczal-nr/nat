@@ -25,10 +25,10 @@ public class ManageSubscribersPage extends CommonNetRevealPage<ManageSubscribers
     @FindBy(id = "Search_spanicon")
     private WebElement searchButton;
 
-    @FindBy(id = "wqr_candidate_queues_sectionwqr_queue_subscribe_button1_spanicon")
+    @FindBy(xpath = "//span[contains(@id,'queue_subscribe')]")
     private WebElement subscribeButton;
 
-    @FindBy(id = "wqr_user_is_subscribed_sectionwqr_queue_unsubscribe_button1_spanicon")
+    @FindBy(xpath = "//span[contains(@id,'queue_unsubscribe')]")
     private WebElement unsubscribeButton;
 
     @FindBy(xpath = sSubscribedQueuesTableXpath)
@@ -297,5 +297,17 @@ public class ManageSubscribersPage extends CommonNetRevealPage<ManageSubscribers
         By xpath = By.xpath("//table[contains(@id, 'candidate_queues')]//td[contains(@class, 'queue_name')]/a"
                 + " | //table[contains(@id, 'subscribed')]//td[contains(@class, 'queue_name')]/a");
         return utils.isElementPresent(xpath);
+    }
+
+    public boolean isSubscribedQueuesSectionEmpty() {
+        utils.waitForTableProcessingToFinish();
+        waits.waitForElementVisibility(unsubscribeButton);
+        return utils.isElementPresent(By.xpath("//div[contains(@id,'subscribed')]//div[text()='no rows found']"));
+    }
+
+    public boolean isCandidateQueuesSectionEmpty() {
+        utils.waitForTableProcessingToFinish();
+        waits.waitForElementVisibility(subscribeButton);
+        return utils.isElementPresent(By.xpath("//div[contains(@id,'candidate')]//div[text()='no rows found']"));
     }
 }
