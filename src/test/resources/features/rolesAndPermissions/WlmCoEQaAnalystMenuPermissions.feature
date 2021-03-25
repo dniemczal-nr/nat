@@ -44,7 +44,7 @@ Feature: NetReveal User Roles Access test - WLM CoE QA Analyst
       | Dashboards->Customer Risk Dashboard        | visible |
       | Dashboards->Alerts Dashboard               | visible |
       | Dashboards->Cases Dashboard                | visible |
-      | Dashboards->Sanction PEP MIS Alerts        | visible |
+      | Dashboards->Sanction & PEP MIS Alerts      | visible |
       | Watchlist Manager->Ad hoc Lookup           | visible |
       | Performance procedures->Session info (XML) | visible |
     Then I assert that following sections are present on Home page:

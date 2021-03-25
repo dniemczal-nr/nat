@@ -69,7 +69,7 @@ Feature: NetReveal Menu Items test
       | Dashboards->Cases Dashboard                                               | INS: Cases Dashboard                            |
       | Dashboards->Transaction Filtering MIS                                     | INS: MIS Report: Transaction Filtering          |
       | Dashboards->Transaction Filtering MIS Alerts                              | INS: MIS Alerts Report: Transaction Filtering   |
-      | Dashboards->Sanction PEP MIS Alerts                                       | INS: Sanction & PEP MIS                         |
+      | Dashboards->Sanction & PEP MIS Alerts                                     | INS: Sanction & PEP MIS                         |
 
       | Administration->Authentication->Users                                     | Users                                           |
       | Administration->Authentication->Create User                               | Create User                                     |
