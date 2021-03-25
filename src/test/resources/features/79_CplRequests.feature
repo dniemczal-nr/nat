@@ -40,10 +40,10 @@ Feature: 79 CPL Requests
     And I log out
 
   @ignore
-  @79-2
-  @P2
-  @Negative
-  @Permissions
+    @79-2
+    @P2
+    @Negative
+    @Permissions
   Scenario Outline: 79-2 Verify that logged user with <User role> role cannot perform <Action> action for requests in status <Status>
     When I log into NetReveal as "<User role>"
     And I am on Main Menu
@@ -54,7 +54,7 @@ Feature: 79 CPL Requests
     And I am on Main Menu
     And I log out
 
-  @EBE000320-2288
+    @EBE000320-2288
     Examples:
       | User role                                | Status       | Action |
       | L3 Sanction Investigator + CPL Requestor | Added to CPL | Add    |
@@ -65,11 +65,11 @@ Feature: 79 CPL Requests
       | L3 Sanction Investigator + CPL Requestor | New          | Reject |
 
   @ignore
-  @79-3
-  @P2
-  @Negative
-  @Permissions
-  @EBE000320-2288
+    @79-3
+    @P2
+    @Negative
+    @Permissions
+    @EBE000320-2288
   Scenario Outline: 79-3 Verify that logged user with 'CPL Administrator' role cannot perform 'Add' action for requests in status <Status>
     When I log into NetReveal as "CPL Administrator"
     And I am on Main Menu
@@ -87,11 +87,11 @@ Feature: 79 CPL Requests
       | Rejected     |
 
   @ignore
-  @79-4
-  @P2
-  @Negative
-  @Permissions
-  @EBE000320-2288
+    @79-4
+    @P2
+    @Negative
+    @Permissions
+    @EBE000320-2288
   Scenario Outline: 79-4 Verify that logged user with 'CPL Administrator' role cannot perform 'Reject' action for requests in status <Status>
     When I log into NetReveal as "CPL Administrator"
     And I am on Main Menu
@@ -111,12 +111,12 @@ Feature: 79 CPL Requests
       | Rejected     | Administrator's comment2 |
 
   @ignore
-  @79-5
-  @P2
-  @Positive
-  @Permissions
-  @EBE000320-2288
-  @EBE000320-2873Regression
+    @79-5
+    @P2
+    @Positive
+    @Permissions
+    @EBE000320-2288
+    @EBE000320-2873Regression
   Scenario Outline: 79-5 Verify that logged user with 'CPL Administrator' role can perform 'Reject' action on requests in <Status before> status
     When I log into NetReveal as "CPL Administrator"
     And I am on Main Menu
@@ -144,17 +144,17 @@ Feature: 79 CPL Requests
     And I log out
 
     Examples:
-     | User role name                | Status before | Administrator's comment | Status after | Requestor's comment       |
-     | QA_cpl_administrator lastname | New           | Administrator's comment | Rejected     | CplRequestorsComment_79-5 |
+      | User role name                | Status before | Administrator's comment | Status after | Requestor's comment       |
+      | QA_cpl_administrator lastname | New           | Administrator's comment | Rejected     | CplRequestorsComment_79-5 |
 
   @ignore
-  @79-6
-  @P2
-  @Positive
-  @Permissions
-  @EBE000320-2288
-  @EBE000320-2873Regression
-  @EBE000320-3016Regression
+    @79-6
+    @P2
+    @Positive
+    @Permissions
+    @EBE000320-2288
+    @EBE000320-2873Regression
+    @EBE000320-3016Regression
   Scenario Outline: 79-6 Verify that logged user with 'CPL Administrator' role can perform 'Add' action on requests in 'New' status
     When I log into NetReveal as "CPL Administrator"
     And I am on Main Menu
@@ -167,7 +167,7 @@ Feature: 79 CPL Requests
     Then I assert that "VALID_TO_DATE" field is empty on Cancelled Payment List Entry screen
     When I perform "Add" key action on Cancelled Payment List Entry screen
     Then I assert that I see an error or warning message
-    And I assert that 'VALID_TO_DATE' value equals today's date plus "90" days on Cancelled Payment List Entry screen
+    And I assert that 'VALID_TO_DATE' value equals today's date plus "<days>" days on Cancelled Payment List Entry screen
     When I perform "Add" key action on Cancelled Payment List Entry screen
     Then I assert that I do not see any error or warning message
     When I search for requests with "Added to CPL" status on CPL Requests screen
@@ -177,5 +177,10 @@ Feature: 79 CPL Requests
     And I log out
 
     Examples:
-      | Requestor's comment       |
-      | CplRequestorsComment_79-6 |
+      | Requestor's comment       | days |
+      | CplRequestorsComment_79-6 | 90   |
+
+    @EBE000320-3955
+    Examples:
+      | Requestor's comment       | days |
+      | CplRequestorsComment_79-6 | 45   |
