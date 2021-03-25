@@ -216,8 +216,9 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     }
 
     public void getFirstCustomerName() {
+        Thread currentThread = Thread.currentThread();
         waits.waitForElementVisibility(firstCustomerName);
-        scenarioDataContainer.putValue("customerName", firstCustomerName.getText());
+        scenarioDataContainer.putValue("customerName" + currentThread.getId(), firstCustomerName.getText());
     }
 
     public void chooseFirstCustomerCheckbox() {

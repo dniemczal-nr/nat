@@ -106,9 +106,10 @@ public class CardDetailsPage extends CommonNetRevealPage<CardDetailsPage> {
         Boolean found = false;
         while (!found) {
             waits.waitForElementVisibility(firstAlertRow);
+            Thread currentThread = Thread.currentThread();
             String nextPagePath = "//a[contains(@aria-controls,'interactiveListTable')][contains(text(),'" + i + "')]";
             String path = "//td[contains(@class,'ALERT_IDENTIFIER')]/a[contains(text(),'"
-                    + scenarioDataContainer.getValue("alertId") + "')]";
+                    + scenarioDataContainer.getValue("alertId" + currentThread.getId()) + "')]";
             waits.waitForElementVisibility(alertsSection);
             found = utils.isElementPresent(By.xpath(path));
             if (found) {

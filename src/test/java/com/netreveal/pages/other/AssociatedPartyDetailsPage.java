@@ -489,8 +489,9 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     }
 
     public boolean isRememberedAlertIdPresent() {
+        Thread currentThread = Thread.currentThread();
         String path = "//td[contains(@class,'ALERT_IDENTIFIER')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("alertId") + "')]";
+                + scenarioDataContainer.getValue("alertId" + currentThread.getId()) + "')]";
         waits.waitForElementVisibility(firstAlertRow);
         return utils.isElementPresent(By.xpath(path));
     }
@@ -1044,7 +1045,8 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         }
         waits.waitForElementVisibility(searchAlertId);
         searchAlertId.clear();
-        searchAlertId.sendKeys(scenarioDataContainer.getValue("alertId"));
+        Thread currentThread = Thread.currentThread();
+        searchAlertId.sendKeys(scenarioDataContainer.getValue("alertId" + currentThread.getId()));
         searchDataFrom.clear();
         searchDataFrom.sendKeys("01/05/2009");
         searchButton.click();
