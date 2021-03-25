@@ -84,7 +84,7 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
     @FindBy(xpath = "//a[contains(@title,'Maximise')]")
     private WebElement maximiseButton;
 
-    @FindBy(xpath = "//div[contains(@id,'AlertsSearch')]/ul/li/a[contains(@title,'Minimise')]")
+    @FindBy(xpath = "//td[contains(@class,'closed_vertical')]/div[contains(@id,'AlertsSearch')]/ul/li/a")
     private WebElement alertsSearchMinimiseButton;
 
     @FindBy(xpath = "//div[contains(@id,'AlertLinkAccounts')]//a[contains(text(),'Matching Alerts')]")
