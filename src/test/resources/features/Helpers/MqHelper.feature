@@ -1,4 +1,5 @@
 #mvn clean verify -Dtags="@SendLocalMessages" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.23 -Dheadless=true
+#mvn clean verify -Dtags="@SendLocalMessages" -Dbrowser=edge -Dmaximise=true -Dapplication.hostname=10.222.21.64
 
 @MqHelper
 Feature: MQ Helper
