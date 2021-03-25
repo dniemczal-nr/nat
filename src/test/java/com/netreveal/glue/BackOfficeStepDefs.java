@@ -1692,7 +1692,7 @@ public class BackOfficeStepDefs {
     }
 
     @When("I am searching for remembered alert on Account Details Page")
-    public void iAmSearchingForRememberedAlertOnAccountDetailsPage() throws InterruptedException {
+    public void iAmSearchingForRememberedAlertOnAccountDetailsPage() {
         accountDetailPage = AccountDetailsPage.initAccountDetailsPage();
         accountDetailPage.searchForRememberedAlert();
     }
