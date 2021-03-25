@@ -5,6 +5,8 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
+import java.util.concurrent.TimeUnit;
+
 public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> {
     public static AccountDetailsPage initAccountDetailsPage() {
         return new AccountDetailsPage().get();
@@ -248,16 +250,18 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
         waits.waitForElementVisibility(alertIdFilterCell);
         waits.waitForElementToBeClickable(alertIdFilterCell);
         alertIdFilterCell.clear();
-        alertIdFilterCell.sendKeys(scenarioDataContainer.getValue("alertId"));
+        Thread currentThread = Thread.currentThread();
+        alertIdFilterCell.sendKeys(scenarioDataContainer.getValue("alertId" + currentThread.getId()));
         refreshButton.click();
     }
 
-    public void searchForRememberedAlert() {
-        waits.waitForElementVisibility(matchingAlertSection);
+    public void searchForRememberedAlert() throws InterruptedException {
+        //waits.waitForElementVisibility(matchingAlertSection);
+        TimeUnit.SECONDS.sleep(2);
         if (utils.isElementPresent(alertsSearchMinimiseButton)) {
             waits.waitForElementToBeClickableAndClick(alertsSearchMinimiseButton);
-            waits.waitForElementVisibility(maximiseButton);
         }
+        TimeUnit.SECONDS.sleep(2);
         waits.waitForElementVisibility(searchAlertId);
         searchAlertId.clear();
         Thread currentThread = Thread.currentThread();
