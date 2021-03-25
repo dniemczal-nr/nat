@@ -1191,42 +1191,50 @@ Feature: 20 Alert Details Screen
 
   @ignore
     @20-26
-    @P2
+    @P3
     @AML
+    @WLM
+    @BasePlat
     @Permissions
     @Functional
     @Positive
-  Scenario Outline: 20-26 Verify that user logged with <User Role> role can access Alert Details screen from All Alerts screen
-    When I log into NetReveal as "<User Role>"
+  Scenario Outline: 20-26 Verify that the "<User>" user can access the <Type/Sub-Type> <Alert Source> Alert Details screen from the All Alerts screen
+    When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value                     |
-      | Type/Sub-Type          | AML - Suspicious Activity |
-      | Created Between (From) | 01/01/2018                |
-      | Active/Inactive        | Active                    |
-      | Status                 | Triage                    |
+      | field                  | value           |
+      | Created Between (From) | 01/01/2018      |
+      | Type/Sub-Type          | <Type/Sub-Type> |
+      | Alert Source           | <Alert Source>  |
     And I open the first not locked alert from the search results list on All Alerts screen
-    Then I assert that the title of the page contains: "Alert:"
+    Then I assert that screen ID of the page contains: "<Screen ID>"
     And I am on Main Menu
     And I log out
 
     @EBE000320-1036
     Examples:
-      | User Role        |
-      | AML Investigator |
-      | AML Supervisor   |
-      | Group CRO        |
+      | User             | Type/Sub-Type             | Alert Source | Screen ID                     |
+      | AML Investigator | AML - Suspicious Activity | SM           | AMLNORD__iAlertDetails_SM_v45 |
+      | AML Supervisor   | AML - Suspicious Activity | SM           | AMLNORD__iAlertDetails_SM_v45 |
+      | Group CRO        | AML - Suspicious Activity | SM           | AMLNORD__iAlertDetails_SM_v45 |
+
     @EBE000320-1036
     @EBE000320-1933
     Examples:
-      | User Role     |
-      | AML Read-Only |
+      | User          | Type/Sub-Type             | Alert Source | Screen ID                     |
+      | AML Read-Only | AML - Suspicious Activity | SM           | AMLNORD__iAlertDetails_SM_v45 |
+
     @EBE000320-1036
     @EBE000320-1934
     Examples:
-      | User Role             |
-      | AML Quality Assurance |
+      | User                  | Type/Sub-Type             | Alert Source | Screen ID                     |
+      | AML Quality Assurance | AML - Suspicious Activity | SM           | AMLNORD__iAlertDetails_SM_v45 |
+
+    @EBE000320-3430
+    Examples:
+      | User                         | Type/Sub-Type          | Alert Source | Screen ID               |
+      | FACP Admin and Support group | Filtering Transactions | Real Time    | NORDWLM__RTAlertDetails |
 
   @ignore
     @20-27

@@ -155,6 +155,37 @@ public class Constants {
             "userDataAmlInvestigatorNordeaBankGroupUsername";
     public static final String sUserDataAmlSupervisorsGroupUsername = "userDataAmlSupervisorsGroupUsername";
     public static final String sUserDataWlmUserAdministratorGroupUsername = "userDataWlmUserAdministratorGroupUsername";
+    public static final String sUserDataFacpAdminAndSupportGroupUsername = "userDataFacpAdminAndSupportGroupUsername";
+    public static final String sUserDataFacpApplicationSupportGroupUsername =
+            "userDataFacpApplicationSupportGroupUsername";
+    public static final String sUserDataAmlSupervisorNordeaBankCnGroupUsername =
+            "userDataAmlSupervisorNordeaBankCnGroupUsername";
+    public static final String sUserDataAmlSupervisorNordeaBankDeGroupUsername =
+            "userDataAmlSupervisorNordeaBankDeGroupUsername";
+    public static final String sUserDataAmlSupervisorNordeaBankDkGroupUsername =
+            "userDataAmlSupervisorNordeaBankDkGroupUsername";
+    public static final String sUserDataAmlSupervisorNordeaBankFciiaGroupUsername =
+            "userDataAmlSupervisorNordeaBankFciiaGroupUsername";
+    public static final String sUserDataAmlSupervisorNordeaBankFiGroupUsername =
+            "userDataAmlSupervisorNordeaBankFiGroupUsername";
+    public static final String sUserDataAmlSupervisorNordeaBankGbGroupUsername =
+            "userDataAmlSupervisorNordeaBankGbGroupUsername";
+    public static final String sUserDataAmlSupervisorNordeaBankLuGroupUsername =
+            "userDataAmlSupervisorNordeaBankLuGroupUsername";
+    public static final String sUserDataAmlSupervisorNordeaBankNoGroupUsername =
+            "userDataAmlSupervisorNordeaBankNoGroupUsername";
+    public static final String sUserDataAmlSupervisorNordeaBankPlGroupUsername =
+            "userDataAmlSupervisorNordeaBankPlGroupUsername";
+    public static final String sUserDataAmlSupervisorNordeaBankSeGroupUsername =
+            "userDataAmlSupervisorNordeaBankSeGroupUsername";
+    public static final String sUserDataAmlSupervisorNordeaBankSgGroupUsername =
+            "userDataAmlSupervisorNordeaBankSgGroupUsername";
+    public static final String sUserDataAmlSupervisorNordeaBankGroupUsername =
+            "userDataAmlSupervisorNordeaBankGroupUsername";
+    public static final String sUserDataAmlReadOnlyNordeaBankGroupUsername =
+            "userDataAmlReadOnlyNordeaBankGroupUsername";
+    public static final String sUserDataAmlEmployeeGroupUsername = "userDataAmlEmployeeGroupUsername";
+    public static final String sUserDataMlroGroupUsername = "userDataMlroGroupUsername";
 
     public static final String sQueriesPath = "/com/netreveal/support/queries/";
     public static final String sMqUsername = "MqUsername";

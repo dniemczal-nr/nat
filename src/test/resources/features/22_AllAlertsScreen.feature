@@ -884,6 +884,11 @@ Feature: 22 All Alerts Screen
       | TSS L3 Fraud Trainee DK group                 | Filtering Transactions |
       | TSS L3 Sanction Trainee DK group              | Filtering Transactions |
 
+  @EBE000320-3897
+    Examples:
+      | User       | Options                                                     |
+      | MLRO group | AML, AML - Correspondent Banking, AML - Suspicious Activity |
+
   @ignore
   @22-22
   @Screens

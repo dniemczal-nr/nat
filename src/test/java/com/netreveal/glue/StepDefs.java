@@ -5887,4 +5887,16 @@ public class StepDefs {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         alertDetailsPage.openTabWithoutMaximizing(tab);
     }
+
+    @Then("^I assert that there are no subscribed queues on the Manage Subscribers screen$")
+    public void iAssertThatThereAreNoSubscribedQueuesOnTheManageSubscribersScreen() {
+        manageSubscribersPage = ManageSubscribersPage.initManageSubscribersPage();
+        assertThat(manageSubscribersPage.isSubscribedQueuesSectionEmpty()).isTrue();
+    }
+
+    @Then("^I assert that there are no candidate queues on the Manage Subscribers screen$")
+    public void iAssertThatThereAreNoCandidateQueuesOnTheManageSubscribersScreen() {
+        manageSubscribersPage = ManageSubscribersPage.initManageSubscribersPage();
+        assertThat(manageSubscribersPage.isCandidateQueuesSectionEmpty()).isTrue();
+    }
 }
