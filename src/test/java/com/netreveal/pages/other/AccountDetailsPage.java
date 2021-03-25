@@ -254,9 +254,10 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
 
     public void searchForRememberedAlert() {
         waits.waitForElementVisibility(matchingAlertSection);
-        /*if (utils.isElementPresent(alertsSearchMinimiseButton)) {
+        if (utils.isElementPresent(alertsSearchMinimiseButton)) {
             waits.waitForElementToBeClickableAndClick(alertsSearchMinimiseButton);
-        }*/
+            waits.waitForElementVisibility(maximiseButton);
+        }
         waits.waitForElementVisibility(searchAlertId);
         searchAlertId.clear();
         Thread currentThread = Thread.currentThread();
