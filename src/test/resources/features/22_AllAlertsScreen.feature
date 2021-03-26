@@ -153,6 +153,22 @@ Feature: 22 All Alerts Screen
       | TSS L3 Fraud Trainee         | Link to a new Case | Watch List Manager Fraud     |
       | TSS L3 Supervisor            | Link to a new Case | Generic                      |
       | TSS L3 Supervisor            | Link to a new Case | Watch List Manager           |
+  @P3
+  @EBE000320-3409
+    Examples:
+      | User Role                              | Action             | View    |
+      | AML Supervisor Nordea Bank CN group    | Link to a new Case | Generic |
+      | AML Supervisor Nordea Bank DE group    | Link to a new Case | Generic |
+      | AML Supervisor Nordea Bank DK group    | Link to a new Case | Generic |
+      | AML Supervisor Nordea Bank FCIIA group | Link to a new Case | Generic |
+      | AML Supervisor Nordea Bank FI group    | Link to a new Case | Generic |
+      | AML Supervisor Nordea Bank GB group    | Link to a new Case | Generic |
+      | AML Supervisor Nordea Bank LU group    | Link to a new Case | Generic |
+      | AML Supervisor Nordea Bank NO group    | Link to a new Case | Generic |
+      | AML Supervisor Nordea Bank PL group    | Link to a new Case | Generic |
+      | AML Supervisor Nordea Bank SE group    | Link to a new Case | Generic |
+      | AML Supervisor Nordea Bank SG group    | Link to a new Case | Generic |
+      | MLRO group                             | Link to a new Case | Generic |
 
   @ignore
   @22-2

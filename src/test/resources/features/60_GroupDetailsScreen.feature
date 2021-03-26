@@ -215,6 +215,7 @@ Feature: 60 Group Details Screen
   @P3
   @EBE000320-1520
   @EBE000320-3738
+  @EBE000320-3409
   Scenario Outline: 60-5 Verify that the "AML Supervisor - Nordea Bank <Code>" group contains only required roles
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -224,7 +225,6 @@ Feature: 60 Group Details Screen
       | Role              | Domain | Organization Unit         |
       | AML Supervisor    | AML    | Nordea Bank <Description> |
       | EIM Case QA       | AML    | Nordea Bank <Description> |
-      | EIM Supervisor    | AML    | Nordea Bank <Description> |
       | SNA_search_search | AML    | Nordea Bank <Description> |
     And I am on Main Menu
     And I log out
@@ -414,6 +414,7 @@ Feature: 60 Group Details Screen
   @P3
   @EBE000320-1520
   @EBE000320-3430
+  @EBE000320-3477
   Scenario: 60-12 Verify that the "FACP Admin and Support" group contains only required roles
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -648,6 +649,7 @@ Feature: 60 Group Details Screen
   @Roles
   @EBE000320-3439
   @EBE000320-3738
+  @EBE000320-3409
   Scenario: 60-16 Verify that the "MLRO" group contains only required roles
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -657,7 +659,6 @@ Feature: 60 Group Details Screen
       | Role              | Domain | Organization Unit |
       | AML Supervisor    | AML    | Nordea Group      |
       | EIM Case QA       | AML    | Nordea Group      |
-      | EIM Supervisor    | AML    | Nordea Group      |
       | SNA_search_search | AML    | Nordea Group      |
     And I am on Main Menu
     And I log out
