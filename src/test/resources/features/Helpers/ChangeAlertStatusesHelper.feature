@@ -1,4 +1,5 @@
 #mvn clean verify -Dtags="@ChangeAlertStatuses" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
+#mvn clean verify -Dtags="@ChangeAlertStatuses" -Dbrowser=edge -Dmaximise=true -Dapplication.hostname=10.222.21.64
 
 Feature: Change Alert Statuses
 
