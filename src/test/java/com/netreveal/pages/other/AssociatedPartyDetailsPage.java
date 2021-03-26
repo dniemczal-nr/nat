@@ -93,6 +93,9 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     @FindBy(xpath = "//a[contains(@title,'Minimise')]")
     private WebElement minimiseButton;
 
+    @FindBy(xpath = "//td[contains(@class,'closed_vertical')]/div[contains(@id,'AlertsSearch')]/ul/li/a")
+    private WebElement alertsSearchMinimiseButton;
+
     @FindBy(xpath = "//a[contains(@title,'Maximise')]")
     private WebElement maximiseButton;
 
@@ -1040,8 +1043,8 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     }
 
     public void searchForRememberedAlert() {
-        if (utils.isElementPresent(minimiseButton)) {
-            waits.waitForElementToBeClickableAndClick(minimiseButton);
+        if (utils.isElementPresent(alertsSearchMinimiseButton)) {
+            waits.waitForElementToBeClickableAndClick(alertsSearchMinimiseButton);
         }
         waits.waitForElementVisibility(searchAlertId);
         searchAlertId.clear();
