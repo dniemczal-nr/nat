@@ -13,7 +13,7 @@ import java.util.stream.Collectors;
 
 public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> {
     @FindBy(xpath = "//span[contains(@id,'EIM__AlertsList_AddNote_Popup')]")
-    private WebElement addNoteButton;
+    private WebElement attachNewNoteButton;
 
     @FindBy(xpath = "//input[@name='ALERT_IDENTIFIER']")
     private WebElement alertIdTextBox;
@@ -63,6 +63,18 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
 
     @FindBy(xpath = "//span[contains(@id,'CreateNewCaseLinkAlert')]//img")
     private WebElement linkToANewCaseButton;
+
+    @FindBy(xpath = "//a[contains(@id,'CreateNewCaseLinkAlert')]/img")
+    private WebElement linkToANewCaseDropdownArrow;
+
+    @FindBy(xpath = "//a[contains(@id,'CreateNewCaseLinkAlert')][@title='AML']")
+    private WebElement linkToANewCaseAmlOption;
+
+    @FindBy(xpath = "//a[contains(@id,'CreateNewCaseLinkAlert')][contains(@title,'Banking')]")
+    private WebElement linkToANewCaseAmlCorrespondentBankingOption;
+
+    @FindBy(xpath = "//a[contains(@id,'CreateNewCaseLinkAlert')][contains(@title,'Activity')]")
+    private WebElement linkToANewCaseAmlSuspiciousActivityOption;
 
     @FindBy(xpath = "//span[contains(@id,'LinkToExistingCase')]")
     private WebElement linkToAnExistingCaseButton;
@@ -210,8 +222,8 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
             case "Link to the current Case":
                 isPresent = utils.isElementPresent(linkToTheCurrentCaseButton);
                 break;
-            case "Add Note":
-                isPresent = utils.isElementPresent(addNoteButton);
+            case "Attach new Note":
+                isPresent = utils.isElementPresent(attachNewNoteButton);
                 break;
             case "Send Email":
                 isPresent = utils.isElementPresent(sendEmailButton);
@@ -273,14 +285,26 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
             case "Link to a new Case":
                 waits.waitForElementToBeClickableAndClick(linkToANewCaseButton);
                 break;
+            case "Link to a new Case: AML":
+                waits.waitForElementToBeClickableAndClick(linkToANewCaseDropdownArrow);
+                waits.waitForElementToBeClickableAndClick(linkToANewCaseAmlOption);
+                break;
+            case "Link to a new Case: AML - Corresponding Banking":
+                waits.waitForElementToBeClickableAndClick(linkToANewCaseDropdownArrow);
+                waits.waitForElementToBeClickableAndClick(linkToANewCaseAmlCorrespondentBankingOption);
+                break;
+            case "Link to a new Case: AML - Suspicious Activity":
+                waits.waitForElementToBeClickableAndClick(linkToANewCaseDropdownArrow);
+                waits.waitForElementToBeClickableAndClick(linkToANewCaseAmlSuspiciousActivityOption);
+                break;
             case "Link to an existing Case":
                 waits.waitForElementToBeClickableAndClick(linkToAnExistingCaseButton);
                 break;
             case "Link to the current Case":
                 waits.waitForElementToBeClickableAndClick(linkToTheCurrentCaseButton);
                 break;
-            case "Add Note":
-                waits.waitForElementToBeClickableAndClick(addNoteButton);
+            case "Attach new Note":
+                waits.waitForElementToBeClickableAndClick(attachNewNoteButton);
                 break;
             case "Send Email":
                 waits.waitForElementToBeClickableAndClick(sendEmailButton);

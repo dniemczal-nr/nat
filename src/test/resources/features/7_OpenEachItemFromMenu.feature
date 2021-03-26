@@ -3,6 +3,8 @@
 @7
 @BasePlat
 @MainMenu
+@Permissions
+@NetReveal
 
 Feature: 7 Open each item from menu
 
@@ -11,7 +13,8 @@ Feature: 7 Open each item from menu
 
   @7-1
     @OpenJDK
-    @NetReveal
+    @Positive
+    @Functional
     @P1
   Scenario Outline: 7-1 Open <Page> item from menu and verify that its title is displayed correctly
     When I log into NetReveal as "admin"
@@ -233,7 +236,8 @@ Feature: 7 Open each item from menu
   @ignore
     @7-2
     @OpenJDK
-    @NetReveal
+    @Positive
+    @Functional
     @P1
   Scenario Outline: 7-2 Verify that user with <User> can open <Page> item from menu and verify that it is displayed correctly
     When I log into NetReveal as "<User>"
@@ -331,19 +335,19 @@ Feature: 7 Open each item from menu
       | Nordea Local Administrator             | Watchlist Manager->Processing->Batch Processing              | Batch Processing                   |
       | Nordea Local Administrator             | Watchlist Manager->Processing->Business Area processing      | Business Area Processing           |
 
-      | Group CRO Role                         | Change Password                                              | Change Password                    |
-      | Group CRO Role                         | My Work->My Alerts->My Active Alerts                         | EIM: My Alerts                     |
-      | Group CRO Role                         | My Work->My Alerts->Create Alert                             | EIM: Create Alert                  |
-      | Group CRO Role                         | My Work->My Minor Groups->My Minor Groups                    | EIM: My Minor Groups               |
-      | Group CRO Role                         | My Work->My Minor Groups->Create Minor Group                 | EIM: Create Minor Group            |
-      | Group CRO Role                         | My Work->My Tasks->Daily View                                | EIM: My Tasks                      |
-      | Group CRO Role                         | My Work->My Tasks->Weekly View                               | EIM: My Tasks                      |
-      | Group CRO Role                         | My Work->My Tasks->Overdue                                   | EIM: My Tasks                      |
-      | Group CRO Role                         | Group Work->All Alerts                                       | EIM: Search Alerts                 |
-      | Group CRO Role                         | Group Work->All Minor Groups                                 | EIM: Search Minor Groups           |
-      | Group CRO Role                         | Group Work->All Disclosures                                  | EIM: Search Disclosures            |
-      | Group CRO Role                         | Back Office->Accounts                                        | EIM: Search Accounts               |
-      | Group CRO Role                         | Back Office->Transactions                                    | EIM: Search Transactions           |
+      | Group CRO                              | Change Password                                              | Change Password                    |
+      | Group CRO                              | My Work->My Alerts->My Active Alerts                         | EIM: My Alerts                     |
+      | Group CRO                              | My Work->My Alerts->Create Alert                             | EIM: Create Alert                  |
+      | Group CRO                              | My Work->My Minor Groups->My Minor Groups                    | EIM: My Minor Groups               |
+      | Group CRO                              | My Work->My Minor Groups->Create Minor Group                 | EIM: Create Minor Group            |
+      | Group CRO                              | My Work->My Tasks->Daily View                                | EIM: My Tasks                      |
+      | Group CRO                              | My Work->My Tasks->Weekly View                               | EIM: My Tasks                      |
+      | Group CRO                              | My Work->My Tasks->Overdue                                   | EIM: My Tasks                      |
+      | Group CRO                              | Group Work->All Alerts                                       | EIM: Search Alerts                 |
+      | Group CRO                              | Group Work->All Minor Groups                                 | EIM: Search Minor Groups           |
+      | Group CRO                              | Group Work->All Disclosures                                  | EIM: Search Disclosures            |
+      | Group CRO                              | Back Office->Accounts                                        | EIM: Search Accounts               |
+      | Group CRO                              | Back Office->Transactions                                    | EIM: Search Transactions           |
 
       | AML Investigator                       | Change Password                                              | Change Password                    |
       | AML Investigator                       | My Work->My Alerts->My Active Alerts                         | EIM: My Alerts                     |
@@ -437,19 +441,19 @@ Feature: 7 Open each item from menu
       | Nordea Local Administrator             | Watchlist Manager->Processing->Batch Processing              | Batch Processing                   |
       | Nordea Local Administrator             | Watchlist Manager->Processing->Business Area processing      | Business Area Processing           |
 
-      | Group CRO Role                         | Change Password                                              | Change Password                    |
-      | Group CRO Role                         | My Work->My Alerts->My Active Alerts                         | EIM: My Alerts                     |
-      | Group CRO Role                         | My Work->My Alerts->Create Alert                             | EIM: Create Alert                  |
-      | Group CRO Role                         | My Work->My Minor Groups->My Minor Groups                    | EIM: My Minor Groups               |
-      | Group CRO Role                         | My Work->My Minor Groups->Create Minor Group                 | EIM: Create Minor Group            |
-      | Group CRO Role                         | My Work->My Tasks->Daily View                                | EIM: My Tasks                      |
-      | Group CRO Role                         | My Work->My Tasks->Weekly View                               | EIM: My Tasks                      |
-      | Group CRO Role                         | My Work->My Tasks->Overdue                                   | EIM: My Tasks                      |
-      | Group CRO Role                         | Group Work->All Alerts                                       | EIM: Search Alerts                 |
-      | Group CRO Role                         | Group Work->All Minor Groups                                 | EIM: Search Minor Groups           |
-      | Group CRO Role                         | Group Work->All Disclosures                                  | EIM: Search Disclosures            |
-      | Group CRO Role                         | Back Office->Accounts                                        | EIM: Search Accounts               |
-      | Group CRO Role                         | Back Office->Transactions                                    | EIM: Search Transactions           |
+      | Group CRO                              | Change Password                                              | Change Password                    |
+      | Group CRO                              | My Work->My Alerts->My Active Alerts                         | EIM: My Alerts                     |
+      | Group CRO                              | My Work->My Alerts->Create Alert                             | EIM: Create Alert                  |
+      | Group CRO                              | My Work->My Minor Groups->My Minor Groups                    | EIM: My Minor Groups               |
+      | Group CRO                              | My Work->My Minor Groups->Create Minor Group                 | EIM: Create Minor Group            |
+      | Group CRO                              | My Work->My Tasks->Daily View                                | EIM: My Tasks                      |
+      | Group CRO                              | My Work->My Tasks->Weekly View                               | EIM: My Tasks                      |
+      | Group CRO                              | My Work->My Tasks->Overdue                                   | EIM: My Tasks                      |
+      | Group CRO                              | Group Work->All Alerts                                       | EIM: Search Alerts                 |
+      | Group CRO                              | Group Work->All Minor Groups                                 | EIM: Search Minor Groups           |
+      | Group CRO                              | Group Work->All Disclosures                                  | EIM: Search Disclosures            |
+      | Group CRO                              | Back Office->Accounts                                        | EIM: Search Accounts               |
+      | Group CRO                              | Back Office->Transactions                                    | EIM: Search Transactions           |
 
       | AML Investigator                       | Change Password                                              | Change Password                    |
       | AML Investigator                       | My Work->My Alerts->My Active Alerts                         | EIM: My Alerts                     |
@@ -506,6 +510,7 @@ Feature: 7 Open each item from menu
       | AML Quality Assurance                  | Back Office->Accounts                                        | EIM: Search Accounts               |
 
     @EBE000320-1630
+    @EBE000320-3465
     @SEPAL1Investigator
     Examples:
       | User                | Page                                 | Title                      |
@@ -513,15 +518,12 @@ Feature: 7 Open each item from menu
       | TSS L1 Investigator | My Work->Home                        | EIM                        |
       | TSS L1 Investigator | My Work->My Alerts->My Active Alerts | EIM: My Alerts             |
       | TSS L1 Investigator | My Work->Get Next TF Alert           |                            |
-      | TSS L1 Investigator | My Work->My Cases->My Active Cases   | EIM: My Cases              |
-      | TSS L1 Investigator | My Work->My Cases->Create Case       | EIM: Create Case           |
       | TSS L1 Investigator | Group Work->All Alerts               | EIM: Search Alerts         |
-      | TSS L1 Investigator | Group Work->All Cases                | EIM: Search All Cases      |
       | TSS L1 Investigator | Group Work->Transaction Worklist     | EIM: Transaction Worklist  |
       | TSS L1 Investigator | Group Work->All Screening Batches    | EIM: All Screening Batches |
-      | TSS L1 Investigator | Group Work->All Cases                | EIM: Search All Cases      |
 
     @EBE000320-1652
+    @EBE000320-3465
     @SEPAL1Investigator
     Examples:
       | User                         | Page                                 | Title                      |
@@ -529,15 +531,12 @@ Feature: 7 Open each item from menu
       | TSS L1 Investigator DK group | My Work->Home                        | EIM                        |
       | TSS L1 Investigator DK group | My Work->My Alerts->My Active Alerts | EIM: My Alerts             |
       | TSS L1 Investigator DK group | My Work->Get Next TF Alert           |                            |
-      | TSS L1 Investigator DK group | My Work->My Cases->My Active Cases   | EIM: My Cases              |
-      | TSS L1 Investigator DK group | My Work->My Cases->Create Case       | EIM: Create Case           |
       | TSS L1 Investigator DK group | Group Work->All Alerts               | EIM: Search Alerts         |
-      | TSS L1 Investigator DK group | Group Work->All Cases                | EIM: Search All Cases      |
       | TSS L1 Investigator DK group | Group Work->Transaction Worklist     | EIM: Transaction Worklist  |
       | TSS L1 Investigator DK group | Group Work->All Screening Batches    | EIM: All Screening Batches |
-      | TSS L1 Investigator DK group | Group Work->All Cases                | EIM: Search All Cases      |
 
     @EBE000320-1630
+    @EBE000320-3465
     @SEPAL1Trainee
     Examples:
       | User           | Page                                 | Title                      |
@@ -545,15 +544,12 @@ Feature: 7 Open each item from menu
       | TSS L1 Trainee | My Work->Home                        | EIM                        |
       | TSS L1 Trainee | My Work->My Alerts->My Active Alerts | EIM: My Alerts             |
       | TSS L1 Trainee | My Work->Get Next TF Alert           |                            |
-      | TSS L1 Trainee | My Work->My Cases->My Active Cases   | EIM: My Cases              |
-      | TSS L1 Trainee | My Work->My Cases->Create Case       | EIM: Create Case           |
       | TSS L1 Trainee | Group Work->All Alerts               | EIM: Search Alerts         |
-      | TSS L1 Trainee | Group Work->All Cases                | EIM: Search All Cases      |
       | TSS L1 Trainee | Group Work->Transaction Worklist     | EIM: Transaction Worklist  |
       | TSS L1 Trainee | Group Work->All Screening Batches    | EIM: All Screening Batches |
-      | TSS L1 Trainee | Group Work->All Cases                | EIM: Search All Cases      |
 
     @EBE000320-1652
+    @EBE000320-3465
     @SEPAL1Trainee
     Examples:
       | User                    | Page                                 | Title                      |
@@ -561,15 +557,12 @@ Feature: 7 Open each item from menu
       | TSS L1 Trainee DK group | My Work->Home                        | EIM                        |
       | TSS L1 Trainee DK group | My Work->My Alerts->My Active Alerts | EIM: My Alerts             |
       | TSS L1 Trainee DK group | My Work->Get Next TF Alert           |                            |
-      | TSS L1 Trainee DK group | My Work->My Cases->My Active Cases   | EIM: My Cases              |
-      | TSS L1 Trainee DK group | My Work->My Cases->Create Case       | EIM: Create Case           |
       | TSS L1 Trainee DK group | Group Work->All Alerts               | EIM: Search Alerts         |
-      | TSS L1 Trainee DK group | Group Work->All Cases                | EIM: Search All Cases      |
       | TSS L1 Trainee DK group | Group Work->Transaction Worklist     | EIM: Transaction Worklist  |
       | TSS L1 Trainee DK group | Group Work->All Screening Batches    | EIM: All Screening Batches |
-      | TSS L1 Trainee DK group | Group Work->All Cases                | EIM: Search All Cases      |
 
     @EBE000320-1630
+    @EBE000320-3465
     @SEPAL1Supervisor
     Examples:
       | User              | Page                                                    | Title                                         |
@@ -612,6 +605,7 @@ Feature: 7 Open each item from menu
       | TSS L1 Supervisor DK group | Administration->Operations->Lock Manager                | Lock Manager                                  |
 
     @EBE000320-1630
+    @EBE000320-3465
     @SEPAL2Investigator
     Examples:
       | User                | Page                                     | Title                      |
@@ -619,13 +613,9 @@ Feature: 7 Open each item from menu
       | TSS L2 Investigator | My Work->Home                            | EIM                        |
       | TSS L2 Investigator | My Work->My Alerts->My Active Alerts     | EIM: My Alerts             |
       | TSS L2 Investigator | My Work->Get Next TF Alert               |                            |
-      | TSS L2 Investigator | My Work->My Cases->My Active Cases       | EIM: My Cases              |
-      | TSS L2 Investigator | My Work->My Cases->Create Case           | EIM: Create Case           |
       | TSS L2 Investigator | Group Work->All Alerts                   | EIM: Search Alerts         |
-      | TSS L2 Investigator | Group Work->All Cases                    | EIM: Search All Cases      |
       | TSS L2 Investigator | Group Work->Transaction Worklist         | EIM: Transaction Worklist  |
       | TSS L2 Investigator | Group Work->All Screening Batches        | EIM: All Screening Batches |
-      | TSS L2 Investigator | Group Work->All Cases                    | EIM: Search All Cases      |
       | TSS L2 Investigator | My Work->My Tasks->Daily View            | EIM: My Tasks              |
       | TSS L2 Investigator | My Work->My Tasks->Weekly View           | EIM: My Tasks              |
       | TSS L2 Investigator | My Work->My Tasks->Overdue               | EIM: My Tasks              |
@@ -634,6 +624,7 @@ Feature: 7 Open each item from menu
       | TSS L2 Investigator | My Work->My Notifications->Deleted Items | EIM: Notifications         |
 
     @EBE000320-1652
+    @EBE000320-3465
     @SEPAL2Investigator
     Examples:
       | User                         | Page                                      | Title                      |
@@ -641,13 +632,9 @@ Feature: 7 Open each item from menu
       | TSS L2 Investigator DK group | My Work->Home                             | EIM                        |
       | TSS L2 Investigator DK group | My Work->My Alerts->My Active Alerts      | EIM: My Alerts             |
       | TSS L2 Investigator DK group | My Work->Get Next TF Alert                |                            |
-      | TSS L2 Investigator DK group | My Work->My Cases->My Active Cases        | EIM: My Cases              |
-      | TSS L2 Investigator DK group | My Work->My Cases->Create Case            | EIM: Create Case           |
       | TSS L2 Investigator DK group | Group Work->All Alerts                    | EIM: Search Alerts         |
-      | TSS L2 Investigator DK group | Group Work->All Cases                     | EIM: Search All Cases      |
       | TSS L2 Investigator DK group | Group Work->Transaction Worklist          | EIM: Transaction Worklist  |
       | TSS L2 Investigator DK group | Group Work->All Screening Batches         | EIM: All Screening Batches |
-      | TSS L2 Investigator DK group | Group Work->All Cases                     | EIM: Search All Cases      |
       | TSS L2 Investigator DK group | My Work->My Tasks->Daily View             | EIM: My Tasks              |
       | TSS L2 Investigator DK group | My Work->My Tasks->Weekly View            | EIM: My Tasks              |
       | TSS L2 Investigator DK group | My Work->My Tasks->Overdue                | EIM: My Tasks              |
@@ -658,6 +645,7 @@ Feature: 7 Open each item from menu
       | TSS L2 Investigator DK group | Back Office->Subjects->Associated Parties | EIM: Search Subjects       |
 
     @EBE000320-1630
+    @EBE000320-3465
     @SEPAL2Trainee
     Examples:
       | User           | Page                                      | Title                      |
@@ -665,13 +653,9 @@ Feature: 7 Open each item from menu
       | TSS L2 Trainee | My Work->Home                             |                            |
       | TSS L2 Trainee | My Work->My Alerts->My Active Alerts      | EIM: My Alerts             |
       | TSS L2 Trainee | My Work->Get Next TF Alert                |                            |
-      | TSS L2 Trainee | My Work->My Cases->My Active Cases        | EIM: My Cases              |
-      | TSS L2 Trainee | My Work->My Cases->Create Case            | EIM: Create Case           |
       | TSS L2 Trainee | Group Work->All Alerts                    | EIM: Search Alerts         |
-      | TSS L2 Trainee | Group Work->All Cases                     | EIM: Search All Cases      |
       | TSS L2 Trainee | Group Work->Transaction Worklist          | EIM: Transaction Worklist  |
       | TSS L2 Trainee | Group Work->All Screening Batches         | EIM: All Screening Batches |
-      | TSS L2 Trainee | Group Work->All Cases                     | EIM: Search All Cases      |
       | TSS L2 Trainee | My Work->My Tasks->Daily View             | EIM: My Tasks              |
       | TSS L2 Trainee | My Work->My Tasks->Weekly View            | EIM: My Tasks              |
       | TSS L2 Trainee | My Work->My Tasks->Overdue                | EIM: My Tasks              |
@@ -682,6 +666,7 @@ Feature: 7 Open each item from menu
       | TSS L2 Trainee | Back Office->Subjects->Associated Parties | EIM: Search Subjects       |
 
     @EBE000320-1652
+    @EBE000320-3465
     @SEPAL2Trainee
     Examples:
       | User                    | Page                                      | Title                      |
@@ -689,13 +674,9 @@ Feature: 7 Open each item from menu
       | TSS L2 Trainee DK group | My Work->Home                             | EIM                        |
       | TSS L2 Trainee DK group | My Work->My Alerts->My Active Alerts      | EIM: My Alerts             |
       | TSS L2 Trainee DK group | My Work->Get Next TF Alert                |                            |
-      | TSS L2 Trainee DK group | My Work->My Cases->My Active Cases        | EIM: My Cases              |
-      | TSS L2 Trainee DK group | My Work->My Cases->Create Case            | EIM: Create Case           |
       | TSS L2 Trainee DK group | Group Work->All Alerts                    | EIM: Search Alerts         |
-      | TSS L2 Trainee DK group | Group Work->All Cases                     | EIM: Search All Cases      |
       | TSS L2 Trainee DK group | Group Work->Transaction Worklist          | EIM: Transaction Worklist  |
       | TSS L2 Trainee DK group | Group Work->All Screening Batches         | EIM: All Screening Batches |
-      | TSS L2 Trainee DK group | Group Work->All Cases                     | EIM: Search All Cases      |
       | TSS L2 Trainee DK group | My Work->My Tasks->Daily View             | EIM: My Tasks              |
       | TSS L2 Trainee DK group | My Work->My Tasks->Weekly View            | EIM: My Tasks              |
       | TSS L2 Trainee DK group | My Work->My Tasks->Overdue                | EIM: My Tasks              |
@@ -766,19 +747,16 @@ Feature: 7 Open each item from menu
       | TSS L2 Supervisor DK group | My Work->My Delegated Tasks->Overdue                    | EIM: My Delegated Tasks                       |
 
     @EBE000320-1630
+    @EBE000320-3465
     @SEPAL3SanctionInvestigator
     Examples:
       | User                         | Page                                      | Title                      |
       | TSS L3 Sanction Investigator | Change Password                           | Change Password            |
       | TSS L3 Sanction Investigator | My Work->Home                             | EIM                        |
       | TSS L3 Sanction Investigator | My Work->My Alerts->My Active Alerts      | EIM: My Alerts             |
-      | TSS L3 Sanction Investigator | My Work->My Cases->My Active Cases        | EIM: My Cases              |
-      | TSS L3 Sanction Investigator | My Work->My Cases->Create Case            | EIM: Create Case           |
       | TSS L3 Sanction Investigator | Group Work->All Alerts                    | EIM: Search Alerts         |
-      | TSS L3 Sanction Investigator | Group Work->All Cases                     | EIM: Search All Cases      |
       | TSS L3 Sanction Investigator | Group Work->Transaction Worklist          | EIM: Transaction Worklist  |
       | TSS L3 Sanction Investigator | Group Work->All Screening Batches         | EIM: All Screening Batches |
-      | TSS L3 Sanction Investigator | Group Work->All Cases                     | EIM: Search All Cases      |
       | TSS L3 Sanction Investigator | My Work->My Tasks->Daily View             | EIM: My Tasks              |
       | TSS L3 Sanction Investigator | My Work->My Tasks->Weekly View            | EIM: My Tasks              |
       | TSS L3 Sanction Investigator | My Work->My Tasks->Overdue                | EIM: My Tasks              |
@@ -789,19 +767,16 @@ Feature: 7 Open each item from menu
       | TSS L3 Sanction Investigator | Back Office->Subjects->Associated Parties | EIM: Search Subjects       |
 
     @EBE000320-1652
+    @EBE000320-3465
     @SEPAL3SanctionInvestigator
     Examples:
       | User                                          | Page                                      | Title                      |
       | Sanctions Response Unit Investigator DK group | Change Password                           | Change Password            |
       | Sanctions Response Unit Investigator DK group | My Work->Home                             | EIM                        |
       | Sanctions Response Unit Investigator DK group | My Work->My Alerts->My Active Alerts      | EIM: My Alerts             |
-      | Sanctions Response Unit Investigator DK group | My Work->My Cases->My Active Cases        | EIM: My Cases              |
-      | Sanctions Response Unit Investigator DK group | My Work->My Cases->Create Case            | EIM: Create Case           |
       | Sanctions Response Unit Investigator DK group | Group Work->All Alerts                    | EIM: Search Alerts         |
-      | Sanctions Response Unit Investigator DK group | Group Work->All Cases                     | EIM: Search All Cases      |
       | Sanctions Response Unit Investigator DK group | Group Work->Transaction Worklist          | EIM: Transaction Worklist  |
       | Sanctions Response Unit Investigator DK group | Group Work->All Screening Batches         | EIM: All Screening Batches |
-      | Sanctions Response Unit Investigator DK group | Group Work->All Cases                     | EIM: Search All Cases      |
       | Sanctions Response Unit Investigator DK group | My Work->My Tasks->Daily View             | EIM: My Tasks              |
       | Sanctions Response Unit Investigator DK group | My Work->My Tasks->Weekly View            | EIM: My Tasks              |
       | Sanctions Response Unit Investigator DK group | My Work->My Tasks->Overdue                | EIM: My Tasks              |
@@ -813,19 +788,16 @@ Feature: 7 Open each item from menu
 
 
     @EBE000320-1652
+    @EBE000320-3465
     @SEPAL3FraudInvestigator
     Examples:
       | User                                      | Page                                      | Title                      |
       | Fraud Response Unit Investigator DK group | Change Password                           | Change Password            |
       | Fraud Response Unit Investigator DK group | My Work->Home                             | EIM                        |
       | Fraud Response Unit Investigator DK group | My Work->My Alerts->My Active Alerts      | EIM: My Alerts             |
-      | Fraud Response Unit Investigator DK group | My Work->My Cases->My Active Cases        | EIM: My Cases              |
-      | Fraud Response Unit Investigator DK group | My Work->My Cases->Create Case            | EIM: Create Case           |
       | Fraud Response Unit Investigator DK group | Group Work->All Alerts                    | EIM: Search Alerts         |
-      | Fraud Response Unit Investigator DK group | Group Work->All Cases                     | EIM: Search All Cases      |
       | Fraud Response Unit Investigator DK group | Group Work->Transaction Worklist          | EIM: Transaction Worklist  |
       | Fraud Response Unit Investigator DK group | Group Work->All Screening Batches         | EIM: All Screening Batches |
-      | Fraud Response Unit Investigator DK group | Group Work->All Cases                     | EIM: Search All Cases      |
       | Fraud Response Unit Investigator DK group | My Work->My Tasks->Daily View             | EIM: My Tasks              |
       | Fraud Response Unit Investigator DK group | My Work->My Tasks->Weekly View            | EIM: My Tasks              |
       | Fraud Response Unit Investigator DK group | My Work->My Tasks->Overdue                | EIM: My Tasks              |
@@ -836,19 +808,16 @@ Feature: 7 Open each item from menu
       | Fraud Response Unit Investigator DK group | Back Office->Subjects->Associated Parties | EIM: Search Subjects       |
 
     @EBE000320-1630
+    @EBE000320-3465
     @SEPAL3FraudInvestigator
     Examples:
       | User                      | Page                                      | Title                      |
       | TSS L3 Fraud Investigator | Change Password                           | Change Password            |
       | TSS L3 Fraud Investigator | My Work->Home                             | EIM                        |
       | TSS L3 Fraud Investigator | My Work->My Alerts->My Active Alerts      | EIM: My Alerts             |
-      | TSS L3 Fraud Investigator | My Work->My Cases->My Active Cases        | EIM: My Cases              |
-      | TSS L3 Fraud Investigator | My Work->My Cases->Create Case            | EIM: Create Case           |
       | TSS L3 Fraud Investigator | Group Work->All Alerts                    | EIM: Search Alerts         |
-      | TSS L3 Fraud Investigator | Group Work->All Cases                     | EIM: Search All Cases      |
       | TSS L3 Fraud Investigator | Group Work->Transaction Worklist          | EIM: Transaction Worklist  |
       | TSS L3 Fraud Investigator | Group Work->All Screening Batches         | EIM: All Screening Batches |
-      | TSS L3 Fraud Investigator | Group Work->All Cases                     | EIM: Search All Cases      |
       | TSS L3 Fraud Investigator | My Work->My Tasks->Daily View             | EIM: My Tasks              |
       | TSS L3 Fraud Investigator | My Work->My Tasks->Weekly View            | EIM: My Tasks              |
       | TSS L3 Fraud Investigator | My Work->My Tasks->Overdue                | EIM: My Tasks              |
@@ -859,19 +828,16 @@ Feature: 7 Open each item from menu
       | TSS L3 Fraud Investigator | Back Office->Subjects->Associated Parties | EIM: Search Subjects       |
 
     @EBE000320-1652
+    @EBE000320-3465
     @SEPAL3FraudInvestigator
     Examples:
       | User                                      | Page                                      | Title                      |
       | Fraud Response Unit Investigator DK group | Change Password                           | Change Password            |
       | Fraud Response Unit Investigator DK group | My Work->Home                             | EIM                        |
       | Fraud Response Unit Investigator DK group | My Work->My Alerts->My Active Alerts      | EIM: My Alerts             |
-      | Fraud Response Unit Investigator DK group | My Work->My Cases->My Active Cases        | EIM: My Cases              |
-      | Fraud Response Unit Investigator DK group | My Work->My Cases->Create Case            | EIM: Create Case           |
       | Fraud Response Unit Investigator DK group | Group Work->All Alerts                    | EIM: Search Alerts         |
-      | Fraud Response Unit Investigator DK group | Group Work->All Cases                     | EIM: Search All Cases      |
       | Fraud Response Unit Investigator DK group | Group Work->Transaction Worklist          | EIM: Transaction Worklist  |
       | Fraud Response Unit Investigator DK group | Group Work->All Screening Batches         | EIM: All Screening Batches |
-      | Fraud Response Unit Investigator DK group | Group Work->All Cases                     | EIM: Search All Cases      |
       | Fraud Response Unit Investigator DK group | My Work->My Tasks->Daily View             | EIM: My Tasks              |
       | Fraud Response Unit Investigator DK group | My Work->My Tasks->Weekly View            | EIM: My Tasks              |
       | Fraud Response Unit Investigator DK group | My Work->My Tasks->Overdue                | EIM: My Tasks              |
@@ -882,19 +848,16 @@ Feature: 7 Open each item from menu
       | Fraud Response Unit Investigator DK group | Back Office->Subjects->Associated Parties | EIM: Search Subjects       |
 
     @EBE000320-1630
+    @EBE000320-3465
     @SEPAL3SanctionTrainee
     Examples:
       | User                    | Page                                      | Title                      |
       | TSS L3 Sanction Trainee | Change Password                           | Change Password            |
       | TSS L3 Sanction Trainee | My Work->Home                             | EIM                        |
       | TSS L3 Sanction Trainee | My Work->My Alerts->My Active Alerts      | EIM: My Alerts             |
-      | TSS L3 Sanction Trainee | My Work->My Cases->My Active Cases        | EIM: My Cases              |
-      | TSS L3 Sanction Trainee | My Work->My Cases->Create Case            | EIM: Create Case           |
       | TSS L3 Sanction Trainee | Group Work->All Alerts                    | EIM: Search Alerts         |
-      | TSS L3 Sanction Trainee | Group Work->All Cases                     | EIM: Search All Cases      |
       | TSS L3 Sanction Trainee | Group Work->Transaction Worklist          | EIM: Transaction Worklist  |
       | TSS L3 Sanction Trainee | Group Work->All Screening Batches         | EIM: All Screening Batches |
-      | TSS L3 Sanction Trainee | Group Work->All Cases                     | EIM: Search All Cases      |
       | TSS L3 Sanction Trainee | My Work->My Tasks->Daily View             | EIM: My Tasks              |
       | TSS L3 Sanction Trainee | My Work->My Tasks->Weekly View            | EIM: My Tasks              |
       | TSS L3 Sanction Trainee | My Work->My Tasks->Overdue                | EIM: My Tasks              |
@@ -905,19 +868,16 @@ Feature: 7 Open each item from menu
       | TSS L3 Sanction Trainee | Back Office->Subjects->Associated Parties | EIM: Search Subjects       |
 
     @EBE000320-1652
+    @EBE000320-3465
     @SEPAL3SanctionTrainee
     Examples:
       | User                             | Page                                      | Title                      |
       | TSS L3 Sanction Trainee DK group | Change Password                           | Change Password            |
       | TSS L3 Sanction Trainee DK group | My Work->Home                             | EIM                        |
       | TSS L3 Sanction Trainee DK group | My Work->My Alerts->My Active Alerts      | EIM: My Alerts             |
-      | TSS L3 Sanction Trainee DK group | My Work->My Cases->My Active Cases        | EIM: My Cases              |
-      | TSS L3 Sanction Trainee DK group | My Work->My Cases->Create Case            | EIM: Create Case           |
       | TSS L3 Sanction Trainee DK group | Group Work->All Alerts                    | EIM: Search Alerts         |
-      | TSS L3 Sanction Trainee DK group | Group Work->All Cases                     | EIM: Search All Cases      |
       | TSS L3 Sanction Trainee DK group | Group Work->Transaction Worklist          | EIM: Transaction Worklist  |
       | TSS L3 Sanction Trainee DK group | Group Work->All Screening Batches         | EIM: All Screening Batches |
-      | TSS L3 Sanction Trainee DK group | Group Work->All Cases                     | EIM: Search All Cases      |
       | TSS L3 Sanction Trainee DK group | My Work->My Tasks->Daily View             | EIM: My Tasks              |
       | TSS L3 Sanction Trainee DK group | My Work->My Tasks->Weekly View            | EIM: My Tasks              |
       | TSS L3 Sanction Trainee DK group | My Work->My Tasks->Overdue                | EIM: My Tasks              |
@@ -928,19 +888,16 @@ Feature: 7 Open each item from menu
       | TSS L3 Sanction Trainee DK group | Back Office->Subjects->Associated Parties | EIM: Search Subjects       |
 
     @EBE000320-1630
+    @EBE000320-3465
     @SEPAL3FraudTrainee
     Examples:
       | User                 | Page                                      | Title                      |
       | TSS L3 Fraud Trainee | Change Password                           | Change Password            |
       | TSS L3 Fraud Trainee | My Work->Home                             | EIM                        |
       | TSS L3 Fraud Trainee | My Work->My Alerts->My Active Alerts      | EIM: My Alerts             |
-      | TSS L3 Fraud Trainee | My Work->My Cases->My Active Cases        | EIM: My Cases              |
-      | TSS L3 Fraud Trainee | My Work->My Cases->Create Case            | EIM: Create Case           |
       | TSS L3 Fraud Trainee | Group Work->All Alerts                    | EIM: Search Alerts         |
-      | TSS L3 Fraud Trainee | Group Work->All Cases                     | EIM: Search All Cases      |
       | TSS L3 Fraud Trainee | Group Work->Transaction Worklist          | EIM: Transaction Worklist  |
       | TSS L3 Fraud Trainee | Group Work->All Screening Batches         | EIM: All Screening Batches |
-      | TSS L3 Fraud Trainee | Group Work->All Cases                     | EIM: Search All Cases      |
       | TSS L3 Fraud Trainee | My Work->My Tasks->Daily View             | EIM: My Tasks              |
       | TSS L3 Fraud Trainee | My Work->My Tasks->Weekly View            | EIM: My Tasks              |
       | TSS L3 Fraud Trainee | My Work->My Tasks->Overdue                | EIM: My Tasks              |
@@ -951,19 +908,16 @@ Feature: 7 Open each item from menu
       | TSS L3 Fraud Trainee | Back Office->Subjects->Associated Parties | EIM: Search Subjects       |
 
     @EBE000320-1652
+    @EBE000320-3465
     @SEPAL3FraudTrainee
     Examples:
       | User                          | Page                                      | Title                      |
       | TSS L3 Fraud Trainee DK group | Change Password                           | Change Password            |
       | TSS L3 Fraud Trainee DK group | My Work->Home                             | EIM                        |
       | TSS L3 Fraud Trainee DK group | My Work->My Alerts->My Active Alerts      | EIM: My Alerts             |
-      | TSS L3 Fraud Trainee DK group | My Work->My Cases->My Active Cases        | EIM: My Cases              |
-      | TSS L3 Fraud Trainee DK group | My Work->My Cases->Create Case            | EIM: Create Case           |
       | TSS L3 Fraud Trainee DK group | Group Work->All Alerts                    | EIM: Search Alerts         |
-      | TSS L3 Fraud Trainee DK group | Group Work->All Cases                     | EIM: Search All Cases      |
       | TSS L3 Fraud Trainee DK group | Group Work->Transaction Worklist          | EIM: Transaction Worklist  |
       | TSS L3 Fraud Trainee DK group | Group Work->All Screening Batches         | EIM: All Screening Batches |
-      | TSS L3 Fraud Trainee DK group | Group Work->All Cases                     | EIM: Search All Cases      |
       | TSS L3 Fraud Trainee DK group | My Work->My Tasks->Daily View             | EIM: My Tasks              |
       | TSS L3 Fraud Trainee DK group | My Work->My Tasks->Weekly View            | EIM: My Tasks              |
       | TSS L3 Fraud Trainee DK group | My Work->My Tasks->Overdue                | EIM: My Tasks              |
@@ -1101,16 +1055,14 @@ Feature: 7 Open each item from menu
       | WLM Alert Investigation Administrator | Application Builder->Application Parameters             | Application Parameters    |
 
     @EBE000320-1652
+    @EBE000320-3465
     @SEPAInternationalUnitsInvestigatorCN
     Examples:
       | User                                      | Page                                         | Title                                         |
       | International Units Investigator CN group | Change Password                              | Change Password                               |
       | International Units Investigator CN group | My Work->Home                                | EIM                                           |
       | International Units Investigator CN group | My Work->My Alerts->My Active Alerts         | EIM: My Alerts                                |
-      | International Units Investigator CN group | My Work->My Cases->My Active Cases           | EIM: My Cases                                 |
-      | International Units Investigator CN group | My Work->My Cases->Create Case               | EIM: Create Case                              |
       | International Units Investigator CN group | Group Work->All Alerts                       | EIM: Search Alerts                            |
-      | International Units Investigator CN group | Group Work->All Cases                        | EIM: Search All Cases                         |
       | International Units Investigator CN group | Group Work->Transaction Worklist             | EIM: Transaction Worklist                     |
       | International Units Investigator CN group | Group Work->All Screening Batches            | EIM: All Screening Batches                    |
       | International Units Investigator CN group | My Work->My Tasks->Daily View                | EIM: My Tasks                                 |
@@ -1135,16 +1087,14 @@ Feature: 7 Open each item from menu
       | International Units Investigator CN group | My Work->My Delegated Tasks->Overdue         | EIM: My Delegated Tasks                       |
 
     @EBE000320-1652
+    @EBE000320-3465
     @SEPAInternationalUnitsInvestigatorGB
     Examples:
       | User                                      | Page                                         | Title                                         |
       | International Units Investigator GB group | Change Password                              | Change Password                               |
       | International Units Investigator GB group | My Work->Home                                | EIM                                           |
       | International Units Investigator GB group | My Work->My Alerts->My Active Alerts         | EIM: My Alerts                                |
-      | International Units Investigator GB group | My Work->My Cases->My Active Cases           | EIM: My Cases                                 |
-      | International Units Investigator GB group | My Work->My Cases->Create Case               | EIM: Create Case                              |
       | International Units Investigator GB group | Group Work->All Alerts                       | EIM: Search Alerts                            |
-      | International Units Investigator GB group | Group Work->All Cases                        | EIM: Search All Cases                         |
       | International Units Investigator GB group | Group Work->Transaction Worklist             | EIM: Transaction Worklist                     |
       | International Units Investigator GB group | Group Work->All Screening Batches            | EIM: All Screening Batches                    |
       | International Units Investigator GB group | My Work->My Tasks->Daily View                | EIM: My Tasks                                 |
@@ -1182,10 +1132,48 @@ Feature: 7 Open each item from menu
       | CPL Administrator | Watchlist Manager->CPL Requests       | CPL Requests          |
       | CPL Administrator | Watchlist Manager->Add Payment to CPL | Request Adding to CPL |
 
+    @EBE000320-3537
+    Examples:
+      | User                       | Page                                      | Title                |
+      | AML Investigator Role      | Back Office->Subjects->Customers          | EIM: Search Subjects |
+      | AML Investigator Role      | Back Office->Subjects->Associated Parties | EIM: Search Subjects |
+      | AML Supervisor Role        | Back Office->Subjects->Customers          | EIM: Search Subjects |
+      | AML Supervisor Role        | Back Office->Subjects->Associated Parties | EIM: Search Subjects |
+      | AML Quality Assurance Role | Back Office->Subjects->Customers          | EIM: Search Subjects |
+      | AML Quality Assurance Role | Back Office->Subjects->Associated Parties | EIM: Search Subjects |
+      | AML Read-Only Role         | Back Office->Subjects->Customers          | EIM: Search Subjects |
+      | AML Read-Only Role         | Back Office->Subjects->Associated Parties | EIM: Search Subjects |
+      | Group CRO Role             | Back Office->Subjects->Customers          | EIM: Search Subjects |
+      | Group CRO Role             | Back Office->Subjects->Associated Parties | EIM: Search Subjects |
+
+    @EBE000320-3488
+    Examples:
+      | User                               | Page                                      | Title                |
+      | AML Investigator Nordea Bank Group | Back Office->Subjects->Customers          | EIM: Search Subjects |
+      | AML Investigator Nordea Bank Group | Back Office->Subjects->Associated Parties | EIM: Search Subjects |
+
+    @EBE000320-3478
+    Examples:
+      | User                  | Page                                      | Title                |
+      | AML Supervisors Group | Back Office->Subjects->Customers          | EIM: Search Subjects |
+      | AML Supervisors Group | Back Office->Subjects->Associated Parties | EIM: Search Subjects |
+
+    @EBE000320-3411
+    Examples:
+      | User                   | Page                                      | Title                |
+      | MLRO Nordea Bank Group | Back Office->Subjects->Customers          | EIM: Search Subjects |
+      | MLRO Nordea Bank Group | Back Office->Subjects->Associated Parties | EIM: Search Subjects |
+
+    @EBE000320-3796
+    Examples:
+      | User           | Page                      | Title                    |
+      | Group CRO role | Back Office->Transactions | EIM: Search Transactions |
+
   @ignore
     @7-3
     @OpenJDK
-    @NetReveal
+    @Positive
+    @Functional
     @P2
   Scenario Outline: 7-3 Open <Page> item from menu and verify that its footer is displayed correctly
     When I log into NetReveal as "<User Role>"
@@ -1228,14 +1216,14 @@ Feature: 7 Open each item from menu
       | AML Investigator                  | My Work->My Notifications->Sent Items        | EIM_Notification_SentNotifications        |
       | AML Investigator                  | My Work->My Notifications->Deleted Items     | EIM_Notification_Deleted                  |
 
-      | Group CRO Role                    | Home Page                                    | NRK-HOM                                   |
-      | Group CRO Role                    | My Work->Home                                | NRK-HOM                                   |
-      | Group CRO Role                    | My Work->My Delegated Tasks->Daily View      | EIM_Task_DelegatedDailyView               |
-      | Group CRO Role                    | My Work->My Delegated Tasks->Weekly View     | EIM_Task_WeeklyDelegatedTasksShowSelected |
-      | Group CRO Role                    | My Work->My Delegated Tasks->Overdue         | EIM_Task_Delegated_OverdueMain            |
-      | Group CRO Role                    | My Work->My Notifications->Inbox             | EIM_Notification_MyNotifications          |
-      | Group CRO Role                    | My Work->My Notifications->Sent Items        | EIM_Notification_SentNotifications        |
-      | Group CRO Role                    | My Work->My Notifications->Deleted Items     | EIM_Notification_Deleted                  |
+      | Group CRO                         | Home Page                                    | NRK-HOM                                   |
+      | Group CRO                         | My Work->Home                                | NRK-HOM                                   |
+      | Group CRO                         | My Work->My Delegated Tasks->Daily View      | EIM_Task_DelegatedDailyView               |
+      | Group CRO                         | My Work->My Delegated Tasks->Weekly View     | EIM_Task_WeeklyDelegatedTasksShowSelected |
+      | Group CRO                         | My Work->My Delegated Tasks->Overdue         | EIM_Task_Delegated_OverdueMain            |
+      | Group CRO                         | My Work->My Notifications->Inbox             | EIM_Notification_MyNotifications          |
+      | Group CRO                         | My Work->My Notifications->Sent Items        | EIM_Notification_SentNotifications        |
+      | Group CRO                         | My Work->My Notifications->Deleted Items     | EIM_Notification_Deleted                  |
 
       | Command and Control Administrator | Command And Control->Configuration           | sys_cc_channel_list_screen                |
       | Command and Control Administrator | Command And Control->Export Configuration    | sys_cc_export_screen                      |
@@ -1250,7 +1238,8 @@ Feature: 7 Open each item from menu
   @ignore
     @7-4
     @OpenJDK
-    @NetReveal
+    @Positive
+    @Functional
     @P2
   Scenario Outline: 7-4 Open <Page> item from menu and verify that <Tab> tab is visible
     When I log into NetReveal as "<User Role>"
@@ -1263,9 +1252,9 @@ Feature: 7 Open each item from menu
     @EBE000320-1036
     Examples:
       | User Role             | Page                                      | Tab                           |
-      | Group CRO Role        | My Work->My Disclosures->Pending          | My Pending Disclosures        |
-      | Group CRO Role        | My Work->My Disclosures->Previous         | My Previous Disclosures       |
-      | Group CRO Role        | Back Office->Subjects->Counterparties     | Search for Counterparties     |
+      | Group CRO             | My Work->My Disclosures->Pending          | My Pending Disclosures        |
+      | Group CRO             | My Work->My Disclosures->Previous         | My Previous Disclosures       |
+      | Group CRO             | Back Office->Subjects->Counterparties     | Search for Counterparties     |
 
       | AML Supervisor        | My Work->My Disclosures->Pending          | My Pending Disclosure         |
       | AML Supervisor        | My Work->My Disclosures->Previous         | My Previous Disclosures       |
@@ -1286,3 +1275,72 @@ Feature: 7 Open each item from menu
       | AML Investigator      | Back Office->Subjects->Customers          | Search for Customers          |
       | AML Investigator      | Back Office->Subjects->Associated Parties | Search for Associated Parties |
       | AML Investigator      | Back Office->Subjects->Counterparties     | Search for Counterparties     |
+
+    @EBE000320-3537
+    Examples:
+      | User Role                  | Page                  | Tab                           |
+      | AML Investigator Role      | Back Office->Subjects | Search for Customers          |
+      | AML Investigator Role      | Back Office->Subjects | Search for Associated Parties |
+      | AML Supervisor Role        | Back Office->Subjects | Search for Customers          |
+      | AML Supervisor Role        | Back Office->Subjects | Search for Associated Parties |
+      | AML Quality Assurance Role | Back Office->Subjects | Search for Customers          |
+      | AML Quality Assurance Role | Back Office->Subjects | Search for Associated Parties |
+      | AML Read-Only Role         | Back Office->Subjects | Search for Customers          |
+      | AML Read-Only Role         | Back Office->Subjects | Search for Associated Parties |
+      | Group CRO Role             | Back Office->Subjects | Search for Customers          |
+      | Group CRO Role             | Back Office->Subjects | Search for Associated Parties |
+
+    @EBE000320-3488
+    Examples:
+      | User Role                          | Page                  | Tab                           |
+      | AML Investigator Nordea Bank Group | Back Office->Subjects | Search for Customers          |
+      | AML Investigator Nordea Bank Group | Back Office->Subjects | Search for Associated Parties |
+
+    @EBE000320-3478
+    Examples:
+      | User Role             | Page                  | Tab                           |
+      | AML Supervisors Group | Back Office->Subjects | Search for Customers          |
+      | AML Supervisors Group | Back Office->Subjects | Search for Associated Parties |
+
+    @EBE000320-3411
+    Examples:
+      | User Role              | Page                  | Tab                           |
+      | MLRO Nordea Bank Group | Back Office->Subjects | Search for Customers          |
+      | MLRO Nordea Bank Group | Back Office->Subjects | Search for Associated Parties |
+
+  @ignore
+    @7-5
+    @P3
+    @Negative
+    @Functional
+  Scenario Outline: 7-5 Open <Page> item from menu and verify that <Tab> tab is not visible
+    When I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "<Page>"
+    Then I assert that the page does not contain "<Tab>" tab
+    And I am on Main Menu
+    And I log out
+
+    @EBE000320-3537
+    Examples:
+      | User Role                  | Page                  | Tab                       |
+      | AML Investigator Role      | Back Office->Subjects | Search for Counterparties |
+      | AML Supervisor Role        | Back Office->Subjects | Search for Counterparties |
+      | AML Quality Assurance Role | Back Office->Subjects | Search for Counterparties |
+      | AML Read-Only Role         | Back Office->Subjects | Search for Counterparties |
+      | Group CRO Role             | Back Office->Subjects | Search for Counterparties |
+
+    @EBE000320-3488
+    Examples:
+      | User Role                          | Page                  | Tab                       |
+      | AML Investigator Nordea Bank Group | Back Office->Subjects | Search for Counterparties |
+
+    @EBE000320-3478
+    Examples:
+      | User Role             | Page                  | Tab                       |
+      | AML Supervisors Group | Back Office->Subjects | Search for Counterparties |
+
+    @EBE000320-3411
+    Examples:
+      | User Role              | Page                  | Tab                       |
+      | MLRO Nordea Bank Group | Back Office->Subjects | Search for Counterparties |

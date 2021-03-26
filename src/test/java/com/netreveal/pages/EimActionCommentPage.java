@@ -6,32 +6,32 @@ import org.openqa.selenium.support.FindBy;
 
 public class EimActionCommentPage extends CommonNetRevealPage<EimActionCommentPage> {
 
-    @FindBy(xpath = "//label[contains(text(),'Stay on this alert')]")
-    private WebElement stayOnThisAlertLabel;
-
-    @FindBy(xpath = "//label[contains(text(),'Get next alert')]")
-    private WebElement getNextAlertLabel;
+    @FindBy(xpath = "//textarea[contains(@id,'Comment')]")
+    private WebElement commentField;
 
     @FindBy(xpath = "//label[contains(text(),\"Don't Send Email\")]")
     private WebElement dontSendEmailLabel;
 
+    @FindBy(xpath = "//label[contains(text(),'Get next alert')]")
+    private WebElement getNextAlertLabel;
+
     @FindBy(xpath = "//label[contains(text(),'Go to case details')]")
     private WebElement goToCaseDetails;
-
-    @FindBy(xpath = "//label[contains(text(),'Request Adding to CPL')]")
-    private WebElement requestAddingTtoCplLabel;
-
-    @FindBy(xpath = "//textarea[contains(@id,'Comment')]")
-    private WebElement commentField;
-
-    @FindBy(xpath = "//span[contains(text(),'Save')][not(contains(@class,'pair'))]")
-    private WebElement saveButton;
 
     @FindBy(xpath = "//select[contains(@name,'REASON')]")
     private WebElement reasonDropdown;
 
     @FindBy(xpath = "//input[@type='checkbox'][contains(@id,'AddToCPL')]")
     private WebElement requestAddingToCplCheckBox;
+
+    @FindBy(xpath = "//label[contains(text(),'Request Adding to CPL')]")
+    private WebElement requestAddingTtoCplLabel;
+
+    @FindBy(xpath = "//span[contains(text(),'Save')][not(contains(@class,'pair'))]")
+    private WebElement saveButton;
+
+    @FindBy(xpath = "//label[contains(text(),'Stay on this alert')]")
+    private WebElement stayOnThisAlertLabel;
 
     public static EimActionCommentPage initEimActionCommentPage() {
         return new EimActionCommentPage().get();
@@ -68,23 +68,27 @@ public class EimActionCommentPage extends CommonNetRevealPage<EimActionCommentPa
     }
 
     public void addCommentAndSave(String comment) {
+        waits.waitForElementVisibility(commentField);
         fillInCommentField(comment);
         clickSaveButton();
     }
 
     public void addCommentAndStayOnAlert(String comment) {
+        waits.waitForElementVisibility(commentField);
         fillInCommentField(comment);
         selectStayOnThisAlertLabel();
         clickSaveButton();
     }
 
     public void addCommentAndDontSendEmail(String comment) {
+        waits.waitForElementVisibility(commentField);
         fillInCommentField(comment);
         selectDontSendEmailLabel();
         clickSaveButton();
     }
 
     public void stayOnAlertAndDontSendEmail() {
+        waits.waitForElementVisibility(commentField);
         fillInCommentField("AutoTest");
         selectStayOnThisAlertLabel();
         selectDontSendEmailLabel();
@@ -97,6 +101,18 @@ public class EimActionCommentPage extends CommonNetRevealPage<EimActionCommentPa
     }
 
     public void selectReason(String reason) {
+        waits.waitForElementVisibility(reasonDropdown);
         utils.selectElementByVisibleText(reasonDropdown, reason);
+    }
+
+    public void addCommentWithSaveAction(String comment, String saveAction) {
+        waits.waitForElementToBeClickable(commentField);
+        fillInCommentField(comment);
+        selectSaveAction(saveAction);
+        clickSaveButton();
+    }
+
+    private void selectSaveAction(String saveAction) {
+        driver.findElement(By.xpath("//label[text()='" + saveAction + "']/preceding-sibling::node()[1]")).click();
     }
 }

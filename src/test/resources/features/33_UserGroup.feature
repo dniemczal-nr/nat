@@ -1,15 +1,14 @@
 #mvn clean verify -Dtags="@33" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.23
 
-
 @33
+@NetReveal
 @Groups
 @BasePlat
-Feature: 33 Users Groups
+
+Feature: 33 User Group
 
   Background:
     Given I open NetReveal Environment
-    When I log into NetReveal as "admin"
-    And I am on Main Menu
 
   @33-1
   @ignore
@@ -22,7 +21,9 @@ Feature: 33 Users Groups
   @Functional
   @P2
   Scenario: Create a group and add members to it
-    When I open menu item: "Administration->Authentication->Create Group"
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Administration->Authentication->Create Group"
     And I create a new user group with following data:
       | field       | value                |
       | Name        | Test User Group 33-1 |
@@ -39,12 +40,13 @@ Feature: 33 Users Groups
   @Groups
   @Negative
   @Functional
-  @NetReveal
   @Sepa
   @P2
   @EBE000320-2387
   Scenario: 33-2 Verify that the SEPA related group is no longer available
-    When I open menu item: "Administration->Authentication->Groups"
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Administration->Authentication->Groups"
     Then I assert that the following groups are not present in the Groups table on Group screen:
       | L1 TSS Investigator EE          |
       | L1 TSS Supervisor EE            |
@@ -79,3 +81,63 @@ Feature: 33 Users Groups
       | L3 TSS Investigator NO          |
     And I am on Main Menu
     And I log out
+
+  @33-3
+  @ignore
+  @P2
+  @Functional
+  @Positive
+  @Permissions
+  @Administration
+  @Authentication
+  @CreateGroup
+  Scenario Outline: 33-3 Verify that "<User>" can create a group through the "Create Group" menu option
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Administration->Authentication->Create Group"
+    And I create a new user group with following data:
+      | field       | value         |
+      | Name        | <Name>        |
+      | Description | <Description> |
+    Then I assert that I do not see any error or warning message
+    And I assert that the title of the page contains: "Group Details"
+    And I am on Main Menu
+    And I log out
+
+  @EBE000320-3715
+    Examples:
+      | User                         | Name              | Description |
+      | WLM User Administrator group | Create Group Test | Test        |
+
+  @33-4
+  @ignore
+  @P3
+  @Functional
+  @Negative
+  @Administration
+  @Authentication
+  @GroupUnavailable
+  Scenario Outline: 33-4 Verify that the "<Group>" group is not present in the Groups table on the Groups screen
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Administration->Authentication->Groups"
+    Then I assert that the following groups are not present in the Groups table on Group screen:
+      | <Group> |
+    And I am on Main Menu
+    And I log out
+
+    @EBE000320-3738
+    Examples:
+      | Group                 |
+      | MLRO - Nordea Bank CN |
+      | MLRO - Nordea Bank DE |
+      | MLRO - Nordea Bank DK |
+      | MLRO - Nordea Bank EE |
+      | MLRO - Nordea Bank FI |
+      | MLRO - Nordea Bank GB |
+      | MLRO - Nordea Bank LU |
+      | MLRO - Nordea Bank NO |
+      | MLRO - Nordea Bank PL |
+      | MLRO - Nordea Bank SE |
+      | MLRO - Nordea Bank SG |
+      | AML Supervisors Group |

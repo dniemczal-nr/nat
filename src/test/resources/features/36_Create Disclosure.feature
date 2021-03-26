@@ -15,6 +15,7 @@ Feature: 36 Create Disclosure
 
   @36-1
   @EBE000320-1218
+  @EBE000320-3402Regression
   @EBE000320-1899
   @Positive
   @Disclosures
@@ -43,6 +44,7 @@ Feature: 36 Create Disclosure
 
   @36-2
   @EBE000320-1218
+  @EBE000320-3402Regression
   @EBE000320-1915
   @Negative
   @Disclosures
@@ -66,13 +68,14 @@ Feature: 36 Create Disclosure
       | field                     | value          |
       | Script                    | Case Narrative |
       | Explanation / Description |                |
-    Then I assert that I see error message "Explanation / Description is Mandatory"
+    Then I assert that I see error message "Explanation / Description is mandatory"
     And I cancel creation of disclosure on Create Disclosure screen
     And I am on Main Menu
     And I log out
 
   @36-3
   @EBE000320-1218
+  @EBE000320-3402Regression
   @Negative
   @Disclosures
   @CreationConditions
@@ -92,13 +95,14 @@ Feature: 36 Create Disclosure
     When In Key Actions section I click on "Create Disclosure" button on Case Details screen
     And I click on link with text: "Continue"
     And I create disclosure with "39205" characters on Create Disclosure screen
-    Then I assert that I see error message "CBP-13124 - Database workflow action [NORD_UpdateCaseNarrative] failed"
+    Then I assert that I see error message "Explanation / Description exceeds maximum length of 39,204"
     And I cancel creation of disclosure on Create Disclosure screen
     And I am on Main Menu
     And I log out
 
   @36-4
   @EBE000320-1218
+  @EBE000320-3402Regression
   @Positive
   @Disclosures
   @DisclosureScreens
@@ -129,6 +133,7 @@ Feature: 36 Create Disclosure
 
   @36-5
   @EBE000320-1218
+  @EBE000320-3402Regression
   @EBE000320-1899
   @Positive
   @Disclosures

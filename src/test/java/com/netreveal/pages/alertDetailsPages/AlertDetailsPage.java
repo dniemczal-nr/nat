@@ -46,6 +46,18 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
             "//div[contains(@id, 'AttachedFiles')]/parent::div//following-sibling::div[text() = 'no rows found']")
     private WebElement emailAttachmentsNotFound;
 
+    @FindBy(xpath = "//table[contains(@id,'AMLNORD')][contains(@id,'1')]")
+    private WebElement historicalAmlAlertsTable;
+
+    @FindBy(xpath = "(//td[contains(@class,'HIST_ALERT')]/a[text()])[1]")
+    private WebElement firstAlertIdValueInHistoricalAmlAlertsTable;
+
+    @FindBy(xpath = "(//td[contains(@class,'HIST_CASE_ID')]/a[text()])[1]")
+    private WebElement firstCaseIdValueInHistoricalAmlAlertsTable;
+
+    @FindBy(xpath = "(//td[contains(@class,'HIST_CASE_NAME')]/a[text()])[1]")
+    private WebElement firstCaseNameValueInHistoricalAmlAlertsTable;
+
     /**
      *
      */
@@ -99,6 +111,8 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
 
     public abstract String getAssignedToValue();
 
+    public abstract String getOutcome(int rowNumber);
+
     public abstract int getNumberOfMatches();
 
     public abstract void maximizeSection(String section);
@@ -143,6 +157,7 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
 
     public void clickKeyActionButton(String buttonText) {
         waits.waitForElementVisibility(topKeyActionsSection);
+        utils.waitForTableProcessingToFinish();
         WebElement keyActionsSection = getKeyActionsSection();
         if (utils.isElementPresent(By.xpath("//div[@class='collapsibleButtons full']"))) {
             utils.moveToElement(keyActionsSection.findElement(By.xpath(
@@ -181,6 +196,13 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
         waits.waitForElementToBeClickableAndClick(tab);
         tab = driver.findElement(By.partialLinkText((tabName)));
         utils.maximiseParentSection(tab);
+        utils.waitForTableProcessingToFinish();
+    }
+
+    public void openTabWithoutMaximizing(String tabName) {
+        WebElement tab = driver.findElement(By.partialLinkText(tabName));
+        waits.waitForElementToBeClickableAndClick(tab);
+        tab = driver.findElement(By.partialLinkText((tabName)));
         utils.waitForTableProcessingToFinish();
     }
 
@@ -237,5 +259,54 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
         utils.waitForTableProcessingToFinish();
         By xpath = By.xpath("//td[contains(@class, 'AttachedFiles')]/a");
         return driver.findElements(xpath).stream().map(WebElement::getText).collect(Collectors.toList());
+    }
+
+    public List<String> getColumnNamesFromHistoricalAmlAlertsTable() {
+        utils.waitForTableProcessingToFinish();
+        waits.waitForElementVisibility(historicalAmlAlertsTable);
+        return historicalAmlAlertsTable.findElements(By.xpath(".//tr/th/div")).stream().map(WebElement::getText)
+                .collect(Collectors.toList());
+    }
+
+    public void clickOnFirstValueInHistoricalAmlAlertsTable(String value) {
+        utils.waitForTableProcessingToFinish();
+        switch (value) {
+            case "Alert Identifier":
+                waits.waitForElementToBeClickableAndClick(firstAlertIdValueInHistoricalAmlAlertsTable);
+                break;
+            case "Case ID":
+                waits.waitForElementToBeClickableAndClick(firstCaseIdValueInHistoricalAmlAlertsTable);
+                break;
+            case "Case Name":
+                waits.waitForElementToBeClickableAndClick(firstCaseNameValueInHistoricalAmlAlertsTable);
+                break;
+            default:
+                break;
+        }
+    }
+
+    public void storeFirstValueFromHistoricalAmlAlertsTable(String value) {
+        utils.waitForTableProcessingToFinish();
+        switch (value) {
+            case "Alert Identifier":
+                scenarioDataContainer.putValue(alertId, firstAlertIdValueInHistoricalAmlAlertsTable.getText());
+                break;
+            case "Case ID":
+                scenarioDataContainer.putValue(caseId, firstCaseIdValueInHistoricalAmlAlertsTable.getText());
+                break;
+            case "Case Name":
+                scenarioDataContainer.putValue(caseName, firstCaseNameValueInHistoricalAmlAlertsTable.getText());
+                break;
+            default:
+                break;
+        }
+    }
+
+    public List<Map<String, String>> getCommonRowsFromHistoricalAmlAlertsTable(List<Map<String, String>> expected) {
+        waits.waitForElementVisibility(historicalAmlAlertsTable);
+        List<Map<String, String>> matchesTable = utils.getMapsFromTable(
+                historicalAmlAlertsTable.findElement(By.xpath("./tbody")),
+                historicalAmlAlertsTable.findElement(By.xpath("./thead/tr[contains(@role,'row')]")));
+        return utils.getCommonRowsFromTwoMapLists(matchesTable, expected);
     }
 }

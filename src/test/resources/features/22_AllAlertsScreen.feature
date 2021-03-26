@@ -19,26 +19,28 @@ Feature: 22 All Alerts Screen
   @Screens
   @Workflows
   @TssLevel1
-  @WorkflowLevel1
+  @TssLevel2
+  @TssLevel3
   @Visibility
   @Negative
   @MassActionLinkAlertToNewCase
   @MassActionLinkAlertToExistingCase
   @MassActionLinkAlertToTheCurrentCase
+  @MassActionSendEmail
   @AllAlertsScreenWLM
   @AllAlertsScreenGeneric
-  Scenario Outline: 22-1 Verify that logged user with <User Role> role cannot perform <Action> mass action on alerts on <View>
+  Scenario Outline: 22-1 Verify that logged user with <User Role> role cannot perform <Action> mass action on alerts on <View> view
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "<View>"
-    Then I assert that I don't see "<Actions>" button in Matching Alerts section on All Alerts screen
+    Then I assert that I don't see "<Action>" button in Matching Alerts section on All Alerts screen
     And I am on Main Menu
     And I log out
 
 #  @EBE000320-625
 #    Examples:
-#      | User Role             | Actions                  | View |
+#      | User Role             | Action                   | View |
 #      | WLM Real-Time L1 Investigator (4-eyes ON)     | Link to a new Case       | Generic            |
 #      | WLM Real-Time L1 Investigator (4-eyes ON)     | Link to a new Case       | Watch List Manager |
 #      | WLM Real-Time L1 Investigator (4-eyes ON)     | Link to an existing Case | Generic            |
@@ -61,7 +63,7 @@ Feature: 22 All Alerts Screen
 #      | WLM Real-Time L1 Investigator 4-eyes Required | Link to the current Case | Watch List Manager |
   @EBE000320-1036
     Examples:
-      | User Role             | Actions                  | View |
+      | User Role             | Action                   | View |
       | AML Read-Only         | Link to a new Case       |      |
       | AML Read-Only         | Link to an existing Case |      |
       | AML Read-Only         | Link to the current Case |      |
@@ -72,27 +74,101 @@ Feature: 22 All Alerts Screen
   @EBE000320-1036
   @EBE000320-1918
     Examples:
-      | User Role      | Actions            | View |
+      | User Role      | Action             | View |
 #      | AML Supervisor | Link to a new Case |      |
-      | Group CRO Role | Link to a new Case |      |
+      | Group CRO      | Link to a new Case |      |
   @EBE000320-1036
   @EBE000320-1919
     Examples:
-      | User Role      | Actions                  | View |
+      | User Role      | Action                   | View |
 #      | AML Supervisor | Link to an existing Case |      |
-      | Group CRO Role | Link to an existing Case |      |
+      | Group CRO      | Link to an existing Case |      |
   @EBE000320-1036
   @EBE000320-1920
     Examples:
-      | User Role      | Actions                  | View |
+      | User Role      | Action                   | View |
 #      | AML Supervisor | Link to the current Case |      |
-      | Group CRO Role | Link to the current Case |      |
+      | Group CRO      | Link to the current Case |      |
   @EBE000320-2288
     Examples:
-      | User Role     | Actions                  | View               |
+      | User Role     | Action                   | View               |
       | CPL Requestor | Link to a new Case       | Watch List Manager |
       | CPL Requestor | Link to an existing Case | Watch List Manager |
       | CPL Requestor | Link to the current Case | Watch List Manager |
+  @EBE000320-3227
+    Examples:
+      | User Role                    | Action     | View                         |
+      | TSS L1 Investigator          | Send Email | Generic                      |
+      | TSS L1 Investigator          | Send Email | Watch List Manager           |
+      | TSS L1 Trainee               | Send Email | Generic                      |
+      | TSS L1 Trainee               | Send Email | Watch List Manager           |
+      | TSS L1 Supervisor            | Send Email | Generic                      |
+      | TSS L1 Supervisor            | Send Email | Watch List Manager           |
+      | TSS L2 Investigator          | Send Email | Generic                      |
+      | TSS L2 Investigator          | Send Email | Watch List Manager           |
+      | TSS L2 Trainee               | Send Email | Generic                      |
+      | TSS L2 Trainee               | Send Email | Watch List Manager           |
+      | TSS L2 Supervisor            | Send Email | Generic                      |
+      | TSS L2 Supervisor            | Send Email | Watch List Manager           |
+      | TSS L3 Sanction Investigator | Send Email | Generic                      |
+      | TSS L3 Sanction Investigator | Send Email | Watch List Manager           |
+      | TSS L3 Sanction Investigator | Send Email | Watch List Manager Sanctions |
+      | TSS L3 Sanction Trainee      | Send Email | Generic                      |
+      | TSS L3 Sanction Trainee      | Send Email | Watch List Manager           |
+      | TSS L3 Sanction Trainee      | Send Email | Watch List Manager Sanctions |
+      | TSS L3 Fraud Investigator    | Send Email | Generic                      |
+      | TSS L3 Fraud Investigator    | Send Email | Watch List Manager           |
+      | TSS L3 Fraud Investigator    | Send Email | Watch List Manager Fraud     |
+      | TSS L3 Fraud Trainee         | Send Email | Generic                      |
+      | TSS L3 Fraud Trainee         | Send Email | Watch List Manager           |
+      | TSS L3 Fraud Trainee         | Send Email | Watch List Manager Fraud     |
+      | TSS L3 Supervisor            | Send Email | Generic                      |
+      | TSS L3 Supervisor            | Send Email | Watch List Manager           |
+  @EBE000320-3260
+    Examples:
+      | User Role                    | Action             | View                         |
+      | TSS L1 Investigator          | Link to a new Case | Generic                      |
+      | TSS L1 Investigator          | Link to a new Case | Watch List Manager           |
+      | TSS L1 Trainee               | Link to a new Case | Generic                      |
+      | TSS L1 Trainee               | Link to a new Case | Watch List Manager           |
+      | TSS L1 Supervisor            | Link to a new Case | Generic                      |
+      | TSS L1 Supervisor            | Link to a new Case | Watch List Manager           |
+      | TSS L2 Investigator          | Link to a new Case | Generic                      |
+      | TSS L2 Investigator          | Link to a new Case | Watch List Manager           |
+      | TSS L2 Trainee               | Link to a new Case | Generic                      |
+      | TSS L2 Trainee               | Link to a new Case | Watch List Manager           |
+      | TSS L2 Supervisor            | Link to a new Case | Generic                      |
+      | TSS L2 Supervisor            | Link to a new Case | Watch List Manager           |
+      | TSS L3 Sanction Investigator | Link to a new Case | Generic                      |
+      | TSS L3 Sanction Investigator | Link to a new Case | Watch List Manager           |
+      | TSS L3 Sanction Investigator | Link to a new Case | Watch List Manager Sanctions |
+      | TSS L3 Sanction Trainee      | Link to a new Case | Generic                      |
+      | TSS L3 Sanction Trainee      | Link to a new Case | Watch List Manager           |
+      | TSS L3 Sanction Trainee      | Link to a new Case | Watch List Manager Sanctions |
+      | TSS L3 Fraud Investigator    | Link to a new Case | Generic                      |
+      | TSS L3 Fraud Investigator    | Link to a new Case | Watch List Manager           |
+      | TSS L3 Fraud Investigator    | Link to a new Case | Watch List Manager Fraud     |
+      | TSS L3 Fraud Trainee         | Link to a new Case | Generic                      |
+      | TSS L3 Fraud Trainee         | Link to a new Case | Watch List Manager           |
+      | TSS L3 Fraud Trainee         | Link to a new Case | Watch List Manager Fraud     |
+      | TSS L3 Supervisor            | Link to a new Case | Generic                      |
+      | TSS L3 Supervisor            | Link to a new Case | Watch List Manager           |
+  @P3
+  @EBE000320-3409
+    Examples:
+      | User Role                              | Action             | View    |
+      | AML Supervisor Nordea Bank CN group    | Link to a new Case | Generic |
+      | AML Supervisor Nordea Bank DE group    | Link to a new Case | Generic |
+      | AML Supervisor Nordea Bank DK group    | Link to a new Case | Generic |
+      | AML Supervisor Nordea Bank FCIIA group | Link to a new Case | Generic |
+      | AML Supervisor Nordea Bank FI group    | Link to a new Case | Generic |
+      | AML Supervisor Nordea Bank GB group    | Link to a new Case | Generic |
+      | AML Supervisor Nordea Bank LU group    | Link to a new Case | Generic |
+      | AML Supervisor Nordea Bank NO group    | Link to a new Case | Generic |
+      | AML Supervisor Nordea Bank PL group    | Link to a new Case | Generic |
+      | AML Supervisor Nordea Bank SE group    | Link to a new Case | Generic |
+      | AML Supervisor Nordea Bank SG group    | Link to a new Case | Generic |
+      | MLRO group                             | Link to a new Case | Generic |
 
   @ignore
   @22-2
@@ -139,10 +215,10 @@ Feature: 22 All Alerts Screen
   @EBE000320-1036
   @EBE000320-1922
     Examples:
-      | User Role      | Status    | View | Type/Sub-Type |
-      | Group CRO Role | New       |      | AML           |
-      | Group CRO Role | Triage    |      | AML           |
-      | Group CRO Role | Escalated |      | AML           |
+      | User Role | Status    | View | Type/Sub-Type |
+      | Group CRO | New       |      | AML           |
+      | Group CRO | Triage    |      | AML           |
+      | Group CRO | Escalated |      | AML           |
   @EBE000320-2288
     Examples:
       | User Role     | Status     | View               | Type/Sub-Type |
@@ -263,10 +339,10 @@ Feature: 22 All Alerts Screen
   @EBE000320-1036
   @EBE000320-1922
     Examples:
-      | User Role      | Status Before | View | Status After | Type/Sub-Type | Source |
-      | Group CRO Role | New           |      | Triage       | AML           |        |
-      | Group CRO Role | Triage        |      | Triage       | AML           |        |
-      | Group CRO Role | Escalated     |      | Escalated    | AML           |        |
+      | User Role | Status Before | View | Status After | Type/Sub-Type | Source |
+      | Group CRO | New           |      | Triage       | AML           |        |
+      | Group CRO | Triage        |      | Triage       | AML           |        |
+      | Group CRO | Escalated     |      | Escalated    | AML           |        |
   @EBE000320-1630
     Examples:
       | User Role         | Status Before | View               | Status After | Type/Sub-Type          | Source |
@@ -558,12 +634,12 @@ Feature: 22 All Alerts Screen
   @EBE000320-625
     Examples:
       | User Role                                     | Actions           | View               |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     | Add Note          | Generic            |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Add Note          | Generic            |
-      | WLM Real-Time L1 Investigator 4-eyes Required | Add Note          | Generic            |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     | Add Note          | Watch List Manager |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Add Note          | Watch List Manager |
-      | WLM Real-Time L1 Investigator 4-eyes Required | Add Note          | Watch List Manager |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Attach new Note   | Generic            |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Attach new Note   | Generic            |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Attach new Note   | Generic            |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Attach new Note   | Watch List Manager |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Attach new Note   | Watch List Manager |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Attach new Note   | Watch List Manager |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | Send Email        | Generic            |
       | WLM Real-Time L1 Investigator (4-eyes OFF)    | Send Email        | Generic            |
       | WLM Real-Time L1 Investigator 4-eyes Required | Send Email        | Generic            |
@@ -824,6 +900,11 @@ Feature: 22 All Alerts Screen
       | TSS L3 Fraud Trainee DK group                 | Filtering Transactions |
       | TSS L3 Sanction Trainee DK group              | Filtering Transactions |
 
+  @EBE000320-3897
+    Examples:
+      | User       | Options                                                     |
+      | MLRO group | AML, AML - Correspondent Banking, AML - Suspicious Activity |
+
   @ignore
   @22-22
   @Screens
@@ -887,22 +968,22 @@ Feature: 22 All Alerts Screen
 
   @EBE000320-1652
     Examples:
-      | User                                          | Options                                                      |
-      | TSS L1 Investigator DK group                  | Nordea Bank Denmark,Shared                                   |
-      | TSS L1 Trainee DK group                       | Nordea Bank Denmark,Shared                                   |
-      | TSS L2 Investigator DK group                  | Nordea Bank Denmark,Shared                                   |
-      | TSS L2 Trainee DK group                       | Nordea Bank Denmark,Shared                                   |
-      | Sanctions Response Unit Investigator DK group | Nordea Bank Denmark,Shared                                   |
-      | Fraud Response Unit Investigator DK group     | Nordea Bank Denmark,Shared                                   |
+      | User                                          | Options                    |
+      | TSS L1 Investigator DK group                  | Nordea Bank Denmark,Shared |
+      | TSS L1 Trainee DK group                       | Nordea Bank Denmark,Shared |
+      | TSS L2 Investigator DK group                  | Nordea Bank Denmark,Shared |
+      | TSS L2 Trainee DK group                       | Nordea Bank Denmark,Shared |
+      | Sanctions Response Unit Investigator DK group | Nordea Bank Denmark,Shared |
+      | Fraud Response Unit Investigator DK group     | Nordea Bank Denmark,Shared |
 
   @EBE000320-1652
   @EBE000320-1620
     Examples:
-      | User                                          | Options                                                      |
-      | TSS L3 Sanction Trainee DK group              | Nordea Bank Denmark,Shared                                   |
-      | TSS L3 Fraud Trainee DK group                 | Nordea Bank Denmark,Shared                                   |
-      | International Units Investigator GB group     | Nordea Bank London,Nordea Bank London - Wholesale,Shared     |
-      | International Units Investigator CN group     | Nordea Bank Shanghai,Nordea Bank Shanghai - Wholesale,Shared |
+      | User                                      | Options                                                      |
+      | TSS L3 Sanction Trainee DK group          | Nordea Bank Denmark,Shared                                   |
+      | TSS L3 Fraud Trainee DK group             | Nordea Bank Denmark,Shared                                   |
+      | International Units Investigator GB group | Nordea Bank London,Nordea Bank London - Wholesale,Shared     |
+      | International Units Investigator CN group | Nordea Bank Shanghai,Nordea Bank Shanghai - Wholesale,Shared |
 
   @EBE000320-1620
     Examples:
@@ -927,8 +1008,8 @@ Feature: 22 All Alerts Screen
   @Functional
   @NetReveal
   @P2
-  Scenario Outline: 22-24 Verify that All Alerts <View> view displays only active L3 alerts with a match against <Check> checks
-    When I log into NetReveal as "admin"
+  Scenario Outline: 22-24 Verify that All Alerts <View> view displays only active L3 alerts with a match against <Reason> check reason
+    When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "<View>"
@@ -937,18 +1018,24 @@ Feature: 22 All Alerts Screen
       | field                  | value      |
       | Created Between (From) | 01/01/2000 |
       | Data Source            | SWIFT_MX   |
-      | Type/Sub-Type          | WLM        |
-    Then I assert that there are only "<Level>" alerts with "<Check>" Detection Check displayed in Matching Alerts section on All Alerts screen
+      | Message ID             | <Msg Id>   |
+    Then I assert that there are only "<Level>" alerts in Matching Alerts section on All Alerts screen
+    And I assert that there are only alerts with "<Reason>" check reason in Matching Alerts section on All Alerts screen
     When I open the first not locked alert from the search results list on All Alerts screen
     Then I assert that the title of the page contains: "EIM: Alert:"
     And I am on Main Menu
     And I log out
 
   @EBE000320-1628
+  @EBE000320-3015Regression
     Examples:
-      | View                         | Level | Check     |
-      | Watch List Manager Sanctions | L3    | sanctions |
-      | Watch List Manager Fraud     | L3    | fraud     |
+      | User Role                    | View                         | Level | Reason | Msg Id |
+      | qa_l3_sanctions_investigator | Watch List Manager Sanctions | L3    | sanc   |        |
+      | qa_l3_fraud_investigator     | Watch List Manager Fraud     | L3    | fraud  |        |
+  @EBE000320-3015
+    Examples:
+      | User Role                    | View                         | Level | Reason | Msg Id                   |
+      | qa_l3_sanctions_investigator | Watch List Manager Sanctions | L3    | sanc   | 3014_3015_loc_matches_dk |
 
   @ignore
   @22-25
@@ -962,7 +1049,7 @@ Feature: 22 All Alerts Screen
   @NetReveal
   @P2
   Scenario Outline: 22-25 Verify that All Alerts <View> view displays active <Status> alerts with a match against <Check> checks
-    When I log into NetReveal as "admin"
+    When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "<View>"
@@ -979,34 +1066,34 @@ Feature: 22 All Alerts Screen
 
   @EBE000320-1628
     Examples:
-      | Status                  | Check     | View                         |
-      | L3 Awaiting Advice      | Sanctions | Watch List Manager Sanctions |
-      | L3 Advice Received      | Sanctions | Watch List Manager Sanctions |
-      | L3 Awaiting Information | Sanctions | Watch List Manager Sanctions |
-      | L3 Information Received | Sanctions | Watch List Manager Sanctions |
-      | L3 Pending              | Sanctions | Watch List Manager Sanctions |
-      | L3 Review Requested     | Sanctions | Watch List Manager Sanctions |
+      | User Role                    | Status                  | Check     | View                         |
+      | qa_l3_sanctions_investigator | L3 Awaiting Advice      | Sanctions | Watch List Manager Sanctions |
+      | qa_l3_sanctions_investigator | L3 Advice Received      | Sanctions | Watch List Manager Sanctions |
+      | qa_l3_sanctions_investigator | L3 Awaiting Information | Sanctions | Watch List Manager Sanctions |
+      | qa_l3_sanctions_investigator | L3 Information Received | Sanctions | Watch List Manager Sanctions |
+      | qa_l3_sanctions_investigator | L3 Pending              | Sanctions | Watch List Manager Sanctions |
+      | qa_l3_sanctions_investigator | L3 Review Requested     | Sanctions | Watch List Manager Sanctions |
 
-      | L3 Awaiting Advice      | Fraud     | Watch List Manager Fraud     |
-      | L3 Advice Received      | Fraud     | Watch List Manager Fraud     |
-      | L3 Awaiting Information | Fraud     | Watch List Manager Fraud     |
-      | L3 Information Received | Fraud     | Watch List Manager Fraud     |
-      | L3 Pending              | Fraud     | Watch List Manager Fraud     |
-      | L3 Review Requested     | Fraud     | Watch List Manager Fraud     |
+      | qa_l3_fraud_investigator     | L3 Awaiting Advice      | Fraud     | Watch List Manager Fraud     |
+      | qa_l3_fraud_investigator     | L3 Advice Received      | Fraud     | Watch List Manager Fraud     |
+      | qa_l3_fraud_investigator     | L3 Awaiting Information | Fraud     | Watch List Manager Fraud     |
+      | qa_l3_fraud_investigator     | L3 Information Received | Fraud     | Watch List Manager Fraud     |
+      | qa_l3_fraud_investigator     | L3 Pending              | Fraud     | Watch List Manager Fraud     |
+      | qa_l3_fraud_investigator     | L3 Review Requested     | Fraud     | Watch List Manager Fraud     |
 
-      | L3 Awaiting Advice      | Sanctions | Watch List Manager           |
-      | L3 Advice Received      | Sanctions | Watch List Manager           |
-      | L3 Awaiting Information | Sanctions | Watch List Manager           |
-      | L3 Information Received | Sanctions | Watch List Manager           |
-      | L3 Pending              | Sanctions | Watch List Manager           |
-      | L3 Review Requested     | Sanctions | Watch List Manager           |
+      | qa_l3_sanctions_investigator | L3 Awaiting Advice      | Sanctions | Watch List Manager           |
+      | qa_l3_sanctions_investigator | L3 Advice Received      | Sanctions | Watch List Manager           |
+      | qa_l3_sanctions_investigator | L3 Awaiting Information | Sanctions | Watch List Manager           |
+      | qa_l3_sanctions_investigator | L3 Information Received | Sanctions | Watch List Manager           |
+      | qa_l3_sanctions_investigator | L3 Pending              | Sanctions | Watch List Manager           |
+      | qa_l3_sanctions_investigator | L3 Review Requested     | Sanctions | Watch List Manager           |
 
-      | L3 Awaiting Advice      | Fraud     | Watch List Manager           |
-      | L3 Advice Received      | Fraud     | Watch List Manager           |
-      | L3 Awaiting Information | Fraud     | Watch List Manager           |
-      | L3 Information Received | Fraud     | Watch List Manager           |
-      | L3 Pending              | Fraud     | Watch List Manager           |
-      | L3 Review Requested     | Fraud     | Watch List Manager           |
+      | qa_l3_fraud_investigator     | L3 Awaiting Advice      | Fraud     | Watch List Manager           |
+      | qa_l3_fraud_investigator     | L3 Advice Received      | Fraud     | Watch List Manager           |
+      | qa_l3_fraud_investigator     | L3 Awaiting Information | Fraud     | Watch List Manager           |
+      | qa_l3_fraud_investigator     | L3 Information Received | Fraud     | Watch List Manager           |
+      | qa_l3_fraud_investigator     | L3 Pending              | Fraud     | Watch List Manager           |
+      | qa_l3_fraud_investigator     | L3 Review Requested     | Fraud     | Watch List Manager           |
 
   @ignore
   @22-26
@@ -1021,7 +1108,7 @@ Feature: 22 All Alerts Screen
   @NetReveal
   @P2
   Scenario Outline: 22-26 Verify that All Alerts <View> view does not display inactive alerts
-    When I log into NetReveal as "admin"
+    When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "<View>"
@@ -1034,10 +1121,11 @@ Feature: 22 All Alerts Screen
     And I log out
 
   @EBE000320-1628
+  @EBE000320-3015Regression
     Examples:
-      | View                         |
-      | Watch List Manager Sanctions |
-      | Watch List Manager Fraud     |
+      | User Role                    | View                         |
+      | qa_l3_sanctions_investigator | Watch List Manager Sanctions |
+      | qa_l3_fraud_investigator     | Watch List Manager Fraud     |
 
   @ignore
   @22-27
@@ -1712,35 +1800,157 @@ Feature: 22 All Alerts Screen
 
   @EBE000320-2682Regression
     Examples:
-      | User 1 Role                | User 2 Name                    | Organization Unit  | Status     | Type                   | Alert Source | Message ID             |
-      | tss l3 supervisor no group | qa_wf l3_sanction_trainee      | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Sanc-match-NO-1-PZ |
-      | tss l3 supervisor no group | qa_wf l3_sanction_investigator | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Sanc-match-NO-2-PZ |
-      | tss l3 supervisor no group | qa_wf l3_fraud_trainee         | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Fraud-match-NO-1-PZ    |
-      | tss l3 supervisor no group | qa_wf l3_fraud_investigator    | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Fraud-match-NO-2-PZ    |
+      | User 1 Role                | User 2 Name                    | Organization Unit  | Status     | Type                   | Alert Source | Message ID          |
+      | tss l3 supervisor no group | qa_wf l3_sanction_trainee      | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Sanc-match-NO-1-PZ  |
+      | tss l3 supervisor no group | qa_wf l3_sanction_investigator | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Sanc-match-NO-2-PZ  |
+      | tss l3 supervisor no group | qa_wf l3_fraud_trainee         | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Fraud-match-NO-1-PZ |
+      | tss l3 supervisor no group | qa_wf l3_fraud_investigator    | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Fraud-match-NO-2-PZ |
 
-      | tss l3 supervisor no group | qa_wf l3_sanction_trainee      | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Mixed-match-NO-1-PZ    |
-      | tss l3 supervisor no group | qa_wf l3_sanction_trainee      | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Mixed-match-NO-1-PZ    |
-      | tss l3 supervisor no group | qa_wf l3_sanction_investigator | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Mixed-match-NO-2-PZ    |
-      | tss l3 supervisor no group | qa_wf l3_sanction_investigator | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Mixed-match-NO-2-PZ    |
-      | tss l3 supervisor no group | qa_wf l3_fraud_trainee         | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Mixed-match-NO-3-PZ    |
-      | tss l3 supervisor no group | qa_wf l3_fraud_trainee         | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Mixed-match-NO-3-PZ    |
-      | tss l3 supervisor no group | qa_wf l3_fraud_investigator    | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Mixed-match-NO-4-PZ    |
-      | tss l3 supervisor no group | qa_wf l3_fraud_investigator    | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Mixed-match-NO-4-PZ    |
+      | tss l3 supervisor no group | qa_wf l3_sanction_trainee      | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Mixed-match-NO-1-PZ |
+      | tss l3 supervisor no group | qa_wf l3_sanction_trainee      | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Mixed-match-NO-1-PZ |
+      | tss l3 supervisor no group | qa_wf l3_sanction_investigator | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Mixed-match-NO-2-PZ |
+      | tss l3 supervisor no group | qa_wf l3_sanction_investigator | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Mixed-match-NO-2-PZ |
+      | tss l3 supervisor no group | qa_wf l3_fraud_trainee         | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Mixed-match-NO-3-PZ |
+      | tss l3 supervisor no group | qa_wf l3_fraud_trainee         | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Mixed-match-NO-3-PZ |
+      | tss l3 supervisor no group | qa_wf l3_fraud_investigator    | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Mixed-match-NO-4-PZ |
+      | tss l3 supervisor no group | qa_wf l3_fraud_investigator    | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Mixed-match-NO-4-PZ |
 
   @EBE000320-2682
     Examples:
-      | User 1 Role                           | User 2 Name                    | Organization Unit  | Status     | Type                   | Alert Source | Message ID             |
-      | TSS L3 Sanction Investigator no group | qa_wf l3_sanction_trainee      | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Sanc-match-NO-2-PZ |
-      | TSS L3 Sanction Trainee no group      | qa_wf l3_sanction_investigator | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Sanc-match-NO-1-PZ |
-      | TSS L3 Fraud Investigator no group    | qa_wf l3_fraud_trainee         | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Fraud-match-NO-2-PZ    |
-      | TSS L3 Fraud Trainee no group         | qa_wf l3_fraud_investigator    | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Fraud-match-NO-1-PZ    |
+      | User 1 Role                           | User 2 Name                    | Organization Unit  | Status     | Type                   | Alert Source | Message ID          |
+      | TSS L3 Sanction Investigator no group | qa_wf l3_sanction_trainee      | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Sanc-match-NO-2-PZ  |
+      | TSS L3 Sanction Trainee no group      | qa_wf l3_sanction_investigator | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Sanc-match-NO-1-PZ  |
+      | TSS L3 Fraud Investigator no group    | qa_wf l3_fraud_trainee         | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Fraud-match-NO-2-PZ |
+      | TSS L3 Fraud Trainee no group         | qa_wf l3_fraud_investigator    | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Fraud-match-NO-1-PZ |
 
-      | TSS L3 Sanction Investigator no group | qa_wf l3_fraud_investigator    | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Mixed-match-NO-2-PZ    |
-      | TSS L3 Sanction Investigator no group | qa_wf l3_fraud_trainee         | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Mixed-match-NO-2-PZ    |
-      | TSS L3 Sanction Trainee no group      | qa_wf l3_fraud_investigator    | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Mixed-match-NO-1-PZ    |
-      | TSS L3 Sanction Trainee no group      | qa_wf l3_fraud_trainee         | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Mixed-match-NO-1-PZ    |
+      | TSS L3 Sanction Investigator no group | qa_wf l3_fraud_investigator    | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Mixed-match-NO-2-PZ |
+      | TSS L3 Sanction Investigator no group | qa_wf l3_fraud_trainee         | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Mixed-match-NO-2-PZ |
+      | TSS L3 Sanction Trainee no group      | qa_wf l3_fraud_investigator    | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Mixed-match-NO-1-PZ |
+      | TSS L3 Sanction Trainee no group      | qa_wf l3_fraud_trainee         | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Mixed-match-NO-1-PZ |
 
-      | TSS L3 Fraud Investigator no group    | qa_wf l3_sanction_investigator | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Mixed-match-NO-4-PZ    |
-      | TSS L3 Fraud Investigator no group    | qa_wf l3_sanction_trainee      | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Mixed-match-NO-4-PZ    |
-      | TSS L3 Fraud Trainee no group         | qa_wf l3_sanction_investigator | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Mixed-match-NO-3-PZ    |
-      | TSS L3 Fraud Trainee no group         | qa_wf l3_sanction_trainee      | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Mixed-match-NO-3-PZ    |
+      | TSS L3 Fraud Investigator no group    | qa_wf l3_sanction_investigator | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Mixed-match-NO-4-PZ |
+      | TSS L3 Fraud Investigator no group    | qa_wf l3_sanction_trainee      | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Mixed-match-NO-4-PZ |
+      | TSS L3 Fraud Trainee no group         | qa_wf l3_sanction_investigator | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Mixed-match-NO-3-PZ |
+      | TSS L3 Fraud Trainee no group         | qa_wf l3_sanction_trainee      | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Mixed-match-NO-3-PZ |
+
+  @ignore
+  @22-34
+  @P3
+  @Permissions
+  @Screens
+  @Visibility
+  @Positive
+  @TssLevel1
+  @TssLevel2
+  @TssLevel3
+  @MassActionAssign
+  @MassActionCreateNewTask
+  @MassActionAttachNewNote
+  @AllAlertsScreenWLM
+  @AllAlertsScreenGeneric
+  Scenario Outline: 22-34 Verify that a user with the <User Role> role can see the <Action> mass action button on the All Alerts screen (<View> view)
+    When I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "<View>"
+    Then I assert that I see the "<Action>" button in the Matching Alerts section on the All Alerts screen
+    And I am on Main Menu
+    And I log out
+
+  @EBE000320-3260
+    Examples:
+      | User Role                    | Action          | View                         |
+      | TSS L1 Investigator          | Attach new Note | Generic                      |
+      | TSS L1 Investigator          | Attach new Note | Watch List Manager           |
+      | TSS L1 Trainee               | Attach new Note | Generic                      |
+      | TSS L1 Trainee               | Attach new Note | Watch List Manager           |
+      | TSS L2 Investigator          | Attach new Note | Generic                      |
+      | TSS L2 Investigator          | Attach new Note | Watch List Manager           |
+      | TSS L2 Trainee               | Attach new Note | Generic                      |
+      | TSS L2 Trainee               | Attach new Note | Watch List Manager           |
+      | TSS L3 Sanction Investigator | Attach new Note | Generic                      |
+      | TSS L3 Sanction Investigator | Attach new Note | Watch List Manager           |
+      | TSS L3 Sanction Investigator | Attach new Note | Watch List Manager Sanctions |
+      | TSS L3 Sanction Trainee      | Attach new Note | Generic                      |
+      | TSS L3 Sanction Trainee      | Attach new Note | Watch List Manager           |
+      | TSS L3 Sanction Trainee      | Attach new Note | Watch List Manager Sanctions |
+      | TSS L3 Fraud Investigator    | Attach new Note | Generic                      |
+      | TSS L3 Fraud Investigator    | Attach new Note | Watch List Manager           |
+      | TSS L3 Fraud Investigator    | Attach new Note | Watch List Manager Fraud     |
+      | TSS L3 Fraud Trainee         | Attach new Note | Generic                      |
+      | TSS L3 Fraud Trainee         | Attach new Note | Watch List Manager           |
+      | TSS L3 Fraud Trainee         | Attach new Note | Watch List Manager Fraud     |
+
+      | TSS L2 Investigator          | Create new Task | Generic                      |
+      | TSS L2 Investigator          | Create new Task | Watch List Manager           |
+      | TSS L2 Trainee               | Create new Task | Generic                      |
+      | TSS L2 Trainee               | Create new Task | Watch List Manager           |
+      | TSS L2 Supervisor            | Create new Task | Generic                      |
+      | TSS L2 Supervisor            | Create new Task | Watch List Manager           |
+      | TSS L3 Sanction Investigator | Create new Task | Generic                      |
+      | TSS L3 Sanction Investigator | Create new Task | Watch List Manager           |
+      | TSS L3 Sanction Investigator | Create new Task | Watch List Manager Sanctions |
+      | TSS L3 Sanction Trainee      | Create new Task | Generic                      |
+      | TSS L3 Sanction Trainee      | Create new Task | Watch List Manager           |
+      | TSS L3 Sanction Trainee      | Create new Task | Watch List Manager Sanctions |
+      | TSS L3 Fraud Investigator    | Create new Task | Generic                      |
+      | TSS L3 Fraud Investigator    | Create new Task | Watch List Manager           |
+      | TSS L3 Fraud Investigator    | Create new Task | Watch List Manager Fraud     |
+      | TSS L3 Fraud Trainee         | Create new Task | Generic                      |
+      | TSS L3 Fraud Trainee         | Create new Task | Watch List Manager           |
+      | TSS L3 Fraud Trainee         | Create new Task | Watch List Manager Fraud     |
+      | TSS L3 Supervisor            | Create new Task | Generic                      |
+      | TSS L3 Supervisor            | Create new Task | Watch List Manager           |
+
+      | TSS L1 Supervisor            | Assign          | Generic                      |
+      | TSS L1 Supervisor            | Assign          | Watch List Manager           |
+      | TSS L2 Supervisor            | Assign          | Generic                      |
+      | TSS L2 Supervisor            | Assign          | Watch List Manager           |
+      | TSS L3 Sanction Investigator | Assign          | Generic                      |
+      | TSS L3 Sanction Investigator | Assign          | Watch List Manager           |
+      | TSS L3 Sanction Investigator | Assign          | Watch List Manager Sanctions |
+      | TSS L3 Sanction Trainee      | Assign          | Generic                      |
+      | TSS L3 Sanction Trainee      | Assign          | Watch List Manager           |
+      | TSS L3 Sanction Trainee      | Assign          | Watch List Manager Sanctions |
+      | TSS L3 Fraud Investigator    | Assign          | Generic                      |
+      | TSS L3 Fraud Investigator    | Assign          | Watch List Manager           |
+      | TSS L3 Fraud Investigator    | Assign          | Watch List Manager Fraud     |
+      | TSS L3 Fraud Trainee         | Assign          | Generic                      |
+      | TSS L3 Fraud Trainee         | Assign          | Watch List Manager           |
+      | TSS L3 Fraud Trainee         | Assign          | Watch List Manager Fraud     |
+      | TSS L3 Supervisor            | Assign          | Generic                      |
+      | TSS L3 Supervisor            | Assign          | Watch List Manager           |
+
+  @22-35
+  @ignore
+  @P3
+  @Functional
+  @Positive
+  @Permissions
+  @AML
+  @AmlAlert
+  @AmlCase
+  @LinkAlertToNewCaseMassAction
+  Scenario Outline: 22-35 Verify a possibility to perform the "Link alert(s) to a new case" mass action with the "<Option>" option on the "EIM: Search Alerts" screen
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value      |
+      | Created Between (From) | 01/01/2018 |
+      | Type/Sub-Type          | AML        |
+      | Active/Inactive        | Active     |
+      | Status                 | New        |
+    And I select "1" unlocked alerts on All Alerts screen
+    And I click on "Link to a new Case: <Option>" mass action button on All Alerts screen
+    And I add a comment and save changes on the EIM Action Comment screen
+    Then I assert that I see "CFG-20009 - Workflow action completed." success message
+    And I am on Main Menu
+    And I log out
+
+    @EBE000320-3502
+    Examples:
+      | User             | Option                      |
+      | AML Investigator | AML                         |
+      | AML Investigator | AML - Corresponding Banking |
+      | AML Investigator | AML - Suspicious Activity   |

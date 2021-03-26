@@ -350,7 +350,7 @@ Feature: 15 Main Menu Negative
   @Permissions
   @Negative
   @Functional
-  Scenario Outline: 15-16 Verify that logged user with <User Role> role can't see <Menu item> menu items
+  Scenario Outline: 15-16 Verify that logged user with <User Role> role can't see <Menu Item> menu item
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     Then I assert that I cannot open menu item: "<Menu Item>"
@@ -1614,3 +1614,111 @@ Feature: 15 Main Menu Negative
     Examples:
       | User Role         | Menu Item                             |
       | CPL Administrator | Watchlist Manager->Add Payment to CPL |
+
+  @EBE000320-2826
+  @WlmUserAdministration
+    Examples:
+      | User Role                  | Menu Item                                    |
+      | qa_wlm_user_administration | Administration->Authentication->LDAP Servers |
+
+  @EBE000320-3537
+    Examples:
+      | User Role                  | Menu Item                             |
+      | AML Investigator Role      | Back Office->Subjects->Counterparties |
+      | AML Supervisor Role        | Back Office->Subjects->Counterparties |
+      | AML Quality Assurance Role | Back Office->Subjects->Counterparties |
+      | AML Read-Only Role         | Back Office->Subjects->Counterparties |
+      | Group CRO Role             | Back Office->Subjects->Counterparties |
+
+  @EBE000320-3488
+    Examples:
+      | User Role                          | Menu Item                             |
+      | AML Investigator Nordea Bank Group | Back Office->Subjects->Counterparties |
+
+  @EBE000320-3478
+    Examples:
+      | User Role             | Menu Item                             |
+      | AML Supervisors Group | Back Office->Subjects->Counterparties |
+
+  @EBE000320-3411
+    Examples:
+      | User Role              | Menu Item                             |
+      | MLRO Nordea Bank Group | Back Office->Subjects->Counterparties |
+
+  @EBE000320-3404
+    Examples:
+      | User Role                              | Menu Item                  |
+      | AML Supervisor Nordea Bank CN group    | My Work->Get Next Alert    |
+      | AML Supervisor Nordea Bank CN group    | My Work->Get Next TF Alert |
+      | AML Supervisor Nordea Bank DE group    | My Work->Get Next Alert    |
+      | AML Supervisor Nordea Bank DE group    | My Work->Get Next TF Alert |
+      | AML Supervisor Nordea Bank DK group    | My Work->Get Next Alert    |
+      | AML Supervisor Nordea Bank DK group    | My Work->Get Next TF Alert |
+      | AML Supervisor Nordea Bank FCIIA group | My Work->Get Next Alert    |
+      | AML Supervisor Nordea Bank FCIIA group | My Work->Get Next TF Alert |
+      | AML Supervisor Nordea Bank FI group    | My Work->Get Next Alert    |
+      | AML Supervisor Nordea Bank FI group    | My Work->Get Next TF Alert |
+      | AML Supervisor Nordea Bank GB group    | My Work->Get Next Alert    |
+      | AML Supervisor Nordea Bank GB group    | My Work->Get Next TF Alert |
+      | AML Supervisor Nordea Bank LU group    | My Work->Get Next Alert    |
+      | AML Supervisor Nordea Bank LU group    | My Work->Get Next TF Alert |
+      | AML Supervisor Nordea Bank NO group    | My Work->Get Next Alert    |
+      | AML Supervisor Nordea Bank NO group    | My Work->Get Next TF Alert |
+      | AML Supervisor Nordea Bank PL group    | My Work->Get Next Alert    |
+      | AML Supervisor Nordea Bank PL group    | My Work->Get Next TF Alert |
+      | AML Supervisor Nordea Bank SE group    | My Work->Get Next Alert    |
+      | AML Supervisor Nordea Bank SE group    | My Work->Get Next TF Alert |
+      | AML Supervisor Nordea Bank SG group    | My Work->Get Next Alert    |
+      | AML Supervisor Nordea Bank SG group    | My Work->Get Next TF Alert |
+      | MLRO group                             | My Work->Get Next Alert    |
+      | MLRO group                             | My Work->Get Next TF Alert |
+
+  @EBE000320-3430
+    Examples:
+      | User Role                      | Menu Item  |
+      | FACP Application Support group | Group Work |
+
+  @15-17
+  @ignore
+  @Functional
+  @Negative
+  @Screens
+  @Permissions
+  @Visibility
+  Scenario Outline: 15-17 Verify that the "<User>" user can see the "<Menu Item>" menu item, but does not have permission to open it
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "<Menu Item>"
+    Then I assert that I see following error or warning message on Common NetReveal screen:
+      | CFG-10040 - Your privileges do not allow you to process information on this screen. |
+    And I am on Main Menu
+    And I log out
+
+  @P3
+  @EBE000320-3409
+    Examples:
+      | User                                   | Menu Item                        |
+      | AML Supervisor Nordea Bank CN group    | My Work->My Alerts->Create Alert |
+      | AML Supervisor Nordea Bank CN group    | My Work->My Cases->Create Case   |
+      | AML Supervisor Nordea Bank DE group    | My Work->My Alerts->Create Alert |
+      | AML Supervisor Nordea Bank DE group    | My Work->My Cases->Create Case   |
+      | AML Supervisor Nordea Bank DK group    | My Work->My Alerts->Create Alert |
+      | AML Supervisor Nordea Bank DK group    | My Work->My Cases->Create Case   |
+      | AML Supervisor Nordea Bank FCIIA group | My Work->My Alerts->Create Alert |
+      | AML Supervisor Nordea Bank FCIIA group | My Work->My Cases->Create Case   |
+      | AML Supervisor Nordea Bank FI group    | My Work->My Alerts->Create Alert |
+      | AML Supervisor Nordea Bank FI group    | My Work->My Cases->Create Case   |
+      | AML Supervisor Nordea Bank GB group    | My Work->My Alerts->Create Alert |
+      | AML Supervisor Nordea Bank GB group    | My Work->My Cases->Create Case   |
+      | AML Supervisor Nordea Bank LU group    | My Work->My Alerts->Create Alert |
+      | AML Supervisor Nordea Bank LU group    | My Work->My Cases->Create Case   |
+      | AML Supervisor Nordea Bank NO group    | My Work->My Alerts->Create Alert |
+      | AML Supervisor Nordea Bank NO group    | My Work->My Cases->Create Case   |
+      | AML Supervisor Nordea Bank PL group    | My Work->My Alerts->Create Alert |
+      | AML Supervisor Nordea Bank PL group    | My Work->My Cases->Create Case   |
+      | AML Supervisor Nordea Bank SE group    | My Work->My Alerts->Create Alert |
+      | AML Supervisor Nordea Bank SE group    | My Work->My Cases->Create Case   |
+      | AML Supervisor Nordea Bank SG group    | My Work->My Alerts->Create Alert |
+      | AML Supervisor Nordea Bank SG group    | My Work->My Cases->Create Case   |
+      | MLRO group                             | My Work->My Alerts->Create Alert |
+      | MLRO group                             | My Work->My Cases->Create Case   |

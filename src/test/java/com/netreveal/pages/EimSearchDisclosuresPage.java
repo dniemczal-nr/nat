@@ -62,7 +62,7 @@ public class EimSearchDisclosuresPage extends CommonNetRevealPage<EimSearchDiscl
                 + "and contains(@id, 'row')]"));
         for (int i = 0; i < rows.size(); i++) {
             rows.get(i).findElement(By.xpath("./td[contains(@class, 'caseName')]//a")).click();
-            if (utils.isElementPresent(getWarning())) {
+            if (isWarningOrErrorMsgDisplayed()) {
                 getBackButton().click();
                 waits.waitForElementVisibility(matchingDisclosures);
                 rows = matchingDisclosures.findElements(By.xpath("//tr[not(descendant::img)and contains(@id, 'row')]"));

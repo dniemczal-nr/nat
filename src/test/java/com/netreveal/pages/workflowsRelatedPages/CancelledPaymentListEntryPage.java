@@ -8,8 +8,9 @@ import org.openqa.selenium.support.FindBy;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Scanner;
 
-public class CancelledPaymentListEntry extends CommonNetRevealPage<CancelledPaymentListEntry> {
+public class CancelledPaymentListEntryPage extends CommonNetRevealPage<CancelledPaymentListEntryPage> {
 
     @FindBy(xpath = "//div[contains(@id, 'outerSection') and contains(@id,'EntryKeyActions')]")
     private WebElement cplKeyActionsSection;
@@ -29,8 +30,8 @@ public class CancelledPaymentListEntry extends CommonNetRevealPage<CancelledPaym
     @FindBy(xpath = "//span[text()='Add']")
     private WebElement addButton;
 
-    public static CancelledPaymentListEntry initCancelledPaymentListEntry() {
-        return new CancelledPaymentListEntry().get();
+    public static CancelledPaymentListEntryPage initCancelledPaymentListEntryPage() {
+        return new CancelledPaymentListEntryPage().get();
     }
 
     public void perfomAction(String actionButton) {
@@ -73,5 +74,20 @@ public class CancelledPaymentListEntry extends CommonNetRevealPage<CancelledPaym
     public void clearField(String fieldCaption) {
         WebElement field = cplEntryInfoSection.findElement(By.xpath(".//input[@name = '" + fieldCaption + "']"));
         field.clear();
+    }
+
+    public String getAmountFromOriginalMessageSection() {
+        String originalSwiftMessage = getOriginalSwiftMessage();
+        Scanner scanner = new Scanner(originalSwiftMessage);
+        while (scanner.hasNextLine()) {
+            String line = scanner.nextLine();
+            if (line.contains("amount")) {
+                String[] strings = line.split("amount = ");
+                scanner.close();
+                return strings[1].trim();
+            }
+        }
+        scanner.close();
+        return "something went bad";
     }
 }

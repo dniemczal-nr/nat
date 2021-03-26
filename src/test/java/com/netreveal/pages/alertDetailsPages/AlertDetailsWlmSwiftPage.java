@@ -134,6 +134,11 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
         return assignedTo.getText();
     }
 
+    @Override
+    public String getOutcome(int rowNumber) {
+        return null;
+    }
+
     public void addNote(String note) {
         addNoteIcon.click();
         waits.waitForElementVisibility(addNotePopupText);

@@ -1,5 +1,7 @@
 #mvn clean verify -Dtags="@20" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.247
 
+# You can use AlertStatusUpdater.feature to generate alerts in required status
+
 @20
 @NetReveal
 @AlertDetailsScreen
@@ -10,19 +12,19 @@ Feature: 20 Alert Details Screen
     Given I open NetReveal Environment
 
   @ignore
-  @20-1
-  @P2
-  @WLM
-  @Permissions
-  @Visibility
-  @Screens
-  @Negative
-  @AlertDetailsScreenToolbar
-  @MyCasesButton
-  @CreateNewCaseButton
-  @WlmRtSwift
-  @TssLevel1
-  @Functional
+    @20-1
+    @P2
+    @WLM
+    @Permissions
+    @Visibility
+    @Screens
+    @Negative
+    @AlertDetailsScreenToolbar
+    @MyCasesButton
+    @CreateNewCaseButton
+    @WlmRtSwift
+    @TssLevel1
+    @Functional
   Scenario Outline: 20-1 Verify that logged user can't see My Cases button in Alert Details screen toolbar
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -41,7 +43,7 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
-  @EBE000320-625
+    @EBE000320-625
     Examples:
       | User Role                                     | Alert Source | Type/Sub-Type          | Data Source |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | Real Time    | Filtering Transactions | SWIFT       |
@@ -49,15 +51,15 @@ Feature: 20 Alert Details Screen
       | WLM Real-Time L1 Investigator 4-eyes Required | Real Time    | Filtering Transactions | SWIFT       |
 
   @ignore
-  @20-2
-  @P2
-  @WLM
-  @Permissions
-  @Functional
-  @Screens
-  @Visibility
-  @Positive
-  @TssLevel1
+    @20-2
+    @P2
+    @WLM
+    @Permissions
+    @Functional
+    @Screens
+    @Visibility
+    @Positive
+    @TssLevel1
   Scenario Outline: 20-2 Verify that logged user with <User Role> role can see the Related Alerts section
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -77,24 +79,24 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
-  @EBE000320-625
+    @EBE000320-625
     Examples:
       | User Role                   |
       | WLM Real-Time L1 Supervisor |
 
   @ignore
-  @20-3
-  @P2
-  @AML
-  @Workflows
-  @BasePlat
-  @Screens
-  @Permissions
-  @ActionLinkToExistingCase
-  @ChangingStatus
-  @Positive
-  @Functional
-  @ActionOnSave
+    @20-3
+    @P2
+    @AML
+    @Workflows
+    @BasePlat
+    @Screens
+    @Permissions
+    @ActionLinkToExistingCase
+    @ChangingStatus
+    @Positive
+    @Functional
+    @ActionOnSave
   Scenario Outline: 20-3 Verify that logged user with <User Role> role can Link <Status Before> AML alert to Existing Case and that changes its status to <Status After>
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -117,14 +119,14 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
-  @EBE000320-1036
-  @EBE000320-1219
+    @EBE000320-1036
+    @EBE000320-1219
     Examples:
       | User Role        | Status Before | Status After |
       | AML Investigator | New           | Linked       |
       | AML Investigator | Triage        | Linked       |
       | AML Investigator | Escalated     | Linked       |
-  @EBE000320-1036
+    @EBE000320-1036
     Examples:
       | User Role      | Status Before | Status After |
       | AML Supervisor | New           | Linked       |
@@ -132,17 +134,17 @@ Feature: 20 Alert Details Screen
       | AML Supervisor | Escalated     | Linked       |
 
   @ignore
-  @20-4
-  @P2
-  @AML
-  @Workflows
-  @BasePlat
-  @Permissions
-  @ActionLinkToANewCase
-  @ChangingStatus
-  @Positive
-  @Functional
-  @ActionOnSave
+    @20-4
+    @P2
+    @AML
+    @Workflows
+    @BasePlat
+    @Permissions
+    @ActionLinkToANewCase
+    @ChangingStatus
+    @Positive
+    @Functional
+    @ActionOnSave
   Scenario Outline: 20-4 Verify that logged user with <User Role> role can Link <Status Before> AML alert to New Case and that changes its status to <Status After>
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -169,14 +171,14 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
-  @EBE000320-1219
-  @EBE000320-1036
+    @EBE000320-1219
+    @EBE000320-1036
     Examples:
       | User Role        | Status Before | Status After | CaseName            | CaseDescription     |
       | AML Investigator | New           | Linked       | [AUTOTEST] amlCase1 | [AUTOTEST] amlCase1 |
       | AML Investigator | Triage        | Linked       | [AUTOTEST] amlCase2 | [AUTOTEST] amlCase2 |
       | AML Investigator | Escalated     | Linked       | [AUTOTEST] amlCase3 | [AUTOTEST] amlCase3 |
-  @EBE000320-1036
+    @EBE000320-1036
     Examples:
       | User Role      | Status Before | Status After | CaseName            | CaseDescription     |
       | AML Supervisor | New           | Linked       | [AUTOTEST] amlCase1 | [AUTOTEST] amlCase1 |
@@ -184,17 +186,17 @@ Feature: 20 Alert Details Screen
       | AML Supervisor | Escalated     | Linked       | [AUTOTEST] amlCase3 | [AUTOTEST] amlCase3 |
 
   @ignore
-  @20-5
-  @P2
-  @AML
-  @Workflows
-  @BasePlat
-  @Permissions
-  @ActionLinkToTheCurrentCase
-  @ChangingStatus
-  @Positive
-  @Functional
-  @ActionOnSave
+    @20-5
+    @P2
+    @AML
+    @Workflows
+    @BasePlat
+    @Permissions
+    @ActionLinkToTheCurrentCase
+    @ChangingStatus
+    @Positive
+    @Functional
+    @ActionOnSave
   Scenario Outline: 20-5 Verify that logged user with <User Role> role can Link <Status Before> AML alert to Current Case and that changes its status to <Status After>
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -221,15 +223,15 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
-  @EBE000320-1219
-  @EBE000320-1036
+    @EBE000320-1219
+    @EBE000320-1036
     Examples:
       | User Role        | Status Before | Status After |
       | AML Investigator | New           | Linked       |
       | AML Investigator | Triage        | Linked       |
       | AML Investigator | Escalated     | Linked       |
 
-  @EBE000320-1036
+    @EBE000320-1036
     Examples:
       | User Role      | Status Before | Status After |
       | AML Supervisor | New           | Linked       |
@@ -237,21 +239,21 @@ Feature: 20 Alert Details Screen
       | AML Supervisor | Escalated     | Linked       |
 
   @ignore
-  @20-6
-  @P2
-  @AML
-  @Workflows
-  @BasePlat
-  @Permissions
-  @ActionCloseAsSuspicious
-  @ActionCloseAsNonSuspicious
-  @ActionReOpen
-  @ActionUnlink
-  @ActionEscalate
-  @ActionRevertToTriage
-  @ChangingStatus
-  @Positive
-  @Functional
+    @20-6
+    @P2
+    @AML
+    @Workflows
+    @BasePlat
+    @Permissions
+    @ActionCloseAsSuspicious
+    @ActionCloseAsNonSuspicious
+    @ActionReOpen
+    @ActionUnlink
+    @ActionEscalate
+    @ActionRevertToTriage
+    @ChangingStatus
+    @Positive
+    @Functional
   Scenario Outline: 20-6 Verify that logged user with <User Role> role can <Action> <Status Before> AML Alert that changes its status to <Status After>
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -269,7 +271,7 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
-  @EBE000320-1036
+    @EBE000320-1036
     Examples:
       | User Role        | Active/Inactive | Status Before         | Action                  | Status After          |
       | AML Investigator | Active          | Linked                | Unlink                  | Triage                |
@@ -287,21 +289,21 @@ Feature: 20 Alert Details Screen
       | AML Supervisor   | Active          | Triage                | Close as Non Suspicious | Closed Non Suspicious |
       | AML Supervisor   | Inactive        | Closed Suspicious     | Reopen                  | Triage                |
       | AML Supervisor   | Inactive        | Closed Non Suspicious | Reopen                  | Triage                |
-  @EBE000320-1036
-  @EBE000320-1216
+    @EBE000320-1036
+    @EBE000320-1216
     Examples:
       | User Role        | Active/Inactive | Status Before | Action           | Status After |
       | AML Investigator | Active          | Escalated     | Revert to Triage | Triage       |
       | AML Investigator | Active          | Triage        | Escalate         | Escalated    |
       | AML Supervisor   | Active          | Triage        | Escalate         | Escalated    |
       | AML Supervisor   | Active          | Escalated     | Revert to Triage | Triage       |
-  @EBE000320-1036
-  @EBE000320-1216
-  @EBE000320-1922
+    @EBE000320-1036
+    @EBE000320-1216
+    @EBE000320-1922
     Examples:
-      | User Role      | Active/Inactive | Status Before | Action           | Status After |
-      | Group CRO Role | Active          | Triage        | Escalate         | Escalated    |
-      | Group CRO Role | Active          | Escalated     | Revert to Triage | Triage       |
+      | User Role | Active/Inactive | Status Before | Action           | Status After |
+      | Group CRO | Active          | Triage        | Escalate         | Escalated    |
+      | Group CRO | Active          | Escalated     | Revert to Triage | Triage       |
 
   @ignore
   @20-7
@@ -349,17 +351,17 @@ Feature: 20 Alert Details Screen
     And I log out
 
   @ignore
-  @20-8
-  @P2
-  @AML
-  @EditAlert
-  @Screens
-  @BasePlat
-  @Workflows
-  @Permissions
-  @NotChangingStatus
-  @Positive
-  @Functional
+    @20-8
+    @P2
+    @AML
+    @EditAlert
+    @Screens
+    @BasePlat
+    @Workflows
+    @Permissions
+    @NotChangingStatus
+    @Positive
+    @Functional
   Scenario Outline: 20-8 Verify that logged user with <User Role> role can edit <Status> AML Alert and it does not change alert's status
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -378,40 +380,40 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
-  @EBE000320-1036
+    @EBE000320-1036
     Examples:
       | User Role        | Status    | Field       | NewValue |
       | AML Investigator | Triage    | Description | Test01   |
       | AML Investigator | Escalated | Description | Test01   |
       | AML Investigator | Linked    | Description | Test01   |
-  @EBE000320-1036
-  @EBE000320-1923
+    @EBE000320-1036
+    @EBE000320-1923
     Examples:
       | User Role      | Status    | Field       | NewValue |
       | AML Supervisor | Triage    | Description | Test01   |
       | AML Supervisor | Escalated | Description | Test01   |
       | AML Supervisor | Linked    | Description | Test01   |
-  @EBE000320-1036
-  @EBE000320-1922
+    @EBE000320-1036
+    @EBE000320-1922
     Examples:
-      | User Role      | Status    | Field       | NewValue |
-      | Group CRO Role | Triage    | Description | Test01   |
-      | Group CRO Role | Escalated | Description | Test01   |
-      | Group CRO Role | Linked    | Description | Test01   |
+      | User Role | Status    | Field       | NewValue |
+      | Group CRO | Triage    | Description | Test01   |
+      | Group CRO | Escalated | Description | Test01   |
+      | Group CRO | Linked    | Description | Test01   |
 
   @ignore
-  @P2
-  @20-9
-  @WLM
-  @Permissions
-  @Screens
-  @Visibility
-  @TssLevel1
-  @Negative
-  @ActionOutcome
-  @WlmRtSwift
-  @AllMatchesTab
-  @Functional
+    @P2
+    @20-9
+    @WLM
+    @Permissions
+    @Screens
+    @Visibility
+    @TssLevel1
+    @Negative
+    @ActionOutcome
+    @WlmRtSwift
+    @AllMatchesTab
+    @Functional
   Scenario Outline: 20-9 Verify that logged <User Role> can't see <Button> button in All Matches section
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -429,8 +431,8 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
-  @EBE000320-625
-  @EBE000320-624
+    @EBE000320-625
+    @EBE000320-624
     Examples:
       | User Role                                     | Alert Source | Type/Sub-Type          | Data Source | Button  |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | Real Time    | Filtering Transactions | SWIFT       | Exclude |
@@ -439,15 +441,15 @@ Feature: 20 Alert Details Screen
       | WLM Real-Time L1 Supervisor                   | Real Time    | Filtering Transactions | SWIFT       | Exclude |
 
   @ignore
-  @20-10
-  @P2
-  @AML
-  @Workflows
-  @BasePlat
-  @Permissions
-  @Negative
-  @Functional
-  @KeyActionsSection
+    @20-10
+    @P2
+    @AML
+    @Workflows
+    @BasePlat
+    @Permissions
+    @Negative
+    @Functional
+    @KeyActionsSection
   Scenario Outline: 20-10 Verify that logged user with <User Role> role cannot perform any workflow action on <Status> AML Alert
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -463,7 +465,7 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
-  @EBE000320-1036
+    @EBE000320-1036
     Examples:
       | User Role             | Active/Inactive | Status                | Type/Sub-Type |
       | AML Read-Only         | Active          | New                   | AML           |
@@ -482,7 +484,7 @@ Feature: 20 Alert Details Screen
       | AML Quality Assurance | Inactive        | Closed Non Suspicious | AML           |
       | AML Quality Assurance | Inactive        | Linked Closed         | AML           |
 
-  @EBE000320-2288
+    @EBE000320-2288
     Examples:
       | User Role     | Active/Inactive | Status                  | Type/Sub-Type |
       | CPL Requestor | Active          | L1 New                  | WLM           |
@@ -505,16 +507,16 @@ Feature: 20 Alert Details Screen
       | CPL Requestor | Inactive        | L3 Seized               | WLM           |
 
   @ignore
-  @P2
-  @20-11
-  @WLM
-  @Permissions
-  @TssLevel1
-  @Workflows
-  @WorkflowLevel1
-  @Positive
-  @ActionEscalate
-  @ChangingStatus
+    @P2
+    @20-11
+    @WLM
+    @Permissions
+    @TssLevel1
+    @Workflows
+    @WorkflowLevel1
+    @Positive
+    @ActionEscalate
+    @ChangingStatus
   Scenario Outline: 20-11 Verify that logged user with <User Role> role can Escalate an alert (<Status Before> -> <Status After>)
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -537,7 +539,7 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
-  @EBE000320-622
+    @EBE000320-622
     Examples:
       | User Role                                     | Status Before    | Status After |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | New              | Pending 2    |
@@ -547,19 +549,19 @@ Feature: 20 Alert Details Screen
       | WLM Real-Time L1 Investigator 4-eyes Required | New              | Pending 2    |
 
   @ignore
-  @20-12
-  @P2
-  @WLM
-  @AML
-  @BasePlat
-  @Permissions
-  @TssLevel1
-  @Workflows
-  @WorkflowLevel1
-  @Positive
-  @ActionAssign
-  @NonChangingStatus
-  @ChangingStatus
+    @20-12
+    @P2
+    @WLM
+    @AML
+    @BasePlat
+    @Permissions
+    @TssLevel1
+    @Workflows
+    @WorkflowLevel1
+    @Positive
+    @ActionAssign
+    @NonChangingStatus
+    @ChangingStatus
   Scenario Outline: 20-12 Verify that logged user with <User 1 Role> role can assign an alert to another user (<Status Before> -> <Status After>, Assigned)
     When I log into NetReveal as "<User 1 Role>"
     And I am on Main Menu
@@ -582,13 +584,13 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
-  @EBE000320-623
+    @EBE000320-623
     Examples:
       | User 1 Role                 | User 2 Name    | Status Before    | Type                   | Alert Source | Status After |
       | WLM Real-Time L1 Supervisor | admin lastname | New              | Filtering Transactions | Real Time    | New          |
       | WLM Real-Time L1 Supervisor | admin lastname | Review Requested | Filtering Transactions | Real Time    | New          |
-  @EBE000320-1217
-  @EBE000320-1036
+    @EBE000320-1217
+    @EBE000320-1036
     Examples:
       | User 1 Role      | User 2 Name    | Status Before | Type | Alert Source | Status After |
       | AML Investigator | admin lastname | New           | AML  | SM           | Triage       |
@@ -598,23 +600,23 @@ Feature: 20 Alert Details Screen
       | AML Supervisor   | admin lastname | New           | AML  | SM           | Triage       |
       | AML Supervisor   | admin lastname | Triage        | AML  | SM           | Triage       |
       | AML Supervisor   | admin lastname | Escalated     | AML  | SM           | Escalated    |
-  @EBE000320-1036
-  @EBE000320-1922
+    @EBE000320-1036
+    @EBE000320-1922
     Examples:
-      | User 1 Role    | User 2 Name    | Status Before | Type | Alert Source | Status After |
-      | Group CRO Role | admin lastname | New           | AML  |              | Triage       |
-      | Group CRO Role | admin lastname | Triage        | AML  |              | Triage       |
-      | Group CRO Role | admin lastname | Escalated     | AML  |              | Escalated    |
+      | User 1 Role | User 2 Name    | Status Before | Type | Alert Source | Status After |
+      | Group CRO   | admin lastname | New           | AML  |              | Triage       |
+      | Group CRO   | admin lastname | Triage        | AML  |              | Triage       |
+      | Group CRO   | admin lastname | Escalated     | AML  |              | Escalated    |
 
   @ignore
-  @P2
-  @20-13
-  @WLM
-  @Permissions
-  @Workflows
-  @Positive
-  @ActionRelease
-  @ChangingStatus
+    @P2
+    @20-13
+    @WLM
+    @Permissions
+    @Workflows
+    @Positive
+    @ActionRelease
+    @ChangingStatus
   Scenario Outline: 20-13 Verify that logged user with <User Role> role can Release an alert (<Status Before> -> <Status After>)
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -636,7 +638,7 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
-  @EBE000320-622
+    @EBE000320-622
     Examples:
       | User Role                                     | Status Before    | Status After     |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | New              | Review Requested |
@@ -646,23 +648,23 @@ Feature: 20 Alert Details Screen
       | WLM Real-Time L1 Investigator 4-eyes Required | New              | Review Requested |
 
   @ignore
-  @P2
-  @20-14
-  @WLM
-  @Permissions
-  @TssLevel1
-  @Workflows
-  @BasePlat
-  @WorkflowLevel1
-  @Negative
-  @ActionRequestBlock
-  @ActionRequestTransactionInformation
-  @ActionBlock
-  @ActionRelease
-  @ActionEscalate
-  @ActionAssign
-  @ChangingStatus
-  @NonChangingStatus
+    @P2
+    @20-14
+    @WLM
+    @Permissions
+    @TssLevel1
+    @Workflows
+    @BasePlat
+    @WorkflowLevel1
+    @Negative
+    @ActionRequestBlock
+    @ActionRequestTransactionInformation
+    @ActionBlock
+    @ActionRelease
+    @ActionEscalate
+    @ActionAssign
+    @ChangingStatus
+    @NonChangingStatus
   Scenario Outline: 20-14 Verify that logged user with <User Role> role cannot <Button> an alert in status <Status>
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -679,7 +681,7 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
-  @EBE000320-622
+    @EBE000320-622
     Examples:
       | User Role                                     | Active/Inactive | Type/Sub-Type          | Source    | Status           | Button                          |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | Active          | Filtering Transactions | Real Time | New              | Request Block                   |
@@ -699,40 +701,40 @@ Feature: 20 Alert Details Screen
       | WLM Real-Time L1 Investigator 4-eyes Required | Active          | Filtering Transactions | Real Time | Review Requested | Assign                          |
       | WLM Real-Time L1 Investigator 4-eyes Required | Active          | Filtering Transactions | Real Time | Review Requested | Escalate                        |
       | WLM Real-Time L1 Investigator 4-eyes Required | Active          | Filtering Transactions | Real Time | Review Requested | Release                         |
-  @EBE000320-1036
-  @EBE000320-1922
+    @EBE000320-1036
+    @EBE000320-1922
     Examples:
-      | User Role      | Active/Inactive | Type/Sub-Type | Source | Status                | Button                  |
-      | Group CRO Role | Active          | AML           |        | New                   | Close as Suspicious     |
-      | Group CRO Role | Active          | AML           |        | New                   | Close as Non Suspicious |
-      | Group CRO Role | Active          | AML           |        | New                   | Link to Existing Case   |
-      | Group CRO Role | Active          | AML           |        | New                   | Link to Current Case    |
-      | Group CRO Role | Active          | AML           |        | New                   | Link to New Case        |
-      | Group CRO Role | Active          | AML           |        | Triage                | Close as Suspicious     |
-      | Group CRO Role | Active          | AML           |        | Triage                | Close as Non Suspicious |
-      | Group CRO Role | Active          | AML           |        | Triage                | Link to Existing Case   |
-      | Group CRO Role | Active          | AML           |        | Triage                | Link to Current Case    |
-      | Group CRO Role | Active          | AML           |        | Triage                | Link to New Case        |
-      | Group CRO Role | Active          | AML           |        | Escalated             | Close as Suspicious     |
-      | Group CRO Role | Active          | AML           |        | Escalated             | Close as Non Suspicious |
-      | Group CRO Role | Active          | AML           |        | Escalated             | Link to Existing Case   |
-      | Group CRO Role | Active          | AML           |        | Escalated             | Link to Current Case    |
-      | Group CRO Role | Active          | AML           |        | Escalated             | Link to New Case        |
-      | Group CRO Role | Active          | AML           |        | Linked                | Unlink                  |
-      | Group CRO Role | Inactive        | AML           |        | Closed Suspicious     | Re-open                 |
-      | Group CRO Role | Inactive        | AML           |        | Closed Non Suspicious | Re-open                 |
+      | User Role | Active/Inactive | Type/Sub-Type | Source | Status                | Button                  |
+      | Group CRO | Active          | AML           |        | New                   | Close as Suspicious     |
+      | Group CRO | Active          | AML           |        | New                   | Close as Non Suspicious |
+      | Group CRO | Active          | AML           |        | New                   | Link to Existing Case   |
+      | Group CRO | Active          | AML           |        | New                   | Link to Current Case    |
+      | Group CRO | Active          | AML           |        | New                   | Link to New Case        |
+      | Group CRO | Active          | AML           |        | Triage                | Close as Suspicious     |
+      | Group CRO | Active          | AML           |        | Triage                | Close as Non Suspicious |
+      | Group CRO | Active          | AML           |        | Triage                | Link to Existing Case   |
+      | Group CRO | Active          | AML           |        | Triage                | Link to Current Case    |
+      | Group CRO | Active          | AML           |        | Triage                | Link to New Case        |
+      | Group CRO | Active          | AML           |        | Escalated             | Close as Suspicious     |
+      | Group CRO | Active          | AML           |        | Escalated             | Close as Non Suspicious |
+      | Group CRO | Active          | AML           |        | Escalated             | Link to Existing Case   |
+      | Group CRO | Active          | AML           |        | Escalated             | Link to Current Case    |
+      | Group CRO | Active          | AML           |        | Escalated             | Link to New Case        |
+      | Group CRO | Active          | AML           |        | Linked                | Unlink                  |
+      | Group CRO | Inactive        | AML           |        | Closed Suspicious     | Re-open                 |
+      | Group CRO | Inactive        | AML           |        | Closed Non Suspicious | Re-open                 |
 
   @ignore
-  @20-15
-  @P2
-  @WLM
-  @Permissions
-  @TssLevel1
-  @Workflows
-  @WorkflowLevel1
-  @Positive
-  @ActionAddNote
-  @NonChangingStatus
+    @20-15
+    @P2
+    @WLM
+    @Permissions
+    @TssLevel1
+    @Workflows
+    @WorkflowLevel1
+    @Positive
+    @ActionAddNote
+    @NonChangingStatus
   Scenario Outline: 20-15 Verify that logged user with <User Role> role can Add Note to an alert
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -752,7 +754,7 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
-  @EBE000320-623
+    @EBE000320-623
     Examples:
       | User Role                                     |
       | WLM Real-Time L1 Investigator (4-eyes ON)     |
@@ -760,17 +762,17 @@ Feature: 20 Alert Details Screen
       | WLM Real-Time L1 Investigator 4-eyes Required |
 
   @ignore
-  @20-16
-  @P2
-  @WLM
-  @Permissions
-  @Permissions
-  @Visibility
-  @Screens
-  @Negative
-  @RelatedAlertsTab
-  @TssLevel1
-  @Functional
+    @20-16
+    @P2
+    @WLM
+    @Permissions
+    @Permissions
+    @Visibility
+    @Screens
+    @Negative
+    @RelatedAlertsTab
+    @TssLevel1
+    @Functional
   Scenario Outline: 20-16 Verify that logged user with <User Role> role can't see the Related Alerts section
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -788,7 +790,7 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
-  @EBE000320-625
+    @EBE000320-625
     Examples:
       | User Role                                     |
       | WLM Real-Time L1 Investigator (4-eyes ON)     |
@@ -905,13 +907,13 @@ Feature: 20 Alert Details Screen
     And I log out
 
   @ignore
-  @20-20
-  @AML
-  @Permissions
-  @P2
-  @Visibility
-  @Negative
-  @Functional
+    @20-20
+    @AML
+    @Permissions
+    @P2
+    @Visibility
+    @Negative
+    @Functional
   Scenario Outline: 20-20 Verify that logged user with <User> role cannot edit details of <Active/Inactive> alert in <Status> status
     When I log into NetReveal as "<User>"
     And I am on Main Menu
@@ -928,7 +930,7 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
-  @EBE000320-1036
+    @EBE000320-1036
     Examples:
       | User                  | Active/Inactive | Status                      |
       | AML Investigator      | Inactive        | Linked Closed               |
@@ -941,10 +943,10 @@ Feature: 20 Alert Details Screen
       | AML Supervisor        | Inactive        | Closed Non Suspicious       |
       | AML Supervisor        | Inactive        | Closed by Risk Event Triage |
 
-      | Group CRO Role        | Inactive        | Linked Closed               |
-      | Group CRO Role        | Inactive        | Closed Suspicious           |
-      | Group CRO Role        | Inactive        | Closed Non Suspicious       |
-      | Group CRO Role        | Inactive        | Closed by Risk Event Triage |
+      | Group CRO             | Inactive        | Linked Closed               |
+      | Group CRO             | Inactive        | Closed Suspicious           |
+      | Group CRO             | Inactive        | Closed Non Suspicious       |
+      | Group CRO             | Inactive        | Closed by Risk Event Triage |
 
       | AML Read-Only         | Active          | Triage                      |
       | AML Read-Only         | Active          | Escalated                   |
@@ -963,14 +965,14 @@ Feature: 20 Alert Details Screen
       | AML Quality Assurance | Inactive        | Closed by Risk Event Triage |
 
   @ignore
-  @20-21
-  @AML
-  @Permissions
-  @P2
-  @Visibility
-  @Negative
-  @Functional
-  @EBE000320-1162
+    @20-21
+    @AML
+    @Permissions
+    @P2
+    @Visibility
+    @Negative
+    @Functional
+    @EBE000320-1162
   Scenario Outline: 20-21 Verify that it is impossible to move an AML alert into 'Closed by Risk Event Triage' status by any workflow available for the user
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -986,7 +988,7 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
-  @EBE000320-1036
+    @EBE000320-1036
     Examples:
       | User Role        | Active/Inactive | Status                | NumberOfActions |
       | AML Investigator | Active          | New                   | 6               |
@@ -997,8 +999,8 @@ Feature: 20 Alert Details Screen
       | AML Investigator | Inactive        | Closed Suspicious     | 1               |
       | AML Investigator | Inactive        | Closed Non Suspicious | 1               |
 
-  @EBE000320-1036
-  @EBE000320-1216
+    @EBE000320-1036
+    @EBE000320-1216
     Examples:
       | User Role      | Active/Inactive | Status                | NumberOfActions |
       | AML Supervisor | Active          | New                   | 6               |
@@ -1010,13 +1012,13 @@ Feature: 20 Alert Details Screen
       | AML Supervisor | Inactive        | Closed Non Suspicious | 1               |
 
   @ignore
-  @20-22
-  @AML
-  @Positive
-  @Functional
-  @NetReveal
-  @P2
-  @EBE000320-1549
+    @20-22
+    @AML
+    @Positive
+    @Functional
+    @NetReveal
+    @P2
+    @EBE000320-1549
   Scenario Outline: 20-22 Verify that for an <Type/Sub-Type> alert, all required alert sub-categories are available on the Manual Alert Details screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -1138,12 +1140,12 @@ Feature: 20 Alert Details Screen
     And I log out
 
   @ignore
-  @20-25
-  @P2
-  @AML
-  @Permissions
-  @Functional
-  @Positive
+    @20-25
+    @P2
+    @AML
+    @Permissions
+    @Functional
+    @Positive
   Scenario Outline: 20-25 Verify that user logged with <User Role> role can access Alert Details screen from My Active Alerts screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -1174,74 +1176,82 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
-  @EBE000320-1036
+    @EBE000320-1036
     Examples:
       | User Role        | User Name           |
       | AML Investigator | qa_aml_investigator |
       | AML Supervisor   | qa_aml_supervisor   |
-      | Group CRO Role   | qa_group_cro        |
+      | Group CRO        | qa_group_cro        |
       | AML Read-Only    | qa_aml_read_only    |
-  @EBE000320-1036
-  @EBE000320-1934
+    @EBE000320-1036
+    @EBE000320-1934
     Examples:
       | User Role             | User Name                |
       | AML Quality Assurance | QA_aml_quality_assurance |
 
   @ignore
-  @20-26
-  @P2
-  @AML
-  @Permissions
-  @Functional
-  @Positive
-  Scenario Outline: 20-26 Verify that user logged with <User Role> role can access Alert Details screen from All Alerts screen
-    When I log into NetReveal as "<User Role>"
+    @20-26
+    @P3
+    @AML
+    @WLM
+    @BasePlat
+    @Permissions
+    @Functional
+    @Positive
+  Scenario Outline: 20-26 Verify that the "<User>" user can access the <Type/Sub-Type> <Alert Source> Alert Details screen from the All Alerts screen
+    When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value                     |
-      | Type/Sub-Type          | AML - Suspicious Activity |
-      | Created Between (From) | 01/01/2018                |
-      | Active/Inactive        | Active                    |
-      | Status                 | Triage                    |
+      | field                  | value           |
+      | Created Between (From) | 01/01/2018      |
+      | Type/Sub-Type          | <Type/Sub-Type> |
+      | Alert Source           | <Alert Source>  |
     And I open the first not locked alert from the search results list on All Alerts screen
-    Then I assert that the title of the page contains: "Alert:"
+    Then I assert that screen ID of the page contains: "<Screen ID>"
     And I am on Main Menu
     And I log out
 
-  @EBE000320-1036
+    @EBE000320-1036
     Examples:
-      | User Role        |
-      | AML Investigator |
-      | AML Supervisor   |
-      | Group CRO Role   |
-  @EBE000320-1036
-  @EBE000320-1933
+      | User             | Type/Sub-Type             | Alert Source | Screen ID                     |
+      | AML Investigator | AML - Suspicious Activity | SM           | AMLNORD__iAlertDetails_SM_v45 |
+      | AML Supervisor   | AML - Suspicious Activity | SM           | AMLNORD__iAlertDetails_SM_v45 |
+      | Group CRO        | AML - Suspicious Activity | SM           | AMLNORD__iAlertDetails_SM_v45 |
+
+    @EBE000320-1036
+    @EBE000320-1933
     Examples:
-      | User Role     |
-      | AML Read-Only |
-  @EBE000320-1036
-  @EBE000320-1934
+      | User          | Type/Sub-Type             | Alert Source | Screen ID                     |
+      | AML Read-Only | AML - Suspicious Activity | SM           | AMLNORD__iAlertDetails_SM_v45 |
+
+    @EBE000320-1036
+    @EBE000320-1934
     Examples:
-      | User Role             |
-      | AML Quality Assurance |
+      | User                  | Type/Sub-Type             | Alert Source | Screen ID                     |
+      | AML Quality Assurance | AML - Suspicious Activity | SM           | AMLNORD__iAlertDetails_SM_v45 |
+
+    @EBE000320-3430
+    Examples:
+      | User                         | Type/Sub-Type          | Alert Source | Screen ID               |
+      | FACP Admin and Support group | Filtering Transactions | Real Time    | NORDWLM__RTAlertDetails |
 
   @ignore
-  @20-27
-  @P2
-  @WLM
-  @Sepa
-  @Permissions
-  @TssLevel1
-  @Workflows
-  @WorkflowLevel1
-  @Positive
-  @ActionEscalate
-  @ChangingStatus
-  @AuditLog
-  @EBE000320-1823
-  @EBE000320-1617
-  @EBE000320-2269
+    @20-27
+    @P2
+    @WLM
+    @Sepa
+    @Permissions
+    @TssLevel1
+    @Workflows
+    @WorkflowLevel1
+    @Positive
+    @ActionEscalate
+    @ChangingStatus
+    @AuditLog
+    @EBE000320-1823
+    @EBE000320-1617
+    @EBE000320-2269
   Scenario Outline: 20-27 Verify that a user with the <User Role> role can perform the Escalate action on level 1 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -1282,27 +1292,27 @@ Feature: 20 Alert Details Screen
       | TSS L1 Investigator NO group | L1 New              | L2 Pending   | Nordea Bank Norway | Escalate to L2 | tss_g_fraud_iban    | Fraud      | On     |
       | TSS L1 Investigator NO group | L1 Review Requested | L2 Pending   | Nordea Bank Norway | Escalate to L2 | tss_g_sanc_ent_bic6 | Sanctions  | On     |
 
-  @EBE000320-2521Regression
+    @EBE000320-2521Regression
     Examples:
       | User Role                    | Status Before | Status After | Org Unit            | Outcome        | Check Reason           |
       | TSS L1 Investigator DK group | L1 New        | L2 Pending   | Nordea Bank Denmark | Escalate to L2 | tss_g_sanc_ind_name_fl |
 
   @ignore
-  @20-28
-  @P2
-  @WLM
-  @Sepa
-  @Permissions
-  @TssLevel2
-  @Workflows
-  @WorkflowLevel2
-  @Positive
-  @ActionEscalate
-  @ChangingStatus
-  @AuditLog
-  @EBE000320-1823
-  @EBE000320-1618
-  @EBE000320-2269
+    @20-28
+    @P2
+    @WLM
+    @Sepa
+    @Permissions
+    @TssLevel2
+    @Workflows
+    @WorkflowLevel2
+    @Positive
+    @ActionEscalate
+    @ChangingStatus
+    @AuditLog
+    @EBE000320-1823
+    @EBE000320-1618
+    @EBE000320-2269
   Scenario Outline: 20-28 Verify that a user with the <User Role> role can perform the Escalate action on level 2 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -1347,27 +1357,27 @@ Feature: 20 Alert Details Screen
       | TSS L2 Investigator NO group | L2 Awaiting Information | Nordea Bank Norway | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | On     |
       | TSS L2 Investigator NO group | L2 Information Received | Nordea Bank Norway | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | On     |
 
-  @EBE000320-2521Regression
+    @EBE000320-2521Regression
     Examples:
       | User Role                    | Status Before | Status After | Org Unit           | Outcome        | Check Reason         |
       | TSS L2 Investigator NO group | L2 Pending    | L3 Pending   | Nordea Bank Norway | Escalate to L3 | tss_g_sanc_ship_name |
 
   @ignore
-  @20-29
-  @P2
-  @WLM
-  @Sepa
-  @Permissions
-  @TssLevel1
-  @Workflows
-  @WorkflowLevel1
-  @Positive
-  @ActionRequestReview
-  @ChangingStatus
-  @AuditLog
-  @EBE000320-1823
-  @EBE000320-1617
-  @EBE000320-2269
+    @20-29
+    @P2
+    @WLM
+    @Sepa
+    @Permissions
+    @TssLevel1
+    @Workflows
+    @WorkflowLevel1
+    @Positive
+    @ActionRequestReview
+    @ChangingStatus
+    @AuditLog
+    @EBE000320-1823
+    @EBE000320-1617
+    @EBE000320-2269
   Scenario Outline: 20-29 Verify that a user with the <User Role> role can perform the Request Review action on level 1 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -1405,27 +1415,27 @@ Feature: 20 Alert Details Screen
       | TSS L1 Investigator NO group RR | L1 New        | L1 Review Requested | Nordea Bank Norway | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | On     |
       | TSS L1 Trainee NO group RR      | L1 New        | L1 Review Requested | Nordea Bank Norway | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | On     |
 
-  @EBE000320-2521Regression
+    @EBE000320-2521Regression
     Examples:
       | User Role               | Status Before | Status After        | Org Unit            | Outcome  | Check Reason           |
       | TSS L1 Trainee DK Group | L1 New        | L1 Review Requested | Nordea Bank Denmark | Escalate | tss_g_sanc_ind_name_fl |
 
   @ignore
-  @20-30
-  @P2
-  @WLM
-  @Sepa
-  @Permissions
-  @TssLevel2
-  @Workflows
-  @WorkflowLevel2
-  @Positive
-  @ActionRequestReview
-  @ChangingStatus
-  @AuditLog
-  @EBE000320-1823
-  @EBE000320-1618
-  @EBE000320-2269
+    @20-30
+    @P2
+    @WLM
+    @Sepa
+    @Permissions
+    @TssLevel2
+    @Workflows
+    @WorkflowLevel2
+    @Positive
+    @ActionRequestReview
+    @ChangingStatus
+    @AuditLog
+    @EBE000320-1823
+    @EBE000320-1618
+    @EBE000320-2269
   Scenario Outline: 20-30 Verify that a user with the <User Role> role can perform the Request Review action on level 2 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -1471,27 +1481,27 @@ Feature: 20 Alert Details Screen
       | TSS L2 Trainee NO group RR      | L2 Awaiting Information | L2 Review Requested | Nordea Bank Norway | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | On     |
       | TSS L2 Trainee NO group RR      | L2 Information Received | L2 Review Requested | Nordea Bank Norway | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | On     |
 
-  @EBE000320-2521Regression
+    @EBE000320-2521Regression
     Examples:
       | User Role                  | Status Before | Status After        | Org Unit           | Outcome | Check Reason         |
       | TSS L2 Trainee NO group RR | L2 Pending    | L2 Review Requested | Nordea Bank Norway | Pass    | tss_g_sanc_ship_name |
 
   @ignore
-  @20-31
-  @P2
-  @WLM
-  @Sepa
-  @Permissions
-  @TssLevel3
-  @Workflows
-  @WorkflowLevel3
-  @Positive
-  @ActionRequestReview
-  @ChangingStatus
-  @AuditLog
-  @EBE000320-1823
-  @EBE000320-1619
-  @EBE000320-2269
+    @20-31
+    @P2
+    @WLM
+    @Sepa
+    @Permissions
+    @TssLevel3
+    @Workflows
+    @WorkflowLevel3
+    @Positive
+    @ActionRequestReview
+    @ChangingStatus
+    @AuditLog
+    @EBE000320-1823
+    @EBE000320-1619
+    @EBE000320-2269
   Scenario Outline: 20-31 Verify that a user with the <User Role> role can perform the Request Review action on level 3 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -1557,27 +1567,27 @@ Feature: 20 Alert Details Screen
       | TSS L3 Fraud Trainee NO group RR         | L3 Advice Received      | L3 Review Requested | Nordea Bank Norway | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On     |
       | TSS L3 Fraud Trainee NO group RR         | L3 Information Received | L3 Review Requested | Nordea Bank Norway | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On     |
 
-  @EBE000320-2521
+    @EBE000320-2521
     Examples:
       | User Role                                 | Status Before | Status After        | Org Unit           | Outcome | Check Reason           |
       | international units investigator gb group | L3 Pending    | L3 Review Requested | Nordea Bank London | Pass    | tss_g_sanc_ind_name_fl |
 
   @ignore
-  @20-32
-  @P2
-  @WLM
-  @Sepa
-  @Permissions
-  @TssLevel1
-  @Workflows
-  @WorkflowLevel1
-  @Positive
-  @ActionRelease
-  @ChangingStatus
-  @AuditLog
-  @EBE000320-1823
-  @EBE000320-1617
-  @EBE000320-2269
+    @20-32
+    @P2
+    @WLM
+    @Sepa
+    @Permissions
+    @TssLevel1
+    @Workflows
+    @WorkflowLevel1
+    @Positive
+    @ActionRelease
+    @ChangingStatus
+    @AuditLog
+    @EBE000320-1823
+    @EBE000320-1617
+    @EBE000320-2269
   Scenario Outline: 20-32 Verify that a user with the <User Role> role can perform the Release action on level 1 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -1615,27 +1625,27 @@ Feature: 20 Alert Details Screen
 
       | TSS L1 Investigator NO group | L1 Review Requested | L1 Released  | Nordea Bank Norway | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | On     |
 
-  @EBE000320-2521Regression
+    @EBE000320-2521Regression
     Examples:
       | User Role                    | Status Before | Status After | Org Unit            | Outcome                     | Check Reason           |
       | TSS L1 Investigator DK group | L1 New        | L1 Released  | Nordea Bank Denmark | NSI - Vessel not Individual | tss_g_sanc_ind_name_fl |
 
   @ignore
-  @20-33
-  @P2
-  @WLM
-  @Sepa
-  @Permissions
-  @TssLevel2
-  @Workflows
-  @WorkflowLevel2
-  @Positive
-  @ActionRelease
-  @ChangingStatus
-  @AuditLog
-  @EBE000320-1823
-  @EBE000320-1618
-  @EBE000320-2269
+    @20-33
+    @P2
+    @WLM
+    @Sepa
+    @Permissions
+    @TssLevel2
+    @Workflows
+    @WorkflowLevel2
+    @Positive
+    @ActionRelease
+    @ChangingStatus
+    @AuditLog
+    @EBE000320-1823
+    @EBE000320-1618
+    @EBE000320-2269
   Scenario Outline: 20-33 Verify that a user with the <User Role> role can perform the Release action on level 2 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -1675,27 +1685,27 @@ Feature: 20 Alert Details Screen
 
       | TSS L2 Investigator NO group | L2 Review Requested     | L2 Released  | Nordea Bank Norway | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | On     |
 
-  @EBE000320-2521Regression
+    @EBE000320-2521Regression
     Examples:
       | User Role                    | Status Before | Status After | Org Unit           | Outcome | Check Reason         |
       | TSS L2 Investigator NO group | L2 Pending    | L2 Released  | Nordea Bank Norway | Pass    | tss_g_sanc_ship_name |
 
   @ignore
-  @20-34
-  @P2
-  @WLM
-  @Sepa
-  @Permissions
-  @TssLevel3
-  @Workflows
-  @WorkflowLevel3
-  @Positive
-  @ActionRelease
-  @AuditLog
-  @ChangingStatus
-  @EBE000320-1823
-  @EBE000320-1619
-  @EBE000320-2269
+    @20-34
+    @P2
+    @WLM
+    @Sepa
+    @Permissions
+    @TssLevel3
+    @Workflows
+    @WorkflowLevel3
+    @Positive
+    @ActionRelease
+    @AuditLog
+    @ChangingStatus
+    @EBE000320-1823
+    @EBE000320-1619
+    @EBE000320-2269
   Scenario Outline: 20-34 Verify that a user with the <User Role> role can perform the Release action on level 3 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -1742,27 +1752,27 @@ Feature: 20 Alert Details Screen
       | TSS L3 Sanction Investigator NO group | L3 Review Requested     | L3 Released  | Nordea Bank Norway | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On     |
       | TSS L3 Fraud Investigator NO group    | L3 Review Requested     | L3 Released  | Nordea Bank Norway | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On     |
 
-  @EBE000320-2521
+    @EBE000320-2521
     Examples:
       | User Role                                 | Status Before | Status After | Org Unit             | Outcome | Check Reason        |
       | international units investigator cn group | L3 Pending    | L3 Released  | Nordea Bank Shanghai | Pass    | tss_g_sanc_ent_bic6 |
 
   @ignore
-  @20-35
-  @P2
-  @WLM
-  @Sepa
-  @Permissions
-  @TssLevel2
-  @Workflows
-  @WorkflowLevel2
-  @Positive
-  @ActionRequestTransactionInformation
-  @ChangingStatus
-  @AuditLog
-  @EBE000320-1823
-  @EBE000320-1618
-  @EBE000320-2269
+    @20-35
+    @P2
+    @WLM
+    @Sepa
+    @Permissions
+    @TssLevel2
+    @Workflows
+    @WorkflowLevel2
+    @Positive
+    @ActionRequestTransactionInformation
+    @ChangingStatus
+    @AuditLog
+    @EBE000320-1823
+    @EBE000320-1618
+    @EBE000320-2269
   Scenario Outline: 20-35 Verify that a user with the <User Role> role can perform the Request Transaction Information action on level 2 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -1809,27 +1819,27 @@ Feature: 20 Alert Details Screen
       | TSS L2 Trainee NO group      | L2 Review Requested     | L2 Awaiting Information | Request Information | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | On     |
       | TSS L2 Trainee NO group      | L2 Information Received | L2 Awaiting Information | Request Information | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | On     |
 
-  @EBE000320-2521Regression
+    @EBE000320-2521Regression
     Examples:
       | User Role               | Status Before | Status After            | Org Unit           | Outcome             | Check Reason         |
       | TSS L2 Trainee NO group | L2 Pending    | L2 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ship_name |
 
   @ignore
-  @20-36
-  @P2
-  @WLM
-  @Sepa
-  @Permissions
-  @TssLevel3
-  @Workflows
-  @WorkflowLevel3
-  @Positive
-  @ActionRequestTransactionInformation
-  @ChangingStatus
-  @AuditLog
-  @EBE000320-1823
-  @EBE000320-1619
-  @EBE000320-2269
+    @20-36
+    @P2
+    @WLM
+    @Sepa
+    @Permissions
+    @TssLevel3
+    @Workflows
+    @WorkflowLevel3
+    @Positive
+    @ActionRequestTransactionInformation
+    @ChangingStatus
+    @AuditLog
+    @EBE000320-1823
+    @EBE000320-1619
+    @EBE000320-2269
   Scenario Outline: 20-36 Verify that a user with the <User Role> role can perform the Request Transaction Information action on level 3 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -1915,28 +1925,28 @@ Feature: 20 Alert Details Screen
       | TSS L3 Fraud Trainee NO group         | L3 Advice Received      | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | On     |
       | TSS L3 Fraud Trainee NO group         | L3 Information Received | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | On     |
 
-  @EBE000320-2521
-  @EBE000320-2521Regression
+    @EBE000320-2521
+    @EBE000320-2521Regression
     Examples:
       | User Role                             | Status Before | Status After            | Org Unit            | Outcome             | Check Reason           |
       | TSS L3 Sanction Investigator DK group | L3 Pending    | L3 Awaiting Information | Nordea Bank Denmark | Request Information | tss_g_sanc_ind_name_fl |
 
   @ignore
-  @20-37
-  @P2
-  @WLM
-  @Sepa
-  @Permissions
-  @TssLevel2
-  @Workflows
-  @WorkflowLevel2
-  @Positive
-  @ActionInfoReceived
-  @ChangingStatus
-  @AuditLog
-  @EBE000320-1823
-  @EBE000320-1618
-  @EBE000320-2269
+    @20-37
+    @P2
+    @WLM
+    @Sepa
+    @Permissions
+    @TssLevel2
+    @Workflows
+    @WorkflowLevel2
+    @Positive
+    @ActionInfoReceived
+    @ChangingStatus
+    @AuditLog
+    @EBE000320-1823
+    @EBE000320-1618
+    @EBE000320-2269
   Scenario Outline: 20-37 Verify that a user with the <User Role> role can perform the Info Received action on level 2 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -1970,27 +1980,27 @@ Feature: 20 Alert Details Screen
       | TSS L2 Investigator NO group | L2 Awaiting Information | L2 Information Received | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | On     |
       | TSS L2 Trainee NO group      | L2 Awaiting Information | L2 Information Received | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | On     |
 
-  @EBE000320-2521Regression
+    @EBE000320-2521Regression
     Examples:
       | User Role               | Status Before           | Status After            | Check Reason         | Org Unit           |
       | TSS L2 Trainee NO group | L2 Awaiting Information | L2 Information Received | tss_g_sanc_ship_name | Nordea Bank Norway |
 
   @ignore
-  @20-38
-  @P2
-  @WLM
-  @Sepa
-  @Permissions
-  @TssLevel3
-  @Workflows
-  @WorkflowLevel3
-  @Positive
-  @ActionInfoReceived
-  @ChangingStatus
-  @AuditLog
-  @EBE000320-1823
-  @EBE000320-1619
-  @EBE000320-2269
+    @20-38
+    @P2
+    @WLM
+    @Sepa
+    @Permissions
+    @TssLevel3
+    @Workflows
+    @WorkflowLevel3
+    @Positive
+    @ActionInfoReceived
+    @ChangingStatus
+    @AuditLog
+    @EBE000320-1823
+    @EBE000320-1619
+    @EBE000320-2269
   Scenario Outline: 20-38 Verify that a user with the <User Role> role can perform the Info Received action on level 3 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -2035,28 +2045,28 @@ Feature: 20 Alert Details Screen
       | TSS L3 Sanction Trainee NO group      | L3 Awaiting Information | L3 Information Received | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | On     |
       | TSS L3 Fraud Trainee NO group         | L3 Awaiting Information | L3 Information Received | Nordea Bank Norway | tss_g_fraud_iban    | Fraud      | On     |
 
-  @EBE000320-2521
-  @EBE000320-2521Regression
+    @EBE000320-2521
+    @EBE000320-2521Regression
     Examples:
       | User Role                                 | Status Before           | Status After            | Check Reason           | Org Unit           |
       | international units investigator gb group | L3 Awaiting Information | L3 Information Received | tss_g_sanc_ind_name_fl | Nordea Bank London |
 
   @ignore
-  @20-39
-  @P2
-  @WLM
-  @Sepa
-  @Permissions
-  @TssLevel3
-  @Workflows
-  @WorkflowLevel3
-  @Positive
-  @ActionRequestAdvice
-  @ChangingStatus
-  @AuditLog
-  @EBE000320-1823
-  @EBE000320-1619
-  @EBE000320-2269
+    @20-39
+    @P2
+    @WLM
+    @Sepa
+    @Permissions
+    @TssLevel3
+    @Workflows
+    @WorkflowLevel3
+    @Positive
+    @ActionRequestAdvice
+    @ChangingStatus
+    @AuditLog
+    @EBE000320-1823
+    @EBE000320-1619
+    @EBE000320-2269
   Scenario Outline: 20-39 Verify that a user with the <User Role> role can perform the Request Advice action on level 3 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -2151,27 +2161,27 @@ Feature: 20 Alert Details Screen
       | TSS L3 Fraud Trainee NO group         | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
       | TSS L3 Fraud Trainee NO group         | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
 
-  @EBE000320-2521
+    @EBE000320-2521
     Examples:
       | User Role                                 | Status Before | Status After       | Outcome        | Check Reason        | Org Unit             |
       | international units investigator cn group | L3 Pending    | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Shanghai |
 
   @ignore
-  @20-40
-  @P2
-  @WLM
-  @Sepa
-  @Permissions
-  @TssLevel3
-  @Workflows
-  @WorkflowLevel3
-  @Positive
-  @ActionAdviceReceived
-  @ChangingStatus
-  @AuditLog
-  @EBE000320-1823
-  @EBE000320-1619
-  @EBE000320-2269
+    @20-40
+    @P2
+    @WLM
+    @Sepa
+    @Permissions
+    @TssLevel3
+    @Workflows
+    @WorkflowLevel3
+    @Positive
+    @ActionAdviceReceived
+    @ChangingStatus
+    @AuditLog
+    @EBE000320-1823
+    @EBE000320-1619
+    @EBE000320-2269
   Scenario Outline: 20-40 Verify that a user with the <User Role> role can perform the Advice Received action on level 3 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -2216,27 +2226,27 @@ Feature: 20 Alert Details Screen
       | TSS L3 Sanction Trainee NO group      | L3 Awaiting Advice | L3 Advice Received | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
       | TSS L3 Fraud Trainee NO group         | L3 Awaiting Advice | L3 Advice Received | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
 
-  @EBE000320-2521
+    @EBE000320-2521
     Examples:
       | User Role                                 | Status Before      | Status After       | Check Reason           | Org Unit           |
       | international units investigator gb group | L3 Awaiting Advice | L3 Advice Received | tss_g_sanc_ind_name_fl | Nordea Bank London |
 
   @ignore
-  @20-41
-  @P2
-  @WLM
-  @Sepa
-  @Permissions
-  @TssLevel3
-  @Workflows
-  @WorkflowLevel3
-  @Positive
-  @ActionCancel
-  @ChangingStatus
-  @AuditLog
-  @EBE000320-1823
-  @EBE000320-1619
-  @EBE000320-2269
+    @20-41
+    @P2
+    @WLM
+    @Sepa
+    @Permissions
+    @TssLevel3
+    @Workflows
+    @WorkflowLevel3
+    @Positive
+    @ActionCancel
+    @ChangingStatus
+    @AuditLog
+    @EBE000320-1823
+    @EBE000320-1619
+    @EBE000320-2269
   Scenario Outline: 20-41 Verify that a user with the <User Role> role can perform the Cancel action on level 3 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -2283,27 +2293,27 @@ Feature: 20 Alert Details Screen
       | TSS L3 Sanction Investigator NO group | L3 Review Requested     | L3 Cancelled | Sanctions: Cancel - Company Policy | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
       | TSS L3 Fraud Investigator NO group    | L3 Review Requested     | L3 Cancelled | Fraud: Cancel - Fraud Concern      | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
 
-  @EBE000320-2521
+    @EBE000320-2521
     Examples:
       | User Role                                 | Status Before | Status After | Outcome | Check Reason     | Org Unit             |
       | international units investigator cn group | L3 Pending    | L3 Cancelled | Cancel  | tss_g_fraud_iban | Nordea Bank Shanghai |
 
   @ignore
-  @20-42
-  @P2
-  @WLM
-  @Sepa
-  @Permissions
-  @TssLevel3
-  @Workflows
-  @WorkflowLevel3
-  @Positive
-  @ActionFreeze
-  @ChangingStatus
-  @AuditLog
-  @EBE000320-1823
-  @EBE000320-1619
-  @EBE000320-2269
+    @20-42
+    @P2
+    @WLM
+    @Sepa
+    @Permissions
+    @TssLevel3
+    @Workflows
+    @WorkflowLevel3
+    @Positive
+    @ActionFreeze
+    @ChangingStatus
+    @AuditLog
+    @EBE000320-1823
+    @EBE000320-1619
+    @EBE000320-2269
   Scenario Outline: 20-42 Verify that a user with the <User Role> role can perform the Freeze action on level 3 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -2344,27 +2354,27 @@ Feature: 20 Alert Details Screen
 
       | TSS L3 Sanction Investigator NO group | L3 Review Requested     | L3 Frozen    | Sanctions: Freeze | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
 
-  @EBE000320-2521
+    @EBE000320-2521
     Examples:
       | User Role                                 | Status Before | Status After | Outcome           | Check Reason           | Org Unit           |
       | international units investigator gb group | L3 Pending    | L3 Frozen    | Sanctions: Freeze | tss_g_sanc_ind_name_fl | Nordea Bank London |
 
   @ignore
-  @20-43
-  @P2
-  @WLM
-  @Sepa
-  @Permissions
-  @TssLevel3
-  @Workflows
-  @WorkflowLevel3
-  @Positive
-  @ActionSeize
-  @ChangingStatus
-  @AuditLog
-  @EBE000320-1823
-  @EBE000320-1619
-  @EBE000320-2269
+    @20-43
+    @P2
+    @WLM
+    @Sepa
+    @Permissions
+    @TssLevel3
+    @Workflows
+    @WorkflowLevel3
+    @Positive
+    @ActionSeize
+    @ChangingStatus
+    @AuditLog
+    @EBE000320-1823
+    @EBE000320-1619
+    @EBE000320-2269
   Scenario Outline: 20-43 Verify that a user with the <User Role> role can perform the Seize action on level 3 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -2405,25 +2415,25 @@ Feature: 20 Alert Details Screen
 
       | TSS L3 Fraud Investigator NO group | L3 Review Requested     | L3 Seized    | Nordea Bank Norway | Fraud: Seize | tss_g_fraud_iban | Fraud      | On     |
 
-  @EBE000320-2521
+    @EBE000320-2521
     Examples:
       | User Role                                 | Status Before | Status After | Outcome      | Org Unit             | Check Reason     |
       | international units investigator cn group | L3 Pending    | L3 Seized    | Fraud: Seize | Nordea Bank Shanghai | tss_g_fraud_iban |
 
   @ignore
-  @20-44
-  @P2
-  @WLM
-  @Sepa
-  @Permissions
-  @TssLevel1
-  @Workflows
-  @WorkflowLevel1
-  @Negative
-  @ActionBlock
-  @NotChangingStatus
-  @EBE000320-1823
-  @EBE000320-1617
+    @20-44
+    @P2
+    @WLM
+    @Sepa
+    @Permissions
+    @TssLevel1
+    @Workflows
+    @WorkflowLevel1
+    @Negative
+    @ActionBlock
+    @NotChangingStatus
+    @EBE000320-1823
+    @EBE000320-1617
   Scenario Outline: 20-44 Verify that a user with the <User Role> role cannot perform the <Action> action from the <Status Before> status on level 1 (4-eyes: <4-eyes>)
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -2457,19 +2467,19 @@ Feature: 20 Alert Details Screen
       | TSS L1 Investigator NO group | Release  | L1 New              | tss_g_sanc_ent_bic6 | On     |
 
   @ignore
-  @20-45
-  @P2
-  @WLM
-  @Sepa
-  @Permissions
-  @TssLevel2
-  @Workflows
-  @WorkflowLevel2
-  @Negative
-  @ActionBlock
-  @NotChangingStatus
-  @EBE000320-1823
-  @EBE000320-1618
+    @20-45
+    @P2
+    @WLM
+    @Sepa
+    @Permissions
+    @TssLevel2
+    @Workflows
+    @WorkflowLevel2
+    @Negative
+    @ActionBlock
+    @NotChangingStatus
+    @EBE000320-1823
+    @EBE000320-1618
   Scenario Outline: 20-45 Verify that a user with the <User Role> role cannot perform the <Action> action from the <Status Before> status on level 2 (4-eyes: <4-eyes>)
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -2513,19 +2523,19 @@ Feature: 20 Alert Details Screen
       | TSS L2 Investigator NO group | Release  | L2 Information Received | tss_g_sanc_ent_bic6 | On     |
 
   @ignore
-  @20-46
-  @P2
-  @WLM
-  @Sepa
-  @Permissions
-  @TssLevel3
-  @Workflows
-  @WorkflowLevel3
-  @Negative
-  @ActionBlock
-  @NotChangingStatus
-  @EBE000320-1823
-  @EBE000320-1619
+    @20-46
+    @P2
+    @WLM
+    @Sepa
+    @Permissions
+    @TssLevel3
+    @Workflows
+    @WorkflowLevel3
+    @Negative
+    @ActionBlock
+    @NotChangingStatus
+    @EBE000320-1823
+    @EBE000320-1619
   Scenario Outline: 20-46 Verify that a user with the <User Role> role cannot perform the <Action> action from the <Status Before> status on level 3 (4-eyes: <4-eyes>)
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -2545,8 +2555,8 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
-  @EBE000320-1823
-  @EBE000320-1619
+    @EBE000320-1823
+    @EBE000320-1619
     Examples:
       | User Role                             | Action  | Status Before           | Check Reason        | 4-eyes |
       | TSS L3 Sanction Trainee NO group      | Release | L3 Pending              | tss_g_sanc_ent_bic6 | Off    |
@@ -2636,12 +2646,12 @@ Feature: 20 Alert Details Screen
       | TSS L3 Fraud Investigator NO group    | Seize   | L3 Advice Received      | tss_g_fraud_iban    | On     |
 
   @ignore
-  @P2
-  @WLM
-  @Sepa
-  @Positive
-  @MatchHighlight
-  @20-47
+    @P2
+    @WLM
+    @Sepa
+    @Positive
+    @MatchHighlight
+    @20-47
   Scenario Outline: Verify that match is highlighted in parsed fields section Alert Details SEPA RT screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -2653,33 +2663,38 @@ Feature: 20 Alert Details Screen
       | Alert Source           | Real Time              |
       | Type/Sub-Type          | Filtering Transactions |
       | Data Source            | <Data Source>          |
-      | Message ID             | <Message ID>           |
+      | Message ID             | %<Message ID>          |
     And I open the first alert from the search results list on All Alerts screen
-    And I open "Parsed Fields" tab on Alert Details screen
     Then I assert that I see following highlighted matches in parsed fields section on Alert Details SEPA RT screen:
       | <Highlighted Matches> |
     And I am on Main Menu
     And I log out
 
-  @EBE000320-2246
-  @EBE000320-2577
-  @EBE000320-3061Regression
+    @EBE000320-2246
+    @EBE000320-2577
+    @EBE000320-3530Regression
+    @EBE000320-3061Regression
+    @EBE000320-3009Regression
+    @EBE000320-2995Regression
     Examples:
-      | Data Source | Message ID                                        | Highlighted Matches                                                                                                                                                                                                                                                                                                   |
-      | SWIFT_MX    | 80-CrdtrAddrssLn-tss_l_sanc_ent_name#p4           | creditor_name=Lombard Odier (Europe) SA UK Branch,creditor_address_line=Lombard Odier (Europe) SA UK Branch,debtor_name=Lombard Odier (Europe) SA UK Branch                                                                                                                                                           |
-      | SWIFT_MX    | SEPA_Highlight_Addres_Line_2#p4                   | creditor_name=Lombard Odier (Europe) SA UK Branch,creditor_address_line=Lombard Odier (Europe) SA UK Branch,debtor_address_line=ROBERT MUGABE,debtor_name=ROBERT MUGABE                                                                                                                                               |
-      | SWIFT_MX    | SEPA_Highlight_Addres_Line_1_2#p4                 | creditor_name=Lombard Odier (Europe) SA UK Branch,creditor_address_line=Bn Muhadjir Lombard Odier (Europe) SA UK Branch,debtor_name=ROBERT MUGABE,debtor_address_line=ROBERT MUGABE Del Toro Abbas                                                                                                                    |
-      | SWIFT_MX    | 166-CrdtrAcc-tss_l_sanc_ind_iban#p4               | creditor_account=AE991111000307846,debtor_account=AE991111000307846                                                                                                                                                                                                                                                   |
-      | SWIFT_MX    | 112-DbtrAddrssLn-tss_l_sanc_ind_alias_fil#p4      | debtor_name=S Muhadjir,debtor_address_line=S Muhadjir                                                                                                                                                                                                                                                                 |
-      | SWIFT_MX    | 563-RemitInfUnstrctrd-tss_g_sanc_ind_ship_name#p8 | remittance_information_unstructured=Shiba                                                                                                                                                                                                                                                                             |
-      | SWIFT_MX    | 132-UltmtDbtrNm-tss_l_sanc_ind_alias_mwl#p8       | ultimate_debtor_name=Bn Muhadjir                                                                                                                                                                                                                                                                                      |
-      | SWIFT_MX    | 124-UltmtCrdtrNm-tss_l_sanc_ind_alias_fwl#p8      | ultimate_creditor_name=Son Muhadjir                                                                                                                                                                                                                                                                                   |
-      | SWIFT_MX    | SEPA_Highlight_009#p4                             | creditor_name=Ammarah Al Amara Zona Economica Especial de Sarakhs,debtor_name=Ammarah Al Amara Zona Economica Especial de Sarakhs,ultimate_debtor_name=Ammarah Al Amara Zona Economica Especial de Sarakhs,ultimate_creditor_name=Ammarah Al Amara Zona Economica Especial de Sarakhs                                 |
-      | SWIFT_MX    | SEPA_Highlight_010#p4                             | creditor_name=Al Watan Al Masraf Al Zirae,debtor_name=Al Watan Al Masraf Al Zirae,ultimate_debtor_name=Al Watan Al Masraf Al Zirae,ultimate_creditor_name=Al Watan Al Masraf Al Zirae                                                                                                                                 |
-      | SWIFT_MX    | SEPA_Highlight_011#p4                             | remittance_information_unstructured=620005000                                                                                                                                                                                                                                                                         |
+      | Data Source | Message ID                                        | Highlighted Matches                                                                                                                                                                                |
+      | SWIFT_MX    | 80-CrdtrAddrssLn-tss_l_sanc_ent_name#p4           | creditor_name=Lombard Odier (Europe) SA UK Branch,creditor_address_line=Lombard Odier (Europe) SA UK Branch,debtor_name=Lombard Odier (Europe) SA UK Branch                                        |
+      | SWIFT_MX    | SEPA_Highlight_Addres_Line_2#p4                   | creditor_name=Lombard Odier (Europe) SA UK Branch,creditor_address_line=Lombard Odier (Europe) SA UK Branch,debtor_address_line=ROBERT MUGABE,debtor_name=ROBERT MUGABE                            |
+      | SWIFT_MX    | SEPA_Highlight_Addres_Line_1_2#p4                 | creditor_name=Lombard Odier (Europe) SA UK Branch,creditor_address_line=Bn Muhadjir Lombard Odier (Europe) SA UK Branch,debtor_name=ROBERT MUGABE,debtor_address_line=ROBERT MUGABE Del Toro Abbas |
+      | SWIFT_MX    | 166-CrdtrAcc-tss_l_sanc_ind_iban#p4               | creditor_account=AE991111000307846,debtor_account=AE991111000307846                                                                                                                                |
+      | SWIFT_MX    | 112-DbtrAddrssLn-tss_l_sanc_ind_alias_fil#p4      | debtor_name=S Muhadjir,debtor_address_line=S Muhadjir                                                                                                                                              |
+      | SWIFT_MX    | 563-RemitInfUnstrctrd-tss_g_sanc_ind_ship_name#p8 | remittance_information_unstructured=Shiba                                                                                                                                                          |
+      | SWIFT_MX    | 132-UltmtDbtrNm-tss_l_sanc_ind_alias_mwl#p8       | ultimate_debtor_name=Bn Muhadjir                                                                                                                                                                   |
+      | SWIFT_MX    | 124-UltmtCrdtrNm-tss_l_sanc_ind_alias_fwl#p8      | ultimate_creditor_name=Son Muhadjir                                                                                                                                                                |
+      | SWIFT_MX    | SEPA_Highlight_009#p4                             | creditor_name=Republic of Iraq Al Iraq,debtor_name=Republic of Iraq Al Iraq,ultimate_debtor_name=Republic of Iraq Al Iraq,ultimate_creditor_name=Republic of Iraq Al Iraq                          |
+      | SWIFT_MX    | SEPA_Highlight_010#p4                             | creditor_name=Al Watan Al Masraf Al Zirae,debtor_name=Al Watan Al Masraf Al Zirae,ultimate_debtor_name=Al Watan Al Masraf Al Zirae,ultimate_creditor_name=Al Watan Al Masraf Al Zirae              |
+      | SWIFT_MX    | SEPA_Highlight_011#p4                             | remittance_information_unstructured=620005000                                                                                                                                                      |
 
     @EBE000320-2801
+    @EBE000320-3530Regression
     @EBE000320-3061Regression
+    @EBE000320-3009Regression
+    @EBE000320-2995Regression
     Examples:
       | Data Source | Message ID                        | Highlighted Matches                                                                                                                                                                                |
       | SWIFT_MX    | SEPA_Highlight_Addres_Line_2#p4   | creditor_name=Lombard Odier (Europe) SA UK Branch,creditor_address_line=Lombard Odier (Europe) SA UK Branch,debtor_address_line=ROBERT MUGABE,debtor_name=ROBERT MUGABE                            |
@@ -2697,15 +2712,81 @@ Feature: 20 Alert Details Screen
       | SWIFT_MX    | EBE000320-2625#p3#Concatenated_local#023 | remittance_information_unstructured=9191773 9900001                                                                                                                                                                                                                                                                   |
       | SWIFT_MX    | EBE000320-2625#p3#blank_space_global#012 | remittance_information_unstructured=7406784 9010723 9165786                                                                                                                                                                                                                                                           |
 
+    @EBE000320-3009
+    @EBE000320-2995Regression
+    @EBE000320-3061Regression
+    @EBE000320-3530Regression
+    Examples:
+      | Data Source | Message ID         | Highlighted Matches                                                                                                                                                                                                                                                      |
+      | SWIFT_MX    | EBE000320-2981#001 | creditor_account=1111000624184,creditor_name=ABC Investment & Services Company,debtor_address_line=ABC Investment & Services Company,debtor_name=Robert ' Gabriel < Mugabe,ultimate_creditor_name=Robert & Gabriel < Mugabe,ultimate_debtor_name=Robert 'Gabriel' Mugabe |
+      | SWIFT_MX    | EBE000320-2981#002 | creditor_account=1111000624184,creditor_name=ABC Investment < Services Company,debtor_address_line=ABC Investment < Services Company                                                                                                                                     |
+      | SWIFT_MX    | EBE000320-2981#003 | creditor_account=1111000624184,creditor_name=ABC Investment > Services Company,debtor_address_line=ABC Investment > Services Company                                                                                                                                     |
+      | SWIFT_MX    | EBE000320-2981#004 | creditor_account=1111000624184,creditor_name=ABC Investment ' Services Company,debtor_address_line=ABC Investment ' Services Company                                                                                                                                     |
+      | SWIFT_MX    | EBE000320-2981#005 | creditor_account=1111000624184,creditor_name=ABC Investment " Services Company,debtor_address_line=ABC Investment " Services Company                                                                                                                                     |
+      | SWIFT_MX    | EBE000320-2981#007 | debtor_account=1111000624184,creditor_name=ABC Investment & Services Company,debtor_address_line=ABC Investment & Services Company                                                                                                                                       |
+      | SWIFT_MX    | EBE000320-2981#008 | debtor_account=1111000624184,creditor_name=ABC Investment < Services Company,debtor_address_line=ABC Investment < Services Company                                                                                                                                       |
+      | SWIFT_MX    | EBE000320-2981#009 | debtor_account=1111000624184,creditor_name=ABC Investment > Services Company,debtor_address_line=ABC Investment > Services Company                                                                                                                                       |
+      | SWIFT_MX    | EBE000320-2981#010 | debtor_account=1111000624184,creditor_name=ABC Investment ' Services Company,debtor_address_line=ABC Investment ' Services Company                                                                                                                                       |
+      | SWIFT_MX    | EBE000320-2981#011 | debtor_account=1111000624184,creditor_name=ABC Investment " Services Company,debtor_address_line=ABC Investment " Services Company                                                                                                                                       |
+      | SWIFT_MX    | EBE000320-2981#013 | creditor_account=1111000624184,creditor_name=ABC Investment & Services Company,debtor_address_line=ABC Investment & Services Company                                                                                                                                     |
+      | SWIFT_MX    | EBE000320-2981#014 | creditor_account=1111000624184,creditor_name=ABC Investment < Services Company,debtor_address_line=ABC Investment < Services Company                                                                                                                                     |
+      | SWIFT_MX    | EBE000320-2981#015 | creditor_account=1111000624184,creditor_name=ABC Investment > Services Company,debtor_address_line=ABC Investment > Services Company                                                                                                                                     |
+      | SWIFT_MX    | EBE000320-2981#016 | creditor_account=1111000624184,creditor_name=ABC Investment ' Services Company,debtor_address_line=ABC Investment ' Services Company                                                                                                                                     |
+      | SWIFT_MX    | EBE000320-2981#017 | creditor_account=1111000624184,creditor_name=ABC Investment " Services Company,debtor_address_line=ABC Investment " Services Company                                                                                                                                     |
+      | SWIFT_MX    | EBE000320-2981#019 | debtor_account=1111000624184,creditor_name=ABC Investment & Services Company,debtor_address_line=ABC Investment & Services Company                                                                                                                                       |
+      | SWIFT_MX    | EBE000320-2981#020 | debtor_account=1111000624184,creditor_name=ABC Investment < Services Company,debtor_address_line=ABC Investment < Services Company                                                                                                                                       |
+      | SWIFT_MX    | EBE000320-2981#021 | debtor_account=1111000624184,creditor_name=ABC Investment > Services Company,debtor_address_line=ABC Investment > Services Company                                                                                                                                       |
+      | SWIFT_MX    | EBE000320-2981#022 | debtor_account=1111000624184,creditor_name=ABC Investment ' Services Company,debtor_address_line=ABC Investment ' Services Company                                                                                                                                       |
+      | SWIFT_MX    | EBE000320-2981#023 | debtor_account=1111000624184,creditor_name=ABC Investment " Services Company,debtor_address_line=ABC Investment " Services Company                                                                                                                                       |
+      | SWIFT_MX    | EBE000320-2981#025 | debtor_account=1111000624184,creditor_name=ABC Investment & Services Company,debtor_address_line=ABC Investment & Services Company                                                                                                                                       |
+      | SWIFT_MX    | EBE000320-2981#026 | debtor_account=1111000624184,creditor_name=ABC Investment < Services Company,debtor_address_line=ABC Investment < Services Company                                                                                                                                       |
+      | SWIFT_MX    | EBE000320-2981#027 | debtor_account=1111000624184,creditor_name=ABC Investment > Services Company,debtor_address_line=ABC Investment > Services Company                                                                                                                                       |
+      | SWIFT_MX    | EBE000320-2981#028 | debtor_account=1111000624184,creditor_name=ABC Investment ' Services Company,debtor_address_line=ABC Investment ' Services Company                                                                                                                                       |
+      | SWIFT_MX    | EBE000320-2981#029 | debtor_account=1111000624184,creditor_name=ABC Investment " Services Company,debtor_address_line=ABC Investment " Services Company                                                                                                                                       |
+      | SWIFT_MX    | EBE000320-2981#031 | creditor_account=1111000624184,creditor_name=ABC Investment & Services Company,debtor_address_line=ABC Investment & Services Company                                                                                                                                     |
+      | SWIFT_MX    | EBE000320-2981#032 | creditor_account=1111000624184,creditor_name=ABC Investment < Services Company,debtor_address_line=ABC Investment < Services Company                                                                                                                                     |
+      | SWIFT_MX    | EBE000320-2981#033 | creditor_account=1111000624184,creditor_name=ABC Investment > Services Company,debtor_address_line=ABC Investment > Services Company                                                                                                                                     |
+      | SWIFT_MX    | EBE000320-2981#034 | creditor_account=1111000624184,creditor_name=ABC Investment ' Services Company,debtor_address_line=ABC Investment ' Services Company                                                                                                                                     |
+      | SWIFT_MX    | EBE000320-2981#035 | creditor_account=1111000624184,creditor_name=ABC Investment " Services Company,debtor_address_line=ABC Investment " Services Company                                                                                                                                     |
+      | SWIFT_MX    | EBE000320-3009#001 | creditor_account=1111000624184,creditor_name=ABC Investment " Services Company,debtor_address_line=ABC Investment & Services Company,ultimate_debtor_name=Robert 'Gabriel' Mugabe,ultimate_creditor_name=Robert & Gabriel < Mugabe                                       |
+      | SWIFT_MX    | EBE000320-3009#002 | creditor_account=1111000624184,creditor_name=ABC Investment & Services Company,debtor_address_line=ABC Investment & Services Company,ultimate_debtor_name=Robert 'Gabriel' Mugabe,ultimate_creditor_name=Robert & Gabriel < Mugabe                                       |
+
+    @EBE000320-2995
+    @EBE000320-3530Regression
+    @EBE000320-3061Regression
+    Examples:
+      | Data Source | Message ID         | Highlighted Matches                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+      | SWIFT_MX    | EBE000320-2995#002 | header_instructing_agent_bic_bic6=CFACUY,header_instructed_agent_bic_bic6=CFACUY,header_settlement_account=1111000846627,remittance_invoicee_name=Agricultural, Medical, and Industrial Research Center,remittance_invoicee_address_line=Grupo Falcon S.A.,remittance_invoicee_town_name=Isfahan,remittance_invoicee_country=CU,remittance_invoicee_country_of_residence=CU,remittance_invoicee_private_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicee_contact_details_name=La Frontera Union Galvez Y Cia S En C,remittance_invoicee_bicorbei_bic6=CFACUY,ultimate_debtor_name=Lombard Odier (Europe) SA UK Branch,ultimate_debtor_address_line=Bandar-Lengeh,ultimate_debtor_town_name=Isfahan,ultimate_debtor_country=CU,ultimate_debtor_country_of_residence=CU,ultimate_debtor_organization_issuer=CU Cuba,ultimate_debtor_private_issuer=CU Cuba,ultimate_debtor_contact_details_name=Lombard Odier (Europe) SA UK Branch,ultimate_debtor_bicorbei_bic6=CFACUY,debtor_account=1111000846627,debtor_name=ROBERT XX MUGABE,debtor_address_line=Robert & Gabriel & Mugabe,debtor_town_name=Isfahan,debtor_country=CU,debtor_country_of_residence=CU,debtor_organization_issuer=CU Cuba,debtor_private_issuer=CU Cuba,debtor_contact_details_name=ROBERT XX MUGABE,debtor_bicorbei_bic6=CFACUY,debtor_agent_bic_bic6=CFACUY,creditor_agent_bic_bic6=CFACUY,creditor_bicorbei_bic6=CFACUY,creditor_account=1111000846627,creditor_name=ROBERT XX MUGABE,creditor_address_line=Bandar-Lengeh,creditor_town_name=Isfahan,creditor_country=CU,creditor_country_of_residence=CU,creditor_organization_issuer=CU Cuba,creditor_private_issuer=CU Cuba,creditor_contact_details_name=ROBERT XX MUGABE,ultimate_creditor_bicorbei_bic6=CFACUY,ultimate_creditor_name=ROBERT XX MUGABE,ultimate_creditor_address_line=Bandar-Lengeh,ultimate_creditor_town_name=Isfahan,ultimate_creditor_country=CU,ultimate_creditor_country_of_residence=CU,ultimate_creditor_organization_issuer=CU Cuba,ultimate_creditor_private_issuer=CU Cuba,ultimate_creditor_contact_details_name=ROBERT XX MUGABE,remittance_invoicer_bicorbei_bic6=CFACUY,remittance_invoicer_name=La Frontera Union Galvez Y Cia S En C,remittance_invoicer_address_line=Grupo Falcon S.A.,remittance_invoicer_town_name=Isfahan,remittance_invoicer_country=CU,remittance_invoicer_country_of_residence=CU,remittance_invoicer_organization_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicer_private_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicer_contact_details_name=La Frontera Union Galvez Y Cia S En C,remittance_information_unstructured=Agricultural, Medical, and Industrial Research Center,remittance_information_unstructured_imo=7406784,remittance_additional_information=Agricultural, Medical, and Industrial Research Center,remittance_additional_information_imo=7406784,remittance_creditor_reference=Agricultural, Medical, and Industrial Research Center,remittance_creditor_reference_imo=7406784,remittance_creditor_reference_issuer=Agricultural, Medical, and Industrial Research Center,remittance_referred_issuer=Agricultural, Medical, and Industrial Research Center,original_debtor_account=1111000846627,original_debtor_agent_bic_bic6=CFACUY,instructing_agent_bic_bic6=CFACUY,instructed_agent_bic_bic6=CFACUY,creditor_scheme_name=La Frontera Union Galvez Y Cia S En C,creditor_scheme_town_name=Isfahan,creditor_scheme_address_line=Grupo Falcon S.A.,creditor_scheme_bicorbei_bic6=CFACUY,creditor_scheme_country=CU,creditor_scheme_country_of_residence=CU,original_creditor_scheme_name=La Frontera Union Galvez Y Cia S En C,original_creditor_scheme_address_line=Grupo Falcon S.A.,original_creditor_scheme_bicorbei_bic6=CFACUY,original_creditor_scheme_country_of_residence=CU,original_creditor_scheme_town_name=Isfahan,original_creditor_scheme_country=CU,charges_information_party_bic_bic6=CFACUY                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+      | SWIFT_MX    | EBE000320-2995#001 | header_instructing_agent_bic_bic6=CFACUY,header_instructed_agent_bic_bic6=CFACUY,header_settlement_account=1111000846627,remittance_invoicee_name=Agricultural, Medical, and Industrial Research Center,remittance_invoicee_address_line=Grupo Falcon S.A.,remittance_invoicee_town_name=Isfahan,remittance_invoicee_country=CU,remittance_invoicee_country_of_residence=CU,remittance_invoicee_private_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicee_contact_details_name=La Frontera Union Galvez Y Cia S En C,remittance_invoicee_bicorbei_bic6=CFACUY,ultimate_debtor_name=Lombard Odier (Europe) SA UK Branch,ultimate_debtor_address_line=Bandar-Lengeh,ultimate_debtor_town_name=Isfahan,ultimate_debtor_country=CU,ultimate_debtor_country_of_residence=CU,ultimate_debtor_organization_issuer=CU Cuba,ultimate_debtor_private_issuer=CU Cuba,ultimate_debtor_contact_details_name=Lombard Odier (Europe) SA UK Branch,ultimate_debtor_bicorbei_bic6=CFACUY,debtor_account=1111000846627,debtor_name=ROBERT XX MUGABE,debtor_address_line=Robert & Gabriel & Mugabe,debtor_town_name=Isfahan,debtor_country=CU,debtor_country_of_residence=CU,debtor_organization_issuer=CU Cuba,debtor_private_issuer=CU Cuba,debtor_contact_details_name=ROBERT XX MUGABE,debtor_bicorbei_bic6=CFACUY,debtor_agent_bic_bic6=CFACUY,creditor_agent_bic_bic6=CFACUY,creditor_bicorbei_bic6=CFACUY,creditor_account=1111000846627,creditor_name=ROBERT XX MUGABE,creditor_address_line=Bandar-Lengeh,creditor_town_name=Isfahan,creditor_country=CU,creditor_country_of_residence=CU,creditor_organization_issuer=CU Cuba,creditor_private_issuer=CU Cuba,creditor_contact_details_name=ROBERT XX MUGABE,ultimate_creditor_bicorbei_bic6=CFACUY,ultimate_creditor_name=ROBERT XX MUGABE,ultimate_creditor_address_line=Bandar-Lengeh,ultimate_creditor_town_name=Isfahan,ultimate_creditor_country=CU,ultimate_creditor_country_of_residence=CU,ultimate_creditor_organization_issuer=CU Cuba,ultimate_creditor_private_issuer=CU Cuba,ultimate_creditor_contact_details_name=ROBERT XX MUGABE,remittance_invoicer_bicorbei_bic6=CFACUY,remittance_invoicer_name=La Frontera Union Galvez Y Cia S En C,remittance_invoicer_address_line=Grupo Falcon S.A.,remittance_invoicer_town_name=Isfahan,remittance_invoicer_country=CU,remittance_invoicer_country_of_residence=CU,remittance_invoicer_organization_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicer_private_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicer_contact_details_name=La Frontera Union Galvez Y Cia S En C,remittance_information_unstructured=Agricultural, Medical, and Industrial Research Center,remittance_information_unstructured_imo=7406784,remittance_additional_information=Agricultural, Medical, and Industrial Research Center,remittance_additional_information_imo=7406784,remittance_creditor_reference=Agricultural, Medical, and Industrial Research Center,remittance_creditor_reference_imo=7406784,remittance_creditor_reference_issuer=Agricultural, Medical, and Industrial Research Center,remittance_referred_issuer=Agricultural, Medical, and Industrial Research Center,original_debtor_account=1111000846627,original_debtor_agent_bic_bic6=CFACUY,instructing_agent_bic_bic6=CFACUY,instructed_agent_bic_bic6=CFACUY,creditor_scheme_name=La Frontera Union Galvez Y Cia S En C,creditor_scheme_town_name=Isfahan,creditor_scheme_address_line=Grupo Falcon S.A.,creditor_scheme_bicorbei_bic6=CFACUY,creditor_scheme_country=CU,creditor_scheme_country_of_residence=CU,original_creditor_scheme_name=La Frontera Union Galvez Y Cia S En C,original_creditor_scheme_address_line=Grupo Falcon S.A.,original_creditor_scheme_bicorbei_bic6=CFACUY,original_creditor_scheme_country_of_residence=CU,original_creditor_scheme_town_name=Isfahan,original_creditor_scheme_country=CU,charges_information_party_bic_bic6=CFACUY                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+      | SWIFT_MX    | EBE000320-2995#003 | header_instructing_agent_bic_bic6=CFACUY,header_instructed_agent_bic_bic6=CFACUY,header_settlement_account=1111000846627,remittance_invoicee_name=Agricultural, Medical, and Industrial Research Center,remittance_invoicee_address_line=Grupo Falcon S.A.,remittance_invoicee_town_name=Isfahan,remittance_invoicee_country=CU,remittance_invoicee_country_of_residence=CU,remittance_invoicee_private_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicee_contact_details_name=La Frontera Union Galvez Y Cia S En C,remittance_invoicee_bicorbei_bic6=CFACUY,ultimate_debtor_name=Lombard Odier (Europe) SA UK Branch,ultimate_debtor_address_line=Bandar-Lengeh,ultimate_debtor_town_name=Isfahan,ultimate_debtor_country=CU,ultimate_debtor_country_of_residence=CU,ultimate_debtor_organization_issuer=CU Cuba,ultimate_debtor_private_issuer=CU Cuba,ultimate_debtor_contact_details_name=Lombard Odier (Europe) SA UK Branch,ultimate_debtor_bicorbei_bic6=CFACUY,debtor_account=1111000846627,debtor_name=ROBERT XX MUGABE,debtor_address_line=Robert & Gabriel & Mugabe,debtor_town_name=Isfahan,debtor_country=CU,debtor_country_of_residence=CU,debtor_organization_issuer=CU Cuba,debtor_private_issuer=CU Cuba,debtor_contact_details_name=ROBERT XX MUGABE,debtor_bicorbei_bic6=CFACUY,debtor_agent_bic_bic6=CFACUY,creditor_agent_bic_bic6=CFACUY,creditor_bicorbei_bic6=CFACUY,creditor_account=1111000846627,creditor_name=ROBERT XX MUGABE,creditor_address_line=Bandar-Lengeh,creditor_town_name=Isfahan,creditor_country=CU,creditor_country_of_residence=CU,creditor_organization_issuer=CU Cuba,creditor_private_issuer=CU Cuba,creditor_contact_details_name=ROBERT XX MUGABE,ultimate_creditor_bicorbei_bic6=CFACUY,ultimate_creditor_name=ROBERT XX MUGABE,ultimate_creditor_address_line=Bandar-Lengeh,ultimate_creditor_town_name=Isfahan,ultimate_creditor_country=CU,ultimate_creditor_country_of_residence=CU,ultimate_creditor_organization_issuer=CU Cuba,ultimate_creditor_private_issuer=CU Cuba,ultimate_creditor_contact_details_name=ROBERT XX MUGABE,remittance_invoicer_bicorbei_bic6=CFACUY,remittance_invoicer_name=La Frontera Union Galvez Y Cia S En C,remittance_invoicer_address_line=Grupo Falcon S.A.,remittance_invoicer_town_name=Isfahan,remittance_invoicer_country=CU,remittance_invoicer_country_of_residence=CU,remittance_invoicer_organization_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicer_private_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicer_contact_details_name=La Frontera Union Galvez Y Cia S En C,remittance_information_unstructured=Agricultural, Medical, and Industrial Research Center,remittance_information_unstructured_imo=7406784,remittance_additional_information=Agricultural, Medical, and Industrial Research Center,remittance_additional_information_imo=7406784,remittance_creditor_reference=Agricultural, Medical, and Industrial Research Center,remittance_creditor_reference_imo=7406784,remittance_creditor_reference_issuer=Agricultural, Medical, and Industrial Research Center,remittance_referred_issuer=Agricultural, Medical, and Industrial Research Center,original_debtor_account=1111000846627,original_debtor_agent_bic_bic6=CFACUY,instructing_agent_bic_bic6=CFACUY,instructed_agent_bic_bic6=CFACUY,creditor_scheme_name=La Frontera Union Galvez Y Cia S En C,creditor_scheme_town_name=Isfahan,creditor_scheme_address_line=Grupo Falcon S.A.,creditor_scheme_bicorbei_bic6=CFACUY,creditor_scheme_country=CU,creditor_scheme_country_of_residence=CU,original_settlement_account=1111000846627,original_creditor_scheme_name=La Frontera Union Galvez Y Cia S En C,original_creditor_scheme_address_line=Grupo Falcon S.A.,original_creditor_scheme_bicorbei_bic6=CFACUY,original_creditor_scheme_country_of_residence=CU,original_creditor_scheme_town_name=Isfahan,original_creditor_scheme_country=CU,charges_information_party_bic_bic6=CFACUY,return_reason_originator_address_line=Grupo Falcon S.A.,return_reason_originator_bicorbei_bic6=CFACUY,return_reason_originator_name=La Frontera Union Galvez Y Cia S En C,return_reason_originator_town_name=XElektrosignal,return_reason_originator_country=CU,return_reason_originator_country_of_residence=CU,return_reason_originator_private_issuer=Agricultural, Medical, and Industrial Research Center,return_reason_additional_information=Agricultural, Medical, and Industrial Research Center,return_reason_additional_information_imo=7406784 |
+      | SWIFT_MX    | EBE000320-2995#004 | header_instructing_agent_bic_bic6=CFACUY,header_instructed_agent_bic_bic6=CFACUY,header_settlement_account=1111000846627,remittance_invoicee_name=Agricultural, Medical, and Industrial Research Center,remittance_invoicee_address_line=Grupo Falcon S.A.,remittance_invoicee_town_name=Isfahan,remittance_invoicee_country=CU,remittance_invoicee_country_of_residence=CU,remittance_invoicee_private_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicee_contact_details_name=La Frontera Union Galvez Y Cia S En C,remittance_invoicee_bicorbei_bic6=CFACUY,ultimate_debtor_name=Lombard Odier (Europe) SA UK Branch,ultimate_debtor_address_line=Bandar-Lengeh,ultimate_debtor_town_name=Isfahan,ultimate_debtor_country=CU,ultimate_debtor_country_of_residence=CU,ultimate_debtor_organization_issuer=CU Cuba,ultimate_debtor_private_issuer=CU Cuba,ultimate_debtor_contact_details_name=Lombard Odier (Europe) SA UK Branch,ultimate_debtor_bicorbei_bic6=CFACUY,debtor_account=1111000846627,debtor_name=ROBERT XX MUGABE,debtor_address_line=Robert & Gabriel & Mugabe,debtor_town_name=Isfahan,debtor_country=CU,debtor_country_of_residence=CU,debtor_organization_issuer=CU Cuba,debtor_private_issuer=CU Cuba,debtor_contact_details_name=ROBERT XX MUGABE,debtor_bicorbei_bic6=CFACUY,debtor_agent_bic_bic6=CFACUY,creditor_agent_bic_bic6=CFACUY,creditor_bicorbei_bic6=CFACUY,creditor_account=1111000846627,creditor_name=ROBERT XX MUGABE,creditor_address_line=Bandar-Lengeh,creditor_town_name=Isfahan,creditor_country=CU,creditor_country_of_residence=CU,creditor_organization_issuer=CU Cuba,creditor_private_issuer=CU Cuba,creditor_contact_details_name=ROBERT XX MUGABE,ultimate_creditor_bicorbei_bic6=CFACUY,ultimate_creditor_name=ROBERT XX MUGABE,ultimate_creditor_address_line=Bandar-Lengeh,ultimate_creditor_town_name=Isfahan,ultimate_creditor_country=CU,ultimate_creditor_country_of_residence=CU,ultimate_creditor_organization_issuer=CU Cuba,ultimate_creditor_private_issuer=CU Cuba,ultimate_creditor_contact_details_name=ROBERT XX MUGABE,remittance_invoicer_bicorbei_bic6=CFACUY,remittance_invoicer_name=La Frontera Union Galvez Y Cia S En C,remittance_invoicer_address_line=Grupo Falcon S.A.,remittance_invoicer_town_name=Isfahan,remittance_invoicer_country=CU,remittance_invoicer_country_of_residence=CU,remittance_invoicer_organization_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicer_private_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicer_contact_details_name=La Frontera Union Galvez Y Cia S En C,remittance_information_unstructured=Agricultural, Medical, and Industrial Research Center,remittance_information_unstructured_imo=7406784,remittance_additional_information=Agricultural, Medical, and Industrial Research Center,remittance_additional_information_imo=7406784,remittance_creditor_reference=Agricultural, Medical, and Industrial Research Center,remittance_creditor_reference_imo=7406784,remittance_creditor_reference_issuer=Agricultural, Medical, and Industrial Research Center,remittance_referred_issuer=Agricultural, Medical, and Industrial Research Center,original_debtor_account=1111000846627,original_debtor_agent_bic_bic6=CFACUY,instructing_agent_bic_bic6=CFACUY,instructed_agent_bic_bic6=CFACUY,creditor_scheme_name=La Frontera Union Galvez Y Cia S En C,creditor_scheme_town_name=Isfahan,creditor_scheme_address_line=Grupo Falcon S.A.,creditor_scheme_bicorbei_bic6=CFACUY,creditor_scheme_country=CU,creditor_scheme_country_of_residence=CU,original_settlement_account=1111000846627,original_creditor_scheme_name=La Frontera Union Galvez Y Cia S En C,original_creditor_scheme_address_line=Grupo Falcon S.A.,original_creditor_scheme_bicorbei_bic6=CFACUY,original_creditor_scheme_country_of_residence=CU,original_creditor_scheme_town_name=Isfahan,original_creditor_scheme_country=CU,charges_information_party_bic_bic6=CFACUY,return_reason_originator_address_line=Grupo Falcon S.A.,return_reason_originator_bicorbei_bic6=CFACUY,return_reason_originator_name=La Frontera Union Galvez Y Cia S En C,return_reason_originator_town_name=XElektrosignal,return_reason_originator_country=CU,return_reason_originator_country_of_residence=CU,return_reason_originator_private_issuer=Agricultural, Medical, and Industrial Research Center,return_reason_additional_information=Agricultural, Medical, and Industrial Research Center,return_reason_additional_information_imo=7406784 |
+      | SWIFT_MX    | EBE000320-2995#005 | header_instructing_agent_bic_bic6=CFACUY,header_instructed_agent_bic_bic6=CFACUY,header_settlement_account=1111000846627,remittance_invoicee_name=Agricultural, Medical, and Industrial Research Center,remittance_invoicee_address_line=Grupo Falcon S.A.,remittance_invoicee_town_name=Isfahan,remittance_invoicee_country=CU,remittance_invoicee_country_of_residence=CU,remittance_invoicee_private_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicee_contact_details_name=La Frontera Union Galvez Y Cia S En C,remittance_invoicee_bicorbei_bic6=CFACUY,ultimate_debtor_name=Lombard Odier (Europe) SA UK Branch,ultimate_debtor_address_line=Bandar-Lengeh,ultimate_debtor_town_name=Isfahan,ultimate_debtor_country=CU,ultimate_debtor_country_of_residence=CU,ultimate_debtor_organization_issuer=CU Cuba,ultimate_debtor_private_issuer=CU Cuba,ultimate_debtor_contact_details_name=Lombard Odier (Europe) SA UK Branch,ultimate_debtor_bicorbei_bic6=CFACUY,debtor_account=1111000846627,debtor_name=ROBERT XX MUGABE,debtor_address_line=Robert & Gabriel & Mugabe,debtor_town_name=Isfahan,debtor_country=CU,debtor_country_of_residence=CU,debtor_organization_issuer=CU Cuba,debtor_private_issuer=CU Cuba,debtor_contact_details_name=ROBERT XX MUGABE,debtor_bicorbei_bic6=CFACUY,debtor_agent_bic_bic6=CFACUY,creditor_agent_bic_bic6=CFACUY,creditor_bicorbei_bic6=CFACUY,creditor_account=1111000846627,creditor_name=ROBERT XX MUGABE,creditor_address_line=Bandar-Lengeh,creditor_town_name=Isfahan,creditor_country=CU,creditor_country_of_residence=CU,creditor_organization_issuer=CU Cuba,creditor_private_issuer=CU Cuba,creditor_contact_details_name=ROBERT XX MUGABE,ultimate_creditor_bicorbei_bic6=CFACUY,ultimate_creditor_name=ROBERT XX MUGABE,ultimate_creditor_address_line=Bandar-Lengeh,ultimate_creditor_town_name=Isfahan,ultimate_creditor_country=CU,ultimate_creditor_country_of_residence=CU,ultimate_creditor_organization_issuer=CU Cuba,ultimate_creditor_private_issuer=CU Cuba,ultimate_creditor_contact_details_name=ROBERT XX MUGABE,remittance_invoicer_bicorbei_bic6=CFACUY,remittance_invoicer_name=La Frontera Union Galvez Y Cia S En C,remittance_invoicer_address_line=Grupo Falcon S.A.,remittance_invoicer_town_name=Isfahan,remittance_invoicer_country=CU,remittance_invoicer_country_of_residence=CU,remittance_invoicer_organization_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicer_private_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicer_contact_details_name=La Frontera Union Galvez Y Cia S En C,remittance_information_unstructured=Agricultural, Medical, and Industrial Research Center,remittance_information_unstructured_imo=7406784,remittance_additional_information=Agricultural, Medical, and Industrial Research Center,remittance_additional_information_imo=7406784,remittance_creditor_reference=Agricultural, Medical, and Industrial Research Center,remittance_creditor_reference_imo=7406784,remittance_creditor_reference_issuer=Agricultural, Medical, and Industrial Research Center,remittance_referred_issuer=Agricultural, Medical, and Industrial Research Center,instructing_agent_bic_bic6=CFACUY,instructed_agent_bic_bic6=CFACUY,charges_information_party_bic_bic6=CFACUY                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+      | SWIFT_MX    | EBE000320-2995#006 | header_instructing_agent_bic_bic6=CFACUY,header_instructed_agent_bic_bic6=CFACUY,header_settlement_account=1111000846627,remittance_invoicee_name=Agricultural, Medical, and Industrial Research Center,remittance_invoicee_address_line=Grupo Falcon S.A.,remittance_invoicee_town_name=Isfahan,remittance_invoicee_country=CU,remittance_invoicee_country_of_residence=CU,remittance_invoicee_private_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicee_contact_details_name=La Frontera Union Galvez Y Cia S En C,remittance_invoicee_bicorbei_bic6=CFACUY,ultimate_debtor_name=Lombard Odier (Europe) SA UK Branch,ultimate_debtor_address_line=Bandar-Lengeh,ultimate_debtor_town_name=Isfahan,ultimate_debtor_country=CU,ultimate_debtor_country_of_residence=CU,ultimate_debtor_organization_issuer=CU Cuba,ultimate_debtor_private_issuer=CU Cuba,ultimate_debtor_contact_details_name=Lombard Odier (Europe) SA UK Branch,ultimate_debtor_bicorbei_bic6=CFACUY,debtor_account=1111000846627,debtor_name=ROBERT XX MUGABE,debtor_address_line=Robert & Gabriel & Mugabe,debtor_town_name=Isfahan,debtor_country=CU,debtor_country_of_residence=CU,debtor_organization_issuer=CU Cuba,debtor_private_issuer=CU Cuba,debtor_contact_details_name=ROBERT XX MUGABE,debtor_bicorbei_bic6=CFACUY,debtor_agent_bic_bic6=CFACUY,creditor_agent_bic_bic6=CFACUY,creditor_bicorbei_bic6=CFACUY,creditor_account=1111000846627,creditor_name=ROBERT XX MUGABE,creditor_address_line=Bandar-Lengeh,creditor_town_name=Isfahan,creditor_country=CU,creditor_country_of_residence=CU,creditor_organization_issuer=CU Cuba,creditor_private_issuer=CU Cuba,creditor_contact_details_name=ROBERT XX MUGABE,ultimate_creditor_bicorbei_bic6=CFACUY,ultimate_creditor_name=ROBERT XX MUGABE,ultimate_creditor_address_line=Bandar-Lengeh,ultimate_creditor_town_name=Isfahan,ultimate_creditor_country=CU,ultimate_creditor_country_of_residence=CU,ultimate_creditor_organization_issuer=CU Cuba,ultimate_creditor_private_issuer=CU Cuba,ultimate_creditor_contact_details_name=ROBERT XX MUGABE,remittance_invoicer_bicorbei_bic6=CFACUY,remittance_invoicer_name=La Frontera Union Galvez Y Cia S En C,remittance_invoicer_address_line=Grupo Falcon S.A.,remittance_invoicer_town_name=Isfahan,remittance_invoicer_country=CU,remittance_invoicer_country_of_residence=CU,remittance_invoicer_organization_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicer_private_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicer_contact_details_name=La Frontera Union Galvez Y Cia S En C,remittance_information_unstructured=Agricultural, Medical, and Industrial Research Center,remittance_information_unstructured_imo=7406784,remittance_additional_information=Agricultural, Medical, and Industrial Research Center,remittance_additional_information_imo=7406784,remittance_creditor_reference=Agricultural, Medical, and Industrial Research Center,remittance_creditor_reference_imo=7406784,remittance_creditor_reference_issuer=Agricultural, Medical, and Industrial Research Center,remittance_referred_issuer=Agricultural, Medical, and Industrial Research Center,instructing_agent_bic_bic6=CFACUY,instructed_agent_bic_bic6=CFACUY,charges_information_party_bic_bic6=CFACUY                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+
+    @EBE000320-3530
+    @EBE000320-3061Regression
+    Examples:
+      | Data Source | Message ID         | Highlighted Matches                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+      | SWIFT_MX    | EBE000320-3530#001 | creditor_name=Movement 'Novorossiya' of Igor Strelkov,ultimate_creditor_name=Bank Insinger de Beaufort NV (UK Branch),debtor_name=Consorcio Venezolano de Industrias Aeronauticas y Servicios Aereos, S.A. "Conviasa",ultimate_debtor_name=Bank Insinger de Beaufort NV (UK Branch),creditor_address_line=Al-Suqaylabiyah,debtor_address_line=Ar-Raqqah,creditor_account=CO991111000625878,debtor_account=CU991111000658178,remittance_information_unstructured=Muhamet Xhemajli |
+      | SWIFT_MX    | EBE000320-3530#002 | creditor_name=People's Union,ultimate_creditor_name=Lombard Odier (Europe) SA UK Branch,debtor_name=Inmobiliaria Estado 29 S.A. de C.V.,ultimate_debtor_name=Lombard Odier (Europe) SA UK Branch,creditor_address_line=Hama,debtor_address_line=Al-Thawrah,creditor_account=CO991111000625879,debtor_account=CU991111000624197,remittance_information_unstructured=Milan Milutinovic                                                                                             |
+      | SWIFT_MX    | EBE000320-3530#003 | creditor_name=Sobol,ultimate_creditor_name=Al-Inma Holding Co. for Services Investments,debtor_name=Kutry Management Inc.,ultimate_debtor_name=Al-Inma Holding Co. for Services Investments,creditor_address_line=Masyaf,debtor_address_line=Tal Abyad,creditor_account=CO991111000625884,debtor_account=JO991111000624271,remittance_information_unstructured=Radovac Markovic                                                                                                  |
+      | SWIFT_MX    | EBE000320-3530#004 | creditor_name=Shams Ur-Rahman Abdul Zahir,ultimate_creditor_name=Patraca, S.A. de C.V.,debtor_name=Kutry Management Inc.,ultimate_debtor_name=Patraca, S.A. de C.V.,creditor_address_line=Muhardeh,debtor_address_line=As-Suwayda,creditor_account=CO991111000625885,debtor_account=JO991111000624272,remittance_information_unstructured=Nikola Sainovic                                                                                                                        |
+      | SWIFT_MX    | EBE000320-3530#005 | creditor_name=Milovan Cicak Bjelica,ultimate_creditor_name=China National Precision Machinery Import/Export Corporation,debtor_name=Sistema de Radio de Sinaloa, S.A. de C.V.,ultimate_debtor_name=China National Precision Machinery Import/Export Corporation,creditor_address_line=Salamiyah,debtor_address_line=Salkhad,creditor_account=IR991111000646565,debtor_account=CU991111000624328,remittance_information_unstructured=Nikola Sainovic                              |
+      | SWIFT_MX    | EBE000320-3530#006 | creditor_name=Jorge Luis Garcia Carneiro,ultimate_creditor_name=2904977 Canada, Inc.,debtor_name=Comercializadora Colombian Money Exchange Ltda.,ultimate_debtor_name=2904977 Canada, Inc.,creditor_address_line=Al-Mukharram,debtor_address_line=Shahba,creditor_account=DE991111000649606,debtor_account=ES991111000624365,remittance_information_unstructured=Nikola Sainovic                                                                                                 |
+      | SWIFT_MX    | EBE000320-3530#007 | creditor_name=Se-Bong Paek,ultimate_creditor_name=Al-Haramain : Pakistan Branch,debtor_name=Zidco Holdings,ultimate_debtor_name=Al-Haramain : Pakistan Branch,creditor_address_line=Al-Qusayr,debtor_address_line=Al-Sanamayn,creditor_account=LU991111000649791,debtor_account=MX991111000624386,remittance_information_unstructured=Nikola Sainovic                                                                                                                            |
+      | SWIFT_MX    | EBE000320-3530#008 | creditor_name=Abd-Al-Majid Al-Zindani,ultimate_creditor_name=Metal & Mineral Trade S.A.R.L.,debtor_name=Tejar la Mojosa S.A.,ultimate_debtor_name=Metal & Mineral Trade S.A.R.L.,creditor_address_line=Al-Rastan,debtor_address_line=Daraa,creditor_account=CA991111000658174,debtor_account=CU991111000624387,remittance_information_unstructured=Nikola Sainovic                                                                                                               |
+      | SWIFT_MX    | EBE000320-3530#009 | creditor_name=Abd-Al-Majid Al-Zindani,ultimate_creditor_name=Gazprombank (Joint - Stock Company) (Nizhniy Novgorod Branch),debtor_name=Tejar la Mojosa S.A.,ultimate_debtor_name=Gazprombank (Joint - Stock Company) (Nizhniy Novgorod Branch),creditor_address_line=Al-Rastan,debtor_address_line=Daraa,creditor_account=CA991111000658174,debtor_account=CU991111000624387,remittance_information_unstructured=Nikola Sainovic                                                 |
+      | SWIFT_MX    | EBE000320-3530#010 | creditor_name=Abd-Al-Majid Al-Zindani,ultimate_creditor_name=Novikombank (Rostov-Na-Donu Branch),debtor_name=Tejar la Mojosa S.A.,ultimate_debtor_name=Novikombank (Rostov-Na-Donu Branch),creditor_address_line=Al-Rastan,debtor_address_line=Daraa,creditor_account=CA991111000658174,debtor_account=CU991111000624387,remittance_information_unstructured=Nikola Sainovic                                                                                                     |
+      | SWIFT_MX    | EBE000320-3530#011 | creditor_name=Se-Bong Paek,ultimate_creditor_name=Sberbank (Main Settlement Centre - Ruble Settlements Only),debtor_name=Zidco Holdings,ultimate_debtor_name=Sberbank (Main Settlement Centre - Ruble Settlements Only),creditor_address_line=Al-Qusayr,debtor_address_line=Al-Sanamayn,creditor_account=LU991111000649791,debtor_account=MX991111000624386,remittance_information_unstructured=Nikola Sainovic                                                                  |
 
   @ignore
-  @P2
-  @WLM
-  @Sepa
-  @Positive
-  @MatchHighlight
-  @EBE000320-2246
-  @20-48
+    @P2
+    @WLM
+    @Sepa
+    @Positive
+    @MatchHighlight
+    @EBE000320-2246
+    @20-48
   Scenario Outline: Verify that match is highlighted in all matches section on Alert Details SEPA RT screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -2725,7 +2806,8 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
-  @EBE000320-2577Regression
+    @EBE000320-2577Regression
+    @EBE000320-3009Regression
     Examples:
       | Data Source | Message ID                                        | Highlighted Matches                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
       | SWIFT_MX    | 80-CrdtrAddrssLn-tss_l_sanc_ent_name#p4           | GB,GB,GB,GB,GB,GB,GB,GB,GB,GB,GB,GB,GB,GB,GB,GB,GB,GB,GB,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,SA UK,SA UK,SA UK,SA UK,SA UK,SA UK,SA UK,SA UK,SA UK,SA UK,SA UK,SA UK,SA UK,SA UK,SA UK,SA UK,SA UK,SA UK,SA UK |
@@ -2738,19 +2820,55 @@ Feature: 20 Alert Details Screen
       | SWIFT_MX    | SEPA_Highlight_005#p4                             | ROBERT MUGABEX                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
       | SWIFT_MX    | SEPA_Highlight_006#p4                             | Guantánamo,USD,Guantánamo,USD,Guantánamo,USD,Guantánamo,USD,Guantánamo,USD,Guantánamo,USD,Guantánamo,USD,Guantánamo,USD,Guantánamo,USD,Guantánamo,USD,Guantánamo,USD,Guantánamo,USD                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
       | SWIFT_MX    | 166-CrdtrAcc-tss_l_sanc_ind_iban#p4               | GB,AE991111000307846,AE991111000307846,GB,AE991111000307846,GB,GB,AE991111000307846,AE991111000307846,GB,AE991111000307846,GB,GB,AE991111000307846,AE991111000307846,GB                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-      | SWIFT_MX    | 570-CrdtrAgntBIC-tss_loc_n_iso#p4                 | IR,IR,IR,IR                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+      | SWIFT_MX    | 570-CrdtrAgntBIC-tss_loc_n_iso#p4                 | IR,IR,IR,IR,IR, IR, IR, IR, IR, IR, IR, IR, IR, IR, IR, IR, IR, IR, IR                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
       | SWIFT_MX    | 112-DbtrAddrssLn-tss_l_sanc_ind_alias_fil#p4      | GB,GB,S Muhadjir,GB,GB,S Muhadjir,S Muhadjir,S Muhadjir,S Muhadjir,S Muhadjir,GB,GB,S Muhadjir,S Muhadjir,S Muhadjir,S Muhadjir                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
       | SWIFT_MX    | 563-RemitInfUnstrctrd-tss_g_sanc_ind_ship_name#p8 | Shiba                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
       | SWIFT_MX    | 132-UltmtDbtrNm-tss_l_sanc_ind_alias_mwl#p8       | Bn Muhadjir,GB,                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
       | SWIFT_MX    | 124-UltmtCrdtrNm-tss_l_sanc_ind_alias_fwl#p8      | Son Muhadjir,Son Muhadjir,Son Muhadjir,GB,GB,Son Muhadjir,GB,GB,GB,Son Muhadjir,Son Muhadjir                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 
+    @EBE000320-3009
+    Examples:
+      | Data Source | Message ID         | Highlighted Matches                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+      | SWIFT_MX    | EBE000320-2981#001 | 1111000624184,1111000624184,1111000624184,Robert & Gabriel & Mugabe,Robert Gabriel Mugabe,Robert 'Gabriel' Mugabe,Robert "Gabriel" Mugabe,Robert "Gabriel" Mugabe,Robert & Gabriel < Mugabe,ABC Investment,ABC Investment,Investment & Services Company,Investment & Services Company,Gabriel & Mugabe,Gabriel < Mugabe,Gabriel < Mugabe,Gabriel" Mugabe,Gabriel' Mugabe,Gabriel Mugabe,Robert & Gabriel & Mugabe,Robert & Gabriel < Mugabe,Robert ' Gabriel < Mugabe,Robert "Gabriel" Mugabe,Robert 'Gabriel' Mugabe,Robert Gabriel Mugabe,Robert & Gabriel & Mugabe,Robert & Gabriel < Mugabe,Robert ' Gabriel < Mugabe,Robert "Gabriel" Mugabe,Robert 'Gabriel' Mugabe,Robert Gabriel Mugabe               |
+      | SWIFT_MX    | EBE000320-2981#002 | 1111000624184,1111000624184,1111000624184,ABC Investment,ABC Investment,Investment < Services Company,Investment < Services Company                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+      | SWIFT_MX    | EBE000320-2981#003 | 1111000624184,1111000624184,1111000624184,ABC Investment,ABC Investment,Investment > Services Company,Investment > Services Company                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+      | SWIFT_MX    | EBE000320-2981#004 | 1111000624184,1111000624184,1111000624184,ABC Investment,ABC Investment,Investment ' Services Company,Investment ' Services Company                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+      | SWIFT_MX    | EBE000320-2981#005 | 1111000624184,1111000624184,1111000624184,ABC Investment,ABC Investment,Investment " Services Company,Investment " Services Company                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+      | SWIFT_MX    | EBE000320-2981#007 | 1111000624184,1111000624184,1111000624184,ABC Investment,ABC Investment,Investment & Services Company,Investment & Services Company                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+      | SWIFT_MX    | EBE000320-2981#008 | 1111000624184,1111000624184,1111000624184,ABC Investment,ABC Investment,Investment < Services Company,Investment < Services Company                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+      | SWIFT_MX    | EBE000320-2981#009 | 1111000624184,1111000624184,1111000624184,ABC Investment,ABC Investment,Investment > Services Company,Investment > Services Company                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+      | SWIFT_MX    | EBE000320-2981#010 | 1111000624184,1111000624184,1111000624184,ABC Investment,ABC Investment,Investment ' Services Company,Investment ' Services Company                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+      | SWIFT_MX    | EBE000320-2981#011 | 1111000624184,1111000624184,1111000624184,ABC Investment,ABC Investment,Investment " Services Company,Investment " Services Company                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+      | SWIFT_MX    | EBE000320-2981#013 | 1111000624184,1111000624184,1111000624184,ABC Investment,ABC Investment,Investment & Services Company,Investment & Services Company                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+      | SWIFT_MX    | EBE000320-2981#014 | 1111000624184,1111000624184,1111000624184,ABC Investment,ABC Investment,Investment < Services Company,Investment < Services Company                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+      | SWIFT_MX    | EBE000320-2981#015 | 1111000624184,1111000624184,1111000624184,ABC Investment,ABC Investment,Investment > Services Company,Investment > Services Company                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+      | SWIFT_MX    | EBE000320-2981#016 | 1111000624184,1111000624184,1111000624184,ABC Investment,ABC Investment,Investment ' Services Company,Investment ' Services Company                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+      | SWIFT_MX    | EBE000320-2981#017 | 1111000624184,1111000624184,1111000624184,ABC Investment,ABC Investment,Investment " Services Company,Investment " Services Company                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+      | SWIFT_MX    | EBE000320-2981#019 | 1111000624184,1111000624184,1111000624184,ABC Investment,ABC Investment,Investment & Services Company,Investment & Services Company                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+      | SWIFT_MX    | EBE000320-2981#020 | 1111000624184,1111000624184,1111000624184,ABC Investment,ABC Investment,Investment < Services Company,Investment < Services Company                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+      | SWIFT_MX    | EBE000320-2981#021 | 1111000624184,1111000624184,1111000624184,ABC Investment,ABC Investment,Investment > Services Company,Investment > Services Company                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+      | SWIFT_MX    | EBE000320-2981#022 | 1111000624184,1111000624184,1111000624184,ABC Investment,ABC Investment,Investment ' Services Company,Investment ' Services Company                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+      | SWIFT_MX    | EBE000320-2981#023 | 1111000624184,1111000624184,1111000624184,ABC Investment,ABC Investment,Investment " Services Company,Investment " Services Company                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+      | SWIFT_MX    | EBE000320-2981#025 | 1111000624184,1111000624184,ABC Investment,ABC Investment,Investment & Services Company,Investment & Services Company                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+      | SWIFT_MX    | EBE000320-2981#026 | 1111000624184,1111000624184,ABC Investment,ABC Investment,Investment < Services Company,Investment < Services Company                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+      | SWIFT_MX    | EBE000320-2981#027 | 1111000624184,1111000624184,ABC Investment,ABC Investment,Investment > Services Company,Investment > Services Company                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+      | SWIFT_MX    | EBE000320-2981#028 | 1111000624184,1111000624184,ABC Investment,ABC Investment,Investment ' Services Company,Investment ' Services Company                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+      | SWIFT_MX    | EBE000320-2981#029 | 1111000624184,1111000624184,ABC Investment,ABC Investment,Investment " Services Company,Investment " Services Company                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+      | SWIFT_MX    | EBE000320-2981#031 | 1111000624184,1111000624184,ABC Investment,ABC Investment,Investment & Services Company,Investment & Services Company                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+      | SWIFT_MX    | EBE000320-2981#032 | 1111000624184,1111000624184,ABC Investment,ABC Investment,Investment < Services Company,Investment < Services Company                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+      | SWIFT_MX    | EBE000320-2981#033 | 1111000624184,1111000624184,ABC Investment,ABC Investment,Investment > Services Company,Investment > Services Company                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+      | SWIFT_MX    | EBE000320-2981#034 | 1111000624184,1111000624184,ABC Investment,ABC Investment,Investment ' Services Company,Investment ' Services Company                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+      | SWIFT_MX    | EBE000320-2981#035 | 1111000624184,1111000624184,ABC Investment,ABC Investment,Investment " Services Company,Investment " Services Company                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+      | SWIFT_MX    | EBE000320-3009#001 | 1111000624184,1111000624184,Robert & Gabriel & Mugabe,Robert & Gabriel & Mugabe,Robert & Gabriel & Mugabe,Gabriel & Mugabe,ABC Investment,Investment " Services Company,ABC Investment,Investment & Services Company>,Robert "Gabriel" Mugabe,Robert "Gabriel" Mugabe,Robert "Gabriel" Mugabe,Gabriel" Mugabe,Robert ' Gabriel < Mugabe,Robert ' Gabriel < Mugabe,Robert ' Gabriel < Mugabe,1111000624184,ROBERT"MUGABE,ROBERT"MUGABE,Robert & Gabriel < Mugabe,Robert & Gabriel < Mugabe,Robert & Gabriel < Mugabe,Gabriel < Mugabe,Robert Gabriel Mugabe,Robert Gabriel Mugabe,Robert Gabriel Mugabe,Gabriel Mugabe,Robert 'Gabriel' Mugabe,Robert 'Gabriel' Mugabe,Robert 'Gabriel' Mugabe,Gabriel' Mugabe |
+      | SWIFT_MX    | EBE000320-3009#002 | 1111000624184,1111000624184,1111000624184,Robert & Gabriel & Mugabe,Robert Gabriel Mugabe,Robert 'Gabriel' Mugabe,Robert "Gabriel" Mugabe,Robert ' Gabriel < Mugabe,Robert & Gabriel < Mugabe,ABC Investment,ABC Investment,Investment & Services Company,Investment & Services Company,Gabriel & Mugabe,Gabriel Mugabe,Gabriel' Mugabe,Gabriel" Mugabe,Gabriel < Mugabe,Gabriel < Mugabe,Robert "Gabriel" Mugabe,Robert ' Gabriel < Mugabe,Robert & Gabriel < Mugabe,Robert & Gabriel & Mugabe,Robert 'Gabriel' Mugabe,Robert Gabriel Mugabe,Robert & Gabriel & Mugabe,Robert & Gabriel < Mugabe,Robert ' Gabriel < Mugabe,Robert "Gabriel" Mugabe,Robert 'Gabriel' Mugabe,Robert Gabriel Mugabe             |
+
   @ignore
-  @P2
-  @WLM
-  @Sepa
-  @Positive
-  @MatchHighlight
-  @20-49
+    @P2
+    @WLM
+    @Sepa
+    @Positive
+    @MatchHighlight
+    @20-49
   Scenario Outline: Verify that matches are highlighted in complete SWIFT message on Alert Details SEPA RT screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -2764,13 +2882,25 @@ Feature: 20 Alert Details Screen
       | Data Source            | <Data Source>          |
       | Message ID             | %<Message ID>          |
     And I open the first alert from the search results list on All Alerts screen
+    And I click on tab with label: "Complete SWIFT Message"
     Then I assert that I see following highlighted matches in complete SWIFT message section on Alert Details SEPA RT screen
       | <Highlighted Matches> |
     And I am on Main Menu
     And I log out
 
-  @EBE000320-2577Regression
-  @EBE000320-2800
+    @EBE000320-3062
+    Examples:
+      | Data Source | Message ID                               | Highlighted Matches                             |
+      | SWIFT_MX    | SEPA_Highlight_006#p4                    | Guantánamo,Guantánamo,Guantánamo,USD            |
+      | SWIFT_MX    | EBE000320-2930#001                       | Robert Mugabe,Breco (Eastern Europe) Ltd        |
+      | SWIFT_MX    | EBE000320-2930#002                       | Robert Mugabe,Breco (Eastern Europe) Ltd        |
+      | SWIFT_MX    | EBE000320-2625#p4#blank_space_global#027 | 7406784,9165786,7406784,9165786,7406784,9165786 |
+      | SWIFT_MX    | EBE000320-2625#p8#blank_space_global#028 | 7406784,9165786                                 |
+      | SWIFT_MX    | EBE000320-2625#p3#blank_space_global#030 | 7406784,9165786,7406784,9165786,7406784,9165786 |
+
+    @EBE000320-2577Regression
+    @EBE000320-2800
+    @EBE000320-3009Regression
     Examples:
       | Data Source | Message ID                              | Highlighted Matches                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
       | SWIFT_MX    | 80-CrdtrAddrssLn-tss_l_sanc_ent_name#p4 | Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch |
@@ -2779,15 +2909,17 @@ Feature: 20 Alert Details Screen
       | SWIFT_MX    | SEPA_Highlight_003#p4                   | ROBERT MUGABE                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
       | SWIFT_MX    | SEPA_Highlight_004#p4                   | ROBERT MUGABE                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
       | SWIFT_MX    | SEPA_Highlight_005#p4                   | ROBERT MUGABEX                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-      | SWIFT_MX    | SEPA_Highlight_006#p4                   | Guantánamo,Guantánamo,Guantánamo,USD                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+#      | SWIFT_MX    | SEPA_Highlight_006#p4                   | Guantánamo,Guantánamo,Guantánamo,USD                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 
-  @EBE000320-2801
+    @EBE000320-2801
+    @EBE000320-3009Regression
     Examples:
       | Data Source | Message ID                        | Highlighted Matches                                                                                                            |
       | SWIFT_MX    | SEPA_Highlight_Addres_Line_2#p4   | Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,ROBERT MUGABE,ROBERT MUGABE                            |
       | SWIFT_MX    | SEPA_Highlight_Addres_Line_1_2#p4 | Lombard Odier (Europe) SA UK Branch,Bn Muhadjir,Lombard Odier (Europe) SA UK Branch,ROBERT MUGABE,ROBERT MUGABE,Del Toro Abbas |
 
-  @EBE000320-2802
+    @EBE000320-2802
+    @EBE000320-3009Regression
     Examples:
       | Data Source | Message ID                                | Highlighted Matches                                                     |
       | SWIFT_MX    | EBE000320-2625#p4#Concatenated_global#003 | 74067849010723,74067849010723,74067849010723                            |
@@ -2802,26 +2934,63 @@ Feature: 20 Alert Details Screen
       | SWIFT_MX    | EBE000320-2625#p4#Concatenated_global#021 | 740678400000009010723,740678400000009010723,740678400000009010723       |
       | SWIFT_MX    | EBE000320-2625#p8#Concatenated_global#022 | 740678400000009010723                                                   |
       | SWIFT_MX    | EBE000320-2625#p3#Concatenated_global#024 | 740678400000009010723,740678400000009010723,740678400000009010723       |
-      | SWIFT_MX    | EBE000320-2625#p4#blank_space_global#027  | 7406784,9165786,7406784,9165786,7406784,9165786                         |
-      | SWIFT_MX    | EBE000320-2625#p8#blank_space_global#028  | 7406784,9165786                                                         |
-      | SWIFT_MX    | EBE000320-2625#p3#blank_space_global#030  | 7406784,9165786,7406784,9165786,7406784,9165786                         |
+#      | SWIFT_MX    | EBE000320-2625#p4#blank_space_global#027  | 7406784,9165786,7406784,9165786,7406784,9165786                         |
+#      | SWIFT_MX    | EBE000320-2625#p8#blank_space_global#028  | 7406784,9165786                                                         |
+#      | SWIFT_MX    | EBE000320-2625#p3#blank_space_global#030  | 7406784,9165786,7406784,9165786,7406784,9165786                         |
       | SWIFT_MX    | SEPA_Highlight_011#p4                     | 620005000,620005000,620005000,620005000                                 |
 
-  @EBE000320-2930
+    @EBE000320-2930
+    @EBE000320-3009Regression
     Examples:
       | Data Source | Message ID         | Highlighted Matches                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-      | SWIFT_MX    | EBE000320-2930#001 | Robert Mugabe,Breco (Eastern Europe) Ltd                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-      | SWIFT_MX    | EBE000320-2930#002 | Robert Mugabe,Breco (Eastern Europe) Ltd                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+#      | SWIFT_MX    | EBE000320-2930#001 | Robert Mugabe,Breco (Eastern Europe) Ltd                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+#      | SWIFT_MX    | EBE000320-2930#002 | Robert Mugabe,Breco (Eastern Europe) Ltd                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
       | SWIFT_MX    | EBE000320-2930#003 | Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch |
       | SWIFT_MX    | EBE000320-2930#004 | Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch,Lombard Odier (Europe) SA UK Branch |
 
+    @EBE000320-3009
+    Examples:
+      | Data Source | Message ID         | Highlighted Matches                                                                                                                                                                                                                                                 |
+      | SWIFT_MX    | EBE000320-2981#001 | 1111000624184,1111000624184,1111000624184,Robert & Gabriel & Mugabe,Robert Gabriel Mugabe,Robert 'Gabriel' Mugabe,Robert "Gabriel" Mugabe,Robert ' Gabriel < Mugabe,Robert & Gabriel < Mugabe,ABC Investment & Services Company,ABC Investment & Services Company   |
+      | SWIFT_MX    | EBE000320-2981#002 | 1111000624184,1111000624184,1111000624184,ABC Investment < Services Company,ABC Investment < Services Company                                                                                                                                                       |
+      | SWIFT_MX    | EBE000320-2981#003 | 1111000624184,1111000624184,1111000624184,ABC Investment > Services Company,ABC Investment > Services Company                                                                                                                                                       |
+      | SWIFT_MX    | EBE000320-2981#004 | 1111000624184,1111000624184,1111000624184,ABC Investment ' Services Company,ABC Investment ' Services Company                                                                                                                                                       |
+      | SWIFT_MX    | EBE000320-2981#005 | 1111000624184,1111000624184,1111000624184,ABC Investment " Services Company,ABC Investment " Services Company                                                                                                                                                       |
+      | SWIFT_MX    | EBE000320-2981#007 | 1111000624184,1111000624184,1111000624184,ABC Investment & Services Company,ABC Investment & Services Company                                                                                                                                                       |
+      | SWIFT_MX    | EBE000320-2981#008 | 1111000624184,1111000624184,1111000624184,ABC Investment < Services Company,ABC Investment < Services Company                                                                                                                                                       |
+      | SWIFT_MX    | EBE000320-2981#009 | 1111000624184,1111000624184,1111000624184,ABC Investment > Services Company,ABC Investment > Services Company                                                                                                                                                       |
+      | SWIFT_MX    | EBE000320-2981#010 | 1111000624184,1111000624184,1111000624184,ABC Investment ' Services Company,ABC Investment ' Services Company                                                                                                                                                       |
+      | SWIFT_MX    | EBE000320-2981#011 | 1111000624184,1111000624184,1111000624184,ABC Investment " Services Company,ABC Investment " Services Company                                                                                                                                                       |
+      | SWIFT_MX    | EBE000320-2981#013 | 1111000624184,1111000624184,1111000624184,ABC Investment & Services Company,ABC Investment & Services Company                                                                                                                                                       |
+      | SWIFT_MX    | EBE000320-2981#014 | 1111000624184,1111000624184,1111000624184,ABC Investment < Services Company,ABC Investment < Services Company                                                                                                                                                       |
+      | SWIFT_MX    | EBE000320-2981#015 | 1111000624184,1111000624184,1111000624184,ABC Investment > Services Company,ABC Investment > Services Company                                                                                                                                                       |
+      | SWIFT_MX    | EBE000320-2981#016 | 1111000624184,1111000624184,1111000624184,ABC Investment ' Services Company,ABC Investment ' Services Company                                                                                                                                                       |
+      | SWIFT_MX    | EBE000320-2981#017 | 1111000624184,1111000624184,1111000624184,ABC Investment " Services Company,ABC Investment " Services Company                                                                                                                                                       |
+      | SWIFT_MX    | EBE000320-2981#019 | 1111000624184,1111000624184,1111000624184,ABC Investment & Services Company,ABC Investment & Services Company                                                                                                                                                       |
+      | SWIFT_MX    | EBE000320-2981#020 | 1111000624184,1111000624184,1111000624184,ABC Investment < Services Company,ABC Investment < Services Company                                                                                                                                                       |
+      | SWIFT_MX    | EBE000320-2981#021 | 1111000624184,1111000624184,1111000624184,ABC Investment > Services Company,ABC Investment > Services Company                                                                                                                                                       |
+      | SWIFT_MX    | EBE000320-2981#022 | 1111000624184,1111000624184,1111000624184,ABC Investment ' Services Company,ABC Investment ' Services Company                                                                                                                                                       |
+      | SWIFT_MX    | EBE000320-2981#023 | 1111000624184,1111000624184,1111000624184,ABC Investment " Services Company,ABC Investment " Services Company                                                                                                                                                       |
+      | SWIFT_MX    | EBE000320-2981#025 | 1111000624184,1111000624184,1111000624184,ABC Investment & Services Company,ABC Investment & Services Company                                                                                                                                                       |
+      | SWIFT_MX    | EBE000320-2981#026 | 1111000624184,1111000624184,1111000624184,ABC Investment < Services Company,ABC Investment < Services Company                                                                                                                                                       |
+      | SWIFT_MX    | EBE000320-2981#027 | 1111000624184,1111000624184,1111000624184,ABC Investment > Services Company,ABC Investment > Services Company                                                                                                                                                       |
+      | SWIFT_MX    | EBE000320-2981#028 | 1111000624184,1111000624184,1111000624184,ABC Investment ' Services Company,ABC Investment ' Services Company                                                                                                                                                       |
+      | SWIFT_MX    | EBE000320-2981#029 | 1111000624184,1111000624184,1111000624184,ABC Investment " Services Company,ABC Investment " Services Company                                                                                                                                                       |
+      | SWIFT_MX    | EBE000320-2981#031 | 1111000624184,1111000624184,1111000624184,ABC Investment & Services Company,ABC Investment & Services Company                                                                                                                                                       |
+      | SWIFT_MX    | EBE000320-2981#032 | 1111000624184,1111000624184,1111000624184,ABC Investment < Services Company,ABC Investment < Services Company                                                                                                                                                       |
+      | SWIFT_MX    | EBE000320-2981#033 | 1111000624184,1111000624184,1111000624184,ABC Investment > Services Company,ABC Investment > Services Company                                                                                                                                                       |
+      | SWIFT_MX    | EBE000320-2981#034 | 1111000624184,1111000624184,1111000624184,ABC Investment ' Services Company,ABC Investment ' Services Company                                                                                                                                                       |
+      | SWIFT_MX    | EBE000320-2981#035 | 1111000624184,1111000624184,1111000624184,ABC Investment " Services Company,ABC Investment " Services Company                                                                                                                                                       |
+      | SWIFT_MX    | EBE000320-3009#001 | 1111000624184,ABC Investment " Services Company, ABC Investment & Services Company,Robert & Gabriel & Mugabe, Robert "Gabriel" Mugabe,Robert ' Gabriel < Mugabe,1111000624184,ROBERT"MUGABE,Robert & Gabriel < Mugabe,Robert Gabriel Mugabe,Robert 'Gabriel' Mugabe |
+      | SWIFT_MX    | EBE000320-3009#002 | 1111000624184,Robert & Gabriel & Mugabe,ABC Investment & Services Company,ABC Investment & Services Company,Robert "Gabriel" Mugabe,Robert ' Gabriel < Mugabe,1111000624184,1111000624184,Robert & Gabriel < Mugabe,Robert Gabriel Mugabe, Robert 'Gabriel' Mugabe  |
+
   @ignore
-  @20-50
-  @P2
-  @WLM
-  @Permissions
-  @Functional
-  @Positive
+    @20-50
+    @P2
+    @WLM
+    @Permissions
+    @Functional
+    @Positive
   Scenario Outline: 20-50 Verify that there is 'Reviewed' column visible in All Matches section in Alert Details screen for <User Role> for alerts in status <Status>
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -2839,7 +3008,7 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
-  @EBE000320-1629
+    @EBE000320-1629
     Examples:
       | User Role                    | Status              |
       | qa_l1_investigator           | L1 Review Requested |
@@ -2847,12 +3016,12 @@ Feature: 20 Alert Details Screen
       | qa_l3_sanctions_investigator | L3 Review Requested |
 
   @ignore
-  @20-51
-  @P2
-  @WLM
-  @Permissions
-  @Functional
-  @Negative
+    @20-51
+    @P2
+    @WLM
+    @Permissions
+    @Functional
+    @Negative
   Scenario Outline: 20-51 Verify that there is 'Reviewed' column is not visible in All Matches section in Alert Details screen for <User Role> for alerts in status <Status>
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -2871,7 +3040,7 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
-  @EBE000320-1631
+    @EBE000320-1631
     Examples:
       | User Role                    | Active/Inactive | Status                  |
       | qa_l1_investigator           | Active          | L1 New                  |
@@ -3235,71 +3404,115 @@ Feature: 20 Alert Details Screen
     And I log out
 
   @ignore
-  @20-57
-  @P2
-  @WLM
-  @Screens
-  @Visibility
-  @Functional
-  @Positive
-  @EBE000320-1629
-  @EBE000320-2713Regression
-  Scenario: 20-57 Verify that Parsed Fields section contains data table on WLM SEPA Alert Details screen
-    When I send "SEPA_TRANSFORMERS_Adress_001_I.xml" file from SVN to queue "GPE2FACP.SCT.SCREENING.REQ.QL"
-    And I log into NetReveal as "admin"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I switch All Alerts screen view to "Watch List Manager"
-    And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value                          |
-      | Created Between (From) | 01/01/2018                     |
-      | Data Source            | SWIFT_MX                       |
-      | Type/Sub-Type          | WLM                            |
-      | Message ID             | SEPA_TRANSFORMERS_Adress_001_I |
-    And I open the first not locked alert from the search results list on All Alerts screen
-    Then I assert that I can see "Parsed Fields" tab on Alert Details screen
-    When I click on tab with label: "Parsed Fields"
-    Then I assert that following fields are visible in Parsed Fields section on WLM SEPA Alert Details screen:
-      | transaction_identification          |
-      | creditor_name                       |
-      | creditor_address_line               |
-      | creditor_account                    |
-      | creditor_agent_bic                  |
-      | debtor_address_line                 |
-      | debtor_agent_bic                    |
-      | remittance_information_unstructured |
-      | ultimate_creditor_name              |
-    And I am on Main Menu
-    And I log out
-
-  @ignore
-  @20-58
-  @P2
-  @WLM
-  @Screens
-  @Visibility
-  @Functional
-  @Positive
-  @EBE000320-1629
-  @EBE000320-2713Regression
-  Scenario: 20-58 Verify that Complete SEPA Message section contains a message in XML format on WLM SEPA Alert Details screen
+    @20-57
+    @P2
+    @WLM
+    @Screens
+    @Visibility
+    @Functional
+    @Positive
+    @EBE000320-1629
+    @EBE000320-2713Regression
+  Scenario Outline: 20-57 Verify that Parsed Fields section contains data table on WLM SEPA Alert Details screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value      |
-      | Created Between (From) | 01/01/2000 |
-      | Type/Sub-Type          | WLM        |
-      | Source                 | Real Time  |
-      | Data Source            | SWIFT_MX   |
-      | Active/Inactive        | Active     |
-    And I open the first not locked alert from the search results list on All Alerts screen
+      | field                  | value         |
+      | Created Between (From) | 01/01/2018    |
+      | Data Source            | SWIFT_MX      |
+      | Type/Sub-Type          | WLM           |
+      | Message ID             | %<Message ID> |
+    And I open the first alert from the search results list on All Alerts screen
+    Then I assert that I can see "Parsed Fields" tab on Alert Details screen
+    Then I assert that following fields are visible in order on Parsed Fields section on WLM SEPA Alert Details screen: "<Parsed Fields>"
+    And I am on Main Menu
+    And I log out
+
+    @EBE000320-2995
+    Examples:
+      | Message ID                     | Parsed Fields                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+      | SEPA_TRANSFORMERS_Adress_001_I | transaction_identification, remittance_invoicee_address_line, ultimate_debtor_address_line, debtor_address_line, debtor_address_line_l1, debtor_agent_bic_bic6, debtor_agent_bic_iso2, creditor_agent_bic_bic6, creditor_agent_bic_iso2, creditor_account, creditor_name, creditor_address_line, creditor_address_line_l1, ultimate_creditor_name, ultimate_creditor_address_line, remittance_invoicer_address_line, remittance_information_unstructured                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+      | EBE000320-2995#001             | header_instructing_agent_bic_bic6,header_instructing_agent_bic_iso2,header_instructed_agent_bic_bic6,header_instructed_agent_bic_iso2,header_settlement_account,value_date,transaction_identification,amount,currency,remittance_invoicee_name,remittance_invoicee_address_line,remittance_invoicee_town_name,remittance_invoicee_country,remittance_invoicee_country_of_residence,remittance_invoicee_organization_issuer,remittance_invoicee_private_issuer,remittance_invoicee_contact_details_name,remittance_invoicee_bicorbei_bic6,remittance_invoicee_bicorbei_iso2,ultimate_debtor_name,ultimate_debtor_address_line,ultimate_debtor_town_name,ultimate_debtor_country,ultimate_debtor_country_of_residence,ultimate_debtor_organization_issuer,ultimate_debtor_private_issuer,ultimate_debtor_contact_details_name,ultimate_debtor_bicorbei_bic6,ultimate_debtor_bicorbei_iso2,debtor_account,debtor_name,debtor_address_line,debtor_address_line_l1,debtor_address_line_l2,debtor_town_name,debtor_country,debtor_country_of_residence,debtor_organization_issuer,debtor_private_issuer,debtor_contact_details_name,debtor_bicorbei_bic6,debtor_bicorbei_iso2,debtor_agent_bic_bic6,debtor_agent_bic_iso2,creditor_agent_bic_bic6,creditor_agent_bic_iso2,creditor_bicorbei_bic6,creditor_bicorbei_iso2,creditor_account,creditor_name,creditor_address_line,creditor_address_line_l1,creditor_address_line_l2,creditor_town_name,creditor_country,creditor_country_of_residence,creditor_organization_issuer,creditor_private_issuer,creditor_contact_details_name,ultimate_creditor_bicorbei_bic6,ultimate_creditor_bicorbei_iso2,ultimate_creditor_name,ultimate_creditor_address_line,ultimate_creditor_town_name,ultimate_creditor_country,ultimate_creditor_country_of_residence,ultimate_creditor_organization_issuer,ultimate_creditor_private_issuer,ultimate_creditor_contact_details_name,remittance_invoicer_bicorbei_bic6,remittance_invoicer_bicorbei_iso2,remittance_invoicer_name,remittance_invoicer_address_line,remittance_invoicer_town_name,remittance_invoicer_country,remittance_invoicer_country_of_residence,remittance_invoicer_organization_issuer,remittance_invoicer_private_issuer,remittance_invoicer_contact_details_name,remittance_information_unstructured,remittance_information_unstructured_imo,remittance_additional_information,remittance_additional_information_imo,remittance_creditor_reference,remittance_creditor_reference_imo,remittance_creditor_reference_issuer,remittance_referred_issuer,original_debtor_account,original_debtor_agent_bic_bic6,original_debtor_agent_bic_iso2,instructing_agent_bic_bic6,instructing_agent_bic_iso2,instructed_agent_bic_bic6,instructed_agent_bic_iso2,creditor_scheme_name,creditor_scheme_town_name,creditor_scheme_address_line,creditor_scheme_bicorbei_bic6,creditor_scheme_bicorbei_iso2,creditor_scheme_country,creditor_scheme_country_of_residence,original_creditor_scheme_name,original_creditor_scheme_address_line,original_creditor_scheme_bicorbei_bic6,original_creditor_scheme_bicorbei_iso2,original_creditor_scheme_country_of_residence,original_creditor_scheme_town_name,original_creditor_scheme_country,charges_information_party_bic_bic6,charges_information_party_bic_iso2                                                                                                                                                                                                                                                                                                                                                                                                                       |
+      | EBE000320-2995#002             | header_instructing_agent_bic_bic6,header_instructing_agent_bic_iso2,header_instructed_agent_bic_bic6,header_instructed_agent_bic_iso2,header_settlement_account,value_date,transaction_identification,amount,currency,remittance_invoicee_name,remittance_invoicee_address_line,remittance_invoicee_town_name,remittance_invoicee_country,remittance_invoicee_country_of_residence,remittance_invoicee_organization_issuer,remittance_invoicee_private_issuer,remittance_invoicee_contact_details_name,remittance_invoicee_bicorbei_bic6,remittance_invoicee_bicorbei_iso2,ultimate_debtor_name,ultimate_debtor_address_line,ultimate_debtor_town_name,ultimate_debtor_country,ultimate_debtor_country_of_residence,ultimate_debtor_organization_issuer,ultimate_debtor_private_issuer,ultimate_debtor_contact_details_name,ultimate_debtor_bicorbei_bic6,ultimate_debtor_bicorbei_iso2,debtor_account,debtor_name,debtor_address_line,debtor_address_line_l1,debtor_address_line_l2,debtor_town_name,debtor_country,debtor_country_of_residence,debtor_organization_issuer,debtor_private_issuer,debtor_contact_details_name,debtor_bicorbei_bic6,debtor_bicorbei_iso2,debtor_agent_bic_bic6,debtor_agent_bic_iso2,creditor_agent_bic_bic6,creditor_agent_bic_iso2,creditor_bicorbei_bic6,creditor_bicorbei_iso2,creditor_account,creditor_name,creditor_address_line,creditor_address_line_l1,creditor_address_line_l2,creditor_town_name,creditor_country,creditor_country_of_residence,creditor_organization_issuer,creditor_private_issuer,creditor_contact_details_name,ultimate_creditor_bicorbei_bic6,ultimate_creditor_bicorbei_iso2,ultimate_creditor_name,ultimate_creditor_address_line,ultimate_creditor_town_name,ultimate_creditor_country,ultimate_creditor_country_of_residence,ultimate_creditor_organization_issuer,ultimate_creditor_private_issuer,ultimate_creditor_contact_details_name,remittance_invoicer_bicorbei_bic6,remittance_invoicer_bicorbei_iso2,remittance_invoicer_name,remittance_invoicer_address_line,remittance_invoicer_town_name,remittance_invoicer_country,remittance_invoicer_country_of_residence,remittance_invoicer_organization_issuer,remittance_invoicer_private_issuer,remittance_invoicer_contact_details_name,remittance_information_unstructured,remittance_information_unstructured_imo,remittance_additional_information,remittance_additional_information_imo,remittance_creditor_reference,remittance_creditor_reference_imo,remittance_creditor_reference_issuer,remittance_referred_issuer,original_debtor_account,original_debtor_agent_bic_bic6,original_debtor_agent_bic_iso2,instructing_agent_bic_bic6,instructing_agent_bic_iso2,instructed_agent_bic_bic6,instructed_agent_bic_iso2,creditor_scheme_name,creditor_scheme_town_name,creditor_scheme_address_line,creditor_scheme_bicorbei_bic6,creditor_scheme_bicorbei_iso2,creditor_scheme_country,creditor_scheme_country_of_residence,original_creditor_scheme_name,original_creditor_scheme_address_line,original_creditor_scheme_bicorbei_bic6,original_creditor_scheme_bicorbei_iso2,original_creditor_scheme_country_of_residence,original_creditor_scheme_town_name,original_creditor_scheme_country,charges_information_party_bic_bic6,charges_information_party_bic_iso2                                                                                                                                                                                                                                                                                                                                                                                                                       |
+      | EBE000320-2995#003             | header_instructing_agent_bic_bic6,header_instructing_agent_bic_iso2,header_instructed_agent_bic_bic6,header_instructed_agent_bic_iso2,header_settlement_account,value_date,transaction_identification,amount,currency,remittance_invoicee_name,remittance_invoicee_address_line,remittance_invoicee_town_name,remittance_invoicee_country,remittance_invoicee_country_of_residence,remittance_invoicee_organization_issuer,remittance_invoicee_private_issuer,remittance_invoicee_contact_details_name,remittance_invoicee_bicorbei_bic6,remittance_invoicee_bicorbei_iso2,ultimate_debtor_name,ultimate_debtor_address_line,ultimate_debtor_town_name,ultimate_debtor_country,ultimate_debtor_country_of_residence,ultimate_debtor_organization_issuer,ultimate_debtor_private_issuer,ultimate_debtor_contact_details_name,ultimate_debtor_bicorbei_bic6,ultimate_debtor_bicorbei_iso2,debtor_account,debtor_name,debtor_address_line,debtor_address_line_l1,debtor_address_line_l2,debtor_town_name,debtor_country,debtor_country_of_residence,debtor_organization_issuer,debtor_private_issuer,debtor_contact_details_name,debtor_bicorbei_bic6,debtor_bicorbei_iso2,debtor_agent_bic_bic6,debtor_agent_bic_iso2,creditor_agent_bic_bic6,creditor_agent_bic_iso2,creditor_bicorbei_bic6,creditor_bicorbei_iso2,creditor_account,creditor_name,creditor_address_line,creditor_address_line_l1,creditor_address_line_l2,creditor_town_name,creditor_country,creditor_country_of_residence,creditor_organization_issuer,creditor_private_issuer,creditor_contact_details_name,ultimate_creditor_bicorbei_bic6,ultimate_creditor_bicorbei_iso2,ultimate_creditor_name,ultimate_creditor_address_line,ultimate_creditor_town_name,ultimate_creditor_country,ultimate_creditor_country_of_residence,ultimate_creditor_organization_issuer,ultimate_creditor_private_issuer,ultimate_creditor_contact_details_name,remittance_invoicer_bicorbei_bic6,remittance_invoicer_bicorbei_iso2,remittance_invoicer_name,remittance_invoicer_address_line,remittance_invoicer_town_name,remittance_invoicer_country,remittance_invoicer_country_of_residence,remittance_invoicer_organization_issuer,remittance_invoicer_private_issuer,remittance_invoicer_contact_details_name,remittance_information_unstructured,remittance_information_unstructured_imo,remittance_additional_information,remittance_additional_information_imo,remittance_creditor_reference,remittance_creditor_reference_imo,remittance_creditor_reference_issuer,remittance_referred_issuer,original_debtor_account,original_debtor_agent_bic_bic6,original_debtor_agent_bic_iso2,instructing_agent_bic_bic6,instructing_agent_bic_iso2,instructed_agent_bic_bic6,instructed_agent_bic_iso2,creditor_scheme_name,creditor_scheme_town_name,creditor_scheme_address_line,creditor_scheme_bicorbei_bic6,creditor_scheme_bicorbei_iso2,creditor_scheme_country,creditor_scheme_country_of_residence,original_settlement_account,original_creditor_scheme_name,original_creditor_scheme_address_line,original_creditor_scheme_bicorbei_bic6,original_creditor_scheme_bicorbei_iso2,original_creditor_scheme_country_of_residence,original_creditor_scheme_town_name,original_creditor_scheme_country,charges_information_party_bic_bic6,charges_information_party_bic_iso2,return_reason_originator_address_line,return_reason_originator_bicorbei_bic6,return_reason_originator_bicorbei_iso2,return_reason_originator_name,return_reason_originator_town_name,return_reason_originator_country,return_reason_originator_country_of_residence,return_reason_originator_private_issuer,return_reason_additional_information,return_reason_additional_information_imo |
+      | EBE000320-2995#004             | header_instructing_agent_bic_bic6,header_instructing_agent_bic_iso2,header_instructed_agent_bic_bic6,header_instructed_agent_bic_iso2,header_settlement_account,value_date,transaction_identification,amount,currency,remittance_invoicee_name,remittance_invoicee_address_line,remittance_invoicee_town_name,remittance_invoicee_country,remittance_invoicee_country_of_residence,remittance_invoicee_organization_issuer,remittance_invoicee_private_issuer,remittance_invoicee_contact_details_name,remittance_invoicee_bicorbei_bic6,remittance_invoicee_bicorbei_iso2,ultimate_debtor_name,ultimate_debtor_address_line,ultimate_debtor_town_name,ultimate_debtor_country,ultimate_debtor_country_of_residence,ultimate_debtor_organization_issuer,ultimate_debtor_private_issuer,ultimate_debtor_contact_details_name,ultimate_debtor_bicorbei_bic6,ultimate_debtor_bicorbei_iso2,debtor_account,debtor_name,debtor_address_line,debtor_address_line_l1,debtor_address_line_l2,debtor_town_name,debtor_country,debtor_country_of_residence,debtor_organization_issuer,debtor_private_issuer,debtor_contact_details_name,debtor_bicorbei_bic6,debtor_bicorbei_iso2,debtor_agent_bic_bic6,debtor_agent_bic_iso2,creditor_agent_bic_bic6,creditor_agent_bic_iso2,creditor_bicorbei_bic6,creditor_bicorbei_iso2,creditor_account,creditor_name,creditor_address_line,creditor_address_line_l1,creditor_address_line_l2,creditor_town_name,creditor_country,creditor_country_of_residence,creditor_organization_issuer,creditor_private_issuer,creditor_contact_details_name,ultimate_creditor_bicorbei_bic6,ultimate_creditor_bicorbei_iso2,ultimate_creditor_name,ultimate_creditor_address_line,ultimate_creditor_town_name,ultimate_creditor_country,ultimate_creditor_country_of_residence,ultimate_creditor_organization_issuer,ultimate_creditor_private_issuer,ultimate_creditor_contact_details_name,remittance_invoicer_bicorbei_bic6,remittance_invoicer_bicorbei_iso2,remittance_invoicer_name,remittance_invoicer_address_line,remittance_invoicer_town_name,remittance_invoicer_country,remittance_invoicer_country_of_residence,remittance_invoicer_organization_issuer,remittance_invoicer_private_issuer,remittance_invoicer_contact_details_name,remittance_information_unstructured,remittance_information_unstructured_imo,remittance_additional_information,remittance_additional_information_imo,remittance_creditor_reference,remittance_creditor_reference_imo,remittance_creditor_reference_issuer,remittance_referred_issuer,original_debtor_account,original_debtor_agent_bic_bic6,original_debtor_agent_bic_iso2,instructing_agent_bic_bic6,instructing_agent_bic_iso2,instructed_agent_bic_bic6,instructed_agent_bic_iso2,creditor_scheme_name,creditor_scheme_town_name,creditor_scheme_address_line,creditor_scheme_bicorbei_bic6,creditor_scheme_bicorbei_iso2,creditor_scheme_country,creditor_scheme_country_of_residence,original_settlement_account,original_creditor_scheme_name,original_creditor_scheme_address_line,original_creditor_scheme_bicorbei_bic6,original_creditor_scheme_bicorbei_iso2,original_creditor_scheme_country_of_residence,original_creditor_scheme_town_name,original_creditor_scheme_country,charges_information_party_bic_bic6,charges_information_party_bic_iso2,return_reason_originator_address_line,return_reason_originator_bicorbei_bic6,return_reason_originator_bicorbei_iso2,return_reason_originator_name,return_reason_originator_town_name,return_reason_originator_country,return_reason_originator_country_of_residence,return_reason_originator_private_issuer,return_reason_additional_information,return_reason_additional_information_imo |
+      | EBE000320-2995#005             | header_instructing_agent_bic_bic6,header_instructing_agent_bic_iso2,header_instructed_agent_bic_bic6,header_instructed_agent_bic_iso2,header_settlement_account,value_date,transaction_identification,amount,currency,remittance_invoicee_name,remittance_invoicee_address_line,remittance_invoicee_town_name,remittance_invoicee_country,remittance_invoicee_country_of_residence,remittance_invoicee_organization_issuer,remittance_invoicee_private_issuer,remittance_invoicee_contact_details_name,remittance_invoicee_bicorbei_bic6,remittance_invoicee_bicorbei_iso2,ultimate_debtor_name,ultimate_debtor_address_line,ultimate_debtor_town_name,ultimate_debtor_country,ultimate_debtor_country_of_residence,ultimate_debtor_organization_issuer,ultimate_debtor_private_issuer,ultimate_debtor_contact_details_name,ultimate_debtor_bicorbei_bic6,ultimate_debtor_bicorbei_iso2,debtor_account,debtor_name,debtor_address_line,debtor_address_line_l1,debtor_address_line_l2,debtor_town_name,debtor_country,debtor_country_of_residence,debtor_organization_issuer,debtor_private_issuer,debtor_contact_details_name,debtor_bicorbei_bic6,debtor_bicorbei_iso2,debtor_agent_bic_bic6,debtor_agent_bic_iso2,creditor_agent_bic_bic6,creditor_agent_bic_iso2,creditor_bicorbei_bic6,creditor_bicorbei_iso2,creditor_account,creditor_name,creditor_address_line,creditor_address_line_l1,creditor_address_line_l2,creditor_town_name,creditor_country,creditor_country_of_residence,creditor_organization_issuer,creditor_private_issuer,creditor_contact_details_name,ultimate_creditor_bicorbei_bic6,ultimate_creditor_bicorbei_iso2,ultimate_creditor_name,ultimate_creditor_address_line,ultimate_creditor_town_name,ultimate_creditor_country,ultimate_creditor_country_of_residence,ultimate_creditor_organization_issuer,ultimate_creditor_private_issuer,ultimate_creditor_contact_details_name,remittance_invoicer_bicorbei_bic6,remittance_invoicer_bicorbei_iso2,remittance_invoicer_name,remittance_invoicer_address_line,remittance_invoicer_town_name,remittance_invoicer_country,remittance_invoicer_country_of_residence,remittance_invoicer_organization_issuer,remittance_invoicer_private_issuer,remittance_invoicer_contact_details_name,remittance_information_unstructured,remittance_information_unstructured_imo,remittance_additional_information,remittance_additional_information_imo,remittance_creditor_reference,remittance_creditor_reference_imo,remittance_creditor_reference_issuer,remittance_referred_issuer,instructing_agent_bic_bic6,instructing_agent_bic_iso2,instructed_agent_bic_bic6,instructed_agent_bic_iso2,charges_information_party_bic_bic6,charges_information_party_bic_iso2                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+      | EBE000320-2995#006             | header_instructing_agent_bic_bic6,header_instructing_agent_bic_iso2,header_instructed_agent_bic_bic6,header_instructed_agent_bic_iso2,header_settlement_account,value_date,transaction_identification,amount,currency,remittance_invoicee_name,remittance_invoicee_address_line,remittance_invoicee_town_name,remittance_invoicee_country,remittance_invoicee_country_of_residence,remittance_invoicee_organization_issuer,remittance_invoicee_private_issuer,remittance_invoicee_contact_details_name,remittance_invoicee_bicorbei_bic6,remittance_invoicee_bicorbei_iso2,ultimate_debtor_name,ultimate_debtor_address_line,ultimate_debtor_town_name,ultimate_debtor_country,ultimate_debtor_country_of_residence,ultimate_debtor_organization_issuer,ultimate_debtor_private_issuer,ultimate_debtor_contact_details_name,ultimate_debtor_bicorbei_bic6,ultimate_debtor_bicorbei_iso2,debtor_account,debtor_name,debtor_address_line,debtor_address_line_l1,debtor_address_line_l2,debtor_town_name,debtor_country,debtor_country_of_residence,debtor_organization_issuer,debtor_private_issuer,debtor_contact_details_name,debtor_bicorbei_bic6,debtor_bicorbei_iso2,debtor_agent_bic_bic6,debtor_agent_bic_iso2,creditor_agent_bic_bic6,creditor_agent_bic_iso2,creditor_bicorbei_bic6,creditor_bicorbei_iso2,creditor_account,creditor_name,creditor_address_line,creditor_address_line_l1,creditor_address_line_l2,creditor_town_name,creditor_country,creditor_country_of_residence,creditor_organization_issuer,creditor_private_issuer,creditor_contact_details_name,ultimate_creditor_bicorbei_bic6,ultimate_creditor_bicorbei_iso2,ultimate_creditor_name,ultimate_creditor_address_line,ultimate_creditor_town_name,ultimate_creditor_country,ultimate_creditor_country_of_residence,ultimate_creditor_organization_issuer,ultimate_creditor_private_issuer,ultimate_creditor_contact_details_name,remittance_invoicer_bicorbei_bic6,remittance_invoicer_bicorbei_iso2,remittance_invoicer_name,remittance_invoicer_address_line,remittance_invoicer_town_name,remittance_invoicer_country,remittance_invoicer_country_of_residence,remittance_invoicer_organization_issuer,remittance_invoicer_private_issuer,remittance_invoicer_contact_details_name,remittance_information_unstructured,remittance_information_unstructured_imo,remittance_additional_information,remittance_additional_information_imo,remittance_creditor_reference,remittance_creditor_reference_imo,remittance_creditor_reference_issuer,remittance_referred_issuer,instructing_agent_bic_bic6,instructing_agent_bic_iso2,instructed_agent_bic_bic6,instructed_agent_bic_iso2,charges_information_party_bic_bic6,charges_information_party_bic_iso2                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+
+  @ignore
+    @20-58
+    @P2
+    @WLM
+    @Screens
+    @Visibility
+    @Functional
+    @Positive
+    @EBE000320-1629
+    @EBE000320-2713Regression
+  Scenario Outline: 20-58 Verify that Complete SEPA Message section contains a message in XML format on WLM SEPA Alert Details screen
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value         |
+      | Created Between (From) | 01/01/2000    |
+      | Type/Sub-Type          | WLM           |
+      | Source                 | Real Time     |
+      | Data Source            | SWIFT_MX      |
+      | Active/Inactive        | Active        |
+      | Message ID             | %<Message ID> |
+    And I open the first alert from the search results list on All Alerts screen
     Then I assert that I can see "Complete SWIFT Message" tab on Alert Details screen
     When I click on tab with label: "Complete SWIFT Message"
     Then I assert that "Document xmlns" is visible in Complete SEPA Message section on WLM SEPA Alert Details screen
     And I am on Main Menu
     And I log out
+
+    @EBE000320-1629
+    @EBE000320-2713Regression
+    @EBE000320-3009Regression
+    Examples:
+      | Message ID                        |
+      | 570-CrdtrAgntBIC-tss_loc_n_iso#p4 |
+
+    @EBE000320-3009
+    Examples:
+      | Message ID         |
+      | EBE000320-2981#001 |
+      | EBE000320-2981#002 |
+      | EBE000320-2981#003 |
+      | EBE000320-2981#004 |
+      | EBE000320-2981#005 |
+      | EBE000320-2981#007 |
+      | EBE000320-2981#008 |
+      | EBE000320-2981#009 |
+      | EBE000320-2981#010 |
+      | EBE000320-2981#011 |
+      | EBE000320-2981#013 |
+      | EBE000320-2981#014 |
+      | EBE000320-2981#015 |
+      | EBE000320-2981#016 |
+      | EBE000320-2981#017 |
+      | EBE000320-2981#019 |
+      | EBE000320-2981#020 |
+      | EBE000320-2981#021 |
+      | EBE000320-2981#022 |
+      | EBE000320-2981#023 |
+      | EBE000320-2981#025 |
+      | EBE000320-2981#026 |
+      | EBE000320-2981#027 |
+      | EBE000320-2981#028 |
+      | EBE000320-2981#029 |
+      | EBE000320-2981#031 |
+      | EBE000320-2981#032 |
+      | EBE000320-2981#033 |
+      | EBE000320-2981#034 |
+      | EBE000320-2981#035 |
+      | EBE000320-3009#001 |
+      | EBE000320-3009#002 |
 
   @ignore
   @20-59
@@ -3333,13 +3546,13 @@ Feature: 20 Alert Details Screen
     And I log out
 
   @ignore
-  @20-60
-  @P2
-  @WLM
-  @Screens
-  @Visibility
-  @Functional
-  @Positive
+    @20-60
+    @P2
+    @WLM
+    @Screens
+    @Visibility
+    @Functional
+    @Positive
   Scenario Outline: 20-60 Verify that bottom Key Actions section contains the same elements as primary Key Actions section on WLM SEPA Alert Details screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -3359,8 +3572,8 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
-  @EBE000320-1629
-  @EBE000320-2713
+    @EBE000320-1629
+    @EBE000320-2713
     Examples:
       | Active/Inactive | Status                  | Source    |
       | Active          | L1 New                  | Real Time |
@@ -3383,13 +3596,13 @@ Feature: 20 Alert Details Screen
       | Inactive        | L3 Seized               | Real Time |
 
   @ignore
-  @20-61
-  @P2
-  @WLM
-  @Permissions
-  @Functional
-  @Positive
-  @CPL
+    @20-61
+    @P2
+    @WLM
+    @Permissions
+    @Functional
+    @Positive
+    @CPL
   Scenario Outline: 20-61 Verify that logged user with <User Role> role can add alert to CPL via workflow action on alert in <Status Before> status on WLM SEPA Alert Details screen
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -3398,7 +3611,6 @@ Feature: 20 Alert Details Screen
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value           |
       | Created Between (From) | 01/01/2000      |
-      | Type/Sub-Type          | WLM             |
       | Data Source            | SWIFT_MX        |
       | Active/Inactive        | Active          |
       | Status                 | <Status Before> |
@@ -3432,7 +3644,7 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
-  @EBE000320-2288
+    @EBE000320-2288
     Examples:
       | User Role                                | View                         | Outcome | Action | Status Before           | Comment                        |
       | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Cancel  | Cancel | L3 Review Requested     | L3 Review Requested Cancel     |
@@ -3454,23 +3666,23 @@ Feature: 20 Alert Details Screen
       | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Seize   | Seize  | L3 Information Received | L3 Information Received Seize  |
       | L3 Fraud Investigator + CPL Requestor    | Watch List Manager Fraud     | Seize   | Seize  | L3 Advice Received      | L3 Advice Received Seize       |
 
-  @EBE000320-2288
-  @EBE000320-2873Regression
-  @EBE000320-3016
-  @EBE000320-3016Regression
-  @EBE000320-2875Regression
+    @EBE000320-2288
+    @EBE000320-2873Regression
+    @EBE000320-3016
+    @EBE000320-3016Regression
+    @EBE000320-2875Regression
     Examples:
       | User Role                                | View                         | Outcome | Action | Status Before | Comment           |
       | L3 Sanction Investigator + CPL Requestor | Watch List Manager Sanctions | Cancel  | Cancel | L3 Pending    | L3 Pending Cancel |
 
   @ignore
-  @20-61n
-  @P2
-  @WLM
-  @Permissions
-  @Functional
-  @Negative
-  @CPL
+    @20-61n
+    @P2
+    @WLM
+    @Permissions
+    @Functional
+    @Negative
+    @CPL
   Scenario Outline: 20-61n Verify that logged user with <User Role> role cannot add alert to CPL via workflow action on alert in <Status Before> status on WLM SEPA Alert Details screen
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -3479,7 +3691,6 @@ Feature: 20 Alert Details Screen
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value           |
       | Created Between (From) | 01/01/2000      |
-      | Type/Sub-Type          | WLM             |
       | Data Source            | SWIFT_MX        |
       | Active/Inactive        | Active          |
       | Status                 | <Status Before> |
@@ -3495,20 +3706,20 @@ Feature: 20 Alert Details Screen
     @EBE000320-2875
     Examples:
       | User Role                                 | View                         | Outcome | Action | Status Before |
-      | L3 Sanction Investigator                  | Watch List Manager Sanctions | Cancel  | Cancel | L3 Pending    |
-      | L3 Fraud Investigator                     | Watch List Manager Fraud     | Cancel  | Cancel | L3 Pending    |
+      | qa_l3_sanctions_investigator              | Watch List Manager Sanctions | Cancel  | Cancel | L3 Pending    |
+      | qa_l3_fraud_investigator                  | Watch List Manager Fraud     | Cancel  | Cancel | L3 Pending    |
       | International Units Investigator CN group | Watch List Manager           | Cancel  | Cancel | L3 Pending    |
       | International Units Investigator GB group | Watch List Manager           | Cancel  | Cancel | L3 Pending    |
 
   @ignore
-  @20-62
-  @P2
-  @WLM
-  @Screens
-  @Functional
-  @Positive
-  @EBE000320-2288
-  @CPL
+    @20-62
+    @P2
+    @WLM
+    @Screens
+    @Functional
+    @Positive
+    @EBE000320-2288
+    @CPL
   Scenario Outline: 20-62 Verify that Originally blocked payment section is displayed properly for CPL alerts on WLM SEPA Alert Details screen
     Given I have file "<Request message>" available in SVN
     When I log into NetReveal as "L3 Sanction Investigator + CPL Requestor"
@@ -3622,15 +3833,15 @@ Feature: 20 Alert Details Screen
       | cplReqestsTestMessage02.xml | autoTest_cplAlert02 | Watch List Manager | XXXASDASDFG |
 
   @ignore
-  @20-63
-  @P2
-  @WLM
-  @Sepa
-  @Workflows
-  @Positive
-  @ConfirmReview
-  @AuditLog
-  @EBE000320-2269
+    @20-63
+    @P2
+    @WLM
+    @Sepa
+    @Workflows
+    @Positive
+    @ConfirmReview
+    @AuditLog
+    @EBE000320-2269
   Scenario Outline: 20-63 Verify that performing the Confirm Review action creates an entry in the Audit Log (status: <Status>, match: <Match Type>)
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -3663,14 +3874,14 @@ Feature: 20 Alert Details Screen
       | TSS L3 Fraud Investigator NO group    | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      |
 
   @ignore
-  @20-64
-  @P2
-  @WLM
-  @Sepa
-  @Outcomes
-  @Positive
-  @EBE000320-1623
-  @EBE000320-2264
+    @20-64
+    @P2
+    @WLM
+    @Sepa
+    @Outcomes
+    @Positive
+    @EBE000320-1623
+    @EBE000320-2264
   Scenario Outline: 20-64 Verify that every possible outcome can be set in an alert with <Match Type> matches on the <Level> investigation level
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -3703,14 +3914,14 @@ Feature: 20 Alert Details Screen
       | TSS L3 Fraud Investigator NO group    | L3 Pending | VALID_L3-P_FRAUD-3_NO_01 | Fraud: Seize, Request Advice, Request Information                                                                                                                                                                                      | L3    | Fraud      |
 
   @ignore
-  @20-65
-  @P2
-  @WLM
-  @Sepa
-  @Outcomes
-  @Positive
-  @EBE000320-1623
-  @EBE000320-2264
+    @20-65
+    @P2
+    @WLM
+    @Sepa
+    @Outcomes
+    @Positive
+    @EBE000320-1623
+    @EBE000320-2264
   Scenario Outline: 20-65 Verify that all required match outcomes are available in the Outcome dropdown on the L1 investigation level (status: <Status>)
     When I log into NetReveal as "TSS L1 Investigator NO group"
     And I am on Main Menu
@@ -3750,14 +3961,14 @@ Feature: 20 Alert Details Screen
       | L1 Review Requested | VALID_L1-RR_SANC-1_NO_01 |
 
   @ignore
-  @20-66
-  @P2
-  @WLM
-  @Sepa
-  @Outcomes
-  @Positive
-  @EBE000320-1623
-  @EBE000320-2264
+    @20-66
+    @P2
+    @WLM
+    @Sepa
+    @Outcomes
+    @Positive
+    @EBE000320-1623
+    @EBE000320-2264
   Scenario Outline: 20-66 Verify that all required match outcomes are available in the Outcome dropdown on the L2 investigation level (status: <Status>)
     When I log into NetReveal as "TSS L2 Investigator NO group"
     And I am on Main Menu
@@ -3786,14 +3997,14 @@ Feature: 20 Alert Details Screen
       | L2 Review Requested     | VALID_L2-RR_SANC-1_NO_01 |
 
   @ignore
-  @20-67
-  @P2
-  @WLM
-  @Sepa
-  @Outcomes
-  @Positive
-  @EBE000320-1623
-  @EBE000320-2264
+    @20-67
+    @P2
+    @WLM
+    @Sepa
+    @Outcomes
+    @Positive
+    @EBE000320-1623
+    @EBE000320-2264
   Scenario Outline: 20-67 Verify that all required Sanctions match outcomes are available in the Outcome dropdown on the L3 investigation level (status: <Status>)
     When I log into NetReveal as "TSS L3 Sanction Investigator NO group"
     And I am on Main Menu
@@ -3835,14 +4046,14 @@ Feature: 20 Alert Details Screen
       | L3 Review Requested     | VALID_L3-RR_SANC-1_NO_01 |
 
   @ignore
-  @20-68
-  @P2
-  @WLM
-  @Sepa
-  @Outcomes
-  @Positive
-  @EBE000320-1623
-  @EBE000320-2264
+    @20-68
+    @P2
+    @WLM
+    @Sepa
+    @Outcomes
+    @Positive
+    @EBE000320-1623
+    @EBE000320-2264
   Scenario Outline: 20-68 Verify that all required Fraud match outcomes are available in the Outcome dropdown on the L3 investigation level (status: <Status>)
     When I log into NetReveal as "TSS L3 Fraud Investigator NO group"
     And I am on Main Menu
@@ -3876,17 +4087,17 @@ Feature: 20 Alert Details Screen
       | L3 Review Requested     | VALID_L3-RR_FRAUD-1_NO_01 |
 
   @ignore
-  @20-69
-  @P2
-  @WLM
-  @Sepa
-  @Permissions
-  @TssLevel3
-  @Workflows
-  @WorkflowLevel3
-  @Positive
-  @ChangingStatus
-  @EBE000320-1620
+    @20-69
+    @P2
+    @WLM
+    @Sepa
+    @Permissions
+    @TssLevel3
+    @Workflows
+    @WorkflowLevel3
+    @Positive
+    @ChangingStatus
+    @EBE000320-1620
   Scenario Outline: 20-69 Verify that a user with the <User Role> role can perform the <Action> action on WLM alerts (<Status Before> -> <Status After>, <Detection Check>)
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -3932,17 +4143,17 @@ Feature: 20 Alert Details Screen
       | L3 Investigator Nordea Bank Shanghai | fraud           | L3 Pending              | Cancel                          | L3 Cancelled            | Cancel              |
 
   @ignore
-  @20-70
-  @P2
-  @WLM
-  @Sepa
-  @Permissions
-  @TssLevel3
-  @Workflows
-  @WorkflowLevel3
-  @Positive
-  @ChangingStatus
-  @EBE000320-1620
+    @20-70
+    @P2
+    @WLM
+    @Sepa
+    @Permissions
+    @TssLevel3
+    @Workflows
+    @WorkflowLevel3
+    @Positive
+    @ChangingStatus
+    @EBE000320-1620
   Scenario Outline: 20-70 Verify that a user with the <User Role> role can perform the Confirm Review action on level 3 alert
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -3967,18 +4178,18 @@ Feature: 20 Alert Details Screen
       | L3 Investigator Nordea Bank Shanghai |
 
   @ignore
-  @20-71
-  @P2
-  @WLM
-  @Sepa
-  @Permissions
-  @TssLevel3
-  @Workflows
-  @WorkflowLevel3
-  @Positive
-  @ChangingStatus
-  @InternationalOrgUnits
-  @EBE000320-1620
+    @20-71
+    @P2
+    @WLM
+    @Sepa
+    @Permissions
+    @TssLevel3
+    @Workflows
+    @WorkflowLevel3
+    @Positive
+    @ChangingStatus
+    @InternationalOrgUnits
+    @EBE000320-1620
   Scenario Outline: 20-71 Verify that new alerts from International Units are always set to status L3 Pending
     When I open NetReveal Environment
     And I log into NetReveal as "admin"
@@ -4024,17 +4235,17 @@ Feature: 20 Alert Details Screen
       | L3 Trainee Nordea Bank Shanghai      | Nordea Bank Shanghai | creditor_account | US991111200000001 |
 
   @ignore
-  @20-72
-  @P2
-  @WLM
-  @Sepa
-  @Permissions
-  @Workflows
-  @Outcomes
-  @Validations
-  @Negative
-  @EBE000320-1623
-  @EBE000320-2264
+    @20-72
+    @P2
+    @WLM
+    @Sepa
+    @Permissions
+    @Workflows
+    @Outcomes
+    @Validations
+    @Negative
+    @EBE000320-1623
+    @EBE000320-2264
   Scenario Outline: 20-72 Verify that the <Action> action cannot be performed if none of the matches have the <Required Outcome> outcome (status: <Status>, matches: <Matches>, 4-eyes: Off)
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -4064,17 +4275,17 @@ Feature: 20 Alert Details Screen
       | Seize                           | TSS L3 Fraud Investigator NO group    | L3 Pending | VALID_L3-P_FRAUD-2_NO_01 | Fraud: Pass - False Positive, Fraud: Cancel - Fraud Concern     | Fraud: Seize        | NORDWLM013 - Action cannot be performed because none of Matches have the 'Seize' Outcome added.               | 2 Fraud     |
 
   @ignore
-  @20-73
-  @P2
-  @WLM
-  @Sepa
-  @Permissions
-  @Workflows
-  @Outcomes
-  @Validations
-  @Negative
-  @EBE000320-1623
-  @EBE000320-2264
+    @20-73
+    @P2
+    @WLM
+    @Sepa
+    @Permissions
+    @Workflows
+    @Outcomes
+    @Validations
+    @Negative
+    @EBE000320-1623
+    @EBE000320-2264
   Scenario Outline: 20-73 Verify that the <Action> action cannot be performed if one of the matches has no outcome (status: <Status>, matches: 2 Sanctions, 4-eyes: Off)
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -4101,17 +4312,17 @@ Feature: 20 Alert Details Screen
       | Release        | International Units Investigator GB group | L3 Pending | VALID_L3-P_SANC-2_GB_01 | Sanctions: Pass - False Positive |
 
   @ignore
-  @20-74
-  @P2
-  @WLM
-  @Sepa
-  @Permissions
-  @Workflows
-  @Outcomes
-  @Validations
-  @Negative
-  @EBE000320-1623
-  @EBE000320-2264
+    @20-74
+    @P2
+    @WLM
+    @Sepa
+    @Permissions
+    @Workflows
+    @Outcomes
+    @Validations
+    @Negative
+    @EBE000320-1623
+    @EBE000320-2264
   Scenario Outline: 20-74 Verify that the <Action> action cannot be performed if one of the matches has a blocking outcome (status: <Status>, matches: <Matches>, 4-eyes: Off)
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -4155,17 +4366,17 @@ Feature: 20 Alert Details Screen
       | Seize          | TSS L3 Fraud Investigator NO group    | L3 Pending | VALID_L3-P_FRAUD-2_NO_03 | Fraud: Seize                       | Request Advice              | 200000001 | 200000001 | NORDWLM015 - Action cannot be performed because at least one of Matches have Temporary Outcome added. | 2 Fraud                 |
 
   @ignore
-  @20-75
-  @P2
-  @WLM
-  @Sepa
-  @Permissions
-  @Workflows
-  @Outcomes
-  @Validations
-  @Negative
-  @EBE000320-1623
-  @EBE000320-2264
+    @20-75
+    @P2
+    @WLM
+    @Sepa
+    @Permissions
+    @Workflows
+    @Outcomes
+    @Validations
+    @Negative
+    @EBE000320-1623
+    @EBE000320-2264
   Scenario Outline: 20-75 Verify that the <Action> action cannot be performed if one of the matches does not have a confirmed review (status: <Status>, matches: <Matches>, 4-eyes: <4-eyes>)
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -4201,17 +4412,17 @@ Feature: 20 Alert Details Screen
       | Seize   | TSS L3 Fraud Investigator NO group    | L3 Review Requested | VALID_L3-RR_FRAUD-2_NO_02 | Fraud: Seize                       | 200000001 | 2 Fraud     | On     |
 
   @ignore
-  @20-76
-  @P2
-  @WLM
-  @Sepa
-  @Permissions
-  @Workflows
-  @Outcomes
-  @Validations
-  @Negative
-  @EBE000320-1623
-  @EBE000320-2264
+    @20-76
+    @P2
+    @WLM
+    @Sepa
+    @Permissions
+    @Workflows
+    @Outcomes
+    @Validations
+    @Negative
+    @EBE000320-1623
+    @EBE000320-2264
   Scenario Outline: 20-76 Verify that the <2nd Inv Action> action cannot be performed if one of the matches has a blocking outcome from a previous level (status: <Final Status>, matches: 2 Sanctions, 4-eyes: Off)
     When I log into NetReveal as "<1st Investigator>"
     And I am on Main Menu
@@ -4252,17 +4463,17 @@ Feature: 20 Alert Details Screen
       | Escalate       | Release        | TSS L2 Investigator NO group | TSS L3 Sanction Investigator NO group | L2 Pending     | L3 Pending   | VALID_L2-P_SANC-2_NO_07 | Escalate to L3, Escalate to L3 | Sanctions: Pass - False Positive |
 
   @ignore
-  @20-77
-  @P2
-  @WLM
-  @Sepa
-  @Permissions
-  @Workflows
-  @Outcomes
-  @Validations
-  @Negative
-  @EBE000320-1623
-  @EBE000320-2264
+    @20-77
+    @P2
+    @WLM
+    @Sepa
+    @Permissions
+    @Workflows
+    @Outcomes
+    @Validations
+    @Negative
+    @EBE000320-1623
+    @EBE000320-2264
   Scenario Outline: 20-77 Verify that a user with the <User Role> role cannot set a final outcome for a <Blocking Match> match and therefore perform the <Action> action (status: <Status>, matches: 1 Sanctions and 1 Fraud, 4-eyes: Off)
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -4292,27 +4503,27 @@ Feature: 20 Alert Details Screen
       | TSS L3 Fraud Investigator NO group    | Seize   | L3 Pending | VALID_L3-P_SF-2_NO_06 | Fraud: Seize                       | Sanctions: Pass - False Positive   | 200000001 | 624689    | Sanctions      |
 
   @ignore
-  @20-78
-  @P2
-  @WLM
-  @Sepa
-  @Permissions
-  @Workflows
-  @Outcomes
-  @Validations
-  @Negative
-  @EBE000320-1623
-  @EBE000320-2264
+    @20-78
+    @P2
+    @WLM
+    @Sepa
+    @Permissions
+    @Workflows
+    @Outcomes
+    @Validations
+    @Negative
+    @EBE000320-1623
+    @EBE000320-2264
   Scenario Outline: 20-78 Verify that the <Action> action cannot be performed if a Sanctions match has a <Sanctions Outcome> outcome and a Fraud match has a <Fraud Outcome> outcome (status: <Status>, matches: 1 Sanctions and 1 Fraud, 4-eyes: Off)
     When I log into NetReveal as "<1st Investigator>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
-      | field           | value        |
-      | Active/Inactive | Active       |
-      | Status          | <Status>     |
-      | Message ID      | <Message ID> |
+      | field           | value         |
+      | Active/Inactive | Active        |
+      | Status          | <Status>      |
+      | Message ID      | `<Message ID> |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide an outcome: "<1st Inv Outcome>" and a comment: "AutoTest" for the first match with a given Watchlist Entry ID: "<ID 1>" on the WLM SEPA RT Alert Details screen
     And I am on Main Menu
@@ -4344,17 +4555,17 @@ Feature: 20 Alert Details Screen
       | Cancel  | TSS L3 Fraud Investigator NO group    | TSS L3 Sanction Investigator NO group | L3 Pending | VALID_L3-P_SF-2_NO_13 | Fraud: Seize                       | Sanctions: Cancel - Company Policy | Cancel            | Seize         | 200000001 | 624689    | NORDWLM010 - Action cannot be performed because at least one of Matches have 'Freeze' or 'Seize' Outcome added. |
 
   @ignore
-  @20-79
-  @P2
-  @WLM
-  @Sepa
-  @Permissions
-  @Workflows
-  @Outcomes
-  @Validations
-  @Positive
-  @EBE000320-1623
-  @EBE000320-2264
+    @20-79
+    @P2
+    @WLM
+    @Sepa
+    @Permissions
+    @Workflows
+    @Outcomes
+    @Validations
+    @Positive
+    @EBE000320-1623
+    @EBE000320-2264
   Scenario Outline: 20-79 Verify that the <Action> action can be performed if a Sanctions match has a <Sanctions Outcome> outcome and a Fraud match has a <Fraud Outcome> outcome (<Status Before> -> <Status After>, matches: 1 Sanctions and 1 Fraud, 4-eyes: Off)
     When I log into NetReveal as "<1st Investigator>"
     And I am on Main Menu
@@ -4672,11 +4883,11 @@ Feature: 20 Alert Details Screen
       | TSS L3 Fraud Investigator EE group    | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud     |
 
   @ignore
-  @20-85
-  @P2
-  @WLM
-  @Sepa
-  @EBE000320-2511
+    @20-85
+    @P2
+    @WLM
+    @Sepa
+    @EBE000320-2511
   Scenario Outline: 20-85 Verify that matches present in alert details but they are suppressed:
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -4687,140 +4898,69 @@ Feature: 20 Alert Details Screen
       | field         | value                  |
       | Alert Source  | Real Time              |
       | Type/Sub-Type | Filtering Transactions |
-      | Message ID    | <Msg Id>               |
+      | Message ID    | %<Msg Id>              |
+      | Msg ID Filter | <Msg ID filter>        |
     And I open the first alert from the search results list on All Alerts screen
-    Then I assert that following data is in All Matches section on Alert Details screen:
-      | Check Name   | Match Data   | Outcome Comment   |
-      | <Check Name> | <Match Data> | <Outcome Comment> |
+    Then I assert that following data is in All Matches section on Alert Details screen "<All Matches Data>"
     And I am on Main Menu
     And I log out
 
+    @EBE000320-2926Regression
     Examples:
-      | Msg Id                | Check Name                                                               | Match Data                                                                                                                                                                                                                                                                                                  | Outcome Comment          |
-      | EBE000320-2511#001#p4 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Robert Mugabe Gabriel Mugabe Free Text Match >= 85% Robert Mugabe                                                                                                                                                                                                                           | Not presented for review |
-      | EBE000320-2511#001#p4 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Robert Mugabe Gabriel Mugabe Free Text Match >= 85% Gabriel Mugabe                                                                                                                                                                                                                          | Not presented for review |
-      | EBE000320-2511#001#p4 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Robert Mugabe Gabriel Mugabe Free Text Match >= 85% Robert G Mugabe                                                                                                                                                                                                                         | Not presented for review |
-      | EBE000320-2511#001#p3 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Robert Mugabe Gabriel Mugabe Free Text Match >= 85% Robert Mugabe                                                                                                                                                                                                                           | Not presented for review |
-      | EBE000320-2511#001#p3 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Robert Mugabe Gabriel Mugabe Free Text Match >= 85% Gabriel Mugabe                                                                                                                                                                                                                          | Not presented for review |
-      | EBE000320-2511#001#p3 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Robert Mugabe Gabriel Mugabe Free Text Match >= 85% Robert G Mugabe                                                                                                                                                                                                                         | Not presented for review |
-      | EBE000320-2511#001#p8 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Robert Mugabe Gabriel Mugabe Free Text Match >= 85% Robert Mugabe                                                                                                                                                                                                                           | Not presented for review |
-      | EBE000320-2511#001#p8 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Robert Mugabe Gabriel Mugabe Free Text Match >= 85% Gabriel Mugabe                                                                                                                                                                                                                          | Not presented for review |
-      | EBE000320-2511#001#p8 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Robert Mugabe Gabriel Mugabe Free Text Match >= 85% Robert G Mugabe                                                                                                                                                                                                                         | Not presented for review |
-      | EBE000320-2511#003#p4 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Robert Mugabe Gabriel Free Text Match >= 85% Robert Mugabe                                                                                                                                                                                                                                  | Not presented for review |
-      | EBE000320-2511#003#p4 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Robert Mugabe Gabriel Free Text Match >= 85% Gabriel Mugabe                                                                                                                                                                                                                                 | Not presented for review |
-      | EBE000320-2511#003#p4 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Robert Mugabe Gabriel Free Text Match >= 85% Robert G Mugabe                                                                                                                                                                                                                                | Not presented for review |
-      | EBE000320-2511#003#p3 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Robert Mugabe Gabriel Free Text Match >= 85% Robert Mugabe                                                                                                                                                                                                                                  | Not presented for review |
-      | EBE000320-2511#003#p3 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Robert Mugabe Gabriel Free Text Match >= 85% Gabriel Mugabe                                                                                                                                                                                                                                 | Not presented for review |
-      | EBE000320-2511#003#p3 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Robert Mugabe Gabriel Free Text Match >= 85% Robert G Mugabe                                                                                                                                                                                                                                | Not presented for review |
-      | EBE000320-2511#003#p8 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Robert Mugabe Gabriel Free Text Match >= 85% Robert Mugabe                                                                                                                                                                                                                                  | Not presented for review |
-      | EBE000320-2511#003#p8 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Robert Mugabe Gabriel Free Text Match >= 85% Gabriel Mugabe                                                                                                                                                                                                                                 | Not presented for review |
-      | EBE000320-2511#003#p8 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Robert Mugabe Gabriel Free Text Match >= 85% Robert G Mugabe                                                                                                                                                                                                                                | Not presented for review |
-      | EBE000320-2511#004#p4 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Aleksandr Viktorovich Galkin                                                                                                                                               | Not presented for review |
-      | EBE000320-2511#004#p4 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Viktorovich Galkin creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Viktorovych Galkin creditor_name = Aleksandr Viktorovich Galkin Free Text Match &g… | Not presented for review |
-      | EBE000320-2511#004#p4 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Viktorovich Galkin creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Viktorovych Halkin…                                                                 | Not presented for review |
-      | EBE000320-2511#004#p4 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Viktorovich Galkin                                                                                                                                                         | Not presented for review |
-      | EBE000320-2511#004#p4 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Aleksander Viktorovich Galkin creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Alexander Viktorovich Galkin creditor_name = Aleksandr Viktorovich Galk… | Not presented for review |
-      | EBE000320-2511#004#p4 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Aleksandr Galkin                                                                                                                                                           | Not presented for review |
-      | EBE000320-2511#004#p4 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Aleksander Galkin creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Oleksandr Galkin…                                                                    | Not presented for review |
-      | EBE000320-2511#004#p4 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Aleksandr V Galkin                                                                                                                                                         | Not presented for review |
-      | EBE000320-2511#004#p3 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Aleksandr Viktorovich Galkin                                                                                                                                               | Not presented for review |
-      | EBE000320-2511#004#p3 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Viktorovich Galkin creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Viktorovych Galkin creditor_name = Aleksandr Viktorovich Galkin Free Text Match &g… | Not presented for review |
-      | EBE000320-2511#004#p3 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Viktorovich Galkin creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Viktorovych Halkin…                                                                 | Not presented for review |
-      | EBE000320-2511#004#p3 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Viktorovich Galkin                                                                                                                                                         | Not presented for review |
-      | EBE000320-2511#004#p3 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Aleksander Viktorovich Galkin creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Alexander Viktorovich Galkin creditor_name = Aleksandr Viktorovich Galk… | Not presented for review |
-      | EBE000320-2511#004#p3 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Aleksandr Galkin                                                                                                                                                           | Not presented for review |
-      | EBE000320-2511#004#p3 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Aleksander Galkin creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Oleksandr Galkin…                                                                    | Not presented for review |
-      | EBE000320-2511#004#p3 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Aleksandr V Galkin                                                                                                                                                         | Not presented for review |
-      | EBE000320-2511#004#p8 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Aleksandr Viktorovich Galkin                                                                                                                                               | Not presented for review |
-      | EBE000320-2511#004#p8 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Viktorovich Galkin creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Viktorovych Galkin creditor_name = Aleksandr Viktorovich Galkin Free Text Match &g… | Not presented for review |
-      | EBE000320-2511#004#p8 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Viktorovich Galkin creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Viktorovych Halkin…                                                                 | Not presented for review |
-      | EBE000320-2511#004#p8 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Viktorovich Galkin                                                                                                                                                         | Not presented for review |
-      | EBE000320-2511#004#p8 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Aleksander Viktorovich Galkin creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Alexander Viktorovich Galkin creditor_name = Aleksandr Viktorovich Galk… | Not presented for review |
-      | EBE000320-2511#004#p8 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Aleksandr Galkin                                                                                                                                                           | Not presented for review |
-      | EBE000320-2511#004#p8 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Aleksander Galkin creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Oleksandr Galkin…                                                                    | Not presented for review |
-      | EBE000320-2511#004#p8 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Aleksandr V Galkin                                                                                                                                                         | Not presented for review |
-      | EBE000320-2511#005#p4 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Aleksandr Galkin                                                                                                                                                      | Not presented for review |
-      | EBE000320-2511#005#p4 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Aleksander Galkin creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Alexandr Galkin creditor_name = Aleksandr Galkin Oleksandr Halkin Free Te… | Not presented for review |
-      | EBE000320-2511#005#p4 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Aleksandr V Galkin creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Oleksandr V Halkin…                                                       | Not presented for review |
-      | EBE000320-2511#005#p4 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Aleksandr V Galkin                                                                                                                                                    | Not presented for review |
-      | EBE000320-2511#005#p4 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Aleksander V Galkin creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Oleksander V Galkin creditor_name = Aleksandr Galkin Oleksandr Halkin F… | Not presented for review |
-      | EBE000320-2511#005#p3 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Aleksandr Galkin                                                                                                                                                      | Not presented for review |
-      | EBE000320-2511#005#p3 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Aleksander Galkin creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Alexandr Galkin creditor_name = Aleksandr Galkin Oleksandr Halkin Free Te… | Not presented for review |
-      | EBE000320-2511#005#p3 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Aleksandr V Galkin creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Oleksandr V Halkin…                                                       | Not presented for review |
-      | EBE000320-2511#005#p3 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Aleksandr V Galkin                                                                                                                                                    | Not presented for review |
-      | EBE000320-2511#005#p3 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Aleksander V Galkin creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Oleksander V Galkin creditor_name = Aleksandr Galkin Oleksandr Halkin F… | Not presented for review |
-      | EBE000320-2511#005#p8 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Aleksandr Galkin                                                                                                                                                      | Not presented for review |
-      | EBE000320-2511#005#p8 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Aleksander Galkin creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Alexandr Galkin creditor_name = Aleksandr Galkin Oleksandr Halkin Free Te… | Not presented for review |
-      | EBE000320-2511#005#p8 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Aleksandr V Galkin creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Oleksandr V Halkin…                                                       | Not presented for review |
-      | EBE000320-2511#005#p8 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Aleksandr V Galkin                                                                                                                                                    | Not presented for review |
-      | EBE000320-2511#005#p8 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Aleksander V Galkin creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Oleksander V Galkin creditor_name = Aleksandr Galkin Oleksandr Halkin F… | Not presented for review |
-      | EBE000320-2511#006#p4 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tlass creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Tala Mustafa Tlass creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Talal Mustafa Tlass…            | Not presented for review |
-      | EBE000320-2511#006#p4 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tlass creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafá Tlas creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Tlass Tala…                           | Not presented for review |
-      | EBE000320-2511#006#p4 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tlass                                                                                                                                                                        | Not presented for review |
-      | EBE000320-2511#006#p4 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Tala Tlass creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Talal Tlass…                                                                                                    | Not presented for review |
-      | EBE000320-2511#006#p4 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Talal Mustafa Tlass                                                                                                                                                                  | Not presented for review |
-      | EBE000320-2511#006#p4 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa T Tala creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Tala M Tlass…                                                                                               | Not presented for review |
-      | EBE000320-2511#006#p4 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Tala M Tlass                                                                                                                                                                         | Not presented for review |
-      | EBE000320-2511#006#p4 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Talal Tlass                                                                                                                                                                          | Not presented for review |
-      | EBE000320-2511#006#p3 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tlass creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Tala Mustafa Tlass creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Talal Mustafa Tlass…            | Not presented for review |
-      | EBE000320-2511#006#p3 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tlass creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafá Tlas creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Tlass Tala…                           | Not presented for review |
-      | EBE000320-2511#006#p3 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tlass                                                                                                                                                                        | Not presented for review |
-      | EBE000320-2511#006#p3 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Tala Tlass creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Talal Tlass…                                                                                                    | Not presented for review |
-      | EBE000320-2511#006#p3 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Talal Mustafa Tlass                                                                                                                                                                  | Not presented for review |
-      | EBE000320-2511#006#p3 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa T Tala creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Tala M Tlass…                                                                                               | Not presented for review |
-      | EBE000320-2511#006#p3 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Tala M Tlass                                                                                                                                                                         | Not presented for review |
-      | EBE000320-2511#006#p3 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Talal Tlass                                                                                                                                                                          | Not presented for review |
-      | EBE000320-2511#006#p8 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tlass creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Tala Mustafa Tlass creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Talal Mustafa Tlass…            | Not presented for review |
-      | EBE000320-2511#006#p8 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tlass creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafá Tlas creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Tlass Tala…                           | Not presented for review |
-      | EBE000320-2511#006#p8 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tlass                                                                                                                                                                        | Not presented for review |
-      | EBE000320-2511#006#p8 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Tala Tlass creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Talal Tlass…                                                                                                    | Not presented for review |
-      | EBE000320-2511#006#p8 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Talal Mustafa Tlass                                                                                                                                                                  | Not presented for review |
-      | EBE000320-2511#006#p8 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa T Tala creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Tala M Tlass…                                                                                               | Not presented for review |
-      | EBE000320-2511#006#p8 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Tala M Tlass                                                                                                                                                                         | Not presented for review |
-      | EBE000320-2511#006#p8 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Talal Tlass                                                                                                                                                                          | Not presented for review |
-      | EBE000320-2511#008#p4 | Creditor Address Line against Global Sanctions Individual Name           | creditor_address_line = Robert Mugabe Gabriel Free Text Match >= 85% Robert Mugabe                                                                                                                                                                                                                          | Not presented for review |
-      | EBE000320-2511#008#p4 | Creditor Address Line against Global Sanctions Individual Name           | creditor_address_line = Robert Mugabe Gabriel Free Text Match >= 85% Gabriel Mugabe                                                                                                                                                                                                                         | Not presented for review |
-      | EBE000320-2511#008#p4 | Creditor Address Line against Global Sanctions Individual Name           | creditor_address_line = Robert Mugabe Gabriel Free Text Match >= 85% Robert G Mugabe                                                                                                                                                                                                                        | Not presented for review |
-      | EBE000320-2511#008#p3 | Creditor Address Line against Global Sanctions Individual Name           | creditor_address_line = Robert Mugabe Gabriel Free Text Match >= 85% Robert Mugabe                                                                                                                                                                                                                          | Not presented for review |
-      | EBE000320-2511#008#p3 | Creditor Address Line against Global Sanctions Individual Name           | creditor_address_line = Robert Mugabe Gabriel Free Text Match >= 85% Gabriel Mugabe                                                                                                                                                                                                                         | Not presented for review |
-      | EBE000320-2511#008#p3 | Creditor Address Line against Global Sanctions Individual Name           | creditor_address_line = Robert Mugabe Gabriel Free Text Match >= 85% Robert G Mugabe                                                                                                                                                                                                                        | Not presented for review |
-      | EBE000320-2511#008#p8 | Creditor Address Line against Global Sanctions Individual Name           | creditor_address_line = Robert Mugabe Gabriel Free Text Match >= 85% Robert Mugabe                                                                                                                                                                                                                          | Not presented for review |
-      | EBE000320-2511#008#p8 | Creditor Address Line against Global Sanctions Individual Name           | creditor_address_line = Robert Mugabe Gabriel Free Text Match >= 85% Gabriel Mugabe                                                                                                                                                                                                                         | Not presented for review |
-      | EBE000320-2511#008#p8 | Creditor Address Line against Global Sanctions Individual Name           | creditor_address_line = Robert Mugabe Gabriel Free Text Match >= 85% Robert G Mugabe                                                                                                                                                                                                                        | Not presented for review |
-      | EBE000320-2511#009#p4 | Creditor Address Line against Global Sanctions Individual Name           | creditor_address_line = Robert Mugabe Free Text Match >= 85% Robert G Mugabe                                                                                                                                                                                                                                | Not presented for review |
-      | EBE000320-2511#009#p3 | Creditor Address Line against Global Sanctions Individual Name           | creditor_address_line = Robert Mugabe Free Text Match >= 85% Robert G Mugabe                                                                                                                                                                                                                                | Not presented for review |
-      | EBE000320-2511#009#p8 | Creditor Address Line against Global Sanctions Individual Name           | creditor_address_line = Robert Mugabe Free Text Match >= 85% Robert G Mugabe                                                                                                                                                                                                                                | Not presented for review |
-      | EBE000320-2511#010#p4 | Creditor Name against Global Sanctions Entity Name                       | creditor_name = Crimean Sea Ports Free Text Match >= 85% Crimean Ports                                                                                                                                                                                                                                      | Not presented for review |
-      | EBE000320-2511#010#p4 | Creditor Address Line against Global Sanctions Entity Name               | creditor_address_line = Yamal 300 Free Text Match >= 85% Yamal-300                                                                                                                                                                                                                                          | Not presented for review |
-      | EBE000320-2511#010#p3 | Creditor Name against Global Sanctions Entity Name                       | creditor_name = Crimean Sea Ports Free Text Match >= 85% Crimean Ports                                                                                                                                                                                                                                      | Not presented for review |
-      | EBE000320-2511#010#p3 | Creditor Address Line against Global Sanctions Entity Name               | creditor_address_line = Yamal 300 Free Text Match >= 85% Yamal-300                                                                                                                                                                                                                                          | Not presented for review |
-      | EBE000320-2511#010#p8 | Creditor Name against Global Sanctions Entity Name                       | creditor_name = Crimean Sea Ports Free Text Match >= 85% Crimean Ports                                                                                                                                                                                                                                      | Not presented for review |
-      | EBE000320-2511#010#p8 | Creditor Address Line against Global Sanctions Entity Name               | creditor_address_line = Yamal 300 Free Text Match >= 85% Yamal-300                                                                                                                                                                                                                                          | Not presented for review |
-      | EBE000320-2511#011#p4 | Creditor Name against Local Sanctions Entity Name                        | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = IBDA C Free Text Match >= 85% IBDA-C                                                                                                                                                                                           | Not presented for review |
-      | EBE000320-2511#011#p4 | Creditor Address Line against Local Sanctions Entity Name                | organisation = GB Restrictive Exact Match Nordea Bank London creditor_address_line = Hromadskyy rukh Novorosiya Free Text Match >= 85% Novorossiya                                                                                                                                                          | Not presented for review |
-      | EBE000320-2511#011#p3 | Creditor Name against Local Sanctions Entity Name                        | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = IBDA C Free Text Match >= 85% IBDA-C                                                                                                                                                                                           | Not presented for review |
-      | EBE000320-2511#011#p3 | Creditor Address Line against Local Sanctions Entity Name                | organisation = GB Restrictive Exact Match Nordea Bank London creditor_address_line = Hromadskyy rukh Novorosiya Free Text Match >= 85% Novorossiya                                                                                                                                                          | Not presented for review |
-      | EBE000320-2511#011#p8 | Creditor Name against Local Sanctions Entity Name                        | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = IBDA C Free Text Match >= 85% IBDA-C                                                                                                                                                                                           | Not presented for review |
-      | EBE000320-2511#011#p8 | Creditor Address Line against Local Sanctions Entity Name                | organisation = GB Restrictive Exact Match Nordea Bank London creditor_address_line = Hromadskyy rukh Novorosiya Free Text Match >= 85% Novorossiya                                                                                                                                                          | Not presented for review |
-      | EBE000320-2511#012#p4 | Remittance Additional Information against Global Sanctions Aircraft Name | remittance_additional_information = RA 02791 Free Text Match >= 85% RA-02791                                                                                                                                                                                                                                | Not presented for review |
-      | EBE000320-2511#012#p3 | Remittance Additional Information against Global Sanctions Aircraft Name | remittance_additional_information = RA 02791 Free Text Match >= 85% RA-02791                                                                                                                                                                                                                                | Not presented for review |
-      | EBE000320-2511#012#p8 | Remittance Additional Information against Global Sanctions Aircraft Name | remittance_additional_information = RA 02791 Free Text Match >= 85% RA-02791                                                                                                                                                                                                                                | Not presented for review |
-      | EBE000320-2511#013#p4 | Remittance Additional Information against Local Sanctions Aircraft Name  | organisation = GB Restrictive Exact Match Nordea Bank London remittance_additional_information = Orenair VQ-BTG Free Text Match >= 85% VQ-BTG                                                                                                                                                               | Not presented for review |
-      | EBE000320-2511#013#p3 | Remittance Additional Information against Local Sanctions Aircraft Name  | organisation = GB Restrictive Exact Match Nordea Bank London remittance_additional_information = Orenair VQ-BTG Free Text Match >= 85% VQ-BTG                                                                                                                                                               | Not presented for review |
-      | EBE000320-2511#013#p8 | Remittance Additional Information against Local Sanctions Aircraft Name  | organisation = GB Restrictive Exact Match Nordea Bank London remittance_additional_information = Orenair VQ-BTG Free Text Match >= 85% VQ-BTG                                                                                                                                                               | Not presented for review |
-      | EBE000320-2511#014#p4 | Remittance Additional Information against Global Sanctions Ship Name     | remittance_additional_information = Transflot 02 Free Text Match >= 85% Transflot-02                                                                                                                                                                                                                        | Not presented for review |
-      | EBE000320-2511#014#p3 | Remittance Additional Information against Global Sanctions Ship Name     | remittance_additional_information = Transflot 02 Free Text Match >= 85% Transflot-02                                                                                                                                                                                                                        | Not presented for review |
-      | EBE000320-2511#014#p8 | Remittance Additional Information against Global Sanctions Ship Name     | remittance_additional_information = Transflot 02 Free Text Match >= 85% Transflot-02                                                                                                                                                                                                                        | Not presented for review |
-      | EBE000320-2511#015#p4 | Remittance Additional Information against Local Sanctions Ship Name      | organisation = GB Restrictive Exact Match Nordea Bank London remittance_additional_information = Djebel Amilah Free Text Match >= 85% Jebel Amilah                                                                                                                                                          | Not presented for review |
-      | EBE000320-2511#015#p3 | Remittance Additional Information against Local Sanctions Ship Name      | organisation = GB Restrictive Exact Match Nordea Bank London remittance_additional_information = Djebel Amilah Free Text Match >= 85% Jebel Amilah                                                                                                                                                          | Not presented for review |
-      | EBE000320-2511#015#p8 | Remittance Additional Information against Local Sanctions Ship Name      | organisation = GB Restrictive Exact Match Nordea Bank London remittance_additional_information = Djebel Amilah Free Text Match >= 85% Jebel Amilah                                                                                                                                                          | Not presented for review |
+      | Msg Id                | All Matches Data                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+      | EBE000320-2511#001#p4 | [{'Check Name': 'Creditor Name against Global Sanctions Individual Name', 'Match Data': 'creditor_name = Robert Mugabe Gabriel Mugabe Free Text Match >= 85% Robert Mugabe', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Global Sanctions Individual Name', 'Match Data': 'creditor_name = Robert Mugabe Gabriel Mugabe Free Text Match >= 85% Gabriel Mugabe', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Global Sanctions Individual Name', 'Match Data': 'creditor_name = Robert Mugabe Gabriel Mugabe Free Text Match >= 85% Robert G Mugabe', 'Outcome Comment': 'Not presented for review'}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+      | EBE000320-2511#001#p3 | [{'Check Name': 'Creditor Name against Global Sanctions Individual Name', 'Match Data': 'creditor_name = Robert Mugabe Gabriel Mugabe Free Text Match >= 85% Robert Mugabe', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Global Sanctions Individual Name', 'Match Data': 'creditor_name = Robert Mugabe Gabriel Mugabe Free Text Match >= 85% Gabriel Mugabe', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Global Sanctions Individual Name', 'Match Data': 'creditor_name = Robert Mugabe Gabriel Mugabe Free Text Match >= 85% Robert G Mugabe', 'Outcome Comment': 'Not presented for review'}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+      | EBE000320-2511#001#p8 | [{'Check Name': 'Creditor Name against Global Sanctions Individual Name', 'Match Data': 'creditor_name = Robert Mugabe Gabriel Mugabe Free Text Match >= 85% Robert Mugabe', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Global Sanctions Individual Name', 'Match Data': 'creditor_name = Robert Mugabe Gabriel Mugabe Free Text Match >= 85% Gabriel Mugabe', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Global Sanctions Individual Name', 'Match Data': 'creditor_name = Robert Mugabe Gabriel Mugabe Free Text Match >= 85% Robert G Mugabe', 'Outcome Comment': 'Not presented for review'}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+      | EBE000320-2511#003#p4 | [{'Check Name': 'Creditor Name against Global Sanctions Individual Name', 'Match Data': 'creditor_name = Robert Mugabe Gabriel Free Text Match >= 85% Robert Mugabe', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Global Sanctions Individual Name', 'Match Data': 'creditor_name = Robert Mugabe Gabriel Free Text Match >= 85% Gabriel Mugabe', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Global Sanctions Individual Name', 'Match Data': 'creditor_name = Robert Mugabe Gabriel Free Text Match >= 85% Robert G Mugabe', 'Outcome Comment': 'Not presented for review'}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+      | EBE000320-2511#003#p3 | [{'Check Name': 'Creditor Name against Global Sanctions Individual Name', 'Match Data': 'creditor_name = Robert Mugabe Gabriel Free Text Match >= 85% Robert Mugabe', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Global Sanctions Individual Name', 'Match Data': 'creditor_name = Robert Mugabe Gabriel Free Text Match >= 85% Gabriel Mugabe', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Global Sanctions Individual Name', 'Match Data': 'creditor_name = Robert Mugabe Gabriel Free Text Match >= 85% Robert G Mugabe', 'Outcome Comment': 'Not presented for review'}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+      | EBE000320-2511#003#p8 | [{'Check Name': 'Creditor Name against Global Sanctions Individual Name', 'Match Data': 'creditor_name = Robert Mugabe Gabriel Free Text Match >= 85% Robert Mugabe', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Global Sanctions Individual Name', 'Match Data': 'creditor_name = Robert Mugabe Gabriel Free Text Match >= 85% Gabriel Mugabe', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Global Sanctions Individual Name', 'Match Data': 'creditor_name = Robert Mugabe Gabriel Free Text Match >= 85% Robert G Mugabe', 'Outcome Comment': 'Not presented for review'}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+      | EBE000320-2511#004#p4 | [{'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Aleksandr Viktorovich Galkin', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Viktorovich Galkin creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Viktorovych Galkin creditor_name = Aleksandr Viktorovich Galkin Free Text Match &g…', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Viktorovich Galkin creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Viktorovych Halkin…', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Viktorovich Galkin', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Aleksander Viktorovich Galkin creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Alexander Viktorovich Galkin creditor_name = Aleksandr Viktorovich Galk…', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Aleksandr Galkin', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Aleksander Galkin creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Oleksandr Galkin…', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Aleksandr V Galkin', 'Outcome Comment': 'Not presented for review'}] |
+      | EBE000320-2511#004#p3 | [{'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Aleksandr Viktorovich Galkin', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Viktorovich Galkin creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Viktorovych Galkin creditor_name = Aleksandr Viktorovich Galkin Free Text Match &g…', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Viktorovich Galkin creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Viktorovych Halkin…', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Viktorovich Galkin', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Aleksander Viktorovich Galkin creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Alexander Viktorovich Galkin creditor_name = Aleksandr Viktorovich Galk…', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Aleksandr Galkin', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Aleksander Galkin creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Oleksandr Galkin…', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Aleksandr V Galkin', 'Outcome Comment': 'Not presented for review'}] |
+      | EBE000320-2511#004#p8 | [{'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Aleksandr Viktorovich Galkin', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Viktorovich Galkin creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Viktorovych Galkin creditor_name = Aleksandr Viktorovich Galkin Free Text Match &g…', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Viktorovich Galkin creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Viktorovych Halkin…', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Viktorovich Galkin', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Aleksander Viktorovich Galkin creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Alexander Viktorovich Galkin creditor_name = Aleksandr Viktorovich Galk…', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Aleksandr Galkin', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Aleksander Galkin creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Oleksandr Galkin…', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Aleksandr V Galkin', 'Outcome Comment': 'Not presented for review'}] |
+      | EBE000320-2511#005#p4 | [{'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Aleksandr Galkin', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Aleksander Galkin creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Alexandr Galkin creditor_name = Aleksandr Galkin Oleksandr Halkin Free Te…', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Aleksandr V Galkin creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Oleksandr V Halkin…', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Aleksandr V Galkin', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Aleksander V Galkin creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Oleksander V Galkin creditor_name = Aleksandr Galkin Oleksandr Halkin F…', 'Outcome Comment': 'Not presented for review'}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+      | EBE000320-2511#005#p3 | [{'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Aleksandr Galkin', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Aleksander Galkin creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Alexandr Galkin creditor_name = Aleksandr Galkin Oleksandr Halkin Free Te…', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Aleksandr V Galkin creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Oleksandr V Halkin…', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Aleksandr V Galkin', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Aleksander V Galkin creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Oleksander V Galkin creditor_name = Aleksandr Galkin Oleksandr Halkin F…', 'Outcome Comment': 'Not presented for review'}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+      | EBE000320-2511#005#p8 | [{'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Aleksandr Galkin', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Aleksander Galkin creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Alexandr Galkin creditor_name = Aleksandr Galkin Oleksandr Halkin Free Te…', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Aleksandr V Galkin creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Oleksandr V Halkin…', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Aleksandr V Galkin', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Aleksander V Galkin creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Oleksander V Galkin creditor_name = Aleksandr Galkin Oleksandr Halkin F…', 'Outcome Comment': 'Not presented for review'}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+      | EBE000320-2511#006#p4 | [{'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tlass creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Tala Mustafa Tlass creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Talal Mustafa Tlass…', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tlass creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafá Tlas creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Tlass Tala…', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tlass', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Tala Tlass creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Talal Tlass…', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Talal Mustafa Tlass', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa T Tala creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Tala M Tlass…', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Tala M Tlass', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Talal Tlass', 'Outcome Comment': 'Not presented for review'}]                                                                                                                                                                     |
+      | EBE000320-2511#006#p3 | [{'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tlass creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Tala Mustafa Tlass creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Talal Mustafa Tlass…', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tlass creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafá Tlas creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Tlass Tala…', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tlass', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Tala Tlass creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Talal Tlass…', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Talal Mustafa Tlass', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa T Tala creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Tala M Tlass…', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Tala M Tlass', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Talal Tlass', 'Outcome Comment': 'Not presented for review'}]                                                                                                                                                                     |
+      | EBE000320-2511#006#p8 | [{'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tlass creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Tala Mustafa Tlass creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Talal Mustafa Tlass…', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tlass creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafá Tlas creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Tlass Tala…', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tlass', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Tala Tlass creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Talal Tlass…', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Talal Mustafa Tlass', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa T Tala creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Tala M Tlass…', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Tala M Tlass', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Talal Tlass', 'Outcome Comment': 'Not presented for review'}]                                                                                                                                                                     |
+      | EBE000320-2511#008#p4 | [{'Check Name': 'Creditor Address Line against Global Sanctions Individual Name', 'Match Data': 'creditor_address_line = Robert Mugabe Gabriel Free Text Match >= 85% Robert Mugabe', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Address Line against Global Sanctions Individual Name', 'Match Data': 'creditor_address_line = Robert Mugabe Gabriel Free Text Match >= 85% Gabriel Mugabe', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Address Line against Global Sanctions Individual Name', 'Match Data': 'creditor_address_line = Robert Mugabe Gabriel Free Text Match >= 85% Robert G Mugabe', 'Outcome Comment': 'Not presented for review'}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+      | EBE000320-2511#008#p3 | [{'Check Name': 'Creditor Address Line against Global Sanctions Individual Name', 'Match Data': 'creditor_address_line = Robert Mugabe Gabriel Free Text Match >= 85% Robert Mugabe', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Address Line against Global Sanctions Individual Name', 'Match Data': 'creditor_address_line = Robert Mugabe Gabriel Free Text Match >= 85% Gabriel Mugabe', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Address Line against Global Sanctions Individual Name', 'Match Data': 'creditor_address_line = Robert Mugabe Gabriel Free Text Match >= 85% Robert G Mugabe', 'Outcome Comment': 'Not presented for review'}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+      | EBE000320-2511#008#p8 | [{'Check Name': 'Creditor Address Line against Global Sanctions Individual Name', 'Match Data': 'creditor_address_line = Robert Mugabe Gabriel Free Text Match >= 85% Robert Mugabe', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Address Line against Global Sanctions Individual Name', 'Match Data': 'creditor_address_line = Robert Mugabe Gabriel Free Text Match >= 85% Gabriel Mugabe', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Address Line against Global Sanctions Individual Name', 'Match Data': 'creditor_address_line = Robert Mugabe Gabriel Free Text Match >= 85% Robert G Mugabe', 'Outcome Comment': 'Not presented for review'}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+      | EBE000320-2511#009#p4 | [{'Check Name': 'Creditor Address Line against Global Sanctions Individual Name', 'Match Data': 'creditor_address_line = Robert Mugabe Free Text Match >= 85% Robert G Mugabe', 'Outcome Comment': 'Not presented for review'}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+      | EBE000320-2511#009#p3 | [{'Check Name': 'Creditor Address Line against Global Sanctions Individual Name', 'Match Data': 'creditor_address_line = Robert Mugabe Free Text Match >= 85% Robert G Mugabe', 'Outcome Comment': 'Not presented for review'}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+      | EBE000320-2511#009#p8 | [{'Check Name': 'Creditor Address Line against Global Sanctions Individual Name', 'Match Data': 'creditor_address_line = Robert Mugabe Free Text Match >= 85% Robert G Mugabe', 'Outcome Comment': 'Not presented for review'}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+      | EBE000320-2511#010#p4 | [{'Check Name': 'Creditor Name against Global Sanctions Entity Name', 'Match Data': 'creditor_name = Crimean Sea Ports Free Text Match >= 85% Crimean Ports', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Address Line against Global Sanctions Entity Name', 'Match Data': 'creditor_address_line = Yamal 300 Free Text Match >= 85% Yamal-300', 'Outcome Comment': 'Not presented for review'}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+      | EBE000320-2511#010#p3 | [{'Check Name': 'Creditor Name against Global Sanctions Entity Name', 'Match Data': 'creditor_name = Crimean Sea Ports Free Text Match >= 85% Crimean Ports', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Address Line against Global Sanctions Entity Name', 'Match Data': 'creditor_address_line = Yamal 300 Free Text Match >= 85% Yamal-300', 'Outcome Comment': 'Not presented for review'}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+      | EBE000320-2511#010#p8 | [{'Check Name': 'Creditor Name against Global Sanctions Entity Name', 'Match Data': 'creditor_name = Crimean Sea Ports Free Text Match >= 85% Crimean Ports', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Address Line against Global Sanctions Entity Name', 'Match Data': 'creditor_address_line = Yamal 300 Free Text Match >= 85% Yamal-300', 'Outcome Comment': 'Not presented for review'}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+      | EBE000320-2511#011#p4 | [{'Check Name': 'Creditor Name against Local Sanctions Entity Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = IBDA C Free Text Match >= 85% IBDA-C', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Address Line against Local Sanctions Entity Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_address_line = Hromadskyy rukh Novorosiya Free Text Match >= 85% Novorossiya', 'Outcome Comment': 'Not presented for review'}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+      | EBE000320-2511#011#p3 | [{'Check Name': 'Creditor Name against Local Sanctions Entity Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = IBDA C Free Text Match >= 85% IBDA-C', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Address Line against Local Sanctions Entity Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_address_line = Hromadskyy rukh Novorosiya Free Text Match >= 85% Novorossiya', 'Outcome Comment': 'Not presented for review'}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+      | EBE000320-2511#011#p8 | [{'Check Name': 'Creditor Name against Local Sanctions Entity Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = IBDA C Free Text Match >= 85% IBDA-C', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Address Line against Local Sanctions Entity Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_address_line = Hromadskyy rukh Novorosiya Free Text Match >= 85% Novorossiya', 'Outcome Comment': 'Not presented for review'}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+      | EBE000320-2511#012#p4 | [{'Check Name': 'Remittance Additional Information against Global Sanctions Aircraft Name', 'Match Data': 'remittance_additional_information = RA 02791 Free Text Match >= 85% RA-02791', 'Outcome Comment': 'Not presented for review'}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+      | EBE000320-2511#012#p3 | [{'Check Name': 'Remittance Additional Information against Global Sanctions Aircraft Name', 'Match Data': 'remittance_additional_information = RA 02791 Free Text Match >= 85% RA-02791', 'Outcome Comment': 'Not presented for review'}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+      | EBE000320-2511#012#p8 | [{'Check Name': 'Remittance Additional Information against Global Sanctions Aircraft Name', 'Match Data': 'remittance_additional_information = RA 02791 Free Text Match >= 85% RA-02791', 'Outcome Comment': 'Not presented for review'}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+      | EBE000320-2511#013#p4 | [{'Check Name': 'Remittance Additional Information against Local Sanctions Aircraft Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB remittance_additional_information = Orenair VQ-BTG Free Text Match >= 85% VQ-BTG', 'Outcome Comment': 'Not presented for review'}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+      | EBE000320-2511#013#p3 | [{'Check Name': 'Remittance Additional Information against Local Sanctions Aircraft Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB remittance_additional_information = Orenair VQ-BTG Free Text Match >= 85% VQ-BTG', 'Outcome Comment': 'Not presented for review'}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+      | EBE000320-2511#013#p8 | [{'Check Name': 'Remittance Additional Information against Local Sanctions Aircraft Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB remittance_additional_information = Orenair VQ-BTG Free Text Match >= 85% VQ-BTG', 'Outcome Comment': 'Not presented for review'}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+      | EBE000320-2511#014#p4 | [{'Check Name': 'Remittance Additional Information against Global Sanctions Ship Name', 'Match Data': 'remittance_additional_information = Transflot 02 Free Text Match >= 85% Transflot-02', 'Outcome Comment': 'Not presented for review'}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+      | EBE000320-2511#014#p3 | [{'Check Name': 'Remittance Additional Information against Global Sanctions Ship Name', 'Match Data': 'remittance_additional_information = Transflot 02 Free Text Match >= 85% Transflot-02', 'Outcome Comment': 'Not presented for review'}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+      | EBE000320-2511#014#p8 | [{'Check Name': 'Remittance Additional Information against Global Sanctions Ship Name', 'Match Data': 'remittance_additional_information = Transflot 02 Free Text Match >= 85% Transflot-02', 'Outcome Comment': 'Not presented for review'}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+      | EBE000320-2511#015#p4 | [{'Check Name': 'Remittance Additional Information against Local Sanctions Ship Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB remittance_additional_information = Djebel Amilah Free Text Match >= 85% Jebel Amilah', 'Outcome Comment': 'Not presented for review'}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+      | EBE000320-2511#015#p3 | [{'Check Name': 'Remittance Additional Information against Local Sanctions Ship Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB remittance_additional_information = Djebel Amilah Free Text Match >= 85% Jebel Amilah', 'Outcome Comment': 'Not presented for review'}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+      | EBE000320-2511#015#p8 | [{'Check Name': 'Remittance Additional Information against Local Sanctions Ship Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB remittance_additional_information = Djebel Amilah Free Text Match >= 85% Jebel Amilah', 'Outcome Comment': 'Not presented for review'}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+
+    @EBE000320-3059
+    Examples:
+      | Msg Id | Msg ID filter              | All Matches Data                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+      |        | EBE000320-3059_pacs003#001 | [{'Check Name': 'Creditor Contact Details Name against Global Sanctions Individual Name', 'Match Data': 'creditor_contact_details_name = Robert > Gabriel < Mugabe Free Text Match >= 85% Robert G Mugabe', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Contact Details Name against Global Sanctions Individual Name', 'Match Data': 'creditor_contact_details_name = Robert > Gabriel < Mugabe Free Text Match >= 85% Robert Mugabe', 'Outcome Comment': 'Not presented for review'},  {'Check Name': 'Creditor Contact Details Name against Global Sanctions Individual Name', 'Match Data': 'creditor_contact_details_name = Robert > Gabriel < Mugabe Free Text Match >= 85% Gabriel Mugabe', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Global Sanctions Individual Name', 'Match Data': 'creditor_name = Robert & Gabriel & Mugabe Free Text Match >= 85% Robert G Mugabe', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Global Sanctions Individual Name', 'Match Data': 'creditor_name = Robert & Gabriel & Mugabe Free Text Match >= 85% Robert Mugabe', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Global Sanctions Individual Name', 'Match Data': 'creditor_name = Robert & Gabriel & Mugabe Free Text Match >= 85% Gabriel Mugabe', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Ultimate Creditor Name against Global Sanctions Individual Name', 'Match Data': 'ultimate_creditor_name = Robert " Gabriel \' Mugabe Free Text Match >= 85% Gabriel Mugabe', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Ultimate Creditor Name against Global Sanctions Individual Name', 'Match Data': 'ultimate_creditor_name = Robert " Gabriel \' Mugabe Free Text Match >= 85% Robert Mugabe', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Ultimate Creditor Name against Global Sanctions Individual Name', 'Match Data': 'ultimate_creditor_name = Robert " Gabriel \' Mugabe Free Text Match >= 85% Robert G Mugabe', 'Outcome Comment': 'Not presented for review'}] |
+      |        | EBE000320-3059_pacs004#001 | [{'Check Name': 'Creditor Contact Details Name against Global Sanctions Individual Name', 'Match Data': 'creditor_contact_details_name = Robert > Gabriel < Mugabe Free Text Match >= 85% Robert G Mugabe', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Contact Details Name against Global Sanctions Individual Name', 'Match Data': 'creditor_contact_details_name = Robert > Gabriel < Mugabe Free Text Match >= 85% Robert Mugabe', 'Outcome Comment': 'Not presented for review'},  {'Check Name': 'Creditor Contact Details Name against Global Sanctions Individual Name', 'Match Data': 'creditor_contact_details_name = Robert > Gabriel < Mugabe Free Text Match >= 85% Gabriel Mugabe', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Global Sanctions Individual Name', 'Match Data': 'creditor_name = Robert & Gabriel & Mugabe Free Text Match >= 85% Robert G Mugabe', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Global Sanctions Individual Name', 'Match Data': 'creditor_name = Robert & Gabriel & Mugabe Free Text Match >= 85% Robert Mugabe', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Global Sanctions Individual Name', 'Match Data': 'creditor_name = Robert & Gabriel & Mugabe Free Text Match >= 85% Gabriel Mugabe', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Ultimate Creditor Name against Global Sanctions Individual Name', 'Match Data': 'ultimate_creditor_name = Robert " Gabriel \' Mugabe Free Text Match >= 85% Gabriel Mugabe', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Ultimate Creditor Name against Global Sanctions Individual Name', 'Match Data': 'ultimate_creditor_name = Robert " Gabriel \' Mugabe Free Text Match >= 85% Robert Mugabe', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Ultimate Creditor Name against Global Sanctions Individual Name', 'Match Data': 'ultimate_creditor_name = Robert " Gabriel \' Mugabe Free Text Match >= 85% Robert G Mugabe', 'Outcome Comment': 'Not presented for review'}] |
+      |        | EBE000320-3059_pacs008#001 | [{'Check Name': 'Creditor Contact Details Name against Global Sanctions Individual Name', 'Match Data': 'creditor_contact_details_name = Robert > Gabriel < Mugabe Free Text Match >= 85% Robert G Mugabe', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Contact Details Name against Global Sanctions Individual Name', 'Match Data': 'creditor_contact_details_name = Robert > Gabriel < Mugabe Free Text Match >= 85% Robert Mugabe', 'Outcome Comment': 'Not presented for review'},  {'Check Name': 'Creditor Contact Details Name against Global Sanctions Individual Name', 'Match Data': 'creditor_contact_details_name = Robert > Gabriel < Mugabe Free Text Match >= 85% Gabriel Mugabe', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Global Sanctions Individual Name', 'Match Data': 'creditor_name = Robert & Gabriel & Mugabe Free Text Match >= 85% Robert G Mugabe', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Global Sanctions Individual Name', 'Match Data': 'creditor_name = Robert & Gabriel & Mugabe Free Text Match >= 85% Robert Mugabe', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Global Sanctions Individual Name', 'Match Data': 'creditor_name = Robert & Gabriel & Mugabe Free Text Match >= 85% Gabriel Mugabe', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Ultimate Creditor Name against Global Sanctions Individual Name', 'Match Data': 'ultimate_creditor_name = Robert " Gabriel \' Mugabe Free Text Match >= 85% Gabriel Mugabe', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Ultimate Creditor Name against Global Sanctions Individual Name', 'Match Data': 'ultimate_creditor_name = Robert " Gabriel \' Mugabe Free Text Match >= 85% Robert Mugabe', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Ultimate Creditor Name against Global Sanctions Individual Name', 'Match Data': 'ultimate_creditor_name = Robert " Gabriel \' Mugabe Free Text Match >= 85% Robert G Mugabe', 'Outcome Comment': 'Not presented for review'}] |
 
   @ignore
-  @20-86
-  @P2
-  @WLM
-  @Sepa
-  @EBE000320-2511
+    @20-86
+    @P2
+    @WLM
+    @Sepa
+    @EBE000320-2511
   Scenario Outline: 20-86 Verify that matches present in alert details and are not suppressed:
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -4831,92 +4971,73 @@ Feature: 20 Alert Details Screen
       | field         | value                  |
       | Alert Source  | Real Time              |
       | Type/Sub-Type | Filtering Transactions |
-      | Message ID    | <Msg Id>               |
+      | Message ID    | %<Msg Id>              |
+      | Msg ID Filter | <Msg ID filter>        |
     And I open the first alert from the search results list on All Alerts screen
-    Then I assert that following data is in All Matches section on Alert Details screen:
-      | Check Name   | Match Data   | Outcome Comment |
-      | <Check Name> | <Match Data> |                 |
+    Then I assert that following data is in All Matches section on Alert Details screen "<All Matches Data>"
     And I am on Main Menu
     And I log out
 
+    @EBE000320-2926Regression
     Examples:
-      | Msg Id                | Check Name                                                               | Match Data                                                                                                                                                                                                                                                                                                |
-      | EBE000320-2511#001#p4 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Robert Mugabe Gabriel Mugabe Free Text Match >= 85% Robert Gabriel Mugabe                                                                                                                                                                                                                 |
-      | EBE000320-2511#001#p3 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Robert Mugabe Gabriel Mugabe Free Text Match >= 85% Robert Gabriel Mugabe                                                                                                                                                                                                                 |
-      | EBE000320-2511#001#p8 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Robert Mugabe Gabriel Mugabe Free Text Match >= 85% Robert Gabriel Mugabe                                                                                                                                                                                                                 |
-      | EBE000320-2511#002#p4 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Sahib Hottak Free Text Match >= 85% Sahib                                                                                                                                                                                                                                                 |
-      | EBE000320-2511#002#p4 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Sahib Hottak Free Text Match >= 85% Hottak Sahib creditor_name = Sahib Hottak Free Text Match >= 85% Sahib Hottak                                                                                                                                                                         |
-      | EBE000320-2511#002#p3 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Sahib Hottak Free Text Match >= 85% Sahib                                                                                                                                                                                                                                                 |
-      | EBE000320-2511#002#p3 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Sahib Hottak Free Text Match >= 85% Hottak Sahib creditor_name = Sahib Hottak Free Text Match >= 85% Sahib Hottak                                                                                                                                                                         |
-      | EBE000320-2511#002#p8 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Sahib Hottak Free Text Match >= 85% Sahib                                                                                                                                                                                                                                                 |
-      | EBE000320-2511#002#p8 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Sahib Hottak Free Text Match >= 85% Hottak Sahib creditor_name = Sahib Hottak Free Text Match >= 85% Sahib Hottak                                                                                                                                                                         |
-      | EBE000320-2511#003#p4 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Robert Mugabe Gabriel Free Text Match >= 85% Robert Gabriel Mugabe                                                                                                                                                                                                                        |
-      | EBE000320-2511#003#p3 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Robert Mugabe Gabriel Free Text Match >= 85% Robert Gabriel Mugabe                                                                                                                                                                                                                        |
-      | EBE000320-2511#003#p8 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Robert Mugabe Gabriel Free Text Match >= 85% Robert Gabriel Mugabe                                                                                                                                                                                                                        |
-      | EBE000320-2511#005#p4 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Aleksandr Galkin creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Oleksandr Halkin…                                                         |
-      | EBE000320-2511#005#p3 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Aleksandr Galkin creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Oleksandr Halkin…                                                         |
-      | EBE000320-2511#005#p8 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Aleksandr Galkin creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Oleksandr Halkin…                                                         |
-      | EBE000320-2511#006#p4 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tlas Talal creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tlass creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tlass Tala creditor_… |
-      | EBE000320-2511#006#p4 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tala creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Talal creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Tala Tlas creditor_name = Mustafa … |
-      | EBE000320-2511#006#p3 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tala creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Talal creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Tala Tlas creditor_name = Mustafa … |
-      | EBE000320-2511#006#p3 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tlas Talal creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tlass creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tlass Tala creditor_… |
-      | EBE000320-2511#006#p8 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tala creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Talal creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Tala Tlas creditor_name = Mustafa … |
-      | EBE000320-2511#006#p8 | Creditor Name against Local Sanctions Individual Name                    | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tlas Talal creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tlass creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tlass Tala creditor_… |
-      | EBE000320-2511#007#p4 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Sahib Hottak Free Text Match >= 85% Sahib                                                                                                                                                                                                                                                 |
-      | EBE000320-2511#007#p4 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Sahib Hottak Free Text Match >= 85% Hottak Sahib creditor_name = Sahib Hottak Free Text Match >= 85% Sahib Hottak                                                                                                                                                                         |
-      | EBE000320-2511#007#p4 | Ultimate Creditor Name against Global Sanctions Individual Name          | ultimate_creditor_name = Sahib Hottak Free Text Match >= 85% Sahib                                                                                                                                                                                                                                        |
-      | EBE000320-2511#007#p4 | Ultimate Creditor Name against Global Sanctions Individual Name          | ultimate_creditor_name = Sahib Hottak Free Text Match >= 85% Hottak Sahib ultimate_creditor_name = Sahib Hottak Free Text Match >= 85% Sahib Hottak                                                                                                                                                       |
-      | EBE000320-2511#007#p3 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Sahib Hottak Free Text Match >= 85% Sahib                                                                                                                                                                                                                                                 |
-      | EBE000320-2511#007#p3 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Sahib Hottak Free Text Match >= 85% Hottak Sahib creditor_name = Sahib Hottak Free Text Match >= 85% Sahib Hottak                                                                                                                                                                         |
-      | EBE000320-2511#007#p3 | Ultimate Creditor Name against Global Sanctions Individual Name          | ultimate_creditor_name = Sahib Hottak Free Text Match >= 85% Sahib                                                                                                                                                                                                                                        |
-      | EBE000320-2511#007#p3 | Ultimate Creditor Name against Global Sanctions Individual Name          | ultimate_creditor_name = Sahib Hottak Free Text Match >= 85% Hottak Sahib ultimate_creditor_name = Sahib Hottak Free Text Match >= 85% Sahib Hottak                                                                                                                                                       |
-      | EBE000320-2511#007#p8 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Sahib Hottak Free Text Match >= 85% Sahib                                                                                                                                                                                                                                                 |
-      | EBE000320-2511#007#p8 | Creditor Name against Global Sanctions Individual Name                   | creditor_name = Sahib Hottak Free Text Match >= 85% Hottak Sahib creditor_name = Sahib Hottak Free Text Match >= 85% Sahib Hottak                                                                                                                                                                         |
-      | EBE000320-2511#007#p8 | Ultimate Creditor Name against Global Sanctions Individual Name          | ultimate_creditor_name = Sahib Hottak Free Text Match >= 85% Sahib                                                                                                                                                                                                                                        |
-      | EBE000320-2511#007#p8 | Ultimate Creditor Name against Global Sanctions Individual Name          | ultimate_creditor_name = Sahib Hottak Free Text Match >= 85% Hottak Sahib ultimate_creditor_name = Sahib Hottak Free Text Match >= 85% Sahib Hottak                                                                                                                                                       |
-      | EBE000320-2511#008#p4 | Creditor Address Line against Global Sanctions Individual Name           | creditor_address_line = Robert Mugabe Gabriel Free Text Match >= 85% Robert Gabriel Mugabe                                                                                                                                                                                                                |
-      | EBE000320-2511#008#p3 | Creditor Address Line against Global Sanctions Individual Name           | creditor_address_line = Robert Mugabe Gabriel Free Text Match >= 85% Robert Gabriel Mugabe                                                                                                                                                                                                                |
-      | EBE000320-2511#008#p8 | Creditor Address Line against Global Sanctions Individual Name           | creditor_address_line = Robert Mugabe Gabriel Free Text Match >= 85% Robert Gabriel Mugabe                                                                                                                                                                                                                |
-      | EBE000320-2511#009#p4 | Creditor Address Line against Global Sanctions Individual Name           | creditor_address_line = Gabriel Mugabe Free Text Match >= 85% Gabriel Mugabe                                                                                                                                                                                                                              |
-      | EBE000320-2511#009#p4 | Creditor Address Line against Global Sanctions Individual Name           | creditor_address_line = Robert Mugabe Free Text Match >= 85% Robert Mugabe                                                                                                                                                                                                                                |
-      | EBE000320-2511#009#p3 | Creditor Address Line against Global Sanctions Individual Name           | creditor_address_line = Gabriel Mugabe Free Text Match >= 85% Gabriel Mugabe                                                                                                                                                                                                                              |
-      | EBE000320-2511#009#p3 | Creditor Address Line against Global Sanctions Individual Name           | creditor_address_line = Robert Mugabe Free Text Match >= 85% Robert Mugabe                                                                                                                                                                                                                                |
-      | EBE000320-2511#009#p8 | Creditor Address Line against Global Sanctions Individual Name           | creditor_address_line = Gabriel Mugabe Free Text Match >= 85% Gabriel Mugabe                                                                                                                                                                                                                              |
-      | EBE000320-2511#009#p8 | Creditor Address Line against Global Sanctions Individual Name           | creditor_address_line = Robert Mugabe Free Text Match >= 85% Robert Mugabe                                                                                                                                                                                                                                |
-      | EBE000320-2511#010#p4 | Creditor Name against Global Sanctions Entity Name                       | creditor_name = Crimean Sea Ports Free Text Match >= 85% Crimean Sea Ports                                                                                                                                                                                                                                |
-      | EBE000320-2511#010#p4 | Creditor Address Line against Global Sanctions Entity Name               | creditor_address_line = Yamal 300 Free Text Match >= 85% Yamal 300                                                                                                                                                                                                                                        |
-      | EBE000320-2511#010#p3 | Creditor Name against Global Sanctions Entity Name                       | creditor_name = Crimean Sea Ports Free Text Match >= 85% Crimean Sea Ports                                                                                                                                                                                                                                |
-      | EBE000320-2511#010#p3 | Creditor Address Line against Global Sanctions Entity Name               | creditor_address_line = Yamal 300 Free Text Match >= 85% Yamal 300                                                                                                                                                                                                                                        |
-      | EBE000320-2511#010#p8 | Creditor Name against Global Sanctions Entity Name                       | creditor_name = Crimean Sea Ports Free Text Match >= 85% Crimean Sea Ports                                                                                                                                                                                                                                |
-      | EBE000320-2511#010#p8 | Creditor Address Line against Global Sanctions Entity Name               | creditor_address_line = Yamal 300 Free Text Match >= 85% Yamal 300                                                                                                                                                                                                                                        |
-      | EBE000320-2511#011#p4 | Creditor Name against Local Sanctions Entity Name                        | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = IBDA C Free Text Match >= 85% IBDA C                                                                                                                                                                                         |
-      | EBE000320-2511#011#p4 | Creditor Address Line against Local Sanctions Entity Name                | organisation = GB Restrictive Exact Match Nordea Bank London creditor_address_line = Hromadskyy rukh Novorosiya Free Text Match >= 85% Hromadskyy rukh Novorosiya                                                                                                                                         |
-      | EBE000320-2511#011#p3 | Creditor Name against Local Sanctions Entity Name                        | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = IBDA C Free Text Match >= 85% IBDA C                                                                                                                                                                                         |
-      | EBE000320-2511#011#p3 | Creditor Address Line against Local Sanctions Entity Name                | organisation = GB Restrictive Exact Match Nordea Bank London creditor_address_line = Hromadskyy rukh Novorosiya Free Text Match >= 85% Hromadskyy rukh Novorosiya                                                                                                                                         |
-      | EBE000320-2511#011#p8 | Creditor Name against Local Sanctions Entity Name                        | organisation = GB Restrictive Exact Match Nordea Bank London creditor_name = IBDA C Free Text Match >= 85% IBDA C                                                                                                                                                                                         |
-      | EBE000320-2511#011#p8 | Creditor Address Line against Local Sanctions Entity Name                | organisation = GB Restrictive Exact Match Nordea Bank London creditor_address_line = Hromadskyy rukh Novorosiya Free Text Match >= 85% Hromadskyy rukh Novorosiya                                                                                                                                         |
-      | EBE000320-2511#012#p4 | Remittance Additional Information against Global Sanctions Aircraft Name | remittance_additional_information = RA 02791 Free Text Match >= 85% RA 02791                                                                                                                                                                                                                              |
-      | EBE000320-2511#012#p3 | Remittance Additional Information against Global Sanctions Aircraft Name | remittance_additional_information = RA 02791 Free Text Match >= 85% RA 02791                                                                                                                                                                                                                              |
-      | EBE000320-2511#012#p8 | Remittance Additional Information against Global Sanctions Aircraft Name | remittance_additional_information = RA 02791 Free Text Match >= 85% RA 02791                                                                                                                                                                                                                              |
-      | EBE000320-2511#013#p4 | Remittance Additional Information against Local Sanctions Aircraft Name  | organisation = GB Restrictive Exact Match Nordea Bank London remittance_additional_information = Orenair VQ-BTG Free Text Match >= 85% Orenair VQ-BTG                                                                                                                                                     |
-      | EBE000320-2511#013#p4 | Remittance Additional Information against Local Sanctions Aircraft Name  | organisation = GB Restrictive Exact Match Nordea Bank London remittance_additional_information = Orenair VQ-BTG Free Text Match >= 85% Orenair VQ-BTS                                                                                                                                                     |
-      | EBE000320-2511#013#p3 | Remittance Additional Information against Local Sanctions Aircraft Name  | organisation = GB Restrictive Exact Match Nordea Bank London remittance_additional_information = Orenair VQ-BTG Free Text Match >= 85% Orenair VQ-BTG                                                                                                                                                     |
-      | EBE000320-2511#013#p3 | Remittance Additional Information against Local Sanctions Aircraft Name  | organisation = GB Restrictive Exact Match Nordea Bank London remittance_additional_information = Orenair VQ-BTG Free Text Match >= 85% Orenair VQ-BTS                                                                                                                                                     |
-      | EBE000320-2511#013#p8 | Remittance Additional Information against Local Sanctions Aircraft Name  | organisation = GB Restrictive Exact Match Nordea Bank London remittance_additional_information = Orenair VQ-BTG Free Text Match >= 85% Orenair VQ-BTG                                                                                                                                                     |
-      | EBE000320-2511#013#p8 | Remittance Additional Information against Local Sanctions Aircraft Name  | organisation = GB Restrictive Exact Match Nordea Bank London remittance_additional_information = Orenair VQ-BTG Free Text Match >= 85% Orenair VQ-BTS                                                                                                                                                     |
-      | EBE000320-2511#014#p4 | Remittance Additional Information against Global Sanctions Ship Name     | remittance_additional_information = Transflot 02 Free Text Match >= 85% Transflot 02                                                                                                                                                                                                                      |
-      | EBE000320-2511#014#p3 | Remittance Additional Information against Global Sanctions Ship Name     | remittance_additional_information = Transflot 02 Free Text Match >= 85% Transflot 02                                                                                                                                                                                                                      |
-      | EBE000320-2511#014#p8 | Remittance Additional Information against Global Sanctions Ship Name     | remittance_additional_information = Transflot 02 Free Text Match >= 85% Transflot 02                                                                                                                                                                                                                      |
-      | EBE000320-2511#015#p4 | Remittance Additional Information against Local Sanctions Ship Name      | organisation = GB Restrictive Exact Match Nordea Bank London remittance_additional_information = Djebel Amilah Free Text Match >= 85% Djebel Amilah                                                                                                                                                       |
-      | EBE000320-2511#015#p3 | Remittance Additional Information against Local Sanctions Ship Name      | organisation = GB Restrictive Exact Match Nordea Bank London remittance_additional_information = Djebel Amilah Free Text Match >= 85% Djebel Amilah                                                                                                                                                       |
-      | EBE000320-2511#015#p8 | Remittance Additional Information against Local Sanctions Ship Name      | organisation = GB Restrictive Exact Match Nordea Bank London remittance_additional_information = Djebel Amilah Free Text Match >= 85% Djebel Amilah                                                                                                                                                       |
+      | Msg Id                | All Matches Data                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+      | EBE000320-2511#001#p4 | [{'Check Name': 'Creditor Name against Global Sanctions Individual Name', 'Match Data': 'creditor_name = Robert Mugabe Gabriel Mugabe Free Text Match >= 85% Robert Gabriel Mugabe', 'Outcome Comment': ''}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+      | EBE000320-2511#001#p3 | [{'Check Name': 'Creditor Name against Global Sanctions Individual Name', 'Match Data': 'creditor_name = Robert Mugabe Gabriel Mugabe Free Text Match >= 85% Robert Gabriel Mugabe', 'Outcome Comment': ''}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+      | EBE000320-2511#001#p8 | [{'Check Name': 'Creditor Name against Global Sanctions Individual Name', 'Match Data': 'creditor_name = Robert Mugabe Gabriel Mugabe Free Text Match >= 85% Robert Gabriel Mugabe', 'Outcome Comment': ''}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+      | EBE000320-2511#002#p4 | [{'Check Name': 'Creditor Name against Global Sanctions Individual Name', 'Match Data': 'creditor_name = Sahib Hottak Free Text Match >= 85% Sahib', 'Outcome Comment': ''}, {'Check Name': 'Creditor Name against Global Sanctions Individual Name', 'Match Data': 'creditor_name = Sahib Hottak Free Text Match >= 85% Hottak Sahib creditor_name = Sahib Hottak Free Text Match >= 85% Sahib Hottak', 'Outcome Comment': ''}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+      | EBE000320-2511#002#p3 | [{'Check Name': 'Creditor Name against Global Sanctions Individual Name', 'Match Data': 'creditor_name = Sahib Hottak Free Text Match >= 85% Sahib', 'Outcome Comment': ''}, {'Check Name': 'Creditor Name against Global Sanctions Individual Name', 'Match Data': 'creditor_name = Sahib Hottak Free Text Match >= 85% Hottak Sahib creditor_name = Sahib Hottak Free Text Match >= 85% Sahib Hottak', 'Outcome Comment': ''}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+      | EBE000320-2511#002#p8 | [{'Check Name': 'Creditor Name against Global Sanctions Individual Name', 'Match Data': 'creditor_name = Sahib Hottak Free Text Match >= 85% Sahib', 'Outcome Comment': ''}, {'Check Name': 'Creditor Name against Global Sanctions Individual Name', 'Match Data': 'creditor_name = Sahib Hottak Free Text Match >= 85% Hottak Sahib creditor_name = Sahib Hottak Free Text Match >= 85% Sahib Hottak', 'Outcome Comment': ''}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+      | EBE000320-2511#003#p4 | [{'Check Name': 'Creditor Name against Global Sanctions Individual Name', 'Match Data': 'creditor_name = Robert Mugabe Gabriel Free Text Match >= 85% Robert Gabriel Mugabe', 'Outcome Comment': ''}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+      | EBE000320-2511#003#p3 | [{'Check Name': 'Creditor Name against Global Sanctions Individual Name', 'Match Data': 'creditor_name = Robert Mugabe Gabriel Free Text Match >= 85% Robert Gabriel Mugabe', 'Outcome Comment': ''}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+      | EBE000320-2511#003#p8 | [{'Check Name': 'Creditor Name against Global Sanctions Individual Name', 'Match Data': 'creditor_name = Robert Mugabe Gabriel Free Text Match >= 85% Robert Gabriel Mugabe', 'Outcome Comment': ''}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+      | EBE000320-2511#005#p4 | [{'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Aleksandr Galkin creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Oleksandr Halkin…', 'Outcome Comment': ''}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+      | EBE000320-2511#005#p3 | [{'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Aleksandr Galkin creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Oleksandr Halkin…', 'Outcome Comment': ''}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+      | EBE000320-2511#005#p8 | [{'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Aleksandr Galkin creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Oleksandr Halkin…', 'Outcome Comment': ''}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+      | EBE000320-2511#006#p4 | [{'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tala creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Talal creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Tala Tlas creditor_name = Mustafa …', 'Outcome Comment': ''}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tlas Talal creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tlass creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tlass Tala creditor_…', 'Outcome Comment': ''}]                                                        |
+      | EBE000320-2511#006#p3 | [{'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tala creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Talal creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Tala Tlas creditor_name = Mustafa …', 'Outcome Comment': ''}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tlas Talal creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tlass creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tlass Tala creditor_…', 'Outcome Comment': ''}]                                                        |
+      | EBE000320-2511#006#p8 | [{'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tala creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Talal creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Tala Tlas creditor_name = Mustafa …', 'Outcome Comment': ''}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tlas Talal creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tlass creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tlass Tala creditor_…', 'Outcome Comment': ''}]                                                        |
+      | EBE000320-2511#007#p4 | [{'Check Name': 'Creditor Name against Global Sanctions Individual Name', 'Match Data': 'creditor_name = Sahib Hottak Free Text Match >= 85% Sahib', 'Outcome Comment': ''}, {'Check Name': 'Creditor Name against Global Sanctions Individual Name', 'Match Data': 'creditor_name = Sahib Hottak Free Text Match >= 85% Hottak Sahib creditor_name = Sahib Hottak Free Text Match >= 85% Sahib Hottak', 'Outcome Comment': ''}, {'Check Name': 'Ultimate Creditor Name against Global Sanctions Individual Name', 'Match Data': 'ultimate_creditor_name = Sahib Hottak Free Text Match >= 85% Sahib', 'Outcome Comment': ''}, {'Check Name': 'Ultimate Creditor Name against Global Sanctions Individual Name', 'Match Data': 'ultimate_creditor_name = Sahib Hottak Free Text Match >= 85% Hottak Sahib ultimate_creditor_name = Sahib Hottak Free Text Match >= 85% Sahib Hottak', 'Outcome Comment': ''}] |
+      | EBE000320-2511#007#p3 | [{'Check Name': 'Creditor Name against Global Sanctions Individual Name', 'Match Data': 'creditor_name = Sahib Hottak Free Text Match >= 85% Sahib', 'Outcome Comment': ''}, {'Check Name': 'Creditor Name against Global Sanctions Individual Name', 'Match Data': 'creditor_name = Sahib Hottak Free Text Match >= 85% Hottak Sahib creditor_name = Sahib Hottak Free Text Match >= 85% Sahib Hottak', 'Outcome Comment': ''}, {'Check Name': 'Ultimate Creditor Name against Global Sanctions Individual Name', 'Match Data': 'ultimate_creditor_name = Sahib Hottak Free Text Match >= 85% Sahib', 'Outcome Comment': ''}, {'Check Name': 'Ultimate Creditor Name against Global Sanctions Individual Name', 'Match Data': 'ultimate_creditor_name = Sahib Hottak Free Text Match >= 85% Hottak Sahib ultimate_creditor_name = Sahib Hottak Free Text Match >= 85% Sahib Hottak', 'Outcome Comment': ''}] |
+      | EBE000320-2511#007#p8 | [{'Check Name': 'Creditor Name against Global Sanctions Individual Name', 'Match Data': 'creditor_name = Sahib Hottak Free Text Match >= 85% Sahib', 'Outcome Comment': ''}, {'Check Name': 'Creditor Name against Global Sanctions Individual Name', 'Match Data': 'creditor_name = Sahib Hottak Free Text Match >= 85% Hottak Sahib creditor_name = Sahib Hottak Free Text Match >= 85% Sahib Hottak', 'Outcome Comment': ''}, {'Check Name': 'Ultimate Creditor Name against Global Sanctions Individual Name', 'Match Data': 'ultimate_creditor_name = Sahib Hottak Free Text Match >= 85% Sahib', 'Outcome Comment': ''}, {'Check Name': 'Ultimate Creditor Name against Global Sanctions Individual Name', 'Match Data': 'ultimate_creditor_name = Sahib Hottak Free Text Match >= 85% Hottak Sahib ultimate_creditor_name = Sahib Hottak Free Text Match >= 85% Sahib Hottak', 'Outcome Comment': ''}] |
+      | EBE000320-2511#008#p4 | [{'Check Name': 'Creditor Address Line against Global Sanctions Individual Name', 'Match Data': 'creditor_address_line = Robert Mugabe Gabriel Free Text Match >= 85% Robert Gabriel Mugabe', 'Outcome Comment': ''}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+      | EBE000320-2511#008#p3 | [{'Check Name': 'Creditor Address Line against Global Sanctions Individual Name', 'Match Data': 'creditor_address_line = Robert Mugabe Gabriel Free Text Match >= 85% Robert Gabriel Mugabe', 'Outcome Comment': ''}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+      | EBE000320-2511#008#p8 | [{'Check Name': 'Creditor Address Line against Global Sanctions Individual Name', 'Match Data': 'creditor_address_line = Robert Mugabe Gabriel Free Text Match >= 85% Robert Gabriel Mugabe', 'Outcome Comment': ''}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+      | EBE000320-2511#009#p4 | [{'Check Name': 'Creditor Address Line against Global Sanctions Individual Name', 'Match Data': 'creditor_address_line = Robert Mugabe Free Text Match >= 85% Robert Mugabe', 'Outcome Comment': ''}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+      | EBE000320-2511#009#p3 | [{'Check Name': 'Creditor Address Line against Global Sanctions Individual Name', 'Match Data': 'creditor_address_line = Robert Mugabe Free Text Match >= 85% Robert Mugabe', 'Outcome Comment': ''}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+      | EBE000320-2511#009#p8 | [{'Check Name': 'Creditor Address Line against Global Sanctions Individual Name', 'Match Data': 'creditor_address_line = Robert Mugabe Free Text Match >= 85% Robert Mugabe', 'Outcome Comment': ''}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+      | EBE000320-2511#010#p4 | [{'Check Name': 'Creditor Name against Global Sanctions Entity Name', 'Match Data': 'creditor_name = Crimean Sea Ports Free Text Match >= 85% Crimean Sea Ports', 'Outcome Comment': ''}, {'Check Name': 'Creditor Address Line against Global Sanctions Entity Name', 'Match Data': 'creditor_address_line = Yamal 300 Free Text Match >= 85% Yamal 300', 'Outcome Comment': ''}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+      | EBE000320-2511#010#p3 | [{'Check Name': 'Creditor Name against Global Sanctions Entity Name', 'Match Data': 'creditor_name = Crimean Sea Ports Free Text Match >= 85% Crimean Sea Ports', 'Outcome Comment': ''}, {'Check Name': 'Creditor Address Line against Global Sanctions Entity Name', 'Match Data': 'creditor_address_line = Yamal 300 Free Text Match >= 85% Yamal 300', 'Outcome Comment': ''}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+      | EBE000320-2511#010#p8 | [{'Check Name': 'Creditor Name against Global Sanctions Entity Name', 'Match Data': 'creditor_name = Crimean Sea Ports Free Text Match >= 85% Crimean Sea Ports', 'Outcome Comment': ''}, {'Check Name': 'Creditor Address Line against Global Sanctions Entity Name', 'Match Data': 'creditor_address_line = Yamal 300 Free Text Match >= 85% Yamal 300', 'Outcome Comment': ''}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+      | EBE000320-2511#011#p4 | [{'Check Name': 'Creditor Name against Local Sanctions Entity Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = IBDA C Free Text Match >= 85% IBDA C', 'Outcome Comment': ''}, {'Check Name': 'Creditor Address Line against Local Sanctions Entity Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_address_line = Hromadskyy rukh Novorosiya Free Text Match >= 85% Hromadskyy rukh Novorosiya', 'Outcome Comment': ''}]                                                                                                                                                                                                                                                                                                                                                                                        |
+      | EBE000320-2511#011#p3 | [{'Check Name': 'Creditor Name against Local Sanctions Entity Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = IBDA C Free Text Match >= 85% IBDA C', 'Outcome Comment': ''}, {'Check Name': 'Creditor Address Line against Local Sanctions Entity Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_address_line = Hromadskyy rukh Novorosiya Free Text Match >= 85% Hromadskyy rukh Novorosiya', 'Outcome Comment': ''}]                                                                                                                                                                                                                                                                                                                                                                                        |
+      | EBE000320-2511#011#p8 | [{'Check Name': 'Creditor Name against Local Sanctions Entity Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = IBDA C Free Text Match >= 85% IBDA C', 'Outcome Comment': ''}, {'Check Name': 'Creditor Address Line against Local Sanctions Entity Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_address_line = Hromadskyy rukh Novorosiya Free Text Match >= 85% Hromadskyy rukh Novorosiya', 'Outcome Comment': ''}]                                                                                                                                                                                                                                                                                                                                                                                        |
+      | EBE000320-2511#012#p4 | [{'Check Name': 'Remittance Additional Information against Global Sanctions Aircraft Name', 'Match Data': 'remittance_additional_information = RA 02791 Free Text Match >= 85% RA 02791', 'Outcome Comment': ''}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+      | EBE000320-2511#012#p3 | [{'Check Name': 'Remittance Additional Information against Global Sanctions Aircraft Name', 'Match Data': 'remittance_additional_information = RA 02791 Free Text Match >= 85% RA 02791', 'Outcome Comment': ''}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+      | EBE000320-2511#012#p8 | [{'Check Name': 'Remittance Additional Information against Global Sanctions Aircraft Name', 'Match Data': 'remittance_additional_information = RA 02791 Free Text Match >= 85% RA 02791', 'Outcome Comment': ''}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+      | EBE000320-2511#013#p4 | [{'Check Name': 'Remittance Additional Information against Local Sanctions Aircraft Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB remittance_additional_information = Orenair VQ-BTG Free Text Match >= 85% Orenair VQ-BTG', 'Outcome Comment': ''}, {'Check Name': 'Remittance Additional Information against Local Sanctions Aircraft Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB remittance_additional_information = Orenair VQ-BTG Free Text Match >= 85% Orenair VQ-BTS', 'Outcome Comment': ''}]                                                                                                                                                                                                                                                                                                                            |
+      | EBE000320-2511#013#p3 | [{'Check Name': 'Remittance Additional Information against Local Sanctions Aircraft Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB remittance_additional_information = Orenair VQ-BTG Free Text Match >= 85% Orenair VQ-BTG', 'Outcome Comment': ''}, {'Check Name': 'Remittance Additional Information against Local Sanctions Aircraft Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB remittance_additional_information = Orenair VQ-BTG Free Text Match >= 85% Orenair VQ-BTS', 'Outcome Comment': ''}]                                                                                                                                                                                                                                                                                                                            |
+      | EBE000320-2511#013#p8 | [{'Check Name': 'Remittance Additional Information against Local Sanctions Aircraft Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB remittance_additional_information = Orenair VQ-BTG Free Text Match >= 85% Orenair VQ-BTG', 'Outcome Comment': ''}, {'Check Name': 'Remittance Additional Information against Local Sanctions Aircraft Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB remittance_additional_information = Orenair VQ-BTG Free Text Match >= 85% Orenair VQ-BTS', 'Outcome Comment': ''}]                                                                                                                                                                                                                                                                                                                            |
+      | EBE000320-2511#014#p4 | [{'Check Name': 'Remittance Additional Information against Global Sanctions Ship Name', 'Match Data': 'remittance_additional_information = Transflot 02 Free Text Match >= 85% Transflot 02', 'Outcome Comment': ''}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+      | EBE000320-2511#014#p3 | [{'Check Name': 'Remittance Additional Information against Global Sanctions Ship Name', 'Match Data': 'remittance_additional_information = Transflot 02 Free Text Match >= 85% Transflot 02', 'Outcome Comment': ''}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+      | EBE000320-2511#014#p8 | [{'Check Name': 'Remittance Additional Information against Global Sanctions Ship Name', 'Match Data': 'remittance_additional_information = Transflot 02 Free Text Match >= 85% Transflot 02', 'Outcome Comment': ''}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+      | EBE000320-2511#015#p4 | [{'Check Name': 'Remittance Additional Information against Local Sanctions Ship Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB remittance_additional_information = Djebel Amilah Free Text Match >= 85% Djebel Amilah', 'Outcome Comment': ''}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+      | EBE000320-2511#015#p3 | [{'Check Name': 'Remittance Additional Information against Local Sanctions Ship Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB remittance_additional_information = Djebel Amilah Free Text Match >= 85% Djebel Amilah', 'Outcome Comment': ''}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+      | EBE000320-2511#015#p8 | [{'Check Name': 'Remittance Additional Information against Local Sanctions Ship Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB remittance_additional_information = Djebel Amilah Free Text Match >= 85% Djebel Amilah', 'Outcome Comment': ''}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+
+    @EBE000320-3059
+    Examples:
+      | Msg Id | Msg ID filter              | All Matches Data                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+      |        | EBE000320-3059_pacs003#001 | [{'Check Name': 'Creditor Contact Details Name against Global Sanctions Individual Name', 'Match Data': 'creditor_contact_details_name = Robert > Gabriel < Mugabe Free Text Match >= 85% Robert Gabriel Mugabe', 'Outcome Comment': ''}, {'Check Name': 'Creditor Name against Global Sanctions Individual Name', 'Match Data': 'creditor_name = Robert & Gabriel & Mugabe Free Text Match >= 85% Robert Gabriel Mugabe', 'Outcome Comment': ''}, {'Check Name': 'Ultimate Creditor Name against Global Sanctions Individual Name', 'Match Data': 'ultimate_creditor_name = Robert " Gabriel \' Mugabe Free Text Match >= 85% Robert Gabriel Mugabe', 'Outcome Comment': ''}] |
+      |        | EBE000320-3059_pacs004#001 | [{'Check Name': 'Creditor Contact Details Name against Global Sanctions Individual Name', 'Match Data': 'creditor_contact_details_name = Robert > Gabriel < Mugabe Free Text Match >= 85% Robert Gabriel Mugabe', 'Outcome Comment': ''}, {'Check Name': 'Creditor Name against Global Sanctions Individual Name', 'Match Data': 'creditor_name = Robert & Gabriel & Mugabe Free Text Match >= 85% Robert Gabriel Mugabe', 'Outcome Comment': ''}, {'Check Name': 'Ultimate Creditor Name against Global Sanctions Individual Name', 'Match Data': 'ultimate_creditor_name = Robert " Gabriel \' Mugabe Free Text Match >= 85% Robert Gabriel Mugabe', 'Outcome Comment': ''}] |
+      |        | EBE000320-3059_pacs008#001 | [{'Check Name': 'Creditor Contact Details Name against Global Sanctions Individual Name', 'Match Data': 'creditor_contact_details_name = Robert > Gabriel < Mugabe Free Text Match >= 85% Robert Gabriel Mugabe', 'Outcome Comment': ''}, {'Check Name': 'Creditor Name against Global Sanctions Individual Name', 'Match Data': 'creditor_name = Robert & Gabriel & Mugabe Free Text Match >= 85% Robert Gabriel Mugabe', 'Outcome Comment': ''}, {'Check Name': 'Ultimate Creditor Name against Global Sanctions Individual Name', 'Match Data': 'ultimate_creditor_name = Robert " Gabriel \' Mugabe Free Text Match >= 85% Robert Gabriel Mugabe', 'Outcome Comment': ''}] |
 
   @ignore
-  @20-87
-  @P2
-  @WLM
-  @Sepa
-  @EBE000320-2511
+    @20-87
+    @P2
+    @WLM
+    @Sepa
+    @EBE000320-2511
+    @EBE000320-3252
   Scenario Outline: 20-87 Verify that audit log is properly populated for suppressed matches
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -4927,7 +5048,7 @@ Feature: 20 Alert Details Screen
       | field         | value                  |
       | Alert Source  | Real Time              |
       | Type/Sub-Type | Filtering Transactions |
-      | Message ID    | <Msg Id>               |
+      | Message ID    | %<Msg Id>              |
     And I open the first alert from the search results list on All Alerts screen
     And I open the "Audit Log" tab on the WLM SEPA RT Alert Details screen
     Then I assert that there are following audit log comments: "<Comments>"
@@ -4935,16 +5056,16 @@ Feature: 20 Alert Details Screen
     And I log out
 
     Examples:
-      | Msg Id                | Comments                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-      | EBE000320-2511#001#p8 | Not presented for review - substring match: creditor_name = "<cm>Robert Mugabe</cm> Gabriel Mugabe" matched FACTIVA PFA UID 207763: Robert Mugabe (100.0 %),Not presented for review - substring match: creditor_name = "Robert <cm>Mugabe Gabriel Mugabe</cm>" matched FACTIVA PFA UID 207763: Gabriel Mugabe (100.0 %),Not presented for review - substring match: creditor_name = "<cm>Robert Mugabe</cm> Gabriel Mugabe" matched FACTIVA PFA UID 207763: Robert G Mugabe (92.3 %)                                                                |
-      | EBE000320-2511#007#p4 | Not presented for review - duplicate match: creditor_name = "<cm>Sahib Hottak</cm>" matched FACTIVA PFA UID 40691: Sahib Hottak (100.0 %),Not presented for review - duplicate match: ultimate_creditor_name = "<cm>Sahib Hottak</cm>" matched FACTIVA PFA UID 40691: Sahib Hottak (100.0 %)                                                                                                                                                                                                                                                         |
-      | EBE000320-2511#004#p3 | Not presented for review - lower percentage match: creditor_name = "<cm>Aleksandr Viktorovich Galkin</cm>" matched FACTIVA PFA UID 949637: Oleksander Viktorovych Galkin (88.9 %),Not presented for review - lower percentage match: creditor_name = "<cm>Aleksandr Viktorovich Galkin</cm>" matched FACTIVA PFA UID 949637: Oleksander Viktorovych Halkin (85.2 %),Not presented for review - lower percentage match: creditor_name = "<cm>Aleksandr Viktorovich Galkin</cm>" matched FACTIVA PFA UID 949637: Oleksandr Viktorovych Galkin (92.3 %) |
+      | Msg Id                | Comments                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+      | EBE000320-2511#001#p8 | Not presented for review - substring match: creditor_name = "Robert Mugabe Gabriel Mugabe" matched FACTIVA PFA UID 207763: Robert Mugabe (100.0 %),Not presented for review - substring match: creditor_name = "Robert Mugabe Gabriel Mugabe" matched FACTIVA PFA UID 207763: Gabriel Mugabe (100.0 %),Not presented for review - substring match: creditor_name = "Robert Mugabe Gabriel Mugabe" matched FACTIVA PFA UID 207763: Robert G Mugabe (92.3 %)                                                                |
+      | EBE000320-2511#007#p4 | Not presented for review - duplicate match: creditor_name = "Sahib Hottak" matched FACTIVA PFA UID 40691: Sahib Hottak (100.0 %),Not presented for review - duplicate match: ultimate_creditor_name = "Sahib Hottak" matched FACTIVA PFA UID 40691: Sahib Hottak (100.0 %)                                                                                                                                                                                                                                                |
+      | EBE000320-2511#004#p3 | Not presented for review - lower percentage match: creditor_name = "Aleksandr Viktorovich Galkin" matched FACTIVA PFA UID 949637: Oleksander Viktorovych Galkin (88.9 %),Not presented for review - lower percentage match: creditor_name = "Aleksandr Viktorovich Galkin" matched FACTIVA PFA UID 949637: Oleksander Viktorovych Halkin (85.2 %),Not presented for review - lower percentage match: creditor_name = "Aleksandr Viktorovich Galkin" matched FACTIVA PFA UID 949637: Oleksandr Viktorovych Galkin (92.3 %) |
 
   @ignore
-  @20-88
-  @P2
-  @WLM
-  @Sepa
+    @20-88
+    @P2
+    @WLM
+    @Sepa
   Scenario Outline: 20-88 Verify that values in message details tab are correctly displayed in the respective fields on Alert Details screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -4966,7 +5087,7 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
-  @EBE000320-2431
+    @EBE000320-2431
     Examples:
       | Msg Id                | Receiver BIC | Sender BIC  | MT                | Value Date | Amount  | Currency | I/O |
       | EBE000320-2431#001#p3 | RECEGBXXXXX  | AAAAGBXXXXX | FIToFICstmrCdtTrf | 10/09/2020 | 100,000 | EUR      | O   |
@@ -4977,13 +5098,13 @@ Feature: 20 Alert Details Screen
       | EBE000320-2431#006#p8 | AAAAGBXXXXX  | SENDGBXXXXX | FIToFICstmrCdtTrf | 10/09/2020 | 100,000 | EUR      | I   |
 
   @ignore
-  @20-89
-  @P2
-  @WLM
-  @Sepa
-  @Screens
-  @Positive
-  @EBE000320-2547
+    @20-89
+    @P2
+    @WLM
+    @Sepa
+    @Screens
+    @Positive
+    @EBE000320-2547
   Scenario Outline: 20-89 Verify that Pacs.008 Cross Border Outbound Message containing sanctioned data generate separate matches
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -5006,3 +5127,250 @@ Feature: 20 Alert Details Screen
       | Msg Id     | Check name                                                                                                                                                                                                                | Match data                                                                                                                                                                                                                                                                                                                                 |
       | TEST2547#1 | Remittance Information Unstructured against Global Sanctions Ship MMSI, Remittance Information Unstructured against Global Sanctions Ship MMSI, Remittance Information Unstructured against Global Sanctions Aircraft MSN | remittance_information_unstructured = 209511000abcd 215000818abcd Concatenated Free Text Match >= 95% 215000818, remittance_information_unstructured = 209511000abcd 215000818abcd Concatenated Free Text Match >= 95% 209511000, remittance_information_unstructured = 209511000abcd 215000818abcd Concatenated Free Text Match >= 95% 20 |
       | TEST2547#2 | Remittance Information Unstructured against Global Sanctions Aircraft MSN, Remittance Information Unstructured against Global Sanctions Aircraft MSN                                                                      | remittance_information_unstructured = 031abcd 22670abcd Concatenated Free Text Match >= 95% 031, remittance_information_unstructured = 031abcd 22670abcd Concatenated Free Text Match >= 95% 22670                                                                                                                                         |
+
+  @ignore
+    @20-90
+    @P2
+    @WLM
+    @Sepa
+    @Screens
+    @Positive
+  Scenario Outline: 20-90 Verify that user with <User Role> role is able to confirm review for all matches
+    When I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "<View>"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field           | value                  |
+      | Alert Source    | Real Time              |
+      | Type/Sub-Type   | Filtering Transactions |
+      | Active/Inactive | Active                 |
+      | Status          | <Alert Status>         |
+      | Message ID      | <Msg Id>               |
+    Then I assert that I see at least one alert in Matching Alerts section on All Alerts screen
+    When I open the first not locked alert from the search results list on All Alerts screen
+    Then I confirm the review if the alert is in the Review Requested status on the WLM SEPA RT Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+    @EBE000320-3014
+    Examples:
+      | User Role                    | View                         | Alert Status        | Msg Id                   |
+      | qa_l3_sanctions_investigator | Watch List Manager Sanctions | L3 Review Requested | 3014_3015_loc_matches_dk |
+    @EBE000320-3014Regression
+    Examples:
+      | User Role                    | View                         | Alert Status        | Msg Id                 |
+      | qa_l3_sanctions_investigator | Watch List Manager Sanctions | L3 Review Requested | 3014_no_loc_matches_dk |
+      | qa_l3_fraud_investigator     | Watch List Manager Fraud     | L3 Review Requested | 3014_fraud_matches_dk  |
+
+
+  @ignore
+    @20-91
+    @P2
+    @WLM
+    @SingleLookup
+    @EBE000320-2926
+  Scenario Outline: 20-91 Verify that matches present in alert details but they are suppressed (Single Lookup):
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Watchlist Manager->Single Lookup"
+    And I change Data Source to "SWIFT_MX" on Single Lookup screen
+    And I enter following values to datasource fields on Single Lookup screen: "<Fields:Values>"
+    And I process values with storing alerts on Single Lookup screen
+    And I open generated alert on Single Lookup screen
+    Then I assert that following data is in All Matches section on Alert Details screen "<All Matches Data>"
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | Fields:Values                                                                                         | All Matches Data                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+      | organisation:Nordea Bank Denmark,creditor_name:Robert Mugabe Gabriel Mugabe                           | [{'Check Name': 'Creditor Name against Global Sanctions Individual Name', 'Match Data': 'creditor_name = Robert Mugabe Gabriel Mugabe Free Text Match >= 85% Robert Mugabe', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Global Sanctions Individual Name', 'Match Data': 'creditor_name = Robert Mugabe Gabriel Mugabe Free Text Match >= 85% Gabriel Mugabe', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Global Sanctions Individual Name', 'Match Data': 'creditor_name = Robert Mugabe Gabriel Mugabe Free Text Match >= 85% Robert G Mugabe', 'Outcome Comment': 'Not presented for review'}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+      | organisation:Nordea Bank Denmark,creditor_name:Robert Mugabe Gabriel                                  | [{'Check Name': 'Creditor Name against Global Sanctions Individual Name', 'Match Data': 'creditor_name = Robert Mugabe Gabriel Free Text Match >= 85% Robert Mugabe', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Global Sanctions Individual Name', 'Match Data': 'creditor_name = Robert Mugabe Gabriel Free Text Match >= 85% Gabriel Mugabe', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Global Sanctions Individual Name', 'Match Data': 'creditor_name = Robert Mugabe Gabriel Free Text Match >= 85% Robert G Mugabe', 'Outcome Comment': 'Not presented for review'}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+      | organisation:Nordea Bank London,creditor_name:Aleksandr Viktorovich Galkin                            | [{'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Aleksandr Viktorovich Galkin', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Viktorovich Galkin creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Viktorovych Galkin creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Viktorov…', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Viktorovich Galkin creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Viktorovych Halkin', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Viktorovich Galkin', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Aleksander Viktorovich Galkin creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Alexander Viktorovich Galkin creditor_name = Aleksandr Viktorovich Galkin Free Text Mat…', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Aleksandr Galkin', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Aleksander Galkin creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Oleksandr Galkin', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Aleksandr Viktorovich Galkin Free Text Match >= 85% Aleksandr V Galkin', 'Outcome Comment': 'Not presented for review'}] |
+      | organisation:Nordea Bank London,creditor_name:Aleksandr Galkin Oleksandr Halkin                       | [{'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Aleksandr Galkin', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Aleksander Galkin creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Alexandr Galkin creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 8…', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Aleksandr V Galkin creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Oleksandr V Halkin', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Aleksandr V Galkin', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Aleksander V Galkin creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Oleksander V Galkin creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match &…', 'Outcome Comment': 'Not presented for review'}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+      | organisation:Nordea Bank London,creditor_name:Mustafa Tlass Tala                                      | [{'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tlass creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Tala Mustafa Tlass creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Talal Mustafa Tlass', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tlass creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafá Tlas creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Tlass Tala', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tlass', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Tala Tlass creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Talal Tlass', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Talal Mustafa Tlass', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa T Tala creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Tala M Tlass', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Tala M Tlass', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Talal Tlass', 'Outcome Comment': 'Not presented for review'}]                                                                                                                                                                                                    |
+      | organisation:Nordea Bank Denmark,creditor_address_line:Robert Mugabe Gabriel                          | [{'Check Name': 'Creditor Address Line against Global Sanctions Individual Name', 'Match Data': 'creditor_address_line = Robert Mugabe Gabriel Free Text Match >= 85% Robert Mugabe', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Address Line against Global Sanctions Individual Name', 'Match Data': 'creditor_address_line = Robert Mugabe Gabriel Free Text Match >= 85% Gabriel Mugabe', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Address Line against Global Sanctions Individual Name', 'Match Data': 'creditor_address_line = Robert Mugabe Gabriel Free Text Match >= 85% Robert G Mugabe', 'Outcome Comment': 'Not presented for review'}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+      | organisation:Nordea Bank Denmark,creditor_address_line:Robert Mugabe                                  | [{'Check Name': 'Creditor Address Line against Global Sanctions Individual Name', 'Match Data': 'creditor_address_line = Robert Mugabe Free Text Match >= 85% Robert G Mugabe', 'Outcome Comment': 'Not presented for review'}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+      | organisation:Nordea Bank Denmark,creditor_name:Crimean Sea Ports,creditor_address_line:Yamal 300      | [{'Check Name': 'Creditor Name against Global Sanctions Entity Name', 'Match Data': 'creditor_name = Crimean Sea Ports Free Text Match >= 85% Crimean Ports', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Address Line against Global Sanctions Entity Name', 'Match Data': 'creditor_address_line = Yamal 300 Free Text Match >= 85% Yamal-300', 'Outcome Comment': 'Not presented for review'}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+      | organisation:Nordea Bank London,creditor_name:IBDA C,creditor_address_line:Hromadskyy rukh Novorosiya | [{'Check Name': 'Creditor Name against Local Sanctions Entity Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = IBDA C Free Text Match >= 85% IBDA-C', 'Outcome Comment': 'Not presented for review'}, {'Check Name': 'Creditor Address Line against Local Sanctions Entity Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_address_line = Hromadskyy rukh Novorosiya Free Text Match >= 85% Novorossiya', 'Outcome Comment': 'Not presented for review'}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+      | organisation:Nordea Bank Denmark,remittance_additional_information:RA 02791                           | [{'Check Name': 'Remittance Additional Information against Global Sanctions Aircraft Name', 'Match Data': 'remittance_additional_information = RA 02791 Free Text Match >= 85% RA-02791', 'Outcome Comment': 'Not presented for review'}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+      | organisation:Nordea Bank London,remittance_additional_information:Orenair VQ-BTG                      | [{'Check Name': 'Remittance Additional Information against Local Sanctions Aircraft Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB remittance_additional_information = Orenair VQ-BTG Free Text Match >= 85% VQ-BTG', 'Outcome Comment': 'Not presented for review'}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+      | organisation:Nordea Bank Denmark,remittance_additional_information:Transflot 02                       | [{'Check Name': 'Remittance Additional Information against Global Sanctions Ship Name', 'Match Data': 'remittance_additional_information = Transflot 02 Free Text Match >= 85% Transflot-02', 'Outcome Comment': 'Not presented for review'}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+      | organisation:Nordea Bank London,remittance_additional_information:Djebel Amilah                       | [{'Check Name': 'Remittance Additional Information against Local Sanctions Ship Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB remittance_additional_information = Djebel Amilah Free Text Match >= 85% Jebel Amilah', 'Outcome Comment': 'Not presented for review'}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+
+  @ignore
+    @20-92
+    @P2
+    @WLM
+    @Sepa
+    @EBE000320-2926
+  Scenario Outline: 20-92 Verify that matches present in alert details and are not suppressed (Single Lookup):
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Watchlist Manager->Single Lookup"
+    And I change Data Source to "SWIFT_MX" on Single Lookup screen
+    And I enter following values to datasource fields on Single Lookup screen: "<Fields:Values>"
+    And I process values with storing alerts on Single Lookup screen
+    And I open generated alert on Single Lookup screen
+    Then I assert that following data is in All Matches section on Alert Details screen "<All Matches Data>"
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | Fields:Values                                                                                         | All Matches Data                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+      | organisation:Nordea Bank Denmark,creditor_name:Robert Mugabe Gabriel Mugabe                           | [{'Check Name': 'Creditor Name against Global Sanctions Individual Name', 'Match Data': 'creditor_name = Robert Mugabe Gabriel Mugabe Free Text Match >= 85% Robert Gabriel Mugabe', 'Outcome Comment': ''}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+      | organisation:Nordea Bank Denmark,creditor_name:Sahib Hottak                                           | [{'Check Name': 'Creditor Name against Global Sanctions Individual Name', 'Match Data': 'creditor_name = Sahib Hottak Free Text Match >= 85% Sahib', 'Outcome Comment': ''}, {'Check Name': 'Creditor Name against Global Sanctions Individual Name', 'Match Data': 'creditor_name = Sahib Hottak Free Text Match >= 85% Hottak Sahib creditor_name = Sahib Hottak Free Text Match >= 85% Sahib Hottak', 'Outcome Comment': ''}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+      | organisation:Nordea Bank Denmark,creditor_name:Robert Mugabe Gabriel                                  | [{'Check Name': 'Creditor Name against Global Sanctions Individual Name', 'Match Data': 'creditor_name = Robert Mugabe Gabriel Free Text Match >= 85% Robert Gabriel Mugabe', 'Outcome Comment': ''}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+      | organisation:Nordea Bank London,creditor_name:Aleksandr Galkin Oleksandr Halkin                       | [{'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Aleksandr Galkin creditor_name = Aleksandr Galkin Oleksandr Halkin Free Text Match >= 85% Oleksandr Halkin', 'Outcome Comment': ''}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+      | organisation:Nordea Bank London,creditor_name:Mustafa Tlass Tala                                      | [{'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tlas Talal creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tlass creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tlass Tala creditor_name = Mustafa T…', 'Outcome Comment': ''}, {'Check Name': 'Creditor Name against Local Sanctions Individual Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Tala creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Mustafa Talal creditor_name = Mustafa Tlass Tala Free Text Match >= 85% Tala Tlas creditor_name = Mustafa Tlass Tala Free …', 'Outcome Comment': ''}]                        |
+      | organisation:Nordea Bank Denmark,creditor_name:Sahib Hottak,ultimate_creditor_name:Sahib Hottak       | [{'Check Name': 'Creditor Name against Global Sanctions Individual Name', 'Match Data': 'creditor_name = Sahib Hottak Free Text Match >= 85% Sahib', 'Outcome Comment': ''}, {'Check Name': 'Creditor Name against Global Sanctions Individual Name', 'Match Data': 'creditor_name = Sahib Hottak Free Text Match >= 85% Hottak Sahib creditor_name = Sahib Hottak Free Text Match >= 85% Sahib Hottak', 'Outcome Comment': ''}, {'Check Name': 'Ultimate Creditor Name against Global Sanctions Individual Name', 'Match Data': 'ultimate_creditor_name = Sahib Hottak Free Text Match >= 85% Sahib', 'Outcome Comment': ''}, {'Check Name': 'Ultimate Creditor Name against Global Sanctions Individual Name', 'Match Data': 'ultimate_creditor_name = Sahib Hottak Free Text Match >= 85% Hottak Sahib ultimate_creditor_name = Sahib Hottak Free Text Match >= 85% Sahib Hottak', 'Outcome Comment': ''}] |
+      | organisation:Nordea Bank Denmark,creditor_address_line:Robert Mugabe Gabriel                          | [{'Check Name': 'Creditor Address Line against Global Sanctions Individual Name', 'Match Data': 'creditor_address_line = Robert Mugabe Gabriel Free Text Match >= 85% Robert Gabriel Mugabe', 'Outcome Comment': ''}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+      | organisation:Nordea Bank Denmark,creditor_address_line:Robert Mugabe                                  | [{'Check Name': 'Creditor Address Line against Global Sanctions Individual Name', 'Match Data': 'creditor_address_line = Robert Mugabe Free Text Match >= 85% Robert Mugabe', 'Outcome Comment': ''}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+      | organisation:Nordea Bank Denmark,creditor_name:Crimean Sea Ports,creditor_address_line:Yamal 300      | [{'Check Name': 'Creditor Name against Global Sanctions Entity Name', 'Match Data': 'creditor_name = Crimean Sea Ports Free Text Match >= 85% Crimean Sea Ports', 'Outcome Comment': ''}, {'Check Name': 'Creditor Address Line against Global Sanctions Entity Name', 'Match Data': 'creditor_address_line = Yamal 300 Free Text Match >= 85% Yamal 300', 'Outcome Comment': ''}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+      | organisation:Nordea Bank London,creditor_name:IBDA C,creditor_address_line:Hromadskyy rukh Novorosiya | [{'Check Name': 'Creditor Name against Local Sanctions Entity Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_name = IBDA C Free Text Match >= 85% IBDA C', 'Outcome Comment': ''}, {'Check Name': 'Creditor Address Line against Local Sanctions Entity Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB creditor_address_line = Hromadskyy rukh Novorosiya Free Text Match >= 85% Hromadskyy rukh Novorosiya', 'Outcome Comment': ''}]                                                                                                                                                                                                                                                                                                                                                                                        |
+      | organisation:Nordea Bank Denmark,remittance_additional_information:RA 02791                           | [{'Check Name': 'Remittance Additional Information against Global Sanctions Aircraft Name', 'Match Data': 'remittance_additional_information = RA 02791 Free Text Match >= 85% RA 02791', 'Outcome Comment': ''}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+      | organisation:Nordea Bank London,remittance_additional_information:Orenair VQ-BTG                      | [{'Check Name': 'Remittance Additional Information against Local Sanctions Aircraft Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB remittance_additional_information = Orenair VQ-BTG Free Text Match >= 85% Orenair VQ-BTG', 'Outcome Comment': ''}, {'Check Name': 'Remittance Additional Information against Local Sanctions Aircraft Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB remittance_additional_information = Orenair VQ-BTG Free Text Match >= 85% Orenair VQ-BTS', 'Outcome Comment': ''}]                                                                                                                                                                                                                                                                                                                            |
+      | organisation:Nordea Bank Denmark,remittance_additional_information:Transflot 02                       | [{'Check Name': 'Remittance Additional Information against Global Sanctions Ship Name', 'Match Data': 'remittance_additional_information = Transflot 02 Free Text Match >= 85% Transflot 02', 'Outcome Comment': ''}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+      | organisation:Nordea Bank London,remittance_additional_information:Djebel Amilah                       | [{'Check Name': 'Remittance Additional Information against Local Sanctions Ship Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB remittance_additional_information = Djebel Amilah Free Text Match >= 85% Djebel Amilah', 'Outcome Comment': ''}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+
+  @20-93
+    @ignore
+    @P3
+    @Functional
+    @Positive
+    @AML
+    @Screens
+    @Visibility
+  Scenario Outline: 20-93 Verify that the "<Section>" section is present on the <Alert Source> AML Alert Details screen
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Generic"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value          |
+      | Created Between (From) | 01/01/2018     |
+      | Type/Sub-Type          | AML            |
+      | Alert Source           | <Alert Source> |
+      | Active/Inactive        | Active         |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that screen ID of the page contains: "<Screen ID>"
+    And I assert that "<Section>" section is present on Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+    @EBE000320-3010
+    Examples:
+      | Section               | Alert Source | Screen ID                     |
+      | Historical AML Alerts | SM           | AMLNORD__iAlertDetails_SM_v45 |
+      | Historical AML Alerts | MANUAL       | AML__iAlertDetails_Manual_v32 |
+
+  @20-94
+    @ignore
+    @P3
+    @Functional
+    @Positive
+    @AML
+    @Screens
+    @Visibility
+    @EBE000320-3010
+  Scenario Outline: 20-94 Verify that only required columns are present in the Historical AML Alerts section on the <Alert Source> AML Alert Details screen
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Generic"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value          |
+      | Created Between (From) | 01/01/2018     |
+      | Type/Sub-Type          | AML            |
+      | Alert Source           | <Alert Source> |
+      | Active/Inactive        | Active         |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that screen ID of the page contains: "<Screen ID>"
+    And I assert that only the following columns are present in the Historical AML Alerts table on the AML Alert Details screen:
+      | Alert Identifier |
+      | Description      |
+      | Age in days      |
+      | Priority         |
+      | Status           |
+      | Case ID          |
+      | Case Name        |
+      | Comment          |
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | Alert Source | Screen ID                     |
+      | SM           | AMLNORD__iAlertDetails_SM_v45 |
+      | MANUAL       | AML__iAlertDetails_Manual_v32 |
+
+  @ignore
+    @20-95
+    @P2
+    @WLM
+    @Sepa
+    @EBE000320-3252
+  Scenario Outline: 20-95 Verify that audit log doesn't contains <cm> tags
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I sort by column: "Alert Identifier" in "DESC" order
+    And I provide and submit a search criteria on All Alerts screen:
+      | field         | value                  |
+      | Alert Source  | Real Time              |
+      | Type/Sub-Type | Filtering Transactions |
+      | Message ID    | %<Message ID>          |
+    And I open the first alert from the search results list on All Alerts screen
+    And I open the "Audit Log" tab on the WLM SEPA RT Alert Details screen
+    Then I assert that none of the comments contain "<cm>" on WLM SEPA RT Alert Details screen
+    And I assert that none of the comments contain "</cm>" on WLM SEPA RT Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | Message ID            |
+      | EBE000320-2511#001#p3 |
+      | EBE000320-2511#002#p3 |
+      | EBE000320-2511#003#p4 |
+      | EBE000320-2511#004#p4 |
+      | EBE000320-2511#005#p4 |
+      | EBE000320-2511#006#p8 |
+      | EBE000320-2511#007#p8 |
+      | EBE000320-2511#008#p8 |
+      | EBE000320-2511#009#p4 |
+      | EBE000320-2511#010#p4 |
+      | EBE000320-2511#011#p4 |
+      | EBE000320-2511#012#p4 |
+      | EBE000320-2511#013#p8 |
+      | EBE000320-2511#014#p4 |
+      | EBE000320-2511#015#p3 |
+
+  @20-96
+    @ignore
+    @P3
+    @Functional
+    @Positive
+    @AML
+    @Screens
+    @Visibility
+  Scenario Outline: 20-96 Verify that correct alert values are present in the Historical AML Alerts section on the <Alert Source> AML Alert Details screen
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Generic"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field    | value      |
+      | Alert ID | <Alert ID> |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that screen ID of the page contains: "<Screen ID>"
+    And I assert that correct alert values are present in the Historical AML Alerts table on the AML Alert Details screen:
+      | Alert Identifier   | Description   | Age in days   | Priority   | Status   | Case ID   | Case Name   | Comment   |
+      | <Alert Identifier> | <Description> | <Age In Days> | <Priority> | <Status> | <Case ID> | <Case Name> | <Comment> |
+    And I am on Main Menu
+    And I log out
+
+    @EBE000320-3010
+    Examples:
+      | Alert ID       | Alert Source | Screen ID                     | Alert Identifier | Description      | Age In Days | Priority | Status | Case ID    | Case Name           | Comment                                |
+      | A2021021922340 | SM           | AMLNORD__iAlertDetails_SM_v45 | A2102139944      | Historical alert | 0           | Medium   | Linked | C210201456 | Historical case 123 | Copying Entity Link from Alert to Case |
+      | A2102022363    | MANUAL       | AML__iAlertDetails_Manual_v32 | A2102139944      | Historical alert | 0           | Medium   | Linked | C210201456 | Historical case 123 | Copying Entity Link from Alert to Case |

@@ -16,26 +16,30 @@ Feature: 21 My Alerts Screen
   @21-1
   @P2
   @Screens
+  @Workflows
   @TssLevel1
+  @TssLevel2
+  @TssLevel3
   @Visibility
   @Negative
   @MassActionLinkAlertToNewCase
   @MassActionLinkAlertToExistingCase
   @MassActionLinkAlertToCurrentCase
+  @MassActionSendEmail
   @MyAlertsScreenGeneric
   @MyAlertsScreenWlm
-  @EBE000320-625
-  Scenario Outline: 21-1 Verify that logged user with <User> role cannot perform <Action> mass action on alert on <View> View
-    When I log into NetReveal as "<User>"
+  Scenario Outline: 21-1 Verify that logged user with <User Role> role cannot perform <Action> mass action on alerts on <View> view
+    When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     And I switch My Alerts screen view to "<View>"
-    Then I assert that I don't see "<Action>" button in Matching Alerts section on "<View>" view on My Alerts screen
+    Then I assert that I don't see "<Action>" button in My Alerts section on My Alerts screen
     And I am on Main Menu
     And I log out
 
+  @EBE000320-625
     Examples:
-      | User                                          | Action                   | View               |
+      | User Role                                     | Action                   | View               |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | Link to a new Case       | Generic            |
       | WLM Real-Time L1 Investigator (4-eyes OFF)    | Link to a new Case       | Generic            |
       | WLM Real-Time L1 Investigator 4-eyes Required | Link to a new Case       | Generic            |
@@ -54,6 +58,60 @@ Feature: 21 My Alerts Screen
       | WLM Real-Time L1 Investigator (4-eyes ON)     | Link to the current Case | Watch List Manager |
       | WLM Real-Time L1 Investigator (4-eyes OFF)    | Link to the current Case | Watch List Manager |
       | WLM Real-Time L1 Investigator 4-eyes Required | Link to the current Case | Watch List Manager |
+  @EBE000320-3227
+    Examples:
+      | User Role                    | Action     | View               |
+      | TSS L1 Investigator          | Send Email | Generic            |
+      | TSS L1 Investigator          | Send Email | Watch List Manager |
+      | TSS L1 Trainee               | Send Email | Generic            |
+      | TSS L1 Trainee               | Send Email | Watch List Manager |
+      | TSS L2 Investigator          | Send Email | Generic            |
+      | TSS L2 Investigator          | Send Email | Watch List Manager |
+      | TSS L2 Trainee               | Send Email | Generic            |
+      | TSS L2 Trainee               | Send Email | Watch List Manager |
+      | TSS L3 Sanction Investigator | Send Email | Generic            |
+      | TSS L3 Sanction Investigator | Send Email | Watch List Manager |
+      | TSS L3 Sanction Trainee      | Send Email | Generic            |
+      | TSS L3 Sanction Trainee      | Send Email | Watch List Manager |
+      | TSS L3 Fraud Investigator    | Send Email | Generic            |
+      | TSS L3 Fraud Investigator    | Send Email | Watch List Manager |
+      | TSS L3 Fraud Trainee         | Send Email | Generic            |
+      | TSS L3 Fraud Trainee         | Send Email | Watch List Manager |
+  @EBE000320-3260
+    Examples:
+      | User Role                    | Action             | View               |
+      | TSS L1 Investigator          | Link to a new Case | Generic            |
+      | TSS L1 Investigator          | Link to a new Case | Watch List Manager |
+      | TSS L1 Trainee               | Link to a new Case | Generic            |
+      | TSS L1 Trainee               | Link to a new Case | Watch List Manager |
+      | TSS L2 Investigator          | Link to a new Case | Generic            |
+      | TSS L2 Investigator          | Link to a new Case | Watch List Manager |
+      | TSS L2 Trainee               | Link to a new Case | Generic            |
+      | TSS L2 Trainee               | Link to a new Case | Watch List Manager |
+      | TSS L3 Sanction Investigator | Link to a new Case | Generic            |
+      | TSS L3 Sanction Investigator | Link to a new Case | Watch List Manager |
+      | TSS L3 Sanction Trainee      | Link to a new Case | Generic            |
+      | TSS L3 Sanction Trainee      | Link to a new Case | Watch List Manager |
+      | TSS L3 Fraud Investigator    | Link to a new Case | Generic            |
+      | TSS L3 Fraud Investigator    | Link to a new Case | Watch List Manager |
+      | TSS L3 Fraud Trainee         | Link to a new Case | Generic            |
+      | TSS L3 Fraud Trainee         | Link to a new Case | Watch List Manager |
+  @P3
+  @EBE000320-3409
+    Examples:
+      | User Role                              | Action             | View    |
+      | AML Supervisor Nordea Bank CN group    | Link to a new Case | Generic |
+      | AML Supervisor Nordea Bank DE group    | Link to a new Case | Generic |
+      | AML Supervisor Nordea Bank DK group    | Link to a new Case | Generic |
+      | AML Supervisor Nordea Bank FCIIA group | Link to a new Case | Generic |
+      | AML Supervisor Nordea Bank FI group    | Link to a new Case | Generic |
+      | AML Supervisor Nordea Bank GB group    | Link to a new Case | Generic |
+      | AML Supervisor Nordea Bank LU group    | Link to a new Case | Generic |
+      | AML Supervisor Nordea Bank NO group    | Link to a new Case | Generic |
+      | AML Supervisor Nordea Bank PL group    | Link to a new Case | Generic |
+      | AML Supervisor Nordea Bank SE group    | Link to a new Case | Generic |
+      | AML Supervisor Nordea Bank SG group    | Link to a new Case | Generic |
+      | MLRO group                             | Link to a new Case | Generic |
 
   @ignore
   @21-3
@@ -82,7 +140,7 @@ Feature: 21 My Alerts Screen
       | field                  | value      |
       | Created Between (From) | 01/01/2018 |
       | Status                 | Triage     |
-    And I click on the first not locked alert from the search results list on the My Alerts screen
+    And I select the first unlocked alert on the My Alerts screen
     And I click on "Assign" mass action button on My Alerts screen
     And I search for "admin lastname" Name in Find User section on EIM Search User screen
     And I select "admin lastname" from search results list in Matching Users section on EIM Search User screen
@@ -208,18 +266,18 @@ Feature: 21 My Alerts Screen
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     And I switch My Alerts screen view to "<View>"
-    Then I assert that I don't see "<Actions>" button in Matching Alerts section on "<View>" view on My Alerts screen
+    Then I assert that I don't see "<Actions>" button in My Alerts section on My Alerts screen
     And I am on Main Menu
     And I log out
 
     Examples:
       | User Role                                     | Actions           | View               |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     | Add Note          | Generic            |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Add Note          | Generic            |
-      | WLM Real-Time L1 Investigator 4-eyes Required | Add Note          | Generic            |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     | Add Note          | Watch List Manager |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Add Note          | Watch List Manager |
-      | WLM Real-Time L1 Investigator 4-eyes Required | Add Note          | Watch List Manager |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Attach new Note   | Generic            |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Attach new Note   | Generic            |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Attach new Note   | Generic            |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Attach new Note   | Watch List Manager |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Attach new Note   | Watch List Manager |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Attach new Note   | Watch List Manager |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | Send Email        | Generic            |
       | WLM Real-Time L1 Investigator (4-eyes OFF)    | Send Email        | Generic            |
       | WLM Real-Time L1 Investigator 4-eyes Required | Send Email        | Generic            |
@@ -912,3 +970,102 @@ Feature: 21 My Alerts Screen
       | QA_L3_Fraud_Investigator     | Watch List Manager |
       | QA_L3_Sanctions_Trainee      | Watch List Manager |
       | QA_L3_Fraud_Trainee          | Watch List Manager |
+
+  @ignore
+  @21-23
+  @P3
+  @Permissions
+  @Screens
+  @Visibility
+  @Positive
+  @TssLevel1
+  @TssLevel2
+  @TssLevel3
+  @MassActionAssign
+  @MassActionCreateNewTask
+  @MassActionAttachNewNote
+  @MyAlertsScreenGeneric
+  @MyAlertsScreenWlm
+  Scenario Outline: 21-23 Verify that a user with the <User Role> role can see the <Action> mass action button on the My Alerts screen (<View> view)
+    When I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Alerts->My Active Alerts"
+    And I switch My Alerts screen view to "<View>"
+    Then I assert that I see the "<Action>" button in the My Alerts section on the My Alerts screen
+    And I am on Main Menu
+    And I log out
+
+  @EBE000320-3260
+    Examples:
+      | User Role                    | Action          | View               |
+      | TSS L1 Investigator          | Attach new Note | Generic            |
+      | TSS L1 Investigator          | Attach new Note | Watch List Manager |
+      | TSS L1 Trainee               | Attach new Note | Generic            |
+      | TSS L1 Trainee               | Attach new Note | Watch List Manager |
+      | TSS L2 Investigator          | Attach new Note | Generic            |
+      | TSS L2 Investigator          | Attach new Note | Watch List Manager |
+      | TSS L2 Trainee               | Attach new Note | Generic            |
+      | TSS L2 Trainee               | Attach new Note | Watch List Manager |
+      | TSS L3 Sanction Investigator | Attach new Note | Generic            |
+      | TSS L3 Sanction Investigator | Attach new Note | Watch List Manager |
+      | TSS L3 Sanction Trainee      | Attach new Note | Generic            |
+      | TSS L3 Sanction Trainee      | Attach new Note | Watch List Manager |
+      | TSS L3 Fraud Investigator    | Attach new Note | Generic            |
+      | TSS L3 Fraud Investigator    | Attach new Note | Watch List Manager |
+      | TSS L3 Fraud Trainee         | Attach new Note | Generic            |
+      | TSS L3 Fraud Trainee         | Attach new Note | Watch List Manager |
+
+      | TSS L2 Investigator          | Create new Task | Generic            |
+      | TSS L2 Investigator          | Create new Task | Watch List Manager |
+      | TSS L2 Trainee               | Create new Task | Generic            |
+      | TSS L2 Trainee               | Create new Task | Watch List Manager |
+      | TSS L3 Sanction Investigator | Create new Task | Generic            |
+      | TSS L3 Sanction Investigator | Create new Task | Watch List Manager |
+      | TSS L3 Sanction Trainee      | Create new Task | Generic            |
+      | TSS L3 Sanction Trainee      | Create new Task | Watch List Manager |
+      | TSS L3 Fraud Investigator    | Create new Task | Generic            |
+      | TSS L3 Fraud Investigator    | Create new Task | Watch List Manager |
+      | TSS L3 Fraud Trainee         | Create new Task | Generic            |
+      | TSS L3 Fraud Trainee         | Create new Task | Watch List Manager |
+
+      | TSS L3 Sanction Investigator | Assign          | Generic            |
+      | TSS L3 Sanction Investigator | Assign          | Watch List Manager |
+      | TSS L3 Sanction Trainee      | Assign          | Generic            |
+      | TSS L3 Sanction Trainee      | Assign          | Watch List Manager |
+      | TSS L3 Fraud Investigator    | Assign          | Generic            |
+      | TSS L3 Fraud Investigator    | Assign          | Watch List Manager |
+      | TSS L3 Fraud Trainee         | Assign          | Generic            |
+      | TSS L3 Fraud Trainee         | Assign          | Watch List Manager |
+
+  @21-24
+  @ignore
+  @P3
+  @Functional
+  @Positive
+  @Permissions
+  @AML
+  @AmlAlert
+  @AmlCase
+  @LinkAlertToNewCaseMassAction
+  Scenario Outline: 21-24 Verify a possibility to perform the "Link alert(s) to a new case" mass action with the "<Option>" option on the "EIM: My Alerts" screen
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Alerts->My Active Alerts"
+    And I provide and submit a search criteria on My Alerts screen:
+      | field                  | value      |
+      | Created Between (From) | 01/01/2018 |
+      | Type/Sub-Type          | AML        |
+      | Status                 | Triage     |
+    And I select the first unlocked alert on the My Alerts screen
+    And I click on "Link to a new Case: <Option>" mass action button on My Alerts screen
+    And I add a comment and save changes on the EIM Action Comment screen
+    Then I assert that I see "CFG-20009 - Workflow action completed." success message
+    And I am on Main Menu
+    And I log out
+
+  @EBE000320-3502
+    Examples:
+      | User             | Option                      |
+      | AML Investigator | AML                         |
+      | AML Investigator | AML - Corresponding Banking |
+      | AML Investigator | AML - Suspicious Activity   |

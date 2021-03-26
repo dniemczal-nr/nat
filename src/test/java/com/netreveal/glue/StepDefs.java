@@ -1,16 +1,26 @@
 package com.netreveal.glue;
 
+import com.google.common.base.Splitter;
+import com.google.common.reflect.TypeToken;
 import com.netreveal.pages.*;
 import com.netreveal.pages.Other.CaseAuditLogPage;
+import com.netreveal.pages.accountPages.HistoricalAccountSummaryPage;
 import com.netreveal.pages.alertDetailsPages.*;
 import com.netreveal.pages.caseDetailsPages.CaseDetailsAmlPage;
 import com.netreveal.pages.caseDetailsPages.CaseDetailsPage;
-import com.netreveal.pages.historicalAlertPages.*;
-import com.netreveal.pages.historicalCasePages.*;
+import com.netreveal.pages.customerPages.HistoricalCorporateCustomerSummaryPage;
+import com.netreveal.pages.customerPages.HistoricalPersonalCustomerSummaryPage;
+import com.netreveal.pages.historicalAlertPages.HistoricalAmlAlertDetailsPage;
+import com.netreveal.pages.historicalAlertPages.HistoricalAmlAlertEntitiesPage;
+import com.netreveal.pages.historicalAlertPages.HistoricalAmlAlertSubjectsPage;
+import com.netreveal.pages.historicalCasePages.HistoricalAmlCaseDetailsPage;
+import com.netreveal.pages.historicalCasePages.HistoricalAmlCaseEntitiesPage;
+import com.netreveal.pages.historicalCasePages.HistoricalAmlCaseSubjectsPage;
 import com.netreveal.pages.menuItems.administration.*;
 import com.netreveal.pages.menuItems.backOffice.AccountsPage;
 import com.netreveal.pages.menuItems.backOffice.CounterpartiesPage;
 import com.netreveal.pages.menuItems.backOffice.CustomersPage;
+import com.netreveal.pages.menuItems.backOffice.TransactionsPage;
 import com.netreveal.pages.menuItems.commandAndControl.ConfigurationPage;
 import com.netreveal.pages.menuItems.commandAndControl.ReportBuilderPage;
 import com.netreveal.pages.menuItems.dashboards.AlertsDashboardPage;
@@ -26,9 +36,9 @@ import com.netreveal.pages.userPages.UserDetailsPage;
 import com.netreveal.pages.userPages.UserGroupDetailsPage;
 import com.netreveal.pages.userPages.UserRoleDetailsPage;
 import com.netreveal.pages.workflowsRelatedPages.EimApproveDisclosurePage;
-import com.netreveal.pages.workflowsRelatedPages.*;
 import com.netreveal.pages.workflowsRelatedPages.EimDeclineDisclosurePage;
 import com.netreveal.pages.workflowsRelatedPages.EimSubmitDisclosureForReworkPage;
+import com.netreveal.pages.workflowsRelatedPages.*;
 import com.netreveal.support.*;
 import com.netreveal.support.pages.MatchExclusionRuleSet;
 import com.netreveal.support.pages.ReportBuilder;
@@ -37,9 +47,11 @@ import cucumber.api.DataTable;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
+import gherkin.deps.com.google.gson.Gson;
 import org.testng.asserts.SoftAssert;
 
 import java.io.IOException;
+import java.lang.reflect.Type;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -75,8 +87,9 @@ public class StepDefs {
     private AllMinorGroupsPage allMinorGroupsPage;
     private AllScreeningBatchesPage allScreeningBatchesPage;
     private AmlScenarioManagerPage amlScenarioManagerPage;
+    private AssociatedPartyDetailsPage associatedPartyDetailsPage;
     private BatchProcessingPage batchProcessingPage;
-    private CancelledPaymentListEntry cancelledPaymentListEntry;
+    private CancelledPaymentListEntryPage cancelledPaymentListEntryPage;
     private CaseAuditLogPage caseAuditLogPage;
     private CaseDetailsAmlPage caseDetailsAmlPage;
     private CaseDetailsPage caseDetailsPage;
@@ -93,6 +106,7 @@ public class StepDefs {
     private CreateUserPage createUserPage;
     private CustomersPage customersPage;
     private DataSourceManagerPage dataSourceManagerPage;
+    private DelegateTaskToPage delegateTaskToPage;
     private DeletedNotificationsPage deletedNotificationsPage;
     private DisclosureNarrativePage disclosureNarrativePage;
     private DowJonesPFAPage dowJonesPFAPage;
@@ -121,10 +135,15 @@ public class StepDefs {
     private FreeTextSearchPage freeTextSearchPage;
     private GroupDetailsPage groupDetailsPage;
     private GroupsPage groupsPage;
+    private HistoricalAccountSummaryPage historicalAccountSummaryPage;
     private HistoricalAmlAlertDetailsPage historicalAmlAlertDetailsPage;
     private HistoricalAmlAlertEntitiesPage historicalAmlAlertEntitiesPage;
+    private HistoricalAmlAlertSubjectsPage historicalAmlAlertSubjectsPage;
     private HistoricalAmlCaseDetailsPage historicalAmlCaseDetailsPage;
     private HistoricalAmlCaseEntitiesPage historicalAmlCaseEntitiesPage;
+    private HistoricalAmlCaseSubjectsPage historicalAmlCaseSubjectsPage;
+    private HistoricalCorporateCustomerSummaryPage historicalCorporateCustomerSummaryPage;
+    private HistoricalPersonalCustomerSummaryPage historicalPersonalCustomerSummaryPage;
     private HomePage homePage;
     private InboxPage inboxPage;
     private LockManagerPage lockManagerPage;
@@ -139,13 +158,19 @@ public class StepDefs {
     private MinorGroupDetailsPage minorGroupDetailsPage;
     private MyActiveAlertsPage myActiveAlertsPage;
     private MyActiveCasesPage myActiveCasesPage;
+    private MyDelegatedTasksDailyViewPage myDelegatedTasksDailyViewPage;
+    private MyDelegatedTasksOverduePage myDelegatedTasksOverduePage;
+    private MyDelegatedTasksWeeklyViewPage myDelegatedTasksWeeklyViewPage;
     private MyDisclosuresPage myDisclosuresPage;
     private MyNotificationsPage myNotificationsPage;
     private MyTasksDailyViewPage myTasksDailyViewPage;
+    private MyTasksOverduePage myTasksOverduePage;
+    private MyTasksWeeklyViewPage myTasksWeeklyViewPage;
     private NotificationDetailsPage notificationDetailsPage;
+    private RecordedMatchExclusionsPage recordedMatchExclusionsPage;
     private ReloadMatchExclusionConfigurationPage reloadMatchExclusionConfigurationPage;
-    private RequestTransactionInfoWizardPage requestTransactionInfoWizardPage;
     private ReportBuilderPage reportBuilderPage;
+    private RequestTransactionInfoWizardPage requestTransactionInfoWizardPage;
     private RolesPage rolesPage;
     private RuleSetDetailsPage ruleSetDetailsPage;
     private SearchEimUserPage searchEimUserPage;
@@ -157,10 +182,13 @@ public class StepDefs {
     private StandardListsPage standardListsPage;
     private TaskDetailsPage taskDetailsPage;
     private TextNormalizationDataSourceRulesPage textNormalizationDataSourceRulesPage;
+    private TextNormalizationRuleSetsPage textNormalizationRuleSetsPage;
+    private TextNormalizationWatchListRulesPage textNormalizationWatchListRulesPage;
+    private TransactionDetailsPage transactionDetailsPage;
     private TransactionFilteringMISAlertsPage transactionFilteringMISAlertsPage;
     private TransactionFilteringMISPage transactionFilteringMISPage;
+    private TransactionsPage transactionsPage;
     private TransactionWorklistPage transactionWorklistPage;
-    private TextNormalizationWatchListRulesPage textNormalizationWatchListRulesPage;
     private TransactionWorklistPreferencesPage transactionWorklistPreferencesPage;
     private UserDetailsPage userDetailsPage;
     private UserGroupDetailsPage userGroupDetailsPage;
@@ -353,7 +381,13 @@ public class StepDefs {
     @Then("^I assert that the page contains \"(.*)\" tab$")
     public void iAssertThatThePageContainsTab(String tabName) {
         Utils utils = new Utils();
-        utils.isTabVisible(tabName);
+        assertThat(utils.isTabVisible(tabName)).isTrue();
+    }
+
+    @Then("^I assert that the page does not contain \"(.*)\" tab$")
+    public void iAssertThatThePageDoesNotContainTab(String tabName) {
+        Utils utils = new Utils();
+        assertThat(utils.isTabVisible(tabName)).isFalse();
     }
 
     @When("^I search for \"(.*)\" using free text search$")
@@ -771,8 +805,8 @@ public class StepDefs {
         assertThat(myActiveAlertsPage.getActualViewName()).containsMatch(viewName);
     }
 
-    @Then("^I assert that I don't see \"(.*)\" button in Matching Alerts section on \"(.*)\" view on My Alerts screen$")
-    public void iAssertThatIDontSeeButtonInMatchingAlertsSectionOnViewOnMyAlertsScreen(String actionButton) {
+    @Then("^I assert that I don't see \"(.*)\" button in My Alerts section on My Alerts screen$")
+    public void iAssertThatIDontSeeButtonInMyAlertsSectionOnMyAlertsScreen(String actionButton) {
         myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
         assertThat(myActiveAlertsPage.checkIfElementIsPresent(actionButton)).isFalse();
     }
@@ -1147,11 +1181,16 @@ public class StepDefs {
     public void iProvideOutcomeForAllMatches(String outcome) {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         alertDetailsPage.maximizeSection("All Matches");
-        new Utils().sortByColumnInOrder("Watchlist Entry ID", "asc");
+        new Utils().sortByColumnInOrder("###", "asc");
         int numberOfMatches = alertDetailsPage.getNumberOfMatches();
         for (int i = 0; i < numberOfMatches; i++) {
-            alertDetailsPage.pickWatchlistEntry(i);
-            alertDetailsPage.setOutcome(outcome, "Comment");
+            while (!alertDetailsPage.getOutcome(i).contains(outcome)) {
+                alertDetailsPage.pickWatchlistEntry(i);
+                alertDetailsPage.setOutcome(outcome, "Comment");
+                if (commonNetRevealPage.isWarningOrErrorMsgDisplayed()) {
+                    break;
+                }
+            }
         }
     }
 
@@ -1172,6 +1211,12 @@ public class StepDefs {
     public void iAddCommentInActionCommentSectionAndClickSaveButton() {
         eimActionCommentPage = EimActionCommentPage.initEimActionCommentPage();
         eimActionCommentPage.addCommentAndStayOnAlert("AutoTest");
+    }
+
+    @When("^I add comment: \"(.*)\" in Action Comment Section and click Save button$")
+    public void iAddCommentInActionCommentSectionAndClickSaveButton(String comment) {
+        eimActionCommentPage = EimActionCommentPage.initEimActionCommentPage();
+        eimActionCommentPage.addCommentAndSave(comment);
     }
 
     @When("^I add comment in Action Comment Section without changing Action on Save and click Save button$")
@@ -1536,11 +1581,7 @@ public class StepDefs {
             + "Aml Sa Scenario Manager screen$")
     public void iCanSeeInHoveredForTheDataLabelsOrFullTextInForTheDataLabelOnAmlSaScenarioManagerScreen(String label) {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
-        if (amlScenarioManagerPage.getNumberOfLinesInForTheDataLabel() == 1) {
-            assertThat(amlScenarioManagerPage.getForTheDataLabel()).isEqualTo(label);
-        } else {
-            assertThat(amlScenarioManagerPage.getHoveredForTheDataLabel()).isEqualTo(label);
-        }
+        assertThat(amlScenarioManagerPage.getHoveredForTheDataLabel()).isEqualTo(label);
     }
 
     @Then("^I assert that I can see \"(.*)\" in scenario applies to data labels on AML Sa Scenario Manager screen$")
@@ -1686,8 +1727,8 @@ public class StepDefs {
         myActiveAlertsPage.fillSearchMyAlertsFields(simpleSupport.getMyAlerts());
     }
 
-    @When("^I click on the first not locked alert from the search results list on the My Alerts screen$")
-    public void iClickOnTheFirstNotLockedAlertFromTheSearchResultsListOnTheMyAlertsScreen() {
+    @When("^I select the first unlocked alert on the My Alerts screen$")
+    public void iSelectTheFirstUnlockedAlertOnTheMyAlertsScreen() {
         myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
         myActiveAlertsPage.checkAlertUnlocked();
     }
@@ -3300,6 +3341,16 @@ public class StepDefs {
         assertThat(alertDetails.getCommonRowsInMatchTable(expected)).containsAllIn(expected);
     }
 
+    @Then("^I assert that following data is in All Matches section on Alert Details screen \"(.*)\"$")
+    public void iAssertThatFollowingDataIsInAllMatchesSectionOnAlertDetailsScreen(String strinifiedJson) {
+        Gson gson = new Gson();
+        Type type = new TypeToken<List<Map<String, String>>>() {}.getType();
+        AlertDetailsWlmSwiftPage alertDetails = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        alertDetails.maximizeSection("all matches section");
+        List<Map<String, String>> expected = gson.fromJson(strinifiedJson, type);
+        assertThat(alertDetails.getCommonRowsInMatchTable(expected)).containsAllIn(expected);
+    }
+
     @When("^I edit previously created match exclusion rule set on Match Exclusion Rules screen:$")
     public void iEditPreviouslyCreatedMatchExclusionRuleSetOnMatchExclusionRulesScreen(DataTable dataTable) {
         matchExclusionRulesPage = MatchExclusionRulesPage.initMatchExclusionRulesPage();
@@ -3323,7 +3374,6 @@ public class StepDefs {
     @When("^I edit rule in match exclusion rule set on Match Exclusion Rules screen:$")
     public void iEditRuleInMatchExclusionRuleSetOnMatchExclusionRulesScreen(DataTable dataTable) throws Exception {
         matchExclusionRulesPage = MatchExclusionRulesPage.initMatchExclusionRulesPage();
-        matchExclusionRulesPage.selectRuleSetByName(ScenarioDataContainer.getInstance().getValue(meRuleSetName));
         simpleSupport = new SimpleSupport();
         simpleSupport.setMatchExclusionRule(dataTable.asMaps(String.class, String.class));
         matchExclusionRulesPage.editRule(simpleSupport.getMatchExclusionRule());
@@ -3448,20 +3498,6 @@ public class StepDefs {
     public void iAssertThatCurrentlyDisplayedViewEqualsOnAllAlertsScreen(String viewName) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         assertThat(allAlertsPage.getActualViewName()).isEqualTo("View: " + viewName);
-    }
-
-    @Then("^I assert that there are only \"(.*)\" alerts with \"(.*)\" Detection Check displayed in Matching Alerts "
-            + "section on All Alerts screen$")
-    public void iAssertThatThereAreOnlyAlertsWithDetectionCheckDisplayedInMatchingAlertsSectionOnAllAlertsScreen(
-            String status, String check) {
-        allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.setAllMatchingAlertsDetectionChecksAndStatuses();
-        for (String foundCheck : allAlertsPage.getAllMatchingAlertsDetectionChecks()) {
-            assertThat(foundCheck.toLowerCase()).contains(check.toLowerCase());
-        }
-        for (String foundStatus : allAlertsPage.getAllMatchingAlertsStatuses()) {
-            assertThat(foundStatus.toLowerCase()).contains(status.toLowerCase());
-        }
     }
 
     @Then("^I assert that there is at least one alert with \"(.*)\" Detection Check displayed in Matching Alerts "
@@ -3872,6 +3908,7 @@ public class StepDefs {
     @When("^I select first matched customer and save its name on EIM Search Subjects screen$")
     public void iSelectFirstMatchedCustomerAndSaveItsNameOnEimSearchSubjectsScreen() {
         eimSearchSubjectsPage = EimSearchSubjectsPage.initEimSearchSubjectsPage();
+        eimSearchSubjectsPage.saveFirstMatchedCustomerName();
         eimSearchSubjectsPage.selectFirstMatchedCustomer();
     }
 
@@ -4296,8 +4333,8 @@ public class StepDefs {
 
     @When("^I perform \"(.*)\" key action on Cancelled Payment List Entry screen$")
     public void iPerformKeyActionOnCancelledPaymentListEntryScreen(String actionButton) {
-        cancelledPaymentListEntry = CancelledPaymentListEntry.initCancelledPaymentListEntry();
-        cancelledPaymentListEntry.perfomAction(actionButton);
+        cancelledPaymentListEntryPage = CancelledPaymentListEntryPage.initCancelledPaymentListEntryPage();
+        cancelledPaymentListEntryPage.perfomAction(actionButton);
     }
 
     @When("^I select Request Adding to CPL action and Click Save on EIM Action Comment screen$")
@@ -4322,8 +4359,8 @@ public class StepDefs {
 
     @When("^I assert that comment \"(.*)\" from a requestor is present on Cancelled Payment List Entry screen$")
     public void iAssertThatCommentFromARequestorIsPresentOnCancelledPaymentListEntryScreen(String comment) {
-        cancelledPaymentListEntry = CancelledPaymentListEntry.initCancelledPaymentListEntry();
-        assertThat(cancelledPaymentListEntry.getComment()).isEqualTo(comment);
+        cancelledPaymentListEntryPage = CancelledPaymentListEntryPage.initCancelledPaymentListEntryPage();
+        assertThat(cancelledPaymentListEntryPage.getComment()).isEqualTo(comment);
     }
 
     @Then("^I assert that \"(.*)\" section is not present on Alert Details screen$")
@@ -4374,18 +4411,30 @@ public class StepDefs {
     @Then("^I assert that original message is correctly mapped on Cancelled Payment List Entry screen$")
     public void iAssertThatOriginalMessageIsCorrectlyMappedOnCancelledPaymentListEntryScreen(DataTable dataTable) {
         Map<String, String> expected = dataTable.asMap(String.class, String.class);
-        cancelledPaymentListEntry = CancelledPaymentListEntry.initCancelledPaymentListEntry();
-        Map<String, String> actual = cancelledPaymentListEntry
+        cancelledPaymentListEntryPage = CancelledPaymentListEntryPage.initCancelledPaymentListEntryPage();
+        Map<String, String> actual = cancelledPaymentListEntryPage
                 .getCancelledPaymentListEntryInfoMappedMessageWithoutAtIdAndValidToDate();
         assertThat(actual).containsExactlyEntriesIn(expected);
+    }
+
+    @Then("^I assert that original message contains expected entries on Cancelled Payment List Entry screen$")
+    public void iAssertThatOriginalMessageContainsExpectedEntriesOnCancelledPaymentListEntryScreen(
+            DataTable dataTable) {
+        Map<String, String> expected = dataTable.asMap(String.class, String.class);
+        cancelledPaymentListEntryPage = CancelledPaymentListEntryPage.initCancelledPaymentListEntryPage();
+        Map<String, String> actual = cancelledPaymentListEntryPage
+                .getCancelledPaymentListEntryInfoMappedMessageWithoutAtIdAndValidToDate();
+        for (Map.Entry<String, String> entry : expected.entrySet()) {
+            assertThat(actual).containsEntry(entry.getKey(), entry.getValue());
+        }
     }
 
     @Then("^I assert that 'AT_ID' value equals already stored ID on Cancelled Payment List Entry screen$")
     public void iAssertThatAtIdValueEqualsAlreadyStoredIdOnCancelledPaymentListEntryScreen()
             throws Exception {
-        cancelledPaymentListEntry = CancelledPaymentListEntry.initCancelledPaymentListEntry();
-        assertThat(cancelledPaymentListEntry.getValueFromFieldFromCplEntryInfoSection("AT_ID"))
-                .isEqualTo(cancelledPaymentListEntry.scenarioDataContainer.getValue(requestId));
+        cancelledPaymentListEntryPage = CancelledPaymentListEntryPage.initCancelledPaymentListEntryPage();
+        assertThat(cancelledPaymentListEntryPage.getValueFromFieldFromCplEntryInfoSection("AT_ID"))
+                .isEqualTo(cancelledPaymentListEntryPage.scenarioDataContainer.getValue(requestId));
     }
 
     @Then("^I assert that I can't see following values in data source dropdown on My Alerts screen:$")
@@ -4498,10 +4547,16 @@ public class StepDefs {
             DataTable dataTable) {
         alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
         Map<String, String> actualHighlightedMatches = alertDetailsWlmSepaPage.getHighlightedParsedFieldsAsMap();
-        Map<String, String> expectedFieldsAsMap = Arrays.stream(dataTable.asList(String.class).get(0).split(","))
+        Map<String, String> expectedFieldsAsMap = Arrays.stream(dataTable.asList(String.class).get(0)
+                .split(",(?=\\w+=)"))
                 .map(s -> s.split("=", 2))
                 .collect(Collectors.toMap(s -> s[0], s -> s[1]));
-        assertThat(actualHighlightedMatches).containsExactlyEntriesIn(expectedFieldsAsMap);
+        SoftAssert sa = new SoftAssert();
+        for (String key : expectedFieldsAsMap.keySet()) {
+            sa.assertEquals(actualHighlightedMatches.get(key), expectedFieldsAsMap.get(key),
+                    String.format("Comparing key: [%s] ", key));
+        }
+        sa.assertAll();
     }
 
     @When("^I open \"(.*)\" tab on Alert Details screen$")
@@ -4953,10 +5008,10 @@ public class StepDefs {
     @Then("^I assert that 'VALID_TO_DATE' value equals today's date plus \"(.*)\" days on Cancelled Payment List Entry "
             + "screen$")
     public void iAssertThatValidToDateValueEqualsTodaysDatePlusDaysOnCancelledPaymentListEntryScreen(int days) {
-        cancelledPaymentListEntry = CancelledPaymentListEntry.initCancelledPaymentListEntry();
+        cancelledPaymentListEntryPage = CancelledPaymentListEntryPage.initCancelledPaymentListEntryPage();
         SimpleSupport simpleSupport = new SimpleSupport();
-        assertThat(cancelledPaymentListEntry.getValueFromFieldFromCplEntryInfoSection("VALID_TO_DATE"))
-                .isEqualTo(simpleSupport.getDateString(simpleSupport.dateTodayAfterDays(days + 1)));
+        assertThat(cancelledPaymentListEntryPage.getValueFromFieldFromCplEntryInfoSection("VALID_TO_DATE"))
+                .isEqualTo(simpleSupport.getDateString(simpleSupport.dateTodayAfterDays(days)));
     }
 
     @Then("^I assert that 'Parsed Fields' section is displayed by default on WLM SEPA Alert Details screen$")
@@ -5076,7 +5131,14 @@ public class StepDefs {
     public void iEnterFollowingValuesToDatasourceFieldsOnSingleLookupScreen(DataTable dataTable) {
         singleLookupPage = SingleLookupPage.initSingleLookupPage();
         Map<String, String> map = dataTable.asMap(String.class, String.class);
-        singleLookupPage.enterValuesToDatasourceFields(map);
+        singleLookupPage.enterValuesToDataSourceFields(map);
+    }
+
+    @When("^I enter following values to datasource fields on Single Lookup screen: \"(.*)\"$")
+    public void iEnterFollowingValuesToDatasourceFieldsOnSingleLookupScreen(String sMap) {
+        singleLookupPage = SingleLookupPage.initSingleLookupPage();
+        Map<String, String> fieldsValues = Splitter.on(",").withKeyValueSeparator(":").split(sMap);
+        singleLookupPage.enterValuesToDataSourceFields(fieldsValues);
     }
 
     @When("^I open generated alert on Single Lookup screen$")
@@ -5144,14 +5206,14 @@ public class StepDefs {
 
     @When("^I clear value of \"(.*)\" field on Cancelled Payment List Entry screen$")
     public void iClearValueOfFieldOnCancelledPaymentListEntryScreen(String fieldCaption) {
-        cancelledPaymentListEntry = CancelledPaymentListEntry.initCancelledPaymentListEntry();
-        cancelledPaymentListEntry.clearField(fieldCaption);
+        cancelledPaymentListEntryPage = CancelledPaymentListEntryPage.initCancelledPaymentListEntryPage();
+        cancelledPaymentListEntryPage.clearField(fieldCaption);
     }
 
     @Then("^I assert that \"(.*)\" field is empty on Cancelled Payment List Entry screen$")
     public void iAssertThatFieldIsEmptyOnCancelledPaymentListEntryScreen(String fieldCaption) {
-        cancelledPaymentListEntry = CancelledPaymentListEntry.initCancelledPaymentListEntry();
-        assertThat(cancelledPaymentListEntry.getValueFromFieldFromCplEntryInfoSection(fieldCaption)).isEmpty();
+        cancelledPaymentListEntryPage = CancelledPaymentListEntryPage.initCancelledPaymentListEntryPage();
+        assertThat(cancelledPaymentListEntryPage.getValueFromFieldFromCplEntryInfoSection(fieldCaption)).isEmpty();
     }
 
     @When("^I provide and submit a search criteria on the All Historical AML Alerts screen:$")
@@ -5164,29 +5226,22 @@ public class StepDefs {
         allHistoricalAmlAlertsPage.clickOnSearch();
     }
 
-    @When("^I open the first alert from the search results list on the All Historical AML Alerts screen$")
-    public void iOpenTheFirstAlertFromTheSearchResultsListOnTheAllHistoricalAmlAlertsScreen() {
+    @When("^I click on the first \"(.*)\" value in the alerts table on the All Historical AML Alerts screen$")
+    public void iClickOnTheFirstValueInTheAlertsTableOnTheAllHistoricalAmlAlertsScreen(String value) {
         allHistoricalAmlAlertsPage = AllHistoricalAmlAlertsPage.initAllHistoricalAmlAlertsPage();
-        allHistoricalAmlAlertsPage.clickOnAlertIdInFirstRow();
-    }
-
-    @When("^I open a case linked to the first alert from the search results list"
-            + " on the All Historical AML Alerts screen$")
-    public void iOpenACaseLinkedToTheFirstAlertFromTheSearchResultsListOnTheAllHistoricalAmlAlertsScreen() {
-        allHistoricalAmlAlertsPage = AllHistoricalAmlAlertsPage.initAllHistoricalAmlAlertsPage();
-        allHistoricalAmlAlertsPage.clickOnCaseNameInFirstRow();
+        allHistoricalAmlAlertsPage.clickOnFirstValueInAlertsTable(value);
     }
 
     @When("^I go to the \"(.*)\" screen from the Historical AML Alert Details screen$")
     public void iGoToTheScreenFromTheHistoricalAmlAlertDetailsScreen(String buttonName) {
         historicalAmlAlertDetailsPage = HistoricalAmlAlertDetailsPage.initHistoricalAmlAlertDetailsPage();
-        historicalAmlAlertDetailsPage.goToScreenFromAssembleAndViewAlertInformationSection(buttonName);
+        historicalAmlAlertDetailsPage.clickOnButtonInAssembleAndViewAlertInformationSection(buttonName);
     }
 
     @When("^I go to the \"(.*)\" screen from the Historical AML Case Details screen$")
     public void iGoToTheScreenFromTheHistoricalAmlCaseDetailsScreen(String buttonName) {
         historicalAmlCaseDetailsPage = HistoricalAmlCaseDetailsPage.initHistoricalAmlCaseDetailsPage();
-        historicalAmlCaseDetailsPage.goToScreenFromAssembleAndViewCaseInformationSection(buttonName);
+        historicalAmlCaseDetailsPage.clickOnButtonInAssembleAndViewCaseInformationSection(buttonName);
     }
 
     @When("^I open the \"(.*)\" tab on the Historical AML Alert Entities screen$")
@@ -5207,7 +5262,7 @@ public class StepDefs {
             DataTable dataTable) {
         List<String> columns = dataTable.asList(String.class);
         historicalAmlAlertEntitiesPage = HistoricalAmlAlertEntitiesPage.initHistoricalAmlAlertEntitiesPage();
-        assertThat(historicalAmlAlertEntitiesPage.getColumnNamesFromAlertsTable()).containsExactlyElementsIn(columns);
+        assertThat(historicalAmlAlertEntitiesPage.getColumnNamesFromResultsTable()).containsExactlyElementsIn(columns);
     }
 
     @Then("^I assert that only the following columns are present in the alerts table"
@@ -5216,7 +5271,157 @@ public class StepDefs {
             DataTable dataTable) {
         List<String> columns = dataTable.asList(String.class);
         historicalAmlCaseEntitiesPage = HistoricalAmlCaseEntitiesPage.initHistoricalAmlCaseEntitiesPage();
-        assertThat(historicalAmlCaseEntitiesPage.getColumnNamesFromAlertsTable()).containsExactlyElementsIn(columns);
+        assertThat(historicalAmlCaseEntitiesPage.getColumnNamesFromResultsTable()).containsExactlyElementsIn(columns);
+    }
+
+    @When("^I open the \"(.*)\" tab on the Historical AML Alert Subjects screen$")
+    public void iOpenTheTabOnTheHistoricalAmlAlertSubjectsScreen(String tabName) {
+        historicalAmlAlertSubjectsPage = HistoricalAmlAlertSubjectsPage.initHistoricalAmlAlertSubjectsPage();
+        historicalAmlAlertSubjectsPage.openTab(tabName);
+    }
+
+    @When("^I open the \"(.*)\" tab on the Historical AML Case Subjects screen$")
+    public void iOpenTheTabOnTheHistoricalAmlCaseSubjectsScreen(String tabName) {
+        historicalAmlCaseSubjectsPage = HistoricalAmlCaseSubjectsPage.initHistoricalAmlCaseSubjectsPage();
+        historicalAmlCaseSubjectsPage.openTab(tabName);
+    }
+
+    @When("^I copy the first \"(.*)\" value from the customers table on the Historical AML Alert Subjects screen$")
+    public void iCopyTheFirstValueFromTheCustomersTableOnTheHistoricalAmlAlertSubjectsScreen(String value) {
+        historicalAmlAlertSubjectsPage = HistoricalAmlAlertSubjectsPage.initHistoricalAmlAlertSubjectsPage();
+        historicalAmlAlertSubjectsPage.storeFirstValueFromCustomersTable(value);
+    }
+
+    @When("^I click on the first \"(.*)\" value in the customers table on the Historical AML Alert Subjects screen$")
+    public void iClickOnTheFirstValueInTheCustomersTableOnTheHistoricalAmlAlertSubjectsScreen(String value) {
+        historicalAmlAlertSubjectsPage = HistoricalAmlAlertSubjectsPage.initHistoricalAmlAlertSubjectsPage();
+        historicalAmlAlertSubjectsPage.clickOnFirstValueInCustomersTable(value);
+    }
+
+    @When("^I copy the first \"(.*)\" value from the customers table on the Historical AML Case Subjects screen$")
+    public void iCopyTheFirstValueFromTheCustomersTableOnTheHistoricalAmlCaseSubjectsScreen(String value) {
+        historicalAmlCaseSubjectsPage = HistoricalAmlCaseSubjectsPage.initHistoricalAmlCaseSubjectsPage();
+        historicalAmlCaseSubjectsPage.storeFirstValueFromCustomersTable(value);
+    }
+
+    @When("^I click on the first \"(.*)\" value in the customers table on the Historical AML Case Subjects screen$")
+    public void iClickOnTheFirstValueInTheCustomersTableOnTheHistoricalAmlCaseSubjectsScreen(String value) {
+        historicalAmlCaseSubjectsPage = HistoricalAmlCaseSubjectsPage.initHistoricalAmlCaseSubjectsPage();
+        historicalAmlCaseSubjectsPage.clickOnFirstValueInCustomersTable(value);
+    }
+
+    @When("^I copy the first \"(.*)\" value from the results table on the Historical AML Alert Entities screen$")
+    public void iCopyTheFirstValueFromTheResultsTableOnTheHistoricalAmlAlertEntitiesScreen(String value) {
+        historicalAmlAlertEntitiesPage = HistoricalAmlAlertEntitiesPage.initHistoricalAmlAlertEntitiesPage();
+        historicalAmlAlertEntitiesPage.storeFirstValueFromResultsTable(value);
+    }
+
+    @When("^I click on the first \"(.*)\" value in the results table on the Historical AML Alert Entities screen$")
+    public void iClickOnTheFirstValueInTheResultsTableOnTheHistoricalAmlAlertEntitiesScreen(String value) {
+        historicalAmlAlertEntitiesPage = HistoricalAmlAlertEntitiesPage.initHistoricalAmlAlertEntitiesPage();
+        historicalAmlAlertEntitiesPage.clickOnFirstValueInResultsTable(value);
+    }
+
+    @When("^I copy the first \"(.*)\" value from the results table on the Historical AML Case Entities screen$")
+    public void iCopyTheFirstValueFromTheResultsTableOnTheHistoricalAmlCaseEntitiesScreen(String value) {
+        historicalAmlCaseEntitiesPage = HistoricalAmlCaseEntitiesPage.initHistoricalAmlCaseEntitiesPage();
+        historicalAmlCaseEntitiesPage.storeFirstValueFromResultsTable(value);
+    }
+
+    @When("^I click on the first \"(.*)\" value in the results table on the Historical AML Case Entities screen$")
+    public void iClickOnTheFirstValueInTheResultsTableOnTheHistoricalAmlCaseEntitiesScreen(String value) {
+        historicalAmlCaseEntitiesPage = HistoricalAmlCaseEntitiesPage.initHistoricalAmlCaseEntitiesPage();
+        historicalAmlCaseEntitiesPage.clickOnFirstValueInResultsTable(value);
+    }
+
+    @When("^I copy the \"(.*)\" value from the Alert Details section on the Historical AML Alert Details screen$")
+    public void iCopyTheValueFromTheAlertDetailsSectionOnTheHistoricalAMLAlertDetailsScreen(String value) {
+        historicalAmlAlertDetailsPage = HistoricalAmlAlertDetailsPage.initHistoricalAmlAlertDetailsPage();
+        historicalAmlAlertDetailsPage.storeValueFromAlertDetailsSection(value);
+    }
+
+    @When("^I click on the \"(.*)\" value in the Alert Details section on the Historical AML Alert Details screen$")
+    public void iClickOnTheValueInTheAlertDetailsSectionOnTheHistoricalAMLAlertDetailsScreen(String value) {
+        historicalAmlAlertDetailsPage = HistoricalAmlAlertDetailsPage.initHistoricalAmlAlertDetailsPage();
+        historicalAmlAlertDetailsPage.clickOnValueInAlertDetailsSection(value);
+    }
+
+    @Then("^I assert that the Historical Personal Customer Summary screen is displayed$")
+    public void iAssertThatTheHistoricalPersonalCustomerSummaryScreenIsDisplayed() {
+        historicalPersonalCustomerSummaryPage = HistoricalPersonalCustomerSummaryPage
+                .initHistoricalPersonalCustomerSummaryPage();
+        assertThat(historicalPersonalCustomerSummaryPage.isPageTitleCorrect()).isTrue();
+        assertThat(historicalPersonalCustomerSummaryPage.isBiographicalSummarySectionPresent()).isTrue();
+    }
+
+    @Then("^I assert that the \"(.*)\" value is correct on the Historical Personal Customer Summary screen$")
+    public void iAssertThatTheValueIsCorrectOnTheHistoricalPersonalCustomerSummaryScreen(String value)
+            throws Exception {
+        historicalPersonalCustomerSummaryPage = HistoricalPersonalCustomerSummaryPage
+                .initHistoricalPersonalCustomerSummaryPage();
+        assertThat(historicalPersonalCustomerSummaryPage.isStoredValueEqualToActualValue(value)).isTrue();
+    }
+
+    @Then("^I assert that the Historical Corporate Customer Summary screen is displayed$")
+    public void iAssertThatTheHistoricalCorporateCustomerSummaryScreenIsDisplayed() {
+        historicalCorporateCustomerSummaryPage = HistoricalCorporateCustomerSummaryPage
+                .initHistoricalCorporateCustomerSummaryPage();
+        assertThat(historicalCorporateCustomerSummaryPage.isPageTitleCorrect()).isTrue();
+        assertThat(historicalCorporateCustomerSummaryPage.isCompanyOverviewSectionPresent()).isTrue();
+    }
+
+    @Then("^I assert that the \"(.*)\" value is correct on the Historical Corporate Customer Summary screen$")
+    public void iAssertThatTheValueIsCorrectOnTheHistoricalCorporateCustomerSummaryScreen(String value)
+            throws Exception {
+        historicalCorporateCustomerSummaryPage = HistoricalCorporateCustomerSummaryPage
+                .initHistoricalCorporateCustomerSummaryPage();
+        assertThat(historicalCorporateCustomerSummaryPage.isStoredValueEqualToActualValue(value)).isTrue();
+    }
+
+    @Then("^I assert that the Historical AML Case Details screen is displayed$")
+    public void iAssertThatTheHistoricalAmlCaseDetailsScreenIsDisplayed() {
+        historicalAmlCaseDetailsPage = HistoricalAmlCaseDetailsPage.initHistoricalAmlCaseDetailsPage();
+        assertThat(historicalAmlCaseDetailsPage.isPageTitleCorrect()).isTrue();
+        assertThat(historicalAmlCaseDetailsPage.isSectionPresent("Case Details")).isTrue();
+    }
+
+    @Then("^I assert that the \"(.*)\" value is correct on the Historical AML Case Details screen$")
+    public void iAssertThatTheValueIsCorrectOnTheHistoricalAmlCaseDetailsScreen(String value) throws Exception {
+        historicalAmlCaseDetailsPage = HistoricalAmlCaseDetailsPage.initHistoricalAmlCaseDetailsPage();
+        assertThat(historicalAmlCaseDetailsPage.isStoredValueEqualToActualValue(value)).isTrue();
+    }
+
+    @Then("^I assert that the Historical AML Alert Details screen is displayed$")
+    public void iAssertThatTheHistoricalAmlAlertDetailsScreenIsDisplayed() {
+        historicalAmlAlertDetailsPage = HistoricalAmlAlertDetailsPage.initHistoricalAmlAlertDetailsPage();
+        assertThat(historicalAmlAlertDetailsPage.isPageTitleCorrect()).isTrue();
+        assertThat(historicalAmlAlertDetailsPage.isSectionPresent("Alert Details")).isTrue();
+    }
+
+    @Then("^I assert that the \"(.*)\" value is correct on the Historical AML Alert Details screen$")
+    public void iAssertThatTheValueIsCorrectOnTheHistoricalAmlAlertDetailsScreen(String value) throws Exception {
+        historicalAmlAlertDetailsPage = HistoricalAmlAlertDetailsPage.initHistoricalAmlAlertDetailsPage();
+        assertThat(historicalAmlAlertDetailsPage.isStoredValueEqualToActualValue(value)).isTrue();
+    }
+
+    @Then("^I assert that the Historical Account Summary screen is displayed$")
+    public void iAssertThatTheHistoricalAccountSummaryScreenIsDisplayed() {
+        historicalAccountSummaryPage = HistoricalAccountSummaryPage.initHistoricalAccountSummaryPage();
+        assertThat(historicalAccountSummaryPage.isPageTitleCorrect()).isTrue();
+        assertThat(historicalAccountSummaryPage.isHistoricalAccountSummarySectionPresent()).isTrue();
+    }
+
+    @Then("^I assert that the \"(.*)\" value is correct on the Historical Account Summary screen$")
+    public void iAssertThatTheValueIsCorrectOnTheHistoricalAccountSummaryScreen(String value) throws Exception {
+        historicalAccountSummaryPage = HistoricalAccountSummaryPage.initHistoricalAccountSummaryPage();
+        assertThat(historicalAccountSummaryPage.isStoredValueEqualToActualValue(value)).isTrue();
+    }
+
+    @Then("^I assert that the \"(.*)\" value is present in the results table"
+            + " on the Historical AML Case Entities screen$")
+    public void iAssertThatTheValueIsPresentInTheResultsTableOnTheHistoricalAmlCaseEntitiesScreen(String value) {
+        historicalAmlCaseEntitiesPage = HistoricalAmlCaseEntitiesPage.initHistoricalAmlCaseEntitiesPage();
+        assertThat(historicalAmlCaseEntitiesPage.isValuePresentInResultsTable(value)).isTrue();
     }
 
     @When("^I provide following criteria on Report Builder screen:$")
@@ -5342,5 +5547,363 @@ public class StepDefs {
                     String.format("There is no '%s' in header", rb.getSeries()));
         }
         sa.assertAll();
+    }
+
+    @Given("^There is an alert with \"(.*)\" status present in the database$")
+    public void thereIsAnAlertWithStatusPresentInTheDatabase(String status) throws SQLException {
+        assertThat(Queries.isAlertWithGivenStatusPresent(status)).isTrue();
+    }
+
+    @Then("^I assert that there are only \"(.*)\" alerts in Matching Alerts section on All Alerts screen$")
+    public void iAssertThatThereAreOnlyAlertsInMatchingAlertsSectionOnAllAlertsScreen(String status) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        Utils utils = new Utils();
+        utils.sortByColumnInOrder("Status", "DESC");
+        allAlertsPage.getAllMatchingAlertsStatuses().forEach(row -> assertThat(row).contains(status));
+        utils.sortByColumnInOrder("Status", "ASC");
+        allAlertsPage.getAllMatchingAlertsStatuses().forEach(row -> assertThat(row).contains(status));
+    }
+
+    @Then("^I assert that there are only alerts with \"(.*)\" check reason in Matching Alerts section"
+            + " on All Alerts screen$")
+    public void iAssertThatThereAreOnlyAlertsWithCheckReasonInMatchingAlertsSectionOnAllAlertsScreen(String reason) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        Utils utils = new Utils();
+        utils.sortByColumnInOrder("Check Reason", "DESC");
+        allAlertsPage.getAllMatchingAlertsCheckReasons().forEach(row -> assertThat(row).contains(reason));
+        utils.sortByColumnInOrder("Check Reason", "ASC");
+        allAlertsPage.getAllMatchingAlertsCheckReasons().forEach(row -> assertThat(row).contains(reason));
+    }
+
+    @Then("^I assert that Outcome dropdown contains following options on WLM SEPA Alert Details screen:$")
+    public void iAssertThatOutcomeDropdownContainsFollowingOptionsOnWlmSepaAlertDetailsScreen(DataTable dataTable) {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        List<String> expectedOptions = dataTable.asList(String.class);
+        for (String expectedOption : expectedOptions) {
+            assertThat(alertDetailsWlmSepaPage.getListOfOutcomeDropdownOptions())
+                    .contains(expectedOption);
+        }
+    }
+
+    @Then("^I assert that Key Actions section contains only following key actions on Alert Details screen:$")
+    public void iAssertThatKeyActionsSectionContainsOnlyFollowingKeyActionsOnAlertDetailsScreen(DataTable dataTable) {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        assertThat(alertDetailsWlmSepaPage.getListOfPrimaryKeyActions())
+                .containsExactly(dataTable.asList(String.class));
+    }
+
+    @Then("^I assert that Outcome dropdown does not contain following options on WLM SEPA Alert Details screen:$")
+    public void iAssertThatOutcomeDropdownDoesNotContainFollowingOptionsOnWlmSepaAlertDetailsScreen(
+            DataTable dataTable) {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        List<String> unexpectedOptions = dataTable.asList(String.class);
+        assertThat(alertDetailsWlmSepaPage.getListOfOutcomeDropdownOptions()).containsNoneIn(unexpectedOptions);
+    }
+
+    @Then("^I assert that \"(No|Yes)\" option is checked on Single Lookup screen$")
+    public void iAssertThatOptionIsCheckedOnSingleLookupScreen(String option) {
+        singleLookupPage = SingleLookupPage.initSingleLookupPage();
+        if (option.equals("Yes")) {
+            assertThat(singleLookupPage.isStoreAlertTurnedOn()).isTrue();
+        } else {
+            assertThat(singleLookupPage.isStoreAlertTurnedOn()).isFalse();
+        }
+    }
+
+    @Then("^I assert that checks where alerts are generated are displayed at the top on Single Lookup screen$")
+    public void iAssertThatChecksWhereAlertsAreGeneratedAreDisplayedAtTheTopOnSingleLookupScreen() {
+        singleLookupPage = SingleLookupPage.initSingleLookupPage();
+        List<Integer> indexesOfAlertedChecks = singleLookupPage.getIndexesOfAlertedChecks();
+        assertThat(indexesOfAlertedChecks).isNotEmpty();
+        assertThat(indexesOfAlertedChecks.get(0)).isEqualTo(0);
+        assertThat(indexesOfAlertedChecks).isOrdered();
+    }
+
+    @When("^I delete all cookies from browser$")
+    public void iDeleteAllCookiesFromBrowser() {
+        new Utils().deleteAllCookies();
+    }
+
+    @Then("^I assert that following values are highlighted in content field on Single Lookup screen \"(.*)\"$")
+    public void iAssertThatFollowingValuesAreHighlightedInContentFieldOnSingleLookupScreen(
+            List<String> expectedHighlightedValues) {
+        assertThat(singleLookupPage.getHighlightedValuesFromContentColumn()).containsExactlyElementsIn(
+                expectedHighlightedValues);
+    }
+
+    @Then("^I assert that I see following actions on EIM Audit Log screen:$")
+    public void iAssertThatISeeFollowingActionsOnEimAuditLogScreen(DataTable dataTable) {
+        eimAuditLogSearchPage = EimAuditLogSearchPage.initPage();
+        assertThat(eimAuditLogSearchPage.getActions()).containsAllIn(dataTable.asList(String.class));
+    }
+
+    @When("^I filter the search results on Recorded Match Exclusions:$")
+    public void iFilterTheSearchResultsOnRecordedMatchExclusions(DataTable dataTable) {
+        recordedMatchExclusionsPage = RecordedMatchExclusionsPage.initRecordedMatchExclusionsPage();
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setRecordedMatchExclusionFilter(dataTable.asMaps(String.class, String.class));
+        recordedMatchExclusionsPage.filterSearchResults(simpleSupport.getRecordedMatchExclusionFilter());
+    }
+
+    @Then("^I assert that I see following data on Recorded Match Exclusions screen:$")
+    public void iAssertThatISeeFollowingDataOnRecordedMatchExclusionsScreen(DataTable dataTable) {
+        recordedMatchExclusionsPage = RecordedMatchExclusionsPage.initRecordedMatchExclusionsPage();
+        List<Map<String, String>> expected = dataTable.asMaps(String.class, String.class);
+        assertThat(recordedMatchExclusionsPage.getCommonRecordedMatchExclusionRows(expected)).containsAllIn(expected);
+    }
+
+    @Then("^I assert that \"(.*)\" column contains \"(.*)\" on Recorded Match Exclusions screen$")
+    public void iAssertThatColumnContainsOnRecordedMatchExclusionsScreen(String columnName, String expectedMatch) {
+        recordedMatchExclusionsPage = RecordedMatchExclusionsPage.initRecordedMatchExclusionsPage();
+        List<String> columnValues = recordedMatchExclusionsPage.getValuesFromColumn(columnName);
+        SoftAssert sa = new SoftAssert();
+        for (String actualValue : columnValues) {
+            sa.assertTrue(actualValue.matches(expectedMatch));
+        }
+        sa.assertAll();
+    }
+
+    @Then("^I assert that none of the comments contain \"(.*)\" on WLM SEPA RT Alert Details screen$")
+    public void iAssertThatNoneOfTheCommentsContainOnWlmSepaRtAlertDetailsScreen(String comment) {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        assertThat(alertDetailsWlmSepaPage.getCommentsFromAuditLogEntries()).doesNotContain(comment);
+    }
+
+    @Then("^I assert that I see the \"(.*)\" button in the Matching Alerts section on the All Alerts screen$")
+    public void iAssertThatISeeTheButtonInTheMatchingAlertsSectionOnTheAllAlertsScreen(String actionButton) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.checkIfElementIsPresentInMatchingAlertsSection(actionButton)).isTrue();
+    }
+
+    @Then("^I assert that I see the \"(.*)\" button in the My Alerts section on the My Alerts screen$")
+    public void iAssertThatISeeTheButtonInTheMyAlertsSectionOnTheMyAlertsScreen(String actionButton) {
+        myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
+        assertThat(myActiveAlertsPage.checkIfElementIsPresent(actionButton)).isTrue();
+    }
+
+    @Then("^I assert that following fields are visible in order on Parsed Fields section "
+            + "on WLM SEPA Alert Details screen: \"(.*)\"$")
+    public void iAssertThatFollowingFieldsAreVisibleInOrderOnParsedFieldsSectionOnWlmSepaAlertDetailsScreen(
+            List<String> expectedParsedFields) {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        List<String> actual = alertDetailsWlmSepaPage.getListOfParsedFieldKeys();
+        assertThat(actual).containsExactlyElementsIn(expectedParsedFields).inOrder();
+    }
+
+    @Then("^I assert that I can see \"(.*)\" in for the data labels on Aml Sa Scenario Manager screen$")
+    public void iAssertThatICanSeeInForTheDataLabelsOnAmlSaScenarioManagerScreen(String dataLabelCondition) {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        assertThat(amlScenarioManagerPage.getForTheDataLabel()).isEqualTo(dataLabelCondition);
+    }
+
+    @When("^I perform the Rebuild Indexes action on the Text Normalization Rule Sets screen$")
+    public void iPerformTheRebuildIndexesActionOnTheTextNormalizationRuleSetsScreen() {
+        textNormalizationRuleSetsPage = TextNormalizationRuleSetsPage.initTextNormalizationRuleSetsPage();
+        textNormalizationRuleSetsPage.clickButton("Rebuild Indexes");
+        textNormalizationRuleSetsPage.clickButton("Rebuild");
+    }
+
+    @Then("^I assert that I see the \"(.*)\" action button on the Text Normalization Rule Sets screen$")
+    public void iAssertThatISeeTheActionButtonOnTheTextNormalizationRuleSetsScreen(String actionButton) {
+        textNormalizationRuleSetsPage = TextNormalizationRuleSetsPage.initTextNormalizationRuleSetsPage();
+        assertThat(textNormalizationRuleSetsPage.isButtonVisible(actionButton)).isTrue();
+    }
+
+    @Then("^I assert that I can't see link with text \"(.*)\"$")
+    public void iAssertThatICantSeeLinkWithText(String linkText) {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        assertThat(commonNetRevealPage.isLinkVisible(linkText)).isFalse();
+    }
+
+    @Then("^I assert that amount value in Original SWIFT Message section is equal to \"(.*)\" on Cancelled "
+            + "Payment List Entry screen$")
+    public void iAssertThatAmountValueInOriginalSwiftMessageSectionIsEqualToOnCancelledPaymentListEntryScreen(
+            String value) {
+        cancelledPaymentListEntryPage = CancelledPaymentListEntryPage.initCancelledPaymentListEntryPage();
+        assertThat(cancelledPaymentListEntryPage.getAmountFromOriginalMessageSection()).isEqualTo(value);
+    }
+
+    @When("^I open first customer from search results list on EIM Search Subjects screen$")
+    public void iOpenFirstCustomerFromSearchResultsListOnEimSearchSubjectsScreen() {
+        eimSearchSubjectsPage = EimSearchSubjectsPage.initEimSearchSubjectsPage();
+        eimSearchSubjectsPage.selectFirstMatchedCustomer();
+    }
+
+    @When("^I open the \"(.*)\" tab on the Associated Party Details screen$")
+    public void iOpenTheTabOnTheAssociatedPartyDetailsScreen(String tabName) {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.openTab(tabName);
+    }
+
+    @When("^I switch the CDD view to: \"(.*)\" on the Associated Party Details screen$")
+    public void iSwitchTheCddViewToOnTheAssociatedPartyDetailsScreen(String viewName) {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.switchCddView(viewName);
+    }
+
+    @Then("^I assert that only the following columns are present in the Historical AML Alerts table"
+            + " on the AML Alert Details screen:$")
+    public void iAssertThatOnlyTheFollowingColumnsArePresentInTheHistoricalAmlAlertsTableOnTheAmlAlertDetailsScreen(
+            DataTable dataTable) {
+        List<String> columns = dataTable.asList(String.class);
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        assertThat(alertDetailsPage.getColumnNamesFromHistoricalAmlAlertsTable()).containsExactlyElementsIn(columns);
+    }
+
+    @When("^I copy the first \"(.*)\" value from the Historical AML Alerts table on the AML Alert Details screen$")
+    public void iCopyTheFirstValueFromTheHistoricalAmlAlertsTableOnTheAmlAlertDetailsScreen(String value) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        alertDetailsPage.storeFirstValueFromHistoricalAmlAlertsTable(value);
+    }
+
+    @When("^I click on the first \"(.*)\" value in the Historical AML Alerts table on the AML Alert Details screen$")
+    public void iClickOnTheFirstValueInTheHistoricalAmlAlertsTableOnTheAmlAlertDetailsScreen(String value) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        alertDetailsPage.clickOnFirstValueInHistoricalAmlAlertsTable(value);
+    }
+
+    @Then("^I assert that correct alert values are present in the Historical AML Alerts table"
+            + " on the AML Alert Details screen:$")
+    public void iAssertThatCorrectAlertValuesArePresentInTheHistoricalAmlAlertsTableOnTheAmlAlertDetailsScreen(
+            DataTable dataTable) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        List<Map<String, String>> expected = dataTable.asMaps(String.class, String.class);
+        assertThat(alertDetailsPage.getCommonRowsFromHistoricalAmlAlertsTable(expected)).containsAllIn(expected);
+    }
+
+    @When("^I provide and submit a search criteria on the Transactions screen:$")
+    public void iProvideAndSubmitASearchCriteriaOnTheTransactionsScreen(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setTransactions(list);
+        transactionsPage = TransactionsPage.initTransactionsPage();
+        transactionsPage.fillInSearchFields(simpleSupport.getTransactions());
+        transactionsPage.clickOnSearch();
+    }
+
+    @When("^I click on the first \"(.*)\" value in the transactions table on the Transactions screen$")
+    public void iClickOnTheFirstValueInTheTransactionsTableOnTheTransactionsScreen(String value) {
+        transactionsPage = TransactionsPage.initTransactionsPage();
+        transactionsPage.clickOnFirstValueInTransactionsTable(value);
+    }
+
+    @When("^I open the \"(.*)\" tab on the Transaction Details screen$")
+    public void iOpenTheTabOnTheTransactionDetailsScreen(String tabName) {
+        transactionDetailsPage = TransactionDetailsPage.initTransactionDetailsPage();
+        transactionDetailsPage.openTab(tabName);
+    }
+
+    @Then("^I assert that the \"(.*)\" action is unavailable on the Transaction Details screen$")
+    public void iAssertThatTheActionIsUnavailableOnTheTransactionDetailsScreen(String actionName) {
+        transactionDetailsPage = TransactionDetailsPage.initTransactionDetailsPage();
+        assertThat(transactionDetailsPage.isActionAvailable(actionName)).isFalse();
+    }
+
+    @When("^I click on the \"(.*)\" action button on the My Tasks Daily View screen$")
+    public void iClickOnTheActionButtonOnTheMyTasksDailyViewScreen(String actionName) {
+        myTasksDailyViewPage = MyTasksDailyViewPage.initMyTasksDailyViewPage();
+        myTasksDailyViewPage.clickOnActionButton(actionName);
+    }
+
+    @When("^I click on the \"(.*)\" action button in the \"(.*)\" section on the My Tasks Weekly View screen$")
+    public void iClickOnTheActionButtonInTheSectionOnTheMyTasksWeeklyViewScreen(String actionName, String sectionName) {
+        myTasksWeeklyViewPage = MyTasksWeeklyViewPage.initMyTasksWeeklyViewPage();
+        myTasksWeeklyViewPage.clickOnActionButtonInSection(actionName, sectionName);
+    }
+
+    @When("^I click on the \"(.*)\" action button on the My Tasks Overdue screen$")
+    public void iClickOnTheActionButtonOnTheMyTasksOverdueScreen(String actionName) {
+        myTasksOverduePage = MyTasksOverduePage.initMyTasksOverduePage();
+        myTasksOverduePage.clickOnActionButton(actionName);
+    }
+
+    @When("^I click on the \"(.*)\" action button on the My Delegated Tasks Daily View screen$")
+    public void iClickOnTheActionButtonOnTheMyDelegatedTasksDailyViewScreen(String actionName) {
+        myDelegatedTasksDailyViewPage = MyDelegatedTasksDailyViewPage.initMyDelegatedTasksDailyViewPage();
+        myDelegatedTasksDailyViewPage.clickOnActionButton(actionName);
+    }
+
+    @When("^I click on the \"(.*)\" action button in the \"(.*)\" section"
+            + " on the My Delegated Tasks Weekly View screen$")
+    public void iClickOnTheActionButtonInTheSectionOnTheMyDelegatedTasksWeeklyViewScreen(
+            String actionName, String sectionName) {
+        myDelegatedTasksWeeklyViewPage = MyDelegatedTasksWeeklyViewPage.initMyDelegatedTasksWeeklyViewPage();
+        myDelegatedTasksWeeklyViewPage.clickOnActionButtonInSection(actionName, sectionName);
+    }
+
+    @When("^I click on the \"(.*)\" action button on the My Delegated Tasks Overdue screen$")
+    public void iClickOnTheActionButtonOnTheMyDelegatedTasksOverdueScreen(String actionName) {
+        myDelegatedTasksOverduePage = MyDelegatedTasksOverduePage.initMyDelegatedTasksOverduePage();
+        myDelegatedTasksOverduePage.clickOnActionButton(actionName);
+    }
+
+    @When("^I search for a user with name: \"(.*)\" on the Delegate Task To screen$")
+    public void iSearchForAUserWithNameOnTheDelegateTaskToScreen(String userName) {
+        delegateTaskToPage = DelegateTaskToPage.initDelegateTaskToPage();
+        delegateTaskToPage.searchByUserName(userName);
+    }
+
+    @When("^I select the first user in the Matching Users section on the Delegate Task To screen$")
+    public void iSelectTheFirstUserInTheMatchingUsersSectionOnTheDelegateTaskToScreen() {
+        delegateTaskToPage = DelegateTaskToPage.initDelegateTaskToPage();
+        delegateTaskToPage.selectFirstMatchedUser();
+    }
+
+    @Then("^I assert that Rebuild Indexes button is present on DowJones PFA screen$")
+    public void iAssertThatRebuildIndexesButtonIsPresentOnDowJonesPfaScreen() {
+        dowJonesPFAPage = DowJonesPFAPage.initDowJonesPFAPage();
+        assertThat(dowJonesPFAPage.isRebuildIndexesButtonPresent()).isTrue();
+    }
+
+    @Then("^I assert that Rebuild Indexes button is present on Standard Lists screen$")
+    public void iAssertThatRebuildIndexesButtonIsPresentOnStandardListsScreen() {
+        standardListsPage = StandardListsPage.initStandardListsPage();
+        assertThat(standardListsPage.isRebuildIndexesButtonPresent()).isTrue();
+    }
+
+    @When("^I add comment: \"(.*)\" in Action Comment Section with \"(.*)\" action and click Save button "
+            + "on Eim Action Screen$")
+    public void iAddCommentInActionCommentSectionWithActionAndClickSaveButtonOnEimActionScreen(
+            String comment, String saveAction) {
+        eimActionCommentPage = EimActionCommentPage.initEimActionCommentPage();
+        eimActionCommentPage.addCommentWithSaveAction(comment, saveAction);
+    }
+
+    @Then("^I assert that audit log contains following data on Eim Audit Log Search screen:$")
+    public void iAssertThatAuditLogContainsFollowingDataOnEimAuditLogSearchScreen(DataTable dataTable) {
+        eimAuditLogSearchPage = EimAuditLogSearchPage.initPage();
+        List<Map<String, String>> expected = dataTable.asMaps(String.class, String.class);
+        assertThat(eimAuditLogSearchPage.getCommonRowsInAuditLogTable(expected)).containsAllIn(expected);
+    }
+
+    @Then("^I assert that \"(.*)\" column contains \"(.*)\" on \"(.*)\" tab on AML Alerts Details screen$")
+    public void iAssertThatColumnContainsOnTabOnAmlAlertsDetailsScreen(String column, String value, String tab) {
+        alertDetailsAmlPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
+        assertThat(alertDetailsAmlPage.getValuesFromColumnOnTab(column, tab)).contains(value);
+    }
+
+    @When("^I open \"(.*)\" tab without maximizing section on Alert Details screen$")
+    public void iOpenTabWithoutMaximizingSectionOnAlertDetailsScreen(String tab) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        alertDetailsPage.openTabWithoutMaximizing(tab);
+    }
+
+    @Then("^I assert that there are no subscribed queues on the Manage Subscribers screen$")
+    public void iAssertThatThereAreNoSubscribedQueuesOnTheManageSubscribersScreen() {
+        manageSubscribersPage = ManageSubscribersPage.initManageSubscribersPage();
+        assertThat(manageSubscribersPage.isSubscribedQueuesSectionEmpty()).isTrue();
+    }
+
+    @Then("^I assert that there are no candidate queues on the Manage Subscribers screen$")
+    public void iAssertThatThereAreNoCandidateQueuesOnTheManageSubscribersScreen() {
+        manageSubscribersPage = ManageSubscribersPage.initManageSubscribersPage();
+        assertThat(manageSubscribersPage.isCandidateQueuesSectionEmpty()).isTrue();
+    }
+
+    @Then("^I assert that the \"(.*)\" user is present on the Approver list"
+            + " on the EIM: Submit Disclosure for Approval screen$")
+    public void iAssertThatTheUserIsPresentOnTheApproverListOnTheEimSubmitDisclosureForApprovalScreen(String userName) {
+        eimSubmitDisclosureForApprovalPage = EimSubmitDisclosureForApprovalPage.initPage();
+        assertThat(eimSubmitDisclosureForApprovalPage.getUsersFromApproverDropdown()).contains(userName);
     }
 }

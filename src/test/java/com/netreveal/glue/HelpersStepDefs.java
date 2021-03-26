@@ -8,7 +8,9 @@ import com.netreveal.pages.menuItems.administration.LockManagerPage;
 import com.netreveal.pages.menuItems.administration.ManageSubscribersPage;
 import com.netreveal.pages.menuItems.administration.UserListPage;
 import com.netreveal.pages.menuItems.myWork.CreateCasePage;
+import com.netreveal.pages.menuItems.watchlistManager.MatchExclusionRulesPage;
 import com.netreveal.pages.userPages.UserDetailsPage;
+import com.netreveal.support.QueriesForDataCreation;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.netreveal.support.Waits;
@@ -24,31 +26,33 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.sql.SQLException;
 import java.util.List;
 
 import static com.google.common.truth.Truth.assertThat;
 
 public class HelpersStepDefs extends BasePage<HelpersStepDefs> {
+    public Utils utils = new Utils();
     StepDefs stepDefs = new StepDefs();
     GenericStepDefs genericStepDefs = new GenericStepDefs();
     Waits waits = new Waits();
     private CaseDetailsPage caseDetailsPage;
-    private CreateCasePage createCasePage;
     private CommonNetRevealPage commonNetRevealPage;
+    private CreateCasePage createCasePage;
     private CreateUserPage createUserPage;
     private DisclosureNarrativePage disclosureNarrativePage;
     private EimApproveDisclosurePage eimApproveDisclosurePage;
     private EimDeclineDisclosurePage eimDeclineDisclosurePage;
     private HomePage homePage;
-    private LoginPage loginPage;
     private LockManagerPage lockManagerPage;
-    private ManageSubscribersPage manageSubscribersPage;
+    private LoginPage loginPage;
     private MainMenuPage mainMenuPage;
+    private ManageSubscribersPage manageSubscribersPage;
+    private MatchExclusionRulesPage matchExclusionRulesPage;
     private SimpleSupport simpleSupport;
     private TaskDetailsPage taskDetailsPage;
     private UserDetailsPage userDetailsPage;
     private UserListPage userListPage;
-    public Utils utils = new Utils();
 
     @Then("^I create \"(.*)\" cases with disclosure in status new disclosure:$")
     public void iCreateCasesWithDisclosureInStatusNewDisclosure(int casesCount, DataTable dataTable) throws Throwable {
@@ -262,5 +266,30 @@ public class HelpersStepDefs extends BasePage<HelpersStepDefs> {
         loginPage = LoginPage.initLoginPage();
         loginPage = mainMenuPage.clickOnLogout();
         assertThat(loginPage.isUserLoggedOut()).isTrue();
+    }
+
+    @When("^I change alert statuses with at_txn_identifier value like \"(.*)\"$")
+    public void iChangeAlertStatusesWithAtTxnIdentifierValueLike(String value) throws SQLException {
+        QueriesForDataCreation.updateQueriesToChangeAlertStatuses(value);
+    }
+
+    @When("^I open match exclusion rule set with name \"(.*)\" on Match Exclusion Rules screen$")
+    public void iOpenMatchExclusionRuleSetWithNameOnMatchExclusionRulesScreen(String ruleSetName) {
+        matchExclusionRulesPage = MatchExclusionRulesPage.initMatchExclusionRulesPage();
+        matchExclusionRulesPage.selectRuleSetByName(ruleSetName);
+    }
+
+    @When("^I add new rule to selected match exclusion rule set on Match Exclusion Rules screen:$")
+    public void iAddNewRuleToSelectedMatchExclusionRuleSetOnMatchExclusionRulesScreen(DataTable dataTable) {
+        matchExclusionRulesPage = MatchExclusionRulesPage.initMatchExclusionRulesPage();
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setMatchExclusionRule(dataTable.asMaps(String.class, String.class));
+        matchExclusionRulesPage.createNewRule(simpleSupport.getMatchExclusionRule());
+    }
+
+    @When("^I open match exclusion rule with name \"(.*)\" on Match Exclusion Rules screen$")
+    public void iOpenMatchExclusionRuleWithNameOnMatchExclusionRulesScreen(String ruleName) {
+        matchExclusionRulesPage = MatchExclusionRulesPage.initMatchExclusionRulesPage();
+        matchExclusionRulesPage.openRuleWithName(ruleName);
     }
 }

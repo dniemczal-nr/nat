@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@8" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @8
+@NetReveal
 @BasePlat
 @UserCreation
 
@@ -10,7 +11,6 @@ Feature: 8 Create user
     Given I open NetReveal Environment
 
   @8-1
-  @NetReveal
   @P2
   Scenario Outline: 8-1 Create User with <Role> role
     When I log into NetReveal as "admin"
@@ -73,3 +73,35 @@ Feature: 8 Create user
     When I log into application by saved credentials
     Then I am on Main Menu
     And I log out
+
+  @8-3
+  @ignore
+  @P2
+  @Functional
+  @Positive
+  @Permissions
+  @Administration
+  @Authentication
+  @Users
+  @CreateUser
+  Scenario Outline: 8-3 Verify that "<User>" can create a user through the "Create User" menu option
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Administration->Authentication->Create User"
+    And I provide following values on Create User screen:
+      | field            | value        |
+      | Login            | <Login>      |
+      | Password         | <Password>   |
+      | Confirm Password | <Password>   |
+      | First Name       | <First Name> |
+      | Last Name        | <Last Name>  |
+    And I save user details
+    Then I assert that I see "CFG-10058 - Action completed successfully." success message
+    And I assert that the title of the page contains: "Edit User"
+    And I am on Main Menu
+    And I log out
+
+  @EBE000320-3715
+    Examples:
+      | User                         | Login            | Password   | First Name  | Last Name |
+      | WLM User Administrator group | create_user_test | Password1! | create_user | test      |

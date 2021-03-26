@@ -18,16 +18,15 @@ Feature: 39 File Disclosure Screen
   @Functional
   @ignore
   @NetReveal
-  @P2
-  @EBE000320-1218
-  Scenario: 39-1 Verify that it is possible to File Disclousure in status 'Disclosure Approved'
-    When I log into NetReveal as "admin"
+  @P3
+  Scenario Outline: 39-1 Verify that it is possible to File Disclosure in status 'Disclosure Approved'
+    When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Disclosures"
     And I provide and submit a search criteria on EIM Search Disclosures screen:
       | field             | value               |
       | Disclosure Status | Disclosure Approved |
-      | Created By        | AML Investigator    |
+      | Created By        | <Created By>        |
     And I open the first not locked case from matching disclosures on EIM Search Disclosures screen
     And I click on link with text: "Content"
     And I click on link with text: "Disclosures"
@@ -44,6 +43,17 @@ Feature: 39 File Disclosure Screen
     And I am on Main Menu
     And I log out
 
+  @EBE000320-1218
+  @EBE000320-3402Regression
+    Examples:
+      | User   | Created By                   |
+      | admin  | qa_aml_investigator lastname |
+
+  @EBE000320-3477
+    Examples:
+      | User                          | Created By     |
+      | FACP Admin and Support group  | admin lastname |
+
   @39-2
   @Positive
   @Disclosures
@@ -53,15 +63,16 @@ Feature: 39 File Disclosure Screen
   @NetReveal
   @P2
   @EBE000320-1218
+  @EBE000320-3402Regression
   @EBE000320-1877
   Scenario: 39-2 Verify that File Disclosure screen contains expected elements
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Disclosures"
     And I provide and submit a search criteria on EIM Search Disclosures screen:
-      | field             | value               |
-      | Disclosure Status | Disclosure Approved |
-      | Created By        | AML Investigator    |
+      | field             | value                        |
+      | Disclosure Status | Disclosure Approved          |
+      | Created By        | qa_aml_investigator lastname |
     And I open the first not locked case from matching disclosures on EIM Search Disclosures screen
     And I click on link with text: "Content"
     And I click on link with text: "Disclosures"

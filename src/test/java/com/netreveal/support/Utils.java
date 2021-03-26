@@ -22,6 +22,16 @@ import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
+import java.io.*;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.*;
+import java.util.NoSuchElementException;
+import java.util.function.Predicate;
+import java.util.stream.Collectors;
 import javax.jms.*;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
@@ -33,16 +43,6 @@ import javax.xml.transform.stream.StreamResult;
 import javax.xml.xpath.XPath;
 import javax.xml.xpath.XPathConstants;
 import javax.xml.xpath.XPathFactory;
-import java.io.*;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
-import java.util.NoSuchElementException;
-import java.util.*;
-import java.util.function.Predicate;
-import java.util.stream.Collectors;
 
 import static com.util.Config.getNordeaQaPassword;
 import static com.util.Config.getNordeaQaUsername;
@@ -547,7 +547,16 @@ public class Utils extends BasePage<Utils> {
         WebElement minMaxButton = driver.findElement(By.xpath("//a[text()='" + sectionName + "']//ancestor::div//"
                 + "a[@class='minMaxButton']"));
         waits.waitForElementToBeClickable(minMaxButton);
-        if (minMaxButton.getAttribute("title").equals("Maximise")) {
+        //fix for All Matches section bug - when section is maximised as default and button title is reverted
+        if (sectionName.equals("All Matches")
+                && driver.findElement(By.xpath("//span[@class = 'screenID']"))
+                .getText()
+                .equals("NORDWLM__RTAlertDetails")) {
+            Utils utils = new Utils();
+            if (!utils.isButtonPresentInSection("New Task", sectionName)) {
+                minMaxButton.click();
+            }
+        } else if (minMaxButton.getAttribute("title").equals("Maximise")) {
             minMaxButton.click();
         }
     }
@@ -703,7 +712,12 @@ public class Utils extends BasePage<Utils> {
     }
 
     public void closeTab() {
+        driver.switchTo().window(driver.getWindowHandle());
         driver.close();
+    }
+
+    public void deleteAllCookies() {
+        driver.manage().deleteAllCookies();
     }
 
     public List<String> getListOfWebElementText(List<WebElement> l) {
@@ -759,5 +773,12 @@ public class Utils extends BasePage<Utils> {
     public boolean isButtonEnabledAndDisplayed(WebElement element) {
         boolean isNotDisabled = !element.getAttribute("class").contains("disabled");
         return element.isEnabled() && element.isDisplayed() && isNotDisabled;
+    }
+
+    public List<String> getValuesOfColumn(List<Map<String, String>> maps, String column) {
+        return maps
+                .stream()
+                .map(row -> row.get(column))
+                .collect(Collectors.toList());
     }
 }

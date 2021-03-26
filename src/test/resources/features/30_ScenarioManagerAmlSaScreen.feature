@@ -21,6 +21,7 @@ Feature: 30 Scenario Manager AML SA Screen
   @ViewMode
   @NetReveal
   @P2
+  @EBE000320-1236
   Scenario Outline: Verify that in the <Profile Field> profile, data label condition value field is not truncated.
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -124,6 +125,7 @@ Feature: 30 Scenario Manager AML SA Screen
   @Functional
   @NetReveal
   @P2
+  @EBE000320-1236
   Scenario Outline: Verify that in the <Scenario Field> scenario, data label condition value field is not truncated.
     When I log into NetReveal as "admin"
     And I am on Main Menu 
@@ -160,6 +162,7 @@ Feature: 30 Scenario Manager AML SA Screen
   @EditMode
   @NetReveal
   @P2
+  @EBE000320-1236
   Scenario Outline: Verify that in the <Profile Field> profile, data label condition value field is not truncated in edit mode.
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -170,7 +173,7 @@ Feature: 30 Scenario Manager AML SA Screen
     And I go to "Profiling" tab on AML Scenario Manager screen
     And I open "For each Transaction record" panel on "Profiling" tab on AML Scenario Manager screen
     And I select "<Profile Field>" from "For each Transaction record" panel on "Profiling" tab on AML Scenario Manager screen
-    Then I assert that I can see "<Data Label Condition>" in hovered for the data labels or full text in for the data label on Aml Sa Scenario Manager screen
+    Then I assert that I can see "<Data Label Condition>" in for the data labels on Aml Sa Scenario Manager screen
     And I am on Main Menu
     And I log out
 
@@ -246,7 +249,7 @@ Feature: 30 Scenario Manager AML SA Screen
       | CrossBorderWireCreditCount                             | Credit AND CrossBorder AND Wire AND NOT(CreditCard OR Loan OR OwnAccountsTransfer OR TemporarySavingsAccount OR Loro OR Nostro)                                                                                   |
       | AdmCreditCount                                         | Credit AND ADM AND NOT(CreditCard OR Loan OR OwnAccountsTransfer OR TemporarySavingsAccount OR Loro OR Nostro)                                                                                                    |
       | AdmCreditMaximum                                       | Credit AND ADM AND NOT(CreditCard OR Loan OR OwnAccountsTransfer OR TemporarySavingsAccount OR Loro OR Nostro)                                                                                                    |
-      | AdmCreditAmount                                        | Credit AND ADM AND NOT(CreditCard OR Loan OR OwnAccountsTransfer OR TemporarySavingsAccount OR Loro OR Nostro)                                                                                                    |
+      | AdmCreditAmount                                        | Credit AND ADM AND  NOT(CreditCard OR Loan OR OwnAccountsTransfer OR TemporarySavingsAccount OR Loro OR Nostro)                                                                                                    |
       | CashDebitMaximum                                       | Cash AND Debit AND NOT(CreditCard OR OwnAccountsTransfer OR TemporarySavingsAccount OR Loan OR Loro OR Nostro)                                                                                                    |
       | DomesticCashLocalCurrencyCreditAmount                  | (ADM OR TellerCredit) AND LocalCurrency AND NOT(CreditCard OR CrossBorder OR Loan OR OwnAccountsTransfer OR TemporarySavingsAccount OR Loro OR Nostro)                                                            |
       | TellerCreditCount                                      | TellerCredit AND NOT(CreditCard OR Loan OR OwnAccountsTransfer OR TemporarySavingsAccount OR Loro OR Nostro)                                                                                                      |
@@ -263,6 +266,7 @@ Feature: 30 Scenario Manager AML SA Screen
   @Functional
   @NetReveal
   @P2
+  @EBE000320-1236
   Scenario Outline: Verify that in the <Profile Field> profile, data label condition value field is not truncated in edit mode.
     When I log into NetReveal as "admin"
     And I am on Main Menu

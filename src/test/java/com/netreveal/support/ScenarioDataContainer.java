@@ -18,6 +18,7 @@ public class ScenarioDataContainer {
     }
 
     public enum Property {
+        accountId,
         accountName,
         alertId,
         alertsIds,

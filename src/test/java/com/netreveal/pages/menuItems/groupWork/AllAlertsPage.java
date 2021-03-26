@@ -36,6 +36,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//input[@name = 'AT_MESSAGE_IDENTIFIER']")
     private WebElement messageIdTextBoxWlm;
 
+    @FindBy(xpath = "//input[contains(@id, 'MessageIDSearch')]")
+    private WebElement messageIdFilterTextBox;
+
     @FindBy(xpath = "//a[contains(@id, 'SupplementaryAttr')]")
     private WebElement supplementaryAttributesLabel;
 
@@ -90,6 +93,18 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//a[not(contains(@class, 'disabledButton'))]//span[contains(@id,'CreateNewCaseLinkAlert')]//img")
     private WebElement linkToANewCaseButton;
 
+    @FindBy(xpath = "//a[contains(@id,'CreateNewCaseLinkAlert')]/img")
+    private WebElement linkToANewCaseDropdownArrow;
+
+    @FindBy(xpath = "//a[contains(@id,'CreateNewCaseLinkAlert')][@title='AML']")
+    private WebElement linkToANewCaseAmlOption;
+
+    @FindBy(xpath = "//a[contains(@id,'CreateNewCaseLinkAlert')][contains(@title,'Banking')]")
+    private WebElement linkToANewCaseAmlCorrespondentBankingOption;
+
+    @FindBy(xpath = "//a[contains(@id,'CreateNewCaseLinkAlert')][contains(@title,'Activity')]")
+    private WebElement linkToANewCaseAmlSuspiciousActivityOption;
+
     @FindBy(xpath = "//a[not(contains(@class, 'disabledButton'))]//span[contains(@id,'LinkToExistingCase')]//img")
     private WebElement linkToAnExistingCaseButton;
 
@@ -97,7 +112,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     private WebElement linkToTheCurrentCaseButton;
 
     @FindBy(xpath = "//span[contains(@id,'EIM__AlertsList_AddNote_Popup')]")
-    private WebElement addNoteButton;
+    private WebElement attachNewNoteButton;
 
     @FindBy(xpath = "//span[contains(@id,'EIM_MyAlert_Email')]")
     private WebElement sendEmailButton;
@@ -174,10 +189,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//div[contains(@id, 'paginate')]//span//a[text()='1']")
     private WebElement matchingAlertsFirstPage;
 
-    private List<String> allMatchingAlertsDetectionChecks;
-
-    private List<String> allMatchingAlertsStatuses;
-
     public static AllAlertsPage initAllAlertsPage() {
         return new AllAlertsPage().get();
     }
@@ -198,6 +209,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         return utils.isElementPresent(By.xpath("//tr[1]/td[contains(@class, 'ALERT_IDENTIFIER')]/a"));
     }
 
+    /**
+     * Fills all alerts search fields.
+     * @param allAlerts data class for all alerts search fields
+     */
     public void fillAllAlertsFields(AllAlerts allAlerts) {
         openSupplementaryAttributesSection();
         openLinkedToSection();
@@ -212,6 +227,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         if (utils.isElementPresent(dataSourceDropDownWlm)) {
             utils.selectElementByVisibleText(dataSourceDropDownWlm, allAlerts.getDataSource());
             utils.fillTextField(messageIdTextBoxWlm, allAlerts.getMessageId());
+            utils.fillTextField(messageIdFilterTextBox, allAlerts.getMessageIdFilter());
             utils.selectElementByVisibleText(detectionChecksDropdown, allAlerts.getDetectionCheck());
         }
         if (!allAlerts.getCheckReason().equals("")) {
@@ -289,8 +305,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             case "Link to the current Case":
                 isPresent = utils.isElementPresent(linkToTheCurrentCaseButton);
                 break;
-            case "Add Note":
-                isPresent = utils.isElementPresent(addNoteButton);
+            case "Attach new Note":
+                isPresent = utils.isElementPresent(attachNewNoteButton);
                 break;
             case "Send Email":
                 isPresent = utils.isElementPresent(sendEmailButton);
@@ -300,6 +316,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 break;
             case "Create new Task":
                 isPresent = utils.isElementPresent(createNewTaskButton);
+                break;
+            case "Assign":
+                isPresent = utils.isElementPresent(assignButton);
                 break;
             default:
                 System.out.println("Available actions: Link to a new Case, Link to an existing Case, "
@@ -318,14 +337,26 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             case "Link to a new Case":
                 waits.waitForElementToBeClickableAndClick(linkToANewCaseButton);
                 break;
+            case "Link to a new Case: AML":
+                waits.waitForElementToBeClickableAndClick(linkToANewCaseDropdownArrow);
+                waits.waitForElementToBeClickableAndClick(linkToANewCaseAmlOption);
+                break;
+            case "Link to a new Case: AML - Corresponding Banking":
+                waits.waitForElementToBeClickableAndClick(linkToANewCaseDropdownArrow);
+                waits.waitForElementToBeClickableAndClick(linkToANewCaseAmlCorrespondentBankingOption);
+                break;
+            case "Link to a new Case: AML - Suspicious Activity":
+                waits.waitForElementToBeClickableAndClick(linkToANewCaseDropdownArrow);
+                waits.waitForElementToBeClickableAndClick(linkToANewCaseAmlSuspiciousActivityOption);
+                break;
             case "Link to an existing Case":
                 waits.waitForElementToBeClickableAndClick(linkToAnExistingCaseButton);
                 break;
             case "Link to the current Case":
                 waits.waitForElementToBeClickableAndClick(linkToTheCurrentCaseButton);
                 break;
-            case "Add Note":
-                waits.waitForElementToBeClickableAndClick(addNoteButton);
+            case "Attach new Note":
+                waits.waitForElementToBeClickableAndClick(attachNewNoteButton);
                 break;
             case "Send Email":
                 waits.waitForElementToBeClickableAndClick(sendEmailButton);
@@ -670,30 +701,22 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         return orgUnitsMatch;
     }
 
-    public void setAllMatchingAlertsDetectionChecksAndStatuses() {
+    public List<String> getAllMatchingAlertsDetectionChecks() {
         utils.waitForTableProcessingToFinish();
-        allMatchingAlertsDetectionChecks = alertsTable.findElements(By.xpath(".//td[contains(@class, 'CHECK_NAME')]"))
+        return alertsTable.findElements(By.xpath(".//td[contains(@class, 'CHECK_NAME')]"))
                 .stream().map(WebElement::getText).collect(Collectors.toList());
-        allMatchingAlertsStatuses = alertsTable.findElements(By.xpath(".//td[contains(@class, 'STATUS_CODE')]"))
-                .stream().map(WebElement::getText).collect(Collectors.toList());
-        while (!utils.isElementPresent(nextPageDisabled)) {
-            nextPage.click();
-            utils.waitForTableProcessingToFinish();
-            allMatchingAlertsDetectionChecks.addAll(alertsTable.findElements(
-                    By.xpath(".//td[contains(@class, 'CHECK_NAME')]"))
-                    .stream().map(WebElement::getText).collect(Collectors.toList()));
-            allMatchingAlertsStatuses.addAll(alertsTable.findElements(
-                    By.xpath(".//td[contains(@class, 'STATUS_CODE')]"))
-                    .stream().map(WebElement::getText).collect(Collectors.toList()));
-        }
     }
 
-    public List<String> getAllMatchingAlertsDetectionChecks() {
-        return this.allMatchingAlertsDetectionChecks;
+    public List<String> getAllMatchingAlertsCheckReasons() {
+        utils.waitForTableProcessingToFinish();
+        return alertsTable.findElements(By.xpath(".//td[contains(@class, 'FIRST_REASON')]"))
+                .stream().map(WebElement::getText).collect(Collectors.toList());
     }
 
     public List<String> getAllMatchingAlertsStatuses() {
-        return this.allMatchingAlertsStatuses;
+        utils.waitForTableProcessingToFinish();
+        return alertsTable.findElements(By.xpath(".//td[contains(@class, 'STATUS_CODE')]"))
+                .stream().map(WebElement::getText).collect(Collectors.toList());
     }
 
     public boolean isAnyAlertWithGivenDetectionCheckPresent(String detectionCheck) {

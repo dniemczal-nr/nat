@@ -523,4 +523,31 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
         assertThat(message.get(0)).isEqualTo(commonNetRevealPage.getWarning().getText());
     }
+
+    @Then("^I assert that toolbar does not contain \"(.*)\" button on Common NetReveal screen$")
+    public void iAssertThatToolbarDoesNotContainButtonOnCommonNetRevealScreen(String buttonName) {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        assertThat(commonNetRevealPage.isToolbarButtonPresent(buttonName)).isFalse();
+    }
+
+    @Then("^I assert that toolbar does not contain button with label \"(.*)\" on Common NetReveal screen$")
+    public void iAssertThatToolbarDoesNotContainButtonWithLabelOnCommonNetRevealScreen(String buttonLabel) {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        assertThat(commonNetRevealPage.isToolbarButtonWithLabelPresent(buttonLabel)).isFalse();
+    }
+
+    @Then("^I assert that button with title \"(.*)\" is not present on Common NetReveal screen$")
+    public void iAssertThatButtonWithTitleIsNotPresentOnCommonNetRevealScreen(String buttonTitle) {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        assertThat(commonNetRevealPage.isButtonWithTitlePresent(buttonTitle)).isFalse();
+    }
+
+    @Then("^I assert that below options in Main Action Button dropdown are not clickable on Common NetReveal screen:$")
+    public void iAssertThatBelowOptionsInMainActionButtonDropdownAreNotClickableOnCommonNetRevealScreen(
+            DataTable dataTable) {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        List<String> options = dataTable.asList(String.class);
+        options.forEach(option -> assertThat(
+                commonNetRevealPage.isOptionFromMainActionButtonDropdownClickable(option)).isFalse());
+    }
 }

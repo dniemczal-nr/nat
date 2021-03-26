@@ -126,7 +126,7 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     }
 
     public boolean isLinkVisible(String linkText) {
-        return utils.isElementPresent(By.partialLinkText(linkText));
+        return utils.isElementPresent(By.linkText(linkText));
     }
 
     public void clickBackButton() {
@@ -161,6 +161,12 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
         return utils.isElementPresent(xpath);
     }
 
+    public boolean isToolbarButtonWithLabelPresent(String buttonLabel) {
+        By xpath = By.xpath("(//div[contains(concat(' ',normalize-space(@class),' '),'cfgButtonRow')])"
+                + "/span//a[@title = '" + buttonLabel + "']");
+        return utils.isElementPresent(xpath);
+    }
+
     public void waitUntilNewMinuteStarts() throws InterruptedException {
         int timeToWait = 63 - LocalDateTime.now().getSecond();
         System.out.println("Waiting here for " + timeToWait + " seconds before page will be refreshed.");
@@ -173,5 +179,17 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
             waits.waitForElementInvisibility(processing);
         } catch (Exception ignored) {
         }
+    }
+
+    public boolean isButtonWithTitlePresent(String title) {
+        By xpath = By.xpath("//a[@title = '" + title + "']/span");
+        return utils.isElementPresent(xpath);
+    }
+
+    public boolean isOptionFromMainActionButtonDropdownClickable(String option) {
+        WebElement webElement = driver.findElement(By.xpath("(//img[@alt = 'MainActionButton'])[1]/ancestor::span"
+                + "[contains(@class, 'iconButtonDropdown')]//span[text() = '" + option + "']/parent::a"));
+        return webElement.getAttribute("onclick") != null
+                && !webElement.getAttribute("class").contains("disabled");
     }
 }
