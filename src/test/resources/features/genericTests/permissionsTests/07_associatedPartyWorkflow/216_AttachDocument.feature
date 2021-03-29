@@ -4,6 +4,7 @@
 @NetRevealGenericPermissionsAssociatedParty
 @NetRevealGenericPermissionsOther
 @GEN_216_AttachDocument
+@ignore
 
 Feature: Permissions - 216 - Associated Party - Attach Document
 
