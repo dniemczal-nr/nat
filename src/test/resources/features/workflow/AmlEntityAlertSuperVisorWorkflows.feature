@@ -39,7 +39,7 @@ Feature: To check if privilege to unlink alert for CoE Supervisor is visible
       | Active/Inactive | Active     |
       | Status          | New        |
     And I click on first not locked alert id link on All Alerts page
-    Then I assert that the screen ID of the page contains: "INS__iAlertDetails_SM_v45"
+    Then I assert that the screen ID of the page contains: "AlertDetails"
     When I click on "Investigate (Escalate)" action button on Alert Details page
     And I enter a comment "AT Test" and submit on Action Comment section
     Then I assert that workflow action is completed successfully on All Alerts page
@@ -56,7 +56,7 @@ Feature: To check if privilege to unlink alert for CoE Supervisor is visible
       | Active/Inactive | Active     |
       | Status          | Escalated  |
     And I click on first not locked alert id link on All Alerts page
-    Then I assert that the screen ID of the page contains: "INS__iAlertDetails_SM_v45"
+    Then I assert that the screen ID of the page contains: "AlertDetails"
     And I assert that status of the alert is "Escalated" on Alert Details page
     When I click on "Link alert to new case" action button on Alert Details page
     Then I assert that the screen ID of the page contains: "EIM_SelectReasonAndComment_Edit"
@@ -72,7 +72,7 @@ Feature: To check if privilege to unlink alert for CoE Supervisor is visible
     And I enter "alert@case.nr" in To field on Create Email workflow
     And I enter "e-mail body" in Body field on Create Email workflow
     And I click Send button on Create Email workflow
-    Then I assert that the screen ID of the page contains: "INS__iAlertDetails_SM_v45"
+    Then I assert that the screen ID of the page contains: "AlertDetails"
     And I assert that status of the alert is "Linked/Confirmed" on Alert Details page
     And I log out
 
@@ -92,7 +92,7 @@ Feature: To check if privilege to unlink alert for CoE Supervisor is visible
     When I click on "Unlink Alert from Case" action button on Alert Details page
     Then I assert that the screen ID of the page contains: "EIM_SelectReasonAndComment_Edit"
     When I enter a comment "AT unlinking alert from case" and submit on Action Comment section
-    Then I assert that the screen ID of the page contains: "INS__iAlertDetails_SM_v45"
+    Then I assert that the screen ID of the page contains: "AlertDetails"
     And I assert that status of the alert is "Escalated" on Alert Details page
     When I click on Audit button on Alert Details page
     Then I assert that the screen ID of the page contains: "EIM_Alert_AuditLog"
@@ -125,7 +125,7 @@ Feature: To check if privilege to unlink alert for CoE Supervisor is visible
       | Active/Inactive | Active     |
       | Status          | New        |
     And I click on first not locked alert id link on All Alerts page
-    Then I assert that the screen ID of the page contains: "INS__iAlertDetails_SM_v45"
+    Then I assert that the screen ID of the page contains: "AlertDetails"
     When I click on "Investigate (Escalate)" action button on Alert Details page
     And I enter a comment "AT Test" and submit on Action Comment section
     Then I assert that workflow action is completed successfully on All Alerts page
@@ -142,12 +142,12 @@ Feature: To check if privilege to unlink alert for CoE Supervisor is visible
       | Active/Inactive | Active     |
       | Status          | Escalated  |
     And I click on first not locked alert id link on All Alerts page
-    Then I assert that the screen ID of the page contains: "INS__iAlertDetails_SM_v45"
+    Then I assert that the screen ID of the page contains: "AlertDetails"
     And I assert that status of the alert is "Escalated" on Alert Details page
     When I click on "Close as Non Suspicious" action button on Alert Details page
     Then I assert that the screen ID of the page contains: "EIM_SelectReasonAndComment_Edit"
     When I enter a comment "AT for AXAGC-685" and submit on Action Comment section
-    Then I assert that the screen ID of the page contains: "INS__iAlertDetails_SM_v45"
+    Then I assert that the screen ID of the page contains: "AlertDetails"
     And I assert that status of the alert is "Closed Non Suspicious" on Alert Details page
     And I assert that Key Actions section has no buttons on Alert Details page
     And I log out
@@ -168,7 +168,7 @@ Feature: To check if privilege to unlink alert for CoE Supervisor is visible
     When I click on "Reopen Alert" action button on Alert Details page
     Then I assert that the screen ID of the page contains: "EIM_SelectReasonAndComment_Edit"
     When I enter a comment "AT unlinking alert from case" and submit on Action Comment section
-    Then I assert that the screen ID of the page contains: "INS__iAlertDetails_SM_v45"
+    Then I assert that the screen ID of the page contains: "AlertDetails"
     And I assert that status of the alert is "Escalated" on Alert Details page
     When I click on Audit button on Alert Details page
     Then I assert that the screen ID of the page contains: "EIM_Alert_AuditLog"

@@ -21,7 +21,7 @@ Feature: NetReveal Menu Items test
     And I log out
     Examples:
       | page                                                                      | title                                           |
-      | My Work->Home                                                             | EIM                                             |
+      | My Work->Home                                                             | Home Page                                       |
       | My Work->My Alerts->My Active Alerts                                      | INS: My Alerts                                  |
       | My Work->My Alerts->Create Alert                                          | INS: Create Alert                               |
       | My Work->Get Next Alert                                                   |                                                 |
@@ -39,7 +39,7 @@ Feature: NetReveal Menu Items test
       | My Work->My Notifications->Inbox                                          | INS: Notifications                              |
       | My Work->My Notifications->Sent Items                                     | INS: Notifications                              |
       | My Work->My Notifications->Deleted Items                                  | INS: Notifications                              |
-      | My Work->My Disclosures->Pending Review                                   | INS: Disclosures Home                           |
+#      | My Work->My Disclosures->Pending Review                                   | INS: Disclosures Home                           |
       | My Work->My Disclosures->Pending Approval                                 | INS: Disclosures Home                           |
 
       | Group Work->All Alerts                                                    | INS: Search Alerts                              |
@@ -48,8 +48,9 @@ Feature: NetReveal Menu Items test
       | Group Work->All Minor Groups                                              | INS: Search Minor Groups                        |
       | Group Work->Disclosures: Home                                             | INS: Disclosures Home                           |
       | Group Work->All Disclosures                                               | INS: Search Disclosures                         |
-      | Group Work->All E-Files->FinCEN                                           | INS: Search E-Files                             |
-      | Group Work->All E-Files->FinCEN SAR (2012)                                | INS: Search E-Files                             |
+      | Group Work->All E-Files                                                   | INS: Search E-Files                             |
+#      | Group Work->All E-Files->FinCEN                                           | INS: Search E-Files                             |
+#      | Group Work->All E-Files->FinCEN SAR (2012)                                | INS: Search E-Files                             |
       | Group Work->Transaction Worklist                                          | INS: Transaction Worklist                       |
       | Group Work->All Screening Batches                                         | INS: All Screening Batches                      |
 
@@ -69,7 +70,7 @@ Feature: NetReveal Menu Items test
       | Dashboards->Cases Dashboard                                               | INS: Cases Dashboard                            |
       | Dashboards->Transaction Filtering MIS                                     | INS: MIS Report: Transaction Filtering          |
       | Dashboards->Transaction Filtering MIS Alerts                              | INS: MIS Alerts Report: Transaction Filtering   |
-      | Dashboards->Sanction PEP MIS Alerts                                       | INS: Sanction & PEP MIS                         |
+      | Dashboards->Sanction & PEP MIS Alerts                                     | INS: Sanction & PEP MIS                         |
 
       | Administration->Authentication->Users                                     | Users                                           |
       | Administration->Authentication->Create User                               | Create User                                     |
@@ -163,7 +164,7 @@ Feature: NetReveal Menu Items test
       | Watchlist Manager->Administration->Text Normalization Data Source Rules   | Text Normalization Data Source Rules            |
       | Watchlist Manager->Administration->Text Normalization Watch List Rules    | Text Normalization Watch List Rules             |
       | Watchlist Manager->Administration->Text Normalization Test                | Text Normalization Test                         |
-      | Watchlist Manager->Administration->WLM Metrics                            | WLM Metrics                                     |
+#      | Watchlist Manager->Administration->WLM Metrics                            | WLM Metrics                                     |
       | Watchlist Manager->Administration->WLM List Metrics                       | WLM Metrics List Report                         |
       | Watchlist Manager->Administration->WLM Indexes Metrics                    | WLM Indexes Metrics                             |
       | Watchlist Manager->Administration->View Coverage Report                   | WLM Coverage Report                             |

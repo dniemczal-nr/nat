@@ -47,7 +47,7 @@ Feature: NetReveal User Roles Access test - Group Compliance
       | Dashboards->Customer Risk Dashboard                     | visible |
       | Dashboards->Alerts Dashboard                            | visible |
       | Dashboards->Cases Dashboard                             | visible |
-      | Dashboards->Sanction PEP MIS Alerts                     | visible |
+      | Dashboards->Sanction & PEP MIS Alerts                   | visible |
       | Watchlist Manager->Administration->View Coverage Report | visible |
       | Watchlist Manager->Ad hoc Lookup                        | visible |
       | Performance procedures->Session info (XML)              | visible |

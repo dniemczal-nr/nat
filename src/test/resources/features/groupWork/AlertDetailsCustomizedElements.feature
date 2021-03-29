@@ -22,7 +22,7 @@ Feature: Tests changes on Alert Details page
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
     When I search for alert that has linked operation ID on All Alerts page
     And I go to details of alert from first row on All Alerts page
-    Then I assert that the screen ID of the page contains: "INS__iAlertDetails_SM_v45"
+    Then I assert that the screen ID of the page contains: "AlertDetails"
     And I assert that there are tabs with below labels on Alert Details page:
      | Customer Policies |
     And I assert that dropdown contains option with text on Alerts Details page

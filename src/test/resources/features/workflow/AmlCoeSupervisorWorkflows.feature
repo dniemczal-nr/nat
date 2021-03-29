@@ -29,7 +29,7 @@ Feature: To check if AML alerts for Coe Alert Supervisor has correct AML workflo
       | Active/Inactive | Active     |
       | Status          | New        |
     And I click on first not locked alert id link on All Alerts page
-    Then I assert that the screen ID of the page contains: "INS__iAlertDetails_SM_v45"
+    Then I assert that the screen ID of the page contains: "AlertDetails"
     And I assert that status of the alert is "New" on Alert Details page
     When I click on "Assign alert" action button on Alert Details page
     Then I assert that the screen ID of the page contains: "EIM_SelectReasonAndComment_Edit"

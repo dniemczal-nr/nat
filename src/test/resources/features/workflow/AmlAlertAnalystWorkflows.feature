@@ -17,7 +17,7 @@ Feature: To check if workflow actions are working correctly for AML Alert Analys
     When I log into NetReveal as "test_aml_alert_analyst"
     And I am on Main Menu
     And I open menu item: "My Work->Get Next AMM Alert"
-    Then I assert that the screen ID of the page contains: "INS__iAlertDetails_SM_v45"
+    Then I assert that the screen ID of the page contains: "AlertDetails"
 
   Scenario: As AML Alert Analyst I want to perform Assign To Me key action on escalated alerts
     And I assert that status of the alert is "New" on Alert Details page
@@ -55,7 +55,7 @@ Feature: To check if workflow actions are working correctly for AML Alert Analys
     When I select Stay on this alert on Select Reason and Comment page
     And I enter a comment "@AXAGC-675 AT" and submit on Action Comment section
     Then I assert that workflow action is completed successfully on All Alerts page
-    And I assert that the screen ID of the page contains: "INS__iAlertDetails_SM_v45"
+    And I assert that the screen ID of the page contains: "AlertDetails"
     And I assert that status of the alert is "Closed Non Suspicious" on Alert Details page
     And I assert that Key Actions section has no buttons on Alert Details page
     When I click on Audit button on Alert Details page

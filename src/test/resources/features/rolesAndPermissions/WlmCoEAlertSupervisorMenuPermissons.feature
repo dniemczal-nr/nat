@@ -44,7 +44,7 @@ Feature: NetReveal User Roles Access test - WLM CoE Alert Supervisor
       | Dashboards->Customer Risk Dashboard                     | visible |
       | Dashboards->Alerts Dashboard                            | visible |
       | Dashboards->Cases Dashboard                             | visible |
-      | Dashboards->Sanction PEP MIS Alerts                     | visible |
+      | Dashboards->Sanction & PEP MIS Alerts                   | visible |
       | Administration->Queuing and Routing->Manage Queues      | visible |
       | Administration->Queuing and Routing->Manage Subscribers | visible |
       | Watchlist Manager->Ad hoc Lookup                        | visible |

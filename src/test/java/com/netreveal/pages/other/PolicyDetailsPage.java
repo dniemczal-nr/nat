@@ -29,7 +29,8 @@ public class PolicyDetailsPage extends CommonNetRevealPage<PolicyDetailsPage> {
     @FindBy(id = "INS_PolicyOperations")
     private WebElement policyOperationsSection;
 
-    @FindBy(xpath = "//span[contains(@class, 'pairRight') and contains(@class, 'fieldspan_INS__MonitorPolicyHint')]")
+    @FindBy(xpath = "//span[contains(@class, 'pairRight') and contains(@class, 'fieldspan_INS__MonitorPolicyHint')]"
+            + "//span")
     private WebElement hintFieldValue;
 
     public boolean checkIfPageContainsTabs(List<String> listOfTabs) {
