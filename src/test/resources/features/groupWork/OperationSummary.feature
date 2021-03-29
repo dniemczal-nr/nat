@@ -22,7 +22,7 @@ Feature: Tests changes on Alert Details screen - operation summary
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
     When I search for alert that has linked operation ID on All Alerts page
     And I go to details of alert from first row on All Alerts page
-    Then I assert that the screen ID of the page contains: "INS__iAlertDetails_SM_v45"
+    Then I assert that the screen ID of the page contains: "AlertDetails"
     When I click on first operation ID link on Alert Details page
     Then I assert that the screen ID of the page contains: "INS__iOperationSummaryDetails"
     And I assert that dropdown contains option with text on Operation Summary page
@@ -68,7 +68,7 @@ Feature: Tests changes on Alert Details screen - operation summary
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
     When I search for alert that has linked operation ID on All Alerts page
     And I go to details of alert from first row on All Alerts page
-    Then I assert that the screen ID of the page contains: "INS__iAlertDetails_SM_v45"
+    Then I assert that the screen ID of the page contains: "AlertDetails"
     When I click on first operation ID link on Alert Details page
     Then I assert that the screen ID of the page contains: "INS__iOperationSummaryDetails"
     When I go to Alerts tab on Operation Summary Details page
@@ -99,7 +99,7 @@ Feature: Tests changes on Alert Details screen - operation summary
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
     When I search for alert that has linked operation ID on All Alerts page
     And I go to details of alert from first row on All Alerts page
-    Then I assert that the screen ID of the page contains: "INS__iAlertDetails_SM_v45"
+    Then I assert that the screen ID of the page contains: "AlertDetails"
     When I click on first operation ID link on Alert Details page
     Then I assert that the screen ID of the page contains: "INS__iOperationSummaryDetails"
     When I go to Cases tab on Operation Summary Details page
@@ -133,7 +133,7 @@ Feature: Tests changes on Alert Details screen - operation summary
       | Date From     | 01/10/2009      |
       | Type/Sub-Type | AML - Insurance |
     And I go to details of alert from first row on All Alerts page
-    Then I assert that the screen ID of the page contains: "INS__iAlertDetails_SM_v45"
+    Then I assert that the screen ID of the page contains: "AlertDetails"
     And I assert that there are tabs with below labels on Alert Details page:
       | Subject Details   |
       | Customer Policies |

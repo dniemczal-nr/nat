@@ -23,7 +23,7 @@ Feature: QA Revision - checks
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
     When I search and save an alert from Qa Decisions on All Alerts page
     And I go to details of alert from first row on All Alerts page
-    Then I assert that the screen ID of the page contains: "INS__iAlertDetails_SM_v45"
+    Then I assert that the screen ID of the page contains: "AlertDetails"
     When I go to tab with label "QA Review" on WLM Alert Details page
     And I provide "<CommentText>" comment into Comment QA Review and click on "<DecisionButton>" button on WLM Alert Details page
     Then I assert that alert has proper comment text "<CommentText>" and decision "<DecisionStatus>" in database
