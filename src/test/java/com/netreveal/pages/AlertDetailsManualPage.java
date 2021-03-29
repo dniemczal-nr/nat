@@ -16,7 +16,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//a[contains(@id,'AlertKeyActiontab')]")
     private WebElement alertStatus;
 
-    @FindBy(xpath = "//input[contains(@name,'ALERT_IDENTIFIER')]")
+    @FindBy(xpath = "//span/input[contains(@name,'ALERT_IDENTIFIER')]")
     private WebElement alertIdentifier;
 
     @FindBy(xpath = "//span[contains(@id,'AssingAlert')]")
@@ -423,8 +423,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "(//table//th[contains(@class,'Description')])[1]")
     private WebElement taskDescriptionColumn;
 
-    @FindBy(xpath = "//a[contains(text(),'Manual Alert Details')]")
-    private WebElement manualAlertDetailHeader;
+    @FindBy(xpath = "//a[contains(text(),'Alert Details')]")
+    private WebElement alertDetailHeader;
 
     @FindBy(xpath = "//li/h3/a[contains(text(),'Alert Score')]")
     private WebElement alertScoreTabSelected;
@@ -882,7 +882,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementVisibility(notificationMessageField);
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
         notificationMessageField.sendKeys(uniqueText);
-        scenarioDataContainer.putValue("sampleText", uniqueText);
+        Thread currentThread = Thread.currentThread();
+        scenarioDataContainer.putValue("sampleText" + currentThread.getId(), uniqueText);
     }
 
     public void clickSend() {
@@ -890,8 +891,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public boolean isNotificationPresent() {
+        Thread currentThread = Thread.currentThread();
         String path = "//td[contains(@class,'AlertCommentaryNote')]/textarea[contains(text(),'"
-                + scenarioDataContainer.getValue("sampleText") + "')]";
+                + scenarioDataContainer.getValue("sampleText" + currentThread.getId()) + "')]";
         waits.waitForElementVisibility(firstNotificationRow);
         return utils.isElementPresent(By.xpath(path));
     }
@@ -934,9 +936,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void getFirstAvailableCustomerName() {
+        Thread currentThread = Thread.currentThread();
         String firstCustomerName = firstAvailableToSelectCustomer.getText();
         String customerName = firstCustomerName.substring(7);
-        scenarioDataContainer.putValue("customerName", customerName);
+        scenarioDataContainer.putValue("customerName" + currentThread.getId(), customerName);
     }
 
     public void navigateToSpecifiedTabInEntitiesTab(String tabName) {
@@ -1709,7 +1712,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void makeSureThatAlertDetialsAreDespalyed() {
-        if (!utils.isElementPresent(manualAlertDetailHeader) || utils.isElementPresent(alertScoreTabSelected)) {
+        if (!utils.isElementPresent(alertDetailHeader) || utils.isElementPresent(alertScoreTabSelected)) {
             waits.waitForElementToBeClickableAndClick(alertManagementTab);
         }
     }

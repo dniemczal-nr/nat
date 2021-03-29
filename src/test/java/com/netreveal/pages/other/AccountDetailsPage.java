@@ -82,6 +82,12 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
     @FindBy(xpath = "//a[contains(@title,'Maximise')]")
     private WebElement maximiseButton;
 
+    @FindBy(xpath = "//td[contains(@class,'closed_vertical')]/div[contains(@id,'AlertsSearch')]/ul/li/a")
+    private WebElement alertsSearchMinimiseButton;
+
+    @FindBy(xpath = "//div[contains(@id,'AlertLinkAccounts')]//a[contains(text(),'Matching Alerts')]")
+    private WebElement matchingAlertSection;
+
     @FindBy(xpath = "//input[contains(@id,'AlertSubjectSearch_ID')]")
     private WebElement searchAlertId;
 
@@ -158,8 +164,9 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
     }
 
     public boolean isRememberedAlertIdPresent() {
+        Thread currentThread = Thread.currentThread();
         String path = "//td[contains(@class,'ALERT_IDENTIFIER')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("alertId") + "')]";
+                + scenarioDataContainer.getValue("alertId" + currentThread.getId()) + "')]";
         waits.waitForElementVisibility(firstAlertRow);
         return utils.isElementPresent(By.xpath(path));
     }
@@ -241,17 +248,20 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
         waits.waitForElementVisibility(alertIdFilterCell);
         waits.waitForElementToBeClickable(alertIdFilterCell);
         alertIdFilterCell.clear();
-        alertIdFilterCell.sendKeys(scenarioDataContainer.getValue("alertId"));
+        Thread currentThread = Thread.currentThread();
+        alertIdFilterCell.sendKeys(scenarioDataContainer.getValue("alertId" + currentThread.getId()));
         refreshButton.click();
     }
 
     public void searchForRememberedAlert() {
-        if (utils.isElementPresent(maximiseButton)) {
-            waits.waitForElementToBeClickableAndClick(maximiseButton);
+        waits.waitForElementVisibility(matchingAlertSection);
+        if (utils.isElementPresent(alertsSearchMinimiseButton)) {
+            waits.waitForElementToBeClickableAndClick(alertsSearchMinimiseButton);
         }
         waits.waitForElementVisibility(searchAlertId);
         searchAlertId.clear();
-        searchAlertId.sendKeys(scenarioDataContainer.getValue("alertId"));
+        Thread currentThread = Thread.currentThread();
+        searchAlertId.sendKeys(scenarioDataContainer.getValue("alertId" + currentThread.getId()));
         searchDataFrom.clear();
         searchDataFrom.sendKeys("01/05/2009");
         searchButton.click();

@@ -17,11 +17,12 @@ Feature: Permissions - 219 - Associated Party - Remove Customer/Associated Party
     And I search any Associated Party on Associated Parties Page
     And I select the first not locked Associated Party on Associated Parties Page
     And I navigate to "Subjects" tab on Associated Party Details Page
-    And I navigate to "Customers" tab on Associated Party Details Page
     And I link Customer if there is no Customer linked on Associated Party Details Page
     And I get first Customer name on Associated Party Details Page
+    And I count how many "Customer" records are displaying on Associated Party Details Page
     And I remove first link in Subjects tab on Associated Party Details Page
-    Then I assert that remembered Customer is not present on Associated Party Details Page
+    And I wait for end of the processing
+    Then I assert that one "Customer" record is removed on Associated Party Details Page
 
     Examples:
       | user                          |

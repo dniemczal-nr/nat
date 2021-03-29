@@ -736,9 +736,10 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void getFirstAvailableCustomerName() {
+        Thread currentThread = Thread.currentThread();
         String firstCustomerName = firstAvailableToSelectCustomer.getText();
         String customerName = firstCustomerName.substring(7);
-        scenarioDataContainer.putValue("customerName", customerName);
+        scenarioDataContainer.putValue("customerName" + currentThread.getId(), customerName);
     }
 
     public void selectFirstAvailableCustomer() {
@@ -750,16 +751,18 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         if (utils.isElementPresent(noRecordsFoundLabel)) {
             return false;
         } else {
+            Thread currentThread = Thread.currentThread();
             String path = "//td[contains(@class,'CUSTOMER_NAME')]/a[contains(text(),'"
-                    + scenarioDataContainer.getValue("customerName") + "')]";
+                    + scenarioDataContainer.getValue("customerName" + currentThread.getId()) + "')]";
             waits.waitForElementVisibility(firstEntitiesRow);
             return utils.isElementPresent(By.xpath(path));
         }
     }
 
     public void selectRememberedCustomer() {
+        Thread currentThread = Thread.currentThread();
         String path = "//td[contains(@class,'CUSTOMER_NAME')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("customerName") + "')]";
+                + scenarioDataContainer.getValue("customerName" + currentThread.getId()) + "')]";
         waits.waitForElementVisibility(firstEntitiesRow);
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
