@@ -1,9 +1,12 @@
-#mvn clean verify -Dcucumber.filter.tags="@GEN_195_ChangeRelationshipTypeOfCustomerToCustomer" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
+#mvn clean verify -Dcucumber.filter.tags="@GEN_195_ChangeRelationshipTypeOfCustomerToCustomer_D2" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCustomer
 @NetRevealGenericPermissionsOther
 @GEN_195_ChangeRelationshipTypeOfCustomerToCustomer
+@NetRevealGenericPermissionsCustomer_D2
+@NetRevealGenericPermissionsOther_D2
+@GEN_195_ChangeRelationshipTypeOfCustomerToCustomer_D2
 
 Feature: Permissions - 195 - Customer - Change Relationship Type of Customer to Customer
 

@@ -1,9 +1,12 @@
-#mvn clean verify -Dcucumber.filter.tags="@GEN_189_UpdateAssociatedInformation" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
+#mvn clean verify -Dcucumber.filter.tags="@GEN_189_UpdateAssociatedInformation_D2" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCustomer
 @NetRevealGenericPermissionsOther
 @GEN_189_UpdateAssociatedInformation
+@NetRevealGenericPermissionsCustomer_D2
+@NetRevealGenericPermissionsOther_D2
+@GEN_189_UpdateAssociatedInformation_D2
 
 Feature: Permissions - 189 - Customer - Update Associated Information
 

@@ -1,9 +1,12 @@
-#mvn clean verify -Dcucumber.filter.tags="@GEN_105_LinkACard" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
+#mvn clean verify -Dcucumber.filter.tags="@GEN_105_LinkACard_D2" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @NetRevealGenericPermissionsCase1
 @GEN_105_LinkACard
+@NetRevealGenericPermissionsCase_D2
+@NetRevealGenericPermissionsCase1_D2
+@GEN_105_LinkACard_D2
 
 Feature:  Permissions - 105 - Case - Link a Card
 

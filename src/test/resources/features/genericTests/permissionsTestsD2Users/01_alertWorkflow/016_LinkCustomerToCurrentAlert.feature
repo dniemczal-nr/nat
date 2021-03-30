@@ -1,10 +1,12 @@
-#mvn clean verify -Dcucumber.filter.tags="@GEN_016_LinkCustomerToCurrentAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
+#mvn clean verify -Dcucumber.filter.tags="@GEN_016_LinkCustomerToCurrentAlert_D2" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
 @NetRevealGenericPermissionsAlert1
-@NetRevealGenericPermissionsAlert02
 @GEN_016_LinkCustomerToCurrentAlert
+@NetRevealGenericPermissionsAlert_D2
+@NetRevealGenericPermissionsAlert1_D2
+@GEN_016_LinkCustomerToCurrentAlert_D2
 
 Feature: Permissions - 016 - Alert - Link Customer To Current Alert
 

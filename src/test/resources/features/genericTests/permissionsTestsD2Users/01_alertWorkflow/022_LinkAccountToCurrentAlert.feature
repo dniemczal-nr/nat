@@ -1,10 +1,12 @@
-#mvn clean verify -Dcucumber.filter.tags="@GEN_022_LinkAccountToCurrentAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
+#mvn clean verify -Dcucumber.filter.tags="@GEN_022_LinkAccountToCurrentAlert_D2" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
 @NetRevealGenericPermissionsAlert1
-@NetRevealGenericPermissionsAlert02
 @GEN_022_LinkAccountToCurrentAlert
+@NetRevealGenericPermissionsAlert_D2
+@NetRevealGenericPermissionsAlert1_D2
+@GEN_022_LinkAccountToCurrentAlert_D2
 
 Feature: Permissions - 022 - Alert - Link Account To Current Alert
 

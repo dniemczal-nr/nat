@@ -1,8 +1,11 @@
-#mvn clean verify -Dtags="@GEN_225_UpdateAssociatedPartyCddRisk" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@GEN_225_UpdateAssociatedPartyCddRisk_D1" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAssociatedParty
 @GEN_225_UpdateAssociatedPartyCddRisk
+@NetRevealGenericPermissionsAssociatedParty_D1
+@NetRevealGenericPermissionsOther_D1
+@GEN_225_UpdateAssociatedPartyCddRisk_D1
 @ignore
 
 Feature: Permissions - 225 - Associated Party - Update Associated Party CDD Risk

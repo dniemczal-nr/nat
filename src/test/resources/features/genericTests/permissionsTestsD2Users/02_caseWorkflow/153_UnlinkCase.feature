@@ -1,4 +1,4 @@
-#mvn clean verify -Dcucumber.filter.tags="@GEN_153_UnlinkCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
+#mvn clean verify -Dcucumber.filter.tags="@GEN_153_UnlinkCase_D2" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
 
   #Functionality Not working as intednded
 
@@ -6,6 +6,9 @@
 @NetRevealGenericPermissionsCase
 @NetRevealGenericPermissionsCase2
 @GEN_153_UnlinkCase
+@NetRevealGenericPermissionsCase_D2
+@NetRevealGenericPermissionsCase1_D2
+@GEN_153_UnlinkCase_D2
 @ignore
 
 Feature: Permissions - 153 - Case - Unink Case

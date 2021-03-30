@@ -1,9 +1,12 @@
-#mvn clean verify -Dcucumber.filter.tags="@GEN_118_LinkEmployeeToExistingCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
+#mvn clean verify -Dcucumber.filter.tags="@GEN_118_LinkEmployeeToExistingCase_D2" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @NetRevealGenericPermissionsCase2
 @GEN_118_LinkEmployeeToExistingCase
+@NetRevealGenericPermissionsCase_D2
+@NetRevealGenericPermissionsCase1_D2
+@GEN_118_LinkEmployeeToExistingCase_D2
 
 Feature:  Permissions - 118 - Case - Link Employee(s) to Existing Case
 

@@ -1,10 +1,12 @@
-#mvn clean verify -Dcucumber.filter.tags="@GEN_025_LinkCardsToNewAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
+#mvn clean verify -Dcucumber.filter.tags="@GEN_025_LinkCardsToNewAlert_D2" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
 @NetRevealGenericPermissionsAlert1
-@NetRevealGenericPermissionsAlert03
 @GEN_025_LinkCardsToNewAlert
+@NetRevealGenericPermissionsAlert_D2
+@NetRevealGenericPermissionsAlert1_D2
+@GEN_025_LinkCardsToNewAlert_D2
 
 Feature: Permissions - 025 - Alert - Link Card(s) To New Alert
 

@@ -1,9 +1,12 @@
-#mvn clean verify -Dcucumber.filter.tags="@GEN_200_UnlinkAssociatedCustomer" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
+#mvn clean verify -Dcucumber.filter.tags="@GEN_200_UnlinkAssociatedCustomer_D2" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCustomer
 @NetRevealGenericPermissionsOther
 @GEN_200_UnlinkAssociatedCustomer
+@NetRevealGenericPermissionsCustomer_D2
+@NetRevealGenericPermissionsOther_D2
+@GEN_200_UnlinkAssociatedCustomer_D2
 
 Feature: Permissions - 200 - Customer - Unlink Associated Customer
 

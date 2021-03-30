@@ -1,9 +1,12 @@
-#mvn clean verify -Dcucumber.filter.tags="@GEN_133_LinkAssociatedPartyToCurrentCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
+#mvn clean verify -Dcucumber.filter.tags="@GEN_133_LinkAssociatedPartyToCurrentCase_D2" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @NetRevealGenericPermissionsCase2
 @GEN_133_LinkAssociatedPartyToCurrentCase
+@NetRevealGenericPermissionsCase_D2
+@NetRevealGenericPermissionsCase1_D2
+@GEN_133_LinkAssociatedPartyToCurrentCase_D2
 
 Feature: Permissions - 133 - Case - Link Associated Party To Current Case
 

@@ -1,9 +1,12 @@
-#mvn clean verify -Dcucumber.filter.tags="@GEN_111_LinkCardToExistingCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
+#mvn clean verify -Dcucumber.filter.tags="@GEN_111_LinkCardToExistingCase_D2" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @NetRevealGenericPermissionsCase2
 @GEN_111_LinkCardToExistingCase
+@NetRevealGenericPermissionsCase_D2
+@NetRevealGenericPermissionsCase1_D2
+@GEN_111_LinkCardToExistingCase_D2
 
 Feature: Permissions - 111 - Case - Link Card(s) To Existing Case
 

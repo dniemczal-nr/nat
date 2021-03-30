@@ -1,9 +1,12 @@
-#mvn clean verify -Dcucumber.filter.tags="@GEN_165_CreateMinorGroup" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
+#mvn clean verify -Dcucumber.filter.tags="@GEN_165_CreateMinorGroup_D1" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsMinorGroup
 @NetRevealGenericPermissionsOther
 @GEN_165_CreateMinorGroup
+@NetRevealGenericPermissionsMinorGroup_D1
+@NetRevealGenericPermissionsOther_D1
+@GEN_165_CreateMinorGroup_D1
 
 Feature: Permissions - 165 - Minor Groups - Create Minor Group
 

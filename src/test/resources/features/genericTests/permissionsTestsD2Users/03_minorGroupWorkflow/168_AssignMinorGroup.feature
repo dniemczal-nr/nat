@@ -4,6 +4,9 @@
 @NetRevealGenericPermissionsMinorGroup
 @NetRevealGenericPermissionsOther
 @GEN_168_AssignMinorGroup
+@NetRevealGenericPermissionsMinorGroup_D2
+@NetRevealGenericPermissionsOther_D2
+@GEN_168_AssignMinorGroup
 
 Feature: Permissions - 168 - Minor Groups - Assign Minor Group (Mass Action)
 

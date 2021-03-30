@@ -1,9 +1,12 @@
-#mvn clean verify -Dcucumber.filter.tags="@GEN_084_LinkACustomerToNewCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
+#mvn clean verify -Dcucumber.filter.tags="@GEN_084_LinkACustomerToNewCase_D1" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @NetRevealGenericPermissionsCase1
 @GEN_084_LinkACustomerToNewCase
+@NetRevealGenericPermissionsCase_D1
+@NetRevealGenericPermissionsCase1_D1
+@GEN_084_LinkACustomerToNewCase_D1
 
 Feature: Permissions - 084 - Case - Link Customer To New Case
 

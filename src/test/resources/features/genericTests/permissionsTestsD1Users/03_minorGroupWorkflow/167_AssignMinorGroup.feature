@@ -1,9 +1,12 @@
-#mvn clean verify -Dcucumber.filter.tags="@GEN_167_AssignMinorGroup" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
+#mvn clean verify -Dcucumber.filter.tags="@GEN_167_AssignMinorGroup_D1" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsMinorGroup
 @NetRevealGenericPermissionsOther
 @GEN_167_AssignMinorGroup
+@NetRevealGenericPermissionsMinorGroup_D1
+@NetRevealGenericPermissionsOther_D1
+@GEN_167_AssignMinorGroup_D1
 
 Feature: Permissions - 167 - Minor Groups - Assign Minor Group Single Action
 

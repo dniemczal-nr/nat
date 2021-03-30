@@ -1,9 +1,12 @@
-#mvn clean verify -Dcucumber.filter.tags="@GEN_192_CreateAssociatedInformation" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
+#mvn clean verify -Dcucumber.filter.tags="@GEN_192_CreateAssociatedInformation_D1" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCustomer
 @NetRevealGenericPermissionsOther
 @GEN_192_CreateAssociatedInformation
+@NetRevealGenericPermissionsCustomer_D1
+@NetRevealGenericPermissionsOther_D1
+@GEN_192_CreateAssociatedInformation_D1
 
 Feature: Permissions - 192 - Customer - Create Associated Party
 

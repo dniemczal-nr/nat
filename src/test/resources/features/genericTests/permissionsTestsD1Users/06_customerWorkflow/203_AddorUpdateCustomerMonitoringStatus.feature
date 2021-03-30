@@ -1,8 +1,11 @@
-#mvn clean verify -Dtags="@GEN_203_AddOrUpdateCustomerMonitoringStatus" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@GEN_203_AddOrUpdateCustomerMonitoringStatus_D1" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCustomer
 @GEN_203_AddOrUpdateCustomerMonitoringStatus
+@NetRevealGenericPermissionsCustomer_D1
+@NetRevealGenericPermissionsOther_D1
+@GEN_203_AddOrUpdateCustomerMonitoringStatus_D1
 @ignore
 
 Feature: Permissions - 203 - Customer - Add or Update Customer Monitoring Status

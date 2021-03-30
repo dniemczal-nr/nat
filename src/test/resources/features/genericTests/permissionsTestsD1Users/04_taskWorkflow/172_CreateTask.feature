@@ -1,9 +1,12 @@
-#mvn clean verify -Dcucumber.filter.tags="@GEN_172_CreateTask" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
+#mvn clean verify -Dcucumber.filter.tags="@GEN_172_CreateTask_D1" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsTask
 @NetRevealGenericPermissionsOther
 @GEN_172_CreateTask
+@NetRevealGenericPermissionsTask_D1
+@NetRevealGenericPermissionsOther_D1
+@GEN_172_CreateTask_D1
 
 Feature:  Permissions - 172 - Tasks - Create Task
 

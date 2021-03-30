@@ -1,8 +1,11 @@
-#mvn clean verify -Dtags="@GEN_232_AddOrUpdateAccountMonitoringStatus" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@GEN_232_AddOrUpdateAccountMonitoringStatus_D1" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAccount
 @GEN_232_AddOrUpdateAccountMonitoringStatus
+@NetRevealGenericPermissionsOther_D1
+@NetRevealGenericPermissionsAccount_D1
+@GEN_232_AddOrUpdateAccountMonitoringStatus_D1
 @ignore
 
 Feature: Permissions - 232 - Account - Add or Update Account Monitoring Status

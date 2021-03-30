@@ -1,9 +1,12 @@
-#mvn clean verify -Dcucumber.filter.tags="@GEN_179_DelegateTask" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
+#mvn clean verify -Dcucumber.filter.tags="@GEN_179_DelegateTask_D2" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsTask
 @NetRevealGenericPermissionsOther
 @GEN_179_DelegateTask
+@NetRevealGenericPermissionsTask_D2
+@NetRevealGenericPermissionsOther_D2
+@GEN_179_DelegateTask_D2
 
 Feature:  Permissions - 179 - Tasks - Delegate
 

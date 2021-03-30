@@ -1,8 +1,11 @@
-#mvn clean verify -Dtags="@GEN_230_UpdateRca" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@GEN_230_UpdateRca_D1" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAssociatedParty
 @GEN_230_UpdateRca
+@NetRevealGenericPermissionsAssociatedParty_D1
+@NetRevealGenericPermissionsOther_D1
+@GEN_230_UpdateRca_D1
 @ignore
 
 Feature: Permissions - 230 - Associated Party - Update RCA

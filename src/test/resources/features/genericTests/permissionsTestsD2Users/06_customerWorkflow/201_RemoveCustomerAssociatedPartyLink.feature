@@ -1,9 +1,12 @@
-#mvn clean verify -Dcucumber.filter.tags="@GEN_201_RemoveCustomerAssociatedPartyLink" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
+#mvn clean verify -Dcucumber.filter.tags="@GEN_201_RemoveCustomerAssociatedPartyLink_D2" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCustomer
 @NetRevealGenericPermissionsOther
 @GEN_201_RemoveCustomerAssociatedPartyLink
+@NetRevealGenericPermissionsCustomer_D2
+@NetRevealGenericPermissionsOther_D2
+@GEN_201_RemoveCustomerAssociatedPartyLink_D2
 
 Feature: Permissions - 201 - Customer - Remove Customer Associated Party Link
 

@@ -1,9 +1,12 @@
-#mvn clean verify -Dcucumber.filter.tags="@GEN_175_DeleteTask" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
+#mvn clean verify -Dcucumber.filter.tags="@GEN_175_DeleteTask_D1" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsTask
 @NetRevealGenericPermissionsOther
 @GEN_175_DeleteTask
+@NetRevealGenericPermissionsTask_D1
+@NetRevealGenericPermissionsOther_D1
+@GEN_175_DeleteTask_D1
 
 Feature:  Permissions - 175 - Tasks - Delete Task
 

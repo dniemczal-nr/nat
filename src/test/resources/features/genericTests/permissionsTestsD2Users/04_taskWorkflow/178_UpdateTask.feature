@@ -1,9 +1,12 @@
-#mvn clean verify -Dcucumber.filter.tags="@GEN_178_UpdateTask" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
+#mvn clean verify -Dcucumber.filter.tags="@GEN_178_UpdateTask_D2" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsTask
 @NetRevealGenericPermissionsOther
 @GEN_178_UpdateTask
+@NetRevealGenericPermissionsTask_D2
+@NetRevealGenericPermissionsOther_D2
+@GEN_178_UpdateTask_D2
 
 Feature:  Permissions - 178 - Tasks - Update
 

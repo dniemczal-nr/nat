@@ -1,8 +1,11 @@
-#mvn clean verify -Dtags="@GEN_229_UpdateOnOtherWatchList" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@GEN_229_UpdateOnOtherWatchList_D1" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAssociatedParty
 @GEN_229_UpdateOnOtherWatchList
+@NetRevealGenericPermissionsAssociatedParty_D1
+@NetRevealGenericPermissionsOther_D1
+@GEN_229_UpdateOnOtherWatchList_D1
 @ignore
 
 Feature: Permissions - 229 - Associated Party - Update On Other Watch List

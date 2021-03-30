@@ -1,9 +1,12 @@
-#mvn clean verify -Dcucumber.filter.tags="@GEN_223_ChangeRelationshipBetweenAssociatedPartyAndAssociatedParty" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
+#mvn clean verify -Dcucumber.filter.tags="@GEN_223_ChangeRelationshipBetweenAssociatedPartyAndAssociatedParty_D2" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAssociatedParty
 @NetRevealGenericPermissionsOther
 @GEN_223_ChangeRelationshipBetweenAssociatedPartyAndAssociatedParty
+@NetRevealGenericPermissionsAssociatedParty_D2
+@NetRevealGenericPermissionsOther_D2
+@GEN_223_ChangeRelationshipBetweenAssociatedPartyAndAssociatedParty_D2
 
 Feature: Permissions - 223 - Associated Party - Change Relationship between Associated Party and Associated Party
 

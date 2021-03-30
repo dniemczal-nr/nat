@@ -1,9 +1,12 @@
-#mvn clean verify -Dcucumber.filter.tags="@GEN_181_ReadNotification" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
+#mvn clean verify -Dcucumber.filter.tags="@GEN_181_ReadNotification_D1" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsNotification
 @NetRevealGenericPermissionsOther
 @GEN_181_ReadNotification
+@NetRevealGenericPermissionsNotification_D1
+@NetRevealGenericPermissionsOther_D1
+@GEN_181_ReadNotification_D1
 
 Feature:  Permissions - 181 - Notifications - Read
 

@@ -1,8 +1,11 @@
-#mvn clean verify -Dtags="@GEN_226_UpdateAssociatedPartyPep" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@GEN_226_UpdateAssociatedPartyPep_D1" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAssociatedParty
 @GEN_226_UpdateAssociatedPartyPep
+@NetRevealGenericPermissionsAssociatedParty_D1
+@NetRevealGenericPermissionsOther_D1
+@GEN_226_UpdateAssociatedPartyPep_D1
 @ignore
 
 Feature: Permissions - 226 - Associated Party - Update Associated Party PEP

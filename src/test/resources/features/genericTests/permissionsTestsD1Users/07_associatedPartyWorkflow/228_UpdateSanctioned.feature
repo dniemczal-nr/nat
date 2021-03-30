@@ -1,8 +1,11 @@
-#mvn clean verify -Dtags="@GEN_228_UpdateSanctioned" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@GEN_228_UpdateSanctioned_D1" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAssociatedParty
 @GEN_228_UpdateSanctioned
+@NetRevealGenericPermissionsAssociatedParty_D1
+@NetRevealGenericPermissionsOther_D1
+@GEN_228_UpdateSanctioned_D1
 @ignore
 
 Feature: Permissions - 228 - Associated Party - Update Sanctioned

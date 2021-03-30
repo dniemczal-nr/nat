@@ -1,9 +1,12 @@
-#mvn clean verify -Dcucumber.filter.tags="@GEN_180_SendNotification" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
+#mvn clean verify -Dcucumber.filter.tags="@GEN_180_SendNotification_D2" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsNotification
 @NetRevealGenericPermissionsOther
 @GEN_180_SendNotification
+@NetRevealGenericPermissionsNotification_D2
+@NetRevealGenericPermissionsOther_D2
+@GEN_180_SendNotification_D2
 
 Feature:  Permissions - 180 - Notifications - Send
 

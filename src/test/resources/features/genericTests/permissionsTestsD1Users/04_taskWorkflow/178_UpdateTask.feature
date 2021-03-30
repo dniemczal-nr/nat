@@ -4,6 +4,9 @@
 @NetRevealGenericPermissionsTask
 @NetRevealGenericPermissionsOther
 @GEN_178_UpdateTask
+@NetRevealGenericPermissionsTask_D1
+@NetRevealGenericPermissionsOther_D1
+@GEN_178_UpdateTask_D1
 
 Feature:  Permissions - 178 - Tasks - Update
 
