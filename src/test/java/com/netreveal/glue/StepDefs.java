@@ -5932,4 +5932,10 @@ public class StepDefs {
         myDisclosuresPage = MyDisclosuresPage.initMyDisclosuresPage();
         myDisclosuresPage.clickOnEditActionForFirstDisclosure();
     }
+
+    @When("^I click on Edit or Remove Action on EIM Case Content screen$")
+    public void iClickOnEditOrRemoveActionOnEimCaseContentScreen() {
+        eimCaseContentPage = EimCaseContentPage.initEimCaseContentPage();
+        eimCaseContentPage.clickOnEditOrReworkAction();
+    }
 }
