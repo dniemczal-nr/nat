@@ -2,6 +2,7 @@ package com.netreveal.pages.menuItems.administration;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.pages.LockManager;
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
@@ -25,6 +26,9 @@ public class LockManagerPage extends CommonNetRevealPage<LockManagerPage> {
 
     @FindBy(xpath = "//input[@name='allbox']")
     private WebElement checkAllEntries;
+
+    @FindBy(xpath = "//input[contains(@id,'LockUser')]")
+    private WebElement lockedByUserFilterTextBox;
 
     public static LockManagerPage initLockManagerPage() {
         return new LockManagerPage().get();
@@ -55,5 +59,15 @@ public class LockManagerPage extends CommonNetRevealPage<LockManagerPage> {
             utils.selectElementByVisibleText(workflowActionDropdown, "Unlock Entities");
             performButton.click();
         }
+    }
+
+    public void filterEntitiesByLockedByUserValue(String lockedByUserValue) {
+        utils.filterSearchResults(lockedByUserFilterTextBox, lockedByUserValue);
+    }
+
+    public boolean doAllEntitiesContainGivenLockedByUserValue(String lockedByUserValue) {
+        return lockedEntityTable.findElements(By.xpath("//td[contains(@class,'LOCKED_BY_USER')]"))
+                .stream().map(WebElement::getText)
+                .allMatch(currentLockedByUserValue -> currentLockedByUserValue.contains(lockedByUserValue));
     }
 }

@@ -3,10 +3,12 @@
 @75
 @BasePlat
 @NetReveal
+@LockManagerScreen
 
 Feature: 75 Lock Manager Screen
 
-
+  Background:
+    Given I open NetReveal Environment
 
   @75-1
     @ignore
@@ -15,8 +17,7 @@ Feature: 75 Lock Manager Screen
     @Permissions
     @Positive
   Scenario Outline: 75-1 Verify that "<User>" can unlock entity
-    Given I open NetReveal Environment
-    And I log into NetReveal as "admin"
+    When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I provide and submit a search criteria on All Alerts screen:
@@ -61,3 +62,33 @@ Feature: 75 Lock Manager Screen
       | TSS L3 Supervisor DK group                | Nordea Bank Denmark  |
       | International Units Investigator CN group | Nordea Bank Shanghai |
       | International Units Investigator GB group | Nordea Bank London   |
+
+  @75-2
+    @ignore
+    @Functional
+    @Positive
+    @Permissions
+    @FilterLockedEntities
+    @UnlockEntities
+  Scenario Outline: 75-2 Verify that the "<User>" user can filter locked entities by the "Locked by User" column value, and perform the "Unlock Entities" action on selected entities
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Administration->Operations->Lock Manager"
+    And I filter locked entities by the Locked by User column value: "<Locked By User>" on the Lock Manager screen
+    Then I assert that all locked entities contain the "<Locked By User>" value in the Locked by User column on the Lock Manager screen
+    When I select all locked entities on the Lock Manager screen
+    And I provide and submit a workflow on Lock Manager screen:
+      | field            | value           |
+      | Workflow Action  | Unlock Entities |
+      | Workflow Comment | Test Comment    |
+    Then I assert that I see "CFG-20009 - Workflow action completed." success message
+    And I am on Main Menu
+    And I log out
+
+    @P3
+    @EBE000320-3672
+    Examples:
+      | User              | Locked By User |
+      | TSS L1 Supervisor | admin          |
+      | TSS L2 Supervisor | admin          |
+      | TSS L3 Supervisor | admin          |
