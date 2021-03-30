@@ -146,11 +146,11 @@ Feature: AML Investigator, AML Supervisor, MLRO Groups Users permissions as in 6
     Then I assert that screen ID of the page contains: "NORD_EIM_Case_Content"
     When I click on tab with label: "Disclosures"
     Then I assert that Disclosures table contains at least "1" row on EIM Case Content screen
-    When I click on link with text: "Edit"
+    When I click on Edit or Remove Action on EIM Case Content screen
     Then I assert that screen ID of the page contains: "NORD_Disclosure_Narrative_Workflow"
     When I click "Delete Disclosure" on key action section on Edit Disclosure screen
     Then I assert that workflow action is completed successfully on Common NetReveal screen
-    And I assert that the title of the page contains: "NORD_EIM_Case_Content"
+    And I assert that screen ID of the page contains: "NORD_EIM_Case_Content"
     And I assert that the case is in status "Under Investigation" on Case Details screen
     And I am on Main Menu
     And I log out

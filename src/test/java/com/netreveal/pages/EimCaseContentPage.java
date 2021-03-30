@@ -18,4 +18,10 @@ public class EimCaseContentPage extends CommonNetRevealPage<EimCaseContentPage> 
         utils.waitForTableProcessingToFinish();
         return disclosuresTable.findElements(By.xpath(".//tr[not(contains(@class, 'Header'))]")).size();
     }
+
+    public void clickOnEditOrReworkAction() {
+        waits.waitForElementVisibility(disclosuresTable);
+        By xpath = By.xpath("//a[text() = 'Edit' or text() = 'Rework']");
+        waits.waitForElementToBeClickableAndClick(xpath);
+    }
 }

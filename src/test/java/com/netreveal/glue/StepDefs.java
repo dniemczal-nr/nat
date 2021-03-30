@@ -5932,6 +5932,12 @@ public class StepDefs {
         myDisclosuresPage.clickOnEditActionForFirstDisclosure();
     }
 
+    @When("^I click on Edit or Remove Action on EIM Case Content screen$")
+    public void iClickOnEditOrRemoveActionOnEimCaseContentScreen() {
+        eimCaseContentPage = EimCaseContentPage.initEimCaseContentPage();
+        eimCaseContentPage.clickOnEditOrReworkAction();
+    }
+
     @Then("^I assert that there are no subscribed queues on the Manage Subscribers screen$")
     public void iAssertThatThereAreNoSubscribedQueuesOnTheManageSubscribersScreen() {
         manageSubscribersPage = ManageSubscribersPage.initManageSubscribersPage();
