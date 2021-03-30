@@ -353,6 +353,57 @@ public class LoginHelper {
             case "wlm user administrator group":
                 loginPage.loginToNetReveal(Config.getUserDataWlmUserAdministratorGroupUsername());
                 break;
+            case "facp admin and support group":
+                loginPage.loginToNetReveal(Config.getUserDataFacpAdminAndSupportGroupUsername());
+                break;
+            case "facp application support group":
+                loginPage.loginToNetReveal(Config.getUserDataFacpApplicationSupportGroupUsername());
+                break;
+            case "aml supervisor nordea bank cn group":
+                loginPage.loginToNetReveal(Config.getUserDataAmlSupervisorNordeaBankCnGroupUsername());
+                break;
+            case "aml supervisor nordea bank de group":
+                loginPage.loginToNetReveal(Config.getUserDataAmlSupervisorNordeaBankDeGroupUsername());
+                break;
+            case "aml supervisor nordea bank dk group":
+                loginPage.loginToNetReveal(Config.getUserDataAmlSupervisorNordeaBankDkGroupUsername());
+                break;
+            case "aml supervisor nordea bank fciia group":
+                loginPage.loginToNetReveal(Config.getUserDataAmlSupervisorNordeaBankFciiaGroupUsername());
+                break;
+            case "aml supervisor nordea bank fi group":
+                loginPage.loginToNetReveal(Config.getUserDataAmlSupervisorNordeaBankFiGroupUsername());
+                break;
+            case "aml supervisor nordea bank gb group":
+                loginPage.loginToNetReveal(Config.getUserDataAmlSupervisorNordeaBankGbGroupUsername());
+                break;
+            case "aml supervisor nordea bank lu group":
+                loginPage.loginToNetReveal(Config.getUserDataAmlSupervisorNordeaBankLuGroupUsername());
+                break;
+            case "aml supervisor nordea bank no group":
+                loginPage.loginToNetReveal(Config.getUserDataAmlSupervisorNordeaBankNoGroupUsername());
+                break;
+            case "aml supervisor nordea bank pl group":
+                loginPage.loginToNetReveal(Config.getUserDataAmlSupervisorNordeaBankPlGroupUsername());
+                break;
+            case "aml supervisor nordea bank se group":
+                loginPage.loginToNetReveal(Config.getUserDataAmlSupervisorNordeaBankSeGroupUsername());
+                break;
+            case "aml supervisor nordea bank sg group":
+                loginPage.loginToNetReveal(Config.getUserDataAmlSupervisorNordeaBankSgGroupUsername());
+                break;
+            case "aml supervisor nordea bank group":
+                loginPage.loginToNetReveal(Config.getUserDataAmlSupervisorNordeaBankGroupUsername());
+                break;
+            case "aml read-only nordea bank group":
+                loginPage.loginToNetReveal(Config.getUserDataAmlReadOnlyNordeaBankGroupUsername());
+                break;
+            case "aml employee group":
+                loginPage.loginToNetReveal(Config.getUserDataAmlEmployeeGroupUsername());
+                break;
+            case "mlro group":
+                loginPage.loginToNetReveal(Config.getUserDataMlroGroupUsername());
+                break;
             default:
                 loginPage.loginToNetReveal(userName.toLowerCase());
                 break;

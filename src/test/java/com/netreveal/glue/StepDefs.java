@@ -804,7 +804,6 @@ public class StepDefs {
     public void iSwitchMyAlertsScreenViewTo(String viewName) {
         myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
         myActiveAlertsPage.changeView(viewName);
-        assertThat(myActiveAlertsPage.getActualViewName()).containsMatch(viewName);
     }
 
     @Then("^I assert that I don't see \"(.*)\" button in My Alerts section on My Alerts screen$")
@@ -5931,5 +5930,44 @@ public class StepDefs {
     public void iClickOnEditHyperlinkForFirstDisclosureOnMyDisclosuresScreen() {
         myDisclosuresPage = MyDisclosuresPage.initMyDisclosuresPage();
         myDisclosuresPage.clickOnEditActionForFirstDisclosure();
+    }
+
+    @Then("^I assert that there are no subscribed queues on the Manage Subscribers screen$")
+    public void iAssertThatThereAreNoSubscribedQueuesOnTheManageSubscribersScreen() {
+        manageSubscribersPage = ManageSubscribersPage.initManageSubscribersPage();
+        assertThat(manageSubscribersPage.isSubscribedQueuesSectionEmpty()).isTrue();
+    }
+
+    @Then("^I assert that there are no candidate queues on the Manage Subscribers screen$")
+    public void iAssertThatThereAreNoCandidateQueuesOnTheManageSubscribersScreen() {
+        manageSubscribersPage = ManageSubscribersPage.initManageSubscribersPage();
+        assertThat(manageSubscribersPage.isCandidateQueuesSectionEmpty()).isTrue();
+    }
+
+    @Then("^I assert that the \"(.*)\" user is present on the Approver list"
+            + " on the EIM: Submit Disclosure for Approval screen$")
+    public void iAssertThatTheUserIsPresentOnTheApproverListOnTheEimSubmitDisclosureForApprovalScreen(String userName) {
+        eimSubmitDisclosureForApprovalPage = EimSubmitDisclosureForApprovalPage.initPage();
+        assertThat(eimSubmitDisclosureForApprovalPage.getUsersFromApproverDropdown()).contains(userName);
+    }
+
+    @When("^I filter locked entities by the Locked by User column value: \"(.*)\" on the Lock Manager screen$")
+    public void iFilterLockedEntitiesByTheLockedByUserColumnValueOnTheLockManagerScreen(String lockedByUserValue) {
+        lockManagerPage = LockManagerPage.initLockManagerPage();
+        lockManagerPage.filterEntitiesByLockedByUserValue(lockedByUserValue);
+    }
+
+    @Then("^I assert that all locked entities contain the \"(.*)\" value in the Locked by User column"
+            + " on the Lock Manager screen$")
+    public void iAssertThatAllLockedEntitiesContainTheValueInTheLockedByUserColumnOnTheLockManagerScreen(
+            String lockedByUserValue) {
+        lockManagerPage = LockManagerPage.initLockManagerPage();
+        assertThat(lockManagerPage.doAllEntitiesContainGivenLockedByUserValue(lockedByUserValue)).isTrue();
+    }
+
+    @When("^I select all locked entities on the Lock Manager screen$")
+    public void iSelectAllLockedEntitiesOnTheLockManagerScreen() {
+        lockManagerPage = LockManagerPage.initLockManagerPage();
+        lockManagerPage.selectAllLocks();
     }
 }
