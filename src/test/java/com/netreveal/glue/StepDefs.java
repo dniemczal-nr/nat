@@ -88,6 +88,7 @@ public class StepDefs {
     private AllScreeningBatchesPage allScreeningBatchesPage;
     private AmlScenarioManagerPage amlScenarioManagerPage;
     private AssociatedPartyDetailsPage associatedPartyDetailsPage;
+    private AuditLogSearchPage auditLogSearchPage;
     private BatchProcessingPage batchProcessingPage;
     private CancelledPaymentListEntryPage cancelledPaymentListEntryPage;
     private CaseAuditLogPage caseAuditLogPage;
@@ -115,6 +116,7 @@ public class StepDefs {
     private EimActionEscalatePage eimActionEscalatePage;
     private EimApproveDisclosurePage eimApproveDisclosurePage;
     private EimAuditLogSearchPage eimAuditLogSearchPage;
+    private EimCaseContentPage eimCaseContentPage;
     private EimCreateEmailPage eimCreateEmailPage;
     private EimCreateNewTask eimCreateNewTask;
     private EimDeclineDisclosurePage eimDeclineDisclosurePage;
@@ -1243,7 +1245,7 @@ public class StepDefs {
     }
 
     @When("^I provide and submit a search criteria on All Cases screen:$")
-    public void iProvideAndSubmitASearchCriteriaOnAllCasesScreen(DataTable dataTable) {
+    public void iProvideAndSubmitASearchCriteriaOnAllCasesScreen(DataTable dataTable) throws Exception {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
         simpleSupport.setAllCases(list);
@@ -3344,7 +3346,8 @@ public class StepDefs {
     @Then("^I assert that following data is in All Matches section on Alert Details screen \"(.*)\"$")
     public void iAssertThatFollowingDataIsInAllMatchesSectionOnAlertDetailsScreen(String strinifiedJson) {
         Gson gson = new Gson();
-        Type type = new TypeToken<List<Map<String, String>>>() {}.getType();
+        Type type = new TypeToken<List<Map<String, String>>>() {
+        }.getType();
         AlertDetailsWlmSwiftPage alertDetails = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
         alertDetails.maximizeSection("all matches section");
         List<Map<String, String>> expected = gson.fromJson(strinifiedJson, type);
@@ -5886,5 +5889,47 @@ public class StepDefs {
     public void iOpenTabWithoutMaximizingSectionOnAlertDetailsScreen(String tab) {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         alertDetailsPage.openTabWithoutMaximizing(tab);
+    }
+
+    @Then("^I assert that \"(.*)\" as \"(.*)\" is present on Free Text Search screen$")
+    public void iAssertThatAsIsPresentOnFreeTextSearchScreen(String name, String type) {
+        freeTextSearchPage = FreeTextSearchPage.initFreeTextSearchPage();
+        Map<String, String> expectedMap = new HashMap<>();
+        expectedMap.put("name", name);
+        expectedMap.put("type", type);
+        List<Map<String, String>> results = freeTextSearchPage.getNameAndTypeMapFromSearchResults();
+        assertThat(results).contains(expectedMap);
+    }
+
+    @When("^I search for all recorded logs on Audit Log Search screen$")
+    public void iSearchForAllRecordedLogsOnAuditLogSearchScreen() {
+        auditLogSearchPage = AuditLogSearchPage.initAuditLogSearchPage();
+        auditLogSearchPage.selectCurrentDateAndTimeForDateTimeRangeField();
+        auditLogSearchPage.clickOnSearchButton();
+    }
+
+    @Then("^I assert that results are found in User Activity table on Audit Log Search screen$")
+    public void iAssertThatResultsAreFoundInUserActivityTableOnAuditLogSearchScreen() {
+        auditLogSearchPage = AuditLogSearchPage.initAuditLogSearchPage();
+        assertThat(auditLogSearchPage.isAnyRowFoundInUserActivityTable()).isTrue();
+    }
+
+    @When("^I click on Edit hyperlink for saved Case Name on My Disclosures screen$")
+    public void iClickOnEditHyperlinkForSavedCaseNameOnMyDisclosuresScreen() throws Exception {
+        myDisclosuresPage = MyDisclosuresPage.initMyDisclosuresPage();
+        myDisclosuresPage.clickOnEditActionForSavedCaseName(
+                myDisclosuresPage.scenarioDataContainer.getValue(caseName));
+    }
+
+    @Then("^I assert that Disclosures table contains at least \"(.*)\" row on EIM Case Content screen$")
+    public void iAssertThatDisclosuresTableContainsAtLeastRowOnEimCaseContentScreen(int number) {
+        eimCaseContentPage = EimCaseContentPage.initEimCaseContentPage();
+        assertThat(eimCaseContentPage.getRowsFromDisclosuresTable()).isAtLeast(number);
+    }
+
+    @When("^I click on Edit hyperlink for first Disclosure on My Disclosures screen$")
+    public void iClickOnEditHyperlinkForFirstDisclosureOnMyDisclosuresScreen() {
+        myDisclosuresPage = MyDisclosuresPage.initMyDisclosuresPage();
+        myDisclosuresPage.clickOnEditActionForFirstDisclosure();
     }
 }

@@ -492,6 +492,12 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         assertThat(webElements.size()).isEqualTo(amount);
     }
 
+    @When("^I enter a comment \"(.*)\" on Common NetReveal screen$")
+    public void iEnterACommentOnCommonNetRevealScreen(String text) {
+        By commentFieldXpath = By.xpath("//textarea[@name = 'COMMENT' or @name = 'Comment' or @name = 'comment']");
+        utils.fillTextField(driver.findElement(commentFieldXpath), text);
+    }
+
     @When("^I enter a comment \"(.*)\" and submit on Common NetReveal screen$")
     public void iEnterACommentAndSubmitOnCommonNetRevealScreen(String text) {
         By commentFieldXpath = By.xpath("//textarea[@name = 'COMMENT' or @name = 'Comment' or @name = 'comment']");
@@ -549,5 +555,11 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         List<String> options = dataTable.asList(String.class);
         options.forEach(option -> assertThat(
                 commonNetRevealPage.isOptionFromMainActionButtonDropdownClickable(option)).isFalse());
+    }
+
+    @Then("^I assert that tab with label \"(.*)\" is not present on Common NetReveal screen$")
+    public void iAssertThatTabWithLabelIsNotPresentOnCommonNetRevealScreen(String label) {
+        By xpath = By.xpath("//a[text()='" + label + "']");
+        assertThat(utils.isElementPresent(xpath)).isFalse();
     }
 }
