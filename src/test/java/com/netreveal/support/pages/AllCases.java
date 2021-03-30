@@ -1,5 +1,7 @@
 package com.netreveal.support.pages;
 
+import com.netreveal.support.ScenarioDataContainer;
+
 import java.util.Optional;
 
 public class AllCases {
@@ -10,7 +12,7 @@ public class AllCases {
     private String caseName;
     private String orgUnit;
 
-    public void setValues(String field, String value) {
+    public void setValues(String field, String value) throws Exception {
         switch (field) {
             case "Type/Sub-Type":
                 typeSubType = value;
@@ -22,7 +24,12 @@ public class AllCases {
                 status = value;
                 break;
             case "Case Identifier":
-                caseIdentifier = value;
+                if (value.equalsIgnoreCase("saved case ID")) {
+                    caseIdentifier = ScenarioDataContainer.getInstance()
+                            .getValue(ScenarioDataContainer.Property.caseId);
+                } else {
+                    caseIdentifier = value;
+                }
                 break;
             case "Case Name":
                 caseName = value;
