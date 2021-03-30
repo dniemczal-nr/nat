@@ -24,19 +24,11 @@ Feature: 4 Manually create an alert
     And I open menu item: "My Work->My Alerts->Create Alert"
     Then I assert that I see multiple Organization Unit on Create Alert screen:
       | Nordea Bank Denmark                |
-      | Nordea Bank Denmark - CBB          |
       | Nordea Bank Denmark - Employee     |
-      | Nordea Bank Denmark - PeB          |
-      | Nordea Bank Denmark - Wealth       |
-      | Nordea Bank Denmark - Wholesale    |
-      | Nordea Bank Estonia                |
-      | Nordea Bank Estonia - Employee     |
+      | Nordea Bank FCIIA                  |
+      | Nordea Bank FCIIA - Employee       |
       | Nordea Bank Finland                |
-      | Nordea Bank Finland - CBB          |
       | Nordea Bank Finland - Employee     |
-      | Nordea Bank Finland - PeB          |
-      | Nordea Bank Finland - Wealth       |
-      | Nordea Bank Finland - Wholesale    |
       | Nordea Bank Frankfurt              |
       | Nordea Bank Frankfurt - Employee   |
       | Nordea Bank Frankfurt - Wholesale  |
@@ -47,11 +39,7 @@ Feature: 4 Manually create an alert
       | Nordea Bank Luxembourg - Employee  |
       | Nordea Bank Luxembourg - Wholesale |
       | Nordea Bank Norway                 |
-      | Nordea Bank Norway - CBB           |
       | Nordea Bank Norway - Employee      |
-      | Nordea Bank Norway - PeB           |
-      | Nordea Bank Norway - Wealth        |
-      | Nordea Bank Norway - Wholesale     |
       | Nordea Bank Poland                 |
       | Nordea Bank Poland - Employee      |
       | Nordea Bank Shanghai               |
@@ -61,11 +49,7 @@ Feature: 4 Manually create an alert
       | Nordea Bank Singapore - Employee   |
       | Nordea Bank Singapore - Wholesale  |
       | Nordea Bank Sweden                 |
-      | Nordea Bank Sweden - CBB           |
       | Nordea Bank Sweden - Employee      |
-      | Nordea Bank Sweden - PeB           |
-      | Nordea Bank Sweden - Wealth        |
-      | Nordea Bank Sweden - Wholesale     |
       | Nordea Group                       |
       | Shared                             |
     When I provide and submit following values on Create Alert screen:
@@ -179,27 +163,20 @@ Feature: 4 Manually create an alert
   @OrganizationUnit
   @Functional
   @NetReveal
-  @P2
+  @P3
   @EBE000320-1520
+  @EBE000320-3899
   Scenario: 4-4 Verify that all required Organization Units are available in the Organization Unit dropdown on the Create Alert screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Alert"
     Then I assert that the following values are present in the Organization Unit dropdown on the Create Alert screen:
       | Nordea Bank Denmark                |
-      | Nordea Bank Denmark - CBB          |
       | Nordea Bank Denmark - Employee     |
-      | Nordea Bank Denmark - PeB          |
-      | Nordea Bank Denmark - Wealth       |
-      | Nordea Bank Denmark - Wholesale    |
-      | Nordea Bank Estonia                |
-      | Nordea Bank Estonia - Employee     |
+      | Nordea Bank FCIIA                  |
+      | Nordea Bank FCIIA - Employee       |
       | Nordea Bank Finland                |
-      | Nordea Bank Finland - CBB          |
       | Nordea Bank Finland - Employee     |
-      | Nordea Bank Finland - PeB          |
-      | Nordea Bank Finland - Wealth       |
-      | Nordea Bank Finland - Wholesale    |
       | Nordea Bank Frankfurt              |
       | Nordea Bank Frankfurt - Employee   |
       | Nordea Bank Frankfurt - Wholesale  |
@@ -210,11 +187,7 @@ Feature: 4 Manually create an alert
       | Nordea Bank Luxembourg - Employee  |
       | Nordea Bank Luxembourg - Wholesale |
       | Nordea Bank Norway                 |
-      | Nordea Bank Norway - CBB           |
       | Nordea Bank Norway - Employee      |
-      | Nordea Bank Norway - PeB           |
-      | Nordea Bank Norway - Wealth        |
-      | Nordea Bank Norway - Wholesale     |
       | Nordea Bank Poland                 |
       | Nordea Bank Poland - Employee      |
       | Nordea Bank Shanghai               |
@@ -224,11 +197,7 @@ Feature: 4 Manually create an alert
       | Nordea Bank Singapore - Employee   |
       | Nordea Bank Singapore - Wholesale  |
       | Nordea Bank Sweden                 |
-      | Nordea Bank Sweden - CBB           |
       | Nordea Bank Sweden - Employee      |
-      | Nordea Bank Sweden - PeB           |
-      | Nordea Bank Sweden - Wealth        |
-      | Nordea Bank Sweden - Wholesale     |
       | Nordea Group                       |
       | Shared                             |
     When I provide and submit the following values in the first step on the Create Alert screen:
@@ -238,19 +207,11 @@ Feature: 4 Manually create an alert
       | Organization Unit | Nordea Bank Denmark |
     Then I assert that the following values are present in the Organization Unit dropdown on the Create Alert screen:
       | Nordea Bank Denmark                |
-      | Nordea Bank Denmark - CBB          |
       | Nordea Bank Denmark - Employee     |
-      | Nordea Bank Denmark - PeB          |
-      | Nordea Bank Denmark - Wealth       |
-      | Nordea Bank Denmark - Wholesale    |
-      | Nordea Bank Estonia                |
-      | Nordea Bank Estonia - Employee     |
+      | Nordea Bank FCIIA                  |
+      | Nordea Bank FCIIA - Employee       |
       | Nordea Bank Finland                |
-      | Nordea Bank Finland - CBB          |
       | Nordea Bank Finland - Employee     |
-      | Nordea Bank Finland - PeB          |
-      | Nordea Bank Finland - Wealth       |
-      | Nordea Bank Finland - Wholesale    |
       | Nordea Bank Frankfurt              |
       | Nordea Bank Frankfurt - Employee   |
       | Nordea Bank Frankfurt - Wholesale  |
@@ -261,11 +222,7 @@ Feature: 4 Manually create an alert
       | Nordea Bank Luxembourg - Employee  |
       | Nordea Bank Luxembourg - Wholesale |
       | Nordea Bank Norway                 |
-      | Nordea Bank Norway - CBB           |
       | Nordea Bank Norway - Employee      |
-      | Nordea Bank Norway - PeB           |
-      | Nordea Bank Norway - Wealth        |
-      | Nordea Bank Norway - Wholesale     |
       | Nordea Bank Poland                 |
       | Nordea Bank Poland - Employee      |
       | Nordea Bank Shanghai               |
@@ -275,11 +232,7 @@ Feature: 4 Manually create an alert
       | Nordea Bank Singapore - Employee   |
       | Nordea Bank Singapore - Wholesale  |
       | Nordea Bank Sweden                 |
-      | Nordea Bank Sweden - CBB           |
       | Nordea Bank Sweden - Employee      |
-      | Nordea Bank Sweden - PeB           |
-      | Nordea Bank Sweden - Wealth        |
-      | Nordea Bank Sweden - Wholesale     |
       | Nordea Group                       |
       | Shared                             |
     And I am on Main Menu
