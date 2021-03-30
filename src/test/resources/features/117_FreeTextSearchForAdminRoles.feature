@@ -45,7 +45,7 @@ Feature: Checking access to free text search for admin roles
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Accounts"
-    And I assert that the account: "JESSICAA BARAJAS-1-20010511" exists
+    Then I assert that the account: "JESSICAA BARAJAS-1-20010511" exists
     When I search for "<name>" using free text search
     Then I assert that "<name>" as "<type>" is present on Free Text Search screen
     And I assert that I am able to open and close the show more section of the free text search

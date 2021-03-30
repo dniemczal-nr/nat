@@ -110,7 +110,7 @@ Feature: AML Investigator, AML Supervisor, MLRO Groups Users permissions as in 6
     When I select value: "NORDEA" from dropdown list with name: "FORM"
     And I click button with label: "Continue"
     Then I assert that screen ID of the page contains: "NORD_Disclosure_Narrative"
-    And I click button with label: "Save"
+    When I click button with label: "Save"
     Then I assert that workflow action is completed successfully on Common NetReveal screen
     And I assert that screen ID of the page contains: "NORD_EIM_Case_Content"
     And I assert that the case is in status "Disclosure Determined" on Case Details screen
@@ -181,7 +181,7 @@ Feature: AML Investigator, AML Supervisor, MLRO Groups Users permissions as in 6
     When I select value: "NORDEA" from dropdown list with name: "FORM"
     And I click button with label: "Continue"
     Then I assert that screen ID of the page contains: "NORD_Disclosure_Narrative"
-    And I click button with label: "Save"
+    When I click button with label: "Save"
     Then I assert that workflow action is completed successfully on Common NetReveal screen
     And I assert that screen ID of the page contains: "NORD_EIM_Case_Content"
     And I assert that the case is in status "Disclosure Determined" on Case Details screen
@@ -298,7 +298,7 @@ Feature: AML Investigator, AML Supervisor, MLRO Groups Users permissions as in 6
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     Then I assert that I cannot open menu item: "My Work->My Disclosures"
-    Then I assert that I cannot open menu item: "My Work->My Disclosures->Pending"
+    And I assert that I cannot open menu item: "My Work->My Disclosures->Pending"
     And I log out
 
     Examples:

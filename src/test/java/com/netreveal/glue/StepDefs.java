@@ -5925,7 +5925,6 @@ public class StepDefs {
     public void iAssertThatDisclosuresTableContainsAtLeastRowOnEimCaseContentScreen(int number) {
         eimCaseContentPage = EimCaseContentPage.initEimCaseContentPage();
         assertThat(eimCaseContentPage.getRowsFromDisclosuresTable()).isAtLeast(number);
-
     }
 
     @When("^I click on Edit hyperlink for first Disclosure on My Disclosures screen$")
