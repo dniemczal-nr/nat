@@ -21,7 +21,7 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     @FindBy(xpath = "//a[contains(@id, 'Action')]")
     private WebElement keyActionsTab;
 
-    @FindBy(xpath = "//div[@id = 'outerSectionWLM_BatchAlert_Actions_EimInt_v47' "
+    @FindBy(xpath = "//div[contains(@id, 'outerSectionWLM_KeyActions') "
             + "or @id = 'outerSectionEIM_CaseKeyAction']")
     private WebElement keyActionsSection;
 
