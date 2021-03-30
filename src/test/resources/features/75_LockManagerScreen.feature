@@ -76,13 +76,13 @@ Feature: 75 Lock Manager Screen
     And I open menu item: "Administration->Operations->Lock Manager"
     And I filter locked entities by the Locked by User column value: "<Locked By User>" on the Lock Manager screen
     Then I assert that all locked entities contain the "<Locked By User>" value in the Locked by User column on the Lock Manager screen
-    And I am on Main Menu
     When I select all locked entities on the Lock Manager screen
     And I provide and submit a workflow on Lock Manager screen:
       | field            | value           |
       | Workflow Action  | Unlock Entities |
       | Workflow Comment | Test Comment    |
     Then I assert that I see "CFG-20009 - Workflow action completed." success message
+    And I am on Main Menu
     And I log out
 
     @P3
