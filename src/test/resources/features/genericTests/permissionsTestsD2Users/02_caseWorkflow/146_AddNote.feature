@@ -5,7 +5,7 @@
 @NetRevealGenericPermissionsCase2
 @GEN_146_AddNote
 @NetRevealGenericPermissionsCase_D2
-@NetRevealGenericPermissionsCase1_D2
+@NetRevealGenericPermissionsCase2_D2
 @GEN_146_AddNote_D2
 
 Feature: Permissions - 146 - Case - Add Note

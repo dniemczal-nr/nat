@@ -5,7 +5,7 @@
 @NetRevealGenericPermissionsCase2
 @GEN_113_LinkAnEmployee
 @NetRevealGenericPermissionsCase_D2
-@NetRevealGenericPermissionsCase1_D2
+@NetRevealGenericPermissionsCase2_D2
 @GEN_113_LinkAnEmployee_D2
 
 Feature:  Permissions - 113 - Case - Link An Employee

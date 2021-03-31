@@ -5,7 +5,7 @@
 @NetRevealGenericPermissionsCase2
 @GEN_118_LinkEmployeeToExistingCase
 @NetRevealGenericPermissionsCase_D2
-@NetRevealGenericPermissionsCase1_D2
+@NetRevealGenericPermissionsCase2_D2
 @GEN_118_LinkEmployeeToExistingCase_D2
 
 Feature:  Permissions - 118 - Case - Link Employee(s) to Existing Case

@@ -5,7 +5,7 @@
 @NetRevealGenericPermissionsAlert2
 @GEN_048_LinkAssociatedPartyToCurrentAlert
 @NetRevealGenericPermissionsAlert_D2
-@NetRevealGenericPermissionsAlert1_D2
+@NetRevealGenericPermissionsAlert2_D2
 @GEN_048_LinkAssociatedPartyToCurrentAlert_D2
 
 Feature: Permissions - 048 - Alert - Link Associated Party To Current Alert

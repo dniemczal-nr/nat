@@ -5,7 +5,7 @@
 @NetRevealGenericPermissionsCase2
 @GEN_155_LinkTask
 @NetRevealGenericPermissionsCase_D2
-@NetRevealGenericPermissionsCase1_D2
+@NetRevealGenericPermissionsCase2_D2
 @GEN_155_LinkTask_D2
 
 Feature: Permissions - 155 - Case - Link Task

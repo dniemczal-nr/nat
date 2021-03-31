@@ -5,7 +5,7 @@
 @NetRevealGenericPermissionsCase2
 @GEN_145_ChangeRelationshipTypeOfEmployeeToCase
 @NetRevealGenericPermissionsCase_D2
-@NetRevealGenericPermissionsCase1_D2
+@NetRevealGenericPermissionsCase2_D2
 @GEN_145_ChangeRelationshipTypeOfEmployeeToCase_D2
 
 Feature: Permissions - 145 - Case - Change relationship type of Employee to Case

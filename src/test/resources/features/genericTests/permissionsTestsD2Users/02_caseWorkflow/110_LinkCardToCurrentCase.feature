@@ -5,7 +5,7 @@
 @NetRevealGenericPermissionsCase2
 @GEN_110_LinkCardToCurrentCase
 @NetRevealGenericPermissionsCase_D2
-@NetRevealGenericPermissionsCase1_D2
+@NetRevealGenericPermissionsCase2_D2
 @GEN_110_LinkCardToCurrentCase_D2
 
 Feature:  Permissions - 110 - Case - Link Card to Current Case

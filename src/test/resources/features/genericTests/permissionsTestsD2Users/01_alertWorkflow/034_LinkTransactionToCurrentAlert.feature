@@ -5,7 +5,7 @@
 @NetRevealGenericPermissionsAlert2
 @GEN_034_LinkTransactionsToCurrentAlert
 @NetRevealGenericPermissionsAlert_D2
-@NetRevealGenericPermissionsAlert1_D2
+@NetRevealGenericPermissionsAlert2_D2
 @GEN_034_LinkTransactionsToCurrentAlert_D2
 
 Feature: Permissions - 034 - Alert - Link Transaction(s) To Current Alert

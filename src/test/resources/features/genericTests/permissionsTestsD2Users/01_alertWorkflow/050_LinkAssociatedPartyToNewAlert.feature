@@ -5,7 +5,7 @@
 @NetRevealGenericPermissionsAlert2
 @GEN_050_LinkAssociatedPartiesToNewAlert
 @NetRevealGenericPermissionsAlert_D2
-@NetRevealGenericPermissionsAlert1_D2
+@NetRevealGenericPermissionsAlert2_D2
 @GEN_050_LinkAssociatedPartiesToNewAlert_D2
 
 Feature: Permissions - 050 - Alert - Link Associated Party(s) To New Alert

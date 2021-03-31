@@ -5,7 +5,7 @@
 @NetRevealGenericPermissionsAlert2
 @GEN_052_UnlinkAccountFromAlert
 @NetRevealGenericPermissionsAlert_D2
-@NetRevealGenericPermissionsAlert1_D2
+@NetRevealGenericPermissionsAlert2_D2
 @GEN_052_UnlinkAccountFromAlert_D2
 
 Feature: Permissions - 052 - Alert - Unlink Account from Alert

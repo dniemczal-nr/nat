@@ -5,7 +5,7 @@
 @NetRevealGenericPermissionsCase2
 @GEN_154_AddTask
 @NetRevealGenericPermissionsCase_D2
-@NetRevealGenericPermissionsCase1_D2
+@NetRevealGenericPermissionsCase2_D2
 @GEN_154_AddTask_D2
 
 Feature: Permissions - 154 - Case - Add Task

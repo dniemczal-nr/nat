@@ -5,7 +5,7 @@
 @NetRevealGenericPermissionsCase2
 @GEN_139_UnlinkCard
 @NetRevealGenericPermissionsCase_D2
-@NetRevealGenericPermissionsCase1_D2
+@NetRevealGenericPermissionsCase2_D2
 @GEN_139_UnlinkCard_D2
 
 Feature: Permissions - 139 - Case - Unlink a Card

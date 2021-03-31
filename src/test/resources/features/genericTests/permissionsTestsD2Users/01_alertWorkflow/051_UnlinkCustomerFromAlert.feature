@@ -5,7 +5,7 @@
 @NetRevealGenericPermissionsAlert2
 @GEN_051_UnlinkCustomerFromAlert
 @NetRevealGenericPermissionsAlert_D2
-@NetRevealGenericPermissionsAlert1_D2
+@NetRevealGenericPermissionsAlert2_D2
 @GEN_051_UnlinkCustomerFromAlert_D2
 
 Feature: Permissions - 051 - Alert - Unlink Customer from Alert

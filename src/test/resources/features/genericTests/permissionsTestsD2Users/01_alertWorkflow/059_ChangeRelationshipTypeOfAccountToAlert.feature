@@ -5,7 +5,7 @@
 @NetRevealGenericPermissionsAlert2
 @GEN_059_ChangeRelationshipTypeOfAccountToAlert
 @NetRevealGenericPermissionsAlert_D2
-@NetRevealGenericPermissionsAlert1_D2
+@NetRevealGenericPermissionsAlert2_D2
 @GEN_059_ChangeRelationshipTypeOfAccountToAlert_D2
 
 Feature: Permissions - 059 - Alert - Change relationship type of Account to Alert

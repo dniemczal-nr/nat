@@ -5,7 +5,7 @@
 @NetRevealGenericPermissionsCase2
 @GEN_138_UnlinkTransaction
 @NetRevealGenericPermissionsCase_D2
-@NetRevealGenericPermissionsCase1_D2
+@NetRevealGenericPermissionsCase2_D2
 @GEN_138_UnlinkTransaction_D2
 
 Feature: Permissions - 138 - Case - Unlink a Transaction

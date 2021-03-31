@@ -5,7 +5,7 @@
 @NetRevealGenericPermissionsAlert2
 @GEN_030_LinkTransactionsToNewAlert
 @NetRevealGenericPermissionsAlert_D2
-@NetRevealGenericPermissionsAlert1_D2
+@NetRevealGenericPermissionsAlert2_D2
 @GEN_030_LinkTransactionsToNewAlert_D2
 
 Feature: Permissions - 030 - Alert - Link Transaction(s) To New Alert

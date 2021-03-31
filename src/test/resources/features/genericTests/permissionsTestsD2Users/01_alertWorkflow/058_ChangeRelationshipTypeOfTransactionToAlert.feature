@@ -5,7 +5,7 @@
 @NetRevealGenericPermissionsAlert2
 @GEN_058_ChangeRelationshipTypeOfTransactionToAlert
 @NetRevealGenericPermissionsAlert_D2
-@NetRevealGenericPermissionsAlert1_D2
+@NetRevealGenericPermissionsAlert2_D2
 @GEN_058_ChangeRelationshipTypeOfTransactionToAlert_D2
 
 Feature: Permissions - 058 - Alert - Change relationship type of Transaction to Alert

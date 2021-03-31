@@ -5,7 +5,7 @@
 @NetRevealGenericPermissionsCase2
 @GEN_116_LinkEmployeeToCurrentCase
 @NetRevealGenericPermissionsCase_D2
-@NetRevealGenericPermissionsCase1_D2
+@NetRevealGenericPermissionsCase2_D2
 @GEN_116_LinkEmployeeToCurrentCase_D2
 
 Feature:  Permissions - 116 - Case - Link Employee(s) to Current Case

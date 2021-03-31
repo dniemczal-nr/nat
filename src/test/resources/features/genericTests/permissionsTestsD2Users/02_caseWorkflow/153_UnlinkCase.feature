@@ -7,7 +7,7 @@
 @NetRevealGenericPermissionsCase2
 @GEN_153_UnlinkCase
 @NetRevealGenericPermissionsCase_D2
-@NetRevealGenericPermissionsCase1_D2
+@NetRevealGenericPermissionsCase2_D2
 @GEN_153_UnlinkCase_D2
 @ignore
 
