@@ -45,7 +45,7 @@ Feature: NetReveal User Roles Access test - AMM Entity QA Analyst
       | Dashboards->Customer Risk Dashboard        | visible |
       | Dashboards->Alerts Dashboard               | visible |
       | Dashboards->Cases Dashboard                | visible |
-      | Performance procedures->Session info (XML) | visible |
+#      | Performance procedures->Session info (XML) | visible |
     Then I assert that following sections are present on Home page:
       | My Open Alerts |
     And I log out

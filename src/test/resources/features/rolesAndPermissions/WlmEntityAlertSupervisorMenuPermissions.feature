@@ -46,7 +46,7 @@ Feature: NetReveal User Roles Access test - WLM Entity Alert Supervisor
       | Dashboards->Cases Dashboard                | visible |
       | Dashboards->Sanction & PEP MIS Alerts      | visible |
       | Watchlist Manager->Ad hoc Lookup           | visible |
-      | Performance procedures->Session info (XML) | visible |
+#      | Performance procedures->Session info (XML) | visible |
     Then I assert that following sections are present on Home page:
       | My Open Alerts |
     And I log out

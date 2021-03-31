@@ -35,7 +35,7 @@ Feature: NetReveal User Roles Access test - AMM Alert Analyst
       | My Work->My Notifications->Inbox           | visible |
       | My Work->My Notifications->Sent Items      | visible |
       | Back Office->Subjects->Customers           | visible |
-      | Performance procedures->Session info (XML) | visible |
+#      | Performance procedures->Session info (XML) | visible |
     Then I assert that following sections are present on Home page:
       | My Open Alerts |
     And I log out

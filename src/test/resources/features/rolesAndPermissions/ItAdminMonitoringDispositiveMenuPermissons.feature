@@ -33,5 +33,5 @@ Feature: NetReveal User Roles Access test - IT admin monitoring/dispositive
       | Watchlist Manager->Administration->View Coverage Report    | visible |
       | Watchlist Manager->Ad hoc Lookup                           | visible |
       | Watchlist Manager->Email Admin Table                       | visible |
-      | Performance procedures->Session info (XML)                 | visible |
+#      | Performance procedures->Session info (XML)                 | visible |
     And I log out
