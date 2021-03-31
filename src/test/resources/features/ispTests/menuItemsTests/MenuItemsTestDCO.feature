@@ -1,18 +1,17 @@
-#mvn clean verify -Dcucumber.filter.tags="@QaTeam" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
+#mvn clean verify -Dcucumber.filter.tags="@IspDco" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
 
-#@NetReveal
-#@NetRevealNonSanity
-#@NetRevealIsp
-#@NetRevealIspBasePlatform
-#@NetRevealIspMenuItems
-#@NetRevealIspMenuItemsD2
-#@QaTeam
+@NetReveal
+@NetRevealNonSanity
+@NetRevealIsp
+@NetRevealIspBasePlatform
+@NetRevealIspMenuItems
+@IspDco
 
 Feature: NetReveal Menu Items test for QA Team
 
   Background:
     Given I open NetReveal Environment
-    When I log into NetReveal as "DCO" - ISP
+    When I log into NetReveal as "isp dco" - ISP
 
   Scenario Outline: A test for asserting that all of the menu items are displayed correctly
     When I am on Main Menu
@@ -22,6 +21,7 @@ Feature: NetReveal Menu Items test for QA Team
     Examples:
       | page                                      | title                        |
       | Back Office->Subjects->Customers          | EIM: Search Subjects         |
+      | Back Office->Subjects->Associated Parties | EIM: Search Subjects         |
       | Back Office->Subjects->Counterparties     | EIM: Search Subjects         |
       | Back Office->Accounts                     | EIM: Search Accounts         |
       | Back Office->Transactions                 | EIM: Search Transactions     |
