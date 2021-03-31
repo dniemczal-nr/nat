@@ -35,7 +35,7 @@ Feature: NetReveal User Roles Access test - WLM CoE Alert Analyst
       | My Work->My Notifications->Sent Items      | visible |
       | Back Office->Subjects->Customers           | visible |
       | Watchlist Manager->Ad hoc Lookup           | visible |
-      | Performance procedures->Session info (XML) | visible |
+#      | Performance procedures->Session info (XML) | visible |
     Then I assert that following sections are present on Home page:
       | My Open Alerts |
     And I log out

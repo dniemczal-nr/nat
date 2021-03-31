@@ -47,7 +47,7 @@ Feature: NetReveal User Roles Access test - AMM Alert Supervisor
       | Dashboards->Cases Dashboard                             | visible |
       | Administration->Queuing and Routing->Manage Queues      | visible |
       | Administration->Queuing and Routing->Manage Subscribers | visible |
-      | Performance procedures->Session info (XML)              | visible |
+#      | Performance procedures->Session info (XML)              | visible |
     Then I assert that following sections are present on Home page:
       | My Open Alerts |
     And I log out
