@@ -28,6 +28,9 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     @FindBy(id = "AXA_GC__uEscalateUnassigned_spanicon")
     private WebElement escalateButton;
 
+    @FindBy(xpath = "//a[contains(@id, 'WLM_OutcomeAndReason25')]")
+    private WebElement outcomeButton;
+
     @FindBy(xpath = "//div[@class = 'success']")
     private WebElement workflowActionSuccess;
 
@@ -142,6 +145,10 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     }
 
     public void clickEscalateButton() {
+        waits.waitForElementToBeClickableAndClick(escalateButton);
+    }
+
+    public void clickOutcomeButton() {
         waits.waitForElementToBeClickableAndClick(escalateButton);
     }
 

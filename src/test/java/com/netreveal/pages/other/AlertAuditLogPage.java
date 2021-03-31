@@ -33,22 +33,22 @@ public class AlertAuditLogPage extends CommonNetRevealPage<AlertAuditLogPage> {
     @FindBy(id = "Search_spanicon")
     private WebElement searchButton;
 
-    @FindBy(xpath = "//td[@class = 'cell_EIM_AuditAction']")
+    @FindBy(xpath = "//td[@class = ' ACTION_RESOURCE_KEY']")
     private List<WebElement> actionAuditLogValues;
 
-    @FindBy(xpath = "//td[@class = 'cell_EIM_AuditComment']")
+    @FindBy(xpath = "//td[@class = ' COMMENT_TEXT']")
     private List<WebElement> commentAuditLogValues;
 
-    @FindBy(xpath = "//td[@class = 'cell_EIM_AuditPerformedBy']")
+    @FindBy(xpath = "//td[@class = ' PERFORMED_BY']")
     private List<WebElement> performedByAuditLogValues;
 
-    @FindBy(xpath = "//td[@class = 'cell_EIM_AuditFromStatus']")
+    @FindBy(xpath = "//td[@class = ' FROM_STATUS_RESOURCE_KEY']")
     private List<WebElement> fromStatusAuditLogValues;
 
-    @FindBy(xpath = "//td[@class = 'cell_EIM_AuditToStatus']")
+    @FindBy(xpath = "//td[@class = ' TO_STATUS_RESOURCE_KEY']")
     private List<WebElement> toStatusAuditLogValues;
 
-    @FindBy(xpath = "//td[@class = 'cell_EIM_AuditReason']")
+    @FindBy(xpath = "//td[@class = ' REASON_RESOURCE_KEY']")
     private List<WebElement> reasonAuditLogValues;
 
     @FindBy(xpath = "//span[contains(text(), 'Alert Details')]")
@@ -136,22 +136,22 @@ public class AlertAuditLogPage extends CommonNetRevealPage<AlertAuditLogPage> {
             Map<String, String> map = new HashMap<>();
 
             map.put("Action", driver.findElement(By.xpath(
-                    "(//td[@class = 'cell_EIM_AuditAction'])[" + i + "]")).getText());
+                    "(//td[@class = 'ACTION_RESOURCE_KEY'])[" + i + "]")).getText());
 
             map.put("Comment", driver.findElement(By.xpath(
-                    "(//td[contains(@class, 'Comment')])[" + i + "]")).getText());
+                    "(//td[contains(@class, 'COMMENT_TEXT')])[" + i + "]")).getText());
 
             map.put("Performed By", driver.findElement(By.xpath(
-                    "(//td[contains(@class, 'PerformedBy')])[" + i + "]")).getText());
+                    "(//td[contains(@class, 'PERFORMED_BY')])[" + i + "]")).getText());
 
             map.put("From Status", driver.findElement(By.xpath(
-                    "(//td[contains(@class, 'FromStatus')])[" + i + "]")).getText());
+                    "(//td[contains(@class, 'FROM_STATUS_RESOURCE_KEY')])[" + i + "]")).getText());
 
             map.put("To Status", driver.findElement(By.xpath(
-                    "(//td[contains(@class, 'ToStatus')])[" + i + "]")).getText());
+                    "(//td[contains(@class, 'TO_STATUS_RESOURCE_KEY')])[" + i + "]")).getText());
 
             map.put("Reason", driver.findElement(By.xpath(
-                    "(//td[contains(@class, 'Reason')])[" + i + "]")).getText());
+                    "(//td[contains(@class, 'REASON_RESOURCE_KEY')])[" + i + "]")).getText());
 
             listOfMaps.add(map);
         }

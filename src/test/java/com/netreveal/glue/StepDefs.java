@@ -501,6 +501,11 @@ public class StepDefs {
         wlmAlertDetailsPage.clickEscalateButton();
     }
 
+    @When("^I click Outcome button on WLM Alert Details page$")
+    public void iClickOutcomeButtonOnWlmAlertDetailsPage() {
+        wlmAlertDetailsPage.clickOutcomeButton();
+    }
+
     @Then("^I assert that alert has no assignee on Database$")
     public void iAssertThatAlertHasNoAssigneeOnDatabase() throws SQLException {
         databaseOperations = new DatabaseOperations();
