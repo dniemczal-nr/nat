@@ -261,6 +261,10 @@ public class Config {
         return getProperty(sUserDataKycFiQaTeamUsername, false);
     }
 
+    public static String getUserDataDcoUsername() {
+        return getProperty(sUserDataDcoUsername, false);
+    }
+
     public static String getUserDataAmlAnalystPassword() {
         return getProperty(sUserDataAmlAnalystPassword, false);
     }
@@ -375,6 +379,10 @@ public class Config {
 
     public static String getUserDataKycFiQaTeamPassword() {
         return getProperty(sUserDataKycFiQaTeamPassword, false);
+    }
+
+    public static String getUserDataDcoPassword() {
+        return getProperty(sUserDataDcoPassword, false);
     }
 
     public static String getIspSmbdBinDirectory() {

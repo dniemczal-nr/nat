@@ -97,6 +97,9 @@ public class LoginHelper {
             case "kyc fi qa team":
                 loginPage.loginToNetRevealISP(Config.getUserDataKycFiQaTeamUsername(),2);
                 break;
+            case "isp dco":
+                loginPage.loginToNetRevealISP(Config.getUserDataKycFiQaTeamUsername(),2);
+                break;
             default:
                 System.out.println("Enter the correct user type: [admin, AmlInquiry, [...]] " + userType);
                 break;

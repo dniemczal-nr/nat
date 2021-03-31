@@ -89,6 +89,7 @@ public class Constants {
             = "userDataKycFiCompetenceCenterManagerUsername";
     public static final String sUserDataOrganizzazioneUsername = "userDataOrganizzazioneUsername";
     public static final String sUserDataKycFiQaTeamUsername = "userDataKycFiQaTeamUsername";
+    public static final String sUserDataDcoUsername = "userDataDcoUsername";
 
     public static final String sUserDataAmlAnalystPassword = "userDataAmlAnalystPassword";
     public static final String sUserDataAmlOfficerPassword = "userDataAmlOfficerPassword";
@@ -122,4 +123,5 @@ public class Constants {
             = "userDataKycFiCompetenceCenterManagerPassword";
     public static final String sUserDataOrganizzazionePassword = "userDataOrganizzazionePassword";
     public static final String sUserDataKycFiQaTeamPassword = "userDataKycFiQaTeamPassword";
+    public static final String sUserDataDcoPassword = "userDataDcoPassword";
 }
