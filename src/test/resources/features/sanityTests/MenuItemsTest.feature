@@ -166,7 +166,7 @@ Feature: NetReveal Menu Items test
       | Watchlist Manager->Administration->Text Normalization Test                | Text Normalization Test                         |
 #      | Watchlist Manager->Administration->WLM Metrics                            | WLM Metrics                                     |
       | Watchlist Manager->Administration->WLM List Metrics                       | WLM Metrics List Report                         |
-      | Watchlist Manager->Administration->WLM Indexes Metrics                    | WLM Indexes Metrics                             |
+      | Watchlist Manager->Administration->WLM Indexes Metrics                    | WLM Metrics                                     |
       | Watchlist Manager->Administration->View Coverage Report                   | WLM Coverage Report                             |
       | Watchlist Manager->Administration->ReCalculate BO Screening Flag          | Calculate WLM BO Screening Flag                 |
       | Watchlist Manager->Business Areas->Business Area Listing                  | Business Area Listing                           |
