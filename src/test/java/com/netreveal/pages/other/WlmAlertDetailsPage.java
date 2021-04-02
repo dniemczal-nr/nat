@@ -149,7 +149,7 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     }
 
     public void clickOutcomeButton() {
-        waits.waitForElementToBeClickableAndClick(escalateButton);
+        waits.waitForElementToBeClickableAndClick(outcomeButton);
     }
 
     public void clickRequestInformationButton() {
@@ -251,7 +251,7 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     }
 
     public boolean isStatusOfAlertCorrect(String statusOfAlert) {
-        String path = "//div[@id = 'outerSectionWLM_BatchAlert_Actions_EimInt_v47']"
+        String path = "//div[contains(@id, 'outerSectionWLM_KeyActions')]"
                 + "//a[text() = '" + statusOfAlert + ": Key Actions']";
         return utils.isElementPresent(By.xpath(path));
     }
@@ -459,7 +459,7 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     }
 
     public List<String> getListOfKeyActions() {
-        By xpath = By.xpath("//div[@id = 'WLM_BatchAlert_Actions_EimInt_v47']//a/span");
+        By xpath = By.xpath("//div[contains(@id, 'outerSectionWLM_KeyActions')]//a/span");
         List<WebElement> webElements = driver.findElements(xpath);
         List<String> listOfKeyActions = new ArrayList<>();
         webElements.forEach(webElement -> listOfKeyActions.add(webElement.getText()));
@@ -476,7 +476,7 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     }
 
     public void hoverMouseOverAvailableKeyActionsArea() {
-        By xpath = By.xpath("//div[@id = 'WLM_BatchAlert_Actions_EimInt_v47']"
+        By xpath = By.xpath("//div[contains(@id, 'outerSectionWLM_KeyActions')]"
                 + "//div[@class = 'collapsibleButtonsOuter']");
 
         WebElement element = driver.findElement(xpath);
