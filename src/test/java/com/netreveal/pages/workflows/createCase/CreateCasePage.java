@@ -26,7 +26,7 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
     @FindBy(xpath = "//select[@id = 'EIM_CreateCase_1__ORGANIZATION_UNIT']")
     private WebElement organizationUnit;
 
-    @FindBy(xpath = "//select[@id = 'WLM_CreateCaseStep2__EIM_CreateCaseStep2AML_DueDate']")
+    @FindBy(xpath = "//select[@id = 'WLM_CreateCaseStep2__WLM_CreateCaseStep2_DueDate']")
     private WebElement organizationUnitDropDown2;
 
     @FindBy(id = "Suite_spanicon")
@@ -38,7 +38,7 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
     @FindBy(xpath = "//select[@id = 'WLM_CreateCaseStep2__REASONS_FOR_SUSPICIONS']")
     private WebElement caseReason;
 
-    @FindBy(xpath = "//input[@id = 'WLM_CreateCaseStep2__EIM_CreateCaseStep2AML_DueDate']")
+    @FindBy(xpath = "//input[@id = 'WLM_CreateCaseStep2__WLM_CreateCaseStep2_DueDate']")
     private WebElement dueDate;
 
     @FindBy(id = "Continue_spanicon")

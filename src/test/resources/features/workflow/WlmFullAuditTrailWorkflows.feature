@@ -28,7 +28,7 @@ Feature: The case management solution must keep a full audit trail of all invest
     And I assert that there are labels with below names on WLM Alert Details page:
       | Audit |
     When I click Audit button on WLM Alert Details Page
-    Then I assert that the screen ID of the page contains: "WLM__AlertAuditLog_Batch"
+    Then I assert that the screen ID of the page contains: "WLM__AlertAuditLog"
     When I provide and submit a search criteria on Alert Audit Log page:
       | field                | value   |
       | Performed Between To | /Today/ |
@@ -51,7 +51,7 @@ Feature: The case management solution must keep a full audit trail of all invest
     And I assert that there are labels with below names on WLM Alert Details page:
       | Audit |
     When I click Audit button on WLM Alert Details Page
-    Then I assert that the screen ID of the page contains: "WLM__AlertAuditLog_Batch"
+    Then I assert that the screen ID of the page contains: "WLM__AlertAuditLog"
     When I provide and submit a search criteria on Alert Audit Log page:
       | field                | value   |
       | Performed Between To | /Today/ |
@@ -81,7 +81,7 @@ Feature: The case management solution must keep a full audit trail of all invest
     And I assert that there are labels with below names on WLM Alert Details page:
       | Audit |
     When I click Audit button on WLM Alert Details Page
-    Then I assert that the screen ID of the page contains: "WLM__AlertAuditLog_Batch"
+    Then I assert that the screen ID of the page contains: "WLM__AlertAuditLog"
     When I provide and submit a search criteria on Alert Audit Log page:
       | field                | value   |
       | Performed Between To | /Today/ |

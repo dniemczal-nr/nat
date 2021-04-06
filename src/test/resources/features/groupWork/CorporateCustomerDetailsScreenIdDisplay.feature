@@ -18,11 +18,11 @@ Feature: Check if Corporate Customer Details screen ID is displayed correctly
 
   Scenario: Check if Corporate Customer Details screen ID is displayed correctly
     When I open menu item: "Group Work->All Alerts"
-    Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
+    Then I assert that the screen ID of the page contains: "iAlertsSearch"
     When I provide and submit a search criteria on All Alerts page:
       | field      | value      |
       | Date From  | 01/10/2009 |
       | Party Type | Corporate  |
     When I click on first customer name link on All Alerts page
-    Then I assert that the screen ID of the page contains: "INS__CorporateCustomerSummary"
+    Then I assert that the screen ID of the page contains: "CorporateCustomerSummary"
     And I log out

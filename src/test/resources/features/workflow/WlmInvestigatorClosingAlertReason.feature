@@ -46,7 +46,7 @@ Feature: As a CoE Alert Investigator I want to be able to enter a comment when c
     And I assert that status of the alert is "Closed L2" on WLM Alert Details page
     And I assert that Excluded statuses are unchanged on WLM Alert Details page
     When I click Audit button on WLM Alert Details Page
-    Then I assert that the screen ID of the page contains: "WLM__AlertAuditLog_Batch"
+    Then I assert that the screen ID of the page contains: "WLM__AlertAuditLog"
     When I provide and submit a search criteria on Alert Audit Log page:
       | field                  | value      |
       | Performed Between From | 01/01/2000 |
