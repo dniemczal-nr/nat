@@ -42,6 +42,9 @@ public class GroupDetailsPage extends CommonNetRevealPage<GroupDetailsPage> {
     @FindBys(@FindBy(xpath = "//td[contains(@class,'ROLE_NAME')]"))
     private List<WebElement> roleValuesInRolesTable;
 
+    @FindBy(xpath = "//span[contains(@id,'cancel')]")
+    private WebElement cancelButton;
+
     public static GroupDetailsPage initGroupDetailsPage() {
         return new GroupDetailsPage().get();
     }
@@ -99,5 +102,9 @@ public class GroupDetailsPage extends CommonNetRevealPage<GroupDetailsPage> {
         waits.waitForElementVisibility(rolesTableBody);
         List<Map<String, String>> matchesTable = utils.getMapsFromTable(rolesTableBody, rolesTableHeadRow);
         return utils.getCommonRowsFromTwoMapLists(matchesTable, expected);
+    }
+
+    public void cancelAddingNewRole() {
+        waits.waitForElementToBeClickableAndClick(cancelButton);
     }
 }

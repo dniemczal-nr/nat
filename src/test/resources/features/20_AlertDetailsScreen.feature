@@ -1072,10 +1072,11 @@ Feature: 20 Alert Details Screen
 
   @ignore
   @20-23
+  @BasePlat
+  @Screens
   @OrganizationUnit
   @Positive
   @Functional
-  @NetReveal
   @P3
   @EBE000320-1520
   @EBE000320-3899

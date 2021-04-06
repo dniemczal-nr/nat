@@ -327,10 +327,11 @@ Feature: 21 My Alerts Screen
 
   @ignore
   @21-17
+  @BasePlat
+  @Screens
   @OrganizationUnit
   @Positive
   @Functional
-  @NetReveal
   @P3
   @EBE000320-1520
   @EBE000320-3899

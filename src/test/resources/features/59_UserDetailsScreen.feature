@@ -2,6 +2,7 @@
 
 @59
 @UserDetailsScreen
+@NetReveal
 
 Feature: 59 User Details Screen
 
@@ -10,10 +11,11 @@ Feature: 59 User Details Screen
 
   @ignore
   @59-1
+  @BasePlat
+  @Screens
   @OrganizationUnit
   @Positive
   @Functional
-  @NetReveal
   @P3
   @EBE000320-1520
   @EBE000320-3899

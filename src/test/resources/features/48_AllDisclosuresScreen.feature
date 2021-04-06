@@ -2,6 +2,7 @@
 
 @48
 @AllDisclosuresScreen
+@NetReveal
 
 Feature: 48 All Disclosures Screen
 
@@ -10,10 +11,11 @@ Feature: 48 All Disclosures Screen
 
   @ignore
   @48-1
+  @BasePlat
+  @Screens
   @OrganizationUnit
   @Positive
   @Functional
-  @NetReveal
   @P3
   @EBE000320-1520
   @EBE000320-3899

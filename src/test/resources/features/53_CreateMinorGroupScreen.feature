@@ -2,6 +2,7 @@
 
 @53
 @CreateMinorGroupScreen
+@NetReveal
 
 Feature: 53 Create Minor Group Screen
 
@@ -10,10 +11,11 @@ Feature: 53 Create Minor Group Screen
 
   @ignore
   @53-1
+  @BasePlat
+  @Screens
   @OrganizationUnit
   @Positive
   @Functional
-  @NetReveal
   @P3
   @EBE000320-1520
   @EBE000320-3899

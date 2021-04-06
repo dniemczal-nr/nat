@@ -2,6 +2,7 @@
 
 @62
 @EditChannelScreen
+@NetReveal
 
 Feature: 62 Edit Channel Screen
 
@@ -10,10 +11,11 @@ Feature: 62 Edit Channel Screen
 
   @ignore
   @62-1
+  @BasePlat
+  @Screens
   @OrganizationUnit
   @Positive
   @Functional
-  @NetReveal
   @P3
   @EBE000320-1520
   @EBE000320-3899

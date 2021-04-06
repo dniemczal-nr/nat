@@ -2,6 +2,7 @@
 
 @58
 @ManageWorkflowRulesScreen
+@NetReveal
 
 Feature: 58 Manage Workflow Rules Screen
 
@@ -10,10 +11,11 @@ Feature: 58 Manage Workflow Rules Screen
 
   @ignore
   @58-1
+  @BasePlat
+  @Screens
   @OrganizationUnit
   @Positive
   @Functional
-  @NetReveal
   @P3
   @EBE000320-1520
   @EBE000320-3899

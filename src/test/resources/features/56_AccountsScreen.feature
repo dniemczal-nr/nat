@@ -2,6 +2,7 @@
 
 @56
 @AccountsScreen
+@NetReveal
 
 Feature: 56 Accounts Screen
 
@@ -10,10 +11,11 @@ Feature: 56 Accounts Screen
 
   @ignore
   @56-1
+  @BasePlat
+  @Screens
   @OrganizationUnit
   @Positive
   @Functional
-  @NetReveal
   @P3
   @EBE000320-1520
   @EBE000320-3899

@@ -126,7 +126,7 @@ Feature: 33 User Group
     And I am on Main Menu
     And I log out
 
-    @EBE000320-3738
+  @EBE000320-3738
     Examples:
       | Group                 |
       | MLRO - Nordea Bank CN |
@@ -141,3 +141,12 @@ Feature: 33 User Group
       | MLRO - Nordea Bank SE |
       | MLRO - Nordea Bank SG |
       | AML Supervisors Group |
+
+  @EBE000320-3899
+    Examples:
+      | Group                                |
+      | AML Investigator - Nordea Bank EE    |
+      | MLRO - Nordea Bank EE                |
+      | Local Administrator - Nordea Bank EE |
+      | AML Read-Only - Nordea Bank EE       |
+      | AML Employee EE                      |

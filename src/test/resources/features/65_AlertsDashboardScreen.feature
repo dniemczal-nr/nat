@@ -2,6 +2,7 @@
 
 @65
 @AlertsDashboardScreen
+@NetReveal
 
 Feature: 65 Alerts Dashboard Screen
 
@@ -10,10 +11,11 @@ Feature: 65 Alerts Dashboard Screen
 
   @ignore
   @65-1
+  @BasePlat
+  @Screens
   @OrganizationUnit
   @Positive
   @Functional
-  @NetReveal
   @P3
   @EBE000320-1520
   @EBE000320-3899

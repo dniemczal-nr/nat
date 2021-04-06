@@ -2686,6 +2686,7 @@ public class StepDefs {
         for (String orgUnit : organizationUnitList) {
             userDetailsPage.chooseElementFromOrgUnitDropdown(orgUnit);
         }
+        userDetailsPage.cancelAddingNewRole();
     }
 
     @When("^I select the first Group from the Groups list on the Groups screen$")
@@ -2705,6 +2706,7 @@ public class StepDefs {
         for (String orgUnit : organizationUnitList) {
             groupDetailsPage.chooseElementFromOrgUnitDropdown(orgUnit);
         }
+        groupDetailsPage.cancelAddingNewRole();
     }
 
     @When("^I go to the Add Channel screen$")

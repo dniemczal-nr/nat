@@ -11,6 +11,8 @@ Feature: 60 Group Details Screen
 
   @ignore
   @60-1
+  @BasePlat
+  @Screens
   @OrganizationUnit
   @Positive
   @Functional
@@ -111,7 +113,7 @@ Feature: 60 Group Details Screen
   @Roles
   @Positive
   @Functional
-  @P2
+  @P3
   @EBE000320-1520
   Scenario: 60-3 Verify that the "Administrator - Nordea Group Level" group contains only required roles
     When I log into NetReveal as "admin"
@@ -138,9 +140,10 @@ Feature: 60 Group Details Screen
   @Roles
   @Positive
   @Functional
-  @P2
+  @P3
   @EBE000320-1520
   @EBE000320-1903
+  @EBE000320-3899
   Scenario Outline: 60-4 Verify that the "AML Investigator - Nordea Bank <Code>" group contains only required roles
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -185,6 +188,7 @@ Feature: 60 Group Details Screen
   @EBE000320-1520
   @EBE000320-3738
   @EBE000320-3409
+  @EBE000320-3899
   Scenario Outline: 60-5 Verify that the "AML Supervisor - Nordea Bank <Code>" group contains only required roles
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -219,9 +223,10 @@ Feature: 60 Group Details Screen
   @Roles
   @Positive
   @Functional
-  @P2
+  @P3
   @EBE000320-1520
   @EBE000320-1903
+  @EBE000320-3899
   Scenario Outline: 60-6 Verify that the "Local Administrator - Nordea Bank <Code>" group contains only required roles
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -257,10 +262,11 @@ Feature: 60 Group Details Screen
   @Roles
   @Positive
   @Functional
-  @P2
+  @P3
   @EBE000320-1520
   @EBE000320-1903
   @EBE000320-3737
+  @EBE000320-3899
   Scenario Outline: 60-7 Verify that the "AML Read-Only - Nordea Bank <Code>" group contains only required roles
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -294,7 +300,7 @@ Feature: 60 Group Details Screen
   @Roles
   @Positive
   @Functional
-  @P2
+  @P3
   @EBE000320-1520
   Scenario: 60-8 Verify that the "Command & Control Administration - Nordea Group" group contains only required roles
     When I log into NetReveal as "admin"
@@ -314,7 +320,7 @@ Feature: 60 Group Details Screen
   @Roles
   @Positive
   @Functional
-  @P2
+  @P3
   @EBE000320-1520
   Scenario: 60-9 Verify that the "Command & Control Reports - Nordea Group" group contains only required roles
     When I log into NetReveal as "admin"
@@ -334,7 +340,7 @@ Feature: 60 Group Details Screen
   @Roles
   @Positive
   @Functional
-  @P2
+  @P3
   @EBE000320-1520
   Scenario: 60-10 Verify that the "Command & Control Administration - Nordic Group" group contains only required roles
     When I log into NetReveal as "admin"
@@ -357,7 +363,7 @@ Feature: 60 Group Details Screen
   @Roles
   @Positive
   @Functional
-  @P2
+  @P3
   @EBE000320-1520
   Scenario: 60-11 Verify that the "Command & Control Reports - Nordic Group" group contains only required roles
     When I log into NetReveal as "admin"
@@ -642,6 +648,7 @@ Feature: 60 Group Details Screen
   @Roles
   @EBE000320-3476
   @EBE000320-3738
+  @EBE000320-3899
   Scenario Outline: 60-17 Verify that the "AML Employee <Code>" group contains only required roles
     When I log into NetReveal as "admin"
     And I am on Main Menu

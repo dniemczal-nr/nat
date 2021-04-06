@@ -4,6 +4,7 @@
 @BasePlat
 @Permissions
 @AllCasesScreen
+@NetReveal
 
 Feature: 49 All Cases Screen
 
@@ -12,10 +13,11 @@ Feature: 49 All Cases Screen
 
   @ignore
   @49-1
+  @BasePlat
+  @Screens
   @OrganizationUnit
   @Positive
   @Functional
-  @NetReveal
   @P3
   @EBE000320-1520
   @EBE000320-3899

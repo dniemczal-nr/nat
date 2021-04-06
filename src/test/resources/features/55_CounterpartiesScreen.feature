@@ -2,6 +2,7 @@
 
 @55
 @CounterpartiesScreen
+@NetReveal
 
 Feature: 55 Counterparties Screen
 
@@ -10,10 +11,11 @@ Feature: 55 Counterparties Screen
 
   @ignore
   @55-1
+  @BasePlat
+  @Screens
   @OrganizationUnit
   @Positive
   @Functional
-  @NetReveal
   @P3
   @EBE000320-1520
   @EBE000320-3899

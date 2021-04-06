@@ -2,6 +2,7 @@
 
 @63
 @TransactionWorklistScreen
+@NetReveal
 
 Feature: 63 Transaction Worklist Screen
 
@@ -10,10 +11,11 @@ Feature: 63 Transaction Worklist Screen
 
   @ignore
   @63-1
+  @BasePlat
+  @Screens
   @OrganizationUnit
   @Positive
   @Functional
-  @NetReveal
   @P3
   @EBE000320-1520
   @EBE000320-3899

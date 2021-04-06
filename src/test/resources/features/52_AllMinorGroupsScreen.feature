@@ -2,6 +2,7 @@
 
 @52
 @AllMinorGroupsScreen
+@NetReveal
 
 Feature: 52 All Minor Groups Screen
 
@@ -10,10 +11,11 @@ Feature: 52 All Minor Groups Screen
 
   @ignore
   @52-1
+  @BasePlat
+  @Screens
   @OrganizationUnit
   @Positive
   @Functional
-  @NetReveal
   @P3
   @EBE000320-1520
   @EBE000320-3899

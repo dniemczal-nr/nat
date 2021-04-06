@@ -66,6 +66,9 @@ public class UserDetailsPage extends CommonNetRevealPage<UserDetailsPage> {
     @FindBy(xpath = "//input[@alt = 'Move option to the left select list']")
     private WebElement moveToLeftButton;
 
+    @FindBy(xpath = "//span[contains(@id,'cancel')]")
+    private WebElement cancelButton;
+
     private Waits waits = new Waits();
 
     public static UserDetailsPage initUserDetailPage() {
@@ -177,5 +180,9 @@ public class UserDetailsPage extends CommonNetRevealPage<UserDetailsPage> {
     public void assignGroupsToUser(String[] groups) {
         unassignAllGroups();
         moveGroupsToMemberOfColumnAndSave(groups);
+    }
+
+    public void cancelAddingNewRole() {
+        waits.waitForElementToBeClickableAndClick(cancelButton);
     }
 }

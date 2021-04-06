@@ -5,6 +5,7 @@
 @ManualAlert
 @Screens
 @EIM
+@NetReveal
 
 Feature: 4 Manually create an alert
 
@@ -159,10 +160,11 @@ Feature: 4 Manually create an alert
   @ignore
   @4-4
   @Positive
+  @BasePlat
+  @Screens
   @CreateAlert
   @OrganizationUnit
   @Functional
-  @NetReveal
   @P3
   @EBE000320-1520
   @EBE000320-3899

@@ -2,6 +2,7 @@
 
 @57
 @ManageQueuesScreen
+@NetReveal
 
 Feature: 57 Manage Queues Screen
 
@@ -10,10 +11,11 @@ Feature: 57 Manage Queues Screen
 
   @ignore
   @57-1
+  @BasePlat
+  @Screens
   @OrganizationUnit
   @Positive
   @Functional
-  @NetReveal
   @P3
   @EBE000320-1520
   @EBE000320-3899
