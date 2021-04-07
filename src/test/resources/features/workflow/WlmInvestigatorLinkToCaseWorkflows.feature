@@ -68,7 +68,7 @@ Feature: As a CoE Alert Investigator I want to link an alert to the case in case
       | Name              | Case for AXAGC-329                      |
       | Description       | Case created by AT for ticket AXAGC-329 |
       | Type/Sub-Type     | WLM                                     |
-      | Organization Unit | CH                                      |
+      | Organization Unit | ES                                      |
       | Risk              | Low                                     |
       | Case Reason       | Further Investigation on Case           |
       | Due Date          | 01/01/2025                              |
