@@ -2,6 +2,8 @@ package com.netreveal.support.pages;
 
 import java.util.Optional;
 
+import static com.util.Config.*;
+
 public class AllAlerts {
     private String activeInactive;
     private String alertId;
@@ -15,6 +17,7 @@ public class AllAlerts {
     private String organizationUnit;
     private String status;
     private String typeSubType;
+    private final String messagePrefix = getCurrentIterationNumber() + "_";
 
     public void setValues(String field, String value) {
         switch (field) {
@@ -37,6 +40,9 @@ public class AllAlerts {
                 dataSource = value;
                 break;
             case "Message ID":
+                messageId = messagePrefix + value;
+                break;
+            case "Message ID no prefix":
                 messageId = value;
                 break;
             case "Message ID Filter":
