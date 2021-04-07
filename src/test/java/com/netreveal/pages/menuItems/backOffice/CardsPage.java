@@ -87,9 +87,7 @@ public class CardsPage extends CommonNetRevealPage<CardsPage> {
 
     public void clickLinkCardToCurrentCaseSingleActionButton() {
         Actions actions = new Actions(driver);
-        actions.moveToElement(mainActionHover)
-                .build()
-                .perform();
+        actions.moveToElement(mainActionHover).build().perform();
         String path = "//img[@alt=\"Link entity to current case\"]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }

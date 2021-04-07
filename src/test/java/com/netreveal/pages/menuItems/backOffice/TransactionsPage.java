@@ -115,8 +115,8 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
     }
 
     public boolean isRememberedAlertDescriptionPresent() {
-        String path = "//td[contains(@class,'DESCRIPTION')][contains(text(),'"
-                + scenarioDataContainer.getValue("sampleText") + "')]";
+        String path = "//td[contains(@class,'DESCRIPTION')][contains(text(),'" + scenarioDataContainer
+                .getValue("sampleText") + "')]";
         waits.waitForElementVisibility(firstAlertRow);
         return utils.isElementPresent(By.xpath(path));
     }

@@ -26,10 +26,8 @@ public class DatabaseConnection {
             if (inputStream != null) {
                 prop.load(inputStream);
             } else {
-                throw new FileNotFoundException("property file '"
-                        + propFileName
-                        + "' not found in the path:"
-                        + propFileName);
+                throw new FileNotFoundException(
+                        "property file '" + propFileName + "' not found in the path:" + propFileName);
             }
             result = prop.getProperty(propertyName);
 
@@ -51,8 +49,8 @@ public class DatabaseConnection {
             String dbPass = getPropertyValue("QA_ORACLE_DB_PASS");
 
             Class.forName("oracle.jdbc.driver.OracleDriver");
-            DatabaseConnection.connection = DriverManager.getConnection(
-                    "jdbc:oracle:thin:@" + dbHost + ":" + dbPort + ":" + dbSid, dbUser, dbPass);
+            DatabaseConnection.connection = DriverManager
+                    .getConnection("jdbc:oracle:thin:@" + dbHost + ":" + dbPort + ":" + dbSid, dbUser, dbPass);
 
             /* Database where AT results will be stored */
             dbHost = getPropertyValue("AT_ORACLE_DB_HOST");
@@ -60,8 +58,8 @@ public class DatabaseConnection {
             dbSid = getPropertyValue("AT_ORACLE_DB_SID");
             dbUser = getPropertyValue("AT_ORACLE_DB_USER");
             dbPass = getPropertyValue("AT_ORACLE_DB_PASS");
-            DatabaseConnection.at_connection = DriverManager.getConnection(
-                    "jdbc:oracle:thin:@" + dbHost + ":" + dbPort + ":" + dbSid, dbUser, dbPass);
+            DatabaseConnection.at_connection = DriverManager
+                    .getConnection("jdbc:oracle:thin:@" + dbHost + ":" + dbPort + ":" + dbSid, dbUser, dbPass);
 
         } catch (Throwable e) {
             log.error("Database is not reachable");

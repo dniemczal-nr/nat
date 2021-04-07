@@ -72,8 +72,8 @@ public class CardDetailsPage extends CommonNetRevealPage<CardDetailsPage> {
         while (!found) {
             waits.waitForElementVisibility(firstAlertRow);
             String nextPagePath = "//a[contains(@aria-controls,'interactiveListTable')][contains(text(),'" + i + "')]";
-            String path = "//td[contains(@class,'DESCRIPTION')][contains(text(),'"
-                    + scenarioDataContainer.getValue("sampleText") + "')]";
+            String path = "//td[contains(@class,'DESCRIPTION')][contains(text(),'" + scenarioDataContainer
+                    .getValue("sampleText") + "')]";
             waits.waitForElementVisibility(alertsSection);
             found = utils.isElementPresent(By.xpath(path));
             if (found) {
@@ -92,9 +92,7 @@ public class CardDetailsPage extends CommonNetRevealPage<CardDetailsPage> {
 
     public void clickMainActionButtonWithOption(String option) {
         Actions actions = new Actions(driver);
-        actions.moveToElement(mainActionHover)
-                .build()
-                .perform();
+        actions.moveToElement(mainActionHover).build().perform();
         String path = "//img[@alt='" + option + "']";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
@@ -115,8 +113,8 @@ public class CardDetailsPage extends CommonNetRevealPage<CardDetailsPage> {
         while (!found) {
             waits.waitForElementVisibility(firstAlertRow);
             String nextPagePath = "//a[contains(@aria-controls,'interactiveListTable')][contains(text(),'" + i + "')]";
-            String path = "//td[contains(@class,'ALERT_IDENTIFIER')]/a[contains(text(),'"
-                    + scenarioDataContainer.getValue("alertId") + "')]";
+            String path = "//td[contains(@class,'ALERT_IDENTIFIER')]/a[contains(text(),'" + scenarioDataContainer
+                    .getValue("alertId") + "')]";
             waits.waitForElementVisibility(alertsSection);
             found = utils.isElementPresent(By.xpath(path));
             if (found) {

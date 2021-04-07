@@ -66,7 +66,7 @@ public class SimpleSupport {
 
     public Date dateYesterday() {
         Calendar calendar = Calendar.getInstance();
-        calendar.add(Calendar.DATE,-1);
+        calendar.add(Calendar.DATE, -1);
         return calendar.getTime();
     }
 

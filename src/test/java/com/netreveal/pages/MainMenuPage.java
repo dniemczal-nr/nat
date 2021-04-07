@@ -75,7 +75,7 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
     private WebElement userMenuButton;
 
     protected Waits waits = new Waits();
-    private Utils utils = new Utils();
+    private final Utils utils = new Utils();
 
     public static MainMenuPage initMainMenuPage() {
         return new MainMenuPage().get();
@@ -95,10 +95,7 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
     @Deprecated
     public LoginPage clickOnLogoutOld() {
         waits.waitForElementToBeClickable(logout);
-        new Actions(driver)
-                .moveToElement(driver.findElement(By.id(sLogoutString)))
-                .click()
-                .build().perform();
+        new Actions(driver).moveToElement(driver.findElement(By.id(sLogoutString))).click().build().perform();
         return new LoginPage().get();
     }
 
@@ -112,7 +109,7 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
         List<String> menuPath = new ArrayList<>(Arrays.asList(menuOption.split("->")));
         Deque<String> stack = new ArrayDeque<>(menuPath);
         String parentText = stack.pop();
-        String lastElementXpath = "//nav//li[contains(.,\'" + parentText + "\')]";
+        String lastElementXpath = "//nav//li[contains(.,'" + parentText + "')]";
         By parentPath = By.xpath(lastElementXpath);
         if (!utils.isElementPresent(parentPath)) {
             return false;

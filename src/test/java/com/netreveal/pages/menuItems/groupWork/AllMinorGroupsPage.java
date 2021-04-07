@@ -57,7 +57,7 @@ public class AllMinorGroupsPage extends CommonNetRevealPage<AllMinorGroupsPage> 
     }
 
     public void selectStatus(String status) {
-        String path = "//select[contains(@id,'STATUS_CODE')]/option[contains(text(),\'" + status + "\')]";
+        String path = "//select[contains(@id,'STATUS_CODE')]/option[contains(text(),'" + status + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 

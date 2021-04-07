@@ -24,8 +24,8 @@ public class NetRevealDatabase extends CommonNetRevealPage<NetRevealDatabase> {
     public void executeSql(String[] a) {
         loadDbDriver();
         try {
-            Connection connection = DriverManager.getConnection(Config.getDBConnectString(), Config.getDBUserName(),
-                    Config.getDBPassword());
+            Connection connection = DriverManager
+                    .getConnection(Config.getDBConnectString(), Config.getDBUserName(), Config.getDBPassword());
             Statement statement = connection.createStatement();
             for (int i = 0; i < a.length; i++) {
                 statement.executeUpdate(a[i]);

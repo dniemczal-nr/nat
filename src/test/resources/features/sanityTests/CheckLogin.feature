@@ -1,4 +1,4 @@
-#mvn clean verify -Dcucumber.filter.tags="@Sanity" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -U -Dcucumber.filter.tags="@Sanity" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealIsp
@@ -15,15 +15,5 @@ Feature: NetReveal login permission procedure tests per user
     And I am on Main Menu
 
     Examples:
-      | user                           |
-      | admin                          |
-      | aml_analyst                    |
-#      | aml_officer                    |
-#      | aml_governance                 |
-#      | reviewer                       |
-#      | relationship_manager           |
-#      | assistant_relationship_manager |
-#      | general_manager                |
-#      | aml_governance2                |
-#      | group_delegate                 |
-#      | quality_assurance              |
+      | user          |
+      | admin |

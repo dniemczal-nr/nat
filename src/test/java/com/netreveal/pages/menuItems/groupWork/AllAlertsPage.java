@@ -182,8 +182,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public List<WebElement> getListOfAlertsSearchResults() {
-        String listXpath = SimpleSupport
-                .getXpathForListOfElementInElement(alertsSearchResultsTable.getAttribute("id"));
+        String listXpath = SimpleSupport.getXpathForListOfElementInElement(alertsSearchResultsTable.getAttribute("id"));
         waits.waitForElementInvisibility(processingField);
         waits.waitForElementVisibility(By.xpath(listXpath));
         return driver.findElements(By.xpath(listXpath));
@@ -261,12 +260,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         String checkboxPath = "//span[text()=\"" + column + "\"]/preceding-sibling::input";
         WebElement columnCheckbox = driver.findElement(By.xpath(checkboxPath));
         waits.waitForElementToBeClickable(columnCheckbox);
-        new Actions(driver).moveToElement(columnCheckbox)
-                .moveByOffset(-300, 0)
-                .pause(1000)
-                .click()
-                .pause(2000)
-                .build()
+        new Actions(driver).moveToElement(columnCheckbox).moveByOffset(-300, 0).pause(1000).click().pause(2000).build()
                 .perform();
         waits.waitForElementInvisibility(columnCheckbox);
     }
@@ -303,7 +297,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void selectStatus(String status) {
-        String path = "//select[@id=\"EIM_AlertsSearch_ISP__STATUS_ID\"]/option[contains(text(),\'" + status + "\')]";
+        String path = "//select[@id=\"EIM_AlertsSearch_ISP__STATUS_ID\"]/option[contains(text(),'" + status + "')]";
         waits.waitForElementToBeClickable(activeFlag);
         utils.selectElementByVisibleText(activeFlag, "Active");
         if (!utils.isElementPresent(By.xpath(path))) {
@@ -331,11 +325,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         + "td[contains(concat(' ',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[" + row + "]";
                 waits.waitForElementToBeClickableAndClick(By.xpath(path));
                 if (utils.isElementPresent(warning) && warning.isDisplayed()) {
-                    new Actions(driver).pause(2000)
-                            .moveToElement(backButton)
-                            .click()
-                            .build()
-                            .perform();
+                    new Actions(driver).pause(2000).moveToElement(backButton).click().build().perform();
                     row++;
                 } else {
                     found = true;
@@ -449,8 +439,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void openFirstNotLockedAlert() {
-        By firstAlert = By.xpath("(//td[contains(concat(' ',normalize-space(@class),' '),"
-                + "'ALERT_IDENTIFIER')]/a)[1]");
+        By firstAlert = By
+                .xpath("(//td[contains(concat(' ',normalize-space(@class),' ')," + "'ALERT_IDENTIFIER')]/a)[1]");
         By firstNotLockedAlert = By.xpath("(//table[contains(@id, 'AlertsSearchResults')]//tbody//tr[not(child::td"
                 + "/child::img)]//td[contains(concat(' ',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]");
 
@@ -462,8 +452,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void selectType(String type) {
-        String path = "//select[@id=\"EIM_AlertsSearch_ISP__DOMAIN_ID\"]"
-                + "/option[contains(text(),\"" + type + "\")]";
+        String path = "//select[@id=\"EIM_AlertsSearch_ISP__DOMAIN_ID\"]" + "/option[contains(text(),\"" + type
+                + "\")]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
@@ -648,8 +638,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public boolean isEmailPresent() throws InterruptedException {
         waits.waitForElementVisibility(emailsSection);
-        String path = "//textarea[contains(@name,'MESSAGE_BODY')][contains(text(),'"
-                + scenarioDataContainer.getValue("messageBody") + "')]";
+        String path = "//textarea[contains(@name,'MESSAGE_BODY')][contains(text(),'" + scenarioDataContainer
+                .getValue("messageBody") + "')]";
         boolean nextPage = utils.isElementPresent(By.xpath("//a[@title='Go To Next Page ']"));
         while (nextPage) {
             if (utils.isElementPresent(By.xpath(path))) {

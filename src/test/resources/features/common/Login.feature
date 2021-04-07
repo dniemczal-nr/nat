@@ -1,0 +1,17 @@
+#mvn clean test -Dtags="@common" -Denv="http://iedc1nkmdevv0645:9081/netreveal/login.do"
+#
+@all
+@common
+@P1
+@Login
+Feature: [BASE][P1] Login verification
+
+  Background:
+    Given I open environment
+
+  @DNBPLATMIG-34
+  Scenario: A test for NetReveal Login
+    When I am on login page
+    When I log into application by login: "admin" and password: "password"
+    And I select menu option: "Logout" to call screen
+    Then I am on login page

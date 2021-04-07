@@ -8,8 +8,8 @@ import org.openqa.selenium.WebElement;
 import static com.google.common.truth.Truth.assertThat;
 
 public class Generic {
-    private Utils utils;
-    private Waits waits = new Waits();
+    private final Utils utils;
+    private final Waits waits = new Waits();
 
     public Generic(Utils utils) {
         this.utils = utils;
@@ -22,8 +22,8 @@ public class Generic {
         waits.waitForElementVisibility(By.xpath(xpathRows));
         assertThat(section.findElements(By.xpath(xpathRows)).size()).isAtLeast(finalRowNumber);
         WebElement row = section.findElements(By.xpath(xpathRows)).get(finalRowNumber - 1);
-        row.findElement(By.xpath(String.format(
-                utils.getLocatorPropValue("XPATH_TABLE_COLUMN_CELL_LINK"), fieldName))).click();
+        row.findElement(By.xpath(String.format(utils.getLocatorPropValue("XPATH_TABLE_COLUMN_CELL_LINK"), fieldName)))
+                .click();
     }
 
     public void iClickOnSelectRowCheckBoXInRowInSection(WebElement section, String rowNumber) throws Throwable {

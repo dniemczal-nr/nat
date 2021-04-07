@@ -8,7 +8,6 @@ import java.util.Locale;
 import java.util.ResourceBundle;
 
 import static com.util.Constants.*;
-import static com.util.Constants.sDBDriverName;
 
 public class Config {
 

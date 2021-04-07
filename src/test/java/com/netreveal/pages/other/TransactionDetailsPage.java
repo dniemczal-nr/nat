@@ -77,27 +77,23 @@ public class TransactionDetailsPage extends CommonNetRevealPage<TransactionDetai
 
     public void clickMainActionButtonWithOption(String option) {
         Actions actions = new Actions(driver);
-        actions.moveToElement(mainActionHover)
-                .build()
-                .perform();
+        actions.moveToElement(mainActionHover).build().perform();
         String path = "//img[@alt='" + option + "']";
         WebElement element = driver.findElement(By.xpath(path));
-        JavascriptExecutor executor = (JavascriptExecutor)driver;
+        JavascriptExecutor executor = (JavascriptExecutor) driver;
         executor.executeScript("arguments[0].click();", element);
     }
 
     public boolean isRememberedAlertIdPresent() {
-        String path = "//td[contains(@class,'ALERT_IDENTIFIER')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("alertId") + "')]";
+        String path = "//td[contains(@class,'ALERT_IDENTIFIER')]/a[contains(text(),'" + scenarioDataContainer
+                .getValue("alertId") + "')]";
         waits.waitForElementVisibility(firstEntityRow);
         return utils.isElementPresent(By.xpath(path));
     }
 
     public void clickLinkTransactionToNewCaseButton() {
         Actions actions = new Actions(driver);
-        actions.moveToElement(mainActionHover)
-                .build()
-                .perform();
+        actions.moveToElement(mainActionHover).build().perform();
         waits.waitForElementToBeClickable(linkTransactionToNewCaseButton);
         linkTransactionToNewCaseButton.click();
     }
@@ -123,8 +119,8 @@ public class TransactionDetailsPage extends CommonNetRevealPage<TransactionDetai
         boolean found;
         boolean nextPagePresent = utils.isElementPresent(goToNextPage);
         while (nextPagePresent) {
-            String path = "//td[contains(@class,'CASE_NAME')][contains(text(),'"
-                    + scenarioDataContainer.getValue("caseName") + "')]";
+            String path = "//td[contains(@class,'CASE_NAME')][contains(text(),'" + scenarioDataContainer
+                    .getValue("caseName") + "')]";
             waits.waitForElementVisibility(firstEntityRow);
             System.out.println(path);
             found = utils.isElementPresent(By.xpath(path));
@@ -137,8 +133,8 @@ public class TransactionDetailsPage extends CommonNetRevealPage<TransactionDetai
             nextPagePresent = utils.isElementPresent(goToNextPage);
         }
 
-        String path = "//td[contains(@class,'CASE_NAME')][contains(text(),'"
-                + scenarioDataContainer.getValue("caseName") + "')]";
+        String path = "//td[contains(@class,'CASE_NAME')][contains(text(),'" + scenarioDataContainer
+                .getValue("caseName") + "')]";
         waits.waitForElementVisibility(firstEntityRow);
         System.out.println(path);
         found = utils.isElementPresent(By.xpath(path));

@@ -126,12 +126,7 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
         String checkboxPath = "//span[text()=\"" + column + "\"]/preceding-sibling::input";
         WebElement columnCheckbox = driver.findElement(By.xpath(checkboxPath));
         waits.waitForElementToBeClickable(columnCheckbox);
-        new Actions(driver).moveToElement(columnCheckbox)
-                .moveByOffset(-300, 0)
-                .pause(1000)
-                .click()
-                .pause(2000)
-                .build()
+        new Actions(driver).moveToElement(columnCheckbox).moveByOffset(-300, 0).pause(1000).click().pause(2000).build()
                 .perform();
         waits.waitForElementInvisibility(columnCheckbox);
     }
@@ -173,8 +168,7 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     }
 
     public List<WebElement> getListOfAlertsSearchResults() {
-        String listXpath = SimpleSupport
-                .getXpathForListOfElementInElement(alertsSearchResultsTable.getAttribute("id"));
+        String listXpath = SimpleSupport.getXpathForListOfElementInElement(alertsSearchResultsTable.getAttribute("id"));
         waits.waitForElementInvisibility(processingField);
         waits.waitForElementVisibility(By.xpath(listXpath));
         return driver.findElements(By.xpath(listXpath));
@@ -204,9 +198,7 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
 
     public boolean isSearchForMyAlertsMaximized() {
         waits.waitForElementToBeClickable(linkedToSection);
-        return (searchAlertId.isDisplayed()
-                && clearButton.isDisplayed()
-                && searchButton.isDisplayed()
+        return (searchAlertId.isDisplayed() && clearButton.isDisplayed() && searchButton.isDisplayed()
                 && createdBetweenFrom.isDisplayed());
     }
 

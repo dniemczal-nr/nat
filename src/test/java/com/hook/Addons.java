@@ -1,9 +1,14 @@
 package com.hook;
 
+import com.netreveal.glue.GenericStepDefs;
 import com.netreveal.pages.LoginPage;
+import com.netreveal.support.Utils;
 import io.cucumber.java.After;
 import io.cucumber.java.Scenario;
 import io.qameta.allure.Attachment;
+import org.apache.commons.io.FileUtils;
+import org.openqa.selenium.By;
+import org.openqa.selenium.ElementNotInteractableException;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 
@@ -11,12 +16,19 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.time.format.DateTimeFormatter;
 
 import static com.frameworkium.core.ui.UITestLifecycle.get;
 import static com.util.Config.getLogoutURL;
 
 public class Addons {
     private LoginPage loginPage;
+
+    private final GenericStepDefs genericSteps;
+
+    public Addons(Utils utils) {
+        this.genericSteps = new GenericStepDefs(utils);
+    }
 
     @After
     public void afterProcess(Scenario scenario) {
@@ -40,6 +52,7 @@ public class Addons {
 
     public void logOutUsingBrowser() {
         loginPage = LoginPage.initLoginPage();
+        //noinspection AccessStaticViaInstance
         loginPage = loginPage.get().open(getLogoutURL());
     }
 
@@ -70,5 +83,62 @@ public class Addons {
     private byte[] getFile(String fileName) throws IOException {
         File file = new File(fileName);
         return Files.readAllBytes(Paths.get(file.getAbsolutePath()));
+    }
+
+    private void getAndUpdatePriority(Scenario scenario, Boolean isFailed) {
+        if (scenario.getSourceTagNames().contains("@" + com.netreveal.listeners.ExtentTestNgFormatter.PRIORITY_P1)) {
+            com.netreveal.listeners.ExtentTestNgFormatter.updateStatistics(scenario.getId().split(";")[0],
+                    com.netreveal.listeners.ExtentTestNgFormatter.PRIORITY_P1, isFailed);
+            return;
+
+        } else if (scenario.getSourceTagNames()
+                .contains("@" + com.netreveal.listeners.ExtentTestNgFormatter.PRIORITY_P2)) {
+            com.netreveal.listeners.ExtentTestNgFormatter.updateStatistics(scenario.getId().split(";")[0],
+                    com.netreveal.listeners.ExtentTestNgFormatter.PRIORITY_P2, isFailed);
+            return;
+
+        } else if (scenario.getSourceTagNames()
+                .contains("@" + com.netreveal.listeners.ExtentTestNgFormatter.PRIORITY_P3)) {
+            com.netreveal.listeners.ExtentTestNgFormatter.updateStatistics(scenario.getId().split(";")[0],
+                    com.netreveal.listeners.ExtentTestNgFormatter.PRIORITY_P3, isFailed);
+            return;
+
+        }
+        com.netreveal.listeners.ExtentTestNgFormatter.updateStatistics(scenario.getId().split(";")[0],
+                com.netreveal.listeners.ExtentTestNgFormatter.PRIORITY_P1, isFailed);
+    }
+
+    @After
+    public void afterScenario(Scenario scenario) throws Throwable {
+        if (scenario.isFailed()) {
+            getAndUpdatePriority(scenario, true);
+            File screenshotFile = ((TakesScreenshot) get().getWebDriver()).getScreenshotAs(OutputType.FILE);
+            DateTimeFormatter dtf = DateTimeFormatter.ofPattern("yyyyMM_HHmmss");
+            String screenName =
+                    (scenario.getId().substring(scenario.getId().lastIndexOf("/") + 1) + "_" + scenario.getName())
+                            .replaceAll("[.:-; ]", "_") + "_screen.png";
+            String path = "screenshots/" + screenName;
+            FileUtils.copyFile(screenshotFile, new File(path));
+            String scenarioId = scenario.getId().substring(scenario.getId().lastIndexOf("/") + 1).replace(":", "");
+            com.netreveal.listeners.ExtentTestNgFormatter.updateFailedScenarioScreenshots(scenarioId, screenName);
+
+            By xpath = By.xpath(String.format(genericSteps.utils.getLocatorPropValue("XPATH_BUTTON_LABEL"), "Cancel"));
+            if (!get().getWebDriver().findElements(xpath).isEmpty()) {
+                try {
+                    get().getWebDriver().findElement(xpath).click();
+                } catch (ElementNotInteractableException e) {
+                    e.printStackTrace();
+                }
+            }
+
+            xpath = By.xpath(genericSteps.utils.getLocatorPropValue("XPATH_MENU_MAIN"));
+            if (!get().getWebDriver().findElements(xpath).isEmpty()) {
+                genericSteps.iLogoutFromApplication();
+            }
+
+        } else {
+            getAndUpdatePriority(scenario, false);
+        }
+
     }
 }

@@ -56,8 +56,8 @@ public class DelegatedWeeklyViewPage extends CommonNetRevealPage<DelegatedWeekly
         String output = today.substring(0, 1).toUpperCase() + today.substring(1);
         System.out.println(output);
         String todayNextButton = "//form[contains(@onsubmit,'" + output + "')]//span[contains(@class,'chevron-right')]";
-        String path = "//td[contains(@class,'Task')]//span[contains(text(),'"
-                + scenarioDataContainer.getValue("sampleText") + "')]";
+        String path = "//td[contains(@class,'Task')]//span[contains(text(),'" + scenarioDataContainer
+                .getValue("sampleText") + "')]";
         boolean isNextPagePresent = utils.isElementPresent(By.xpath(todayNextButton));
         if (!isNextPagePresent) {
             return utils.isElementPresent(By.xpath(path));
@@ -77,8 +77,8 @@ public class DelegatedWeeklyViewPage extends CommonNetRevealPage<DelegatedWeekly
     }
 
     public void accessSpecifiedTask() {
-        String path = "//td[contains(@class,'Task')]//span[contains(text(),'"
-                + scenarioDataContainer.getValue("sampleText") + "')]";
+        String path = "//td[contains(@class,'Task')]//span[contains(text(),'" + scenarioDataContainer
+                .getValue("sampleText") + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 

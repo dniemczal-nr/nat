@@ -129,8 +129,8 @@ public class MinorGroupDetailsPage extends CommonNetRevealPage<MinorGroupDetails
     }
 
     public boolean isTextEnteredDuringEditionPresent() {
-        String updatedDescriptionFieldPath = "//textarea[contains(text(),'"
-                + scenarioDataContainer.getValue("sampleText") + "')]";
+        String updatedDescriptionFieldPath = "//textarea[contains(text(),'" + scenarioDataContainer
+                .getValue("sampleText") + "')]";
         return utils.isElementPresent(By.xpath(updatedDescriptionFieldPath));
     }
 
@@ -181,8 +181,8 @@ public class MinorGroupDetailsPage extends CommonNetRevealPage<MinorGroupDetails
     }
 
     public boolean isCaseLinkedToMinorGroup() {
-        String path = "//td[contains(@class,'CASE_IDENTIFIER')][contains(text(),'"
-                + scenarioDataContainer.getValue("caseId") + "')]";
+        String path = "//td[contains(@class,'CASE_IDENTIFIER')][contains(text(),'" + scenarioDataContainer
+                .getValue("caseId") + "')]";
         waits.waitForElementVisibility(previousButton);
         return utils.isElementPresent(By.xpath(path));
     }
