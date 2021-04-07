@@ -31,6 +31,9 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     @FindBy(xpath = "//a[contains(@id, 'WLM_OutcomeAndReason25')]")
     private WebElement outcomeButton;
 
+    @FindBy(xpath = "//span[contains(@id, 'WLM_MassOutcomePopUpSelectExclusionList')]")
+    private WebElement outcomeMultiExceptionListButton;
+
     @FindBy(xpath = "//div[@class = 'success']")
     private WebElement workflowActionSuccess;
 
@@ -230,6 +233,41 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
                 performWhitelistWorkflow();
             }
         }
+    }
+    
+    public void outcomeAllMatches() {
+        waits.waitForElementToBeClickableAndClick(outcomeButton);
+        waits.waitForElementToBeClickableAndClick(outcomeMultiExceptionListButton);
+
+        WebElement allBox = driver.findElement(By.xpath("//label[contains(@for, "
+                + "'allboxId_WLM_OutcomeAndReasonMultiForPEP')]"));
+        waits.waitForElementToBeClickableAndClick(allBox);
+
+        List<WebElement> allMatchesRowsXpath = driver.findElements(By.xpath(
+                "//tr[contains(@id, 'WLM_OutcomeAndReasonMultiForPEP')]"));
+
+        for (int i = 1; i <= allMatchesRowsXpath.size(); i++) {
+            String rowXpath = "//tr[contains(@id, 'WLM_OutcomeAndReasonMultiForPEP')][" + i + "]";
+
+            WebElement selectOutcome = driver.findElement(By.xpath(rowXpath
+                    + "//select[contains(@id, 'WLM_OutcomeAndReasonMultiForPEP__REASON_OUTCOME_ID')]"));
+            utils.selectElementByVisibleText(selectOutcome, "Other");
+
+            WebElement matchAgainst = driver.findElement(By.xpath(rowXpath
+                    + "/td[contains(@class, 'WLM_MatchAgainstList')]"));
+            WebElement selectExclusionList = driver.findElement(By.xpath(rowXpath
+                    + "//select[contains(@id, 'WLM_OutcomeAndReasonMultiForPEP__EXCLUSION_LIST_ID')]"));
+            String axaGroupComplianceExclusionListOption = "Subject AXA Group Compliance Hard Exclusion list";
+            String axaInternalExclusionList = "Subject AXA Internal Hard Exclusion list";
+
+            if (matchAgainst.getText().equals("AXA Group Compliance black list")) {
+                utils.selectElementByVisibleText(selectExclusionList, axaGroupComplianceExclusionListOption);
+            } else {
+                utils.selectElementByVisibleText(selectExclusionList, axaInternalExclusionList);
+            }
+        }
+
+        waits.waitForElementToBeClickableAndClick(By.xpath("//a[contains(@title, 'Save')]"));
     }
 
     private void excludeIndividualScoreAlerts() {
