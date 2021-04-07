@@ -50,7 +50,7 @@ Feature: As a CoE Alert Investigator I want to link an alert to the case in case
       | Organization Unit | ES                            |
       | Risk              | Low                           |
       | Case Reason       | Further Investigation on Case |
-      | Due Date          | 01/08/2021                    |
+      | Due Date          | 01/08/2022                    |
     And I fill fields To and CC with example data to complete Create Email workflow
     And I click Send button on Create Email workflow
     Then I assert that status of the alert is "Linked/Confirmed" on WLM Alert Details page

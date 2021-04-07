@@ -159,7 +159,7 @@ Feature: As admin I want to check if an action on Save section is not missing fo
       | Organization Unit | ES                            |
       | Risk              | Low                           |
       | Case Reason       | Further Investigation on Case |
-      | Due Date          | 01/08/2021                    |
+      | Due Date          | 01/08/2022                    |
     Then I assert that the screen ID of the page contains: "AXA_GC_Alert_CreateEmail"
     When I fill fields To and CC with example data to complete Create Email workflow
     And I click Send button on Create Email workflow
