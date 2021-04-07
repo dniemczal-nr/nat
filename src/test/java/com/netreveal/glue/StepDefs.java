@@ -5953,10 +5953,10 @@ public class StepDefs {
         assertThat(eimSubmitDisclosureForApprovalPage.getUsersFromApproverDropdown()).contains(userName);
     }
 
-    @When("^I filter locked entities by the Locked by User column value: \"(.*)\" on the Lock Manager screen$")
-    public void iFilterLockedEntitiesByTheLockedByUserColumnValueOnTheLockManagerScreen(String lockedByUserValue) {
+    @When("^I filter locked entities by user login: \"(.*)\" on the Lock Manager screen$")
+    public void iFilterLockedEntitiesByUserLoginOnTheLockManagerScreen(String userLogin) {
         lockManagerPage = LockManagerPage.initLockManagerPage();
-        lockManagerPage.filterEntitiesByLockedByUserValue(lockedByUserValue);
+        lockManagerPage.searchForUser(userLogin);
     }
 
     @Then("^I assert that all locked entities contain the \"(.*)\" value in the Locked by User column"

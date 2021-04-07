@@ -9,6 +9,7 @@ import org.openqa.selenium.support.FindBy;
 import java.util.List;
 
 public class LockManagerPage extends CommonNetRevealPage<LockManagerPage> {
+
     @FindBy(xpath = "//td/input[contains(@type, 'checkbox')]")
     private List<WebElement> checkboxes;
 
@@ -27,8 +28,11 @@ public class LockManagerPage extends CommonNetRevealPage<LockManagerPage> {
     @FindBy(xpath = "//input[@name='allbox']")
     private WebElement checkAllEntries;
 
-    @FindBy(xpath = "//input[contains(@id,'LockUser')]")
-    private WebElement lockedByUserFilterTextBox;
+    @FindBy(xpath = "//span[contains(@class,'field')][contains(@class,'SearchUser')]")
+    private WebElement userLoginDropdown;
+
+    @FindBy(xpath = "//span[contains(@id,'Search')]")
+    private WebElement searchButton;
 
     public static LockManagerPage initLockManagerPage() {
         return new LockManagerPage().get();
@@ -61,8 +65,11 @@ public class LockManagerPage extends CommonNetRevealPage<LockManagerPage> {
         }
     }
 
-    public void filterEntitiesByLockedByUserValue(String lockedByUserValue) {
-        utils.filterSearchResults(lockedByUserFilterTextBox, lockedByUserValue);
+    public void searchForUser(String userLogin) {
+        waits.waitForElementToBeClickableAndClick(userLoginDropdown);
+        userLoginDropdown.findElement(By.xpath(".//li[text()='" + userLogin + "']")).click();
+        searchButton.click();
+        utils.waitForTableProcessingToFinish();
     }
 
     public boolean doAllEntitiesContainGivenLockedByUserValue(String lockedByUserValue) {
