@@ -24,6 +24,8 @@ Feature: 59 User Details Screen
     And I am on Main Menu
     And I open menu item: "Administration->Authentication->Users"
     And I select the first User from the Users list on the Users screen
+    And I open the Roles tab
+    And I click on the "Add New Role" button on the User Details screen
     Then I assert that the following values are present in the Org Unit dropdown in the Add New Role form on the User Details screen:
       | Nordea Bank Denmark                |
       | Nordea Bank Denmark - Employee     |
@@ -54,6 +56,7 @@ Feature: 59 User Details Screen
       | Nordea Bank Sweden - Employee      |
       | Nordea Group                       |
       | Shared                             |
+    And I click on the "Cancel" button on the User Details screen
     And I am on Main Menu
     And I log out
 

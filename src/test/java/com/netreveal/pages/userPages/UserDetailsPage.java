@@ -110,12 +110,6 @@ public class UserDetailsPage extends CommonNetRevealPage<UserDetailsPage> {
         return utils.getNumberOfDropdownElements(orgUnitDropdown);
     }
 
-    public void locateOrgUnitDropdown() {
-        goToRolesTab();
-        waits.waitForElementToBeClickableAndClick(addNewRoleButton);
-        waits.waitForElementToBeClickable(orgUnitDropdown);
-    }
-
     public void showOrgUnitColumn() {
         if (!utils.isElementPresent(orgUnitTextField)) {
             waits.waitForElementToBeClickableAndClick(showHideColumnsButton);
@@ -182,7 +176,16 @@ public class UserDetailsPage extends CommonNetRevealPage<UserDetailsPage> {
         moveGroupsToMemberOfColumnAndSave(groups);
     }
 
-    public void cancelAddingNewRole() {
-        waits.waitForElementToBeClickableAndClick(cancelButton);
+    public void clickOnButton(String buttonName) {
+        switch (buttonName) {
+            case "Add New Role":
+                waits.waitForElementToBeClickableAndClick(addNewRoleButton);
+                break;
+            case "Cancel":
+                waits.waitForElementToBeClickableAndClick(cancelButton);
+                break;
+            default:
+                System.out.println("Available buttons: Add New Role, Cancel");
+        }
     }
 }

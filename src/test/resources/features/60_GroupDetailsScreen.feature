@@ -24,6 +24,8 @@ Feature: 60 Group Details Screen
     And I am on Main Menu
     And I open menu item: "Administration->Authentication->Groups"
     And I select the first Group from the Groups list on the Groups screen
+    And I click on tab with label: "Roles"
+    And I click on the "Add New Role" button on the Group Details screen
     Then I assert that the following values are present in the Org Unit dropdown in the Add New Role form on the Group Details screen:
       | Nordea Bank Denmark                |
       | Nordea Bank Denmark - Employee     |
@@ -54,6 +56,7 @@ Feature: 60 Group Details Screen
       | Nordea Bank Sweden - Employee      |
       | Nordea Group                       |
       | Shared                             |
+    And I click on the "Cancel" button on the Group Details screen
     And I am on Main Menu
     And I log out
 

@@ -2681,12 +2681,10 @@ public class StepDefs {
             DataTable dataTable) {
         List<String> organizationUnitList = dataTable.asList(String.class);
         userDetailsPage = UserDetailsPage.initUserDetailPage();
-        userDetailsPage.locateOrgUnitDropdown();
         assertThat(userDetailsPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(organizationUnitList.size());
         for (String orgUnit : organizationUnitList) {
             userDetailsPage.chooseElementFromOrgUnitDropdown(orgUnit);
         }
-        userDetailsPage.cancelAddingNewRole();
     }
 
     @When("^I select the first Group from the Groups list on the Groups screen$")
@@ -2701,12 +2699,10 @@ public class StepDefs {
             DataTable dataTable) {
         List<String> organizationUnitList = dataTable.asList(String.class);
         groupDetailsPage = GroupDetailsPage.initGroupDetailsPage();
-        groupDetailsPage.locateOrgUnitDropdown();
         assertThat(groupDetailsPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(organizationUnitList.size());
         for (String orgUnit : organizationUnitList) {
             groupDetailsPage.chooseElementFromOrgUnitDropdown(orgUnit);
         }
-        groupDetailsPage.cancelAddingNewRole();
     }
 
     @When("^I go to the Add Channel screen$")
@@ -5977,5 +5973,17 @@ public class StepDefs {
     public void iSelectAllLockedEntitiesOnTheLockManagerScreen() {
         lockManagerPage = LockManagerPage.initLockManagerPage();
         lockManagerPage.selectAllLocks();
+    }
+
+    @When("^I click on the \"(.*)\" button on the User Details screen$")
+    public void iClickOnTheButtonOnTheUserDetailsScreen(String buttonName) {
+        userDetailsPage = UserDetailsPage.initUserDetailPage();
+        userDetailsPage.clickOnButton(buttonName);
+    }
+
+    @When("^I click on the \"(.*)\" button on the Group Details screen$")
+    public void iClickOnTheButtonOnTheGroupDetailsScreen(String buttonName) {
+        groupDetailsPage = GroupDetailsPage.initGroupDetailsPage();
+        groupDetailsPage.clickOnButton(buttonName);
     }
 }
