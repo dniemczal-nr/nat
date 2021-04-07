@@ -620,7 +620,7 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
 
     public void fillRequiredToSendEmailFieldsAndSend() {
         waits.waitForElementVisibility(emailToUser);
-        emailToUser.sendKeys("test@axagctesttest.com");
+        emailToUser.sendKeys("centos@localhost.ld");
         waits.waitForElementVisibility(emailMessageBody);
         emailMessageBody.sendKeys("AT-1589");
         waits.waitForElementToBeClickableAndClick(sendEmailToUserButton);
