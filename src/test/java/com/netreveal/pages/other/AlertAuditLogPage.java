@@ -136,7 +136,7 @@ public class AlertAuditLogPage extends CommonNetRevealPage<AlertAuditLogPage> {
             Map<String, String> map = new HashMap<>();
 
             map.put("Action", driver.findElement(By.xpath(
-                    "(//td[contains(@class, 'ACTION_RESOURCE_KEY'])[" + i + "]")).getText());
+                    "(//td[contains(@class, 'ACTION_RESOURCE_KEY')])[" + i + "]")).getText());
 
             map.put("Comment", driver.findElement(By.xpath(
                     "(//td[contains(@class, 'COMMENT_TEXT')])[" + i + "]")).getText());
