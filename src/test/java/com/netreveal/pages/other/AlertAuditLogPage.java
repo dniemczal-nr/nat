@@ -129,14 +129,14 @@ public class AlertAuditLogPage extends CommonNetRevealPage<AlertAuditLogPage> {
     }
 
     public List<Map<String, String>> getAuditLogEntries() {
-        By auditLogRowsXpath = By.xpath("//tr[contains(@id, 'AuditLogResultsrow')]");
+        By auditLogRowsXpath = By.xpath("//tbody/tr[contains(@role, 'row')]");
         List<WebElement> auditLogRows = driver.findElements(auditLogRowsXpath);
         List<Map<String, String>> listOfMaps = new ArrayList<>();
         for (int i = 1; i <= auditLogRows.size(); i++) {
             Map<String, String> map = new HashMap<>();
 
             map.put("Action", driver.findElement(By.xpath(
-                    "(//td[@class = 'ACTION_RESOURCE_KEY'])[" + i + "]")).getText());
+                    "(//td[contains(@class, 'ACTION_RESOURCE_KEY'])[" + i + "]")).getText());
 
             map.put("Comment", driver.findElement(By.xpath(
                     "(//td[contains(@class, 'COMMENT_TEXT')])[" + i + "]")).getText());
