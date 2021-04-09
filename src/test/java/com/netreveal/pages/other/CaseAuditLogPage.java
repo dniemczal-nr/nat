@@ -131,7 +131,7 @@ public class CaseAuditLogPage extends CommonNetRevealPage<CaseAuditLogPage> {
     }
 
     public List<Map<String,String>> getAuditLogEntries() {
-        By auditLogRowsXpath = By.xpath("//tr[contains(@id, 'AuditLogrow')]");
+        By auditLogRowsXpath = By.xpath("//tbody/tr[contains(@role, 'row')]");
         List<WebElement> auditLogRows = driver.findElements(auditLogRowsXpath);
         List<Map<String, String>> listOfMaps = new ArrayList<>();
 
