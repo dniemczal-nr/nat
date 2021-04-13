@@ -5986,4 +5986,44 @@ public class StepDefs {
         groupDetailsPage = GroupDetailsPage.initGroupDetailsPage();
         groupDetailsPage.clickOnButton(buttonName);
     }
+
+    @Then("^I assert that I cannot see the \"(.*)\" action button on the My Tasks Daily View screen$")
+    public void iAssertThatICannotSeeTheActionButtonOnTheMyTasksDailyViewScreen(String actionName) {
+        myTasksDailyViewPage = MyTasksDailyViewPage.initMyTasksDailyViewPage();
+        assertThat(myTasksDailyViewPage.isActionButtonPresent(actionName)).isFalse();
+    }
+
+    @Then("^I assert that I cannot see the \"(.*)\" action button in the \"(.*)\" section"
+            + " on the My Tasks Weekly View screen$")
+    public void iAssertThatICannotSeeTheActionButtonInTheSectionOnTheMyTasksWeeklyViewScreen(
+            String actionName, String sectionName) {
+        myTasksWeeklyViewPage = MyTasksWeeklyViewPage.initMyTasksWeeklyViewPage();
+        assertThat(myTasksWeeklyViewPage.isActionButtonPresentInSection(actionName, sectionName)).isFalse();
+    }
+
+    @Then("^I assert that I cannot see the \"(.*)\" action button on the My Tasks Overdue screen$")
+    public void iAssertThatICannotSeeTheActionButtonOnTheMyTasksOverdueScreen(String actionName) {
+        myTasksOverduePage = MyTasksOverduePage.initMyTasksOverduePage();
+        assertThat(myTasksOverduePage.isActionButtonPresent(actionName)).isFalse();
+    }
+
+    @Then("^I assert that I cannot see the \"(.*)\" action button on the My Delegated Tasks Daily View screen$")
+    public void iAssertThatICannotSeeTheActionButtonOnTheMyDelegatedTasksDailyViewScreen(String actionName) {
+        myDelegatedTasksDailyViewPage = MyDelegatedTasksDailyViewPage.initMyDelegatedTasksDailyViewPage();
+        assertThat(myDelegatedTasksDailyViewPage.isActionButtonPresent(actionName)).isFalse();
+    }
+
+    @Then("^I assert that I cannot see the \"(.*)\" action button in the \"(.*)\" section"
+            + " on the My Delegated Tasks Weekly View screen$")
+    public void iAssertThatICannotSeeTheActionButtonInTheSectionOnTheMyDelegatedTasksWeeklyViewScreen(
+            String actionName, String sectionName) {
+        myDelegatedTasksWeeklyViewPage = MyDelegatedTasksWeeklyViewPage.initMyDelegatedTasksWeeklyViewPage();
+        assertThat(myDelegatedTasksWeeklyViewPage.isActionButtonPresentInSection(actionName, sectionName)).isFalse();
+    }
+
+    @Then("^I assert that I cannot see the \"(.*)\" action button on the My Delegated Tasks Overdue screen$")
+    public void iAssertThatICannotSeeTheActionButtonOnTheMyDelegatedTasksOverdueScreen(String actionName) {
+        myDelegatedTasksOverduePage = MyDelegatedTasksOverduePage.initMyDelegatedTasksOverduePage();
+        assertThat(myDelegatedTasksOverduePage.isActionButtonPresent(actionName)).isFalse();
+    }
 }
