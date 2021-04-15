@@ -92,8 +92,7 @@ Feature: Tests changes for Alert Details -> Policy Details
       | Policy Operations       | 3            | Operations List |
       | Policy Current Monitors | 2            | Policy Monitor  |
     And I assert that field Hint contains following text on Policy Details page:
-      | To remove monitor, set the New Expiry Date to the current date/time.     |
-      | To add or extend monitor, set the New Expiry Date to a future date/time. |
+      | To remove monitor, set the New Expiry Date to the current date/time.To add or extend monitor, set the New Expiry Date to a future date/time.|
     And I log out
 
   @FromAXAWithLove

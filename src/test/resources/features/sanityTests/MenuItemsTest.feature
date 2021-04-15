@@ -48,7 +48,7 @@ Feature: NetReveal Menu Items test
       | Group Work->All Minor Groups                                              | INS: Search Minor Groups                        |
 #      | Group Work->Disclosures: Home                                             | INS: Disclosures Home                           |
 #      | Group Work->All Disclosures                                               | INS: Search Disclosures                         |
-      |                                                    | INS: Search E-Files                             |
+#      | Group Work->All E-Files                                                   | INS: Search E-Files                             |
 #      | Group Work->All E-Files->FinCEN                                           | INS: Search E-Files                             |
 #      | Group Work->All E-Files->FinCEN SAR (2012)                                | INS: Search E-Files                             |
       | Group Work->Transaction Worklist                                          | INS: Transaction Worklist                       |
