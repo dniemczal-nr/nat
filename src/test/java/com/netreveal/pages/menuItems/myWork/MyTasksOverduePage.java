@@ -43,24 +43,18 @@ public class MyTasksOverduePage extends CommonNetRevealPage<MyTasksOverduePage> 
     }
 
     public boolean isActionButtonPresent(String actionName) {
-        boolean isPresent;
         switch (actionName) {
             case "Create New Task":
-                isPresent = utils.isElementPresent(createNewTaskButton);
-                break;
+                return utils.isElementPresent(createNewTaskButton);
             case "Mark as Done":
-                isPresent = utils.isElementPresent(markAsDoneButton);
-                break;
+                return utils.isElementPresent(markAsDoneButton);
             case "Mark as To Do":
-                isPresent = utils.isElementPresent(markAsToDoButton);
-                break;
+                return utils.isElementPresent(markAsToDoButton);
             case "Delete":
-                isPresent = utils.isElementPresent(deleteButton);
-                break;
+                return utils.isElementPresent(deleteButton);
             default:
                 System.out.println("Invalid action name");
                 throw new IllegalArgumentException();
         }
-        return isPresent;
     }
 }
