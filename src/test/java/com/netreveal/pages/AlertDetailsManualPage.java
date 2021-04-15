@@ -1199,14 +1199,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void fillRequiredToAttachFileFields() {
-        waits.waitForElementVisibility(documentNameField);
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
-        documentNameField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("documentName", uniqueText);
         File file = new File("TestFiles/attachments/BEAST.png");
         String absolutePath = file.getAbsolutePath();
-        System.out.println(absolutePath);
-        WebElement addFile = driver.findElement(By.xpath("//input[contains(@id,'AlertFileURL')]"));
+        WebElement addFile = driver.findElement(By.xpath("//input[contains(@id,'EIM_SelectFiles-file-input')]"));
         ((RemoteWebElement) addFile).setFileDetector(new LocalFileDetector());
         addFile.sendKeys(absolutePath);
     }
@@ -1230,13 +1227,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public void attachDocumentIfThereIsNoAttachmentAdded() {
         if (utils.isElementPresent(noRowsFoundLabel)) {
             waits.waitForElementToBeClickableAndClick(attachFileButton);
-            waits.waitForElementVisibility(documentNameField);
-            String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
-            documentNameField.sendKeys(uniqueText);
             File file = new File("TestFiles/attachments/BEAST.png");
             String absolutePath = file.getAbsolutePath();
-            System.out.println(absolutePath);
-            WebElement addFile = driver.findElement(By.xpath("//input[contains(@id,'AlertFileURL')]"));
+            WebElement addFile = driver.findElement(By.xpath("//input[contains(@id,'EIM_SelectFiles-file-input')]"));
             ((RemoteWebElement) addFile).setFileDetector(new LocalFileDetector());
             addFile.sendKeys(absolutePath);
             waits.waitForElementToBeClickableAndClick(saveButton);
