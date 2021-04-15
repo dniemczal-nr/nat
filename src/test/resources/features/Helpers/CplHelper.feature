@@ -21,7 +21,7 @@ Feature: CPL Entry Creation
     And I am on Main Menu
     And I log out
 
-  @CreateCplRequest_EBE000320-2288
+    @CreateCplRequest_EBE000320-2288
     Examples:
       | Request message              | Requestor's comment       |
       | cplRequestsTestMessage01.xml | CplRequestorsComment_79-2 |
@@ -53,16 +53,21 @@ Feature: CPL Entry Creation
     And I am on Main Menu
     And I log out
 
-  @AddRequestToCpl_EBE000320-2288
+    @AddRequestToCpl_EBE000320-2288
     Examples:
       | Request message              | Comment                   |
       | cplRequestsTestMessage01.xml | CplRequestorsComment_79-2 |
 
-  @AddRequestToCpl_EBE000320-2525
+    @AddRequestToCpl_EBE000320-2525
     Examples:
       | Request message                    | Comment                               |
       | cplChecksRange25_10000_request.xml | cplChecksRange25_10000_requestComment |
       | cplChecksRange05_1000_request.xml  | cplChecksRange05_1000_requestComment  |
+
+    @AddRequestToCpl_EBE000320-3999
+    Examples:
+      | Request message                            | Comment        |
+      | EBE000320-3999#L1New#AddPaymentToCpl#1.xml | EBE000320-3999 |
 
   @RejectCplRequest
   Scenario Outline: Create CPL request and reject
@@ -85,7 +90,7 @@ Feature: CPL Entry Creation
     And I select "Reject" from Reason dropdown on EIM Action Comment screen
     And I add "<Administrator's comment>" and click Save on EIM Action Comment screen
 
-  @RejectCplRequest_EBE000320-2288
+    @RejectCplRequest_EBE000320-2288
     Examples:
       | Request message              | Requestor's comment    | Administrator's comment       |
       | cplRequestsTestMessage01.xml | RequestorsComment_79-2 | CplAdministratorsComment_79-2 |
