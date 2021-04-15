@@ -2681,7 +2681,6 @@ public class StepDefs {
             DataTable dataTable) {
         List<String> organizationUnitList = dataTable.asList(String.class);
         userDetailsPage = UserDetailsPage.initUserDetailPage();
-        userDetailsPage.locateOrgUnitDropdown();
         assertThat(userDetailsPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(organizationUnitList.size());
         for (String orgUnit : organizationUnitList) {
             userDetailsPage.chooseElementFromOrgUnitDropdown(orgUnit);
@@ -2700,7 +2699,6 @@ public class StepDefs {
             DataTable dataTable) {
         List<String> organizationUnitList = dataTable.asList(String.class);
         groupDetailsPage = GroupDetailsPage.initGroupDetailsPage();
-        groupDetailsPage.locateOrgUnitDropdown();
         assertThat(groupDetailsPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(organizationUnitList.size());
         for (String orgUnit : organizationUnitList) {
             groupDetailsPage.chooseElementFromOrgUnitDropdown(orgUnit);
@@ -5957,10 +5955,10 @@ public class StepDefs {
         assertThat(eimSubmitDisclosureForApprovalPage.getUsersFromApproverDropdown()).contains(userName);
     }
 
-    @When("^I filter locked entities by the Locked by User column value: \"(.*)\" on the Lock Manager screen$")
-    public void iFilterLockedEntitiesByTheLockedByUserColumnValueOnTheLockManagerScreen(String lockedByUserValue) {
+    @When("^I filter locked entities by user login: \"(.*)\" on the Lock Manager screen$")
+    public void iFilterLockedEntitiesByUserLoginOnTheLockManagerScreen(String userLogin) {
         lockManagerPage = LockManagerPage.initLockManagerPage();
-        lockManagerPage.filterEntitiesByLockedByUserValue(lockedByUserValue);
+        lockManagerPage.searchForUser(userLogin);
     }
 
     @Then("^I assert that all locked entities contain the \"(.*)\" value in the Locked by User column"
@@ -5975,5 +5973,57 @@ public class StepDefs {
     public void iSelectAllLockedEntitiesOnTheLockManagerScreen() {
         lockManagerPage = LockManagerPage.initLockManagerPage();
         lockManagerPage.selectAllLocks();
+    }
+
+    @When("^I click on the \"(.*)\" button on the User Details screen$")
+    public void iClickOnTheButtonOnTheUserDetailsScreen(String buttonName) {
+        userDetailsPage = UserDetailsPage.initUserDetailPage();
+        userDetailsPage.clickOnButton(buttonName);
+    }
+
+    @When("^I click on the \"(.*)\" button on the Group Details screen$")
+    public void iClickOnTheButtonOnTheGroupDetailsScreen(String buttonName) {
+        groupDetailsPage = GroupDetailsPage.initGroupDetailsPage();
+        groupDetailsPage.clickOnButton(buttonName);
+    }
+
+    @Then("^I assert that I cannot see the \"(.*)\" action button on the My Tasks Daily View screen$")
+    public void iAssertThatICannotSeeTheActionButtonOnTheMyTasksDailyViewScreen(String actionName) {
+        myTasksDailyViewPage = MyTasksDailyViewPage.initMyTasksDailyViewPage();
+        assertThat(myTasksDailyViewPage.isActionButtonPresent(actionName)).isFalse();
+    }
+
+    @Then("^I assert that I cannot see the \"(.*)\" action button in the \"(.*)\" section"
+            + " on the My Tasks Weekly View screen$")
+    public void iAssertThatICannotSeeTheActionButtonInTheSectionOnTheMyTasksWeeklyViewScreen(
+            String actionName, String sectionName) {
+        myTasksWeeklyViewPage = MyTasksWeeklyViewPage.initMyTasksWeeklyViewPage();
+        assertThat(myTasksWeeklyViewPage.isActionButtonPresentInSection(actionName, sectionName)).isFalse();
+    }
+
+    @Then("^I assert that I cannot see the \"(.*)\" action button on the My Tasks Overdue screen$")
+    public void iAssertThatICannotSeeTheActionButtonOnTheMyTasksOverdueScreen(String actionName) {
+        myTasksOverduePage = MyTasksOverduePage.initMyTasksOverduePage();
+        assertThat(myTasksOverduePage.isActionButtonPresent(actionName)).isFalse();
+    }
+
+    @Then("^I assert that I cannot see the \"(.*)\" action button on the My Delegated Tasks Daily View screen$")
+    public void iAssertThatICannotSeeTheActionButtonOnTheMyDelegatedTasksDailyViewScreen(String actionName) {
+        myDelegatedTasksDailyViewPage = MyDelegatedTasksDailyViewPage.initMyDelegatedTasksDailyViewPage();
+        assertThat(myDelegatedTasksDailyViewPage.isActionButtonPresent(actionName)).isFalse();
+    }
+
+    @Then("^I assert that I cannot see the \"(.*)\" action button in the \"(.*)\" section"
+            + " on the My Delegated Tasks Weekly View screen$")
+    public void iAssertThatICannotSeeTheActionButtonInTheSectionOnTheMyDelegatedTasksWeeklyViewScreen(
+            String actionName, String sectionName) {
+        myDelegatedTasksWeeklyViewPage = MyDelegatedTasksWeeklyViewPage.initMyDelegatedTasksWeeklyViewPage();
+        assertThat(myDelegatedTasksWeeklyViewPage.isActionButtonPresentInSection(actionName, sectionName)).isFalse();
+    }
+
+    @Then("^I assert that I cannot see the \"(.*)\" action button on the My Delegated Tasks Overdue screen$")
+    public void iAssertThatICannotSeeTheActionButtonOnTheMyDelegatedTasksOverdueScreen(String actionName) {
+        myDelegatedTasksOverduePage = MyDelegatedTasksOverduePage.initMyDelegatedTasksOverduePage();
+        assertThat(myDelegatedTasksOverduePage.isActionButtonPresent(actionName)).isFalse();
     }
 }

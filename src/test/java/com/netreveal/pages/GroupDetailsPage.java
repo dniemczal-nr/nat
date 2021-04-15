@@ -42,6 +42,9 @@ public class GroupDetailsPage extends CommonNetRevealPage<GroupDetailsPage> {
     @FindBys(@FindBy(xpath = "//td[contains(@class,'ROLE_NAME')]"))
     private List<WebElement> roleValuesInRolesTable;
 
+    @FindBy(xpath = "//span[contains(@id,'cancel')]")
+    private WebElement cancelButton;
+
     public static GroupDetailsPage initGroupDetailsPage() {
         return new GroupDetailsPage().get();
     }
@@ -56,12 +59,6 @@ public class GroupDetailsPage extends CommonNetRevealPage<GroupDetailsPage> {
 
     public int getNumberOfElementsFromOrgUnitDropdown() {
         return utils.getNumberOfDropdownElements(orgUnitDropdown);
-    }
-
-    public void locateOrgUnitDropdown() {
-        goToRolesTab();
-        waits.waitForElementToBeClickableAndClick(addNewRoleButton);
-        waits.waitForElementToBeClickable(orgUnitDropdown);
     }
 
     public void showOrgUnitColumn() {
@@ -99,5 +96,18 @@ public class GroupDetailsPage extends CommonNetRevealPage<GroupDetailsPage> {
         waits.waitForElementVisibility(rolesTableBody);
         List<Map<String, String>> matchesTable = utils.getMapsFromTable(rolesTableBody, rolesTableHeadRow);
         return utils.getCommonRowsFromTwoMapLists(matchesTable, expected);
+    }
+
+    public void clickOnButton(String buttonName) {
+        switch (buttonName) {
+            case "Add New Role":
+                waits.waitForElementToBeClickableAndClick(addNewRoleButton);
+                break;
+            case "Cancel":
+                waits.waitForElementToBeClickableAndClick(cancelButton);
+                break;
+            default:
+                System.out.println("Available buttons: Add New Role, Cancel");
+        }
     }
 }

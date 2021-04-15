@@ -74,4 +74,20 @@ public class MyTasksDailyViewPage extends CommonNetRevealPage<MyTasksDailyViewPa
                 throw new IllegalArgumentException();
         }
     }
+
+    public boolean isActionButtonPresent(String actionName) {
+        switch (actionName) {
+            case "Create New Task":
+                return utils.isElementPresent(createNewTaskButton);
+            case "Mark as Done":
+                return utils.isElementPresent(markAsDoneButton);
+            case "Mark as To Do":
+                return utils.isElementPresent(markAsToDoButton);
+            case "Delete":
+                return utils.isElementPresent(deleteButton);
+            default:
+                System.out.println("Invalid action name");
+                throw new IllegalArgumentException();
+        }
+    }
 }

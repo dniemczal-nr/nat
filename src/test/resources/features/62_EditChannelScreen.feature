@@ -2,6 +2,7 @@
 
 @62
 @EditChannelScreen
+@NetReveal
 
 Feature: 62 Edit Channel Screen
 
@@ -10,12 +11,14 @@ Feature: 62 Edit Channel Screen
 
   @ignore
   @62-1
+  @BasePlat
+  @Screens
   @OrganizationUnit
   @Positive
   @Functional
-  @NetReveal
-  @P2
+  @P3
   @EBE000320-1520
+  @EBE000320-3899
   Scenario: 61-1 Verify that all required Organization Units are available in the Organization Unit dropdown on the Edit Channel screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -23,19 +26,11 @@ Feature: 62 Edit Channel Screen
     And I select the first Channel from the Channels list on the Configuration screen
     Then I assert that the following values are present in the Organization Unit dropdown on the Edit Channel screen:
       | Nordea Bank Denmark                |
-      | Nordea Bank Denmark - CBB          |
       | Nordea Bank Denmark - Employee     |
-      | Nordea Bank Denmark - PeB          |
-      | Nordea Bank Denmark - Wealth       |
-      | Nordea Bank Denmark - Wholesale    |
-      | Nordea Bank Estonia                |
-      | Nordea Bank Estonia - Employee     |
+      | Nordea Bank FCIIA                  |
+      | Nordea Bank FCIIA - Employee       |
       | Nordea Bank Finland                |
-      | Nordea Bank Finland - CBB          |
       | Nordea Bank Finland - Employee     |
-      | Nordea Bank Finland - PeB          |
-      | Nordea Bank Finland - Wealth       |
-      | Nordea Bank Finland - Wholesale    |
       | Nordea Bank Frankfurt              |
       | Nordea Bank Frankfurt - Employee   |
       | Nordea Bank Frankfurt - Wholesale  |
@@ -46,11 +41,7 @@ Feature: 62 Edit Channel Screen
       | Nordea Bank Luxembourg - Employee  |
       | Nordea Bank Luxembourg - Wholesale |
       | Nordea Bank Norway                 |
-      | Nordea Bank Norway - CBB           |
       | Nordea Bank Norway - Employee      |
-      | Nordea Bank Norway - PeB           |
-      | Nordea Bank Norway - Wealth        |
-      | Nordea Bank Norway - Wholesale     |
       | Nordea Bank Poland                 |
       | Nordea Bank Poland - Employee      |
       | Nordea Bank Shanghai               |
@@ -60,11 +51,7 @@ Feature: 62 Edit Channel Screen
       | Nordea Bank Singapore - Employee   |
       | Nordea Bank Singapore - Wholesale  |
       | Nordea Bank Sweden                 |
-      | Nordea Bank Sweden - CBB           |
       | Nordea Bank Sweden - Employee      |
-      | Nordea Bank Sweden - PeB           |
-      | Nordea Bank Sweden - Wealth        |
-      | Nordea Bank Sweden - Wholesale     |
       | Nordea Group                       |
       | Shared                             |
     And I am on Main Menu

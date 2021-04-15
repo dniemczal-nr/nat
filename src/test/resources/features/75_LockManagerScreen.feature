@@ -70,12 +70,12 @@ Feature: 75 Lock Manager Screen
     @Permissions
     @FilterLockedEntities
     @UnlockEntities
-  Scenario Outline: 75-2 Verify that the "<User>" user can filter locked entities by the "Locked by User" column value, and perform the "Unlock Entities" action on selected entities
+  Scenario Outline: 75-2 Verify that the "<User>" user can filter locked entities by user login value, and perform the "Unlock Entities" action on selected entities
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Administration->Operations->Lock Manager"
-    And I filter locked entities by the Locked by User column value: "<Locked By User>" on the Lock Manager screen
-    Then I assert that all locked entities contain the "<Locked By User>" value in the Locked by User column on the Lock Manager screen
+    And I filter locked entities by user login: "<User Login>" on the Lock Manager screen
+    Then I assert that all locked entities contain the "<User Login>" value in the Locked by User column on the Lock Manager screen
     When I select all locked entities on the Lock Manager screen
     And I provide and submit a workflow on Lock Manager screen:
       | field            | value           |
@@ -88,7 +88,7 @@ Feature: 75 Lock Manager Screen
     @P3
     @EBE000320-3672
     Examples:
-      | User              | Locked By User |
-      | TSS L1 Supervisor | admin          |
-      | TSS L2 Supervisor | admin          |
-      | TSS L3 Supervisor | admin          |
+      | User              | User Login                     |
+      | TSS L1 Supervisor | qa_wf_l1_investigator          |
+      | TSS L2 Supervisor | qa_wf_l2_investigator          |
+      | TSS L3 Supervisor | qa_wf_l3_sanction_investigator |

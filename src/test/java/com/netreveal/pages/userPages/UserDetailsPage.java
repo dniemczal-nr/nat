@@ -66,6 +66,9 @@ public class UserDetailsPage extends CommonNetRevealPage<UserDetailsPage> {
     @FindBy(xpath = "//input[@alt = 'Move option to the left select list']")
     private WebElement moveToLeftButton;
 
+    @FindBy(xpath = "//span[contains(@id,'cancel')]")
+    private WebElement cancelButton;
+
     private Waits waits = new Waits();
 
     public static UserDetailsPage initUserDetailPage() {
@@ -105,12 +108,6 @@ public class UserDetailsPage extends CommonNetRevealPage<UserDetailsPage> {
 
     public int getNumberOfElementsFromOrgUnitDropdown() {
         return utils.getNumberOfDropdownElements(orgUnitDropdown);
-    }
-
-    public void locateOrgUnitDropdown() {
-        goToRolesTab();
-        waits.waitForElementToBeClickableAndClick(addNewRoleButton);
-        waits.waitForElementToBeClickable(orgUnitDropdown);
     }
 
     public void showOrgUnitColumn() {
@@ -177,5 +174,18 @@ public class UserDetailsPage extends CommonNetRevealPage<UserDetailsPage> {
     public void assignGroupsToUser(String[] groups) {
         unassignAllGroups();
         moveGroupsToMemberOfColumnAndSave(groups);
+    }
+
+    public void clickOnButton(String buttonName) {
+        switch (buttonName) {
+            case "Add New Role":
+                waits.waitForElementToBeClickableAndClick(addNewRoleButton);
+                break;
+            case "Cancel":
+                waits.waitForElementToBeClickableAndClick(cancelButton);
+                break;
+            default:
+                System.out.println("Available buttons: Add New Role, Cancel");
+        }
     }
 }

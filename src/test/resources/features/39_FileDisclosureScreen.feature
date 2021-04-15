@@ -38,7 +38,7 @@ Feature: 39 File Disclosure Screen
       | Reason  | File Disclosure         |
       | Comment | File Disclosure Comment |
     Then I assert that the disclosure with saved ID is in status "Disclosed" on Case Details screen
-    And I click on link with text: "Case Details"
+    When I click on link with text: "Case Details"
     Then I assert that the case is in status "Reported" on Case Details screen
     And I am on Main Menu
     And I log out
