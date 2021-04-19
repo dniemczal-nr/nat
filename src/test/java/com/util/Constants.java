@@ -70,4 +70,11 @@ public class Constants {
     public static final String sUserDataItAdministratorMonitoringPassword = "userDataItAdministratorMonitoringPassword";
     public static final String sUserDataItAdministratorDispositivePassword
             = "userDataItAdministratorDispositivePassword";
+    public static final String sUserDataExtTfQueuesUsername = "userDataExtTfQueuesUsername";
+    public static final String sUserDataExtTfQueuesPassword = "userDataDefaultPassword";
+    public static final String sUserDataL1InvestigatorUsername = "userDataL1InvestigatorUsername";
+    public static final String sUserDataL1InvestigatorPassword = "userDataDefaultPassword";
+    public static final String sUserDataL2InvestigatorUsername = "userDataL2InvestigatorUsername";
+    public static final String sUserDataL2InvestigatorPassword = "userDataDefaultPassword";
+
 }

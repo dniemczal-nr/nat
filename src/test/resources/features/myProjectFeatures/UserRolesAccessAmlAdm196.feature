@@ -8,13 +8,13 @@
 @MenuItemsAccess
 @UserRolesAccess
 
-Feature: NetReveal User Roles Access test - AML-ADM_850
+Feature: NetReveal User Roles Access test - AML-ADM_196
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario: Test to check if all of the menu items are displayed correctly - AML-ADM_850
-    When I log into NetReveal as "amladm850"
+  Scenario: Test to check if all of the menu items are displayed correctly - AML-ADM_196
+    When I log into NetReveal as "amladm196"
     And I am on Main Menu
     Then I assert that menu items are:
       | menuItem                                              | status  |

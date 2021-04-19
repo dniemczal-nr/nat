@@ -152,6 +152,18 @@ public class LoginHelper {
                 loginPage.loginToNetReveal(Config.getUserDataItAdministratorDispositiveUsername(),
                         Config.getUserDataItAdministratorDispositivePassword(),2);
                 break;
+            case "exttfqueues":
+                loginPage.loginToNetReveal(Config.getUserDataExtTfQueuesUsername(),
+                        Config.getUserDataExtTfQueuesPassword(),2);
+                break;
+            case "l1investigator":
+                loginPage.loginToNetReveal(Config.getUserDataL1InvestigatorUsername(),
+                        Config.getUserDataL1InvestigatorPassword(),2);
+                break;
+            case "l2investigator":
+                loginPage.loginToNetReveal(Config.getUserDataL2InvestigatorUsername(),
+                        Config.getUserDataL2InvestigatorPassword(),2);
+                break;
             default:
                 System.out.println("Enter the correct user type: [admin, AmlInquiry, [...]] " + userType);
                 break;

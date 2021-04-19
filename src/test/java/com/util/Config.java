@@ -278,4 +278,28 @@ public class Config {
     public static String getUserDataItAdministratorDispositivePassword() {
         return getProperty(sUserDataItAdministratorDispositivePassword, false);
     }
+
+    public static String getUserDataExtTfQueuesPassword() {
+        return getProperty(sUserDataExtTfQueuesPassword, false);
+    }
+
+    public static String getUserDataExtTfQueuesUsername() {
+        return getProperty(sUserDataExtTfQueuesUsername, false);
+    }
+
+    public static String getUserDataL1InvestigatorUsername() {
+        return getProperty(sUserDataL1InvestigatorUsername, false);
+    }
+
+    public static String getUserDataL1InvestigatorPassword() {
+        return getProperty(sUserDataL1InvestigatorPassword, false);
+    }
+
+    public static String getUserDataL2InvestigatorUsername() {
+        return getProperty(sUserDataL2InvestigatorUsername, false);
+    }
+
+    public static String getUserDataL2InvestigatorPassword() {
+        return getProperty(sUserDataExtTfQueuesPassword, false);
+    }
 }
