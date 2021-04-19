@@ -2,7 +2,6 @@
 #
 @MainMenu
 @NetReveal
-@NetRevealAxa
 @NetRevealSanity
 @P1
 @MenuItemsAccess

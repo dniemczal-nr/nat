@@ -2,11 +2,11 @@
 #
 @MainMenu
 @NetReveal
-@NetRevealAxa
 @NetRevealSanity
 @P1
 @MenuItemsAccess
 @UserRolesAccess
+
 
 Feature: NetReveal User Roles Access test - AML-ADM_196
 
