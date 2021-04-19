@@ -136,6 +136,7 @@ Feature: 18 Report Builder screen
     @EBE000320-2287
     @EBE000320-2287UC3
     @EBE000320-3441Regression
+    @EBE000320-3769
     Examples:
       | User  | Channel | Data Source                   | X-Axis           | Y-Axis                | Series            | Detailed View Columns                                                                                                                                                                                                                                                      |
       | admin | WLM     | Alerted Transactions          | Origin           | Count of Transactions | Origin            | Alerting Transaction Id,Message Type,Data Source,Orgunit,Orgunit Id,Last Alert Time,Response,Domain,Direction,Origin                                                                                                                                                       |
