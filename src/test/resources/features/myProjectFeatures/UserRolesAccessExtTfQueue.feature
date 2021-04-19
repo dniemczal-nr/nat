@@ -6,6 +6,7 @@
 @P1
 @MenuItemsAccess
 @UserRolesAccess
+@NetRevealMenuItems
 
 Feature: NetReveal User Roles Access test - EXT-TF Queue Manager
 

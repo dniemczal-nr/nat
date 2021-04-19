@@ -6,7 +6,7 @@
 @P1
 @MenuItemsAccess
 @UserRolesAccess
-
+@NetRevealMenuItems
 
 Feature: NetReveal User Roles Access test - AML-ADM_196
 
