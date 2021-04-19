@@ -3,6 +3,7 @@ package com.netreveal.glue;
 import com.netreveal.pages.*;
 import com.netreveal.pages.other.*;
 import com.netreveal.support.SimpleSupport;
+import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -106,5 +107,10 @@ public class StepDefs {
     public void iLogIntoNetRevealAsISP(String userType) {
         simpleSupport = new SimpleSupport();
         simpleSupport.getLoginHelper().iLogIntoNetRevealAsISP(userType, loginPage);
+    }
+
+    @Then("^I assert that menu items are:$")
+    public void iAssertThatMenuItemsAre(DataTable dataTable) {
+        assertThat(mainMenuPage.areMenuItemsPresent(dataTable)).isTrue();
     }
 }
