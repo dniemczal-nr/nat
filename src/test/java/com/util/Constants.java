@@ -9,8 +9,8 @@ public class Constants {
     public static final String sLocalDataGenerationPath = "localDataGenerationPath";
     public static final String sDoneFolderPath = "doneFolderPath";
 
-    public static final String sDefaultAppHostname = "10.227.6.117";
-    public static final String sDefaultAppPort = "8080";
+    public static final String sDefaultAppHostname = "10.227.42.78";
+    public static final String sDefaultAppPort = "9080";
     public static final String appsLoginURL = "/netreveal/swa.do";
     public static final String appsLogoutURL = "/netreveal/logout.do";
 
