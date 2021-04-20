@@ -58,7 +58,7 @@ Feature: NetReveal Menu Items test
       | Back Office->Cards                                                        | Search Cards                                    |
       | Back Office->Events                                                       | Search Events                                   |
       | Back Office->Web Events                                                   | Search Web Events                               |
-      | Back Office->Applications                                                 | Search for Applications
+      | Back Office->Applications                                                 | Search for Applications                         |
 
       | Dashboards->Customer Risk Dashboard                                       | Customer Risk Dashboard                         |
       | Dashboards->Alerts Dashboard                                              | Alerts Dashboard                                |
