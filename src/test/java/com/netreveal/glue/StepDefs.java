@@ -101,10 +101,4 @@ public class StepDefs {
         homePage = HomePage.initHomePage();
         assertThat(homePage.isAllCasesOptionPresent()).isFalse();
     }
-
-    @When("^I log into NetReveal as \"(.*)\" - ISP$")
-    public void iLogIntoNetRevealAsISP(String userType) {
-        simpleSupport = new SimpleSupport();
-        simpleSupport.getLoginHelper().iLogIntoNetRevealAsISP(userType, loginPage);
-    }
 }
