@@ -22,5 +22,10 @@ Feature: Permissions - 008 - Alert - Create Associated Party
     Then I assert that Associated Party is created and contains data entered during creation on Alert Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user               |
+	  | groupsupervisor    |
+	  | superuser          |
+	  | ccinvestigator     |
+	  | cddwlminvestigator |
+	  | investigator       |
+	  | supervisor         |

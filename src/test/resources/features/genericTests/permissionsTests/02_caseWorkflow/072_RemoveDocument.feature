@@ -22,5 +22,10 @@ Feature: Permissions - 072 - Case - Remove Document
     Then I assert that remembered document is deleted on Case Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user               |
+	  | groupsupervisor    |
+	  | superuser          |
+	  | ccinvestigator     |
+	  | cddwlminvestigator |
+	  | investigator       |
+	  | supervisor         |

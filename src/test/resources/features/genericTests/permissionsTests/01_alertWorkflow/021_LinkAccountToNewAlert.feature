@@ -25,5 +25,10 @@ Feature: Permissions - 021 - Alert - Link Account To New Alert
     Then I assert that remembered alert description is present on Account Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user               |
+	  | groupsupervisor    |
+	  | superuser          |
+	  | ccinvestigator     |
+	  | cddwlminvestigator |
+	  | investigator       |
+	  | supervisor         |

@@ -25,5 +25,10 @@ Feature: Permissions - 130 - Case - Link Associated Party(s) To New Case
     Then I assert that Case is linked to Associated Party in Case tab on Associated Party Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user               |
+	  | groupsupervisor    |
+	  | superuser          |
+	  | ccinvestigator     |
+	  | cddwlminvestigator |
+	  | investigator       |
+	  | supervisor         |

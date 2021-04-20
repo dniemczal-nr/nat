@@ -29,5 +29,10 @@ Feature: Permissions - 038 - Alert - Link Employee To Current Alert
     Then I assert that remembered Employee is present on Alert Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user               |
+	  | groupsupervisor    |
+	  | superuser          |
+	  | ccinvestigator     |
+	  | cddwlminvestigator |
+	  | investigator       |
+	  | supervisor         |

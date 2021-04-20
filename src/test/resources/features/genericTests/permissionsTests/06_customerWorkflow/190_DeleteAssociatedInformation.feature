@@ -23,5 +23,10 @@ Feature: Permissions - 190 - Customer - Delete Associated Information
     Then I assert that Associated Information about Arrest Details is deleted on Customer Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user               |
+	  | groupsupervisor    |
+	  | superuser          |
+	  | ccinvestigator     |
+	  | cddwlminvestigator |
+	  | investigator       |
+	  | supervisor         |

@@ -20,5 +20,10 @@ Feature: Permissions - 171 - Minor Groups - Add Note to Minor Group
     Then I assert that Minor Group has added note with the specific text
 
     Examples:
-      | user  |
-      | admin |
+      | user               |
+	  | groupsupervisor    |
+	  | superuser          |
+	  | ccinvestigator     |
+	  | cddwlminvestigator |
+	  | investigator       |
+	  | supervisor         |

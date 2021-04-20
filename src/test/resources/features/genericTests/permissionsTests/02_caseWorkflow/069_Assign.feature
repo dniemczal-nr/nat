@@ -18,5 +18,10 @@ Feature:  Permissions - 069 - Case - Assign (Mass Action)
     Then I assert that first Case is assigned to "<massActionUser>" on All Cases Page
 
     Examples:
-      | user  | massActionUser |
-      | admin | System User    |
+      | user               | massActionUser |
+	  | groupsupervisor    | System User    |
+	  | superuser          | System User    |
+	  | ccinvestigator     | System User    |
+	  | cddwlminvestigator | System User    |
+	  | investigator       | System User    |
+	  | supervisor         | System User    |

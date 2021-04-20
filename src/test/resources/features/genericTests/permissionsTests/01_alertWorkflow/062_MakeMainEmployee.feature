@@ -29,5 +29,10 @@ Feature: Permissions - 062 - Alert - Make Main Employee
     Then I assert that standard "Employee" became main on Alert Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user               |
+	  | groupsupervisor    |
+	  | superuser          |
+	  | ccinvestigator     |
+	  | cddwlminvestigator |
+	  | investigator       |
+	  | supervisor         |

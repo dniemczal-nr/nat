@@ -35,5 +35,10 @@ Feature: Permissions - 224 - Associated Party - Delete Associated Party
     Then I assert that remembered Associated Party is not present on Associated Parties Page
 
     Examples:
-      | user  |
-      | admin |
+      | user               |
+	  | groupsupervisor    |
+	  | superuser          |
+	  | ccinvestigator     |
+	  | cddwlminvestigator |
+	  | investigator       |
+	  | supervisor         |

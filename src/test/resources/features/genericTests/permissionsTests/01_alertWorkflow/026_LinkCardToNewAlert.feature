@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
 @GEN_026_LinkCardToNewAlert
+@ignore
 
 Feature: Permissions - 026 - Alert - Link Card To New Alert
 

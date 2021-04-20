@@ -21,5 +21,10 @@ Feature: Permissions - 216 - Associated Party - Attach Document
     Then I assert that remembered document is present on Associated Party Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user               |
+	  | groupsupervisor    |
+	  | superuser          |
+	  | ccinvestigator     |
+	  | cddwlminvestigator |
+	  | investigator       |
+	  | supervisor         |

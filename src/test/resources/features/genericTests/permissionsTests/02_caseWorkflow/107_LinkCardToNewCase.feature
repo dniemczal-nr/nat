@@ -3,7 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_107_LinkCardToNewCase
-
+@ignore
 
 Feature:  Permissions - 107 - Case - Link Card(s) to New Case
 

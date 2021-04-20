@@ -22,5 +22,10 @@ Feature: Permissions - 143 - Case - Change relationship type of Associated Party
     Then I assert that remembered relationship type is present on Case Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user               |
+	  | groupsupervisor    |
+	  | superuser          |
+	  | ccinvestigator     |
+	  | cddwlminvestigator |
+	  | investigator       |
+	  | supervisor         |

@@ -25,5 +25,10 @@ Feature: Permissions - 018 - Alert - Link Customer To Current Alert
     Then I assert that Alert with remembered id is present on Customer Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user               |
+	  | groupsupervisor    |
+	  | superuser          |
+	  | ccinvestigator     |
+	  | cddwlminvestigator |
+	  | investigator       |
+	  | supervisor         |

@@ -28,5 +28,10 @@ Feature: Permissions - 061 - Alert - Make Main Customer
     Then I assert that standard "Customer" became main on Alert Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user               |
+	  | groupsupervisor    |
+	  | superuser          |
+	  | ccinvestigator     |
+	  | cddwlminvestigator |
+	  | investigator       |
+	  | supervisor         |

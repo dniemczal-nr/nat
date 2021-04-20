@@ -21,5 +21,10 @@ Feature: Permissions - 227 - Associated Party - Update Associated Party PEP Type
     Then I assert that remembered PEP Type factor is present on Associated Party Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user               |
+	  | groupsupervisor    |
+	  | superuser          |
+	  | ccinvestigator     |
+	  | cddwlminvestigator |
+	  | investigator       |
+	  | supervisor         |

@@ -23,5 +23,10 @@ Feature: Permissions - 010 - Alert - Send Email
     Then I assert that remembered email is present on Alert Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user               |
+	  | groupsupervisor    |
+	  | superuser          |
+	  | ccinvestigator     |
+	  | cddwlminvestigator |
+	  | investigator       |
+	  | supervisor         |

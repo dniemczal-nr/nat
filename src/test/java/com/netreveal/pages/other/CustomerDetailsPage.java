@@ -194,6 +194,24 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'CustCurrentMonitors')]")
     private WebElement customersCurrentMonitorsSection;
 
+    @FindBy(xpath = "//img[contains(@alt,'Refresh')]")
+    private WebElement refreshButton;
+
+    @FindBy(xpath = "//input[contains(@title,'ID')]")
+    private WebElement customerIdFilterCell;
+
+    @FindBy(xpath = "//input[contains(@title,'Name')]")
+    private WebElement associatedPartyNameFilterCell;
+
+    @FindBy(xpath = "//input[contains(@title,'Name')][contains(@id,'Case')]")
+    private WebElement caseNameFilterCell;
+
+    @FindBy(xpath = "//input[contains(@name,'CASE_NAME')]")
+    private WebElement caseNameInputField;
+
+    @FindBy(xpath = "(//img[contains(@alt,'locked')])[1]")
+    private WebElement firstLockIcon;
+
     public void accessAssociatedInformationTab() {
         waits.waitForElementToBeClickableAndClick(associatedInformationTab);
     }
@@ -654,5 +672,19 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
             chargedOffenceField.sendKeys(uniqueText);
             waits.waitForElementToBeClickableAndClick(saveAssociatedInformationButton);
         }
+    }
+
+    public void searchRememberedCaseNameUsingSubsearcher() {
+        waits.waitForElementVisibility(caseNameFilterCell);
+        caseNameFilterCell.clear();
+        waits.waitForElementToBeClickable(caseNameFilterCell);
+        caseNameFilterCell.clear();
+        String displayedCaseName = scenarioDataContainer.getValue("caseName");
+        if (displayedCaseName.length() > 25) {
+            displayedCaseName = displayedCaseName.substring(0, 25);
+        }
+        caseNameFilterCell.sendKeys(displayedCaseName);
+        refreshButton.click();
+        waits.waitForElementVisibility(firstEntityRow);
     }
 }

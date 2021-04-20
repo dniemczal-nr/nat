@@ -28,5 +28,10 @@ Feature: Permissions - 097 - Case - Link Account To Existing Case
     Then I assert that Case with remembered Name is present on Account Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user               |
+	  | groupsupervisor    |
+	  | superuser          |
+	  | ccinvestigator     |
+	  | cddwlminvestigator |
+	  | investigator       |
+	  | supervisor         |

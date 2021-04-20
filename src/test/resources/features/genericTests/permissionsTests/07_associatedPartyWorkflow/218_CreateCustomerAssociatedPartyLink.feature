@@ -20,5 +20,10 @@ Feature: Permissions - 218 - Associated Party - Create Customer/Associated Party
     Then I assert that remembered Customer is present on Associated Party Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user               |
+	  | groupsupervisor    |
+	  | superuser          |
+	  | ccinvestigator     |
+	  | cddwlminvestigator |
+	  | investigator       |
+	  | supervisor         |

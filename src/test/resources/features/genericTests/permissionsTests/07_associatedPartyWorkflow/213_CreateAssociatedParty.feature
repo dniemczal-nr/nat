@@ -19,5 +19,10 @@ Feature: Permissions - 213 - Associated Party - Create Associated Party
     Then I assert that Associated Party is created and contains data entered during creation on Associated Parties Page
 
     Examples:
-      | user  |
-      | admin |
+      | user               |
+	  | groupsupervisor    |
+	  | superuser          |
+	  | ccinvestigator     |
+	  | cddwlminvestigator |
+	  | investigator       |
+	  | supervisor         |

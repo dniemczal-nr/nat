@@ -33,5 +33,10 @@ Feature: Permissions - 048 - Alert - Link Associated Party To Current Alert
     Then I assert that Alert with remembered id is present on Associated Party Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user               |
+	  | groupsupervisor    |
+	  | superuser          |
+	  | ccinvestigator     |
+	  | cddwlminvestigator |
+	  | investigator       |
+	  | supervisor         |

@@ -23,5 +23,10 @@ Feature: Permissions - 052 - Alert - Unlink Account from Alert
     Then I assert that remembered Account is not present in Accounts Tab on Alert Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user               |
+	  | groupsupervisor    |
+	  | superuser          |
+	  | ccinvestigator     |
+	  | cddwlminvestigator |
+	  | investigator       |
+	  | supervisor         |

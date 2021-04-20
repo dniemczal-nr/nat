@@ -23,5 +23,5 @@ Feature: Permissions - 054 - Alert - Unlink Card from Alert
     Then I assert that remembered Card is not present in Cards Tab on Alert Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user       |
+	  | supervisor |

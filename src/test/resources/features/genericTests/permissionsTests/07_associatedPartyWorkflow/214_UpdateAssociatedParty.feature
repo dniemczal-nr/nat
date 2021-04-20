@@ -20,5 +20,10 @@ Feature: Permissions - 214 - Associated Party - Update Associated Party
     Then I assert that Associated Party is updated on Associated Party Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user               |
+	  | groupsupervisor    |
+	  | superuser          |
+	  | ccinvestigator     |
+	  | cddwlminvestigator |
+	  | investigator       |
+	  | supervisor         |

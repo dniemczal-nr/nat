@@ -23,5 +23,10 @@ Feature: Permissions - 003 - Alert - Link Task
     Then I assert that selected Alert is linked to Task on Alert Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user               |
+	  | groupsupervisor    |
+	  | superuser          |
+	  | ccinvestigator     |
+	  | cddwlminvestigator |
+	  | investigator       |
+	  | supervisor         |

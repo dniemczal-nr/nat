@@ -26,5 +26,10 @@ Feature: Permissions - 153 - Case - Unink Case
     Then I assert that remembered Case is not present on Case Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user               |
+	  | groupsupervisor    |
+	  | superuser          |
+	  | ccinvestigator     |
+	  | cddwlminvestigator |
+	  | investigator       |
+	  | supervisor         |

@@ -20,5 +20,10 @@ Feature: Permissions - 225 - Associated Party - Update Associated Party CDD Risk
     Then I assert that remembered CDD Risk factor is present on Associated Party Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user               |
+	  | groupsupervisor    |
+	  | superuser          |
+	  | ccinvestigator     |
+	  | cddwlminvestigator |
+	  | investigator       |
+	  | supervisor         |

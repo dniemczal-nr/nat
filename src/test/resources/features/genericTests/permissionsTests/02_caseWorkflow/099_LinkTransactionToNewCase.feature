@@ -25,5 +25,10 @@ Feature: Permissions - 099 - Case - Link Transaction(s) To New Case
     Then I assert that Case with remembered Name is present on Transaction Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user               |
+	  | groupsupervisor    |
+	  | superuser          |
+	  | ccinvestigator     |
+	  | cddwlminvestigator |
+	  | investigator       |
+	  | supervisor         |

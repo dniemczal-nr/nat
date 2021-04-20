@@ -21,5 +21,10 @@ Feature:  Permissions - 075 - Case - Link to a Existing Minor Group
     Then I assert that Existing Minor Group is linked to Case in Entities Tab on Case Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user               |
+	  | groupsupervisor    |
+	  | superuser          |
+	  | ccinvestigator     |
+	  | cddwlminvestigator |
+	  | investigator       |
+	  | supervisor         |

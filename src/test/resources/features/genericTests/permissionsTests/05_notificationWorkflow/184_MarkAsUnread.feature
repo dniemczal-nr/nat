@@ -18,5 +18,10 @@ Feature:  Permissions - 184 - Notifications - Mark As Unread
     Then I assert that first Notification is in "Unread" status on Inbox Notification Page
 
     Examples:
-      | user  |
-      | admin |
+      | user               |
+      | groupsupervisor    |
+      | superuser          |
+      | ccinvestigator     |
+      | cddwlminvestigator |
+      | investigator       |
+      | supervisor         |

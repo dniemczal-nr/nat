@@ -23,5 +23,10 @@ Feature: Permissions - 006 - Alert - Remove Document
     Then I assert that remembered document is deleted on Alert Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user               |
+	  | groupsupervisor    |
+	  | superuser          |
+	  | ccinvestigator     |
+	  | cddwlminvestigator |
+	  | investigator       |
+	  | supervisor         |

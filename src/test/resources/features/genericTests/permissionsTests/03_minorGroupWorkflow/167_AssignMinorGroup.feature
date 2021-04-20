@@ -20,5 +20,10 @@ Feature: Permissions - 167 - Minor Groups - Assign Minor Group Single Action
     Then I assert that Minor Group is assigned to "<actionUser>" on Minor Group Details Page
 
     Examples:
-      | user  | actionUser  |
-      | admin | System User |
+      | user               | actionUser  |
+      | groupsupervisor    | System User |
+      | superuser          | System User |
+      | ccinvestigator     | System User |
+      | cddwlminvestigator | System User |
+      | investigator       | System User |
+      | supervisor         | System User |

@@ -20,5 +20,10 @@ Feature: Permissions - 228 - Associated Party - Update Sanctioned
     Then I assert that remembered Sanctioned factor is present on Associated Party Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user               |
+	  | groupsupervisor    |
+	  | superuser          |
+	  | ccinvestigator     |
+	  | cddwlminvestigator |
+	  | investigator       |
+	  | supervisor         |

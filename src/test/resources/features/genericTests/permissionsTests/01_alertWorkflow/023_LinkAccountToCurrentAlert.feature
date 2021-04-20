@@ -33,5 +33,10 @@ Feature: Permissions - 023 - Alert - Link Account(s) To Current Alert
     Then I assert that Alert with remembered id is present on Account Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user               |
+	  | groupsupervisor    |
+	  | superuser          |
+	  | ccinvestigator     |
+	  | cddwlminvestigator |
+	  | investigator       |
+	  | supervisor         |

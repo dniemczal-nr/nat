@@ -34,5 +34,7 @@ Feature:  Permissions - 179 - Tasks - Delegate
     Then I assert that Overdue task is delegate to "<actionUser>" on Overdue Tasks Page
 
     Examples:
-      | user  | actionUser  |
-      | admin | AML Investigator |
+      | user            | actionUser  |
+	  | groupsupervisor | System User |
+	  | superuser       | System User |
+	  | supervisor      | System User |

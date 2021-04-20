@@ -26,5 +26,10 @@ Feature: Permissions - 013 - Alert - Link Customer(s) To New Alert
     Then I assert that remembered alert description is present on Customer Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user               |
+	  | groupsupervisor    |
+	  | superuser          |
+	  | ccinvestigator     |
+	  | cddwlminvestigator |
+	  | investigator       |
+	  | supervisor         |

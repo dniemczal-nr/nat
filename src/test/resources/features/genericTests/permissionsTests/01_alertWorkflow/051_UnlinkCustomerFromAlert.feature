@@ -23,5 +23,10 @@ Feature: Permissions - 051 - Alert - Unlink Customer from Alert
     Then I assert that remembered Customer is not present in Customers Tab on Alert Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user               |
+	  | groupsupervisor    |
+	  | superuser          |
+	  | ccinvestigator     |
+	  | cddwlminvestigator |
+	  | investigator       |
+	  | supervisor         |

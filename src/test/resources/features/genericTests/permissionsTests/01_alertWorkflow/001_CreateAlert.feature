@@ -17,5 +17,10 @@ Feature: Permissions - 001 - Alert - Create Alert
     Then I see successfully created or assigned Manual Alert with alert ID, status: "Triage" and description on Manual Alert Details screen
 
     Examples:
-      | user  |
-      | admin |
+      | user               |
+	  | groupsupervisor    |
+	  | superuser          |
+	  | ccinvestigator     |
+	  | cddwlminvestigator |
+	  | investigator       |
+	  | supervisor         |

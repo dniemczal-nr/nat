@@ -27,5 +27,10 @@ Feature: Permissions - 035 - Alert - Link Transaction To Current Alert
     Then I assert that Alert with remembered id is present on Transaction Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user               |
+	  | groupsupervisor    |
+	  | superuser          |
+	  | ccinvestigator     |
+	  | cddwlminvestigator |
+	  | investigator       |
+	  | supervisor         |

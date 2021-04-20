@@ -28,5 +28,10 @@ Feature:  Permissions - 172 - Tasks - Create Task
     Then I assert that new Overdue Task is created on Overdue Tasks Page
 
     Examples:
-      | user  |
-      | admin |
+      | user               |
+	  | groupsupervisor    |
+	  | superuser          |
+	  | ccinvestigator     |
+	  | cddwlminvestigator |
+	  | investigator       |
+	  | supervisor         |

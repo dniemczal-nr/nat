@@ -29,5 +29,10 @@ Feature: Permissions - 036 - Alert - Link Employee(s) To New Alert
     Then I assert that remembered Employee is present on Alert Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user               |
+	  | groupsupervisor    |
+	  | superuser          |
+	  | ccinvestigator     |
+	  | cddwlminvestigator |
+	  | investigator       |
+	  | supervisor         |

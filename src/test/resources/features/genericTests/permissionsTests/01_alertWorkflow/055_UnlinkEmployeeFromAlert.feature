@@ -26,5 +26,10 @@ Feature: Permissions - 055 - Alert - Unlink Employee from Alert
     Then I assert that remembered Employee is not present in Employees Tab on Alert Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user               |
+	  | groupsupervisor    |
+	  | superuser          |
+	  | ccinvestigator     |
+	  | cddwlminvestigator |
+	  | investigator       |
+	  | supervisor         |
