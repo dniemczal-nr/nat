@@ -145,6 +145,7 @@ public class Config {
     public static String getUserDataInvestigatorPassword() {
         return getProperty(sUserDataInvestigatorPassword, false);
     }
+
     public static String getUserDataCcInvestigatorUsername() {
         return getProperty(sUserDataCcInvestigatorUsername, false);
     }
@@ -168,5 +169,4 @@ public class Config {
     public static String getUserDataSupervisorPassword() {
         return getProperty(sUserDataSupervisorPassword, false);
     }
-
 }
