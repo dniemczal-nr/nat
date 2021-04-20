@@ -15,20 +15,20 @@ Feature: NetReveal Menu Items test for Admin
 
     Examples:
       | page                                                                      | title                                      |
-      | My Work->Home                                                             | ISP HomePage                               |
-      | My Work->My Notifications->Inbox                                          | EIM: Notifications                         |
-      | My Work->My Notifications->Sent Items                                     | EIM: Notifications                         |
-      | Group Work->All Alerts                                                    | EIM: Search Alerts                         |
-      | Group Work->All Cases                                                     | EIM: Search All Cases                      |
-      | Group Work->All Minor Groups                                              | EIM: Search Minor Groups                   |
-      | Back Office->Subjects->Customers                                          | EIM: Search Subjects                       |
-      | Back Office->Subjects->Associated Parties                                 | EIM: Search Subjects                       |
-      | Back Office->Subjects->Counterparties                                     | EIM: Search Subjects                       |
-      | Back Office->Accounts                                                     | EIM: Search Accounts                       |
-      | Back Office->Transactions                                                 | EIM: Search Transactions                   |
-      | Back Office->Cards                                                        | EIM: Search Cards                          |
-      | Dashboards->Customer Risk Dashboard                                       | EIM: Customer Risk Dashboard               |
-      | Dashboards->Alert Risk Dashboard                                          | EIM: Alerts Dashboard                      |
+      | My Work->Home                                                             | HomePage                                   |
+      | My Work->My Notifications->Inbox                                          | Notifications                              |
+      | My Work->My Notifications->Sent Items                                     | Notifications                              |
+      | Group Work->All Alerts                                                    | Search Alerts                              |
+      | Group Work->All Cases                                                     | Search All Cases                           |
+      | Group Work->All Minor Groups                                              | Search Minor Groups                        |
+      | Back Office->Subjects->Customers                                          | Search Subjects                            |
+      | Back Office->Subjects->Associated Parties                                 | Search Subjects                            |
+      | Back Office->Subjects->Counterparties                                     | Search Subjects                            |
+      | Back Office->Accounts                                                     | Search Accounts                            |
+      | Back Office->Transactions                                                 | Search Transactions                        |
+      | Back Office->Cards                                                        | Search Cards                               |
+      | Dashboards->Customer Risk Dashboard                                       | Customer Risk Dashboard                    |
+      | Dashboards->Alert Risk Dashboard                                          | Alerts Dashboard                           |
       | Scenario Manager - AML Suspicious Activity->Scenario Manager              | Configurations                             |
       | Scenario Manager - AML Suspicious Activity->Shared List Management        | AML - Suspicious Activity Configurations   |
       | Scenario Manager - CDD->Risk Model Administration->Risk Models            | Risk Model Manager                         |
