@@ -9,17 +9,9 @@ import org.openqa.selenium.support.FindBy;
 
 public class LoginPage extends BasePage<LoginPage> {
 
-    @FindBy(xpath = "//input[contains(@name,'username')]")
-    private WebElement usernameField;
 
     @FindBy(xpath = "//input[@name='swauserid']")
     private WebElement usernameFieldIsp;
-
-    @FindBy(xpath = "//input[contains(@name,'password')]")
-    private WebElement passwordField;
-
-    @FindBy(xpath = "//input[contains(@type,'submit')]")
-    private WebElement loginButton;
 
     @FindBy(xpath = "//input[@value=\"Login\"]")
     private WebElement loginButtonISP;
@@ -38,6 +30,15 @@ public class LoginPage extends BasePage<LoginPage> {
 
     @FindBy(xpath = ("//b[contains(text(),'swa Simulation Login Form')]"))
     private WebElement swaSimulationLoginTextISP;
+
+    @FindBy(css = "#username")
+    private WebElement usernameField;
+
+    @FindBy(css = "#password")
+    private WebElement passwordField;
+
+    @FindBy(id = "loginButton")
+    private WebElement loginButton;
 
     protected Waits waits = new Waits();
     private Utils utils = new Utils();

@@ -111,7 +111,7 @@ public class StepDefs {
     @When("^I log into NetReveal as \"(.*)\" - ISP$")
     public void iLogIntoNetRevealAsISP(String userType) {
         simpleSupport = new SimpleSupport();
-        simpleSupport.getLoginHelper().iLogIntoNetRevealAsISP(userType, loginPage);
+        simpleSupport.getLoginHelper().iLogIntoNetRevealAs(userType, loginPage);
     }
 
     @Then("I assert that menu is displayed correctly")
