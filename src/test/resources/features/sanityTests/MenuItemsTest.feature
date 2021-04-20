@@ -166,7 +166,7 @@ Feature: NetReveal Menu Items test
       | Watchlist Manager->Administration->View Coverage Report                   | WLM Coverage Report                             |
       | Watchlist Manager->Administration->ReCalculate BO Screening Flag          | Calculate WLM BO Screening Flag                 |
       | Watchlist Manager->Business Areas->Business Area Listing                  | Business Area Listing                           |
-      | Watchlist Manager->Business Areas->Create Business Area                   | Create Business Area
+      | Watchlist Manager->Business Areas->Create Business Area                   | Create Business Area                            |
       | Watchlist Manager->Processing->Batch Processing                           | Batch Processing                                |
       | Watchlist Manager->Processing->Business Area Processing                   | Business Area Processing                        |
       | Watchlist Manager->Match Exclusion->Match Exclusion Rules                 | Match Exclusion Rules                           |
