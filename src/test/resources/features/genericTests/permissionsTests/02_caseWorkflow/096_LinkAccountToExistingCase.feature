@@ -28,5 +28,5 @@ Feature: Permissions - 096 - Case - Link Account(s) To Existing Case
     Then I assert that Case with remembered Name is present on Account Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user           |
+	  | l2investigator |

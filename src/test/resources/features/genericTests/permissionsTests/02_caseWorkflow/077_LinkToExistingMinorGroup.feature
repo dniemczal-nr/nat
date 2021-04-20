@@ -20,5 +20,5 @@ Feature:  Permissions - 077 - Case - Link to a Existing Minor Group
     Then I assert that Existing Minor Group is linked to Case in Cases Tab on Minor Group Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user           |
+	  | l2investigator |

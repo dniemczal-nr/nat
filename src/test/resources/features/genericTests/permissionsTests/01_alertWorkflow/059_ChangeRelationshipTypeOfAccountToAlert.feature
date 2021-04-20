@@ -22,5 +22,6 @@ Feature: Permissions - 059 - Alert - Change relationship type of Account to Aler
     Then I assert that remembered relationship type is present on Alert Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user           |
+	  | l1investigator |
+	  | l2investigator |

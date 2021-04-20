@@ -24,5 +24,5 @@ Feature:  Permissions - 113 - Case - Link An Employee
     Then I assert that Employee is linked to Case in Employee Tab on Case Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user           |
+	  | l2investigator |

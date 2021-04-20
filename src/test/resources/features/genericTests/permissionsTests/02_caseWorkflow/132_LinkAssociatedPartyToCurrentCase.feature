@@ -29,5 +29,5 @@ Feature: Permissions - 132 - Case - Link Associated Party(s) To Current Case
     Then I assert that Case is linked to Associated Party in Case tab on Associated Party Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user           |
+	  | l2investigator |

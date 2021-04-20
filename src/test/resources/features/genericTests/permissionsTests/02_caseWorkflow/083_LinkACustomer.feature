@@ -31,5 +31,5 @@ Feature: Permissions - 083 - Case - Link a Customer
     Then I assert that remembered Customer is present on Case Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user           |
+	  | l2investigator |

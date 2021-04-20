@@ -38,5 +38,6 @@ Feature: Permissions - 012 - Alert - Send Notification
     Then I assert that Notification is sent on Sent Items Notification Page
 
     Examples:
-      | user  | massActionUser |
-      | admin | System User    |
+      | user           |
+	  | l1investigator |
+	  | l2investigator |

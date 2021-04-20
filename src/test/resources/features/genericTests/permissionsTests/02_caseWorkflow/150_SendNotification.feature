@@ -20,5 +20,5 @@ Feature: Permissions - 150 - Case - Send Notification
     Then I assert that Notification is present on Case Details Page
 
     Examples:
-      | user  | massActionUser |
-      | admin | System User    |
+      | user           |
+	  | l2investigator |

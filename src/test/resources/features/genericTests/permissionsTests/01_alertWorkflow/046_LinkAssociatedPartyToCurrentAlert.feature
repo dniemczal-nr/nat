@@ -27,5 +27,6 @@ Feature: Permissions - 046 - Alert - Link Associated Party To Current Alert
     Then I assert that Alert with remembered id is present on Associated Party Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user           |
+	  | l1investigator |
+	  | l2investigator |

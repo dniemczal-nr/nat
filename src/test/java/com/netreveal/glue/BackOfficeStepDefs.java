@@ -1503,4 +1503,10 @@ public class BackOfficeStepDefs {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
         assertThat(associatedPartiesPage.isRememberedAssociatedPartyPresent()).isFalse();
     }
+
+    @When("I search remembered Case Name using subsearcher on Customer Details Page")
+    public void iSearchRememberedCaseNameUsingSubsearcherOnCustomerDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.searchRememberedCaseNameUsingSubsearcher();
+    }
 }

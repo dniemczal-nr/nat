@@ -28,5 +28,5 @@ Feature: Permissions - 104 - Case - Link Transaction To Existing Case
     Then I assert that Case with remembered Name is present on Transaction Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user           |
+	  | l2investigator |

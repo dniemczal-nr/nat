@@ -27,5 +27,5 @@ Feature:  Permissions - 107 - Case - Link Card(s) to New Case
     Then I assert that Case with remembered Name is present on Card Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user           |
+	  | l2investigator |

@@ -22,5 +22,5 @@ Feature: Permissions - 137 - Case - Unlink an Account
     Then I assert that remembered Account is not present on Case Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user           |
+	  | l2investigator |

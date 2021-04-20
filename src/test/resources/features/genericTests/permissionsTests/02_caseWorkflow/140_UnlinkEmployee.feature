@@ -25,5 +25,5 @@ Feature: Permissions - 140 - Case - Unlink an Employee
     Then I assert that remembered Employee is not present on Case Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user           |
+	  | l2investigator |

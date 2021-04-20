@@ -23,5 +23,6 @@ Feature: Permissions - 006 - Alert - Remove Document
     Then I assert that remembered document is deleted on Alert Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user           |
+	  | l1investigator |
+	  | l2investigator |

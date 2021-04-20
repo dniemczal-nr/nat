@@ -21,5 +21,6 @@ Feature: Permissions - 007 - Alert - Add Note
     Then I assert that new Note is created on Alert Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user           |
+	  | l1investigator |
+	  | l2investigator |

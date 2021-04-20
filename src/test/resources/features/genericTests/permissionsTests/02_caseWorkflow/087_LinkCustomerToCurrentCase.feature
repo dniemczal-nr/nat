@@ -29,5 +29,5 @@ Feature: Permissions - 087 - Case - Link Customer(s) To Current Case
     Then I assert that Case with remembered Name is present on Customer Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user           |
+	  | l2investigator |

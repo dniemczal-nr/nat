@@ -23,5 +23,6 @@ Feature: Permissions - 010 - Alert - Send Email
     Then I assert that remembered email is present on Alert Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user           |
+	  | l1investigator |
+	  | l2investigator |
