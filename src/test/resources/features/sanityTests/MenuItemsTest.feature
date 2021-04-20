@@ -42,18 +42,11 @@ Feature: NetReveal Menu Items test
       | My Work->My Notifications->Deleted Items                                  | Notifications                                   |
       | My Work->Subject Screening->Text Block Screening                          | Text Block Screening                            |
       | My Work->Subject Screening->Name Screening                                |                                                 |
-      | My Work->My Disclosures->Pending Review                                   | Disclosures Home                           |
-      | My Work->My Disclosures->Pending Approval                                 | Disclosures Home                           |
 
       | Group Work->All Alerts                                                    | Search Alerts                                   |
       | Group Work->Alerting Subjects                                             | Alerting Subjects                               |
       | Group Work->All Cases                                                     | Search All Cases                                |
       | Group Work->All Minor Groups                                              | Search Minor Groups                             |
-      | Group Work->Disclosures: Home                                             | Disclosures Home                           |
-      | Group Work->All Disclosures                                               | Search Disclosures                         |
-      | Group Work->All E-Files                                                   | Search E-Files                             |
-      | Group Work->All E-Files->FinCEN                                           | Search E-Files                             |
-      | Group Work->All E-Files->FinCEN SAR (2012)                                | Search E-Files                             |
       | Group Work->Transaction Worklist                                          | Transaction Worklist                            |
       | Group Work->All Screening Batches                                         | All Screening Batches                           |
 
@@ -65,8 +58,7 @@ Feature: NetReveal Menu Items test
       | Back Office->Cards                                                        | Search Cards                                    |
       | Back Office->Events                                                       | Search Events                                   |
       | Back Office->Web Events                                                   | Search Web Events                               |
-      | Back Office->Applications                                                 | Search for Applications                         |
-      | Back Office->Policies                                                     | Insurance Investigator: Policy Search           |
+      | Back Office->Applications                                                 | Search for Applications
 
       | Dashboards->Customer Risk Dashboard                                       | Customer Risk Dashboard                         |
       | Dashboards->Alerts Dashboard                                              | Alerts Dashboard                                |
@@ -159,10 +151,6 @@ Feature: NetReveal Menu Items test
       | Watchlist Manager->Lists->DowJones PFA                                    | Standard List Manager                           |
       | Watchlist Manager->Lists->Global Lists                                    | Worldcheck List Manager                         |
       | Watchlist Manager->Lists->Local Lists                                     | Dow Jones List Manager                          |
-      | Watchlist Manager->Lists->Standard Lists                                  | Standard List Manager                           |
-      | Watchlist Manager->Lists->Worldcheck                                      | Worldcheck List Manager                         |
-      | Watchlist Manager->Lists->Factiva                                         | Dow Jones List Manager                          |
-      | Watchlist Manager->Lists->Accuity                                         | Accuity List Manager                            |
       | Watchlist Manager->Administration->Data Source Manager                    | DataSource Manager                              |
       | Watchlist Manager->Administration->Data Source Checks                     | Detection Check Manager                         |
       | Watchlist Manager->Administration->Data Labels                            | Detection Manager                               |
@@ -173,18 +161,14 @@ Feature: NetReveal Menu Items test
       | Watchlist Manager->Administration->Text Normalization Data Source Rules   | Text Normalization Data Source Rules            |
       | Watchlist Manager->Administration->Text Normalization Watch List Rules    | Text Normalization Watch List Rules             |
       | Watchlist Manager->Administration->Text Normalization Test                | Text Normalization Test                         |
-      | Watchlist Manager->Administration->WLM Metrics                            | WLM Metrics                                     |
       | Watchlist Manager->Administration->WLM List Metrics                       | WLM Metrics List Report                         |
       | Watchlist Manager->Administration->WLM Indexes Metrics                    | WLM Metrics                                     |
       | Watchlist Manager->Administration->View Coverage Report                   | WLM Coverage Report                             |
       | Watchlist Manager->Administration->ReCalculate BO Screening Flag          | Calculate WLM BO Screening Flag                 |
       | Watchlist Manager->Business Areas->Business Area Listing                  | Business Area Listing                           |
-      | Watchlist Manager->Business Areas->Create Business Area                   | Create Business Area                            |
-      | Watchlist Manager->Processing->Single Lookup                              | Single Lookup                                   |
+      | Watchlist Manager->Business Areas->Create Business Area                   | Create Business Area
       | Watchlist Manager->Processing->Batch Processing                           | Batch Processing                                |
       | Watchlist Manager->Processing->Business Area Processing                   | Business Area Processing                        |
-      | Watchlist Manager->Processing->WLM Validation->WLM Validation Processing  | WLM Validation processing                       |
-      | Watchlist Manager->Processing->WLM Validation->WLM Validation Results     | WLM Validation processing                       |
       | Watchlist Manager->Match Exclusion->Match Exclusion Rules                 | Match Exclusion Rules                           |
       | Watchlist Manager->Match Exclusion->Recorded Match Exclusions             | Recorded Match Exclusions                       |
       | Watchlist Manager->Match Exclusion->Match Exclusion Groups                | Match Exclusion Groups                          |
@@ -194,24 +178,14 @@ Feature: NetReveal Menu Items test
       | Watchlist Manager->Ad hoc Lookup                                          | Ad hoc Lookup                                   |
       | Watchlist Manager->Email Admin Table                                      | Email Request Admin Table                       |
 
-      | Scenario Manager->Scenario Manager                                        | Configurations                                  |
-      | Scenario Manager->Scenario Manager Lists                                  | Top Level Configurations                        |
-      | Scenario Manager->System Log                                              | System Log                                      |
-      | Scenario Manager->Bulk Operations                                         | Scenario Manager - Bulk Operations              |
       | Scenario Manager - AML Suspicious Activity->Scenario Manager              | Configurations                                  |
       | Scenario Manager - AML Suspicious Activity->Shared List Management        | AML - Suspicious Activity Configurations        |
-      | Scenario Manager - AML Suspicious Activity->Refresh                       | Refresh AML Configuration                       |
-
-      | Scenario Manager - AML Insurance->Scenario Manager                        | Configurations                                  |
-      | Scenario Manager - AML Insurance->Shared List Management                  | AML - Insurance Configurations                  |
-
       | Scenario Manager - CDD->Risk Model Administration->Risk Models            | Risk Model Manager                              |
       | Scenario Manager - CDD->Risk Model Administration->Risk Model Manager CDD | Risk Model Manager                              |
       | Scenario Manager - CDD->Risk Model Administration->Import Risk Model      | Import Risk Model                               |
       | Scenario Manager - CDD->Risk Model Administration->Export Risk Model      | Export Risk Model                               |
       | Scenario Manager - CDD->Scenario Manager                                  | Configurations                                  |
       | Scenario Manager - CDD->Shared List Management                            | CDD - Customer Acceptance Configurations        |
-      | Scenario Manager - CDD->Refresh                                           | Refresh CDD - Customer Acceptance Configuration |
       | Scenario Manager - CDD->Rescore All                                       | CDD - Rescore All                               |
 
       | Services Manager->Services Configuration                                  | Services Manager                                |
