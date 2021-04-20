@@ -198,7 +198,7 @@ Feature: 26 Case Details Screen
 
   @ignore
     @26-6
-    @P2
+    @P3
     @Aml
     @Negative
     @Workflows
@@ -233,6 +233,11 @@ Feature: 26 Case Details Screen
     Examples:
       | User 1 Role | User 2 Role   | Case Name             | Type/Sub-Type             | Organization Unit   |
       | admin       | AML Read-Only | testAmlSaCaseReadOnly | AML - Suspicious Activity | Nordea Bank Finland |
+
+    @EBE000320-3737
+    Examples:
+      | User 1 Role | User 2 Role                     | Case Name | Type/Sub-Type | Organization Unit   |
+      | admin       | AML Read-Only Nordea Bank group | Test      | AML           | Nordea Bank Denmark |
 
   @26-7
   @EBE000320-1218
@@ -534,7 +539,7 @@ Feature: 26 Case Details Screen
 
   @ignore
     @26-15
-    @P2
+    @P3
     @AML
     @Permissions
     @Functional
@@ -573,6 +578,10 @@ Feature: 26 Case Details Screen
     Examples:
       | User Role |
       | Group CRO |
+    @EBE000320-3737
+    Examples:
+      | User Role                       |
+      | AML Read-Only Nordea Bank group |
 
   @26-16
   @EBE000320-1218

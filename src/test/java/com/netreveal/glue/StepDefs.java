@@ -6026,4 +6026,60 @@ public class StepDefs {
         myDelegatedTasksOverduePage = MyDelegatedTasksOverduePage.initMyDelegatedTasksOverduePage();
         assertThat(myDelegatedTasksOverduePage.isActionButtonPresent(actionName)).isFalse();
     }
+
+    @Then("^I assert that I cannot see the \"(.*)\" action button on the AML Alert Details screen$")
+    public void iAssertThatICannotSeeTheActionButtonOnTheAmlAlertDetailsScreen(String actionName) {
+        alertDetailsAmlPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
+        assertThat(alertDetailsAmlPage.isElementPresent(actionName)).isFalse();
+    }
+
+    @When("^I select the first alert under the AML Alerts tab on the AML Alert Details screen$")
+    public void iSelectTheFirstAlertUnderTheAMLAlertsTabOnTheAmlAlertDetailsScreen() {
+        alertDetailsAmlPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
+        alertDetailsAmlPage.selectFirstAlertInAmlAlertsTable();
+    }
+
+    @Then("^I assert that I cannot see the Save button in the Add Note pop-up window on the AML Alert Details screen$")
+    public void iAssertThatICannotSeeTheSaveButtonInTheAddNotePopUpWindowOnTheAmlAlertDetailsScreen() {
+        alertDetailsAmlPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
+        assertThat(alertDetailsAmlPage.isElementPresent("Save [Add Note pop-up window]")).isFalse();
+    }
+
+    @When("^I click on the Cancel button in the Add Note pop-up window on the AML Alert Details screen$")
+    public void iClickOnTheCancelButtonInTheAddNotePopUpWindowOnTheAmlAlertDetailsScreen() {
+        alertDetailsAmlPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
+        alertDetailsAmlPage.clickOnActionButton("Cancel [Add Note pop-up window]");
+    }
+
+    @Then("^I assert that I cannot save the alert's details on the SM AML Alert Details screen$")
+    public void iAssertThatICannotSaveTheAlertsDetailsOnTheSmAmlAlertDetailsScreen() {
+        alertDetailsAmlPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
+        assertThat(alertDetailsAmlPage.isElementPresent("Save [Alert Management tab]")).isFalse();
+    }
+
+    @When("^I select the first match in the Alert Detection table on the SM AML Alert Details screen$")
+    public void iSelectTheFirstMatchInTheAlertDetectionTableOnTheSmAmlAlertDetailsScreen() {
+        alertDetailsAmlPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
+        alertDetailsAmlPage.selectFirstMatchInAlertDetectionTable();
+    }
+
+    @Then("^I assert that I cannot see the Save button in the False Positive pop-up window"
+            + " on the SM AML Alert Details screen$")
+    public void iAssertThatICannotSeeTheSaveButtonInTheFalsePositivePopUpWindowOnTheSmAmlAlertDetailsScreen() {
+        alertDetailsAmlPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
+        assertThat(alertDetailsAmlPage.isElementPresent("Save [False Positive pop-up window]")).isFalse();
+    }
+
+    @When("^I click on the Cancel button in the False Positive pop-up window on the SM AML Alert Details screen$")
+    public void iClickOnTheCancelButtonInTheFalsePositivePopUpWindowOnTheSmAmlAlertDetailsScreen() {
+        alertDetailsAmlPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
+        alertDetailsAmlPage.clickOnActionButton("Cancel [False Positive pop-up window]");
+    }
+
+    @Then("^I assert that I cannot see the Save button in the Invest Comment section"
+            + " on the SM AML Alert Details screen$")
+    public void iAssertThatICannotSeeTheSaveButtonInTheInvestCommentSectionOnTheSmAmlAlertDetailsScreen() {
+        alertDetailsAmlPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
+        assertThat(alertDetailsAmlPage.isElementPresent("Save [Invest. Comment section]")).isFalse();
+    }
 }
