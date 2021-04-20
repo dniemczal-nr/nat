@@ -5,6 +5,7 @@
 @Sanity
 @NetRevealSantanderLogin
 @LoginD1
+@NetRevealSanity
 
 Feature: NetReveal login permission procedure tests per user D1
 
