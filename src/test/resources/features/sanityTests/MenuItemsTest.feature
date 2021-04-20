@@ -1,8 +1,13 @@
+#mvn clean verify -Dcuucmber.filter.tags="@MenuItemsAccess" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#
+#@MainMenu
 @NetReveal
-@NetRevealNonSanity
-@NetRevealMenuItems
+@NetRevealErste
+@NetRevealSanity
+@P1
+@MenuItemsAccessSanity
 
-Feature: NetReveal Menu Items test for Admin
+Feature: NetReveal Menu Items test
 
   Background:
     Given I open NetReveal Environment
@@ -12,59 +17,62 @@ Feature: NetReveal Menu Items test for Admin
     When I am on Main Menu
     And I open menu item: "<page>"
     Then I assert that the title of the page contains: "<title>"
-
+    And I log out
     Examples:
       | page                                                                      | title                                           |
       | My Work->Home                                                             | Home Page                                       |
-      | My Work->My Alerts->My Active Alerts                                      | INS: My Alerts                                  |
-      | My Work->My Alerts->Create Alert                                          | INS: Create Alert                               |
+      | My Work->My Alerts->My Active Alerts                                      | My Alerts                                       |
+      | My Work->My Alerts->Create Alert                                          | Create Alert                                    |
       | My Work->Get Next Alert                                                   |                                                 |
+      | My Work->Get Next Ext TF Alert                                            |                                                 |
       | My Work->Get Next TF Alert                                                |                                                 |
-      | My Work->My Cases->My Active Cases                                        | INS: My Cases                                   |
-      | My Work->My Cases->Create Case                                            | INS: Create Case                                |
-      | My Work->My Minor Groups->My Minor Groups                                 | INS: My Minor Groups                            |
-      | My Work->My Minor Groups->Create Minor Group                              | INS: Create Minor Group                         |
-      | My Work->My Tasks->Daily View                                             | INS: My Tasks                                   |
-      | My Work->My Tasks->Weekly View                                            | INS: My Tasks                                   |
-      | My Work->My Tasks->Overdue                                                | INS: My Tasks                                   |
-      | My Work->My Delegated Tasks->Daily View                                   | INS: My Delegated Tasks                         |
-      | My Work->My Delegated Tasks->Weekly View                                  | INS: My Delegated Tasks                         |
-      | My Work->My Delegated Tasks->Overdue                                      | INS: My Delegated Tasks                         |
-      | My Work->My Notifications->Inbox                                          | INS: Notifications                              |
-      | My Work->My Notifications->Sent Items                                     | INS: Notifications                              |
-      | My Work->My Notifications->Deleted Items                                  | INS: Notifications                              |
-#      | My Work->My Disclosures->Pending Review                                   | INS: Disclosures Home                           |
-#      | My Work->My Disclosures->Pending Approval                                 | INS: Disclosures Home                           |
+      | My Work->My Cases->My Active Cases                                        | My Cases                                        |
+      | My Work->My Cases->Create Case                                            | Create Case                                     |
+      | My Work->My Minor Groups->My Minor Groups                                 | My Minor Groups                                 |
+      | My Work->My Minor Groups->Create Minor Group                              | Create Minor Group                              |
+      | My Work->My Tasks->Daily View                                             | My Tasks                                        |
+      | My Work->My Tasks->Weekly View                                            | My Tasks                                        |
+      | My Work->My Tasks->Overdue                                                | My Tasks                                        |
+      | My Work->My Delegated Tasks->Daily View                                   | My Delegated Tasks                              |
+      | My Work->My Delegated Tasks->Weekly View                                  | My Delegated Tasks                              |
+      | My Work->My Delegated Tasks->Overdue                                      | My Delegated Tasks                              |
+      | My Work->My Notifications->Inbox                                          | Notifications                                   |
+      | My Work->My Notifications->Sent Items                                     | Notifications                                   |
+      | My Work->My Notifications->Deleted Items                                  | Notifications                                   |
+      | My Work->Subject Screening->Text Block Screening                          | Text Block Screening                            |
+      | My Work->Subject Screening->Name Screening                                |                                                 |
+#      | My Work->My Disclosures->Pending Review                                   | Disclosures Home                           |
+#      | My Work->My Disclosures->Pending Approval                                 | Disclosures Home                           |
 
-      | Group Work->All Alerts                                                    | INS: Search Alerts                              |
-      | Group Work->Alerting Subjects                                             | INS: Alerting Subjects                          |
-      | Group Work->All Cases                                                     | INS: Search All Cases                           |
-      | Group Work->All Minor Groups                                              | INS: Search Minor Groups                        |
-#      | Group Work->Disclosures: Home                                             | INS: Disclosures Home                           |
-#      | Group Work->All Disclosures                                               | INS: Search Disclosures                         |
-#      | Group Work->All E-Files                                                   | INS: Search E-Files                             |
-#      | Group Work->All E-Files->FinCEN                                           | INS: Search E-Files                             |
-#      | Group Work->All E-Files->FinCEN SAR (2012)                                | INS: Search E-Files                             |
-      | Group Work->Transaction Worklist                                          | INS: Transaction Worklist                       |
-      | Group Work->All Screening Batches                                         | INS: All Screening Batches                      |
+      | Group Work->All Alerts                                                    | Search Alerts                                   |
+      | Group Work->Alerting Subjects                                             | Alerting Subjects                               |
+      | Group Work->All Cases                                                     | Search All Cases                                |
+      | Group Work->All Minor Groups                                              | Search Minor Groups                             |
+#      | Group Work->Disclosures: Home                                             | Disclosures Home                           |
+#      | Group Work->All Disclosures                                               | Search Disclosures                         |
+#      | Group Work->All E-Files                                                   | Search E-Files                             |
+#      | Group Work->All E-Files->FinCEN                                           | Search E-Files                             |
+#      | Group Work->All E-Files->FinCEN SAR (2012)                                | Search E-Files                             |
+      | Group Work->Transaction Worklist                                          | Transaction Worklist                            |
+      | Group Work->All Screening Batches                                         | All Screening Batches                           |
 
-      | Back Office->Subjects->Customers                                          | INS: Search Subjects                            |
-      | Back Office->Subjects->Associated Parties                                 | INS: Search Subjects                            |
-      | Back Office->Subjects->Counterparties                                     | INS: Search Subjects                            |
-      | Back Office->Accounts                                                     | INS: Search Accounts                            |
-      | Back Office->Transactions                                                 | INS: Search Transactions                        |
-      | Back Office->Cards                                                        | INS: Search Cards                               |
-      | Back Office->Events                                                       | INS: Search Events                              |
-      | Back Office->Web Events                                                   | INS: Search Web Events                          |
-      | Back Office->Applications                                                 | INS: Search for Applications                    |
-      | Back Office->Policies                                                     | Insurance Investigator: Policy Search           |
+      | Back Office->Subjects->Customers                                          | Search Subjects                                 |
+      | Back Office->Subjects->Associated Parties                                 | Search Subjects                                 |
+      | Back Office->Subjects->Counterparties                                     | Search Subjects                                 |
+      | Back Office->Accounts                                                     | Search Accounts                                 |
+      | Back Office->Transactions                                                 | Search Transactions                             |
+      | Back Office->Cards                                                        | Search Cards                                    |
+      | Back Office->Events                                                       | Search Events                                   |
+      | Back Office->Web Events                                                   | Search Web Events                               |
+      | Back Office->Applications                                                 | Search for Applications                         |
+#      | Back Office->Policies                                                     | Insurance Investigator: Policy Search           |
 
-      | Dashboards->Customer Risk Dashboard                                       | INS: Customer Risk Dashboard                    |
-      | Dashboards->Alerts Dashboard                                              | INS: Alerts Dashboard                           |
-      | Dashboards->Cases Dashboard                                               | INS: Cases Dashboard                            |
-      | Dashboards->Transaction Filtering MIS                                     | INS: MIS Report: Transaction Filtering          |
-      | Dashboards->Transaction Filtering MIS Alerts                              | INS: MIS Alerts Report: Transaction Filtering   |
-      | Dashboards->Sanction & PEP MIS Alerts                                     | INS: Sanction & PEP MIS                         |
+      | Dashboards->Customer Risk Dashboard                                       | Customer Risk Dashboard                         |
+      | Dashboards->Alerts Dashboard                                              | Alerts Dashboard                                |
+      | Dashboards->Cases Dashboard                                               | Cases Dashboard                                 |
+      | Dashboards->Transaction Filtering MIS                                     | MIS Report: Transaction Filtering               |
+      | Dashboards->Transaction Filtering MIS Alerts                              | MIS Alerts Report: Transaction Filtering        |
+      | Dashboards->Sanction & PEP MIS Alerts                                     | Sanction & PEP MIS                              |
 
       | Administration->Authentication->Users                                     | Users                                           |
       | Administration->Authentication->Create User                               | Create User                                     |
@@ -120,6 +128,7 @@ Feature: NetReveal Menu Items test for Admin
       | Administration->Queuing and Routing->Manage Expressions                   | Manage Expressions                              |
       | Administration->Queuing and Routing->Import Configuration                 | Import Workflow Rules Configuration             |
       | Administration->Queuing and Routing->Export Configuration                 | Export Configuration                            |
+      | Administration->Queuing and Routing->Reload Configuration                 |                                                 |
 
       | Application Builder->View All Applications                                | Application List                                |
       | Application Builder->New Application                                      | Application : Create                            |
@@ -127,6 +136,7 @@ Feature: NetReveal Menu Items test for Admin
       | Application Builder->Wizards->Field Generator                             | Generate Fields                                 |
       | Application Builder->Import Application                                   | Upload                                          |
       | Application Builder->Application Parameters                               | Application Parameters                          |
+      | Application Builder->Reload Applications                                  |                                                 |
       | Application Builder->Search->Recently Changed                             | Recently Changed                                |
       | Application Builder->Search->General Search                               | Screen Search                                   |
       | Application Builder->Set up->Config Objects                               | Config Objects                                  |
@@ -142,12 +152,16 @@ Feature: NetReveal Menu Items test for Admin
       | Workflow Configurator->Import Workflows                                   | Workflow Import/Export                          |
       | Workflow Configurator->Export Workflows                                   | Workflow Configurator                           |
       | Workflow Configurator->Merge Workflows                                    | Workflow Configurator                           |
+      | Workflow Configurator->Reload Workflows                                   |                                                 |
       | Workflow Configurator->Consistency Checking Tools                         | Consistency Checking Tools                      |
 
-      | Watchlist Manager->Lists->Standard Lists                                  | Standard List Manager                           |
-      | Watchlist Manager->Lists->Worldcheck                                      | Worldcheck List Manager                         |
-      | Watchlist Manager->Lists->Factiva                                         | Dow Jones List Manager                          |
-      | Watchlist Manager->Lists->Accuity                                         | Accuity List Manager                            |
+      | Watchlist Manager->Lists->DowJones PFA                                    | Standard List Manager                           |
+      | Watchlist Manager->Lists->Global Lists                                    | Worldcheck List Manager                         |
+      | Watchlist Manager->Lists->Local Lists                                     | Dow Jones List Manager                          |
+#      | Watchlist Manager->Lists->Standard Lists                                  | Standard List Manager                           |
+#      | Watchlist Manager->Lists->Worldcheck                                      | Worldcheck List Manager                         |
+#      | Watchlist Manager->Lists->Factiva                                         | Dow Jones List Manager                          |
+#      | Watchlist Manager->Lists->Accuity                                         | Accuity List Manager                            |
       | Watchlist Manager->Administration->Data Source Manager                    | DataSource Manager                              |
       | Watchlist Manager->Administration->Data Source Checks                     | Detection Check Manager                         |
       | Watchlist Manager->Administration->Data Labels                            | Detection Manager                               |
@@ -165,11 +179,11 @@ Feature: NetReveal Menu Items test for Admin
       | Watchlist Manager->Administration->ReCalculate BO Screening Flag          | Calculate WLM BO Screening Flag                 |
       | Watchlist Manager->Business Areas->Business Area Listing                  | Business Area Listing                           |
       | Watchlist Manager->Business Areas->Create Business Area                   | Create Business Area                            |
-      | Watchlist Manager->Processing->Single Lookup                              | Single Lookup                                   |
+#      | Watchlist Manager->Processing->Single Lookup                              | Single Lookup                                   |
       | Watchlist Manager->Processing->Batch Processing                           | Batch Processing                                |
       | Watchlist Manager->Processing->Business Area Processing                   | Business Area Processing                        |
-      | Watchlist Manager->Processing->WLM Validation->WLM Validation Processing  | WLM Validation processing                       |
-      | Watchlist Manager->Processing->WLM Validation->WLM Validation Results     | WLM Validation processing                       |
+#      | Watchlist Manager->Processing->WLM Validation->WLM Validation Processing  | WLM Validation processing                       |
+#      | Watchlist Manager->Processing->WLM Validation->WLM Validation Results     | WLM Validation processing                       |
       | Watchlist Manager->Match Exclusion->Match Exclusion Rules                 | Match Exclusion Rules                           |
       | Watchlist Manager->Match Exclusion->Recorded Match Exclusions             | Recorded Match Exclusions                       |
       | Watchlist Manager->Match Exclusion->Match Exclusion Groups                | Match Exclusion Groups                          |
@@ -179,16 +193,17 @@ Feature: NetReveal Menu Items test for Admin
       | Watchlist Manager->Ad hoc Lookup                                          | Ad hoc Lookup                                   |
       | Watchlist Manager->Email Admin Table                                      | Email Request Admin Table                       |
 
-      | Scenario Manager->Scenario Manager                                        | Configurations                                  |
-      | Scenario Manager->Scenario Manager Lists                                  | Top Level Configurations                        |
-      | Scenario Manager->System Log                                              | System Log                                      |
-      | Scenario Manager->Bulk Operations                                         | Scenario Manager - Bulk Operations              |
+#      | Scenario Manager->Scenario Manager                                        | Configurations                                  |
+#      | Scenario Manager->Scenario Manager Lists                                  | Top Level Configurations                        |
+#      | Scenario Manager->System Log                                              | System Log                                      |
+#      | Scenario Manager->Bulk Operations                                         | Scenario Manager - Bulk Operations              |
 
       | Scenario Manager - AML Suspicious Activity->Scenario Manager              | Configurations                                  |
       | Scenario Manager - AML Suspicious Activity->Shared List Management        | AML - Suspicious Activity Configurations        |
-
-      | Scenario Manager - AML Insurance->Scenario Manager                        | Configurations                                  |
-      | Scenario Manager - AML Insurance->Shared List Management                  | AML - Insurance Configurations                  |
+      | Scenario Manager - AML Suspicious Activity->Refresh                       | Refresh AML Configuration                       |
+	  
+#      | Scenario Manager - AML Insurance->Scenario Manager                        | Configurations                                  |
+#      | Scenario Manager - AML Insurance->Shared List Management                  | AML - Insurance Configurations                  |
 
       | Scenario Manager - CDD->Risk Model Administration->Risk Models            | Risk Model Manager                              |
       | Scenario Manager - CDD->Risk Model Administration->Risk Model Manager CDD | Risk Model Manager                              |
@@ -213,3 +228,5 @@ Feature: NetReveal Menu Items test for Admin
       | Command And Control->Import Configuration                                 | Import Configuration                            |
       | Command And Control->Report Builder                                       | Report Builder                                  |
       | Command And Control->Metric Jobs                                          | Metric Populator Jobs                           |
+
+      | Performance procedures->Session info (XML)                                |                                                 |
