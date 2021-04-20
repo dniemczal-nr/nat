@@ -24,6 +24,5 @@ Feature: Permissions - 146 - Case - Add Note
     Then I assert that correct note is present on Case Details Page
 
     Examples:
-      | user            |
-	  | ISP AML Analyst |
-	  | ISP AML Officer |
+      | user  |
+      | admin |

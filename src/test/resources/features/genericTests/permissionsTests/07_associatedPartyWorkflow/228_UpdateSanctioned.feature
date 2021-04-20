@@ -24,9 +24,5 @@ Feature: Permissions - 228 - Associated Party - Update Sanctioned
     Then I assert that remembered Sanctioned factor is present on Associated Party Details Page
 
     Examples:
-      | user                           |
-      | ISP AML Analyst                |
-      | ISP AML Officer                |
-      | ISP Relationship Manager       |
-      | Assistant Relationship Manager |
-      | ISP General Manager            |
+      | user  |
+      | admin |

@@ -27,9 +27,5 @@ Feature: Permissions - 190 - Customer - Delete Associated Information
     Then I assert that one "Arrest Detail" record is removed on Customer Details Page
 
     Examples:
-      | user                           |
-	  | ISP AML Analyst                |
-	  | ISP AML Officer                |
-	  | ISP Relationship Manager       |
-	  | Assistant Relationship Manager |
-	  | ISP General Manager            |
+      | user  |
+      | admin |

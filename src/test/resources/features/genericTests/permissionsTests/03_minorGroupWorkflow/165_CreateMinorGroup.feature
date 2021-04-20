@@ -21,6 +21,5 @@ Feature: Permissions - 165 - Minor Groups - Create Minor Group
     Then I assert that Minor Group is created successfully and is in status: "New"
 
     Examples:
-      | user            |
-	  | ISP AML Analyst |
-	  | ISP AML Officer |
+      | user  |
+      | admin |

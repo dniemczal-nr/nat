@@ -26,6 +26,5 @@ Feature: Permissions - 140 - Case - Unlink an Employee
     Then I assert that remembered Employee is not present on Case Details Page
 
     Examples:
-      | user            |
-	  | ISP AML Analyst |
-	  | ISP AML Officer |
+      | user  |
+      | admin |

@@ -29,9 +29,5 @@ Feature: Permissions - 192 - Customer - Create Associated Party
     Then I assert that Associated Party is created and contains data entered during creation on Customer Details Page
 
     Examples:
-      | user                           |
-	  | ISP AML Analyst                |
-	  | ISP AML Officer                |
-	  | ISP Relationship Manager       |
-	  | Assistant Relationship Manager |
-	  | ISP General Manager            |
+      | user  |
+      | admin |

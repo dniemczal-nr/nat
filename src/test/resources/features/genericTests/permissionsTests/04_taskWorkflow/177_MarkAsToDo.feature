@@ -35,9 +35,5 @@ Feature:  Permissions - 177 - Tasks - Mark as To Do
     Then I assert that remembered Overdue Task is marked as "To Do" on Overdue Tasks Page
 
     Examples:
-      | user                           |
-	  | ISP AML Analyst                |
-	  | ISP AML Officer                |
-	  | ISP Relationship Manager       |
-	  | Assistant Relationship Manager |
-	  | ISP General Manager            |
+      | user  |
+      | admin |

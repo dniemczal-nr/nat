@@ -47,9 +47,5 @@ Feature: Permissions - 224 - Associated Party - Delete Associated Party
     Then I assert that remembered Associated Party is not present on Associated Parties Page
 
     Examples:
-      | user                           |
-	  | ISP AML Analyst                |
-	  | ISP AML Officer                |
-	  | ISP Relationship Manager       |
-	  | Assistant Relationship Manager |
-	  | ISP General Manager            |
+      | user  |
+      | admin |

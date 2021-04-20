@@ -26,6 +26,5 @@ Feature: Permissions - 138 - Case - Unlink a Transaction
     Then I assert that remembered Transaction is not present on Case Details Page
 
     Examples:
-      | user            |
-	  | ISP AML Analyst |
-	  | ISP AML Officer |
+      | user  |
+      | admin |

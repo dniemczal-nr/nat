@@ -24,6 +24,5 @@ Feature: Permissions - 202 - Customer - Add or Update Customer Exemption Status
     Then I assert that Customer Exemption status contains text entered during adding or updating on Customer Details Page
 
     Examples:
-      | user            |
-      | ISP AML Officer |
-      | ISP Governance2 |
+      | user  |
+      | admin |

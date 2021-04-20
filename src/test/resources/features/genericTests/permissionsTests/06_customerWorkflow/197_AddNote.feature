@@ -25,9 +25,5 @@ Feature: Permissions - 197 - Customer - Add Note
     Then I assert that note is added and contains appropriate information
 
     Examples:
-      | user                           |
-	  | ISP AML Analyst                |
-	  | ISP AML Officer                |
-	  | ISP Relationship Manager       |
-	  | Assistant Relationship Manager |
-	  | ISP General Manager            |
+      | user  |
+      | admin |

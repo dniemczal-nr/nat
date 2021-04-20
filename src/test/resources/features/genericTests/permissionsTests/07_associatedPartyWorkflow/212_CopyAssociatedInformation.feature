@@ -28,9 +28,5 @@ Feature: Permissions - 212 - Associated Party - Copy Associated Information
     Then I assert that there is one more Arrest Details Associated Information after copy on Associated Party Details Page
 
     Examples:
-      | user                           |
-	  | ISP AML Analyst                |
-	  | ISP AML Officer                |
-	  | ISP Relationship Manager       |
-	  | Assistant Relationship Manager |
-	  | ISP General Manager            |
+      | user  |
+      | admin |

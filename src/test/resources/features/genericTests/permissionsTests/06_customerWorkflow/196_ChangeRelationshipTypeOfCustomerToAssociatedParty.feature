@@ -28,9 +28,5 @@ Feature: Permissions - 196 - Customer - Change Relationship Type of Customer to 
     Then I assert that first relationship type of customer to associated party is changed on Customer Details Page
 
     Examples:
-      | user                           |
-	  | ISP AML Analyst                |
-	  | ISP AML Officer                |
-	  | ISP Relationship Manager       |
-	  | Assistant Relationship Manager |
-	  | ISP General Manager            |
+      | user  |
+      | admin |

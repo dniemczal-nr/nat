@@ -26,6 +26,5 @@ Feature: Permissions - 137 - Case - Unlink an Account
     Then I assert that remembered Account is not present on Case Details Page
 
     Examples:
-      | user            |
-	  | ISP AML Analyst |
-	  | ISP AML Officer |
+      | user  |
+      | admin |

@@ -25,9 +25,5 @@ Feature: Permissions - 216 - Associated Party - Attach Document
     Then I assert that remembered document is present on Associated Party Details Page
 
     Examples:
-      | user                           |
-	  | ISP AML Analyst                |
-	  | ISP AML Officer                |
-	  | ISP Relationship Manager       |
-	  | Assistant Relationship Manager |
-	  | ISP General Manager            |
+      | user  |
+      | admin |

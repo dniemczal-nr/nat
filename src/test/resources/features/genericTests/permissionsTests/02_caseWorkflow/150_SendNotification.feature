@@ -25,6 +25,5 @@ Feature: Permissions - 150 - Case - Send Notification
     Then I assert that Notification is present on Case Details Page
 
     Examples:
-      | user            |
-	  | ISP AML Analyst |
-	  | ISP AML Officer |
+      | user  |
+      | admin |

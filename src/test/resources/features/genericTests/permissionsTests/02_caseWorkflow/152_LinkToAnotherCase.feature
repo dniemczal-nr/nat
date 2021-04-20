@@ -31,6 +31,5 @@ Feature: Permissions - 152 - Case - Link to Another Case
     Then I assert that remembered Case is present on Case Details Page
 
     Examples:
-      | user            |
-	  | ISP AML Analyst |
-	  | ISP AML Officer |
+      | user  |
+      | admin |

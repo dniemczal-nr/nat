@@ -25,9 +25,5 @@ Feature: Permissions - 189 - Customer - Update Associated Information
     Then I assert that correct Associated Information about Arrest Details is present on Customer Details Page
 
     Examples:
-      | user                           |
-	  | ISP AML Analyst                |
-	  | ISP AML Officer                |
-	  | ISP Relationship Manager       |
-	  | Assistant Relationship Manager |
-	  | ISP General Manager            |
+      | user  |
+      | admin |

@@ -24,9 +24,5 @@ Feature: Permissions - 229 - Associated Party - Update On Other Watch List
     Then I assert that remembered On Other Watch List factor is present on Associated Party Details Page
 
     Examples:
-      | user                           |
-      | ISP AML Analyst                |
-      | ISP AML Officer                |
-      | ISP Relationship Manager       |
-      | Assistant Relationship Manager |
-      | ISP General Manager            |
+      | user  |
+      | admin |

@@ -22,6 +22,5 @@ Feature: Permissions - 168 - Minor Groups - Assign Minor Group (Mass Action)
     Then I assert that remembered Minor Group is assigned to "<user>" on All Minor Groups Page
 
     Examples:
-      | user            |
-	  | ISP AML Analyst |
-	  | ISP AML Officer |
+      | user  |
+      | admin |

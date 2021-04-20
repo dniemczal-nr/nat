@@ -26,6 +26,5 @@ Feature: Permissions - 142 - Case - Unlink an Associated Party
     Then I assert that remembered Associated Party is not present on Case Details Page
 
     Examples:
-      | user            |
-	  | ISP AML Analyst |
-	  | ISP AML Officer |
+      | user  |
+      | admin |

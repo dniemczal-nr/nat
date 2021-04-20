@@ -24,9 +24,5 @@ Feature: Permissions - 209 - Associated Party - Add Associated Information
     Then I assert that correct Associated Information about Arrest Details is present on Associated Party Details Page
 
     Examples:
-      | user                           |
-	  | ISP AML Analyst                |
-	  | ISP AML Officer                |
-	  | ISP Relationship Manager       |
-	  | Assistant Relationship Manager |
-	  | ISP General Manager            |
+      | user  |
+      | admin |

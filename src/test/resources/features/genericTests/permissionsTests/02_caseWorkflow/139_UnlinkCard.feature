@@ -26,6 +26,5 @@ Feature: Permissions - 139 - Case - Unlink a Card
     Then I assert that remembered Card is not present on Case Details Page
 
     Examples:
-      | user            |
-	  | ISP AML Analyst |
-	  | ISP AML Officer |
+      | user  |
+      | admin |

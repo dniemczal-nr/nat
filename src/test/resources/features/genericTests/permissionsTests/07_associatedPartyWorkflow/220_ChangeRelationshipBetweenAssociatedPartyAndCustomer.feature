@@ -25,9 +25,5 @@ Feature: Permissions - 220 - Associated Party - Change Relationship between Asso
     Then I assert that first relationship type in Subjects tab is changed on Associated Party Details Page
 
     Examples:
-      | user                           |
-	  | ISP AML Analyst                |
-	  | ISP AML Officer                |
-	  | ISP Relationship Manager       |
-	  | Assistant Relationship Manager |
-	  | ISP General Manager            |
+      | user  |
+      | admin |

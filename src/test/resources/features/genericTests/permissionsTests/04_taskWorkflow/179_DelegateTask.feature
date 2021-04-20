@@ -34,9 +34,5 @@ Feature:  Permissions - 179 - Tasks - Delegate
     And I delegate Overdue Task to "admin lastname" on Overdue Tasks Page
     Then I assert that Overdue task is delegate to "admin lastname" on Overdue Tasks Page
     Examples:
-      | user                           |
-	  | ISP AML Analyst                |
-	  | ISP AML Officer                |
-	  | ISP Relationship Manager       |
-	  | Assistant Relationship Manager |
-	  | ISP General Manager            |
+      | user  |
+      | admin |

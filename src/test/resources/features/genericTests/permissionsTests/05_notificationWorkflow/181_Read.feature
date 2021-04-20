@@ -23,13 +23,5 @@ Feature:  Permissions - 181 - Notifications - Read
     Then I assert that Notification can be read on Inbox Notification Page
 
     Examples:
-      | user                           |
-	  | ISP AML Analyst                |
-	  | ISP AML Officer                |
-	  | ISP Reviewer                   |
-	  | ISP Relationship Manager       |
-	  | Assistant Relationship Manager |
-	  | ISP General Manager            |
-	  | ISP Governance2                |
-	  | ISP Quality Assurance Local    |
-	  | ISP Quality Assurance          |
+      | user  |
+      | admin |

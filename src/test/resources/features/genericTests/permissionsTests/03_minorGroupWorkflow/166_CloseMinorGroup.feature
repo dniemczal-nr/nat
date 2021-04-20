@@ -23,6 +23,5 @@ Feature: Permissions - 166 - Minor Groups - Close Minor Group
     Then I assert that Minor Group status is "Closed"
 
     Examples:
-      | user            |
-	  | ISP AML Analyst |
-	  | ISP AML Officer |
+      | user  |
+      | admin |

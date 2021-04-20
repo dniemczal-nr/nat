@@ -25,9 +25,5 @@ Feature: Permissions - 215 - Associated Party - Add Note
     Then I assert that note is created on Associated Party Details Page
 
     Examples:
-      | user                           |
-	  | ISP AML Analyst                |
-	  | ISP AML Officer                |
-	  | ISP Relationship Manager       |
-	  | Assistant Relationship Manager |
-	  | ISP General Manager            |
+      | user  |
+      | admin |

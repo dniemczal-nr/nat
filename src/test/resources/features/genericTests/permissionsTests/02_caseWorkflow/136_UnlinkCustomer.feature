@@ -25,6 +25,5 @@ Feature: Permissions - 136 - Case - Unlink a Customer
     Then I assert that remembered Customer is not present on Case Details Page
 
     Examples:
-      | user            |
-	  | ISP AML Analyst |
-	  | ISP AML Officer |
+      | user  |
+      | admin |

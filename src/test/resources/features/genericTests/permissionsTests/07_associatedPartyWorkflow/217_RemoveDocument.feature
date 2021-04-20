@@ -28,9 +28,5 @@ Feature: Permissions - 217 - Associated Party - Remove Document
     Then I assert that remembered document is deleted on Associated Party Details Page
 
     Examples:
-      | user                           |
-	  | ISP AML Analyst                |
-	  | ISP AML Officer                |
-	  | ISP Relationship Manager       |
-	  | Assistant Relationship Manager |
-	  | ISP General Manager            |
+      | user  |
+      | admin |

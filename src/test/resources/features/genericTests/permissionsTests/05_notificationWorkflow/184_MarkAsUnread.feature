@@ -23,13 +23,5 @@ Feature:  Permissions - 184 - Notifications - Mark As Unread
     Then I assert that first Notification is in "Unread" status on Inbox Notification Page
 
     Examples:
-      | user                           |
-	  | ISP AML Analyst                |
-	  | ISP AML Officer                |
-	  | ISP Reviewer                   |
-	  | ISP Relationship Manager       |
-	  | Assistant Relationship Manager |
-	  | ISP General Manager            |
-	  | ISP Governance2                |
-	  | ISP Quality Assurance Local    |
-	  | ISP Quality Assurance          |
+      | user  |
+      | admin |

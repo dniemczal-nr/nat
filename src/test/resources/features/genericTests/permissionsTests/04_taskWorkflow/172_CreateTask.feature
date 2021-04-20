@@ -29,9 +29,5 @@ Feature:  Permissions - 172 - Tasks - Create Task
     Then I assert that remembered Overdue Task is present on Overdue Tasks Page
 
     Examples:
-      | user                           |
-	  | ISP AML Analyst                |
-	  | ISP AML Officer                |
-	  | ISP Relationship Manager       |
-	  | Assistant Relationship Manager |
-	  | ISP General Manager            |
+      | user  |
+      | admin |

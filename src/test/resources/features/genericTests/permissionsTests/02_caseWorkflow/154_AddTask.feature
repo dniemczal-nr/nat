@@ -23,6 +23,5 @@ Feature: Permissions - 154 - Case - Add Task
     Then I assert that remembered Task is present on Case Details Page
 
     Examples:
-      | user            |
-	  | ISP AML Analyst |
-	  | ISP AML Officer |
+      | user  |
+      | admin |

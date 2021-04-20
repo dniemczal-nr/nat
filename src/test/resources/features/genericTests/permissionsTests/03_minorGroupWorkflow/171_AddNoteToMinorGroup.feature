@@ -24,6 +24,5 @@ Feature: Permissions - 171 - Minor Groups - Add Note to Minor Group
     Then I assert that Minor Group has added note with the specific text
 
     Examples:
-      | user            |
-	  | ISP AML Analyst |
-	  | ISP AML Officer |
+      | user  |
+      | admin |

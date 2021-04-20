@@ -25,9 +25,5 @@ Feature: Permissions - 199 - Customer - Create Customer Associated Party Link
     Then I assert that selected Associated Party is linked to Customer on Customer Details Page
 
     Examples:
-      | user                           |
-	  | ISP AML Analyst                |
-	  | ISP AML Officer                |
-	  | ISP Relationship Manager       |
-	  | Assistant Relationship Manager |
-	  | ISP General Manager            |
+      | user  |
+      | admin |

@@ -26,9 +26,5 @@ Feature: Permissions - 211 - Associated Party - Delete Associated Information
     Then I assert that Associated Information about Arrest Details is deleted on Associated Party Details Page
 
     Examples:
-      | user                           |
-	  | ISP AML Analyst                |
-	  | ISP AML Officer                |
-	  | ISP Relationship Manager       |
-	  | Assistant Relationship Manager |
-	  | ISP General Manager            |
+      | user  |
+      | admin |

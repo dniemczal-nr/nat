@@ -38,9 +38,5 @@ Feature:  Permissions - 175 - Tasks - Delete Task
     Then I assert that remembered task is deleted on Overdue Task Page
 
     Examples:
-      | user                           |
-	  | ISP AML Analyst                |
-	  | ISP AML Officer                |
-	  | ISP Relationship Manager       |
-	  | Assistant Relationship Manager |
-	  | ISP General Manager            |
+      | user  |
+      | admin |

@@ -24,6 +24,5 @@ Feature: Permissions - 231 - Account - Add or Update Account Exemption Status
     Then I assert that Exemptions tab is updated with correct data
 
     Examples:
-      | user            |
-	  | ISP AML Officer |
-	  | ISP Governance2 |
+      | user  |
+      | admin |

@@ -35,9 +35,5 @@ Feature:  Permissions - 178 - Tasks - Update
     Then I assert that Overdue task description contains text entered during updating on Overdue Tasks Page
 
     Examples:
-      | user                           |
-	  | ISP AML Analyst                |
-	  | ISP AML Officer                |
-	  | ISP Relationship Manager       |
-	  | Assistant Relationship Manager |
-	  | ISP General Manager            |
+      | user  |
+      | admin |

@@ -25,5 +25,4 @@ Feature: Permissions - 203 - Customer - Add or Update Customer Monitoring Status
 
     Examples:
       | user  |
-      | ISP AML Officer |
-      | ISP Governance2 |
+      | admin |

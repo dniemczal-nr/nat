@@ -29,9 +29,5 @@ Feature: Permissions - 200 - Customer - Unlink Associated Customer
     Then I assert that one "Customer" record is removed on Customer Details Page
 
     Examples:
-      | user                           |
-	  | ISP AML Analyst                |
-	  | ISP AML Officer                |
-	  | ISP Relationship Manager       |
-	  | Assistant Relationship Manager |
-	  | ISP General Manager            |
+      | user  |
+      | admin |

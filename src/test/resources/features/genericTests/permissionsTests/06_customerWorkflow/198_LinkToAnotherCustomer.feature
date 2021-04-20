@@ -24,9 +24,5 @@ Feature: Permissions - 198 - Customer - Link To Another Customer
     Then I assert that selected Customer is linked to Customer on Customer Details Page
 
     Examples:
-      | user                           |
-	  | ISP AML Analyst                |
-	  | ISP AML Officer                |
-	  | ISP Relationship Manager       |
-	  | Assistant Relationship Manager |
-	  | ISP General Manager            |
+      | user  |
+      | admin |

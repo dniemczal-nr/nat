@@ -23,6 +23,5 @@ Feature: Permissions - 170 - Minor Groups - Reopen Minor Group
     Then I assert that Minor Group status is "New"
 
     Examples:
-      | user            |
-	  | ISP AML Analyst |
-	  | ISP AML Officer |
+      | user  |
+      | admin |

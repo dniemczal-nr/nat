@@ -27,9 +27,5 @@ Feature: Permissions - 222 - Associated Party - Unlink Associated Party
     Then I assert that remembered Associated Party is not present on Associated Party Details Page
 
     Examples:
-      | user                           |
-	  | ISP AML Analyst                |
-	  | ISP AML Officer                |
-	  | ISP Relationship Manager       |
-	  | Assistant Relationship Manager |
-	  | ISP General Manager            |
+      | user  |
+      | admin |

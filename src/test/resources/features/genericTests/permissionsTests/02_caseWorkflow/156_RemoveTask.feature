@@ -25,6 +25,5 @@ Feature: Permissions - 156 - Case - Remove Task
     Then I assert that remembered task is not present on Case Details Page
 
     Examples:
-      | user            |
-	  | ISP AML Analyst |
-	  | ISP AML Officer |
+      | user  |
+      | admin |

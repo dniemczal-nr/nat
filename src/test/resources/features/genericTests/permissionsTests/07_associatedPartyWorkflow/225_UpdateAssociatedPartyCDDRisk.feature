@@ -24,9 +24,5 @@ Feature: Permissions - 225 - Associated Party - Update Associated Party CDD Risk
     Then I assert that remembered CDD Risk factor is present on Associated Party Details Page
 
     Examples:
-      | user                           |
-      | ISP AML Analyst                |
-      | ISP AML Officer                |
-      | ISP Relationship Manager       |
-      | Assistant Relationship Manager |
-      | ISP General Manager            |
+      | user  |
+      | admin |

@@ -26,6 +26,5 @@ Feature: Permissions - 147 - Case - Email
     Then I assert that remembered email is present on Case Details Page
 
     Examples:
-      | user            |
-	  | ISP AML Analyst |
-	  | ISP AML Officer |
+      | user  |
+      | admin |

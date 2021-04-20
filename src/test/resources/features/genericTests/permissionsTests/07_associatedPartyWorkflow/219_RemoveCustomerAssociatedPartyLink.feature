@@ -28,9 +28,5 @@ Feature: Permissions - 219 - Associated Party - Remove Customer/Associated Party
     Then I assert that one "Customer" record is removed on Associated Party Details Page
 
     Examples:
-      | user                           |
-	  | ISP AML Analyst                |
-	  | ISP AML Officer                |
-	  | ISP Relationship Manager       |
-	  | Assistant Relationship Manager |
-	  | ISP General Manager            |
+      | user  |
+      | admin |

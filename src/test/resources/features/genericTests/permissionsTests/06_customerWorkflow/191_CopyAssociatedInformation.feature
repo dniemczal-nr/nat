@@ -29,9 +29,5 @@ Feature: Permissions - 191 - Customer - Copy Associated Information
     Then I assert that there is one more Arrest Details Associated Information after copy on Customer Details Page
 
     Examples:
-      | user                           |
-	  | ISP AML Analyst                |
-	  | ISP AML Officer                |
-	  | ISP Relationship Manager       |
-	  | Assistant Relationship Manager |
-	  | ISP General Manager            |
+      | user  |
+      | admin |
