@@ -17,7 +17,7 @@ Feature: NetReveal Menu Items test
     When I am on Main Menu
     And I open menu item: "<page>"
     Then I assert that the title of the page contains: "<title>"
-    
+
     Examples:
       | page                                                                      | title                                           |
       | My Work->Home                                                             | Home Page                                       |
