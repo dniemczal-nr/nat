@@ -598,7 +598,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public void selectUserToWhomNotificationWillBeSent(String user) {
         switch (user) {
             case "admin":
-                user = "admin lastname";
+                user = "admin password";
                 break;
             case "relationship_manager":
                 user = "ISP Relationship Manager";

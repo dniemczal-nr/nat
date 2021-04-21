@@ -88,7 +88,7 @@ public class AllMinorGroupsPage extends CommonNetRevealPage<AllMinorGroupsPage> 
                 user = "ISP AML Analyst";
                 break;
             case "admin":
-                user = "admin lastname";
+                user = "admin password";
                 break;
             default:
                 System.out.println("Action not found");

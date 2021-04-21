@@ -613,7 +613,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             waits.waitForElementToBeClickableAndClick(caseManagementLabel);
         }
         if (user.equals("admin")) {
-            user = "admin lastname";
+            user = "admin password";
         }
         String path = "//span[label[contains(text(),'Assigned To')]]"
                 + "/following-sibling::span/span[contains(text(),'" + user + "')]";
@@ -1228,7 +1228,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     public void selectUserToWhomNotificationWillBeSent(String user) {
         switch (user) {
             case "admin":
-                user = "admin lastname";
+                user = "admin password";
                 break;
             case "relationship_manager":
                 user = "ISP Relationship Manager";

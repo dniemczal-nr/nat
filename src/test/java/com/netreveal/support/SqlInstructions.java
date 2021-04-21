@@ -30,12 +30,12 @@ public class SqlInstructions extends CommonNetRevealPage<SqlInstructions> {
             + ") VALUES ( ( SELECT next_id FROM unique_keys WHERE lower(table_name) = 'alert_header' ), 'A333333' || ( "
             + "SELECT next_id FROM unique_keys WHERE lower(table_name) = 'alert_header' ), 'Money-laundering', null, "
             + "'q', 5, 7, 0, 'MANUAL', 0, 0, to_timestamp((to_char(sysdate, 'DD/MM/YYYY HH24:MI:SS')), 'DD/MM/YYYY "
-            + "HH24:MI:SS'), 0, 'admin lastname', '0', 'admin lastname', to_timestamp((to_char(sysdate, 'DD/MM/YYYY "
+            + "HH24:MI:SS'), 0, 'admin password', '0', 'admin password', to_timestamp((to_char(sysdate, 'DD/MM/YYYY "
             + "HH24:MI:SS')), 'DD/MM/YYYY HH24:MI:SS'), "
-            + "'0', 'admin lastname', to_timestamp((to_char(sysdate, 'DD/MM/YYYY HH24:MI:SS')), 'DD/MM/YYYY "
+            + "'0', 'admin password', to_timestamp((to_char(sysdate, 'DD/MM/YYYY HH24:MI:SS')), 'DD/MM/YYYY "
             + "HH24:MI:SS'), '2', 'SUSPICIOUS_ACTIVITY', 'Manual Alert', to_timestamp((to_char(sysdate, 'DD/MM/YYYY "
             + "HH24:MI:SS')), 'DD/MM/YYYY HH24:MI:SS'), '0', "
-            + "'admin lastname', '1010', '01-08685', '1006', to_timestamp((to_char(sysdate, 'DD/MM/YYYY HH24:MI:SS'))"
+            + "'admin password', '1010', '01-08685', '1006', to_timestamp((to_char(sysdate, 'DD/MM/YYYY HH24:MI:SS'))"
             + ", 'DD/MM/YYYY HH24:MI:SS'), 'S_AML_AL_001', 'Y', '1011', '1036', 'Y', "
             + "'CUST-UNIQ-000046', 'CUST-000046', 'ALYSIA RUST', 'CORP', 1010)";
 

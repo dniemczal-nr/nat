@@ -514,8 +514,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             case "aml_analyst":
                 user = "ISP AML Analyst";
                 break;
-            case "admin lastname":
-                user = "admin lastname";
+            case "admin password":
+                user = "admin password";
                 break;
             default:
                 System.out.println("Action not found");
@@ -735,7 +735,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 user = "ISP AML Analyst";
                 break;
             case "admin":
-                user = "admin lastname";
+                user = "admin password";
                 break;
             default:
                 user = "error";

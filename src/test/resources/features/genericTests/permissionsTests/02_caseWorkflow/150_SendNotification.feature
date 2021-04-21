@@ -21,9 +21,9 @@ Feature: Permissions - 150 - Case - Send Notification
 
     Examples:
       | user               | massActionUser |
-	  | groupsupervisor    | System User    |
-	  | superuser          | System User    |
-	  | ccinvestigator     | System User    |
-	  | cddwlminvestigator | System User    |
-	  | investigator       | System User    |
-	  | supervisor         | System User    |
+      | groupsupervisor    | admin password |
+      | superuser          | admin password |
+      | ccinvestigator     | admin password |
+      | cddwlminvestigator | admin password |
+      | investigator       | admin password |
+      | supervisor         | admin password |

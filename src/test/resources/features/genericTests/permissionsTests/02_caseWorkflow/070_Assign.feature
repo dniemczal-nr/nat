@@ -20,10 +20,10 @@ Feature:  Permissions - 070 - Case - Assign (Single Action)
     Then I assert that Case status is assigned to "<actionUser>" on Case Details Page
 
     Examples:
-      | user               | actionUser  |
-      | groupsupervisor    | System User |
-      | superuser          | System User |
-      | ccinvestigator     | System User |
-      | cddwlminvestigator | System User |
-      | investigator       | System User |
-      | supervisor         | System User |
+      | user               | actionUser     |
+      | groupsupervisor    | admin password |
+      | superuser          | admin password |
+      | ccinvestigator     | admin password |
+      | cddwlminvestigator | admin password |
+      | investigator       | admin password |
+      | supervisor         | admin password |

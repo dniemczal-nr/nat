@@ -327,7 +327,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
 
     public boolean isFirstPresentCaseAssignToUser(String user) {
         if (user.equals("admin")) {
-            user = "admin lastname";
+            user = "admin password";
         }
         String path = "//table/tbody/tr[1]/td[6][contains(text(),'" + user + "')]";
         waits.waitForElementVisibility(firstCaseRow);

@@ -34,7 +34,7 @@ Feature:  Permissions - 173 - Tasks - Create and Delegate Task
     Then I assert that Task is delegated to "<actionUser>" on Delegated Task Overdue Page
 
     Examples:
-      | user            | actionUser  |
-	  | groupsupervisor | System User |
-	  | superuser       | System User |
-	  | supervisor      | System User |
+      | user            | actionUser     |
+      | groupsupervisor | admin password |
+      | superuser       | admin password |
+      | supervisor      | admin password |

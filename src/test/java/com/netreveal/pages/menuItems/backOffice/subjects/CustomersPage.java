@@ -163,7 +163,7 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
                 user = "ISP AML Analyst";
                 break;
             case "admin":
-                user = "admin lastname";
+                user = "admin password";
                 break;
             default:
                 System.out.println("Action not found");
