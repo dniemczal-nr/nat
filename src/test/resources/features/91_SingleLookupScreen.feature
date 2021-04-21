@@ -160,6 +160,9 @@ Feature: 91 Single Lookup Screen Feature
 
   @91-5
     @Positive
+    @BasePlat
+    @NetReveal
+    @ignore
   Scenario Outline: Verify that org units that have org unit code longer than 2 characters won't result in an error/warning during creating an alert via Single Lookup
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -215,7 +218,10 @@ Feature: 91 Single Lookup Screen Feature
       | SWIFT_MX_CPL | organisation:Shared,direction:I                                             |
 
   @91-6
+    @BasePlat
+    @NetReveal
     @Positive
+    @ignore
   Scenario Outline: Verify that org units that have org unit code equal to 2 characters won't result in an error/warning during creating an alert via Single Lookup
     When I log into NetReveal as "admin"
     And I am on Main Menu
