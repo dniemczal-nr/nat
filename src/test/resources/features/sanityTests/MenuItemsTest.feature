@@ -152,8 +152,8 @@ Feature: NetReveal Menu Items test for Admin
       | Workflow Configurator->Consistency Checking Tools                         | Consistency Checking Tools                      |
 
       | Watchlist Manager->Lists->DowJones PFA                                    | Standard List Manager                           |
-      | Watchlist Manager->Lists->Global Lists                                    | Worldcheck List Manager
-      | Watchlist Manager->Lists->Local Lists                                     | Dow Jones List Manager
+      | Watchlist Manager->Lists->Global Lists                                    | Worldcheck List Manager                         |
+      | Watchlist Manager->Lists->Local Lists                                     | Dow Jones List Manager                          |
 #      | Watchlist Manager->Lists->Standard Lists                                  | Standard List Manager   |
 #      | Watchlist Manager->Lists->Worldcheck                                      | Worldcheck List Manager |
 #      | Watchlist Manager->Lists->Factiva                                         | Dow Jones List Manager  |
