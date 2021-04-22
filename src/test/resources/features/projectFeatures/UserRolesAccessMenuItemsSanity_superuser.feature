@@ -94,7 +94,7 @@ Feature: NetReveal User Roles Access test - superuser
       | Administration->System->Licencing                                         | visible |
       | Administration->Config Management->Menu Editor                            | visible |
       | Administration->Config Management->Import Configuration                   | visible |
-      | Administration->Config Management->Eksport Configuration                  | visible |
+      | Administration->Config Management->Export Configuration                   | visible |
       | Administration->Operations->Lock Manager                                  | visible |
       | Administration->Operations->System Metrics                                | visible |
       | Administration->Operations->Server States                                 | visible |
