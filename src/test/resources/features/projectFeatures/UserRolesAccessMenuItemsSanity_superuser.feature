@@ -132,11 +132,34 @@ Feature: NetReveal User Roles Access test - superuser
       | Workflow Configurator->Merge Workflows                                    | visible |
       | Workflow Configurator->Reload Workflows                                   | visible |
       | Workflow Configurator->Consistency Checking Tools                         | visible |
+      | Scenario Manager - CDD->Risk Model Administration->Risk Model Manager CDD | visible |
+      | Scenario Manager - CDD->Risk Model Administration->Import Risk Model      | visible |
+      | Scenario Manager - CDD->Risk Model Administration->Export Risk Model      | visible |
+      | Scenario Manager - CDD->Scenario Manager                                  | visible |
+      | Scenario Manager - CDD->Shared List Management                            | visible |
+      | Scenario Manager - CDD->Refresh                                           | visible |
+      | Scenario Manager - CDD->Rescore All                                       | visible |
+      | Services Manager->Services Configuration                                  | visible |
+      | Services Manager->Import Configuration                                    | visible |
+      | Services Manager->Export Configuration                                    | visible |
+      | Services Manager->Reload Configuration                                    | visible |
+      | Services Manager->Send Test Message                                       | visible |
+      | Services Manager->Send Kafka Message                                      | visible |
+      | Services Manager->Error Log                                               | visible |
+      | Services Manager->Operations->Monitoring Configuration                    | visible |
+      | Services Manager->Operations->Monitoring                                  | visible |
+      | Services Manager->Acquisition Progress                                    | visible |
+      | Command And Control->Configuration                                        | visible |
+      | Command And Control->Export Configuration                                 | visible |
+      | Command And Control->Import Configuration                                 | visible |
+      | Command And Control->Reload Configuration                                 | visible |
+      | Command And Control->Report Builder                                       | visible |
+      | Command And Control->Metric Jobs                                          | visible |
       | Watchlist Manager->Lists->DowJones PFA                                    | visible |
       | Watchlist Manager->Lists->Standard Lists                                  | visible |
       | Watchlist Manager->Lists->Worldcheck                                      | visible |
       | Watchlist Manager->Lists->Accuity                                         | visible |
-#      | Watchlist Manager->Administration->Model Repository                       | visible |
+      | Watchlist Manager->Administration->Model Repository                       | visible |
       | Watchlist Manager->Administration->Data Source Manager                    | visible |
       | Watchlist Manager->Administration->Data Source Checks                     | visible |
       | Watchlist Manager->Administration->Data Labels                            | visible |
@@ -165,27 +188,4 @@ Feature: NetReveal User Roles Access test - superuser
       | Watchlist Manager->Match Exclusion->Match Exclusion Rule Checker          | visible |
       | Watchlist Manager->Ad hoc Lookup                                          | visible |
       | Watchlist Manager->Email Admin Table                                      | visible |
-      | Scenario Manager - CDD->Risk Model Administration->Risk Model Manager CDD | visible |
-      | Scenario Manager - CDD->Risk Model Administration->Import Risk Model      | visible |
-      | Scenario Manager - CDD->Risk Model Administration->Export Risk Model      | visible |
-      | Scenario Manager - CDD->Scenario Manager                                  | visible |
-      | Scenario Manager - CDD->Shared List Management                            | visible |
-      | Scenario Manager - CDD->Refresh                                           | visible |
-      | Scenario Manager - CDD->Rescore All                                       | visible |
-      | Services Manager->Services Configuration                                  | visible |
-      | Services Manager->Import Configuration                                    | visible |
-      | Services Manager->Export Configuration                                    | visible |
-      | Services Manager->Reload Configuration                                    | visible |
-      | Services Manager->Send Test Message                                       | visible |
-      | Services Manager->Send Kafka Message                                      | visible |
-      | Services Manager->Error Log                                               | visible |
-      | Services Manager->Operations->Monitoring Configuration                    | visible |
-      | Services Manager->Operations->Monitoring                                  | visible |
-      | Services Manager->Acquisition Progress                                    | visible |
-      | Command And Control->Configuration                                        | visible |
-      | Command And Control->Export Configuration                                 | visible |
-      | Command And Control->Import Configuration                                 | visible |
-      | Command And Control->Reload Configuration                                 | visible |
-      | Command And Control->Report Builder                                       | visible |
-      | Command And Control->Metric Jobs                                          | visible |
     And I log out
