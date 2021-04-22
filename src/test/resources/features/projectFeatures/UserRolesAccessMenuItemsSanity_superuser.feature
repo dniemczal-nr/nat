@@ -7,6 +7,7 @@
 @P1
 @MenuItemsAccess
 @UserRolesAccess
+@Superuser
 
 Feature: NetReveal User Roles Access test - superuser
 
