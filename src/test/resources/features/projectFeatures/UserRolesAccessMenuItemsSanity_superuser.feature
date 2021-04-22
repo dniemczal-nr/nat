@@ -116,7 +116,7 @@ Feature: NetReveal User Roles Access test - superuser
       | Application Builder->Import Application                                   | visible |
       | Application Builder->Application Parameters                               | visible |
       | Application Builder->Reload Applications                                  | visible |
-      | Application Builder->Search->Recently Chnaged                             | visible |
+      | Application Builder->Search->Recently Changed                             | visible |
       | Application Builder->Search->General Search                               | visible |
       | Application Builder->Set Up->Config Objects                               | visible |
       | Application Builder->Set Up->Config Params                                | visible |
