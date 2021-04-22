@@ -160,21 +160,21 @@ Feature: NetReveal User Roles Access test - superuser
       | Watchlist Manager->Lists->Worldcheck                                      | visible |
       | Watchlist Manager->Lists->Accuity                                         | visible |
 #      | Watchlist Manager->Administration->Model Repository                       | visible |
-      | Watchlist Manager->Administration->Data Source Manager                    | visible |
-      | Watchlist Manager->Administration->Data Source Checks                     | visible |
-      | Watchlist Manager->Administration->Data Labels                            | visible |
-      | Watchlist Manager->Administration->Export WLM config                      | visible |
-      | Watchlist Manager->Administration->Import WLM config                      | visible |
-      | Watchlist Manager->Administration->Check Reason Manager                   | visible |
-      | Watchlist Manager->Administration->Text Normalization Rule Sets           | visible |
-      | Watchlist Manager->Administration->Text Normalization Data Source Rules   | visible |
-      | Watchlist Manager->Administration->Text Normalization Watch List Rules    | visible |
-      | Watchlist Manager->Administration->Text Normalization Test                | visible |
-      | Watchlist Manager->Administration->Normalization Manager                  | visible |
-      | Watchlist Manager->Administration->WLM List Metrics                       | visible |
-      | Watchlist Manager->Administration->WLM Indexes Metrics                    | visible |
-      | Watchlist Manager->Administration->View Coverage Report                   | visible |
-      | Watchlist Manager->Administration->ReCalculate BO Screening Flag          | visible |
+#      | Watchlist Manager->Administration->Data Source Manager                    | visible |
+#      | Watchlist Manager->Administration->Data Source Checks                     | visible |
+#      | Watchlist Manager->Administration->Data Labels                            | visible |
+#      | Watchlist Manager->Administration->Export WLM config                      | visible |
+#      | Watchlist Manager->Administration->Import WLM config                      | visible |
+#      | Watchlist Manager->Administration->Check Reason Manager                   | visible |
+#      | Watchlist Manager->Administration->Text Normalization Rule Sets           | visible |
+#      | Watchlist Manager->Administration->Text Normalization Data Source Rules   | visible |
+#      | Watchlist Manager->Administration->Text Normalization Watch List Rules    | visible |
+#      | Watchlist Manager->Administration->Text Normalization Test                | visible |
+#      | Watchlist Manager->Administration->Normalization Manager                  | visible |
+#      | Watchlist Manager->Administration->WLM List Metrics                       | visible |
+#      | Watchlist Manager->Administration->WLM Indexes Metrics                    | visible |
+#      | Watchlist Manager->Administration->View Coverage Report                   | visible |
+#      | Watchlist Manager->Administration->ReCalculate BO Screening Flag          | visible |
       | Watchlist Manager->Business Areas->Business Area Listing                  | visible |
       | Watchlist Manager->Business Areas->Create Business Area                   | visible |
       | Watchlist Manager->Processing->Batch Processing                           | visible |
