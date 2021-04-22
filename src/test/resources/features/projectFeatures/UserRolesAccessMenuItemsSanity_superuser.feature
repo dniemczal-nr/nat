@@ -132,9 +132,9 @@ Feature: NetReveal User Roles Access test - superuser
       | Workflow Configurator->Merge Workflows                                    | visible |
       | Workflow Configurator->Reload Workflows                                   | visible |
       | Workflow Configurator->Consistency Checking Tools                         | visible |
-      | Scenario Manager - CDD->Risk Model Administration->Risk Model Manager CDD | visible |
-      | Scenario Manager - CDD->Risk Model Administration->Import Risk Model      | visible |
-      | Scenario Manager - CDD->Risk Model Administration->Export Risk Model      | visible |
+#      | Scenario Manager - CDD->Risk Model Administration->Risk Model Manager CDD | visible |
+#      | Scenario Manager - CDD->Risk Model Administration->Import Risk Model      | visible |
+#      | Scenario Manager - CDD->Risk Model Administration->Export Risk Model      | visible |
       | Scenario Manager - CDD->Scenario Manager                                  | visible |
       | Scenario Manager - CDD->Shared List Management                            | visible |
       | Scenario Manager - CDD->Refresh                                           | visible |
