@@ -159,7 +159,7 @@ Feature: NetReveal User Roles Access test - superuser
       | Watchlist Manager->Lists->Standard Lists                                  | visible |
       | Watchlist Manager->Lists->Worldcheck                                      | visible |
       | Watchlist Manager->Lists->Accuity                                         | visible |
-      | Watchlist Manager->Administration->Model Repository                       | visible |
+#      | Watchlist Manager->Administration->Model Repository                       | visible |
       | Watchlist Manager->Administration->Data Source Manager                    | visible |
       | Watchlist Manager->Administration->Data Source Checks                     | visible |
       | Watchlist Manager->Administration->Data Labels                            | visible |
