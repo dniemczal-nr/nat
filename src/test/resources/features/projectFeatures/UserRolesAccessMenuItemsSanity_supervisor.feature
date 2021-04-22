@@ -52,4 +52,3 @@ Feature: NetReveal User Roles Access test - supervisor
 	  | Dashboards->Transaction Filtering MIS Alerts | visible |
 	  | Dashboards->Sanction & PEP MIS Alerts        | visible |
 	  | Watchlist Manager->Ad hoc Lookup             | visible |
-    And I log out

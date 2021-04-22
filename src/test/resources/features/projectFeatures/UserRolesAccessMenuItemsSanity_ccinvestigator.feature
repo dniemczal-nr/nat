@@ -44,4 +44,3 @@ Feature: NetReveal User Roles Access test - ccinvestigator
 	  | Back Office->Subjects->Counterparties        | visible |
 	  | Back Office->Accounts                        | visible |
 	  | Back Office->Transactions                    | visible |
-    And I log out
