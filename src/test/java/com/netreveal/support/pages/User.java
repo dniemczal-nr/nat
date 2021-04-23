@@ -147,6 +147,7 @@ public class User {
                 queues.add("AXA GC WLM Alert Analyst L1 Italy");
                 queues.add("AXA GC WLM Alert Analyst L1 Indonesia");
                 queues.add("AXA GC WLM Alert Analyst L1 France (excl. CLP)");
+                queues.add("AXA GC WLM Alert Analyst L1 Switzerland");
                 break;
             case "test_coe_analyst2_AT":
                 queues.add("AXA GC WLM Alert Analyst L1 Indonesia");
@@ -157,6 +158,7 @@ public class User {
                 queues.add("AXA GC WLM Investigator L2 Italy");
                 queues.add("AXA GC WLM Investigator L2 Indonesia");
                 queues.add("AXA GC WLM Investigator L2 France (excl. CLP)");
+                queues.add("AXA GC WLM Investigator L2 Switzerland");
                 break;
             case "test_coe_investigator2_AT":
                 queues.add("AXA GC WLM Investigator L2 Indonesia");
@@ -170,26 +172,29 @@ public class User {
                 queues.add("AXA GC ODD Investigators Indonesia");
                 queues.add("AXA GC ODD Investigators Italy");
                 queues.add("AXA GC ODD Investigators Spain");
+                queues.add("AXA GC ODD Investigators Switzerland");
                 break;
             case "test_cdd_investigator_odd_queues_AT":
                 queues.add("AXA GC ODD Investigators France");
                 queues.add("AXA GC ODD Investigators Indonesia");
                 queues.add("AXA GC ODD Investigators Italy");
                 queues.add("AXA GC ODD Investigators Spain");
+                queues.add("AXA GC ODD Investigators Switzerland");
                 break;
             case "test_cdd_investigator_cdd_queues_AT":
                 queues.add("AXA GC CDD Investigators France");
                 queues.add("AXA GC CDD Investigators Indonesia");
                 queues.add("AXA GC CDD Investigators Italy");
                 queues.add("AXA GC CDD Investigators Spain");
+                queues.add("AXA GC CDD Investigators Switzerland");
                 break;
             case "test_aml_alert_analyst_AT":
-                queues.add("CoE AMM Alert Analyst AXA Group");
-                queues.add("AXA GC AML INSURANCE Supervisor Group");
-                queues.add("CoE AMM Alert Analyst Spain");
-                queues.add("CoE AMM Alert Analyst Italy");
-                queues.add("CoE AMM Alert Analyst Indonesia");
-                queues.add("CoE AMM Alert Analyst France");
+                queues.add("AXA GC  CoE AMM Alert Analyst AXA Group");
+                queues.add("AXA GC  CoE AMM Alert Analyst Spain");
+                queues.add("AXA GC  CoE AMM Alert Analyst Italy");
+                queues.add("AXA GC  CoE AMM Alert Analyst Indonesia");
+                queues.add("AXA GC  CoE AMM Alert Analyst France");
+                queues.add("AXA GC  CoE AMM Alert Analyst Switzerland");
                 break;
             default:
                 System.out.println("Invalid username or user is not supposed to have assigned queues.");
