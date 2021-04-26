@@ -21,10 +21,12 @@ Feature: 131 AML Alert Network Screen
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Generic"
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value      |
       | Created Between (From) | 01/01/2018 |
       | Type/Sub-Type          | AML        |
+      | Active/Inactive        | Active     |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I click button with label: "Network"
     Then I assert that screen ID of the page contains: "EIM__Alert_KeyLines"

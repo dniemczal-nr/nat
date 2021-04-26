@@ -1,10 +1,65 @@
 package com.netreveal.pages.alertDetailsPages;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
 
 public class AmlAlertContentPage extends CommonNetRevealPage<AmlAlertContentPage> {
 
+    @FindBy(xpath = "//a[contains(@id,'AttachFile')]//img")
+    private WebElement attachFileButton;
+
+    @FindBy(xpath = "//a[contains(@id,'AddNote')]//img")
+    private WebElement addNoteButton;
+
+    @FindBy(xpath = "//a[contains(@id,'email')]//img")
+    private WebElement sendEmailButtonInEmailTab;
+
+    @FindBy(xpath = "//a[contains(@id,'Email')]//img")
+    private WebElement sendEmailButtonInCommentaryTab;
+
+    @FindBy(xpath = "//a[contains(@id,'Notification')]//img")
+    private WebElement sendNotificationButton;
+
+    @FindBy(xpath = "//span[contains(@id,'Send')]")
+    private WebElement sendButton;
+
+    @FindBy(xpath = "//span[contains(@class,'close')]")
+    private WebElement closeButton;
+
     public static AmlAlertContentPage initAmlAlertContentPage() {
         return new AmlAlertContentPage().get();
+    }
+
+    public boolean isActionButtonPresent(String element) {
+        switch (element) {
+            case "Attach File":
+                return utils.isElementPresent(attachFileButton);
+            case "Add a note to Alert":
+                return utils.isElementPresent(addNoteButton);
+            case "Send Notification":
+                return utils.isElementPresent(sendNotificationButton);
+            case "Send Email":
+                return utils.isElementPresent(sendEmailButtonInCommentaryTab);
+            case "Send":
+                return utils.isElementPresent(sendButton);
+            default:
+                System.out.println("Invalid element name");
+                throw new IllegalArgumentException();
+        }
+    }
+
+    public void clickOnActionButton(String actionName) {
+        switch (actionName) {
+            case "Send email":
+                waits.waitForElementToBeClickableAndClick(sendEmailButtonInEmailTab);
+                break;
+            case "Close":
+                waits.waitForElementToBeClickableAndClick(closeButton);
+                break;
+            default:
+                System.out.println("Invalid action name");
+                throw new IllegalArgumentException();
+        }
     }
 }
