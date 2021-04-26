@@ -22,7 +22,7 @@ Feature: Permissions - 062 - Alert - Make Main Employee
       | Type/Sub-Type | AML    |
       | Alert Source  | MANUAL |
     And I select the first not locked alert on All Alerts Page
-    And I am getting Alert ID from main content on Alert Details Page
+    And I get Alert ID from main content on Alert Details Page
     And I navigate to "Subjects" tab on Alert Details Page
     And I navigate to "Employees" Tab in Subjects Tab on Alert Details Page
     And I link Employee if there is less than two Employee linked in Entities Tab on Alert Details Page

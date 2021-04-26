@@ -11,7 +11,7 @@
 @GEN_153_UnlinkCase_D2
 @ignore
 
-Feature: Permissions - 153 - Case - Unink Case
+Feature: Permissions - 153 - Case - Unlink Case
 
   Background:
     Given I open NetReveal Environment

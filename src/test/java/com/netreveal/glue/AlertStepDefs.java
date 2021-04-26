@@ -112,12 +112,19 @@ public class AlertStepDefs {
     public void iAmUpdatingDescriptionAreaWithTextOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.fillDescriptionField();
+        alertDetailsManualPage.clickUpdateButton();
     }
 
-    @Then("^I assert that description area contains text entered during the edition on Alert Details Page$")
-    public void iAssertThatDescriptionAreaContainsTextEnteredDuringTheEditionOnAlertDetailsPage() {
+    @Then("^I assert that description field contains data entered during edition on Alert Details Page$")
+    public void iAssertThatDescriptionFieldContainsDataEnteredDuringEditionOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isTextEnteredDuringEditionPresent()).isTrue();
+    }
+
+    @Then("I assert that {string} field contains data entered during edition on Alert Details Page")
+    public void iAssertThatFieldContainsDataEnteredDuringEditionOnAlertDetailsPage(String fieldName) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isDataEnteredDuringEditionPresent(fieldName)).isTrue();
     }
 
     @Then("^I assert that I can not Update Alert on Alert Details Page$")
@@ -228,5 +235,31 @@ public class AlertStepDefs {
     public void iDeleteRememberedTaskUsingTrashIconOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.deleteRememberedTaskUsingTrashIcon();
+    }
+
+    @When("I edit Alert {string} field on Alert Details Page")
+    public void iEditAlertFieldOnAlertDetailsPage(String fieldName) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.editAlertField(fieldName);
+        alertDetailsManualPage.clickSave();
+    }
+
+    @When("I assign first not locked Alert to me \\(using hyperlink) on Alert Details Page")
+    public void iAssignFirstNotLockedAlertToMeUsingHyperlinkOnAlertDetailsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.assignFirstNotLockedAlertToMeUsingHyperlink();
+    }
+
+    @Then("I assert that Alert is assigned to user {string} on Alert Details Page")
+    public void iAssertThatAlertIsAssignedToUserOnAlertDetailsPage(String user) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isCorrectAssignmentPresent(user)).isTrue();
+    }
+
+    @When("I make sure that information about assignment is visible on Alert Details Page")
+    public void iMakeSureThatInformationAboutAssignmentIsVisibleOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.makeSureThatAlertDetailsAreDisplayed();
+        alertDetailsManualPage.makeSureThatPeopleAndDatesSectionIsOpen();
     }
 }

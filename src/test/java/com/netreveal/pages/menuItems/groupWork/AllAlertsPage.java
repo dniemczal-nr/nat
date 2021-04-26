@@ -36,6 +36,12 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//select[contains(@id,'SOURCE_SYSTEM')]")
     private WebElement alertSourceDropDown;
 
+    @FindBy(xpath = "//select[contains(@id,'ACTIVE_FLAG')]")
+    private WebElement activeInactiveDropDown;
+
+    @FindBy(xpath = "//select[contains(@id,'STATUS_ID')]")
+    private WebElement statusDropDown;
+
     @FindBy(xpath = "//select[contains(@id,'ORGUNIT_ID')]")
     private WebElement organizationUnitDropDown;
 
@@ -178,6 +184,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//div[contains(@class,'warning')][contains(text(),'has been locked')]")
     private WebElement lockWarning;
 
+    @FindBy(xpath = "//div[contains(@id,'AlertListAlertMayRelatedCases')]")
+    private WebElement myRelatedCasesList;
+
     public void clickSearch() {
         if (utils.isElementPresent(searchButton)) {
             searchButton.click();
@@ -228,6 +237,14 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         waits.waitForElementVisibility(assignedToField);
                         assignedToField.clear();
                         assignedToField.sendKeys(allAlerts.getAssignedTo());
+                        break;
+                    case "Active/Inactive":
+                        waits.waitForElementVisibility(activeInactiveDropDown);
+                        selectElementByVisibleText(activeInactiveDropDown, allAlerts.getAlertActiveInactiveStatus());
+                        break;
+                    case "Status":
+                        waits.waitForElementVisibility(statusDropDown);
+                        selectElementByVisibleText(statusDropDown, allAlerts.getAlertStatus());
                         break;
                     default:
                         break;
@@ -668,5 +685,35 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public boolean isLabelPresent(String label) {
         String path = "//div[contains(@class,'success')][contains(text(),'" + label + "')]";
         return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void assignFirstNotLockedAlertToMeUsingHyperlink() {
+        boolean found = false;
+        while (!found) {
+            for (int i = 1; i < 21; i++) {
+                String firstNotLockedAlertPath = "//table[contains(@id,'AlertsSearchResults')]/tbody/tr[" + i + "]"
+                        + "/td[contains(@class,'ROW_LOCK')][not(.//img)]";
+                String firstNotLockedAssignToMePath = "//table[contains(@id,'AlertsSearchResults')]/tbody/tr[" + i + "]"
+                        + "//a[contains(text(),'Assign to me')]";
+                waits.waitForElementToBeClickable(firstAlert);
+                if (!utils.isElementPresent(By.xpath(firstNotLockedAlertPath)) && i == 20) {
+                    waits.waitForElementToBeClickableAndClick(nextResultPage);
+                } else if (utils.isElementPresent(By.xpath(firstNotLockedAlertPath))
+                        && utils.isElementPresent(By.xpath(firstNotLockedAssignToMePath))) {
+                    getAlertId(i);
+                    waits.waitForElementToBeClickableAndClick(By.xpath(firstNotLockedAssignToMePath));
+                    found = true;
+                    break;
+                }
+            }
+        }
+    }
+
+    private String getAlertId(int i) {
+        Thread currentThread = Thread.currentThread();
+        String alertId = driver.findElement(By.xpath("//table/tbody/tr["
+                + i + "]//td[contains(@class,'ALERT_IDENTIFIER')]/a")).getText();
+        scenarioDataContainer.putValue("alertId" + currentThread.getId(), alertId);
+        return alertId;
     }
 }

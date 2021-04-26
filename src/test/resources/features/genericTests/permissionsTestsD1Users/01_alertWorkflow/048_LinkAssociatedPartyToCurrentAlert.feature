@@ -25,7 +25,7 @@ Feature: Permissions - 048 - Alert - Link Associated Party To Current Alert
     And I select the first not locked Associated Party on Associated Parties Page
     And I get Associated Party Name on Associated Party Details Page
     And I link Associated Party to current Alert on Associated Party Details Page
-    And I am getting Alert ID from main content on Alert Details Page
+    And I get Alert ID from main content on Alert Details Page
     And I navigate to "Subjects" tab on Alert Details Page
     And I navigate to "Other Associated Parties" Tab in Subjects Tab on Alert Details Page
     And I wait for end of the processing

@@ -27,7 +27,7 @@ Feature: Alert - Automation Cron Process - Workflow 24
     And I select key action type: "Close as Non Suspicious"
     And I enter the comment on Action Comment Section and choosing checkbox "Stay on this alert" on Alert Details Page
     Then I assert that Alert status is "Closed Non Suspicious"
-    And I am getting Alert ID from main content on Alert Details Page
+    And I get Alert ID from main content on Alert Details Page
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am clearing search criteria on All Alerts Page

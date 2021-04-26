@@ -24,7 +24,7 @@ Feature:  Permissions - 116 - Case - Link Employee(s) to Current Case
       | Description       | BEST                        |
       | Organization Unit | ISP-Head Office             |
       | Score             | 55                          |
-    And I am getting Alert ID from main content on Alert Details Page
+    And I get Alert ID from main content on Alert Details Page
     And I navigate to "Subjects" tab on Alert Details Page
     And I navigate to "Employees" Tab in Subjects Tab on Alert Details Page
     And I link Employee with Org Unit "ISP-Head Office" to Alert in Employee Section on Alert Details Page

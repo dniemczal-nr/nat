@@ -1,11 +1,11 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_217_RemoveDocument_D2" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
 
 @NetRevealGenericPermissions
-@NetRevealGenericPermissionsAssociatedParty
-@NetRevealGenericPermissionsOther
+#@NetRevealGenericPermissionsAssociatedParty
+#@NetRevealGenericPermissionsOther
 @GEN_217_RemoveDocument
-@NetRevealGenericPermissionsAssociatedParty_D2
-@NetRevealGenericPermissionsOther_D2
+#@NetRevealGenericPermissionsAssociatedParty_D2
+#@NetRevealGenericPermissionsOther_D2
 @GEN_217_RemoveDocument_D2
 @ignore
 

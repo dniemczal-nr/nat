@@ -23,7 +23,7 @@ Feature: Change Case Status - Automation Cron Process - Workflow 14
     And I select the first not locked Case on All Cases Page
     And I click key action type: "Store as Not Suspicious" on Case Details Page
     And I enter the comment on Action Comment Section on Case Details Page
-    And I am getting Case ID from main content on Case Details Page
+    And I get Case ID from main content on Case Details Page
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am searching for all Cases in status "Case QA" without open Supplementary Attributes Section on All Cases Page
