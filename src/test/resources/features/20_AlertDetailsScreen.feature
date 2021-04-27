@@ -1091,7 +1091,7 @@ Feature: 20 Alert Details Screen
       | Type/Sub-Type          | AML        |
       | Active/Inactive        | Active     |
       | Alert Source           | MANUAL     |
-    And I open the first not locked alert from the search results list on All Alerts screen
+    And I open first alert from search results list on All Alerts screen
     Then I assert that the following values are present in the Organization Unit dropdown on the Manual Alert Details screen:
       | Nordea Bank Denmark                |
       | Nordea Bank Denmark - Employee     |

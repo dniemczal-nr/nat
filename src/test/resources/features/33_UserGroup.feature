@@ -142,6 +142,26 @@ Feature: 33 User Group
       | MLRO - Nordea Bank SG |
       | AML Supervisors Group |
 
+  @33-5
+  @ignore
+  @P3
+  @Functional
+  @Positive
+  @Administration
+  @Authentication
+  @GroupDisabled
+  Scenario Outline: 33-5 Verify that the "<Group>" group is disabled in the Groups table on the Groups screen
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Administration->Authentication->Groups"
+    Then I assert that the following groups are present in the Groups table on Group screen:
+      | <Group> |
+    When I select a group with name: "<Group>" on the Groups screen
+    Then I assert that the title of the page contains: "Group Details"
+    And I assert that button with label "Enable" is present on Common NetReveal screen
+    And I am on Main Menu
+    And I log out
+
   @EBE000320-3899
     Examples:
       | Group                                |
