@@ -6164,12 +6164,6 @@ public class StepDefs {
         amlAlertSubjectsPage.clickOnActionButton(actionName);
     }
 
-    @When("^I click on the Cancel button in the New Associated Party pop-up window on the AML Alert Subjects screen$")
-    public void iClickOnTheCancelButtonInTheNewAssociatedPartyPopUpWindowOnTheAmlAlertSubjectsScreen() {
-        amlAlertSubjectsPage = AmlAlertSubjectsPage.initAmlAlertSubjectsPage();
-        amlAlertSubjectsPage.clickOnActionButton("Cancel [New Associated Party pop-up window]");
-    }
-
     @Then("^I assert that I cannot see the \"(.*)\" action button on the AML Alert Entities screen$")
     public void iAssertThatICannotSeeTheActionButtonOnTheAmlAlertEntitiesScreen(String actionName) {
         amlAlertEntitiesPage = AmlAlertEntitiesPage.initAmlAlertEntitiesPage();
@@ -6204,5 +6198,61 @@ public class StepDefs {
     public void iClickOnTheActionButtonOnTheAmlAlertContentScreen(String actionName) {
         amlAlertContentPage = AmlAlertContentPage.initAmlAlertContentPage();
         amlAlertContentPage.clickOnActionButton(actionName);
+    }
+
+    @Then("^I assert that I cannot see the \"(.*)\" action button on the AML Case Tasks screen$")
+    public void iAssertThatICannotSeeTheActionButtonOnTheAmlCaseTasksScreen(String actionName) {
+        amlCaseTasksPage = AmlCaseTasksPage.initAmlCaseTasksPage();
+        assertThat(amlCaseTasksPage.isActionButtonPresent(actionName)).isFalse();
+    }
+
+    @Then("^I assert that I cannot see the \"(.*)\" action button on the AML Case Content screen$")
+    public void iAssertThatICannotSeeTheActionButtonOnTheAmlCaseContentScreen(String actionName) {
+        amlCaseContentPage = AmlCaseContentPage.initAmlCaseContentPage();
+        assertThat(amlCaseContentPage.isActionButtonPresent(actionName)).isFalse();
+    }
+
+    @When("^I click on the \"(.*)\" action button on the AML Case Content screen$")
+    public void iClickOnTheActionButtonOnTheAmlCaseContentScreen(String actionName) {
+        amlCaseContentPage = AmlCaseContentPage.initAmlCaseContentPage();
+        amlCaseContentPage.clickOnActionButton(actionName);
+    }
+
+    @Then("^I assert that the Save action button is inactive on the AML Case Narrative screen$")
+    public void iAssertThatTheSaveActionButtonIsInactiveOnTheAmlCaseNarrativeScreen() {
+        amlCaseNarrativePage = AmlCaseNarrativePage.initAmlCaseNarrativePage();
+        assertThat(amlCaseNarrativePage.isSaveButtonActive()).isFalse();
+    }
+
+    @Then("^I assert that I cannot see any active workflow action button under the \"(.*)\" tab"
+            + " on the AML Case Entities screen$")
+    public void iAssertThatICannotSeeAnyActiveWorkflowActionButtonUnderTheTabOnTheAmlCaseEntitiesScreen(String tab) {
+        amlCaseEntitiesPage = AmlCaseEntitiesPage.initAmlCaseEntitiesPage();
+        assertThat(amlCaseEntitiesPage.isAnyActiveWorkflowActionButtonPresentInTab(tab)).isFalse();
+    }
+
+    @Then("^I assert that I cannot see any active workflow action button under the \"(.*)\" tab"
+            + " on the AML Case Subjects screen$")
+    public void iAssertThatICannotSeeAnyActiveWorkflowActionButtonUnderTheTabOnTheAmlCaseSubjectsScreen(String tab) {
+        amlCaseSubjectsPage = AmlCaseSubjectsPage.initAmlCaseSubjectsPage();
+        assertThat(amlCaseSubjectsPage.isAnyActiveWorkflowActionButtonPresentInTab(tab)).isFalse();
+    }
+
+    @Then("^I assert that I cannot see the \"(.*)\" action button on the AML Case Subjects screen$")
+    public void iAssertThatICannotSeeTheActionButtonOnTheAmlCaseSubjectsScreen(String actionName) {
+        amlCaseSubjectsPage = AmlCaseSubjectsPage.initAmlCaseSubjectsPage();
+        assertThat(amlCaseSubjectsPage.isActionButtonPresent(actionName)).isFalse();
+    }
+
+    @Then("^I assert that the \"(.*)\" action button is inactive on the AML Case Subjects screen$")
+    public void iAssertThatTheActionButtonIsInactiveOnTheAmlCaseSubjectsScreen(String actionName) {
+        amlCaseSubjectsPage = AmlCaseSubjectsPage.initAmlCaseSubjectsPage();
+        assertThat(amlCaseSubjectsPage.isActionButtonActive(actionName)).isFalse();
+    }
+
+    @When("^I click on the \"(.*)\" action button on the AML Case Subjects screen$")
+    public void iClickOnTheActionButtonOnTheAmlCaseSubjectsScreen(String actionName) {
+        amlCaseSubjectsPage = AmlCaseSubjectsPage.initAmlCaseSubjectsPage();
+        amlCaseSubjectsPage.clickOnActionButton(actionName);
     }
 }

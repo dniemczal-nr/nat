@@ -179,7 +179,7 @@ Feature: 128 AML Alert Subjects Screen
     And I click button with label: "Subjects"
     And I click on the "<Action>" action button on the AML Alert Subjects screen
     Then I assert that the "Submit" action button is inactive on the AML Alert Subjects screen
-    And I click on the Cancel button in the New Associated Party pop-up window on the AML Alert Subjects screen
+    And I click on the "Cancel" action button on the AML Alert Subjects screen
     And I am on Main Menu
     And I log out
 

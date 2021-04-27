@@ -31,8 +31,8 @@ public class AmlAlertContentPage extends CommonNetRevealPage<AmlAlertContentPage
         return new AmlAlertContentPage().get();
     }
 
-    public boolean isActionButtonPresent(String element) {
-        switch (element) {
+    public boolean isActionButtonPresent(String actionName) {
+        switch (actionName) {
             case "Attach File":
                 return utils.isElementPresent(attachFileButton);
             case "Add a note to Alert":
@@ -44,7 +44,7 @@ public class AmlAlertContentPage extends CommonNetRevealPage<AmlAlertContentPage
             case "Send":
                 return utils.isElementPresent(sendButton);
             default:
-                System.out.println("Invalid element name");
+                System.out.println("Invalid action name");
                 throw new IllegalArgumentException();
         }
     }

@@ -7,7 +7,7 @@ import org.openqa.selenium.support.FindBy;
 public class AmlAlertSubjectsPage extends CommonNetRevealPage<AmlAlertSubjectsPage> {
 
     @FindBy(xpath = "//a[contains(@id,'AddNote')]//img")
-    private WebElement attachNewNoteNoteButton;
+    private WebElement attachNewNoteButton;
 
     @FindBy(xpath = "//a[contains(@id,'NewCase')]/span/img")
     private WebElement createCaseButton;
@@ -70,12 +70,12 @@ public class AmlAlertSubjectsPage extends CommonNetRevealPage<AmlAlertSubjectsPa
         return new AmlAlertSubjectsPage().get();
     }
 
-    public boolean isActionButtonPresent(String element) {
-        switch (element) {
+    public boolean isActionButtonPresent(String actionName) {
+        switch (actionName) {
             case "Attach new Note to selected customer(s)":
             case "Attach new Note to selected employee(s)":
             case "Attach new Note to selected Associated Parties":
-                return utils.isElementPresent(attachNewNoteNoteButton);
+                return utils.isElementPresent(attachNewNoteButton);
             case "Create case on selected customer(s)":
             case "Create case on selected employee(s)":
                 return utils.isElementPresent(createCaseButton);
@@ -103,7 +103,7 @@ public class AmlAlertSubjectsPage extends CommonNetRevealPage<AmlAlertSubjectsPa
             case "Create Associated Party":
                 return utils.isElementPresent(createAssociatedPartyButton);
             default:
-                System.out.println("Invalid element name");
+                System.out.println("Invalid action name");
                 throw new IllegalArgumentException();
         }
     }
@@ -137,7 +137,7 @@ public class AmlAlertSubjectsPage extends CommonNetRevealPage<AmlAlertSubjectsPa
                 waits.waitForElementToBeClickableAndClick(addAssociatedPartyArrowButton);
                 waits.waitForElementToBeClickableAndClick(addCorporateAssociatedPartyButton);
                 break;
-            case "Cancel [New Associated Party pop-up window]":
+            case "Cancel":
                 waits.waitForElementToBeClickableAndClick(cancelButtonInNewAssociatedPartyPopupWindow);
                 break;
             default:

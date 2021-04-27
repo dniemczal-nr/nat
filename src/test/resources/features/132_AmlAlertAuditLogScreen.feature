@@ -38,3 +38,34 @@ Feature: 132 AML Alert Audit Log Screen
     Examples:
       | User                            |
       | AML Read-Only Nordea Bank group |
+
+  @132-2
+    @ignore
+    @Functional
+    @Positive
+    @BasePlat
+    @Permissions
+  Scenario Outline: 132-2 Verify that the "<User>" user can perform a search on the AML Alert Audit Log screen
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Generic"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field    | value      |
+      | Alert ID | <Alert ID> |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I click button with label: "Audit"
+    And I provide and submit a search criteria on EIM Audit Log Search screen:
+      | field        | value |
+      | Performed By | %     |
+    Then I assert that audit log contains following data on Eim Audit Log Search screen:
+      | Action   | Comment   | Performed By   |
+      | <Action> | <Comment> | <Performed By> |
+    And I am on Main Menu
+    And I log out
+
+    @P3
+    @EBE000320-3737
+    Examples:
+      | User                            | Alert ID    | Action       | Comment        | Performed By   |
+      | AML Read-Only Nordea Bank group | A2104026927 | Create Alert | Creating Alert | admin lastname |

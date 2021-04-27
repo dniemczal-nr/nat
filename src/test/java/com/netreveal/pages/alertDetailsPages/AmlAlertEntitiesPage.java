@@ -77,8 +77,8 @@ public class AmlAlertEntitiesPage extends CommonNetRevealPage<AmlAlertEntitiesPa
         return new AmlAlertEntitiesPage().get();
     }
 
-    public boolean isActionButtonPresent(String element) {
-        switch (element) {
+    public boolean isActionButtonPresent(String actionName) {
+        switch (actionName) {
             case "Add Note":
                 return utils.isElementPresent(addNoteButton);
             case "Send notification":
@@ -133,7 +133,7 @@ public class AmlAlertEntitiesPage extends CommonNetRevealPage<AmlAlertEntitiesPa
             case "Save":
                 return utils.isElementPresent(saveButtonInAddNotePopupWindow);
             default:
-                System.out.println("Invalid element name");
+                System.out.println("Invalid action name");
                 throw new IllegalArgumentException();
         }
     }
