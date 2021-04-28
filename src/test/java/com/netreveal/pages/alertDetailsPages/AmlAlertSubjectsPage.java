@@ -1,6 +1,7 @@
 package com.netreveal.pages.alertDetailsPages;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
@@ -66,6 +67,9 @@ public class AmlAlertSubjectsPage extends CommonNetRevealPage<AmlAlertSubjectsPa
     @FindBy(xpath = "//a[@id='cancel']")
     private WebElement cancelButtonInNewAssociatedPartyPopupWindow;
 
+    @FindBy(xpath = "//img[contains(@id,'Unlink')]")
+    private WebElement unlinkButton;
+
     public static AmlAlertSubjectsPage initAmlAlertSubjectsPage() {
         return new AmlAlertSubjectsPage().get();
     }
@@ -118,6 +122,8 @@ public class AmlAlertSubjectsPage extends CommonNetRevealPage<AmlAlertSubjectsPa
                 return !linkAssociatedPartyButton.getAttribute("class").contains("disabled");
             case "Submit":
                 return !submitButtonInNewAssociatedPartyPopupWindow.getAttribute("class").contains("disabled");
+            case "Unlink":
+                return !unlinkButton.getAttribute("class").contains("disabled");
             default:
                 System.out.println("Invalid action name");
                 throw new IllegalArgumentException();
@@ -142,6 +148,23 @@ public class AmlAlertSubjectsPage extends CommonNetRevealPage<AmlAlertSubjectsPa
                 break;
             default:
                 System.out.println("Invalid action name");
+                throw new IllegalArgumentException();
+        }
+    }
+
+    public void clickOnFirstNameInSubjectsTable(String subjectsTable) {
+        switch (subjectsTable) {
+            case "Customers":
+                waits.waitForElementToBeClickableAndClick(By.xpath("(//td[contains(@class,'CUSTOMER_NAME')]/a)[1]"));
+                break;
+            case "Employees":
+                waits.waitForElementToBeClickableAndClick(By.xpath("(//td[contains(@class,'EMPLOYEE_NAME')]/a)[1]"));
+                break;
+            case "Other Associated Parties":
+                waits.waitForElementToBeClickableAndClick(By.xpath("(//td[contains(@class,'PARTY_NAME')]/a)[1]"));
+                break;
+            default:
+                System.out.println("Invalid subjects table");
                 throw new IllegalArgumentException();
         }
     }

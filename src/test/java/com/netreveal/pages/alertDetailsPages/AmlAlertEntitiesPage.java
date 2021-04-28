@@ -34,7 +34,7 @@ public class AmlAlertEntitiesPage extends CommonNetRevealPage<AmlAlertEntitiesPa
     @FindBy(xpath = "//a[contains(@id,'AddToMinorGroup')]//img")
     private WebElement linkToNewMinorGroupButton;
 
-    @FindBy(xpath = "//a[contains(@id,'LinkCasesToCurrentCase')]")
+    @FindBy(xpath = "//a[contains(@id,'LinkCasesToCurrentCase')]//img")
     private WebElement linkCaseToCurrentCaseButton;
 
     @FindBy(xpath = "//a[contains(@id,'LinkToMinorGroup')]//img")
@@ -72,6 +72,9 @@ public class AmlAlertEntitiesPage extends CommonNetRevealPage<AmlAlertEntitiesPa
 
     @FindBy(xpath = "//span[contains(@id,'AddNote_Cancel')]")
     private WebElement cancelButtonInAddNotePopupWindow;
+
+    @FindBy(xpath = "//img[contains(@id,'Unlink')]")
+    private WebElement unlinkButton;
 
     public static AmlAlertEntitiesPage initAmlAlertEntitiesPage() {
         return new AmlAlertEntitiesPage().get();
@@ -140,8 +143,8 @@ public class AmlAlertEntitiesPage extends CommonNetRevealPage<AmlAlertEntitiesPa
 
     public boolean isActionButtonActive(String actionName) {
         switch (actionName) {
-            case "Link selected cases to current case":
-                return !linkCaseToCurrentCaseButton.getAttribute("class").contains("disabled");
+            case "Unlink":
+                return !unlinkButton.getAttribute("class").contains("disabled");
             case "Link another event to the Alert":
                 return !linkToAlertButton.getAttribute("class").contains("disabled");
             default:
@@ -165,7 +168,26 @@ public class AmlAlertEntitiesPage extends CommonNetRevealPage<AmlAlertEntitiesPa
     }
 
     public void selectFirstAlertInRelatedAlertsTable() {
-        waits.waitForElementToBeClickableAndClick(
-                By.xpath("(//table[contains(@id,'RelatedAlerts')]//tr/td/input[@type='checkbox'])[1]"));
+        waits.waitForElementToBeClickableAndClick(By.xpath("(//td/input[@type='checkbox'])[1]"));
+    }
+
+    public void clickOnFirstValueInResultsTable(String value) {
+        switch (value) {
+            case "Alert Identifier":
+                waits.waitForElementToBeClickableAndClick(By.xpath("(//td[contains(@class,'ALERT_IDENTIFIER')]/a)[1]"));
+                break;
+            case "Case Name":
+                waits.waitForElementToBeClickableAndClick(By.xpath("(//td[contains(@class,'CASE_NAME')]/a)[1]"));
+                break;
+            case "Account ID":
+                waits.waitForElementToBeClickableAndClick(By.xpath("(//td[contains(@class,'REF_ID')]/a)[1]"));
+                break;
+            case "Transaction ID":
+                waits.waitForElementToBeClickableAndClick(By.xpath("(//td[contains(@class,'TXN_NUM')]/a)[1]"));
+                break;
+            default:
+                System.out.println("Invalid value");
+                throw new IllegalArgumentException();
+        }
     }
 }

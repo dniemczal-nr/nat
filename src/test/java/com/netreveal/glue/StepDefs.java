@@ -6255,4 +6255,34 @@ public class StepDefs {
         amlCaseSubjectsPage = AmlCaseSubjectsPage.initAmlCaseSubjectsPage();
         amlCaseSubjectsPage.clickOnActionButton(actionName);
     }
+
+    @When("^I click on the first name in the \"(.*)\" table on the AML Case Subjects screen$")
+    public void iClickOnTheFirstNameInTheTableOnTheAmlCaseSubjectsScreen(String subjectsTable) {
+        amlCaseSubjectsPage = AmlCaseSubjectsPage.initAmlCaseSubjectsPage();
+        amlCaseSubjectsPage.clickOnFirstNameInSubjectsTable(subjectsTable);
+    }
+
+    @When("^I click on the first name in the \"(.*)\" table on the AML Alert Subjects screen$")
+    public void iClickOnTheFirstNameInTheTableOnTheAmlAlertSubjectsScreen(String subjectsTable) {
+        amlAlertSubjectsPage = AmlAlertSubjectsPage.initAmlAlertSubjectsPage();
+        amlAlertSubjectsPage.clickOnFirstNameInSubjectsTable(subjectsTable);
+    }
+
+    @When("^I click on the first \"(.*)\" in the results table on the AML Alert Entities screen$")
+    public void iClickOnTheFirstInTheResultsTableOnTheAmlAlertEntitiesScreen(String value) {
+        amlAlertEntitiesPage = AmlAlertEntitiesPage.initAmlAlertEntitiesPage();
+        amlAlertEntitiesPage.clickOnFirstValueInResultsTable(value);
+    }
+
+    @Then("^I assert that the Unlink action button is inactive on the AML Case Entities screen$")
+    public void iAssertThatTheUnlinkActionButtonIsInactiveOnTheAmlCaseEntitiesScreen() {
+        amlCaseEntitiesPage = AmlCaseEntitiesPage.initAmlCaseEntitiesPage();
+        assertThat(amlCaseEntitiesPage.isUnlinkActionButtonActive()).isFalse();
+    }
+
+    @When("^I click on the first \"(.*)\" in the results table on the AML Case Entities screen$")
+    public void iClickOnTheFirstInTheResultsTableOnTheAmlCaseEntitiesScreen(String value) {
+        amlCaseEntitiesPage = AmlCaseEntitiesPage.initAmlCaseEntitiesPage();
+        amlCaseEntitiesPage.clickOnFirstValueInResultsTable(value);
+    }
 }

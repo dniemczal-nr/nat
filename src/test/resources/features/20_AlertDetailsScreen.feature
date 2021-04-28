@@ -5465,11 +5465,8 @@ Feature: 20 Alert Details Screen
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Generic"
     And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value          |
-      | Created Between (From) | 01/01/2018     |
-      | Type/Sub-Type          | AML            |
-      | Alert Source           | <Alert Source> |
-      | Active/Inactive        | Active         |
+      | field    | value      |
+      | Alert ID | <Alert ID> |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I click on tab with label: "AML Alerts"
     And I select the first alert under the AML Alerts tab on the AML Alert Details screen
@@ -5482,9 +5479,9 @@ Feature: 20 Alert Details Screen
     @P3
     @EBE000320-3737
     Examples:
-      | User                            | Alert Source |
-      | AML Read-Only Nordea Bank group | SM           |
-      | AML Read-Only Nordea Bank group | MANUAL       |
+      | User                            | Alert ID       | Alert Source |
+      | AML Read-Only Nordea Bank group | A2021042726923 | SM           |
+      | AML Read-Only Nordea Bank group | A2104026930    | MANUAL       |
 
   @20-99
     @ignore

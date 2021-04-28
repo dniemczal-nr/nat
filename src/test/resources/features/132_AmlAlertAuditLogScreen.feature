@@ -68,4 +68,4 @@ Feature: 132 AML Alert Audit Log Screen
     @EBE000320-3737
     Examples:
       | User                            | Alert ID    | Action       | Comment        | Performed By   |
-      | AML Read-Only Nordea Bank group | A2104026927 | Create Alert | Creating Alert | admin lastname |
+      | AML Read-Only Nordea Bank group | A2104026928 | Create Alert | Creating Alert | admin lastname |
