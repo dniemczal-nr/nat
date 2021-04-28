@@ -168,7 +168,7 @@ Feature: 91 Single Lookup Screen Feature
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Single Lookup"
     And I change Data Source to "<Data Source>" on Single Lookup screen
-    When I enter following values to datasource fields on Single Lookup screen: "<Fields:Values>"
+    And I enter following values to datasource fields on Single Lookup screen: "<Fields:Values>"
     And I process values with storing alerts on Single Lookup screen
     Then I assert that I do not see any error or warning message
     And I am on Main Menu
@@ -227,7 +227,7 @@ Feature: 91 Single Lookup Screen Feature
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Single Lookup"
     And I change Data Source to "<Data Source>" on Single Lookup screen
-    When I enter following values to datasource fields on Single Lookup screen: "<Fields:Values>"
+    And I enter following values to datasource fields on Single Lookup screen: "<Fields:Values>"
     And I process values with storing alerts on Single Lookup screen
     Then I assert that I do not see any error or warning message
     And I am on Main Menu
