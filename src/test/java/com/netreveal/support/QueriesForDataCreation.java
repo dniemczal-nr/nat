@@ -26,7 +26,8 @@ public class QueriesForDataCreation {
                     + "(select ID from WORKFLOW_STATUSES where code = 'S_WLM_NORD_002' and deleted = 'N'),\n"
                     + "ww_status_code = 'S_WLM_NORD_002',\n"
                     + "ww_latest_action_reason_id = (select ID from WORKFLOW_ACTION_REASONS \n"
-                    + "where CODE ='R_WLM_NORD_002')\n"
+                    + "where CODE ='R_WLM_NORD_002'),\n"
+                    + "WW_STATUS_ACTIVE_FLAG='Y'\n"
                     + "where alert_key in (select alert_key from alert_header\n"
                     + "where at_txn_identifier like '" + atTxnIdentifier + "%L1ReviewRequested%')";
             stmt.executeUpdate(query);
@@ -71,7 +72,8 @@ public class QueriesForDataCreation {
                     + "(select ID from WORKFLOW_STATUSES where code = 'S_WLM_NORD_005' and deleted = 'N'),\n"
                     + "ww_status_code = 'S_WLM_NORD_005',\n"
                     + "ww_latest_action_reason_id = (select ID from WORKFLOW_ACTION_REASONS \n"
-                    + "where CODE ='R_WLM_NORD_005')\n"
+                    + "where CODE ='R_WLM_NORD_005'),\n"
+                    + "WW_STATUS_ACTIVE_FLAG='Y'\n"
                     + "where alert_key in (select alert_key from alert_header\n"
                     + "where at_txn_identifier like '" + atTxnIdentifier + "%L2Pending%')";
             stmt.executeUpdate(query);
@@ -106,7 +108,8 @@ public class QueriesForDataCreation {
                     + "(select ID from WORKFLOW_STATUSES where code = 'S_WLM_NORD_006' and deleted = 'N'),\n"
                     + "ww_status_code = 'S_WLM_NORD_006',\n"
                     + "ww_latest_action_reason_id = (select ID from WORKFLOW_ACTION_REASONS \n"
-                    + "where CODE ='R_WLM_NORD_003')\n"
+                    + "where CODE ='R_WLM_NORD_003'),\n"
+                    + "WW_STATUS_ACTIVE_FLAG='Y'\n"
                     + "where alert_key in (select alert_key from alert_header\n"
                     + "where at_txn_identifier like '" + atTxnIdentifier + "%L2AwaitingInformation%')";
             stmt.executeUpdate(query);
@@ -141,7 +144,8 @@ public class QueriesForDataCreation {
                     + "(select ID from WORKFLOW_STATUSES where code = 'S_WLM_NORD_007' and deleted = 'N'),\n"
                     + "ww_status_code = 'S_WLM_NORD_007',\n"
                     + "ww_latest_action_reason_id = (select ID from WORKFLOW_ACTION_REASONS \n"
-                    + "where CODE ='R_WLM_WL_014')\n"
+                    + "where CODE ='R_WLM_WL_014'),\n"
+                    + "WW_STATUS_ACTIVE_FLAG='Y'\n"
                     + "where alert_key in (select alert_key from alert_header\n"
                     + "where at_txn_identifier like '" + atTxnIdentifier + "%L2InformationReceived%')";
             stmt.executeUpdate(query);
@@ -176,7 +180,8 @@ public class QueriesForDataCreation {
                     + "(select ID from WORKFLOW_STATUSES where code = 'S_WLM_NORD_008' and deleted = 'N'),\n"
                     + "ww_status_code = 'S_WLM_NORD_008',\n"
                     + "ww_latest_action_reason_id = (select ID from WORKFLOW_ACTION_REASONS \n"
-                    + "where CODE ='R_WLM_NORD_002')\n"
+                    + "where CODE ='R_WLM_NORD_002'),\n"
+                    + "WW_STATUS_ACTIVE_FLAG='Y'\n"
                     + "where alert_key in (select alert_key from alert_header\n"
                     + "where at_txn_identifier like '" + atTxnIdentifier + "%L2ReviewRequested%')";
             stmt.executeUpdate(query);
@@ -220,7 +225,8 @@ public class QueriesForDataCreation {
                     + "(select ID from WORKFLOW_STATUSES where code = 'S_WLM_NORD_011' and deleted = 'N'),\n"
                     + "ww_status_code = 'S_WLM_NORD_011',\n"
                     + "ww_latest_action_reason_id = (select ID from WORKFLOW_ACTION_REASONS\n"
-                    + "where CODE ='R_WLM_NORD_005')\n"
+                    + "where CODE ='R_WLM_NORD_005'),\n"
+                    + "WW_STATUS_ACTIVE_FLAG='Y'\n"
                     + "where alert_key in (select alert_key from alert_header\n"
                     + "where at_txn_identifier like '" + atTxnIdentifier + "%L3Pending%')";
             stmt.executeUpdate(query);
@@ -255,7 +261,8 @@ public class QueriesForDataCreation {
                     + "(select ID from WORKFLOW_STATUSES where code = 'S_WLM_NORD_015' and deleted = 'N'),\n"
                     + "ww_status_code = 'S_WLM_NORD_015',\n"
                     + "ww_latest_action_reason_id = (select ID from WORKFLOW_ACTION_REASONS \n"
-                    + "where CODE ='R_WLM_NORD_006')\n"
+                    + "where CODE ='R_WLM_NORD_006'),\n"
+                    + "WW_STATUS_ACTIVE_FLAG='Y'\n"
                     + "where alert_key in (select alert_key from alert_header\n"
                     + "where at_txn_identifier like '" + atTxnIdentifier + "%L3AwaitingAdvice%')";
             stmt.executeUpdate(query);
@@ -290,7 +297,8 @@ public class QueriesForDataCreation {
                     + "(select ID from WORKFLOW_STATUSES where code = 'S_WLM_NORD_016' and deleted = 'N'),\n"
                     + "ww_status_code = 'S_WLM_NORD_016',\n"
                     + "ww_latest_action_reason_id = (select ID from WORKFLOW_ACTION_REASONS \n"
-                    + "where CODE ='R_WLM_NORD_007')\n"
+                    + "where CODE ='R_WLM_NORD_007'),\n"
+                    + "WW_STATUS_ACTIVE_FLAG='Y'\n"
                     + "where alert_key in (select alert_key from alert_header\n"
                     + "where at_txn_identifier like '" + atTxnIdentifier + "%L3AdviceReceived%')";
             stmt.executeUpdate(query);
@@ -325,7 +333,8 @@ public class QueriesForDataCreation {
                     + "(select ID from WORKFLOW_STATUSES where code = 'S_WLM_NORD_013' and deleted = 'N'),\n"
                     + "ww_status_code = 'S_WLM_NORD_013',\n"
                     + "ww_latest_action_reason_id = (select ID from WORKFLOW_ACTION_REASONS \n"
-                    + "where CODE ='R_WLM_NORD_003')\n"
+                    + "where CODE ='R_WLM_NORD_003'),\n"
+                    + "WW_STATUS_ACTIVE_FLAG='Y'\n"
                     + "where alert_key in (select alert_key from alert_header\n"
                     + "where at_txn_identifier like '" + atTxnIdentifier + "%L3AwaitingInformation%')";
             stmt.executeUpdate(query);
@@ -360,7 +369,8 @@ public class QueriesForDataCreation {
                     + "(select ID from WORKFLOW_STATUSES where code = 'S_WLM_NORD_014' and deleted = 'N'),\n"
                     + "ww_status_code = 'S_WLM_NORD_014',\n"
                     + "ww_latest_action_reason_id = (select ID from WORKFLOW_ACTION_REASONS \n"
-                    + "where CODE ='R_WLM_NORD_004')\n"
+                    + "where CODE ='R_WLM_NORD_004'),\n"
+                    + "WW_STATUS_ACTIVE_FLAG='Y'\n"
                     + "where alert_key in (select alert_key from alert_header\n"
                     + "where at_txn_identifier like '" + atTxnIdentifier + "%L3InformationReceived%')";
             stmt.executeUpdate(query);
@@ -395,7 +405,8 @@ public class QueriesForDataCreation {
                     + "(select ID from WORKFLOW_STATUSES where code = 'S_WLM_NORD_012' and deleted = 'N'),\n"
                     + "ww_status_code = 'S_WLM_NORD_012',\n"
                     + "ww_latest_action_reason_id = (select ID from WORKFLOW_ACTION_REASONS \n"
-                    + "where CODE ='R_WLM_NORD_002')\n"
+                    + "where CODE ='R_WLM_NORD_002'),\n"
+                    + "WW_STATUS_ACTIVE_FLAG='Y'\n"
                     + "where alert_key in (select alert_key from alert_header\n"
                     + "where at_txn_identifier like '" + atTxnIdentifier + "%L3ReviewRequested%')";
             stmt.executeUpdate(query);
