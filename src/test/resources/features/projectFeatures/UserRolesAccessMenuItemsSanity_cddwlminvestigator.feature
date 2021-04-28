@@ -21,7 +21,6 @@ Feature: NetReveal User Roles Access test - cddwlminvestigator
 	  | My Work->Home                                | visible |
 	  | My Work->My Alerts->My Active Alerts         | visible |
       | My Work->My Alerts->Create Alert             | visible |
-	  | My Work->Get Next Alert				         | visible |
 	  | My Work->Get Next TF Alert				     | visible |
 	  | My Work->Get Next SP Alert                   | visible |
 	  | My Work->My Cases->My Active Cases           | visible |
