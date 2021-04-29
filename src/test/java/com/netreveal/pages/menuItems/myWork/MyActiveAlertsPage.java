@@ -427,9 +427,14 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
     }
 
     public void locateOrgUnitDropdown() {
-        if (utils.isElementPresent(maximiseButton)) {
-            maximiseButton.click();
+        //workaround:
+        if (minMaxButton.getAttribute("title").equals("Minimise")) {
+            minMaxButton.click();
         }
+        //original version:
+        //if (utils.isElementPresent(maximiseButton)) {
+        //    maximiseButton.click();
+        //}
         if (getActualViewName().contains("Watch List Manager")) {
             waits.waitForElementToBeClickableAndClick(revealSuppAttrButton);
         }

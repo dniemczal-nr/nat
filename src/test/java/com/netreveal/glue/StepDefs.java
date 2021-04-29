@@ -2681,7 +2681,6 @@ public class StepDefs {
             DataTable dataTable) {
         List<String> organizationUnitList = dataTable.asList(String.class);
         userDetailsPage = UserDetailsPage.initUserDetailPage();
-        assertThat(userDetailsPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(organizationUnitList.size());
         for (String orgUnit : organizationUnitList) {
             userDetailsPage.chooseElementFromOrgUnitDropdown(orgUnit);
         }
@@ -2699,7 +2698,6 @@ public class StepDefs {
             DataTable dataTable) {
         List<String> organizationUnitList = dataTable.asList(String.class);
         groupDetailsPage = GroupDetailsPage.initGroupDetailsPage();
-        assertThat(groupDetailsPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(organizationUnitList.size());
         for (String orgUnit : organizationUnitList) {
             groupDetailsPage.chooseElementFromOrgUnitDropdown(orgUnit);
         }
@@ -2717,7 +2715,6 @@ public class StepDefs {
             DataTable dataTable) {
         List<String> organizationUnitList = dataTable.asList(String.class);
         addChannelPage = AddChannelPage.initAddChannelPage();
-        assertThat(addChannelPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(organizationUnitList.size());
         for (String orgUnit : organizationUnitList) {
             addChannelPage.chooseElementFromOrgUnitDropdown(orgUnit);
         }
@@ -2735,7 +2732,6 @@ public class StepDefs {
             DataTable dataTable) {
         List<String> organizationUnitList = dataTable.asList(String.class);
         editChannelPage = EditChannelPage.initEditChannelPage();
-        assertThat(editChannelPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(organizationUnitList.size());
         for (String orgUnit : organizationUnitList) {
             editChannelPage.chooseElementFromOrgUnitDropdown(orgUnit);
         }
@@ -4634,11 +4630,19 @@ public class StepDefs {
         assertThat(actualGroups).containsNoneIn(notExpectedGroups);
     }
 
+    @Then("^I assert that the following groups are present in the Groups table on Group screen:$")
+    public void iAssertThatTheFollowingGroupsArePresentInTheGroupsTableOnGroupScreen(DataTable dataTable) {
+        List<String> expectedGroups = dataTable.asList(String.class);
+        groupsPage = GroupsPage.initGroupsPage();
+        List<String> actualGroups = groupsPage.getListOfNamesOfAvailableGroups();
+        assertThat(actualGroups).containsAllIn(expectedGroups);
+    }
+
     @Then("^I assert that the following roles are not present in the Roles table on Roles screen:$")
     public void iAssertThatTheFollowingRolesAreNotPresentInTheRolesTableOnRolesScreen(DataTable dataTable) {
         List<String> notExpectedRoles = dataTable.asList(String.class);
         rolesPage = RolesPage.initRolesPage();
-        List<String> actualRoles = rolesPage.getListOfNamesOAvailableRoles();
+        List<String> actualRoles = rolesPage.getListOfNamesOfAvailableRoles();
         assertThat(actualRoles).containsNoneIn(notExpectedRoles);
     }
 
@@ -4646,8 +4650,26 @@ public class StepDefs {
     public void iAssertThatTheFollowingRolesArePresentInTheRolesTableOnRolesScreen(DataTable dataTable) {
         List<String> expectedRoles = dataTable.asList(String.class);
         rolesPage = RolesPage.initRolesPage();
-        List<String> actualRoles = rolesPage.getListOfNamesOAvailableRoles();
+        List<String> actualRoles = rolesPage.getListOfNamesOfAvailableRoles();
         assertThat(actualRoles).containsAllIn(expectedRoles);
+    }
+
+    @Then("^I assert that the following roles are present and enabled in the Roles table on Roles screen:$")
+    public void iAssertThatTheFollowingRolesArePresentAndEnabledInTheRolesTableOnRolesScreen(DataTable dataTable) {
+        List<String> expectedRoles = dataTable.asList(String.class);
+        rolesPage = RolesPage.initRolesPage();
+        List<String> actualRoles = rolesPage.getListOfNamesOfAvailableRoles();
+        assertThat(actualRoles).containsAllIn(expectedRoles);
+        expectedRoles.forEach(role -> assertThat(rolesPage.isRoleEnabled(role)).isTrue());
+    }
+
+    @Then("^I assert that the following roles are present and disabled in the Roles table on Roles screen:$")
+    public void iAssertThatTheFollowingRolesArePresentAndDisabledInTheRolesTableOnRolesScreen(DataTable dataTable) {
+        List<String> expectedRoles = dataTable.asList(String.class);
+        rolesPage = RolesPage.initRolesPage();
+        List<String> actualRoles = rolesPage.getListOfNamesOfAvailableRoles();
+        assertThat(actualRoles).containsAllIn(expectedRoles);
+        expectedRoles.forEach(role -> assertThat(rolesPage.isRoleDisabled(role)).isTrue());
     }
 
     @Given("^Transaction with transaction id \"(.*)\" was successfully processed$")
