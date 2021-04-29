@@ -74,16 +74,16 @@ Feature: 91 Single Lookup Screen Feature
     And I log out
 
     Examples:
-      | Data Source        | Fields:Values                                                                                                                                                                      |
-      | SWIFT_MX           | organisation:Nordea Bank Denmark,creditor_name:ROBERT MUGABE                                                                                                                       |
-      | SWIFT_MX           | organisation:Nordea Bank Denmark,creditor_name:ROBERT MUGABE,creditor_agent_bic:IR,ultimate_debtor_organization_issuer:IR                                                          |
-      | SWIFT_MX           | organisation:Nordea Bank Denmark,creditor_name:ROBERT MUGABE,creditor_country:IR,remittance_additional_information:EK 30064,debtor_address_line:S Muhadjir                         |
-      | SWIFT_MX           | organisation:Nordea Bank Denmark,creditor_name:ROBERT MUGABE,creditor_scheme_name:C P Trevor,ultimate_creditor_address_line:BELARUS                                                |
-      | SWIFT_MX           | organisation:Nordea Bank Denmark,debtor_name:ROBERT MUGABE,ultimate_debtor_name:Son Muhadjir                                                                                       |
-      | SWIFT_MX           | organisation:Nordea Bank Denmark,debtor_name:ROBERT MUGABE,creditor_agent_bic:IR,ultimate_debtor_organization_issuer:IR                                                            |
-      | SWIFT_MX           | organisation:Nordea Bank Denmark,debtor_name:ROBERT MUGABE,remittance_additional_information:EK 30064,debtor_account:US991111200000001,header_settlement_account:US991111200000001 |
-      | SWIFT_MX           | organisation:Nordea Bank Denmark,debtor_name:ROBERT MUGABE,remittance_additional_information:EK 30064,debtor_account:US991111200000086,header_settlement_account:US991111200000086 |
-      | SWIFT_MX           | organisation:Nordea Bank Denmark,creditor_name:ROBERT MUGABE,ultimate_creditor_bicorbei:RCDFIQ,ultimate_debtor_bicorbei:RCDFIQ                                                     |
+      | Data Source | Fields:Values                                                                                                                                                                      |
+      | SWIFT_MX    | organisation:Nordea Bank Denmark,creditor_name:ROBERT MUGABE                                                                                                                       |
+      | SWIFT_MX    | organisation:Nordea Bank Denmark,creditor_name:ROBERT MUGABE,creditor_agent_bic:IR,ultimate_debtor_organization_issuer:IR                                                          |
+      | SWIFT_MX    | organisation:Nordea Bank Denmark,creditor_name:ROBERT MUGABE,creditor_country:IR,remittance_additional_information:EK 30064,debtor_address_line:S Muhadjir                         |
+      | SWIFT_MX    | organisation:Nordea Bank Denmark,creditor_name:ROBERT MUGABE,creditor_scheme_name:C P Trevor,ultimate_creditor_address_line:BELARUS                                                |
+      | SWIFT_MX    | organisation:Nordea Bank Denmark,debtor_name:ROBERT MUGABE,ultimate_debtor_name:Son Muhadjir                                                                                       |
+      | SWIFT_MX    | organisation:Nordea Bank Denmark,debtor_name:ROBERT MUGABE,creditor_agent_bic:IR,ultimate_debtor_organization_issuer:IR                                                            |
+      | SWIFT_MX    | organisation:Nordea Bank Denmark,debtor_name:ROBERT MUGABE,remittance_additional_information:EK 30064,debtor_account:US991111200000001,header_settlement_account:US991111200000001 |
+      | SWIFT_MX    | organisation:Nordea Bank Denmark,debtor_name:ROBERT MUGABE,remittance_additional_information:EK 30064,debtor_account:US991111200000086,header_settlement_account:US991111200000086 |
+      | SWIFT_MX    | organisation:Nordea Bank Denmark,creditor_name:ROBERT MUGABE,ultimate_creditor_bicorbei:RCDFIQ,ultimate_debtor_bicorbei:RCDFIQ                                                     |
 
   @91-4
     @Positive
@@ -157,3 +157,103 @@ Feature: 91 Single Lookup Screen Feature
       | SWIFT_MX    | organisation:Nordea Bank Denmark,return_reason_additional_information:US991111200000127,remittance_information_unstructured:US991111200000127,remittance_additional_information:US991111200000127,remittance_creditor_reference:US991111200000127                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | US991111200000127,US991111200000127,US991111200000127,US991111200000127,DK,DK,DK,DK                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
       | SWIFT_MX    | organisation:Nordea Bank London,remittance_invoicer_private_issuer:Lombard Odier London,remittance_invoicer_organization_issuer:Lombard Odier London,remittance_invoicer_name:Nazih Lombard Odier London,remittance_invoicer_contact_details_name:Nazih Lombard Odier London,remittance_invoicer_address_line:Nazih Lombard Odier London,remittance_invoicer_bicorbei_bic6:BSRVGB,remittance_invoicee_private_issuer:Lombard Odier London,remittance_invoicee_organization_issuer:Lombard Odier London,remittance_invoicee_name:Nazih Lombard Odier London,remittance_invoicee_contact_details_name:Nazih Lombard Odier London,remittance_invoicee_address_line:Nazih Lombard Odier London,remittance_invoicee_bicorbei_bic6:BSRVGB                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | BSRVGB,Nazih,Lombard Odier London,Nazih,Lombard Odier London,Nazih,Lombard Odier London,Lombard Odier London,Lombard Odier London,BSRVGB,Nazih,Lombard Odier London,Nazih,Lombard Odier London,Nazih,Lombard Odier London,Lombard Odier London,Lombard Odier London,GB,GB,GB,GB,GB,GB,GB,GB,GB,GB,GB,GB,GB,GB,GB,GB,GB,GB                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
       | SWIFT_MX    | organisation:Nordea Bank Denmark,currency:USD,amount:10000,remittance_invoicee_private_issuer:BY,remittance_invoicee_organization_issuer:BY,remittance_invoicee_bicorbei_iso2:BY,remittance_invoicee_country:BY,remittance_invoicee_country_of_residence:BY,remittance_invoicer_private_issuer:BY,remittance_invoicer_organization_issuer:BY,remittance_invoicer_bicorbei_iso2:BY,remittance_invoicer_country:BY,remittance_invoicer_country_of_residence:BY                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | BY,DK,USD,BY,DK,USD,BY,DK,USD,BY,DK,USD,BY,DK,USD,BY,DK,USD,BY,DK,USD,BY,DK,USD,BY,DK,USD,BY,DK,USD                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+
+  @91-5
+    @Positive
+    @BasePlat
+    @NetReveal
+    @ignore
+  Scenario Outline: Verify that org units that have org unit code longer than 2 characters won't result in an error/warning during creating an alert via Single Lookup
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Watchlist Manager->Single Lookup"
+    And I change Data Source to "<Data Source>" on Single Lookup screen
+    And I enter following values to datasource fields on Single Lookup screen: "<Fields:Values>"
+    And I process values with storing alerts on Single Lookup screen
+    Then I assert that I do not see any error or warning message
+    And I am on Main Menu
+    And I log out
+
+    @P3
+    @EBE000320-4091
+    Examples:
+      | Data Source  | Fields:Values                                                               |
+      | SWIFT_MX     | organisation:Nordea Bank Denmark - Employee,creditor_name:ROBERT MUGABE     |
+      | SWIFT_MX     | organisation:Nordea Bank FCIIA,creditor_name:ROBERT MUGABE                  |
+      | SWIFT_MX     | organisation:Nordea Bank FCIIA - Employee,creditor_name:ROBERT MUGABE       |
+      | SWIFT_MX     | organisation:Nordea Bank Finland - Employee,creditor_name:ROBERT MUGABE     |
+      | SWIFT_MX     | organisation:Nordea Bank Frankfurt - Employee,creditor_name:ROBERT MUGABE   |
+      | SWIFT_MX     | organisation:Nordea Bank Frankfurt - Wholesale,creditor_name:ROBERT MUGABE  |
+      | SWIFT_MX     | organisation:Nordea Bank London - Employee,creditor_name:ROBERT MUGABE      |
+      | SWIFT_MX     | organisation:Nordea Bank London - Wholesale,creditor_name:ROBERT MUGABE     |
+      | SWIFT_MX     | organisation:Nordea Bank Luxembourg - Employee,creditor_name:ROBERT MUGABE  |
+      | SWIFT_MX     | organisation:Nordea Bank Luxembourg - Wholesale,creditor_name:ROBERT MUGABE |
+      | SWIFT_MX     | organisation:Nordea Bank Norway - Employee,creditor_name:ROBERT MUGABE      |
+      | SWIFT_MX     | organisation:Nordea Bank Poland - Employee,creditor_name:ROBERT MUGABE      |
+      | SWIFT_MX     | organisation:Nordea Bank Shanghai - Employee,creditor_name:ROBERT MUGABE    |
+      | SWIFT_MX     | organisation:Nordea Bank Shanghai - Wholesale,creditor_name:ROBERT MUGABE   |
+      | SWIFT_MX     | organisation:Nordea Bank Singapore - Employee,creditor_name:ROBERT MUGABE   |
+      | SWIFT_MX     | organisation:Nordea Bank Singapore - Wholesale,creditor_name:ROBERT MUGABE  |
+      | SWIFT_MX     | organisation:Nordea Bank Sweden - Employee,creditor_name:ROBERT MUGABE      |
+      | SWIFT_MX     | organisation:Nordea Group,creditor_name:ROBERT MUGABE                       |
+      | SWIFT_MX     | organisation:Shared,creditor_name:ROBERT MUGABE                             |
+      | SWIFT_MX_CPL | organisation:Nordea Bank Denmark - Employee,direction:I                     |
+      | SWIFT_MX_CPL | organisation:Nordea Bank FCIIA,direction:I                                  |
+      | SWIFT_MX_CPL | organisation:Nordea Bank FCIIA - Employee,direction:I                       |
+      | SWIFT_MX_CPL | organisation:Nordea Bank Finland - Employee,direction:I                     |
+      | SWIFT_MX_CPL | organisation:Nordea Bank Frankfurt - Employee,direction:I                   |
+      | SWIFT_MX_CPL | organisation:Nordea Bank Frankfurt - Wholesale,direction:I                  |
+      | SWIFT_MX_CPL | organisation:Nordea Bank London - Employee,direction:I                      |
+      | SWIFT_MX_CPL | organisation:Nordea Bank London - Wholesale,direction:I                     |
+      | SWIFT_MX_CPL | organisation:Nordea Bank Luxembourg - Employee,direction:I                  |
+      | SWIFT_MX_CPL | organisation:Nordea Bank Luxembourg - Wholesale,direction:I                 |
+      | SWIFT_MX_CPL | organisation:Nordea Bank Norway - Employee,direction:I                      |
+      | SWIFT_MX_CPL | organisation:Nordea Bank Poland - Employee,direction:I                      |
+      | SWIFT_MX_CPL | organisation:Nordea Bank Shanghai - Employee,direction:I                    |
+      | SWIFT_MX_CPL | organisation:Nordea Bank Shanghai - Wholesale,direction:I                   |
+      | SWIFT_MX_CPL | organisation:Nordea Bank Singapore - Employee,direction:I                   |
+      | SWIFT_MX_CPL | organisation:Nordea Bank Singapore - Wholesale,direction:I                  |
+      | SWIFT_MX_CPL | organisation:Nordea Bank Sweden - Employee,direction:I                      |
+      | SWIFT_MX_CPL | organisation:Nordea Group,direction:I                                       |
+      | SWIFT_MX_CPL | organisation:Shared,direction:I                                             |
+
+  @91-6
+    @BasePlat
+    @NetReveal
+    @Positive
+    @ignore
+  Scenario Outline: Verify that org units that have org unit code equal to 2 characters won't result in an error/warning during creating an alert via Single Lookup
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Watchlist Manager->Single Lookup"
+    And I change Data Source to "<Data Source>" on Single Lookup screen
+    And I enter following values to datasource fields on Single Lookup screen: "<Fields:Values>"
+    And I process values with storing alerts on Single Lookup screen
+    Then I assert that I do not see any error or warning message
+    And I am on Main Menu
+    And I log out
+
+    @P3
+    @EBE000320-4091Regression
+    Examples:
+      | Data Source  | Fields:Values                                                   |
+      | SWIFT_MX     | organisation:Nordea Bank Denmark,creditor_name:ROBERT MUGABE    |
+      | SWIFT_MX     | organisation:Nordea Bank Finland,creditor_name:ROBERT MUGABE    |
+      | SWIFT_MX     | organisation:Nordea Bank Frankfurt,creditor_name:ROBERT MUGABE  |
+      | SWIFT_MX     | organisation:Nordea Bank London,creditor_name:ROBERT MUGABE     |
+      | SWIFT_MX     | organisation:Nordea Bank Luxembourg,creditor_name:ROBERT MUGABE |
+      | SWIFT_MX     | organisation:Nordea Bank Norway,creditor_name:ROBERT MUGABE     |
+      | SWIFT_MX     | organisation:Nordea Bank Poland,creditor_name:ROBERT MUGABE     |
+      | SWIFT_MX     | organisation:Nordea Bank Shanghai,creditor_name:ROBERT MUGABE   |
+      | SWIFT_MX     | organisation:Nordea Bank Singapore,creditor_name:ROBERT MUGABE  |
+      | SWIFT_MX     | organisation:Nordea Bank Sweden,creditor_name:ROBERT MUGABE     |
+      | SWIFT_MX_CPL | organisation:Nordea Bank Denmark,direction:I                    |
+      | SWIFT_MX_CPL | organisation:Nordea Bank Finland,direction:I                    |
+      | SWIFT_MX_CPL | organisation:Nordea Bank Frankfurt,direction:I                  |
+      | SWIFT_MX_CPL | organisation:Nordea Bank London,direction:I                     |
+      | SWIFT_MX_CPL | organisation:Nordea Bank Luxembourg,direction:I                 |
+      | SWIFT_MX_CPL | organisation:Nordea Bank Norway,direction:I                     |
+      | SWIFT_MX_CPL | organisation:Nordea Bank Poland,direction:I                     |
+      | SWIFT_MX_CPL | organisation:Nordea Bank Shanghai,direction:I                   |
+      | SWIFT_MX_CPL | organisation:Nordea Bank Singapore,direction:I                  |
+      | SWIFT_MX_CPL | organisation:Nordea Bank Sweden,direction:I                     |

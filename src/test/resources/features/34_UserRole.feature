@@ -90,10 +90,10 @@ Feature: 34 Users Roles
   @Positive
   @Administration
   @Authorisation
-  @RoleAvailable
-  Scenario Outline: 34-4 Verify that the "<Role>" role is present in the Roles table on the Roles screen
+  @RoleAvailableAndEnabled
+  Scenario Outline: 34-4 Verify that the "<Role>" role is present and is enabled in the Roles table on the Roles screen
     When I open menu item: "Administration->Authorisation->Roles"
-    Then I assert that the following roles are present in the Roles table on Roles screen:
+    Then I assert that the following roles are present and enabled in the Roles table on Roles screen:
       | <Role> |
     And I am on Main Menu
     And I log out
@@ -110,10 +110,10 @@ Feature: 34 Users Roles
   @Negative
   @Administration
   @Authorisation
-  @RoleUnavailable
-  Scenario Outline: 34-5 Verify that the "<Role>" role is not present in the Roles table on the Roles screen
+  @RoleAvailableButDisabled
+  Scenario Outline: 34-5 Verify that the "<Role>" role is present but is disabled in the Roles table on the Roles screen
     When I open menu item: "Administration->Authorisation->Roles"
-    Then I assert that the following roles are not present in the Roles table on Roles screen:
+    Then I assert that the following roles are present and disabled in the Roles table on Roles screen:
       | <Role> |
     And I am on Main Menu
     And I log out

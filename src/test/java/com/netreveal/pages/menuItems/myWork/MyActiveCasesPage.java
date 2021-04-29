@@ -34,6 +34,9 @@ public class MyActiveCasesPage extends CommonNetRevealPage<MyActiveCasesPage> {
     @FindBy(xpath = "//a[@class=\"minMaxButton\" and @title=\"Maximise\"]")
     private WebElement maximiseButton;
 
+    @FindBy(xpath = "//a[@class='minMaxButton' and @title='Minimise']")
+    private WebElement minimiseButton;
+
     @FindBy(xpath = "//input[contains(@id, 'MyCases_CASEID')]")
     private WebElement myCasesCaseIdFilter;
 
@@ -134,9 +137,10 @@ public class MyActiveCasesPage extends CommonNetRevealPage<MyActiveCasesPage> {
     }
 
     public void locateOrgUnitDropdown() {
-        if (utils.isElementPresent(maximiseButton)) {
-            maximiseButton.click();
-        }
+        //workaround (minMaxButtons labels reverted):
+        //if (utils.isElementPresent(maximiseButton)) {
+        //    maximiseButton.click();
+        //}
         waits.waitForElementToBeClickable(orgUnitDropdown);
     }
 
