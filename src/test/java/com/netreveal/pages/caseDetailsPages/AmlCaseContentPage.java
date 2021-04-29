@@ -41,7 +41,7 @@ public class AmlCaseContentPage extends CommonNetRevealPage<AmlCaseContentPage> 
         switch (actionName) {
             case "Attach File":
                 return utils.isElementPresent(attachFileButton);
-            case "Add a note to Alert":
+            case "Add a New Note to the Case":
                 return utils.isElementPresent(addNoteButton);
             case "Send Notification":
                 return utils.isElementPresent(sendNotificationButton);
