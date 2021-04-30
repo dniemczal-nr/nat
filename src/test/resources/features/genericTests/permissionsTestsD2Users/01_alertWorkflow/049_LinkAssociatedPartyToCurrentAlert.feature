@@ -19,13 +19,13 @@ Feature: Permissions - 049 - Alert - Link Associated Party(s) To Current Alert
     And I open menu item: "Group Work->All Alerts"
     And I am searching for all alerts on All Alerts Page
     And I select the first not locked alert on All Alerts Page
+    And I get Alert ID from main content on Alert Details Page
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Associated Parties"
     And I search any Associated Party on Associated Parties Page
     And I get first Associated Party Name on Associated Parties Page
     And I select first Associated Party checkbox on Associated Parties Page
     And I link Associated Party to current Alert on Associated Parties Page (Mass Action)
-    And I am getting Alert ID from main content on Alert Details Page
     And I navigate to "Subjects" tab on Alert Details Page
     And I navigate to "Other Associated Parties" Tab in Subjects Tab on Alert Details Page
     And I wait for end of the processing

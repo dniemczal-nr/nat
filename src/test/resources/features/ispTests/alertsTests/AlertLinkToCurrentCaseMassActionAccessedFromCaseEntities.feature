@@ -22,7 +22,7 @@ Feature: Change Alert Status - Link To Current Case MA - Workflow 22
     And I navigate to Related Alerts tab on Case Details Page
     And I am searching for all alerts in status "To be Escalated to Case" using subsearcher on Case Details Page
     And I select the first available alert on Case Details Page
-    And I am getting Alert ID from main content on Alert Details Page
+    And I get Alert ID from main content on Alert Details Page
     And I click back button on Alert Details Page
     And I select first alert and choose icon link Alert to current Case (Mass Action) in Related Alerts tab on Case Detail Page
     And I enter the comment on Action Comment Section on Case Details Page

@@ -21,7 +21,7 @@ Feature: Permissions - 047 - Alert - Link Associated Party To New Alert
     And I select the first not locked Associated Party on Associated Parties Page
     And I get Associated Party Name on Associated Party Details Page
     And I link Associated Party to new Alert on Associated Party Details Page
-    And I am getting Alert ID from main content on Alert Details Page
+    And I get Alert ID from main content on Alert Details Page
     And I navigate to "Subjects" tab on Alert Details Page
     And I navigate to "Other Associated Parties" Tab in Subjects Tab on Alert Details Page
     And I select first checkbox on Alert Details Page

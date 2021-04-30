@@ -24,7 +24,7 @@ Feature: Change Case Status - Store as Not Suspicious and Confirm Suspicious KA 
     And I open menu item: "Group Work->All Alerts"
     And I am searching for all alerts in status "To be Escalated to Case" on All Alerts Page
     And I open alert in status "To be Escalated to Case" on All Alerts Page
-    And I am getting Alert ID from main content on Alert Details Page
+    And I get Alert ID from main content on Alert Details Page
     And I click back button on Alert Details Page
     And I link Alert to current Case on All Alerts Page
     And I check if Case has appropriate Alert with correct status "Linked" in Current Alerts tab on Case Details Page

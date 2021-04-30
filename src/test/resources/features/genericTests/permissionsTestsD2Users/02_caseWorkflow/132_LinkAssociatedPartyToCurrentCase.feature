@@ -27,6 +27,7 @@ Feature: Permissions - 132 - Case - Link Associated Party(s) To Current Case
     And I link Associated Party to current Case on Associated Parties Page (Mass Action)
     And I navigate to "Subjects" tab on Case Details Page
     And I navigate to "Other Associated Parties" Tab in Subjects Tab on Case Details Page
+    And I search remembered Associated Party Name using subsearcher on Case Details Page
     And I select first entity checkbox on Case Details Page
     Then I assert that remembered Associated Party is present on Case Details Page
     When I select remembered Associated Party on Case Details Page

@@ -7,7 +7,7 @@
 @NetRevealIspMenuItems
 @IspDco
 
-Feature: NetReveal Menu Items test for QA Team
+Feature: NetReveal Menu Items test for ISP DCO
 
   Background:
     Given I open NetReveal Environment

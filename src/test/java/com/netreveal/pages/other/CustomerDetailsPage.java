@@ -297,9 +297,6 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//input[contains(@title,'Name')][contains(@id,'Case')]")
     private WebElement caseNameFilterCell;
 
-    @FindBy(xpath = "//input[contains(@name,'CASE_NAME')]")
-    private WebElement caseNameInputField;
-
     @FindBy(xpath = "(//img[contains(@alt,'locked')])[1]")
     private WebElement firstLockIcon;
 
@@ -1098,8 +1095,9 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     }
 
     public void getCaseName() {
-        String caseName = caseNameInputField.getAttribute("value");
-        scenarioDataContainer.putValue("caseName", caseName);
+        Thread currentThread = Thread.currentThread();
+        String caseName = caseNameField.getAttribute("value");
+        scenarioDataContainer.putValue("caseName" + currentThread.getId(), caseName);
     }
 
     public void countDisplayingRecords(String entity) {

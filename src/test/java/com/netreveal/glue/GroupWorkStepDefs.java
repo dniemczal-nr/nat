@@ -233,10 +233,10 @@ public class GroupWorkStepDefs {
         assertThat(alertDetailsManualPage.isThereSuccessLabel()).isTrue();
     }
 
-    @When("^I am getting Alert ID from main content on Alert Details Page$")
-    public void iAmGettingAlertIDFromMainContentOnAlertDetailsPage() {
+    @When("^I get Alert ID from main content on Alert Details Page$")
+    public void iGetAlertIDFromMainContentOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.makeSureThatAlertDetialsAreDespalyed();
+        alertDetailsManualPage.makeSureThatAlertDetailsAreDisplayed();
         alertDetailsManualPage.getAlertIdFromMainContent();
     }
 
@@ -276,8 +276,8 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.getFirstAvailableCardNumberInCardsTab();
     }
 
-    @Then("^I assert that Alert status is \"(.*)\"$")
-    public void iAssertThatAlertStatusIs(String status) {
+    @Then("^I assert that Alert status is \"(.*)\" on Alert Details Page$")
+    public void iAssertThatAlertStatusIsOnAlertDetailsPage(String status) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isCorrectStatusPresent(status)).isTrue();
     }
@@ -1400,5 +1400,95 @@ public class GroupWorkStepDefs {
     public void iCountHowManyRecordsAreDisplayingOnAlertDetailsPage(String entity) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.countDisplayedRecords(entity);
+    }
+
+    @Then("I assert that Alert is created on Alert Details Page")
+    public void iAssertThatAlertIsCreatedOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isThereSuccessLabel()).isTrue();
+    }
+
+    @When("I select key action {string} on Alert Details Page")
+    public void iSelectKeyActionOnAlertDetailsPage(String keyAction) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectKeyAction(keyAction);
+    }
+
+    @When("I continue unlinking action on Alert Details Page")
+    public void iContinueUnlinkingActionOnAlertDetailsPage() {
+        alertDetailsManualPage.selectReason("Irrelevant Regroupment");
+        alertDetailsManualPage.fillCommentField();
+        alertDetailsManualPage.clickSave();
+    }
+
+    @When("I make sure that Alert Details information are visible on Alert Details Page")
+    public void iMakeSureThatAlertDetailsInformationAreVisibleOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.makeSureThatAlertDetailsAreDisplayed();
+    }
+
+    @Then("I assert that Case with remembered Name is present on Alert Details Page")
+    public void iAssertThatCaseWithRememberedNameIsPresentOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isCaseWithRememberedNamePresent()).isTrue();
+    }
+
+    @When("I continue linking to current Case action with action on save {string} on Alert Details Page")
+    public void iContinueLinkingToCurrentCaseActionWithActionOnSaveOnAlertDetailsPage(String actionOnSave) {
+        alertDetailsManualPage.fillCommentField();
+        alertDetailsManualPage.chooseActionOnSave(actionOnSave);
+        alertDetailsManualPage.clickSave();
+    }
+
+    @When("I continue reopening action with action on save {string} on Alert Details Page")
+    public void iContinueReopeningActionWithActionOnSaveOnAlertDetailsPage(String actionOnSave) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectReason("Justification Received");
+        alertDetailsManualPage.fillCommentField();
+        alertDetailsManualPage.chooseActionOnSave(actionOnSave);
+        alertDetailsManualPage.clickSave();
+    }
+
+    @When("I search any Case on Alert Details Page")
+    public void iSearchAnyCaseOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.fillSearchCaseIdField("%C%");
+        alertDetailsManualPage.clickSearch();
+    }
+
+    @When("I continue linking to existing Case action with action on save {string} on Alert Details Page")
+    public void iContinueLinkingToExistingCaseActionWithActionOnSaveOnAlertDetailsPage(String actionOnSave) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.fillSearchCaseIdField("%C%");
+        alertDetailsManualPage.clickSearch();
+        alertDetailsManualPage.selectFirstNotLockedCase();
+        alertDetailsManualPage.fillCommentField();
+        alertDetailsManualPage.chooseActionOnSave(actionOnSave);
+        alertDetailsManualPage.clickSave();
+    }
+
+    @When("I continue linking to new Case action with action on save {string} on Alert Details Page")
+    public void iContinueLinkingToNewCaseActionWithActionOnSaveOnAlertDetailsPage(String actionOnSave) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.fillCommentField();
+        alertDetailsManualPage.chooseActionOnSave(actionOnSave);
+        alertDetailsManualPage.clickSave();
+        alertDetailsManualPage.fillCaseNameField();
+        alertDetailsManualPage.fillDescriptionField();
+        alertDetailsManualPage.clickContinue();
+        alertDetailsManualPage.clickSave();
+    }
+
+    @When("I continue closing as non suspicious action with action on save {string} on Alert Details Page")
+    public void iContinueClosingAsNonSuspiciousActionWithActionOnSaveOnAlertDetailsPage(String actionOnSave) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.fillCommentField();
+        alertDetailsManualPage.chooseActionOnSave(actionOnSave);
+        alertDetailsManualPage.clickSave();
+    }
+
+    @When("I continue closing as suspicious action with action on save {string} on Alert Details Page")
+    public void iContinueClosingAsSuspiciousActionWithActionOnSaveOnAlertDetailsPage(String arg0) {
+        //To implement - ISP don't have such action
     }
 }

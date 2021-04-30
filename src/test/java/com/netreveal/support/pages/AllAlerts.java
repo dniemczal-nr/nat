@@ -4,6 +4,8 @@ public class AllAlerts {
     private String assignedTo;
     private String typeSubType;
     private String alertSource;
+    private String alertActiveInactiveStatus;
+    private String alertStatus;
     private String searchAlertId;
     private String dateFrom;
     private String customerRiskRate;
@@ -52,6 +54,12 @@ public class AllAlerts {
             case "RCA":
                 rca = value;
                 break;
+            case "Active/Inactive":
+                alertActiveInactiveStatus = value;
+                break;
+            case "Status":
+                alertStatus = value;
+                break;
             default:
                 break;
         }
@@ -63,6 +71,14 @@ public class AllAlerts {
 
     public String getAlertSource() {
         return alertSource;
+    }
+
+    public String getAlertActiveInactiveStatus() {
+        return alertActiveInactiveStatus;
+    }
+
+    public String getAlertStatus() {
+        return alertStatus;
     }
 
     public String getSearchAlertId() {

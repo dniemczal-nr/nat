@@ -19,7 +19,7 @@ Feature: Permissions - 029 - Alert - Link Card To Current Alert
     And I open menu item: "Group Work->All Alerts"
     And I am searching for all alerts on All Alerts Page
     And I select the first not locked alert on All Alerts Page
-    And I am getting Alert ID from main content on Alert Details Page
+    And I get Alert ID from main content on Alert Details Page
     And I navigate to "Entities" tab on Alert Details Page
     And I navigate to "Cards" Tab in Entities Tab on Alert Details Page
     And I link Card To current Alert in Card tab on Alert Details Page

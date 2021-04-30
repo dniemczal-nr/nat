@@ -19,7 +19,7 @@ Feature: Permissions - 023 - Alert - Link Account(s) To Current Alert
     And I open menu item: "Group Work->All Alerts"
     And I am searching for all alerts on All Alerts Page
     And I select the first not locked alert on All Alerts Page
-    And I am getting Alert ID from main content on Alert Details Page
+    And I get Alert ID from main content on Alert Details Page
     And I am on Main Menu
     And I open menu item: "Back Office->Accounts"
     And I search all account on Accounts Page
