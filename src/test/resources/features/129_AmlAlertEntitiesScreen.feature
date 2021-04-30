@@ -224,7 +224,7 @@ Feature: 129 AML Alert Entities Screen
     And I open the first not locked alert from the search results list on All Alerts screen
     And I click button with label: "Entities"
     And I click on tab with label: "<Tab>"
-    And I click on the first "<Value>" in the results table on the AML Alert Entities screen
+    And I click on the first "<Value>" value in the results table on the AML Alert Entities screen
     Then I assert that screen ID of the page contains: "<Screen ID>"
     And I am on Main Menu
     And I log out

@@ -159,7 +159,7 @@ Feature: 135 AML Case Entities Screen
     And I open the first not locked case from the search results list on All Cases screen
     And I click button with label: "Entities"
     And I click on tab with label: "<Tab>"
-    And I click on the first "<Value>" in the results table on the AML Case Entities screen
+    And I click on the first "<Value>" value in the results table on the AML Case Entities screen
     Then I assert that screen ID of the page contains: "<Screen ID>"
     And I am on Main Menu
     And I log out

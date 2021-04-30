@@ -6290,8 +6290,8 @@ public class StepDefs {
         amlAlertSubjectsPage.clickOnFirstNameInSubjectsTable(subjectsTable);
     }
 
-    @When("^I click on the first \"(.*)\" in the results table on the AML Alert Entities screen$")
-    public void iClickOnTheFirstInTheResultsTableOnTheAmlAlertEntitiesScreen(String value) {
+    @When("^I click on the first \"(.*)\" value in the results table on the AML Alert Entities screen$")
+    public void iClickOnTheFirstValueInTheResultsTableOnTheAmlAlertEntitiesScreen(String value) {
         amlAlertEntitiesPage = AmlAlertEntitiesPage.initAmlAlertEntitiesPage();
         amlAlertEntitiesPage.clickOnFirstValueInResultsTable(value);
     }
@@ -6302,8 +6302,8 @@ public class StepDefs {
         assertThat(amlCaseEntitiesPage.isUnlinkActionButtonActive()).isFalse();
     }
 
-    @When("^I click on the first \"(.*)\" in the results table on the AML Case Entities screen$")
-    public void iClickOnTheFirstInTheResultsTableOnTheAmlCaseEntitiesScreen(String value) {
+    @When("^I click on the first \"(.*)\" value in the results table on the AML Case Entities screen$")
+    public void iClickOnTheFirstValueInTheResultsTableOnTheAmlCaseEntitiesScreen(String value) {
         amlCaseEntitiesPage = AmlCaseEntitiesPage.initAmlCaseEntitiesPage();
         amlCaseEntitiesPage.clickOnFirstValueInResultsTable(value);
     }
