@@ -34,7 +34,6 @@ Feature: NetReveal User Roles Access test - ccinvestigator
       | My Work->My Notifications->Deleted Items     | visible |
 	  | Group Work->All Alerts                       | visible |
 	  | Group Work->Historical Alerts                | visible |
-	  | Group Work->Alerting Subjects                | visible |
 	  | Group Work->All Cases                        | visible |
 	  | Group Work->All Minor Groups                 | visible |
 	  | Back Office->Subjects->Customers             | visible |
