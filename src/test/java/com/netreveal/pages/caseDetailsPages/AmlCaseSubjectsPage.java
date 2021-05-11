@@ -126,7 +126,8 @@ public class AmlCaseSubjectsPage extends CommonNetRevealPage<AmlCaseSubjectsPage
     }
 
     /**
-     * Actions with descriptions in [] are intended for use in StepDefs, not directly in FF scenarios
+     * Available actions: Link another Associated Party, Create Personal Associated Party,
+     * Create Corporate Associated Party, Add Personal Associated Party, Add Corporate Associated Party, Cancel
      */
     public void clickOnActionButton(String actionName) {
         switch (actionName) {

@@ -803,7 +803,6 @@ Feature: 26 Case Details Screen
     @BasePlat
     @Permissions
     @Visibility
-    @AddNoteAction
     @ActionUnavailable
   Scenario Outline: 26-22 Verify that the "<User>" user cannot perform the "<Action>" action under the "Subjects" tab on the AML Case Details screen
     When I log into NetReveal as "<User>"
