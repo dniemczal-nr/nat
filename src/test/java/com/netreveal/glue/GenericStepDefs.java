@@ -775,6 +775,19 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         action.moveToElement(element).pause(3000).perform();
     }
 
+
+    /**
+     * It hoves over Key actions in order to show all of them
+     */
+    @And("^I hove over Key Actions$")
+    public void iHoveOverKeyActions() {
+        String xpath = utils.getLocatorPropValue("XPATH_KEY_ACTION_HOVER");
+        utils.waitForElementVisibility(By.xpath(xpath));
+        WebElement element = driver.findElement(By.xpath(xpath));
+        Actions action = new Actions(driver);
+        action.moveToElement(element).pause(3000).perform();
+    }
+
     /**
      * It checks presence of icon button called "Key Actions - shouldn't be found"
      */
@@ -2604,6 +2617,86 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                     .getText();
         }
         utils.putVariable(variableName, value);
+    }
+
+    /**
+     * It stores a values (pure text or link text)  of the given field in the row on the section. There are two ways to
+     * find the section name used in the application builder. The field name  is a name of the database column from the
+     * field definition.
+     *
+     * @param variableName e.g. variableName="ALERT_IDENTIFIER", this is a name of the field and a new variable with the
+     * same name will be created in the replacement container
+     * @param sectionName e.g. sectionName="Message Details"
+     * @throws Throwable exception
+     */
+    @And("^I store values in field: \"([^\"]*)\" in section name: \"([^\"]*)\"$")
+    public void iStoreValueInFieldInRowInSectionName(String variableName, String sectionName) throws Throwable {
+        // there are two types of tables
+        String xpath = utils.getLocatorPropValue("XPATH_TABLE_ROWS");
+        utils.waitForElementVisibility(By.xpath(xpath));
+        WebElement next = driver
+                .findElement(By.xpath("//a[@id='EIM_CustomerAlerts_AllAlerts_interactiveListTable_next" + "']"));
+        ArrayList<String> elementsOutput = new ArrayList<>();
+        if (next.isDisplayed() && next.isEnabled()) {
+            String disabledNext = "//a[@id='EIM_CustomerAlerts_AllAlerts_interactiveListTable_next'][contains(@Class,"
+                    + "'ui-state-disabled')]";
+            int isNextDisabled = driver.findElements(By.xpath(disabledNext)).size();
+            while (isNextDisabled == 0) {
+                List<WebElement> webElementsList = driver.findElements(
+                        By.xpath("//table[@id" + "='EIM_CustomerAlerts_AllAlerts_interactiveListTable']/tbody/tr"));
+
+                for (int i = 0; i < webElementsList.size(); i++) {
+                    elementsOutput.add(driver.findElement(By.xpath(
+                            "//table[@id" + "='EIM_CustomerAlerts_AllAlerts_interactiveListTable']/tbody/tr[" + (i + 1)
+                                    + "]/td[contains(@Class,'" + variableName + "')]")).getText());
+                }
+                isNextDisabled = driver.findElements(By.xpath(disabledNext)).size();
+                if (isNextDisabled == 0) {
+                    next.click();
+                    iWaitForProcessingEnd();
+                }
+            }
+        } else {
+            List<WebElement> webElementsList = driver.findElements(
+                    By.xpath("//table[@id" + "='EIM_CustomerAlerts_AllAlerts_interactiveListTable']/tbody/tr"));
+            for (int i = 0; i < webElementsList.size(); i++) {
+                elementsOutput.add(driver.findElement(By.xpath(
+                        "//table[@id" + "='EIM_CustomerAlerts_AllAlerts_interactiveListTable']/tbody/tr[" + (i + 1)
+                                + "]/td[contains(@Class,'" + variableName + "')]")).getText());
+            }
+        }
+        System.out.println(elementsOutput.toString());
+        utils.putVariable(variableName, elementsOutput.toString());
+    }
+
+    @And("I can see only alerts with DOMAINS and ORG_UNITS like:")
+    public void iCanSeeOnlyAlertsWithDomainsAndOrgUnitsLike(List<Map<String, String>> valueList) throws Throwable {
+        for (Map<String, String> valueRow : valueList) {
+            int numberOfAlertsWithDomain = driver
+                    .findElements(By.xpath("//tr[td[@class=' DOMAIN_CODE'][text()='" + valueRow.get("DOMAINS") + "']]"))
+                    .size();
+            if (numberOfAlertsWithDomain > 0) {
+                int numberOfAlertsWithDomainWithCorrectOrgUnit = driver.findElements(By.xpath(
+                        "/tr[td[@class=' DOMAIN_CODE'][text()='" + valueRow.get("DOMAINS")
+                                + "']]/td[@class=' ORGUNIT'][text()='" + valueRow.get("ORG_UNIT") + "']")).size();
+                assertThat(numberOfAlertsWithDomain >= numberOfAlertsWithDomainWithCorrectOrgUnit);
+            }
+        }
+    }
+
+
+    @And("I check if all alerts are on saved list: \"([^\"]*)\" in section name: \"([^\"]*)\"$")
+    public void iCheckIfAllAlertsAreOnSavedListInSectionName(String savedList, String sectionName) {
+        WebElement section = utils.getSectionByName(sectionName);
+        String xpath = utils.getLocatorPropValue("XPATH_TABLE_ROWS");
+        utils.waitForElementVisibility(By.xpath(xpath));
+
+        for (int i = 0; i < section.findElements(By.xpath(xpath)).size(); i++) {
+            String element =
+                    section.findElement(By.xpath("(//td[contains(@class,'ALERT_IDENTIFIER ')])[" + i + 1 + "]"))
+                            .getText();
+            assertThat(savedList.contains(element));
+        }
     }
 
     /**
@@ -4585,5 +4678,4 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             Assert.fail(redundantAlerts + missingAlerts);
         }
     }
-
 }

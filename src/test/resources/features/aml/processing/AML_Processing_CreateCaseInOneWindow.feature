@@ -1,4 +1,6 @@
-@all
+@ignore
+@REVIEW_ME
+
 @common
 @P2
 @OneWindowForCreateCase
@@ -51,7 +53,7 @@ Feature: [AML][P2] Processing - Check that every basic information are include i
     And I see value: "Institution" in field: "DNB_REPORTING_EXTERNAL_INST"
     When I run test for following jira stories: "DNBPLATMIG-477,DNBPLATMIG-394,DNBPLATMIG-762"
     And I see value: "Further Investigation on Case" in field: "REASON_RESOURCE_KEY"
-    And I select menu option: "Logout" to call screen
+    And I logout from application
     Then I am on login page
 
   @DNBPLATMIG-761,DNBPLATMIG-477
@@ -97,14 +99,14 @@ Feature: [AML][P2] Processing - Check that every basic information are include i
     And I see value: "Institution" in field: "DNB_REPORTING_EXTERNAL_INST"
     When I run test for following jira stories: "DNBPLATMIG-394,DNBPLATMIG-762"
     And I see value: "Further Investigation on Case" in field: "REASON_RESOURCE_KEY"
-    And I select menu option: "Logout" to call screen
+    And I logout from application
     Then I am on login page
 
   @DNBPLATMIG-761,DNBPLATMIG-477
   Scenario:  Create Case in one window - Check that every basic information are include in one window "Create case" landing page (from an alert- Link to New Case)"
     When I log into application by login: "admin" and password: "password"
     And I create new Alert with alertDescription: "Test for case1", type: "AML", organizationUnit: "Norway Eiendom", score: "99"
-    And I click Key Action button with label: "Link to New Case"
+    And I click Key Action button with label: "Link To New Case"
     And I see value: "New Case" in text field: "CASE_NAME"
     When I run test for following jira stories: "DNBPLATMIG-387,DNBPLATMIG-477"
     And I enter value: "Test test" to text field: "CASE_NARRATIVE"
@@ -142,7 +144,7 @@ Feature: [AML][P2] Processing - Check that every basic information are include i
     And I see value: "Institution" in field: "DNB_REPORTING_EXTERNAL_INST"
     When I run test for following jira stories: "DNBPLATMIG-394,DNBPLATMIG-762"
     And I see value: "Further Investigation on Case" in field: "REASON_RESOURCE_KEY"
-    And I select menu option: "Logout" to call screen
+    And I logout from application
     Then I am on login page
 
   @DNBPLATMIG-761,DNBPLATMIG-477,DNBPLATMIG-797,DNBPLATMIG-987
@@ -188,7 +190,7 @@ Feature: [AML][P2] Processing - Check that every basic information are include i
     And I see value: "Institution" in field: "DNB_REPORTING_EXTERNAL_INST"
     When I run test for following jira stories: "DNBPLATMIG-394,DNBPLATMIG-762"
     And I see value: "Further Investigation on Case" in field: "REASON_RESOURCE_KEY"
-    And I select menu option: "Logout" to call screen
+    And I logout from application
     Then I am on login page
 
   @DNBPLATMIG-761,DNBPLATMIG-477,DNBPLATMIG-797,DNBPLATMIG-987
@@ -234,7 +236,7 @@ Feature: [AML][P2] Processing - Check that every basic information are include i
     And I see value: "Institution" in field: "DNB_REPORTING_EXTERNAL_INST"
     When I run test for following jira stories: "DNBPLATMIG-394,DNBPLATMIG-762"
     And I see value: "Further Investigation on Case" in field: "REASON_RESOURCE_KEY"
-    And I select menu option: "Logout" to call screen
+    And I logout from application
     Then I am on login page
 
   @DNBPLATMIG-761,DNBPLATMIG-477,DNBPLATMIG-797
@@ -285,7 +287,7 @@ Feature: [AML][P2] Processing - Check that every basic information are include i
     And I see value: "Institution" in field: "DNB_REPORTING_EXTERNAL_INST"
     When I run test for following jira stories: "DNBPLATMIG-394,DNBPLATMIG-762"
     And I see value: "Further Investigation on Case" in field: "REASON_RESOURCE_KEY"
-    And I select menu option: "Logout" to call screen
+    And I logout from application
     Then I am on login page
 
   @DNBPLATMIG-761,DNBPLATMIG-477,DNBPLATMIG-797
@@ -336,5 +338,5 @@ Feature: [AML][P2] Processing - Check that every basic information are include i
     And I see value: "Institution" in field: "DNB_REPORTING_EXTERNAL_INST"
     When I run test for following jira stories: "DNBPLATMIG-394,DNBPLATMIG-762"
     And I see value: "Further Investigation on Case" in field: "REASON_RESOURCE_KEY"
-    And I select menu option: "Logout" to call screen
+    And I logout from application
     Then I am on login page

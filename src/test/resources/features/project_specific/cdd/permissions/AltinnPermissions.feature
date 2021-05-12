@@ -1,4 +1,6 @@
-@all
+#@all
+@ignore
+@REVIEW_ME
 @common
 @P1
 @AltinnPermissionCDD_ODD

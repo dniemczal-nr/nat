@@ -37,6 +37,7 @@ public class ReportResults {
     }
 
     private void saveStepResults(List<Step> steps, int scenarioId, String scenarioJiras) {
+        System.out.println("steps are: " + steps + scenarioId + scenarioJiras);
         try {
             CallableStatement createStep = DatabaseConnection.at_connection
                     .prepareCall("BEGIN " + "AT_UTILS.CREATE_STEP(?,?,?,?,?,?,?,?);" + "END;");

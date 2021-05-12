@@ -81,5 +81,5 @@ Feature: [AML][P2] Processing - In Create Altinn Report, there is possible to se
     And I see value: "E - pengeforetak" in field: "IREASON_PRODUKT"
     And I see value: "CEO/BEC Fraud, Dokumentfalsk, Sosialmanipulering" in field: "IREASON_MODUS"
     And I see value: "Kontaktet annet finansforetak, Sendt anbefaling FO" in field: "IREASON_TILTAK"
-    And I select menu option: "Logout" to call screen
+    And I logout from application
     Then I am on login page

@@ -54,10 +54,10 @@ Feature: [AML][P2] Processing - check: add Entity Links for Altinn Cases
     And I click on icon button in row: "1" in field "Delete" in section name: "Entity Links"
     And I click button with label: "Save"
     And I see Add, Edit and Delete audit logs for Entity Linking
-    And I select menu option: "Logout" to call screen
+    And I logout from application
     Then I am on login page
 
-#  @DNBPLATMIG-1071
+#  @DNBPLATMIG-1071,DNBPLATMIG-786
 #  Scenario: Entity section - When we add an Associated party manually, it should appear in entity link to link them with customer
 #    And I log into application by login: "admin" and password: "password"
 #    And I create new AML Case with narrativeCase: "Test for Associated party", type: "AML - Suspicious Activity", organizationUnit: "Norway Eiendom"
@@ -93,6 +93,5 @@ Feature: [AML][P2] Processing - check: add Entity Links for Altinn Cases
 #    And I see value: "76678346" in Altinn Form
 #    And I see value: "09878" in Altinn Form
 #    And I select menu option: "Logout" to call screen
-#    Then I am on login page
-#
-#
+    Then I am on login page
+

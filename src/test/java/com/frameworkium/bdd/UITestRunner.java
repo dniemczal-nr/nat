@@ -17,7 +17,8 @@ import static com.frameworkium.core.ui.UITestLifecycle.get;
                 "pretty", // pretty console logging
                 "json:target/json/cucumber-results.json", // json results file
                 "com.frameworkium.bdd.AllureScreenshotListener",
-                "io.qameta.allure.cucumber6jvm.AllureCucumber6Jvm"
+                "io.qameta.allure.cucumber6jvm.AllureCucumber6Jvm",
+                "com.netreveal.report.ReportPlugin"
         },
         // NB: change these to match your glue packages.
         glue = {"com.netreveal.glue", "com.hook"})

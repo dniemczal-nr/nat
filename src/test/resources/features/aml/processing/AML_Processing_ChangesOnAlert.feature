@@ -15,7 +15,7 @@ Feature: [AML][P2] Processing - Changes on Alert
     When I run test for following jira stories: "DNBPLATMIG-789"
     And I see value: "admin lastname" in field: "LAST_UPDATED_BY"
     When I run test for following jira stories: "DNBPLATMIG-758"
-    And I click Key Action button with label: "Assign to me"
+    And I click Key Action button with label: "Assign To Me"
     And I wait here for: "3" seconds
     And I see value: "Triage" in field: "STATUS_RESOURCE_KEY"
     When I run test for following jira stories: "DNBPLATMIG-406"
@@ -47,7 +47,7 @@ Feature: [AML][P2] Processing - Changes on Alert
     When I run test for following jira stories: "DNBPLATMIG-1063"
     And I hove over element with title: "Alert Details"
     And I click on link with text: "Audit"
-    And I select value: "Close" from dropdown list with name: "ACTION"
+    And I select value: "Close" from dropdown list with name: "DNB_ACTION"
     And I click button with label: "Search"
     And I see value: "Close" in field: "cell_EIM_AuditAction" in row: "1" in section name: "Audit Log"
     And I see part of value: "Comments Entered: Test, Inspection reveal erroneous customer data: No" in field: "cell_EIM_AuditComment" in row: "1" in section: "Audit Log"
@@ -57,7 +57,7 @@ Feature: [AML][P2] Processing - Changes on Alert
     And I enter value: "Test reopen" to text field: "COMMENT"
     And I click button with label: "Save"
     When I run test for following jira stories: "DNBPLATMIG-737,DNBPLATMIG-738"
-    And I click Key Action button with label: "Link to New Case"
+    And I click Key Action button with label: "Link To New Case"
     And I enter value: "Test Case" to text field: "CASE_NARRATIVE"
     When I run test for following jira stories: "DNBPLATMIG-738,DNBPLATMIG-801"
     And I see value: "Norway Eiendom" in dropdown list with name: "ORGANIZATION_UNIT"
@@ -173,7 +173,7 @@ Feature: [AML][P2] Processing - Changes on Alert
 #    And I enter value: "tester" to text field: "CASE_NARRATIVE"
 #    And I click button with label: "Save"
 #    And I see value: "WLM Denmark" in dropdown list with name: "ORGANIZATION_UNIT"
-    And I select menu option: "Logout" to call screen
+    And I logout from application
     Then I am on login page
 
   @DNBPLATMIG-417,DNBPLATMIG-853
@@ -201,13 +201,13 @@ Feature: [AML][P2] Processing - Changes on Alert
     And I create new Alert with alertDescription: "Test1", type: "AML", organizationUnit: "Norway Eiendom", score: "99"
     And I link Alert to New Customer as Main Subject with customerName: "AMOS MIDZI BERNARD"
     And I click on link with text: "Alert Details"
-    And I click Key Action button with label: "Link to New Case"
+    And I click Key Action button with label: "Link To New Case"
     And I see value: "MIDZI BERNARD (MUGENVA) AMOS, AMOS" in field: "CASE_NAME"
     And I enter value: "Test2" to text field: "CASE_NARRATIVE"
     And I enter value: "BA86763" to text field: "DNB_REPORTING_EMPLOYEE"
     And I click button with label: "Save"
     And I see value: "MIDZI BERNARD (MUGENVA) AMOS, AMOS" in field: "CASE_NAME"
-    And I select menu option: "Logout" to call screen
+    And I logout from application
     Then I am on login page
 
   @DNBPLATMIG-1116
@@ -221,5 +221,5 @@ Feature: [AML][P2] Processing - Changes on Alert
     And I click button with label: "Search"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
     And I do not see icon button with hint: "SUBJECT_ON_WATCH_LIST_DESC"
-    And I select menu option: "Logout" to call screen
+    And I logout from application
     Then I am on login page

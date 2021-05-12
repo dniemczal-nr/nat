@@ -1,6 +1,8 @@
 #mvn clean test -Dtags="@common" -Denv="http://iedc1nkmdevv0645:9081/netreveal/login.do"
 #
-@all
+@ignore
+@REVIEW_ME
+
 @common
 @P1
 @CDDWorkflow_SingleEntity
@@ -48,17 +50,17 @@ Feature: [BASE][P1] CDD Workflow
     And I click button with label: "Save"
     And I see workflow actions specified by configuration parameter: "WORKFLOW.CDD.ALERT.STATUS.RECOMMEND_TO_REJECT_NOT_ASSIGNED_TO.ACTIONS"
 #  CDD Workflow - Check Recommend to Accept action (Status: Recommend to Accept)
-    And I click Key Action button with label: "Close Accept"
-    And I enter value: "Test" to text field: "COMMENT"
-    And I click button with label: "Save"
-    And I see alert status: "Closed"
-    Then I clear step specific jiras
-    And I click Key Action button with label: "Reopen"
-    And I see alert status: "Under Investigation"
+#    And I click Key Action button with label: "Close Accept"
+#    And I enter value: "Test" to text field: "COMMENT"
+#    And I click button with label: "Save"
+#    And I see alert status: "Closed"
+#    Then I clear step specific jiras
     And I click Key Action button with label: "Rework"
+    And I see alert status: "Under Investigation"
+#    And I click Key Action button with label: "Rework"
     And I see that active workflow item has following status: "Under Investigation"
-    And I click Key Action button with label: "Recommend to Accept"
-    And I see workflow actions specified by configuration parameter: "WORKFLOW.CDD.ALERT.STATUS.RECOMMEND_TO_ACCEPT_NOT_ASSIGNED_TO.ACTIONS"
+#    And I click Key Action button with label: "Recommend to Accept"
+#    And I see workflow actions specified by configuration parameter: "WORKFLOW.CDD.ALERT.STATUS.RECOMMEND_TO_ACCEPT_NOT_ASSIGNED_TO.ACTIONS"
     And I click Key Action button with label: "Link to New CDD Case"
     And I enter value: "Test" to text field: "CASE_NARRATIVE"
     And I click button with label: "Save"

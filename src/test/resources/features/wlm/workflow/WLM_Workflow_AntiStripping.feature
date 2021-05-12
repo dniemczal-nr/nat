@@ -1,5 +1,6 @@
 @wlm
-@all
+@ignore
+@REVIEW_ME
 @P1
 @WLM_AlertWorkflowAntiStripping
 Feature: [WLM][P1] Verification of the anti stripping

@@ -1,4 +1,6 @@
-@all
+@ignore
+@REVIEW_ME
+
 @common
 @P2
 @Customer
@@ -50,50 +52,121 @@ Feature: [AML][P2] Processing - check all new functionality on Customer
     Then I am on login page
 
 
-  @DNBPLATMIG-984,DNBPLATMIG-971,DNBPLATMIG-692,DNBPLATMIG-693,DNBPLATMIG-533
-  Scenario:  Customer - Holistic customer view - See all alerts on customer and alert
-    When I log into application by login: "admin" and password: "password"
-    And I go to Customer with name: "%CHADWICK BOSEMAN%"
-    And I click on tab with label: "Alerts"
-    And I click icon button with hint: "Create an Alert on this customer"
-    And I enter value: "Test" to text field: "ALERT_TEXT"
-    And I select value: "AML - Suspicious Activity" from dropdown list with name: "DOMAIN_ID"
-    And I select value: "Norway LC" from dropdown list with name: "ORGUNIT_ID"
-    And I click button with label: "Continue"
-    And I enter value: "99" to text field: "ALERT_SCORE"
-    And I click button with label: "Save"
-    And I store value in field: "ALERT_IDENTIFIER"
-    And I hove over element with title: "Alert Details"
-    And I click on link with text: "Subjects"
-    And I click on link in row: "1" in field " CHANGE_MAIN_CUSTOMER" in section name: "Customers"
-    And I go to Customer with name: "%CHADWICK BOSEMAN%"
-    And I click on tab with label: "Alerts"
-    And I click icon button with hint: "Create an Alert on this customer"
-    And I enter value: "Test" to text field: "ALERT_TEXT"
-    And I select value: "AML - Suspicious Activity" from dropdown list with name: "DOMAIN_ID"
-    And I select value: "Chile LC" from dropdown list with name: "ORGUNIT_ID"
-    And I click button with label: "Continue"
-    And I enter value: "99" to text field: "ALERT_SCORE"
-    And I click button with label: "Save"
-    And I hove over element with title: "Alert Details"
-    And I click on link with text: "Subjects"
-    And I click on link in row: "1" in field " CHANGE_MAIN_CUSTOMER" in section name: "Customers"
-    And I select menu option: "Logout" to call screen
-    And I log into application by login: "test_aml_control" and password: "Password1"
-    And I go to Customer with name: "%CHADWICK BOSEMAN%"
-    And I click on tab with label: "Alerts"
-    And I see value: "[ALERT_IDENTIFIER]" in field: "ALERT_IDENTIFIER" in row: "1" in section name: "All Alerts"
-    And I see value: "AML - Suspicious Activity" in field: " DOMAIN_CODE" in row: "1" in section name: "All Alerts"
-    And I see value: "Norway LC" in field: "ORGUNIT" in row: "1" in section name: "All Alerts"
+#  @DNBPLATMIG-984,DNBPLATMIG-971,DNBPLATMIG-692,DNBPLATMIG-693,DNBPLATMIG-533
+#  Scenario:  Customer - Holistic customer view - See all alerts on customer and alert
+#    When I log into application by login: "admin" and password: "password"
+#    And I go to Customer with name: "%CHADWICK BOSEMAN%"
+#    And I click on tab with label: "Alerts"
+#    And I click icon button with hint: "Create an Alert on this customer"
+#    And I enter value: "Test" to text field: "ALERT_TEXT"
+#    And I select value: "AML - Suspicious Activity" from dropdown list with name: "DOMAIN_ID"
+#    And I select value: "Norway LC" from dropdown list with name: "ORGUNIT_ID"
+#    And I click button with label: "Continue"
+#    And I enter value: "99" to text field: "ALERT_SCORE"
+#    And I click button with label: "Save"
+#    And I store value in field: "ALERT_IDENTIFIER"
+#    And I hove over element with title: "Alert Details"
+#    And I click on link with text: "Subjects"
+#    And I click on link in row: "1" in field " CHANGE_MAIN_CUSTOMER" in section name: "Customers"
+#    And I go to Customer with name: "%CHADWICK BOSEMAN%"
+#    And I click on tab with label: "Alerts"
+#    And I click icon button with hint: "Create an Alert on this customer"
+#    And I enter value: "Test" to text field: "ALERT_TEXT"
+#    And I select value: "AML - Suspicious Activity" from dropdown list with name: "DOMAIN_ID"
+#    And I select value: "Chile LC" from dropdown list with name: "ORGUNIT_ID"
+#    And I click button with label: "Continue"
+#    And I enter value: "99" to text field: "ALERT_SCORE"
+#    And I click button with label: "Save"
+#    And I hove over element with title: "Alert Details"
+#    And I click on link with text: "Subjects"
+#    And I click on link in row: "1" in field " CHANGE_MAIN_CUSTOMER" in section name: "Customers"
+#    And I select menu option: "Logout" to call screen
+#    And I log into application by login: "test_aml_control" and password: "Password1"
+#    And I go to Customer with name: "%CHADWICK BOSEMAN%"
+#    And I click on tab with label: "Alerts"
+#    And I see value: "[ALERT_IDENTIFIER]" in field: "ALERT_IDENTIFIER" in row: "1" in section name: "All Alerts"
+#    And I see value: "AML - Suspicious Activity" in field: " DOMAIN_CODE" in row: "1" in section name: "All Alerts"
+#    And I see value: "Norway LC" in field: "ORGUNIT" in row: "1" in section name: "All Alerts"
+#    And I click on tab with label: "Alerts - All Orgs"
+#    And I see value: "Chile LC" in field: " ORGUNIT" in row: "1" in section id: "DNB_EIM_CustomerAlerts_AllAlerts_interactiveListTable_wrapper"
+#    And I click on tab with label: "Alerts"
+#    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "All Alerts"
+#    And I see value: "[ALERT_IDENTIFIER]" in field: "ALERT_IDENTIFIER" in row: "1" in section name: "Open AML Alerts"
+#    And I see value: "AML - Suspicious Activity" in field: " DOMAIN_CODE" in row: "1" in section name: "Open AML Alerts"
+#    And I see value: "Norway LC" in field: " ORGUNIT" in row: "1" in section name: "Open AML Alerts"
+#    And I click on tab with label: "All Orgs"
+#    And I see value: "Chile LC" in field: " ORGUNIT" in row: "1" in section name: "All Orgs"
+#    And I select menu option: "Logout" to call screen
+#    Then I am on login page
+
+
+  @DNBPLATMIG-1766
+  Scenario: I check Holistic Customer View
+    When I am on login page
+    And I log into application by login: "admin" and password: "password"
+    And I go to Customer with id: "5127938123" and name: "%ASALA"
     And I click on tab with label: "Alerts - All Orgs"
-    And I see value: "Chile LC" in field: " ORGUNIT" in row: "1" in section id: "DNB_EIM_CustomerAlerts_AllAlerts_interactiveListTable_wrapper"
+    And I see tab with label: "AML - All Orgs"
+    And I click on tab with label: "AML - All Orgs"
+    And I see no rows in section name: "AML - All Orgs"
+    And I see tab with label: "CDD - All Orgs"
+    And I click on tab with label: "CDD - All Orgs"
+    And I see no rows in section name: "CDD - All Orgs"
+    And I see tab with label: "ODD - All Orgs"
+    And I click on tab with label: "ODD - All Orgs"
+    And I see no rows in section name: "ODD - All Orgs"
+    And I see tab with label: "WLM - All Orgs"
+    And I click on tab with label: "WLM - All Orgs"
+    And I see no rows in section name: "WLM - All Orgs"
     And I click on tab with label: "Alerts"
-    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "All Alerts"
-    And I see value: "[ALERT_IDENTIFIER]" in field: "ALERT_IDENTIFIER" in row: "1" in section name: "Open AML Alerts"
-    And I see value: "AML - Suspicious Activity" in field: " DOMAIN_CODE" in row: "1" in section name: "Open AML Alerts"
-    And I see value: "Norway LC" in field: " ORGUNIT" in row: "1" in section name: "Open AML Alerts"
-    And I click on tab with label: "All Orgs"
-    And I see value: "Chile LC" in field: " ORGUNIT" in row: "1" in section name: "All Orgs"
-    And I select menu option: "Logout" to call screen
-    Then I am on login page
+    And I store values in field: "ALERT_IDENTIFIER" in section name: "All Alerts"
+    And I logout from application
+    When I am on login page
+    And I log into application by login: "holistic_customer" and password: "Password1"
+    And I go to Customer with id: "5127938123" and name: "%ASALA"
+    And I click on tab with label: "Alerts"
+    And I check if all alerts are on saved list: "[ALERT_IDENTIFIER]" in section name: "All Alerts"
+    And I can see only alerts with DOMAINS and ORG_UNITS like:
+      | DOMAINS                   | ORG_UNITS  |
+      | AML                       | Chile LC   |
+      | AML - Manual              | Chile LC   |
+      | AML - Suspicious Activity | Chile LC   |
+      | AML - External            | Chile LC   |
+      | WLM                       | Norway LC  |
+      | Sanctions & PEP           | Norway LC  |
+      | Transaction Filtering     | Norway LC  |
+      | CDD - ODD                 | Norway SME |
+      | CDD - Customer Acceptance | Norway PB  |
+    And I click on tab with label: "Alerts - All Orgs"
+    And I click on tab with label: "AML - All Orgs"
+    And I check if all alerts are on saved list: "[ALERT_IDENTIFIER]" in section name: "AML - All Orgs"
+    And I can see only alerts with DOMAINS and ORG_UNITS like:
+      | DOMAINS      | ORG_UNITS  |
+      | AML          | Chile SME  |
+      | AML - Manual | Finland PB |
+      | AML          | Denmark LC |
+      | AML          | Bank       |
+    And I click on tab with label: "CDD - All Orgs"
+    And I check if all alerts are on saved list: "[ALERT_IDENTIFIER]" in section name: "CDD - All Orgs"
+    And I can see only alerts with DOMAINS and ORG_UNITS like:
+      | DOMAINS      | ORG_UNITS  |
+      | CDD - Customer Acceptance | Norway PM  |
+      | CDD - Customer Acceptance | Finland PB |
+    And I click on tab with label: "ODD - All Orgs"
+    And I check if all alerts are on saved list: "[ALERT_IDENTIFIER]" in section name: "ODD - All Orgs"
+    And I can see only alerts with DOMAINS and ORG_UNITS like:
+      | DOMAINS  | ORG_UNITS  |
+      | CDD - ODD | Denmark LC |
+      | CDD - ODD | Norway PM  |
+      | CDD - ODD | Bank       |
+    And I click on tab with label: "WLM - All Orgs"
+    And I check if all alerts are on saved list: "[ALERT_IDENTIFIER]" in section name: "WLM - All Orgs"
+    And I can see only alerts with DOMAINS and ORG_UNITS like:
+       | DOMAINS      | ORG_UNITS   |
+      | Sanctions & PEP | WLM Norway |
+      | Sanctions & PEP | Germany LC |
+      | Sanctions & PEP | UK LC      |
+      | Sanctions & PEP | Norway SME |
+    And I logout from application
+    When I am on login page
 

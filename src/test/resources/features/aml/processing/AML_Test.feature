@@ -11,7 +11,7 @@ Feature: [AML][P2] Processing - Test
 
   @DNBPLATMIG-34
   Scenario:  Test
-    When I log into application by login: "wlm_batch_workflow" and password: "Password1"
+    When I log into application by login: "admin" and password: "password"
     Then I click on tab with label: "WLM Batch Alerts"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "WLM Batch Alerts"
     And I click on tab with part of label: "Matches (2) for Alert"

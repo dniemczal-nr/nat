@@ -17,16 +17,16 @@ Feature: [AML][P2] Processing - Check new functionality in Case: counter, Subjec
     And I wait here for: "3" seconds
     And I enter value: "test 1" to text field: "USER_NAME"
     And I click button with label: "Search"
-    And I click on link in row: "1" in field "cell_EIM_AlertUserNameResults" in section name: "Matching Users"
+    And I click on link in row: "1" in field "cell_EIM_UserNameResults" in section name: "Matching Users"
     And I enter value: "Test1234" to text field: "COMMENT"
     And I click button with label: "Save"
     And I click Key Action button with label: "Assign To Me"
     When I run test for following jira stories: "DNBPLATMIG-790"
     And I hove over element with title: "Case Details"
     And I click element with label: "Audit"
-    And I select value: "Assign to me" from dropdown list with name: "ACTION"
+    And I select value: "Assign To Me" from dropdown list with name: "DNB_ACTION"
     And I click button with label: "Search"
-    And I see value: "Assign to me" in field: "cell_EIM_AuditLog_Action" in row: "1" in section id: "EIM_AuditLog"
+    And I see value: "Assign To Me" in field: "cell_EIM_AuditLog_Action" in row: "1" in section id: "EIM_AuditLog"
     And I create new AML Case with narrativeCase: "Test Test", type: "AML", organizationUnit: "Norway Eiendom"
     When I run test for following jira stories: "DNBPLATMIG-762,DNBPLATMIG-790"
 #    And I see value: "Further Investigation on Case" in field: "REASON_RESOURCE_KEY"
@@ -60,7 +60,7 @@ Feature: [AML][P2] Processing - Check new functionality in Case: counter, Subjec
     When I run test for following jira stories: "DNBPLATMIG-699,DNBPLATMIG-750"
     And I hove over element with title: "Case Details"
     And I click on link with text: "Audit"
-    And I select value: "External Comment Update" from dropdown list with name: "ACTION"
+    And I select value: "External Comment Update" from dropdown list with name: "DNB_ACTION"
     And I click button with label: "Search"
     And I see value: "External Comment updated: Change External Comment." in field: "cell_EIM_AuditLog_CommentText" in row: "1" in section id: "EIM_AuditLog"
     When I run test for following jira stories: "DNBPLATMIG-407,DNBPLATMIG-410"
@@ -80,10 +80,10 @@ Feature: [AML][P2] Processing - Check new functionality in Case: counter, Subjec
     And I click browse button with name: "DOCUMENT_URL" and upload file: "test.txt"
     And I click button with label: "Save"
     When I run test for following jira stories: "DNBPLATMIG-543"
-    And I select value: "Internal" from dropdown list with name: "DOCUMENT_SUBTYPE"
-    And I click button with label: "Save"
+    # And I select value: "Internal" from dropdown list with name: "DOCUMENT_SUBTYPE"
+    # And I click button with label: "Save"
     And I click icon button with hint: "Delete Attachment"
-    And I select menu option: "Logout" to call screen
+    And I logout from application
     Then I am on login page
 
   @DNBPLATMIG-1077
@@ -98,7 +98,7 @@ Feature: [AML][P2] Processing - Check new functionality in Case: counter, Subjec
     And I click radio button with label: "External"
     And I click browse button with name: "DOCUMENT_URL" and upload file: "test.txt"
     And I click button with label: "Save"
-    And I select menu option: "Logout" to call screen
+    And I logout from application
     Then I am on login page
     And I log into application by login: "amlinvestigator" and password: "Password1"
 
@@ -115,7 +115,7 @@ Feature: [AML][P2] Processing - Check new functionality in Case: counter, Subjec
     And I click button with label: "Continue"
     And I enter value: "99" to text field: "ALERT_SCORE"
     And I click button with label: "Save"
-    And I click button with label: "Link to New Case"
+    And I click button with label: "Link To New Case"
     When I run test for following jira stories: "DNBPLATMIG-389,DNBPLATMIG-987"
     And I see value: "KOUWENHOVEN, GUS" in field: "CASE_NAME"
     And I enter value: "TEST" to text field: "CASE_NARRATIVE"
@@ -223,7 +223,7 @@ Feature: [AML][P2] Processing - Check new functionality in Case: counter, Subjec
     And I click button with label: "Save"
     And I link to new Case with organization unit: "Norway Eiendom"
     And I see value: "MAZUTI, ABDELGHANI" in field: "CASE_NAME"
-    And I select menu option: "Logout" to call screen
+    And I logout from application
     Then I am on login page
 
 
@@ -237,7 +237,7 @@ Feature: [AML][P2] Processing - Check new functionality in Case: counter, Subjec
     And I click element with label: "Update Case Details"
     And I store value in field: "CASE_NAME"
     And I see last: "4" characters as text: "SMNO" from value: "[CASE_NAME]" in field with name: "CASE_NAME"
-    And I select menu option: "Logout" to call screen
+    And I logout from application
     Then I am on login page
 
 
@@ -257,7 +257,7 @@ Feature: [AML][P2] Processing - Check new functionality in Case: counter, Subjec
     And I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
     And I see value: "JULIA ROBERTS" in field: "CUSTOMER_NAME" in row: "1" in section name: "Customers"
     And I see value: "Main Subject" in field: "LINK_CODE" in row: "1" in section name: "Customers"
-    And I select menu option: "Logout" to call screen
+    And I logout from application
     Then I am on login page
 
   @DNBPLATMIG-1080
@@ -269,5 +269,5 @@ Feature: [AML][P2] Processing - Check new functionality in Case: counter, Subjec
     And I enter value: "Test" to text field: "COMMENT"
     And I click button with label: "Save"
     And I see case status: "Reported"
-    And I select menu option: "Logout" to call screen
+    And I logout from application
     Then I am on login page

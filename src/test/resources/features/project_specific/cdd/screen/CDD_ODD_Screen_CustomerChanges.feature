@@ -1,4 +1,6 @@
-@all
+@ignore
+@REVIEW_ME
+
 @cdd_odd
 @P2
 @CDD_ODD_AlertDetails

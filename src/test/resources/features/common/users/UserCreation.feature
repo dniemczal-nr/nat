@@ -3,7 +3,9 @@
 #mvn -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" clean test -Dtags="@searchWLMAlerts_1" -Denv="http://iedc1nkmdevv0630:9081/netreveal" -DgridURL="http://iedc1nkmdevv0644:4444/wd/hub"
 
 
-@all
+@ignore
+@REVIEW_ME
+
 @common
 @P1
 @UserCreation

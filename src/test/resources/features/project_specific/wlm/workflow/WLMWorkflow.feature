@@ -1,6 +1,8 @@
 #mvn clean test -Dtags="@common" -Denv="http://iedc1nkmdevv0645:9081/netreveal/login.do"
 #
-@all
+@ignore
+@REVIEW_ME
+
 @wlm_batch
 @P1
 @WLMWorkflowAction
@@ -10,6 +12,7 @@ Feature: [WLM_BATCH][P1] WLM Workflow
     Given I open environment
 
   @DNBPLATMIG-1254,DNBPLATMIG-1832,DNBPLATMIG-1202
+  @test
   Scenario: Check if assign to me/assign works correctly for WLM alerts
     Then I am on login page
     When I log into application by login: "dnb_aml_analyst" and password: "Password1"

@@ -78,7 +78,7 @@ public class ReportPlugin implements EventListener {
      * details.
      */
     public void handleStepStarted(TestStepStarted testStepStarted) {
-        String stepName = ((PickleStepTestStep) testStepStarted.getTestStep()).getStepText();
+        String stepName = ((PickleStepTestStep) testStepStarted.getTestStep()).getStep().getText();
         stepThreadLocal.set(new Step(stepName));
         if (stepName.startsWith("I run test for following jira stories")) {
             String[] stepJirasArray = ((PickleStepTestStep) testStepStarted.getTestStep()).getDefinitionArgument()

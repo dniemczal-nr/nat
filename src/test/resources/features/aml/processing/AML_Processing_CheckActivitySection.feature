@@ -107,7 +107,7 @@ Feature: [AML][P2] Processing - Check all functionality in the section Activitie
       | REFACCTEST38720090105 | cell_DNB_Altinn_AddActList_AccountNumber | 1          | Activities Already Added |
       | Etablering av kunde   | cell_DNB_Altinn_AddActList_ActType       | 1          | Activities Already Added |
     And I click button with label: "Cancel"
-    And I select menu option: "Logout" to call screen
+    And I logout from application
     Then I am on login page
 
 #  @DNBPLATMIG-1070
@@ -116,7 +116,7 @@ Feature: [AML][P2] Processing - Check all functionality in the section Activitie
 #    And I create new AML Case with narrativeCase: "Test for Activities tab2", type: "AML", organizationUnit: "Norway Eiendom"
 #    And I select Entities tab in Assemble and View Case Information menu and go to: "Accounts"
 #    And I click icon button with hint: "Link an account to the Case"
-#    And I enter value: "REFACCTEST56320090105" to text field: "ACCOUNT_SOURCE_REF_ID"
+#    And I enter value: "REFACCTEST45420090106" to text field: "ACCOUNT_SOURCE_REF_ID"
 #    And I click button with label: "Search"
 #    And I click on link in row: "1" in field "ACCOUNT_SOURCE_REF_ID" in section name: "Matching Accounts"
 #    And I see value: "144010500 - AMERIRESOURCE TECHNOLOGIES INC-Z2X" in field: " PERSON_ORG_NAME"
@@ -134,8 +134,8 @@ Feature: [AML][P2] Processing - Check all functionality in the section Activitie
 #    And I click Key Action button with label: "Submit to Altinn"
 #    And I click button with label: "Submit"
 #    And I go to Altinn Form
-#    And I see value: "REFACCTEST56320090105" in Altinn Form
+#    And I see value: "REFACCTEST45420090106" in Altinn Form
 #    And I see value: "Fullmakt" in Altinn Form
-#    And I select menu option: "Logout" to call screen
+#    And I logout from application
 #    Then I am on login page
 

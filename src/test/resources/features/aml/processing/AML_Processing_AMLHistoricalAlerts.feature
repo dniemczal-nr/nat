@@ -57,18 +57,19 @@ Feature: [AML][P1] Processing - AML Historical Alerts
       | Information Received | cell_DNB_EIM_65_AuditAction | 1          | DNB_EIM_65_AlertAuditLogResults |
       | Received Information | cell_DNB_EIM_65_AuditReason | 1          | DNB_EIM_65_AlertAuditLogResults |
     And I click button with label: "Clear"
-    And I select value: "Link to Existing Case" from dropdown list with name: "ACTION"
+    And I select value: "Link To Existing Case" from dropdown list with name: "ACTION"
     And I click button with label: "Search"
     And I see following values in table in section with following id
       | VALUE                 | FIELD NAME                  | ROW NUMBER | SECTION ID                      |
-      | Link to Existing Case | cell_DNB_EIM_65_AuditAction | 1          | DNB_EIM_65_AlertAuditLogResults |
+      | Link To Existing Case | cell_DNB_EIM_65_AuditAction | 1          | DNB_EIM_65_AlertAuditLogResults |
       | Doubt Present         | cell_DNB_EIM_65_AuditReason | 1          | DNB_EIM_65_AlertAuditLogResults |
     And I click button with label: "Clear"
-#    And I select value: "Request Information" from dropdown list with name: "ACTION"
-#    And I see following values in table
-#      | VALUE               | FIELD NAME                  | ROW NUMBER | SECTION NAME |
-#      | Request Information | cell_DNB_EIM_65_AuditAction | 1          | Audit log    |
-#      | Low priority        | cell_DNB_EIM_65_AuditReason | 1          | Audit log    |
+    And I select value: "Request For Information" from dropdown list with name: "ACTION"
+    And I click button with label: "Search"
+    And I see following values in table
+      | VALUE                   | FIELD NAME                  | ROW NUMBER | SECTION NAME |
+      | Request For Information | cell_DNB_EIM_65_AuditAction | 1          | Audit Log    |
+      | ref2.wf.com.wfr.lowPriority            | cell_DNB_EIM_65_AuditReason | 1          | Audit Log    |
     When I run test for following jira stories: "DNBPLATMIG-932"
     And I go to Customer with id: "12806631887"
     And I click element with label: "Historical Alerts"
@@ -84,5 +85,5 @@ Feature: [AML][P1] Processing - AML Historical Alerts
       | A201809112833404          | ALERT_IDENTIFIER  |
       | AML - Suspicious Activity | ALERT_TYPE        |
       | DNB Bank Norway           | ORGANIZATION_UNIT |
-    And I select menu option: "Logout" to call screen
+    And I logout from application
     Then I am on login page

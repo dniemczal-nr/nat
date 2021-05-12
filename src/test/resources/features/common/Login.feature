@@ -13,5 +13,12 @@ Feature: [BASE][P1] Login verification
   Scenario: A test for NetReveal Login
     When I am on login page
     When I log into application by login: "admin" and password: "password"
-    And I select menu option: "Logout" to call screen
+    And I logout from application
+    Then I am on login page
+
+  @DNBPLATMIG-34
+  Scenario: A test for NetReveal Login failed
+    When I am on login page
+    When I log into application by login: "admin" and password: "test"
+    And I logout from application
     Then I am on login page

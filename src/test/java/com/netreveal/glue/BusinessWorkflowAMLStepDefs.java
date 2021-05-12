@@ -218,7 +218,7 @@ public class BusinessWorkflowAMLStepDefs extends BasePage<BusinessWorkflowAMLSte
      */
     @And("^I link to new Case with organization unit: \"([^\"]*)\"$")
     public void iLinkToNewCase(String orgUnit) throws Throwable {
-        iClickKeyActionButtonWithLabel("Link to New Case");
+        iClickKeyActionButtonWithLabel("Link To New Case");
         genericStep.iWaitHereForSeconds("1");
         genericStep.iEnterValueToTextField("test", "CASE_NARRATIVE");
         genericStep.iWaitHereForSeconds("1");
@@ -422,7 +422,7 @@ public class BusinessWorkflowAMLStepDefs extends BasePage<BusinessWorkflowAMLSte
         genericStep.iEnterValueToTextField(customerId, "csr.CUSTOMER_SOURCE_REF_ID");
         genericStep.iClickButtonWithLabel("Search");
         genericStep.iWaitHereForSeconds("1");
-        genericStep.iClickOnLinkInRowInFieldInSectionId("1", " SELECT_CUSTOMER", "EIM__SearchCustomer_SearchResult");
+        genericStep.iClickOnLinkInRowInFieldInSectionName("1", "SELECT_CUSTOMER", "Matching Customers");
         genericStep.iWaitHereForSeconds("1");
         genericStep.iClickOnLinkInRowInFieldInSectionName("1", "CHANGE_IMPLICATED", "Customers");
         genericStep.iWaitForProcessingEnd();
@@ -539,7 +539,7 @@ public class BusinessWorkflowAMLStepDefs extends BasePage<BusinessWorkflowAMLSte
         genericStep.iEnterValueToTextField(customerName, "csr.CUSTOMER_NAME");
         genericStep.iClickButtonWithLabel("Search");
         genericStep.iWaitHereForSeconds("1");
-        genericStep.iClickOnLinkInRowInFieldInSectionId("1", "SELECT_CUSTOMER", "EIM__SearchCustomer_SearchResult");
+        genericStep.iClickOnLinkInRowInFieldInSectionName("1", "SELECT_CUSTOMER", "Matching Customers");
 
         genericStep.iWaitForProcessingEnd();
     }
@@ -619,7 +619,7 @@ public class BusinessWorkflowAMLStepDefs extends BasePage<BusinessWorkflowAMLSte
         genericStep.iEnterValueToTextField(customerName, "csr.CUSTOMER_NAME");
         genericStep.iClickButtonWithLabel("Search");
         genericStep.iWaitHereForSeconds("1");
-        genericStep.iClickOnLinkInRowInFieldInSectionId("1", "SELECT_CUSTOMER", "EIM__SearchCustomer_SearchResult");
+        genericStep.iClickOnLinkInRowInFieldInSectionName("1", "SELECT_CUSTOMER", "Matching Customers");
         genericStep.iWaitHereForSeconds("1");
         genericStep.iClickOnLinkWithText("Make Main");
 
@@ -632,7 +632,7 @@ public class BusinessWorkflowAMLStepDefs extends BasePage<BusinessWorkflowAMLSte
      */
     @And("^I link Case to Alert$")
     public void iLinkCaseToAlert() throws Throwable {
-        iClickKeyActionButtonWithLabel("Link to New Case");
+        iClickKeyActionButtonWithLabel("Link To New Case");
         genericStep.iWaitHereForSeconds("2");
         genericStep.iEnterValueToTextField("Test", "CASE_NARRATIVE");
         genericStep.iSelectValueFromDropdownListWithName("AML", "DOMAIN_ID");
@@ -652,7 +652,7 @@ public class BusinessWorkflowAMLStepDefs extends BasePage<BusinessWorkflowAMLSte
      */
     @And("^I link to Existing Case with name: \"([^\"]*)\" to Alert$")
     public void iLinkToExistingCaseToAlert(String caseName) throws Throwable {
-        iClickKeyActionButtonWithLabel("Link to Existing Case");
+        iClickKeyActionButtonWithLabel("Link To Existing Case");
         genericStep.iWaitHereForSeconds("2");
         genericStep.iEnterValueToTextField(caseName, "CASE_IDENTIFIER");
         genericStep.iClickButtonWithLabel("Search");
@@ -672,6 +672,22 @@ public class BusinessWorkflowAMLStepDefs extends BasePage<BusinessWorkflowAMLSte
     public void iGoToCustomerWithName(String customerName) throws Throwable {
         genericStep.iSelectMenuOptionToCallPage("Back Office->Subjects->Customers");
         genericStep.iClickButtonWithLabel("Clear");
+        genericStep.iEnterValueToTextField(customerName, "CUSTOMER_NAME");
+        genericStep.iClickButtonWithLabel("Search");
+        genericStep.iClickOnLinkInRowInFieldInSectionName("1", "CUSTOMER_NAME", "Matching Customers");
+        genericStep.iWaitForProcessingEnd();
+    }
+
+    /**
+     * I go to Customer with id and name (CustomerName)
+     *
+     * @throws Throwable exception
+     */
+    @And("^I go to Customer with id: \"([^\"]*)\" and name: \"([^\"]*)\"$")
+    public void iGoToCustomerWithIdAndName(String customerId, String customerName) throws Throwable {
+        genericStep.iSelectMenuOptionToCallPage("Back Office->Subjects->Customers");
+        genericStep.iClickButtonWithLabel("Clear");
+        genericStep.iEnterValueToTextField(customerId, "CUSTOMER_SOURCE_REF_ID");
         genericStep.iEnterValueToTextField(customerName, "CUSTOMER_NAME");
         genericStep.iClickButtonWithLabel("Search");
         genericStep.iClickOnLinkInRowInFieldInSectionName("1", "CUSTOMER_NAME", "Matching Customers");
@@ -813,7 +829,7 @@ public class BusinessWorkflowAMLStepDefs extends BasePage<BusinessWorkflowAMLSte
      */
     @And("^I create Altinn Report with caseReasons: \"([^\"]*)\"$")
     public void iCreateAltinnReport(String caseReasons) throws Throwable {
-        genericStep.iHoveOverSectionWithTitle("collapsibleButtonsOuter");
+        genericStep.iHoveOverKeyActions();
         genericStep.iClickButtonWithLabel("Create Altinn Report");
         genericStep.iSelectValueFromDropdownListWithName("Ja", "MT2_TERR_FIN");
         genericStep.iSelectValueFromDropdownListWithName(caseReasons, "MT2_REASON_ID");
@@ -1154,8 +1170,7 @@ public class BusinessWorkflowAMLStepDefs extends BasePage<BusinessWorkflowAMLSte
 
     @And("^I click Key Action button with label: \"([^\"]*)\"$")
     public void iClickKeyActionButtonWithLabel(String label) throws Throwable {
-
-        genericStep.iHoveOverSectionWithTitle("collapsibleButtonsOuter");
+        genericStep.iHoveOverKeyActions();
         genericStep.iClickButtonWithLabel(label);
         genericStep.iWaitForProcessingEnd();
     }
@@ -1227,20 +1242,20 @@ public class BusinessWorkflowAMLStepDefs extends BasePage<BusinessWorkflowAMLSte
     public void iCheckAltinnEntityLinkAuditLog() throws Throwable {
         genericStep.iHoveOverElementWithTitle("Case Details");
         genericStep.iClickOnLinkWithText("Audit");
-        genericStep.iSelectValueFromDropdownListWithName("Add Entity Link", "ACTION");
+        genericStep.iSelectValueFromDropdownListWithName("Add Entity Link", "DNB_ACTION");
         genericStep.iClickButtonWithLabel("Search");
-        genericStep.iSeeValueInFieldInRowInSectionId("Add Entity Link", "cell_EIM_AuditLog_Action", "1",
-                "outerSectionEIM_AuditLog");
+        genericStep.iSeeValueInFieldInRowInSectionName("Add Entity Link", "cell_EIM_AuditLog_Action", "1",
+                "Audit Log");
 
-        genericStep.iSelectValueFromDropdownListWithName("Edit Entity Link", "ACTION");
+        genericStep.iSelectValueFromDropdownListWithName("Edit Entity Link", "DNB_ACTION");
         genericStep.iClickButtonWithLabel("Search");
-        genericStep.iSeeValueInFieldInRowInSectionId("Edit Entity Link", "cell_EIM_AuditLog_Action", "1",
-                "outerSectionEIM_AuditLog");
+        genericStep.iSeeValueInFieldInRowInSectionName("Edit Entity Link", "cell_EIM_AuditLog_Action", "1",
+                "Audit Log");
 
-        genericStep.iSelectValueFromDropdownListWithName("Delete Entity Link", "ACTION");
+        genericStep.iSelectValueFromDropdownListWithName("Delete Entity Link", "DNB_ACTION");
         genericStep.iClickButtonWithLabel("Search");
-        genericStep.iSeeValueInFieldInRowInSectionId("Delete Entity Link", "cell_EIM_AuditLog_Action", "1",
-                "outerSectionEIM_AuditLog");
+        genericStep.iSeeValueInFieldInRowInSectionName("Delete Entity Link", "cell_EIM_AuditLog_Action", "1",
+                "Audit Log");
     }
 
     /**

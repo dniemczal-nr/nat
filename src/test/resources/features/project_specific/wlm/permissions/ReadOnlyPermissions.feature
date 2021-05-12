@@ -1,4 +1,7 @@
-@all
+#mvn clean test -Dcucumber.filter.tags=@all and not @ignore -DreuseBrowser=true -Denv=http://iedc1nkmdevv0624:9081/netreveal/loginPerform.do -DgridURL=http://iedc1nkmdevv0694:4444/wd/hub -Dbrowser=Chrome -Dworkspace=/var/jenkins_home/workspace/AT_RunBAETests -DprojectName=DNB_UPGRADE_LOT3 -Dthreads=3 -Dmaximise=true -Dresolution=1920x1080 -DbuildNo=395 -DappVersion=7.7
+@ignore
+@REVIEW_ME
+
 @common
 @P1
 @ReadOnlyPermissionWLM
@@ -9,7 +12,6 @@ Feature: [BASE][P1] Read Only Permissions WLM
 
 ########## 2040 Test Case 1 ##########
   @DNBPLATMIG-2040
-  @test
   Scenario:  Test for visibility of key actions in any alert
     Then I am on login page
     And I log into application by login: "testuser_wlmbatchreadonly" and password: "Password1"

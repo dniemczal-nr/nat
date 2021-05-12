@@ -39,9 +39,10 @@ public class Launch {
     }
 
     /**
-     * It searches for WLM alert related to the message with gien ID. If found it, the alert ID is stored in the
-     * ALERT_IDENTIFIER variable in the replacement container and alert details are opened. If not the step and scenario
-     * fail
+     * It searches for WLM alert related to the message with gien ID.
+     * If found it, the alert ID is stored in the ALERT_IDENTIFIER variable in the replacement container
+     * and alert details are opened.
+     * If not the step and scenario fail
      *
      * @throws Throwable exception
      */
@@ -127,8 +128,11 @@ public class Launch {
 
     @Override
     public String toString() {
-        return "Launch{" + "internalNo='" + internalNo + "'" + ", date='" + startDate + "'" + ", status='" + status
-                + "'" + "}";
+        return "Launch{"
+                + "internalNo='" + internalNo + "'"
+                + ", date='" + startDate + "'"
+                + ", status='" + status + "'"
+                + "}";
     }
 
     @Override
@@ -152,6 +156,10 @@ public class Launch {
 
         Launch launch = (Launch) o;
 
-        return getInternalNo() == launch.getInternalNo();
+        if (getInternalNo() != launch.getInternalNo()) {
+            return false;
+        }
+
+        return true;
     }
 }

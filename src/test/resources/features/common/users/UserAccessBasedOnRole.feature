@@ -1,4 +1,6 @@
-@all
+@ignore
+@REVIEW_ME
+
 @common
 @P2
 @UserMenuItemAccess

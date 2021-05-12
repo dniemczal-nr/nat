@@ -39,12 +39,12 @@ Feature: [AML][P2] Processing - Alert comment copied to Case
     And I see value: "Alert Ready For Treatment" in field: "cell_EIM_AuditReason" in row: "1" in section id: "EIM_AlertAuditLogResults"
     And I click on link with text: "Alert Details"
     When I run test for following jira stories: "DNBPLATMIG-622"
-    And I click button with label: "Link to New Case"
+    And I click button with label: "Link To New Case"
     And I see value: "New Case" in text field: "CASE_NAME"
     And I enter value: "text" to text field: "CASE_NARRATIVE"
     And I click button with label: "Save"
     And I see value: "text" in text field: "CASE_NARRATIVE"
-    And I select menu option: "Logout" to call screen
+    And I logout from application
     Then I am on login page
 
   @DNBPLATMIG-459
@@ -82,7 +82,7 @@ Feature: [AML][P2] Processing - Alert comment copied to Case
     And I enter value: "text" to text field: "CASE_NARRATIVE"
     And I click button with label: "Save"
     And I see value: "text" in field: "CASE_NARRATIVE"
-    And I select menu option: "Logout" to call screen
+    And I logout from application
     Then I am on login page
 
 
@@ -117,6 +117,6 @@ Feature: [AML][P2] Processing - Alert comment copied to Case
     And I click on link with text: "Alert Details"
     And I create new Case from Alert by one click with type: "AML - Manual"
     And I see value: "Re-assign in absence test" in field: "CASE_NARRATIVE"
-    And I select menu option: "Logout" to call screen
+    And I logout from application
     Then I am on login page
 
