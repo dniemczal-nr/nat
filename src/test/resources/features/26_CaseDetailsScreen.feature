@@ -198,7 +198,7 @@ Feature: 26 Case Details Screen
 
   @ignore
     @26-6
-    @P2
+    @P3
     @Aml
     @Negative
     @Workflows
@@ -233,6 +233,11 @@ Feature: 26 Case Details Screen
     Examples:
       | User 1 Role | User 2 Role   | Case Name             | Type/Sub-Type             | Organization Unit   |
       | admin       | AML Read-Only | testAmlSaCaseReadOnly | AML - Suspicious Activity | Nordea Bank Finland |
+
+    @EBE000320-3737
+    Examples:
+      | User 1 Role | User 2 Role                     | Case Name | Type/Sub-Type | Organization Unit   |
+      | admin       | AML Read-Only Nordea Bank group | Test      | AML           | Nordea Bank Denmark |
 
   @26-7
   @EBE000320-1218
@@ -534,7 +539,7 @@ Feature: 26 Case Details Screen
 
   @ignore
     @26-15
-    @P2
+    @P3
     @AML
     @Permissions
     @Functional
@@ -573,6 +578,10 @@ Feature: 26 Case Details Screen
     Examples:
       | User Role |
       | Group CRO |
+    @EBE000320-3737
+    Examples:
+      | User Role                       |
+      | AML Read-Only Nordea Bank group |
 
   @26-16
   @EBE000320-1218
@@ -602,3 +611,218 @@ Feature: 26 Case Details Screen
     Then I assert that I can't see link with text "Update"
     And I am on Main Menu
     And I log out
+
+  @26-17
+    @ignore
+    @Functional
+    @Negative
+    @AML
+    @BasePlat
+    @Permissions
+    @Visibility
+    @ActionUnavailable
+  Scenario Outline: 26-17 Verify that the "<User>" user cannot see the "<Action>" action button under the "<Tab>" tab on the AML Case Details screen
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Cases"
+    And I provide and submit a search criteria on All Cases screen:
+      | field                  | value      |
+      | Created Between (From) | 01/01/2018 |
+      | Type/Sub-Type          | AML        |
+    And I open the first not locked case from the search results list on All Cases screen
+    And I click on tab with label: "<Tab>"
+    Then I assert that I cannot see the "<Action>" action button on the AML Case Details screen
+    And I am on Main Menu
+    And I log out
+
+    @P3
+    @EBE000320-3737
+    Examples:
+      | User                            | Tab            | Action                                               |
+      | AML Read-Only Nordea Bank group | Current Alerts | Attach new Note to selected alert(s)                 |
+      | AML Read-Only Nordea Bank group | Current Alerts | Send notification                                    |
+      | AML Read-Only Nordea Bank group | Current Alerts | Send Email                                           |
+      | AML Read-Only Nordea Bank group | Current Alerts | Create new task and associate with selected alert(s) |
+      | AML Read-Only Nordea Bank group | Current Alerts | Link an Alert to the Case                            |
+      | AML Read-Only Nordea Bank group | Related Alerts | Attach new Note to selected alert(s)                 |
+      | AML Read-Only Nordea Bank group | Related Alerts | Send notification                                    |
+      | AML Read-Only Nordea Bank group | Related Alerts | Send Email                                           |
+      | AML Read-Only Nordea Bank group | Related Alerts | Create new task and associate with selected alert(s) |
+      | AML Read-Only Nordea Bank group | Related Alerts | Link alert(s) to a new case                          |
+      | AML Read-Only Nordea Bank group | Related Alerts | Link selected alert(s) to the current case           |
+      | AML Read-Only Nordea Bank group | Related Alerts | Link alert(s) to an existing case                    |
+      | AML Read-Only Nordea Bank group | Related Alerts | Assign                                               |
+      | AML Read-Only Nordea Bank group | Related Cases  | Add Note                                             |
+      | AML Read-Only Nordea Bank group | Related Cases  | Send notification                                    |
+      | AML Read-Only Nordea Bank group | Related Cases  | Send Email                                           |
+      | AML Read-Only Nordea Bank group | Related Cases  | Create New Task                                      |
+      | AML Read-Only Nordea Bank group | Related Cases  | Create New Minor Group on selected Cases             |
+      | AML Read-Only Nordea Bank group | Related Cases  | Link to existing Minor Group                         |
+      | AML Read-Only Nordea Bank group | Related Cases  | Assign                                               |
+      | AML Read-Only Nordea Bank group | Related Cases  | Link another case to this case                       |
+      | AML Read-Only Nordea Bank group | Transactions   | Create a new case on selected Transaction(s)         |
+      | AML Read-Only Nordea Bank group | Transactions   | Link selected Transaction(s) to the current case     |
+      | AML Read-Only Nordea Bank group | Transactions   | Link selected Transaction(s) to an existing case     |
+      | AML Read-Only Nordea Bank group | Transactions   | Create a new alert on selected Transaction(s)        |
+      | AML Read-Only Nordea Bank group | Transactions   | Link another Transaction to the Case                 |
+      | AML Read-Only Nordea Bank group | Events         | Create a new case on selected Event(s)               |
+      | AML Read-Only Nordea Bank group | Events         | Link selected Event(s) to the current case           |
+      | AML Read-Only Nordea Bank group | Events         | Link selected Event(s) to an existing case           |
+      | AML Read-Only Nordea Bank group | Events         | Create a new alert on selected Event(s)              |
+      | AML Read-Only Nordea Bank group | Events         | Link another event to the Case                       |
+
+  @26-18
+    @ignore
+    @Functional
+    @Negative
+    @AML
+    @BasePlat
+    @Permissions
+    @Visibility
+    @ActionUnavailable
+  Scenario Outline: 26-18 Verify that the "<User>" user cannot see the "<Action>" action button in the "Case Details" section on the AML Case Details screen
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Cases"
+    And I provide and submit a search criteria on All Cases screen:
+      | field                  | value      |
+      | Created Between (From) | 01/01/2018 |
+      | Type/Sub-Type          | AML        |
+    And I open the first not locked case from the search results list on All Cases screen
+    Then I assert that I cannot see the "<Action>" action button on the AML Case Details screen
+    And I am on Main Menu
+    And I log out
+
+    @P3
+    @EBE000320-3737
+    Examples:
+      | User                            | Action              |
+      | AML Read-Only Nordea Bank group | Update Case Details |
+      | AML Read-Only Nordea Bank group | Change Case Type    |
+
+  @26-19
+    @ignore
+    @Functional
+    @Negative
+    @AML
+    @BasePlat
+    @Permissions
+    @Visibility
+    @ActionUnavailable
+  Scenario Outline: 26-19 Verify that the "<User>" user cannot click on the "<Action>" action button under the "<Tab>" tab on the AML Case Details screen
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Cases"
+    And I provide and submit a search criteria on All Cases screen:
+      | field                  | value      |
+      | Created Between (From) | 01/01/2018 |
+      | Type/Sub-Type          | AML        |
+    And I open the first not locked case from the search results list on All Cases screen
+    And I click on tab with label: "<Tab>"
+    Then I assert that the "<Action>" action button is inactive on the AML Case Details screen
+    And I am on Main Menu
+    And I log out
+
+    @P3
+    @EBE000320-3737
+    Examples:
+      | User                            | Tab           | Action                              |
+      | AML Read-Only Nordea Bank group | Related Cases | Link selected cases to current case |
+      | AML Read-Only Nordea Bank group | Subjects      | Link Customer                       |
+      | AML Read-Only Nordea Bank group | Subjects      | Link Employee                       |
+      | AML Read-Only Nordea Bank group | Subjects      | Link Associated Party               |
+      | AML Read-Only Nordea Bank group | Narrative     | Save                                |
+
+  @26-20
+    @ignore
+    @Functional
+    @Negative
+    @AML
+    @BasePlat
+    @Permissions
+    @Visibility
+    @AddNoteAction
+    @ActionUnavailable
+  Scenario Outline: 26-20 Verify that the "<User>" user cannot perform the "Add Note" action in the "Assemble and View Case Information" section on the AML Case Details screen
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Cases"
+    And I provide and submit a search criteria on All Cases screen:
+      | field                  | value      |
+      | Created Between (From) | 01/01/2018 |
+      | Type/Sub-Type          | AML        |
+    And I open the first not locked case from the search results list on All Cases screen
+    And I click on the Add Note action button in the Assemble and View Case Information section on the AML Case Details screen
+    Then I assert that I cannot see the Save button in the Add Note pop-up window on the AML Case Details screen
+    And I click on the Cancel button in the Add Note pop-up window on the AML Case Details screen
+    And I am on Main Menu
+    And I log out
+
+    @P3
+    @EBE000320-3737
+    Examples:
+      | User                            |
+      | AML Read-Only Nordea Bank group |
+
+  @26-21
+    @ignore
+    @Functional
+    @Negative
+    @AML
+    @BasePlat
+    @Permissions
+    @Visibility
+    @AddNoteAction
+    @ActionUnavailable
+  Scenario Outline: 26-21 Verify that the "<User>" user cannot perform the "Add Note" action under the "Notes" tab on the AML Case Details screen
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Cases"
+    And I provide and submit a search criteria on All Cases screen:
+      | field                  | value      |
+      | Created Between (From) | 01/01/2018 |
+      | Type/Sub-Type          | AML        |
+    And I open the first not locked case from the search results list on All Cases screen
+    And I click on the Add Note action button under the Notes tab on the AML Case Details screen
+    Then I assert that I cannot see the Save button in the Add Note pop-up window on the AML Case Details screen
+    And I click on the Cancel button in the Add Note pop-up window on the AML Case Details screen
+    And I am on Main Menu
+    And I log out
+
+    @P3
+    @EBE000320-3737
+    Examples:
+      | User                            |
+      | AML Read-Only Nordea Bank group |
+
+  @26-22
+    @ignore
+    @Functional
+    @Negative
+    @AML
+    @BasePlat
+    @Permissions
+    @Visibility
+    @ActionUnavailable
+  Scenario Outline: 26-22 Verify that the "<User>" user cannot perform the "<Action>" action under the "Subjects" tab on the AML Case Details screen
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Cases"
+    And I provide and submit a search criteria on All Cases screen:
+      | field                  | value      |
+      | Created Between (From) | 01/01/2018 |
+      | Type/Sub-Type          | AML        |
+    And I open the first not locked case from the search results list on All Cases screen
+    And I click on tab with label: "Subjects"
+    And I click on the "<Action>" action button on the AML Case Details screen
+    Then I assert that the "Submit" action button is inactive on the AML Case Details screen
+    And I click on the Cancel button in the New Associated Party pop-up window on the AML Case Details screen
+    And I am on Main Menu
+    And I log out
+
+    @P3
+    @EBE000320-3737
+    Examples:
+      | User                            | Action                         |
+      | AML Read-Only Nordea Bank group | Add Personal Associated Party  |
+      | AML Read-Only Nordea Bank group | Add Corporate Associated Party |
