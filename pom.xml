@@ -233,10 +233,6 @@
                     </dependency>
                 </dependencies>
                 <configuration>
-                    <useSystemClassLoader>false</useSystemClassLoader>
-                    <suiteXmlFiles>
-                        <suiteXmlFile>TestNG.xml</suiteXmlFile>
-                    </suiteXmlFiles>
                     <properties>
                         <property>
                             <!-- Used to run scenarios in parallel -->

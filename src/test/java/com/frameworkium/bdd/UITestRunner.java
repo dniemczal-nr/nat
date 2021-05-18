@@ -1,5 +1,7 @@
 package com.frameworkium.bdd;
 
+import com.frameworkium.core.ui.UITestLifecycle;
+import com.netreveal.listeners.ExtentTestNgFormatter;
 import io.cucumber.testng.*;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -10,6 +12,7 @@ import java.lang.reflect.Method;
 
 import static com.frameworkium.core.ui.UITestLifecycle.get;
 
+@Listeners({ExtentTestNgFormatter.class})
 @CucumberOptions(
         features = {"src/test/resources/features/"},
         tags = "not @ignore and not @api",
@@ -41,7 +44,7 @@ public class UITestRunner extends AbstractTestNGCucumberTests {
         String scenarioName = pickleEvent.getName();
         this.scenarioName.set(scenarioName);
         logger.info("START {}", scenarioName);
-        get().beforeTestMethod(scenarioName);
+        UITestLifecycle.get().beforeTestMethod(scenarioName);
     }
 
     @Test(dataProvider = "scenarios")
@@ -57,12 +60,13 @@ public class UITestRunner extends AbstractTestNGCucumberTests {
 
     @AfterMethod(alwaysRun = true)
     public void afterMethod(ITestResult result) {
+        UITestLifecycle uiTestLifecycle = UITestLifecycle.get();
         try {
-            get().afterTestMethod();
+            uiTestLifecycle.afterTestMethod();
         } catch (Exception ex) {
-            if (get() != null) {
-                get().getWebDriver().close();
-                get().getWebDriver().quit();
+            if (uiTestLifecycle != null) {
+                uiTestLifecycle.getWebDriver().close();
+                uiTestLifecycle.getWebDriver().quit();
             }
         }
         logResult(result);

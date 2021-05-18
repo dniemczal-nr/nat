@@ -3,7 +3,7 @@
 @all
 @common
 @P3
-@Login
+#@Login
 Feature: [BASE][P3] Login verification
 
   Background:
