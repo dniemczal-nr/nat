@@ -12,23 +12,23 @@ Feature: 22 All Alerts Screen
     Given I open NetReveal Environment
 
   @ignore
-  @22-1
-  @P2
-  @WLM
-  @AML
-  @Screens
-  @Workflows
-  @TssLevel1
-  @TssLevel2
-  @TssLevel3
-  @Visibility
-  @Negative
-  @MassActionLinkAlertToNewCase
-  @MassActionLinkAlertToExistingCase
-  @MassActionLinkAlertToTheCurrentCase
-  @MassActionSendEmail
-  @AllAlertsScreenWLM
-  @AllAlertsScreenGeneric
+    @22-1
+    @P2
+    @WLM
+    @AML
+    @Screens
+    @Workflows
+    @TssLevel1
+    @TssLevel2
+    @TssLevel3
+    @Visibility
+    @Negative
+    @MassActionLinkAlertToNewCase
+    @MassActionLinkAlertToExistingCase
+    @MassActionLinkAlertToTheCurrentCase
+    @MassActionSendEmail
+    @AllAlertsScreenWLM
+    @AllAlertsScreenGeneric
   Scenario Outline: 22-1 Verify that logged user with <User Role> role cannot perform <Action> mass action on alerts on <View> view
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -61,7 +61,7 @@ Feature: 22 All Alerts Screen
 #      | WLM Real-Time L1 Investigator 4-eyes Required | Link to an existing Case | Watch List Manager |
 #      | WLM Real-Time L1 Investigator 4-eyes Required | Link to the current Case | Generic            |
 #      | WLM Real-Time L1 Investigator 4-eyes Required | Link to the current Case | Watch List Manager |
-  @EBE000320-1036
+    @EBE000320-1036
     Examples:
       | User Role             | Action                   | View |
       | AML Read-Only         | Link to a new Case       |      |
@@ -71,31 +71,31 @@ Feature: 22 All Alerts Screen
       | AML Quality Assurance | Link to a new Case       |      |
       | AML Quality Assurance | Link to an existing Case |      |
       | AML Quality Assurance | Link to the current Case |      |
-  @EBE000320-1036
-  @EBE000320-1918
+    @EBE000320-1036
+    @EBE000320-1918
     Examples:
-      | User Role      | Action             | View |
+      | User Role | Action             | View |
 #      | AML Supervisor | Link to a new Case |      |
-      | Group CRO      | Link to a new Case |      |
-  @EBE000320-1036
-  @EBE000320-1919
+      | Group CRO | Link to a new Case |      |
+    @EBE000320-1036
+    @EBE000320-1919
     Examples:
-      | User Role      | Action                   | View |
+      | User Role | Action                   | View |
 #      | AML Supervisor | Link to an existing Case |      |
-      | Group CRO      | Link to an existing Case |      |
-  @EBE000320-1036
-  @EBE000320-1920
+      | Group CRO | Link to an existing Case |      |
+    @EBE000320-1036
+    @EBE000320-1920
     Examples:
-      | User Role      | Action                   | View |
+      | User Role | Action                   | View |
 #      | AML Supervisor | Link to the current Case |      |
-      | Group CRO      | Link to the current Case |      |
-  @EBE000320-2288
+      | Group CRO | Link to the current Case |      |
+    @EBE000320-2288
     Examples:
       | User Role     | Action                   | View               |
       | CPL Requestor | Link to a new Case       | Watch List Manager |
       | CPL Requestor | Link to an existing Case | Watch List Manager |
       | CPL Requestor | Link to the current Case | Watch List Manager |
-  @EBE000320-3227
+    @EBE000320-3227
     Examples:
       | User Role                    | Action     | View                         |
       | TSS L1 Investigator          | Send Email | Generic                      |
@@ -124,7 +124,7 @@ Feature: 22 All Alerts Screen
       | TSS L3 Fraud Trainee         | Send Email | Watch List Manager Fraud     |
       | TSS L3 Supervisor            | Send Email | Generic                      |
       | TSS L3 Supervisor            | Send Email | Watch List Manager           |
-  @EBE000320-3260
+    @EBE000320-3260
     Examples:
       | User Role                    | Action             | View                         |
       | TSS L1 Investigator          | Link to a new Case | Generic                      |
@@ -153,8 +153,8 @@ Feature: 22 All Alerts Screen
       | TSS L3 Fraud Trainee         | Link to a new Case | Watch List Manager Fraud     |
       | TSS L3 Supervisor            | Link to a new Case | Generic                      |
       | TSS L3 Supervisor            | Link to a new Case | Watch List Manager           |
-  @P3
-  @EBE000320-3409
+    @P3
+    @EBE000320-3409
     Examples:
       | User Role                              | Action             | View |
       | AML Supervisor Nordea Bank CN group    | Link to a new Case |      |
@@ -171,15 +171,15 @@ Feature: 22 All Alerts Screen
       | MLRO group                             | Link to a new Case |      |
 
   @ignore
-  @22-2
-  @P2
-  @AML
-  @Workflows
-  @Screens
-  @Visibility
-  @Negative
-  @ActionAssignToMe
-  @AllAlertsScreenGeneric
+    @22-2
+    @P2
+    @AML
+    @Workflows
+    @Screens
+    @Visibility
+    @Negative
+    @ActionAssignToMe
+    @AllAlertsScreenGeneric
   Scenario Outline: 22-2 Verify that logged user with <User Role> role can't see 'Assign to me' on All Alerts screen
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -195,7 +195,7 @@ Feature: 22 All Alerts Screen
     And I am on Main Menu
     And I log out
 
-  @EBE000320-1036
+    @EBE000320-1036
     Examples:
       | User Role             | Status    | View | Type/Sub-Type |
       | AML Read-Only         | New       |      | AML           |
@@ -205,21 +205,21 @@ Feature: 22 All Alerts Screen
       | AML Quality Assurance | New       |      | AML           |
       | AML Quality Assurance | Triage    |      | AML           |
       | AML Quality Assurance | Escalated |      | AML           |
-  @EBE000320-1036
-  @EBE000320-1923
+    @EBE000320-1036
+    @EBE000320-1923
     Examples:
       | User Role      | Status    | View | Type/Sub-Type |
       | AML Supervisor | New       |      | AML           |
       | AML Supervisor | Triage    |      | AML           |
       | AML Supervisor | Escalated |      | AML           |
-  @EBE000320-1036
-  @EBE000320-1922
+    @EBE000320-1036
+    @EBE000320-1922
     Examples:
       | User Role | Status    | View | Type/Sub-Type |
       | Group CRO | New       |      | AML           |
       | Group CRO | Triage    |      | AML           |
       | Group CRO | Escalated |      | AML           |
-  @EBE000320-2288
+    @EBE000320-2288
     Examples:
       | User Role     | Status     | View               | Type/Sub-Type |
       | CPL Requestor | L1 New     | Watch List Manager | WLM           |
@@ -227,18 +227,18 @@ Feature: 22 All Alerts Screen
       | CPL Requestor | L3 Pending | Watch List Manager | WLM           |
 
   @ignore
-  @22-4
-  @P2
-  @WLM
-  @Screens
-  @TssLevel1
-  @Visibility
-  @Positive
-  @New
-  @ReviewRequested
-  @AllAlertsScreenGeneric
-  @AllAlertsScreenWLM
-  @EBE000320-625
+    @22-4
+    @P2
+    @WLM
+    @Screens
+    @TssLevel1
+    @Visibility
+    @Positive
+    @New
+    @ReviewRequested
+    @AllAlertsScreenGeneric
+    @AllAlertsScreenWLM
+    @EBE000320-625
   Scenario Outline: 22-4 Verify that logged <User Role> can see TSS alerts in status <Status> on <View> view
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -275,20 +275,20 @@ Feature: 22 All Alerts Screen
       | WLM Real-Time L1 Supervisor                   | Review Requested | Watch List Manager |
 
   @ignore
-  @22-7
-  @P2
-  @WLM
-  @AML
-  @Screens
-  @Workflows
-  @TssLevel1
-  @WorkflowLevel1
-  @Positive
-  @MassActionAssign
-  @NonChangingStatus
-  @ChangingStatus
-  @AllAlertsScreenGeneric
-  @AllAlertsScreenWLM
+    @22-7
+    @P2
+    @WLM
+    @AML
+    @Screens
+    @Workflows
+    @TssLevel1
+    @WorkflowLevel1
+    @Positive
+    @MassActionAssign
+    @NonChangingStatus
+    @ChangingStatus
+    @AllAlertsScreenGeneric
+    @AllAlertsScreenWLM
   Scenario Outline: 22-7 Verify that logged user with <User Role> role can perform Assign mass action on alerts in status <Status Before> on <View> view
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -329,27 +329,27 @@ Feature: 22 All Alerts Screen
 #      | WLM Real-Time L1 Supervisor | Review Requested | Generic            | New     |Filtering Transactions|Real Time|
 #      | WLM Real-Time L1 Supervisor | New              | Watch List Manager | New     |Filtering Transactions|Real Time|
 #      | WLM Real-Time L1 Supervisor | Review Requested | Watch List Manager | New     |Filtering Transactions|Real Time|
-  @EBE000320-1036
-  @EBE000320-1217
+    @EBE000320-1036
+    @EBE000320-1217
     Examples:
       | User Role        | Status Before | View | Status After | Type/Sub-Type | Source |
       | AML Investigator | New           |      | Triage       | AML           | SM     |
       | AML Investigator | Triage        |      | Triage       | AML           | SM     |
       | AML Investigator | Escalated     |      | Escalated    | AML           | SM     |
-  @EBE000320-1036
-  @EBE000320-1922
+    @EBE000320-1036
+    @EBE000320-1922
     Examples:
       | User Role | Status Before | View | Status After | Type/Sub-Type | Source |
       | Group CRO | New           |      | Triage       | AML           |        |
       | Group CRO | Triage        |      | Triage       | AML           |        |
       | Group CRO | Escalated     |      | Escalated    | AML           |        |
-  @EBE000320-1630
+    @EBE000320-1630
     Examples:
       | User Role         | Status Before | View               | Status After | Type/Sub-Type          | Source |
       | TSS L1 Supervisor | L1 New        | Watch List Manager | L1 New       | Filtering Transactions |        |
       | TSS L2 Supervisor | L1 New        | Watch List Manager | L1 New       | Filtering Transactions |        |
       | TSS L3 Supervisor | L1 New        | Watch List Manager | L1 New       | Filtering Transactions |        |
-  @EBE000320-1652
+    @EBE000320-1652
     Examples:
       | User Role                                 | Status Before | View               | Status After | Type/Sub-Type          | Source |
       | TSS L1 Supervisor DK group                | L1 New        | Watch List Manager | L1 New       | Filtering Transactions |        |
@@ -359,24 +359,24 @@ Feature: 22 All Alerts Screen
       | International Units Investigator CN group | L1 New        | Watch List Manager | L1 New       | Filtering Transactions |        |
 
   @ignore
-  @22-8
-  @P2
-  @WLM
-  @AML
-  @Screens
-  @TssLevel1
-  @Workflows
-  @WorkflowLevel1
-  @Visibility
-  @Negative
-  @MassActionRelease
-  @MassActionEscalate
-  @MassActionRequestBlock
-  @MassActionRequestTransactionInformation
-  @MassActionBlock
-  @MassActionAssign
-  @AllAlertsScreenGeneric
-  @AllAlertsScreenWLM
+    @22-8
+    @P2
+    @WLM
+    @AML
+    @Screens
+    @TssLevel1
+    @Workflows
+    @WorkflowLevel1
+    @Visibility
+    @Negative
+    @MassActionRelease
+    @MassActionEscalate
+    @MassActionRequestBlock
+    @MassActionRequestTransactionInformation
+    @MassActionBlock
+    @MassActionAssign
+    @AllAlertsScreenGeneric
+    @AllAlertsScreenWLM
   Scenario Outline: 22-8 Verify that logged user with <User Role> role cannot perform <Action> mass action on alerts on <View> view
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -386,7 +386,7 @@ Feature: 22 All Alerts Screen
     And I am on Main Menu
     And I log out
 
-  @EBE000320-622
+    @EBE000320-622
     Examples:
       | User Role                                     | Actions     | View               |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | Key Actions | Generic            |
@@ -395,19 +395,19 @@ Feature: 22 All Alerts Screen
       | WLM Real-Time L1 Investigator (4-eyes ON)     | Key Actions | Watch List Manager |
       | WLM Real-Time L1 Investigator (4-eyes OFF)    | Key Actions | Watch List Manager |
       | WLM Real-Time L1 Investigator 4-eyes Required | Key Actions | Watch List Manager |
-  @EBE000320-1036
+    @EBE000320-1036
     Examples:
       | User Role             | Actions | View |
       | AML Read-Only         | Assign  |      |
       | AML Quality Assurance | Assign  |      |
-  @EBE000320-1630
+    @EBE000320-1630
     Examples:
       | User Role           | Actions | View |
       | TSS L1 Investigator | Assign  |      |
       | TSS L2 Investigator | Assign  |      |
       | TSS L1 Trainee      | Assign  |      |
       | TSS L2 Trainee      | Assign  |      |
-  @EBE000320-1652
+    @EBE000320-1652
     Examples:
       | User Role                                     | Actions | View |
       | TSS L1 Investigator DK group                  | Assign  |      |
@@ -416,23 +416,23 @@ Feature: 22 All Alerts Screen
       | TSS L2 Trainee DK group                       | Assign  |      |
       | Sanctions Response Unit Investigator DK group | Assign  |      |
       | Fraud Response Unit Investigator DK group     | Assing  |      |
-  @EBE000320-2288
+    @EBE000320-2288
     Examples:
       | User Role     | Actions     | View               |
       | CPL Requestor | Assign      | Watch List Manager |
       | CPL Requestor | Key Actions | Watch List Manager |
 
   @ignore
-  @22-9
-  @P2
-  @AML
-  @Workflows
-  @AllAlertsScreenGeneric
-  @ChangingStatus
-  @MassActionLinkToANewCase
-  @Screens
-  @Positive
-  @ActionOnSave
+    @22-9
+    @P2
+    @AML
+    @Workflows
+    @AllAlertsScreenGeneric
+    @ChangingStatus
+    @MassActionLinkToANewCase
+    @Screens
+    @Positive
+    @ActionOnSave
   Scenario Outline: 22-9 Verify that logged user with <User Role> role can use mass action 'Link to a new Case' on AML SA alerts in status <Status Before>
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -459,15 +459,15 @@ Feature: 22 All Alerts Screen
     And I am on Main Menu
     And I log out
 
-  @EBE000320-1219
-  @EBE000320-1036
+    @EBE000320-1219
+    @EBE000320-1036
     Examples:
       | User Role        | Status Before | Status After | Case Name            |
       | AML Investigator | New           | Linked       | newCaseLinkNew       |
       | AML Investigator | Triage        | Linked       | newCaseLinkTriage    |
       | AML Investigator | Escalated     | Linked       | newCaseLinkEscalated |
 
-  @EBE000320-1036
+    @EBE000320-1036
     Examples:
       | User Role      | Status Before | Status After | Case Name            |
       | AML Supervisor | New           | Linked       | newCaseLinkNew       |
@@ -475,16 +475,16 @@ Feature: 22 All Alerts Screen
       | AML Supervisor | Escalated     | Linked       | newCaseLinkEscalated |
 
   @ignore
-  @22-10
-  @P2
-  @AML
-  @Workflows
-  @AllAlertsScreenGeneric
-  @MassActionLinkToTheCurrentCase
-  @Screens
-  @Positive
-  @ChangingStatus
-  @ActionOnSave
+    @22-10
+    @P2
+    @AML
+    @Workflows
+    @AllAlertsScreenGeneric
+    @MassActionLinkToTheCurrentCase
+    @Screens
+    @Positive
+    @ChangingStatus
+    @ActionOnSave
   Scenario Outline: 22-10 Verify that logged user with <User Role> role can use mass action 'Link to the current Case' on AML SA alerts in status <Status Before>
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -513,15 +513,15 @@ Feature: 22 All Alerts Screen
     And I am on Main Menu
     And I log out
 
-  @EBE000320-1219
-  @EBE000320-1036
+    @EBE000320-1219
+    @EBE000320-1036
     Examples:
       | User Role        | Status Before | Status After | Case Name                |
       | AML Investigator | New           | Linked       | CurrentCaseLinkNew       |
       | AML Investigator | Triage        | Linked       | CurrentCaseLinkTriage    |
       | AML Investigator | Escalated     | Linked       | CurrentCaseLinkEscalated |
 
-  @EBE000320-1036
+    @EBE000320-1036
     Examples:
       | User Role      | Status Before | Status After | Case Name                |
       | AML Supervisor | New           | Linked       | CurrentCaseLinkNew       |
@@ -529,16 +529,16 @@ Feature: 22 All Alerts Screen
       | AML Supervisor | Escalated     | Linked       | CurrentCaseLinkEscalated |
 
   @ignore
-  @22-11
-  @P2
-  @AML
-  @Workflows
-  @AllAlertsScreenGeneric
-  @MassActionLinkToAnExistingCase
-  @Screens
-  @Positive
-  @ChangingStatus
-  @ActionOnSave
+    @22-11
+    @P2
+    @AML
+    @Workflows
+    @AllAlertsScreenGeneric
+    @MassActionLinkToAnExistingCase
+    @Screens
+    @Positive
+    @ChangingStatus
+    @ActionOnSave
   Scenario Outline: 22-11 Verify that logged user with <User Role> role can use mass action 'Link to an existing Case' on AML SA alerts in status <Status Before>
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -563,15 +563,15 @@ Feature: 22 All Alerts Screen
     And I am on Main Menu
     And I log out
 
-  @EBE000320-1219
-  @EBE000320-1036
+    @EBE000320-1219
+    @EBE000320-1036
     Examples:
       | User Role        | Status Before | Status After |
       | AML Investigator | New           | Linked       |
       | AML Investigator | Triage        | Linked       |
       | AML Investigator | Escalated     | Linked       |
 
-  @EBE000320-1036
+    @EBE000320-1036
     Examples:
       | User Role      | Status Before | Status After |
       | AML Supervisor | New           | Linked       |
@@ -579,18 +579,18 @@ Feature: 22 All Alerts Screen
       | AML Supervisor | Escalated     | Linked       |
 
   @ignore
-  @22-16
-  @P2
-  @WLM
-  @Screens
-  @TssLevel1
-  @WorkflowLevel1
-  @Visibility
-  @Negative
-  @AllAlertsScreenToolbar
-  @MyCasesButton
-  @CreateNewCaseButton
-  @EBE000320-625
+    @22-16
+    @P2
+    @WLM
+    @Screens
+    @TssLevel1
+    @WorkflowLevel1
+    @Visibility
+    @Negative
+    @AllAlertsScreenToolbar
+    @MyCasesButton
+    @CreateNewCaseButton
+    @EBE000320-625
   Scenario Outline: 22-16 Verify that logged user with <User Role> role can't see <Button> button in EIM: Search Alerts screen toolbar
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -609,18 +609,18 @@ Feature: 22 All Alerts Screen
       | WLM Real-Time L1 Investigator 4-eyes Required | Create New Case |
 
   @ignore
-  @22-17
-  @P2
-  @WLM
-  @Workflows
-  @Screens
-  @TssLevel1
-  @WorkflowLevel1
-  @Negative
-  @MassActionAddNote
-  @NonChangingStatus
-  @AllAlertsScreenGeneric
-  @AllAlertsScreenWLM
+    @22-17
+    @P2
+    @WLM
+    @Workflows
+    @Screens
+    @TssLevel1
+    @WorkflowLevel1
+    @Negative
+    @MassActionAddNote
+    @NonChangingStatus
+    @AllAlertsScreenGeneric
+    @AllAlertsScreenWLM
   Scenario Outline: 22-17 Verify that logged user with <User Role> role cannot perform <Actions> mass action on alerts on <View> view
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -630,8 +630,8 @@ Feature: 22 All Alerts Screen
     And I am on Main Menu
     And I log out
 
-  @EBE000320-623
-  @EBE000320-625
+    @EBE000320-623
+    @EBE000320-625
     Examples:
       | User Role                                     | Actions           | View               |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | Attach new Note   | Generic            |
@@ -660,19 +660,19 @@ Feature: 22 All Alerts Screen
       | WLM Real-Time L1 Investigator 4-eyes Required | Create new Task   | Watch List Manager |
 
   @ignore
-  @22-18
-  @P2
-  @WLM
-  @AML
-  @Workflows
-  @TssLevel1
-  @WorkflowLevel1
-  @Positive
-  @ActionAssignToMe
-  @NonChangingStatus
-  @ChangingStatus
-  @AllAlertsScreenGeneric
-  @AllAlertsScreenWLM
+    @22-18
+    @P2
+    @WLM
+    @AML
+    @Workflows
+    @TssLevel1
+    @WorkflowLevel1
+    @Positive
+    @ActionAssignToMe
+    @NonChangingStatus
+    @ChangingStatus
+    @AllAlertsScreenGeneric
+    @AllAlertsScreenWLM
   Scenario Outline: 22-18 Verify that logged user with <User Role> role can perform Assign to me action on alerts on <View> view
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -700,29 +700,29 @@ Feature: 22 All Alerts Screen
 #      | WLM Real-Time L1 Investigator (4-eyes ON)     | A L1_ON                              | Watch List Manager | Filtering Transactions | New    | Real Time |
 #      | WLM Real-Time L1 Investigator (4-eyes OFF)    | A L1_OFF                             | Watch List Manager | Filtering Transactions | New    | Real Time |
 #      | WLM Real-Time L1 Investigator 4-eyes Required | A wlm_l1_investigator_4eyes_required | Watch List Manager | Filtering Transactions | New    | Real Time |
-  @EBE000320-1217
-  @EBE000320-1036
+    @EBE000320-1217
+    @EBE000320-1036
     Examples:
       | User Role        | User Name                 | View | Type/Sub-Type | Status Before | Source | Status After |
       | AML Investigator | aml_investigator lastname |      | AML           | New           | SM     | Triage       |
       | AML Investigator | aml_investigator lastname |      | AML           | Escalated     | SM     | Escalated    |
 
-  @EBE000320-1036
+    @EBE000320-1036
     Examples:
       | User Role      | User Name                 | View | Type/Sub-Type | Status Before | Source | Status After |
       | AML Supervisor | aml_investigator lastname |      | AML           | New           | SM     | Triage       |
       | AML Supervisor | aml_investigator lastname |      | AML           | Escalated     | SM     | Escalated    |
 
   @ignore
-  @22-19
-  @BasePlat
-  @Screens
-  @OrganizationUnit
-  @Positive
-  @Functional
-  @P3
-  @EBE000320-1520
-  @EBE000320-3899
+    @22-19
+    @BasePlat
+    @Screens
+    @OrganizationUnit
+    @Positive
+    @Functional
+    @P3
+    @EBE000320-1520
+    @EBE000320-3899
   Scenario Outline: 22-19 Verify that all required Organization Units are available in the Organization Unit dropdown on the All Alerts screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -767,16 +767,16 @@ Feature: 22 All Alerts Screen
       | Watch List Manager |
 
   @ignore
-  @22-20
-  @BasePlat
-  @Screens
-  @Visibility
-  @OrganizationUnit
-  @Positive
-  @Functional
-  @NetReveal
-  @P3
-  @EBE000320-1520
+    @22-20
+    @BasePlat
+    @Screens
+    @Visibility
+    @OrganizationUnit
+    @Positive
+    @Functional
+    @NetReveal
+    @P3
+    @EBE000320-1520
   Scenario Outline: 22-20 Verify that filtering by given Organization Unit works correctly in the Matching Alerts section on the All Alerts screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -824,14 +824,14 @@ Feature: 22 All Alerts Screen
       | Watch List Manager |
 
   @ignore
-  @22-21
-  @BasePlat
-  @Screens
-  @Visibility
-  @Positive
-  @Functional
-  @NetReveal
-  @P2
+    @22-21
+    @BasePlat
+    @Screens
+    @Visibility
+    @Positive
+    @Functional
+    @NetReveal
+    @P2
   Scenario Outline: 22-21 Verify that <User> can see only <Options> in Type/Subtype dropdown on All Alerts screen
     When I log into NetReveal as "<User>"
     And I am on Main Menu
@@ -840,7 +840,7 @@ Feature: 22 All Alerts Screen
     And I am on Main Menu
     And I log out
 
-  @EBE000320-1630
+    @EBE000320-1630
     Examples:
       | User                         | Options                |
       | TSS L1 Investigator          | Filtering Transactions |
@@ -855,7 +855,7 @@ Feature: 22 All Alerts Screen
       | TSS L3 Fraud Trainee         | Filtering Transactions |
       | TSS L3 Sanction Trainee      | Filtering Transactions |
 
-  @EBE000320-1652
+    @EBE000320-1652
     Examples:
       | User                                          | Options                |
       | TSS L1 Investigator DK group                  | Filtering Transactions |
@@ -870,19 +870,19 @@ Feature: 22 All Alerts Screen
       | TSS L3 Fraud Trainee DK group                 | Filtering Transactions |
       | TSS L3 Sanction Trainee DK group              | Filtering Transactions |
 
-  @EBE000320-3897
+    @EBE000320-3897
     Examples:
       | User       | Options                                                     |
       | MLRO group | AML, AML - Correspondent Banking, AML - Suspicious Activity |
 
   @ignore
-  @22-22
-  @Screens
-  @Visibility
-  @Positive
-  @Functional
-  @NetReveal
-  @P2
+    @22-22
+    @Screens
+    @Visibility
+    @Positive
+    @Functional
+    @NetReveal
+    @P2
   Scenario Outline: 22-22 Verify that <User> can open alert from All Alerts screen
     When I log into NetReveal as "<User>"
     And I am on Main Menu
@@ -893,7 +893,7 @@ Feature: 22 All Alerts Screen
     And I open the first not locked alert from the search results list on All Alerts screen
     Then I assert that I do not see any error or warning message
 
-  @EBE000320-1630
+    @EBE000320-1630
     Examples:
       | User                         |
       | TSS L1 Investigator          |
@@ -905,7 +905,7 @@ Feature: 22 All Alerts Screen
       | TSS L3 Sanction Trainee      |
       | TSS L3 Fraud Trainee         |
 
-  @EBE000320-1652
+    @EBE000320-1652
     Examples:
       | User                                          |
       | TSS L1 Investigator DK group                  |
@@ -920,14 +920,14 @@ Feature: 22 All Alerts Screen
       | International Units Investigator CN group     |
 
   @ignore
-  @22-23
-  @WLM
-  @Screens
-  @BasePlat
-  @Positive
-  @NetReveal
-  @Permissions
-  @P1
+    @22-23
+    @WLM
+    @Screens
+    @BasePlat
+    @Positive
+    @NetReveal
+    @Permissions
+    @P1
   Scenario Outline: 22-23 Verify that <User> see only <Options> org units options on All Alerts screen
     When I log into NetReveal as "<User>"
     And I am on Main Menu
@@ -936,7 +936,7 @@ Feature: 22 All Alerts Screen
     And I am on Main Menu
     And I log out
 
-  @EBE000320-1652
+    @EBE000320-1652
     Examples:
       | User                                          | Options                    |
       | TSS L1 Investigator DK group                  | Nordea Bank Denmark,Shared |
@@ -946,8 +946,8 @@ Feature: 22 All Alerts Screen
       | Sanctions Response Unit Investigator DK group | Nordea Bank Denmark,Shared |
       | Fraud Response Unit Investigator DK group     | Nordea Bank Denmark,Shared |
 
-  @EBE000320-1652
-  @EBE000320-1620
+    @EBE000320-1652
+    @EBE000320-1620
     Examples:
       | User                                      | Options                                                      |
       | TSS L3 Sanction Trainee DK group          | Nordea Bank Denmark,Shared                                   |
@@ -955,7 +955,7 @@ Feature: 22 All Alerts Screen
       | International Units Investigator GB group | Nordea Bank London,Nordea Bank London - Wholesale,Shared     |
       | International Units Investigator CN group | Nordea Bank Shanghai,Nordea Bank Shanghai - Wholesale,Shared |
 
-  @EBE000320-1620
+    @EBE000320-1620
     Examples:
       | User                                         | Options                    |
       | L3 Sanction Investigator Nordea Bank Sweden  | Nordea Bank Sweden,Shared  |
@@ -968,16 +968,16 @@ Feature: 22 All Alerts Screen
       | L3 Trainee Nordea Bank Finland               | Nordea Bank Finland,Shared |
 
   @ignore
-  @22-24
-  @WLM
-  @Screens
-  @Visibility
-  @SanctionsView
-  @FraudView
-  @Positive
-  @Functional
-  @NetReveal
-  @P2
+    @22-24
+    @WLM
+    @Screens
+    @Visibility
+    @SanctionsView
+    @FraudView
+    @Positive
+    @Functional
+    @NetReveal
+    @P2
   Scenario Outline: 22-24 Verify that All Alerts <View> view displays only active L3 alerts with a match against <Reason> check reason
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -996,28 +996,28 @@ Feature: 22 All Alerts Screen
     And I am on Main Menu
     And I log out
 
-  @EBE000320-1628
-  @EBE000320-3015Regression
+    @EBE000320-1628
+    @EBE000320-3015Regression
     Examples:
       | User Role                    | View                         | Level | Reason | Msg Id |
       | qa_l3_sanctions_investigator | Watch List Manager Sanctions | L3    | sanc   |        |
       | qa_l3_fraud_investigator     | Watch List Manager Fraud     | L3    | fraud  |        |
-  @EBE000320-3015
+    @EBE000320-3015
     Examples:
       | User Role                    | View                         | Level | Reason | Msg Id                   |
       | qa_l3_sanctions_investigator | Watch List Manager Sanctions | L3    | sanc   | 3014_3015_loc_matches_dk |
 
   @ignore
-  @22-25
-  @WLM
-  @Screens
-  @Visibility
-  @SanctionsView
-  @FraudView
-  @Negative
-  @Functional
-  @NetReveal
-  @P2
+    @22-25
+    @WLM
+    @Screens
+    @Visibility
+    @SanctionsView
+    @FraudView
+    @Negative
+    @Functional
+    @NetReveal
+    @P2
   Scenario Outline: 22-25 Verify that All Alerts <View> view displays active <Status> alerts with a match against <Check> checks
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -1034,7 +1034,7 @@ Feature: 22 All Alerts Screen
     And I am on Main Menu
     And I log out
 
-  @EBE000320-1628
+    @EBE000320-1628
     Examples:
       | User Role                    | Status                  | Check     | View                         |
       | qa_l3_sanctions_investigator | L3 Awaiting Advice      | Sanctions | Watch List Manager Sanctions |
@@ -1066,17 +1066,17 @@ Feature: 22 All Alerts Screen
       | qa_l3_fraud_investigator     | L3 Review Requested     | Fraud     | Watch List Manager           |
 
   @ignore
-  @22-26
-  @WLM
-  @Screens
-  @Visibility
-  @SanctionsView
-  @FraudView
-  @Negative
-  @Functional
-  @Regression
-  @NetReveal
-  @P2
+    @22-26
+    @WLM
+    @Screens
+    @Visibility
+    @SanctionsView
+    @FraudView
+    @Negative
+    @Functional
+    @Regression
+    @NetReveal
+    @P2
   Scenario Outline: 22-26 Verify that All Alerts <View> view does not display inactive alerts
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -1090,25 +1090,25 @@ Feature: 22 All Alerts Screen
     And I am on Main Menu
     And I log out
 
-  @EBE000320-1628
-  @EBE000320-3015Regression
+    @EBE000320-1628
+    @EBE000320-3015Regression
     Examples:
       | User Role                    | View                         |
       | qa_l3_sanctions_investigator | Watch List Manager Sanctions |
       | qa_l3_fraud_investigator     | Watch List Manager Fraud     |
 
   @ignore
-  @22-27
-  @WLM
-  @Screens
-  @Visibility
-  @SanctionsView
-  @FraudView
-  @Positive
-  @Regression
-  @Functional
-  @NetReveal
-  @P2
+    @22-27
+    @WLM
+    @Screens
+    @Visibility
+    @SanctionsView
+    @FraudView
+    @Positive
+    @Regression
+    @Functional
+    @NetReveal
+    @P2
   Scenario Outline: 22-27 Verify that All Alerts Watch List Manager View displays <Active/Inactive> alerts in status <Status>
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -1126,7 +1126,7 @@ Feature: 22 All Alerts Screen
     And I am on Main Menu
     And I log out
 
-  @EBE000320-1628
+    @EBE000320-1628
     Examples:
       | Active/Inactive | Status                  |
       | Active          | L1 New                  |
@@ -1583,19 +1583,20 @@ Feature: 22 All Alerts Screen
     And I log out
 
   @ignore
-  @22-29
-  @WLM
-  @Screens
-  @Positive
-  @Functional
-  @NetReveal
-  @WLM
-  @P2
-  @EBE000320-1277
+    @22-29
+    @WLM
+    @Screens
+    @Positive
+    @Functional
+    @NetReveal
+    @WLM
+    @P2
+    @EBE000320-1277
   Scenario Outline: 22-29 Verify that alert can be found with <Check> detection check on All Alerts screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
       | field           | value        |
       | Data Source     | SWIFT_MX     |
@@ -1609,13 +1610,13 @@ Feature: 22 All Alerts Screen
       | Original Debtor Account against Global Fraud BBAN       |
 
   @ignore
-  @22-30
-  @P2
-  @Permissions
-  @Screens
-  @Visibility
-  @Negative
-  @EBE000320-2288
+    @22-30
+    @P2
+    @Permissions
+    @Screens
+    @Visibility
+    @Negative
+    @EBE000320-2288
   Scenario Outline: 22-30 Verify that <User role> does not see CPL data-source in the "Data Source" dropdown on All Alerts screen
     When I log into NetReveal as "<User role>"
     And I am on Main Menu
@@ -1639,11 +1640,11 @@ Feature: 22 All Alerts Screen
       | CPL Requestor                | Watch List Manager |
 
   @ignore
-  @22-31
-  @P2
-  @Permissions
-  @Positive
-  @EBE000320-2288
+    @22-31
+    @P2
+    @Permissions
+    @Positive
+    @EBE000320-2288
   Scenario Outline: 22-31 Verify that a user with the CPL Requestor role can access the "All Alerts" screen and search for <Status> alerts
     When I log into NetReveal as "CPL Requestor"
     And I am on Main Menu
@@ -1681,14 +1682,14 @@ Feature: 22 All Alerts Screen
       | Inactive        | L3 Seized               |
 
   @ignore
-  @22-32
-  @P2
-  @WLM
-  @Screens
-  @Visibility
-  @Functional
-  @Positive
-  @EBE000320-2657
+    @22-32
+    @P2
+    @WLM
+    @Screens
+    @Visibility
+    @Functional
+    @Positive
+    @EBE000320-2657
   Scenario Outline: 22-32 Verify that only required active and inactive statuses for WLM alerts are displayed in the Status dropdown on the All Alerts screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -1716,12 +1717,13 @@ Feature: 22 All Alerts Screen
       | Type/Sub-Type   | WLM      |
       | Active/Inactive | Inactive |
     Then I assert that only the following values are present in the Status dropdown on the All Alerts screen:
-      | L1 Released  |
-      | L2 Released  |
-      | L3 Released  |
-      | L3 Cancelled |
-      | L3 Frozen    |
-      | L3 Seized    |
+      | Auto Cancelled |
+      | L1 Released    |
+      | L2 Released    |
+      | L3 Released    |
+      | L3 Cancelled   |
+      | L3 Frozen      |
+      | L3 Seized      |
     And I am on Main Menu
     And I log out
 
@@ -1733,16 +1735,16 @@ Feature: 22 All Alerts Screen
       | Watch List Manager Fraud     |
 
   @ignore
-  @22-33
-  @P2
-  @WLM
-  @BasePlat
-  @Permissions
-  @SEPA
-  @Workflows
-  @Positive
-  @ActionAssign
-  @NonChangingStatus
+    @22-33
+    @P2
+    @WLM
+    @BasePlat
+    @Permissions
+    @SEPA
+    @Workflows
+    @Positive
+    @ActionAssign
+    @NonChangingStatus
   Scenario Outline: 22-33 Verify that logged user with <User 1 Role> role can assign an alert to another user
     When I log into NetReveal as "<User 1 Role>"
     And I am on Main Menu
@@ -1768,7 +1770,7 @@ Feature: 22 All Alerts Screen
     And I am on Main Menu
     And I log out
 
-  @EBE000320-2682Regression
+    @EBE000320-2682Regression
     Examples:
       | User 1 Role                | User 2 Name                    | Organization Unit  | Status     | Type                   | Alert Source | Message ID          |
       | tss l3 supervisor no group | qa_wf l3_sanction_trainee      | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Sanc-match-NO-1-PZ  |
@@ -1785,7 +1787,7 @@ Feature: 22 All Alerts Screen
       | tss l3 supervisor no group | qa_wf l3_fraud_investigator    | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Mixed-match-NO-4-PZ |
       | tss l3 supervisor no group | qa_wf l3_fraud_investigator    | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Mixed-match-NO-4-PZ |
 
-  @EBE000320-2682
+    @EBE000320-2682
     Examples:
       | User 1 Role                           | User 2 Name                    | Organization Unit  | Status     | Type                   | Alert Source | Message ID          |
       | TSS L3 Sanction Investigator no group | qa_wf l3_sanction_trainee      | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Sanc-match-NO-2-PZ  |
@@ -1804,20 +1806,20 @@ Feature: 22 All Alerts Screen
       | TSS L3 Fraud Trainee no group         | qa_wf l3_sanction_trainee      | Nordea Bank Norway | L3 Pending | Filtering Transactions | Real Time    | Mixed-match-NO-3-PZ |
 
   @ignore
-  @22-34
-  @P3
-  @Permissions
-  @Screens
-  @Visibility
-  @Positive
-  @TssLevel1
-  @TssLevel2
-  @TssLevel3
-  @MassActionAssign
-  @MassActionCreateNewTask
-  @MassActionAttachNewNote
-  @AllAlertsScreenWLM
-  @AllAlertsScreenGeneric
+    @22-34
+    @P3
+    @Permissions
+    @Screens
+    @Visibility
+    @Positive
+    @TssLevel1
+    @TssLevel2
+    @TssLevel3
+    @MassActionAssign
+    @MassActionCreateNewTask
+    @MassActionAttachNewNote
+    @AllAlertsScreenWLM
+    @AllAlertsScreenGeneric
   Scenario Outline: 22-34 Verify that a user with the <User Role> role can see the <Action> mass action button on the All Alerts screen (<View> view)
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -1827,7 +1829,7 @@ Feature: 22 All Alerts Screen
     And I am on Main Menu
     And I log out
 
-  @EBE000320-3260
+    @EBE000320-3260
     Examples:
       | User Role                    | Action          | View                         |
       | TSS L1 Investigator          | Attach new Note | Generic                      |
@@ -1892,15 +1894,15 @@ Feature: 22 All Alerts Screen
       | TSS L3 Supervisor            | Assign          | Watch List Manager           |
 
   @22-35
-  @ignore
-  @P3
-  @Functional
-  @Positive
-  @Permissions
-  @AML
-  @AmlAlert
-  @AmlCase
-  @LinkAlertToNewCaseMassAction
+    @ignore
+    @P3
+    @Functional
+    @Positive
+    @Permissions
+    @AML
+    @AmlAlert
+    @AmlCase
+    @LinkAlertToNewCaseMassAction
   Scenario Outline: 22-35 Verify a possibility to perform the "Link alert(s) to a new case" mass action with the "<Option>" option on the "EIM: Search Alerts" screen
     When I log into NetReveal as "<User>"
     And I am on Main Menu
