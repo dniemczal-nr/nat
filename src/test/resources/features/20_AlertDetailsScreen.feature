@@ -506,6 +506,17 @@ Feature: 20 Alert Details Screen
       | CPL Requestor | Inactive        | L3 Frozen               | WLM           |
       | CPL Requestor | Inactive        | L3 Seized               | WLM           |
 
+    @EBE000320-3737
+    Examples:
+      | User Role                       | Active/Inactive | Status                | Type/Sub-Type |
+      | AML Read-Only Nordea Bank group | Active          | New                   | AML           |
+      | AML Read-Only Nordea Bank group | Active          | Triage                | AML           |
+      | AML Read-Only Nordea Bank group | Active          | Escalated             | AML           |
+      | AML Read-Only Nordea Bank group | Active          | Linked                | AML           |
+      | AML Read-Only Nordea Bank group | Inactive        | Closed Suspicious     | AML           |
+      | AML Read-Only Nordea Bank group | Inactive        | Closed Non Suspicious | AML           |
+      | AML Read-Only Nordea Bank group | Inactive        | Linked Closed         | AML           |
+
   @ignore
     @P2
     @20-11
@@ -910,11 +921,11 @@ Feature: 20 Alert Details Screen
     @20-20
     @AML
     @Permissions
-    @P2
+    @P3
     @Visibility
     @Negative
     @Functional
-  Scenario Outline: 20-20 Verify that logged user with <User> role cannot edit details of <Active/Inactive> alert in <Status> status
+  Scenario Outline: 20-20 Verify that logged user with <User> role cannot edit details of <Active/Inactive> Manual AML alert in <Status> status
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -963,6 +974,11 @@ Feature: 20 Alert Details Screen
       | AML Quality Assurance | Inactive        | Closed Suspicious           |
       | AML Quality Assurance | Inactive        | Closed Non Suspicious       |
       | AML Quality Assurance | Inactive        | Closed by Risk Event Triage |
+
+    @EBE000320-3737
+    Examples:
+      | User                            | Active/Inactive | Status |
+      | AML Read-Only Nordea Bank group | Active          | Triage |
 
   @ignore
     @20-21
@@ -1072,12 +1088,14 @@ Feature: 20 Alert Details Screen
 
   @ignore
   @20-23
+  @BasePlat
+  @Screens
   @OrganizationUnit
   @Positive
   @Functional
-  @NetReveal
-  @P2
-  @EBE000320-1549
+  @P3
+  @EBE000320-1520
+  @EBE000320-3899
   Scenario: 20-23 Verify that all required Organization Units are available in the Organization Unit dropdown on the Manual Alert Details screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -1089,22 +1107,14 @@ Feature: 20 Alert Details Screen
       | Type/Sub-Type          | AML        |
       | Active/Inactive        | Active     |
       | Alert Source           | MANUAL     |
-    And I open the first not locked alert from the search results list on All Alerts screen
+    And I open first alert from search results list on All Alerts screen
     Then I assert that the following values are present in the Organization Unit dropdown on the Manual Alert Details screen:
       | Nordea Bank Denmark                |
-      | Nordea Bank Denmark - CBB          |
       | Nordea Bank Denmark - Employee     |
-      | Nordea Bank Denmark - PeB          |
-      | Nordea Bank Denmark - Wealth       |
-      | Nordea Bank Denmark - Wholesale    |
-      | Nordea Bank Estonia                |
-      | Nordea Bank Estonia - Employee     |
+      | Nordea Bank FCIIA                  |
+      | Nordea Bank FCIIA - Employee       |
       | Nordea Bank Finland                |
-      | Nordea Bank Finland - CBB          |
       | Nordea Bank Finland - Employee     |
-      | Nordea Bank Finland - PeB          |
-      | Nordea Bank Finland - Wealth       |
-      | Nordea Bank Finland - Wholesale    |
       | Nordea Bank Frankfurt              |
       | Nordea Bank Frankfurt - Employee   |
       | Nordea Bank Frankfurt - Wholesale  |
@@ -1115,11 +1125,7 @@ Feature: 20 Alert Details Screen
       | Nordea Bank Luxembourg - Employee  |
       | Nordea Bank Luxembourg - Wholesale |
       | Nordea Bank Norway                 |
-      | Nordea Bank Norway - CBB           |
       | Nordea Bank Norway - Employee      |
-      | Nordea Bank Norway - PeB           |
-      | Nordea Bank Norway - Wealth        |
-      | Nordea Bank Norway - Wholesale     |
       | Nordea Bank Poland                 |
       | Nordea Bank Poland - Employee      |
       | Nordea Bank Shanghai               |
@@ -1129,11 +1135,7 @@ Feature: 20 Alert Details Screen
       | Nordea Bank Singapore - Employee   |
       | Nordea Bank Singapore - Wholesale  |
       | Nordea Bank Sweden                 |
-      | Nordea Bank Sweden - CBB           |
       | Nordea Bank Sweden - Employee      |
-      | Nordea Bank Sweden - PeB           |
-      | Nordea Bank Sweden - Wealth        |
-      | Nordea Bank Sweden - Wholesale     |
       | Nordea Group                       |
       | Shared                             |
     And I am on Main Menu
@@ -1235,6 +1237,12 @@ Feature: 20 Alert Details Screen
     Examples:
       | User                         | Type/Sub-Type          | Alert Source | Screen ID               |
       | FACP Admin and Support group | Filtering Transactions | Real Time    | NORDWLM__RTAlertDetails |
+
+    @EBE000320-3737
+    Examples:
+      | User                            | Type/Sub-Type | Alert Source | Screen ID                     |
+      | AML Read-Only Nordea Bank group | AML           | SM           | AMLNORD__iAlertDetails_SM_v45 |
+      | AML Read-Only Nordea Bank group | AML           | MANUAL       | AML__iAlertDetails_Manual_v32 |
 
   @ignore
     @20-27
@@ -5374,3 +5382,203 @@ Feature: 20 Alert Details Screen
       | Alert ID       | Alert Source | Screen ID                     | Alert Identifier | Description      | Age In Days | Priority | Status | Case ID    | Case Name           | Comment                                |
       | A2021021922340 | SM           | AMLNORD__iAlertDetails_SM_v45 | A2102139944      | Historical alert | 0           | Medium   | Linked | C210201456 | Historical case 123 | Copying Entity Link from Alert to Case |
       | A2102022363    | MANUAL       | AML__iAlertDetails_Manual_v32 | A2102139944      | Historical alert | 0           | Medium   | Linked | C210201456 | Historical case 123 | Copying Entity Link from Alert to Case |
+
+  @20-97
+    @ignore
+    @Functional
+    @Negative
+    @AML
+    @BasePlat
+    @Permissions
+    @Visibility
+    @ActionUnavailable
+  Scenario Outline: 20-97 Verify that the "<User>" user cannot see the "<Action>" action button under the "<Tab>" tab on the <Alert Source> AML Alert Details screen
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Generic"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value          |
+      | Created Between (From) | 01/01/2018     |
+      | Type/Sub-Type          | AML            |
+      | Alert Source           | <Alert Source> |
+      | Active/Inactive        | Active         |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I click on tab with label: "<Tab>"
+    Then I assert that I cannot see the "<Action>" action button on the AML Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+    @P3
+    @EBE000320-3737
+    Examples:
+      | User                            | Alert Source | Tab                       | Action                                               |
+      | AML Read-Only Nordea Bank group | MANUAL       | Notes                     | Add Note to Alert                                    |
+      | AML Read-Only Nordea Bank group | MANUAL       | AML Alerts                | Send notification                                    |
+      | AML Read-Only Nordea Bank group | MANUAL       | AML Alerts                | Send Email                                           |
+      | AML Read-Only Nordea Bank group | MANUAL       | AML Alerts                | Create new task and associate with selected alert(s) |
+      | AML Read-Only Nordea Bank group | MANUAL       | AML Alerts                | Link alert(s) to a new case                          |
+      | AML Read-Only Nordea Bank group | MANUAL       | AML Alerts                | Link selected alert(s) to the current case           |
+      | AML Read-Only Nordea Bank group | MANUAL       | AML Alerts                | Link alert(s) to an existing case                    |
+      | AML Read-Only Nordea Bank group | MANUAL       | AML Alerts                | Assign                                               |
+      | AML Read-Only Nordea Bank group | MANUAL       | AML Alerts                | Key Actions                                          |
+      | AML Read-Only Nordea Bank group | SM           | Subject Details           | Add Note                                             |
+      | AML Read-Only Nordea Bank group | SM           | Customer Accounts         | Link selected account(s) to the current case         |
+      | AML Read-Only Nordea Bank group | SM           | Customer Accounts         | Link selected account(s) to the current alert        |
+      | AML Read-Only Nordea Bank group | SM           | Contributing Transactions | Create a new case on selected Transaction(s)         |
+      | AML Read-Only Nordea Bank group | SM           | Contributing Transactions | Link selected Transaction(s) to the current case     |
+      | AML Read-Only Nordea Bank group | SM           | Contributing Transactions | Link selected Transaction(s) to an existing case     |
+      | AML Read-Only Nordea Bank group | SM           | Contributing Transactions | Create a new alert on selected Transaction(s)        |
+      | AML Read-Only Nordea Bank group | SM           | Contributing Transactions | Link transaction(s) to current alert                 |
+      | AML Read-Only Nordea Bank group | SM           | Notes                     | Add Note to Alert                                    |
+      | AML Read-Only Nordea Bank group | SM           | AML Alerts                | Send notification                                    |
+      | AML Read-Only Nordea Bank group | SM           | AML Alerts                | Send Email                                           |
+      | AML Read-Only Nordea Bank group | SM           | AML Alerts                | Create new task and associate with selected alert(s) |
+      | AML Read-Only Nordea Bank group | SM           | AML Alerts                | Link alert(s) to a new case                          |
+      | AML Read-Only Nordea Bank group | SM           | AML Alerts                | Link selected alert(s) to the current case           |
+      | AML Read-Only Nordea Bank group | SM           | AML Alerts                | Link alert(s) to an existing case                    |
+      | AML Read-Only Nordea Bank group | SM           | AML Alerts                | Assign                                               |
+      | AML Read-Only Nordea Bank group | SM           | AML Alerts                | Key Actions                                          |
+      | AML Read-Only Nordea Bank group | SM           | Cross Filter View         | Create a new case on selected Transaction(s)         |
+      | AML Read-Only Nordea Bank group | SM           | Cross Filter View         | Link selected Transaction(s) to the current case     |
+      | AML Read-Only Nordea Bank group | SM           | Cross Filter View         | Link selected Transaction(s) to an existing case     |
+      | AML Read-Only Nordea Bank group | SM           | Cross Filter View         | Create a new alert on selected Transaction(s)        |
+      | AML Read-Only Nordea Bank group | SM           | Cross Filter View         | Link transaction(s) to current alert                 |
+      | AML Read-Only Nordea Bank group | SM           | List View                 | Create a new case on selected Transaction(s)         |
+      | AML Read-Only Nordea Bank group | SM           | List View                 | Link selected Transaction(s) to the current case     |
+      | AML Read-Only Nordea Bank group | SM           | List View                 | Link selected Transaction(s) to an existing case     |
+      | AML Read-Only Nordea Bank group | SM           | List View                 | Create a new alert on selected Transaction(s)        |
+
+  @20-98
+    @ignore
+    @Functional
+    @Negative
+    @AML
+    @BasePlat
+    @Permissions
+    @Visibility
+    @AddNoteAction
+    @ActionUnavailable
+  Scenario Outline: 20-98 Verify that the "<User>" user cannot perform the "Add Note" action under the "AML Alerts" tab on the <Alert Source> AML Alert Details screen
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Generic"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field    | value      |
+      | Alert ID | <Alert ID> |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I click on tab with label: "AML Alerts"
+    And I select the first alert under the AML Alerts tab on the AML Alert Details screen
+    And I click button with description: "Add note"
+    Then I assert that I cannot see the Save button in the Add Note pop-up window on the AML Alert Details screen
+    And I click on the Cancel button in the Add Note pop-up window on the AML Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+    @P3
+    @EBE000320-3737
+    Examples:
+      | User                            | Alert ID       | Alert Source |
+      | AML Read-Only Nordea Bank group | A2021042726923 | SM           |
+      | AML Read-Only Nordea Bank group | A2104026930    | MANUAL       |
+
+  @20-99
+    @ignore
+    @Functional
+    @Negative
+    @AML
+    @BasePlat
+    @Permissions
+    @Visibility
+    @SaveAction
+    @ActionUnavailable
+  Scenario Outline: 20-99 Verify that the "<User>" user cannot save alert's details under the "Alert Management" tab on the SM AML Alert Details screen
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Generic"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value      |
+      | Created Between (From) | 01/01/2018 |
+      | Type/Sub-Type          | AML        |
+      | Alert Source           | SM         |
+      | Active/Inactive        | Active     |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I click on tab with label: "Alert Management"
+    Then I assert that I cannot save the alert's details on the SM AML Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+    @P3
+    @EBE000320-3737
+    Examples:
+      | User                            |
+      | AML Read-Only Nordea Bank group |
+
+  @20-100
+    @ignore
+    @Functional
+    @Negative
+    @AML
+    @BasePlat
+    @Permissions
+    @Visibility
+    @FalsePositiveAction
+    @ActionUnavailable
+  Scenario Outline: 20-100 Verify that the "<User>" user cannot perform the "False Positive" action on the SM AML Alert Details screen
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Generic"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value      |
+      | Created Between (From) | 01/01/2018 |
+      | Type/Sub-Type          | AML        |
+      | Alert Source           | SM         |
+      | Active/Inactive        | Active     |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I select the first match in the Alert Detection table on the SM AML Alert Details screen
+    And I click button with label: "False Positive"
+    Then I assert that I cannot see the Save button in the False Positive pop-up window on the SM AML Alert Details screen
+    And I click on the Cancel button in the False Positive pop-up window on the SM AML Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+    @P3
+    @EBE000320-3737
+    Examples:
+      | User                            |
+      | AML Read-Only Nordea Bank group |
+
+  @20-101
+    @ignore
+    @Functional
+    @Negative
+    @AML
+    @BasePlat
+    @Permissions
+    @Visibility
+    @SaveAction
+    @ActionUnavailable
+  Scenario Outline: 20-101 Verify that the "<User>" user cannot save a comment in the "Invest. Comment" section on the SM AML Alert Details screen
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Generic"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value      |
+      | Created Between (From) | 01/01/2018 |
+      | Type/Sub-Type          | AML        |
+      | Alert Source           | SM         |
+      | Active/Inactive        | Active     |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that I cannot see the Save button in the Invest Comment section on the SM AML Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+    @P3
+    @EBE000320-3737
+    Examples:
+      | User                            |
+      | AML Read-Only Nordea Bank group |

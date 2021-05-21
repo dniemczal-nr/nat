@@ -103,7 +103,12 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     }
 
     private void maximiseTransactionWorklistParametersSection() {
-        waits.waitForElementToBeClickableAndClick(maximiseAndMinimiseButton);
+        //workaround:
+        if (maximiseAndMinimiseButton.getAttribute("title").equals("Minimise")) {
+            maximiseAndMinimiseButton.click();
+        }
+        //original version:
+        //waits.waitForElementToBeClickableAndClick(maximiseAndMinimiseButton);
     }
 
     public void filterAlertsByTransactionReference(String transactionReference) {

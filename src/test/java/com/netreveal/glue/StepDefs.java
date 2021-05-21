@@ -6,8 +6,7 @@ import com.netreveal.pages.*;
 import com.netreveal.pages.Other.CaseAuditLogPage;
 import com.netreveal.pages.accountPages.HistoricalAccountSummaryPage;
 import com.netreveal.pages.alertDetailsPages.*;
-import com.netreveal.pages.caseDetailsPages.CaseDetailsAmlPage;
-import com.netreveal.pages.caseDetailsPages.CaseDetailsPage;
+import com.netreveal.pages.caseDetailsPages.*;
 import com.netreveal.pages.customerPages.HistoricalCorporateCustomerSummaryPage;
 import com.netreveal.pages.customerPages.HistoricalPersonalCustomerSummaryPage;
 import com.netreveal.pages.historicalAlertPages.HistoricalAmlAlertDetailsPage;
@@ -86,8 +85,18 @@ public class StepDefs {
     private AllHistoricalAmlAlertsPage allHistoricalAmlAlertsPage;
     private AllMinorGroupsPage allMinorGroupsPage;
     private AllScreeningBatchesPage allScreeningBatchesPage;
+    private AmlAlertContentPage amlAlertContentPage;
+    private AmlAlertEntitiesPage amlAlertEntitiesPage;
+    private AmlAlertSubjectsPage amlAlertSubjectsPage;
+    private AmlAlertTasksPage amlAlertTasksPage;
+    private AmlCaseContentPage amlCaseContentPage;
+    private AmlCaseEntitiesPage amlCaseEntitiesPage;
+    private AmlCaseNarrativePage amlCaseNarrativePage;
+    private AmlCaseSubjectsPage amlCaseSubjectsPage;
+    private AmlCaseTasksPage amlCaseTasksPage;
     private AmlScenarioManagerPage amlScenarioManagerPage;
     private AssociatedPartyDetailsPage associatedPartyDetailsPage;
+    private AuditLogSearchPage auditLogSearchPage;
     private BatchProcessingPage batchProcessingPage;
     private CancelledPaymentListEntryPage cancelledPaymentListEntryPage;
     private CaseAuditLogPage caseAuditLogPage;
@@ -115,6 +124,7 @@ public class StepDefs {
     private EimActionEscalatePage eimActionEscalatePage;
     private EimApproveDisclosurePage eimApproveDisclosurePage;
     private EimAuditLogSearchPage eimAuditLogSearchPage;
+    private EimCaseContentPage eimCaseContentPage;
     private EimCreateEmailPage eimCreateEmailPage;
     private EimCreateNewTask eimCreateNewTask;
     private EimDeclineDisclosurePage eimDeclineDisclosurePage;
@@ -802,7 +812,6 @@ public class StepDefs {
     public void iSwitchMyAlertsScreenViewTo(String viewName) {
         myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
         myActiveAlertsPage.changeView(viewName);
-        assertThat(myActiveAlertsPage.getActualViewName()).containsMatch(viewName);
     }
 
     @Then("^I assert that I don't see \"(.*)\" button in My Alerts section on My Alerts screen$")
@@ -1243,7 +1252,7 @@ public class StepDefs {
     }
 
     @When("^I provide and submit a search criteria on All Cases screen:$")
-    public void iProvideAndSubmitASearchCriteriaOnAllCasesScreen(DataTable dataTable) {
+    public void iProvideAndSubmitASearchCriteriaOnAllCasesScreen(DataTable dataTable) throws Exception {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
         simpleSupport.setAllCases(list);
@@ -2680,8 +2689,6 @@ public class StepDefs {
             DataTable dataTable) {
         List<String> organizationUnitList = dataTable.asList(String.class);
         userDetailsPage = UserDetailsPage.initUserDetailPage();
-        userDetailsPage.locateOrgUnitDropdown();
-        assertThat(userDetailsPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(organizationUnitList.size());
         for (String orgUnit : organizationUnitList) {
             userDetailsPage.chooseElementFromOrgUnitDropdown(orgUnit);
         }
@@ -2699,8 +2706,6 @@ public class StepDefs {
             DataTable dataTable) {
         List<String> organizationUnitList = dataTable.asList(String.class);
         groupDetailsPage = GroupDetailsPage.initGroupDetailsPage();
-        groupDetailsPage.locateOrgUnitDropdown();
-        assertThat(groupDetailsPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(organizationUnitList.size());
         for (String orgUnit : organizationUnitList) {
             groupDetailsPage.chooseElementFromOrgUnitDropdown(orgUnit);
         }
@@ -2718,7 +2723,6 @@ public class StepDefs {
             DataTable dataTable) {
         List<String> organizationUnitList = dataTable.asList(String.class);
         addChannelPage = AddChannelPage.initAddChannelPage();
-        assertThat(addChannelPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(organizationUnitList.size());
         for (String orgUnit : organizationUnitList) {
             addChannelPage.chooseElementFromOrgUnitDropdown(orgUnit);
         }
@@ -2736,7 +2740,6 @@ public class StepDefs {
             DataTable dataTable) {
         List<String> organizationUnitList = dataTable.asList(String.class);
         editChannelPage = EditChannelPage.initEditChannelPage();
-        assertThat(editChannelPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(organizationUnitList.size());
         for (String orgUnit : organizationUnitList) {
             editChannelPage.chooseElementFromOrgUnitDropdown(orgUnit);
         }
@@ -3344,7 +3347,8 @@ public class StepDefs {
     @Then("^I assert that following data is in All Matches section on Alert Details screen \"(.*)\"$")
     public void iAssertThatFollowingDataIsInAllMatchesSectionOnAlertDetailsScreen(String strinifiedJson) {
         Gson gson = new Gson();
-        Type type = new TypeToken<List<Map<String, String>>>() {}.getType();
+        Type type = new TypeToken<List<Map<String, String>>>() {
+        }.getType();
         AlertDetailsWlmSwiftPage alertDetails = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
         alertDetails.maximizeSection("all matches section");
         List<Map<String, String>> expected = gson.fromJson(strinifiedJson, type);
@@ -4634,11 +4638,19 @@ public class StepDefs {
         assertThat(actualGroups).containsNoneIn(notExpectedGroups);
     }
 
+    @Then("^I assert that the following groups are present in the Groups table on Group screen:$")
+    public void iAssertThatTheFollowingGroupsArePresentInTheGroupsTableOnGroupScreen(DataTable dataTable) {
+        List<String> expectedGroups = dataTable.asList(String.class);
+        groupsPage = GroupsPage.initGroupsPage();
+        List<String> actualGroups = groupsPage.getListOfNamesOfAvailableGroups();
+        assertThat(actualGroups).containsAllIn(expectedGroups);
+    }
+
     @Then("^I assert that the following roles are not present in the Roles table on Roles screen:$")
     public void iAssertThatTheFollowingRolesAreNotPresentInTheRolesTableOnRolesScreen(DataTable dataTable) {
         List<String> notExpectedRoles = dataTable.asList(String.class);
         rolesPage = RolesPage.initRolesPage();
-        List<String> actualRoles = rolesPage.getListOfNamesOAvailableRoles();
+        List<String> actualRoles = rolesPage.getListOfNamesOfAvailableRoles();
         assertThat(actualRoles).containsNoneIn(notExpectedRoles);
     }
 
@@ -4646,8 +4658,26 @@ public class StepDefs {
     public void iAssertThatTheFollowingRolesArePresentInTheRolesTableOnRolesScreen(DataTable dataTable) {
         List<String> expectedRoles = dataTable.asList(String.class);
         rolesPage = RolesPage.initRolesPage();
-        List<String> actualRoles = rolesPage.getListOfNamesOAvailableRoles();
+        List<String> actualRoles = rolesPage.getListOfNamesOfAvailableRoles();
         assertThat(actualRoles).containsAllIn(expectedRoles);
+    }
+
+    @Then("^I assert that the following roles are present and enabled in the Roles table on Roles screen:$")
+    public void iAssertThatTheFollowingRolesArePresentAndEnabledInTheRolesTableOnRolesScreen(DataTable dataTable) {
+        List<String> expectedRoles = dataTable.asList(String.class);
+        rolesPage = RolesPage.initRolesPage();
+        List<String> actualRoles = rolesPage.getListOfNamesOfAvailableRoles();
+        assertThat(actualRoles).containsAllIn(expectedRoles);
+        expectedRoles.forEach(role -> assertThat(rolesPage.isRoleEnabled(role)).isTrue());
+    }
+
+    @Then("^I assert that the following roles are present and disabled in the Roles table on Roles screen:$")
+    public void iAssertThatTheFollowingRolesArePresentAndDisabledInTheRolesTableOnRolesScreen(DataTable dataTable) {
+        List<String> expectedRoles = dataTable.asList(String.class);
+        rolesPage = RolesPage.initRolesPage();
+        List<String> actualRoles = rolesPage.getListOfNamesOfAvailableRoles();
+        assertThat(actualRoles).containsAllIn(expectedRoles);
+        expectedRoles.forEach(role -> assertThat(rolesPage.isRoleDisabled(role)).isTrue());
     }
 
     @Given("^Transaction with transaction id \"(.*)\" was successfully processed$")
@@ -5888,6 +5918,54 @@ public class StepDefs {
         alertDetailsPage.openTabWithoutMaximizing(tab);
     }
 
+    @Then("^I assert that \"(.*)\" as \"(.*)\" is present on Free Text Search screen$")
+    public void iAssertThatAsIsPresentOnFreeTextSearchScreen(String name, String type) {
+        freeTextSearchPage = FreeTextSearchPage.initFreeTextSearchPage();
+        Map<String, String> expectedMap = new HashMap<>();
+        expectedMap.put("name", name);
+        expectedMap.put("type", type);
+        List<Map<String, String>> results = freeTextSearchPage.getNameAndTypeMapFromSearchResults();
+        assertThat(results).contains(expectedMap);
+    }
+
+    @When("^I search for all recorded logs on Audit Log Search screen$")
+    public void iSearchForAllRecordedLogsOnAuditLogSearchScreen() {
+        auditLogSearchPage = AuditLogSearchPage.initAuditLogSearchPage();
+        auditLogSearchPage.selectCurrentDateAndTimeForDateTimeRangeField();
+        auditLogSearchPage.clickOnSearchButton();
+    }
+
+    @Then("^I assert that results are found in User Activity table on Audit Log Search screen$")
+    public void iAssertThatResultsAreFoundInUserActivityTableOnAuditLogSearchScreen() {
+        auditLogSearchPage = AuditLogSearchPage.initAuditLogSearchPage();
+        assertThat(auditLogSearchPage.isAnyRowFoundInUserActivityTable()).isTrue();
+    }
+
+    @When("^I click on Edit hyperlink for saved Case Name on My Disclosures screen$")
+    public void iClickOnEditHyperlinkForSavedCaseNameOnMyDisclosuresScreen() throws Exception {
+        myDisclosuresPage = MyDisclosuresPage.initMyDisclosuresPage();
+        myDisclosuresPage.clickOnEditActionForSavedCaseName(
+                myDisclosuresPage.scenarioDataContainer.getValue(caseName));
+    }
+
+    @Then("^I assert that Disclosures table contains at least \"(.*)\" row on EIM Case Content screen$")
+    public void iAssertThatDisclosuresTableContainsAtLeastRowOnEimCaseContentScreen(int number) {
+        eimCaseContentPage = EimCaseContentPage.initEimCaseContentPage();
+        assertThat(eimCaseContentPage.getRowsFromDisclosuresTable()).isAtLeast(number);
+    }
+
+    @When("^I click on Edit hyperlink for first Disclosure on My Disclosures screen$")
+    public void iClickOnEditHyperlinkForFirstDisclosureOnMyDisclosuresScreen() {
+        myDisclosuresPage = MyDisclosuresPage.initMyDisclosuresPage();
+        myDisclosuresPage.clickOnEditActionForFirstDisclosure();
+    }
+
+    @When("^I click on Edit or Remove Action on EIM Case Content screen$")
+    public void iClickOnEditOrRemoveActionOnEimCaseContentScreen() {
+        eimCaseContentPage = EimCaseContentPage.initEimCaseContentPage();
+        eimCaseContentPage.clickOnEditOrReworkAction();
+    }
+
     @Then("^I assert that there are no subscribed queues on the Manage Subscribers screen$")
     public void iAssertThatThereAreNoSubscribedQueuesOnTheManageSubscribersScreen() {
         manageSubscribersPage = ManageSubscribersPage.initManageSubscribersPage();
@@ -5905,5 +5983,328 @@ public class StepDefs {
     public void iAssertThatTheUserIsPresentOnTheApproverListOnTheEimSubmitDisclosureForApprovalScreen(String userName) {
         eimSubmitDisclosureForApprovalPage = EimSubmitDisclosureForApprovalPage.initPage();
         assertThat(eimSubmitDisclosureForApprovalPage.getUsersFromApproverDropdown()).contains(userName);
+    }
+
+    @When("^I filter locked entities by user login: \"(.*)\" on the Lock Manager screen$")
+    public void iFilterLockedEntitiesByUserLoginOnTheLockManagerScreen(String userLogin) {
+        lockManagerPage = LockManagerPage.initLockManagerPage();
+        lockManagerPage.searchForUser(userLogin);
+    }
+
+    @Then("^I assert that all locked entities contain the \"(.*)\" value in the Locked by User column"
+            + " on the Lock Manager screen$")
+    public void iAssertThatAllLockedEntitiesContainTheValueInTheLockedByUserColumnOnTheLockManagerScreen(
+            String lockedByUserValue) {
+        lockManagerPage = LockManagerPage.initLockManagerPage();
+        assertThat(lockManagerPage.doAllEntitiesContainGivenLockedByUserValue(lockedByUserValue)).isTrue();
+    }
+
+    @When("^I select all locked entities on the Lock Manager screen$")
+    public void iSelectAllLockedEntitiesOnTheLockManagerScreen() {
+        lockManagerPage = LockManagerPage.initLockManagerPage();
+        lockManagerPage.selectAllLocks();
+    }
+
+    @When("^I click on the \"(.*)\" button on the User Details screen$")
+    public void iClickOnTheButtonOnTheUserDetailsScreen(String buttonName) {
+        userDetailsPage = UserDetailsPage.initUserDetailPage();
+        userDetailsPage.clickOnButton(buttonName);
+    }
+
+    @When("^I click on the \"(.*)\" button on the Group Details screen$")
+    public void iClickOnTheButtonOnTheGroupDetailsScreen(String buttonName) {
+        groupDetailsPage = GroupDetailsPage.initGroupDetailsPage();
+        groupDetailsPage.clickOnButton(buttonName);
+    }
+
+    @Then("^I assert that I cannot see the \"(.*)\" action button on the My Tasks Daily View screen$")
+    public void iAssertThatICannotSeeTheActionButtonOnTheMyTasksDailyViewScreen(String actionName) {
+        myTasksDailyViewPage = MyTasksDailyViewPage.initMyTasksDailyViewPage();
+        assertThat(myTasksDailyViewPage.isActionButtonPresent(actionName)).isFalse();
+    }
+
+    @Then("^I assert that I cannot see the \"(.*)\" action button in the \"(.*)\" section"
+            + " on the My Tasks Weekly View screen$")
+    public void iAssertThatICannotSeeTheActionButtonInTheSectionOnTheMyTasksWeeklyViewScreen(
+            String actionName, String sectionName) {
+        myTasksWeeklyViewPage = MyTasksWeeklyViewPage.initMyTasksWeeklyViewPage();
+        assertThat(myTasksWeeklyViewPage.isActionButtonPresentInSection(actionName, sectionName)).isFalse();
+    }
+
+    @Then("^I assert that I cannot see the \"(.*)\" action button on the My Tasks Overdue screen$")
+    public void iAssertThatICannotSeeTheActionButtonOnTheMyTasksOverdueScreen(String actionName) {
+        myTasksOverduePage = MyTasksOverduePage.initMyTasksOverduePage();
+        assertThat(myTasksOverduePage.isActionButtonPresent(actionName)).isFalse();
+    }
+
+    @Then("^I assert that I cannot see the \"(.*)\" action button on the My Delegated Tasks Daily View screen$")
+    public void iAssertThatICannotSeeTheActionButtonOnTheMyDelegatedTasksDailyViewScreen(String actionName) {
+        myDelegatedTasksDailyViewPage = MyDelegatedTasksDailyViewPage.initMyDelegatedTasksDailyViewPage();
+        assertThat(myDelegatedTasksDailyViewPage.isActionButtonPresent(actionName)).isFalse();
+    }
+
+    @Then("^I assert that I cannot see the \"(.*)\" action button in the \"(.*)\" section"
+            + " on the My Delegated Tasks Weekly View screen$")
+    public void iAssertThatICannotSeeTheActionButtonInTheSectionOnTheMyDelegatedTasksWeeklyViewScreen(
+            String actionName, String sectionName) {
+        myDelegatedTasksWeeklyViewPage = MyDelegatedTasksWeeklyViewPage.initMyDelegatedTasksWeeklyViewPage();
+        assertThat(myDelegatedTasksWeeklyViewPage.isActionButtonPresentInSection(actionName, sectionName)).isFalse();
+    }
+
+    @Then("^I assert that I cannot see the \"(.*)\" action button on the My Delegated Tasks Overdue screen$")
+    public void iAssertThatICannotSeeTheActionButtonOnTheMyDelegatedTasksOverdueScreen(String actionName) {
+        myDelegatedTasksOverduePage = MyDelegatedTasksOverduePage.initMyDelegatedTasksOverduePage();
+        assertThat(myDelegatedTasksOverduePage.isActionButtonPresent(actionName)).isFalse();
+    }
+
+    @Then("^I assert that I cannot see the \"(.*)\" action button on the AML Alert Details screen$")
+    public void iAssertThatICannotSeeTheActionButtonOnTheAmlAlertDetailsScreen(String actionName) {
+        alertDetailsAmlPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
+        assertThat(alertDetailsAmlPage.isElementPresent(actionName)).isFalse();
+    }
+
+    @When("^I select the first alert under the AML Alerts tab on the AML Alert Details screen$")
+    public void iSelectTheFirstAlertUnderTheAMLAlertsTabOnTheAmlAlertDetailsScreen() {
+        alertDetailsAmlPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
+        alertDetailsAmlPage.selectFirstAlertInAmlAlertsTable();
+    }
+
+    @Then("^I assert that I cannot see the Save button in the Add Note pop-up window on the AML Alert Details screen$")
+    public void iAssertThatICannotSeeTheSaveButtonInTheAddNotePopUpWindowOnTheAmlAlertDetailsScreen() {
+        alertDetailsAmlPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
+        assertThat(alertDetailsAmlPage.isElementPresent("Save [Add Note pop-up window]")).isFalse();
+    }
+
+    @When("^I click on the Cancel button in the Add Note pop-up window on the AML Alert Details screen$")
+    public void iClickOnTheCancelButtonInTheAddNotePopUpWindowOnTheAmlAlertDetailsScreen() {
+        alertDetailsAmlPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
+        alertDetailsAmlPage.clickOnActionButton("Cancel [Add Note pop-up window]");
+    }
+
+    @Then("^I assert that I cannot save the alert's details on the SM AML Alert Details screen$")
+    public void iAssertThatICannotSaveTheAlertsDetailsOnTheSmAmlAlertDetailsScreen() {
+        alertDetailsAmlPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
+        assertThat(alertDetailsAmlPage.isElementPresent("Save [Alert Management tab]")).isFalse();
+    }
+
+    @When("^I select the first match in the Alert Detection table on the SM AML Alert Details screen$")
+    public void iSelectTheFirstMatchInTheAlertDetectionTableOnTheSmAmlAlertDetailsScreen() {
+        alertDetailsAmlPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
+        alertDetailsAmlPage.selectFirstMatchInAlertDetectionTable();
+    }
+
+    @Then("^I assert that I cannot see the Save button in the False Positive pop-up window"
+            + " on the SM AML Alert Details screen$")
+    public void iAssertThatICannotSeeTheSaveButtonInTheFalsePositivePopUpWindowOnTheSmAmlAlertDetailsScreen() {
+        alertDetailsAmlPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
+        assertThat(alertDetailsAmlPage.isElementPresent("Save [False Positive pop-up window]")).isFalse();
+    }
+
+    @When("^I click on the Cancel button in the False Positive pop-up window on the SM AML Alert Details screen$")
+    public void iClickOnTheCancelButtonInTheFalsePositivePopUpWindowOnTheSmAmlAlertDetailsScreen() {
+        alertDetailsAmlPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
+        alertDetailsAmlPage.clickOnActionButton("Cancel [False Positive pop-up window]");
+    }
+
+    @Then("^I assert that I cannot see the Save button in the Invest Comment section"
+            + " on the SM AML Alert Details screen$")
+    public void iAssertThatICannotSeeTheSaveButtonInTheInvestCommentSectionOnTheSmAmlAlertDetailsScreen() {
+        alertDetailsAmlPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
+        assertThat(alertDetailsAmlPage.isElementPresent("Save [Invest. Comment section]")).isFalse();
+    }
+
+    @Then("^I assert that I cannot see the \"(.*)\" action button on the AML Case Details screen$")
+    public void iAssertThatICannotSeeTheActionButtonOnTheAmlCaseDetailsScreen(String actionName) {
+        caseDetailsAmlPage = CaseDetailsAmlPage.initCaseDetailsAmlPage();
+        assertThat(caseDetailsAmlPage.isActionButtonPresent(actionName)).isFalse();
+    }
+
+    @Then("^I assert that the \"(.*)\" action button is inactive on the AML Case Details screen$")
+    public void iAssertThatTheActionButtonIsInactiveOnTheAmlCaseDetailsScreen(String actionName) {
+        caseDetailsAmlPage = CaseDetailsAmlPage.initCaseDetailsAmlPage();
+        assertThat(caseDetailsAmlPage.isActionButtonActive(actionName)).isFalse();
+    }
+
+    @When("^I click on the Add Note action button in the Assemble and View Case Information section"
+            + " on the AML Case Details screen$")
+    public void iClickOnTheAddNoteActionButtonInTheAssembleAndViewCaseInformationSectionOnTheAmlCaseDetailsScreen() {
+        caseDetailsAmlPage = CaseDetailsAmlPage.initCaseDetailsAmlPage();
+        caseDetailsAmlPage.clickOnActionButton("Add Note [Assemble and View Case Information section]");
+    }
+
+    @When("^I click on the Add Note action button under the Notes tab on the AML Case Details screen$")
+    public void iClickOnTheAddNoteActionButtonUnderTheNotesTabOnTheAmlCaseDetailsScreen() {
+        caseDetailsAmlPage = CaseDetailsAmlPage.initCaseDetailsAmlPage();
+        caseDetailsAmlPage.clickOnActionButton("Add Note [Notes tab]");
+    }
+
+    @Then("^I assert that I cannot see the Save button in the Add Note pop-up window on the AML Case Details screen$")
+    public void iAssertThatICannotSeeTheSaveButtonInTheAddNotePopUpWindowOnTheAmlCaseDetailsScreen() {
+        caseDetailsAmlPage = CaseDetailsAmlPage.initCaseDetailsAmlPage();
+        assertThat(caseDetailsAmlPage.isActionButtonPresent("Save [Add Note pop-up window]")).isFalse();
+    }
+
+    @When("^I click on the Cancel button in the Add Note pop-up window on the AML Case Details screen$")
+    public void iClickOnTheCancelButtonInTheAddNotePopUpWindowOnTheAmlCaseDetailsScreen() {
+        caseDetailsAmlPage = CaseDetailsAmlPage.initCaseDetailsAmlPage();
+        caseDetailsAmlPage.clickOnActionButton("Cancel [Add Note pop-up window]");
+    }
+
+    @When("^I click on the \"(.*)\" action button on the AML Case Details screen$")
+    public void iClickOnTheActionButtonOnTheAmlCaseDetailsScreen(String actionName) {
+        caseDetailsAmlPage = CaseDetailsAmlPage.initCaseDetailsAmlPage();
+        caseDetailsAmlPage.clickOnActionButton(actionName);
+    }
+
+    @When("^I click on the Cancel button in the New Associated Party pop-up window on the AML Case Details screen$")
+    public void iClickOnTheCancelButtonInTheNewAssociatedPartyPopUpWindowOnTheAmlCaseDetailsScreen() {
+        caseDetailsAmlPage = CaseDetailsAmlPage.initCaseDetailsAmlPage();
+        caseDetailsAmlPage.clickOnActionButton("Cancel [New Associated Party pop-up window]");
+    }
+
+    @Then("^I assert that I cannot see the \"(.*)\" action button on the AML Alert Tasks screen$")
+    public void iAssertThatICannotSeeTheActionButtonOnTheAmlAlertTasksScreen(String actionName) {
+        amlAlertTasksPage = AmlAlertTasksPage.initAmlAlertTasksPage();
+        assertThat(amlAlertTasksPage.isActionButtonPresent(actionName)).isFalse();
+    }
+
+    @Then("^I assert that I cannot see the \"(.*)\" action button on the AML Alert Subjects screen$")
+    public void iAssertThatICannotSeeTheActionButtonOnTheAmlAlertSubjectsScreen(String actionName) {
+        amlAlertSubjectsPage = AmlAlertSubjectsPage.initAmlAlertSubjectsPage();
+        assertThat(amlAlertSubjectsPage.isActionButtonPresent(actionName)).isFalse();
+    }
+
+    @Then("^I assert that the \"(.*)\" action button is inactive on the AML Alert Subjects screen$")
+    public void iAssertThatTheActionButtonIsInactiveOnTheAmlAlertSubjectsScreen(String actionName) {
+        amlAlertSubjectsPage = AmlAlertSubjectsPage.initAmlAlertSubjectsPage();
+        assertThat(amlAlertSubjectsPage.isActionButtonActive(actionName)).isFalse();
+    }
+
+    @When("^I click on the \"(.*)\" action button on the AML Alert Subjects screen$")
+    public void iClickOnTheActionButtonOnTheAmlAlertSubjectsScreen(String actionName) {
+        amlAlertSubjectsPage = AmlAlertSubjectsPage.initAmlAlertSubjectsPage();
+        amlAlertSubjectsPage.clickOnActionButton(actionName);
+    }
+
+    @Then("^I assert that I cannot see the \"(.*)\" action button on the AML Alert Entities screen$")
+    public void iAssertThatICannotSeeTheActionButtonOnTheAmlAlertEntitiesScreen(String actionName) {
+        amlAlertEntitiesPage = AmlAlertEntitiesPage.initAmlAlertEntitiesPage();
+        assertThat(amlAlertEntitiesPage.isActionButtonPresent(actionName)).isFalse();
+    }
+
+    @Then("^I assert that the \"(.*)\" action button is inactive on the AML Alert Entities screen$")
+    public void iAssertThatTheActionButtonIsInactiveOnTheAmlAlertEntitiesScreen(String actionName) {
+        amlAlertEntitiesPage = AmlAlertEntitiesPage.initAmlAlertEntitiesPage();
+        assertThat(amlAlertEntitiesPage.isActionButtonActive(actionName)).isFalse();
+    }
+
+    @When("^I click on the \"(.*)\" action button on the AML Alert Entities screen$")
+    public void iClickOnTheActionButtonOnTheAmlAlertEntitiesScreen(String actionName) {
+        amlAlertEntitiesPage = AmlAlertEntitiesPage.initAmlAlertEntitiesPage();
+        amlAlertEntitiesPage.clickOnActionButton(actionName);
+    }
+
+    @When("^I select the first alert under the Related Alerts tab on the AML Alert Entities screen$")
+    public void iSelectTheFirstAlertUnderTheRelatedAlertsTabOnTheAmlAlertEntitiesScreen() {
+        amlAlertEntitiesPage = AmlAlertEntitiesPage.initAmlAlertEntitiesPage();
+        amlAlertEntitiesPage.selectFirstAlertInRelatedAlertsTable();
+    }
+
+    @Then("^I assert that I cannot see the \"(.*)\" action button on the AML Alert Content screen$")
+    public void iAssertThatICannotSeeTheActionButtonOnTheAmlAlertContentScreen(String actionName) {
+        amlAlertContentPage = AmlAlertContentPage.initAmlAlertContentPage();
+        assertThat(amlAlertContentPage.isActionButtonPresent(actionName)).isFalse();
+    }
+
+    @When("^I click on the \"(.*)\" action button on the AML Alert Content screen$")
+    public void iClickOnTheActionButtonOnTheAmlAlertContentScreen(String actionName) {
+        amlAlertContentPage = AmlAlertContentPage.initAmlAlertContentPage();
+        amlAlertContentPage.clickOnActionButton(actionName);
+    }
+
+    @Then("^I assert that I cannot see the \"(.*)\" action button on the AML Case Tasks screen$")
+    public void iAssertThatICannotSeeTheActionButtonOnTheAmlCaseTasksScreen(String actionName) {
+        amlCaseTasksPage = AmlCaseTasksPage.initAmlCaseTasksPage();
+        assertThat(amlCaseTasksPage.isActionButtonPresent(actionName)).isFalse();
+    }
+
+    @Then("^I assert that I cannot see the \"(.*)\" action button on the AML Case Content screen$")
+    public void iAssertThatICannotSeeTheActionButtonOnTheAmlCaseContentScreen(String actionName) {
+        amlCaseContentPage = AmlCaseContentPage.initAmlCaseContentPage();
+        assertThat(amlCaseContentPage.isActionButtonPresent(actionName)).isFalse();
+    }
+
+    @When("^I click on the \"(.*)\" action button on the AML Case Content screen$")
+    public void iClickOnTheActionButtonOnTheAmlCaseContentScreen(String actionName) {
+        amlCaseContentPage = AmlCaseContentPage.initAmlCaseContentPage();
+        amlCaseContentPage.clickOnActionButton(actionName);
+    }
+
+    @Then("^I assert that the Save action button is inactive on the AML Case Narrative screen$")
+    public void iAssertThatTheSaveActionButtonIsInactiveOnTheAmlCaseNarrativeScreen() {
+        amlCaseNarrativePage = AmlCaseNarrativePage.initAmlCaseNarrativePage();
+        assertThat(amlCaseNarrativePage.isSaveButtonActive()).isFalse();
+    }
+
+    @Then("^I assert that I cannot see any active workflow action button under the \"(.*)\" tab"
+            + " on the AML Case Entities screen$")
+    public void iAssertThatICannotSeeAnyActiveWorkflowActionButtonUnderTheTabOnTheAmlCaseEntitiesScreen(String tab) {
+        amlCaseEntitiesPage = AmlCaseEntitiesPage.initAmlCaseEntitiesPage();
+        assertThat(amlCaseEntitiesPage.isAnyActiveWorkflowActionButtonPresentInTab(tab)).isFalse();
+    }
+
+    @Then("^I assert that I cannot see any active workflow action button under the \"(.*)\" tab"
+            + " on the AML Case Subjects screen$")
+    public void iAssertThatICannotSeeAnyActiveWorkflowActionButtonUnderTheTabOnTheAmlCaseSubjectsScreen(String tab) {
+        amlCaseSubjectsPage = AmlCaseSubjectsPage.initAmlCaseSubjectsPage();
+        assertThat(amlCaseSubjectsPage.isAnyActiveWorkflowActionButtonPresentInTab(tab)).isFalse();
+    }
+
+    @Then("^I assert that I cannot see the \"(.*)\" action button on the AML Case Subjects screen$")
+    public void iAssertThatICannotSeeTheActionButtonOnTheAmlCaseSubjectsScreen(String actionName) {
+        amlCaseSubjectsPage = AmlCaseSubjectsPage.initAmlCaseSubjectsPage();
+        assertThat(amlCaseSubjectsPage.isActionButtonPresent(actionName)).isFalse();
+    }
+
+    @Then("^I assert that the \"(.*)\" action button is inactive on the AML Case Subjects screen$")
+    public void iAssertThatTheActionButtonIsInactiveOnTheAmlCaseSubjectsScreen(String actionName) {
+        amlCaseSubjectsPage = AmlCaseSubjectsPage.initAmlCaseSubjectsPage();
+        assertThat(amlCaseSubjectsPage.isActionButtonActive(actionName)).isFalse();
+    }
+
+    @When("^I click on the \"(.*)\" action button on the AML Case Subjects screen$")
+    public void iClickOnTheActionButtonOnTheAmlCaseSubjectsScreen(String actionName) {
+        amlCaseSubjectsPage = AmlCaseSubjectsPage.initAmlCaseSubjectsPage();
+        amlCaseSubjectsPage.clickOnActionButton(actionName);
+    }
+
+    @When("^I click on the first name in the \"(.*)\" table on the AML Case Subjects screen$")
+    public void iClickOnTheFirstNameInTheTableOnTheAmlCaseSubjectsScreen(String subjectsTable) {
+        amlCaseSubjectsPage = AmlCaseSubjectsPage.initAmlCaseSubjectsPage();
+        amlCaseSubjectsPage.clickOnFirstNameInSubjectsTable(subjectsTable);
+    }
+
+    @When("^I click on the first name in the \"(.*)\" table on the AML Alert Subjects screen$")
+    public void iClickOnTheFirstNameInTheTableOnTheAmlAlertSubjectsScreen(String subjectsTable) {
+        amlAlertSubjectsPage = AmlAlertSubjectsPage.initAmlAlertSubjectsPage();
+        amlAlertSubjectsPage.clickOnFirstNameInSubjectsTable(subjectsTable);
+    }
+
+    @When("^I click on the first \"(.*)\" value in the results table on the AML Alert Entities screen$")
+    public void iClickOnTheFirstValueInTheResultsTableOnTheAmlAlertEntitiesScreen(String value) {
+        amlAlertEntitiesPage = AmlAlertEntitiesPage.initAmlAlertEntitiesPage();
+        amlAlertEntitiesPage.clickOnFirstValueInResultsTable(value);
+    }
+
+    @Then("^I assert that the Unlink action button is inactive on the AML Case Entities screen$")
+    public void iAssertThatTheUnlinkActionButtonIsInactiveOnTheAmlCaseEntitiesScreen() {
+        amlCaseEntitiesPage = AmlCaseEntitiesPage.initAmlCaseEntitiesPage();
+        assertThat(amlCaseEntitiesPage.isUnlinkActionButtonActive()).isFalse();
+    }
+
+    @When("^I click on the first \"(.*)\" value in the results table on the AML Case Entities screen$")
+    public void iClickOnTheFirstValueInTheResultsTableOnTheAmlCaseEntitiesScreen(String value) {
+        amlCaseEntitiesPage = AmlCaseEntitiesPage.initAmlCaseEntitiesPage();
+        amlCaseEntitiesPage.clickOnFirstValueInResultsTable(value);
     }
 }

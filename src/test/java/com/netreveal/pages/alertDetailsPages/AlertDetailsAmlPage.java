@@ -102,6 +102,72 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
     @FindBy(xpath = "//img[contains(@id,\"Unlink\")]")
     private WebElement unlinkTransactionFromAlertIcon;
 
+    @FindBy(xpath = "//a[contains(@id,'AddNote')]//img")
+    private WebElement addNoteButton;
+
+    @FindBy(xpath = "//a[contains(@id,'Notif')]//img")
+    private WebElement sendNotificationButton;
+
+    @FindBy(xpath = "//a[contains(@id,'Email')]//img")
+    private WebElement sendEmailButton;
+
+    @FindBy(xpath = "//a[contains(@id,'NewTask')]//img")
+    private WebElement createNewTaskButton;
+
+    @FindBy(xpath = "//a[contains(@id,'CreateNewCase')]/span/img")
+    private WebElement linkAlertToNewCaseButton;
+
+    @FindBy(xpath = "//a[contains(@id,'LinkRelatedAlertToCurrentCase')]//img")
+    private WebElement linkAlertToCurrentCaseButton;
+
+    @FindBy(xpath = "//a[contains(@id,'LinkToExistingCase')]//img")
+    private WebElement linkAlertToExistingCaseButton;
+
+    @FindBy(xpath = "//a[contains(@id,'Assign')]/span/img")
+    private WebElement assignButton;
+
+    @FindBy(xpath = "//a[contains(@id,'KeyActions')]/span/img")
+    private WebElement keyActionsButton;
+
+    @FindBy(xpath = "//a[contains(@id,'LinkAccToCurrentCase')]//img")
+    private WebElement linkAccountToCurrentCaseButton;
+
+    @FindBy(xpath = "//a[contains(@id,'LinkAccToCurrentAlert')]//img")
+    private WebElement linkAccountToCurrentAlertButton;
+
+    @FindBy(xpath = "//a[contains(@id,'NewCase')]/span/img")
+    private WebElement createCaseOnTransactionButton;
+
+    @FindBy(xpath = "//a[contains(@title,'current case')]//img")
+    private WebElement linkTransactionToCurrentCaseButton;
+
+    @FindBy(xpath = "//a[contains(@title,'existing case')]//img")
+    private WebElement linkTransactionToExistingCaseButton;
+
+    @FindBy(xpath = "//a[contains(@id,'NewAlert')]/span/img")
+    private WebElement createAlertOnTransactionButton;
+
+    @FindBy(xpath = "//a[contains(@id,'CurrentAlert')]//img")
+    private WebElement linkTransactionToCurrentAlertButton;
+
+    @FindBy(xpath = "//span[contains(@id,'AddNote_Save')]")
+    private WebElement saveButtonInAddNotePopupWindow;
+
+    @FindBy(xpath = "//span[contains(@id,'AddNote_Cancel')]")
+    private WebElement cancelButtonInAddNotePopupWindow;
+
+    @FindBy(xpath = "//span[contains(@id,'AllMatchesOutcome_Save')]")
+    private WebElement saveButtonInFalsePositivePopupWindow;
+
+    @FindBy(xpath = "//span[contains(@id,'AllMatchesOutcome_Cancel')]")
+    private WebElement cancelButtonInFalsePositivePopupWindow;
+
+    @FindBy(xpath = "//span[contains(@id,'SMAlertUpdate')]")
+    private WebElement saveButtonUnderAlertManagementTab;
+
+    @FindBy(xpath = "//div[contains(@id,'Invest_Comment')]//span[contains(@id,'Save')]")
+    private WebElement saveButtonInInvestCommentSection;
+
     public static AlertDetailsAmlPage initAlertDetailsAmlPage() {
         return new AlertDetailsAmlPage().get();
     }
@@ -285,18 +351,55 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
 
     @Override
     public boolean isElementPresent(String element) {
-        boolean isPresent = false;
         switch (element) {
             case "Tasks":
-                isPresent = utils.isElementPresent(tasksButton);
-                break;
+                return utils.isElementPresent(tasksButton);
             case "Add Note Icon":
-                isPresent = utils.isElementPresent(addNoteIcon);
-                break;
+                return utils.isElementPresent(addNoteIcon);
+            case "Add Note to Alert": case "Add Note":
+                return utils.isElementPresent(addNoteButton);
+            case "Send notification":
+                return utils.isElementPresent(sendNotificationButton);
+            case "Send Email":
+                return utils.isElementPresent(sendEmailButton);
+            case "Create new task and associate with selected alert(s)":
+                return utils.isElementPresent(createNewTaskButton);
+            case "Link alert(s) to a new case":
+                return utils.isElementPresent(linkAlertToNewCaseButton);
+            case "Link selected alert(s) to the current case":
+                return utils.isElementPresent(linkAlertToCurrentCaseButton);
+            case "Link alert(s) to an existing case":
+                return utils.isElementPresent(linkAlertToExistingCaseButton);
+            case "Assign":
+                return utils.isElementPresent(assignButton);
+            case "Key Actions":
+                return utils.isElementPresent(keyActionsButton);
+            case "Link selected account(s) to the current case":
+                return utils.isElementPresent(linkAccountToCurrentCaseButton);
+            case "Link selected account(s) to the current alert":
+                return utils.isElementPresent(linkAccountToCurrentAlertButton);
+            case "Create a new case on selected Transaction(s)":
+                return utils.isElementPresent(createCaseOnTransactionButton);
+            case "Link selected Transaction(s) to the current case":
+                return utils.isElementPresent(linkTransactionToCurrentCaseButton);
+            case "Link selected Transaction(s) to an existing case":
+                return utils.isElementPresent(linkTransactionToExistingCaseButton);
+            case "Create a new alert on selected Transaction(s)":
+                return utils.isElementPresent(createAlertOnTransactionButton);
+            case "Link transaction(s) to current alert":
+                return utils.isElementPresent(linkTransactionToCurrentAlertButton);
+            case "Save [Add Note pop-up window]":
+                return utils.isElementPresent(saveButtonInAddNotePopupWindow);
+            case "Save [False Positive pop-up window]":
+                return utils.isElementPresent(saveButtonInFalsePositivePopupWindow);
+            case "Save [Alert Management tab]":
+                return utils.isElementPresent(saveButtonUnderAlertManagementTab);
+            case "Save [Invest. Comment section]":
+                return utils.isElementPresent(saveButtonInInvestCommentSection);
             default:
-                System.out.println("Available buttons: Tasks");
+                System.out.println("Invalid element name");
+                throw new IllegalArgumentException();
         }
-        return isPresent;
     }
 
     @Override
@@ -343,5 +446,29 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
         }
         System.out.println("Returning Values " + values);
         return values;
+    }
+
+    public void clickOnActionButton(String actionName) {
+        switch (actionName) {
+            case "Cancel [Add Note pop-up window]":
+                waits.waitForElementToBeClickableAndClick(cancelButtonInAddNotePopupWindow);
+                break;
+            case "Cancel [False Positive pop-up window]":
+                waits.waitForElementToBeClickableAndClick(cancelButtonInFalsePositivePopupWindow);
+                break;
+            default:
+                System.out.println("Invalid action name");
+                throw new IllegalArgumentException();
+        }
+    }
+
+    public void selectFirstAlertInAmlAlertsTable() {
+        waits.waitForElementToBeClickableAndClick(
+                By.xpath("(//table[contains(@id,'AMLOpen')]//tr/td/input[@type='checkbox'])[1]"));
+    }
+
+    public void selectFirstMatchInAlertDetectionTable() {
+        waits.waitForElementToBeClickableAndClick(
+                By.xpath("(//table[contains(@id,'AlertDetection')]//tr/td/input[@type='checkbox'])[1]"));
     }
 }

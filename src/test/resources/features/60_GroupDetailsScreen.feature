@@ -11,31 +11,28 @@ Feature: 60 Group Details Screen
 
   @ignore
   @60-1
+  @BasePlat
+  @Screens
   @OrganizationUnit
   @Positive
   @Functional
-  @P2
+  @P3
   @EBE000320-1520
+  @EBE000320-3899
   Scenario: 60-1 Verify that all required Organization Units are available in the Organization Unit dropdown in the Add New Role form on the Group Details screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Administration->Authentication->Groups"
     And I select the first Group from the Groups list on the Groups screen
+    And I click on tab with label: "Roles"
+    And I click on the "Add New Role" button on the Group Details screen
     Then I assert that the following values are present in the Org Unit dropdown in the Add New Role form on the Group Details screen:
       | Nordea Bank Denmark                |
-      | Nordea Bank Denmark - CBB          |
       | Nordea Bank Denmark - Employee     |
-      | Nordea Bank Denmark - PeB          |
-      | Nordea Bank Denmark - Wealth       |
-      | Nordea Bank Denmark - Wholesale    |
-      | Nordea Bank Estonia                |
-      | Nordea Bank Estonia - Employee     |
+      | Nordea Bank FCIIA                  |
+      | Nordea Bank FCIIA - Employee       |
       | Nordea Bank Finland                |
-      | Nordea Bank Finland - CBB          |
       | Nordea Bank Finland - Employee     |
-      | Nordea Bank Finland - PeB          |
-      | Nordea Bank Finland - Wealth       |
-      | Nordea Bank Finland - Wholesale    |
       | Nordea Bank Frankfurt              |
       | Nordea Bank Frankfurt - Employee   |
       | Nordea Bank Frankfurt - Wholesale  |
@@ -46,11 +43,7 @@ Feature: 60 Group Details Screen
       | Nordea Bank Luxembourg - Employee  |
       | Nordea Bank Luxembourg - Wholesale |
       | Nordea Bank Norway                 |
-      | Nordea Bank Norway - CBB           |
       | Nordea Bank Norway - Employee      |
-      | Nordea Bank Norway - PeB           |
-      | Nordea Bank Norway - Wealth        |
-      | Nordea Bank Norway - Wholesale     |
       | Nordea Bank Poland                 |
       | Nordea Bank Poland - Employee      |
       | Nordea Bank Shanghai               |
@@ -60,13 +53,10 @@ Feature: 60 Group Details Screen
       | Nordea Bank Singapore - Employee   |
       | Nordea Bank Singapore - Wholesale  |
       | Nordea Bank Sweden                 |
-      | Nordea Bank Sweden - CBB           |
       | Nordea Bank Sweden - Employee      |
-      | Nordea Bank Sweden - PeB           |
-      | Nordea Bank Sweden - Wealth        |
-      | Nordea Bank Sweden - Wholesale     |
       | Nordea Group                       |
       | Shared                             |
+    And I click on the "Cancel" button on the Group Details screen
     And I am on Main Menu
     And I log out
 
@@ -79,7 +69,7 @@ Feature: 60 Group Details Screen
   @OrganizationUnit
   @Positive
   @Functional
-  @P2
+  @P3
   @EBE000320-1520
   Scenario: 60-2 Verify that filtering by given Organization Unit works correctly in the Roles tab on the Group Details screen
     When I log into NetReveal as "admin"
@@ -88,19 +78,11 @@ Feature: 60 Group Details Screen
     And I select a group with name: "AML Investigation Group" on the Groups screen
     Then I filter the search results by given Organization Unit and I see corresponding roles on the Group Details screen:
       | Nordea Bank Denmark                |
-      | Nordea Bank Denmark - CBB          |
       | Nordea Bank Denmark - Employee     |
-      | Nordea Bank Denmark - PeB          |
-      | Nordea Bank Denmark - Wealth       |
-      | Nordea Bank Denmark - Wholesale    |
-      | Nordea Bank Estonia                |
-      | Nordea Bank Estonia - Employee     |
+      | Nordea Bank FCIIA                  |
+      | Nordea Bank FCIIA - Employee       |
       | Nordea Bank Finland                |
-      | Nordea Bank Finland - CBB          |
       | Nordea Bank Finland - Employee     |
-      | Nordea Bank Finland - PeB          |
-      | Nordea Bank Finland - Wealth       |
-      | Nordea Bank Finland - Wholesale    |
       | Nordea Bank Frankfurt              |
       | Nordea Bank Frankfurt - Employee   |
       | Nordea Bank Frankfurt - Wholesale  |
@@ -111,11 +93,7 @@ Feature: 60 Group Details Screen
       | Nordea Bank Luxembourg - Employee  |
       | Nordea Bank Luxembourg - Wholesale |
       | Nordea Bank Norway                 |
-      | Nordea Bank Norway - CBB           |
       | Nordea Bank Norway - Employee      |
-      | Nordea Bank Norway - PeB           |
-      | Nordea Bank Norway - Wealth        |
-      | Nordea Bank Norway - Wholesale     |
       | Nordea Bank Poland                 |
       | Nordea Bank Poland - Employee      |
       | Nordea Bank Shanghai               |
@@ -125,11 +103,7 @@ Feature: 60 Group Details Screen
       | Nordea Bank Singapore - Employee   |
       | Nordea Bank Singapore - Wholesale  |
       | Nordea Bank Sweden                 |
-      | Nordea Bank Sweden - CBB           |
       | Nordea Bank Sweden - Employee      |
-      | Nordea Bank Sweden - PeB           |
-      | Nordea Bank Sweden - Wealth        |
-      | Nordea Bank Sweden - Wholesale     |
       | Nordea Group                       |
       | Shared                             |
     And I am on Main Menu
@@ -142,7 +116,7 @@ Feature: 60 Group Details Screen
   @Roles
   @Positive
   @Functional
-  @P2
+  @P3
   @EBE000320-1520
   Scenario: 60-3 Verify that the "Administrator - Nordea Group Level" group contains only required roles
     When I log into NetReveal as "admin"
@@ -169,9 +143,10 @@ Feature: 60 Group Details Screen
   @Roles
   @Positive
   @Functional
-  @P2
+  @P3
   @EBE000320-1520
   @EBE000320-1903
+  @EBE000320-3899
   Scenario Outline: 60-4 Verify that the "AML Investigator - Nordea Bank <Code>" group contains only required roles
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -216,6 +191,7 @@ Feature: 60 Group Details Screen
   @EBE000320-1520
   @EBE000320-3738
   @EBE000320-3409
+  @EBE000320-3899
   Scenario Outline: 60-5 Verify that the "AML Supervisor - Nordea Bank <Code>" group contains only required roles
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -250,9 +226,10 @@ Feature: 60 Group Details Screen
   @Roles
   @Positive
   @Functional
-  @P2
+  @P3
   @EBE000320-1520
   @EBE000320-1903
+  @EBE000320-3899
   Scenario Outline: 60-6 Verify that the "Local Administrator - Nordea Bank <Code>" group contains only required roles
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -288,10 +265,11 @@ Feature: 60 Group Details Screen
   @Roles
   @Positive
   @Functional
-  @P2
+  @P3
   @EBE000320-1520
   @EBE000320-1903
   @EBE000320-3737
+  @EBE000320-3899
   Scenario Outline: 60-7 Verify that the "AML Read-Only - Nordea Bank <Code>" group contains only required roles
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -325,7 +303,7 @@ Feature: 60 Group Details Screen
   @Roles
   @Positive
   @Functional
-  @P2
+  @P3
   @EBE000320-1520
   Scenario: 60-8 Verify that the "Command & Control Administration - Nordea Group" group contains only required roles
     When I log into NetReveal as "admin"
@@ -345,7 +323,7 @@ Feature: 60 Group Details Screen
   @Roles
   @Positive
   @Functional
-  @P2
+  @P3
   @EBE000320-1520
   Scenario: 60-9 Verify that the "Command & Control Reports - Nordea Group" group contains only required roles
     When I log into NetReveal as "admin"
@@ -365,7 +343,7 @@ Feature: 60 Group Details Screen
   @Roles
   @Positive
   @Functional
-  @P2
+  @P3
   @EBE000320-1520
   Scenario: 60-10 Verify that the "Command & Control Administration - Nordic Group" group contains only required roles
     When I log into NetReveal as "admin"
@@ -388,7 +366,7 @@ Feature: 60 Group Details Screen
   @Roles
   @Positive
   @Functional
-  @P2
+  @P3
   @EBE000320-1520
   Scenario: 60-11 Verify that the "Command & Control Reports - Nordic Group" group contains only required roles
     When I log into NetReveal as "admin"
@@ -673,6 +651,7 @@ Feature: 60 Group Details Screen
   @Roles
   @EBE000320-3476
   @EBE000320-3738
+  @EBE000320-3899
   Scenario Outline: 60-17 Verify that the "AML Employee <Code>" group contains only required roles
     When I log into NetReveal as "admin"
     And I am on Main Menu

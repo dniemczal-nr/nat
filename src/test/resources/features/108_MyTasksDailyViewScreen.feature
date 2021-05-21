@@ -37,3 +37,27 @@ Feature: 108 My Tasks Daily View Screen
     Examples:
       | User               |
       | AML Read-Only role |
+
+  @108-2
+    @ignore
+    @Functional
+    @Negative
+    @Workflows
+    @Permissions
+    @ActionUnavailable
+  Scenario Outline: 108-2 Verify that the "<User>" user cannot see the "<Action>" action button on the My Tasks Daily View screen
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Tasks->Daily View"
+    Then I assert that I cannot see the "<Action>" action button on the My Tasks Daily View screen
+    And I am on Main Menu
+    And I log out
+
+    @P3
+    @EBE000320-3737
+    Examples:
+      | User                            | Action          |
+      | AML Read-Only Nordea Bank group | Create New Task |
+      | AML Read-Only Nordea Bank group | Mark as Done    |
+      | AML Read-Only Nordea Bank group | Mark as To Do   |
+      | AML Read-Only Nordea Bank group | Delete          |

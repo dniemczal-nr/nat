@@ -41,3 +41,43 @@ Feature: 109 My Tasks Weekly View Screen
       | AML Read-Only role | Wednesday |
       | AML Read-Only role | Thursday  |
       | AML Read-Only role | Friday    |
+
+  @109-2
+    @ignore
+    @Functional
+    @Negative
+    @Workflows
+    @Permissions
+    @ActionUnavailable
+  Scenario Outline: 109-2 Verify that the "<User>" user cannot see the "<Action>" action button in the "<Section>" section on the My Tasks Weekly View screen
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Tasks->Weekly View"
+    Then I assert that I cannot see the "<Action>" action button in the "<Section>" section on the My Tasks Weekly View screen
+    And I am on Main Menu
+    And I log out
+
+    @P3
+    @EBE000320-3737
+    Examples:
+      | User                            | Action          | Section   |
+      | AML Read-Only Nordea Bank group | Create New Task | Monday    |
+      | AML Read-Only Nordea Bank group | Mark as Done    | Monday    |
+      | AML Read-Only Nordea Bank group | Mark as To Do   | Monday    |
+      | AML Read-Only Nordea Bank group | Delete          | Monday    |
+      | AML Read-Only Nordea Bank group | Create New Task | Tuesday   |
+      | AML Read-Only Nordea Bank group | Mark as Done    | Tuesday   |
+      | AML Read-Only Nordea Bank group | Mark as To Do   | Tuesday   |
+      | AML Read-Only Nordea Bank group | Delete          | Tuesday   |
+      | AML Read-Only Nordea Bank group | Create New Task | Wednesday |
+      | AML Read-Only Nordea Bank group | Mark as Done    | Wednesday |
+      | AML Read-Only Nordea Bank group | Mark as To Do   | Wednesday |
+      | AML Read-Only Nordea Bank group | Delete          | Wednesday |
+      | AML Read-Only Nordea Bank group | Create New Task | Thursday  |
+      | AML Read-Only Nordea Bank group | Mark as Done    | Thursday  |
+      | AML Read-Only Nordea Bank group | Mark as To Do   | Thursday  |
+      | AML Read-Only Nordea Bank group | Delete          | Thursday  |
+      | AML Read-Only Nordea Bank group | Create New Task | Friday    |
+      | AML Read-Only Nordea Bank group | Mark as Done    | Friday    |
+      | AML Read-Only Nordea Bank group | Mark as To Do   | Friday    |
+      | AML Read-Only Nordea Bank group | Delete          | Friday    |
