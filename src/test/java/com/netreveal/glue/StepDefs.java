@@ -6307,4 +6307,28 @@ public class StepDefs {
         amlCaseEntitiesPage = AmlCaseEntitiesPage.initAmlCaseEntitiesPage();
         amlCaseEntitiesPage.clickOnFirstValueInResultsTable(value);
     }
+
+    @When("^I perform the \"(.*)\" key action on the WLM SEPA Batch Alert Details screen$")
+    public void iPerformTheKeyActionOnTheWlmSepaBatchAlertDetailsScreen(String actionName) {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        alertDetailsWlmSepaPage.clickKeyActionButton(actionName);
+    }
+
+    @Then("^I assert that the alert workflow status is \"(.*)\" on the WLM SEPA Batch Alert Details screen$")
+    public void iAssertThatTheAlertWorkflowStatusIsOnTheWlmSepaBatchAlertDetailsScreen(String status) {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        assertThat(alertDetailsWlmSepaPage.getKeyActionsSectionHeader()).contains(status);
+    }
+
+    @When("^I confirm the review for all matches on the WLM SEPA Batch Alert Details screen$")
+    public void iConfirmTheReviewForAllMatchesOnTheWlmSepaBatchAlertDetailsScreen() {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        alertDetailsWlmSepaPage.confirmReviewForAllMatches();
+    }
+
+    @Then("^I assert that I cannot see the \"(.*)\" key action button on the WLM SEPA Batch Alert Details screen$")
+    public void iAssertThatICannotSeeTheKeyActionButtonOnTheWlmSepaBatchAlertDetailsScreen(String actionName) {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        assertThat(alertDetailsWlmSepaPage.isKeyActionButtonDisplayed(actionName)).isFalse();
+    }
 }
