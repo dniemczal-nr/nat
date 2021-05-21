@@ -18,7 +18,7 @@ Feature: 67 All Screening Batches Screen
   @Positive
   @Functional
   @NetReveal
-  @P2
+  @P3
   @EBE000320-1520
   Scenario: 67-1 Verify that filtering by given Organization Unit works correctly in the Direct Batches section on the All Screening Batches screen
     When I log into NetReveal as "admin"
@@ -27,19 +27,11 @@ Feature: 67 All Screening Batches Screen
     And I search batches from all data sources
     Then I filter the search results by given Organization Unit and I see corresponding batches on the All Screening Batches screen:
       | Nordea Bank Denmark                |
-      | Nordea Bank Denmark - CBB          |
       | Nordea Bank Denmark - Employee     |
-      | Nordea Bank Denmark - PeB          |
-      | Nordea Bank Denmark - Wealth       |
-      | Nordea Bank Denmark - Wholesale    |
-      | Nordea Bank Estonia                |
-      | Nordea Bank Estonia - Employee     |
+      | Nordea Bank FCIIA                  |
+      | Nordea Bank FCIIA - Employee       |
       | Nordea Bank Finland                |
-      | Nordea Bank Finland - CBB          |
       | Nordea Bank Finland - Employee     |
-      | Nordea Bank Finland - PeB          |
-      | Nordea Bank Finland - Wealth       |
-      | Nordea Bank Finland - Wholesale    |
       | Nordea Bank Frankfurt              |
       | Nordea Bank Frankfurt - Employee   |
       | Nordea Bank Frankfurt - Wholesale  |
@@ -50,11 +42,7 @@ Feature: 67 All Screening Batches Screen
       | Nordea Bank Luxembourg - Employee  |
       | Nordea Bank Luxembourg - Wholesale |
       | Nordea Bank Norway                 |
-      | Nordea Bank Norway - CBB           |
       | Nordea Bank Norway - Employee      |
-      | Nordea Bank Norway - PeB           |
-      | Nordea Bank Norway - Wealth        |
-      | Nordea Bank Norway - Wholesale     |
       | Nordea Bank Poland                 |
       | Nordea Bank Poland - Employee      |
       | Nordea Bank Shanghai               |
@@ -64,11 +52,7 @@ Feature: 67 All Screening Batches Screen
       | Nordea Bank Singapore - Employee   |
       | Nordea Bank Singapore - Wholesale  |
       | Nordea Bank Sweden                 |
-      | Nordea Bank Sweden - CBB           |
       | Nordea Bank Sweden - Employee      |
-      | Nordea Bank Sweden - PeB           |
-      | Nordea Bank Sweden - Wealth        |
-      | Nordea Bank Sweden - Wholesale     |
       | Nordea Group                       |
       | Shared                             |
     And I am on Main Menu

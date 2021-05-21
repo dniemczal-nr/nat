@@ -2,6 +2,7 @@
 
 @53
 @CreateMinorGroupScreen
+@NetReveal
 
 Feature: 53 Create Minor Group Screen
 
@@ -10,31 +11,25 @@ Feature: 53 Create Minor Group Screen
 
   @ignore
   @53-1
+  @BasePlat
+  @Screens
   @OrganizationUnit
   @Positive
   @Functional
-  @NetReveal
-  @P2
+  @P3
   @EBE000320-1520
+  @EBE000320-3899
   Scenario: 53-1 Verify that all required Organization Units are available in the Organization Unit dropdown on the Create Minor Group screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "My Work->My Minor Groups->Create Minor Group"
     Then I assert that the following values are present in the Organization Unit dropdown on the Create Minor Group screen:
       | Nordea Bank Denmark                |
-      | Nordea Bank Denmark - CBB          |
       | Nordea Bank Denmark - Employee     |
-      | Nordea Bank Denmark - PeB          |
-      | Nordea Bank Denmark - Wealth       |
-      | Nordea Bank Denmark - Wholesale    |
-      | Nordea Bank Estonia                |
-      | Nordea Bank Estonia - Employee     |
+      | Nordea Bank FCIIA                  |
+      | Nordea Bank FCIIA - Employee       |
       | Nordea Bank Finland                |
-      | Nordea Bank Finland - CBB          |
       | Nordea Bank Finland - Employee     |
-      | Nordea Bank Finland - PeB          |
-      | Nordea Bank Finland - Wealth       |
-      | Nordea Bank Finland - Wholesale    |
       | Nordea Bank Frankfurt              |
       | Nordea Bank Frankfurt - Employee   |
       | Nordea Bank Frankfurt - Wholesale  |
@@ -45,11 +40,7 @@ Feature: 53 Create Minor Group Screen
       | Nordea Bank Luxembourg - Employee  |
       | Nordea Bank Luxembourg - Wholesale |
       | Nordea Bank Norway                 |
-      | Nordea Bank Norway - CBB           |
       | Nordea Bank Norway - Employee      |
-      | Nordea Bank Norway - PeB           |
-      | Nordea Bank Norway - Wealth        |
-      | Nordea Bank Norway - Wholesale     |
       | Nordea Bank Poland                 |
       | Nordea Bank Poland - Employee      |
       | Nordea Bank Shanghai               |
@@ -59,11 +50,7 @@ Feature: 53 Create Minor Group Screen
       | Nordea Bank Singapore - Employee   |
       | Nordea Bank Singapore - Wholesale  |
       | Nordea Bank Sweden                 |
-      | Nordea Bank Sweden - CBB           |
       | Nordea Bank Sweden - Employee      |
-      | Nordea Bank Sweden - PeB           |
-      | Nordea Bank Sweden - Wealth        |
-      | Nordea Bank Sweden - Wholesale     |
       | Nordea Group                       |
       | Shared                             |
     And I am on Main Menu

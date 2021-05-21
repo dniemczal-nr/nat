@@ -4,6 +4,11 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 public class FreeTextSearchPage extends CommonNetRevealPage<FreeTextSearchPage> {
 
     @FindBy(id = "screenPopupContainer")
@@ -44,12 +49,26 @@ public class FreeTextSearchPage extends CommonNetRevealPage<FreeTextSearchPage> 
     }
 
     public void openAndCloseTheShowMoreSectionOfTheFreeTextSearch() {
-        if (getRowFound() >= 0) {
-            driver.findElement(By.xpath("//a[@id=\"popup_fts_searchResultsrow"
-                    + getRowFound() + "__fts_more_details__fts_search_more_details\"]/img")).click();
-            waits.waitForElementVisibility(popupContainer);
-            popupContainerCloseButton.click();
-            waits.waitForElementInvisibility(popupContainer);
+        driver.findElement(By.xpath("(//img[@alt = 'More...'])[1]")).click();
+        waits.waitForElementVisibility(popupContainer);
+        popupContainerCloseButton.click();
+        waits.waitForElementInvisibility(popupContainer);
+    }
+
+    public List<Map<String, String>> getNameAndTypeMapFromSearchResults() {
+        List<Map<String, String>> maps = new ArrayList<>();
+        List<WebElement> listOfEntityNames =
+                driver.findElements(By.xpath("//td[@class = 'cell_fts_name']//a"));
+        List<WebElement> listOfEntityTypes =
+                driver.findElements(By.xpath("//td[@class = 'cell_fts_searchResultEntityType']"));
+
+        for (int i = 0; i < listOfEntityTypes.size(); i++) {
+            Map<String, String> map = new HashMap<>();
+            map.put("type", listOfEntityTypes.get(i).getText());
+            map.put("name", listOfEntityNames.get(i).getText());
+            maps.add(map);
         }
+
+        return maps;
     }
 }

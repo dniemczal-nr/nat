@@ -60,7 +60,14 @@ public class RolesPage extends CommonNetRevealPage<RolesPage> {
         return allRoles.stream().anyMatch(row -> row.get("Name").equals(roleName) && row.get("Disabled").equals("Y"));
     }
 
-    public List<String> getListOfNamesOAvailableRoles() {
+    public boolean isRoleEnabled(String roleName) {
+        waits.waitForElementVisibility(rolesTableBody);
+        waits.waitForElementVisibility(rolesTableHead);
+        List<Map<String, String>> allRoles = utils.getMapsFromTable(rolesTableBody, rolesTableHead);
+        return allRoles.stream().anyMatch(row -> row.get("Name").equals(roleName) && row.get("Disabled").equals("N"));
+    }
+
+    public List<String> getListOfNamesOfAvailableRoles() {
         waits.waitForElementVisibility(rolesTableBody);
         utils.waitForTableProcessingToFinish();
         waits.waitForElementVisibility(rolesTableBody);

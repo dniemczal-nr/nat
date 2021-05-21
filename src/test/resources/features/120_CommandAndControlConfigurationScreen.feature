@@ -1,17 +1,17 @@
-#mvn clean verify -Dtags="@108" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@120" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@108
+@120
 @CommandAndControlConfigurationScreen
 @CommandAndControl
 @Screens
 @BasePlat
 
-Feature: 108 Command And Control Configuration screen
+Feature: 120 Command And Control Configuration screen
 
   Background:
     Given I open NetReveal Environment
 
-  @108-1
+  @120-1
     @ignore
     @Positive
     @Functional
@@ -19,7 +19,7 @@ Feature: 108 Command And Control Configuration screen
     @Reporting
     @NetReveal
     @P2
-  Scenario Outline: 108-1 Verify that given report data source contain expected tabular view fields
+  Scenario Outline: 120-1 Verify that given report data source contain expected tabular view fields
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Command And Control->Configuration"

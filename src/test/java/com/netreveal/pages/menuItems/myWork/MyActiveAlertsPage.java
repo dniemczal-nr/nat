@@ -184,7 +184,11 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
     }
 
     public String getActualViewName() {
-        return viewButton.getText();
+        waits.waitForElementVisibility(alertsTable);
+        if (utils.isElementPresent(viewButton)) {
+            return viewButton.getText();
+        }
+        return "View button not found";
     }
 
     public void changeView(String viewName) {
@@ -423,9 +427,14 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
     }
 
     public void locateOrgUnitDropdown() {
-        if (utils.isElementPresent(maximiseButton)) {
-            maximiseButton.click();
+        //workaround:
+        if (minMaxButton.getAttribute("title").equals("Minimise")) {
+            minMaxButton.click();
         }
+        //original version:
+        //if (utils.isElementPresent(maximiseButton)) {
+        //    maximiseButton.click();
+        //}
         if (getActualViewName().contains("Watch List Manager")) {
             waits.waitForElementToBeClickableAndClick(revealSuppAttrButton);
         }

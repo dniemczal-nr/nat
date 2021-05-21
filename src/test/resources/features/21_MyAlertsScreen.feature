@@ -99,19 +99,19 @@ Feature: 21 My Alerts Screen
   @P3
   @EBE000320-3409
     Examples:
-      | User Role                              | Action             | View    |
-      | AML Supervisor Nordea Bank CN group    | Link to a new Case | Generic |
-      | AML Supervisor Nordea Bank DE group    | Link to a new Case | Generic |
-      | AML Supervisor Nordea Bank DK group    | Link to a new Case | Generic |
-      | AML Supervisor Nordea Bank FCIIA group | Link to a new Case | Generic |
-      | AML Supervisor Nordea Bank FI group    | Link to a new Case | Generic |
-      | AML Supervisor Nordea Bank GB group    | Link to a new Case | Generic |
-      | AML Supervisor Nordea Bank LU group    | Link to a new Case | Generic |
-      | AML Supervisor Nordea Bank NO group    | Link to a new Case | Generic |
-      | AML Supervisor Nordea Bank PL group    | Link to a new Case | Generic |
-      | AML Supervisor Nordea Bank SE group    | Link to a new Case | Generic |
-      | AML Supervisor Nordea Bank SG group    | Link to a new Case | Generic |
-      | MLRO group                             | Link to a new Case | Generic |
+      | User Role                              | Action             | View |
+      | AML Supervisor Nordea Bank CN group    | Link to a new Case |      |
+      | AML Supervisor Nordea Bank DE group    | Link to a new Case |      |
+      | AML Supervisor Nordea Bank DK group    | Link to a new Case |      |
+      | AML Supervisor Nordea Bank FCIIA group | Link to a new Case |      |
+      | AML Supervisor Nordea Bank FI group    | Link to a new Case |      |
+      | AML Supervisor Nordea Bank GB group    | Link to a new Case |      |
+      | AML Supervisor Nordea Bank LU group    | Link to a new Case |      |
+      | AML Supervisor Nordea Bank NO group    | Link to a new Case |      |
+      | AML Supervisor Nordea Bank PL group    | Link to a new Case |      |
+      | AML Supervisor Nordea Bank SE group    | Link to a new Case |      |
+      | AML Supervisor Nordea Bank SG group    | Link to a new Case |      |
+      | MLRO group                             | Link to a new Case |      |
 
   @ignore
   @21-3
@@ -327,12 +327,14 @@ Feature: 21 My Alerts Screen
 
   @ignore
   @21-17
+  @BasePlat
+  @Screens
   @OrganizationUnit
   @Positive
   @Functional
-  @NetReveal
-  @P2
-  @EBE000320-1549
+  @P3
+  @EBE000320-1520
+  @EBE000320-3899
   Scenario Outline: 21-17 Verify that all required Organization Units are available in the Organization Unit dropdown on the My Alerts screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -340,19 +342,11 @@ Feature: 21 My Alerts Screen
     And I switch My Alerts screen view to "<View>"
     Then I assert that the following values are present in the Organization Unit dropdown on the My Alerts screen:
       | Nordea Bank Denmark                |
-      | Nordea Bank Denmark - CBB          |
       | Nordea Bank Denmark - Employee     |
-      | Nordea Bank Denmark - PeB          |
-      | Nordea Bank Denmark - Wealth       |
-      | Nordea Bank Denmark - Wholesale    |
-      | Nordea Bank Estonia                |
-      | Nordea Bank Estonia - Employee     |
+      | Nordea Bank FCIIA                  |
+      | Nordea Bank FCIIA - Employee       |
       | Nordea Bank Finland                |
-      | Nordea Bank Finland - CBB          |
       | Nordea Bank Finland - Employee     |
-      | Nordea Bank Finland - PeB          |
-      | Nordea Bank Finland - Wealth       |
-      | Nordea Bank Finland - Wholesale    |
       | Nordea Bank Frankfurt              |
       | Nordea Bank Frankfurt - Employee   |
       | Nordea Bank Frankfurt - Wholesale  |
@@ -363,11 +357,7 @@ Feature: 21 My Alerts Screen
       | Nordea Bank Luxembourg - Employee  |
       | Nordea Bank Luxembourg - Wholesale |
       | Nordea Bank Norway                 |
-      | Nordea Bank Norway - CBB           |
       | Nordea Bank Norway - Employee      |
-      | Nordea Bank Norway - PeB           |
-      | Nordea Bank Norway - Wealth        |
-      | Nordea Bank Norway - Wholesale     |
       | Nordea Bank Poland                 |
       | Nordea Bank Poland - Employee      |
       | Nordea Bank Shanghai               |
@@ -377,11 +367,7 @@ Feature: 21 My Alerts Screen
       | Nordea Bank Singapore - Employee   |
       | Nordea Bank Singapore - Wholesale  |
       | Nordea Bank Sweden                 |
-      | Nordea Bank Sweden - CBB           |
       | Nordea Bank Sweden - Employee      |
-      | Nordea Bank Sweden - PeB           |
-      | Nordea Bank Sweden - Wealth        |
-      | Nordea Bank Sweden - Wholesale     |
       | Nordea Group                       |
       | Shared                             |
     And I am on Main Menu

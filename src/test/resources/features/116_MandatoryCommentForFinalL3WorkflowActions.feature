@@ -1,5 +1,6 @@
 #mvn clean verify -Dtags="@116" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.64 -Dheadless=true
 #mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@116" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.64
+#mvn clean verify -Dtags="@116-1,@116-2" -Dbrowser=edge -Dmaximise=true -Dapplication.hostname=10.222.21.23
 
 @EBE000320-3653
 @ignore
@@ -66,20 +67,20 @@ Feature: Verify if L3 Final Workflow Actions Cancel, Seize, Freeze have mandator
 
     Examples:
       | User                                         | Outcome | Action | Alert Status | Comment                                             | Msg Id                                  |
-      | qa_l3_sanction_investigator_no               | Cancel  | Cancel | L3 Cancelled | Cancel/qa_l3_sanction_investigator_no               | %EBE000320-3653#positive#L3Pending#1_NO |
-      | qa_l3_sanction_investigator_no               | Freeze  | Freeze | L3 Frozen    | Freeze/qa_l3_sanction_investigator_no               | %EBE000320-3653#positive#L3Pending#3_NO |
-      | qa_l3_sanction_investigator_se               | Cancel  | Cancel | L3 Cancelled | Cancel/qa_l3_sanction_investigator_se               | %EBE000320-3653#positive#L3Pending#1_SE |
-      | qa_l3_sanction_investigator_se               | Freeze  | Freeze | L3 Frozen    | Freeze/qa_l3_sanction_investigator_se               | %EBE000320-3653#positive#L3Pending#3_SE |
-      | qa_l3_sanction_investigator_dk               | Cancel  | Cancel | L3 Cancelled | Cancel/qa_l3_sanction_investigator_dk               | %EBE000320-3653#positive#L3Pending#1_Dk |
-      | qa_l3_sanction_investigator_dk               | Freeze  | Freeze | L3 Frozen    | Freeze/qa_l3_sanction_investigator_dk               | %EBE000320-3653#positive#L3Pending#3_Dk |
-      | qa_l3_sanction_investigator_fi               | Cancel  | Cancel | L3 Cancelled | Cancel/qa_l3_sanction_investigator_fi               | %EBE000320-3653#positive#L3Pending#1_FI |
-      | qa_l3_sanction_investigator_fi               | Freeze  | Freeze | L3 Frozen    | Freeze/qa_l3_sanction_investigator_fi               | %EBE000320-3653#positive#L3Pending#2_FI |
-      | qa_international_units_investigator_gb_group | Cancel  | Cancel | L3 Cancelled | Cancel/qa_international_units_investigator_gb_group | %EBE000320-3653#positive#L3Pending#2_GB |
+      | qa_l3_sanction_investigator_no               | Cancel  | Cancel | L3 Cancelled | Cancel/qa_l3_sanction_investigator_no               | %EBE000320-3562#positive#L3Pending#1_NO |
+      | qa_l3_sanction_investigator_no               | Freeze  | Freeze | L3 Frozen    | Freeze/qa_l3_sanction_investigator_no               | %EBE000320-3562#positive#L3Pending#3_NO |
+      | qa_l3_sanction_investigator_se               | Cancel  | Cancel | L3 Cancelled | Cancel/qa_l3_sanction_investigator_se               | %EBE000320-3562#positive#L3Pending#1_SE |
+      | qa_l3_sanction_investigator_se               | Freeze  | Freeze | L3 Frozen    | Freeze/qa_l3_sanction_investigator_se               | %EBE000320-3562#positive#L3Pending#3_SE |
+      | qa_l3_sanction_investigator_dk               | Cancel  | Cancel | L3 Cancelled | Cancel/qa_l3_sanction_investigator_dk               | %EBE000320-3562#positive#L3Pending#1_Dk |
+      | qa_l3_sanction_investigator_dk               | Freeze  | Freeze | L3 Frozen    | Freeze/qa_l3_sanction_investigator_dk               | %EBE000320-3562#positive#L3Pending#3_Dk |
+      | qa_l3_sanction_investigator_fi               | Cancel  | Cancel | L3 Cancelled | Cancel/qa_l3_sanction_investigator_fi               | %EBE000320-3562#positive#L3Pending#1_FI |
+      | qa_l3_sanction_investigator_fi               | Freeze  | Freeze | L3 Frozen    | Freeze/qa_l3_sanction_investigator_fi               | %EBE000320-3562#positive#L3Pending#2_FI |
+      | qa_international_units_investigator_gb_group | Cancel  | Cancel | L3 Cancelled | Cancel/qa_international_units_investigator_gb_group | %EBE000320-3562#positive#L3Pending#2_GB |
       | qa_international_units_investigator_gb_group | Seize   | Seize  | L3 Seized    | Seize/qa_international_units_investigator_gb_group  | %one_fraud_match#L3Pending#GB_1         |
-      | qa_international_units_investigator_gb_group | Freeze  | Freeze | L3 Frozen    | Freeze/qa_international_units_investigator_gb_group | %EBE000320-3653#positive#L3Pending#3_GB |
-      | qa_international_units_investigator_cn_group | Cancel  | Cancel | L3 Cancelled | Cancel/qa_international_units_investigator_cn_group | %EBE000320-3653#positive#L3Pending#1_CN |
+      | qa_international_units_investigator_gb_group | Freeze  | Freeze | L3 Frozen    | Freeze/qa_international_units_investigator_gb_group | %EBE000320-3562#positive#L3Pending#3_GB |
+      | qa_international_units_investigator_cn_group | Cancel  | Cancel | L3 Cancelled | Cancel/qa_international_units_investigator_cn_group | %EBE000320-3562#positive#L3Pending#1_CN |
       | qa_international_units_investigator_cn_group | Seize   | Seize  | L3 Seized    | Seize/qa_international_units_investigator_cn_group  | %one_fraud_match#L3Pending#CN_1         |
-      | qa_international_units_investigator_cn_group | Freeze  | Freeze | L3 Frozen    | Freeze/qa_international_units_investigator_cn_group | %EBE000320-3653#positive#L3Pending#3_CN |
+      | qa_international_units_investigator_cn_group | Freeze  | Freeze | L3 Frozen    | Freeze/qa_international_units_investigator_cn_group | %EBE000320-3562#positive#L3Pending#3_CN |
       | qa_l3_fraud_investigator_no                  | Cancel  | Cancel | L3 Cancelled | Cancel/qa_l3_fraud_investigator_no                  | %one_fraud_match#L3Pending#NO_1         |
       | qa_l3_fraud_investigator_no                  | Seize   | Seize  | L3 Seized    | Seize/qa_l3_fraud_investigator_no                   | %one_fraud_match#L3Pending#NO_2         |
       | qa_l3_fraud_investigator_se                  | Cancel  | Cancel | L3 Cancelled | Cancel/qa_l3_fraud_investigator_se                  | %one_fraud_match#L3Pending#SE_1         |
