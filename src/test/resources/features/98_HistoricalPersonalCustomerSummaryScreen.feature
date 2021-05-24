@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@98" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @98
+@NetReveal
 @HistoricalPersonalCustomerSummaryScreen
 
 Feature: 98 Historical Personal Customer Summary Screen
@@ -9,13 +10,12 @@ Feature: 98 Historical Personal Customer Summary Screen
     Given I open NetReveal Environment
 
   @ignore
-  @98-1
-  @Screens
-  @Positive
-  @Functional
-  @NetReveal
-  @P3
-  @EBE000320-3028
+    @98-1
+    @Screens
+    @Positive
+    @Functional
+    @P3
+    @EBE000320-3028
   Scenario Outline: 98-1 Verify that clicking on the <Value> value on the Historical AML Alert Details screen leads to the Historical Personal Customer Summary screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -37,13 +37,12 @@ Feature: 98 Historical Personal Customer Summary Screen
       | Customer Name |
 
   @ignore
-  @98-2
-  @Screens
-  @Positive
-  @Functional
-  @NetReveal
-  @P3
-  @EBE000320-3028
+    @98-2
+    @Screens
+    @Positive
+    @Functional
+    @P3
+    @EBE000320-3028
   Scenario Outline: 98-2 Verify that clicking on the <Value> value on the Historical AML Alert Subjects screen (Subjects - Associated Customers) leads to the Historical Personal Customer Summary screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -67,13 +66,12 @@ Feature: 98 Historical Personal Customer Summary Screen
       | Customer Name |
 
   @ignore
-  @98-3
-  @Screens
-  @Positive
-  @Functional
-  @NetReveal
-  @P3
-  @EBE000320-3028
+    @98-3
+    @Screens
+    @Positive
+    @Functional
+    @P3
+    @EBE000320-3028
   Scenario Outline: 98-3 Verify that clicking on the <Value> value on the Historical AML Case Subjects screen (Subjects - Associated Customers) leads to the Historical Personal Customer Summary screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -101,7 +99,6 @@ Feature: 98 Historical Personal Customer Summary Screen
   @Screens
   @Positive
   @Functional
-  @NetReveal
   @P3
   @EBE000320-3028
   Scenario: 98-4 Verify that clicking on the Main Customer value on the Historical AML Alert Entities screen (Entities - Related Alerts) leads to the Historical Personal Customer Summary screen
@@ -122,13 +119,12 @@ Feature: 98 Historical Personal Customer Summary Screen
     And I log out
 
   @ignore
-  @98-5
-  @Screens
-  @Positive
-  @Functional
-  @NetReveal
-  @P3
-  @EBE000320-3028
+    @98-5
+    @Screens
+    @Positive
+    @Functional
+    @P3
+    @EBE000320-3028
   Scenario Outline: 98-5 Verify that clicking on the <Value> value on the Historical AML Case Entities screen (<Tab>) leads to the Historical Personal Customer Summary screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -151,3 +147,28 @@ Feature: 98 Historical Personal Customer Summary Screen
       | Main Customer      | Entities - Related Alerts |
       | Customer Name      | Entities - Alerts         |
       | Main Customer Name | Entities - Accounts       |
+
+  @98-6
+    @ignore
+    @Functional
+    @Positive
+    @BasePlat
+    @Screens
+    @Permissions
+  Scenario Outline: 98-6 Verify that the "<User>" user can access the Historical Personal Customer Summary screen
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Historical AML Alerts"
+    And I provide and submit a search criteria on the All Historical AML Alerts screen:
+      | field    | value      |
+      | Alert ID | <Alert ID> |
+    And I click on the first "Customer Name" value in the alerts table on the All Historical AML Alerts screen
+    Then I assert that the Historical Personal Customer Summary screen is displayed
+    And I am on Main Menu
+    And I log out
+
+    @P3
+    @EBE000320-3737
+    Examples:
+      | User                            | Alert ID        |
+      | AML Read-Only Nordea Bank group | A20160105001723 |

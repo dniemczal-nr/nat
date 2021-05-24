@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-import static com.netreveal.support.ScenarioDataContainer.Property.disclosureId;
+import static com.netreveal.support.ScenarioDataContainer.Property.*;
 
 public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends CommonNetRevealPage<T> {
 
@@ -182,13 +182,15 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
     public void saveCaseName() {
         waits.waitForElementVisibility(caseName);
         ScenarioDataContainer.getInstance().putValue(
-                ScenarioDataContainer.Property.caseName, caseName.getText());
+                ScenarioDataContainer.Property.caseName, caseName.getAttribute("value"));
     }
 
     public void saveCaseIdentifier() {
-        waits.waitForElementVisibility(caseIdentifier);
-        ScenarioDataContainer.getInstance().putValue(
-                ScenarioDataContainer.Property.caseId, caseIdentifier.getText());
+        String[] splitter = getHeader().getText().split(":");
+        String caseId = splitter[2].trim();
+        ScenarioDataContainer
+                .getInstance()
+                .putValue(ScenarioDataContainer.Property.caseId, caseId);
     }
 
     public void clickLinkAlertToCaseIcon() {

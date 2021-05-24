@@ -35,4 +35,24 @@ public class MyTasksWeeklyViewPage extends CommonNetRevealPage<MyTasksWeeklyView
                 throw new IllegalArgumentException();
         }
     }
+
+    public boolean isActionButtonPresentInSection(String actionName, String sectionName) {
+        switch (actionName) {
+            case "Create New Task":
+                return utils.isElementPresent(By.xpath("//a[not(contains(@class,'disabled'))]"
+                        + "[contains(@id,'New')][contains(@id,'" + sectionName + "')]//img"));
+            case "Mark as Done":
+                return utils.isElementPresent(By.xpath("//a[not(contains(@class,'disabled'))]"
+                        + "[contains(@id,'Done')][contains(@id,'" + sectionName + "')]//img"));
+            case "Mark as To Do":
+                return utils.isElementPresent(By.xpath("//a[not(contains(@class,'disabled'))]"
+                        + "[contains(@id,'ToDo')][contains(@id,'" + sectionName + "')]//img"));
+            case "Delete":
+                return utils.isElementPresent(By.xpath("//a[not(contains(@class,'disabled'))]"
+                        + "[contains(@id,'delete')][contains(@id,'" + sectionName + "')]//img"));
+            default:
+                System.out.println("Invalid action name");
+                throw new IllegalArgumentException();
+        }
+    }
 }

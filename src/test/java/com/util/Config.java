@@ -91,6 +91,10 @@ public class Config {
         return port;
     }
 
+    public static String getCurrentIterationNumber() {
+        return currentIterationNumber;
+    }
+
     public static String getSvnUsername() {
         return getProperty(sSVNUsername, false);
     }
@@ -100,7 +104,8 @@ public class Config {
     }
 
     public static String getSvnMessageDirectory() {
-        return getProperty(sSVNMessageDirectory, false);
+        return getProperty(sSVNMessageDirectory, false)
+                .replace("XX", getCurrentIterationNumber());
     }
 
     public static String getSvnSmbdTestdataDirectory() {

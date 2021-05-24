@@ -111,3 +111,28 @@ Feature: 96 Historical AML Alert Details Screen
       | Alert ID       | Alert Source | Screen ID                     |
       | A2021021922340 | SM           | AMLNORD__iAlertDetails_SM_v45 |
       | A2102022363    | MANUAL       | AML__iAlertDetails_Manual_v32 |
+
+  @96-5
+  @ignore
+  @Functional
+  @Positive
+  @BasePlat
+  @Screens
+  @Permissions
+  Scenario Outline: 96-5 Verify that the "<User>" user can access the Historical AML Alert Details screen
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Historical AML Alerts"
+    And I provide and submit a search criteria on the All Historical AML Alerts screen:
+      | field    | value |
+      | Alert ID | %1%   |
+    And I click on the first "Alert ID" value in the alerts table on the All Historical AML Alerts screen
+    Then I assert that the Historical AML Alert Details screen is displayed
+    And I am on Main Menu
+    And I log out
+
+  @P3
+  @EBE000320-3737
+    Examples:
+      | User                            |
+      | AML Read-Only Nordea Bank group |

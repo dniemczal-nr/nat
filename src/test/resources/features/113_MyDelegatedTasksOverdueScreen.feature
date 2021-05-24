@@ -39,3 +39,27 @@ Feature: 113 My Delegated Tasks Overdue Screen
     Examples:
       | User               |
       | AML Read-Only role |
+
+  @113-2
+    @ignore
+    @Functional
+    @Negative
+    @Workflows
+    @Permissions
+    @ActionUnavailable
+  Scenario Outline: 113-2 Verify that the "<User>" user cannot see the "<Action>" action button on the My Delegated Tasks Overdue screen
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Delegated Tasks->Overdue"
+    Then I assert that I cannot see the "<Action>" action button on the My Delegated Tasks Overdue screen
+    And I am on Main Menu
+    And I log out
+
+    @P3
+    @EBE000320-3737
+    Examples:
+      | User                            | Action          |
+      | AML Read-Only Nordea Bank group | Create New Task |
+      | AML Read-Only Nordea Bank group | Mark as Done    |
+      | AML Read-Only Nordea Bank group | Mark as To Do   |
+      | AML Read-Only Nordea Bank group | Delete          |
