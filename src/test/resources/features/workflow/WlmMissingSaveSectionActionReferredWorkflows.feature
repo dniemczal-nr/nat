@@ -64,9 +64,9 @@ Feature: As admin I want to check if an action on Save section is not missing fo
     And I log out
 
     Examples:
-    | status              | keyActionAvailable | keyActionClick | actionOnSave       | finalStatus |
-    | Referred            | Close              | Close          | Stay on this alert | Closed L2   |
-    | Referred            | Close              | Close          | Get next alert     | Escalated   |
+      | status   | keyActionAvailable | keyActionClick | actionOnSave       | finalStatus |
+      | Referred | Close              | Close          | Stay on this alert | Closed L2   |
+      | Referred | Close              | Close          | Get next alert     | New         |
 
   Scenario Outline: As admin I want to check if an action on Save section is not missing close positive Link Single Alert To Existing Case
     When I open menu item: "Group Work->All Alerts"
@@ -102,9 +102,9 @@ Feature: As admin I want to check if an action on Save section is not missing fo
     And I log out
 
     Examples:
-      | status              | keyActionAvailable    | keyActionClick        | actionOnSave       | finalStatus      |
-      | Referred            | Link to existing case | Link to existing case | Get next alert     | Escalated        |
-      | Referred            | Link to existing case | Link to existing case | Stay on this alert | Linked/Confirmed |
+      | status   | keyActionAvailable    | keyActionClick        | actionOnSave       | finalStatus      |
+      | Referred | Link to existing case | Link to existing case | Get next alert     | New              |
+      | Referred | Link to existing case | Link to existing case | Stay on this alert | Linked/Confirmed |
 
   Scenario Outline: As admin I want to check if an action on Save section is not missing close positive Link Single Alert To Existing Case
     When I open menu item: "Group Work->All Alerts"
@@ -142,8 +142,8 @@ Feature: As admin I want to check if an action on Save section is not missing fo
     And I log out
 
     Examples:
-      | status              | keyActionAvailable    | keyActionClick        | actionOnSave       |
-      | Referred            | Link to existing case | Link to existing case | Go to case details |
+      | status   | keyActionAvailable    | keyActionClick        | actionOnSave       |
+      | Referred | Link to existing case | Link to existing case | Go to case details |
 
   Scenario Outline: As admin I want to check if an action on Save section is not missing close positive Link Single Alert To New Case
     When I open menu item: "Group Work->All Alerts"
@@ -182,7 +182,7 @@ Feature: As admin I want to check if an action on Save section is not missing fo
     And I log out
 
     Examples:
-      | status              | keyActionAvailable     | keyActionClick         | actionOnSave       | finalStatus         |
-      | Referred            | Link alert to new case | Link alert to new case | Go to case details | Under Investigation |
-      | Referred            | Link alert to new case | Link alert to new case | Get next alert     | Escalated           |
-      | Referred            | Link alert to new case | Link alert to new case | Stay on this alert | Linked/Confirmed    |
+      | status   | keyActionAvailable     | keyActionClick         | actionOnSave       | finalStatus         |
+      | Referred | Link alert to new case | Link alert to new case | Go to case details | Under Investigation |
+      | Referred | Link alert to new case | Link alert to new case | Get next alert     | New                 |
+      | Referred | Link alert to new case | Link alert to new case | Stay on this alert | Linked/Confirmed    |

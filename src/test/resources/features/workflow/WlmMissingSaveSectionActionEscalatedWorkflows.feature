@@ -54,7 +54,7 @@ Feature: As admin I want to check if an action on Save section is not missing fo
     Examples:
       | status    | keyActionAvailable | keyActionClick | actionOnSave       | finalStatus |
       | Escalated | Close              | Close          | Stay on this alert | Closed L2   |
-      | Escalated | Close              | Close          | Get next alert     | Escalated   |
+      | Escalated | Close              | Close          | Get next alert     | New         |
       | Escalated | Whitelist          | Close          | Stay on this alert | Closed L2   |
 
   Scenario Outline: As admin I want to check if an action on Save section is not missing close positive Link Single Alert To Existing Case
@@ -91,7 +91,7 @@ Feature: As admin I want to check if an action on Save section is not missing fo
 
     Examples:
       | status    | keyActionAvailable    | keyActionClick        | actionOnSave       | finalStatus      |
-      | Escalated | Link to existing case | Link to existing case | Get next alert     | Escalated        |
+      | Escalated | Link to existing case | Link to existing case | Get next alert     | New              |
       | Escalated | Link to existing case | Link to existing case | Stay on this alert | Linked/Confirmed |
 
   Scenario Outline: As admin I want to check if an action on Save section is not missing close positive Link Single Alert To Existing Case
@@ -169,5 +169,5 @@ Feature: As admin I want to check if an action on Save section is not missing fo
     Examples:
       | status    | keyActionAvailable     | keyActionClick         | actionOnSave       | finalStatus         |
       | Escalated | Link alert to new case | Link alert to new case | Go to case details | Under Investigation |
-      | Escalated | Link alert to new case | Link alert to new case | Get next alert     | Escalated           |
+      | Escalated | Link alert to new case | Link alert to new case | Get next alert     | New                 |
       | Escalated | Link alert to new case | Link alert to new case | Stay on this alert | Linked/Confirmed    |
