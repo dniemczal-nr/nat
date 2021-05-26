@@ -4345,7 +4345,7 @@ public class StepDefs {
     public void iSelectRequestAddingToCplActionAndClickSaveOnEimActionCommentScreen() {
         eimActionCommentPage = EimActionCommentPage.initEimActionCommentPage();
         eimActionCommentPage.selectRequestAddingToCpl();
-        eimActionCommentPage.clickSaveButton();
+        eimActionCommentPage.addCommentAndSave("AutoTest");
     }
 
     @When("^I add \"(.*)\" and click Save and submit on CPL Comment screen$")

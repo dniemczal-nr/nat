@@ -4032,6 +4032,7 @@ Feature: 20 Alert Details Screen
       | Sanctions: Pass - GFCC Exemption in Place       |
       | Sanctions: Permissible - General Licence        |
       | Sanctions: Permissible - Specific Licence       |
+      | Sanctions: Permissible - Other                  |
       | Sanctions: Cancel - Company Policy              |
       | Sanctions: Cancel - Sanctions Concern           |
       | Sanctions: Cancel - Lack of Information         |
@@ -5593,7 +5594,7 @@ Feature: 20 Alert Details Screen
     @Permissions
     @Workflows
     @ChangingStatus
-  Scenario Outline: 20-102 Verify that the <User> user can perform the Disprove action on the WLM SEPA Batch Alert Details screen (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: Off)
+  Scenario Outline: 20-102 Verify that the "<User>" user can perform the "Disprove" action on the WLM SEPA Batch Alert Details screen (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: Off)
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -5606,6 +5607,7 @@ Feature: 20 Alert Details Screen
       | Check Reason           | <Check Reason>         |
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
+      | Message ID no prefix   | <Message ID>           |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide outcome "<Outcome>" for all matches
     And I perform the "Disprove" key action on the WLM SEPA Batch Alert Details screen
@@ -5617,19 +5619,19 @@ Feature: 20 Alert Details Screen
     @P3
     @EBE000320-4044
     Examples:
-      | User                                  | Status Before           | Status After | Outcome                          | Check Reason        | Match Type |
-      | TSS L1 Investigator NO group          | L1 New                  | L1 Disproved | NSI - Vessel not Individual      | tss_g_sanc_ent_bic6 | Sanctions  |
-      | TSS L2 Investigator NO group          | L2 Pending              | L2 Disproved | Pass - Permissible Sectoral      | tss_g_sanc_ent_bic6 | Sanctions  |
-      | TSS L2 Investigator NO group          | L2 Awaiting Information | L2 Disproved | Pass - Permissible Sectoral      | tss_g_sanc_ent_bic6 | Sanctions  |
-      | TSS L2 Investigator NO group          | L2 Information Received | L2 Disproved | Pass - Permissible Sectoral      | tss_g_sanc_ent_bic6 | Sanctions  |
-      | TSS L3 Sanction Investigator NO group | L3 Pending              | L3 Disproved | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  |
-      | TSS L3 Sanction Investigator NO group | L3 Awaiting Information | L3 Disproved | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  |
-      | TSS L3 Sanction Investigator NO group | L3 Information Received | L3 Disproved | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  |
-      | TSS L3 Sanction Investigator NO group | L3 Advice Received      | L3 Disproved | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  |
-      | TSS L3 Fraud Investigator NO group    | L3 Pending              | L3 Disproved | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      |
-      | TSS L3 Fraud Investigator NO group    | L3 Awaiting Information | L3 Disproved | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      |
-      | TSS L3 Fraud Investigator NO group    | L3 Information Received | L3 Disproved | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      |
-      | TSS L3 Fraud Investigator NO group    | L3 Advice Received      | L3 Disproved | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      |
+      | User                                  | Status Before           | Status After | Outcome                          | Message ID | Check Reason        | Match Type |
+      | TSS L1 Investigator NO group          | L1 New                  | L1 Disproved | NSI - Vessel not Individual      | %L1-N%     | tss_g_sanc_ent_bic6 | Sanctions  |
+      | TSS L2 Investigator NO group          | L2 Pending              | L2 Disproved | Pass - Permissible Sectoral      | %L2-P%     | tss_g_sanc_ent_bic6 | Sanctions  |
+      | TSS L2 Investigator NO group          | L2 Awaiting Information | L2 Disproved | Pass - Permissible Sectoral      | %L2-AI%    | tss_g_sanc_ent_bic6 | Sanctions  |
+      | TSS L2 Investigator NO group          | L2 Information Received | L2 Disproved | Pass - Permissible Sectoral      | %L2-IR%    | tss_g_sanc_ent_bic6 | Sanctions  |
+      | TSS L3 Sanction Investigator NO group | L3 Pending              | L3 Disproved | Sanctions: Pass - False Positive | %L3-P%     | tss_g_sanc_ent_bic6 | Sanctions  |
+      | TSS L3 Sanction Investigator NO group | L3 Awaiting Information | L3 Disproved | Sanctions: Pass - False Positive | %L3-AI%    | tss_g_sanc_ent_bic6 | Sanctions  |
+      | TSS L3 Sanction Investigator NO group | L3 Information Received | L3 Disproved | Sanctions: Pass - False Positive | %L3-IR%    | tss_g_sanc_ent_bic6 | Sanctions  |
+      | TSS L3 Sanction Investigator NO group | L3 Advice Received      | L3 Disproved | Sanctions: Pass - False Positive | %L3-AR%    | tss_g_sanc_ent_bic6 | Sanctions  |
+      | TSS L3 Fraud Investigator NO group    | L3 Pending              | L3 Disproved | Fraud: Pass - False Positive     | %L3-P%     | tss_g_fraud_iban    | Fraud      |
+      | TSS L3 Fraud Investigator NO group    | L3 Awaiting Information | L3 Disproved | Fraud: Pass - False Positive     | %L3-AI%    | tss_g_fraud_iban    | Fraud      |
+      | TSS L3 Fraud Investigator NO group    | L3 Information Received | L3 Disproved | Fraud: Pass - False Positive     | %L3-IR%    | tss_g_fraud_iban    | Fraud      |
+      | TSS L3 Fraud Investigator NO group    | L3 Advice Received      | L3 Disproved | Fraud: Pass - False Positive     | %L3-AR%    | tss_g_fraud_iban    | Fraud      |
 
   @20-103
     @ignore
@@ -5641,7 +5643,7 @@ Feature: 20 Alert Details Screen
     @Permissions
     @Workflows
     @ChangingStatus
-  Scenario Outline: 20-103 Verify that the <User> user can perform the Disprove action on the WLM SEPA Batch Alert Details screen (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
+  Scenario Outline: 20-103 Verify that the "<User>" user can perform the "Disprove" action on the WLM SEPA Batch Alert Details screen (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -5654,6 +5656,7 @@ Feature: 20 Alert Details Screen
       | Check Reason           | <Check Reason>         |
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
+      | Message ID no prefix   | <Message ID>           |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide outcome "<Outcome>" for all matches
     And I confirm the review for all matches on the WLM SEPA Batch Alert Details screen
@@ -5666,16 +5669,16 @@ Feature: 20 Alert Details Screen
     @P3
     @EBE000320-4044
     Examples:
-      | User                                  | Status Before       | Status After | Outcome                          | Check Reason        | Match Type | 4-eyes |
-      | TSS L1 Investigator NO group          | L1 Review Requested | L1 Disproved | NSI - Vessel not Individual      | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L2 Investigator NO group          | L2 Review Requested | L2 Disproved | Pass - Permissible Sectoral      | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L3 Sanction Investigator NO group | L3 Review Requested | L3 Disproved | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L3 Fraud Investigator NO group    | L3 Review Requested | L3 Disproved | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
+      | User                                  | Status Before       | Status After | Outcome                          | Message ID | Check Reason        | Match Type | 4-eyes |
+      | TSS L1 Investigator NO group          | L1 Review Requested | L1 Disproved | NSI - Vessel not Individual      | %L1-RR%    | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L2 Investigator NO group          | L2 Review Requested | L2 Disproved | Pass - Permissible Sectoral      | %L2-RR%    | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Review Requested | L3 Disproved | Sanctions: Pass - False Positive | %L3-RR%    | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Review Requested | L3 Disproved | Fraud: Pass - False Positive     | %L3-RR%    | tss_g_fraud_iban    | Fraud      | Off    |
 
-      | TSS L1 Investigator NO group          | L1 Review Requested | L1 Disproved | NSI - Vessel not Individual      | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L2 Investigator NO group          | L2 Review Requested | L2 Disproved | Pass - Permissible Sectoral      | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L3 Sanction Investigator NO group | L3 Review Requested | L3 Disproved | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L3 Fraud Investigator NO group    | L3 Review Requested | L3 Disproved | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On     |
+      | TSS L1 Investigator NO group          | L1 Review Requested | L1 Disproved | NSI - Vessel not Individual      | %L1-RR%    | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L2 Investigator NO group          | L2 Review Requested | L2 Disproved | Pass - Permissible Sectoral      | %L2-RR%    | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L3 Sanction Investigator NO group | L3 Review Requested | L3 Disproved | Sanctions: Pass - False Positive | %L3-RR%    | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L3 Fraud Investigator NO group    | L3 Review Requested | L3 Disproved | Fraud: Pass - False Positive     | %L3-RR%    | tss_g_fraud_iban    | Fraud      | On     |
 
   @20-104
     @ignore
@@ -5687,7 +5690,7 @@ Feature: 20 Alert Details Screen
     @Permissions
     @Workflows
     @ChangingStatus
-  Scenario Outline: 20-104 Verify that the <User> user can perform the Concern action on the WLM SEPA Batch Alert Details screen (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: Off)
+  Scenario Outline: 20-104 Verify that the "<User>" user can perform the "Concern" action on the WLM SEPA Batch Alert Details screen (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: Off)
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -5700,6 +5703,7 @@ Feature: 20 Alert Details Screen
       | Check Reason           | <Check Reason>         |
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
+      | Message ID no prefix   | <Message ID>           |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide outcome "<Outcome>" for all matches
     And I perform the "Concern" key action on the WLM SEPA Batch Alert Details screen
@@ -5711,15 +5715,15 @@ Feature: 20 Alert Details Screen
     @P3
     @EBE000320-4044
     Examples:
-      | User                                  | Status Before           | Status After | Outcome                             | Check Reason        | Match Type |
-      | TSS L3 Sanction Investigator NO group | L3 Pending              | L3 Concern   | Sanctions: Concern - Company Policy | tss_g_sanc_ent_bic6 | Sanctions  |
-      | TSS L3 Sanction Investigator NO group | L3 Awaiting Information | L3 Concern   | Sanctions: Concern - Company Policy | tss_g_sanc_ent_bic6 | Sanctions  |
-      | TSS L3 Sanction Investigator NO group | L3 Information Received | L3 Concern   | Sanctions: Concern - Company Policy | tss_g_sanc_ent_bic6 | Sanctions  |
-      | TSS L3 Sanction Investigator NO group | L3 Advice Received      | L3 Concern   | Sanctions: Concern - Company Policy | tss_g_sanc_ent_bic6 | Sanctions  |
-      | TSS L3 Fraud Investigator NO group    | L3 Pending              | L3 Concern   | Fraud: Concern - Fraud              | tss_g_fraud_iban    | Fraud      |
-      | TSS L3 Fraud Investigator NO group    | L3 Awaiting Information | L3 Concern   | Fraud: Concern - Fraud              | tss_g_fraud_iban    | Fraud      |
-      | TSS L3 Fraud Investigator NO group    | L3 Information Received | L3 Concern   | Fraud: Concern - Fraud              | tss_g_fraud_iban    | Fraud      |
-      | TSS L3 Fraud Investigator NO group    | L3 Advice Received      | L3 Concern   | Fraud: Concern - Fraud              | tss_g_fraud_iban    | Fraud      |
+      | User                                  | Status Before           | Status After | Outcome                             | Message ID | Check Reason        | Match Type |
+      | TSS L3 Sanction Investigator NO group | L3 Pending              | L3 Concern   | Sanctions: Concern - Company Policy | %L3-P%     | tss_g_sanc_ent_bic6 | Sanctions  |
+      | TSS L3 Sanction Investigator NO group | L3 Awaiting Information | L3 Concern   | Sanctions: Concern - Company Policy | %L3-AI%    | tss_g_sanc_ent_bic6 | Sanctions  |
+      | TSS L3 Sanction Investigator NO group | L3 Information Received | L3 Concern   | Sanctions: Concern - Company Policy | %L3-IR%    | tss_g_sanc_ent_bic6 | Sanctions  |
+      | TSS L3 Sanction Investigator NO group | L3 Advice Received      | L3 Concern   | Sanctions: Concern - Company Policy | %L3-AR%    | tss_g_sanc_ent_bic6 | Sanctions  |
+      | TSS L3 Fraud Investigator NO group    | L3 Pending              | L3 Concern   | Fraud: Concern – Fraud              | %L3-P%     | tss_g_fraud_iban    | Fraud      |
+      | TSS L3 Fraud Investigator NO group    | L3 Awaiting Information | L3 Concern   | Fraud: Concern – Fraud              | %L3-AI%    | tss_g_fraud_iban    | Fraud      |
+      | TSS L3 Fraud Investigator NO group    | L3 Information Received | L3 Concern   | Fraud: Concern – Fraud              | %L3-IR%    | tss_g_fraud_iban    | Fraud      |
+      | TSS L3 Fraud Investigator NO group    | L3 Advice Received      | L3 Concern   | Fraud: Concern – Fraud              | %L3-AR%    | tss_g_fraud_iban    | Fraud      |
 
   @20-105
     @ignore
@@ -5731,7 +5735,7 @@ Feature: 20 Alert Details Screen
     @Permissions
     @Workflows
     @ChangingStatus
-  Scenario Outline: 20-105 Verify that the <User> user can perform the Concern action on the WLM SEPA Batch Alert Details screen (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
+  Scenario Outline: 20-105 Verify that the "<User>" user can perform the "Concern" action on the WLM SEPA Batch Alert Details screen (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -5744,6 +5748,7 @@ Feature: 20 Alert Details Screen
       | Check Reason           | <Check Reason>         |
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
+      | Message ID no prefix   | <Message ID>           |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide outcome "<Outcome>" for all matches
     And I confirm the review for all matches on the WLM SEPA Batch Alert Details screen
@@ -5756,12 +5761,12 @@ Feature: 20 Alert Details Screen
     @P3
     @EBE000320-4044
     Examples:
-      | User                                  | Status Before       | Status After | Outcome                             | Check Reason        | Match Type | 4-eyes |
-      | TSS L3 Sanction Investigator NO group | L3 Review Requested | L3 Concern   | Sanctions: Concern - Company Policy | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L3 Fraud Investigator NO group    | L3 Review Requested | L3 Concern   | Fraud: Concern - Fraud              | tss_g_fraud_iban    | Fraud      | Off    |
+      | User                                  | Status Before       | Status After | Outcome                             | Message ID | Check Reason        | Match Type | 4-eyes |
+      | TSS L3 Sanction Investigator NO group | L3 Review Requested | L3 Concern   | Sanctions: Concern - Company Policy | %L3-RR%    | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Review Requested | L3 Concern   | Fraud: Concern – Fraud              | %L3-RR%    | tss_g_fraud_iban    | Fraud      | Off    |
 
-      | TSS L3 Sanction Investigator NO group | L3 Review Requested | L3 Concern   | Sanctions: Concern - Company Policy | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L3 Fraud Investigator NO group    | L3 Review Requested | L3 Concern   | Fraud: Concern - Fraud              | tss_g_fraud_iban    | Fraud      | On     |
+      | TSS L3 Sanction Investigator NO group | L3 Review Requested | L3 Concern   | Sanctions: Concern - Company Policy | %L3-RR%    | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L3 Fraud Investigator NO group    | L3 Review Requested | L3 Concern   | Fraud: Concern – Fraud              | %L3-RR%    | tss_g_fraud_iban    | Fraud      | On     |
 
   @20-106
     @ignore
@@ -5774,7 +5779,7 @@ Feature: 20 Alert Details Screen
     @Workflows
     @ActionBlock
     @NotChangingStatus
-  Scenario Outline: 20-106 Verify that the <User> user cannot perform the <Action> action on the WLM SEPA Batch Alert Details screen (From status: <Status Before>, 4-eyes: <4-eyes>)
+  Scenario Outline: 20-106 Verify that the "<User>" user cannot perform the "<Action>" action on the WLM SEPA Batch Alert Details screen (From status: <Status Before>, 4-eyes: <4-eyes>)
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -5900,6 +5905,7 @@ Feature: 20 Alert Details Screen
       | L3 Pending              |
       | L3 Awaiting Information |
       | L3 Information Received |
+      | L3 Awaiting Advice      |
       | L3 Advice Received      |
       | L3 Review Requested     |
 
@@ -5928,9 +5934,9 @@ Feature: 20 Alert Details Screen
       | Status                 | <Status>               |
     And I open the first not locked alert from the search results list on All Alerts screen
     Then I assert that Outcome dropdown contains following options on WLM SEPA Alert Details screen:
-      | Fraud: Concern - Fraud             |
-      | Fraud: Concern - AML               |
-      | Fraud: Concern - Misuse of Account |
+      | Fraud: Concern – Fraud             |
+      | Fraud: Concern – AML               |
+      | Fraud: Concern – Misuse of Account |
     And I am on Main Menu
     And I log out
 
@@ -5939,6 +5945,7 @@ Feature: 20 Alert Details Screen
       | L3 Pending              |
       | L3 Awaiting Information |
       | L3 Information Received |
+      | L3 Awaiting Advice      |
       | L3 Advice Received      |
       | L3 Review Requested     |
 
@@ -5966,7 +5973,7 @@ Feature: 20 Alert Details Screen
       | Active/Inactive        | Active                 |
       | Status                 | <Status>               |
     And I open the first not locked alert from the search results list on All Alerts screen
-    Then I assert that Outcome dropdown contains following options on WLM SEPA Alert Details screen:
+    Then I assert that Outcome dropdown does not contain following options on WLM SEPA Alert Details screen:
       | Sanctions: Cancel - Company Policy              |
       | Sanctions: Cancel - Sanctions Concern           |
       | Sanctions: Cancel - Lack of Information         |
@@ -5982,6 +5989,7 @@ Feature: 20 Alert Details Screen
       | L3 Pending              |
       | L3 Awaiting Information |
       | L3 Information Received |
+      | L3 Awaiting Advice      |
       | L3 Advice Received      |
       | L3 Review Requested     |
 
@@ -6009,7 +6017,7 @@ Feature: 20 Alert Details Screen
       | Active/Inactive        | Active                 |
       | Status                 | <Status>               |
     And I open the first not locked alert from the search results list on All Alerts screen
-    Then I assert that Outcome dropdown contains following options on WLM SEPA Alert Details screen:
+    Then I assert that Outcome dropdown does not contain following options on WLM SEPA Alert Details screen:
       | Fraud: Cancel - Fraud Concern     |
       | Fraud: Cancel - AML Concern       |
       | Fraud: Cancel - Misuse of Account |
@@ -6022,6 +6030,7 @@ Feature: 20 Alert Details Screen
       | L3 Pending              |
       | L3 Awaiting Information |
       | L3 Information Received |
+      | L3 Awaiting Advice      |
       | L3 Advice Received      |
       | L3 Review Requested     |
 
@@ -6049,6 +6058,7 @@ Feature: 20 Alert Details Screen
       | Check Reason           | <Check Reason>         |
       | Active/Inactive        | Active                 |
       | Status                 | L3 Pending             |
+      | Message ID no prefix   | <Message ID>           |
     And I open the first not locked alert from the search results list on All Alerts screen
     Then I assert that match outcomes are empty on WLM SEPA Alert Details screen
     And I assert that audit log contains entry with following data on WLM SEPA Alert Details Screen
@@ -6058,8 +6068,93 @@ Feature: 20 Alert Details Screen
     And I log out
 
     Examples:
-      | Organization Unit    | Check Reason        | Match Type |
-      | Nordea Bank London   | tss_g_sanc_ent_bic6 | Sanctions  |
-      | Nordea Bank London   | tss_g_fraud_iban    | Fraud      |
-      | Nordea Bank Shanghai | tss_g_sanc_ent_bic6 | Sanctions  |
-      | Nordea Bank Shanghai | tss_g_fraud_iban    | Fraud      |
+      | Organization Unit    | Check Reason        | Match Type | Message ID |
+      | Nordea Bank London   | tss_g_sanc_ent_bic6 | Sanctions  | %L3-P%     |
+      | Nordea Bank London   | tss_g_fraud_iban    | Fraud      | %L3-P%     |
+      | Nordea Bank Shanghai | tss_g_sanc_ent_bic6 | Sanctions  | %L3-P%     |
+      | Nordea Bank Shanghai | tss_g_fraud_iban    | Fraud      | %L3-P%     |
+
+  @20-112
+    @ignore
+    @Functional
+    @Positive
+    @WLM
+    @Sepa
+    @Batch
+    @Workflows
+    @CPL
+  Scenario Outline: 20-112 Verify that the "<User>" user can request adding a batch transaction to CPL through the "<Action>" workflow action on the WLM SEPA Batch Alert Details screen
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                  |
+      | Created Between (From) | 01/01/2018             |
+      | Alert Source           | Batch                  |
+      | Type/Sub-Type          | Filtering Transactions |
+      | Check Reason           | <Check Reason>         |
+      | Active/Inactive        | Active                 |
+      | Status                 | L3 Pending             |
+      | Message ID no prefix   | <Message ID>           |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I provide outcome "<Outcome>" for all matches
+    And I perform the "<Action>" key action on the WLM SEPA Batch Alert Details screen
+    And I select Request Adding to CPL action and Click Save on EIM Action Comment screen
+    And I add "<Comment>" and click Save and submit on CPL Comment screen
+    Then I assert that I do not see any error or warning message
+    And I assert that the alert workflow status is "<Status After>" on the WLM SEPA Batch Alert Details screen
+    When I am on Main Menu
+    And I log out
+    And I log into NetReveal as "CPL Administrator"
+    And I am on Main Menu
+    And I open menu item: "Watchlist Manager->CPL Requests"
+    And I search for requests with "New" status on CPL Requests screen
+    And I filter results by "Comment" column with "<Comment>" value
+    Then I assert that I see at least one request in Selected Requests table on CPL Requests screen
+    And I am on Main Menu
+    And I log out
+
+    @P3
+    @EBE000320-4044
+    Examples:
+      | User                                  | Action  | Status After | Outcome                             | Message ID | Check Reason        | Comment                                                                 |
+      | TSS L3 Sanction Investigator NO group | Concern | L3 Concern   | Sanctions: Concern - Company Policy | %L3-P%     | tss_g_sanc_ent_bic6 | Request adding to CPL / Concern / TSS L3 Sanction Investigator NO group |
+
+  @20-113
+    @ignore
+    @Functional
+    @Negative
+    @WLM
+    @Sepa
+    @Batch
+    @Workflows
+    @CPL
+  Scenario Outline: 20-113 Verify that the "<User>" user cannot request adding a batch transaction to CPL through the "<Action>" workflow action on the WLM SEPA Batch Alert Details screen
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                  |
+      | Created Between (From) | 01/01/2018             |
+      | Alert Source           | Batch                  |
+      | Type/Sub-Type          | Filtering Transactions |
+      | Check Reason           | <Check Reason>         |
+      | Active/Inactive        | Active                 |
+      | Status                 | L3 Pending             |
+      | Message ID no prefix   | <Message ID>           |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I provide outcome "<Outcome>" for all matches
+    And I perform the "<Action>" key action on the WLM SEPA Batch Alert Details screen
+    Then I assert that following options are not displayed on the EIM Action Comment screen
+      | Request Adding to CPL |
+    And I click "Cancel" button on CPL Comment screen
+    And I am on Main Menu
+    And I log out
+
+    @P3
+    @EBE000320-4044
+    Examples:
+      | User                               | Action  | Outcome                | Message ID | Check Reason     |
+      | TSS L3 Fraud Investigator NO group | Concern | Fraud: Concern – Fraud | %L3-P%     | tss_g_fraud_iban |
