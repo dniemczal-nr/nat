@@ -36,6 +36,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//input[@name = 'AT_MESSAGE_IDENTIFIER']")
     private WebElement messageIdTextBoxWlm;
 
+    @FindBy(xpath = "//input[@name = 'AT_MSG_ID']")
+    private WebElement messageIdTextBoxWlm2;
+
     @FindBy(xpath = "//input[contains(@id, 'MessageIDSearch')]")
     private WebElement messageIdFilterTextBox;
 
@@ -226,7 +229,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         utils.selectElementByVisibleText(organizationUnitDropdown, allAlerts.getOrganizationUnit());
         if (utils.isElementPresent(dataSourceDropDownWlm)) {
             utils.selectElementByVisibleText(dataSourceDropDownWlm, allAlerts.getDataSource());
-            utils.fillTextField(messageIdTextBoxWlm, allAlerts.getMessageId());
+            if (utils.isElementPresent(messageIdTextBoxWlm)) {
+                utils.fillTextField(messageIdTextBoxWlm, allAlerts.getMessageId());
+            } else if (utils.isElementPresent(messageIdTextBoxWlm2)) {
+                utils.fillTextField(messageIdTextBoxWlm2, allAlerts.getMessageId());
+            }
             utils.fillTextField(messageIdFilterTextBox, allAlerts.getMessageIdFilter());
             utils.selectElementByVisibleText(detectionChecksDropdown, allAlerts.getDetectionCheck());
         }
