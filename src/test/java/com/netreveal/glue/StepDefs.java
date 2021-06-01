@@ -4546,8 +4546,8 @@ public class StepDefs {
     }
 
     @Then("^I assert that I see following highlighted matches in parsed fields section "
-            + "on Alert Details SEPA RT screen:$")
-    public void iAssertThatISeeFollowingHighlightedMatchesInParsedFieldsSectionOnAlertDetailsSepaRtScreen(
+            + "on Alert Details SEPA screen:$")
+    public void iAssertThatISeeFollowingHighlightedMatchesInParsedFieldsSectionOnAlertDetailsSepaScreen(
             DataTable dataTable) {
         alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
         Map<String, String> actualHighlightedMatches = alertDetailsWlmSepaPage.getHighlightedParsedFieldsAsMap();

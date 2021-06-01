@@ -2673,7 +2673,7 @@ Feature: 20 Alert Details Screen
       | Data Source            | <Data Source>          |
       | Message ID             | %<Message ID>          |
     And I open the first alert from the search results list on All Alerts screen
-    Then I assert that I see following highlighted matches in parsed fields section on Alert Details SEPA RT screen:
+    Then I assert that I see following highlighted matches in parsed fields section on Alert Details SEPA screen:
       | <Highlighted Matches> |
     And I am on Main Menu
     And I log out
@@ -6179,7 +6179,7 @@ Feature: 20 Alert Details Screen
       | Data Source            | <Data Source>          |
       | Message ID             | %<Message ID>          |
     And I open the first alert from the search results list on All Alerts screen
-    Then I assert that I see following highlighted matches in parsed fields section on Alert Details SEPA RT screen:
+    Then I assert that I see following highlighted matches in parsed fields section on Alert Details SEPA screen:
       | <Highlighted Matches> |
     And I am on Main Menu
     And I log out

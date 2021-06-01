@@ -33,11 +33,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//input[@name = 'SCENARIO']")
     private WebElement scenarioTextboxGeneric;
 
-    @FindBy(xpath = "//input[contains(@id,'AlertsSearch_MessageID')]")
-    private WebElement messageIdTextBoxWlm;
-
     @FindBy(xpath = "//input[@name = 'AT_MSG_ID']")
-    private WebElement messageIdTextBoxWlm2;
+    private WebElement messageIdTextBoxWlm;
 
     @FindBy(xpath = "//input[contains(@id, 'MessageIDSearch')]")
     private WebElement messageIdFilterTextBox;
@@ -214,6 +211,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     /**
      * Fills all alerts search fields.
+     *
      * @param allAlerts data class for all alerts search fields
      */
     public void fillAllAlertsFields(AllAlerts allAlerts) {
@@ -229,11 +227,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         utils.selectElementByVisibleText(organizationUnitDropdown, allAlerts.getOrganizationUnit());
         if (utils.isElementPresent(dataSourceDropDownWlm)) {
             utils.selectElementByVisibleText(dataSourceDropDownWlm, allAlerts.getDataSource());
-            if (utils.isElementPresent(messageIdTextBoxWlm)) {
-                utils.fillTextField(messageIdTextBoxWlm, allAlerts.getMessageId());
-            } else if (utils.isElementPresent(messageIdTextBoxWlm2)) {
-                utils.fillTextField(messageIdTextBoxWlm2, allAlerts.getMessageId());
-            }
+            utils.fillTextField(messageIdTextBoxWlm, allAlerts.getMessageId());
             utils.fillTextField(messageIdFilterTextBox, allAlerts.getMessageIdFilter());
             utils.selectElementByVisibleText(detectionChecksDropdown, allAlerts.getDetectionCheck());
         }
