@@ -2660,7 +2660,7 @@ Feature: 20 Alert Details Screen
     @Positive
     @MatchHighlight
     @20-47
-  Scenario Outline: Verify that match is highlighted in parsed fields section Alert Details SEPA RT screen
+  Scenario Outline: Verify that match is highlighted in parsed fields section on Alert Details SEPA RT screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -6166,7 +6166,7 @@ Feature: 20 Alert Details Screen
     @Positive
     @MatchHighlight
     @20-114
-  Scenario Outline: Verify that match is highlighted in parsed fields section Alert Details SEPA Batch screen
+  Scenario Outline: Verify that match is highlighted in parsed fields section on Alert Details SEPA Batch screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
