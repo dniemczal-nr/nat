@@ -6166,7 +6166,7 @@ Feature: 20 Alert Details Screen
     @Positive
     @MatchHighlight
     @20-114
-  Scenario Outline: Verify EBE000320-2995#002that match is highlighted in parsed fields section Alert Details SEPA Batch screen
+  Scenario Outline: Verify that match is highlighted in parsed fields section Alert Details SEPA Batch screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
