@@ -45,7 +45,7 @@ Feature: Tests changes on Alert Details screen - operation summary
       | Operation Type    |
       | Operation Channel |
       | Base Amount       |
-      | Currency          |
+      | Base Currency     |
       | Original Amount   |
       | Original Currency |
       | OrgUnit Code      |
@@ -75,16 +75,16 @@ Feature: Tests changes on Alert Details screen - operation summary
     Then I assert that the screen ID of the page contains: "INS_OperationAlertDetails"
     And I assert that section Alerts List is present on Operation Alert Details page
     And I assert that dropdown contains option with text on Operation Alert Details page
-      | dropdown name                 | dropdown option |
-      | Create New Case                | AML - Insurance  |
-      | Create New Alert               | AML - Insurance  |
+      | dropdown name    | dropdown option |
+      | Create New Case  | AML - Insurance |
+      | Create New Alert | AML - Insurance |
     And I assert that dropdown does not contain option with text on Operation Alert Details page
-      | dropdown name             | dropdown option |
-      | Go back to Alert->Subjects | Counterparties   |
-      | Go back to Alert->Entities | Cards            |
-      | Go back to Alert->Entities | Accounts         |
-      | Go back to Alert->Entities | Transactions     |
-      | Go back to Alert->Entities | CB Transactions  |
+      | dropdown name              | dropdown option |
+      | Go back to Alert->Subjects | Counterparties  |
+      | Go back to Alert->Entities | Cards           |
+      | Go back to Alert->Entities | Accounts        |
+      | Go back to Alert->Entities | Transactions    |
+      | Go back to Alert->Entities | CB Transactions |
     And I assert that the fields for Alerts tab on Operation Alert Details page are:
       | Alerts For    |
       | Customer      |
@@ -106,9 +106,9 @@ Feature: Tests changes on Alert Details screen - operation summary
     Then I assert that the screen ID of the page contains: "INS_OperationCaseDetails"
     And I assert that section Cases List is present on Operation Case Details page
     And I assert that dropdown contains option with text on Operation Case Details page
-      | drop down name                        | drop down option |
-      | Create New Case                       | AML - Insurance  |
-      | Create New Alert                      | AML - Insurance  |
+      | drop down name   | drop down option |
+      | Create New Case  | AML - Insurance  |
+      | Create New Alert | AML - Insurance  |
     And I assert that dropdown does not contain option with text on Operation Case Details page
       | drop down name             | drop down option |
       | Go back to Alert->Subjects | Counterparties   |

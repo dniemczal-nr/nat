@@ -501,6 +501,11 @@ public class StepDefs {
         wlmAlertDetailsPage.clickEscalateButton();
     }
 
+    @When("^I click Outcome button on WLM Alert Details page$")
+    public void iClickOutcomeButtonOnWlmAlertDetailsPage() {
+        wlmAlertDetailsPage.clickOutcomeButton();
+    }
+
     @Then("^I assert that alert has no assignee on Database$")
     public void iAssertThatAlertHasNoAssigneeOnDatabase() throws SQLException {
         databaseOperations = new DatabaseOperations();
@@ -517,7 +522,7 @@ public class StepDefs {
     @When("^I select all matches and click on Exclude button on WLM Alert Details page$")
     public void iSelectAllMatchesAndClickOnExcludeButtonOnWlmAlertDetailsPage() {
         wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
-        wlmAlertDetailsPage.excludeAllMatches();
+        wlmAlertDetailsPage.outcomeAllMatches();
     }
 
     @Then("^I assert that workflow action is completed successfully on WLM Alert Details page$")

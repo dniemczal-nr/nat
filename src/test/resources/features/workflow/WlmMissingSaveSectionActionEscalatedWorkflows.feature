@@ -54,7 +54,7 @@ Feature: As admin I want to check if an action on Save section is not missing fo
     Examples:
       | status    | keyActionAvailable | keyActionClick | actionOnSave       | finalStatus |
       | Escalated | Close              | Close          | Stay on this alert | Closed L2   |
-      | Escalated | Close              | Close          | Get next alert     | Escalated   |
+      | Escalated | Close              | Close          | Get next alert     | New         |
       | Escalated | Whitelist          | Close          | Stay on this alert | Closed L2   |
 
   Scenario Outline: As admin I want to check if an action on Save section is not missing close positive Link Single Alert To Existing Case
@@ -91,7 +91,7 @@ Feature: As admin I want to check if an action on Save section is not missing fo
 
     Examples:
       | status    | keyActionAvailable    | keyActionClick        | actionOnSave       | finalStatus      |
-      | Escalated | Link to existing case | Link to existing case | Get next alert     | Escalated        |
+      | Escalated | Link to existing case | Link to existing case | Get next alert     | New              |
       | Escalated | Link to existing case | Link to existing case | Stay on this alert | Linked/Confirmed |
 
   Scenario Outline: As admin I want to check if an action on Save section is not missing close positive Link Single Alert To Existing Case
@@ -124,12 +124,11 @@ Feature: As admin I want to check if an action on Save section is not missing fo
     When I fill fields To and CC with example data to complete Create Email workflow
     And I click Send button on Create Email workflow
     Then I assert that workflow action is completed successfully on Case Details page
-    And I assert that status of the case is "<finalStatus>" on Case Details page
     And I log out
 
     Examples:
-      | status    | keyActionAvailable    | keyActionClick        | actionOnSave       | finalStatus |
-      | Escalated | Link to existing case | Link to existing case | Go to case details | Approved    |
+      | status    | keyActionAvailable    | keyActionClick        | actionOnSave       |
+      | Escalated | Link to existing case | Link to existing case | Go to case details |
 
   Scenario Outline: As admin I want to check if an action on Save section is not missing close positive Link Single Alert To New Case
     When I open menu item: "Group Work->All Alerts"
@@ -159,7 +158,7 @@ Feature: As admin I want to check if an action on Save section is not missing fo
       | Organization Unit | ES                            |
       | Risk              | Low                           |
       | Case Reason       | Further Investigation on Case |
-      | Due Date          | 01/08/2021                    |
+      | Due Date          | 01/08/2022                    |
     Then I assert that the screen ID of the page contains: "AXA_GC_Alert_CreateEmail"
     When I fill fields To and CC with example data to complete Create Email workflow
     And I click Send button on Create Email workflow
@@ -170,5 +169,5 @@ Feature: As admin I want to check if an action on Save section is not missing fo
     Examples:
       | status    | keyActionAvailable     | keyActionClick         | actionOnSave       | finalStatus         |
       | Escalated | Link alert to new case | Link alert to new case | Go to case details | Under Investigation |
-      | Escalated | Link alert to new case | Link alert to new case | Get next alert     | Escalated           |
+      | Escalated | Link alert to new case | Link alert to new case | Get next alert     | New                 |
       | Escalated | Link alert to new case | Link alert to new case | Stay on this alert | Linked/Confirmed    |

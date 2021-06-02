@@ -39,6 +39,6 @@ Feature: Checks if new fields are displayed and tabs connected to transactions a
     And I log out
 
     Examples:
-      | Customer Type | Screen ID                     | Screen ID2                        |
-      | Corporate     | INS__CorporateCustomerSummary | INS__CorporateCustomerFullDetails |
-      | Personal      | INS__PersonalCustomerSummary  | INS__PersonalCustomerFullDetails  |
+      | Customer Type | Screen ID                | Screen ID2                   |
+      | Corporate     | CorporateCustomerSummary | CorporateCustomerFullDetails |
+      | Personal      | PersonalCustomerSummary  | PersonalCustomerFullDetails  |

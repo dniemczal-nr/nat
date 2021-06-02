@@ -594,12 +594,9 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
     }
 
     public void fillRequiredToAttachFileFields() {
-        waits.waitForElementVisibility(documentNameField);
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
-        documentNameField.sendKeys(uniqueText);
         File file = new File("TestFiles/attachments/beast.jpg");
         String absolutePath = file.getAbsolutePath();
-        WebElement addFile = driver.findElement(By.xpath("//input[contains(@id,'AlertFileURL')]"));
+        WebElement addFile = driver.findElement(By.xpath("//input[contains(@id,'EIM_SelectFiles-file-input')]"));
         ((RemoteWebElement) addFile).setFileDetector(new LocalFileDetector());
         addFile.sendKeys(absolutePath);
     }
@@ -623,7 +620,7 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
 
     public void fillRequiredToSendEmailFieldsAndSend() {
         waits.waitForElementVisibility(emailToUser);
-        emailToUser.sendKeys("test@axagctesttest.com");
+        emailToUser.sendKeys("centos@localhost.ld");
         waits.waitForElementVisibility(emailMessageBody);
         emailMessageBody.sendKeys("AT-1589");
         waits.waitForElementToBeClickableAndClick(sendEmailToUserButton);

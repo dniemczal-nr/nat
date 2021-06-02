@@ -28,6 +28,12 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     @FindBy(id = "AXA_GC__uEscalateUnassigned_spanicon")
     private WebElement escalateButton;
 
+    @FindBy(xpath = "//a[contains(@id, 'WLM_OutcomeAndReason25')]")
+    private WebElement outcomeButton;
+
+    @FindBy(xpath = "//span[contains(@id, 'WLM_MassOutcomePopUpSelectExclusionList')]")
+    private WebElement outcomeMultiExceptionListButton;
+
     @FindBy(xpath = "//div[@class = 'success']")
     private WebElement workflowActionSuccess;
 
@@ -145,6 +151,10 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
         waits.waitForElementToBeClickableAndClick(escalateButton);
     }
 
+    public void clickOutcomeButton() {
+        waits.waitForElementToBeClickableAndClick(outcomeButton);
+    }
+
     public void clickRequestInformationButton() {
         waits.waitForElementToBeClickableAndClick(requestInformationButton);
     }
@@ -224,6 +234,41 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
             }
         }
     }
+    
+    public void outcomeAllMatches() {
+        waits.waitForElementToBeClickableAndClick(outcomeButton);
+        waits.waitForElementToBeClickableAndClick(outcomeMultiExceptionListButton);
+
+        WebElement allBox = driver.findElement(By.xpath("//label[contains(@for, "
+                + "'allboxId_WLM_OutcomeAndReasonMultiForPEP')]"));
+        waits.waitForElementToBeClickableAndClick(allBox);
+
+        List<WebElement> allMatchesRowsXpath = driver.findElements(By.xpath(
+                "//tr[contains(@id, 'WLM_OutcomeAndReasonMultiForPEP')]"));
+
+        for (int i = 1; i <= allMatchesRowsXpath.size(); i++) {
+            String rowXpath = "//tr[contains(@id, 'WLM_OutcomeAndReasonMultiForPEP')][" + i + "]";
+
+            WebElement selectOutcome = driver.findElement(By.xpath(rowXpath
+                    + "//select[contains(@id, 'WLM_OutcomeAndReasonMultiForPEP__REASON_OUTCOME_ID')]"));
+            utils.selectElementByVisibleText(selectOutcome, "Other");
+
+            WebElement matchAgainst = driver.findElement(By.xpath(rowXpath
+                    + "/td[contains(@class, 'WLM_MatchAgainstList')]"));
+            WebElement selectExclusionList = driver.findElement(By.xpath(rowXpath
+                    + "//select[contains(@id, 'WLM_OutcomeAndReasonMultiForPEP__EXCLUSION_LIST_ID')]"));
+            String axaGroupComplianceExclusionListOption = "Subject AXA Group Compliance Hard Exclusion list";
+            String axaInternalExclusionList = "Subject AXA Internal Hard Exclusion list";
+
+            if (matchAgainst.getText().equals("AXA Group Compliance black list")) {
+                utils.selectElementByVisibleText(selectExclusionList, axaGroupComplianceExclusionListOption);
+            } else {
+                utils.selectElementByVisibleText(selectExclusionList, axaInternalExclusionList);
+            }
+        }
+
+        waits.waitForElementToBeClickableAndClick(By.xpath("//a[contains(@title, 'Save')]"));
+    }
 
     private void excludeIndividualScoreAlerts() {
         waits.waitForElementVisibility(selectAllIndividualScoreAlerts);
@@ -244,7 +289,7 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     }
 
     public boolean isStatusOfAlertCorrect(String statusOfAlert) {
-        String path = "//div[@id = 'outerSectionWLM_BatchAlert_Actions_EimInt_v47']"
+        String path = "//div[contains(@id, 'outerSectionWLM_KeyActions')]"
                 + "//a[text() = '" + statusOfAlert + ": Key Actions']";
         return utils.isElementPresent(By.xpath(path));
     }
@@ -452,7 +497,7 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     }
 
     public List<String> getListOfKeyActions() {
-        By xpath = By.xpath("//div[@id = 'WLM_BatchAlert_Actions_EimInt_v47']//a/span");
+        By xpath = By.xpath("//div[contains(@id, 'outerSectionWLM_KeyActions')]//a/span");
         List<WebElement> webElements = driver.findElements(xpath);
         List<String> listOfKeyActions = new ArrayList<>();
         webElements.forEach(webElement -> listOfKeyActions.add(webElement.getText()));
@@ -469,7 +514,7 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     }
 
     public void hoverMouseOverAvailableKeyActionsArea() {
-        By xpath = By.xpath("//div[@id = 'WLM_BatchAlert_Actions_EimInt_v47']"
+        By xpath = By.xpath("//div[contains(@id, 'outerSectionWLM_KeyActions')]"
                 + "//div[@class = 'collapsibleButtonsOuter']");
 
         WebElement element = driver.findElement(xpath);

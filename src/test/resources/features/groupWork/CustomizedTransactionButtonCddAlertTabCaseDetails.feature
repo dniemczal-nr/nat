@@ -31,7 +31,7 @@ Feature: As a CDD Investigator I want not to see Transaction button on CDD Alert
       | Created Between From | 01/02/2010 |
       | Case Identifier      | %1%        |
     And I click on first not locked case id link on All Cases page
-    Then I assert that the screen ID of the page contains: "CDD__iCddCaseDetails_v41"
+    Then I assert that the screen ID of the page contains: "CaseDetails"
     And I assert that following tabs are not present on CDD Case Details page:
       | name of tab     |
       | Transactions    |

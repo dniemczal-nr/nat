@@ -40,15 +40,15 @@ Feature: NetReveal Menu Items test
       | My Work->My Notifications->Sent Items                                     | INS: Notifications                              |
       | My Work->My Notifications->Deleted Items                                  | INS: Notifications                              |
 #      | My Work->My Disclosures->Pending Review                                   | INS: Disclosures Home                           |
-      | My Work->My Disclosures->Pending Approval                                 | INS: Disclosures Home                           |
+#      | My Work->My Disclosures->Pending Approval                                 | INS: Disclosures Home                           |
 
       | Group Work->All Alerts                                                    | INS: Search Alerts                              |
       | Group Work->Alerting Subjects                                             | INS: Alerting Subjects                          |
       | Group Work->All Cases                                                     | INS: Search All Cases                           |
       | Group Work->All Minor Groups                                              | INS: Search Minor Groups                        |
-      | Group Work->Disclosures: Home                                             | INS: Disclosures Home                           |
-      | Group Work->All Disclosures                                               | INS: Search Disclosures                         |
-      | Group Work->All E-Files                                                   | INS: Search E-Files                             |
+#      | Group Work->Disclosures: Home                                             | INS: Disclosures Home                           |
+#      | Group Work->All Disclosures                                               | INS: Search Disclosures                         |
+#      | Group Work->All E-Files                                                   | INS: Search E-Files                             |
 #      | Group Work->All E-Files->FinCEN                                           | INS: Search E-Files                             |
 #      | Group Work->All E-Files->FinCEN SAR (2012)                                | INS: Search E-Files                             |
       | Group Work->Transaction Worklist                                          | INS: Transaction Worklist                       |
@@ -173,7 +173,6 @@ Feature: NetReveal Menu Items test
       | Watchlist Manager->Business Areas->Create Business Area                   | Create Business Area                            |
       | Watchlist Manager->Processing->Single Lookup                              | Single Lookup                                   |
       | Watchlist Manager->Processing->Batch Processing                           | Batch Processing                                |
-      | Watchlist Manager->Processing->Business Area Processing                   | Business Area Processing                        |
       | Watchlist Manager->Processing->Business Area Processing                   | Business Area Processing                        |
       | Watchlist Manager->Processing->WLM Validation->WLM Validation Processing  | WLM Validation processing                       |
       | Watchlist Manager->Processing->WLM Validation->WLM Validation Results     | WLM Validation processing                       |
