@@ -42,13 +42,13 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//a[contains(@id,'SupplementaryAttributes')]")
     private WebElement supplementaryAttributesLabel;
 
-    @FindBy(xpath = "(//input[contains(@id,'SearchAlertCreatedBetween')])[1]")
+    @FindBy(xpath = "//input[contains(@id,'AlertsSearch_LastUpdatedBetween__FROM')]")
     private WebElement dateFrom;
 
     @FindBy(xpath = "//input[contains(@id,'AssignedToSep')]")
     private WebElement assignedToField;
 
-    @FindBy(xpath = "//input[contains(@id,'SearchAlertId')]")
+    @FindBy(xpath = "//input[contains(@id,'AlertID')]")
     private WebElement searchAlertId;
 
     @FindBy(xpath = "//span[contains(text(),'+/- Columns')]")
