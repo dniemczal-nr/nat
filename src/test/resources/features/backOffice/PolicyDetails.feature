@@ -122,7 +122,6 @@ Feature: Tests changes for Alert Details -> Policy Details
       | field          | value       |
       | Policy Number  | %0%         |
       | Policy Status  | Surrendered |
-      | Inception date | 01/12/2010  |
     And I go to details of policy from first row on Policy Search page
     Then I assert that the screen ID of the page contains: "INS_PolicyDetails"
     And I log out
