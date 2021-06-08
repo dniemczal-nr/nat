@@ -1,8 +1,8 @@
 #mvn clean verify -Dtags="@AXAGC-170" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @C&C
-@NetReveal
-@NetRevealAxa
+#@NetReveal
+#@NetRevealAxa
 @NetRevealNonSanity
 @P4
 

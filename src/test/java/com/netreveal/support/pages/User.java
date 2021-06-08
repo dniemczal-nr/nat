@@ -189,12 +189,12 @@ public class User {
                 queues.add("AXA GC CDD Investigators Switzerland");
                 break;
             case "test_aml_alert_analyst_AT":
+                queues.add("AXA GC  CoE AMM Alert Analyst Switzerland");
                 queues.add("AXA GC  CoE AMM Alert Analyst AXA Group");
                 queues.add("AXA GC  CoE AMM Alert Analyst Spain");
                 queues.add("AXA GC  CoE AMM Alert Analyst Italy");
                 queues.add("AXA GC  CoE AMM Alert Analyst Indonesia");
                 queues.add("AXA GC  CoE AMM Alert Analyst France");
-                queues.add("AXA GC  CoE AMM Alert Analyst Switzerland");
                 break;
             default:
                 System.out.println("Invalid username or user is not supposed to have assigned queues.");
