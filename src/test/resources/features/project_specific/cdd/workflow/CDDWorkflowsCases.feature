@@ -17,8 +17,7 @@ Feature: [BASE][P1] CDD Workflow
     When I select menu option: "Group Work->All Cases" to call screen
     And I click element by id: "EIM_SearchOtherAttributes"
     And I click on link with text: "Clear"
-    And I click calendar icon button with hint: "Created Between To Calendar Control"
-    And I click button with label: "Today"
+    And I select current date to
     And I select value: "CDD" from dropdown list with name: "DOMAIN_ID"
     And I select value: "Under Investigation" from dropdown list with name: "STATUS_ID"
     And I click button with label: "Search"
@@ -47,7 +46,7 @@ Feature: [BASE][P1] CDD Workflow
     Then I am on login page
     When I log into application by login: "dnb_norwegian_aml_investigator" and password: "Password1"
     Then I click on tab with label: "CDD Alerts"
-    When I enter value: "New" to filter field: "DNB_AML_HMPG_CDDAlerts_interactiveListTable_DNB_AML_HMPG_CDD_StatusName_filterCell_0"
+    When I enter value: "New" to filter field: "Status"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "CDD Alerts"
     And I click Key Action button with label: "Assign To Me"
     And I click Key Action button with label: "Link to New CDD Case"
@@ -72,88 +71,12 @@ Feature: [BASE][P1] CDD Workflow
     And I logout from application
     Then I am on login page
 
-  @DNBPLATMIG-1708
-  Scenario: Check if Link to Existing Case/Link to New Case works correctly for CDD Cases
-    Then I am on login page
-    When I log into application by login: "dnb_norwegian_aml_investigator" and password: "Password1"
-    Then I click on tab with label: "CDD Alerts"
-    When I enter value: "New" to filter field: "DNB_AML_HMPG_CDDAlerts_interactiveListTable_DNB_AML_HMPG_CDD_StatusName_filterCell_0"
-    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "CDD Alerts"
-    And I click Key Action button with label: "Assign To Me"
-    And I click Key Action button with label: "Link to New CDD Case"
-    And I enter value: "Test1234" to text field: "CASE_NARRATIVE"
-    And I click button with label: "Save"
-    And I store value in field: "CASE_NAME"
-    And I click on link in row: "1" in field " UNLINK_IMG_SRC" in section name: "Current Alerts"
-    And I go to Home Page
-    When I enter value: "New" to filter field: "DNB_AML_HMPG_CDDAlerts_interactiveListTable_DNB_AML_HMPG_CDD_StatusName_filterCell_0"
-    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "CDD Alerts"
-    And I click Key Action button with label: "Assign To Me"
-    And I click Key Action button with label: "Link to Current Case"
-    And I enter value: "Test1234" to text field: "COMMENT"
-    And I click button with label: "Save"
-    And I click on link in row: "1" in field " UNLINK_IMG_SRC" in section name: "Current Alerts"
-    And I go to Home Page
-    When I enter value: "New" to filter field: "DNB_AML_HMPG_CDDAlerts_interactiveListTable_DNB_AML_HMPG_CDD_StatusName_filterCell_0"
-    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "CDD Alerts"
-    And I click Key Action button with label: "Assign To Me"
-    And I click Key Action button with label: "Link to Existing Case"
-    And I enter value: "[CASE_NAME]" to text field: "CASE_NAME"
-    And I click on link in row: "1" in field " SELECT_CASE" in section name: "Matching Cases"
-    And I enter value: "Test1234" to text field: "COMMENT"
-    And I click on link in row: "1" in field " UNLINK_IMG_SRC" in section name: "Current Alerts"
-    And I go to Home Page
-    When I enter value: "New" to filter field: "DNB_AML_HMPG_CDDAlerts_interactiveListTable_DNB_AML_HMPG_CDD_StatusName_filterCell_0"
-    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "CDD Alerts"
-    And I click Key Action button with label: "Recommend to Reject"
-    And I enter value: "Test1234" to text field: "COMMENT"
-    And I click button with label: "Save"
-    And I click Key Action button with label: "Link to Current Case"
-    And I enter value: "Test1234" to text field: "COMMENT"
-    And I click button with label: "Save"
-    And I click on link in row: "1" in field " UNLINK_IMG_SRC" in section name: "Current Alerts"
-    And I go to Home Page
-    When I enter value: "New" to filter field: "DNB_AML_HMPG_CDDAlerts_interactiveListTable_DNB_AML_HMPG_CDD_StatusName_filterCell_0"
-    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "CDD Alerts"
-    And I click Key Action button with label: "Recommend to Reject"
-    And I enter value: "Test1234" to text field: "COMMENT"
-    And I click button with label: "Save"
-    And I click Key Action button with label: "Link to Existing Case"
-    And I enter value: "[CASE_NAME]" to text field: "CASE_NAME"
-    And I click on link in row: "1" in field " SELECT_CASE" in section name: "Matching Cases"
-    And I enter value: "Test1234" to text field: "COMMENT"
-    And I click on link in row: "1" in field " UNLINK_IMG_SRC" in section name: "Current Alerts"
-    And I go to Home Page
-    When I enter value: "New" to filter field: "DNB_AML_HMPG_CDDAlerts_interactiveListTable_DNB_AML_HMPG_CDD_StatusName_filterCell_0"
-    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "CDD Alerts"
-    And I click Key Action button with label: "Recommend to Accept"
-    And I enter value: "Test1234" to text field: "COMMENT"
-    And I click button with label: "Save"
-    And I click Key Action button with label: "Link to Current Case"
-    And I enter value: "Test1234" to text field: "COMMENT"
-    And I click button with label: "Save"
-    And I click on link in row: "1" in field " UNLINK_IMG_SRC" in section name: "Current Alerts"
-    And I go to Home Page
-    When I enter value: "New" to filter field: "DNB_AML_HMPG_CDDAlerts_interactiveListTable_DNB_AML_HMPG_CDD_StatusName_filterCell_0"
-    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "CDD Alerts"
-    And I click Key Action button with label: "Recommend to Accept"
-    And I enter value: "Test1234" to text field: "COMMENT"
-    And I click button with label: "Save"
-    And I click Key Action button with label: "Link to Existing Case"
-    And I enter value: "[CASE_NAME]" to text field: "CASE_NAME"
-    And I click on link in row: "1" in field " SELECT_CASE" in section name: "Matching Cases"
-    And I enter value: "Test1234" to text field: "COMMENT"
-    And I click on link in row: "1" in field " UNLINK_IMG_SRC" in section name: "Current Alerts"
-    And I go to Home Page
-    And I logout from application
-    Then I am on login page
-
   @DNBPLATMIG-2138
   Scenario: Check if Link to Existing Case/Link to New Case works correctly for CDD Cases
     Then I am on login page
     When I log into application by login: "dnb_norwegian_aml_investigator" and password: "Password1"
     Then I click on tab with label: "CDD Alerts"
-    When I enter value: "New" to filter field: "DNB_AML_HMPG_CDDAlerts_interactiveListTable_DNB_AML_HMPG_CDD_StatusName_filterCell_0"
+    When I enter value: "New" to filter field: "Status"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "CDD Alerts"
     And I click Key Action button with label: "Recommend to Reject"
     And I enter value: "Test1234" to text field: "COMMENT"
@@ -185,7 +108,7 @@ Feature: [BASE][P1] CDD Workflow
     Then I am on login page
     When I log into application by login: "dnb_norwegian_aml_controller" and password: "Password1"
     Then I click on tab with label: "CDD Alerts"
-    When I enter value: "New" to filter field: "DNB_AML_HMPG_CDDAlerts_interactiveListTable_DNB_AML_HMPG_CDD_StatusName_filterCell_0"
+    When I enter value: "New" to filter field: "Status"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "CDD Alerts"
     And I click Key Action button with label: "Assign To Me"
     And I see alert status: "Under Investigation"
@@ -197,7 +120,7 @@ Feature: [BASE][P1] CDD Workflow
     And I see case status: "Under Investigation"
     And I click Key Action button with label: "Assign"
     And I click button with label: "Cancel"
-    And I see value: "aml controller" in field: "ASSIGNED_TO"
+    And I see value: "Aml Controller" in field: "ASSIGNED_TO"
     And I click Key Action button with label: "Create Altinn Report"
     And I select value: "Annet" from dropdown list with name: "MT2_REASON_ID"
     And I click button with label: "Save"

@@ -93,5 +93,5 @@ Feature: [AML][P2] Processing - check: add Entity Links for Altinn Cases
 #    And I see value: "76678346" in Altinn Form
 #    And I see value: "09878" in Altinn Form
 #    And I select menu option: "Logout" to call screen
-    Then I am on login page
+#    Then I am on login page
 

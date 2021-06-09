@@ -1,5 +1,3 @@
-@ignore
-@REVIEW_ME
 @all
 @screen
 @ignore
@@ -26,7 +24,7 @@ Feature: [AML][P3] Screen - Check Read Only User
     And I click radio button with label: "External"
     And I click browse button with name: "DOCUMENT_URL" and upload file: "test.txt"
     And I click button with label: "Save"
-    And I select menu option: "Logout" to call screen
+    And I logout from application
     And I log into application by login: "test_aml_control" and password: "Password1"
 #    And I select menu option: "Group Work->All Cases" to call screen
     And I go to Case with id: "[CASE_NAME]"
@@ -44,7 +42,7 @@ Feature: [AML][P3] Screen - Check Read Only User
     When I run test for following jira stories: "DNBPLATMIG-1032"
     And I select Content tab in Assemble and View Case Information menu and go to: "Attached Files"
     And I see value: "Permission denied" in field: "cell_DNB_AML_CaseAttachedFile_Delete" in row: "1" in section name: "Attached Files"
-    And I select menu option: "Logout" to call screen
+    And I logout from application
     Then I am on login page
 
 
@@ -52,12 +50,12 @@ Feature: [AML][P3] Screen - Check Read Only User
   Scenario: [AML][P2] User - Read access user able to link employee in Alert
     When I log into application by login: "admin" and password: "password"
     And I create new Alert with alertDescription: "test", type: "AML - Suspicious Activity", organizationUnit: "Norway LC", score: "99"
-    And I select menu option: "Logout" to call screen
+    And I logout from application
     And I log into application by login: "test_aml_control" and password: "Password1"
     And I go to Alert with id: "[ALERT_IDENTIFIER]"
-    And I select Subjects tab in Assemble and View Case Information menu and go to: "Employees"
-    And I see html attribute: disabledButton in button with label: "<string>"
+    And I select Subjects tab in Assemble and View Alert Information menu and go to: "Employees"
+#    And I see html attribute: disabledButton in button with label: "<string>"
     And I do not see icon button with hint: "Link Employee"
-    And I select menu option: "Logout" to call screen
+    And I logout from application
     Then I am on login page
 

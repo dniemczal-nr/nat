@@ -279,6 +279,10 @@ public class Utils extends BasePage<Utils> {
         waits.waitForElementToBeClickableAndClick(By.linkText("Logout"));
     }
 
+    public void goToHomepage() {
+        waits.waitForElementToBeClickableAndClick(By.linkText("Home Page"));
+    }
+
     /**
      * When the main menu is opened, it checks if menu option is visible.
      *
@@ -599,6 +603,12 @@ public class Utils extends BasePage<Utils> {
         return driver.findElement(By.xpath(xpath));
     }
 
+    public WebElement getFormName(String formName) {
+        String xpath = ".//form[@name='" + formName + "']";
+        waits.waitForElementVisibility(By.xpath(xpath));
+        return driver.findElement(By.xpath(xpath));
+    }
+
     public String getMessagesFileContent(String fileName) throws Throwable {
         String canonicalFileName = "../messages/" + fileName;
         DocumentBuilder dBuilder = DocumentBuilderFactory.newInstance().newDocumentBuilder();
@@ -650,5 +660,13 @@ public class Utils extends BasePage<Utils> {
         }
         Assert.fail(String.format("Configuration parameter with name %1$s was not found", configParameterName));
         return String.format("Configuration parameter with name %1$s was not found", configParameterName);
+    }
+
+    public void openPlusMinusIcon() {
+        waits.waitForElementToBeClickableAndClick(By.xpath("//span[text()='+/- Columns']"));
+    }
+
+    public void openLoadView() {
+        waits.waitForElementToBeClickableAndClick(By.xpath("//span[text()='Load View']"));
     }
 }

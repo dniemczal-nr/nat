@@ -12,7 +12,7 @@ Feature: [CDD][P2] CDD-ODD - Main Alert Screen
     Given I open environment
 
 
-  @DNBPLATMIG-1311
+  @DNBPLATMIG-34
   Scenario: I check fields on main screen for CDD and ODD alerts
 #    WORKAROUND
     When I log into application by login: "dnb_norwegian_aml_controller" and password: "Password1"
@@ -22,9 +22,15 @@ Feature: [CDD][P2] CDD-ODD - Main Alert Screen
     Then I clear step specific jiras
     And I store value in field: "ALERT_IDENTIFIER" in row: "1" in section name: "CDD Alerts"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "CDD Alerts"
+    When I run test for following jira stories: "DNBPLATMIG-1660"
+    And I click button with label: "Risk Score Analysis"
+    And I see value: "Risk Score Analysis" in field: "CURRENT_VIEW"
+    And I click on tab with label: "Alerts"
+    And I enter value: "CDD" to filter field: "Alert Identifier"
+    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "All Alerts"
     And I select Subjects tab in Assemble and View Alert Information menu and go to: "Customers"
     And I store value in field: "CUSTOMER_SOURCE_REF_ID" in row: "1" in section name: "Customers"
-    And I go to Customer with id: "[CUSTOMER_SOURCE_REF_ID]"
+    And I click on link in row: "1" in field "CUSTOMER_NAME" in section name: "Customers"
     And I create new Case from Customer by toolbar button with caseNarrative: "Test", type: "AML", organizationUnit: "Norway Eiendom"
     And I create Altinn Report with caseReasons: "Annet"
     And I go to Home Page
@@ -66,4 +72,3 @@ Feature: [CDD][P2] CDD-ODD - Main Alert Screen
     And I click on tab with label: "Alert Management"
     And I do not see field: "DESCRIPTION"
     Then I logout from application
-

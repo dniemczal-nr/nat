@@ -13,8 +13,7 @@ Feature: [BASE][P1] CDD Access Roles
   @DNBPLATMIG-2402
   Scenario:  CDD Case Write Access
     When I log into application by login: "testuesercddwriteaccess" and password: "Password1"
-    #Then I see menu option: "My Work->Home"
-    Then I see menu option: "My Work->My Alerts->My Active Alerts"
+    Then I see menu option: "My Work->Home"
     Then I see menu option: "My Work->My Cases->My Active Cases"
     Then I see menu option: "My Work->My Cases->Create AML Case"
     Then I see menu option: "My Work->My Tasks->Daily View"
@@ -23,8 +22,6 @@ Feature: [BASE][P1] CDD Access Roles
     Then I see menu option: "My Work->My Notifications->Inbox"
     Then I see menu option: "My Work->My Notifications->Sent Items"
     Then I see menu option: "My Work->My Notifications->Deleted Items"
-    Then I see menu option: "Group Work->All Alerts"
-    Then I see menu option: "Group Work->Alerting Subjects"
     Then I see menu option: "Group Work->All Cases"
     Then I see menu option: "Group Work->All Minor Groups"
     Then I see menu option: "Back Office-> Subjects->Customers"
@@ -40,42 +37,19 @@ Feature: [BASE][P1] CDD Access Roles
     Then I am on login page
 
   @DNBPLATMIG-2402
-  Scenario:  Permissions to Generic Home Page: CDD Alerts
+  Scenario:  Permissions to Investigator Home Page: Case Lists
     When I log into application by login: "testuesercddwriteaccess" and password: "Password1"
-    Then I click on tab with label: "CDD Alerts"
-    And I do not see tab with label: "ODD Alerts"
-    And I do not see tab with label: "ODD SAR Flagged"
-    And I do not see tab with label: "AML Alerts"
-    And I do not see tab with label: "WLM Batch Alerts"
-    And I do not see tab with label: "WLM Alerts CDD/ODD"
-    And I do not see tab with label: "WLM Payments"
+    Then I see section with name: "Case List"
     And I logout from application
     Then I am on login page
 
   @DNBPLATMIG-2402
-  Scenario:  Search Cases/Search Alerts
+  Scenario:  Search Cases
     When I log into application by login: "testuesercddwriteaccess" and password: "Password1"
-    Then I select menu option: "Group Work->All Alerts" to call screen
-    And I click button with label: "Clear"
-    And I open section with text: "Supplementary Attributes" if it is not opened
-    And I select values: "CDD - Customer Acceptance" from multi-choice list with name: "DOMAIN_ID"
     Then I select menu option: "Group Work->All Cases" to call screen
     And I click button with label: "Clear"
     And I open section with text: "Supplementary Attributes" if it is not opened
     And I select value: "CDD - Customer Acceptance" from dropdown list with name: "DOMAIN_ID"
-    And I logout from application
-    Then I am on login page
-
-
-  @DNBPLATMIG-2402
-  Scenario:  Key Actions for Alerts
-    When I log into application by login: "testuesercddwriteaccess" and password: "Password1"
-    Then I select menu option: "Group Work->All Alerts" to call screen
-    And I click button with label: "Clear"
-    And I select current date to
-    And I click button with label: "Search"
-    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
-    And I do not see any key actions
     And I logout from application
     Then I am on login page
 
@@ -122,16 +96,8 @@ Feature: [BASE][P1] CDD Access Roles
     And I select current date to
     And I click button with label: "Search"
     And I click on select check box in row: "1" in section name: "Matching Cases"
-    And I do not see icon button with hint: "Assign"
-    And I logout from application
-    Then I am on login page
-
-  @DNBPLATMIG-2402
-  Scenario: Create Alerts
-    When I log into application by login: "testuesercddwriteaccess" and password: "Password1"
-    And I do not see menu option: "My Work->My Alerts->Create Alert"
-    And I do not see any element with id: "EIM_EntityDetails_ToolbarEIM_Toolbar_Item_1686_button30_spanicon" exist
-    And I do not see any element with id: "EIM_buttonSection_1EIM_Toolbar_Item_1686_button30_dd_icon" exist
+    And I click button with label: "Assign"
+    And I click button with label: "Cancel"
     And I logout from application
     Then I am on login page
 
@@ -148,46 +114,6 @@ Feature: [BASE][P1] CDD Access Roles
     And I see success containing message: "Workflow action completed"
     And I hove over icon element with id: "EIM_buttonSection_1EIM_Toolbar_Item_1684_button20_dd_icon"
     And I click element by id: "EIM_buttonSection_1CDD_CreateCaseOneClickEIM_Toolbar_Item_1684_button30_spanicon"
-    And I see success containing message: "Workflow action completed"
-    And I logout from application
-    Then I am on login page
-
-  @DNBPLATMIG-2402
-  Scenario: Link to Case
-    When I log into application by login: "testuesercddwriteaccess" and password: "Password1"
-    Then I select menu option: "Group Work->All Cases" to call screen
-    And I click button with label: "Clear"
-    And I click calendar icon button with hint: "Created Between To Calendar Control"
-    And I click button with label: "Today"
-    And I enter value: "Under Investigation" to filter field: "Status"
-    And I click button with label: "Search"
-    And I click on link in row: "1" in field "CASE_NAME" in section name: "Matching Cases"
-    Then I select menu option: "Group Work->All Alerts" to call screen
-    And I click on select check box in row: "1" in section name: "Matching Alerts"
-    And I click icon button with hint: "Link selected alert(s) to the current case"
-    And I enter value: "test" to text field: "COMMENT"
-    And I click button with label: "Save"
-    And I see success containing message: "Workflow action completed"
-    Then I select menu option: "Group Work->All Alerts" to call screen
-    And I click on select check box in row: "1" in section name: "Matching Alerts"
-    And I click icon button with hint: "Link alert(s) to an existing case"
-    And I select first value from dropdown list with name: "DOMAIN_ID"
-    And I click button with label: "Search"
-    And I click on link in row: "1" in field "SELECT_CASE" in section name: "Matching Cases"
-    And I click button with label: "Save"
-    And I see success containing message: "Workflow action completed"
-    Then I select menu option: "Group Work->All Alerts" to call screen
-    And I click on select check box in row: "1" in section name: "Matching Alerts"
-    And I click icon button with hint: "Link alert(s) to a new case"
-    And I enter value: "test" to text field: "COMMENT"
-    And I click button with label: "Save"
-    And I enter value: "ATtest" to text field: "CASE_NAME"
-    And I enter value: "test" to text field: "CASE_NARRATIVE"
-    And I click button with label: "Continue"
-    And I enter value: "test" to text field: "CASE_DESCRIPTION"
-    And I click calendar icon button with hint: "Due Date Calendar Control"
-    And I click button with label: "Today"
-    And I click button with label: "Save"
     And I see success containing message: "Workflow action completed"
     And I logout from application
     Then I am on login page
@@ -223,17 +149,15 @@ Feature: [BASE][P1] CDD Access Roles
     And I logout from application
     Then I am on login page
 
-  @DNBPLATMIG-2402
+  @DNBPLATMIG-2367
   Scenario: Risc Score Analysis
     When I log into application by login: "testuesercddwriteaccess" and password: "Password1"
-    Then I select menu option: "Group Work->All Alerts" to call screen
+    Then I select menu option: "Back Office-> Subjects->Customers" to call screen
     And I click button with label: "Clear"
-    And I click calendar icon button with hint: "Created Between To Calendar Control"
-    And I click button with label: "Today"
-    And I enter value: "Closed" to filter field: "Status"
+    And I enter value: "%A%" to text field: "CUSTOMER_NAME"
     And I click button with label: "Search"
-    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
-    And I click button with label: "Risk Score Analysis"
+    And I click on link in row: "1" in field "CUSTOMER_NAME" in section name: "Matching Customers"
+    And I click on tab with label: "CDD Risk"
+    And I click button with label: "SWITCH_VIEW_TO"
     And I logout from application
     Then I am on login page
-

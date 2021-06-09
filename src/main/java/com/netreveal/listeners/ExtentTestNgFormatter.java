@@ -27,7 +27,7 @@ public class ExtentTestNgFormatter implements ISuiteListener, IInvokedMethodList
         public FeatureResult(String name, String status) {
             this.name = name;
             this.status = status;
-            if (status == "Failed") {
+            if (status.equals("Failed")) {
                 this.failedNo++;
             } else {
                 this.passedNo++;
@@ -61,7 +61,7 @@ public class ExtentTestNgFormatter implements ISuiteListener, IInvokedMethodList
             } else {
                 feature.passedNo++;
                 // Once failed feature will always be marked as failed
-                feature.status = feature.status == "Failed" ? "Failed" : "Passed";
+                feature.status = feature.status.equals("Failed") ? "Failed" : "Passed";
             }
         } else {
             featureResults.put(featureId, new FeatureResult(featureId, isFailed ? "Failed" : "Passed"));

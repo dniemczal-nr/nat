@@ -1,4 +1,3 @@
-@REVIEW_ME
 @all
 @common
 @P2
@@ -35,18 +34,18 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
     And I enter value: "Prg-NR_Login-DNB" to filter field: "DNB_base_GroupName_filterCell"
     And I click on link in row: "1" in field "NAME" in section id: "DNB_base_GroupList"
     And I click element with label: "Roles"
-    And I enter value: "SNS_searchsearch" to filter field: "GroupRoleGrant_RoleName_filterCell"
+#    And I enter value: "SNS_searchsearch" to filter field: "GroupRoleGrant_RoleName_filterCell"
     And I enter value: "DNB Login" to filter field: "GroupRoleGrant_RoleName_filterCell"
-    And I see value: "DNB Login" in field: " NAME" in row: "1" in section name: "Roles"
+    And I see value: "DNB Login" in field: "ROLE_NAME" in row: "1" in section name: "Roles"
     And I click icon button with hint: "[Alt+B] Back"
     And I enter value: "Prg-NR_Lock_Manager-DNB" to filter field: "DNB_base_GroupName_filterCell"
     And I click on link in row: "1" in field "NAME" in section id: "DNB_base_GroupList"
     And I click element with label: "Roles"
-    And I enter value: "SNS_searchsearch" to filter field: "GroupRoleGrant_RoleName_filterCell"
+#    And I enter value: "SNS_searchsearch" to filter field: "GroupRoleGrant_RoleName_filterCell"
     And I enter value: "DNB Lock Manager" to filter field: "GroupRoleGrant_RoleName_filterCell"
-    And I see value: "DNB Lock Manager" in field: "ROLE_NAME" in row: "1" in section id: "dataTables_scrollBody"
+    And I see value: "DNB Lock Manager" in field: "ROLE_NAME" in row: "1" in section name: "Roles"
     And I enter value: "DNB Login" to filter field: "GroupRoleGrant_RoleName_filterCell"
-    And I see value: "DNB Login" in field: " NAME" in row: "1" in section name: "Roles"
+    And I see value: "DNB Login" in field: "ROLE_NAME" in row: "1" in section name: "Roles"
     And I click icon button with hint: "[Alt+B] Back"
     And I click button with label: "Filters"
     And I click element with label: "Clear Filters"
@@ -63,7 +62,7 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
     When I run test for following jira stories: "DNBPLATMIG-549"
     And I create random user with firstName: "Test", lastName: "User", password: "Password1", group: "Prg-NR_AML_Alerts_LCDE-DNB"
   #  LOG OUT
-    And I select menu option: "Logout" to call screen
+    And I logout from application
 #   # LOG IN AS USER
     And I log into application by login: "[LOGIN]" and password: "Password1"
     And I see page with title: "AML Home Page"
@@ -71,7 +70,7 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
       | COLUMN NAME      | SECTION NAME |
       | Alert Identifier | AML Alerts   |
       | Main Customer    | AML Alerts   |
-    And I select menu option: "Logout" to call screen
+    And I logout from application
     #  LOG IN AS ADMIN
     And I log into application by login: "admin" and password: "password"
     And I select menu option: "Administration->Authentication->Users" to call screen
@@ -83,14 +82,14 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
     And I select value: "Prg-NR_AML_Alerts_LCDE-DNB" from dropdown list with name: "LIST_TO"
     And I click button to move from right to left
     And I click button with label: "Save"
-    And I select menu option: "Logout" to call screen
+    And I logout from application
     And I log into application by login: "[LOGIN]" and password: "Password1"
     And I see page with title: "AML Home Page"
     And I see following columns in section
       | COLUMN NAME    | SECTION NAME |
       | Case Reference | Case List    |
       | Case Name      | Case List    |
-    And I select menu option: "Logout" to call screen
+    And I logout from application
     Then I am on login page
 
   @DNBPLATMIG-917
@@ -104,7 +103,7 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
     And I link Case to New Customer as Main Subject with customerName: "CHADWICK BOSEMAN"
     And I click element with label: "Case Details"
     And I store value in field: "CASE_NAME"
-    And I select menu option: "Logout" to call screen
+    And I logout from application
     And I am on login page
     And I log into application by login: "UserReadOnly" and password: "Password1"
     And I go to Customer with name: "CHADWICK BOSEMAN"
@@ -123,7 +122,7 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
       | Kolola Pushta Street City  555000 AF | ADDRESS_FULL           |
       | Norway LC                            | ORGUNIT                |
       | LOCAL GOVERNMENT                     | NACE_DESC              |
-    And I select menu option: "Logout" to call screen
+    And I logout from application
     Then I am on login page
 
   @DNBPLATMIG-954
@@ -132,13 +131,13 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
     And I create new AML Case with narrativeCase: "Test", type: "AML - Suspicious Activity", organizationUnit: "Norway LC"
     And I store value in field: "CASE_NAME"
     And I link Case to New Customer with customer id: "19701060000"
-    And I select menu option: "Logout" to call screen
+    And I logout from application
     And I am on login page
     And I log into application by login: "test_aml_control" and password: "Password1"
     And I go to Case with id: "[CASE_NAME]"
     And I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
     And I see value: "Permission denied" in field: " CHANGE_IMPLICATED"
-    And I select menu option: "Logout" to call screen
+    And I logout from application
 
   @DNBPLATMIG-481
   Scenario:  User - Read access for business to basic Cases info and external case comment
@@ -148,7 +147,7 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
     And I go to Customer with name: "%JULIA ROBERTS%"
     And I click element with label: "Comments from previous investigations"
     And I click element with label: "Summary"
-    And I select menu option: "Logout" to call screen
+    And I logout from application
     Then I am on login page
 
   @DNBPLATMIG-1068
@@ -156,24 +155,24 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
     When I log into application by login: "admin" and password: "password"
     And I create new Alert with alertDescription: "testControl", type: "AML - Suspicious Activity", organizationUnit: "Norway LC", score: "99"
     And I store value in field: "ALERT_IDENTIFIER"
-    And I select menu option: "Logout" to call screen
+    And I logout from application
     When I log into application by login: "controllertest" and password: "Password1"
     And I go to Alert with id: "[ALERT_IDENTIFIER]"
     And I hove over element with title: "Assign"
     And I do not see button with label: "Link to Existing Case"
     And I do not see button with label: "Link to New Case"
     And I do not see button with label: "Link to Current Case"
-    And I select menu option: "Logout" to call screen
+    And I logout from application
     And I log into application by login: "admin" and password: "password"
     And I create new Alert with alertDescription: "testControl2", type: "AML - Suspicious Activity", organizationUnit: "Norway LC", score: "99"
     And I store value in field: "ALERT_IDENTIFIER"
     And I link Case to Alert
-    And I select menu option: "Logout" to call screen
+    And I logout from application
     When I log into application by login: "controllertest" and password: "Password1"
     And I go to Alert with id: "[ALERT_IDENTIFIER]"
     And I see value: "Linked" in field: "STATUS_RESOURCE_KEY"
     And I do not see button with label: "Unlink"
-    And I select menu option: "Logout" to call screen
+    And I logout from application
     Then I am on login page
 
 

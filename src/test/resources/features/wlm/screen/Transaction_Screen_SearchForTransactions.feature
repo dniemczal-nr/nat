@@ -31,7 +31,7 @@ Feature: [WLM][P2] Verification of filtering on the transaction screen
     # check if the search return any row in the list
     And I see at least: "<MIN_ROW_COUNT>" rows in section name: "Selected Transactions"
     # assign alert to me
-    And I select menu option: "Logout" to call screen
+    And I logout from application
     Then I am on login page
     Examples:
       | MESSAGE_ID     | TRANSACTION_REF       | SENDER_BIC | RECEIVER_BIC | CURRENCY | MESSAGE_TYPE | MIN_ROW_COUNT |

@@ -25,11 +25,11 @@ Feature: [WLM][P3] User autosearch after run of particular actions
     And I select values: "Prg-NR_Norway_Payment-DNB" from multi-choice list with name: "LIST_FROM"
     And I click button to move from left to right
     And I click button with label: "Save"
-    And I select menu option: "Logout" to call screen
+    And I logout from application
     Then I log into application by login: "dualcontrol_autosearch" and password: "Password1"
     And I wait here for: "5" seconds
 #    And I see at least: "1" rows in section name: "WLM Payments"
-    And I select menu option: "Logout" to call screen
+    And I logout from application
 
 #  @DNBPLATMIG-290
 #  Scenario: Test for autosearch after Reassign for Investigation and Dual Control
@@ -41,5 +41,5 @@ Feature: [WLM][P3] User autosearch after run of particular actions
 #    And I run action: "Reassign for Dual Control"
 #    And I see at least: "1" rows in section name: "Matching Users"
 #    And I click button with label: "Cancel"
-#    And I select menu option: "Logout" to call screen
+#    And I logout from application
 #    Then I am on login page

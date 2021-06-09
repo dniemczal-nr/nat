@@ -36,7 +36,7 @@ Feature: [WLM][P3] Screen redirection after particular actions
 #    And I click on link with text: "[ALERT_IDENTIFIER]"
 #    And I run Release action with reason ""
 #    And I see page with title: "Home page"
-    And I select menu option: "Logout" to call screen
+    And I logout from application
     Then I am on login page
 
   @DNBPLATMIG-34
@@ -50,6 +50,6 @@ Feature: [WLM][P3] Screen redirection after particular actions
     And I go to alert details related to message "AT#T#2019#FOT_DS_USD_REDIRECTION_02" and store alert ID in ALERT_IDENTIFIER
     And I run action: "Release"
     And I see page with title: "Home Page"
-    And I select menu option: "Logout" to call screen
+    And I logout from application
     Then I am on login page
 

@@ -565,7 +565,7 @@ public class BusinessWorkflowAMLStepDefs extends BasePage<BusinessWorkflowAMLSte
         genericStep.iEnterValueToTextField(customerId, "csr.CUSTOMER_SOURCE_REF_ID");
         genericStep.iClickButtonWithLabel("Search");
         genericStep.iWaitHereForSeconds("1");
-        genericStep.iClickOnLinkInRowInFieldInSectionId("1", "SELECT_CUSTOMER", "EIM__SearchCustomer_SearchResult");
+        genericStep.iClickOnLinkInRowInFieldInSectionName("1", "SELECT_CUSTOMER", "Matching Customers");
 
         genericStep.iWaitForProcessingEnd();
     }
@@ -1162,24 +1162,25 @@ public class BusinessWorkflowAMLStepDefs extends BasePage<BusinessWorkflowAMLSte
     }
 
     /**
-     * It select tab in Assemble and View Case Information menu (link).
+     * It clicks Key Action Button in Alerts.
      *
-     * @param label e.g. label="Customers"
+     * @param label e.g. label="Assign"
      * @throws Throwable exception
      */
 
     @And("^I click Key Action button with label: \"([^\"]*)\"$")
     public void iClickKeyActionButtonWithLabel(String label) throws Throwable {
-        genericStep.iHoveOverKeyActions();
+        genericStep.iHoveOverSectionWithTitle("collapsibleButtonsOuter");
         genericStep.iClickButtonWithLabel(label);
         genericStep.iWaitForProcessingEnd();
     }
 
 
+
     /**
-     * It select tab in Assemble and View Case Information menu (link) WLM.
+     * It clicks WLM Batch Alert Key Action Button in Alerts.
      *
-     * @param label e.g. label="Customers"
+     * @param label e.g. label="Assign"
      * @throws Throwable exception
      */
 
@@ -1188,6 +1189,7 @@ public class BusinessWorkflowAMLStepDefs extends BasePage<BusinessWorkflowAMLSte
         genericStep.iClickButtonWithLabel(label);
         genericStep.iWaitForProcessingEnd();
     }
+
 
     /**
      * It select view on screen.

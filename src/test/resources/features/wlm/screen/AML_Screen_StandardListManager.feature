@@ -55,7 +55,7 @@ Feature: [AML][P2] Screen - Standard List Manager
 #    And I select menu option: "Group Work" to call screen
 #    And I do not see any value in column name: "<string>" in section: "<string>"
 #    And I see te
-    And I select menu option: "Logout" to call screen
+    And I logout from application
     Then I am on login page
 
     

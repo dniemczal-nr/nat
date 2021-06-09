@@ -17,5 +17,5 @@ Feature: [WLM][P3] Normalization Rule Sets
     And I click on link in row: "1" in field "cell_sys_norm_field_RuleSetNameNE" in section name: "Normalization Rule Sets"
     And I see value: "Sberbank->" in field: "cell_sys_norm_field_RuleName"
     And I see value: "Sberbank Migrated from 6.5" in field: "cell_sys_norm_field_RuleDescription2"
-    And I select menu option: "Logout" to call screen
+    And I logout from application
     And I am on login page

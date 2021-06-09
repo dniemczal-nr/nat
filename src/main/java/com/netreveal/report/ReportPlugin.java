@@ -152,7 +152,7 @@ public class ReportPlugin implements EventListener {
      */
     public void handleRunFinished(TestRunFinished testRunFinished) {
         featureTestThreadLocal.get()
-                .setEndDate(sdt.format(new Date(testRunFinished.getResult().getDuration().toMillis())));
+                .setEndDate(sdt.format(new Date(testRunFinished.getInstant().toEpochMilli())));
         if (featureTestThreadLocal.get().getStatus() == Result.Passed) {
             ExtentTestNgFormatter.launch.increasePassedNo();
         } else {

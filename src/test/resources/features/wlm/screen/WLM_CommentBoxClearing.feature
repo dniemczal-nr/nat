@@ -17,5 +17,5 @@ Feature: [WLM][P2] Screen - Comment Box not cleared after match change
     And I see value: "AT Sample Text" in text field: "workflowAuditComment"
     And I click on link in row: "2" in field "MATCH_ROW_ID" in section name: "All Matches"
     And I see value: "AT Sample Text" in text field: "workflowAuditComment"
-    And I select menu option: "Logout" to call screen
+    And I logout from application
     And I am on login page

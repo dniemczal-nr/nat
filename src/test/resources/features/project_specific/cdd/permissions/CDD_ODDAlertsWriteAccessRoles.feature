@@ -8,29 +8,35 @@ Feature: [CDD][P1] Write Access Alert Permissions CDD and ODD
   Background:
     Given I open environment
 
-     ########## 1986 Test Case 1 ##########
+        ########## 1986 Test Case 1 ##########
   @DNBPLATMIG-1986
-  Scenario: Test for visibility of key actions in any alert
+  Scenario: CDD - Test for visibility of key actions in any alert
     And I log into application by login: "cdd_dnb" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I click button with label: "Clear"
     And I select current date to
     And I click section with label: "Supplementary Attributes"
     And I select value: "CDD - Customer Acceptance" from dropdown list with name: "DOMAIN_ID"
+    And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
+    And I select value: "New" from dropdown list with name: "STATUS_RESOURCE_KEY"
     And I click button with label: "Search"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
-    And I see any key actions
+    Then I see workflow actions specified by configuration parameter: "WORKFLOW.CDD.ALERT.STATUS.NEW.ACTIONS"
     And I logout from application
     Then I am on login page
 
 ########## 1986 Test Case 2,3 ##########
   @DNBPLATMIG-1986
-  Scenario: Test for no functionality for Cases and Alerts
+  Scenario: CDD - Test for no functionality for Cases
     And I log into application by login: "cdd_dnb" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I click button with label: "Clear"
     And I select current date to
     And I click button with label: "Search"
+    Then I see following values in table
+      | VALUE             | FIELD NAME   | ROW NUMBER | SECTION NAME    |
+      | Permission denied | CASE_NAME    | 1          | Matching Alerts |
+      | Permission denied | RELATED_CASE | 1          | Matching Alerts |
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
     And I go to Home Page
     # Customers
@@ -38,7 +44,7 @@ Feature: [CDD][P1] Write Access Alert Permissions CDD and ODD
     Then I do not see icon button with hint: "Link customer(s) to an existing case"
     And I do not see icon button with hint: "Create Case on selected customer(s)"
     And I do not see icon button with hint: "Link customer(s) to the current case"
-    Then I see icon button with hint: "Link customer(s) to the current alert"
+    Then I see icon button with hint: "Link To Current Alert"
     # Accounts
     And I select menu option: "Back Office->Accounts" to call screen
     Then I do not see icon button with hint: "Link selected Account(s) to an existing case"
@@ -62,35 +68,42 @@ Feature: [CDD][P1] Write Access Alert Permissions CDD and ODD
 
     ########## 1997 Test Case 1 ##########
   @DNBPLATMIG-1997
-  Scenario: Test for visibility of key actions in any alert
+  Scenario: ODD - Test for visibility of key actions in any alert
     And I log into application by login: "odd_dnb" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I click button with label: "Clear"
     And I select current date to
     And I click section with label: "Supplementary Attributes"
     And I select value: "CDD - ODD" from dropdown list with name: "DOMAIN_ID"
+    And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
+    And I select value: "New" from dropdown list with name: "STATUS_RESOURCE_KEY"
     And I click button with label: "Search"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
-    And I see any key actions
+    Then I see workflow actions specified by configuration parameter: "WORKFLOW.ODD.ALERT.STATUS.NEW.ACTIONS"
     And I logout from application
     Then I am on login page
 
 ########## 1997 Test Case 2,3 ##########
   @DNBPLATMIG-1997
-  Scenario: Test for no functionality for Cases and Alerts
+  Scenario: ODD - Test for no functionality for Cases
     And I log into application by login: "odd_dnb" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I click button with label: "Clear"
     And I select current date to
     And I click button with label: "Search"
+    Then I see following values in table
+      | VALUE             | FIELD NAME   | ROW NUMBER | SECTION NAME    |
+      | Permission denied | CASE_NAME    | 1          | Matching Alerts |
+      | Permission denied | RELATED_CASE | 1          | Matching Alerts |
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
+    Then I do not see any element with id: "DNB_CDD_AlertRelatedCasestab"
     And I go to Home Page
     # Customers
     And I select menu option: "Back Office->Subjects->Customers" to call screen
     Then I do not see icon button with hint: "Link customer(s) to an existing case"
     And I do not see icon button with hint: "Create Case on selected customer(s)"
     And I do not see icon button with hint: "Link customer(s) to the current case"
-    Then I see icon button with hint: "Link customer(s) to the current alert"
+    Then I see icon button with hint: "Link To Current Alert"
     # Accounts
     And I select menu option: "Back Office->Accounts" to call screen
     Then I do not see icon button with hint: "Link selected Account(s) to an existing case"
@@ -136,7 +149,7 @@ Feature: [CDD][P1] Write Access Alert Permissions CDD and ODD
   Scenario: DNB CDD Write Access should not see Cases
     When I log into application by login: "dnb_aml_analyst" and password: "Password1"
 ######    Preparing Test Data
-    And I enter value: "New" to filter field: "DNB_AML_HMPG_CDDAlerts_interactiveListTable_DNB_AML_HMPG_CDD_StatusName_filterCell_0"
+    And I enter value: "New" to filter field: "DNB_AML_HMPG_CDDAlerts_interactiveListTable_DNB_AML_HMPG_CDD_StatusName_filterCell"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "CDD Alerts"
     And I click on tab with label: "Alert Management"
     And I store value in field: "ALERT_IDENTIFIER" in section name: "Alert Management"
@@ -269,8 +282,8 @@ Feature: [CDD][P1] Write Access Alert Permissions CDD and ODD
     When I log into application by login: "dnb_aml_analyst" and password: "Password1"
 ######    Preparing Test Data
     And I click on tab with label: "ODD Alerts"
-    And I enter value: "New" to filter field: "DNB_AML_HMPG_ODDAlerts_interactiveListTable_DNB_AML_HMPG_CDD_StatusName_filterCell_0"
-    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "ODD Alerts"
+    And I enter value: "New" to filter field: "DNB_AML_HMPG_ODDAlerts_interactiveListTable_DNB_AML_HMPG_CDD_StatusName_filterCell"
+    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "CDD Alerts"
     And I click on tab with label: "Alert Management"
     And I store value in field: "ALERT_IDENTIFIER" in section name: "Alert Management"
 #    Other Associated Parties
@@ -395,4 +408,3 @@ Feature: [CDD][P1] Write Access Alert Permissions CDD and ODD
       | Permission denied | CASE_NAME_SHORT_25 | 1          | Alerts List  |
     And I logout from application
     Then I am on login page
-

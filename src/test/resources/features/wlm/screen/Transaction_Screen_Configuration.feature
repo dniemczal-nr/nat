@@ -33,5 +33,5 @@ Feature: [WLM][P3] Transaction screen configuration
       | No. of Matches                | Selected Transactions |
       | Message Id                    | Selected Transactions |
       | Linked Flag                   | Selected Transactions |
-    And I select menu option: "Logout" to call screen
+    And I logout from application
     Then I am on login page

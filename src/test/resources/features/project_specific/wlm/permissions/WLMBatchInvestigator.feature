@@ -22,8 +22,7 @@ Feature: [BASE][P1] WLM Batch Investigator
     Then I see menu option: "My Work->My Notifications->Sent Items"
     Then I see menu option: "My Work->My Notifications->Deleted Items"
     Then I see menu option: "Group Work->All Alerts"
-    Then I see menu option: "Group Work->Alerting Subjects"
-    Then I see menu option: "Group Work->All Historical Alerts"
+    Then I see menu option: "Group Work->WLM Historical Alerts"
     Then I see menu option: "Group Work->All Cases"
     Then I see menu option: "Group Work->All Minor Groups"
     Then I see menu option: "Group Work->Transaction Worklist"
@@ -97,6 +96,11 @@ Feature: [BASE][P1] WLM Batch Investigator
     And I click button with label: "Search"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
     Then I see workflow actions specified by configuration parameter: "WORKFLOW.WLM_BATCH.ALERT.CASE_RO.STATUS.UNDER_INVESTIGATION.ACTIONS"
+    And I see menu option: "Group Works->All Cases"
+    And I select current date to
+    And I click button with label: "Search"
+    And I click on link in row: "1" in field "CASE_NAME" in section name: "Matching Cases"
+    And I do not see any key actions
     And I logout from application
     Then I am on login page
 
@@ -182,6 +186,5 @@ Feature: [BASE][P1] WLM Batch Investigator
     And I click icon button with hint: "Linked As", in row: "1" in field " LINK_TYPE" in section name: "Transactions"
     Then I click button with label: "Save" in popup section
     Then I click icon button with hint: "Unlink Account from Alert", in row: "1" in field " UNLINK_IMG_SRC_IMG" in section name: "Accounts"
-
     And I logout from application
     Then I am on login page

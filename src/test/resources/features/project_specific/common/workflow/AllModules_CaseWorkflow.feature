@@ -11,96 +11,98 @@ Feature: [AML][P1] All modules - Case workflows
 
   @DNBPLATMIG-1651
   Scenario: WLM - Case workflows
-    When I log into application by login: "admin" and password: "password"
-
+    When I log into application by login: "wlm_case" and password: "Password1"
+    And I create new AML Case with narrativeCase: "WLM Case", type: "Sanctions & PEP", organizationUnit: "Norway Eiendom"
+    And I see that active workflow item has following status: "Under Investigation"
+    And I see workflow actions specified by configuration parameter: "WORKFLOW.CDD_ODD.CASE.STATUS.NORWEGIAN_UNDER_INVESTIGATION.ACTIONS"
+    And I click Key Action button with label: "Close"
+    And I click button with label: "Save"
+    And I see case status: "Closed"
+    And I see workflow actions specified by configuration parameter: "WORKFLOW.CDD_ODD.CASE.STATUS.CLOSED.ACTIONS"
+    And I click Key Action button with label: "Re-Open"
+    And I click button with label: "Save"
+    And I see case status: "Under Investigation"
+    And I click button with label: "Request For Information"
+    And I click button with label: "Save"
+    And I see case status: "Awaiting Information"
+    And I see workflow actions specified by configuration parameter: "WORKFLOW.CDD_ODD.CASE.STATUS.ASSIGNED_AWAITING_INFORMATION.ACTIONS"
+    And I click Key Action button with label: "Information Received"
+    And I click button with label: "Save"
+    And I see case status: "Under Investigation"
+    And I create Altinn Report with caseReasons: "Annet"
+    And I click button with label: "Save"
+    And I see case status: "Altinn Review"
+    And I see workflow actions specified by configuration parameter: "WORKFLOW.CDD_ODD.CASE.STATUS.NORWEGIAN_ALTINN_REVIEW.ACTIONS"
     Then I logout from application
 
   @DNBPLATMIG-1651
   Scenario: CDD - Case workflows
     When I log into application by login: "admin" and password: "password"
-
+    And I enter value: "New" to filter field: "Status"
+    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "CDD Alerts"
+    And I click Key Action button with label: "Assign To Me"
+    And I click Key Action button with label: "Link To New CDD Case"
+    And I enter value: "CDD Test" to text field: "CASE_NARRATIVE"
+    And I select value: "Norway Eiendom" from dropdown list with name: "DOMAIN_CODE"
+    And I click button with label: "Save"
+    Then I logout from application
+    When I log into application by login: "test_nor_cddcase" and password: "Password1"
+    And I see menu option: "Group Work->All Cases"
+    And I click button with label: "Clear"
+    And I select current date to
+    And I click section with label: "Supplementary Attributes"
+    And I select value: "Norway Eiendom" from dropdown list with name: "ORGUNIT_ID"
+    And I click button with label: "Search"
+    And I click on link in row: "1" in field "CASE_NAME" in section name: "Matching Cases"
+    And I see that active workflow item has following status: "Under Investigation"
+    And I see workflow actions specified by configuration parameter: "WORKFLOW.CDD_ODD.CASE.STATUS.NORWEGIAN_NOTASSIGNED_UNDER_INVESTIGATION.ACTIONS"
+    And I click Key Action button with label: "Assign To Me"
+    And I see workflow actions specified by configuration parameter: "WORKFLOW.CDD_ODD.CASE.STATUS.NORWEGIAN_UNDER_INVESTIGATION.ACTIONS"
+    And I click Key Action button with label: "Close"
+    And I click button with label: "Save"
+    And I see case status: "Closed"
+    And I see workflow actions specified by configuration parameter: "WORKFLOW.CDD_ODD.CASE.STATUS.CLOSED.ACTIONS"
+    And I click Key Action button with label: "Re-Open"
+    And I click button with label: "Save"
+    And I see case status: "Under Investigation"
+    And I click button with label: "Request For Information"
+    And I click button with label: "Save"
+    And I see case status: "Awaiting Information"
+    And I see workflow actions specified by configuration parameter: "WORKFLOW.CDD_ODD.CASE.STATUS.ASSIGNED_AWAITING_INFORMATION.ACTIONS"
+    And I click Key Action button with label: "Information Received"
+    And I click button with label: "Save"
+    And I see case status: "Under Investigation"
+    And I create Altinn Report with caseReasons: "Annet"
+    And I click button with label: "Save"
+    And I see case status: "Altinn Review"
+    And I see workflow actions specified by configuration parameter: "WORKFLOW.CDD_ODD.CASE.STATUS.NORWEGIAN_ALTINN_REVIEW.ACTIONS"
     Then I logout from application
 
   @DNBPLATMIG-1651
   Scenario: ODD - Case workflows
-    When I log into application by login: "admin" and password: "password"
-
+    When I log into application by login: "wlm_case" and password: "Password1"
+    And I create new AML Case with narrativeCase: "ODD Case", type: "CDD - ODD", organizationUnit: "Norway Eiendom"
+    And I see that active workflow item has following status: "Under Investigation"
+    And I see workflow actions specified by configuration parameter: "WORKFLOW.CDD_ODD.CASE.STATUS.NORWEGIAN_UNDER_INVESTIGATION.ACTIONS"
+    And I click Key Action button with label: "Close"
+    And I click button with label: "Save"
+    And I see case status: "Closed"
+    And I see workflow actions specified by configuration parameter: "WORKFLOW.CDD_ODD.CASE.STATUS.CLOSED.ACTIONS"
+    And I click Key Action button with label: "Re-Open"
+    And I click button with label: "Save"
+    And I see case status: "Under Investigation"
+    And I click button with label: "Request For Information"
+    And I click button with label: "Save"
+    And I see case status: "Awaiting Information"
+    And I see workflow actions specified by configuration parameter: "WORKFLOW.CDD_ODD.CASE.STATUS.ASSIGNED_AWAITING_INFORMATION.ACTIONS"
+    And I click Key Action button with label: "Information Received"
+    And I click button with label: "Save"
+    And I see case status: "Under Investigation"
+    And I create Altinn Report with caseReasons: "Annet"
+    And I click button with label: "Save"
+    And I see case status: "Altinn Review"
+    And I see workflow actions specified by configuration parameter: "WORKFLOW.CDD_ODD.CASE.STATUS.NORWEGIAN_ALTINN_REVIEW.ACTIONS"
     Then I logout from application
-
-  @DNBPLATMIG-1651
-  Scenario: HomePage CDD- Case workflows
-    When I log into application by login: "admin" and password: "password"
-
-    Then I logout from application
-
-
-  @DNBPLATMIG-1651
-  Scenario: HomePage CDD-ODD - Case workflows
-    When I log into application by login: "admin" and password: "password"
-
-    Then I logout from application
-
-
-  @DNBPLATMIG-1651
-  Scenario: HomePage WLM - Case workflows
-    When I log into application by login: "admin" and password: "password"
-
-    Then I logout from application
-
-#  @DNBPLATMIG-1651
-#  Scenario: Customer - Case workflows
-#    When I log into application by login: "admin" and password: "password"
-#    And I go to Customer with id: "19701060000"
-#    And I store value in field: "Cust_Name"
-#    And I click arrow icon button with hint: "MainActionButton" and choose text link: "Link to Existing Case"
-#    And I select value: "CDD - Customer Acceptance" from dropdown list with name: "DOMAIN_ID"
-#    And I click button with label: "Search"
-#    And I click on link in row: "1" in field "SELECT_CASE" in section name: "Matching Cases"
-#    And I see value: "CDD - Customer Acceptance" in field: "DOMAIN_CODE"
-#    And I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
-#    And I enter value: "[Cust_Name]" to filter field: "Name"
-#    And I click on link in row: "1" in field " CHANGE_IMPLICATED" in section name: "Customers"
-#    And I click on link with text: "Case Details"
-#    And I see value: "MUGHNIYAH, IMAD" in field: "CASE_NAME"
-#    And I click Key Action button with label: "Assign to me"
-#    And I click Key Action button with label: "Request Info"
-#    And I enter value: "Test" to text field: "COMMENT"
-#    And I click button with label: "Save"
-#    And I see status: "Awaiting Information"
-#    And I click Key Action button with label: "Info Received"
-#    And I enter value: "Test" to text field: "COMMENT"
-#    And I click button with label: "Save"
-#    And I see status: "Under Investigation"
-#    And I create Altinn Report with caseReasons: "Annet"
-#    Then I logout from application
-#
-#  @DNBPLATMIG-1651
-#  Scenario: Transactions - Case workflows
-#    When I log into application by login: "admin" and password: "password"
-#    And I select menu option: "Back Office->Transactions" to call screen
-#    And I enter value: "TXN-NUM-1-20090105" to text field: "SOURCE_TXN_NUM"
-#    And I click button with label: "Search"
-#    And I click on link in row: "1" in field " SOURCE_TXN_NUM" in section name: "List View"
-#    And I click arrow icon button with hint: "MainActionButton" and choose text link: "Link to Existing Case"
-#    And I select value: "CDD - ODD" from dropdown list with name: "DOMAIN_ID"
-#    And I click on link in row: "1" in field "SELECT_CASE" in section name: "Matching Cases"
-#    And I see value: "CDD - ODD" in field: "DOMAIN_CODE"
-#    And I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
-#    And I enter value: "[Cust_Name]" to filter field: "Name"
-#    And I click on link in row: "1" in field " CHANGE_IMPLICATED" in section name: "Customers"
-#    And I click on link with text: "Case Details"
-#    And I see value: "MUGHNIYAH, IMAD" in field: "CASE_NAME"
-#    And I click Key Action button with label: "Assign to me"
-#    And I click Key Action button with label: "Request Info"
-#    And I enter value: "Test" to text field: "COMMENT"
-#    And I click button with label: "Save"
-#    And I see status: "Awaiting Information"
-#    And I click Key Action button with label: "Info Received"
-#    And I enter value: "Test" to text field: "COMMENT"
-#    And I click button with label: "Save"
-#    And I see status: "Under Investigation"
-#    And I create Altinn Report with caseReasons: "Annet"
-#    Then I logout from application
 
   @DNBPLATMIG-1651
   Scenario: Alerts - Case workflows
@@ -111,12 +113,10 @@ Feature: [AML][P1] All modules - Case workflows
     And I clear step specific jiras
     And I hove over element with title: "Create New Case"
     And I click on link with text: "CDD - ODD"
-    And I click Key Action button with label: "Request Info"
-    And I enter value: "Test" to text field: "COMMENT"
+    And I click Key Action button with label: "Request For Information"
     And I click button with label: "Save"
     And I see case status: "Awaiting Information"
-    And I click Key Action button with label: "Info Received"
-    And I enter value: "Test" to text field: "COMMENT"
+    And I click Key Action button with label: "Information Received"
     And I click button with label: "Save"
     And I see case status: "Under Investigation"
     And I create Altinn Report with caseReasons: "Annet"

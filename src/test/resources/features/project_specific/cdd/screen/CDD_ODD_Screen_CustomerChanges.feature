@@ -10,14 +10,12 @@ Feature: [CDD_ODD][P2] CDD_ODD - Customer changes
     Given I open environment
 
   @DNBPLATMIG-34
-  Scenario: Check functionalities in CDD Risk tab and CDD Risk All Orgs tab
+  Scenario: New fields in Search for Customers screen
     When I log into application by login: "admin" and password: "password"
-#    !!!!!!!!!!
     When I run test for following jira stories: "DNBPLATMIG-1627"
     And I select menu option: "Back Office->Subjects->Customers" to call screen
     And I enter value: "%A%" to text field: "CUSTOMER_NAME"
     And I click section with label: "Supplementary Attributes"
-
     And I select value: "Norway Eiendom" from dropdown list with name: "ORGUNIT_ID"
     And I run test for following jira stories: "DNBPLATMIG-1739"
     And I see following values in dropdown field
@@ -33,10 +31,14 @@ Feature: [CDD_ODD][P2] CDD_ODD - Customer changes
       | VALUE          | FIELD NAME   | ROW NUMBER | SECTION NAME      |
       | Norway Eiendom | ORGUNIT_CODE | 1          | Matching Customer |
     And I click button with label: "Clear"
-    Then I clear step specific jiras
-    And I enter value: "10801060000" to text field: "CUSTOMER_SOURCE_REF_ID"
-    And I click button with label: "Search"
-    And I click on link in row: "1" in field " CUSTOMER_NAME" in section name: "Matching Customer"
+    And I logout from application
+
+
+  @DNBPLATMIG-34
+  Scenario: Check functionalities in CDD Risk tab and CDD Risk All Orgs tab
+    When I log into application by login: "admin" and password: "password"
+    And I click on tab with label: "CDD Alerts"
+    And I click on link in row: "1" in field " CUSTOMER_NAME" in section name: "CDD Alerts"
     When I run test for following jira stories: "DNBPLATMIG-1629,DNBPLATMIG-1669"
     And I click on tab with label: "CDD Risk"
     And I store value in field: "SCENARIO_MODEL_ID"
@@ -49,11 +51,11 @@ Feature: [CDD_ODD][P2] CDD_ODD - Customer changes
       | Channel      | cell_DNB_CDD_PillarName | 4          | Score Contributions |
       | Product      | cell_DNB_CDD_PillarName | 5          | Score Contributions |
       | Transactions | cell_DNB_CDD_PillarName | 6          | Score Contributions |
-      | NotInUse     | cell_DNB_CDD_PillarName | 2          | Score Contributions |
+      | Other        | cell_DNB_CDD_PillarName | 7          | Score Contributions |
     When I run test for following jira stories: "DNBPLATMIG-1570,DNBPLATMIG-1933,DNBPLATMIG-1714,DNBPLATMIG-1354"
     And I see column: "Overrides" in section: "Score Contributions"
     And I click on link with text: "Risk Score Analysis"
-    And I see column: "Overrides" in section: "Score Contributions"
+    And I see column: "Overrides" in section: "Risk Pillars scores"
 #    Left Side
     When I run test for following jira stories: "DNBPLATMIG-1841"
     And I see value: "CDD Risk Score:" in field: "DNB_CDD_CDDRiskPillarsScoreListLeft__CDD_Score"
@@ -86,27 +88,14 @@ Feature: [CDD_ODD][P2] CDD_ODD - Customer changes
     And I search value: "Final Score" in field "cell_DNB_CDD_RiskPillarsScore_PillarName" in section id "DNB_CDD_CDDRiskPillarsScoreListRighttab" and store row number in ROW_NUMBER
     And I see value: "[cell_CDD_RiskScore_2]" in field: "SCORE" in section id: "DNB_CDD_CDDRiskPillarsScoreListRighttab"
     And I see value: "[cell_CDD_RiskScore_2]" in field: "cell_DNB_CDD_RiskPillarsScore_WeightedScore" in section id: "DNB_CDD_CDDRiskPillarsScoreListRighttab"
-#red background / comparision
-    And I search value: "Customer" in field "cell_DNB_CDD_RiskPillarsScore_PillarName" in section id "outerSectionDNB_CDD_CDDRiskPillarsScoreListLeft" and store row number in ROW_NUMBER
-    And I see warning background in row: "[ROW_NUMBER]" for field: "cell_DNB_CDD_RiskPillarsScore_PillarName" in section id: "outerSectionDNB_CDD_CDDRiskPillarsScoreListLeft"
-    And I see value: "50" in field: "cell_DNB_CDD_RiskPillarsScore_InitialPillarRiskScore" in row: "[ROW_NUMBER]" in section: "outerSectionDNB_CDD_CDDRiskPillarsScoreListLeft"
-
-    And I search value: "Score overrides" in field "cell_DNB_CDD_RiskPillarsScore_PillarName" in section id "outerSectionDNB_CDD_CDDRiskPillarsScoreListLeft" and store row number in ROW_NUMBER
-    And I see warning background in row: "[ROW_NUMBER]" for field: "cell_DNB_CDD_RiskPillarsScore_PillarName" in section id: "outerSectionDNB_CDD_CDDRiskPillarsScoreListLeft"
-    And I see value: "100" in field: "cell_DNB_CDD_RiskPillarsScore_InitialPillarRiskScore" in row: "[ROW_NUMBER]" in section: "outerSectionDNB_CDD_CDDRiskPillarsScoreListLeft"
-
-    And I search value: "Customer" in field "cell_DNB_CDD_RiskPillarsScore_PillarName" in section id "outerSectionDNB_CDD_CDDRiskPillarsScoreListRight" and store row number in ROW_NUMBER
-    And I see warning background in row: "[ROW_NUMBER]" for field: "cell_DNB_CDD_RiskPillarsScore_PillarName" in section id: "outerSectionDNB_CDD_CDDRiskPillarsScoreListRight"
-    And I see value: "30" in field: "cell_DNB_CDD_RiskPillarsScore_InitialPillarRiskScore" in row: "[ROW_NUMBER]" in section: "outerSectionDNB_CDD_CDDRiskPillarsScoreListRight"
-#comparision
     And I logout from application
 
   @DNBPLATMIG-1306
   Scenario: Check Pillar / Overrides risk score
     When I log into application by login: "admin" and password: "password"
-    When I select menu option: "Back Office->Subjects->Customers" to call screen
-    And I go to Customer with id: "88010600000"
-    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "All Alerts"
+    And I click on tab with label: "CDD Alerts"
+    And I click on link in row: "1" in field " CUSTOMER_NAME" in section name: "CDD Alerts"
+    And I click on tab with label: "CDD Risk"
     When I run test for following jira stories: "DNBPLATMIG-1993"
     And I store numeric value from tab with part of the label: "Score Contributions"
     And I see value: "[Score Contributions]" in text field: "FINAL_RISK_SCORE"
@@ -123,8 +112,7 @@ Feature: [CDD_ODD][P2] CDD_ODD - Customer changes
     When I run test for following jira stories: "DNBPLATMIG-1305"
     And I see tab with label: "Geography (X)"
     And I see tab with label: "Channel (X)"
-    When I run test for following jira stories: "DNBPLATMIG-1660"
-    And I click element by id: "CDD_ScoreHistoryListDNB_CDD_ScoreHistory_RiskScoreAnalysis20_spanicon"
+    And I click on link with text: "Risk Score Analysis"
     And I see tab with id: "DNB_CDD_PillarGeoAnalysisDetailsLefttab" and label: "Geography (X)"
     And I see tab with id: "DNB_CDD_PillarGeoAnalysisDetailsRighttab" and label: "Geography (X)"
     And I see tab with id: "DNB_CDD_PillarChnAnalysisDetailsLefttab" and label: "Channel (X)"
@@ -132,15 +120,9 @@ Feature: [CDD_ODD][P2] CDD_ODD - Customer changes
     And I click button with label: "SWITCH_VIEW_TO"
     And I see tab with id: "DNB_CDD_PillarGeoDetailstab" and label: "Geography (X)"
     And I see tab with id: "DNB_CDD_PillarChnDetailstab" and label: "Channel (X)"
-    And I click column: "Pillar Name" in section: "Score Contributions"
-    And I click column: "Initial Pillar Score" in section: "Score Contributions"
-    And I click column: "Initial Pillar Risk Level" in section: "Score Contributions"
-    And I click column: "Weighted Score" in section: "Score Contributions"
-    And I click column: "Overrides" in section: "Score Contributions"
     And I clear step specific jiras
     When I run test for following jira stories: "DNBPLATMIG-1673"
-    And I do not see any element with image alt: "Descending" in tab with class: "cell_CDD_ContributionInfo_1" in section: "Override"
+    And I do not see any element with image alt: "Descending" in tab with class: "cell_CDD_ContributionInfo_1" in section: "Other"
     And I clear step specific jiras
     And I logout from application
     Then I am on login page
-

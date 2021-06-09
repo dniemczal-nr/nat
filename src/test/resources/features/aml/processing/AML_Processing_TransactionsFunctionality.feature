@@ -1,5 +1,3 @@
-@ignore
-@REVIEW_ME
 @all
 @common
 @P3
@@ -28,7 +26,12 @@ Feature: [AML][P3] Processing - More details in the Transaction Search Screen
       | Description          | List View    |
       | Account ID           | List View    |
       | Branch ID            | List View    |
-    And I wait here for: "3" seconds
+    And I click button with label: "Load View"
+    And I click button with label: "Reset to Default View"
+    And I add column "Counterparty Name" to Table
+    And I wait here for: "5" seconds
+    And I add column "Branch ID" to Table
+    And I wait here for: "5" seconds
     When I run test for following jira stories: "DNBPLATMIG-487,DNBPLATMIG-965"
     And I see following values in table
       | VALUE                       | FIELD NAME           | ROW NUMBER | SECTION NAME |
@@ -48,35 +51,20 @@ Feature: [AML][P3] Processing - More details in the Transaction Search Screen
     When I run test for following jira stories: "DNBPLATMIG-985"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I click button with label: "Clear"
-#    And I enter value: "A202003101009" to text field: "ALERT_IDENTIFIER"
     And I select current date to
     And I click section with label: "Supplementary Attributes"
     And I select value: "SM" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
-#    And I click on link in row: "1" in field " ALERT_IDENTIFIER" in section: "Matching Alerts"
-#    And I click element by id: "AML_Alert_ContributingTransactionstab"
-#    And I see no rows in section name: "Contributing Transactions"
-#    And I click on link in row: "1" in field "TRANSACTIONS" in section: "AML__SMAlertDetectionDetails_v45"
-#    And I see following values in table
-#      | VALUE                 | FIELD NAME            | ROW NUMBER | SECTION NAME              |
-#      | REFACCTEST32120090105 | ACCOUNT_SOURCE_REF_ID | 1          | Contributing Transactions |
-##      | REFACCTEST33520090106 | ACCOUNT_SOURCE_REF_ID | 1          | Contributing Transactions |
-#    And I click icon button with hint: "[Alt+B] Back"
-#    And I click button with label: "Clear"
-##    And I enter value: "A202002221010" to text field: "ALERT_IDENTIFIER"
-#    And I click section with label: "Supplementary Attributes"
-#    And I select value: "SM" from dropdown list with name: "SOURCE_SYSTEM"
-#    And I click button with label: "Search"
-#    And I click on link in row: "1" in field " ALERT_IDENTIFIER" in section: "Matching Alerts"
-#    And I click element by id: "AML_Alert_ContributingTransactionstab"
-#    And I see no rows in section name: "Contributing Transactions"
-#    And I click on link in row: "1" in field "TRANSACTIONS" in section: "AML__SMAlertDetectionDetails_v45"
-#    And I see following values in table
-#      | VALUE                 | FIELD NAME            | ROW NUMBER | SECTION NAME              |
-#      | REFACCTEST32120090105 | ACCOUNT_SOURCE_REF_ID | 1          | Contributing Transactions |
-##      | REFACCTEST33520090106 | ACCOUNT_SOURCE_REF_ID | 1          | Contributing Transactions |
-    And I select menu option: "Logout" to call screen
+    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching WLM Alerts"
+    And I click element by id: "AML_Alert_ContributingTransactionstab"
+    And I see no rows in section name: "Contributing Transactions"
+    And I click on link in row: "1" in field "TRANSACTIONS" in section id: "AML__SMAlertDetectionDetails_v45"
+    And I see following values in table
+      | VALUE                 | FIELD NAME            | ROW NUMBER | SECTION NAME              |
+      | REFACCTEST32120090105 | ACCOUNT_SOURCE_REF_ID | 1          | Contributing Transactions |
+    And I logout from application
     Then I am on login page
+
 
 
 

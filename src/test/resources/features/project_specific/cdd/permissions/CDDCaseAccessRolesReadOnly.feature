@@ -27,8 +27,54 @@ Feature: [BASE][P1] CDD Case Access Roles Read Only
     And I logout from application
     Then I am on login page
 
-  @DNBPLATMIG-2367
-  Scenario:  Home Page no Access permission
+  @DNBPLATMIG-1990
+  Scenario: Test for Home Page: DNB_WLM_HomePage
+    Then I am on login page
+    And I log into application by login: "admin" and password: "password"
+    And I select menu option: "Administration->Authentication->Users" to call screen
+    And I enter value: " test_user_case_cddreadonly" to filter field: "Login"
+    And I click on link in row: "1" in field "LOGIN" in section name: "Users"
+    And I click on tab with label: "Details"
+    And I select value: "DNB_WLM_HomePage" from dropdown list with name: "HOME_PAGE_ID"
+    And I click button with label: "Save"
+    And I logout from application
+    Then I am on login page
+    And I log into application by login: " test_user_case_cddreadonly" and password: "Password1"
+    And I see warning containing message: "Your privileges do not allow you to view this screen."
+    And I logout from application
+    Then I am on login page
+
+
+  @DNBPLATMIG-1990
+  Scenario: Test for Home Page: DNB_GenericHomePage
+    Then I am on login page
+    And I log into application by login: "admin" and password: "password"
+    And I select menu option: "Administration->Authentication->Users" to call screen
+    And I enter value: " test_user_case_cddreadonly" to filter field: "Login"
+    And I click on link in row: "1" in field "LOGIN" in section name: "Users"
+    And I click on tab with label: "Details"
+    And I select value: "DNB_GenericHomePage" from dropdown list with name: "HOME_PAGE_ID"
+    And I click button with label: "Save"
+    And I logout from application
+    Then I am on login page
+    And I log into application by login: " test_user_case_cddreadonly" and password: "Password1"
+    And I see warning containing message: "Your privileges do not allow you to view this screen."
+    And I logout from application
+    Then I am on login page
+
+
+  @DNBPLATMIG-2367,DNBPLATMIG-1990
+  Scenario:  Test for Home Page: DNB_InvestigatorHomePage
+    Then I am on login page
+    And I log into application by login: "admin" and password: "password"
+    And I select menu option: "Administration->Authentication->Users" to call screen
+    And I enter value: " test_user_case_cddreadonly" to filter field: "Login"
+    And I click on link in row: "1" in field "LOGIN" in section name: "Users"
+    And I click on tab with label: "Details"
+    And I select value: " DNB_InvestigatorHomePage" from dropdown list with name: "HOME_PAGE_ID"
+    And I click button with label: "Save"
+    And I logout from application
+    Then I am on login page
     When I log into application by login: "test_user_case_cddreadonly" and password: "Password1"
     Then I see warning containing message: "Your privileges do not allow you to view this screen"
     And I logout from application
@@ -45,7 +91,7 @@ Feature: [BASE][P1] CDD Case Access Roles Read Only
     And I logout from application
     Then I am on login page
 
-  @DNBPLATMIG-2367
+  @DNBPLATMIG-2367, @DNBPLATMIG-1990
   Scenario: Key Actions no permission
     When I log into application by login: "test_user_case_cddreadonly" and password: "Password1"
     Then I select menu option: "Group Work->All Cases" to call screen

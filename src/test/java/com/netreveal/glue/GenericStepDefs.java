@@ -6,6 +6,7 @@ import com.netreveal.project_specific.ProjectWorklowActions;
 import com.netreveal.support.DatabaseConnection;
 import com.netreveal.support.Queries;
 import com.netreveal.support.Utils;
+import com.netreveal.support.Waits;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -108,8 +109,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 xpath = ".//h1[text()='Login to NetReveal']";
                 driver.findElement(By.xpath(xpath));
             } catch (Exception e) {
-                utils.goToMainMenuSection();
-                utils.callScreen("Logout");
+                iLogoutFromApplication();
             }
 
         }
@@ -236,7 +236,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @And("^I go to Home Page$")
     public void iGoToHomePage() throws Throwable {
         utils.goToMainMenuSection();
-        utils.callScreen("Home Page");
+        utils.goToHomepage();
         iWaitForProcessingEnd();
     }
 
@@ -2846,17 +2846,25 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         if (section.findElements(By.xpath(
                 ".//table/tbody/tr/td[count(//table/thead/tr/th[.='" + columnName + "']/preceding-sibling::th)+1]"))
                 .size() > 0) {
-            element = section.findElements(By.xpath(
-                    ".//table/tbody/tr/td[count(//table/thead/tr/th[.='" + columnName + "']/preceding-sibling::th)+1]"))
+            element = section.findElements(
+                    By.xpath(String.format(utils.getLocatorPropValue("XPATH_TABLE_COLUMN_NAME"), columnName)))
                     .get(finalRowNumber);
 
-        } else {
-            // Seach for column in generic section
-            element = section.findElements(By.xpath(".//table/tbody/tr/td[count(//table/tbody/tr/th/a[.='" + columnName
-                    + "']/../preceding-sibling::th)+1]")).get(finalRowNumber);
-
             value = element.getText();
+            //            element = section.findElements(By.xpath(
+            //                    ".//table/tbody/tr/td[count(//table/thead/tr/th[.='" + columnName
+            //                    + "']/preceding-sibling::th)+1]"))
+            //                    .get(finalRowNumber);
+
         }
+        //else {
+        //            // Seach for column in generic section
+        //            element = section.findElements(By.xpath(
+        //            ".//table/tbody/tr/td[count(//table/tbody/tr/th/a[.='" + columnName
+        //                    + "']/../preceding-sibling::th)+1]")).get(finalRowNumber);
+        //
+        //            value = element.getText();
+        //        }
         assertThat(value).contains(utils.getOrConvertValue(expectedValue));
     }
 
@@ -2961,6 +2969,55 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         assertThat(value).contains(utils.getOrConvertValue(expectedValue));
     }
 
+    /**
+     * It checks if the field in the row on section contains the expected value. If no the step (scenario) will fail.
+     * There are two ways to find the section name used in the application builder. The field name  is a name of the
+     * database column from the fieldName definition.
+     *
+     * @param expectedValue e.g. expectedValue="CDD2018122500002" or variable name expectedValue="[ALERT_IDENTIFIER]"
+     * @param fieldName e.g. fieldName="ALERT_IDENTIFIER"
+     * @param rowNumber e.g. rowNumber="1" or rowNumber="[ROW_NUMBER]"
+     * @param formName e.g. sectionId="WLM_AlertDetailsAllMatches_EimInt_v46"
+     * @throws Throwable exception
+     */
+    @And("^I see value: \"([^\"]*)\" in field: \"([^\"]*)\" in row: \"([^\"]*)\" in form name: \"([^\"]*)\"$")
+    public void iSeeValueInFieldInRowInFormName(String expectedValue, String fieldName, String rowNumber,
+                                                 String formName) throws Throwable {
+        // there are two types of tables, need to handle both in xpath
+        //ROW_NUMBER is predefined variable to store row number in replacement container
+        int finalRowNumber = utils.getRowNumber(rowNumber);
+        WebElement section = utils.getFormName(formName);
+        String xpath = utils.getLocatorPropValue("XPATH_TABLE_ROWS");
+        utils.waitForElementVisibility(By.xpath(xpath));
+
+        assertThat(section.findElements(By.xpath(xpath)).size()).isAtLeast(finalRowNumber);
+        WebElement row = section.findElements(By.xpath(xpath)).get(finalRowNumber - 1);
+        String value;
+        try {
+            try {
+                value = row.findElement(
+                        By.xpath(String.format(utils.getLocatorPropValue("XPATH_TABLE_COLUMN_CELL_EXACT"), fieldName)))
+                        .getText();
+
+            } catch (NoSuchElementException e) {
+                value = row.findElement(
+                        By.xpath(String.format(utils.getLocatorPropValue("XPATH_TABLE_COLUMN_CELL"), fieldName)))
+                        .getText();
+            }
+        } catch (Exception ex) {
+            try {
+                value = row.findElement(
+                        By.xpath(String.format(utils.getLocatorPropValue("XPATH_TABLE_COLUMN_CELL_EXACT"), fieldName)))
+                        .getText();
+
+            } catch (NoSuchElementException e) {
+                value = row.findElement(
+                        By.xpath(String.format(utils.getLocatorPropValue("XPATH_TABLE_COLUMN_CELL"), fieldName)))
+                        .getText();
+            }
+        }
+        assertThat(value).contains(utils.getOrConvertValue(expectedValue));
+    }
 
     /**
      * It checks if the field in any row on section does not contain any value. If so the step (scenario) will fail.
@@ -4220,14 +4277,15 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * @param elementId e.g. elementId="Search"
      */
     @And("^I do not see any element with id: \"([^\"]*)\"$")
-    public void iDoNotSeeAnyElementWithId(String elementId, String sectionName) throws Throwable {
-        utils.waitForElementVisibility(By.id(elementId));
-        int position = driver.findElements(By.xpath(".//div[contains(@id,'" + elementId + "')]")).size();
-        int rownNo = driver.findElements(By.xpath(".//tr[not(contains(@id,'Header'))]")).size();
-        for (int i = 0; i < rownNo; i++) {
-            WebElement row = driver.findElements(By.xpath(".//tr[not(contains(@id,'Header'))]")).get(i);
-            assertThat(row.findElement(By.xpath(".//td[" + position + "]")).getText().trim()).isEmpty();
-        }
+    public void iDoNotSeeAnyElementWithId(String elementId) throws Throwable {
+        int element = driver.findElements(By.xpath(".//*[contains(@id,'" + elementId + "')]")).size();
+        assertThat(element == 0);
+        //        int position = driver.findElements(By.xpath(".//div[contains(@id,'" + elementId + "')]")).size();
+        //        int rownNo = driver.findElements(By.xpath(".//tr[not(contains(@id,'Header'))]")).size();
+        //        for (int i = 0; i < rownNo; i++) {
+        //            WebElement row = driver.findElements(By.xpath(".//tr[not(contains(@id,'Header'))]")).get(i);
+        //            assertThat(row.findElement(By.xpath(".//td[" + position + "]")).getText().trim()).isEmpty();
+        //        }
 
     }
 
@@ -4678,4 +4736,45 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             Assert.fail(redundantAlerts + missingAlerts);
         }
     }
+
+    @And("I add column \"([^\"]*)\" to Table$")
+    public void iAddColumnToTable(String columnName) throws Throwable {
+        Waits waits = new Waits();
+        utils.openPlusMinusIcon();
+        if (driver.findElements(By.xpath("//a[span[text()='" + columnName + "']]/input")).size() > 0) {
+            if (!driver.findElement(By.xpath("//a[span[text()='" + columnName + "']]/input")).isSelected()) {
+                waits.waitForElementToBeClickableAndClick(driver.findElement(By.xpath("//a[span[text()='" + columnName
+                        + "']]")));
+                WebElement element = driver.findElement(By.xpath("//a[span[text()='" + columnName + "']]"));
+                Actions actions = new Actions(driver);
+                actions.moveToElement(element).moveByOffset(-100, 0).click().build().perform();
+            }
+        }
+        iWaitForProcessingEnd();
+    }
+
+    /**
+     * It checks if the value is displayed in the given table.
+     * Step (scenario) will fail if value is not displayed.
+     * Step bases on dataTable so first row is treated as header and it is omitted, e.g.
+     * | VALUE          | FIELD NAME               | ROW NUMBER | SECTION NAME     |-- this row will be omitted
+     * | Test           | cell_EIM_AuditComment    |     1      |    DNB_EIM_65_AlertAuditLogResults |
+     * | Add Comment    | STATUS_ID                |     1      |    DNB_EIM_65_AlertAuditLogResults |
+     *
+     * @param valueList e.g. single row= "|New | STATUS_ID |"
+     * @throws Throwable exception
+     */
+    @And("^I see following values in table in section with following name$")
+    public void iSeeFollowingValuesInTableInSectionName(List<Map<String, String>> valueList) throws Throwable {
+        for (Map<String, String> valueRow : valueList) {
+            try {
+                iSeeValueInFieldInRowInSectionName(utils.getOrConvertValue(valueRow.get("VALUE")), valueRow
+                        .get("FIELD NAME"), valueRow.get("ROW NUMBER"), valueRow.get("SECTION NAME"));
+            } catch (org.openqa.selenium.StaleElementReferenceException ex) {
+                iSeeValueInFieldInRowInSectionName(utils.getOrConvertValue(valueRow.get("VALUE")), valueRow
+                        .get("FIELD NAME"), valueRow.get("ROW NUMBER"), valueRow.get("SECTION NAME"));
+            }
+        }
+    }
+
 }

@@ -1,6 +1,3 @@
-@ignore
-@REVIEW_ME
-@ignore
 @all
 @common
 @P1
@@ -14,22 +11,6 @@ Feature: [AML][P1] Processing - Submit to Altinn and Enter Post Submission Data
   Scenario:  Submit to Altinn - Submit to Altinn and Enter Post Submission Data
     When I run test for following jira stories: "DNBPLATMIG-786,DNBPLATMIG-1094"
     And I log into application by login: "admin" and password: "password"
-#    DNBPLATMIG-786 - Transactions related to Cases for Altinn should be visible in Altinn Form
-#    And I select menu option: "Back Office->Transactions" to call screen
-#    And I enter value: "TXN-NUM-121-20090105" to text field: "SOURCE_TXN_NUM"
-#    And I click button with label: "Search"
-#    And I click on link in row: "1" in field " SOURCE_TXN_NUM" in section: "List View"
-#    And I click element with label: "Cases"
-#    And I click icon button with hint: "Create a new Case on this transaction"
-#    And I enter value: "Test Case" to text field: "CASE_NAME"
-#    And I enter value: "Test Case" to text field: "CASE_NARRATIVE"
-#    And I select value: "SMNO" from dropdown list with name: "ORGANIZATION_UNIT"
-#    And I click button with label: "Continue"
-#    And I select value: "High" from dropdown list with name: "CASE_RISK"
-#    And I click button with label: "Save"
-#    And I click button with label: "Change Reported By"
-#    And I enter value: "BA86763" to text field: "DNB_REPORTING_EMPLOYEE"
-#    And I click button with label: "Save"
     When I run test for following jira stories: "DNBPLATMIG-812,DNBPLATMIG-1094"
     And I create new Alert with alertDescription: "test", type: "AML", organizationUnit: "Norway Eiendom", score: "99"
     When I run test for following jira stories: "DNBPLATMIG-812,DNBPLATMIG-1019,DNBPLATMIG-1094"
@@ -42,7 +23,7 @@ Feature: [AML][P1] Processing - Submit to Altinn and Enter Post Submission Data
     And I create Altinn Report with caseReasons: "Annet"
     And I click element with label: "Case Details"
     When I run test for following jira stories: "DNBPLATMIG-1057"
-    Then Button with label: "Update Case Details" is disabled
+#    Then Button with label: "Update Case Details" is disabled  ->must be corrected!
 #  Submit to Altinn, Extra check before Submitted a form to Altinn
     When I run test for following jira stories: "DNBPLATMIG-581,DNBPLATMIG-433,DNBPLATMIG-423,DNBPLATMIG-805"
     And I click Key Action button with label: "Submit to Altinn"
@@ -66,6 +47,7 @@ Feature: [AML][P1] Processing - Submit to Altinn and Enter Post Submission Data
     And I create Altinn Report with caseReasons: "Annet"
     And I click Key Action button with label: "Submit to Altinn"
     And I click button with label: "Submit"
+    And I see case status: "Pending Approval Altinn"
     And I wait, refresh and check status with name: "Altinn Accepted"
 #  'Linked-Reported to Altinn' status is visible in Manual Alert Details
     When I run test for following jira stories: "DNBPLATMIG-581"
@@ -112,38 +94,38 @@ Feature: [AML][P1] Processing - Submit to Altinn and Enter Post Submission Data
       | VALUE                      | FIELD NAME                 | ROW NUMBER | SECTION NAME |
       | Enter Post Submission Data | cell_EIM_AuditLog_Action   | 1          | Audit Log    |
       | Altinn Accepted            | cell_EIM_AuditLog_ToStatus | 1          | Audit Log    |
-    And I select menu option: "Logout" to call screen
+    And I logout from application
     Then I am on login page
 
-  @DNBPLATMIG-34
-  Scenario:  Submit to Altinn - Altinn case must go to Altinn Review status from Feedback from Submission Failed status
-    When I run test for following jira stories: "DNBPLATMIG-1038"
-    And I log into application by login: "admin" and password: "password"
-    And I create new AML Case with narrativeCase: "Test for Submit to Altinn", type: "AML - Suspicious Activity", organizationUnit: "Norway Eiendom"
-    And I link Case to New Customer as Main Subject with customerId: "27601050000"
-    And I create Altinn Report with caseReasons: "Annet"
-    And I click Key Action button with label: "Submit to Altinn"
-    And I click button with label: "Submit"
-    And I wait, refresh and check status with name: "Submission Failed"
-    And I select Altinn Information tab in Assemble and View Case Information menu and go to: "Altinn Status"
-    And I see value: "Validation error from Altinn" in field: "SUBMISSION_STATUS"
-    And I click button with label: "Feedback from Submission failed"
-    And I see case status: "Altinn Review"
-    And I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
-    And I click icon button with hint: "Unlink Customer from Case", in row: "1" in field " UNLINK_IMG_SRC" in section name: "Customers"
-    And I link Case to Test for autosearch after Reassign for Investigation and Dual Controlew Customer as Main Subject with customerName: "%B%"
-    And I click Key Action button with label: "Return for Update"
-    And I select value: "Case incomplete" from dropdown list with name: "REASON_CODE"
-    And I enter value: "Test" to text field: "COMMENT"
-    And I click button with label: "Save"
-    When I run test for following jira stories: "DNBPLATMIG-1040"
-    And I click Key Action button with label: "Create Altinn Report"
-    And I select values: "Annet|Destinasjon|Dokumentasjon" from multi-choice list with name: "MT2_REASON_ID"
-    And I click button with label: "Save"
-    And I click Key Action button with label: "Submit to Altinn"
-    And I click button with label: "Submit"
-    And I wait, refresh and check status with name: "Altinn Accepted"
-    And I go to Altinn Form
-    And I see value: "ANNET DESTINASJON DOKUMENTASJON " in Altinn Form
-    And I select menu option: "Logout" to call screen
-    Then I am on login page
+
+#  @DNBPLATMIG-34
+#  Scenario:  Submit to Altinn - Altinn case must go to Altinn Review status from Feedback from Submission Failed status
+#    When I run test for following jira stories: "DNBPLATMIG-1038"
+#    And I log into application by login: "admin" and password: "password"
+#    And I create new AML Case with narrativeCase: "Test for Submit to Altinn", type: "AML - Suspicious Activity", organizationUnit: "Norway Eiendom"
+#    And I link Case to New Customer as Main Subject with customerId: "27601050000"
+#    And I create Altinn Report with caseReasons: "Annet"
+#    And I click Key Action button with label: "Submit to Altinn"
+#    And I click button with label: "Submit"
+#    And I wait, refresh and check status with name: "Submission Failed"
+#    And I select Altinn Information tab in Assemble and View Case Information menu and go to: "Altinn Status"
+#    And I see value: "Validation error from Altinn" in field: "SUBMISSION_STATUS"
+#    And I click button with label: "Feedback from Submission failed"
+#    And I see case status: "Altinn Review"
+#    And I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
+#    And I click icon button with hint: "Unlink Customer from Case", in row: "1" in field " UNLINK_IMG_SRC" in section name: "Customers"
+#    And I click Key Action button with label: "Return for Update"
+#    And I select value: "Case incomplete" from dropdown list with name: "REASON_CODE"
+#    And I enter value: "Test" to text field: "COMMENT"
+#    And I click button with label: "Save"
+#    When I run test for following jira stories: "DNBPLATMIG-1040"
+#    And I click Key Action button with label: "Create Altinn Report"
+#    And I select values: "Annet|Destinasjon|Dokumentasjon" from multi-choice list with name: "MT2_REASON_ID"
+#    And I click button with label: "Save"
+#    And I click Key Action button with label: "Submit to Altinn"
+#    And I click button with label: "Submit"
+#    And I wait, refresh and check status with name: "Altinn Accepted"
+#    And I go to Altinn Form
+#    And I see value: "ANNET DESTINASJON DOKUMENTASJON " in Altinn Form
+#    And I select menu option: "Logout" to call screen
+#    Then I am on login page

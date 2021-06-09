@@ -1,9 +1,8 @@
-@ignore
-@REVIEW_ME
+@all
 @common
 @P1
-@ODDCaseAccessRolesReadOnly
-Feature: [BASE][P1] ODD Case Access Roles Read Only
+@ODDCaseReadOnly
+Feature: [BASE][P1] ODD Case Read Only
 
   Background:
     Given I open environment
@@ -11,7 +10,7 @@ Feature: [BASE][P1] ODD Case Access Roles Read Only
 
 
   @DNBPLATMIG-2367
-  Scenario:  CDD ReadOnly
+  Scenario:  ODD ReadOnly
     When I log into application by login: "testuser_casereadonly" and password: "Password1"
     Then I see menu option: "Group Work->All Cases"
     Then I see menu option: "Group Work->All Minor Groups"
@@ -22,29 +21,75 @@ Feature: [BASE][P1] ODD Case Access Roles Read Only
     Then I see menu option: "Back Office->Transactions"
     Then I see menu option: "Back Office->Cards"
     Then I see menu option: "Back Office->Events"
-    Then I see menu option: "Back Office->Search Customer Score"
     Then I see menu option: "Help->About"
     And I logout from application
     Then I am on login page
 
-  @DNBPLATMIG-2367
-  Scenario:  Home Page no Access permission
+
+  @DNBPLATMIG-1990
+  Scenario: Test for Home Page: DNB_WLM_HomePage
+    Then I am on login page
+    And I log into application by login: "admin" and password: "password"
+    And I select menu option: "Administration->Authentication->Users" to call screen
+    And I enter value: "testuser_casereadonly" to filter field: "Login"
+    And I click on link in row: "1" in field "LOGIN" in section name: "Users"
+    And I click on tab with label: "Details"
+    And I select value: "DNB_WLM_HomePage" from dropdown list with name: "HOME_PAGE_ID"
+    And I click button with label: "Save"
+    And I logout from application
+    Then I am on login page
+    And I log into application by login: "testuser_casereadonly" and password: "Password1"
+    And I see warning containing message: "Your privileges do not allow you to view this screen."
+    And I logout from application
+    Then I am on login page
+
+  @DNBPLATMIG-1990
+  Scenario: Test for Home Page: DNB_GenericHomePage
+    Then I am on login page
+    And I log into application by login: "admin" and password: "password"
+    And I select menu option: "Administration->Authentication->Users" to call screen
+    And I enter value: "testuser_casereadonly" to filter field: "Login"
+    And I click on link in row: "1" in field "LOGIN" in section name: "Users"
+    And I click on tab with label: "Details"
+    And I select value: "DNB_GenericHomePage" from dropdown list with name: "HOME_PAGE_ID"
+    And I click button with label: "Save"
+    And I logout from application
+    Then I am on login page
+    And I log into application by login: "testuser_casereadonly" and password: "Password1"
+    And I see warning containing message: "Your privileges do not allow you to view this screen."
+    And I logout from application
+    Then I am on login page
+
+  @DNBPLATMIG-2367,DNBPLATMIG-1990
+  Scenario:  Test for Home Page: DNB_InvestigatorHomePage
+    Then I am on login page
+    And I log into application by login: "admin" and password: "password"
+    And I select menu option: "Administration->Authentication->Users" to call screen
+    And I enter value: " testuser_casereadonly" to filter field: "Login"
+    And I click on link in row: "1" in field "LOGIN" in section name: "Users"
+    And I click on tab with label: "Details"
+    And I select value: " DNB_InvestigatorHomePage" from dropdown list with name: "HOME_PAGE_ID"
+    And I click button with label: "Save"
+    And I logout from application
+    Then I am on login page
     When I log into application by login: "testuser_casereadonly" and password: "Password1"
     Then I see warning containing message: "Your privileges do not allow you to view this screen"
     And I logout from application
     Then I am on login page
+
 
   @DNBPLATMIG-2367
   Scenario:  Search Cases
     When I log into application by login: "testuser_casereadonly" and password: "Password1"
     Then I select menu option: "Group Work->All Cases" to call screen
     And I click button with label: "Clear"
+    And I select current date to
     And I open section with text: "Supplementary Attributes" if it is not opened
     And I select value: "CDD - ODD" from dropdown list with name: "DOMAIN_ID"
     And I logout from application
     Then I am on login page
 
-  @DNBPLATMIG-2367
+  @DNBPLATMIG-2367,DNBPLATMIG-1990
   Scenario: Key Actions no permission
     When I log into application by login: "testuser_casereadonly" and password: "Password1"
     Then I select menu option: "Group Work->All Cases" to call screen
@@ -84,7 +129,7 @@ Feature: [BASE][P1] ODD Case Access Roles Read Only
     And I select Subjects tab in Assemble and View Alert Information menu and go to: "Other Associated Parties"
     And I click value: "Personal" from toolbar button with name: "Create Associated Party"
     And I enter value: "LastNameCDD" to text field: "LASTNAME"
-    And I click button with label: "Save"
+    And I click button with label: "Submit"
 #    Accounts
     And I select Entities tab in Assemble and View Alert Information menu and go to: "Accounts"
     And I click icon button with hint: "Link an account to the Alert"
@@ -158,7 +203,7 @@ Feature: [BASE][P1] ODD Case Access Roles Read Only
     Then I am on login page
 
   @DNBPLATMIG-2367
-  Scenario: Risc Score Analysis
+  Scenario: Risc Score Analysis and Score Contribution
     When I log into application by login: "testuser_casereadonly" and password: "Password1"
     Then I select menu option: "Back Office->Subjects->Customers" to call screen
     And I click button with label: "Clear"
@@ -167,5 +212,8 @@ Feature: [BASE][P1] ODD Case Access Roles Read Only
     And I click on link in row: "1" in field "CUSTOMER_NAME" in section name: "Matching Customers"
     And I click on tab with label: "CDD Risk"
     And I click button with label: "SWITCH_VIEW_TO"
+    When I run test for following jira stories: "DNBPLATMIG-1859"
+    And I click button with label: "SWITCH_VIEW_TO_2"
     And I logout from application
     Then I am on login page
+
