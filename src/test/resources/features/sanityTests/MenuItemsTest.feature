@@ -15,7 +15,6 @@ Feature: NetReveal Menu Items test for Admin
 
     Examples:
       | page                                                                      | title                                               |
-      | My Work->Home                                                             |                                                     |
       | My Work->My Alerts->My Active Alerts                                      | My Alerts                                           |
       | My Work->My Alerts->Create Alert                                          | Create Alert                                        |
       | My Work->Get Next Alert                                                   |                                                     |
@@ -162,11 +161,11 @@ Feature: NetReveal Menu Items test for Admin
       | Watchlist Manager->Administration->WLM Indexes Metrics                    | WLM Metrics                                         |
       | Watchlist Manager->Administration->View Coverage Report                   | WLM Coverage Report                                 |
       | Watchlist Manager->Administration->ReCalculate BO Screening Flag          | Calculate WLM BO Screening Flag                     |
-      | Watchlist Manager->Business Areas->Business Area Listing                  | Business Area Listing                               |
-      | Watchlist Manager->Business Areas->Create Business Area                   | Create Business Area                                |
+#      | Watchlist Manager->Business Areas->Business Area Listing                  | Business Area Listing                               |
+#      | Watchlist Manager->Business Areas->Create Business Area                   | Create Business Area                                |
 #      | Watchlist Manager->Processing->Single Lookup                              | Single Lookup  |
       | Watchlist Manager->Processing->Batch Processing                           | Batch Processing                                    |
-      | Watchlist Manager->Processing->Business Area Processing                   | Business Area Processing                            |
+#      | Watchlist Manager->Processing->Business Area Processing                   | Business Area Processing                            |
 #      | Watchlist Manager->Processing->WLM Validation->WLM Validation Processing  | WLM Validation processing  |
 #      | Watchlist Manager->Processing->WLM Validation->WLM Validation Results     | WLM Validation processing  |
       | Watchlist Manager->Match Exclusion->Match Exclusion Rules                 | Match Exclusion Rules                               |
@@ -211,6 +210,6 @@ Feature: NetReveal Menu Items test for Admin
       | Command And Control->Configuration                                        | Command And Control                                 |
       | Command And Control->Export Configuration                                 | Command And Control                                 |
       | Command And Control->Import Configuration                                 | Import Configuration                                |
-      | Command And Control->Reload Configuration                                 |                                                     |
+#      | Command And Control->Reload Configuration                                 |                                                     |
       | Command And Control->Report Builder                                       | Report Builder                                      |
       | Command And Control->Metric Jobs                                          | Metric Populator Jobs                               |
