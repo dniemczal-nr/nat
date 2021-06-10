@@ -78,18 +78,23 @@ public class ReportPlugin implements EventListener {
      * details.
      */
     public void handleStepStarted(TestStepStarted testStepStarted) {
-        String stepName = ((PickleStepTestStep) testStepStarted.getTestStep()).getStep().getText();
-        stepThreadLocal.set(new Step(stepName));
-        if (stepName.startsWith("I run test for following jira stories")) {
-            String[] stepJirasArray = ((PickleStepTestStep) testStepStarted.getTestStep()).getDefinitionArgument()
-                    .get(0).getValue().split(",");
-            jirasThreadLocal.set(new HashSet<>(Arrays.asList(stepJirasArray)));
-        } else if (stepName.equals("I clear step specific jiras")) {
-            stepThreadLocal.get().setJiras(null);
+        if (testStepStarted.getTestStep() instanceof io.cucumber.plugin.event.PickleStepTestStep) {
+            String stepName = ((PickleStepTestStep) testStepStarted.getTestStep()).getStep().getText();
+            stepThreadLocal.set(new Step(stepName));
+            if (stepName.startsWith("I run test for following jira stories")) {
+                String[] stepJirasArray = ((PickleStepTestStep) testStepStarted.getTestStep())
+                        .getDefinitionArgument().get(0).getValue()
+                        .split(",");
+                jirasThreadLocal.set(new HashSet<>(Arrays.asList(stepJirasArray)));
+            } else if (stepName.equals("I clear step specific jiras")) {
+                stepThreadLocal.get().setJiras(null);
+            } else {
+                stepThreadLocal.get().setJiras(jirasThreadLocal.get());
+            }
+            scenarioThreadLocal.get().addStep(stepThreadLocal.get());
         } else {
-            stepThreadLocal.get().setJiras(jirasThreadLocal.get());
+            stepThreadLocal.set(new Step("Hook"));
         }
-        scenarioThreadLocal.get().addStep(stepThreadLocal.get());
     }
 
     /**
@@ -116,7 +121,8 @@ public class ReportPlugin implements EventListener {
 
         }
         stepThreadLocal.get().setStatus(testResult);
-        String duration = decimalFormat.format(testStepFinished.getResult().getDuration().dividedBy(1000000000));
+        String duration = decimalFormat.format(testStepFinished.getResult().getDuration().dividedBy(1000000000)
+                .getSeconds());
         stepThreadLocal.get().setDuration(duration);
     }
 
@@ -125,7 +131,8 @@ public class ReportPlugin implements EventListener {
      * scenario details and test case result.
      */
     public void handleCaseFinished(TestCaseFinished testCaseFinished) {
-        String duration = decimalFormat.format(testCaseFinished.getResult().getDuration().dividedBy(1000000000));
+        String duration = decimalFormat.format(testCaseFinished.getResult().getDuration().dividedBy(1000000000)
+                .getSeconds());
         scenarioThreadLocal.get().setDuration(duration);
         String scenarioHash = Integer
                 .toString(featureTestThreadLocal.get().getName().hashCode() + scenarioThreadLocal.get().hashCode());
@@ -134,7 +141,7 @@ public class ReportPlugin implements EventListener {
         if (scenarioThreadLocal.get().getStatus() == Result.Failed) {
             String scenarioCucumberId = testCaseFinished.getTestCase().getUri().toString()
                     .substring(testCaseFinished.getTestCase().getUri().toString().lastIndexOf("/") + 1)
-                    + testCaseFinished.getTestCase().getLine();
+                    + testCaseFinished.getTestCase().getId().toString();
             scenarioThreadLocal.get()
                     .setErrorScreenshotName(ExtentTestNgFormatter.getFailedScenarioScreenshots(scenarioCucumberId));
             featureTestThreadLocal.get().increaseFailedNo();

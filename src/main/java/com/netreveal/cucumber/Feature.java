@@ -3,7 +3,6 @@ package com.netreveal.cucumber;
 import java.util.ArrayList;
 import java.util.List;
 
-
 public class Feature {
     private String featureId;
     private String name;

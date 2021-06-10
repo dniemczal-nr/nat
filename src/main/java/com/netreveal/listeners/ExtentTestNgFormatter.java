@@ -126,16 +126,16 @@ public class ExtentTestNgFormatter implements ISuiteListener, IInvokedMethodList
     public void onFinish(ISuite iSuite) {
         System.out.println("On finish has ben run");
         String[] tags = new String[]{PRIORITY_P1, PRIORITY_P2, PRIORITY_P3};
-        Boolean testResult = true;
+        boolean testResult = true;
 
-        for (Integer i = 0; i <= tags.length - 1; i++) { //iterate over tags
+        for (int i = 0; i <= tags.length - 1; i++) { //iterate over tags
 
-            Integer passed = ExtentTestNgFormatter.statistics.getOrDefault(tags[i] + "_PASSED", 0); //passed
-            Integer failed = ExtentTestNgFormatter.statistics.getOrDefault(tags[i] + "_FAILED", 0);  //failed
-            Integer total = passed + failed;  //total
-            Integer threshold = Integer.parseInt(getPropertyValue(tags[i] + "_THRESHOLD"));
+            int passed = ExtentTestNgFormatter.statistics.getOrDefault(tags[i] + "_PASSED", 0); //passed
+            int failed = ExtentTestNgFormatter.statistics.getOrDefault(tags[i] + "_FAILED", 0);  //failed
+            int total = passed + failed;  //total
+            int threshold = Integer.parseInt(getPropertyValue(tags[i] + "_THRESHOLD"));
 
-            Integer result = 0;
+            int result = 0;
             if (total > 0) {
                 result = (Integer) 100 * passed / total;
             }
@@ -181,7 +181,6 @@ public class ExtentTestNgFormatter implements ISuiteListener, IInvokedMethodList
         } catch (Exception e)  {
             System.out.println("Exception: " + e);
         }
-
     }
 
     /**
@@ -230,7 +229,7 @@ public class ExtentTestNgFormatter implements ISuiteListener, IInvokedMethodList
             System.out.println("Exception: " + e);
         } finally {
             try {
-                inputStream.close();
+                Objects.requireNonNull(inputStream).close();
             } catch (Exception e) {
                 Reporter.log(e.toString());
             }
