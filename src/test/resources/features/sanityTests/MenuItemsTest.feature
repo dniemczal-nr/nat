@@ -15,6 +15,7 @@ Feature: NetReveal Menu Items test for Admin
 
     Examples:
       | page                                                                      | title                                               |
+#      | My Work->Home                                                             |                                                     |
       | My Work->My Alerts->My Active Alerts                                      | My Alerts                                           |
       | My Work->My Alerts->Create Alert                                          | Create Alert                                        |
       | My Work->Get Next Alert                                                   |                                                     |
