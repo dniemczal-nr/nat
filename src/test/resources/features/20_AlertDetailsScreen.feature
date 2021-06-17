@@ -2678,6 +2678,16 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
+    @EBE000320-4032
+    Examples:
+      | Data Source | Message ID                          | Highlighted Matches                                                                                                                                                                                                                                                                                                                                                       |
+      | SWIFT_MX    | EBE000320-2548#01#1                 | charges_information_party_bic_iso2=KP,remittance_invoicee_bicorbei_iso2=KP,header_instructing_agent_bic_iso2=KP,ultimate_debtor_bicorbei_iso2=KP,header_instructed_agent_bic_iso2=KP,debtor_bicorbei_iso2=KP,creditor_bicorbei_iso2=KP,ultimate_creditor_bicorbei_iso2=KP,remittance_invoicer_bicorbei_iso2=KP,instructing_agent_bic_iso2=KP,instructed_agent_bic_iso2=KP |
+      | SWIFT_MX    | 274-ChrgsInfPrtBIC-tss_loc_c_iso#p4 | original_creditor_scheme_bicorbei_iso2=CU,charges_information_party_bic_iso2=CU,header_instructed_agent_bic_iso2=CU                                                                                                                                                                                                                                                       |
+      | SWIFT_MX    | 203-CrdtrNm-tss_l_sanc_ind_name#p4  | original_creditor_scheme_name=Lambert Mende                                                                                                                                                                                                                                                                                                                               |
+      | SWIFT_MX    | 248-CrdtrBICORBEI-tss_loc_b_iso#p4  | return_reason_originator_bicorbei_iso2=BY,remittance_invoicee_bicorbei_iso2=BY,creditor_bicorbei_iso2=BY,original_debtor_agent_bic_iso2=BY,instructed_agent_bic_iso2=BY                                                                                                                                                                                                   |
+      | SWIFT_MX    | 300-CrdtrCntrRsdnc-tss_loc_o_iso#p4 | remittance_invoicee_organization_issuer=RU,debtor_bicorbei_iso2=RU,debtor_agent_bic_iso2=DK,instructing_agent_bic_iso2=RU,creditor_scheme_bicorbei_iso2=RU                                                                                                                                                                                                                |
+      | SWIFT_MX    | 570-CrdtrAgntBIC-tss_loc_n_iso#p4   | header_instructing_agent_bic_iso2=IR,creditor_agent_bic_iso2=IR,remittance_invoicer_bicorbei_iso2=IR                                                                                                                                                                                                                                                                      |
+
     @EBE000320-2246
     @EBE000320-2577
     @EBE000320-3530Regression
