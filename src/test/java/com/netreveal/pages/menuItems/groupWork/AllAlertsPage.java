@@ -42,7 +42,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//a[contains(@id,'SupplementaryAttributes')]")
     private WebElement supplementaryAttributesLabel;
 
-    @FindBy(xpath = "//input[contains(@id,'AlertsSearch_LastUpdatedBetween__FROM')]")
+    @FindBy(xpath = "//input[contains(@id,'CreatedBetween__FROM')]")
     private WebElement dateFrom;
 
     @FindBy(xpath = "//input[contains(@id,'AssignedToSep')]")
