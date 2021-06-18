@@ -1023,7 +1023,7 @@ Feature: 73 SEPA Checks and Indexes
       | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Return Reason Additional Information against Local Sanctions Entity BIC6          | tss_l_sanc_ent_bic6           |
       | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Return Reason Originator BICORBEI against Local Sanctions Entity BIC6             | tss_l_sanc_ent_bic6           |
       | 240-RemitInfUnstrctrd-tss_l_sanc_ship_mmsi#p8             | Remittance Information Unstructured against Local Sanctions Ship MMSI             | tss_l_sanc_ship_mmsi         |
-      | 242-RemitInfUnstrctrd-tss_l_sanc_ship_name#p8             | Remittance Information Unstructured against Local Sanctions Ship Name             | tss_l_sanc_ship_name         |
+#      | 242-RemitInfUnstrctrd-tss_l_sanc_ship_name#p8             | Remittance Information Unstructured against Local Sanctions Ship Name             | tss_l_sanc_ship_name         |
       | 243-CrdtrSchmAddrssLn-tss_loc_b_alias#p4                  | Creditor Scheme Address Line against Location Name                                | tss_loc_b_alias              |
       | 244-RtrnRsnOrgntrAddrssLn-tss_loc_b_alias#p4               | Return Reason Originator Address Line against Location Name                       | tss_loc_b_alias               |
       | 414-RtrnRsnOrigAddrssLn-tss_g_sanc_ent_name#p4             | Return Reason Originator Address Line against Global Sanctions Entity Name        | tss_g_sanc_ent_name           |
@@ -1042,19 +1042,19 @@ Feature: 73 SEPA Checks and Indexes
       | 258-UltmtCrdtrPrvtIssr-tss_loc_b_iso#p8                    | Ultimate Creditor Private Issuer against Location ISO                             | tss_loc_b_iso                 |
       | 258-UltmtCrdtrPrvtIssr-tss_loc_b_iso#p8                    | Ultimate Debtor Country against Location ISO                                      | tss_loc_b_iso                 |
       | 258-UltmtCrdtrPrvtIssr-tss_loc_b_iso#p8                    | Ultimate Debtor Private Issuer against Location ISO                               | tss_loc_b_iso                 |
-      | 261-DbtrAddrssLn-tss_loc_b_name#p4                        | Debtor Address Line against Location Name                                         | tss_loc_b_name               |
-      | 261-DbtrAddrssLn-tss_loc_b_name#p4                        | Remittance Invoicee Town Name against Location Name                               | tss_loc_b_name               |
-      | 261-DbtrAddrssLn-tss_loc_b_name#p4                        | Remittance Invoicer Contact Details Name against Location Name                    | tss_loc_b_name               |
-      | 261-DbtrAddrssLn-tss_loc_b_name#p4                        | Remittance Invoicer Organization Issuer against Location Name                     | tss_loc_b_name               |
-      | 262-RemitInfUnstrctrd-tss_loc_b_name#p8                   | Remittance Information Unstructured against Location Name                         | tss_loc_b_name               |
-      | 262-RemitInfUnstrctrd-tss_loc_b_name#p8                   | Ultimate Creditor Contact Details Name against Location Name                      | tss_loc_b_name               |
-      | 262-RemitInfUnstrctrd-tss_loc_b_name#p8                   | Ultimate Creditor Private Issuer against Location Name                            | tss_loc_b_name               |
-      | 268-OrgnlCrdtrSchmAddrsLn-tss_loc_c_alias#p4              | Original Creditor Scheme Address Line against Location Name                       | tss_loc_c_alias              |
-      | 268-OrgnlCrdtrSchmAddrsLn-tss_loc_c_alias#p4              | Original Creditor Scheme Town Name against Location Name                          | tss_loc_c_alias              |
-      | 268-OrgnlCrdtrSchmAddrsLn-tss_loc_c_alias#p4              | Remittance Invoicer Address Line against Location Name                            | tss_loc_c_alias              |
-      | 268-OrgnlCrdtrSchmAddrsLn-tss_loc_c_alias#p4              | Return Reason Additional Information against Location Name                        | tss_loc_c_alias              |
-      | 272-UltmtDbtrNm-tss_loc_c_alias#p8                        | Ultimate Debtor Name against Location Name                                        | tss_loc_c_alias              |
-      | 272-UltmtDbtrNm-tss_loc_c_alias#p8                        | Ultimate Debtor Organization Issuer against Location Name                         | tss_loc_c_alias              |
+#      | 261-DbtrAddrssLn-tss_loc_b_name#p4                        | Debtor Address Line against Location Name                                         | tss_loc_b_name               |
+#      | 261-DbtrAddrssLn-tss_loc_b_name#p4                        | Remittance Invoicee Town Name against Location Name                               | tss_loc_b_name               |
+#      | 261-DbtrAddrssLn-tss_loc_b_name#p4                        | Remittance Invoicer Contact Details Name against Location Name                    | tss_loc_b_name               |
+#      | 261-DbtrAddrssLn-tss_loc_b_name#p4                        | Remittance Invoicer Organization Issuer against Location Name                     | tss_loc_b_name               |
+#      | 262-RemitInfUnstrctrd-tss_loc_b_name#p8                   | Remittance Information Unstructured against Location Name                         | tss_loc_b_name               |
+#      | 262-RemitInfUnstrctrd-tss_loc_b_name#p8                   | Ultimate Creditor Contact Details Name against Location Name                      | tss_loc_b_name               |
+#      | 262-RemitInfUnstrctrd-tss_loc_b_name#p8                   | Ultimate Creditor Private Issuer against Location Name                            | tss_loc_b_name               |
+#      | 268-OrgnlCrdtrSchmAddrsLn-tss_loc_c_alias#p4              | Original Creditor Scheme Address Line against Location Name                       | tss_loc_c_alias              |
+#      | 268-OrgnlCrdtrSchmAddrsLn-tss_loc_c_alias#p4              | Original Creditor Scheme Town Name against Location Name                          | tss_loc_c_alias              |
+#      | 268-OrgnlCrdtrSchmAddrsLn-tss_loc_c_alias#p4              | Remittance Invoicer Address Line against Location Name                            | tss_loc_c_alias              |
+#      | 268-OrgnlCrdtrSchmAddrsLn-tss_loc_c_alias#p4              | Return Reason Additional Information against Location Name                        | tss_loc_c_alias              |
+#      | 272-UltmtDbtrNm-tss_loc_c_alias#p8                        | Ultimate Debtor Name against Location Name                                        | tss_loc_c_alias              |
+#      | 272-UltmtDbtrNm-tss_loc_c_alias#p8                        | Ultimate Debtor Organization Issuer against Location Name                         | tss_loc_c_alias              |
       | 274-ChrgsInfPrtBIC-tss_loc_c_iso#p4                        | Charges Information Party BIC against Location ISO                                | tss_loc_c_iso                 |
       | 274-ChrgsInfPrtBIC-tss_loc_c_iso#p4                        | Creditor Scheme Country against Location ISO                                      | tss_loc_c_iso                 |
       | 274-ChrgsInfPrtBIC-tss_loc_c_iso#p4                        | Debtor Country against Location ISO                                               | tss_loc_c_iso                 |
@@ -1068,19 +1068,19 @@ Feature: 73 SEPA Checks and Indexes
       | 283-UltmtCrdtrOrgIssr-tss_loc_c_iso#p8                     | Ultimate Debtor BICORBEI against Location ISO                                     | tss_loc_c_iso                 |
       | 283-UltmtCrdtrOrgIssr-tss_loc_c_iso#p8                     | Ultimate Debtor Country of Residence against Location ISO                         | tss_loc_c_iso                 |
       | 283-UltmtCrdtrOrgIssr-tss_loc_c_iso#p8                     | Ultimate Debtor Organization Issuer against Location ISO                          | tss_loc_c_iso                 |
-      | 287-RemitInvcPrvtIssr-tss_loc_c_name#p4                   | Remittance Invoicee Private Issuer against Location Name                          | tss_loc_c_name               |
-      | 287-RemitInvcPrvtIssr-tss_loc_c_name#p4                   | Remittance Invoicer Name against Location Name                                    | tss_loc_c_name               |
+#      | 287-RemitInvcPrvtIssr-tss_loc_c_name#p4                   | Remittance Invoicee Private Issuer against Location Name                          | tss_loc_c_name               |
+#      | 287-RemitInvcPrvtIssr-tss_loc_c_name#p4                   | Remittance Invoicer Name against Location Name                                    | tss_loc_c_name               |
       | 461-RtrnRsnOrigAddrssLn-tss_g_sanc_ind_alt_fil#p4          | Return Reason Originator Address Line against Global Sanctions Individual Name    | tss_g_sanc_ind_alt_fil        |
       | 290-UltmtCrdtrAddrssLn-tss_loc_c_name#p8                   | Ultimate Creditor Address Line against Location Name                              | tss_loc_c_name                |
-      | 291-UltmtCrdtrNm-tss_loc_c_name#p8                        | Ultimate Creditor Name against Location Name                                      | tss_loc_c_name               |
+#      | 291-UltmtCrdtrNm-tss_loc_c_name#p8                        | Ultimate Creditor Name against Location Name                                      | tss_loc_c_name               |
       | 292-UltmtCrdtrOrgIssr-tss_loc_c_name#p8                    | Ultimate Creditor Organization Issuer against Location Name                       | tss_loc_c_name                |
       | 292-UltmtCrdtrOrgIssr-tss_loc_c_name#p8                    | Ultimate Debtor Town Name against Location Name                                   | tss_loc_c_name                |
-      | 294-CrdtrSchmTwnNm-tss_loc_o_alias#p4                     | Creditor Scheme Town Name against Location Name                                   | tss_loc_o_alias              |
-      | 294-CrdtrSchmTwnNm-tss_loc_o_alias#p4                     | Debtor Contact Details Name against Location Name                                 | tss_loc_o_alias              |
-      | 294-CrdtrSchmTwnNm-tss_loc_o_alias#p4                     | Debtor Private Issuer against Location Name                                       | tss_loc_o_alias              |
-      | 294-CrdtrSchmTwnNm-tss_loc_o_alias#p4                     | Original Creditor Scheme Name against Location Name                               | tss_loc_o_alias              |
-      | 294-CrdtrSchmTwnNm-tss_loc_o_alias#p4                     | Remittance Additional Information against Location Name                           | tss_loc_o_alias              |
-      | 294-CrdtrSchmTwnNm-tss_loc_o_alias#p4                     | Remittance Invoicee Address Line against Location Name                            | tss_loc_o_alias              |
+#      | 294-CrdtrSchmTwnNm-tss_loc_o_alias#p4                     | Creditor Scheme Town Name against Location Name                                   | tss_loc_o_alias              |
+#      | 294-CrdtrSchmTwnNm-tss_loc_o_alias#p4                     | Debtor Contact Details Name against Location Name                                 | tss_loc_o_alias              |
+#      | 294-CrdtrSchmTwnNm-tss_loc_o_alias#p4                     | Debtor Private Issuer against Location Name                                       | tss_loc_o_alias              |
+#      | 294-CrdtrSchmTwnNm-tss_loc_o_alias#p4                     | Original Creditor Scheme Name against Location Name                               | tss_loc_o_alias              |
+#      | 294-CrdtrSchmTwnNm-tss_loc_o_alias#p4                     | Remittance Additional Information against Location Name                           | tss_loc_o_alias              |
+#      | 294-CrdtrSchmTwnNm-tss_loc_o_alias#p4                     | Remittance Invoicee Address Line against Location Name                            | tss_loc_o_alias              |
       | 300-CrdtrCntrRsdnc-tss_loc_o_iso#p4                        | Creditor Country of Residence against Location ISO                                | tss_loc_o_iso                 |
       | 300-CrdtrCntrRsdnc-tss_loc_o_iso#p4                        | Creditor Private Issuer against Location ISO                                      | tss_loc_o_iso                 |
       | 300-CrdtrCntrRsdnc-tss_loc_o_iso#p4                        | Creditor Scheme BICORBEI against Location ISO                                     | tss_loc_o_iso                 |
@@ -1356,12 +1356,12 @@ Feature: 73 SEPA Checks and Indexes
       | 559-RemitAddInfo-tss_g_sanc_ship_mmsi#p4                  | Return Reason Additional Information against Global Sanctions Ship MMSI           | tss_g_sanc_ship_mmsi         |
       | 561-RemitInfUnstrctrd-tss_g_sanc_ind_ship_mmsi#p8         | Remittance Information Unstructured against Global Sanctions Ship MMSI            | tss_g_sanc_ship_mmsi         |
       | 563-RemitInfUnstrctrd-tss_g_sanc_ind_ship_name#p8         | Remittance Information Unstructured against Global Sanctions Ship Name            | tss_g_sanc_ship_name         |
-      | 564-CrdtSchmNm-tss_loc_n_alias#p4                         | Creditor Scheme Name against Location Name                                        | tss_loc_n_alias              |
-      | 564-CrdtSchmNm-tss_loc_n_alias#p4                         | Debtor Name against Location Name                                                 | tss_loc_n_alias              |
-      | 564-CrdtSchmNm-tss_loc_n_alias#p4                         | Debtor Organization Issuer against Location Name                                  | tss_loc_n_alias              |
-      | 564-CrdtSchmNm-tss_loc_n_alias#p4                         | Remittance Creditor Reference against Location Name                               | tss_loc_n_alias              |
-      | 564-CrdtSchmNm-tss_loc_n_alias#p4                         | Remittance Invoicer Town Name against Location Name                               | tss_loc_n_alias              |
-      | 569-UltmtDbtrAddrssLn-tss_loc_n_alias#p8                  | Ultimate Debtor Address Line against Location Name                                | tss_loc_n_alias              |
+#      | 564-CrdtSchmNm-tss_loc_n_alias#p4                         | Creditor Scheme Name against Location Name                                        | tss_loc_n_alias              |
+#      | 564-CrdtSchmNm-tss_loc_n_alias#p4                         | Debtor Name against Location Name                                                 | tss_loc_n_alias              |
+#      | 564-CrdtSchmNm-tss_loc_n_alias#p4                         | Debtor Organization Issuer against Location Name                                  | tss_loc_n_alias              |
+#      | 564-CrdtSchmNm-tss_loc_n_alias#p4                         | Remittance Creditor Reference against Location Name                               | tss_loc_n_alias              |
+#      | 564-CrdtSchmNm-tss_loc_n_alias#p4                         | Remittance Invoicer Town Name against Location Name                               | tss_loc_n_alias              |
+#      | 569-UltmtDbtrAddrssLn-tss_loc_n_alias#p8                  | Ultimate Debtor Address Line against Location Name                                | tss_loc_n_alias              |
       | 570-CrdtrAgntBIC-tss_loc_n_iso#p4                          | Creditor Agent BIC against Location ISO                                           | tss_loc_n_iso                 |
       | 570-CrdtrAgntBIC-tss_loc_n_iso#p4                          | Creditor Country against Location ISO                                             | tss_loc_n_iso                 |
       | 570-CrdtrAgntBIC-tss_loc_n_iso#p4                          | Creditor Organization Issuer against Location ISO                                 | tss_loc_n_iso                 |
@@ -1382,14 +1382,14 @@ Feature: 73 SEPA Checks and Indexes
       | 57-DbtrAddrssLn-tss_l_sanc_ent_alt#p4                     | Remittance Invoicer Private Issuer against Local Sanctions Entity Name            | tss_l_sanc_ent_alt           |
       | 581-UltmtCrdtrBICORBEI-tss_loc_n_iso#p8                    | Ultimate Creditor BICORBEI against Location ISO                                   | tss_loc_n_iso                 |
       | 581-UltmtCrdtrBICORBEI-tss_loc_n_iso#p8                    | Ultimate Creditor Country of Residence against Location ISO                       | tss_loc_n_iso                 |
-      | 583-CrdtrNm-tss_loc_n_name#p4                             | Creditor Name against Location Name                                               | tss_loc_n_name               |
-      | 583-CrdtrNm-tss_loc_n_name#p4                             | Creditor Organization Issuer against Location Name                                | tss_loc_n_name               |
-      | 583-CrdtrNm-tss_loc_n_name#p4                             | Creditor Town Name against Location Name                                          | tss_loc_n_name               |
-      | 583-CrdtrNm-tss_loc_n_name#p4                             | Remittance Creditor Reference Issuer against Location Name                        | tss_loc_n_name               |
-      | 583-CrdtrNm-tss_loc_n_name#p4                             | Remittance Invoicee Name against Location Name                                    | tss_loc_n_name               |
-      | 583-CrdtrNm-tss_loc_n_name#p4                             | Remittance Invoicer Private Issuer against Location Name                          | tss_loc_n_name               |
-      | 583-CrdtrNm-tss_loc_n_name#p4                             | Return Reason Originator Name against Location Name                               | tss_loc_n_name               |
-      | 590-UltmtCrdtrTwnNm-tss_loc_n_name#p8                     | Ultimate Creditor Town Name against Location Name                                 | tss_loc_n_name               |
+#      | 583-CrdtrNm-tss_loc_n_name#p4                             | Creditor Name against Location Name                                               | tss_loc_n_name               |
+#      | 583-CrdtrNm-tss_loc_n_name#p4                             | Creditor Organization Issuer against Location Name                                | tss_loc_n_name               |
+#      | 583-CrdtrNm-tss_loc_n_name#p4                             | Creditor Town Name against Location Name                                          | tss_loc_n_name               |
+#      | 583-CrdtrNm-tss_loc_n_name#p4                             | Remittance Creditor Reference Issuer against Location Name                        | tss_loc_n_name               |
+#      | 583-CrdtrNm-tss_loc_n_name#p4                             | Remittance Invoicee Name against Location Name                                    | tss_loc_n_name               |
+#      | 583-CrdtrNm-tss_loc_n_name#p4                             | Remittance Invoicer Private Issuer against Location Name                          | tss_loc_n_name               |
+#      | 583-CrdtrNm-tss_loc_n_name#p4                             | Return Reason Originator Name against Location Name                               | tss_loc_n_name               |
+#      | 590-UltmtCrdtrTwnNm-tss_loc_n_name#p8                     | Ultimate Creditor Town Name against Location Name                                 | tss_loc_n_name               |
       | 64-UltmtCrdtrNm-tss_l_sanc_ent_alt#p8                     | Ultimate Creditor Name against Local Sanctions Entity Name                        | tss_l_sanc_ent_alt           |
       | 64-UltmtCrdtrNm-tss_l_sanc_ent_alt#p8                     | Ultimate Debtor Private Issuer against Local Sanctions Entity Name                | tss_l_sanc_ent_alt           |
       | 67-CrdtrAccnt-tss_l_sanc_ent_bban#p4                      | Creditor Account against Local Sanctions Entity BBAN                              | tss_l_sanc_ent_bban          |
