@@ -854,15 +854,29 @@ Feature: 73 SEPA Checks and Indexes
   # Before executing below test cases, you need to process all batch files from Project Share folder:
   # PrivatePlus > Private Documents > Scoping > SEPA > SEPA Batch test data > FF 73-3 300 batch messages (EBE000320-2544)
     @EBE000320-2544
+    @Sanity
     Examples:
       | Message Id                                                | Check                                                                             | Index                        |
       | 105-CrdtrNm-tss_l_sanc_ind_alias#p4                       | Creditor Name against Local Sanctions Individual Name                             | tss_l_sanc_ind_alias         |
+      | 108-RtrnRsnAddInf-tss_l_sanc_ind_alias_fiil#p4            | Return Reason Additional Information against Local Sanctions Individual Name      | tss_l_sanc_ind_alias_fiil    |
+      | 122-CrdtrAddrssLn-tss_l_sanc_ind_alias_fwl#p4             | Creditor Address Line against Local Sanctions Individual Name                     | tss_l_sanc_ind_alias_fwl     |
+      | 175-CrdtrNm-tss_l_sanc_ind_maiden#p4                      | Creditor Name against Local Sanctions Individual Name                             | tss_l_sanc_ind_maiden        |
+      | 231-RemitCrdtrRf-tss_l_sanc_ship_alias#p4                 | Remittance Creditor Reference against Local Sanctions Ship Name                   | tss_l_sanc_ship_alias        |
+      | 238-RemitAddInf-tss_l_sanc_ship_mmsi#p4                   | Return Reason Additional Information against Local Sanctions Ship MMSI            | tss_l_sanc_ship_mmsi         |
+      | 17-RemitCrdtrRfrnc-tss_l_sanc_aircraft_alt#p4             | Remittance Creditor Reference against Local Sanctions Aircraft Name               | tss_l_sanc_aircraft_alt      |
+      | 343-RtrnRsnAddInf-tss_g_sanc_aircraft_name#p4             | Return Reason Additional Information against Global Sanctions Aircraft Name       | tss_g_sanc_aircraft_name     |
+      | 344-CrdtrAddrLn-tss_g_sanc_ent_alt#p4                     | Creditor Address Line against Global Sanctions Entity Name                        | tss_g_sanc_ent_alt           |
+      | 88-RemitInfUnstrctrd-tss_l_sanc_ent_name#p8               | Remittance Information Unstructured against Local Sanctions Entity Name           | tss_l_sanc_ent_name          |
+      | 324-OrgDbtrAcct-tss_g_fraud_bban#p4                       | Creditor Account against Global Fraud BBAN                                        | tss_g_fraud_bban             |
+      | 326-CdtrAcct-tss_g_fraud_iban#p8IN                        | Creditor Account against Global Fraud IBAN                                        | tss_g_fraud_iban             |
+
+    @EBE000320-2544
+    Examples:
+      | Message Id                                                | Check                                                                             | Index                        |
       | 105-CrdtrNm-tss_l_sanc_ind_alias#p4                       | Original Creditor Scheme Name against Local Sanctions Individual Name             | tss_l_sanc_ind_alias         |
       | 107-RemitInfUnstrctrd-tss_l_sanc_ind_alias#p8             | Remittance Information Unstructured against Local Sanctions Individual Name       | tss_l_sanc_ind_alias         |
-      | 108-RtrnRsnAddInf-tss_l_sanc_ind_alias_fiil#p4            | Return Reason Additional Information against Local Sanctions Individual Name      | tss_l_sanc_ind_alias_fiil    |
       | 109-UltmtCrdtrAddrssLn-tss_l_sanc_ind_alias_fiil#p8       | Ultimate Creditor Address Line against Local Sanctions Individual Name            | tss_l_sanc_ind_alias_fiil    |
       | 110-UltmtCrdtrCnctDtlsNm-tss_l_sanc_ind_alias_fiil#p8     | Ultimate Creditor Contact Details Name against Local Sanctions Individual Name    | tss_l_sanc_ind_alias_fiil    |
-      | 111-RemitInvcrCntctDtlsNm-tss_l_sanc_ind_alias_fiimiil#p4 | Remittance Invoicer Contact Details Name against Local Sanctions Individual Name  | tss_l_sanc_ind_alias_fiimiil |
       | 112-DbtrAddrssLn-tss_l_sanc_ind_alias_fil#p4              | Debtor Address Line against Local Sanctions Individual Name                       | tss_l_sanc_ind_alias_fil     |
       | 112-DbtrAddrssLn-tss_l_sanc_ind_alias_fil#p4              | Debtor Name against Local Sanctions Individual Name                               | tss_l_sanc_ind_alias_fil     |
       | 114-CrdtrSchmNm-tss_l_sanc_ind_alias_fimil#p4             | Creditor Scheme Name against Local Sanctions Individual Name                      | tss_l_sanc_ind_alias_fimil   |
@@ -873,7 +887,6 @@ Feature: 73 SEPA Checks and Indexes
       | 118-OrigCrdtrSchmAddrssLn-tss_l_sanc_ind_alias_fmiil#p4   | Remittance Invoicee Contact Details Name against Local Sanctions Individual Name  | tss_l_sanc_ind_alias_fmiil   |
       | 120-RemitInvcrNm-tss_l_sanc_ind_alias_fmil#p4             | Remittance Invoicer Name against Local Sanctions Individual Name                  | tss_l_sanc_ind_alias_fmil    |
       | 121-RtrnRsnOrigAddrssLn-tss_l_sanc_ind_alias_fmil#p4      | Return Reason Originator Address Line against Local Sanctions Individual Name     | tss_l_sanc_ind_alias_fmil    |
-      | 122-CrdtrAddrssLn-tss_l_sanc_ind_alias_fwl#p4             | Creditor Address Line against Local Sanctions Individual Name                     | tss_l_sanc_ind_alias_fwl     |
       | 122-CrdtrAddrssLn-tss_l_sanc_ind_alias_fwl#p4             | Remittance Additional Information against Local Sanctions Individual Name         | tss_l_sanc_ind_alias_fwl     |
       | 124-UltmtCrdtrNm-tss_l_sanc_ind_alias_fwl#p8              | Ultimate Creditor Name against Local Sanctions Individual Name                    | tss_l_sanc_ind_alias_fwl     |
       | 125-RemitInvcrAddrssLn-tss_l_sanc_alias_miil#p4           | Remittance Invoicer Address Line against Local Sanctions Individual Name          | tss_l_sanc_ind_alias_miil    |
@@ -934,7 +947,6 @@ Feature: 73 SEPA Checks and Indexes
       | 175-CrdtrNm-tss_l_sanc_ind_maiden#p4                      | Remittance Invoicer Contact Details Name against Local Sanctions Individual Name  | tss_l_sanc_ind_maiden        |
 #      | 178-OrgnlCrdtrSchmAddrssLn-tss_l_sanc_ind_maiden_fiil      | Original Creditor Scheme Address Line against Local Sanctions Individual Name     | tss_l_sanc_ind_maiden_fiil    |
 #      | 178-OrgnlCrdtrSchmAddrssLn-tss_l_sanc_ind_maiden_fiil      | Return Reason Originator Name against Local Sanctions Individual Name             | tss_l_sanc_ind_maiden_fiil    |
-      | 17-RemitCrdtrRfrnc-tss_l_sanc_aircraft_alt#p4             | Remittance Creditor Reference against Local Sanctions Aircraft Name               | tss_l_sanc_aircraft_alt      |
 #      | 180-UltmtCrdtrCntctDtlsNm-tss_l_sanc_ind_maiden_fiil#p8    | Ultimate Creditor Contact Details Name against Local Sanctions Individual Name    | tss_l_sanc_ind_maiden_fiil    |
 #      | 181-CrdtrAddrssLn-tss_l_sanc_ind_maiden_fil#p4             | Creditor Address Line against Local Sanctions Individual Name                     | tss_l_sanc_ind_maiden_fil     |
 #      | 181-CrdtrAddrssLn-tss_l_sanc_ind_maiden_fil#p4             | Debtor Name against Local Sanctions Individual Name                               | tss_l_sanc_ind_maiden_fil     |
@@ -996,7 +1008,6 @@ Feature: 73 SEPA Checks and Indexes
       | 229-RemitInvcAddrssLn-tss_l_sanc_ind_name_mwl#p4          | Remittance Invoicee Address Line against Local Sanctions Individual Name          | tss_l_sanc_ind_name_mwl      |
       | 22-RemitAddInf-tss_l_sanc_aircraft_name#p4                | Remittance Additional Information against Local Sanctions Aircraft Name           | tss_l_sanc_aircraft_name     |
       | 230-UltmtDbtrNm-tss_l_sanc_ind_name_mwl#p8                | Ultimate Debtor Name against Local Sanctions Individual Name                      | tss_l_sanc_ind_name_mwl      |
-      | 231-RemitCrdtrRf-tss_l_sanc_ship_alias#p4                 | Remittance Creditor Reference against Local Sanctions Ship Name                   | tss_l_sanc_ship_alias        |
       | 232-RemitAddInf-tss_l_sanc_ship_alt#p4                    | Remittance Additional Information against Local Sanctions Ship Name               | tss_l_sanc_ship_alt          |
       | 232-RemitAddInf-tss_l_sanc_ship_alt#p4                    | Return Reason Additional Information against Local Sanctions Ship Name            | tss_l_sanc_ship_alt          |
       | 234-RemitAddInf-tss_l_sanc_ship_imo#p4                    | Remittance Additional Information against Local Sanctions Ship IMO                | tss_l_sanc_ship_imo          |
@@ -1005,7 +1016,6 @@ Feature: 73 SEPA Checks and Indexes
       | 236-RemitInfUnstrctrd-tss_l_sanc_ship_imo#p8              | Remittance Information Unstructured against Local Sanctions Ship IMO              | tss_l_sanc_ship_imo          |
       | 238-RemitAddInf-tss_l_sanc_ship_mmsi#p4                   | Remittance Additional Information against Local Sanctions Ship MMSI               | tss_l_sanc_ship_mmsi         |
       | 238-RemitAddInf-tss_l_sanc_ship_mmsi#p4                   | Remittance Creditor Reference against Local Sanctions Ship MMSI                   | tss_l_sanc_ship_mmsi         |
-      | 238-RemitAddInf-tss_l_sanc_ship_mmsi#p4                   | Return Reason Additional Information against Local Sanctions Ship MMSI            | tss_l_sanc_ship_mmsi         |
 #      | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Charges Information Party BIC against Local Sanctions Entity BIC6                 | tss_l_sanc_ent_bic6           |
 #      | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Creditor Agent BIC against Local Sanctions Entity BIC6                            | tss_l_sanc_ent_bic6           |
 #      | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Creditor BICORBEI against Local Sanctions Entity BIC6                             | tss_l_sanc_ent_bic6           |
@@ -1103,8 +1113,6 @@ Feature: 73 SEPA Checks and Indexes
 #      | 313-CrdtrAddrssLn-tss_loc_o_name#p4                        | Remittance Invoicee Contact Details Name against Location Name                    | tss_loc_o_name                |
 #      | 313-CrdtrAddrssLn-tss_loc_o_name#p4                        | Remittance Invoicee Organization Issuer against Location Name                     | tss_loc_o_name                |
 #      | 313-CrdtrAddrssLn-tss_loc_o_name#p4                        | Remittance Referred Issuer against Location Name                                  | tss_loc_o_name                |
-      | 324-OrgDbtrAcct-tss_g_fraud_bban#p4                       | Creditor Account against Global Fraud BBAN                                        | tss_g_fraud_bban             |
-      | 326-CdtrAcct-tss_g_fraud_iban#p8IN                        | Creditor Account against Global Fraud IBAN                                        | tss_g_fraud_iban             |
       | 324-OrgDbtrAcct-tss_g_fraud_bban#p4                       | Debtor Account against Global Fraud BBAN                                          | tss_g_fraud_bban             |
       | 326-CdtrAcct-tss_g_fraud_iban#p8IN                        | Debtor Account against Global Fraud IBAN                                          | tss_g_fraud_iban             |
       | 324-OrgDbtrAcct-tss_g_fraud_bban#p4                       | Header Settlement Account against Global Fraud BBAN                               | tss_g_fraud_bban             |
@@ -1124,8 +1132,6 @@ Feature: 73 SEPA Checks and Indexes
       | 338-RemitAddInf-tss_g_sanc_aircraft_msn#p4                | Return Reason Additional Information against Global Sanctions Aircraft MSN        | tss_g_sanc_aircraft_msn      |
       | 340-RemitInfUnstrctrd-tss_g_sanc_aircraft_msn#p8          | Remittance Information Unstructured against Global Sanctions Aircraft MSN         | tss_g_sanc_aircraft_msn      |
       | 342-RemitInfUnstrctrd-tss_g_sanc_aircraft_name#p8         | Remittance Information Unstructured against Global Sanctions Aircraft Name        | tss_g_sanc_aircraft_name     |
-      | 343-RtrnRsnAddInf-tss_g_sanc_aircraft_name#p4             | Return Reason Additional Information against Global Sanctions Aircraft Name       | tss_g_sanc_aircraft_name     |
-      | 344-CrdtrAddrLn-tss_g_sanc_ent_alt#p4                     | Creditor Address Line against Global Sanctions Entity Name                        | tss_g_sanc_ent_alt           |
       | 344-CrdtrAddrLn-tss_g_sanc_ent_alt#p4                     | Debtor Address Line against Global Sanctions Entity Name                          | tss_g_sanc_ent_alt           |
 #      | 345-CrdtCntctDtlsNm-tss_g_sanc_ent_name#p4                 | Creditor Contact Details Name against Global Sanctions Entity Name                | tss_g_sanc_ent_name           |
 #      | 345-CrdtCntctDtlsNm-tss_g_sanc_ent_name#p4                 | Creditor Name against Global Sanctions Entity Name                                | tss_g_sanc_ent_name           |
@@ -1433,7 +1439,6 @@ Feature: 73 SEPA Checks and Indexes
 #      | 80-CrdtrAddrssLn-tss_l_sanc_ent_name#p4                    | Remittance Referred Issuer against Local Sanctions Entity Name                    | tss_l_sanc_ent_name           |
 #      | 80-CrdtrAddrssLn-tss_l_sanc_ent_name#p4                    | Return Reason Additional Information against Local Sanctions Entity Name          | tss_l_sanc_ent_name           |
 #      | 80-CrdtrAddrssLn-tss_l_sanc_ent_name#p4                    | Return Reason Originator Name against Local Sanctions Entity Name                 | tss_l_sanc_ent_name           |
-      | 88-RemitInfUnstrctrd-tss_l_sanc_ent_name#p8               | Remittance Information Unstructured against Local Sanctions Entity Name           | tss_l_sanc_ent_name          |
       | 88-RemitInfUnstrctrd-tss_l_sanc_ent_name#p8               | Ultimate Creditor Contact Details Name against Local Sanctions Entity Name        | tss_l_sanc_ent_name          |
       | 88-RemitInfUnstrctrd-tss_l_sanc_ent_name#p8               | Ultimate Creditor Organization Issuer against Local Sanctions Entity Name         | tss_l_sanc_ent_name          |
       | 88-RemitInfUnstrctrd-tss_l_sanc_ent_name#p8               | Ultimate Debtor Address Line against Local Sanctions Entity Name                  | tss_l_sanc_ent_name          |
