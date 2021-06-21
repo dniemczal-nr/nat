@@ -140,6 +140,7 @@ Feature: 26 Case Details Screen
   @ActionOnSave
   @EBE000320-1219
   @EBE000320-978
+  @Sanity
   Scenario: 26-4 Verify possibility of manually creating a case in EIM from My Cases menu item and linking it to an alert
     When I log into NetReveal as "admin"
     And I am on Main Menu
