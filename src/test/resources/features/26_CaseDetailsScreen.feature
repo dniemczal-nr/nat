@@ -145,12 +145,12 @@ Feature: 26 Case Details Screen
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->Create Case"
     When I create a new case with the following data:
-      | field             | value                     |
-      | Name              | AutoTestCase[26-4]        |
-      | Description       | testest                   |
-      | Type/Sub-Type     | Filtering Transactions    |
-      | Organization Unit | Nordea Bank Denmark - CBB |
-      | Due Date          | 01/01/2022                |
+      | field             | value               |
+      | Name              | AutoTestCase[26-4]  |
+      | Description       | testest             |
+      | Type/Sub-Type     | AML                 |
+      | Organization Unit | Nordea Bank Denmark |
+      | Due Date          | 01/01/2022          |
     Then I assert that I see "CFG-20009 - Workflow action completed" success message
     And I assert that the title of the page contains: "AutoTestCase[26-4]"
     When I note case identifier on Case Details screen
@@ -164,8 +164,8 @@ Feature: 26 Case Details Screen
     And I open case with saved case identifier on My Active Cases screen
     And I click link alert to case icon on Case Details screen
     And I search for alerts with following data on Eim Search Alerts screen:
-      | field         | value                  |
-      | Type/Sub-Type | Filtering Transactions |
+      | field         | value |
+      | Type/Sub-Type | AML   |
     And I select first alert and save it's identifier on Eim Search Alerts screen
     And I add comment in Action Comment Section without changing Action on Save and click Save button
     Then I assert that I can see selected alert in Current Alerts tab on Case Details screen
