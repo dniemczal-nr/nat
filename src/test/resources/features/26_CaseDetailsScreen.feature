@@ -350,6 +350,7 @@ Feature: 26 Case Details Screen
   @ignore
   @NetReveal
   @P2
+  @Sanity
   Scenario: 26-10 Verify that logged user can Create 'NORDEA' type disclousure action on AML case (Under Investigation -> Disclosure Determined)
     When I log into NetReveal as "admin"
     And I am on Main Menu
