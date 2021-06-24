@@ -251,6 +251,7 @@ Feature: 4 Manually create an alert
     Then I assert that I see a message that I cannot create an alert because of missing permissions
     And I am on Main Menu
     And I log out
+    
   @EBE000320-1036
     Examples:
       | User Role             |
