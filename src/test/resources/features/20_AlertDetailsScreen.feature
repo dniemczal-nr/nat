@@ -6203,6 +6203,7 @@ Feature: 20 Alert Details Screen
     And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value                  |
+      | Alert ID               | WSR%                   |
       | Created Between (From) | 01/01/2018             |
       | Alert Source           | Batch                  |
       | Type/Sub-Type          | Filtering Transactions |
