@@ -48,6 +48,7 @@ Feature: 8 Create user
   @Users
   @LogIn
   @Functional
+  @Sanity
   Scenario: BasePlatform: create a user and change its password
     When I log into NetReveal as "admin"
     And I am on Main Menu

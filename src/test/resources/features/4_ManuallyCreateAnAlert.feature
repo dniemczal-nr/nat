@@ -77,22 +77,23 @@ Feature: 4 Manually create an alert
   @NetReveal
   @P2
   @EBE000320-978
+  @Sanity
   Scenario: 4-2 Verify possibility of manually creating an alert in EIM from My Alerts and linking it to an existing case
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Alert"
     When I provide and submit following values on Create Alert screen:
-      | field             | value                     |
-      | Description       | [AUTOTEST] Testing        |
-      | Type/Sub-Type     | AML                       |
-      | Organization Unit | Nordea Bank Denmark - CBB |
-      | Alert Reason      | Money Laundering          |
-      | Score             | 120                       |
+      | field             | value               |
+      | Description       | [AUTOTEST] Testing  |
+      | Type/Sub-Type     | AML                 |
+      | Organization Unit | Nordea Bank Denmark |
+      | Alert Reason      | Money Laundering    |
+      | Score             | 120                 |
     And I note down opened alertID on Alert Details screen
     And I go to EIM: screen by clicking on "Link to Existing Case" button on Alert Details screen
     And I search for cases with following data on Eim Search Cases screen:
-      | field         | value                  |
-      | Type/Sub-Type | Filtering Transactions |
+      | field         | value |
+      | Type/Sub-Type | AML   |
     And I select first case and save it's identifier on Eim Search Cases screen
     And I get case name by case identifier from Database
     And I add comment in Action Comment Section and click Save button
@@ -250,7 +251,7 @@ Feature: 4 Manually create an alert
     Then I assert that I see a message that I cannot create an alert because of missing permissions
     And I am on Main Menu
     And I log out
-
+    
   @EBE000320-1036
     Examples:
       | User Role             |
