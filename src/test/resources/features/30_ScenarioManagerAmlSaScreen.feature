@@ -345,7 +345,7 @@ Feature: 30 Scenario Manager AML SA Screen
     And I am on Main Menu
     And I open menu item: "Scenario Manager - AML Suspicious Activity->Scenario Manager"
     And I go to "Production" tab on AML Scenario Manager screen
-    Then I assert that I can select first displayed configuration and I save its name on AML Scenario Manager screen
+    Then I assert that I can select configuration that is currently in production and I save its name on AML Scenario Manager screen
     When I download selected configuration on AML Scenario Manager screen
     Then I assert that the configuration was downloaded successfully on AML Scenario Manager screen
     When I go to "Development" tab on AML Scenario Manager screen

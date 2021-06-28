@@ -507,7 +507,7 @@ public class StepDefs {
 
     @Given("^I have file \"(.*)\" available in SVN directory \"(.*)\"$")
     public void iHaveFileAvailableInSvnDirectory(String filename, String directory) {
-        assertThat(new SvnClient().getMessageFromFileFromSvn(filename, getSvnMessageDirectory() + directory))
+        assertThat(new SvnClient().getMessageFromFileFromSvn(filename, directory))
                 .isNotEmpty();
     }
 
@@ -515,6 +515,12 @@ public class StepDefs {
     public void iSendThisThroughNetRevealSvn(String filename) {
         sendTestMessagePage = SendTestMessagePage.initSendTestMessagePage();
         sendTestMessagePage.sendRealTimeMessageFromFileFromSvn(filename);
+    }
+
+    @When("^I send this \"(.*)\" through NetReveal SVN directory \"(.*)\"$")
+    public void iSendThisThroughNetRevealSvnDirectory(String filename, String directory) {
+        sendTestMessagePage = SendTestMessagePage.initSendTestMessagePage();
+        sendTestMessagePage.sendRealTimeMessageFromFileFromSvn(filename, directory);
     }
 
     @Then("^The message gets successfully processed$")
@@ -3410,6 +3416,15 @@ public class StepDefs {
     public void iAssertThatICanSelectFirstDisplayedConfigurationAndISaveItsNameOnAmlScenarioManagerScreen() {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         amlScenarioManagerPage.selectFirstDisplayedConfigurationAndSaveItsName();
+        assertThat(amlScenarioManagerPage.isAnyConfigurationSelected()).isTrue();
+    }
+
+    @Then("^I assert that I can select configuration that is currently in production and I save its name on AML"
+            + " Scenario Manager screen$")
+    public void iAssertThatICanSelectConfigurationThatIsCurrentlyInProductionAndISaveItsNameOnAmlScenarioManagerScreen()
+    {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        amlScenarioManagerPage.selectConfigurationThatIsCurrentlyInProductionAndSaveItsName();
         assertThat(amlScenarioManagerPage.isAnyConfigurationSelected()).isTrue();
     }
 
