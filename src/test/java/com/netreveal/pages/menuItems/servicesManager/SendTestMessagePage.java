@@ -179,4 +179,9 @@ public class SendTestMessagePage extends CommonNetRevealPage<SendTestMessagePage
         messageTextField.sendKeys(message);
         send.click();
     }
+
+    public void sendRealTimeMessageFromFileFromSvn(String filename, String directory) {
+        //TODO
+        //need to update
+    }
 }
