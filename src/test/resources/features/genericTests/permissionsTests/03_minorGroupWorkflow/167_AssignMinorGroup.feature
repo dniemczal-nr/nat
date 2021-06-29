@@ -1,8 +1,12 @@
-#mvn clean verify -Dcucumber.filter.tags="@GEN_167_AssignMinorGroup" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_167_AssignMinorGroup_D1" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsMinorGroup
+@NetRevealGenericPermissionsOther
 @GEN_167_AssignMinorGroup
+@NetRevealGenericPermissionsMinorGroup_D1
+@NetRevealGenericPermissionsOther_D1
+@GEN_167_AssignMinorGroup_D1
 
 Feature: Permissions - 167 - Minor Groups - Assign Minor Group Single Action
 
@@ -10,15 +14,15 @@ Feature: Permissions - 167 - Minor Groups - Assign Minor Group Single Action
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can execute assign key action on minor group
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Minor Groups"
     And I search all Minor Groups in status "New" on All Minor Groups Page
-    And I select first available Minor Group
+    And I select first not locked Minor Group on All Minor Groups Page
     And I select key action type: "Assign" on Minor Groups Details Page
-    And I select group "<actionUser>" to whom the Minor Group will be assigned
-    Then I assert that Minor Group is assigned to "<actionUser>" on Minor Group Details Page
+    And I select group "<user>" to whom the Minor Group will be assigned
+    Then I assert that Minor Group is assigned to "<user>" on Minor Group Details Page
 
     Examples:
-      | user  | actionUser  |
-      | admin | System User |
+      | user  |
+      | admin |

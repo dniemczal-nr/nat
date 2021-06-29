@@ -6,6 +6,8 @@ public class Constants {
     public static final String appHostnameKey = "application.hostname";
     public static final String appPortKey = "application.port";
     public static final String sQueriesPath = "/com/netreveal/support/queries/";
+    public static final String sLocalDataGenerationPath = "localDataGenerationPath";
+    public static final String sDoneFolderPath = "doneFolderPath";
 
     public static final String sDefaultAppHostname = "10.222.74.196";
     public static final String sDefaultAppPort = "9090";
@@ -26,6 +28,9 @@ public class Constants {
     public static final String sUserDataAdminPassword = "userDataAdminPassword";
 
     public static final String sProjectName = "ProjectName";
+    public static final String sProjectsharePath = "ProjectsharePath";
+    public static final String sProjectshareUsername = "ProjectshareUsername";
+    public static final String sProjectsharePassword = "ProjectsharePassword";
     public static final String sUserDataAmlAnalystUsername = "userDataAmlAnalystUsername";
     public static final String sUserDataAmlOfficerUsername = "userDataAmlOfficerUsername";
     public static final String sUserDataAmlGovernanceUsername = "userDataAmlGovernanceUsername";
@@ -54,6 +59,12 @@ public class Constants {
     public static final String sUserDataComplianceAuditUsername = "userDataComplianceAuditUsername";
     public static final String sUserDataSarsHeadOfficeFunctionUsername = "userDataSarsHeadOfficeFunctionUsername";
     public static final String sUserDataFiAnalystUsername = "userDataFiAnalystUsername";
+    public static final String sUserDataKycFiL1AnalystUsername = "userDataKycFiL1AnalystUsername";
+    public static final String sUserDataKycFiCompetenceCenterManagerUsername
+            = "userDataKycFiCompetenceCenterManagerUsername";
+    public static final String sUserDataOrganizzazioneUsername = "userDataOrganizzazioneUsername";
+    public static final String sUserDataKycFiQaTeamUsername = "userDataKycFiQaTeamUsername";
+    public static final String sUserDataDcoUsername = "userDataDcoUsername";
 
     public static final String sUserDataAmlAnalystPassword = "userDataAmlAnalystPassword";
     public static final String sUserDataAmlOfficerPassword = "userDataAmlOfficerPassword";

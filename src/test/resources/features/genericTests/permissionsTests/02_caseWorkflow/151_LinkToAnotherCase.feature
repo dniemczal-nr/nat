@@ -1,11 +1,12 @@
-#mvn clean verify -Dcucumber.filter.tags="@GEN_151_LinkToAnotherCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
-
-  #Functionality Not working as intednded
+#mvn clean verify -Dcucumber.filter.tags="@GEN_151_LinkToAnotherCase_D1" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
-@GEN_151_LinkToAnotherCase
-@ignore
+@NetRevealGenericPermissionsCase2
+@
+@NetRevealGenericPermissionsCase_D1
+@NetRevealGenericPermissionsCase1_D1
+@GEN_151_LinkToAnotherCase_D1
 
 Feature: Permissions - 151 - Case - Link to Another Case
 
@@ -13,7 +14,7 @@ Feature: Permissions - 151 - Case - Link to Another Case
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can link to another case
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I select the first not locked Case on All Cases Page

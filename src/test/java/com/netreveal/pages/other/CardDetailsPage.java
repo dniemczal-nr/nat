@@ -2,9 +2,7 @@ package com.netreveal.pages.other;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 
 public class CardDetailsPage extends CommonNetRevealPage<CardDetailsPage> {
@@ -40,7 +38,7 @@ public class CardDetailsPage extends CommonNetRevealPage<CardDetailsPage> {
     @FindBy(xpath = "//span[contains(@id,'LinkCardToCurrentAlert')]/img")
     private WebElement linkAccountToCurrentAlertIcon;
 
-    @FindBy(xpath = "//img[@src='/netreveal/imgs/CreateItem.png']")
+    @FindBy(xpath = "//span[contains(@id,'CreateCaseLink')]/img")
     private WebElement linkCardToCaseButton;
 
     @FindBy(xpath = "//input[contains(@name,'CASE_NAME')]")
@@ -60,6 +58,9 @@ public class CardDetailsPage extends CommonNetRevealPage<CardDetailsPage> {
 
     @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'Alert')]")
     private WebElement alertsSection;
+
+    @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'ListCardAssocCases')]")
+    private WebElement caseSection;
 
     public void navigateToTab(String tab) {
         String path = "//a[contains(@id,'tab')][contains(text(),'" + tab + "')]";
@@ -91,11 +92,8 @@ public class CardDetailsPage extends CommonNetRevealPage<CardDetailsPage> {
     }
 
     public void clickMainActionButtonWithOption(String option) {
-        Actions actions = new Actions(driver);
-        actions.moveToElement(mainActionHover)
-                .build()
-                .perform();
-        String path = "//img[@alt='" + option + "']";
+        String path = "//span[contains(@id,'MainActionButton')][contains(text(),'" + option + "')]";
+        waits.waitForElementToBeClickableAndClick(mainActionButton);
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
@@ -114,9 +112,10 @@ public class CardDetailsPage extends CommonNetRevealPage<CardDetailsPage> {
         Boolean found = false;
         while (!found) {
             waits.waitForElementVisibility(firstAlertRow);
+            Thread currentThread = Thread.currentThread();
             String nextPagePath = "//a[contains(@aria-controls,'interactiveListTable')][contains(text(),'" + i + "')]";
             String path = "//td[contains(@class,'ALERT_IDENTIFIER')]/a[contains(text(),'"
-                    + scenarioDataContainer.getValue("alertId") + "')]";
+                    + scenarioDataContainer.getValue("alertId" + currentThread.getId()) + "')]";
             waits.waitForElementVisibility(alertsSection);
             found = utils.isElementPresent(By.xpath(path));
             if (found) {
@@ -137,46 +136,35 @@ public class CardDetailsPage extends CommonNetRevealPage<CardDetailsPage> {
         waits.waitForElementToBeClickableAndClick(linkAccountToCurrentAlertIcon);
     }
 
-    public boolean isRememberedCaseNamePresent() throws InterruptedException {
-        String caseName = scenarioDataContainer.getValue("caseName");
-        System.out.println(caseName);
-        boolean found = false;
-        boolean nextPagePresent = utils.isElementPresent(goToNextPage);
-        while (nextPagePresent) {
-            if (caseName.length() > 25) {
-                String displayedCaseName = caseName.substring(0, 25);
-                String path = "//td[contains(@class,'Case_Name')]//span[contains(text(),'" + displayedCaseName + "')]";
-                System.out.println(path);
-                found = utils.isElementPresent(By.xpath(path));
-            } else {
-                String path = "//td[contains(@class,'Case_Name')]//span[contains(text(),'" + caseName + "')]";
-                System.out.println(path);
-                found = utils.isElementPresent(By.xpath(path));
+    public boolean isRememberedCaseNamePresent() {
+        int i = 2;
+        Boolean found = false;
+        while (!found) {
+            waits.waitForElementVisibility(caseSection);
+            String displayedCaseName = scenarioDataContainer.getValue("caseName");
+            if (displayedCaseName.length() > 25) {
+                displayedCaseName = displayedCaseName.substring(0,25);
             }
+            String nextPagePath = "//a[contains(@title,'Go To Page')][contains(text(),'" + i + "')]";
+            String path = "//td[contains(@class,'Case_Name')]/a[contains(text(),'" + displayedCaseName + "')]";
+            waits.waitForElementVisibility(caseSection);
+            found = utils.isElementPresent(By.xpath(path));
             if (found) {
-                return true;
+                break;
+            } else if (utils.isElementPresent(By.xpath(nextPagePath))) {
+                waits.waitForElementToBeClickableAndClick(By.xpath(nextPagePath));
+                String currentPagePath = "//span[contains(@class,'currentPageNumber')][contains(text(),'" + i + "')]";
+                waits.waitForElementVisibility(By.xpath(currentPagePath));
+            } else {
+                break;
             }
-            goToNextPage.click();
-            Thread.sleep(3000);
-            nextPagePresent = utils.isElementPresent(goToNextPage);
-        }
-        if (caseName.length() > 25) {
-            String displayedCaseName = caseName.substring(0, 25);
-            String path = "//td[contains(@class,'Case_Name')]//span[contains(text(),'" + displayedCaseName + "')]";
-            System.out.println(path);
-            found = utils.isElementPresent(By.xpath(path));
-        } else {
-            String path = "//td[contains(@class,'Case_Name')]//span[contains(text(),'" + caseName + "')]";
-            System.out.println(path);
-            found = utils.isElementPresent(By.xpath(path));
+            i++;
         }
         return found;
     }
 
     public void clickLinkCardToCaseButton() {
-        waits.waitForElementToBeClickable(linkCardToCaseButton);
-        JavascriptExecutor executor = (JavascriptExecutor) driver;
-        executor.executeScript("arguments[0].click();", linkCardToCaseButton);
+        waits.waitForElementToBeClickableAndClick(linkCardToCaseButton);
     }
 
     public void fillRequiredToCreateNewCaseFields() {

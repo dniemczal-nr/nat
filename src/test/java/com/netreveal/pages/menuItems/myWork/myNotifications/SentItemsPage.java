@@ -36,7 +36,7 @@ public class SentItemsPage extends CommonNetRevealPage<SentItemsPage> {
     public void selectUserToWhomNotificationWillBeSent(String user) {
         switch (user) {
             case "admin":
-                user = "admin";
+                user = "admin lastname";
                 break;
             case "relationship_manager":
                 user = "ISP Relationship Manager";
@@ -64,10 +64,11 @@ public class SentItemsPage extends CommonNetRevealPage<SentItemsPage> {
     }
 
     public void fillNotificationMessage() {
+        Thread currentThread = Thread.currentThread();
         waits.waitForElementVisibility(notificationMessageField);
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
         notificationMessageField.sendKeys(uniqueText);
-        scenarioDataContainer.putValue("sampleText", uniqueText);
+        scenarioDataContainer.putValue("sampleText" + currentThread.getId(), uniqueText);
     }
 
     public void clickSend() {
@@ -75,8 +76,9 @@ public class SentItemsPage extends CommonNetRevealPage<SentItemsPage> {
     }
 
     public boolean isNotificationPresent() {
-        String path = "//td[contains(@class,'FirstLineOfNotification')]//span[contains(text(),'"
-                + scenarioDataContainer.getValue("sampleText") + "')]";
+        Thread currentThread = Thread.currentThread();
+        String path = "//td[contains(@class,'FirstLineOfNotification')]/a[contains(text(),'"
+                + scenarioDataContainer.getValue("sampleText" + currentThread.getId()) + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
 }

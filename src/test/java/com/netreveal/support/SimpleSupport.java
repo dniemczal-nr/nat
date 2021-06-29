@@ -11,6 +11,8 @@ import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
+import static com.util.Config.*;
+
 public class SimpleSupport {
 
     private User user;
@@ -76,9 +78,14 @@ public class SimpleSupport {
     }
 
     private Transactions transactions;
+    private Accounts accounts;
 
     public Transactions getTransactions() {
         return transactions;
+    }
+
+    public Accounts getAccounts() {
+        return accounts;
     }
 
     public void setTransactions(List<Map<String, String>> list) {
@@ -106,9 +113,19 @@ public class SimpleSupport {
     }
 
     private MyAlerts myAlerts;
+    private Customers customers;
+    private ReportBuilder reportBuilder;
 
     public MyAlerts getMyAlerts() {
         return myAlerts;
+    }
+
+    public Customers getCustomers() {
+        return customers;
+    }
+
+    public ReportBuilder getReportBuilder() {
+        return reportBuilder;
     }
 
     public void setMyAlertsList(List<Map<String, String>> list) {
@@ -117,6 +134,24 @@ public class SimpleSupport {
             String field = aList.get("field");
             String value = aList.get("value");
             myAlerts.setValues(field, value);
+        }
+    }
+
+    public void setCustomersList(List<Map<String, String>> list) {
+        customers = new Customers();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            customers.setValues(field, value);
+        }
+    }
+
+    public void setReportBuilderList(List<Map<String, String>> list) {
+        reportBuilder = new ReportBuilder();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            reportBuilder.setValues(field, value);
         }
     }
 
@@ -156,6 +191,29 @@ public class SimpleSupport {
         alertDetails.setValues(type, value);
     }
 
+    public static String setUploadDir(String dir) {
+        switch (dir) {
+            case "SMBD acquisition folder":
+                return getIspSmbdAcquisitionFolder();
+            case "ISP Waiting Folder":
+                return getIspWaitingFolder();
+            case "Hortonworks Folder":
+                return getIspHortonworksCbTransactions();
+            case "Hortonworks Ds Folder":
+                return getIspHortonworksDsTransactions();
+            case "Scripts Folder":
+                return getIspHortonworksScripts();
+            case "Ds Scripts Folder":
+                return getIspHortonworksDsScripts();
+            case "SMBD bin directory":
+                return getIspSmbdBinDirectory();
+            case "SWIFT":
+                return getIspQaBatchSwiftMessagesDirectory();
+            default:
+                throw new IllegalArgumentException();
+        }
+    }
+
     private AllCases allCases;
 
     public AllCases getAllCases() {
@@ -176,5 +234,14 @@ public class SimpleSupport {
     @Step
     public LoginHelper getLoginHelper() {
         return new LoginHelper();
+    }
+
+    public void setAccounts(List<Map<String, String>> list) {
+        accounts = new Accounts();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            accounts.setValues(field, value);
+        }
     }
 }

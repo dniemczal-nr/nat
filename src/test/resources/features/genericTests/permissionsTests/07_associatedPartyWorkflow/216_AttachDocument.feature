@@ -1,8 +1,13 @@
-#mvn clean verify -Dcucumber.filter.tags="@GEN_216_AttachDocument" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_216_AttachDocument_D1" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAssociatedParty
+@NetRevealGenericPermissionsOther
 @GEN_216_AttachDocument
+@NetRevealGenericPermissionsAssociatedParty_D1
+@NetRevealGenericPermissionsOther_D1
+@GEN_216_AttachDocument_D1
+@ignore
 
 Feature: Permissions - 216 - Associated Party - Attach Document
 
@@ -10,13 +15,12 @@ Feature: Permissions - 216 - Associated Party - Attach Document
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can remove document from associated party
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Associated Parties"
     And I search any Associated Party on Associated Parties Page
-    And I select the first available Associated Party on Associated Parties Page
+    And I select the first not locked Associated Party on Associated Parties Page
     And I navigate to "Content" tab on Associated Party Details Page
-    And I navigate to "Attached Files" tab on Associated Party Details Page
     And I attach document on Associated Party Details Page
     Then I assert that remembered document is present on Associated Party Details Page
 

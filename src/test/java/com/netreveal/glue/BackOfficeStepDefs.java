@@ -11,8 +11,13 @@ import com.netreveal.pages.other.CardDetailsPage;
 import com.netreveal.pages.other.CustomerDetailsPage;
 import com.netreveal.pages.other.EmployeeDetailsPage;
 import com.netreveal.pages.other.TransactionDetailsPage;
+import com.netreveal.support.SimpleSupport;
+import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+
+import java.util.List;
+import java.util.Map;
 
 import static com.google.common.truth.Truth.assertThat;
 
@@ -26,6 +31,7 @@ public class BackOfficeStepDefs {
     private CustomerDetailsPage customerDetailsPage;
     private CustomersPage customersPage;
     private EmployeeDetailsPage employeeDetailsPage;
+    private SimpleSupport simpleSupport;
     private TransactionDetailsPage transactionDetailsPage;
     private TransactionsPage transactionsPage;
 
@@ -135,6 +141,7 @@ public class BackOfficeStepDefs {
     @When("^I Add Associated Information about Arrest Details on Customer Details Page$")
     public void iAddAssociatedInformationAboutArrestDetailsOnCustomerDetailsPage() {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.clickAddItemButton();
         customerDetailsPage.selectArrestDetailsOption();
         customerDetailsPage.fillRequiredFields();
         customerDetailsPage.clickSaveInformationButton();
@@ -216,6 +223,7 @@ public class BackOfficeStepDefs {
     @When("^I create new Personal Associated Party in Subject tab on Customer Details Page$")
     public void iCreateNewPersonalAssociatedPartyInSubjectTabOnCustomerDetailsPage() {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.clickCreateNewAssociatedPartyArrow();
         customerDetailsPage.choosePersonalOptionOfNewAssociatedParty();
     }
 
@@ -230,7 +238,6 @@ public class BackOfficeStepDefs {
             + "on Customer Details Page$")
     public void iAssertThatAssociatedPartyIsCreatedAndContainsDataEnteredDuringCreationOnCustomerDetailsPage() {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
-        assertThat(customerDetailsPage.isWorkflowActionCompletedLabelPresent()).isTrue();
         assertThat(customerDetailsPage.isAssociatedPartyContainsDataEnteredDuringCreating()).isTrue();
     }
 
@@ -324,6 +331,7 @@ public class BackOfficeStepDefs {
     @When("^I unlink first available record on Customer Details Page$")
     public void iUnlinkFirstAvailableRecordOnCustomerDetailsPage() {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.makeSureThatFirstRecordHasCorrectRelationshipStatus("Current");
         customerDetailsPage.clickUnlinkButton();
     }
 
@@ -380,7 +388,7 @@ public class BackOfficeStepDefs {
     @When("^I search all Cards on Cards Page$")
     public void iSearchAllCardsOnCardsPage() {
         cardsPage = CardsPage.initCardsPage();
-        cardsPage.fillSearchCardholderNameField("%A%");
+        cardsPage.fillSearchCardholderNameField("%C%");
         cardsPage.clickSearch();
     }
 
@@ -478,6 +486,12 @@ public class BackOfficeStepDefs {
     public void iNavigateToArrestDetailsEditingSectionOnAssociatedPartyDetailsPage(Integer number) {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
         associatedPartyDetailsPage.navigateToArrestDetailsEditingSection(number);
+    }
+
+    @When("I navigate to remembered Arrest Details editing section on Associated Party Details Page")
+    public void iNavigateToRememberedArrestDetailsEditingSectionOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.navigateToRememberedArrestDetailsEditingSection();
     }
 
     @When("^I copy Associated Information about Arrest Details on Associated Party Details Page$")
@@ -650,14 +664,14 @@ public class BackOfficeStepDefs {
     @When("^I link Account to new Alert on Account Details Page$")
     public void iLinkAccountToNewAlertOnAccountDetailsPage() {
         accountDetailPage = AccountDetailsPage.initAccountDetailsPage();
-        accountDetailPage.clickMainActionButtonWithOption("Link entity to new alert");
+        accountDetailPage.clickMainActionButtonWithOption("Link to New Alert");
         accountDetailPage.fillRequiredToCreateNewAlertFields();
     }
 
     @When("^I link Account to current Alert on Account Details Page$")
     public void iLinkAccountToCurrentAlertOnAccountDetailsPage() {
         accountDetailPage = AccountDetailsPage.initAccountDetailsPage();
-        accountDetailPage.clickMainActionButtonWithOption("Link entity to current alert");
+        accountDetailPage.clickMainActionButtonWithOption("Link to Current Alert");
     }
 
     @Then("^I assert that Alert with remembered id is present on Account Details Page$")
@@ -694,14 +708,14 @@ public class BackOfficeStepDefs {
     @When("^I link Account to new Alert on Card Details Page$")
     public void iLinkAccountToNewAlertOnCardDetailsPage() {
         cardDetailsPage = CardDetailsPage.initCardDetailsPage();
-        cardDetailsPage.clickMainActionButtonWithOption("Link entity to new alert");
+        cardDetailsPage.clickMainActionButtonWithOption("Link to New Alert");
         cardDetailsPage.fillRequiredToCreateNewAlertFields();
     }
 
     @When("^I link Account to current Alert on Card Details Page$")
     public void iLinkAccountToCurrentAlertOnCardDetailsPage() {
         cardDetailsPage = CardDetailsPage.initCardDetailsPage();
-        cardDetailsPage.clickMainActionButtonWithOption("Link entity to current alert");
+        cardDetailsPage.clickMainActionButtonWithOption("Link to Current Alert");
     }
 
     @Then("^I assert that Alert with remembered id is present on Card Details Page$")
@@ -777,7 +791,7 @@ public class BackOfficeStepDefs {
     @When("^I link Transaction to current Alert on Transaction Details Page$")
     public void iLinkTransactionToCurrentAlertOnTransactionDetailsPage() {
         transactionDetailsPage = TransactionDetailsPage.initTransactionDetailsPage();
-        transactionDetailsPage.clickMainActionButtonWithOption("Link entity to current alert");
+        transactionDetailsPage.clickMainActionButtonWithOption("Link to Current Alert");
     }
 
     @Then("^I assert that Alert with remembered id is present on Transaction Details Page$")
@@ -795,20 +809,20 @@ public class BackOfficeStepDefs {
     @When("^I link Employee to new Alert on Employee Details Page$")
     public void iLinkEmployeeToNewAlertOnEmployeeDetailsPage() {
         employeeDetailsPage = EmployeeDetailsPage.initEmployeeDetailsPage();
-        employeeDetailsPage.clickMainActionButtonWithOption("Link entity to new alert");
+        employeeDetailsPage.clickMainActionButtonWithOption("Link to New Alert");
         employeeDetailsPage.fillRequiredToCreateNewAlertFields();
     }
 
     @When("^I link Employee to current Alert on Employee Details Page$")
     public void iLinkEmployeeToCurrentAlertOnEmployeeDetailsPage() {
         employeeDetailsPage = EmployeeDetailsPage.initEmployeeDetailsPage();
-        employeeDetailsPage.clickMainActionButtonWithOption("Link entity to current alert");
+        employeeDetailsPage.clickMainActionButtonWithOption("Link to Current Alert");
     }
 
     @When("^I link Associated Party to new Alert on Associated Party Details Page$")
     public void iLinkAssociatedPartyToNewAlertOnAssociatedPartyDetailsPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
-        associatedPartyDetailsPage.clickMainActionButtonWithOption("Link entity to new alert");
+        associatedPartyDetailsPage.clickMainActionButtonWithOption("Link to New Alert");
         associatedPartyDetailsPage.fillRequiredToCreateNewAlertFields();
     }
 
@@ -821,7 +835,7 @@ public class BackOfficeStepDefs {
     @When("^I link Associated Party to current Alert on Associated Party Details Page$")
     public void iLinkAssociatedPartyToCurrentAlertOnAssociatedPartyDetailsPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
-        associatedPartyDetailsPage.clickMainActionButtonWithOption("Link entity to current alert");
+        associatedPartyDetailsPage.clickMainActionButtonWithOption("Link to Current Alert");
     }
 
     @Then("^I assert that remembered alert description is present on Associated Party Details Page$")
@@ -948,7 +962,7 @@ public class BackOfficeStepDefs {
     @When("^I link Account to new Case on Account Details Page$")
     public void iLinkAccountToNewCaseOnAccountDetailsPage() {
         accountDetailPage = AccountDetailsPage.initAccountDetailsPage();
-        accountDetailPage.clickMainActionButtonWithOption("Link entity to new case");
+        accountDetailPage.clickMainActionButtonWithOption("Link to New Case");
         accountDetailPage.fillRequiredToCreateNewCaseFields();
         accountDetailPage.clickContinue();
         accountDetailPage.clickSave();
@@ -963,23 +977,23 @@ public class BackOfficeStepDefs {
     @When("^I link Account to current Case on Account Details Page$")
     public void iLinkAccountToCurrentCaseOnAccountDetailsPage() {
         accountDetailPage = AccountDetailsPage.initAccountDetailsPage();
-        accountDetailPage.clickMainActionButtonWithOption("Link entity to current case");
+        accountDetailPage.clickMainActionButtonWithOption("Link to Current Case");
     }
 
     @When("^I link Account to existing Case on Accounts Page \\(Mass Action\\)$")
     public void iLinkAccountToExistingCaseOnAccountsPageMassAction() {
         accountsPage = AccountsPage.initAccountsPage();
         accountsPage.clickLinkAccountToExistingCaseIcon();
-        accountsPage.findCaseById("%A%");
-        accountsPage.getFirstCaseName();
+        accountsPage.findCaseById("%C%");
+        accountsPage.getFirstCaseId();
         accountsPage.selectFirstCase();
     }
 
     @When("^I link Account to existing Case on Account Details Page$")
     public void iLinkAccountToExistingCaseOnAccountDetailsPage() {
         accountDetailPage = AccountDetailsPage.initAccountDetailsPage();
-        accountDetailPage.clickMainActionButtonWithOption("Link entity to existing case");
-        accountDetailPage.findCaseById("%A%");
+        accountDetailPage.clickMainActionButtonWithOption("Link to Existing Case");
+        accountDetailPage.findCaseById("%C%");
         accountDetailPage.getFirstCaseName();
         accountDetailPage.selectFirstCase();
     }
@@ -1011,7 +1025,7 @@ public class BackOfficeStepDefs {
     @When("^I link Transaction to new Case on Transaction Details Page$")
     public void iLinkTransactionToNewCaseOnTransactionDetailsPage() {
         transactionDetailsPage = TransactionDetailsPage.initTransactionDetailsPage();
-        transactionDetailsPage.clickMainActionButtonWithOption("Link entity to new case");
+        transactionDetailsPage.clickMainActionButtonWithOption("Link to New Case");
         transactionDetailsPage.fillRequiredToCreateNewCaseFields();
         transactionDetailsPage.clickContinue();
         transactionDetailsPage.clickSave();
@@ -1026,24 +1040,24 @@ public class BackOfficeStepDefs {
     @When("^I link Transaction to current Case on Transaction Details Page$")
     public void iLinkTransactionToCurrentCaseOnTransactionDetailsPage() {
         transactionDetailsPage = TransactionDetailsPage.initTransactionDetailsPage();
-        transactionDetailsPage.clickMainActionButtonWithOption("Link entity to current case");
+        transactionDetailsPage.clickMainActionButtonWithOption("Link to Current Case");
     }
 
     @When("^I link Transaction to existing Case on Transactions Page \\(Mass Action\\)$")
     public void iLinkTransactionToExistingCaseOnTransactionsPageMassAction() {
         transactionsPage = TransactionsPage.initTransactionsPage();
         transactionsPage.clickLinkTransactionToExistingCaseIcon();
-        transactionsPage.findCaseById("%A%");
-        transactionsPage.getFirstCaseName();
+        transactionsPage.findCaseById("%C%");
+        transactionsPage.getFirstCaseId();
         transactionsPage.selectFirstCase();
     }
 
     @When("^I link Transaction to existing Case on Transaction Details Page$")
     public void iLinkTransactionToExistingCaseOnTransactionDetailsPage() {
         transactionDetailsPage = TransactionDetailsPage.initTransactionDetailsPage();
-        transactionDetailsPage.clickMainActionButtonWithOption("Link entity to existing case");
-        transactionDetailsPage.findCaseById("%A%");
-        transactionDetailsPage.getFirstCaseName();
+        transactionDetailsPage.clickMainActionButtonWithOption("Link to Existing Case");
+        transactionDetailsPage.findCaseById("%C%");
+        transactionDetailsPage.getFirstCaseId();
         transactionDetailsPage.selectFirstCase();
     }
 
@@ -1071,10 +1085,19 @@ public class BackOfficeStepDefs {
         cardsPage.clickSave();
     }
 
+    @When("^I link Card to existing Case on Cards Page \\(Mass Action\\)$")
+    public void iLinkCardToExistingCaseOnCardsPageMassAction() {
+        cardsPage = CardsPage.initCardsPage();
+        cardsPage.clickLinkCardToExistingCaseIcon();
+        cardsPage.findCaseById("%C%");
+        cardsPage.getFirstCaseName();
+        cardsPage.selectFirstCase();
+    }
+
     @When("^I link Card to new Case on Card Details Page$")
     public void iLinkCardToNewCaseOnCardDetailsPage() {
         cardDetailsPage = CardDetailsPage.initCardDetailsPage();
-        cardDetailsPage.clickMainActionButtonWithOption("Link entity to new case");
+        cardDetailsPage.clickMainActionButtonWithOption("Link to New Case");
         cardDetailsPage.fillRequiredToCreateNewCaseFields();
         cardDetailsPage.clickContinue();
         cardDetailsPage.clickSave();
@@ -1083,8 +1106,8 @@ public class BackOfficeStepDefs {
     @When("^I link Card to existing Case on Card Details Page$")
     public void iLinkCardToExistingCaseOnCardDetailsPage() {
         cardDetailsPage = CardDetailsPage.initCardDetailsPage();
-        cardDetailsPage.clickMainActionButtonWithOption("Link entity to existing case");
-        cardDetailsPage.findCaseById("%A%");
+        cardDetailsPage.clickMainActionButtonWithOption("Link to Existing Case");
+        cardDetailsPage.findCaseById("%C%");
         cardDetailsPage.getFirstCaseName();
         cardDetailsPage.selectFirstCase();
     }
@@ -1092,7 +1115,7 @@ public class BackOfficeStepDefs {
     @When("^I link Employee to new Case on Employee Details Page$")
     public void iLinkEmployeeToNewCaseOnEmployeeDetailsPage() {
         employeeDetailsPage = EmployeeDetailsPage.initEmployeeDetailsPage();
-        employeeDetailsPage.clickMainActionButtonWithOption("Link entity to new case");
+        employeeDetailsPage.clickMainActionButtonWithOption("Link to New Case");
         employeeDetailsPage.fillRequiredToCreateNewCaseFields();
         employeeDetailsPage.clickContinue();
         employeeDetailsPage.clickSave();
@@ -1101,14 +1124,14 @@ public class BackOfficeStepDefs {
     @When("^I link Employee to current Case on Employee Details Page$")
     public void iLinkEmployeeToCurrentCaseOnEmployeeDetailsPage() {
         employeeDetailsPage = EmployeeDetailsPage.initEmployeeDetailsPage();
-        employeeDetailsPage.clickMainActionButtonWithOption("Link entity to current case");
+        employeeDetailsPage.clickMainActionButtonWithOption("Link to Current Case");
     }
 
     @When("^I link Employee to existing Case on Employee Details Page$")
     public void iLinkEmployeeToExistingCaseOnEmployeeDetailsPage() {
         employeeDetailsPage = EmployeeDetailsPage.initEmployeeDetailsPage();
-        employeeDetailsPage.clickMainActionButtonWithOption("Link entity to existing case");
-        employeeDetailsPage.findCaseById("%A%");
+        employeeDetailsPage.clickMainActionButtonWithOption("Link to Existing Case");
+        employeeDetailsPage.findCaseById("%C%");
         employeeDetailsPage.getFirstCaseName();
         employeeDetailsPage.selectFirstCase();
     }
@@ -1146,7 +1169,7 @@ public class BackOfficeStepDefs {
     @When("^I link Associated Party to new Case on Associated Party Details Page$")
     public void iLinkAssociatedPartyToNewCaseOnAssociatedPartyDetailsPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
-        associatedPartyDetailsPage.clickMainActionButtonWithOption("Link entity to new case");
+        associatedPartyDetailsPage.clickMainActionButtonWithOption("Link to New Case");
         associatedPartyDetailsPage.fillRequiredToCreateNewCaseFields();
         associatedPartyDetailsPage.clickContinue();
         associatedPartyDetailsPage.clickSave();
@@ -1161,14 +1184,14 @@ public class BackOfficeStepDefs {
     @When("^I link Associated Party to current Case on Associated Party Details Page$")
     public void iLinkAssociatedPartyToCurrentCaseOnAssociatedPartyDetailsPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
-        associatedPartyDetailsPage.clickMainActionButtonWithOption("Link entity to current case");
+        associatedPartyDetailsPage.clickMainActionButtonWithOption("Link to Current Case");
     }
 
     @When("^I link Associated Party to existing Case on Associated Parties Page \\(Mass Action\\)$")
     public void iLinkAssociatedPartyToExistingCaseOnAssociatedPartiesPageMassAction() {
         associatedPartiesPage = AssociatedPartiesPage.initAssociatedPartiesPage();
         associatedPartiesPage.clickLinkAssociatedPartyToExistingCaseIcon();
-        associatedPartiesPage.findCaseById("%A%");
+        associatedPartiesPage.findCaseById("%C%");
         associatedPartiesPage.getFirstCaseName();
         associatedPartiesPage.selectFirstCase();
     }
@@ -1176,8 +1199,8 @@ public class BackOfficeStepDefs {
     @When("^I link Associated Party to existing Case on Associated Party Details Page$")
     public void iLinkAssociatedPartyToExistingCaseOnAssociatedPartyDetailsPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
-        associatedPartyDetailsPage.clickMainActionButtonWithOption("Link entity to existing case");
-        associatedPartyDetailsPage.findCaseById("%A%");
+        associatedPartyDetailsPage.clickMainActionButtonWithOption("Link to Existing Case");
+        associatedPartyDetailsPage.findCaseById("%C%");
         associatedPartyDetailsPage.getFirstCaseName();
         associatedPartyDetailsPage.selectFirstCase();
     }
@@ -1186,12 +1209,6 @@ public class BackOfficeStepDefs {
     public void iLinkAnotherCustomerIfThereIsNoCustomerLinkedOnCustomerDetailsPage(String customerType) {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         customerDetailsPage.linkAnotherCustomerIfThereIsNoCustomerLinked(customerType);
-    }
-
-    @When("^I count number of Arrest Details Associated Information on Customer Details Page$")
-    public void iCountNumberOfArrestDetailsAssociatedInformationOnCustomerDetailsPage() {
-        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
-        customerDetailsPage.countNumberOfArrestDetailsInformation();
     }
 
     @Then("^I assert that there is one more Arrest Details Associated Information after copy on Customer Details Page$")
@@ -1337,6 +1354,17 @@ public class BackOfficeStepDefs {
         associatedPartyDetailsPage.selectFirstAvailableAssociatedParty();
     }
 
+    @When("^I link manual Associated Party to Associated Party on Associated Party Details Page$")
+    public void iLinkManualAssociatedPartyToAssociatedPartyOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.clickLinkAnotherAssociatedPartyButton();
+        associatedPartyDetailsPage.findAssociatedPartyByName("%A%");
+        associatedPartyDetailsPage.openSupplementaryAttributesSection();
+        associatedPartyDetailsPage.findAssociatedPartyBySource("Manual");
+        associatedPartyDetailsPage.getFirstAvailableToSelectAssociatedPartyName();
+        associatedPartyDetailsPage.selectFirstAvailableAssociatedParty();
+    }
+
     @Then("^I assert that remembered Associated Party is present on Associated Party Details Page$")
     public void iAssertThatRememberedAssociatedPartyIsPresentOnAssociatedPartyDetailsPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
@@ -1371,7 +1399,7 @@ public class BackOfficeStepDefs {
     @Then("^I assert that remembered CDD Risk factor is present on Associated Party Details Page$")
     public void iAssertThatRememberedCddRiskFactorIsPresentOnAssociatedPartyDetailsPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
-        assertThat(associatedPartyDetailsPage.isRememberedCDDRiskFactorIsPresent()).isTrue();
+        assertThat(associatedPartyDetailsPage.isRememberedCddRiskFactorIsPresent()).isTrue();
     }
 
     @When("^I update PEP factor on Associated Party Details Page$")
@@ -1502,5 +1530,270 @@ public class BackOfficeStepDefs {
     public void iAssertThatRememberedAssociatedPartyIsNotPresentOnAssociatedPartiesPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
         assertThat(associatedPartiesPage.isRememberedAssociatedPartyPresent()).isFalse();
+    }
+
+    @When("^I am providing and submitting a search criteria on Customers Page:$")
+    public void iAmProvidingAndSubmittingASearchCriteriaOnCustomersPage(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setCustomersList(list);
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.maximiseSupplementaryAttributesSection();
+        customersPage.fillAllCustomerFields(simpleSupport.getCustomers(), list);
+        customersPage.clickSearch();
+    }
+
+    @When("^I click Change Risk button on Customer Details Page$")
+    public void iClickChangeRiskButtonOnCustomerDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.clickChangeRiskButton();
+    }
+
+    @When("^I set CDD Risk value to \"(.*)\" on Customer Details Page$")
+    public void iSetCddRiskValueToOnCustomerDetailsPage(String cddRiskLevel) {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.setCddRiskValueTo(cddRiskLevel);
+        customerDetailsPage.fillCommentField();
+        customerDetailsPage.clickSave();
+    }
+
+    @Then("^I assert that success label is present on Customer Details Page$")
+    public void iAssertThatSuccessLabelIsPresentOnCustomerDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        assertThat(customerDetailsPage.isWorkflowActionCompletedLabelPresent()).isTrue();
+    }
+
+    @Then("^I assert that current CDD Risk level is \"(.*)\" on Customer Details Page$")
+    public void iAssertThatCurrentCddRiskLevelIsOnCustomerDetailsPage(String cddRiskLevel) {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        assertThat(customerDetailsPage.isCddRiskLevelPresent(cddRiskLevel)).isTrue();
+    }
+
+    @Then("^I assert that FI Questionnaire Page is displayed correctly on Customer Details Page$")
+    public void iAssertThatFiQuestionnairePageIsDisplayedCorrectlyOnCustomerDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        assertThat(customerDetailsPage.isFIQuestionnairePageDisplayedCorrectly()).isTrue();
+    }
+
+    @Then("^I assert that information about Legal Proceedings is not present on Customer Details Page$")
+    public void iAssertThatInformationAboutLegalProceedingsIsNotPresentOnCustomerDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        assertThat(customerDetailsPage.isInformationAboutLegalProceedingsPresent()).isFalse();
+    }
+
+    @Then("^I assert that \"(.*)\" tab is not present on Customer Details Page$")
+    public void iAssertThatTabIsNotPresentOnCustomerDetailsPage(String tabName) {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        assertThat(customerDetailsPage.isTabPresent(tabName)).isFalse();
+    }
+
+    @When("^I am providing and submitting a search criteria on Transactions Page:$")
+    public void iAmProvidingAndSubmittingASearchCriteriaOnTransactionsPage(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setTransactions(list);
+        transactionsPage = TransactionsPage.initTransactionsPage();
+        transactionsPage.maximiseOtherTransactionAttributesSection();
+        transactionsPage.fillAllTransactionFields(simpleSupport.getTransactions(), list);
+        transactionsPage.clickSearch();
+    }
+
+    @When("^I select the first available alert on Transaction Details Page$")
+    public void iSelectTheFirstAvailableAlertOnTransactionDetailsPage() {
+        transactionDetailsPage = TransactionDetailsPage.initTransactionDetailsPage();
+        transactionDetailsPage.selectFirstAvailableAlert();
+    }
+
+    @When("^I am providing and submitting a search criteria on Accounts Page:$")
+    public void iAmProvidingAndSubmittingASearchCriteriaOnAccountsPage(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setAccounts(list);
+        accountsPage = AccountsPage.initAccountsPage();
+        accountsPage.maximiseOtherAccountAttributesSection();
+        accountsPage.fillAllAccountFields(simpleSupport.getAccounts(), list);
+        accountsPage.clickSearch();
+    }
+
+    @Then("^I assert that CDD Risk information is not present on Customer Details Page$")
+    public void iAssertThatCddRiskInformationIsNotPresentOnCustomerDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        assertThat(customerDetailsPage.isCddRiskInformationPresent()).isFalse();
+    }
+
+    @Then("^I assert that Score Contributions tab is displayed correctly on Customer Details Page$")
+    public void iAssertThatScoreContributionsTabIsDisplayedCorrectlyOnCustomerDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        assertThat(customerDetailsPage.isScoreContributionsTabIsDisplayedCorrectly()).isTrue();
+    }
+
+    @When("^I make sure that the sort is Risk Source ascending on Customers Page$")
+    public void iMakeSureThatTheSortIsRiskSourceAscendingOnCustomersPage() {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.makeSureThatTheSortIsRiskSourceAscending();
+    }
+
+    @When("^I click view full details on Customer Details Page$")
+    public void iClickViewFullDetailsOnCustomerDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.clickViewFullDetailsButton();
+    }
+
+    @When("^I make sure that the sort is ascending by name in CDD Risk tab on Customer Details Page$")
+    public void iMakeSureThatTheSortIsAscendingByNameInCDDRiskTabOnCustomerDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.makeSureThatTheSortIsAscendingByName();
+    }
+
+    @When("I search remembered Alert ID using subsearcher on Customer Details Page")
+    public void iSearchRememberedAlertIdUsingSubsearcherOnCustomerDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.searchRememberedAlertIdUsingSubsearcher();
+    }
+
+    @When("I search remembered Alert description using subsearcher on Transaction Details Page")
+    public void iSearchRememberedAlertDescriptionUsingSubsearcherOnTransactionDetailsPage() {
+        transactionDetailsPage = TransactionDetailsPage.initTransactionDetailsPage();
+        transactionDetailsPage.searchRememberedAlertDescriptionUsingSubsearcher();
+    }
+
+    @When("I search remembered Customer ID using subsearcher on Customer Details Page")
+    public void iSearchRememberedCustomerIdUsingSubsearcherOnCustomerDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.searchRememberedCustomerIdUsingSubsearcher();
+    }
+
+    @When("I search remembered Associated Party Name using subsearcher on Customer Details Page")
+    public void iSearchRememberedAssociatedPartyNameUsingSubsearcherOnCustomerDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.searchRememberedAssociatedPartyNameUsingSubsearcher();
+    }
+
+    @When("I search remembered Associated Party Name using subsearcher on Associated Party Details Page")
+    public void iSearchRememberedAssociatedPartyNameUsingSubsearcherOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.searchRememberedAssociatedPartyNameUsingSubsearcher();
+    }
+
+    @When("I navigate to the {string} page of the search results if it is possible on Associated Party Details Page")
+    public void iNavigateToThePageOfTheSearchResultsIfItIsPossibleOnAssociatedPartyDetailsPage(String pageNumber) {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.navigateToThePageOfTheSearchResultsIfItIsPossible(pageNumber);
+    }
+
+    @When("I search remembered Alert description using subsearcher on Account Details Page")
+    public void iSearchRememberedAlertDescriptionUsingSubsearcherOnAccountDetailsPage() {
+        accountDetailPage = AccountDetailsPage.initAccountDetailsPage();
+        accountDetailPage.searchRememberedAlertDescriptionUsingSubsearcher();
+    }
+
+    @When("I search remembered Alert ID using subsearcher on Account Details Page")
+    public void iSearchRememberedAlertIdUsingSubsearcherOnAccountDetailsPage() {
+        accountDetailPage = AccountDetailsPage.initAccountDetailsPage();
+        accountDetailPage.searchRememberedAlertIdUsingSubsearcher();
+    }
+
+    @When("I am searching for all alerts on Associated Party Details Page")
+    public void iAmSearchingForAllAlertsOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.searchForAllAlerts("%A%");
+    }
+
+    @When("I am searching for remembered alert on Associated Party Details Page")
+    public void iAmSearchingForRememberedAlertOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.searchForRememberedAlert();
+    }
+
+    @When("I am searching for remembered alert on Account Details Page")
+    public void iAmSearchingForRememberedAlertOnAccountDetailsPage() {
+        accountDetailPage = AccountDetailsPage.initAccountDetailsPage();
+        accountDetailPage.searchForRememberedAlert();
+    }
+
+    @When("I search remembered Alert ID using subsearcher on Transaction Details Page")
+    public void iSearchRememberedAlertIDUsingSubsearcherOnTransactionDetailsPage() {
+        transactionDetailsPage = TransactionDetailsPage.initTransactionDetailsPage();
+        transactionDetailsPage.searchRememberedAlertIDUsingSubsearcher();
+    }
+
+    @When("I search remembered Case Name using subsearcher on Customer Details Page")
+    public void iSearchRememberedCaseNameUsingSubsearcherOnCustomerDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.searchRememberedCaseNameUsingSubsearcher();
+    }
+
+    @When("I get Case Name on Case Details Page")
+    public void iGetCaseNameOnCaseDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.getCaseName();
+    }
+
+    @When("I search remembered Case Name using subsearcher on Transaction Details Page")
+    public void iSearchRememberedCaseNameUsingSubsearcherOnTransactionDetailsPage() {
+        transactionDetailsPage = TransactionDetailsPage.initTransactionDetailsPage();
+        transactionDetailsPage.searchRememberedCaseNameUsingSubsearcher();
+    }
+
+    @When("I search remembered Case ID using subsearcher on Transaction Details Page")
+    public void iSearchRememberedCaseIdUsingSubsearcherOnTransactionDetailsPage() {
+        transactionDetailsPage = TransactionDetailsPage.initTransactionDetailsPage();
+        transactionDetailsPage.searchRememberedCaseIdUsingSubsearcher();
+    }
+
+    @Then("I assert that Case with remembered ID is present on Transaction Details Page")
+    public void iAssertThatCaseWithRememberedIDIsPresentOnTransactionDetailsPage() {
+        transactionDetailsPage = TransactionDetailsPage.initTransactionDetailsPage();
+        assertThat(transactionDetailsPage.isRememberedCaseIdPresent()).isTrue();
+    }
+
+    @When("I select the first not locked Associated Party on Associated Parties Page")
+    public void iSelectTheFirstNotLockedAssociatedPartyOnAssociatedPartiesPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.selectTheFirstNotLockedAssociatedParty();
+    }
+
+    @When("I select the first not locked Customer on Customers Page")
+    public void iSelectTheFirstNotLockedCustomerOnCustomersPage() {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.selectTheFirstNotLockedCustomer();
+    }
+
+    @When("I select first not locked Customer checkbox and link Customer To new Alert on Customers Page "
+            + "\\(Mass Action)")
+    public void iSelectFirstNotLockedCustomerCheckboxAndLinkCustomerToNewAlertOnCustomersPageMassAction() {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.selectFirstNotLockedCustomerCheckboxAndLinkCustomerToNewAlertMassAction();
+
+    }
+
+    @When("I access first not locked Customer on Customers Page")
+    public void iAccessFirstNotLockedCustomerOnCustomersPage() {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.accessFirstNotLockedCustomer();
+    }
+
+    @When("I count how many {string} records are displaying on Customer Details Page")
+    public void iCountHowManyRecordsAreDisplayingOnCustomerDetailsPage(String entity) {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.countDisplayingRecords(entity);
+    }
+
+    @Then("I assert that one {string} record is removed on Customer Details Page")
+    public void iAssertThatOneRecordIsRemovedOnCustomerDetailsPage(String entity) {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        assertThat(customerDetailsPage.isNumberOfRecordsDecreasedByOne(entity)).isTrue();
+    }
+
+    @Then("I assert that one {string} record is removed on Associated Party Details Page")
+    public void iAssertThatOneRecordIsRemovedOnAssociatedPartyDetailsPage(String entity) {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        assertThat(associatedPartyDetailsPage.isNumberOfRecordsDecreasedByOne(entity)).isTrue();
+    }
+
+    @When("I count how many {string} records are displaying on Associated Party Details Page")
+    public void iCountHowManyRecordsAreDisplayingOnAssociatedPartyDetailsPage(String entity) {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.countDisplayingRecords(entity);
     }
 }

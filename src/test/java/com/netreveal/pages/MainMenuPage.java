@@ -21,8 +21,8 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
     @FindBy(id = "menu-item.group_work.path")
     private WebElement groupWorkMenu;
 
-    private static final String sLogoutString = "cbp.logout";
-    @FindBy(id = sLogoutString)
+    private static final String sLogout = "cbp.logout";
+    @FindBy(id = sLogout)
     private WebElement logout;
 
     @FindBy(id = "home.administration")
@@ -58,21 +58,18 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
     @FindBy(id = "home.services:send_test_message")
     private WebElement sendTestMessage;
 
-    @FindBy(id = "cbp_logout")
-    private WebElement logoutButton;
+    @FindBy(xpath = "//div[contains(@id,'messages')]/div[contains(@class,'success')]")
+    private WebElement loginAuthenticationFailedWarning;
 
-    @FindBy(css = "form[name='loginForm'] button[type='submit']")
-    private WebElement submitButton;
+    @FindBy(id = "displayApplicationMenu")
+    private WebElement mainMenuPanel;
 
-    private static final String sMainMenuButtonCssString = "div#menu-trigger";
-    @FindBy(css = sMainMenuButtonCssString)
+    private static final String sMainMenuButton = "#dd-trigger";
+    @FindBy(css = sMainMenuButton)
     private WebElement mainMenuButton;
 
     @FindBy(xpath = "//span[@class='headerMenuTitle']")
     private WebElement mainMenuHeader;
-
-    @FindBy(xpath = "//li[@id = 'menu_0.li0']")
-    private WebElement userMenuButton;
 
     protected Waits waits = new Waits();
     private Utils utils = new Utils();
@@ -82,26 +79,19 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
     }
 
     public void goToMainMenuSection() {
-        new Actions(driver).sendKeys(Keys.chord(Keys.F9)).build().perform();
+        new Actions(driver)
+                .sendKeys(Keys.chord(Keys.F9))
+                .build().perform();
     }
 
     public LoginPage clickOnLogout() {
-        waits.waitForElementToBeClickableAndClick(userMenuButton);
-        waits.waitForElementVisibility(logoutButton);
-        waits.waitForElementToBeClickableAndClick(logoutButton);
-        return new LoginPage().get();
-    }
-
-    @Deprecated
-    public LoginPage clickOnLogoutOld() {
         waits.waitForElementToBeClickable(logout);
         new Actions(driver)
-                .moveToElement(driver.findElement(By.id(sLogoutString)))
+                .moveToElement(driver.findElement(By.id(sLogout)))
                 .click()
                 .build().perform();
         return new LoginPage().get();
     }
-
 
     public CommonNetRevealPage goToPage(String pageName) {
         utils.callScreen(pageName);
@@ -156,5 +146,13 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
             }
         }
         return true;
+    }
+
+    public boolean isLoginAuthenticationFailedWarningDisplayed() {
+        return utils.isElementPresent(loginAuthenticationFailedWarning);
+    }
+
+    public boolean isMenuDisplayedCorrectly() {
+        return utils.isElementPresent(mainMenuPanel);
     }
 }

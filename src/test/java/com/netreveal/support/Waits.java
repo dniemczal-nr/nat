@@ -7,6 +7,8 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
+import java.io.File;
+
 public class Waits extends BasePage<Waits> {
 
     public void waitForElementVisibility(WebElement locator) {
@@ -117,6 +119,22 @@ public class Waits extends BasePage<Waits> {
             } else {
                 throw e;
             }
+        }
+    }
+
+    public void waitForFileToExist(File file, int timeout) throws InterruptedException {
+        int i = 0;
+        while (!file.exists() && i < timeout) {
+            Thread.sleep(1000);
+            i++;
+        }
+    }
+
+    public void waitForFileToExist(File file) throws InterruptedException {
+        int i = 0;
+        while (!file.exists() && i < 120) {
+            Thread.sleep(1000);
+            i++;
         }
     }
 }

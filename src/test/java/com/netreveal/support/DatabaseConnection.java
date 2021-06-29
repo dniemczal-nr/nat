@@ -75,5 +75,4 @@ public class DatabaseConnection {
             log.error("Cannot close database connection");
         }
     }
-
 }

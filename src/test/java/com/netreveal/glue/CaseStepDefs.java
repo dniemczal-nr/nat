@@ -41,8 +41,8 @@ public class CaseStepDefs {
         assertThat(caseDetailsPage.isCorrectButtonPresent(action)).isFalse();
     }
 
-    @When("^I am getting Case ID from main content on Case Details Page$")
-    public void iAmGettingCaseIdFromMainContentOnCaseDetailsPage() {
+    @When("^I get Case ID from main content on Case Details Page$")
+    public void iGetCaseIdFromMainContentOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.getCaseIdFromMainContent();
     }
@@ -87,7 +87,7 @@ public class CaseStepDefs {
     @When("^I link a specific Alert to Current Case on Case Details Page - Mass Action$")
     public void iLinkASpecificAlertToCurrentCaseOnCaseDetailsPageMassAction() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        caseDetailsPage.clickLinkAlertToTheCaseButton();
+        caseDetailsPage.clickLinkAlertToCaseButton();
         caseDetailsPage.fillSearchAlertIdFieldWithSpecificId();
         caseDetailsPage.clickSearch();
         caseDetailsPage.selectFirstAvailableAlert();
@@ -294,7 +294,7 @@ public class CaseStepDefs {
         caseDetailsPage.findAssociatedPartyByName("%A%");
         caseDetailsPage.getFirstAssociatedPartyName();
         caseDetailsPage.selectFirstAssociatedParty();
-        caseDetailsPage.clickMainActionButtonWithOption("Link entity to current case");
+        caseDetailsPage.clickMainActionButtonWithOption("Link to Current Case");
     }
 
     @When("^I link Associated Party by clicking person icon in Subjects tab on Case Details Page$")
@@ -303,7 +303,7 @@ public class CaseStepDefs {
         caseDetailsPage.clickPersonIconToLinkAssociatedParty();
         caseDetailsPage.findAssociatedPartyByName("%A%");
         caseDetailsPage.getFirstSelectAssociatedPartyName();
-        caseDetailsPage.selectAssociatedParty();
+        caseDetailsPage.selectFirstAssociatedParty();
     }
 
     @When("^I select first entity checkbox on Case Details Page$")
@@ -584,5 +584,41 @@ public class CaseStepDefs {
     public void iAttachDocumentIfThereIsNoDocumentsAttachedOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.attachDocumentIfThereIsNoDocumentsAdded();
+    }
+
+    @When("I link Alert to current Case in Current Alerts tab on Case Details Page")
+    public void iLinkAlertToCurrentCaseInCurrentAlertsTabOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickLinkAlertToCaseButton();
+        caseDetailsPage.fillSearchAlertIdField("%A%");
+        caseDetailsPage.clickSearch();
+        caseDetailsPage.selectFirstNotLockedAlert();
+        caseDetailsPage.selectReason("Doubt Present");
+        caseDetailsPage.fillCommentField();
+        caseDetailsPage.clickSave();
+    }
+
+    @Then("I assert that Alert with remembered id is present on Case Details Page")
+    public void iAssertThatAlertWithRememberedIdIsPresentOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isRememberedAlertIdPresent()).isTrue();
+    }
+
+    @When("I search remembered Alert ID using subsearcher on Case Details Page")
+    public void iSearchRememberedAlertIdUsingSubsearcherOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.searchRememberedAlertIdUsingSubsearcher();
+    }
+
+    @When("I select remembered Alert on Case Details Page")
+    public void iSelectRememberedAlertOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.selectRememberedAlert();
+    }
+
+    @When("I search remembered Associated Party Name using subsearcher on Case Details Page")
+    public void iSearchRememberedAssociatedPartyNameUsingSubsearcherOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.searchRememberedAssociatedPartyNameUsingSubsearcher();
     }
 }

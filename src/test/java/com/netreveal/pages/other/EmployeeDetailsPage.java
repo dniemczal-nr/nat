@@ -3,7 +3,6 @@ package com.netreveal.pages.other;
 import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 
 public class EmployeeDetailsPage extends CommonNetRevealPage<EmployeeDetailsPage> {
@@ -26,9 +25,6 @@ public class EmployeeDetailsPage extends CommonNetRevealPage<EmployeeDetailsPage
     @FindBy(xpath = "//span[contains(@id,'Save')]")
     private WebElement saveButton;
 
-    @FindBy(xpath = "//img[@title='EIM_Toolbar_MainActionButton']")
-    private WebElement mainActionHover;
-
     @FindBy(xpath = "//input[contains(@name,'CASE_NAME')]")
     private WebElement caseNameField;
 
@@ -45,11 +41,8 @@ public class EmployeeDetailsPage extends CommonNetRevealPage<EmployeeDetailsPage
     private WebElement searchButton;
 
     public void clickMainActionButtonWithOption(String option) {
-        Actions actions = new Actions(driver);
-        actions.moveToElement(mainActionHover)
-                .build()
-                .perform();
-        String path = "//img[@alt='" + option + "']";
+        String path = "//span[contains(@id,'MainActionButton')][contains(text(),'" + option + "')]";
+        waits.waitForElementToBeClickableAndClick(mainActionButton);
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 

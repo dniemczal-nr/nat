@@ -16,10 +16,11 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
         return (CommonNetRevealPage) new CommonNetRevealPage().get();
     }
 
+    private static final String sHeaderId = "main-content";
     private static final String sHeaderPath = "//h1";
     private static final String sAlternativeHeaderId = "content";
 
-    @FindBy(xpath = sHeaderPath)
+    @FindBy(id = sHeaderId)
     private WebElement header;
 
     @FindBy(id = sAlternativeHeaderId)
@@ -37,14 +38,23 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     @FindBy(id = "back")
     private WebElement backButton;
 
-    @FindBy(xpath = "//a[contains(@title, 'Refresh')]")
+    @FindBy(xpath = "//a[contains(@title,'Refresh')]")
     private WebElement refreshButton;
 
-    @FindBy(xpath = "(//div[contains(@class, 'error' ) or contains(@class, 'warning')])")
+    @FindBy(xpath = "//span[contains(text(),'Cancel')]")
+    private WebElement cancelButton;
+
+    @FindBy(xpath = "(//div[contains(@class,'error') or contains(@class,'warning')])")
     private WebElement errorOrWarningMessage;
 
-    @FindBy(xpath = "//div[contains(@class, 'ab-notification')]")
+    @FindBy(xpath = "//div[contains(@class,'ab-notification')]")
     private WebElement notificationMessage;
+
+    @FindBy(xpath = "//div[contains(text(),'no rows found')]")
+    private WebElement noRowsFoundLabel;
+
+    @FindBy(xpath = "//td[contains(text(),'No records found')]")
+    private WebElement noRecordsFoundLabel;
 
     public ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     public Utils utils = new Utils();
@@ -54,12 +64,22 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
         return sHeaderPath;
     }
 
+    public String getsHeaderId() {
+        return sHeaderId;
+    }
+
     public String getsAlternativeHeaderId() {
         return sAlternativeHeaderId;
     }
 
     public WebElement getHeader() {
-        return header;
+        if (utils.isElementPresent(header)) {
+            return header;
+        } else if (utils.isElementPresent(alternativeHeader)) {
+            return alternativeHeader;
+        } else {
+            return null;
+        }
     }
 
     public WebElement getFooter() {
@@ -102,6 +122,10 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
         waits.waitForElementToBeClickableAndClick(refreshButton);
     }
 
+    public void clickCancelButton() {
+        waits.waitForElementToBeClickableAndClick(cancelButton);
+    }
+
     public void expandAllCollapsedElementsOnPageWithIterator() {
         String xpath = "//a[contains(@class,'collapsed')]";
         List<WebElement> elements = driver.findElements(By.xpath(xpath));
@@ -132,6 +156,14 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
 
     public boolean isErrorOrWarningMessagePresent() {
         return utils.isElementPresent(errorOrWarningMessage);
+    }
+
+    public boolean isNoRowsFoundLabelPresent() {
+        return utils.isElementPresent(noRowsFoundLabel);
+    }
+
+    public boolean isNoRecordsFoundLabelPresent() {
+        return utils.isElementPresent(noRecordsFoundLabel);
     }
 
     public String getNotificationMessage() {

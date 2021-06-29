@@ -9,19 +9,19 @@ import org.openqa.selenium.support.FindBy;
 
 public class LoginPage extends BasePage<LoginPage> {
 
-    @FindBy(xpath = "//input[@name = 'username']")
+    @FindBy(xpath = "//input[contains(@name,'username')]")
     private WebElement usernameField;
 
     @FindBy(xpath = "//input[@name='swauserid']")
     private WebElement usernameFieldIsp;
 
-    @FindBy(xpath = "//input[@name = 'password']")
+    @FindBy(xpath = "//input[contains(@name,'password')]")
     private WebElement passwordField;
 
-    @FindBy(xpath = "//button[@type = 'submit']")
+    @FindBy(xpath = "//input[contains(@type,'submit')]")
     private WebElement loginButton;
 
-    @FindBy(xpath = "//input[@value='Login']")
+    @FindBy(xpath = "//input[@value=\"Login\"]")
     private WebElement loginButtonISP;
 
     @FindBy(xpath = "/html/body/h1")
@@ -42,10 +42,6 @@ public class LoginPage extends BasePage<LoginPage> {
     protected Waits waits = new Waits();
     private Utils utils = new Utils();
 
-    public static LoginPage initLoginPage() {
-        return new LoginPage();
-    }
-
     private void fillUsernameAndPassword(String username, String password) {
         waits.waitForElementToBeClickableAndClick(usernameField);
         usernameField.clear();
@@ -60,6 +56,10 @@ public class LoginPage extends BasePage<LoginPage> {
         waits.waitForElementToBeClickableAndClick(usernameFieldIsp);
         usernameFieldIsp.clear();
         usernameFieldIsp.sendKeys(username);
+    }
+
+    public static LoginPage initLoginPage() {
+        return new LoginPage();
     }
 
     public static LoginPage open(String website) {

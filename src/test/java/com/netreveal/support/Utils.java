@@ -17,7 +17,9 @@ import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
 import java.io.*;
+import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.sql.Timestamp;
 import java.time.LocalDate;
 import java.util.*;
@@ -396,7 +398,6 @@ public class Utils extends BasePage<Utils> {
         return date;
     }
 
-
     // GENERIC //
     public WebElement getSectionByName(String sectionName) {
         try {
@@ -485,5 +486,12 @@ public class Utils extends BasePage<Utils> {
         }
         Assert.fail(String.format("Configuration parameter with name %1$s was not found", configParameterName));
         return String.format("Configuration parameter with name %1$s was not found", configParameterName);
+    }
+
+    public static String readFileAsString(String fileName)throws Exception
+    {
+        String data = "";
+        data = new String(Files.readAllBytes(Paths.get(fileName)));
+        return data;
     }
 }

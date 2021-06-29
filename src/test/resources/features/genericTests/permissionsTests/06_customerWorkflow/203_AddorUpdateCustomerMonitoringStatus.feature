@@ -1,8 +1,12 @@
-#mvn clean verify -Dcucumber.filter.tags="@GEN_203_AddOrUpdateCustomerMonitoringStatus" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@GEN_203_AddOrUpdateCustomerMonitoringStatus_D1" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCustomer
 @GEN_203_AddOrUpdateCustomerMonitoringStatus
+@NetRevealGenericPermissionsCustomer_D1
+@NetRevealGenericPermissionsOther_D1
+@GEN_203_AddOrUpdateCustomerMonitoringStatus_D1
+@ignore
 
 Feature: Permissions - 203 - Customer - Add or Update Customer Monitoring Status
 
@@ -10,7 +14,7 @@ Feature: Permissions - 203 - Customer - Add or Update Customer Monitoring Status
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can add or update customer monitoring status
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
     And I am searching for all customers

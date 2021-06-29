@@ -1,8 +1,12 @@
-#mvn clean verify -Dcucumber.filter.tags="@GEN_154_AddTask" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_154_AddTask_D1" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
+@NetRevealGenericPermissionsCase2
 @GEN_154_AddTask
+@NetRevealGenericPermissionsCase_D1
+@NetRevealGenericPermissionsCase1_D1
+@GEN_154_AddTask_D1
 
 Feature: Permissions - 154 - Case - Add Task
 
@@ -10,7 +14,7 @@ Feature: Permissions - 154 - Case - Add Task
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can add task
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I select the first not locked Case on All Cases Page

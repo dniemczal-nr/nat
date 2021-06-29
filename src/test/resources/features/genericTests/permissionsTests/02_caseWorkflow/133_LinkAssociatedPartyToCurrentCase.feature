@@ -1,16 +1,20 @@
-#mvn clean verify -Dcucumber.filter.tags="@GEN_133_LinkAssociatedPartyToCurrentCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_133_LinkAssociatedPartyToCurrentCase_D1" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
+@NetRevealGenericPermissionsCase2
 @GEN_133_LinkAssociatedPartyToCurrentCase
+@NetRevealGenericPermissionsCase_D1
+@NetRevealGenericPermissionsCase1_D1
+@GEN_133_LinkAssociatedPartyToCurrentCase_D1
 
 Feature: Permissions - 133 - Case - Link Associated Party To Current Case
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Checking if user with permissions can link associated party to current case (from main transaction details page)
-    When I log into NetReveal as "<user>"
+  Scenario Outline: Checking if user with permissions can link associated party to current case (from main associated party details page)
+    When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I select the first not locked Case on All Cases Page
@@ -18,7 +22,7 @@ Feature: Permissions - 133 - Case - Link Associated Party To Current Case
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Associated Parties"
     And I search any Associated Party on Associated Parties Page
-    And I select the first available Associated Party on Associated Parties Page
+    And I select the first not locked Associated Party on Associated Parties Page
     And I get Associated Party Name on Associated Party Details Page
     And I link Associated Party to current Case on Associated Party Details Page
     And I navigate to "Subjects" tab on Case Details Page

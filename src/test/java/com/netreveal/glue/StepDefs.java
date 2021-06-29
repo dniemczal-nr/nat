@@ -10,6 +10,7 @@ import io.qameta.allure.Step;
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.util.Config.getLoginURL;
+import static com.util.Config.getLogoutURL;
 
 public class StepDefs {
     private CommonNetRevealPage commonNetRevealPage;
@@ -28,6 +29,11 @@ public class StepDefs {
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
         loginPage = LoginPage.open(getLoginURL());
+    }
+
+    @Given("^I close NetReveal Environment$")
+    public void iCloseNetRevealEnvironment() {
+        loginPage = LoginPage.open(getLogoutURL());
     }
 
     @Then("^I am on the NetReveal LoginPage$")
@@ -106,5 +112,12 @@ public class StepDefs {
     public void iLogIntoNetRevealAsISP(String userType) {
         simpleSupport = new SimpleSupport();
         simpleSupport.getLoginHelper().iLogIntoNetRevealAsISP(userType, loginPage);
+    }
+
+    @Then("I assert that menu is displayed correctly")
+    public void iAssertThatMenuIsDisplayedCorrectly() {
+        mainMenuPage = MainMenuPage.initMainMenuPage();
+        assertThat(mainMenuPage.isLoginAuthenticationFailedWarningDisplayed()).isFalse();
+        assertThat(mainMenuPage.isMenuDisplayedCorrectly()).isTrue();
     }
 }

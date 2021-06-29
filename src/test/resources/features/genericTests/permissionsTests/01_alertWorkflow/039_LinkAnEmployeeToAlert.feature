@@ -21,6 +21,8 @@ Feature: Permissions - 039 - Alert - Link Employee To Alert
     And I navigate to "Subjects" tab on Alert Details Page
     And I navigate to "Employees" Tab in Subjects Tab on Alert Details Page
     And I link Employee to Alert in Employee Section on Alert Details Page
+    And I search remembered Employee Name using subsearcher on Alert Details Page
+    And I wait for end of the processing
     Then I assert that remembered Employee is present on Alert Details Page
 
     Examples:

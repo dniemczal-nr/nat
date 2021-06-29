@@ -15,7 +15,7 @@ Feature: Permissions - 017 - Alert - Link Customer(s) To Current Alert
     And I open menu item: "Group Work->All Alerts"
     And I am searching for all alerts on All Alerts Page
     And I select the first not locked alert on All Alerts Page
-    And I am getting Alert ID from main content on Alert Details Page
+    And I get Alert ID from main content on Alert Details Page
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
     And I am searching for all customers
@@ -23,10 +23,13 @@ Feature: Permissions - 017 - Alert - Link Customer(s) To Current Alert
     And I select first Customer checkbox on Customers Page
     And I link Customer To current Alert on Customers Page (Mass Action)
     And I navigate to "Subjects" tab on Alert Details Page
-    And I navigate to "Customers" Tab in Subjects Tab on Alert Details Page
+    And I search remembered Customer Name using subsearcher in Customers tab on Alert Details Page
+    And I wait for end of the processing
     Then I assert that remembered Customer is present on Alert Details Page
     When I select remembered Customer on Alert Details Page
     And I navigate to "Alerts" tab on Customer Details Page
+    And I search remembered Alert ID using subsearcher on Customer Details Page
+    And I wait for end of the processing
     Then I assert that Alert with remembered id is present on Customer Details Page
 
     Examples:

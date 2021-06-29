@@ -21,7 +21,7 @@ Feature: Permissions - 061 - Alert - Make Main Customer
       | Type/Sub-Type | AML    |
       | Alert Source  | MANUAL |
     And I select the first not locked alert on All Alerts Page
-    And I am getting Alert ID from main content on Alert Details Page
+    And I get Alert ID from main content on Alert Details Page
     And I navigate to "Subjects" tab on Alert Details Page
     And I link Customer if there is less than two Customers linked in Customers Tab on Alert Details Page
     And I make the first not main "Customer" the main one on Alert Details Page

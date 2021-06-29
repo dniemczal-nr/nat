@@ -55,6 +55,9 @@ public class MinorGroupDetailsPage extends CommonNetRevealPage<MinorGroupDetails
     @FindBy(xpath = "//input[contains(@id,'SearchCases_CaseIdentifier')]")
     private WebElement searchCaseId;
 
+    @FindBy(xpath = "//input[contains(@name,'ASSIGNED_TO')]")
+    private WebElement searchAssignedTo;
+
     @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
     private WebElement searchButton;
 
@@ -122,7 +125,7 @@ public class MinorGroupDetailsPage extends CommonNetRevealPage<MinorGroupDetails
     public void fillDescriptionField() {
         waits.waitForElementVisibility(descriptionField);
         descriptionField.clear();
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST ");
         descriptionField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
         waits.waitForElementToBeClickableAndClick(updateMinorGroupDetailsButton);
@@ -203,11 +206,16 @@ public class MinorGroupDetailsPage extends CommonNetRevealPage<MinorGroupDetails
         caseAssignToFieldInSubSearcher.sendKeys(assignment);
     }
 
-    public void linkMinorGroupIfThereIsNoMinorGroupLinked() {
+    public void linkCaseIfThereIsNoCaseLinked() {
         waits.waitForElementToBeClickableAndClick(linkAnotherCaseToThisMinorGroupButton);
         searchCaseId.clear();
         searchCaseId.sendKeys("%C%");
         waits.waitForElementToBeClickableAndClick(searchButton);
         waits.waitForElementToBeClickableAndClick(firstSelectCaseName);
+    }
+
+    public void fillAssignedToField(String assignment) {
+        searchAssignedTo.clear();
+        searchAssignedTo.sendKeys(assignment);
     }
 }

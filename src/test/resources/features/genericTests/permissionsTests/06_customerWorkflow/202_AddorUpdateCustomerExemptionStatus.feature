@@ -1,8 +1,12 @@
-#mvn clean verify -Dcucumber.filter.tags="@GEN_202_AddOrUpdateCustomerExemptionStatus" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@GEN_202_AddOrUpdateCustomerExemptionStatus_D1" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCustomer
 @GEN_202_AddOrUpdateCustomerExemptionStatus
+@NetRevealGenericPermissionsCustomer_D1
+@NetRevealGenericPermissionsOther_D1
+@GEN_202_AddOrUpdateCustomerExemptionStatus_D1
+@ignore
 
 Feature: Permissions - 202 - Customer - Add or Update Customer Exemption Status
 
@@ -10,7 +14,7 @@ Feature: Permissions - 202 - Customer - Add or Update Customer Exemption Status
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can add or update customer exemption status
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
     And I am searching for all customers

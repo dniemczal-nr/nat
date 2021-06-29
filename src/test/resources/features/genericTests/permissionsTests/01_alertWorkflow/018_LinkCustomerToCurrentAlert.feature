@@ -15,7 +15,7 @@ Feature: Permissions - 018 - Alert - Link Customer To Current Alert
     And I open menu item: "Group Work->All Alerts"
     And I am searching for all alerts on All Alerts Page
     And I select the first not locked alert on All Alerts Page
-    And I am getting Alert ID from main content on Alert Details Page
+    And I get Alert ID from main content on Alert Details Page
     And I navigate to "Subjects" tab on Alert Details Page
     And I link Customer To current Alert in Customers tab on Alert Details Page
     Then I assert that remembered Customer is present on Alert Details Page

@@ -1,8 +1,12 @@
-#mvn clean verify -Dcucumber.filter.tags="@GEN_099_LinkTransactionToNewCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_099_LinkTransactionToNewCase_D1" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
+@NetRevealGenericPermissionsCase1
 @GEN_099_LinkTransactionToNewCase
+@NetRevealGenericPermissionsCase_D1
+@NetRevealGenericPermissionsCase1_D1
+@GEN_099_LinkTransactionToNewCase_D1
 
 Feature: Permissions - 099 - Case - Link Transaction(s) To New Case
 
@@ -10,7 +14,7 @@ Feature: Permissions - 099 - Case - Link Transaction(s) To New Case
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can link transaction(s) to new case (mass action)
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Back Office->Transactions"
     And I search all Transactions on Transactions Page
@@ -22,6 +26,9 @@ Feature: Permissions - 099 - Case - Link Transaction(s) To New Case
     Then I assert that remembered Transaction is present on Case Details Page
     When I select remembered Transaction on Case Details Page
     And I navigate to "Cases" tab on Transaction Details Page
+    And I wait for end of the processing
+    And I search remembered Case Name using subsearcher on Transaction Details Page
+    And I wait for end of the processing
     Then I assert that Case with remembered Name is present on Transaction Details Page
 
     Examples:
