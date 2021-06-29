@@ -6312,6 +6312,7 @@ Feature: 20 Alert Details Screen
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value           |
       | Created Between (From) | 01/01/2018      |
+      | Alert Source           | <Source>        |
       | Message ID             | <Message ID>    |
       | Check Reason           | <Check Reason>  |
       | Active/Inactive        | Active          |
@@ -6327,88 +6328,177 @@ Feature: 20 Alert Details Screen
     @P3
     @EBE000320-4315_OFF
     Examples:
-      | User                                     | Action         | Status Before           | Status After        | Outcome                          | Check Reason        | Message ID | Source | Match     | 4-eyes |
-      | TSS L1 Investigator NO group             | Escalate       | L1 New                  | L2 Pending          | Escalate to L2                   | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | Off    |
-      | TSS L1 Investigator NO group             | Escalate       | L1 New                  | L2 Pending          | Escalate to L2                   | tss_g_fraud_iban    | XXX        | RT     | Fraud     | Off    |
-      | TSS L1 Investigator NO group             | Escalate       | L1 Review Requested     | L2 Pending          | Escalate to L2                   | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | Off    |
-      | TSS L1 Investigator NO group RR          | Request Review | L1 New                  | L1 Review Requested | NSI - Vessel not Individual      | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | Off    |
-      | TSS L1 Trainee NO group RR               | Request Review | L1 New                  | L1 Review Requested | NSI - Vessel not Individual      | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | Off    |
-      | TSS L1 Investigator NO group             | Release        | L1 New                  | L1 Released         | NSI - Vessel not Individual      | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | Off    |
-      | TSS L1 Investigator NO group             | Release        | L1 Review Requested     | L1 Released         | NSI - Vessel not Individual      | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | Off    |
+      | User                                     | Action         | Status Before           | Status After        | Outcome                            | Check Reason        | Message ID | Source    | Match     | 4-eyes |
+      | TSS L1 Investigator NO group             | Escalate       | L1 New                  | L2 Pending          | Escalate to L2                     | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L1 Investigator NO group             | Escalate       | L1 New                  | L2 Pending          | Escalate to L2                     | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | Off    |
+      | TSS L1 Investigator NO group RR          | Request Review | L1 New                  | L1 Review Requested | NSI - Vessel not Individual        | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L1 Trainee NO group RR               | Request Review | L1 New                  | L1 Review Requested | NSI - Vessel not Individual        | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L1 Investigator NO group             | Release        | L1 New                  | L1 Released         | NSI - Vessel not Individual        | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L1 Investigator NO group             | Disprove       | L1 New                  | L1 Disproved        | NSI - Vessel not Individual        | tss_g_sanc_ent_bic6 | %L1-N%     | Batch     | Sanctions | Off    |
 
-      | TSS L2 Investigator NO group             | Escalate       | L2 Pending              | L3 Pending          | Escalate to L3                   | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | Off    |
-      | TSS L2 Investigator NO group             | Escalate       | L2 Pending              | L3 Pending          | Escalate to L3                   | tss_g_fraud_iban    | XXX        | RT     | Fraud     | Off    |
-      | TSS L2 Investigator NO group             | Escalate       | L2 Review Requested     | L3 Pending          | Escalate to L3                   | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | Off    |
-      | TSS L2 Investigator NO group             | Escalate       | L2 Awaiting Information | L3 Pending          | Escalate to L3                   | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | Off    |
-      | TSS L2 Investigator NO group             | Escalate       | L2 Information Received | L3 Pending          | Escalate to L3                   | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | Off    |
-      | TSS L2 Investigator NO group RR          | Request Review | L2 Pending              | L2 Review Requested | Pass - Permissible Sectoral      | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | Off    |
-      | TSS L2 Investigator NO group RR          | Request Review | L2 Awaiting Information | L2 Review Requested | Pass - Permissible Sectoral      | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | Off    |
-      | TSS L2 Investigator NO group RR          | Request Review | L2 Information Received | L2 Review Requested | Pass - Permissible Sectoral      | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | Off    |
-      | TSS L2 Trainee NO group RR               | Request Review | L2 Pending              | L2 Review Requested | Pass - Permissible Sectoral      | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | Off    |
-      | TSS L2 Trainee NO group RR               | Request Review | L2 Awaiting Information | L2 Review Requested | Pass - Permissible Sectoral      | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | Off    |
-      | TSS L2 Trainee NO group RR               | Request Review | L2 Information Received | L2 Review Requested | Pass - Permissible Sectoral      | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | Off    |
-      | TSS L2 Investigator NO group             | Release        | L2 Pending              | L2 Released         | Pass - Permissible Sectoral      | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | Off    |
-      | TSS L2 Investigator NO group             | Release        | L2 Review Requested     | L2 Released         | Pass - Permissible Sectoral      | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | Off    |
-      | TSS L2 Investigator NO group             | Release        | L2 Awaiting Information | L2 Released         | Pass - Permissible Sectoral      | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | Off    |
-      | TSS L2 Investigator NO group             | Release        | L2 Information Received | L2 Released         | Pass - Permissible Sectoral      | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | Off    |
+      | TSS L2 Investigator NO group             | Escalate       | L2 Pending              | L3 Pending          | Escalate to L3                     | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L2 Investigator NO group             | Escalate       | L2 Pending              | L3 Pending          | Escalate to L3                     | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | Off    |
+      | TSS L2 Investigator NO group             | Escalate       | L2 Awaiting Information | L3 Pending          | Escalate to L3                     | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L2 Investigator NO group             | Escalate       | L2 Information Received | L3 Pending          | Escalate to L3                     | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L2 Investigator NO group RR          | Request Review | L2 Pending              | L2 Review Requested | Pass - Permissible Sectoral        | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L2 Investigator NO group RR          | Request Review | L2 Awaiting Information | L2 Review Requested | Pass - Permissible Sectoral        | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L2 Investigator NO group RR          | Request Review | L2 Information Received | L2 Review Requested | Pass - Permissible Sectoral        | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L2 Trainee NO group RR               | Request Review | L2 Pending              | L2 Review Requested | Pass - Permissible Sectoral        | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L2 Trainee NO group RR               | Request Review | L2 Awaiting Information | L2 Review Requested | Pass - Permissible Sectoral        | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L2 Trainee NO group RR               | Request Review | L2 Information Received | L2 Review Requested | Pass - Permissible Sectoral        | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L2 Investigator NO group             | Release        | L2 Pending              | L2 Released         | Pass - Permissible Sectoral        | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L2 Investigator NO group             | Release        | L2 Awaiting Information | L2 Released         | Pass - Permissible Sectoral        | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L2 Investigator NO group             | Release        | L2 Information Received | L2 Released         | Pass - Permissible Sectoral        | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L2 Investigator NO group             | Disprove       | L2 Pending              | L2 Disproved        | Pass - Permissible Sectoral        | tss_g_sanc_ent_bic6 | %L2-P%     | Batch     | Sanctions | Off    |
+      | TSS L2 Investigator NO group             | Disprove       | L2 Awaiting Information | L2 Disproved        | Pass - Permissible Sectoral        | tss_g_sanc_ent_bic6 | %L2-AI%    | Batch     | Sanctions | Off    |
+      | TSS L2 Investigator NO group             | Disprove       | L2 Information Received | L2 Disproved        | Pass - Permissible Sectoral        | tss_g_sanc_ent_bic6 | %L2-IR%    | Batch     | Sanctions | Off    |
 
-      | TSS L3 Sanction Investigator NO group RR | Request Review | L3 Pending              | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | Off    |
-      | TSS L3 Sanction Investigator NO group RR | Request Review | L3 Awaiting Information | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | Off    |
-      | TSS L3 Sanction Investigator NO group RR | Request Review | L3 Advice Received      | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | Off    |
-      | TSS L3 Sanction Investigator NO group RR | Request Review | L3 Information Received | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | Off    |
-      | TSS L3 Fraud Investigator NO group RR    | Request Review | L3 Pending              | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | XXX        | RT     | Fraud     | Off    |
-      | TSS L3 Fraud Investigator NO group RR    | Request Review | L3 Awaiting Information | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | XXX        | RT     | Fraud     | Off    |
-      | TSS L3 Fraud Investigator NO group RR    | Request Review | L3 Advice Received      | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | XXX        | RT     | Fraud     | Off    |
-      | TSS L3 Fraud Investigator NO group RR    | Request Review | L3 Information Received | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | XXX        | RT     | Fraud     | Off    |
-      | TSS L3 Sanction Trainee NO group RR      | Request Review | L3 Pending              | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | Off    |
-      | TSS L3 Sanction Trainee NO group RR      | Request Review | L3 Awaiting Information | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | Off    |
-      | TSS L3 Sanction Trainee NO group RR      | Request Review | L3 Advice Received      | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | Off    |
-      | TSS L3 Sanction Trainee NO group RR      | Request Review | L3 Information Received | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | Off    |
-      | TSS L3 Fraud Trainee NO group RR         | Request Review | L3 Pending              | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | XXX        | RT     | Fraud     | Off    |
-      | TSS L3 Fraud Trainee NO group RR         | Request Review | L3 Awaiting Information | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | XXX        | RT     | Fraud     | Off    |
-      | TSS L3 Fraud Trainee NO group RR         | Request Review | L3 Advice Received      | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | XXX        | RT     | Fraud     | Off    |
-      | TSS L3 Fraud Trainee NO group RR         | Request Review | L3 Information Received | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | XXX        | RT     | Fraud     | Off    |
+      | TSS L3 Sanction Investigator NO group RR | Request Review | L3 Pending              | L3 Review Requested | Sanctions: Pass - False Positive   | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L3 Sanction Investigator NO group RR | Request Review | L3 Awaiting Information | L3 Review Requested | Sanctions: Pass - False Positive   | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L3 Sanction Investigator NO group RR | Request Review | L3 Advice Received      | L3 Review Requested | Sanctions: Pass - False Positive   | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L3 Sanction Investigator NO group RR | Request Review | L3 Information Received | L3 Review Requested | Sanctions: Pass - False Positive   | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L3 Fraud Investigator NO group RR    | Request Review | L3 Pending              | L3 Review Requested | Fraud: Pass - False Positive       | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | Off    |
+      | TSS L3 Fraud Investigator NO group RR    | Request Review | L3 Awaiting Information | L3 Review Requested | Fraud: Pass - False Positive       | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | Off    |
+      | TSS L3 Fraud Investigator NO group RR    | Request Review | L3 Advice Received      | L3 Review Requested | Fraud: Pass - False Positive       | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | Off    |
+      | TSS L3 Fraud Investigator NO group RR    | Request Review | L3 Information Received | L3 Review Requested | Fraud: Pass - False Positive       | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | Off    |
+      | TSS L3 Sanction Trainee NO group RR      | Request Review | L3 Pending              | L3 Review Requested | Sanctions: Pass - False Positive   | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L3 Sanction Trainee NO group RR      | Request Review | L3 Awaiting Information | L3 Review Requested | Sanctions: Pass - False Positive   | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L3 Sanction Trainee NO group RR      | Request Review | L3 Advice Received      | L3 Review Requested | Sanctions: Pass - False Positive   | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L3 Sanction Trainee NO group RR      | Request Review | L3 Information Received | L3 Review Requested | Sanctions: Pass - False Positive   | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L3 Fraud Trainee NO group RR         | Request Review | L3 Pending              | L3 Review Requested | Fraud: Pass - False Positive       | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | Off    |
+      | TSS L3 Fraud Trainee NO group RR         | Request Review | L3 Awaiting Information | L3 Review Requested | Fraud: Pass - False Positive       | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | Off    |
+      | TSS L3 Fraud Trainee NO group RR         | Request Review | L3 Advice Received      | L3 Review Requested | Fraud: Pass - False Positive       | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | Off    |
+      | TSS L3 Fraud Trainee NO group RR         | Request Review | L3 Information Received | L3 Review Requested | Fraud: Pass - False Positive       | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | Off    |
+      | TSS L3 Sanction Investigator NO group    | Cancel         | L3 Pending              | L3 Cancelled        | Sanctions: Cancel - Company Policy | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L3 Sanction Investigator NO group    | Cancel         | L3 Awaiting Information | L3 Cancelled        | Sanctions: Cancel - Company Policy | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L3 Sanction Investigator NO group    | Cancel         | L3 Advice Received      | L3 Cancelled        | Sanctions: Cancel - Company Policy | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L3 Sanction Investigator NO group    | Cancel         | L3 Information Received | L3 Cancelled        | Sanctions: Cancel - Company Policy | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L3 Fraud Investigator NO group       | Cancel         | L3 Pending              | L3 Cancelled        | Fraud: Cancel - Fraud Concern      | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | Off    |
+      | TSS L3 Fraud Investigator NO group       | Cancel         | L3 Awaiting Information | L3 Cancelled        | Fraud: Cancel - Fraud Concern      | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | Off    |
+      | TSS L3 Fraud Investigator NO group       | Cancel         | L3 Advice Received      | L3 Cancelled        | Fraud: Cancel - Fraud Concern      | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | Off    |
+      | TSS L3 Fraud Investigator NO group       | Cancel         | L3 Information Received | L3 Cancelled        | Fraud: Cancel - Fraud Concern      | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | Off    |
+      | TSS L3 Sanction Investigator NO group    | Freeze         | L3 Pending              | L3 Frozen           | Sanctions: Freeze                  | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L3 Sanction Investigator NO group    | Freeze         | L3 Awaiting Information | L3 Frozen           | Sanctions: Freeze                  | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L3 Sanction Investigator NO group    | Freeze         | L3 Advice Received      | L3 Frozen           | Sanctions: Freeze                  | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L3 Sanction Investigator NO group    | Freeze         | L3 Information Received | L3 Frozen           | Sanctions: Freeze                  | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L3 Fraud Investigator NO group       | Seize          | L3 Pending              | L3 Seized           | Fraud: Seize                       | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | Off    |
+      | TSS L3 Fraud Investigator NO group       | Seize          | L3 Awaiting Information | L3 Seized           | Fraud: Seize                       | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | Off    |
+      | TSS L3 Fraud Investigator NO group       | Seize          | L3 Advice Received      | L3 Seized           | Fraud: Seize                       | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | Off    |
+      | TSS L3 Fraud Investigator NO group       | Seize          | L3 Information Received | L3 Seized           | Fraud: Seize                       | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | Off    |
+      | TSS L3 Sanction Investigator NO group    | Disprove       | L3 Pending              | L3 Disproved        | Sanctions: Pass - False Positive   | tss_g_sanc_ent_bic6 | %L3-P%     | Batch     | Sanctions | Off    |
+      | TSS L3 Sanction Investigator NO group    | Disprove       | L3 Awaiting Information | L3 Disproved        | Sanctions: Pass - False Positive   | tss_g_sanc_ent_bic6 | %L3-AI%    | Batch     | Sanctions | Off    |
+      | TSS L3 Sanction Investigator NO group    | Disprove       | L3 Information Received | L3 Disproved        | Sanctions: Pass - False Positive   | tss_g_sanc_ent_bic6 | %L3-IR%    | Batch     | Sanctions | Off    |
+      | TSS L3 Sanction Investigator NO group    | Disprove       | L3 Advice Received      | L3 Disproved        | Sanctions: Pass - False Positive   | tss_g_sanc_ent_bic6 | %L3-AR%    | Batch     | Sanctions | Off    |
+      | TSS L3 Fraud Investigator NO group       | Disprove       | L3 Pending              | L3 Disproved        | Fraud: Pass - False Positive       | tss_g_fraud_iban    | %L3-P%     | Batch     | Fraud     | Off    |
+      | TSS L3 Fraud Investigator NO group       | Disprove       | L3 Awaiting Information | L3 Disproved        | Fraud: Pass - False Positive       | tss_g_fraud_iban    | %L3-AI%    | Batch     | Fraud     | Off    |
+      | TSS L3 Fraud Investigator NO group       | Disprove       | L3 Information Received | L3 Disproved        | Fraud: Pass - False Positive       | tss_g_fraud_iban    | %L3-IR%    | Batch     | Fraud     | Off    |
+      | TSS L3 Fraud Investigator NO group       | Disprove       | L3 Advice Received      | L3 Disproved        | Fraud: Pass - False Positive       | tss_g_fraud_iban    | %L3-AR%    | Batch     | Fraud     | Off    |
 
     @P3
     @EBE000320-4315_ON
     Examples:
-      | User                                     | Action         | Status Before           | Status After        | Outcome                          | Check Reason        | Message ID | Source | Match     | 4-eyes |
-      | TSS L1 Investigator NO group             | Escalate       | L1 New                  | L2 Pending          | Escalate to L2                   | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | On     |
-      | TSS L1 Investigator NO group             | Escalate       | L1 New                  | L2 Pending          | Escalate to L2                   | tss_g_fraud_iban    | XXX        | RT     | Fraud     | On     |
-      | TSS L1 Investigator NO group             | Escalate       | L1 Review Requested     | L2 Pending          | Escalate to L2                   | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | On     |
-      | TSS L1 Investigator NO group RR          | Request Review | L1 New                  | L1 Review Requested | NSI - Vessel not Individual      | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | On     |
-      | TSS L1 Trainee NO group RR               | Request Review | L1 New                  | L1 Review Requested | NSI - Vessel not Individual      | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | On     |
-      | TSS L1 Investigator NO group             | Release        | L1 Review Requested     | L1 Released         | NSI - Vessel not Individual      | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | On     |
+      | User                                     | Action         | Status Before           | Status After        | Outcome                          | Check Reason        | Message ID | Source    | Match     | 4-eyes |
+      | TSS L1 Investigator NO group             | Escalate       | L1 New                  | L2 Pending          | Escalate to L2                   | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | On     |
+      | TSS L1 Investigator NO group             | Escalate       | L1 New                  | L2 Pending          | Escalate to L2                   | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | On     |
+      | TSS L1 Investigator NO group RR          | Request Review | L1 New                  | L1 Review Requested | NSI - Vessel not Individual      | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | On     |
+      | TSS L1 Trainee NO group RR               | Request Review | L1 New                  | L1 Review Requested | NSI - Vessel not Individual      | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | On     |
 
-      | TSS L2 Investigator NO group             | Escalate       | L2 Pending              | L3 Pending          | Escalate to L3                   | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | On     |
-      | TSS L2 Investigator NO group             | Escalate       | L2 Pending              | L3 Pending          | Escalate to L3                   | tss_g_fraud_iban    | XXX        | RT     | Fraud     | On     |
-      | TSS L2 Investigator NO group             | Escalate       | L2 Review Requested     | L3 Pending          | Escalate to L3                   | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | On     |
-      | TSS L2 Investigator NO group             | Escalate       | L2 Awaiting Information | L3 Pending          | Escalate to L3                   | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | On     |
-      | TSS L2 Investigator NO group             | Escalate       | L2 Information Received | L3 Pending          | Escalate to L3                   | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | On     |
-      | TSS L2 Investigator NO group RR          | Request Review | L2 Pending              | L2 Review Requested | Pass - Permissible Sectoral      | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | On     |
-      | TSS L2 Investigator NO group RR          | Request Review | L2 Awaiting Information | L2 Review Requested | Pass - Permissible Sectoral      | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | On     |
-      | TSS L2 Investigator NO group RR          | Request Review | L2 Information Received | L2 Review Requested | Pass - Permissible Sectoral      | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | On     |
-      | TSS L2 Trainee NO group RR               | Request Review | L2 Pending              | L2 Review Requested | Pass - Permissible Sectoral      | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | On     |
-      | TSS L2 Trainee NO group RR               | Request Review | L2 Awaiting Information | L2 Review Requested | Pass - Permissible Sectoral      | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | On     |
-      | TSS L2 Trainee NO group RR               | Request Review | L2 Information Received | L2 Review Requested | Pass - Permissible Sectoral      | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | On     |
-      | TSS L2 Investigator NO group             | Release        | L2 Review Requested     | L2 Released         | Pass - Permissible Sectoral      | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | On     |
+      | TSS L2 Investigator NO group             | Escalate       | L2 Pending              | L3 Pending          | Escalate to L3                   | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | On     |
+      | TSS L2 Investigator NO group             | Escalate       | L2 Pending              | L3 Pending          | Escalate to L3                   | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | On     |
+      | TSS L2 Investigator NO group             | Escalate       | L2 Awaiting Information | L3 Pending          | Escalate to L3                   | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | On     |
+      | TSS L2 Investigator NO group             | Escalate       | L2 Information Received | L3 Pending          | Escalate to L3                   | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | On     |
+      | TSS L2 Investigator NO group RR          | Request Review | L2 Pending              | L2 Review Requested | Pass - Permissible Sectoral      | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | On     |
+      | TSS L2 Investigator NO group RR          | Request Review | L2 Awaiting Information | L2 Review Requested | Pass - Permissible Sectoral      | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | On     |
+      | TSS L2 Investigator NO group RR          | Request Review | L2 Information Received | L2 Review Requested | Pass - Permissible Sectoral      | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | On     |
+      | TSS L2 Trainee NO group RR               | Request Review | L2 Pending              | L2 Review Requested | Pass - Permissible Sectoral      | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | On     |
+      | TSS L2 Trainee NO group RR               | Request Review | L2 Awaiting Information | L2 Review Requested | Pass - Permissible Sectoral      | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | On     |
+      | TSS L2 Trainee NO group RR               | Request Review | L2 Information Received | L2 Review Requested | Pass - Permissible Sectoral      | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | On     |
 
-      | TSS L3 Sanction Investigator NO group RR | Request Review | L3 Pending              | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | On     |
-      | TSS L3 Sanction Investigator NO group RR | Request Review | L3 Awaiting Information | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | On     |
-      | TSS L3 Sanction Investigator NO group RR | Request Review | L3 Advice Received      | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | On     |
-      | TSS L3 Sanction Investigator NO group RR | Request Review | L3 Information Received | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | On     |
-      | TSS L3 Fraud Investigator NO group RR    | Request Review | L3 Pending              | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | XXX        | RT     | Fraud     | On     |
-      | TSS L3 Fraud Investigator NO group RR    | Request Review | L3 Awaiting Information | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | XXX        | RT     | Fraud     | On     |
-      | TSS L3 Fraud Investigator NO group RR    | Request Review | L3 Advice Received      | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | XXX        | RT     | Fraud     | On     |
-      | TSS L3 Fraud Investigator NO group RR    | Request Review | L3 Information Received | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | XXX        | RT     | Fraud     | On     |
-      | TSS L3 Sanction Trainee NO group RR      | Request Review | L3 Pending              | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | On     |
-      | TSS L3 Sanction Trainee NO group RR      | Request Review | L3 Awaiting Information | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | On     |
-      | TSS L3 Sanction Trainee NO group RR      | Request Review | L3 Advice Received      | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | On     |
-      | TSS L3 Sanction Trainee NO group RR      | Request Review | L3 Information Received | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | On     |
-      | TSS L3 Fraud Trainee NO group RR         | Request Review | L3 Pending              | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | XXX        | RT     | Fraud     | On     |
-      | TSS L3 Fraud Trainee NO group RR         | Request Review | L3 Awaiting Information | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | XXX        | RT     | Fraud     | On     |
-      | TSS L3 Fraud Trainee NO group RR         | Request Review | L3 Advice Received      | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | XXX        | RT     | Fraud     | On     |
-      | TSS L3 Fraud Trainee NO group RR         | Request Review | L3 Information Received | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | XXX        | RT     | Fraud     | On     |
+      | TSS L3 Sanction Investigator NO group RR | Request Review | L3 Pending              | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | On     |
+      | TSS L3 Sanction Investigator NO group RR | Request Review | L3 Awaiting Information | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | On     |
+      | TSS L3 Sanction Investigator NO group RR | Request Review | L3 Advice Received      | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | On     |
+      | TSS L3 Sanction Investigator NO group RR | Request Review | L3 Information Received | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | On     |
+      | TSS L3 Fraud Investigator NO group RR    | Request Review | L3 Pending              | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | On     |
+      | TSS L3 Fraud Investigator NO group RR    | Request Review | L3 Awaiting Information | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | On     |
+      | TSS L3 Fraud Investigator NO group RR    | Request Review | L3 Advice Received      | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | On     |
+      | TSS L3 Fraud Investigator NO group RR    | Request Review | L3 Information Received | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | On     |
+      | TSS L3 Sanction Trainee NO group RR      | Request Review | L3 Pending              | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | On     |
+      | TSS L3 Sanction Trainee NO group RR      | Request Review | L3 Awaiting Information | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | On     |
+      | TSS L3 Sanction Trainee NO group RR      | Request Review | L3 Advice Received      | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | On     |
+      | TSS L3 Sanction Trainee NO group RR      | Request Review | L3 Information Received | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | On     |
+      | TSS L3 Fraud Trainee NO group RR         | Request Review | L3 Pending              | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | On     |
+      | TSS L3 Fraud Trainee NO group RR         | Request Review | L3 Awaiting Information | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | On     |
+      | TSS L3 Fraud Trainee NO group RR         | Request Review | L3 Advice Received      | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | On     |
+      | TSS L3 Fraud Trainee NO group RR         | Request Review | L3 Information Received | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | On     |
+
+  @20-116
+    @ignore
+    @Functional
+    @Positive
+    @WLM
+    @Swift
+    @Workflows
+    @Permissions
+    @ChangingStatus
+  Scenario Outline: 20-116 Verify that "<User>" user can perform "<Action>" action on WLM SWIFT <Source> Alert Details screen (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value           |
+      | Created Between (From) | 01/01/2018      |
+      | Alert Source           | <Source>        |
+      | Message ID             | <Message ID>    |
+      | Check Reason           | <Check Reason>  |
+      | Active/Inactive        | Active          |
+      | Status                 | <Status Before> |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I provide outcome "<Outcome>" for all matches
+    And I confirm the review for all matches on the WLM SWIFT Alert Details screen
+    And I perform the "<Action>" key action on the WLM SWIFT Alert Details screen
+    And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
+    Then I assert that the alert workflow status is "<Status After>" on the WLM SWIFT Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+    @P3
+    @EBE000320-4315_OFF
+    Examples:
+      | User                                  | Action   | Status Before       | Status After | Outcome                            | Check Reason        | Message ID | Source    | Match     | 4-eyes |
+      | TSS L1 Investigator NO group          | Escalate | L1 Review Requested | L2 Pending   | Escalate to L2                     | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L1 Investigator NO group          | Release  | L1 Review Requested | L1 Released  | NSI - Vessel not Individual        | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L1 Investigator NO group          | Disprove | L1 Review Requested | L1 Disproved | NSI - Vessel not Individual        | tss_g_sanc_ent_bic6 | %L1-RR%    | Batch     | Sanctions | Off    |
+
+      | TSS L2 Investigator NO group          | Escalate | L2 Review Requested | L3 Pending   | Escalate to L3                     | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L2 Investigator NO group          | Release  | L2 Review Requested | L2 Released  | Pass - Permissible Sectoral        | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L2 Investigator NO group          | Disprove | L2 Review Requested | L2 Disproved | Pass - Permissible Sectoral        | tss_g_sanc_ent_bic6 | %L2-RR%    | Batch     | Sanctions | Off    |
+
+      | TSS L3 Sanction Investigator NO group | Cancel   | L3 Review Requested | L3 Cancelled | Sanctions: Cancel - Company Policy | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L3 Fraud Investigator NO group    | Cancel   | L3 Review Requested | L3 Cancelled | Fraud: Cancel - Fraud Concern      | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | Off    |
+      | TSS L3 Sanction Investigator NO group | Freeze   | L3 Review Requested | L3 Frozen    | Sanctions: Freeze                  | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L3 Fraud Investigator NO group    | Seize    | L3 Review Requested | L3 Seized    | Fraud: Seize                       | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | Off    |
+      | TSS L3 Sanction Investigator NO group | Disprove | L3 Review Requested | L3 Disproved | Sanctions: Pass - False Positive   | tss_g_sanc_ent_bic6 | %L3-RR%    | Batch     | Sanctions | Off    |
+      | TSS L3 Fraud Investigator NO group    | Disprove | L3 Review Requested | L3 Disproved | Fraud: Pass - False Positive       | tss_g_fraud_iban    | %L3-RR%    | Batch     | Fraud     | Off    |
+
+    @P3
+    @EBE000320-4315_ON
+    Examples:
+      | User                                  | Action   | Status Before       | Status After | Outcome                            | Check Reason        | Message ID | Source    | Match     | 4-eyes |
+      | TSS L1 Investigator NO group          | Escalate | L1 Review Requested | L2 Pending   | Escalate to L2                     | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | On     |
+      | TSS L1 Investigator NO group          | Release  | L1 Review Requested | L1 Released  | NSI - Vessel not Individual        | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | On     |
+      | TSS L1 Investigator NO group          | Disprove | L1 Review Requested | L1 Disproved | NSI - Vessel not Individual        | tss_g_sanc_ent_bic6 | %L1-RR%    | Batch     | Sanctions | On     |
+
+      | TSS L2 Investigator NO group          | Escalate | L2 Review Requested | L3 Pending   | Escalate to L3                     | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | On     |
+      | TSS L2 Investigator NO group          | Release  | L2 Review Requested | L2 Released  | Pass - Permissible Sectoral        | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | On     |
+      | TSS L2 Investigator NO group          | Disprove | L2 Review Requested | L2 Disproved | Pass - Permissible Sectoral        | tss_g_sanc_ent_bic6 | %L2-RR%    | Batch     | Sanctions | On     |
+
+      | TSS L3 Sanction Investigator NO group | Cancel   | L3 Review Requested | L3 Cancelled | Sanctions: Cancel - Company Policy | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | On     |
+      | TSS L3 Fraud Investigator NO group    | Cancel   | L3 Review Requested | L3 Cancelled | Fraud: Cancel - Fraud Concern      | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | On     |
+      | TSS L3 Sanction Investigator NO group | Freeze   | L3 Review Requested | L3 Frozen    | Sanctions: Freeze                  | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | On     |
+      | TSS L3 Fraud Investigator NO group    | Seize    | L3 Review Requested | L3 Seized    | Fraud: Seize                       | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | On     |
+      | TSS L3 Sanction Investigator NO group | Disprove | L3 Review Requested | L3 Disproved | Sanctions: Pass - False Positive   | tss_g_sanc_ent_bic6 | %L3-RR%    | Batch     | Sanctions | On     |
+      | TSS L3 Fraud Investigator NO group    | Disprove | L3 Review Requested | L3 Disproved | Fraud: Pass - False Positive       | tss_g_fraud_iban    | %L3-RR%    | Batch     | Fraud     | On     |
 
   @20-117
     @ignore
@@ -6427,6 +6517,7 @@ Feature: 20 Alert Details Screen
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value           |
       | Created Between (From) | 01/01/2018      |
+      | Alert Source           | <Source>        |
       | Message ID             | <Message ID>    |
       | Check Reason           | <Check Reason>  |
       | Active/Inactive        | Active          |
@@ -6442,24 +6533,73 @@ Feature: 20 Alert Details Screen
     @P3
     @EBE000320-4315_OFF
     Examples:
-      | User                                  | Action  | Status Before           | Status After | Outcome                          | Check Reason        | Message ID | Source | Match     | 4-eyes |
-      | TSS L3 Sanction Investigator NO group | Release | L3 Pending              | L3 Released  | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | Off    |
-      | TSS L3 Sanction Investigator NO group | Release | L3 Review Requested     | L3 Released  | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | Off    |
-      | TSS L3 Sanction Investigator NO group | Release | L3 Awaiting Information | L3 Released  | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | Off    |
-      | TSS L3 Sanction Investigator NO group | Release | L3 Advice Received      | L3 Released  | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | Off    |
-      | TSS L3 Sanction Investigator NO group | Release | L3 Information Received | L3 Released  | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | Off    |
-      | TSS L3 Fraud Investigator NO group    | Release | L3 Pending              | L3 Released  | Fraud: Pass - False Positive     | tss_g_fraud_iban    | XXX        | RT     | Fraud     | Off    |
-      | TSS L3 Fraud Investigator NO group    | Release | L3 Review Requested     | L3 Released  | Fraud: Pass - False Positive     | tss_g_fraud_iban    | XXX        | RT     | Fraud     | Off    |
-      | TSS L3 Fraud Investigator NO group    | Release | L3 Awaiting Information | L3 Released  | Fraud: Pass - False Positive     | tss_g_fraud_iban    | XXX        | RT     | Fraud     | Off    |
-      | TSS L3 Fraud Investigator NO group    | Release | L3 Advice Received      | L3 Released  | Fraud: Pass - False Positive     | tss_g_fraud_iban    | XXX        | RT     | Fraud     | Off    |
-      | TSS L3 Fraud Investigator NO group    | Release | L3 Information Received | L3 Released  | Fraud: Pass - False Positive     | tss_g_fraud_iban    | XXX        | RT     | Fraud     | Off    |
+      | User                                  | Action  | Status Before           | Status After | Outcome                             | Check Reason        | Message ID | Source    | Match     | 4-eyes |
+      | TSS L3 Sanction Investigator NO group | Release | L3 Pending              | L3 Released  | Sanctions: Pass - False Positive    | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L3 Sanction Investigator NO group | Release | L3 Awaiting Information | L3 Released  | Sanctions: Pass - False Positive    | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L3 Sanction Investigator NO group | Release | L3 Advice Received      | L3 Released  | Sanctions: Pass - False Positive    | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L3 Sanction Investigator NO group | Release | L3 Information Received | L3 Released  | Sanctions: Pass - False Positive    | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L3 Fraud Investigator NO group    | Release | L3 Pending              | L3 Released  | Fraud: Pass - False Positive        | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | Off    |
+      | TSS L3 Fraud Investigator NO group    | Release | L3 Awaiting Information | L3 Released  | Fraud: Pass - False Positive        | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | Off    |
+      | TSS L3 Fraud Investigator NO group    | Release | L3 Advice Received      | L3 Released  | Fraud: Pass - False Positive        | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | Off    |
+      | TSS L3 Fraud Investigator NO group    | Release | L3 Information Received | L3 Released  | Fraud: Pass - False Positive        | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | Off    |
+      | TSS L3 Sanction Investigator NO group | Concern | L3 Pending              | L3 Concern   | Sanctions: Concern - Company Policy | tss_g_sanc_ent_bic6 | %L3-P%     | Batch     | Sanctions | Off    |
+      | TSS L3 Sanction Investigator NO group | Concern | L3 Awaiting Information | L3 Concern   | Sanctions: Concern - Company Policy | tss_g_sanc_ent_bic6 | %L3-AI%    | Batch     | Sanctions | Off    |
+      | TSS L3 Sanction Investigator NO group | Concern | L3 Information Received | L3 Concern   | Sanctions: Concern - Company Policy | tss_g_sanc_ent_bic6 | %L3-IR%    | Batch     | Sanctions | Off    |
+      | TSS L3 Sanction Investigator NO group | Concern | L3 Advice Received      | L3 Concern   | Sanctions: Concern - Company Policy | tss_g_sanc_ent_bic6 | %L3-AR%    | Batch     | Sanctions | Off    |
+      | TSS L3 Fraud Investigator NO group    | Concern | L3 Pending              | L3 Concern   | Fraud: Concern – Fraud              | tss_g_fraud_iban    | %L3-P%     | Batch     | Fraud     | Off    |
+      | TSS L3 Fraud Investigator NO group    | Concern | L3 Awaiting Information | L3 Concern   | Fraud: Concern – Fraud              | tss_g_fraud_iban    | %L3-AI%    | Batch     | Fraud     | Off    |
+      | TSS L3 Fraud Investigator NO group    | Concern | L3 Information Received | L3 Concern   | Fraud: Concern – Fraud              | tss_g_fraud_iban    | %L3-IR%    | Batch     | Fraud     | Off    |
+      | TSS L3 Fraud Investigator NO group    | Concern | L3 Advice Received      | L3 Concern   | Fraud: Concern – Fraud              | tss_g_fraud_iban    | %L3-AR%    | Batch     | Fraud     | Off    |
+
+
+  @20-118
+    @ignore
+    @Functional
+    @Positive
+    @WLM
+    @Swift
+    @Workflows
+    @Permissions
+    @ChangingStatus
+  Scenario Outline: 20-118 Verify that "<User>" user can perform "<Action>" action on WLM SWIFT <Source> Alert Details screen (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value           |
+      | Created Between (From) | 01/01/2018      |
+      | Alert Source           | <Source>        |
+      | Message ID             | <Message ID>    |
+      | Check Reason           | <Check Reason>  |
+      | Active/Inactive        | Active          |
+      | Status                 | <Status Before> |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I provide outcome "<Outcome>" for all matches
+    And I confirm the review for all matches on the WLM SWIFT Alert Details screen
+    And I perform the "<Action>" key action on the WLM SWIFT Alert Details screen
+    And I add a comment and save changes on the EIM Action Comment screen
+    Then I assert that the alert workflow status is "<Status After>" on the WLM SWIFT Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+    @P3
+    @EBE000320-4315_OFF
+    Examples:
+      | User                                  | Action  | Status Before       | Status After | Outcome                             | Check Reason        | Message ID | Source    | Match     | 4-eyes |
+      | TSS L3 Sanction Investigator NO group | Release | L3 Review Requested | L3 Released  | Sanctions: Pass - False Positive    | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L3 Fraud Investigator NO group    | Release | L3 Review Requested | L3 Released  | Fraud: Pass - False Positive        | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | Off    |
+      | TSS L3 Sanction Investigator NO group | Concern | L3 Review Requested | L3 Concern   | Sanctions: Concern - Company Policy | tss_g_sanc_ent_bic6 | %L3-RR%    | Batch     | Sanctions | Off    |
+      | TSS L3 Fraud Investigator NO group    | Concern | L3 Review Requested | L3 Concern   | Fraud: Concern – Fraud              | tss_g_fraud_iban    | %L3-RR%    | Batch     | Fraud     | Off    |
 
     @P3
     @EBE000320-4315_ON
     Examples:
-      | User                                  | Action  | Status Before       | Status After | Outcome                          | Check Reason        | Message ID | Source | Match     | 4-eyes |
-      | TSS L3 Sanction Investigator NO group | Release | L3 Review Requested | L3 Released  | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | On     |
-      | TSS L3 Fraud Investigator NO group    | Release | L3 Review Requested | L3 Released  | Fraud: Pass - False Positive     | tss_g_fraud_iban    | XXX        | RT     | Fraud     | On     |
+      | User                                  | Action  | Status Before       | Status After | Outcome                             | Check Reason        | Message ID | Source    | Match     | 4-eyes |
+      | TSS L3 Sanction Investigator NO group | Release | L3 Review Requested | L3 Released  | Sanctions: Pass - False Positive    | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | On     |
+      | TSS L3 Fraud Investigator NO group    | Release | L3 Review Requested | L3 Released  | Fraud: Pass - False Positive        | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | On     |
+      | TSS L3 Sanction Investigator NO group | Concern | L3 Review Requested | L3 Concern   | Sanctions: Concern - Company Policy | tss_g_sanc_ent_bic6 | %L3-RR%    | Batch     | Sanctions | On     |
+      | TSS L3 Fraud Investigator NO group    | Concern | L3 Review Requested | L3 Concern   | Fraud: Concern – Fraud              | tss_g_fraud_iban    | %L3-RR%    | Batch     | Fraud     | On     |
 
   @20-119
     @ignore
@@ -6478,6 +6618,7 @@ Feature: 20 Alert Details Screen
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value           |
       | Created Between (From) | 01/01/2018      |
+      | Alert Source           | <Source>        |
       | Message ID             | <Message ID>    |
       | Check Reason           | <Check Reason>  |
       | Active/Inactive        | Active          |
@@ -6493,24 +6634,65 @@ Feature: 20 Alert Details Screen
     @P3
     @EBE000320-4315_OFF
     Examples:
-      | User                         | Action                          | Status Before           | Status After            | Outcome             | Check Reason        | Message ID | Source | Match     | 4-eyes |
-      | TSS L2 Investigator NO group | Request Transaction Information | L2 Pending              | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | Off    |
-      | TSS L2 Investigator NO group | Request Transaction Information | L2 Review Requested     | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | Off    |
-      | TSS L2 Investigator NO group | Request Transaction Information | L2 Information Received | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | Off    |
-      | TSS L2 Trainee NO group      | Request Transaction Information | L2 Pending              | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | Off    |
-      | TSS L2 Trainee NO group      | Request Transaction Information | L2 Review Requested     | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | Off    |
-      | TSS L2 Trainee NO group      | Request Transaction Information | L2 Information Received | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | Off    |
+      | User                         | Action                          | Status Before           | Status After            | Outcome             | Check Reason        | Message ID | Source    | Match     | 4-eyes |
+      | TSS L2 Investigator NO group | Request Transaction Information | L2 Pending              | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L2 Investigator NO group | Request Transaction Information | L2 Information Received | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L2 Trainee NO group      | Request Transaction Information | L2 Pending              | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L2 Trainee NO group      | Request Transaction Information | L2 Information Received | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
 
     @P3
     @EBE000320-4315_ON
     Examples:
-      | User                         | Action                          | Status Before           | Status After            | Outcome             | Check Reason        | Message ID | Source | Match     | 4-eyes |
-      | TSS L2 Investigator NO group | Request Transaction Information | L2 Pending              | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | On     |
-      | TSS L2 Investigator NO group | Request Transaction Information | L2 Review Requested     | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | On     |
-      | TSS L2 Investigator NO group | Request Transaction Information | L2 Information Received | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | On     |
-      | TSS L2 Trainee NO group      | Request Transaction Information | L2 Pending              | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | On     |
-      | TSS L2 Trainee NO group      | Request Transaction Information | L2 Review Requested     | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | On     |
-      | TSS L2 Trainee NO group      | Request Transaction Information | L2 Information Received | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | On     |
+      | User                         | Action                          | Status Before           | Status After            | Outcome             | Check Reason        | Message ID | Source    | Match     | 4-eyes |
+      | TSS L2 Investigator NO group | Request Transaction Information | L2 Pending              | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | On     |
+      | TSS L2 Investigator NO group | Request Transaction Information | L2 Information Received | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | On     |
+      | TSS L2 Trainee NO group      | Request Transaction Information | L2 Pending              | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | On     |
+      | TSS L2 Trainee NO group      | Request Transaction Information | L2 Information Received | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | On     |
+
+  @20-120
+    @ignore
+    @Functional
+    @Positive
+    @WLM
+    @Swift
+    @Workflows
+    @Permissions
+    @ChangingStatus
+  Scenario Outline: 20-120 Verify that "<User>" user can perform "<Action>" action on WLM SWIFT <Source> Alert Details screen (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value           |
+      | Created Between (From) | 01/01/2018      |
+      | Alert Source           | <Source>        |
+      | Message ID             | <Message ID>    |
+      | Check Reason           | <Check Reason>  |
+      | Active/Inactive        | Active          |
+      | Status                 | <Status Before> |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I provide outcome "<Outcome>" for all matches
+    And I confirm the review for all matches on the WLM SWIFT Alert Details screen
+    And I perform the "<Action>" key action on the WLM SWIFT Alert Details screen
+    And I add a comment and select the Stay on this alert and Don't Send Email options on the EIM Action Comment screen
+    Then I assert that the alert workflow status is "<Status After>" on the WLM SWIFT Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+    @P3
+    @EBE000320-4315_OFF
+    Examples:
+      | User                         | Action                          | Status Before       | Status After            | Outcome             | Check Reason        | Message ID | Source    | Match     | 4-eyes |
+      | TSS L2 Investigator NO group | Request Transaction Information | L2 Review Requested | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L2 Trainee NO group      | Request Transaction Information | L2 Review Requested | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+
+    @P3
+    @EBE000320-4315_ON
+    Examples:
+      | User                         | Action                          | Status Before       | Status After            | Outcome             | Check Reason        | Message ID | Source    | Match     | 4-eyes |
+      | TSS L2 Investigator NO group | Request Transaction Information | L2 Review Requested | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | On     |
+      | TSS L2 Trainee NO group      | Request Transaction Information | L2 Review Requested | L2 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | On     |
 
   @20-121
     @ignore
@@ -6529,6 +6711,7 @@ Feature: 20 Alert Details Screen
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value           |
       | Created Between (From) | 01/01/2018      |
+      | Alert Source           | <Source>        |
       | Message ID             | <Message ID>    |
       | Check Reason           | <Check Reason>  |
       | Active/Inactive        | Active          |
@@ -6544,84 +6727,125 @@ Feature: 20 Alert Details Screen
     @P3
     @EBE000320-4315_OFF
     Examples:
-      | User                                  | Action                          | Status Before           | Status After            | Outcome             | Check Reason        | Message ID | Source | Match     | 4-eyes |
-      | TSS L3 Sanction Investigator NO group | Request Transaction Information | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | Off    |
-      | TSS L3 Sanction Investigator NO group | Request Transaction Information | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | Off    |
-      | TSS L3 Sanction Investigator NO group | Request Transaction Information | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | Off    |
-      | TSS L3 Sanction Investigator NO group | Request Transaction Information | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | Off    |
-      | TSS L3 Fraud Investigator NO group    | Request Transaction Information | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | XXX        | RT     | Fraud     | Off    |
-      | TSS L3 Fraud Investigator NO group    | Request Transaction Information | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | XXX        | RT     | Fraud     | Off    |
-      | TSS L3 Fraud Investigator NO group    | Request Transaction Information | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | XXX        | RT     | Fraud     | Off    |
-      | TSS L3 Fraud Investigator NO group    | Request Transaction Information | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | XXX        | RT     | Fraud     | Off    |
-      | TSS L3 Sanction Trainee NO group      | Request Transaction Information | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | Off    |
-      | TSS L3 Sanction Trainee NO group      | Request Transaction Information | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | Off    |
-      | TSS L3 Sanction Trainee NO group      | Request Transaction Information | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | Off    |
-      | TSS L3 Sanction Trainee NO group      | Request Transaction Information | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | Off    |
-      | TSS L3 Fraud Trainee NO group         | Request Transaction Information | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | XXX        | RT     | Fraud     | Off    |
-      | TSS L3 Fraud Trainee NO group         | Request Transaction Information | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | XXX        | RT     | Fraud     | Off    |
-      | TSS L3 Fraud Trainee NO group         | Request Transaction Information | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | XXX        | RT     | Fraud     | Off    |
-      | TSS L3 Fraud Trainee NO group         | Request Transaction Information | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | XXX        | RT     | Fraud     | Off    |
-      | TSS L3 Sanction Investigator NO group | Request Advice                  | L3 Pending              | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | Off    |
-      | TSS L3 Sanction Investigator NO group | Request Advice                  | L3 Review Requested     | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | Off    |
-      | TSS L3 Sanction Investigator NO group | Request Advice                  | L3 Awaiting Information | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | Off    |
-      | TSS L3 Sanction Investigator NO group | Request Advice                  | L3 Advice Received      | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | Off    |
-      | TSS L3 Sanction Investigator NO group | Request Advice                  | L3 Information Received | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | Off    |
-      | TSS L3 Fraud Investigator NO group    | Request Advice                  | L3 Pending              | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | XXX        | RT     | Fraud     | Off    |
-      | TSS L3 Fraud Investigator NO group    | Request Advice                  | L3 Review Requested     | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | XXX        | RT     | Fraud     | Off    |
-      | TSS L3 Fraud Investigator NO group    | Request Advice                  | L3 Awaiting Information | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | XXX        | RT     | Fraud     | Off    |
-      | TSS L3 Fraud Investigator NO group    | Request Advice                  | L3 Advice Received      | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | XXX        | RT     | Fraud     | Off    |
-      | TSS L3 Fraud Investigator NO group    | Request Advice                  | L3 Information Received | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | XXX        | RT     | Fraud     | Off    |
-      | TSS L3 Sanction Trainee NO group      | Request Advice                  | L3 Pending              | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | Off    |
-      | TSS L3 Sanction Trainee NO group      | Request Advice                  | L3 Review Requested     | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | Off    |
-      | TSS L3 Sanction Trainee NO group      | Request Advice                  | L3 Awaiting Information | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | Off    |
-      | TSS L3 Sanction Trainee NO group      | Request Advice                  | L3 Advice Received      | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | Off    |
-      | TSS L3 Sanction Trainee NO group      | Request Advice                  | L3 Information Received | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | Off    |
-      | TSS L3 Fraud Trainee NO group         | Request Advice                  | L3 Pending              | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | XXX        | RT     | Fraud     | Off    |
-      | TSS L3 Fraud Trainee NO group         | Request Advice                  | L3 Review Requested     | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | XXX        | RT     | Fraud     | Off    |
-      | TSS L3 Fraud Trainee NO group         | Request Advice                  | L3 Awaiting Information | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | XXX        | RT     | Fraud     | Off    |
-      | TSS L3 Fraud Trainee NO group         | Request Advice                  | L3 Advice Received      | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | XXX        | RT     | Fraud     | Off    |
-      | TSS L3 Fraud Trainee NO group         | Request Advice                  | L3 Information Received | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | XXX        | RT     | Fraud     | Off    |
+      | User                                  | Action                          | Status Before           | Status After            | Outcome             | Check Reason        | Message ID | Source    | Match     | 4-eyes |
+      | TSS L3 Sanction Investigator NO group | Request Transaction Information | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L3 Sanction Investigator NO group | Request Transaction Information | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L3 Sanction Investigator NO group | Request Transaction Information | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L3 Fraud Investigator NO group    | Request Transaction Information | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | Off    |
+      | TSS L3 Fraud Investigator NO group    | Request Transaction Information | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | Off    |
+      | TSS L3 Fraud Investigator NO group    | Request Transaction Information | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | Off    |
+      | TSS L3 Sanction Trainee NO group      | Request Transaction Information | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L3 Sanction Trainee NO group      | Request Transaction Information | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L3 Sanction Trainee NO group      | Request Transaction Information | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L3 Fraud Trainee NO group         | Request Transaction Information | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | Off    |
+      | TSS L3 Fraud Trainee NO group         | Request Transaction Information | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | Off    |
+      | TSS L3 Fraud Trainee NO group         | Request Transaction Information | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | Off    |
+      | TSS L3 Sanction Investigator NO group | Request Advice                  | L3 Pending              | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L3 Sanction Investigator NO group | Request Advice                  | L3 Awaiting Information | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L3 Sanction Investigator NO group | Request Advice                  | L3 Advice Received      | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L3 Sanction Investigator NO group | Request Advice                  | L3 Information Received | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L3 Fraud Investigator NO group    | Request Advice                  | L3 Pending              | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | Off    |
+      | TSS L3 Fraud Investigator NO group    | Request Advice                  | L3 Awaiting Information | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | Off    |
+      | TSS L3 Fraud Investigator NO group    | Request Advice                  | L3 Advice Received      | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | Off    |
+      | TSS L3 Fraud Investigator NO group    | Request Advice                  | L3 Information Received | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | Off    |
+      | TSS L3 Sanction Trainee NO group      | Request Advice                  | L3 Pending              | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L3 Sanction Trainee NO group      | Request Advice                  | L3 Awaiting Information | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L3 Sanction Trainee NO group      | Request Advice                  | L3 Advice Received      | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L3 Sanction Trainee NO group      | Request Advice                  | L3 Information Received | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L3 Fraud Trainee NO group         | Request Advice                  | L3 Pending              | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | Off    |
+      | TSS L3 Fraud Trainee NO group         | Request Advice                  | L3 Awaiting Information | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | Off    |
+      | TSS L3 Fraud Trainee NO group         | Request Advice                  | L3 Advice Received      | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | Off    |
+      | TSS L3 Fraud Trainee NO group         | Request Advice                  | L3 Information Received | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | Off    |
 
     @P3
     @EBE000320-4315_ON
     Examples:
-      | User                                  | Action                          | Status Before           | Status After            | Outcome             | Check Reason        | Message ID | Source | Match     | 4-eyes |
-      | TSS L3 Sanction Investigator NO group | Request Transaction Information | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | On     |
-      | TSS L3 Sanction Investigator NO group | Request Transaction Information | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | On     |
-      | TSS L3 Sanction Investigator NO group | Request Transaction Information | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | On     |
-      | TSS L3 Sanction Investigator NO group | Request Transaction Information | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | On     |
-      | TSS L3 Fraud Investigator NO group    | Request Transaction Information | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | XXX        | RT     | Fraud     | On     |
-      | TSS L3 Fraud Investigator NO group    | Request Transaction Information | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | XXX        | RT     | Fraud     | On     |
-      | TSS L3 Fraud Investigator NO group    | Request Transaction Information | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | XXX        | RT     | Fraud     | On     |
-      | TSS L3 Fraud Investigator NO group    | Request Transaction Information | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | XXX        | RT     | Fraud     | On     |
-      | TSS L3 Sanction Trainee NO group      | Request Transaction Information | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | On     |
-      | TSS L3 Sanction Trainee NO group      | Request Transaction Information | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | On     |
-      | TSS L3 Sanction Trainee NO group      | Request Transaction Information | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | On     |
-      | TSS L3 Sanction Trainee NO group      | Request Transaction Information | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | On     |
-      | TSS L3 Fraud Trainee NO group         | Request Transaction Information | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | XXX        | RT     | Fraud     | On     |
-      | TSS L3 Fraud Trainee NO group         | Request Transaction Information | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | XXX        | RT     | Fraud     | On     |
-      | TSS L3 Fraud Trainee NO group         | Request Transaction Information | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | XXX        | RT     | Fraud     | On     |
-      | TSS L3 Fraud Trainee NO group         | Request Transaction Information | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | XXX        | RT     | Fraud     | On     |
-      | TSS L3 Sanction Investigator NO group | Request Advice                  | L3 Pending              | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | On     |
-      | TSS L3 Sanction Investigator NO group | Request Advice                  | L3 Review Requested     | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | On     |
-      | TSS L3 Sanction Investigator NO group | Request Advice                  | L3 Awaiting Information | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | On     |
-      | TSS L3 Sanction Investigator NO group | Request Advice                  | L3 Advice Received      | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | On     |
-      | TSS L3 Sanction Investigator NO group | Request Advice                  | L3 Information Received | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | On     |
-      | TSS L3 Fraud Investigator NO group    | Request Advice                  | L3 Pending              | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | XXX        | RT     | Fraud     | On     |
-      | TSS L3 Fraud Investigator NO group    | Request Advice                  | L3 Review Requested     | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | XXX        | RT     | Fraud     | On     |
-      | TSS L3 Fraud Investigator NO group    | Request Advice                  | L3 Awaiting Information | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | XXX        | RT     | Fraud     | On     |
-      | TSS L3 Fraud Investigator NO group    | Request Advice                  | L3 Advice Received      | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | XXX        | RT     | Fraud     | On     |
-      | TSS L3 Fraud Investigator NO group    | Request Advice                  | L3 Information Received | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | XXX        | RT     | Fraud     | On     |
-      | TSS L3 Sanction Trainee NO group      | Request Advice                  | L3 Pending              | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | On     |
-      | TSS L3 Sanction Trainee NO group      | Request Advice                  | L3 Review Requested     | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | On     |
-      | TSS L3 Sanction Trainee NO group      | Request Advice                  | L3 Awaiting Information | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | On     |
-      | TSS L3 Sanction Trainee NO group      | Request Advice                  | L3 Advice Received      | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | On     |
-      | TSS L3 Sanction Trainee NO group      | Request Advice                  | L3 Information Received | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | On     |
-      | TSS L3 Fraud Trainee NO group         | Request Advice                  | L3 Pending              | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | XXX        | RT     | Fraud     | On     |
-      | TSS L3 Fraud Trainee NO group         | Request Advice                  | L3 Review Requested     | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | XXX        | RT     | Fraud     | On     |
-      | TSS L3 Fraud Trainee NO group         | Request Advice                  | L3 Awaiting Information | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | XXX        | RT     | Fraud     | On     |
-      | TSS L3 Fraud Trainee NO group         | Request Advice                  | L3 Advice Received      | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | XXX        | RT     | Fraud     | On     |
-      | TSS L3 Fraud Trainee NO group         | Request Advice                  | L3 Information Received | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | XXX        | RT     | Fraud     | On     |
+      | User                                  | Action                          | Status Before           | Status After            | Outcome             | Check Reason        | Message ID | Source    | Match     | 4-eyes |
+      | TSS L3 Sanction Investigator NO group | Request Transaction Information | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | On     |
+      | TSS L3 Sanction Investigator NO group | Request Transaction Information | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | On     |
+      | TSS L3 Sanction Investigator NO group | Request Transaction Information | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | On     |
+      | TSS L3 Fraud Investigator NO group    | Request Transaction Information | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | On     |
+      | TSS L3 Fraud Investigator NO group    | Request Transaction Information | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | On     |
+      | TSS L3 Fraud Investigator NO group    | Request Transaction Information | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | On     |
+      | TSS L3 Sanction Trainee NO group      | Request Transaction Information | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | On     |
+      | TSS L3 Sanction Trainee NO group      | Request Transaction Information | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | On     |
+      | TSS L3 Sanction Trainee NO group      | Request Transaction Information | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | On     |
+      | TSS L3 Fraud Trainee NO group         | Request Transaction Information | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | On     |
+      | TSS L3 Fraud Trainee NO group         | Request Transaction Information | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | On     |
+      | TSS L3 Fraud Trainee NO group         | Request Transaction Information | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | On     |
+      | TSS L3 Sanction Investigator NO group | Request Advice                  | L3 Pending              | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | On     |
+      | TSS L3 Sanction Investigator NO group | Request Advice                  | L3 Awaiting Information | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | On     |
+      | TSS L3 Sanction Investigator NO group | Request Advice                  | L3 Advice Received      | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | On     |
+      | TSS L3 Sanction Investigator NO group | Request Advice                  | L3 Information Received | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | On     |
+      | TSS L3 Fraud Investigator NO group    | Request Advice                  | L3 Pending              | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | On     |
+      | TSS L3 Fraud Investigator NO group    | Request Advice                  | L3 Awaiting Information | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | On     |
+      | TSS L3 Fraud Investigator NO group    | Request Advice                  | L3 Advice Received      | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | On     |
+      | TSS L3 Fraud Investigator NO group    | Request Advice                  | L3 Information Received | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | On     |
+      | TSS L3 Sanction Trainee NO group      | Request Advice                  | L3 Pending              | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | On     |
+      | TSS L3 Sanction Trainee NO group      | Request Advice                  | L3 Awaiting Information | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | On     |
+      | TSS L3 Sanction Trainee NO group      | Request Advice                  | L3 Advice Received      | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | On     |
+      | TSS L3 Sanction Trainee NO group      | Request Advice                  | L3 Information Received | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | On     |
+      | TSS L3 Fraud Trainee NO group         | Request Advice                  | L3 Pending              | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | On     |
+      | TSS L3 Fraud Trainee NO group         | Request Advice                  | L3 Awaiting Information | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | On     |
+      | TSS L3 Fraud Trainee NO group         | Request Advice                  | L3 Advice Received      | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | On     |
+      | TSS L3 Fraud Trainee NO group         | Request Advice                  | L3 Information Received | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | On     |
+
+  @20-122
+    @ignore
+    @Functional
+    @Positive
+    @WLM
+    @Swift
+    @Workflows
+    @Permissions
+    @ChangingStatus
+  Scenario Outline: 20-122 Verify that "<User>" user can perform "<Action>" action on WLM SWIFT <Source> Alert Details screen (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value           |
+      | Created Between (From) | 01/01/2018      |
+      | Alert Source           | <Source>        |
+      | Message ID             | <Message ID>    |
+      | Check Reason           | <Check Reason>  |
+      | Active/Inactive        | Active          |
+      | Status                 | <Status Before> |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I provide outcome "<Outcome>" for all matches
+    And I confirm the review for all matches on the WLM SWIFT Alert Details screen
+    And I perform the "<Action>" key action on the WLM SWIFT Alert Details screen
+    And I add a comment and select the Don't Send Email option on the EIM Action Comment screen
+    Then I assert that the alert workflow status is "<Status After>" on the WLM SWIFT Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+    @P3
+    @EBE000320-4315_OFF
+    Examples:
+      | User                                  | Action                          | Status Before       | Status After            | Outcome             | Check Reason        | Message ID | Source    | Match     | 4-eyes |
+      | TSS L3 Sanction Investigator NO group | Request Transaction Information | L3 Review Requested | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L3 Fraud Investigator NO group    | Request Transaction Information | L3 Review Requested | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | Off    |
+      | TSS L3 Sanction Trainee NO group      | Request Transaction Information | L3 Review Requested | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L3 Fraud Trainee NO group         | Request Transaction Information | L3 Review Requested | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | Off    |
+      | TSS L3 Sanction Investigator NO group | Request Advice                  | L3 Review Requested | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L3 Fraud Investigator NO group    | Request Advice                  | L3 Review Requested | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | Off    |
+      | TSS L3 Sanction Trainee NO group      | Request Advice                  | L3 Review Requested | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L3 Fraud Trainee NO group         | Request Advice                  | L3 Review Requested | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | Off    |
+
+    @P3
+    @EBE000320-4315_ON
+    Examples:
+      | User                                  | Action                          | Status Before       | Status After            | Outcome             | Check Reason        | Message ID | Source    | Match     | 4-eyes |
+      | TSS L3 Sanction Investigator NO group | Request Transaction Information | L3 Review Requested | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | On     |
+      | TSS L3 Fraud Investigator NO group    | Request Transaction Information | L3 Review Requested | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | On     |
+      | TSS L3 Sanction Trainee NO group      | Request Transaction Information | L3 Review Requested | L3 Awaiting Information | Request Information | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | On     |
+      | TSS L3 Fraud Trainee NO group         | Request Transaction Information | L3 Review Requested | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | On     |
+      | TSS L3 Sanction Investigator NO group | Request Advice                  | L3 Review Requested | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | On     |
+      | TSS L3 Fraud Investigator NO group    | Request Advice                  | L3 Review Requested | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | On     |
+      | TSS L3 Sanction Trainee NO group      | Request Advice                  | L3 Review Requested | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | On     |
+      | TSS L3 Fraud Trainee NO group         | Request Advice                  | L3 Review Requested | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | On     |
 
   @20-123
     @ignore
@@ -6640,6 +6864,7 @@ Feature: 20 Alert Details Screen
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value           |
       | Created Between (From) | 01/01/2018      |
+      | Alert Source           | <Source>        |
       | Message ID             | <Message ID>    |
       | Check Reason           | <Check Reason>  |
       | Active/Inactive        | Active          |
@@ -6654,32 +6879,244 @@ Feature: 20 Alert Details Screen
     @P3
     @EBE000320-4315_OFF
     Examples:
-      | User                                  | Action          | Status Before           | Status After            | Check Reason        | Message ID | Source | Match     | 4-eyes |
-      | TSS L2 Investigator NO group          | Info Received   | L2 Awaiting Information | L2 Information Received | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | Off    |
-      | TSS L2 Trainee NO group               | Info Received   | L2 Awaiting Information | L2 Information Received | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | Off    |
+      | User                                  | Action          | Status Before           | Status After            | Check Reason        | Message ID | Source    | Match     | 4-eyes |
+      | TSS L2 Investigator NO group          | Info Received   | L2 Awaiting Information | L2 Information Received | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L2 Trainee NO group               | Info Received   | L2 Awaiting Information | L2 Information Received | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
 
-      | TSS L3 Sanction Investigator NO group | Info Received   | L3 Awaiting Information | L3 Information Received | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | Off    |
-      | TSS L3 Fraud Investigator NO group    | Info Received   | L3 Awaiting Information | L3 Information Received | tss_g_fraud_iban    | XXX        | RT     | Fraud     | Off    |
-      | TSS L3 Sanction Trainee NO group      | Info Received   | L3 Awaiting Information | L3 Information Received | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | Off    |
-      | TSS L3 Fraud Trainee NO group         | Info Received   | L3 Awaiting Information | L3 Information Received | tss_g_fraud_iban    | XXX        | RT     | Fraud     | Off    |
-      | TSS L3 Sanction Investigator NO group | Advice Received | L3 Awaiting Advice      | L3 Advice Received      | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | Off    |
-      | TSS L3 Fraud Investigator NO group    | Advice Received | L3 Awaiting Advice      | L3 Advice Received      | tss_g_fraud_iban    | XXX        | RT     | Fraud     | Off    |
-      | TSS L3 Sanction Trainee NO group      | Advice Received | L3 Awaiting Advice      | L3 Advice Received      | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | Off    |
-      | TSS L3 Fraud Trainee NO group         | Advice Received | L3 Awaiting Advice      | L3 Advice Received      | tss_g_fraud_iban    | XXX        | RT     | Fraud     | Off    |
+      | TSS L3 Sanction Investigator NO group | Info Received   | L3 Awaiting Information | L3 Information Received | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L3 Fraud Investigator NO group    | Info Received   | L3 Awaiting Information | L3 Information Received | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | Off    |
+      | TSS L3 Sanction Trainee NO group      | Info Received   | L3 Awaiting Information | L3 Information Received | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L3 Fraud Trainee NO group         | Info Received   | L3 Awaiting Information | L3 Information Received | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | Off    |
+      | TSS L3 Sanction Investigator NO group | Advice Received | L3 Awaiting Advice      | L3 Advice Received      | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L3 Fraud Investigator NO group    | Advice Received | L3 Awaiting Advice      | L3 Advice Received      | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | Off    |
+      | TSS L3 Sanction Trainee NO group      | Advice Received | L3 Awaiting Advice      | L3 Advice Received      | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | Off    |
+      | TSS L3 Fraud Trainee NO group         | Advice Received | L3 Awaiting Advice      | L3 Advice Received      | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | Off    |
 
     @P3
     @EBE000320-4315_ON
     Examples:
-      | User                                  | Action          | Status Before           | Status After            | Check Reason        | Message ID | Source | Match     | 4-eyes |
-      | TSS L2 Investigator NO group          | Info Received   | L2 Awaiting Information | L2 Information Received | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | On     |
-      | TSS L2 Trainee NO group               | Info Received   | L2 Awaiting Information | L2 Information Received | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | On     |
+      | User                                  | Action          | Status Before           | Status After            | Check Reason        | Message ID | Source    | Match     | 4-eyes |
+      | TSS L2 Investigator NO group          | Info Received   | L2 Awaiting Information | L2 Information Received | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | On     |
+      | TSS L2 Trainee NO group               | Info Received   | L2 Awaiting Information | L2 Information Received | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | On     |
 
-      | TSS L3 Sanction Investigator NO group | Info Received   | L3 Awaiting Information | L3 Information Received | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | On     |
-      | TSS L3 Fraud Investigator NO group    | Info Received   | L3 Awaiting Information | L3 Information Received | tss_g_fraud_iban    | XXX        | RT     | Fraud     | On     |
-      | TSS L3 Sanction Trainee NO group      | Info Received   | L3 Awaiting Information | L3 Information Received | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | On     |
-      | TSS L3 Fraud Trainee NO group         | Info Received   | L3 Awaiting Information | L3 Information Received | tss_g_fraud_iban    | XXX        | RT     | Fraud     | On     |
-      | TSS L3 Sanction Investigator NO group | Advice Received | L3 Awaiting Advice      | L3 Advice Received      | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | On     |
-      | TSS L3 Fraud Investigator NO group    | Advice Received | L3 Awaiting Advice      | L3 Advice Received      | tss_g_fraud_iban    | XXX        | RT     | Fraud     | On     |
-      | TSS L3 Sanction Trainee NO group      | Advice Received | L3 Awaiting Advice      | L3 Advice Received      | tss_g_sanc_ent_bic6 | XXX        | RT     | Sanctions | On     |
-      | TSS L3 Fraud Trainee NO group         | Advice Received | L3 Awaiting Advice      | L3 Advice Received      | tss_g_fraud_iban    | XXX        | RT     | Fraud     | On     |
+      | TSS L3 Sanction Investigator NO group | Info Received   | L3 Awaiting Information | L3 Information Received | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | On     |
+      | TSS L3 Fraud Investigator NO group    | Info Received   | L3 Awaiting Information | L3 Information Received | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | On     |
+      | TSS L3 Sanction Trainee NO group      | Info Received   | L3 Awaiting Information | L3 Information Received | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | On     |
+      | TSS L3 Fraud Trainee NO group         | Info Received   | L3 Awaiting Information | L3 Information Received | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | On     |
+      | TSS L3 Sanction Investigator NO group | Advice Received | L3 Awaiting Advice      | L3 Advice Received      | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | On     |
+      | TSS L3 Fraud Investigator NO group    | Advice Received | L3 Awaiting Advice      | L3 Advice Received      | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | On     |
+      | TSS L3 Sanction Trainee NO group      | Advice Received | L3 Awaiting Advice      | L3 Advice Received      | tss_g_sanc_ent_bic6 | XXX        | Real Time | Sanctions | On     |
+      | TSS L3 Fraud Trainee NO group         | Advice Received | L3 Awaiting Advice      | L3 Advice Received      | tss_g_fraud_iban    | XXX        | Real Time | Fraud     | On     |
 
+  @20-124
+    @ignore
+    @Functional
+    @Negative
+    @WLM
+    @Swift
+    @Workflows
+    @Permissions
+    @ActionUnavailable
+  Scenario Outline: 20-124 Verify that "<User>" user cannot perform "<Action>" action from "<Status Before>" status on WLM SWIFT <Source> Alert Details screen (4-eyes: <4-eyes>)
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value           |
+      | Created Between (From) | 01/01/2018      |
+      | Alert Source           | <Source>        |
+      | Message ID             | <Message ID>    |
+      | Check Reason           | <Check Reason>  |
+      | Active/Inactive        | Active          |
+      | Status                 | <Status Before> |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that I cannot see the "<Action>" key action button on the WLM SWIFT Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+    @P3
+    @EBE000320-4315_OFF
+    Examples:
+      | User                             | Action   | Status Before           | Check Reason        | Message ID | Source    | 4-eyes |
+      | TSS L1 Trainee NO group          | Escalate | L1 New                  | tss_g_sanc_ent_bic6 | XXX        | Real Time | Off    |
+      | TSS L1 Trainee NO group          | Escalate | L1 Review Requested     | tss_g_sanc_ent_bic6 | XXX        | Real Time | Off    |
+      | TSS L1 Trainee NO group          | Release  | L1 New                  | tss_g_sanc_ent_bic6 | XXX        | Real Time | Off    |
+      | TSS L1 Trainee NO group          | Release  | L1 Review Requested     | tss_g_sanc_ent_bic6 | XXX        | Real Time | Off    |
+
+      | TSS L2 Trainee NO group          | Escalate | L2 Pending              | tss_g_sanc_ent_bic6 | XXX        | Real Time | Off    |
+      | TSS L2 Trainee NO group          | Escalate | L2 Review Requested     | tss_g_sanc_ent_bic6 | XXX        | Real Time | Off    |
+      | TSS L2 Trainee NO group          | Escalate | L2 Awaiting Information | tss_g_sanc_ent_bic6 | XXX        | Real Time | Off    |
+      | TSS L2 Trainee NO group          | Escalate | L2 Information Received | tss_g_sanc_ent_bic6 | XXX        | Real Time | Off    |
+      | TSS L2 Trainee NO group          | Release  | L2 Pending              | tss_g_sanc_ent_bic6 | XXX        | Real Time | Off    |
+      | TSS L2 Trainee NO group          | Release  | L2 Review Requested     | tss_g_sanc_ent_bic6 | XXX        | Real Time | Off    |
+      | TSS L2 Trainee NO group          | Release  | L2 Awaiting Information | tss_g_sanc_ent_bic6 | XXX        | Real Time | Off    |
+      | TSS L2 Trainee NO group          | Release  | L2 Information Received | tss_g_sanc_ent_bic6 | XXX        | Real Time | Off    |
+
+      | TSS L3 Sanction Trainee NO group | Release  | L3 Pending              | tss_g_sanc_ent_bic6 | XXX        | Real Time | Off    |
+      | TSS L3 Sanction Trainee NO group | Release  | L3 Review Requested     | tss_g_sanc_ent_bic6 | XXX        | Real Time | Off    |
+      | TSS L3 Sanction Trainee NO group | Release  | L3 Awaiting Information | tss_g_sanc_ent_bic6 | XXX        | Real Time | Off    |
+      | TSS L3 Sanction Trainee NO group | Release  | L3 Information Received | tss_g_sanc_ent_bic6 | XXX        | Real Time | Off    |
+      | TSS L3 Sanction Trainee NO group | Release  | L3 Advice Received      | tss_g_sanc_ent_bic6 | XXX        | Real Time | Off    |
+      | TSS L3 Fraud Trainee NO group    | Release  | L3 Pending              | tss_g_fraud_iban    | XXX        | Real Time | Off    |
+      | TSS L3 Fraud Trainee NO group    | Release  | L3 Review Requested     | tss_g_fraud_iban    | XXX        | Real Time | Off    |
+      | TSS L3 Fraud Trainee NO group    | Release  | L3 Awaiting Information | tss_g_fraud_iban    | XXX        | Real Time | Off    |
+      | TSS L3 Fraud Trainee NO group    | Release  | L3 Information Received | tss_g_fraud_iban    | XXX        | Real Time | Off    |
+      | TSS L3 Fraud Trainee NO group    | Release  | L3 Advice Received      | tss_g_fraud_iban    | XXX        | Real Time | Off    |
+      | TSS L3 Sanction Trainee NO group | Cancel   | L3 Pending              | tss_g_sanc_ent_bic6 | XXX        | Real Time | Off    |
+      | TSS L3 Sanction Trainee NO group | Cancel   | L3 Review Requested     | tss_g_sanc_ent_bic6 | XXX        | Real Time | Off    |
+      | TSS L3 Sanction Trainee NO group | Cancel   | L3 Awaiting Information | tss_g_sanc_ent_bic6 | XXX        | Real Time | Off    |
+      | TSS L3 Sanction Trainee NO group | Cancel   | L3 Information Received | tss_g_sanc_ent_bic6 | XXX        | Real Time | Off    |
+      | TSS L3 Sanction Trainee NO group | Cancel   | L3 Advice Received      | tss_g_sanc_ent_bic6 | XXX        | Real Time | Off    |
+      | TSS L3 Fraud Trainee NO group    | Cancel   | L3 Pending              | tss_g_fraud_iban    | XXX        | Real Time | Off    |
+      | TSS L3 Fraud Trainee NO group    | Cancel   | L3 Review Requested     | tss_g_fraud_iban    | XXX        | Real Time | Off    |
+      | TSS L3 Fraud Trainee NO group    | Cancel   | L3 Awaiting Information | tss_g_fraud_iban    | XXX        | Real Time | Off    |
+      | TSS L3 Fraud Trainee NO group    | Cancel   | L3 Information Received | tss_g_fraud_iban    | XXX        | Real Time | Off    |
+      | TSS L3 Fraud Trainee NO group    | Cancel   | L3 Advice Received      | tss_g_fraud_iban    | XXX        | Real Time | Off    |
+      | TSS L3 Sanction Trainee NO group | Freeze   | L3 Pending              | tss_g_sanc_ent_bic6 | XXX        | Real Time | Off    |
+      | TSS L3 Sanction Trainee NO group | Freeze   | L3 Review Requested     | tss_g_sanc_ent_bic6 | XXX        | Real Time | Off    |
+      | TSS L3 Sanction Trainee NO group | Freeze   | L3 Awaiting Information | tss_g_sanc_ent_bic6 | XXX        | Real Time | Off    |
+      | TSS L3 Sanction Trainee NO group | Freeze   | L3 Information Received | tss_g_sanc_ent_bic6 | XXX        | Real Time | Off    |
+      | TSS L3 Sanction Trainee NO group | Freeze   | L3 Advice Received      | tss_g_sanc_ent_bic6 | XXX        | Real Time | Off    |
+      | TSS L3 Fraud Trainee NO group    | Seize    | L3 Pending              | tss_g_fraud_iban    | XXX        | Real Time | Off    |
+      | TSS L3 Fraud Trainee NO group    | Seize    | L3 Review Requested     | tss_g_fraud_iban    | XXX        | Real Time | Off    |
+      | TSS L3 Fraud Trainee NO group    | Seize    | L3 Awaiting Information | tss_g_fraud_iban    | XXX        | Real Time | Off    |
+      | TSS L3 Fraud Trainee NO group    | Seize    | L3 Information Received | tss_g_fraud_iban    | XXX        | Real Time | Off    |
+      | TSS L3 Fraud Trainee NO group    | Seize    | L3 Advice Received      | tss_g_fraud_iban    | XXX        | Real Time | Off    |
+      | TSS L3 Sanction Trainee NO group | Disprove | L3 Pending              | tss_g_sanc_ent_bic6 | XXX        | Batch     | Off    |
+      | TSS L3 Sanction Trainee NO group | Disprove | L3 Awaiting Information | tss_g_sanc_ent_bic6 | XXX        | Batch     | Off    |
+      | TSS L3 Sanction Trainee NO group | Disprove | L3 Information Received | tss_g_sanc_ent_bic6 | XXX        | Batch     | Off    |
+      | TSS L3 Sanction Trainee NO group | Disprove | L3 Advice Received      | tss_g_sanc_ent_bic6 | XXX        | Batch     | Off    |
+      | TSS L3 Sanction Trainee NO group | Disprove | L3 Review Requested     | tss_g_sanc_ent_bic6 | XXX        | Batch     | Off    |
+      | TSS L3 Fraud Trainee NO group    | Disprove | L3 Pending              | tss_g_fraud_iban    | XXX        | Batch     | Off    |
+      | TSS L3 Fraud Trainee NO group    | Disprove | L3 Awaiting Information | tss_g_fraud_iban    | XXX        | Batch     | Off    |
+      | TSS L3 Fraud Trainee NO group    | Disprove | L3 Information Received | tss_g_fraud_iban    | XXX        | Batch     | Off    |
+      | TSS L3 Fraud Trainee NO group    | Disprove | L3 Advice Received      | tss_g_fraud_iban    | XXX        | Batch     | Off    |
+      | TSS L3 Fraud Trainee NO group    | Disprove | L3 Review Requested     | tss_g_fraud_iban    | XXX        | Batch     | Off    |
+      | TSS L3 Sanction Trainee NO group | Concern  | L3 Pending              | tss_g_sanc_ent_bic6 | XXX        | Batch     | Off    |
+      | TSS L3 Sanction Trainee NO group | Concern  | L3 Awaiting Information | tss_g_sanc_ent_bic6 | XXX        | Batch     | Off    |
+      | TSS L3 Sanction Trainee NO group | Concern  | L3 Information Received | tss_g_sanc_ent_bic6 | XXX        | Batch     | Off    |
+      | TSS L3 Sanction Trainee NO group | Concern  | L3 Advice Received      | tss_g_sanc_ent_bic6 | XXX        | Batch     | Off    |
+      | TSS L3 Sanction Trainee NO group | Concern  | L3 Review Requested     | tss_g_sanc_ent_bic6 | XXX        | Batch     | Off    |
+      | TSS L3 Fraud Trainee NO group    | Concern  | L3 Pending              | tss_g_fraud_iban    | XXX        | Batch     | Off    |
+      | TSS L3 Fraud Trainee NO group    | Concern  | L3 Awaiting Information | tss_g_fraud_iban    | XXX        | Batch     | Off    |
+      | TSS L3 Fraud Trainee NO group    | Concern  | L3 Information Received | tss_g_fraud_iban    | XXX        | Batch     | Off    |
+      | TSS L3 Fraud Trainee NO group    | Concern  | L3 Advice Received      | tss_g_fraud_iban    | XXX        | Batch     | Off    |
+      | TSS L3 Fraud Trainee NO group    | Concern  | L3 Review Requested     | tss_g_fraud_iban    | XXX        | Batch     | Off    |
+
+    @P3
+    @EBE000320-4315_ON
+    Examples:
+      | User                                  | Action   | Status Before           | Check Reason        | Message ID | Source    | 4-eyes |
+      | TSS L1 Trainee NO group               | Escalate | L1 New                  | tss_g_sanc_ent_bic6 | XXX        | Real Time | On     |
+      | TSS L1 Trainee NO group               | Escalate | L1 Review Requested     | tss_g_sanc_ent_bic6 | XXX        | Real Time | On     |
+      | TSS L1 Trainee NO group               | Release  | L1 New                  | tss_g_sanc_ent_bic6 | XXX        | Real Time | On     |
+      | TSS L1 Trainee NO group               | Release  | L1 Review Requested     | tss_g_sanc_ent_bic6 | XXX        | Real Time | On     |
+      | TSS L1 Investigator NO group          | Release  | L1 New                  | tss_g_sanc_ent_bic6 | XXX        | Real Time | On     |
+      | TSS L1 Investigator NO group          | Disprove | L1 New                  | tss_g_sanc_ent_bic6 | XXX        | Batch     | On     |
+
+      | TSS L2 Trainee NO group               | Escalate | L2 Pending              | tss_g_sanc_ent_bic6 | XXX        | Real Time | On     |
+      | TSS L2 Trainee NO group               | Escalate | L2 Review Requested     | tss_g_sanc_ent_bic6 | XXX        | Real Time | On     |
+      | TSS L2 Trainee NO group               | Escalate | L2 Awaiting Information | tss_g_sanc_ent_bic6 | XXX        | Real Time | On     |
+      | TSS L2 Trainee NO group               | Escalate | L2 Information Received | tss_g_sanc_ent_bic6 | XXX        | Real Time | On     |
+      | TSS L2 Trainee NO group               | Release  | L2 Pending              | tss_g_sanc_ent_bic6 | XXX        | Real Time | On     |
+      | TSS L2 Trainee NO group               | Release  | L2 Review Requested     | tss_g_sanc_ent_bic6 | XXX        | Real Time | On     |
+      | TSS L2 Trainee NO group               | Release  | L2 Awaiting Information | tss_g_sanc_ent_bic6 | XXX        | Real Time | On     |
+      | TSS L2 Trainee NO group               | Release  | L2 Information Received | tss_g_sanc_ent_bic6 | XXX        | Real Time | On     |
+      | TSS L2 Investigator NO group          | Release  | L2 Pending              | tss_g_sanc_ent_bic6 | XXX        | Real Time | On     |
+      | TSS L2 Investigator NO group          | Release  | L2 Awaiting Information | tss_g_sanc_ent_bic6 | XXX        | Real Time | On     |
+      | TSS L2 Investigator NO group          | Release  | L2 Information Received | tss_g_sanc_ent_bic6 | XXX        | Real Time | On     |
+      | TSS L2 Investigator NO group          | Disprove | L2 Pending              | tss_g_sanc_ent_bic6 | XXX        | Batch     | On     |
+      | TSS L2 Investigator NO group          | Disprove | L2 Awaiting Information | tss_g_sanc_ent_bic6 | XXX        | Batch     | On     |
+      | TSS L2 Investigator NO group          | Disprove | L2 Information Received | tss_g_sanc_ent_bic6 | XXX        | Batch     | On     |
+
+      | TSS L3 Sanction Trainee NO group      | Release  | L3 Pending              | tss_g_sanc_ent_bic6 | XXX        | Real Time | On     |
+      | TSS L3 Sanction Trainee NO group      | Release  | L3 Review Requested     | tss_g_sanc_ent_bic6 | XXX        | Real Time | On     |
+      | TSS L3 Sanction Trainee NO group      | Release  | L3 Awaiting Information | tss_g_sanc_ent_bic6 | XXX        | Real Time | On     |
+      | TSS L3 Sanction Trainee NO group      | Release  | L3 Information Received | tss_g_sanc_ent_bic6 | XXX        | Real Time | On     |
+      | TSS L3 Sanction Trainee NO group      | Release  | L3 Advice Received      | tss_g_sanc_ent_bic6 | XXX        | Real Time | On     |
+      | TSS L3 Fraud Trainee NO group         | Release  | L3 Pending              | tss_g_fraud_iban    | XXX        | Real Time | On     |
+      | TSS L3 Fraud Trainee NO group         | Release  | L3 Review Requested     | tss_g_fraud_iban    | XXX        | Real Time | On     |
+      | TSS L3 Fraud Trainee NO group         | Release  | L3 Awaiting Information | tss_g_fraud_iban    | XXX        | Real Time | On     |
+      | TSS L3 Fraud Trainee NO group         | Release  | L3 Information Received | tss_g_fraud_iban    | XXX        | Real Time | On     |
+      | TSS L3 Fraud Trainee NO group         | Release  | L3 Advice Received      | tss_g_fraud_iban    | XXX        | Real Time | On     |
+      | TSS L3 Sanction Investigator NO group | Release  | L3 Pending              | tss_g_sanc_ent_bic6 | XXX        | Real Time | On     |
+      | TSS L3 Sanction Investigator NO group | Release  | L3 Awaiting Information | tss_g_sanc_ent_bic6 | XXX        | Real Time | On     |
+      | TSS L3 Sanction Investigator NO group | Release  | L3 Information Received | tss_g_sanc_ent_bic6 | XXX        | Real Time | On     |
+      | TSS L3 Sanction Investigator NO group | Release  | L3 Advice Received      | tss_g_sanc_ent_bic6 | XXX        | Real Time | On     |
+      | TSS L3 Fraud Investigator NO group    | Release  | L3 Pending              | tss_g_fraud_iban    | XXX        | Real Time | On     |
+      | TSS L3 Fraud Investigator NO group    | Release  | L3 Awaiting Information | tss_g_fraud_iban    | XXX        | Real Time | On     |
+      | TSS L3 Fraud Investigator NO group    | Release  | L3 Information Received | tss_g_fraud_iban    | XXX        | Real Time | On     |
+      | TSS L3 Fraud Investigator NO group    | Release  | L3 Advice Received      | tss_g_fraud_iban    | XXX        | Real Time | On     |
+      | TSS L3 Sanction Trainee NO group      | Cancel   | L3 Pending              | tss_g_sanc_ent_bic6 | XXX        | Real Time | On     |
+      | TSS L3 Sanction Trainee NO group      | Cancel   | L3 Review Requested     | tss_g_sanc_ent_bic6 | XXX        | Real Time | On     |
+      | TSS L3 Sanction Trainee NO group      | Cancel   | L3 Awaiting Information | tss_g_sanc_ent_bic6 | XXX        | Real Time | On     |
+      | TSS L3 Sanction Trainee NO group      | Cancel   | L3 Information Received | tss_g_sanc_ent_bic6 | XXX        | Real Time | On     |
+      | TSS L3 Sanction Trainee NO group      | Cancel   | L3 Advice Received      | tss_g_sanc_ent_bic6 | XXX        | Real Time | On     |
+      | TSS L3 Fraud Trainee NO group         | Cancel   | L3 Pending              | tss_g_fraud_iban    | XXX        | Real Time | On     |
+      | TSS L3 Fraud Trainee NO group         | Cancel   | L3 Review Requested     | tss_g_fraud_iban    | XXX        | Real Time | On     |
+      | TSS L3 Fraud Trainee NO group         | Cancel   | L3 Awaiting Information | tss_g_fraud_iban    | XXX        | Real Time | On     |
+      | TSS L3 Fraud Trainee NO group         | Cancel   | L3 Information Received | tss_g_fraud_iban    | XXX        | Real Time | On     |
+      | TSS L3 Fraud Trainee NO group         | Cancel   | L3 Advice Received      | tss_g_fraud_iban    | XXX        | Real Time | On     |
+      | TSS L3 Sanction Investigator NO group | Cancel   | L3 Pending              | tss_g_sanc_ent_bic6 | XXX        | Real Time | On     |
+      | TSS L3 Sanction Investigator NO group | Cancel   | L3 Awaiting Information | tss_g_sanc_ent_bic6 | XXX        | Real Time | On     |
+      | TSS L3 Sanction Investigator NO group | Cancel   | L3 Information Received | tss_g_sanc_ent_bic6 | XXX        | Real Time | On     |
+      | TSS L3 Sanction Investigator NO group | Cancel   | L3 Advice Received      | tss_g_sanc_ent_bic6 | XXX        | Real Time | On     |
+      | TSS L3 Fraud Investigator NO group    | Cancel   | L3 Pending              | tss_g_fraud_iban    | XXX        | Real Time | On     |
+      | TSS L3 Fraud Investigator NO group    | Cancel   | L3 Awaiting Information | tss_g_fraud_iban    | XXX        | Real Time | On     |
+      | TSS L3 Fraud Investigator NO group    | Cancel   | L3 Information Received | tss_g_fraud_iban    | XXX        | Real Time | On     |
+      | TSS L3 Fraud Investigator NO group    | Cancel   | L3 Advice Received      | tss_g_fraud_iban    | XXX        | Real Time | On     |
+      | TSS L3 Sanction Trainee NO group      | Freeze   | L3 Pending              | tss_g_sanc_ent_bic6 | XXX        | Real Time | On     |
+      | TSS L3 Sanction Trainee NO group      | Freeze   | L3 Review Requested     | tss_g_sanc_ent_bic6 | XXX        | Real Time | On     |
+      | TSS L3 Sanction Trainee NO group      | Freeze   | L3 Awaiting Information | tss_g_sanc_ent_bic6 | XXX        | Real Time | On     |
+      | TSS L3 Sanction Trainee NO group      | Freeze   | L3 Information Received | tss_g_sanc_ent_bic6 | XXX        | Real Time | On     |
+      | TSS L3 Sanction Trainee NO group      | Freeze   | L3 Advice Received      | tss_g_sanc_ent_bic6 | XXX        | Real Time | On     |
+      | TSS L3 Sanction Investigator NO group | Freeze   | L3 Pending              | tss_g_sanc_ent_bic6 | XXX        | Real Time | On     |
+      | TSS L3 Sanction Investigator NO group | Freeze   | L3 Awaiting Information | tss_g_sanc_ent_bic6 | XXX        | Real Time | On     |
+      | TSS L3 Sanction Investigator NO group | Freeze   | L3 Information Received | tss_g_sanc_ent_bic6 | XXX        | Real Time | On     |
+      | TSS L3 Sanction Investigator NO group | Freeze   | L3 Advice Received      | tss_g_sanc_ent_bic6 | XXX        | Real Time | On     |
+      | TSS L3 Fraud Trainee NO group         | Seize    | L3 Pending              | tss_g_fraud_iban    | XXX        | Real Time | On     |
+      | TSS L3 Fraud Trainee NO group         | Seize    | L3 Review Requested     | tss_g_fraud_iban    | XXX        | Real Time | On     |
+      | TSS L3 Fraud Trainee NO group         | Seize    | L3 Awaiting Information | tss_g_fraud_iban    | XXX        | Real Time | On     |
+      | TSS L3 Fraud Trainee NO group         | Seize    | L3 Information Received | tss_g_fraud_iban    | XXX        | Real Time | On     |
+      | TSS L3 Fraud Trainee NO group         | Seize    | L3 Advice Received      | tss_g_fraud_iban    | XXX        | Real Time | On     |
+      | TSS L3 Fraud Investigator NO group    | Seize    | L3 Pending              | tss_g_fraud_iban    | XXX        | Real Time | On     |
+      | TSS L3 Fraud Investigator NO group    | Seize    | L3 Awaiting Information | tss_g_fraud_iban    | XXX        | Real Time | On     |
+      | TSS L3 Fraud Investigator NO group    | Seize    | L3 Information Received | tss_g_fraud_iban    | XXX        | Real Time | On     |
+      | TSS L3 Fraud Investigator NO group    | Seize    | L3 Advice Received      | tss_g_fraud_iban    | XXX        | Real Time | On     |
+      | TSS L3 Sanction Trainee NO group      | Disprove | L3 Pending              | tss_g_sanc_ent_bic6 | XXX        | Batch     | On     |
+      | TSS L3 Sanction Trainee NO group      | Disprove | L3 Awaiting Information | tss_g_sanc_ent_bic6 | XXX        | Batch     | On     |
+      | TSS L3 Sanction Trainee NO group      | Disprove | L3 Information Received | tss_g_sanc_ent_bic6 | XXX        | Batch     | On     |
+      | TSS L3 Sanction Trainee NO group      | Disprove | L3 Advice Received      | tss_g_sanc_ent_bic6 | XXX        | Batch     | On     |
+      | TSS L3 Sanction Trainee NO group      | Disprove | L3 Review Requested     | tss_g_sanc_ent_bic6 | XXX        | Batch     | On     |
+      | TSS L3 Fraud Trainee NO group         | Disprove | L3 Pending              | tss_g_fraud_iban    | XXX        | Batch     | On     |
+      | TSS L3 Fraud Trainee NO group         | Disprove | L3 Awaiting Information | tss_g_fraud_iban    | XXX        | Batch     | On     |
+      | TSS L3 Fraud Trainee NO group         | Disprove | L3 Information Received | tss_g_fraud_iban    | XXX        | Batch     | On     |
+      | TSS L3 Fraud Trainee NO group         | Disprove | L3 Advice Received      | tss_g_fraud_iban    | XXX        | Batch     | On     |
+      | TSS L3 Fraud Trainee NO group         | Disprove | L3 Review Requested     | tss_g_fraud_iban    | XXX        | Batch     | On     |
+      | TSS L3 Sanction Investigator NO group | Disprove | L3 Pending              | tss_g_sanc_ent_bic6 | XXX        | Batch     | On     |
+      | TSS L3 Sanction Investigator NO group | Disprove | L3 Awaiting Information | tss_g_sanc_ent_bic6 | XXX        | Batch     | On     |
+      | TSS L3 Sanction Investigator NO group | Disprove | L3 Information Received | tss_g_sanc_ent_bic6 | XXX        | Batch     | On     |
+      | TSS L3 Sanction Investigator NO group | Disprove | L3 Advice Received      | tss_g_sanc_ent_bic6 | XXX        | Batch     | On     |
+      | TSS L3 Fraud Investigator NO group    | Disprove | L3 Pending              | tss_g_fraud_iban    | XXX        | Batch     | On     |
+      | TSS L3 Fraud Investigator NO group    | Disprove | L3 Awaiting Information | tss_g_fraud_iban    | XXX        | Batch     | On     |
+      | TSS L3 Fraud Investigator NO group    | Disprove | L3 Information Received | tss_g_fraud_iban    | XXX        | Batch     | On     |
+      | TSS L3 Fraud Investigator NO group    | Disprove | L3 Advice Received      | tss_g_fraud_iban    | XXX        | Batch     | On     |
+      | TSS L3 Sanction Trainee NO group      | Concern  | L3 Pending              | tss_g_sanc_ent_bic6 | XXX        | Batch     | On     |
+      | TSS L3 Sanction Trainee NO group      | Concern  | L3 Awaiting Information | tss_g_sanc_ent_bic6 | XXX        | Batch     | On     |
+      | TSS L3 Sanction Trainee NO group      | Concern  | L3 Information Received | tss_g_sanc_ent_bic6 | XXX        | Batch     | On     |
+      | TSS L3 Sanction Trainee NO group      | Concern  | L3 Advice Received      | tss_g_sanc_ent_bic6 | XXX        | Batch     | On     |
+      | TSS L3 Sanction Trainee NO group      | Concern  | L3 Review Requested     | tss_g_sanc_ent_bic6 | XXX        | Batch     | On     |
+      | TSS L3 Fraud Trainee NO group         | Concern  | L3 Pending              | tss_g_fraud_iban    | XXX        | Batch     | On     |
+      | TSS L3 Fraud Trainee NO group         | Concern  | L3 Awaiting Information | tss_g_fraud_iban    | XXX        | Batch     | On     |
+      | TSS L3 Fraud Trainee NO group         | Concern  | L3 Information Received | tss_g_fraud_iban    | XXX        | Batch     | On     |
+      | TSS L3 Fraud Trainee NO group         | Concern  | L3 Advice Received      | tss_g_fraud_iban    | XXX        | Batch     | On     |
+      | TSS L3 Fraud Trainee NO group         | Concern  | L3 Review Requested     | tss_g_fraud_iban    | XXX        | Batch     | On     |
+      | TSS L3 Sanction Investigator NO group | Concern  | L3 Pending              | tss_g_sanc_ent_bic6 | XXX        | Batch     | On     |
+      | TSS L3 Sanction Investigator NO group | Concern  | L3 Awaiting Information | tss_g_sanc_ent_bic6 | XXX        | Batch     | On     |
+      | TSS L3 Sanction Investigator NO group | Concern  | L3 Information Received | tss_g_sanc_ent_bic6 | XXX        | Batch     | On     |
+      | TSS L3 Sanction Investigator NO group | Concern  | L3 Advice Received      | tss_g_sanc_ent_bic6 | XXX        | Batch     | On     |
+      | TSS L3 Fraud Investigator NO group    | Concern  | L3 Pending              | tss_g_fraud_iban    | XXX        | Batch     | On     |
+      | TSS L3 Fraud Investigator NO group    | Concern  | L3 Awaiting Information | tss_g_fraud_iban    | XXX        | Batch     | On     |
+      | TSS L3 Fraud Investigator NO group    | Concern  | L3 Information Received | tss_g_fraud_iban    | XXX        | Batch     | On     |
+      | TSS L3 Fraud Investigator NO group    | Concern  | L3 Advice Received      | tss_g_fraud_iban    | XXX        | Batch     | On     |
