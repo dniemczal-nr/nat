@@ -42,6 +42,7 @@ Feature: 18 Report Builder screen
     @NetReveal
     @P2
     @Sanity
+    @Sanity18-2
   Scenario Outline: Verify that it is possible to configure a report based on given conditions - (Category, X-axis, Y-axis, Series) dropdowns need to contain correct options
     When I log into NetReveal as "<User>"
     And I am on Main Menu

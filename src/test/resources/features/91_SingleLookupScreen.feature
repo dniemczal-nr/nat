@@ -74,6 +74,7 @@ Feature: 91 Single Lookup Screen Feature
 
     @EBE000320-2883
     @Sanity
+    @Sanity91-3
     Examples:
       | Data Source | Fields:Values                                                |
       | SWIFT_MX    | organisation:Nordea Bank Denmark,creditor_name:ROBERT MUGABE |

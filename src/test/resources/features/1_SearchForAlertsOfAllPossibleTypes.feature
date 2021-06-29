@@ -16,6 +16,7 @@ Feature: 1 Search for alerts of all possible types
   @NetReveal
   @P1
   @Sanity
+  @Sanity1-1
   Scenario Outline: 1-1 Search for alert of type: <Type/Sub-Type>, <Alert Source> on All Alerts screen
     When I open menu item: "Group Work->All Alerts"
     And I provide and submit a search criteria on All Alerts screen:

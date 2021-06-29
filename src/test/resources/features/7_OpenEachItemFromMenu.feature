@@ -17,6 +17,7 @@ Feature: 7 Open each item from menu
     @Functional
     @P1
     @Sanity
+    @Sanity7-1
   Scenario Outline: 7-1 Open <Page> item from menu and verify that its title is displayed correctly
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -44,8 +45,8 @@ Feature: 7 Open each item from menu
       | My Work->My Notifications->Inbox                                          | EIM: Notifications                                |
       | My Work->My Notifications->Sent Items                                     | EIM: Notifications                                |
       | My Work->My Notifications->Deleted Items                                  | EIM: Notifications                                |
-      | My Work->My Disclosures->Pending                                          | EIM: Disclosures Home                             |
-      | My Work->My Disclosures->Previous                                         | EIM: Disclosures Home                             |
+      | My Work->My Disclosures->Pending                                          | EIM: My Disclosures                               |
+      | My Work->My Disclosures->Previous                                         | EIM: My Disclosures                               |
 
       | Group Work->All Alerts                                                    | EIM: Search Alerts                                |
       | Group Work->Alerting Subjects                                             | EIM: Alerting Subjects                            |
