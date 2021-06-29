@@ -35,7 +35,7 @@ Feature: 1 Search for alerts of all possible types
       | AML                       | SM            |
       | AML - Suspicious Activity | Batch         |
       | AML - Suspicious Activity | MANUAL        |
-      | AML - Suspicious Activity | SM
+      | AML - Suspicious Activity | SM            |
       | Filtering Transactions    | Batch         |
       | Filtering Transactions    | Real Time     |
       | Filtering Transactions    | Single Lookup |
