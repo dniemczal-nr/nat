@@ -29,6 +29,7 @@ Feature: Tests display of alert status on WLM Alerts Comparison page
     And I assert that status of the alert is "Whitelisted" on WLM Alert Details page
     And I log out
 
+
   Scenario: Checking that status of whitelisted WLM alerts is displayed properly on WLM Alerts Comparison page
     When I log into NetReveal as "test_coe_supervisor_l2"
     And I am on Main Menu

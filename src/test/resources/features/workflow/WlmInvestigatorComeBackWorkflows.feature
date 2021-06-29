@@ -16,8 +16,8 @@ Feature: As a CoE Alert Investigator when I receive external information I want 
     Given I open NetReveal Environment
 
   @AXAGC-Escalation
-  Scenario: As a CoE Alert Analyst I provide Escalated alert to link an alert to the case
-    When I log into NetReveal as "test_coe_analyst"
+  Scenario Outline: As a CoE Alert Analyst I provide Escalated alert to link an alert to the case
+    When I log into NetReveal as "<user>"
     And I am on Home Page
     Then I assert that the screen ID of the page contains: "AXAGC_InvestigatorHomePage"
     When I am on Main Menu
@@ -30,6 +30,10 @@ Feature: As a CoE Alert Investigator when I receive external information I want 
     And I assert that status of the alert is "Escalated" on WLM Alert Details page
     But I assert that alert has no assignee on Database
     And I log out
+
+    Examples:
+      | user             |
+      | test_coe_analyst |
 
   Scenario: As a CoE Alert Investigator when I receive external information I want to come back to investigation
     When I log into NetReveal as "test_coe_investigator"

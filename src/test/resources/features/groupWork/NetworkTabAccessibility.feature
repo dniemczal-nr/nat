@@ -55,9 +55,8 @@ Feature: To check if alerts for users can see Network Tab
     And I log out
 
     Examples:
-      | USER                             |
-      | test_coe_analyst                 |
-
+      | USER             |
+      | test_coe_analyst |
 
 
   Scenario Outline: To check if user <USER> can see Network Tab on Alert Details Page
@@ -69,8 +68,8 @@ Feature: To check if alerts for users can see Network Tab
     And I log out
 
     Examples:
-      | USER                             |
-      | test_aml_alert_analyst           |
+      | USER                   |
+      | test_aml_alert_analyst |
 
   Scenario Outline: To check if user <USER> can see Network Tab on Case Details Page
     When I log into NetReveal as "<USER>"
@@ -128,6 +127,7 @@ Feature: To check if alerts for users can see Network Tab
       | test_cdd_entity_alert_supervisor |
       | test_cdd_entity_qa_analyst       |
       | test_coe_analyst                 |
+      | user@domain.com                  |
       | test_coe_investigator            |
       | test_coe_supervisor_l2           |
       | test_coe_qa_analyst              |
