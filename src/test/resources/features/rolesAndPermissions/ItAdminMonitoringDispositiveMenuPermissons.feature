@@ -2,8 +2,8 @@
 #
 #@NoWLM
 #@MainMenu
-@NetReveal
-@NetRevealAxa
+#@NetReveal
+#@NetRevealAxa
 @NetRevealSanity
 @P1
 @MenuItemsAccess

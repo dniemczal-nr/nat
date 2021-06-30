@@ -139,22 +139,22 @@ public class CaseAuditLogPage extends CommonNetRevealPage<CaseAuditLogPage> {
             Map<String, String> map = new HashMap<>();
 
             map.put("Action", driver.findElement(By.xpath(
-                    "(//td[contains(@class, 'ACTION_RESOURCE_KEY')])[" + i + "]")).getText());
+                    "(//td[contains(@class, ' ACTION_RESOURCE_KEY')])[" + i + "]")).getText());
 
             map.put("Comment", driver.findElement(By.xpath(
-                    "(//td[contains(@class, 'COMMENT_TEXT')])[" + i + "]")).getText());
+                    "(//td[contains(@class, ' COMMENT_TEXT')])[" + i + "]")).getText());
 
             map.put("Performed By", driver.findElement(By.xpath(
-                    "(//td[contains(@class, 'PERFORMED_BY')])[" + i + "]")).getText());
+                    "(//td[contains(@class, ' PERFORMED_BY')])[" + i + "]")).getText());
 
             map.put("From Status", driver.findElement(By.xpath(
-                    "(//td[contains(@class, 'FROM_STATUS')])[" + i + "]")).getText());
+                    "(//td[contains(@class, ' FROM_STATUS_RESOURCE_KEY')])[" + i + "]")).getText());
 
             map.put("To Status", driver.findElement(By.xpath(
-                    "(//td[contains(@class, 'TO_STATUS')])[" + i + "]")).getText());
+                    "(//td[contains(@class, ' TO_STATUS_RESOURCE_KEY')])[" + i + "]")).getText());
 
             map.put("Reason", driver.findElement(By.xpath(
-                    "(//td[contains(@class, 'REASON')])[" + i + "]")).getText());
+                    "(//td[contains(@class, ' REASON_RESOURCE_KEY')])[" + i + "]")).getText());
 
             listOfMaps.add(map);
         }

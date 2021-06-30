@@ -169,5 +169,5 @@ Feature: As admin I want to check if an action on Save section is not missing fo
     Examples:
       | status    | keyActionAvailable     | keyActionClick         | actionOnSave       | finalStatus         |
       | Escalated | Link alert to new case | Link alert to new case | Go to case details | Under Investigation |
-      | Escalated | Link alert to new case | Link alert to new case | Get next alert     | New                 |
+      | Escalated | Link alert to new case | Link alert to new case | Get next alert     | Escalated           |
       | Escalated | Link alert to new case | Link alert to new case | Stay on this alert | Linked/Confirmed    |

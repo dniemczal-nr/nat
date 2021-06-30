@@ -21,10 +21,10 @@ public class AlertAuditLogPage extends CommonNetRevealPage<AlertAuditLogPage> {
     @FindBy(id = "EIM_AlertAuditLogs__EIM_AlertAuditPreformedBy")
     private WebElement performedBy;
 
-    @FindBy(id = "EIM_AlertAuditLogs__EIM_AlertAuditLogs__FROM")
+    @FindBy(xpath = "//input[contains(@id, 'FROM')]")
     private WebElement performedFrom;
 
-    @FindBy(id = "EIM_AlertAuditLogs__EIM_AlertAuditLogs__TO")
+    @FindBy(xpath = "//input[contains(@id, 'TO')]")
     private WebElement performedTo;
 
     @FindBy(id = "EIM_AlertAuditLogs__ACTION")

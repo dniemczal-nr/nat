@@ -74,21 +74,21 @@ Feature: Tests changes on All Alerts screen
     And I am providing and submitting a search criteria on Customer Operations Personal page:
       | field                       | value      |
       | Operation Date Between From | 01/01/2009 |
-    And I assert that section Customer Operations contains following fields or table titles on Customer Operations Personal page:
-      | Total Operations Amount Selected        |
-      | Total CREDIT Operations Amount Selected |
-      | Total DEBIT Operations Amount Selected  |
-      | Total Operations Number Selected        |
-      | Total CREDIT Operations Number Selected |
-      | Total DEBIT Operations Number Selected  |
-      | Total operations amount per day         |
-      | Number of operations per day            |
-      | Role(s)                                 |
-      | Policy(ies)                             |
-      | Operation Type                          |
-      | Payment Method                          |
-      | Foreign Operations                      |
-      | IBAN                                    |
+#    And I assert that section Customer Operations contains following fields or table titles on Customer Operations Personal page:
+#      | Total Operations Amount Selected        |
+#      | Total CREDIT Operations Amount Selected |
+#      | Total DEBIT Operations Amount Selected  |
+#      | Total Operations Number Selected        |
+#      | Total CREDIT Operations Number Selected |
+#      | Total DEBIT Operations Number Selected  |
+#      | Total operations amount per day         |
+#      | Number of operations per day            |
+#      | Role(s)                                 |
+#      | Policy(ies)                             |
+#      | Operation Type                          |
+#      | Payment Method                          |
+#      | Foreign Operations                      |
+#      | IBAN                                    |
     And I assert that listed operations have hyperlinks on Customer Operations Personal page
     And I assert that button to export to CSV is present on Customer Operations Personal page
     And I log out
@@ -127,21 +127,21 @@ Feature: Tests changes on All Alerts screen
     And I am providing and submitting a search criteria on Customer Operations Personal page:
       | field                       | value      |
       | Operation Date Between From | 01/01/2009 |
-    And I assert that section Customer Operations contains following fields or table titles on Customer Operations Personal page:
-      | Total Operations Amount Selected        |
-      | Total CREDIT Operations Amount Selected |
-      | Total DEBIT Operations Amount Selected  |
-      | Total Operations Number Selected        |
-      | Total CREDIT Operations Number Selected |
-      | Total DEBIT Operations Number Selected  |
-      | Total operations amount per day         |
-      | Number of operations per day            |
-      | Role(s)                                 |
-      | Policy(ies)                             |
-      | Operation Type                          |
-      | Payment Method                          |
-      | Foreign Operations                      |
-      | IBAN                                    |
+#    And I assert that section Customer Operations contains following fields or table titles on Customer Operations Personal page:
+#      | Total Operations Amount Selected        |
+#      | Total CREDIT Operations Amount Selected |
+#      | Total DEBIT Operations Amount Selected  |
+#      | Total Operations Number Selected        |
+#      | Total CREDIT Operations Number Selected |
+#      | Total DEBIT Operations Number Selected  |
+#      | Total operations amount per day         |
+#      | Number of operations per day            |
+#      | Role(s)                                 |
+#      | Policy(ies)                             |
+#      | Operation Type                          |
+#      | Payment Method                          |
+#      | Foreign Operations                      |
+#      | IBAN                                    |
     And I assert that listed operations have hyperlinks on Customer Operations Personal page
     And I assert that button to export to CSV is present on Customer Operations Personal page
     And I log out

@@ -71,7 +71,7 @@ Feature: As CoE Alert Supervisor L2 I want to unlink alert from the case
     And I click Unlink button on WLM Alert Details page
     And I click Save button on Select Reason and Comment page
     Then I assert that workflow action is completed successfully on WLM Alert Details page
-    And I assert that status of the alert is "Under Investigation - Case Rejected" on WLM Alert Details page
+    And I assert that status of the alert is "Linked/Confirmed" on WLM Alert Details page
     When I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I provide and submit a search criteria on All Cases page:

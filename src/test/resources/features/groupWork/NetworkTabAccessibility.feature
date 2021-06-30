@@ -127,7 +127,6 @@ Feature: To check if alerts for users can see Network Tab
       | test_cdd_entity_alert_supervisor |
       | test_cdd_entity_qa_analyst       |
       | test_coe_analyst                 |
-      | user@domain.com                  |
       | test_coe_investigator            |
       | test_coe_supervisor_l2           |
       | test_coe_qa_analyst              |

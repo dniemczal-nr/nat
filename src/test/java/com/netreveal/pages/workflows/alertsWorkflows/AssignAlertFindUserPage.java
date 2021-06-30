@@ -19,10 +19,8 @@ public class AssignAlertFindUserPage extends CommonNetRevealPage<AssignAlertFind
     public void findAndSelectUser(String name) {
         waits.waitForElementVisibility(nameInput);
         nameInput.sendKeys(name);
-
+        waits.waitForElementToBeClickableAndClick(searchButton);
         waits.waitForElementVisibility(searchButton);
-        searchButton.click();
-
         waits.waitForElementVisibility(nameInput);
         String selectUserXpath = "//a/span[contains(text(), '" + name + "')]";
         driver.findElement(By.xpath(selectUserXpath)).click();

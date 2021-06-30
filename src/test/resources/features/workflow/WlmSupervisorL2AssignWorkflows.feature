@@ -23,9 +23,10 @@ Feature: As a CoE Alert Supervisor L2 I want to assign/reassign the alert to a d
     And I open menu item: "Group Work->All Alerts"
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
     When I provide and submit a search criteria on All Alerts page:
-      | field         | value      |
-      | Date From     | 01/10/2009 |
-      | Type/Sub-Type | WLM        |
+      | field           | value      |
+      | Date From       | 01/10/2009 |
+      | Type/Sub-Type   | WLM        |
+      | Active/Inactive | Active     |
     And I save alert identifier value for first match on All Alerts page
     And I save alert status value for first alert in Matching Alerts section on All Alerts page
     And I select check box for first "1" alerts in Matching Alerts section on All Alerts page

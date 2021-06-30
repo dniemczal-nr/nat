@@ -31,6 +31,6 @@ Feature: Tests if there are no discrepancies regarding highlighting on WLM Alert
     And I assert highlighting is working correctly for Creation Date fields on WLM Alerts Comparison page
     And I assert highlighting is working correctly for Modification Date fields on WLM Alerts Comparison page
     And I assert highlighting is working correctly for Incorporation Date fields on WLM Alerts Comparison page
-    And I assert highlighting is working correctly for Date of Birth fields on WLM Alerts Comparison page
+#    And I assert highlighting is working correctly for Date of Birth fields on WLM Alerts Comparison page
     And I assert highlighting is working correctly for Blacklisted fields on WLM Alerts Comparison page
     And I log out

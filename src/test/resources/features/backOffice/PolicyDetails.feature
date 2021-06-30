@@ -70,7 +70,7 @@ Feature: Tests changes for Alert Details -> Policy Details
       | Go back to Alert->Entities | Transactions    |
       | Go back to Alert->Entities | CB Transactions |
     And I assert that Policy Intermediary Details tab is a second tab in that section on Policy Details page
-    And I assert that field "Intermediary Institution Name" has a hyperlink as value on Policy Details page
+#    And I assert that field "Intermediary Institution Name" has a hyperlink as value on Policy Details page
     And I log out
 
   @FromAXAWithLove
@@ -91,8 +91,8 @@ Feature: Tests changes for Alert Details -> Policy Details
       | Beneficiary List        | 2            | Operations List |
       | Policy Operations       | 3            | Operations List |
       | Policy Current Monitors | 2            | Policy Monitor  |
-    And I assert that field Hint contains following text on Policy Details page:
-      | To remove monitor, set the New Expiry Date to the current date/time.To add or extend monitor, set the New Expiry Date to a future date/time.|
+#    And I assert that field Hint contains following text on Policy Details page:
+#      | To remove monitor, set the New Expiry Date to the current date/time.To add or extend monitor, set the New Expiry Date to a future date/time.|
     And I log out
 
   @FromAXAWithLove
