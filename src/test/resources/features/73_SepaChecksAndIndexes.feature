@@ -1471,8 +1471,8 @@ Feature: 73 SEPA Checks and Indexes
 
 #   Before executing below test cases, please run tests with tag @AddRequestToCpl_EBE000320-2525
     @EBE000320-2525
-    #@Sanity
-    #@Sanity73-4
+#    @Sanity
+#    @Sanity73-4
     Examples:
       | Message                    | Message Id             | Check                                  | Index |
       | cplChecksRange25_MAX_T.xml | cplChecksRange25_MAX_T | CPL C Debtor Name and Amount range 2.5 | None  |
