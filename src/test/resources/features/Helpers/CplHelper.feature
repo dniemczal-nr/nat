@@ -58,8 +58,6 @@ Feature: CPL Entry Creation
       | Request message              | Comment                   |
       | cplRequestsTestMessage01.xml | CplRequestorsComment_79-2 |
 
-#    @Sanity
-#    @Sanity73-4
     @AddRequestToCpl_EBE000320-2525
     Examples:
       | Request message                    | Comment                               |

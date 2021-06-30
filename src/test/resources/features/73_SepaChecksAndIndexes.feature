@@ -1470,8 +1470,6 @@ Feature: 73 SEPA Checks and Indexes
     And I assert that SEPA message "<Message Id>" hit "<Check>" check on "<Index>" index
 
 #   Before executing below test cases, please run tests with tag @AddRequestToCpl_EBE000320-2525
-#    @Sanity
-#    @Sanity73-4
     @EBE000320-2525
     Examples:
       | Message                    | Message Id             | Check                                  | Index |
