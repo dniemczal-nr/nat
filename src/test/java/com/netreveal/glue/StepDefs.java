@@ -6331,4 +6331,51 @@ public class StepDefs {
         alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
         assertThat(alertDetailsWlmSepaPage.isKeyActionButtonDisplayed(actionName)).isFalse();
     }
+
+    @When("^I perform the \"(.*)\" key action on the WLM SWIFT Alert Details screen$")
+    public void iPerformTheKeyActionOnTheWlmSwiftAlertDetailsScreen(String actionName) {
+        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        alertDetailsWlmSwiftPage.clickKeyActionButton(actionName);
+    }
+
+    @Then("^I assert that the alert workflow status is \"(.*)\" on the WLM SWIFT Alert Details screen$")
+    public void iAssertThatTheAlertWorkflowStatusIsOnTheWlmSwiftAlertDetailsScreen(String status) {
+        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        assertThat(alertDetailsWlmSwiftPage.getKeyActionsSectionHeader()).contains(status);
+    }
+
+    @When("^I confirm the review for all matches on the WLM SWIFT Alert Details screen$")
+    public void iConfirmTheReviewForAllMatchesOnTheWlmSwiftAlertDetailsScreen() {
+        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        alertDetailsWlmSwiftPage.confirmReviewForAllMatches();
+    }
+
+    @Then("^I assert that I cannot see the \"(.*)\" key action button on the WLM SWIFT Alert Details screen$")
+    public void iAssertThatICannotSeeTheKeyActionButtonOnTheWlmSwiftAlertDetailsScreen(String actionName) {
+        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        assertThat(alertDetailsWlmSwiftPage.isKeyActionButtonDisplayed(actionName)).isFalse();
+    }
+
+    @Then("^I assert that match outcomes are empty on WLM SWIFT Alert Details screen$")
+    public void iAssertThatMatchOutcomesAreEmptyOnWlmSwiftAlertDetailsScreen() {
+        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        assertThat(alertDetailsWlmSwiftPage.getListOfOutcomes()).isEmpty();
+    }
+
+    @Then("^I assert that audit log contains entry with following data on WLM SWIFT Alert Details Screen$")
+    public void iAssertThatAuditLogContainsEntryWithFollowingDataOnWlmSwiftAlertDetailsScreen(DataTable dataTable) {
+        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        List<Map<String, String>> expected = dataTable.asMaps(String.class, String.class);
+        assertThat(alertDetailsWlmSwiftPage.getCommonRowsInAuditLogTable(expected)).containsAllIn(expected);
+    }
+
+    @Then("^I assert that Outcome dropdown contains following options on WLM SWIFT Alert Details screen:$")
+    public void iAssertThatOutcomeDropdownContainsFollowingOptionsOnWlmSwiftAlertDetailsScreen(DataTable dataTable) {
+        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        List<String> expectedOptions = dataTable.asList(String.class);
+        for (String expectedOption : expectedOptions) {
+            assertThat(alertDetailsWlmSwiftPage.getListOfOutcomeDropdownOptions())
+                    .contains(expectedOption);
+        }
+    }
 }

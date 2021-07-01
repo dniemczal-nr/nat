@@ -7120,3 +7120,415 @@ Feature: 20 Alert Details Screen
       | TSS L3 Fraud Investigator NO group    | Concern  | L3 Awaiting Information | tss_g_fraud_iban    | XXX        | Batch     | On     |
       | TSS L3 Fraud Investigator NO group    | Concern  | L3 Information Received | tss_g_fraud_iban    | XXX        | Batch     | On     |
       | TSS L3 Fraud Investigator NO group    | Concern  | L3 Advice Received      | tss_g_fraud_iban    | XXX        | Batch     | On     |
+
+  @20-125
+    @ignore
+    @Functional
+    @Positive
+    @WLM
+    @SWIFT
+    @Workflows
+    @AutomatedEscalation
+  Scenario Outline: 20-125 Verify that Automated Escalation works for WLM SWIFT <Source> alerts (org unit: <Organization Unit>, match: <Match Type>)
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value               |
+      | Created Between (From) | 01/01/2018          |
+      | Alert Source           | <Source>            |
+      | Message ID             | <Message ID>        |
+      | Organization Unit      | <Organization Unit> |
+      | Check Reason           | <Check Reason>      |
+      | Active/Inactive        | Active              |
+      | Status                 | L3 Pending          |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that match outcomes are empty on WLM SWIFT Alert Details screen
+    And I assert that audit log contains entry with following data on WLM SWIFT Alert Details Screen
+      | Comment                              | Performed By   | From Status | To Status  | Reason   |
+      | 'Automatic escalation to L3 Pending' | admin lastname | L1 New      | L3 Pending | Escalate |
+    And I am on Main Menu
+    And I log out
+
+    @P3
+    @EBE000320-4315
+    Examples:
+      | User                                      | Organization Unit    | Check Reason        | Message ID | Source    | Match Type |
+      | International Units Investigator GB group | Nordea Bank London   | tss_g_sanc_ent_bic6 | %L3-P%     | Real Time | Sanctions  |
+      | International Units Investigator GB group | Nordea Bank London   | tss_g_fraud_iban    | %L3-P%     | Real Time | Fraud      |
+      | International Units Investigator GB group | Nordea Bank London   | tss_g_sanc_ent_bic6 | %L3-P%     | Batch     | Sanctions  |
+      | International Units Investigator GB group | Nordea Bank London   | tss_g_fraud_iban    | %L3-P%     | Batch     | Fraud      |
+      | International Units Investigator CN group | Nordea Bank Shanghai | tss_g_sanc_ent_bic6 | %L3-P%     | Real Time | Sanctions  |
+      | International Units Investigator CN group | Nordea Bank Shanghai | tss_g_fraud_iban    | %L3-P%     | Real Time | Fraud      |
+      | International Units Investigator CN group | Nordea Bank Shanghai | tss_g_sanc_ent_bic6 | %L3-P%     | Batch     | Sanctions  |
+      | International Units Investigator CN group | Nordea Bank Shanghai | tss_g_fraud_iban    | %L3-P%     | Batch     | Fraud      |
+
+  @20-126
+    @ignore
+    @Functional
+    @Positive
+    @WLM
+    @SWIFT
+    @Workflows
+    @CPL
+  Scenario Outline: 20-126 Verify that "<User>" user can request adding transaction to CPL through "<Action>" workflow action on WLM SWIFT <Source> Alert Details screen
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value          |
+      | Created Between (From) | 01/01/2018     |
+      | Alert Source           | <Source>       |
+      | Message ID             | <Message ID>   |
+      | Check Reason           | <Check Reason> |
+      | Active/Inactive        | Active         |
+      | Status                 | L3 Pending     |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I provide outcome "<Outcome>" for all matches
+    And I perform the "<Action>" key action on the WLM SWIFT Alert Details screen
+    And I select Request Adding to CPL action and Click Save on EIM Action Comment screen
+    And I add "<Comment>" and click Save and submit on CPL Comment screen
+    Then I assert that I do not see any error or warning message
+    And I assert that the alert workflow status is "<Status After>" on the WLM SWIFT Alert Details screen
+    When I am on Main Menu
+    And I log out
+    And I log into NetReveal as "CPL Administrator"
+    And I am on Main Menu
+    And I open menu item: "Watchlist Manager->CPL Requests"
+    And I search for requests with "New" status on CPL Requests screen
+    And I filter results by "Comment" column with "<Comment>" value
+    Then I assert that I see at least one request in Selected Requests table on CPL Requests screen
+    And I am on Main Menu
+    And I log out
+
+    @P3
+    @EBE000320-4315
+    Examples:
+      | User                                  | Action  | Status After | Outcome                             | Message ID | Check Reason        | Source    | Comment                                                                 |
+      | TSS L3 Sanction Investigator NO group | Cancel  | L3 Concern   | Sanctions: Cancel - Company Policy  | %L3-P%     | tss_g_sanc_ent_bic6 | Real Time | Request adding to CPL / Cancel / TSS L3 Sanction Investigator NO group  |
+      | TSS L3 Sanction Investigator NO group | Freeze  | L3 Concern   | Sanctions: Freeze                   | %L3-P%     | tss_g_sanc_ent_bic6 | Real Time | Request adding to CPL / Freeze / TSS L3 Sanction Investigator NO group  |
+      | TSS L3 Sanction Investigator NO group | Concern | L3 Concern   | Sanctions: Concern - Company Policy | %L3-P%     | tss_g_sanc_ent_bic6 | Batch     | Request adding to CPL / Concern / TSS L3 Sanction Investigator NO group |
+
+  @20-127
+    @ignore
+    @Functional
+    @Negative
+    @WLM
+    @SWIFT
+    @Workflows
+    @CPL
+  Scenario Outline: 20-127 Verify that "<User>" user cannot request adding transaction to CPL through "<Action>" workflow action on WLM SWIFT <Source> Alert Details screen
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value          |
+      | Created Between (From) | 01/01/2018     |
+      | Alert Source           | <Source>       |
+      | Message ID             | <Message ID>   |
+      | Check Reason           | <Check Reason> |
+      | Active/Inactive        | Active         |
+      | Status                 | L3 Pending     |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I provide outcome "<Outcome>" for all matches
+    And I perform the "<Action>" key action on the WLM SWIFT Alert Details screen
+    Then I assert that following options are not displayed on the EIM Action Comment screen
+      | Request Adding to CPL |
+    And I click "Cancel" button on CPL Comment screen
+    And I am on Main Menu
+    And I log out
+
+    @P3
+    @EBE000320-4315
+    Examples:
+      | User                               | Action  | Outcome                       | Message ID | Check Reason     | Source    |
+      | TSS L3 Fraud Investigator NO group | Cancel  | Fraud: Cancel - Fraud Concern | %L3-P%     | tss_g_fraud_iban | Real Time |
+      | TSS L3 Fraud Investigator NO group | Seize   | Fraud: Seize                  | %L3-P%     | tss_g_fraud_iban | Real Time |
+      | TSS L3 Fraud Investigator NO group | Concern | Fraud: Concern – Fraud        | %L3-P%     | tss_g_fraud_iban | Batch     |
+
+  @20-128
+    @ignore
+    @Functional
+    @Positive
+    @WLM
+    @SWIFT
+    @Workflows
+    @Outcomes
+    @P3
+    @EBE000320-4315
+  Scenario Outline: 20-128 Verify that all required match outcomes are present in "Outcome" dropdown on WLM SWIFT <Source> Alert Details screen (status: <Status>)
+    When I log into NetReveal as "TSS L1 Investigator NO group"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value        |
+      | Created Between (From) | 01/01/2018   |
+      | Alert Source           | <Source>     |
+      | Message ID             | <Message ID> |
+      | Active/Inactive        | Active       |
+      | Status                 | <Status>     |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that Outcome dropdown contains following options on WLM SWIFT Alert Details screen:
+      | NSI - Vessel not Individual   |
+      | NSI - Individual mismatch     |
+      | NSI - Location not individual |
+      | NSI - Date of Birth Mismatch  |
+      | NSO - Full name mismatch      |
+      | NSO - Vessel not entity       |
+      | NSO - Individual not entity   |
+      | NSO - Location not entity     |
+      | NSO - Coincidental Match      |
+      | NSV - Individual not Vessel   |
+      | NSV - Entity not Vessel       |
+      | NSV - Location not Vessel     |
+      | NSV - Vessel Mismatch         |
+      | NSV - Coincidental Match      |
+      | NSL - Individual not Location |
+      | NSL - Location mismatch       |
+      | Escalate to L2                |
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | Status              | Message ID | Source    |
+      | L1 New              | XXX        | Real Time |
+      | L1 Review Requested | XXX        | Real Time |
+      | L1 New              | XXX        | Batch     |
+      | L1 Review Requested | XXX        | Batch     |
+
+  @20-129
+    @ignore
+    @Functional
+    @Positive
+    @WLM
+    @SWIFT
+    @Workflows
+    @Outcomes
+    @P3
+    @EBE000320-4315
+  Scenario Outline: 20-129 Verify that all required match outcomes are present in "Outcome" dropdown on WLM SWIFT <Source> Alert Details screen (status: <Status>)
+    When I log into NetReveal as "TSS L2 Investigator NO group"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value        |
+      | Created Between (From) | 01/01/2018   |
+      | Alert Source           | <Source>     |
+      | Message ID             | <Message ID> |
+      | Active/Inactive        | Active       |
+      | Status                 | <Status>     |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that Outcome dropdown contains following options on WLM SWIFT Alert Details screen:
+      | Pass - Permissible Sectoral |
+      | Pass - False Positive       |
+      | Escalate to L3              |
+      | Request Information         |
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | Status                  | Message ID | Source    |
+      | L2 Pending              | XXX        | Real Time |
+      | L2 Review Requested     | XXX        | Real Time |
+      | L2 Awaiting Information | XXX        | Real Time |
+      | L2 Information Received | XXX        | Real Time |
+      | L2 Pending              | XXX        | Batch     |
+      | L2 Review Requested     | XXX        | Batch     |
+      | L2 Awaiting Information | XXX        | Batch     |
+      | L2 Information Received | XXX        | Batch     |
+
+  @20-130
+    @ignore
+    @Functional
+    @Positive
+    @WLM
+    @SWIFT
+    @Workflows
+    @Outcomes
+    @P3
+    @EBE000320-4315
+  Scenario Outline: 20-130 Verify that all required Sanctions match outcomes are present in "Outcome" dropdown on WLM SWIFT Real Time Alert Details screen (status: <Status>)
+    When I log into NetReveal as "TSS L3 Sanction Investigator NO group"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value               |
+      | Created Between (From) | 01/01/2018          |
+      | Alert Source           | Real Time           |
+      | Message ID             | <Message ID>        |
+      | Check Reason           | tss_g_sanc_ent_bic6 |
+      | Active/Inactive        | Active              |
+      | Status                 | <Status>            |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that Outcome dropdown contains following options on WLM SWIFT Alert Details screen:
+      | Sanctions: Pass - False Positive                |
+      | Sanctions: Pass - No US Nexus                   |
+      | Sanctions: Pass - Sectoral Sanction             |
+      | Sanctions: Pass - GFCC Exemption in Place       |
+      | Sanctions: Permissible - General Licence        |
+      | Sanctions: Permissible - Specific Licence       |
+      | Sanctions: Permissible - Other                  |
+      | Sanctions: Cancel - Company Policy              |
+      | Sanctions: Cancel - Sanctions Concern           |
+      | Sanctions: Cancel - Lack of Information         |
+      | Sanctions: Cancel - Payment Cancelation Request |
+      | Sanctions: Cancel - AML Concern                 |
+      | Sanctions: Cancel - Other Reason                |
+      | Sanctions: Freeze                               |
+      | Request Advice                                  |
+      | Request Information                             |
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | Status                  | Message ID |
+      | L3 Pending              | XXX        |
+      | L3 Review Requested     | XXX        |
+      | L3 Awaiting Information | XXX        |
+      | L3 Information Received | XXX        |
+      | L3 Awaiting Advice      | XXX        |
+      | L3 Advice Received      | XXX        |
+
+  @20-131
+    @ignore
+    @Functional
+    @Positive
+    @WLM
+    @SWIFT
+    @Workflows
+    @Outcomes
+    @P3
+    @EBE000320-4315
+  Scenario Outline: 20-131 Verify that all required Sanctions match outcomes are present in "Outcome" dropdown on WLM SWIFT Batch Alert Details screen (status: <Status>)
+    When I log into NetReveal as "TSS L3 Sanction Investigator NO group"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value               |
+      | Created Between (From) | 01/01/2018          |
+      | Alert Source           | Batch               |
+      | Message ID             | <Message ID>        |
+      | Check Reason           | tss_g_sanc_ent_bic6 |
+      | Active/Inactive        | Active              |
+      | Status                 | <Status>            |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that Outcome dropdown contains following options on WLM SWIFT Alert Details screen:
+      | Sanctions: Pass - False Positive          |
+      | Sanctions: Pass - No US Nexus             |
+      | Sanctions: Pass - Sectoral Sanction       |
+      | Sanctions: Pass - GFCC Exemption in Place |
+      | Sanctions: Permissible - General Licence  |
+      | Sanctions: Permissible - Specific Licence |
+      | Sanctions: Permissible - Other            |
+      | Sanctions: Concern - Company Policy       |
+      | Sanctions: Concern - Sanctions            |
+      | Sanctions: Concern - Lack of Information  |
+      | Sanctions: Concern - AML                  |
+      | Sanctions: Concern - Other Reason         |
+      | Request Advice                            |
+      | Request Information                       |
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | Status                  | Message ID |
+      | L3 Pending              | XXX        |
+      | L3 Review Requested     | XXX        |
+      | L3 Awaiting Information | XXX        |
+      | L3 Information Received | XXX        |
+      | L3 Awaiting Advice      | XXX        |
+      | L3 Advice Received      | XXX        |
+
+  @20-132
+    @ignore
+    @Functional
+    @Positive
+    @WLM
+    @SWIFT
+    @Workflows
+    @Outcomes
+    @P3
+    @EBE000320-4315
+  Scenario Outline: 20-132 Verify that all required Fraud match outcomes are present in "Outcome" dropdown on WLM SWIFT Real Time Alert Details screen (status: <Status>)
+    When I log into NetReveal as "TSS L3 Fraud Investigator NO group"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value            |
+      | Created Between (From) | 01/01/2018       |
+      | Alert Source           | Real Time        |
+      | Message ID             | <Message ID>     |
+      | Check Reason           | tss_g_fraud_iban |
+      | Active/Inactive        | Active           |
+      | Status                 | <Status>         |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that Outcome dropdown contains following options on WLM SWIFT Alert Details screen:
+      | Fraud: Pass - False Positive      |
+      | Fraud: Cancel - Fraud Concern     |
+      | Fraud: Cancel - AML Concern       |
+      | Fraud: Cancel - Misuse of Account |
+      | Fraud: Seize                      |
+      | Request Advice                    |
+      | Request Information               |
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | Status                  | Message ID |
+      | L3 Pending              | XXX        |
+      | L3 Review Requested     | XXX        |
+      | L3 Awaiting Information | XXX        |
+      | L3 Information Received | XXX        |
+      | L3 Awaiting Advice      | XXX        |
+      | L3 Advice Received      | XXX        |
+
+  @20-133
+    @ignore
+    @Functional
+    @Positive
+    @WLM
+    @SWIFT
+    @Workflows
+    @Outcomes
+    @P3
+    @EBE000320-4315
+  Scenario Outline: 20-133 Verify that all required Fraud match outcomes are present in "Outcome" dropdown on WLM SWIFT Batch Alert Details screen (status: <Status>)
+    When I log into NetReveal as "TSS L3 Fraud Investigator NO group"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value            |
+      | Created Between (From) | 01/01/2018       |
+      | Alert Source           | Batch            |
+      | Message ID             | <Message ID>     |
+      | Check Reason           | tss_g_fraud_iban |
+      | Active/Inactive        | Active           |
+      | Status                 | <Status>         |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that Outcome dropdown contains following options on WLM SWIFT Alert Details screen:
+      | Fraud: Pass - False Positive       |
+      | Fraud: Concern – Fraud             |
+      | Fraud: Concern – AML               |
+      | Fraud: Concern – Misuse of Account |
+      | Request Advice                     |
+      | Request Information                |
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | Status                  | Message ID |
+      | L3 Pending              | XXX        |
+      | L3 Review Requested     | XXX        |
+      | L3 Awaiting Information | XXX        |
+      | L3 Information Received | XXX        |
+      | L3 Awaiting Advice      | XXX        |
+      | L3 Advice Received      | XXX        |

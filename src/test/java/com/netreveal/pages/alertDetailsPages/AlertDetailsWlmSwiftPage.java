@@ -105,6 +105,12 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
     @FindBy(xpath = "//a[text()='Next']")
     private WebElement nextButton;
 
+    @FindBy(xpath = "(//div[contains(@id, 'AllMatches')]//table/tbody)[1]")
+    private WebElement allMatchesTableBody;
+
+    @FindBy(xpath = "//table[contains(@id, 'AuditLog') and ('listTable')]/tbody")
+    private WebElement auditLogTableBody;
+
     public static AlertDetailsWlmSwiftPage initAlertDetailsWlmSwiftPage() {
         return new AlertDetailsWlmSwiftPage().get();
     }
@@ -420,5 +426,42 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
                     auditLogTable.findElements(By.xpath(".//td[contains(@class, 'AuditComment')]"))));
         }
         return audiLogComments;
+    }
+
+    public void confirmReviewForAllMatches() {
+        waits.waitForElementVisibility(allMatchesTableBody);
+        while (!allMatchesTable.findElements(By.xpath(".//a[contains(text(),'Confirm Review')]")).isEmpty()) {
+            allMatchesTable.findElement(By.linkText("Confirm Review")).click();
+            utils.waitForTableProcessingToFinish();
+        }
+    }
+
+    private void waitForTabContentToLoad() {
+        String tableProcessing = "//div[contains(@class, 'screenCellContent') and @style ='opacity: 1;']";
+        try {
+            waits.waitForElementVisibility(By.xpath(tableProcessing), 5);
+        } catch (Exception ignored) {
+        }
+    }
+
+    public List<Map<String, String>> getCommonRowsInAuditLogTable(List<Map<String, String>> expected) {
+        openTab("Audit Log");
+        waitForTabContentToLoad();
+        waits.waitForElementVisibility(auditLogTableBody);
+        List<Map<String, String>> matchesTable = utils.getMapsFromTable(auditLogTableBody,
+                auditLogTableBody.findElement(By.xpath(".//tr[contains(@id, 'Header')]")));
+        return utils.getCommonRowsFromTwoMapLists(matchesTable, expected);
+    }
+
+    public List<String> getListOfOutcomes() {
+        openTab("All Matches");
+        waits.waitForElementVisibility(allMatchesTable);
+        return allMatchesTable.findElements(
+                By.xpath(".//td[@class=' MATCH_OUTCOME'][text()=not(*)]"))
+                .stream().map(WebElement::getText).collect(Collectors.toList());
+    }
+
+    public List<String> getListOfOutcomeDropdownOptions() {
+        return utils.getDropdownOptionsAsStrings(outcomeDropdown);
     }
 }
