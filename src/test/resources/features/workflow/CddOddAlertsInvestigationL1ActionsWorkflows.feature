@@ -108,7 +108,7 @@ Feature: As a CDD Investigator I want to perform Ready for Review for CDD/ODD Ca
       | Performed Between From | 01/01/2000 |
     Then I assert that following keys and values are present in audit log entries on Case Audit Log page:
       | Comment      | Ready for review      |
-      | Performed By | Cdd Supervisor_AT     |
+      | Performed By | Cdd Investigator_AT   |
       | Action       | Send for Review       |
       | From Status  | Under Investigation   |
       | To Status    | Ready for review      |
