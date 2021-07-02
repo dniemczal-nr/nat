@@ -215,7 +215,6 @@ Feature: 7 Open each item from menu
       | Services Manager->Operations->Monitoring Configuration                    | Operations Monitoring Details                     |
 #      | Services Manager->Operations->Monitoring                                      |                                                   |
       | Services Manager->Acquisition Progress                                    | Acquisition Progress                              |
-      | Services Manager->Acquisition Results                                     | Check Alerts after acquisition                    |
 
       | Command And Control->Configuration                                        | Command And Control                               |
       | Command And Control->Export Configuration                                 | Command And Control                               |
