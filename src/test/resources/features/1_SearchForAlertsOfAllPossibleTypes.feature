@@ -30,10 +30,8 @@ Feature: 1 Search for alerts of all possible types
 
     Examples:
       | Type/Sub-Type             | Alert Source  |
-      | AML                       | Batch         |
       | AML                       | MANUAL        |
       | AML                       | SM            |
-      | AML - Suspicious Activity | Batch         |
       | AML - Suspicious Activity | MANUAL        |
       | AML - Suspicious Activity | SM            |
       | Filtering Transactions    | Batch         |
