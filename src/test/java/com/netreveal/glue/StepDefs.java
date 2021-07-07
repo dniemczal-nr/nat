@@ -3,15 +3,10 @@ package com.netreveal.glue;
 import com.netreveal.pages.*;
 import com.netreveal.pages.other.*;
 import com.netreveal.support.SimpleSupport;
-import io.cucumber.java.Scenario;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import io.qameta.allure.Step;
-import org.openqa.selenium.OutputType;
-import org.openqa.selenium.TakesScreenshot;
-
-import static com.frameworkium.core.ui.UITestLifecycle.get;
 import static com.google.common.truth.Truth.assertThat;
 import static com.util.Config.getLoginURL;
 
@@ -111,6 +106,4 @@ public class StepDefs {
         simpleSupport = new SimpleSupport();
         simpleSupport.getLoginHelper().iLogIntoNetRevealAsISP(userType, loginPage);
     }
-
-
-    }
+}
