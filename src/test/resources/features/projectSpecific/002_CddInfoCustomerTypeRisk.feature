@@ -3,8 +3,9 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCdd
 @PRO_002_CddInfo_CustomerTypeRisk
+@screenshot
 
-Feature: 002_CddInfo_CustomerTypeRisk - Verify Country Type Risk is configured correctly in the system
+Feature: 002 - Cdd Info Customer Type Risk - Verify Customer Type Risk is configured correctly in the system
 
   Background:
     Given I open NetReveal Environment
@@ -14,11 +15,12 @@ Feature: 002_CddInfo_CustomerTypeRisk - Verify Country Type Risk is configured c
     And I am on Main Menu
     And I open menu item: "Scenario Manager - CDD->Shared List Management"
     And I click element by id: "sys_sm_section_prod_configurations_sort2"
-    And I click on link with text: "3201"
+    And I click on link in row: "1" in field "cell_sys_sm_field_configuration_id" in section id: "sys_sm_section_prod_configurations"
     And I click element by id: "bInfoListsParentNode"
     And I click on link with text: "CustomerTypeRisk"
     And I click button with label: "Manage Data"
     Then I compare value: "CustomerTypeRisk Data" with: "CustomerTypeRisk Data"
+
     Examples:
       | user  |
       | admin |

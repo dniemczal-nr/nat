@@ -112,8 +112,11 @@ public class StepDefs {
         simpleSupport.getLoginHelper().iLogIntoNetRevealAsISP(userType, loginPage);
     }
 
-    @Then("I take screenshot of NetReveal screen")
+    @Then("^I take screenshot of NetReveal screen$")
     public void iTakeScreenshotOfNetRevealScreen(Scenario scenario) {
+
+        String scenarioName = scenario.getName();
+
         try {
             byte[] screenshot = ((TakesScreenshot) get().getWebDriver())
                     .getScreenshotAs(OutputType.BYTES);

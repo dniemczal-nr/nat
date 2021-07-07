@@ -3,8 +3,9 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCdd
 @PRO_003_CddInfoCompanyFormRisk
+@screenshot
 
-Feature: 003_CddInfoCompanyFormRisk - Verify Country Form Risk is configured correctly in the system
+Feature: 003 - Cdd Info Company Form Risk - Verify Company Form Risk is configured correctly in the system
 
   Background:
     Given I open NetReveal Environment
@@ -14,11 +15,12 @@ Feature: 003_CddInfoCompanyFormRisk - Verify Country Form Risk is configured cor
     And I am on Main Menu
     And I open menu item: "Scenario Manager - CDD->Shared List Management"
     And I click element by id: "sys_sm_section_prod_configurations_sort2"
-    And I click on link with text: "3201"
+    And I click on link in row: "1" in field "cell_sys_sm_field_configuration_id" in section id: "sys_sm_section_prod_configurations"
     And I click element by id: "bInfoListsParentNode"
     And I click on link with text: "CompanyFormRisk"
     And I click button with label: "Manage Data"
     Then I compare value: "CompanyFormRisk Data" with: "CompanyFormRisk Data"
+
     Examples:
       | user  |
       | admin |
