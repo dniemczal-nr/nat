@@ -6299,10 +6299,11 @@ Feature: 20 Alert Details Screen
     @ignore
     @Functional
     @Positive
-    @WLM
-    @Swift
     @Workflows
+    @BasePlat
     @Permissions
+    @WLM
+    @SWIFT
     @ChangingStatus
   Scenario Outline: 20-115 Verify that "<User>" user can perform "<Action>" action on WLM SWIFT <Source> Alert Details screen (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
     When I log into NetReveal as "<User>"
@@ -6435,10 +6436,11 @@ Feature: 20 Alert Details Screen
     @ignore
     @Functional
     @Positive
-    @WLM
-    @Swift
     @Workflows
+    @BasePlat
     @Permissions
+    @WLM
+    @SWIFT
     @ChangingStatus
   Scenario Outline: 20-116 Verify that "<User>" user can perform "<Action>" action on WLM SWIFT <Source> Alert Details screen (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
     When I log into NetReveal as "<User>"
@@ -6504,10 +6506,11 @@ Feature: 20 Alert Details Screen
     @ignore
     @Functional
     @Positive
-    @WLM
-    @Swift
     @Workflows
+    @BasePlat
     @Permissions
+    @WLM
+    @SWIFT
     @ChangingStatus
   Scenario Outline: 20-117 Verify that "<User>" user can perform "<Action>" action on WLM SWIFT <Source> Alert Details screen (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
     When I log into NetReveal as "<User>"
@@ -6556,10 +6559,11 @@ Feature: 20 Alert Details Screen
     @ignore
     @Functional
     @Positive
-    @WLM
-    @Swift
     @Workflows
+    @BasePlat
     @Permissions
+    @WLM
+    @SWIFT
     @ChangingStatus
   Scenario Outline: 20-118 Verify that "<User>" user can perform "<Action>" action on WLM SWIFT <Source> Alert Details screen (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
     When I log into NetReveal as "<User>"
@@ -6605,10 +6609,11 @@ Feature: 20 Alert Details Screen
     @ignore
     @Functional
     @Positive
-    @WLM
-    @Swift
     @Workflows
+    @BasePlat
     @Permissions
+    @WLM
+    @SWIFT
     @ChangingStatus
   Scenario Outline: 20-119 Verify that "<User>" user can perform "<Action>" action on WLM SWIFT <Source> Alert Details screen (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
     When I log into NetReveal as "<User>"
@@ -6653,10 +6658,11 @@ Feature: 20 Alert Details Screen
     @ignore
     @Functional
     @Positive
-    @WLM
-    @Swift
     @Workflows
+    @BasePlat
     @Permissions
+    @WLM
+    @SWIFT
     @ChangingStatus
   Scenario Outline: 20-120 Verify that "<User>" user can perform "<Action>" action on WLM SWIFT <Source> Alert Details screen (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
     When I log into NetReveal as "<User>"
@@ -6698,10 +6704,11 @@ Feature: 20 Alert Details Screen
     @ignore
     @Functional
     @Positive
-    @WLM
-    @Swift
     @Workflows
+    @BasePlat
     @Permissions
+    @WLM
+    @SWIFT
     @ChangingStatus
   Scenario Outline: 20-121 Verify that "<User>" user can perform "<Action>" action on WLM SWIFT <Source> Alert Details screen (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
     When I log into NetReveal as "<User>"
@@ -6794,10 +6801,11 @@ Feature: 20 Alert Details Screen
     @ignore
     @Functional
     @Positive
-    @WLM
-    @Swift
     @Workflows
+    @BasePlat
     @Permissions
+    @WLM
+    @SWIFT
     @ChangingStatus
   Scenario Outline: 20-122 Verify that "<User>" user can perform "<Action>" action on WLM SWIFT <Source> Alert Details screen (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
     When I log into NetReveal as "<User>"
@@ -6851,10 +6859,11 @@ Feature: 20 Alert Details Screen
     @ignore
     @Functional
     @Positive
-    @WLM
-    @Swift
     @Workflows
+    @BasePlat
     @Permissions
+    @WLM
+    @SWIFT
     @ChangingStatus
   Scenario Outline: 20-123 Verify that "<User>" user can perform "<Action>" action on WLM SWIFT <Source> Alert Details screen (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
     When I log into NetReveal as "<User>"
@@ -6912,10 +6921,11 @@ Feature: 20 Alert Details Screen
     @ignore
     @Functional
     @Negative
-    @WLM
-    @Swift
     @Workflows
+    @BasePlat
     @Permissions
+    @WLM
+    @SWIFT
     @ActionUnavailable
   Scenario Outline: 20-124 Verify that "<User>" user cannot perform "<Action>" action from "<Status Before>" status on WLM SWIFT <Source> Alert Details screen (4-eyes: <4-eyes>)
     When I log into NetReveal as "<User>"
@@ -7125,9 +7135,9 @@ Feature: 20 Alert Details Screen
     @ignore
     @Functional
     @Positive
+    @Workflows
     @WLM
     @SWIFT
-    @Workflows
     @AutomatedEscalation
   Scenario Outline: 20-125 Verify that Automated Escalation works for WLM SWIFT <Source> alerts (org unit: <Organization Unit>, match: <Match Type>)
     When I log into NetReveal as "<User>"
@@ -7168,9 +7178,11 @@ Feature: 20 Alert Details Screen
     @ignore
     @Functional
     @Positive
+    @Workflows
+    @BasePlat
+    @Permissions
     @WLM
     @SWIFT
-    @Workflows
     @CPL
   Scenario Outline: 20-126 Verify that "<User>" user can request adding transaction to CPL through "<Action>" workflow action on WLM SWIFT <Source> Alert Details screen
     When I log into NetReveal as "<User>"
@@ -7215,9 +7227,11 @@ Feature: 20 Alert Details Screen
     @ignore
     @Functional
     @Negative
+    @Workflows
+    @BasePlat
+    @Permissions
     @WLM
     @SWIFT
-    @Workflows
     @CPL
   Scenario Outline: 20-127 Verify that "<User>" user cannot request adding transaction to CPL through "<Action>" workflow action on WLM SWIFT <Source> Alert Details screen
     When I log into NetReveal as "<User>"
@@ -7253,9 +7267,9 @@ Feature: 20 Alert Details Screen
     @ignore
     @Functional
     @Positive
+    @Workflows
     @WLM
     @SWIFT
-    @Workflows
     @Outcomes
     @P3
     @EBE000320-4315
@@ -7304,9 +7318,9 @@ Feature: 20 Alert Details Screen
     @ignore
     @Functional
     @Positive
+    @Workflows
     @WLM
     @SWIFT
-    @Workflows
     @Outcomes
     @P3
     @EBE000320-4315
@@ -7346,9 +7360,9 @@ Feature: 20 Alert Details Screen
     @ignore
     @Functional
     @Positive
+    @Workflows
     @WLM
     @SWIFT
-    @Workflows
     @Outcomes
     @P3
     @EBE000320-4315
@@ -7399,9 +7413,9 @@ Feature: 20 Alert Details Screen
     @ignore
     @Functional
     @Positive
+    @Workflows
     @WLM
     @SWIFT
-    @Workflows
     @Outcomes
     @P3
     @EBE000320-4315
@@ -7450,9 +7464,9 @@ Feature: 20 Alert Details Screen
     @ignore
     @Functional
     @Positive
+    @Workflows
     @WLM
     @SWIFT
-    @Workflows
     @Outcomes
     @P3
     @EBE000320-4315
@@ -7494,9 +7508,9 @@ Feature: 20 Alert Details Screen
     @ignore
     @Functional
     @Positive
+    @Workflows
     @WLM
     @SWIFT
-    @Workflows
     @Outcomes
     @P3
     @EBE000320-4315
