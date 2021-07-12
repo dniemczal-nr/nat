@@ -14,7 +14,7 @@ Feature:  Permissions - 178 - Tasks - Update
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can update a Daily Task
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "My Work->My Tasks->Daily View"
     And I create a new Daily Task on Daily Tasks Page

@@ -14,7 +14,7 @@ Feature: Permissions - 133 - Case - Link Associated Party To Current Case
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can link associated party to current case (from main associated party details page)
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I select the first not locked Case on All Cases Page

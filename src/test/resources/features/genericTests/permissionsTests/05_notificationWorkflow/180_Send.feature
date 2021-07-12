@@ -14,7 +14,7 @@ Feature:  Permissions - 180 - Notifications - Send
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can send notification
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "My Work->My Notifications->Sent Items"
     And I send Notification to "<user>" on Sent Items Notification Page

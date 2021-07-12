@@ -14,7 +14,7 @@ Feature: Permissions - 197 - Customer - Add Note
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can add note to customer
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
     And I am searching for all customers

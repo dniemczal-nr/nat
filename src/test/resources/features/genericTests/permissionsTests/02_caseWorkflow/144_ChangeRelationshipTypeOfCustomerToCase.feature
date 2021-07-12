@@ -14,7 +14,7 @@ Feature: Permissions - 144 - Case - Change relationship type of Customer to Case
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can change relationship type of customer to case
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I select the first not locked Case on All Cases Page

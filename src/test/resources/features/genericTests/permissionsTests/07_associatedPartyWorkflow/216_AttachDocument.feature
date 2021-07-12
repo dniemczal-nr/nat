@@ -15,7 +15,7 @@ Feature: Permissions - 216 - Associated Party - Attach Document
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can remove document from associated party
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Associated Parties"
     And I search any Associated Party on Associated Parties Page

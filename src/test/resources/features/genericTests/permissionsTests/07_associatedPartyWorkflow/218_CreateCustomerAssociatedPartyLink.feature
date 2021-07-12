@@ -14,7 +14,7 @@ Feature: Permissions - 218 - Associated Party - Create Customer/Associated Party
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can create customer/associated party link
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Associated Parties"
     And I search any Associated Party on Associated Parties Page

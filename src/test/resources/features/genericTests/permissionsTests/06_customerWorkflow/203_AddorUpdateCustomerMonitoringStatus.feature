@@ -14,7 +14,7 @@ Feature: Permissions - 203 - Customer - Add or Update Customer Monitoring Status
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can add or update customer monitoring status
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
     And I am searching for all customers

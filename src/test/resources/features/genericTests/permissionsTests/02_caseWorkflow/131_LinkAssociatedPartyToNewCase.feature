@@ -14,7 +14,7 @@ Feature: Permissions - 131 - Case - Link Associated Party To New Case
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can link associated party to new case (from main associated party details page)
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Associated Parties"
     And I search any Associated Party on Associated Parties Page

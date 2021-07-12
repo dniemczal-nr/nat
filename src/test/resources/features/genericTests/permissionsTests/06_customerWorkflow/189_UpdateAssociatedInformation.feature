@@ -14,7 +14,7 @@ Feature: Permissions - 189 - Customer - Update Associated Information
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can update Associated Information to Customer
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
     And I am searching for all customers

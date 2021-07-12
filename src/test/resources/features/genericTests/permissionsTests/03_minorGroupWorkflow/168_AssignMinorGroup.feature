@@ -14,7 +14,7 @@ Feature: Permissions - 168 - Minor Groups - Assign Minor Group (Mass Action)
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can execute assign on minor group (mass action)
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Minor Groups"
     And I search all Minor Groups in status "New" on All Minor Groups Page

@@ -14,7 +14,7 @@ Feature: Permissions - 151 - Case - Link to Another Case
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can link to another case
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I select the first not locked Case on All Cases Page

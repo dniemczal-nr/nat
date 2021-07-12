@@ -2,11 +2,8 @@
 
 #@NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
-@NetRevealGenericPermissionsAlert2
 @GEN_037_LinkEmployeeToNewAlert
-@NetRevealGenericPermissionsAlert_D1
-@NetRevealGenericPermissionsAlert2_D1
-@GEN_037_LinkEmployeeToNewAlert_D1
+@ignore
 
 Feature: Permissions - 037 - Alert - Link Employee To New Alert
 
@@ -14,7 +11,7 @@ Feature: Permissions - 037 - Alert - Link Employee To New Alert
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can link employee to new alert (from main employee details page)
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am searching for all alerts on All Alerts Page
