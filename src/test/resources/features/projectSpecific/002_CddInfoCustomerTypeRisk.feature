@@ -5,7 +5,7 @@
 @PRO_002_CddInfo_CustomerTypeRisk
 @screenshot
 
-Feature: 002 - Cdd Info Customer Type Risk - Verify Customer Type Risk is configured correctly in the system
+Feature: Project Specific - 002 - Cdd Info Customer Type Risk - Verify Customer Type Risk is configured correctly in the system
 
   Background:
     Given I open NetReveal Environment

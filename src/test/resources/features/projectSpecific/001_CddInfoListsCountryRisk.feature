@@ -5,7 +5,7 @@
 @PRO_001_CddInfoListsCountryRisk
 @screenshot
 
-Feature: 001 - Cdd Info Lists Country Risk - Verify Country info list is configured correctly in the system
+Feature: Project Specific - 001 - Cdd Info Lists Country Risk - Verify Country info list is configured correctly in the system
 
   Background:
     Given I open NetReveal Environment
