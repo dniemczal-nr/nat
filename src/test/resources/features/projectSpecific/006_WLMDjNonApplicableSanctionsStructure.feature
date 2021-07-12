@@ -16,7 +16,6 @@ Feature: Project Specific - 006 - WLM - Verify DJ Non Applicable Sanctions Group
     And I open menu item: "Watchlist Manager->Lists->DowJones PFA"
     And I click on link with text: "DJ Non Applicable Sanctions Group"
     And I click element by id: "sys_wlm_section_ListDataNewsys_wlm_button_EditColumns2_spanicon"
-
     Then I compare value: "Dow Jones List Manager Edit Column" with: "Dow Jones List Manager Edit Column"
 
     Examples:
