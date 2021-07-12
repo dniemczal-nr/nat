@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_037_LinkEmployeeToNewAlert_D1" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
 
-@NetRevealGenericPermissions
+#@NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
 @NetRevealGenericPermissionsAlert2
 @GEN_037_LinkEmployeeToNewAlert
