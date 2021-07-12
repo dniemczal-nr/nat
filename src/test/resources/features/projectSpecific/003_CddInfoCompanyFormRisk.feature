@@ -5,7 +5,7 @@
 @PRO_003_CddInfoCompanyFormRisk
 @screenshot
 
-Feature: 003 - Cdd Info Company Form Risk - Verify Company Form Risk is configured correctly in the system
+Feature: Project Specific - 003 - Cdd Info Company Form Risk - Verify Company Form Risk is configured correctly in the system
 
   Background:
     Given I open NetReveal Environment
